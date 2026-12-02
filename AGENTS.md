@@ -359,6 +359,12 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   analysis" paragraph whose draft paragraph has no `[Analysis needed: ...]` marker (no digits inside, so scan.py's
   `COLON_INSTRUCTION` reads it as a placeholder), an outline paragraph missing from the draft, and an outline changed
   since its lock. Method: `skills/manuscript-write/references/drafting.md`.
+- **Two faults from the entropy-age run (0.77.1).** `revise.py`'s `Document.undo` placed an applied edit only where its
+  after-text occurred once, so two short edits ("Table S4", a repeated phrase) were left unplaced; with the original
+  passed in, `_by_context` picks the occurrence whose surrounding words best match those of the before-text in the
+  original, and leaves it unplaced only on a tie. `reader_metrics.parse`: a subsection named like a result or a
+  method keeps its section's kind between Results and Methods ("Matched comparison" under Methods is methods), so
+  `--check` no longer fails on Methods text. Tests: `tests/test_improve_revise.py`, `tests/test_results_numbers_0_75.py`.
 - Open work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Shared machinery

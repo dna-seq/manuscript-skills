@@ -209,6 +209,10 @@ def parse(text: str) -> list[Section]:
                     kind = own
                 else:
                     kind = "front"
+            elif own in ("results", "methods") and parent in ("results", "methods"):
+                # A subsection keeps its section's kind: "Matched comparison" under Methods is a method, and
+                # "Pipeline speed" under Results a result, whatever words their headings share.
+                kind = parent
             else:
                 kind = own or (parent if parent not in (None, "front") else "other")
             section = Section(heading, level, kind)

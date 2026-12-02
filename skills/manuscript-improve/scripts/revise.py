@@ -193,15 +193,47 @@ class Document:
         rest = Piece(text=self.pieces[last].text[hi - bounds[last][0]:]) if self.pieces[last].status == "text" else None
         self.pieces[first:last + 1] = [p for p in (lead, merged, rest) if p is not None and (p.status != "text" or p.text)]
 
-    def undo(self, before: str, after: str, cid: str) -> None:
+    def undo(self, before: str, after: str, cid: str, original: str = "") -> None:
         """Mark an applied edit, newest first: its after-text is found in the text as it stood before the later
-        edits, and the words it changed become an edit. An edit a later stage changed again joins that edit."""
+        edits, and the words it changed become an edit. An edit a later stage changed again joins that edit.
+
+        A short after-text can occur more than once ("Table S4", a repeated phrase; entropy-age, improve.C50 and C96).
+        The edit was applied where its before-text stood once, so the occurrence whose words around it match the
+        words around the before-text in the original is the one; when no occurrence matches better than the others,
+        it is not placed."""
         text = self.previous()
-        if (count := text.count(after)) != 1:
-            raise Unplaced("its text is not in the working copy" if not count else f"its text occurs {count} times")
+        if not (count := text.count(after)):
+            raise Unplaced("its text is not in the working copy")
+        at = text.index(after) if count == 1 else self._by_context(text, before, after, original, count)
         head, tail = trim(before, after)
-        start = text.index(after) + head
+        start = at + head
         self.mark(start, start + len(after) - head - tail, before[head:len(before) - tail], cid)
+
+    @staticmethod
+    def _by_context(text: str, before: str, after: str, original: str, count: int, width: int = 120) -> int:
+        """The occurrence of `after` in `text` whose surroundings best match those of `before` in `original`."""
+        spots = [m.start() for m in re.finditer(re.escape(after), text)]
+        places = [m.start() for m in re.finditer(re.escape(before), original)] if before else []
+        if not places:
+            raise Unplaced(f"its text occurs {count} times, and its before-text is not in the original to tell them apart")
+
+        def shared(a: str, b: str) -> int:  # common prefix length
+            n = 0
+            for x, y in zip(a, b):
+                if x != y:
+                    break
+                n += 1
+            return n
+
+        def score(spot: int) -> int:
+            left, right = text[max(0, spot - width):spot], text[spot + len(after):spot + len(after) + width]
+            return max(shared(left[::-1], original[max(0, p - width):p][::-1])
+                       + shared(right, original[p + len(before):p + len(before) + width]) for p in places)
+
+        ranked = sorted(((score(s), s) for s in spots), reverse=True)
+        if ranked[0][0] == ranked[1][0]:
+            raise Unplaced(f"its text occurs {count} times, and the words around it do not tell them apart")
+        return ranked[0][1]
 
     def undo_deletion(self, before: str, original: str, cid: str, earlier: tuple[str, ...] = ()) -> None:
         """Mark an applied deletion: the deleted text is found in the original, and its place in the text as it
@@ -419,7 +451,7 @@ def build(original: str, working: str, data: viz.Inventory, choices: dict, docum
                 earlier = tuple(c.after for c in reversed(applied[:index]) if c.after)
                 document.undo_deletion(change.before or "", original, change.id, earlier)
             else:
-                document.undo(change.before or "", change.after, change.id)
+                document.undo(change.before or "", change.after, change.id, original)
         except Unplaced as reason:
             unplaced[change.id] = f"Applied edit not found in the working copy: {reason}."
     if document.previous() != original:

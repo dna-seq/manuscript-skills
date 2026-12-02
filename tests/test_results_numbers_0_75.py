@@ -166,3 +166,14 @@ def test_an_interval_dropped_with_no_supplement_holding_it_fails():
     report = guard.compare(DENSE, SPLIT, moved=[("supplement.md", thin)], relocated=True)
     assert guard.exit_code(report) == 1
     assert {"0.55", "0.68"} <= set(report["protected"]["numbers"]["removed"])
+
+
+def test_a_methods_subsection_named_like_a_result_stays_methods(tmp_path: Path):
+    # entropy-age: "Matched comparison" under Methods was read as Results, so --check failed on Methods text.
+    paper = tmp_path / "paper.md"
+    paper.write_text(SPLIT.replace("## Samples", "## Matched comparison") + "\n# Results 2\n\n## Pipeline design\n\n"
+                     "The pipeline ran in 3 h.\n", encoding="utf-8")
+    kinds = {s.heading: s.kind for s in rm.parse(paper.read_text(encoding="utf-8"))}
+    assert kinds["Matched comparison"] == "methods"
+    assert kinds["Pipeline design"] == "results"
+    assert all(d["section"] != "Matched comparison" for d in rm.profile(paper)["dense_paragraphs"])

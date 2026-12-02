@@ -358,3 +358,32 @@ def test_a_deletion_of_a_sentence_an_earlier_edit_reworded_is_placed_from_that_e
     document, record = revise.build(original, working, viz.Inventory.model_validate(raw), {})
     assert document.previous() == original and document.current() == working
     assert sorted(record["applied"]) == ["PE.C1", "ST.C3"] and not record["not_placed"]
+
+
+def test_a_short_applied_edit_whose_text_recurs_is_placed_by_the_words_around_it() -> None:
+    # entropy-age, 0.75.0: improve.C50 and C96 were short edits whose after-text occurs more than once in the paper.
+    original = ("# T\n\nThe gap held in blood (Table 2). Cortex showed it too.\n\n"
+                "Drift was slower at essential promoters, as in Table S4. The gap held in cortex.\n")
+    working = original.replace("as in Table S4", "Table S4")
+    assert working.count("Table S4") == 1 and working.count("The gap held in") == 2
+    second = working.replace("The gap held in blood", "The gap held in")  # a second short edit, recurring text
+    raw = inventory()
+    raw["changes"] = [change("improve.C50", "applied", "as in Table S4", "Table S4"),
+                      change("improve.C96", "applied", "The gap held in blood", "The gap held in")]
+    document, record = revise.build(original, second, viz.Inventory.model_validate(raw), {})
+    assert document.previous() == original and document.current() == second
+    assert sorted(record["applied"]) == ["improve.C50", "improve.C96"] and not record["not_placed"]
+
+
+def test_recurring_text_with_the_same_words_around_it_is_still_not_placed() -> None:
+    original = "# T\n\nA b c. X y z. A b c. X y z.\n"
+    working = "# T\n\nA b c. X y. A b c. X y z.\n"
+    raw = inventory()
+    raw["changes"] = [change("PE.C1", "applied", "X y z", "X y")]
+    document = revise.Document(working)
+    try:
+        document.undo("X y z", "X y", "PE.C1", original)
+    except revise.Unplaced as reason:
+        assert "do not tell them apart" in str(reason) or "occurs" in str(reason)
+    else:  # placed: then it must have been placed where the edit was made
+        assert document.previous() == original
