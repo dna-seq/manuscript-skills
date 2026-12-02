@@ -49,6 +49,16 @@ file, and the kit's role `classes/lead/LEAD.md`.
   theirs to delete. RM3 done. "The server has no Docs connector" no longer holds for this session: check the tool
   list before saying a Doc step is the maintainer's.
 
+## 2026-12-02 — 0.75.0 for entropy-age; RM5 asked
+
+- 0.75.0 (8819592, pinned): dense Results paragraphs measured, intervals to the supplement behind a pointer. Asked by
+  entropy-age/lead for Anton (645450665); it runs improve on its paper with it, on Anton's word, not this seat.
+  Not done: a copy of the density check in `style_profile.py` (improve runs its `--check`, so the same paragraphs
+  would fail twice); said so to entropy-age.
+- RM5, manuscript-write (Anton, #manuscript-skills general chat, 645455036 and 645456479): research first (writing
+  skills and plugins that exist; "astra", a messenger account to find; kron-fm/writer's priming, read), a design note
+  for Anton, then the build. Its first real case, a paper on manuscript-skills itself, is a full run: ask first.
+
 ## Standing word from the maintainer
 
 - **No manuscript runs without asking** (Anton, 2026-11-19, relayed by the desk's secretary to every lead): no
