@@ -121,6 +121,18 @@ an option for the authors.
     (Sand-Jensen 2007). Read a revision against it: each point a revision moved towards is a cost to the
     reader. Acronyms in the title and Abstract also go with fewer citations (Martínez & Mammola 2021).
 
+## Numbers
+
+18. **Numbers in their place.** Does any Results paragraph carry three or more claims, each with its own numbers?
+    `reader_metrics.py PAPER.md --check` fails while one does, and lists every dense paragraph, worst first, with
+    its numbers per 100 words and its crowded sentences (more than three numbers, or more than one interval). A
+    reader holds one number per claim. Fix as the contract's "Numbers in the Results" says: one claim per paragraph,
+    the headline number and its direction kept, intervals, robustness variants and per-series numbers moved to a
+    figure, a table or the supplement with a pointer, side analyses in one short paragraph or the supplement.
+    Never compress instead (test *Accretion* and deslop's K2): a packed sentence is harder than a long one. Anton:
+    "we have wonderful supplementaries and figures to keep all the data and we focus on meaningful discoveries in
+    the results".
+
 ## Sources
 
 - Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. *American Scientist*, 78(6),

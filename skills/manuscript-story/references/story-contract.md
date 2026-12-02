@@ -52,6 +52,9 @@ These change how the paper tells its story, within the recorded direction:
   ([manuscript-figures](../../manuscript-figures/SKILL.md)).
 - Caveats moved within their section to where they cost the reader least (below), and defensive detail
   moved, whole, to the supplement or the response letter.
+- Intervals, robustness variants and per-series numbers moved from a Results paragraph to the supplement, the
+  sentence keeping its headline number and a pointer, and a paragraph of several claims split ("Numbers in the
+  Results", below).
 - Repetition cut: the same disclaimer, the same pointer to a companion paper, said once in each section (a
   caveat repeated in another section stays there, and always in the Abstract and Introduction).
 - An ending on what the reader can do, or on the open question the paper raises, with the main limit in
@@ -122,6 +125,44 @@ top-level section states about the same thing, in a new, changed or existing sen
 One lost from an Abstract or Introduction claim's scope, or found only in another section or the supplement,
 fails. A caveat rewritten on the way, so that its wording is gone, is a claim change the authors must see before
 and after.
+
+## Numbers in the Results
+
+> "we produced a lot of data, but as we do not want to make the reader crazy we have wonderful supplementaries and
+> figures to keep all the data and we focus on meaningful discoveries in the results" (Anton Kulaga, 2026-12-02)
+
+A Results paragraph that reads as a table in words is hard to read: on the entropy-age paper one grew to 1,000 words
+and about 60 numbers, five claims each with its own list of intervals, and passed the story stage because nothing
+measured it. Every interval and robustness variant read as a caveat, so the cheapest edit the guard allowed left
+them all inline. The rule:
+
+- **One claim per paragraph** (test *One idea per paragraph*), opened by its headline in plain words.
+- **The headline number with its direction stays** (an effect, a correlation, a count, with n where it matters):
+  the one number the reader keeps.
+- **Intervals, robustness variants and per-series numbers go to a figure, a table or the supplement**, the sentence
+  keeping its point estimate (or its direction and claim) and a pointer ("Supplementary Table S4", "Figure 2b").
+  A variant that changes the conclusion is not a robustness variant: it is a doubt about the claim and stays beside
+  it ("Where caveats go", 1). Side analyses take one short paragraph or go to the supplement.
+- **Split before you pack.** Shortening by packing (noun stacks, numbers in parentheses chained by semicolons) makes
+  the text harder, not easier (deslop's K2 and C17): relocate and split, never compress.
+- **Measured.** `reader_metrics.py PAPER.md` lists the Results paragraphs dense with numbers, worst first (above
+  four numbers per 100 words, three or more sentences carrying their own numbers, or a sentence with more than three
+  numbers or more than one interval), and `--check` fails while a paragraph holds three numbered claims (test
+  *Numbers in their place*). Numbers per 100 words and the share of crowded sentences now read harder when they
+  rise outside the Methods.
+- **Checked.** The move is an edit under `apply` and `conservative` when what leaves the main text goes, word for
+  word, into the supplement file and the sentence keeps a pointer to it; run the guard with `--moved-to
+  SUPPLEMENT.md` (and `--relocated`): a number found only there is a warning ("in_other_file"), and a pointer to an
+  item the paper or the supplement holds is not a new number ("pointer"). A pointer to an item nothing holds, or an
+  interval that left the main text for no file, still fails. A new supplementary table or figure is the authors'
+  decision, as a new figure is: a proposal.
+- **On a preprint.** A preprint has no word limit, which is no reason to keep the numbers inline: the same rule
+  holds. Where the supplement lives differs. bioRxiv and medRxiv publish supplementary files beside the PDF, as
+  separate downloads that the PDF does not contain; arXiv has no separate supplement, so it is an appendix after the
+  references in the same PDF. So for a preprint the supplement is released with the paper (the round's files on
+  Drive, the upload's supplementary files) and every pointer names an item that release holds; for arXiv the
+  pointers name the appendix ("Appendix Table A4"). When the paper later moves to a journal, manuscript-journal-adapt
+  renames the items to the venue's form (Extended Data, Supplementary Information) and their pointers with them.
 
 ## Never invent
 

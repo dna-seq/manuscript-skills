@@ -324,6 +324,20 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   handle and writes `by:` as before, but writes the file only with `--record-people` (also on `rounds.py port`);
   otherwise the pull's output lists `unrecorded` (the names the file lacks, matched by no alias or handle) with
   `record_with`. `--no-people` still maps nobody. Tests: `tests/test_coauthors.py`.
+- **Numbers in their place in the Results (0.75.0).** From the entropy-age paper, whose Results paragraph grew to
+  1,000 words and about 60 numbers and passed the story stage (Anton: "we have wonderful supplementaries and figures to
+  keep all the data and we focus on meaningful discoveries in the results"). `reader_metrics.py` gives
+  `numbers_per_100` a direction (harder when it rises, except in the Methods and the whole body) and adds
+  `crowded_sentence_share` (more than three numbers, or more than one interval: `INTERVAL`); `dense_paragraphs` lists
+  the Results paragraphs above four numbers per 100 words, with three or more sentences carrying their own numbers, or
+  with a crowded sentence, worst first, and `--check` exits 1 on one with three numbered claims (story test 18,
+  *Numbers in their place*). The story contract's "Numbers in the Results" quotes Anton and says what a preprint
+  changes (bioRxiv/medRxiv supplements are separate files, arXiv's an appendix in the PDF). `guard.py`: with
+  `--moved-to` or `--relocated` a pointer ("Supplementary Table S4", "Figure 2b") to an item the original text or a
+  moved-to file names or holds is no new number (`token_status` "pointer", `pointers_added`; `POINTER`, `pointer_keys`
+  joining "Supplementary Table 4" and "Table S4"); a pointer to nothing, or one changed to another item, still fails.
+  A number that went only to a moved-to file now reads `in_other_file` with the file, not as moved within its
+  paragraph (paragraphs of other files no longer count as the sentence's). Tests: `tests/test_results_numbers_0_75.py`.
 - Open work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Shared machinery

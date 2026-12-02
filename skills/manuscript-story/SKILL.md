@@ -77,11 +77,16 @@ and after text and offer to restore it or to record the new direction.
 1. **Reading measures.** Run `scripts/reader_metrics.py` on the manuscript, with `--before` an earlier
    version when one exists (an earlier release, the pre-revision copy, git), and across every version the
    project holds when there are more than two, earliest first: sentence length, caveats
-   by kind of section and at sentence ends, first person, acronyms, the share of each kind of section.
-   They are proxies; they point to passages to read.
+   by kind of section and at sentence ends, first person, acronyms, the share of each kind of section,
+   numbers per 100 words and crowded sentences. They are proxies; they point to passages to read. Its list of
+   Results paragraphs dense with numbers is the work list for test *Numbers in their place*: each paragraph there
+   gets the fix of the contract's "Numbers in the Results" (one claim per paragraph, the headline number kept,
+   intervals and variants moved to the supplement with a pointer), and `--check` on the stage's result fails while
+   a paragraph still holds three claims with their own numbers.
 
    ```bash
    uv run --script scripts/reader_metrics.py PAPER.md --before EARLIER.md --md reading.md
+   uv run --script scripts/reader_metrics.py STAGE_RESULT.md --check   # no Results paragraph with three numbered claims
    uv run --script scripts/reader_metrics.py v1.md v2.md v3.md --label v1 --label v2 --label v3
    ```
 

@@ -117,7 +117,15 @@ claims nothing and is skipped. Summary sentences no body sentence is close to ar
 
 Moved text (`--moved-to FILE`, once per file): a sentence of BEFORE found in FILE is moved, not deleted (alignment
 `moved_to_other_file`); one changed on the way is compared with its copy there (`after_file`, with `after_line` in
-that file), and the whole-text counts do not report as removed what FILE holds (`moved_to`).
+that file), and the whole-text counts do not report as removed what FILE holds (`moved_to`). A number that left a
+sentence and is now only in FILE is a warning (`token_status` "in_other_file"), as an interval or a robustness
+variant moved to a supplementary table is.
+
+Pointers (with `--moved-to` or `--relocated`): a pointer added to a sentence ("Supplementary Table S4", "Figure 2b",
+"Extended Data Fig. 1", "Supplementary Note 3") that names an item the original text names or holds, or a `--moved-to`
+file holds (a caption, a heading, another pointer), adds no content: its number is a warning (`token_status`
+"pointer") and neither its number nor its label counts as added (`pointers_added`). A pointer to an item nothing
+holds stays protected, and so does a pointer changed from one item to another (its old number was removed).
 
 Text moved in (`--moved-from FILE`, once per file: the other file as it was before the edit, the main text when a
 paragraph went from it into the supplement): a number, citation or identifier new to this file that FILE holds came
@@ -201,6 +209,61 @@ def _prose(text: str, latex: bool | None = None) -> str:
 
 def _items(text: str, rx: re.Pattern[str]) -> Counter[str]:
     return Counter(" ".join(m.group(0).split()) for m in rx.finditer(text))
+
+
+# A pointer to a display item or a part of the supplement ("Figure 2b", "Supplementary Table S4", "Extended Data
+# Fig. 1", "Supplementary Note 3"). Added beside a number whose interval or variants went to the supplement, it is how
+# the reader finds them, not new content, provided the item it names exists.
+POINTER = re.compile(
+    r"\b(?P<supp>(?:Supplementary|Suppl\.|Extended\s+Data|Additional\s+file)\s+)?"
+    r"(?P<kind>Fig(?:ure)?s?\.?|Tables?|Notes?|Data|Files?|Box(?:es)?)\s+"
+    r"(?P<ids>S?\d+[A-Za-z]?(?:\s*(?:[-–—,]|and)\s*S?\d+[A-Za-z]?)*)\b", re.IGNORECASE)
+POINTER_KIND = {"fig": "figure", "tab": "table", "not": "note", "dat": "data", "fil": "file", "box": "box"}
+
+
+def _pointer_spans(text: str) -> list[tuple[int, int, frozenset[str]]]:
+    """Each pointer with the items it names, keyed so that 'Supplementary Table 4', 'Table S4' and a heading
+    'Supplementary Table S4' are one item, and 'Figure 2b' names Figure 2."""
+    out = []
+    for m in POINTER.finditer(text):
+        supp = (m.group("supp") or "").lower()
+        prefix = "ed " if supp.startswith("extended") else ""
+        kind = POINTER_KIND[m.group("kind").lower()[:3]]
+        keys = set()
+        for part in re.findall(r"S?\d+", m.group("ids"), re.IGNORECASE):
+            part = part.lower()
+            if supp and not prefix and not part.startswith("s"):
+                part = "s" + part
+            keys.add(f"{prefix}{kind} {part}")
+        out.append((m.start(), m.end(), frozenset(keys)))
+    return out
+
+
+def pointer_keys(text: str) -> set[str]:
+    """Every item a text names or holds: its pointers, its captions and its headings alike."""
+    return {k for _, _, keys in _pointer_spans(text) for k in keys}
+
+
+def _known_items(before: str, moved: list[tuple[str, str]] | tuple[()]) -> set[str]:
+    """The items a pointer may name: those the text named or held before the edit, and those of the files part of
+    it was moved to."""
+    return pointer_keys(before) | {k for _, text in moved for k in pointer_keys(text)}
+
+
+def pointer_tokens(text: str, known: set[str]) -> dict[str, Counter[str]]:
+    """The numbers (normalised as `sentence_tokens` has them, and as the whole-text counts have them) and terms
+    inside the pointers of `text` that name only items in `known`."""
+    numbers: Counter[str] = Counter()
+    raw: Counter[str] = Counter()
+    terms: Counter[str] = Counter()
+    for a, b, keys in _pointer_spans(text):
+        if keys and keys <= known:
+            span = text[a:b]
+            found = _items(span, PROTECTED["numbers"])
+            raw.update(found)
+            numbers.update(_norm_number(n) for n in found.elements())
+            terms.update(_items(span, PROTECTED["terms"]))
+    return {"number": numbers, "numbers": raw, "terms": terms}
 
 
 def _paragraphs(text: str) -> list[str]:
@@ -1330,10 +1393,20 @@ def _token_findings(g: Group, bs: list[Sentence], as_: list[Sentence], tok_b: li
     near_a = a_blocks | {a for b in b_blocks for a in ctx["b2a"].get(b, ())}  # type: ignore[union-attr]
     moved_in = any(_dice(as_[j].words, s.words) >= MOVED_IN for j in g.after
                    for _, s in ctx.get("from_sentences", ()))  # type: ignore[union-attr]
+    known: set[str] = ctx.get("pointer_known") or set()  # type: ignore[assignment]
+    pointed: Counter[str] = Counter()
+    if known:  # numbers this group gained inside pointers to items that exist ("Figure 2", "Supplementary Note 3")
+        pointed = (sum((pointer_tokens(as_[j].text, known)["number"] for j in g.after), Counter())
+                   - sum((pointer_tokens(bs[i].text, known)["number"] for i in g.before), Counter()))
     for kind in TOKEN_KINDS:
         cb: Counter[str] = sum((tok_b[i][kind] for i in g.before), Counter())
         ca: Counter[str] = sum((tok_a[j][kind] for j in g.after), Counter())
         for token in sorted(ca - cb):
+            if kind == "number" and pointed[token] >= (ca - cb)[token]:
+                found.append(_finding(kind, "added", "warning", g, bs, as_, added=[token], token=token,
+                                      token_status="pointer", token_file=None,
+                                      note="It numbers a pointer to an item the paper or its supplement holds."))
+                continue
             in_paragraph = any(token in ctx["block_b"][b][kind] for b in near_b)  # type: ignore[index]
             came_from = ctx["doc_from"][kind].get(token)  # type: ignore[index]
             # A sentence that is itself in the file text came from brings its own tokens, wherever else they occur.
@@ -1350,7 +1423,9 @@ def _token_findings(g: Group, bs: list[Sentence], as_: list[Sentence], tok_b: li
                                         "paragraph.", "from_other_file": f"It came with text moved here from "
                                         f"{came_from}."}[status]))
         for token in sorted(cb - ca):
-            in_paragraph = any(token in ctx["block_a"].get(a, {}).get(kind, ()) for a in near_a)  # type: ignore[union-attr]
+            # Only paragraphs of the main text: one of a file the text went to is no longer beside the reader.
+            in_paragraph = any(token in ctx["block_a"].get(a, {}).get(kind, ())  # type: ignore[union-attr]
+                               for a in near_a if a < EXTERNAL_BLOCKS)
             other_file = None if in_paragraph or token in ctx["doc_a"][kind] else (  # type: ignore[index]
                 ctx["doc_ext"][kind].get(token))  # type: ignore[index]
             status = ("moved_within_paragraph" if in_paragraph else "moved_elsewhere" if token in ctx["doc_a"][kind]
@@ -1817,6 +1892,7 @@ def _analyse(before_text: str, after_text: str, moved: list[tuple[str, str]] | t
         "doc_b": {k: set().union(*(t[k] for t in tok_b)) for k in TOKEN_KINDS},
         "doc_a": {k: set().union(*(t[k] for t in tok_a[:len(main)])) for k in TOKEN_KINDS},
         "doc_ext": doc_ext, "main_after": main, "words_b": words_by_block(bs), "words_a": words_by_block(as_),
+        "pointer_known": _known_items(_prose(before_text), moved) if moved or relocated else set(),
     }
     changes: list[dict[str, object]] = []
     owner: dict[int, int] = {}  # id of a claim or token finding → index of its group
@@ -2184,6 +2260,19 @@ def compare(before_text: str, after_text: str, threshold: float = 0.5, *, revisi
             added[item] -= n
             if not added[item]:
                 del added[item]
+    # A pointer to an item the paper or a file the text went to holds ("Supplementary Table S4") adds no content:
+    # its number and its label are not counted as added. Only for an edit that moves text (--moved-to, --relocated).
+    pointers: dict[str, dict[str, int]] = {}
+    known = _known_items(before, moved) if moved or relocated else set()
+    if known:
+        pb, pa = pointer_tokens(before, known), pointer_tokens(after, known)
+        for name in ("numbers", "terms"):
+            added = protected[name]["added"]
+            for item, n in ((pa[name] - pb[name]) & Counter(added)).items():
+                pointers.setdefault(name, {})[item] = n
+                added[item] -= n
+                if not added[item]:
+                    del added[item]
     if allow_strengthening:
         for c in changes:
             if c["kind"] in CLAIM_KINDS and c["severity"] == "protected":
@@ -2213,6 +2302,8 @@ def compare(before_text: str, after_text: str, threshold: float = 0.5, *, revisi
     }
     if repeated:
         report["repeated_in_paragraph"] = repeated
+    if pointers:
+        report["pointers_added"] = pointers
     if only is not None:  # only with the flag, so a report without it is unchanged
         report["only"] = {"sections": list(only), "outside": outside_sections(parts, only)}
         report["summary"]["outside_scope"] = len(report["only"]["outside"])  # type: ignore[index]
@@ -2486,6 +2577,8 @@ TOKEN_SENTENCES = {
                 "Restore {them} unless the authors asked for the change."),
     "moved_elsewhere": ("{items} {was} removed from this sentence and {is} now only in another paragraph.",
                         "Check that {they} still {belong} to the right claim."),
+    "pointer": ("{items} {was} added in a pointer to an item the paper or its supplement holds.",
+                "Check that the pointer names the item that now holds what left the sentence."),
     "in_other_file": ("{items} {was} removed here and {is} now only in {file}, a file the text was moved to.",
                       "Check that {they} still {belong} to the right claim there."),
     "from_other_file": ("{items} {is} new to this file; {they} came with text moved here from {file}.",

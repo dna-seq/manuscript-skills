@@ -22,7 +22,15 @@ out, and so are tables, code blocks, images, HTML comments (revision marks inclu
 Figure and table captions are measured separately. A subsection without a recognisable heading takes its
 parent's kind ("4.1 Annotation Speed" under "4. Benchmarking" counts as results).
 
-Exit codes: 0 for every report, 2 for a usage error.
+Numbers in the Results (0.75.0): numbers per 100 words and the share of crowded sentences (more than three numbers,
+or more than one interval) read harder when they rise in any kind of section but the Methods. Each Results paragraph
+above four numbers per 100 words, with three or more sentences that carry their own numbers (several claims in one
+paragraph), or with a crowded sentence is listed, worst first (`dense_paragraphs` in the JSON; the report shows ten).
+
+    uv run --script reader_metrics.py PAPER.md --check   # exit 1 while a Results paragraph holds three numbered claims
+
+Exit codes: 0 for every report (with --check: no Results paragraph holds three claims with their own numbers),
+1 with --check when one does, 2 for a usage error.
 """
 
 from __future__ import annotations
@@ -75,9 +83,28 @@ HARDER: dict[str, int | None] = {
     "words": None, "sentences": None,
     "mean_sentence_words": +1, "long_sentence_share": +1,
     "negations_per_100": +1, "limiting_per_100": +1, "hedges_per_100": +1,
-    "caveat_ending_share": +1, "numbers_per_100": None,
+    "caveat_ending_share": +1, "numbers_per_100": +1, "crowded_sentence_share": +1,
     "first_person_per_100": -1, "acronyms_per_100": +1, "code_per_100": +1,
 }
+# Where numbers belong: more of them there is no cost to the reader (a protocol's concentrations, a model's settings).
+NUMBER_HOME = {"methods"}
+NUMBER_MEASURES = ("numbers_per_100", "crowded_sentence_share")
+
+# Number density in the Results (0.75.0, from the entropy-age paper, whose Results paragraph grew to 1,000 words and
+# about 60 numbers, each claim with its interval list): Anton, 2026-12-02, "we produced a lot of data, but as we do
+# not want to make the reader crazy we have wonderful supplementaries and figures to keep all the data and we focus
+# on meaningful discoveries in the results".
+CROWDED_NUMBERS = 3     # a sentence with more numbers than this is crowded
+CROWDED_INTERVALS = 1   # and so is one with more intervals than this
+DENSE_PER_100 = 4.0     # a Results paragraph above this many numbers per 100 words is dense
+NUMBERED_CLAIMS = 3     # a Results paragraph with this many sentences carrying their own numbers holds several claims
+DENSE_MIN_WORDS = 40    # a paragraph shorter than this is not judged on its rate
+INTERVAL = re.compile(
+    r"\b(?:\d{2}(?:\.\d)?\s?%\s*)?(?:CIs?|confidence intervals?|credible intervals?|HDIs?|IQR|interquartile range)\b"
+    r"(?:[^.;()]*?(?:[\[(]\s*[-−]?\d[\d.]*\s*[,;]\s*[-−]?\d[\d.]*\s*[\])]|[-−]?\d[\d.]*\s*(?:–|—|to|-)\s*[-−]?\d[\d.]*))?"
+    r"|[\[(]\s*[-−]?\d[\d.]*\s*[,;]\s*[-−]?\d[\d.]*\s*[\])]"
+    r"|(?<![\w.])[-−]?\d+\.\d+\s*(?:–|—|-|to)\s*[-−]?\d+\.\d+(?![\w.])"
+    r"|±\s*\d", re.IGNORECASE)
 MEANING = {
     "mean_sentence_words": "average sentence length (words)",
     "long_sentence_share": f"share of sentences over {LONG_SENTENCE} words",
@@ -86,6 +113,8 @@ MEANING = {
     "hedges_per_100": "hedges per 100 words",
     "caveat_ending_share": "share of sentences that end on a caveat",
     "numbers_per_100": "numbers per 100 words",
+    "crowded_sentence_share": f"share of sentences with more than {CROWDED_NUMBERS} numbers or more than "
+                              f"{CROWDED_INTERVALS} interval",
     "first_person_per_100": "\"we\" and \"our\" per 100 words",
     "acronyms_per_100": "acronyms per 100 words",
     "code_per_100": "code names per 100 words",
@@ -270,6 +299,60 @@ def harder_to_read(before: str, after: str) -> list[dict[str, object]]:
     return out
 
 
+def sentence_numbers(sentence: str) -> tuple[int, int]:
+    """(numbers, intervals) in one cleaned sentence. "95% CI 0.55–0.68" is one interval and three numbers."""
+    return sum(1 for w in WORD.findall(sentence) if NUMBER.match(w)), len(INTERVAL.findall(sentence))
+
+
+def crowded(sentence: str) -> bool:
+    """A sentence that reports more figures than a reader holds: over three numbers, or more than one interval."""
+    numbers, intervals = sentence_numbers(sentence)
+    return numbers > CROWDED_NUMBERS or intervals > CROWDED_INTERVALS
+
+
+def paragraph_density(paragraph: str, latex: bool = False) -> dict[str, object]:
+    """How many figures one paragraph asks the reader to hold, and how many claims carry their own."""
+    text = _clean(paragraph, latex).replace("CODESPAN", "")
+    sents = _sentences(text)
+    words = len(WORD.findall(text))
+    counts = [sentence_numbers(s) for s in sents]
+    numbers = sum(n for n, _ in counts)
+    return {
+        "words": words,
+        "numbers": numbers,
+        "numbers_per_100": round(100 * numbers / words, 2) if words else 0.0,
+        "intervals": sum(i for _, i in counts),
+        "claims_with_numbers": sum(1 for n, _ in counts if n),
+        "crowded_sentences": [s for s in sents if crowded(s)],
+        "opening": " ".join(text.split()[:12]),
+    }
+
+
+def dense_paragraphs(sections: list[Section], latex: bool = False) -> list[dict[str, object]]:
+    """The Results paragraphs that ask too much: above DENSE_PER_100 numbers per 100 words, with NUMBERED_CLAIMS or
+    more sentences carrying their own numbers (one idea per paragraph, measured), or with a crowded sentence.
+    Worst first."""
+    out = []
+    for s in sections:
+        if s.kind != "results":
+            continue
+        heading = re.sub(r"[*_#]", "", s.heading).strip()
+        for n, paragraph in enumerate(s.text, 1):
+            d = paragraph_density(paragraph, latex)
+            reasons = []
+            if d["words"] >= DENSE_MIN_WORDS and d["numbers_per_100"] > DENSE_PER_100:
+                reasons.append("numbers")
+            if d["claims_with_numbers"] >= NUMBERED_CLAIMS:
+                reasons.append("claims")
+            if d["crowded_sentences"]:
+                reasons.append("crowded")
+            if reasons:
+                score = (d["numbers_per_100"] + 2 * len(d["crowded_sentences"])  # type: ignore[arg-type]
+                         + 2 * max(0, d["claims_with_numbers"] - 1))  # type: ignore[operator]
+                out.append({"section": heading, "paragraph": n, **d, "reasons": reasons, "score": round(score, 2)})
+    return sorted(out, key=lambda d: -d["score"])  # type: ignore[operator]
+
+
 def measure(paragraphs: list[str], latex: bool = False) -> dict[str, float]:
     """The reading measures of a list of paragraphs."""
     text = " ".join(_clean(p, latex) for p in paragraphs)
@@ -298,6 +381,7 @@ def measure(paragraphs: list[str], latex: bool = False) -> dict[str, float]:
         "hedges_per_100": per100(len(HEDGE.findall(text))),
         "caveat_ending_share": round(endings / len(sents), 3),
         "numbers_per_100": per100(sum(1 for w in words if NUMBER.match(w))),
+        "crowded_sentence_share": round(sum(1 for s in sents if crowded(s)) / len(sents), 3),
         "first_person_per_100": per100(len(FIRST_PERSON.findall(text))),
         "acronyms_per_100": per100(len(acronyms)),
         "code_per_100": per100(code),
@@ -328,6 +412,7 @@ def profile(path: Path) -> dict[str, object]:
                       **measure(s.text, latex)} for s in body if s.text],
         "captions": {**measure([c for s in body for c in s.captions], latex),
                      "count": sum(len(s.captions) for s in body)},
+        "dense_paragraphs": dense_paragraphs(body, latex),
     }
 
 
@@ -341,6 +426,8 @@ def changes(before: dict[str, object], after: dict[str, object], threshold: floa
                 continue
             if key in ("negations_per_100", "limiting_per_100", "hedges_per_100") and scope in CAVEAT_HOME:
                 continue  # caveats belong here; more of them is not a cost to the story
+            if key in NUMBER_MEASURES and (scope in NUMBER_HOME or scope == "body"):
+                continue  # numbers belong in the Methods; the body mixes them in, so it is read by kind of section
             old, new = b[key], a[key]
             base = max(abs(old), 0.05 if "share" in key else 0.5)
             if abs(new - old) / base < threshold:
@@ -387,6 +474,24 @@ def markdown(profiles: list[dict[str, object]], labels: list[str], moved: list[d
             m = p["kinds"].get(k)
             cells.append("—" if not m else f"{m['negations_per_100'] + m['limiting_per_100'] + m['hedges_per_100']:.1f}")
         out.append(f"| {k} | " + " | ".join(cells) + " |")
+    dense = profiles[-1].get("dense_paragraphs") or []
+    out += ["", f"## Results paragraphs dense with numbers ({labels[-1]})", ""]
+    if not dense:
+        out.append("None: no Results paragraph is above "
+                   f"{DENSE_PER_100:g} numbers per 100 words, holds {NUMBERED_CLAIMS} or more claims with their own "
+                   "numbers, or has a crowded sentence.")
+    else:
+        out += ["| Section | ¶ | Opens with | Words | Numbers per 100 | Claims with numbers | Crowded sentences |",
+                "|---|---|---|---|---|---|---|"]
+        for d in dense[:10]:
+            opening = str(d["opening"]).replace("|", "/")
+            out.append(f"| {d['section']} | {d['paragraph']} | {opening} … | {d['words']} | {d['numbers_per_100']:g} | "
+                       f"{d['claims_with_numbers']} | {len(d['crowded_sentences'])} |")  # type: ignore[arg-type]
+        if len(dense) > 10:
+            out.append(f"\nAnd {len(dense) - 10} more in the JSON.")
+        out += ["", "Keep the headline number and its direction in the text; move intervals, robustness variants and "
+                "per-series numbers to a figure, a table or the supplement, with a pointer; split a paragraph that "
+                "makes several claims."]
     if moved is not None:
         out += ["", "## What moved", ""]
         if not moved:
@@ -405,6 +510,8 @@ def main(
     label: list[str] = typer.Option([], "--label", help="A column name per file, in order."),
     json_out: Path | None = typer.Option(None, "--json", help="Write every measure as JSON."),
     md_out: Path | None = typer.Option(None, "--md", help="Write the Markdown report to a file."),
+    check: bool = typer.Option(False, "--check", help="Exit 1 when a Results paragraph of the last file holds "
+                               f"{NUMBERED_CLAIMS} or more claims with their own numbers (story test 18)."),
 ) -> None:
     paths = ([before] if before else []) + list(files)
     for p in paths:
@@ -424,6 +531,8 @@ def main(
     if md_out:
         md_out.write_text(report, encoding="utf-8")
     typer.echo(report, nl=False)
+    if check and any("claims" in d["reasons"] for d in profiles[-1]["dense_paragraphs"]):  # type: ignore[union-attr]
+        raise typer.Exit(1)
 
 
 def _utf8_console() -> None:

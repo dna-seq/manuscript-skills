@@ -117,6 +117,9 @@ there:
   and lists each term used before its definition, each sentence it cannot parse and each number given without
   its reason, for the prose stage to fix. A run spells out every abbreviation at its first use before it hands the
   paper over, and reads a draft note above the Abstract as co-authors do.
+  Results paragraphs that read as a table in words are listed, worst first, and split: each keeps its headline
+  number, and its intervals and robustness variants move to the supplement or a figure behind a pointer, which
+  the claim check accepts once the supplement holds them.
 - **AI edits no person has reviewed.** For manuscripts that keep revision marks,
   [manuscript-revision-marks](skills/manuscript-revision-marks/SKILL.md) shows which passages an AI or
   agent rewrote that no co-author has checked since.
@@ -712,7 +715,7 @@ button, on the right of the repository page, gives the reference in APA and BibT
   author  = {Kulaga, Anton and {DNA Seq}},
   title   = {Manuscript Skills},
   year    = {2026},
-  version = {0.74.0},
+  version = {0.75.0},
   url     = {https://github.com/dna-seq/manuscript-skills},
   license = {MIT}
 }
