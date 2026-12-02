@@ -7,8 +7,9 @@ heading `## RM<n> — <title>` with its state and its owner under it, which the 
 ## RM5 — manuscript-write: a paper from code and results
 
 **State:** unattended
+**Owner:** lead
 
-Owner: lead. Part two is what remains. Asked by Anton on 2026-12-02 in #manuscript-skills ("I think we need to
+Part two is what remains. Asked by Anton on 2026-12-02 in #manuscript-skills ("I think we need to
 make one"). Part one (inventory, findings, stories, the choice, the claim plan) built in 0.76.0; part two is the locked
 outline, the draft with every number traced (`NUMBERS.json`) and gaps marked, and the hand-over to improve.
 
