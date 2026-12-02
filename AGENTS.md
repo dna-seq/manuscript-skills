@@ -25,6 +25,7 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
 | manuscript-revision-marks | `@rev` marks: who revised what, unreviewed AI edits, clean twins, PDF builds, and the changelog between rounds (`rev_marks.py changes`, with `--seen`). |
 | manuscript-mark-people | Who counts as a person for the marks (`rev-marks.toml`). |
 | manuscript-other-models | Panels' seats also run on other CLIs/models, on request. |
+| manuscript-write | A paper from a repository's code and results: the inventory, findings traced to files, candidate stories with their analysis to-dos, the choice, the claim plan (RM5, part one). |
 | manuscript-coauthors | Rounds with co-authors on Google Drive: the `coauthors` project settings, comments pulled from Google Doc exports into `vX.Y/comments.yaml`, how the next round answers each, what was accepted or edited in the Docs carried back into the masters (`rounds.py sync`), whether the run that produced the round had caught each (the gap report), the changelog Why from comments, releasing rounds to Drive. |
 
 ## Features to remember
@@ -338,6 +339,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   joining "Supplementary Table 4" and "Table S4"); a pointer to nothing, or one changed to another item, still fails.
   A number that went only to a moved-to file now reads `in_other_file` with the file, not as moved within its
   paragraph (paragraphs of other files no longer count as the sentence's). Tests: `tests/test_results_numbers_0_75.py`.
+- **A paper from code and results: the story first (0.76.0, RM5 part one).** manuscript-write starts where no draft
+  exists (Anton, 2026-12-02: "when you write a paper you have to decide on a story"). `inventory.py REPO` lists results
+  tables (columns, rows), data, figures, notes, the code that names each output (preferring code that names its
+  folder too) and each file's last commit; it runs nothing. `stories.py check FINDINGS STORIES --root REPO` traces
+  every finding's number to its file (as written, or rounded at the written precision; a percentage to its
+  fraction), and checks two to four stories: an And-But-Therefore sentence, a title, every finding used or left out
+  with where it goes, a claims-evidence matrix (supported / partly / needs analysis, each with findings), a to-do
+  entry with `for_claim`, `why` and `if_negative` for each needs-analysis row, a weakest link, and `selected_on` a
+  held-out result flagged as post-hoc. `show` writes them side by side; `choose --by authors|automatic --why` writes
+  `CLAIMS.md`. Design and sources: [docs/rm5-manuscript-write.md](docs/rm5-manuscript-write.md); the outline and
+  draft are part two. It writes no findings (`NO_FINDINGS`). Tests: `tests/test_write.py`.
 - Open work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Shared machinery

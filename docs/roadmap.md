@@ -6,7 +6,9 @@ heading `## RM<n> — <title>` with its state and its owner under it, which the 
 
 ## RM5 — manuscript-write: a paper from code and results
 
-State: unattended. Owner: lead. Asked by Anton on 2026-12-02 in #manuscript-skills ("I think we need to make one").
+State: unattended (part two). Owner: lead. Asked by Anton on 2026-12-02 in #manuscript-skills ("I think we need to
+make one"). Part one (inventory, findings, stories, the choice, the claim plan) built in 0.76.0; part two is the locked
+outline, the draft with every number traced (`NUMBERS.json`) and gaps marked, and the hand-over to improve.
 
 Every skill today starts from a draft. This one starts from a repository's code, results and notes. Its core is the
 story, the weakest part of AI writing: it reads the results and any drafts, lists the candidate stories they could

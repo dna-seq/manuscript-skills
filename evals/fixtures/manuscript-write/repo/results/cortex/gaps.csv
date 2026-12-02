@@ -1,0 +1,3 @@
+group,n,gap_sd,ci_low,ci_high
+essential,198,0.2871,0.1702,0.4041
+random,198,0.0094,-0.0911,0.1099

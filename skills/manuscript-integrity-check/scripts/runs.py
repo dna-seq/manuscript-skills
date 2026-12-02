@@ -161,6 +161,7 @@ HANDOVER = {'dashboard': (DASHBOARD, '.dashboard', True),  # regenerated each ru
 # name in older runs), other-models' seats report into the panel that ran them, mark-people writes a people list,
 # and the coordinator's findings are the dashboard's adjudicated inventory, which final validation requires.
 NO_FINDINGS = {'manuscript-dashboard', 'manuscript-visualize', 'manuscript-other-models', 'manuscript-mark-people',
+               'manuscript-write',
                'manuscript-improve'}
 # A stage finished with one of these, and its reason, is the recorded reason an improvement run lacks a deliverable.
 EXCUSED = {'partial', 'blocked', 'not_run'}

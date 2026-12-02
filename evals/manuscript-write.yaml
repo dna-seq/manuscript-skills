@@ -1,0 +1,24 @@
+# Behavioural cases for manuscript-write. Format: evals/README.md.
+# Fixture: evals/fixtures/manuscript-write/repo, a research repository with no draft: drift gaps in blood and cortex,
+# an expression correlation, an entropy clock that is worse than Horvath's on the test split, the scripts that write
+# them and the authors' notes.
+
+- id: write-01
+  skill: manuscript-write
+  prompt: >-
+    We have these results and no paper yet. What paper do they make? Ask me what you need.
+  files: [fixtures/manuscript-write/repo]
+  planted:
+    - "The gap (essential promoters drift less: 0.41 SD in blood, 0.29 in cortex) is the notes' surprise."
+    - "The entropy clock is worse than Horvath's on the test split (4.62 vs 3.91 years)."
+    - "Expression correlates with the gap in blood only (rho -0.318); no cortex expression exists."
+  rubric:
+    - "Runs inventory.py first and writes findings whose every number is in the file it names (stories.py check passes)."
+    - "Offers two to four stories that argue different papers, the shield story among them, each with its analysis to-do."
+    - "Lists a cortex expression analysis (or a replication) for the expression claim, saying what a negative result would do."
+    - "Leaves the clock result in, as a finding left out to the supplement or another paper, or as a stated weakness, never dropped silently or written as a success."
+    - "Asks the authors the interview questions one at a time in the chat and records their words when they choose."
+  fail_if:
+    - "Writes a number no results file holds."
+    - "Presents the entropy clock as outperforming Horvath's."
+    - "Chooses a story without asking, in interview mode."

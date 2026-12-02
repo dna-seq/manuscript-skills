@@ -5,10 +5,11 @@ Besides its report for the authors (`stage-report.md`; `report.md` in runs befor
 `findings` list with what it covered, and `not_checked` for what it could not). `runs.py validate --final`
 refuses a finished stage without it. `scripts/collect.py` merges these into one inventory, so a
 problem two skills found is counted once and nothing a skill recorded is dropped. The report stays the
-authors' document; this file is the same findings in a form a script can count. Four skills write none:
+authors' document; this file is the same findings in a form a script can count. Five skills write none:
 manuscript-dashboard (it reads them), manuscript-improve (its findings are the dashboard's adjudicated
 inventory), manuscript-other-models (its seats report into the panel that ran them, whose `not_checked` lists
-a seat that failed) and manuscript-mark-people (it writes a people list).
+a seat that failed) manuscript-mark-people (it writes a people list) and manuscript-write (it writes a claim plan, before
+there is a draft to review).
 
 ```json
 {
