@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -165,3 +166,124 @@ def test_choose_refuses_an_unknown_story_or_a_missing_reason(work: Path):
             "--by", "automatic", "--out", str(work / "CLAIMS.md")]
     assert CliRunner().invoke(st.app, base + ["--story", "S9", "--why", "x"]).exit_code == 2
     assert CliRunner().invoke(st.app, base + ["--story", "S1", "--why", " "]).exit_code == 2
+
+
+# --- part two: the outline and the draft (0.77.0) -------------------------------------------------------------------
+
+dr = _load("write_draft", SCRIPTS / "draft.py")
+
+OUTLINE = {"story": "S1", "paragraphs": [
+    {"section": "Introduction", "says": "Methylation drifts with age, and nobody knows whether function constrains it."},
+    {"section": "Results", "says": "Essential promoters drift less than random CpGs in blood and cortex.",
+     "claims": [1], "figure": "Figure 1"},
+    {"section": "Results", "says": "The shield follows expression in blood.", "claims": [2], "figure": "Figure 2"},
+    {"section": "Results", "says": "The shield is not an artefact of matching.", "claims": [3]},
+    {"section": "Discussion", "says": "Function constrains drift, which clocks built on random CpGs miss."},
+    {"section": "Methods", "says": "Gaps are differences in standardised drift between matched sets."},
+]}
+
+DRAFT = """# Essential promoters are shielded from age-related drift
+
+## Introduction
+
+Methylation drifts with age across the genome (Horvath 2013), and nobody knows whether function constrains it.
+
+## Results
+
+Essential promoters drift less than random CpGs in blood (0.41 SD, n = 412; Figure 1) and in cortex (0.29 SD).
+
+The shield follows expression in blood: promoters of more highly expressed genes drift less (rho = -0.318).
+
+The shield is not an artefact of matching. [Analysis needed: a permuted matched null for the essential set]
+
+## Discussion
+
+Function constrains drift, which clocks built on random CpGs miss.
+
+## Methods
+
+Gaps are differences in standardised drift between matched sets, with 1,000 permutations.
+
+## References
+
+1. Horvath S. DNA methylation age of human tissues. Genome Biol. 2013;14:R115.
+"""
+
+
+@pytest.fixture()
+def drafted(work: Path) -> Path:
+    (work / "outline.yaml").write_text(yaml.safe_dump(OUTLINE, sort_keys=False), encoding="utf-8")
+    (work / "draft.md").write_text(DRAFT, encoding="utf-8")
+    return work
+
+
+def _outline(work: Path):
+    return CliRunner().invoke(dr.app, ["outline", str(work / "findings.yaml"), str(work / "stories.yaml"),
+                                       str(work / "outline.yaml"), "--root", str(work / "repo")])
+
+
+def _trace(work: Path, *extra: str):
+    return CliRunner().invoke(dr.app, ["trace", str(work / "draft.md"), str(work / "findings.yaml"), "--root",
+                                       str(work / "repo"), "--outline", str(work / "outline.yaml"), "--stories",
+                                       str(work / "stories.yaml"), *extra])
+
+
+def test_the_outline_locks_and_lists_its_gap_and_missing_figure(drafted: Path):
+    result = _outline(drafted)
+    assert result.exit_code == 0, result.output
+    assert (drafted / "outline.lock.json").is_file()
+    assert "gap: paragraph 4 (Results): carries claim 3" in result.output
+    assert "note: paragraph 4 (Results): names no figure or table" in result.output
+
+
+def test_outline_problems_are_named():
+    story_s1 = story("S1")
+    bad = {"story": "S1", "paragraphs": [
+        {"section": "Results", "says": "One thing. And another thing.", "claims": [1, 7]},
+        {"section": "Results", "says": "Nothing carried."}]}
+    problems, _, _ = dr.outline_problems(bad, story_s1, "S1")
+    joined = "\n".join(problems)
+    for needle in ("no Introduction paragraph", "no Discussion paragraph", "no Methods paragraph",
+                   "more than one sentence", "claim 7 is no row", "carries no claim", "claim 2 of S1", "claim 3 of S1"):
+        assert needle in joined
+    assert dr.outline_problems(bad, None, "S9")[0] == ["stories.yaml has no story S9"]
+
+
+def test_a_traced_draft_from_the_locked_outline_passes(drafted: Path):
+    assert _outline(drafted).exit_code == 0
+    numbers = drafted / "NUMBERS.json"
+    result = _trace(drafted, "--numbers", str(numbers))
+    assert result.exit_code == 0, result.output
+    traced = {n["value"]: n["from"] for n in json.loads(numbers.read_text())}
+    assert traced["0.41"] == "F1" and traced["412"] == "F1" and traced["0.29"] == "F2" and traced["-0.318"] == "F3"
+    assert "1" not in traced and "2013" not in traced and "14" not in traced  # pointers, years, references
+    assert "check by hand: line" in result.output and "1,000" in result.output
+    assert "gap: line" in result.output and "permuted matched null" in result.output
+
+
+def test_an_untraced_number_fails(drafted: Path):
+    assert _outline(drafted).exit_code == 0
+    (drafted / "draft.md").write_text(DRAFT.replace("(0.29 SD)", "(0.35 SD)"), encoding="utf-8")
+    result = _trace(drafted)
+    assert result.exit_code == 1 and "0.35 is in no finding and no results file" in result.output
+
+
+def test_a_missing_gap_marker_and_a_changed_outline_fail(drafted: Path):
+    assert _outline(drafted).exit_code == 0
+    (drafted / "draft.md").write_text(DRAFT.replace(
+        " [Analysis needed: a permuted matched null for the essential set]", ""), encoding="utf-8")
+    result = _trace(drafted)
+    assert result.exit_code == 1 and "no [Analysis needed: ...] marker" in result.output
+    (drafted / "outline.yaml").write_text(yaml.safe_dump({**OUTLINE, "story": "S1 "}), encoding="utf-8")
+    assert "changed since it was locked" in _trace(drafted).output
+
+
+def test_a_draft_from_an_outline_never_locked_fails(drafted: Path):
+    result = _trace(drafted)
+    assert result.exit_code == 1 and "was never locked" in result.output
+
+
+def test_the_gap_marker_is_a_placeholder_for_the_integrity_scan():
+    scan = _load("write_scan", ROOT / "skills" / "manuscript-integrity-check" / "scripts" / "scan.py")
+    m = scan.BRACKET.search("The shield is not an artefact. [Analysis needed: a permuted matched null]")
+    assert m and scan.COLON_INSTRUCTION.match(m.group(1))

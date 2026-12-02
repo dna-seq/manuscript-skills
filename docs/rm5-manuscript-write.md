@@ -1,7 +1,7 @@
 # RM5 design note: manuscript-write, a paper from code and results
 
-For Anton, 2026-12-02. What the skill does, what it borrows, and what it leaves to the existing skills. Nothing here is
-built yet.
+For Anton, 2026-12-02. What the skill does, what it borrows, and what it leaves to the existing skills. Built in
+0.76.0 (steps 1 to 4) and 0.77.0 (steps 5 and 6); the skill's own text is `skills/manuscript-write/SKILL.md`.
 
 ## What it is for
 

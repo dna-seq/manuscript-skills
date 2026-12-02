@@ -25,7 +25,7 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
 | manuscript-revision-marks | `@rev` marks: who revised what, unreviewed AI edits, clean twins, PDF builds, and the changelog between rounds (`rev_marks.py changes`, with `--seen`). |
 | manuscript-mark-people | Who counts as a person for the marks (`rev-marks.toml`). |
 | manuscript-other-models | Panels' seats also run on other CLIs/models, on request. |
-| manuscript-write | A paper from a repository's code and results: the inventory, findings traced to files, candidate stories with their analysis to-dos, the choice, the claim plan (RM5, part one). |
+| manuscript-write | A paper from a repository's code and results: the inventory, findings traced to files, candidate stories with their analysis to-dos, the choice, the claim plan, the locked outline and the traced draft with its gaps marked. |
 | manuscript-coauthors | Rounds with co-authors on Google Drive: the `coauthors` project settings, comments pulled from Google Doc exports into `vX.Y/comments.yaml`, how the next round answers each, what was accepted or edited in the Docs carried back into the masters (`rounds.py sync`), whether the run that produced the round had caught each (the gap report), the changelog Why from comments, releasing rounds to Drive. |
 
 ## Features to remember
@@ -348,8 +348,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   with where it goes, a claims-evidence matrix (supported / partly / needs analysis, each with findings), a to-do
   entry with `for_claim`, `why` and `if_negative` for each needs-analysis row, a weakest link, and `selected_on` a
   held-out result flagged as post-hoc. `show` writes them side by side; `choose --by authors|automatic --why` writes
-  `CLAIMS.md`. Design and sources: [docs/rm5-manuscript-write.md](docs/rm5-manuscript-write.md); the outline and
-  draft are part two. It writes no findings (`NO_FINDINGS`). Tests: `tests/test_write.py`.
+  `CLAIMS.md`. Design and sources: [docs/rm5-manuscript-write.md](docs/rm5-manuscript-write.md). It writes no
+  findings (`NO_FINDINGS`). Tests: `tests/test_write.py`.
+- **The outline and the draft (0.77.0, RM5 part two).** `draft.py outline FINDINGS STORIES OUTLINE --root REPO` checks
+  `outline.yaml` (the four sections, one sentence per paragraph, each Results paragraph carrying matrix rows and every
+  row carried; a Results paragraph with no figure and each paragraph carrying a "needs analysis" claim are listed) and
+  writes `outline.lock.json` (its digest). `draft.py trace DRAFT FINDINGS --root REPO --outline OUTLINE --stories
+  STORIES --numbers NUMBERS.json` fails a body number no finding names and no finding's file holds (years, pointers,
+  citations, reference lists, numbers inside words left out; Methods numbers listed to check by hand), a "needs
+  analysis" paragraph whose draft paragraph has no `[Analysis needed: ...]` marker (no digits inside, so scan.py's
+  `COLON_INSTRUCTION` reads it as a placeholder), an outline paragraph missing from the draft, and an outline changed
+  since its lock. Method: `skills/manuscript-write/references/drafting.md`.
 - Open work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Shared machinery
