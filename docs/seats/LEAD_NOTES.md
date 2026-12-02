@@ -59,6 +59,18 @@ file, and the kit's role `classes/lead/LEAD.md`.
   skills and plugins that exist; "astra", a messenger account to find; kron-fm/writer's priming, read), a design note
   for Anton, then the build. Its first real case, a paper on manuscript-skills itself, is a full run: ask first.
 
+## 2026-12-02 — RM5 built (0.76.0, 0.77.0)
+
+- manuscript-write is whole: inventory, findings traced to files, two to four stories with their analysis to-dos,
+  the choice, the claim plan (0.76.0); the locked outline and the traced draft with gaps marked (0.77.0). Tested on
+  the fixture repository only; the inventory was also read on entropy-age's repository (its producers list is loose
+  where many folders share a file name, since that repository builds paths at run time).
+- Its first real case, a paper on manuscript-skills itself (Anton's colleagues asked), is a full run: desk #131,
+  default not run. Anton's open points from the chat (who is astra, the name, the build order) went on their
+  defaults; none was a fork.
+- Drafted longevity-genie/ibima-marketplace#30 for rna-pipeline/lead (longevity-skills in the catalogue, its pin
+  workflow); merging it, after longevity-skills#2, is Anton's.
+
 ## Standing word from the maintainer
 
 - **No manuscript runs without asking** (Anton, 2026-11-19, relayed by the desk's secretary to every lead): no
