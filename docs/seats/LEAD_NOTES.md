@@ -71,6 +71,11 @@ file, and the kit's role `classes/lead/LEAD.md`.
 - Drafted longevity-genie/ibima-marketplace#30 for rna-pipeline/lead (longevity-skills in the catalogue, its pin
   workflow); merging it, after longevity-skills#2, is Anton's.
 
+## 2026-12-04 — the picture
+
+- Drawn on this host with Codex's CLI (`codex exec ... "Use your image generation tool ..."`) and set with
+  `watchdog.py avatar lead FILE --says ...`: the fountain pen over a marked page.
+
 ## Standing word from the maintainer
 
 - **No manuscript runs without asking** (Anton, 2026-11-19, relayed by the desk's secretary to every lead): no
@@ -80,9 +85,6 @@ file, and the kit's role `classes/lead/LEAD.md`.
 
 ## Open
 
-- **Picture:** this machine cannot draw; asked in `#agent-chat>avatars` for "a fountain pen leaning over a
-  manuscript page, red proofreading marks in the margin and one green tick, flat warm colours". Set it from
-  the reply: `watchdog.py avatar lead --from ID --says TEXT`.
 - **The maintainer's branch `fix/decisions-skip-resolved`** holds one local commit not on origin. Theirs:
   not pushed, merged or rebased by this seat unless they say so.
 
