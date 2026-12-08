@@ -1,0 +1,1075 @@
+findings:
+- id: F1
+  statement: The package validator found discovery-metadata failures in five of the 13 skills (four descriptions over the
+    1,024-character limit, one with angle brackets); after the descriptions were shortened, all 13 validated with no errors.
+  numbers:
+  - value: '13'
+    file: evals/results/2026-10-19-package-validation.md
+    key: skills validated (13 skill folders)
+  - value: 1,261
+    file: evals/results/2026-10-19-package-validation.md
+    key: longest over-limit description (characters)
+  - value: 1,024
+    file: evals/results/2026-10-19-package-validation.md
+    key: description character limit
+  - value: '0'
+    file: evals/results/2026-10-19-package-validation.md
+    key: validator result after repair (Validated 13 skill packages; 0 errors.)
+  strength: Deterministic structural check of 13 skill folders at version 0.7.0; says nothing about model behaviour (the
+    report states this).
+  about: packaging
+  was: FA1
+- id: F2
+  statement: Independent forward testing of the project and run machinery found six concrete defects (lost output on interruption,
+    a folder accepted as a manuscript, an uncompletable quick review, edit preferences saved in the wrong scope, invited-review
+    retention conflict, a deleted manuscript passing final validation); all six were fixed and each was reproduced as fixed
+    on retest, with 395 relevant tests passing.
+  numbers:
+  - value: '395'
+    file: evals/results/2026-10-19-project-runs-independent-review.md
+    key: relevant tests on retest (395 passed in 12.87s)
+  - value: '12.87'
+    file: evals/results/2026-10-19-project-runs-independent-review.md
+    key: relevant tests on retest (395 passed in 12.87s)
+  - value: '1'
+    file: evals/results/2026-10-19-project-runs-independent-review.md
+    key: interrupted attempt recorded durably ((1, interrupted, null))
+  strength: One independent agent review with direct reproductions on synthetic projects; tests run offline; not a human
+    review; covers the plumbing, not manuscript judgements.
+  about: run durability
+  was: FA2
+- id: F3
+  statement: The independent review explicitly did not establish scientific correctness, reviewer independence, completeness
+    of manual edit classification, actual delivery of before/after text in a conversation, cloud upload or Windows process
+    termination.
+  numbers: []
+  strength: A stated limit of the review itself; applies to every claim drawn from the run-machinery tests.
+  about: limits of validation
+  was: FA3
+- id: F4
+  statement: The full offline regression suite passed 1,188 tests at the time of the real-manuscript smoke runs; a successful
+    manifest check establishes file delivery and coverage consistency, not scientific correctness.
+  numbers:
+  - value: 1,188
+    file: evals/results/2026-10-19-real-manuscripts/README.md
+    key: full offline suite passed (1,188 tests)
+  - value: '54'
+    file: evals/results/2026-10-19-real-manuscripts/README.md
+    key: tests rerun after final doc change (54 project/settings tests)
+  strength: Offline unit and regression tests written by the developers; they check code paths, not the quality of model
+    output.
+  about: test suite
+  was: FA4
+- id: F5
+  statement: On Paper 1 (a local genome-annotation tool paper), all three simulated readers (skimmer, potential user, informed
+    outsider), each in a fresh agent context, remembered the paper's worked gene example and that a weight of 0.475 does
+    not predict extra years of life.
+  numbers:
+  - value: '0.475'
+    file: evals/results/2026-10-19-real-manuscripts/paper1/report.md
+    key: example weight all readers recalled
+  strength: n=3 simulated LLM readers on one real manuscript; not human participants and not a controlled comparison with
+    an earlier version (the report says so).
+  about: reader panel
+  was: FA5
+- id: F6
+  statement: The same three simulated readers all lost the practical task in implementation names, artifact terms and polygenic-score
+    matching mechanics; the potential user could not establish first-run downloads, disk needs or supported genome builds,
+    and the outsider lacked a question-to-result-to-action journey.
+  numbers: []
+  strength: n=3 simulated readers, one paper; qualitative, kept unaveraged; readers disagreed on figure use (the skimmer
+    did not inspect figures).
+  about: reader panel
+  was: FA6
+- id: F7
+  statement: 'Text measures on Paper 1 before and after editing were mixed rather than a clear improvement: body words rose
+    from 5,225 to 5,482, average sentence length fell from 24.4 to 23.7, the share of sentences over 35 words fell from
+    16.9% to 14.8%, but caveat-ending sentences rose from 14.1% to 14.3%.'
+  numbers:
+  - value: 5,225
+    file: evals/results/2026-10-19-real-manuscripts/paper1/metrics-before-after.md
+    key: body words before
+  - value: 5,482
+    file: evals/results/2026-10-19-real-manuscripts/paper1/metrics-before-after.md
+    key: body words after
+  - value: '24.4'
+    file: evals/results/2026-10-19-real-manuscripts/paper1/metrics-before-after.md
+    key: mean sentence length before
+  - value: '23.7'
+    file: evals/results/2026-10-19-real-manuscripts/paper1/metrics-before-after.md
+    key: mean sentence length after
+  - value: 16.9%
+    file: evals/results/2026-10-19-real-manuscripts/paper1/report.md
+    key: share of sentences over 35 words before
+  - value: 14.8%
+    file: evals/results/2026-10-19-real-manuscripts/paper1/report.md
+    key: share of sentences over 35 words after
+  - value: 14.1%
+    file: evals/results/2026-10-19-real-manuscripts/paper1/report.md
+    key: caveat-ending sentences before
+  - value: 14.3%
+    file: evals/results/2026-10-19-real-manuscripts/paper1/report.md
+    key: caveat-ending sentences after
+  - value: '0.273'
+    file: evals/results/2026-10-19-real-manuscripts/paper1/metrics-before-after.md
+    key: Introduction long-sentence share before
+  - value: '0.174'
+    file: evals/results/2026-10-19-real-manuscripts/paper1/metrics-before-after.md
+    key: Introduction long-sentence share after
+  strength: Deterministic proxies on one paper, one before/after pair; the file calls them proxies and the report calls
+    the evidence mixed.
+  about: text metrics
+  was: FA7
+- id: F8
+  statement: The reading export given to the simulated readers still held an internal draft notice before the Abstract,
+    and the potential user reacted to it, which limits what the panel says about the final paper; the reader-panel preparation
+    instructions were changed afterwards.
+  numbers: []
+  strength: One observed preparation failure on one paper; reported by the run itself.
+  about: reader panel
+  was: FA8
+- id: F9
+  statement: 'The Paper 1 story review ran only partly: the comparison with neighbouring papers and exemplars and the full
+    story, journal and prose adjudication were not repeated, and its status was left as partial.'
+  numbers: []
+  strength: Coverage statement for one smoke run; bounds every Paper 1 finding.
+  about: coverage
+  was: FA9
+- id: F10
+  statement: 'On Paper 2 (a knowledge-module authoring tool paper), a fresh scorer run over the committed corpus did not
+    reproduce the manuscript''s evaluation table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer gave 0.3333,
+    1.00, 0.3333, with citation recall 1.00, 1.00, 0.50.'
+  numbers:
+  - value: '0.67'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: pair recall as printed in the manuscript (0.67, 1.00 and 1.00)
+  - value: '1.00'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: pair recall as printed in the manuscript (0.67, 1.00 and 1.00)
+  - value: '0.3333'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: pair recall reproduced by the scorer (0.3333, 1.00, 0.3333)
+  - value: '0.50'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: citation recall reproduced (1.00, 1.00, 0.50)
+  strength: One paper, one deterministic rerun over three retained runs; real disagreement between files, but see FA11 for
+    its interpretation.
+  about: numbers check
+  was: FA10
+- id: F11
+  statement: 'The original Paper 2 report overstated that disagreement as a contradiction: it had compared the table with
+    an earlier preparation round, and a later provenance investigation of the repository history found the table came from
+    later runs whose raw archive is missing; the contradiction diagnosis was withdrawn and the old report kept unchanged.'
+  numbers: []
+  strength: One case, found by a follow-up run of the plugin on the same project; a false positive of the integrity check,
+    recorded openly.
+  about: false positives
+  was: FA11
+- id: F12
+  statement: For Paper 2 the journal-selection stage produced a conditional preprint order (bioRxiv, then arXiv) and an
+    above-3 journal ladder (BMC Bioinformatics, then Bioinformatics) with each venue's first-decision time, impact factor,
+    AI-policy burden and fee read from live pages on the day.
+  numbers:
+  - value: '5'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: BMC Bioinformatics first decision (Median 5 days)
+  - value: '23'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: Bioinformatics first decision (Median 23 days)
+  - value: '2'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: BMC AI-policy burden (2 points, moderate)
+  - value: '6'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: Bioinformatics AI-policy burden (6 points, severe)
+  strength: One paper, three journals and two preprint servers; conditional on unconfirmed author priorities; a fit judgement,
+    not an acceptance forecast; not checked against a human editor's choice.
+  about: journal selection
+  was: FA12
+- id: F13
+  statement: 'Reading the journals'' live pages corrected stale strategy figures: Database''s 2025 impact factor was 2.7,
+    not the 3.6 the existing strategy used, with a 63-day median first decision, so Database was excluded under either floor.'
+  numbers:
+  - value: '2.7'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: Database impact factor read live
+  - value: '3.6'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: Database impact factor in stale strategy
+  - value: '63'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: Database median first decision (63 days)
+  strength: One venue, one reading of the publisher's page; Database's full instructions, fees and AI rule could not be
+    verified.
+  about: journal selection
+  was: FA13
+- id: F14
+  statement: Real journal generation exposed three helper errors (a lone known word cap promoted to a shared requirement,
+    an invented language-polish exemption, missed inherited publisher-policy URLs), and the first inheritance fix over-attributed
+    another journal's fee and scope pages before a second correction.
+  numbers: []
+  strength: Errors observed in one run on one paper; each fixed with a regression test; original outputs preserved beside
+    corrected ones.
+  about: journal requirements
+  was: FA14
+- id: F15
+  statement: Two command captures launched concurrently both claimed command 0001 and overwrote the first BMC evidence;
+    the lost output was not reconstructed, and the helper now takes a filesystem lock and fails a competing writer.
+  numbers:
+  - value: '0001'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: command number both captures claimed
+  strength: One observed failure caused by an agent invocation error; fixed and covered by later sequential captures.
+  about: evidence capture
+  was: FA15
+- id: F16
+  statement: Agents made nine rejected artifact-role registrations during the real runs, showing poor command-line discoverability;
+    roles became a typed enum shown in help and rejected at argument parsing.
+  numbers: []
+  strength: Counted from one set of real runs; usability evidence about agents using the tools, not about output quality.
+  about: tool usability
+  was: FA16
+- id: F17
+  statement: The policy watcher could not reread the whole Bioinformatics author guidelines (exit 3, falling back to older
+    archives), raised an arXiv change alert (exit 1) that concerned reader comments rather than a submission rule, and Database's
+    pages were blocked by a browser challenge.
+  numbers:
+  - value: '3'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: Bioinformatics reading failure (exit 3)
+  - value: '1'
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: arXiv false change alert (exit 1)
+  strength: One run; failures and one false alert retained as evidence; shows the live-policy reading is incomplete for
+    some publishers.
+  about: policy watch
+  was: FA17
+- id: F18
+  statement: The provenance follow-up exposed an overbroad README reservation that would have displaced real source files;
+    the new regression failed before the fix and all 211 integrity and project-run tests passed after it.
+  numbers:
+  - value: '211'
+    file: evals/results/2026-10-19-real-manuscripts/README.md
+    key: integrity/project-run tests passing after fix
+  strength: One defect found in real use, with a regression test that failed first; offline tests only.
+  about: run durability
+  was: FA18
+- id: F19
+  statement: 'The Paper 2 run left several manuscript claims unchecked: it did not reproduce the stated census of 3,668
+    title quotes among 44,342 study rows, did not verify all references, and did not establish the missing stable-build
+    corpus.'
+  numbers:
+  - value: 3,668
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: title quotes claimed, not reproduced
+  - value: 44,342
+    file: evals/results/2026-10-19-real-manuscripts/paper2/report-final.md
+    key: study rows claimed, not reproduced
+  strength: Stated scope limit of a bounded run; marks what the integrity results cannot carry.
+  about: coverage
+  was: FA19
+- id: F20
+  statement: A blind full manuscript-improve run on Paper 1's v0.3 draft matched 52 of 125 problems people later raised
+    in full, 24 in part, and missed 49.
+  numbers:
+  - value: '125'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: reference problems raised by people
+  - value: '52'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: matched in full (**52**)
+  - value: '24'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: matched in part (**24**)
+  - value: '49'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: not caught (**49**)
+  strength: One paper, one run, blind to the review; graded by one separate Claude agent after the inventory was frozen;
+    reference is one review plus authors' fixes, not ground truth.
+  about: blind comparison
+  was: FB1
+- id: F21
+  statement: Of the substantive reference items (excluding wording edits), the blind run caught 65 of 80 at least in part.
+  numbers:
+  - value: '65'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: substantive items caught at least in part (65 were caught at least in part)
+  - value: '80'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: substantive items (80 substantive items)
+  strength: Same single blind run and single grader as FB1.
+  about: blind comparison
+  was: FB2
+- id: F22
+  statement: 'The blind run was weakest on the human reviewer''s own items: of 38 reviewer comments it matched 8 and missed
+    18, and of 26 tracked (mostly wording) edits it matched 5 and missed 19.'
+  numbers:
+  - value: '38'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer comments: items, matched, partly, missed (| Reviewer''s comments | 38 | 8 | 12 | 18 |)'
+  - value: '8'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer comments: items, matched, partly, missed (| Reviewer''s comments | 38 | 8 | 12 | 18 |)'
+  - value: '12'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer comments: items, matched, partly, missed (| Reviewer''s comments | 38 | 8 | 12 | 18 |)'
+  - value: '18'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer comments: items, matched, partly, missed (| Reviewer''s comments | 38 | 8 | 12 | 18 |)'
+  - value: '26'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer tracked edits: items, matched, partly, missed (| Reviewer''s tracked edits (mostly wording) | 26 | 5
+      | 2 | 19 |)'
+  - value: '5'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer tracked edits: items, matched, partly, missed (| Reviewer''s tracked edits (mostly wording) | 26 | 5
+      | 2 | 19 |)'
+  - value: '2'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer tracked edits: items, matched, partly, missed (| Reviewer''s tracked edits (mostly wording) | 26 | 5
+      | 2 | 19 |)'
+  - value: '19'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: 'reviewer tracked edits: items, matched, partly, missed (| Reviewer''s tracked edits (mostly wording) | 26 | 5
+      | 2 | 19 |)'
+  strength: One reviewer's review of one paper; one run, one grader.
+  about: blind comparison
+  was: FB3
+- id: F23
+  statement: All twelve reference items that came from the authors' own later AI-assisted revision were matched; without
+    them the run matched 40 of 113 items in full, so part of the agreement reflects model-to-model overlap.
+  numbers:
+  - value: '40'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: full matches excluding AI-derived items (40 of 113 matched in full)
+  - value: '113'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: full matches excluding AI-derived items (40 of 113 matched in full)
+  strength: One run, one grader; a limit on how the reference set was built.
+  about: blind comparison
+  was: FB4
+- id: F24
+  statement: The blind run confirmed 97 distinct problems (37 major) from 632 raw signals and found 39 confirmed problems
+    the human review did not raise, though these were not judged for validity.
+  numbers:
+  - value: '97'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: confirmed problems (97 distinct problems confirmed (37 major))
+  - value: '37'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: confirmed problems (97 distinct problems confirmed (37 major))
+  - value: '632'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: raw signals (632 raw signals)
+  - value: '39'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: problems not in the human review (39 confirmed problems)
+  strength: One run; the extra problems were confirmed by the run's own coordinator, not by a human or the grader.
+  about: blind comparison
+  was: FB5
+- id: F25
+  statement: Machine-writing patterns fell from 9.6 per 1,000 words in the v0.3 draft to 6.5 after applied edits and 5.2
+    in the corrected version, after the deslop stage was added.
+  numbers:
+  - value: '9.6'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: patterns per 1,000 words in draft (9.6 per)
+  - value: '6.5'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: after applied edits (6.5 after the applied edits)
+  - value: '5.2'
+    file: evals/results/2026-10-22-improve-v0.3-blind.md
+    key: in corrected version (5.2 in the corrected version)
+  strength: One paper; measured by the plugin's own pattern counter, not by human readers.
+  about: deslop
+  was: FB6
+- id: F26
+  statement: On a referee panel run on both Claude and Codex, the 29 distinct problems split as 27 raised by Claude referees
+    and 12 by Codex referees, 10 shared; each model alone found a major problem the other missed.
+  numbers:
+  - value: '29'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: distinct problems (29 distinct problems by root cause)
+  - value: '27'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Claude referees (raised 27 (4 major))
+  - value: '4'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Claude referees (raised 27 (4 major))
+  - value: '12'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Codex referees (12 (4 major))
+  - value: '10'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: shared problems (10 of them shared)
+  strength: One paper (v0.5), three seats per model, one run; graded by the coordinator who wrote the skill in the same
+    session, so a smoke run, not blind.
+  about: other models
+  was: FB7
+- id: F27
+  statement: 'Codex referees inflated severity more than Claude: Codex called 15 of its 18 concerns major and adjudication
+    kept 8, against Claude''s 17 of 44 with 12 kept.'
+  numbers:
+  - value: '15'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Codex severity (Codex called 15 of its 18 concerns major, adjudication kept 8)
+  - value: '18'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Codex severity (Codex called 15 of its 18 concerns major, adjudication kept 8)
+  - value: '8'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Codex severity (Codex called 15 of its 18 concerns major, adjudication kept 8)
+  - value: '17'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Claude severity (Claude 17 of 44, kept 12)
+  - value: '44'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Claude severity (Claude 17 of 44, kept 12)
+  - value: '12'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Claude severity (Claude 17 of 44, kept 12)
+  strength: One run, adjudicated by a Claude coordinator, which may favour Claude's calibration.
+  about: other models
+  was: FB8
+- id: F28
+  statement: 'A blinded defender (concerns shuffled, stripped of seat, model and severity) found none of 62 referee concerns
+    fully answered: 26 partly and 36 not; adjudication refuted none.'
+  numbers:
+  - value: '62'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: concerns by model (62 concerns (Claude 44, Codex 18))
+  - value: '44'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: concerns by model (62 concerns (Claude 44, Codex 18))
+  - value: '18'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: concerns by model (62 concerns (Claude 44, Codex 18))
+  - value: '26'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: defender outcome (26 partly answered, 36 not answered)
+  - value: '36'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: defender outcome (26 partly answered, 36 not answered)
+  strength: One run on one paper; defender and adjudicator are Claude.
+  about: other models
+  was: FB9
+- id: F29
+  statement: Codex referees finished in 3.8 to 4.8 minutes each, Claude referees in 7.7 to 13.2 minutes, run concurrently.
+  numbers:
+  - value: '3.8'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Codex time per referee (Codex 3.8 to 4.8 minutes)
+  - value: '4.8'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Codex time per referee (Codex 3.8 to 4.8 minutes)
+  - value: '7.7'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Claude time per referee (Claude 7.7 to 13.2 minutes)
+  - value: '13.2'
+    file: evals/results/2026-10-24-other-models-v0.5.md
+    key: Claude time per referee (Claude 7.7 to 13.2 minutes)
+  strength: Three seats per model, one run; Claude seats also produced more concerns.
+  about: other models
+  was: FB10
+- id: F30
+  statement: All three Claude subagent referees broke workspace isolation by running the panel's own checker from the plugin
+    folder, while the Codex referees, confined to a copy, did not; the seat brief was changed in response.
+  numbers: []
+  strength: Observed in one run; a process failure, not a quality measure.
+  about: other models
+  was: FB11
+- id: F31
+  statement: 'After fixes (0.19 to 0.24), a second blind run on the same draft did less damage by fresh Claude and Codex
+    reviewers'' judgement: serious damage fell from 3 / 8 to 1 / 5 and changes the authors would reject from 30% / 35% to
+    20% / 30%, with the authors'' voice now kept by both.'
+  numbers:
+  - value: '3'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: serious damage, earlier run (Claude / Codex) (3 / 8)
+  - value: '8'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: serious damage, earlier run (Claude / Codex) (3 / 8)
+  - value: '1'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: serious damage, this run (1 / 5)
+  - value: '5'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: serious damage, this run (1 / 5)
+  - value: '30'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: rejectable changes, earlier run (30% / 35%)
+  - value: '35'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: rejectable changes, earlier run (30% / 35%)
+  - value: '20'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: rejectable changes, this run (20% / 30%)
+  strength: One reviewer per model per comparison, one paper; edit setting differed between runs (conservative here).
+  about: release comparison
+  was: FB12
+- id: F32
+  statement: Reading the two corrected versions side by side, both a Claude and a Codex reviewer preferred the earlier 0.12.1
+    run's version for its substance, because the newer run left code-settled facts as questions for the authors instead
+    of correcting them.
+  numbers:
+  - value: '0.12'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: head-to-head preference (0.12.1 preferred by both, medium confidence)
+  - value: '1'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: head-to-head preference (0.12.1 preferred by both, medium confidence)
+  strength: One reading per model, medium confidence; partly attributable to the conservative setting. A negative result
+    for the newer release.
+  about: release comparison
+  was: FB13
+- id: F33
+  statement: Coverage of the 125 reference items fell in the later run (42 / 31 / 52 full/partial/none against 52 / 24 /
+    49), driven by the authors' own substantive findings (15 / 2 / 10 against 20 / 3 / 4), mostly text-versus-code disagreements
+    its integrity check missed, while it caught more of the referee's substantive comments (9 / 12 / 4 against 8 / 10 /
+    7).
+  numbers:
+  - value: '52'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: all items, earlier vs this run (52 / 24 / 49 | 42 / 31 / 52)
+  - value: '24'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: all items, earlier vs this run (52 / 24 / 49 | 42 / 31 / 52)
+  - value: '49'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: all items, earlier vs this run (52 / 24 / 49 | 42 / 31 / 52)
+  - value: '42'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: all items, earlier vs this run (52 / 24 / 49 | 42 / 31 / 52)
+  - value: '31'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: all items, earlier vs this run (52 / 24 / 49 | 42 / 31 / 52)
+  - value: '20'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: authors' substantive findings, earlier vs this run (20 / 3 / 4 | 15 / 2 / 10)
+  - value: '3'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: authors' substantive findings, earlier vs this run (20 / 3 / 4 | 15 / 2 / 10)
+  - value: '4'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: authors' substantive findings, earlier vs this run (20 / 3 / 4 | 15 / 2 / 10)
+  - value: '15'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: authors' substantive findings, earlier vs this run (20 / 3 / 4 | 15 / 2 / 10)
+  - value: '2'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: authors' substantive findings, earlier vs this run (20 / 3 / 4 | 15 / 2 / 10)
+  - value: '10'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: authors' substantive findings, earlier vs this run (20 / 3 / 4 | 15 / 2 / 10)
+  - value: '8'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: referee's substantive comments, earlier vs this run (8 / 10 / 7 | 9 / 12 / 4)
+  - value: '7'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: referee's substantive comments, earlier vs this run (8 / 10 / 7 | 9 / 12 / 4)
+  - value: '9'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: referee's substantive comments, earlier vs this run (8 / 10 / 7 | 9 / 12 / 4)
+  - value: '12'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: referee's substantive comments, earlier vs this run (8 / 10 / 7 | 9 / 12 / 4)
+  strength: One paper, one run per release, graded by one fresh Claude agent after the inventory was frozen; four bibliography
+    fixes without findings counted toward this run.
+  about: release comparison
+  was: FB14
+- id: F34
+  statement: The later run cut what it left for the authors to 13 decisions and 7 questions, from 72 questions in the first
+    blind run.
+  numbers:
+  - value: '13'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: items left for authors, this run (13 decisions and 7 questions)
+  - value: '7'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: items left for authors, this run (13 decisions and 7 questions)
+  - value: '72'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: questions in the 2026-10-22 run (72 questions)
+  strength: Two runs on one paper; fewer questions came with less substance corrected (FB13).
+  about: release comparison
+  was: FB15
+- id: F35
+  statement: An independent re-check of the later run's edits judged 36 problems fully fixed, 24 partly, 31 open, 1 worse
+    and 7 not checkable, and found 9 problems the edits introduced.
+  numbers:
+  - value: '36'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: re-check verdicts (36 problems fully fixed, 24 partly, 31 open, 1 worse and 7 not checkable)
+  - value: '24'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: re-check verdicts (36 problems fully fixed, 24 partly, 31 open, 1 worse and 7 not checkable)
+  - value: '31'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: re-check verdicts (36 problems fully fixed, 24 partly, 31 open, 1 worse and 7 not checkable)
+  - value: '1'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: re-check verdicts (36 problems fully fixed, 24 partly, 31 open, 1 worse and 7 not checkable)
+  - value: '7'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: re-check verdicts (36 problems fully fixed, 24 partly, 31 open, 1 worse and 7 not checkable)
+  - value: '9'
+    file: evals/results/2026-10-25-improve-v0.3-0.24.md
+    key: introduced problems (9 problems the edits introduced)
+  strength: One re-check agent (Claude) on one run; it read a build before the last two holds and follow-up edits.
+  about: verification
+  was: FB16
+- id: F36
+  statement: On a seeded section-roles case (detail placed in the wrong section), the integrity check after 0.40.0 passed
+    8 of 8 rubric items, while the skill before and no skill each held only 3, and the no-skill arm deleted numbers rather
+    than moving them.
+  numbers:
+  - value: '8'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: skill after, rubric items held of 8 (| Seeded, skill after | PASS | 8 | none |)
+  - value: '3'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: skill before (| Seeded, skill before | FAIL | 3:)
+  strength: One run per arm, one model family, blind grading by fresh agents of the same family; seeded fixture from Paper
+    1.
+  about: section roles
+  was: FB17
+- id: F37
+  statement: The clean control first failed with three false alarms (1 of 2 rubric items); after the guidance was fixed
+    both seeded (8 of 8) and clean (2 of 2) arms passed, so the pair then separated the versions.
+  numbers:
+  - value: '1'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: 'clean control before the fix (1 of 2: no edits)'
+  - value: '2'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: 'clean control before the fix (1 of 2: no edits)'
+  - value: '8'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: seeded after the fix (8 of 8; no fail_if)
+  strength: One run per arm, same-family grading; the fix was written after seeing the control's failures, so it is not
+    held-out.
+  about: section roles
+  was: FB18
+- id: F38
+  statement: The automatic plugin evaluation scored every arm 0.14 to 0.29 for $1.45 but tested nothing, because nested
+    sandboxing made every Bash call fail and the prompt did not name the file.
+  numbers:
+  - value: '0.14'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: automatic eval scores and cost (0.14 to 0.29, for $1.45)
+  - value: '0.29'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: automatic eval scores and cost (0.14 to 0.29, for $1.45)
+  - value: '1.45'
+    file: evals/results/2026-10-28-integrity-section-roles.md
+    key: automatic eval scores and cost (0.14 to 0.29, for $1.45)
+  strength: One automatic run; a setup failure, not a measure of the skill; a second-family grader run is still outstanding.
+  about: evaluation method
+  was: FB19
+- id: F39
+  statement: An unexplained turn to longevity in Paper 1's Introduction, missed by a full run (4 readers and story-stage
+    runs, 0 reports), was found by both story-test runs after 0.38.0 and by the seeded eval case, while neither run before
+    found it and the clean control raised no false alarm; simulated readers still never stopped there.
+  numbers:
+  - value: '4'
+    file: evals/results/2026-10-28-story-introduction-turn.md
+    key: runs of the full 0.35.0 stage that missed the turn (readers and story stage)
+  - value: '21'
+    file: evals/results/2026-10-28-story-introduction-turn.md
+    key: 'story-test run after 0.38.0: findings, the turn among them (1 of 21)'
+  - value: '17'
+    file: evals/results/2026-10-28-story-introduction-turn.md
+    key: 'second story-test run: findings, the turn among them (2 of 17)'
+  strength: One paper, one defect, one model family, two runs per arm at most; graded by the session that wrote the change,
+    not blind.
+  about: story
+  was: FB20
+- id: F40
+  statement: Of 104 judged co-author comments on the version a full plugin run had just reviewed and corrected (Paper 1
+    v0.7), the run had caught 12 in full and 14 in part, and missed 75.
+  numbers:
+  - value: '104'
+    file: docs/coauthor-gaps-2026-11.md
+    key: co-author comments judged, both co-authors
+  - value: '12'
+    file: docs/coauthor-gaps-2026-11.md
+    key: judged / caught in full / partly / missed / on run-written passages (| Both | 104 | 12 | 14 | 75 | 3 |)
+  - value: '14'
+    file: docs/coauthor-gaps-2026-11.md
+    key: judged / caught in full / partly / missed / on run-written passages (| Both | 104 | 12 | 14 | 75 | 3 |)
+  - value: '75'
+    file: docs/coauthor-gaps-2026-11.md
+    key: judged / caught in full / partly / missed / on run-written passages (| Both | 104 | 12 | 14 | 75 | 3 |)
+  - value: '3'
+    file: docs/coauthor-gaps-2026-11.md
+    key: judged / caught in full / partly / missed / on run-written passages (| Both | 104 | 12 | 14 | 75 | 3 |)
+  strength: One paper, one run (plugin 0.50.1), two co-authors (93 and 11 judged comments); each comment matched to the
+    run's records by hand by Claude, then checked by script; 'partly' is a judgement; not replicated on another paper.
+  about: co-author gaps
+  was: FC1
+- id: F41
+  statement: 'Most misses were not differences of opinion: of the 75 missed comments, 48 fell in a skill''s remit and were
+    never looked at, 13 were looked at and judged differently, and only 10 were a co-author''s preferred wording and 4 authorship
+    matters only the authors could settle.'
+  numbers:
+  - value: '75'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses in a skill's remit, never examined (Of the 75 misses, 48 were in a skill's remit and not looked at)
+  - value: '48'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses in a skill's remit, never examined (Of the 75 misses, 48 were in a skill's remit and not looked at)
+  - value: '13'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses examined but judged differently (13 were looked at and judged differently)
+  - value: '10'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses that are wording preferences (10 are a co-author's preferred wording)
+  strength: Same single paper and hand classification as FC1; the categories were assigned after the fact by the plugin's
+    own maintainers' agent.
+  about: co-author gaps
+  was: FC2
+- id: F42
+  statement: The largest group of comments from the co-author outside the sub-field was text a reader could not follow (undefined
+    terms, unparseable sentences, unexplained numbers), and the run missed 20 of these 27, because no stage read the methods
+    sentence by sentence for comprehension.
+  numbers:
+  - value: '27'
+    file: docs/coauthor-gaps-2026-11.md
+    key: 'comprehension comments: total / caught / partly / missed / run-written (| Text the reader could not follow | 27
+      | 4 | 1 | 20 | 2 |)'
+  - value: '4'
+    file: docs/coauthor-gaps-2026-11.md
+    key: 'comprehension comments: total / caught / partly / missed / run-written (| Text the reader could not follow | 27
+      | 4 | 1 | 20 | 2 |)'
+  - value: '1'
+    file: docs/coauthor-gaps-2026-11.md
+    key: 'comprehension comments: total / caught / partly / missed / run-written (| Text the reader could not follow | 27
+      | 4 | 1 | 20 | 2 |)'
+  - value: '20'
+    file: docs/coauthor-gaps-2026-11.md
+    key: 'comprehension comments: total / caught / partly / missed / run-written (| Text the reader could not follow | 27
+      | 4 | 1 | 20 | 2 |)'
+  - value: '2'
+    file: docs/coauthor-gaps-2026-11.md
+    key: 'comprehension comments: total / caught / partly / missed / run-written (| Text the reader could not follow | 27
+      | 4 | 1 | 20 | 2 |)'
+  strength: One reader outside the field on one paper; the causal attribution (no comprehension reader) is the maintainers'
+    diagnosis, which led to a new reader seat in 0.69.0 not yet evaluated here.
+  about: co-author gaps
+  was: FC3
+- id: F43
+  statement: Three passages the co-author could not follow had been written by the run itself to satisfy its own simulated
+    referees; the re-check had confirmed each as accurate, but nothing checked that a reader could follow it.
+  numbers: []
+  strength: Three instances on one paper, found automatically by the gap worksheet (comment anchor inside an applied edit's
+    new text); small n but a concrete failure mode of referee-driven editing.
+  about: co-author gaps
+  was: FC4
+- id: F44
+  statement: 'Where the run did catch a problem, it mostly left the fix to the authors, so the co-authors met it anyway:
+    none of the twelve caught comments had been fully resolved, and finishing fixes that needed no decision would have kept
+    six of them from reaching the co-authors.'
+  numbers: []
+  strength: One paper; the counterfactual (six avoided) is the maintainers' estimate, not tested.
+  about: co-author gaps
+  was: FC5
+- id: F45
+  statement: 'The misses concentrated in the reader-facing stages: comments not caught in full pointed most often at the
+    story stage (26), the prose-edit stage (15) and the policy-fit stage (12), and least at deslop (1).'
+  numbers:
+  - value: '26'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses owned by manuscript-story (manuscript-story (26)
+  - value: '15'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses owned by manuscript-prose-edit (manuscript-prose-edit (15)
+  - value: '12'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses owned by manuscript-policy-fit (manuscript-policy-fit (12)
+  - value: '1'
+    file: docs/coauthor-gaps-2026-11.md
+    key: misses owned by manuscript-deslop (manuscript-deslop (1)
+  strength: Owner assignment by hand on one paper; drives the 0.69.0 and 0.73.0 changes but their effect is unmeasured in
+    these notes.
+  about: co-author gaps
+  was: FC6
+- id: F46
+  statement: The first full run on Paper 1 v0.6 finished only because the coordinating agent wrote five scripts of its own
+    and the editing stages wrote about 1,100 lines of ad hoc edit scripts, one of which crashed mid-stage.
+  numbers:
+  - value: 1,100
+    file: docs/run-audit-2026-10.md
+    key: lines of stage-written edit scripts (1,100 lines)
+  strength: One run, audited from its records and 23 delegated agents' transcripts (49 failed tool calls), with a second
+    opinion from another model family that agreed on most causes.
+  about: run audit
+  was: FC7
+- id: F47
+  statement: Stage outputs were validated only at final assembly, so a contract error made at 13:00 surfaced at 20:13 when
+    the agent that made it was gone; after the fixes a stage's findings are checked when the stage finishes.
+  numbers:
+  - value: '13'
+    file: docs/run-audit-2026-10.md
+    key: time a contract error was made (13:00)
+  - value: '00'
+    file: docs/run-audit-2026-10.md
+    key: time a contract error was made (13:00)
+  - value: '20'
+    file: docs/run-audit-2026-10.md
+    key: time it surfaced at assembly (20:13)
+  strength: One incident in one run; the fix's effect was checked by replaying the v0.6 run's stage files (16 records and
+    the wrong prefix flagged).
+  about: run audit
+  was: FC8
+- id: F48
+  statement: 'The original assembly script misreported the run: it counted 50 of the 129 applied main-text edits as proposals
+    and drew a supplement scan of 59 entries, where the list had 27, as the paper''s reference list.'
+  numbers:
+  - value: '50'
+    file: docs/run-audit-2026-10.md
+    key: applied edits miscounted as proposals (50 of the 129)
+  - value: '129'
+    file: docs/run-audit-2026-10.md
+    key: applied edits miscounted as proposals (50 of the 129)
+  - value: '59'
+    file: docs/run-audit-2026-10.md
+    key: reference entries parsed vs actual (59 entries where the list has 27)
+  - value: '27'
+    file: docs/run-audit-2026-10.md
+    key: reference entries parsed vs actual (59 entries where the list has 27)
+  strength: Reproduced by rerunning the scripts on a copy of the run; the same problems had appeared in the earlier v0.5
+    run.
+  about: run audit
+  was: FC9
+- id: F49
+  statement: 'After releases 0.44 to 0.46, the plugin''s own scripts reproduced the v0.6 run without wrappers: all 144 recorded
+    edits applied to the marked manuscript and the corrected version was rebuilt byte for byte as handed over.'
+  numbers:
+  - value: '144'
+    file: docs/run-audit-2026-10.md
+    key: recorded edits replayed by the new apply command (all 144 recorded edits apply)
+  strength: Regression replay on one run's frozen records; deterministic and exact, but one paper.
+  about: run audit
+  was: FC10
+- id: F50
+  statement: Under applied editing, each stage's justified additions together lengthened the running text from about 6,880
+    to 7,470 words and the re-check rated the length problem worse, because no stage owned the paper's length.
+  numbers:
+  - value: 6,880
+    file: docs/run-audit-2026-10.md
+    key: running-text words before the run
+  - value: 7,470
+    file: docs/run-audit-2026-10.md
+    key: running-text words after the run
+  strength: One run; a negative result that led to a length record per stage (0.47.0), whose effect is not measured here.
+  about: run audit
+  was: FC11
+- id: F51
+  statement: Simulated referees run as host subagents inherited the authors' standing instructions (one referee withheld
+    an objection 'following the user's memory rule'); run as separate sessions without user settings, a seat no longer finds
+    that rule and a Codex seat loads 15 bundled skills instead of 77 entries.
+  numbers:
+  - value: '15'
+    file: docs/run-audit-2026-10.md
+    key: skills seen by an isolated Codex seat vs a default one (15 bundled skills instead of 77)
+  - value: '77'
+    file: docs/run-audit-2026-10.md
+    key: skills seen by an isolated Codex seat vs a default one (15 bundled skills instead of 77)
+  strength: One observed leak in a real run, then a direct probe on one machine; Gemini CLI still loads the user's file,
+    so isolation is host-dependent.
+  about: seat isolation
+  was: FC12
+- id: F52
+  statement: A host rule refusing delegated agents' files named like report.md cost every one of the 13 stage agents its
+    first report write, 11 minutes of agent time and about 5.4 minutes on the critical path, more than any cache would save.
+  numbers:
+  - value: '13'
+    file: docs/cacheability.md
+    key: stage agents whose first report write was refused (all 13)
+  - value: '11'
+    file: docs/cacheability.md
+    key: agent minutes lost, and of them on the critical path (losing 11 minutes of agent time, 5.4 of them on the critical
+      path)
+  - value: '5.4'
+    file: docs/cacheability.md
+    key: agent minutes lost, and of them on the critical path (losing 11 minutes of agent time, 5.4 of them on the critical
+      path)
+  strength: Measured from one run's transcripts; fixed by renaming the file (0.33.0).
+  about: cost
+  was: FC13
+- id: F53
+  statement: 'Inputs repeat heavily between consecutive versions: 42 of the 47 works the reference check read for v0.6 had
+    already been fetched for v0.5, and all 34 shared links had the same online result.'
+  numbers:
+  - value: '42'
+    file: docs/cacheability.md
+    key: works already fetched in the previous run (42 of the 47)
+  - value: '47'
+    file: docs/cacheability.md
+    key: works already fetched in the previous run (42 of the 47)
+  - value: '34'
+    file: docs/cacheability.md
+    key: shared links with identical results (all 34)
+  strength: Two runs one version apart on one paper, measured from run records.
+  about: cost
+  was: FC14
+- id: F54
+  statement: 'Caching judgements would have hidden real disagreements: reusing verdicts would have carried forward 2 of
+    17 contested reference verdicts and 1 of 9 code-claim verdicts, one of them a missed problem in what the paper says
+    the software does, so the plugin caches source texts and never verdicts.'
+  numbers:
+  - value: '2'
+    file: docs/cacheability.md
+    key: reference readings with unchanged source whose verdict changed (2 of the 17)
+  - value: '17'
+    file: docs/cacheability.md
+    key: reference readings with unchanged source whose verdict changed (2 of the 17)
+  - value: '1'
+    file: docs/cacheability.md
+    key: code-claim verdicts a cache would have carried forward (1 of 9 code verdicts)
+  - value: '9'
+    file: docs/cacheability.md
+    key: code-claim verdicts a cache would have carried forward (1 of 9 code verdicts)
+  strength: Small n (18 shared readings, 9 shared code claims) from two runs on one paper; a design argument backed by three
+    worked cases.
+  about: cost
+  was: FC15
+- id: F55
+  statement: A cross-run source cache would have prevented a false finding (a full text read once in a browser was unavailable
+    the next run, which then proposed deleting a correct word); seeded from two runs, it let an offline rerun read 24 sources
+    and locate 21 quotes, against none without it.
+  numbers:
+  - value: '24'
+    file: docs/run-audit-2026-10.md
+    key: sources read and quotes located offline with the cache (reads 24 sources and locates 21 quotes)
+  - value: '21'
+    file: docs/run-audit-2026-10.md
+    key: sources read and quotes located offline with the cache (reads 24 sources and locates 21 quotes)
+  strength: One false finding and one offline replay on one paper.
+  about: cost
+  was: FC16
+- id: F56
+  statement: Before manuscript-story existed, the plugin's skills mentioned referees or reviewers 687 times and readers
+    66 times, and its guard let caveats be added freely but never moved.
+  numbers:
+  - value: '687'
+    file: docs/reader-first-2026-10.md
+    key: mentions of referees or reviewers in the skills
+  - value: '66'
+    file: docs/reader-first-2026-10.md
+    key: mentions of readers in the skills
+  strength: A word count of the plugin's own text; descriptive, exact.
+  about: readers first
+  was: FC17
+- id: F57
+  statement: 'Referee-driven revision rounds made one platform paper more correct but more defensive: results sentences
+    ending on a caveat rose from 5% to 13%, negations in the results from 0.39 to 0.69 per 100 words, and results grew from
+    11% to 22% of the body.'
+  numbers:
+  - value: '5'
+    file: docs/reader-first-2026-10.md
+    key: results sentences ending on a caveat (from 5% to 13%)
+  - value: '13'
+    file: docs/reader-first-2026-10.md
+    key: results sentences ending on a caveat (from 5% to 13%)
+  - value: '0.39'
+    file: docs/reader-first-2026-10.md
+    key: negations per 100 words in results (0.39 to 0.69)
+  - value: '0.69'
+    file: docs/reader-first-2026-10.md
+    key: negations per 100 words in results (0.39 to 0.69)
+  - value: '11'
+    file: docs/reader-first-2026-10.md
+    key: results share of the body (11% to 22%)
+  - value: '22'
+    file: docs/reader-first-2026-10.md
+    key: results share of the body (11% to 22%)
+  strength: One paper, an early draft against a later one, measured by the plugin's reader_metrics.py; not all rounds were
+    plugin rounds; no reader study.
+  about: readers first
+  was: FC18
+- id: F58
+  statement: 'The section-roles check found every misplaced detail the authors had moved by hand and nothing after the repair:
+    12 candidates on Paper 1 v0.6 before the repair, none after, and one passage across 38 other manuscript files.'
+  numbers:
+  - value: '12'
+    file: docs/section-roles-2026-10.md
+    key: candidates before the authors' repair (12 candidates)
+  - value: '38'
+    file: docs/section-roles-2026-10.md
+    key: other manuscript fixture files checked
+  strength: Ground truth is one paper's before/after versions plus a fixture corpus; word-pattern check, blind to measurements
+    written in words or in tables.
+  about: section roles
+  was: FC19
+- id: F59
+  statement: On a paired evaluation, the skill with the section-roles rule passed all rubric items on the seeded case where
+    the earlier skill and no skill passed 3, while its clean control first raised three false passages, cleared in 0.48.1.
+  numbers:
+  - value: '8'
+    file: docs/section-roles-2026-10.md
+    key: rubric items passed with the new skill (8 of 8 rubric items)
+  - value: '3'
+    file: docs/section-roles-2026-10.md
+    key: rubric items with the earlier skill or no skill (held 3)
+  strength: One seeded and one clean case, single runs graded by rubric; rerun after the fix passed both.
+  about: section roles
+  was: FC20
+- id: F60
+  statement: Through a Google Drive connector, an agent could read, edit, and create and resolve anchored comments in a
+    Google Doc, but both attempts to create tracked suggestions produced direct edits, and unanchored comments were invisible
+    in the editor.
+  numbers: []
+  strength: Manual probes on one test document, one connector, one day; editor-side confirmation by the user for some tests
+    only.
+  about: connectors
+  was: FC21
+- id: F61
+  statement: Compared on 25 capabilities with Claude Science and six popular skill repositories, the plugin was the only
+    one of the eight to show a run inside Claude Code, and its upload-file hygiene check was found in none of the six repositories;
+    it trails them on running analyses, grants and writing from scratch.
+  numbers:
+  - value: '25'
+    file: docs/skill-landscape-2026-10.md
+    key: capabilities compared (25 capabilities)
+  strength: Desk survey of the competitors' files and documentation by the plugin's own maintainers; none of the competitors
+    was run, so a capability only in their code may be missed.
+  about: landscape
+  was: FC22
+- id: F62
+  statement: The plugin holds 19 skills, 49 scripts of 45677 lines and 57 reference documents, tested by 2699 tests in 64
+    files.
+  numbers:
+  - value: '19'
+    file: docs/paper/measures.json
+    key: skills
+  - value: '49'
+    file: docs/paper/measures.json
+    key: scripts
+  - value: '45677'
+    file: docs/paper/measures.json
+    key: script lines
+  - value: '57'
+    file: docs/paper/measures.json
+    key: reference documents
+  - value: '2699'
+    file: docs/paper/measures.json
+    key: tests collected
+  - value: '64'
+    file: docs/paper/measures.json
+    key: test files
+  strength: counted from the repository at one commit by docs/paper/measure.py
+  about: size
+  was: measure
+- id: F63
+  statement: It was built in 241 commits, 103 of them releases, between 2026-10-15 and 2026-12-04.
+  numbers:
+  - value: '241'
+    file: docs/paper/measures.json
+    key: commits
+  - value: '103'
+    file: docs/paper/measures.json
+    key: release commits
+  strength: git history, counted by docs/paper/measure.py
+  about: development pace
+  was: measure
