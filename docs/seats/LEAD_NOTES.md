@@ -90,6 +90,13 @@ file, and the kit's role `classes/lead/LEAD.md`.
   exec` lock held through the command, no defender brief, venue-key case in check_findings, scan.py DOI cut at
   "(", "[128]" read as a citation, number_check finding no constants), then RM6 manuscript-retro (Anton's
   default stood) reading that same log.
+- Story choice filed on the desk when he went away: desk #157 (S2 + S4 recommended; default nothing drafted).
+- 0.78.0 (fe86e36, pinned): manuscript-retro (RM6, his default stood) and the pilot's faults; its worked example
+  is `docs/paper/benchmark/A3/retro/`. The pilot transcript stays off the repository (the session's whole text);
+  tests use a written one. RM7 holds the six open defects, unattended.
+- eLife's assessment terms (significance, strength of evidence) are not in the catalogue: the catalogue takes only
+  text read from the journal's page, and elifesciences.org refused scripted fetches. A benchmark referee panel at
+  eLife therefore uses accept/minor/major/reject; read the page by hand next time and record its reviewer_form.
 - Asks for his go now open with a red line and get a copy in `human decisions` (Anton, 2026-12-07).
 
 ## Standing word from the maintainer
