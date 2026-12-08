@@ -535,3 +535,200 @@ stories:
   venues: NeurIPS Datasets and Benchmarks or an AI-for-science workshop, Patterns
   weakest_link: Every failure is seen in one or two runs; claim 6, that the guards work, has no measurement yet.
   selected_on: ''
+- id: S4
+  title: Would an AI reviewer have caught it? manuscript-skills on papers with open peer review, accepted versions and retractions
+  abt: AI review agents are judged on one paper or by their own authors, and one Claude run matched about half of what people
+    raised on one paper, but nobody has measured them against what real referees said across review rounds, against why
+    papers were retracted, or against papers referees resisted that proved useful, so we score the plugin on a recent, contamination-limited
+    set of such papers, where the outcome is public and postdates the model's knowledge.
+  findings:
+  - F20
+  - F21
+  - F22
+  - F23
+  - F24
+  - F40
+  - F41
+  - F45
+  - F26
+  - F27
+  - F28
+  - F10
+  - F11
+  - F38
+  - F62
+  left_out:
+  - finding: F1
+    where: supplement
+  - finding: F2
+    where: supplement
+  - finding: F3
+    where: supplement
+  - finding: F4
+    where: supplement
+  - finding: F5
+    where: supplement
+  - finding: F6
+    where: supplement
+  - finding: F7
+    where: supplement
+  - finding: F8
+    where: supplement
+  - finding: F9
+    where: supplement
+  - finding: F12
+    where: supplement
+  - finding: F13
+    where: supplement
+  - finding: F14
+    where: supplement
+  - finding: F15
+    where: supplement
+  - finding: F16
+    where: supplement
+  - finding: F17
+    where: supplement
+  - finding: F18
+    where: supplement
+  - finding: F19
+    where: supplement
+  - finding: F25
+    where: supplement
+  - finding: F29
+    where: supplement
+  - finding: F30
+    where: supplement
+  - finding: F31
+    where: supplement
+  - finding: F32
+    where: supplement
+  - finding: F33
+    where: supplement
+  - finding: F34
+    where: supplement
+  - finding: F35
+    where: supplement
+  - finding: F36
+    where: supplement
+  - finding: F37
+    where: supplement
+  - finding: F39
+    where: supplement
+  - finding: F42
+    where: supplement
+  - finding: F43
+    where: supplement
+  - finding: F44
+    where: supplement
+  - finding: F46
+    where: another paper
+  - finding: F47
+    where: another paper
+  - finding: F48
+    where: another paper
+  - finding: F49
+    where: another paper
+  - finding: F50
+    where: supplement
+  - finding: F51
+    where: another paper
+  - finding: F52
+    where: another paper
+  - finding: F53
+    where: another paper
+  - finding: F54
+    where: another paper
+  - finding: F55
+    where: another paper
+  - finding: F56
+    where: supplement
+  - finding: F57
+    where: supplement
+  - finding: F58
+    where: supplement
+  - finding: F59
+    where: supplement
+  - finding: F60
+    where: supplement
+  - finding: F61
+    where: supplement
+  - finding: F63
+    where: supplement
+  matrix:
+  - claim: On one paper, a blind run matched about half of what people raised; misses were reader-facing
+    evidence:
+    - F20
+    - F21
+    - F22
+    - F23
+    - F24
+    - F40
+    - F41
+    - F45
+    status: supported
+    section: Results 1 (pilot)
+  - claim: Referee models disagree by family and inflate severity, so the benchmark scores each family apart
+    evidence:
+    - F26
+    - F27
+    - F28
+    status: partly
+    section: Methods
+  - claim: Scoring must separate real catches from false positives and from a harness that tests nothing
+    evidence:
+    - F10
+    - F11
+    - F38
+    status: partly
+    section: Methods
+  - claim: Across papers with open review, the run raises the concerns referees raised in round one and finds them answered
+      in the accepted version
+    evidence: []
+    status: needs analysis
+    section: Results 2
+  - claim: On retracted papers, the run flags the problem the retraction notice gives as its reason
+    evidence: []
+    status: needs analysis
+    section: Results 3
+  - claim: On papers referees resisted that proved useful, the run does not repeat the referees' rejection
+    evidence: []
+    status: needs analysis
+    section: Results 4
+  - claim: Results do not depend on the model already knowing the paper's outcome
+    evidence: []
+    status: needs analysis
+    section: Results 5
+  todo:
+  - analysis: 'Open-review set: about 10 recent papers with every version and the referee reports public (eLife reviewed
+      preprints, F1000Research, Review Commons, journals with transparent review); run the peer-review and integrity skills
+      on the first version, score against the round-one reports with comments.py gaps'
+    for_claim: 4
+    why: comparison
+    if_negative: the plugin does not anticipate real referees; the paper reports where it falls short and S2 becomes the
+      story
+    cost: about 10 single-skill runs, not full improve runs
+  - analysis: 'Retraction set: about 10 papers retracted after the model''s training cutoff, reasons from the retraction
+      notices (Retraction Watch data via Crossref), stratified by reason (data, image, analysis, ethics); run the integrity
+      and figures skills on the version before retraction'
+    for_claim: 5
+    why: comparison
+    if_negative: the plugin cannot see what got papers retracted; the Discussion says which kinds it misses (image manipulation
+      is expected to be beyond it)
+    cost: about 10 single-skill runs
+  - analysis: 'Resisted-but-useful set: about 5 papers with harsh public reports that were later widely used; needs a usefulness
+      measure (citations, reuse) that a recent paper has had time to earn'
+    for_claim: 6
+    why: control
+    if_negative: the plugin is as conservative as referees; the paper warns against using it as a gatekeeper
+    cost: about 5 runs; choosing the papers is the hard part
+  - analysis: 'Contamination check: for each paper ask the model, before the run, what it knows of the paper and its outcome;
+      keep only papers it does not know, or report results with and without them'
+    for_claim: 7
+    why: control
+    if_negative: results may be memory, not review; restrict to papers after the training cutoff only
+    cost: one short prompt per paper
+  readers: editors, referees and developers of AI review tools; research-integrity researchers
+  venues: Research Integrity and Peer Review, PLOS Biology (Meta-Research), Nature Human Behaviour
+  weakest_link: 'Claim 6: ''resisted but useful'' needs years of use to show, which conflicts with keeping papers recent
+    enough that the model cannot know them.'
+  selected_on: ''
