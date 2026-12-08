@@ -33,3 +33,36 @@ instead of harassing me on merging your pr-s?". The lead merges its own branches
 included, once the whole suite passes, and reads the catalogue's pin workflow after a release. Rejected: a pull
 request per change, which put a merge on the maintainer for every item. A pull request is opened only when they
 ask for one or another person should review.
+
+## D3 — No run of the plugin's skills without the maintainer's word (2026-11-19)
+
+Relayed by the desk's secretary to every lead: no seat starts a run of this plugin's skills on a real paper (review
+panels, improve, the dashboard, runs on other models) unless the maintainer asked for that run in their own words or
+said yes when asked; "manuscript skills is super token consuming". The lead builds and tests on fixtures. Rejected:
+trying a feature on a real paper unasked.
+
+## D4 — Push to `main` without approvals, branches only for experiments (2026-12-03)
+
+Confirms D2, relayed by the secretary: "for my repos the lead must push directly to main without approvals unless it
+is experimental branch to compare with alternative implementations". Rejected: a branch or pull request for ordinary
+work.
+
+## D5 — The first real case of manuscript-write is a paper on this plugin, in interview mode (2026-12-08)
+
+The maintainer answered "Yes" to desk #131, option 1: the writing skill runs on this repository, the authors choosing
+the story. Then (648071825, 648073741): "we have to collect some papers for evaluation and get at lear one run before
+we run the story", since reviewers will compare with real review rounds and retractions and "prompt-limited knowledge
+can't be trusted". Rejected: drafting a story with no evaluation beyond our own papers.
+
+## D6 — The paper's story: the software, with the benchmark as its evaluation (2026-12-08)
+
+Desk #157, option 1: "I think 1 is optimal for the story" (648200157). Story S5 in `docs/paper/stories.yaml` joins
+the plugin's design (S2) with the benchmark on open-review and retracted papers (S4). Rejected: the benchmark paper
+alone (the plugin's design reduced to a methods section) and the software paper alone (no evaluation beyond our own
+papers).
+
+## D7 — The benchmark runs wait for an account's weekly reset (2026-12-08)
+
+"I think we should wait until friday when at least one of our accounts will reset, otherwise we will burn week
+limits" (648201321). The runs and the draft are RM8, waiting until 2026-12-11; the quota is checked before the first.
+Rejected: starting them now, on an account at 98 % of its week.
