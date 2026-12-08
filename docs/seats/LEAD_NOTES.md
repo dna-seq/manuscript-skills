@@ -76,6 +76,15 @@ file, and the kit's role `classes/lead/LEAD.md`.
 - Drawn on this host with Codex's CLI (`codex exec ... "Use your image generation tool ..."`) and set with
   `watchdog.py avatar lead FILE --says ...`: the fountain pen over a marked page.
 
+## 2026-12-08 — the paper on manuscript-skills, steps 1 to 3
+
+- Anton: "Yes" to desk #131 (option 1, interview mode), relayed to the issue. manuscript-write's first real case runs
+  in `docs/paper/` (baf5016): inventory, 63 findings traced (three readers extracted them from `evals/results/` and
+  `docs/`; F62-F63 from `docs/paper/measure.py`), stories S1 (evaluation), S2 (software), S3 (failure modes), check
+  clean. The choice is asked in `#manuscript-skills>human decisions` (648059174), recommending S2 with S1's gaps.
+  Blocked on his pick: then `stories.py choose`, the outline (shown to him), the draft.
+- Asks for his go now open with a red line and get a copy in `human decisions` (Anton, 2026-12-07).
+
 ## Standing word from the maintainer
 
 - **No manuscript runs without asking** (Anton, 2026-11-19, relayed by the desk's secretary to every lead): no
