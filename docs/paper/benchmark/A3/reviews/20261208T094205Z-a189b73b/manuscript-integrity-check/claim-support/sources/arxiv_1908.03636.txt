@@ -1,0 +1,1442 @@
+
+
+
+Star-convex Polyhedra for 3D Object Detection and Segmentation in Microscopy
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+
+arXiv:1908.03636v2 [cs.CV] 15 Jun 2020
+
+
+
+
+
+
+
+
+
+
+
+
+Star-convex Polyhedra for 3D Object Detection and Segmentation in Microscopy
+
+
+
+
+Martin Weigert
+
+Affiliation: Institute of Bioengineering, École Polytechnique Fédérale de Lausanne (EPFL), Switzerland
+
+Affiliation: Max Planck Institute of Molecular Cell Biology and Genetics (MPI-CBG), Dresden, Germany
+
+Affiliation: Center for Systems Biology Dresden (CSBD), Germany
+
+  
+Uwe Schmidt
+
+Affiliation: Max Planck Institute of Molecular Cell Biology and Genetics (MPI-CBG), Dresden, Germany
+
+Affiliation: Center for Systems Biology Dresden (CSBD), Germany
+
+  
+Robert Haase
+
+Affiliation: Max Planck Institute of Molecular Cell Biology and Genetics (MPI-CBG), Dresden, Germany
+
+Affiliation: Center for Systems Biology Dresden (CSBD), Germany
+
+  
+Ko Sugawara
+
+Affiliation: Institut de Génomique Fonctionnelle de Lyon (IGFL), École Normale Supérieure de Lyon, France
+
+Affiliation: Centre National de la Recherche Scientifique (CNRS), Paris, France
+
+  
+Gene Myers
+
+Affiliation: Max Planck Institute of Molecular Cell Biology and Genetics (MPI-CBG), Dresden, Germany
+
+Affiliation: Center for Systems Biology Dresden (CSBD), Germany
+
+
+
+
+
+Abstract
+
+ 
+
+Accurate detection and segmentation of cell nuclei in volumetric (3D)
+fluorescence microscopy datasets is an important step in many biomedical
+research projects.
+Although many automated methods for these tasks exist, they often struggle for
+images with low signal-to-noise ratios and/or dense packing of nuclei.
+It was recently shown for 2D microscopy images
+that these issues can be alleviated by training a neural network to directly
+predict a suitable shape representation (star-convex polygon) for cell nuclei.
+In this paper, we adopt and extend this approach to 3D volumes by using star-convex polyhedra to represent cell nuclei and similar shapes. To that end, we overcome the challenges of
+1) finding parameter-efficient star-convex polyhedra representations that can faithfully describe cell nuclei shapes,
+2) adapting to anisotropic voxel sizes often found in fluorescence microscopy datasets, and
+3) efficiently computing intersections between pairs of star-convex polyhedra (required for non-maximum suppression).
+Although our approach is quite general, since star-convex polyhedra include common shapes like bounding boxes and spheres as special cases, our focus is on accurate detection and segmentation of cell nuclei.
+Finally, we demonstrate on two challenging datasets that our approach (StarDist-3D) leads to superior results when compared to classical and deep learning based methods.
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+11footnotetext: Equal contribution
+
+
+
+1 Introduction
+
+
+
+
+
+Detection and segmentation of cell nuclei in volumetric (3D) fluorescence microscopy images is a ubiquitous problem in developmental biology and often constitutes the first step when studying cellular expression patterns, or when tracing cell lineages in developing organisms [17, 22].
+The task of nuclei detection is to roughly locate all individual nuclei inside a 3D volume, e.g. by enumerating their center points or bounding boxes.
+On the other hand, semantic segmentation aims to label each pixel with a semantic class (e.g., nucleus or background), but is not concerned with discerning individual nuclei.
+Finally, instance segmentation is more ambitious since it combines these tasks by seeking a separate label mask for each individual nucleus.
+As modern microscopes produce increasingly large 3D datasets, many automated instance segmentation methods have been proposed over the years [17].
+These include classical thresholding approaches with pixel-grouping via connected component, morphological methods based on the watershed transform [4, 16, 7], and optimization via graph-cuts [5].
+More recently, methods based on deep learning have been shown to vastly improve results for natural and biomedical images alike [11, 24, 25].
+
+
+
+
+
+Figure 1: 
+a)
+The proposed StarDist-3D method is trained to densely predict object probabilities pp
+and radial distances dkd_{k} to object boundaries.
+b) Schematic of our CNN architecture based on ResNet [12].
+c) During non-maximum suppression we use successively tighter bounds to efficiently determine if the intersection volume of two star-convex polyhedra is above a given threshold (only shown in 2D here).
+
+
+
+
+
+
+In general, deep learning based instance segmentation can be roughly categorized into
+1) methods that first perform semantic segmentation followed by grouping of pixels into distinct objects (e.g. U-Net [9, 6]), and
+2) methods that first predict axis-aligned bounding boxes of individual objects with a subsequent semantic segmentation step for each found object (e.g. [11, 27, 26]).
+Despite the advances made by these methods, they often still underperform due to the low signal-to-noise ratios and dense packing of nuclei in typical fluorescence microscopy datasets. In particular, methods of category 1) are prone to erroneously fuse touching nuclei, and those of
+category 2) may fail to discern objects that are poorly approximated with bounding boxes.
+
+
+
+
+
+
+These problems have recently been highlighted by Schmidt et al. [21] for the case of 2D fluorescence microscopy images.
+To alleviate these issues, [21] proposed a method called StarDist, which uses a neural network that directly predicts an appropriate shape representation (star-convex polygons) for cell nuclei and demonstrated improved results.
+Concretely, for every pixel inside an object (nucleus) they predict the distance to the object boundary along several radial directions, thus defining a star-convex polygon. Furthermore, they also predict an object probability to determine which pixels are part of cell nuclei and thus are allowed to vote for an object shape. Since every pixel is predicting a polygon to represent the entire shape of the object it belongs to, they perform non-maximum suppression to prune redundant shapes that likely represent the same object.
+Note that [21] sits somewhere in between object detection and instance segmentation
+because the predicted shapes are of relatively high fidelity, but are not pixel-accurate.
+
+
+
+
+
+
+In this paper, we adopt and extend the approach of [21]
+to the case of 3D volumes and use star-convex polyhedra as shape
+representations for cell nuclei and similar shapes.
+We directly
+predict the polyhedra parameters densely for each pixel and then use
+non-maximum suppression (NMS) to prune the highly redundant set of obtained
+polyhedron shapes to ideally retain only one predicted shape for each true
+object in the image. Please see Fig. 1 for an overview of our approach.
+Note that we keep the benefits of [21],
+first and foremost to accurately disambiguate densely packed objects in images
+with low signal-to-noise ratios. Furthermore,
+star-convex polygons/polyhedra are a superset of convex shapes in 2D/3D
+and thus include common shapes like bounding boxes and circles/spheres as special cases.
+
+
+
+
+
+
+Contributions
+
+
+
+
+
+The extension of [21] from 2D to 3D is challenging
+and our main contribution in this paper.
+First, computing the intersection of two star-convex polyhedra
+(as required for NMS) efficiently is non-trivial (see Section 2.3 and
+Fig. 1c), but highly necessary to make this approach practical
+for large 3D volumes.
+Second, while [21] used 3232 radial directions to
+represent 2D nuclei shapes, a naive extension to 3D would require 322=102432^{2}=1024
+directions which is not feasible due to the excessive amount of
+computation and memory required for large 3D volumes.
+We show that a more judicious selection of radial directions (Section 2 and
+Fig. 1a) enables faithful shape representations with as
+little as 6464 values. Third, microscopy volumes are commonly acquired with anisotropic voxel sizes that result in squeezed nuclei shapes along the axial (Z) direction.
+We find that it is critical to
+adapt the star-convex representation to account for this anisotropy of the data
+to achieve good results (Sections 2 and 3).
+Finally, we demonstrate on two challenging datasets that our proposed method (StarDist-3D) leads to superior results when compared to a classical watershed method and U-Net baselines.
+
+
+
+
+
+
+
+
+
+
+2 Method
+
+
+
+
+
+2.1 Star-convex polyhedra
+
+
+
+
+
+We describe the 3D shape of a single object (cell nucleus) with a star-convex polyhedron.
+Concretely, for each pixel inside an object we compute the distances dkd_{k} to the object boundary along a fixed set of nn unit rays r→k\vec{r}_{k}.
+To obtain a faithful shape model, we use rays that are approximately evenly distributed on an ellipsoid representative of the objects in a dataset.
+To that end, we first compute the points (xk,yk,zk)k=0​…​n−1(x_{k},y_{k},z_{k})_{k=0\ldots n-1} of a spherical Fibonacci lattice [10]
+
+
+
+
+
+
+
+zk\displaystyle z_{k}
+=−1+2​kn−1,\displaystyle=-1+\tfrac{2k}{n-1},
+
+
+
+
+
+yk\displaystyle y_{k}
+=1−zk2​sin⁡[2​π​(1−φ−1)​k],\displaystyle=\sqrt{1-z_{k}^{2}}\sin{\bigl[2\pi(1-\varphi^{-1})k\bigr]},
+
+
+
+
+
+xk\displaystyle x_{k}
+=1−zk2​cos⁡[2​π​(1−φ−1)​k],\displaystyle=\sqrt{1-z_{k}^{2}}\cos{\bigl[2\pi(1-\varphi^{-1})k\bigr]},
+
+
+
+
+
+where φ=1+52\varphi=\tfrac{1+\sqrt{5}}{2} denotes the golden ratio.
+To account for anisotropy of the data we generate intermediate, anisotropically scaled vectors u→k=(xksx,yksy,zksz)\vec{u}_{k}=\bigl(\tfrac{x_{k}}{s_{x}},\tfrac{y_{k}}{s_{y}},\tfrac{z_{k}}{s_{z}}\bigr).
+The respective anisotropy factor s→=(sx,sy,sz)\vec{s}=(s_{x},s_{y},s_{z})
+is calculated as the median bounding box size of all objects in the training images.
+The final unit rays r→k\vec{r}_{k} are then computed via normalization r→k=uk→|uk→|\vec{r}_{k}=\frac{\vec{u_{k}}}{|\vec{u_{k}}|}.
+The surface of a star-convex polyhedron represented by the distances dkd_{k} is then given by its vertices dk⋅r→kd_{k}\cdot\vec{r}_{k} and triangulation induced by the convex hull facets of the unit rays r→k\vec{r}_{k} (which is a convex set by definition).
+
+
+
+
+
+Figure 2: Reconstruction accuracy (mean intersection over union) of ground-truth instances when using different unit rays (Equidistant/Fibonacci) and anisotropy factors ss (for dataset Parhyale).
+
+
+
+
+
+
+We generally find that a sufficiently accurate reconstruction of the labeled 3D cell nuclei in our ground-truth (GT) images can be obtained with as few as 6464 rays.
+Fig. 2 shows the reconstruction fidelity for a dataset with highly anisotropic images (Parhyale, cf. Section 3)
+and highlights the importance of using an appropriate anisotropy factor s→\vec{s}.
+Note that s→\vec{s} is automatically computed from the GT images and
+does not have to be chosen manually.
+Furthermore, Fig. 2 shows that our ray definition (Fibonacci) is more
+accurate than using equidistant (polar/azimuthal) distributed rays.
+
+
+
+
+
+
+
+
+2.2 Model
+
+
+
+
+
+Following [21],
+we use a convolutional neural network (CNN) to densely predict the star-convex polyhedron representation
+and a value that indicates how likely a pixel is part of an object.
+Concretely, for each pixel (x,y,z)(x,y,z), the CNN is trained to predict the nn radial distances {dk​(x,y,z)}k=0​…​n−1\{d_{k}(x,y,z)\}_{k=0\ldots n-1} to the object boundary as defined above and additionally an object probability p⁡(x,y,z)p(x,y,z) defined as the (normalized) Euclidean distance to the nearest background pixel (Fig. 1a).
+To save computation and memory we predict at a grid of lower spatial resolution than the input image, since a dense (i.e., per input pixel) output is often not necessary (this is similar to the concept of bounding box anchors in object detection approaches [19, 18]).
+
+
+
+
+
+
+We use a slightly modified 3D variant of ResNet [12] as a neural network backbone11
+ 1
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ We find that using a U-Net [9] backbone leads to very similar results.
+to predict both the radial distances and object probabilities
+(Fig. 1b).
+In particular, we use residual blocks with 33 convolution layers of kernel size 3×3×33\mkern-2.0mu\times\mkern-2.0mu3\mkern-2.0mu\times\mkern-2.0mu3. Similar to [12], we start with two convolution layers of kernel sizes 7×7×77\mkern-2.0mu\times\mkern-2.0mu7\mkern-2.0mu\times\mkern-2.0mu7 and 3×3×33\mkern-2.0mu\times\mkern-2.0mu3\mkern-2.0mu\times\mkern-2.0mu3, but without strides to avoid downsampling. This is followed by mm residual blocks, where
+each block
+only performs downsampling if the spatial resolution is still higher than the prediction grid (see above); we double the number of convolution filters after each downsampling.
+After the last residual block, we use a single-channel convolution layer with sigmoid activation to output the per-pixel22
+ 2
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ To improve readability we will drop from now on the explicit pixel coordinate (x,y,z)(x,y,z) for both p⁡(x,y,z)p(x,y,z) and dk​(x,y,z)d_{k}(x,y,z). object probabilities pp.
+The last residual block is additionally connected to an nn-channel convolution layer to output the radial distances dkd_{k}.
+Our code based on Keras/TensorFlow [8, 1] and documentation is available at https://github.com/mpicbg-csbd/stardist.
+
+
+
+
+
+
+Training
+
+
+
+
+
+Given the pixel-wise object probabilities and distances of the prediction (p^,d^k)(\hat{p},\hat{d}_{k}) and ground-truth (p,dk)(p,d_{k}), we minimize the following loss function (averaged over all pixels) during training:
+
+
+
+
+
+
+
+L⁡(p,p^,dk,d^k)=L𝑜𝑏𝑗​(p,p^)+λd​L𝑑𝑖𝑠𝑡​(p,p^,dk,d^k).L(p,\hat{p},d_{k},\hat{d}_{k})=L_{\mathit{obj}}(p,\hat{p})+\lambda_{d}L_{\mathit{dist}}(p,\hat{p},d_{k},\hat{d}_{k}).
+
+(1)
+
+
+
+
+For the object loss L𝑜𝑏𝑗L_{\mathit{obj}} we use standard binary cross-entropy
+
+
+
+
+
+
+
+L𝑜𝑏𝑗​(p,p^)=−p​log⁡p^−(1−p)​log⁡(1−p^).L_{\mathit{obj}}(p,\hat{p})=-p\log\hat{p}-(1-p)\log(1-\hat{p}).
+
+(2)
+
+
+
+
+For the distance loss L𝑑𝑖𝑠𝑡L_{\mathit{dist}} we use the mean absolute error weighted by the object probability (active only on object pixels, i.e. p>0p>0) and add a regularization term (active only on background pixels, i.e. p=0p=0):
+
+
+
+
+
+
+
+L𝑑𝑖𝑠𝑡(p,p^,dk,d^k)=p⋅𝟙p>0⋅1n∑k|dk−d^k|+λ𝑟𝑒𝑔⋅𝟙p=0⋅1n∑k|d^k|.L_{\mathit{dist}}(p,\hat{p},d_{k},\hat{d}_{k})=p\cdot\mathbbm{1}_{p>0}\cdot\frac{1}{n}\sum\nolimits_{k}|d_{k}-\hat{d}_{k}|+\\
+\lambda_{\mathit{reg}}\cdot\mathbbm{1}_{p=0}\cdot\frac{1}{n}\sum\nolimits_{k}|\hat{d}_{k}|.
+
+(3)
+
+
+
+
+This specific form was chosen to promote increased accuracy for points closer to the object centers (which eventually will be used as polyhedra center candidates).
+
+
+
+
+
+Figure 3: Datasets used in our experiments. Shown are raw input images (purple) and associated ground-truth instance segmentation labels (colored) for a single volume of the Worm (left) and Parhyale (right) datasets.
+
+
+
+
+
+
+
+Prediction
+
+
+
+
+
+After the CNN predicts the
+radial distances d^k\hat{d}_{k} and object probabilities p^\hat{p},
+we collect a set of object candidates
+by only considering radial distances at pixels with object probabilities above a reasonably high threshold, i.e. we only retain shapes that very likely belong to an object. Since the set of object candidates is highly redundant,
+we use non-maximum suppression (NMS) to obtain only one shape for every actual object in the image, as is common in object detection (e.g., [11]).
+Thereby, the object candidate
+with the highest object probability suppresses all other remaining
+candidates if they overlap substantially. This process is repeated until there are no further candidates to be suppressed.
+All remaining (i.e. not suppressed) candidates yield the final set of predicted object shapes.
+
+
+
+
+
+
+
+
+
+
+2.3 Efficient non-maximum suppression
+
+
+
+
+
+The NMS step requires to assess the pairwise overlap of a potentially large set of polyhedron candidates (>104>10^{4}).
+Unfortunately, computing the exact intersection volume between two star-convex polyhedra efficiently is non-trivial (in contrast to convex polyhedra).
+To address this issue, we employ a filtering scheme that computes as needed successively tighter upper and lower bounds for the overlap of polyhedron pairs (cf. Fig. 1c).
+Concretely, we compute the intersection volume of the respective i) bounding spheres (upper bound), ii) inscribed spheres (lower bound), iii) convex hulls (upper bound), and iv) kernels33
+ 3
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ The (convex) set of all points that can serve as center of the star-convex polyhedron. (lower bound).
+Note that iii) and iv) involve only the intersection of convex polyhedra and can thus be computed efficiently [3].
+If a computed bound is already sufficient to decide whether a candidate should be suppressed or not,
+no further computation is carried out.
+Otherwise, we eventually perform the expensive but exact intersection computation by rasterization of both polyhedra.
+We find that this NMS filtering scheme leads to a noticeable reduction in runtime that makes StarDist-3D practical (e.g. 99 s for a stack of size 1141×140×1401141\mkern-2.0mu\times\mkern-2.0mu140\mkern-2.0mu\times\mkern-2.0mu140 with 1200012000 initial candidates).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure 4: Accuracy for several IoU thresholds τ\tau for datasets a) Worm and b) Parhyale.
+We show the average performance over 55 independent trials for all trained models (shaded regions indicate best and worst result).
+
+
+
+
+
+
+
+
+
+
+3 Experiments
+
+
+
+
+
+We consider two qualitatively different
+datasets (Fig. 3)
+to validate the efficacy of our approach:
+
+
+Worm
+
+
+
+
+A subset of 2828 images used in Long et al. [15], showing
+DAPI-stained nuclei of the first larval stage (L1) of C. elegans (Fig. 3 left).
+Stacks are of average size 1157×140×1401157\mkern-2.0mu\times\mkern-2.0mu140\mkern-2.0mu\times\mkern-2.0mu140 pixels
+with semi-automatically annotated cell nucleus instances (1514815148 in total)
+that underwent subsequent manual curation.
+We randomly choose 1818/33/77 images for training/validation/testing.
+Note that the images have (near) isotropic resolution.
+
+
+
+Parhyale
+
+
+
+
+A subset of recording #04 of Alwes et al. [2],
+showing Parhyale hawaiensis expressing Histone-EGFP (Fig. 3 right).
+It contains 66 images of 512×512×34512\mkern-2.0mu\times\mkern-2.0mu512\mkern-2.0mu\times\mkern-2.0mu34 pixels
+with manually annotated nucleus instances (17381738 in total).
+We randomly choose 33/11/22 images for training/validation/testing.
+In contrast to Worm, the images are highly anisotropic
+in the axial direction. This dataset is more challenging due its substantially lower signal-to-noise ratio (cf. Fig. 6).
+Furthermore, it contains much fewer labeled training images,
+more akin to what is typical in many biological datasets.
+
+
+
+
+
+
+
+
+
+3.1 Methods and Evaluation
+
+
+
+
+
+We compare our proposed StarDist-3D approach against two kinds of methods
+(IFT-Watershed [16] and 3D U-Net [9])
+that are commonly used for segmentation of fluorescence
+microscopy images.
+First, a classical watershed-based method that does not use machine learning.
+Second, a variant of the popular U-Net with and without more sophisticated postprocessing.
+
+
+
+
+
+
+To evaluate the performance of all methods, we use 𝑎𝑐𝑐𝑢𝑟𝑎𝑐𝑦⁡(τ)=𝑇𝑃𝑇𝑃+𝐹𝑁+𝐹𝑃\mathit{accuracy(\tau)}=\frac{\mathit{TP}}{\mathit{TP}+\mathit{FN}+\mathit{FP}} for several overlap thresholds τ\tau.
+𝑇𝑃\mathit{TP} are true positives, which are pairs of predicted and ground-truth nuclei having
+an intersection over union (IoU) value ≥τ\geq\tau.
+𝐹𝑃\mathit{FP} are false positives (unmatched predicted instances) and
+𝐹𝑁\mathit{FN} are false negatives (unmatched ground-truth instances).
+We use the Hungarian method [14] (implementation from SciPy [13]) to compute an optimal matching whereby a single predicted nucleus
+cannot be assigned to multiple ground-truth instances (and vice versa).
+Note that a suitable value of τ\tau depends on the biological application. For example, one would likely use a smaller τ<0.5\tau<0.5 for the purpose of counting objects, whereas intensity measurements inside each object would require more accurate shapes and thus demand a higher value of τ\tau.
+
+
+
+
+
+
+StarDist-3D
+
+
+
+
+We use StarDist-3D as explained in Section 2.2
+with n=96n=96 radial directions and
+m=3m=3 residual blocks that
+start with 3232 convolution filters.
+We predict at a grid half the spatial resolution of the input image,
+except for the anisotropic Z axis of Parhyale. We use automatically computed anisotropy factors (cf. Section 2.1) of s→=(1,1,1)\vec{s}=(1,1,1) for Worm and s→=(1,1,7.1)\vec{s}=(1,1,7.1) for Parhyale.
+We use weights λd=0.1\lambda_{d}=0.1 and λr​e​g=10−4\lambda_{reg}=10^{-4} for the loss function in Eq. 1.
+
+
+
+IFT-Watershed
+
+
+
+
+The IFT-Watershed [16] is an efficient combination of maxima detection and 3D watershed segmentation.
+It represents an advanced classical image segmentation method
+that we know is being used in practice.
+Concretely, we use the Interactive Watershed plugin44
+ 4
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ https://imagej.net/Interactive_Watershed in Fiji [20]
+and perform extensive parameter tuning (such as Gaussian filter size during preprocessing and maxima detection thresholds) using the training images of each dataset.
+
+
+
+U-Net
+
+
+
+
+We train a 3D U-Net [9] to classify each pixel into background, nucleus, and also nucleus boundary, as this helps substantially to separate touching nuclei [6]. We threshold the predicted nucleus probabilities and group pixels in each connected component to obtain individual nuclei.
+
+
+
+U-Net+
+
+
+
+
+We use the same trained 3D U-Net as above, but apply more sophisticated postprocessing.
+Concretely, we observe improved performance by thresholding the nucleus probabilities to obtain seed regions that we grow (via 3D watershed [23]) until they reach pixels with background probability above a second threshold.
+
+
+
+
+
+We apply random data augmentations during training, including flips, axis-aligned rotations, elastic deformations, intensity rescaling, and noise.
+After training, thresholds for all methods (as described above)
+are tuned on validation images to optimize accuracy averaged over τ∈{0.3,0.5,0.7}\tau\in\{0.3,0.5,0.7\}.
+
+
+
+
+
+
+
+
+
+Threshold τ\tau
+0.10
+0.20
+0.30
+0.40
+0.50
+0.60
+0.70
+0.80
+0.90
+
+
+
+Worm
+
+
+
+IFT-Watershed
+0.7940.794
+0.7710.771
+0.7080.708
+0.6010.601
+0.4720.472
+0.3640.364
+0.2220.222
+0.0740.074
+0.0050.005
+
+
+
+U-Net
+0.8730.873
+0.8610.861
+0.8140.814
+0.7060.706
+0.5700.570
+0.4180.418
+0.2550.255
+0.1160.116
+0.027
+
+
+
+U-Net+
+0.9200.920
+0.9050.905
+0.8720.872
+0.8070.807
+0.7000.700
+0.5930.593
+0.4060.406
+0.1440.144
+0.0050.005
+
+
+
+StarDist-3D
+0.936
+0.926
+0.905
+0.855
+0.765
+0.647
+0.460
+0.154
+0.0040.004
+
+
+
+Parhyale
+
+
+
+IFT-Watershed
+0.4670.467
+0.4260.426
+0.3560.356
+0.2450.245
+0.1610.161
+0.0960.096
+0.0360.036
+0.0000.000
+0.0000.000
+
+
+
+U-Net
+0.5470.547
+0.5010.501
+0.4230.423
+0.3300.330
+0.2470.247
+0.1710.171
+0.0910.091
+0.0210.021
+0.0000.000
+
+
+
+U-Net+
+0.5920.592
+0.5520.552
+0.4810.481
+0.3720.372
+0.2800.280
+0.1980.198
+0.0970.097
+0.0100.010
+0.0000.000
+
+
+
+StarDist-3D
+0.766
+0.757
+0.741
+0.698
+0.593
+0.443
+0.224
+0.038
+0.0000.000
+
+
+
+
+
+Table 1: Accuracy (average over 55 independent trials for trained models) for several IoU thresholds τ\tau for datasets Worm and Parhyale.
+
+
+
+
+
+
+
+
+3.2 Results
+
+
+
+
+
+The results in Tables 1 and 4 show that StarDist-3D consistently outperforms all other methods that we compared to
+(note that we report the average result over 55 trials for all trained models).
+The performance gap between StarDist-3D and the other methods is especially
+striking for dataset Parhyale, which may be explained by StarDist-3D’s shape
+model being especially helpful to disambiguate between neighboring nuclei
+in these challenging low-SNR images.
+In Fig. 6 we show lateral (XY) and axial (XZ) views of segmentation results for both datasets.
+Here, IFT-Watershed often produces imperfect boundaries and erroneous splits, particularly for dataset Parhyale. This is expected, as the watershed operation uses the input intensities alone without leveraging extracted features.
+U-Net tends to under-segment the image, generally producing object instances that are too small, as the use of a single threshold for the nucleus class leads to a trade-off between object size and avoidance of falsely merged objects.
+In contrast, U-Net+ exhibits slight over-segmentation, since a larger first threshold produces more (but smaller) objects that are then grown to yield the final instances.
+Finally, StarDist-3D produces superior segmentations, although it can sometimes fail to detect some nuclei (especially for dataset Parhyale). As an additional visualization, we show a 3D rendering of StarDist-3D segmentation results for both datasets in Fig. 7.
+
+
+
+
+
+
+Note that we find (not shown) that the accuracy of StarDist-3D would drop dramatically (for example, from 0.5930.593 to 0.2910.291 for τ=0.5\tau=0.5)
+if we did not adapt the radial directions to account for the anisotropy of the
+nuclei shapes (Section 2.1) for Parhyale.
+While StarDist-3D’s lead is less pronounced for dataset Worm, this may be
+due to the higher signal quality of the input images and also the general
+abundance of labeled cell nuclei available for training and validation
+(1138711387 in total). In Fig. 5, we investigate how StarDist-3D and the other trained
+models cope with less annotated data by randomly selecting only
+a partial 3D image slice from each training and validation stack.
+Interestingly, we find that with only 4.15%4.15\% of the training and validation data
+(472472 instances in total), StarDist-3D can for τ=0.5\tau=0.5 reach the same performance
+(accuracy of 0.70.7)
+as U-Net+ with access to 100%100\% of the
+training and validation data.
+
+
+
+
+
+
+
+
+
+
+4 Discussion
+
+
+
+
+
+We presented StarDist-3D, an extension of [21] to detect
+and segment cell nuclei in volumetric fluorescence microscopy images,
+even when they exhibit substantial anisotropy.
+Our method outperformed strong watershed and U-Net baselines, yet is easy to train and use,
+and due to our star-convex polyhedra parameterization and efficient
+intersection implementation fast enough to process typical large 3D volumes.
+Furthermore, StarDist-3D should be generally applicable to segment objects whose
+shapes are well-represented with star-convex polyhedra.
+
+
+
+
+
+
+Acknowledgments
+
+
+
+
+
+We thank Frederike Alwes and Michalis Averof (IGFL) for providing Parhyale data, Dagmar Kainmüller (MDC Berlin) for worm annotation and curation, and Stephan Saalfeld and Philipp Hanslovsky (HHMI Janelia) for software assistance.
+Uwe Schmidt and Robert Haase were supported by the BMBF grant SYSBIO II (031L0044),
+and Ko Sugawara by the ERC Advanced Grant reLIVE (ERC-2015-AdG-694918).
+
+
+
+
+
+Figure 5: Test accuracy (τ=0.5\tau=0.5) of different methods when using only a fraction of all available training/validation volumes (for dataset Worm).
+
+
+
+
+
+a) Worm 
+
+
+
+
+
+
+Input
+GT
+IFT-Watershed
+
+
+
+
+
+U-Net
+U-Net+
+Stardist-3D
+
+
+
+
+
+
+
+
+
+b) Parhyale 
+
+
+
+
+
+Input
+GT
+IFT-Watershed
+
+
+
+
+
+U-Net
+U-Net+
+Stardist-3D
+
+
+
+
+
+
+
+
+Figure 6: Example results (τ=0.5\tau=0.5) of all methods for both datasets. Colors denote nucleus identities, i.e. correct predictions (𝑇𝑃\mathit{TP}) have the same color as the ground-truth (GT).
+Incorrect predictions (𝐹𝑃\mathit{FP}) are shown in red hues. False negatives (𝐹𝑁\mathit{FN}) are not highlighted. For each inset we show lateral (XY) and axial (XZ, indicated by dotted line) views.
+
+
+
+
+
+
+
+
+
+
+
+
+Figure 7: Example results of our StarDist-3D approach for both datasets Worm (left) and Parhyale (right). Each instance of a predicted cell nucleus is assigned a random color (not all shown for Worm). 3D rendering via Paintera (https://github.com/saalfeldlab/paintera).
+
+
+
+
+
+
+
+
+
+
+References
+
+
+
+ 
+
+[1]
+
+M. Abadi, P. Barham, J. Chen, Z. Chen, A. Davis, J. Dean, M. Devin,
+S. Ghemawat, G. Irving, M. Isard, et al.
+
+
+Tensorflow: A system for large-scale machine learning.
+
+
+In 12th USENIX Symposium on Operating Systems Design and
+Implementation (OSDI 16), pages 265–283, 2016.
+
+
+
+ 
+
+[2]
+
+F. Alwes, C. Enjolras, and M. Averof.
+
+
+Live imaging reveals the progenitors and cell dynamics of limb
+regeneration.
+
+
+Elife, 5, 2016.
+
+
+
+ 
+
+[3]
+
+C. B. Barber, D. P. Dobkin, D. P. Dobkin, and H. Huhdanpaa.
+
+
+The quickhull algorithm for convex hulls.
+
+
+ACM Transactions on Mathematical Software (TOMS),
+22(4):469–483, 1996.
+
+
+
+ 
+
+[4]
+
+S. Beucher and F. Meyer.
+
+
+The morphological approach to segmentation : The watershed
+transformation.
+
+
+Mathematics of Morphology in Image Processing, pages 433–482,
+1993.
+
+
+
+ 
+
+[5]
+
+Y. Boykov and G. Funka-Lea.
+
+
+Graph cuts and efficient ND image segmentation.
+
+
+International Journal of Computer Vision, 70(2), 2006.
+
+
+
+ 
+
+[6]
+
+J. C. Caicedo, J. Roth, A. Goodman, T. Becker, K. W. Karhohs, M. Broisin,
+C. Molnar, C. McQuin, S. Singh, F. J. Theis, and A. E. Carpenter.
+
+
+Evaluation of deep learning strategies for nucleus segmentation in
+fluorescence images.
+
+
+Cytometry Part A, 95(9):952–965, 2019.
+
+
+
+ 
+
+[7]
+
+J. Cheng, J. C. Rajapakse, et al.
+
+
+Segmentation of clustered nuclei with shape markers and marking
+function.
+
+
+IEEE Trans. on Biomedical Eng., 56(3), 2009.
+
+
+
+ 
+
+[8]
+
+F. Chollet et al.
+
+
+Keras.
+
+
+https://keras.io, 2015.
+
+
+
+ 
+
+[9]
+
+Ö. Çiçek, A. Abdulkadir, S. S. Lienkamp, T. Brox, and
+O. Ronneberger.
+
+
+3D U-Net: learning dense volumetric segmentation from sparse
+annotation.
+
+
+In MICCAI, 2016.
+
+
+
+ 
+
+[10]
+
+Á. González.
+
+
+Measurement of areas on a sphere using Fibonacci and
+latitude–longitude lattices.
+
+
+Mathematical Geosciences, 42(1), 2010.
+
+
+
+ 
+
+[11]
+
+K. He, G. Gkioxari, P. Dollár, and R. Girshick.
+
+
+Mask R-CNN.
+
+
+In ICCV, 2017.
+
+
+
+ 
+
+[12]
+
+K. He, X. Zhang, S. Ren, and J. Sun.
+
+
+Deep residual learning for image recognition.
+
+
+In CVPR, 2016.
+
+
+
+ 
+
+[13]
+
+E. Jones, T. Oliphant, P. Peterson, et al.
+
+
+SciPy: Open source scientific tools for Python.
+
+
+http://www.scipy.org, 2001.
+
+
+
+ 
+
+[14]
+
+H. W. Kuhn.
+
+
+The Hungarian method for the assignment problem.
+
+
+Naval Research Logistics, 2(1-2):83–97, 1955.
+
+
+
+ 
+
+[15]
+
+F. Long, H. Peng, X. Liu, S. K. Kim, and E. Myers.
+
+
+A 3D digital atlas of C. elegans and its application to
+single-cell analyses.
+
+
+Nature Methods, 6(9), 2009.
+
+
+
+ 
+
+[16]
+
+R. A. Lotufo, A. X. Falcao, and F. A. Zampirolli.
+
+
+IFT-Watershed from gray-scale marker.
+
+
+In XV Brazilian Symp. on Comp. Graphics and Image Processing,
+Oct 2002.
+
+
+
+ 
+
+[17]
+
+E. Meijering.
+
+
+Cell segmentation: 50 years down the road.
+
+
+IEEE Signal Processing Magazine, 29(5), 2012.
+
+
+
+ 
+
+[18]
+
+J. Redmon, S. Divvala, R. Girshick, and A. Farhadi.
+
+
+You only look once: Unified, real-time object detection.
+
+
+In CVPR, 2016.
+
+
+
+ 
+
+[19]
+
+S. Ren, K. He, R. Girshick, and J. Sun.
+
+
+Faster R-CNN: Towards real-time object detection with region
+proposal networks.
+
+
+In NIPS, 2015.
+
+
+
+ 
+
+[20]
+
+J. Schindelin, I. Arganda-Carreras, E. Frise, V. Kaynig, M. Longair,
+T. Pietzsch, S. Preibisch, C. Rueden, S. Saalfeld, B. Schmid, J.-Y. Tinevez,
+D. J. White, V. Hartenstein, K. Eliceiri, P. Tomancak, and A. Cardona.
+
+
+Fiji: an open-source platform for biological-image analysis.
+
+
+Nature Methods, 9, 2012.
+
+
+
+ 
+
+[21]
+
+U. Schmidt, M. Weigert, C. Broaddus, and G. Myers.
+
+
+Cell detection with star-convex polygons.
+
+
+In MICCAI, 2018.
+
+
+
+ 
+
+[22]
+
+V. Ulman, M. Maška, K. E. Magnusson, O. Ronneberger, C. Haubold,
+N. Harder, P. Matula, P. Matula, D. Svoboda, M. Radojevic, et al.
+
+
+An objective comparison of cell-tracking algorithms.
+
+
+Nature Methods, 14(12), 2017.
+
+
+
+ 
+
+[23]
+
+S. van der Walt, J. L. Schönberger, J. Nunez-Iglesias, F. Boulogne,
+J. D. Warner, N. Yager, E. Gouillart, T. Yu, and the scikit-image
+contributors.
+
+
+scikit-image: image processing in Python.
+
+
+PeerJ, 2:e453, 6 2014.
+
+
+
+ 
+
+[24]
+
+D. A. Van Valen, T. Kudo, K. M. Lane, D. N. Macklin, N. T. Quach, M. M.
+DeFelice, I. Maayan, Y. Tanouchi, E. A. Ashley, and M. W. Covert.
+
+
+Deep learning automates the quantitative analysis of individual cells
+in live-cell imaging experiments.
+
+
+PLoS Computational Biology, 12(11), 2016.
+
+
+
+ 
+
+[25]
+
+W. Xie, J. A. Noble, and A. Zisserman.
+
+
+Microscopy cell counting and detection with fully convolutional
+regression networks.
+
+
+Computer methods in biomechanics and biomedical engineering:
+Imaging & Visualization, 6(3), 2018.
+
+
+
+ 
+
+[26]
+
+Z. Xu, Z. Wu, and J. Feng.
+
+
+CFUN: Combining Faster R-CNN and U-net network for efficient
+whole heart segmentation.
+
+
+arXiv:1812.04914, 2018.
+
+
+
+ 
+
+[27]
+
+Z. Zhao, L. Yang, H. Zheng, I. H. Guldner, S. Zhang, and D. Z. Chen.
+
+
+Deep learning based instance segmentation in 3D biomedical images
+using weak annotation.
+
+
+In MICCAI, 2018.
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+

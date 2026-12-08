@@ -1,0 +1,43 @@
+manuscript: paper.md
+sources_dir: sources
+claims:
+  - id: R1
+    location: "Results, Consistent performance gains (paper.md, line 55)"
+    claim: "For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure."
+    reference: "12"
+    quote: "Cellpose (Platynereis-Nuclei-CBG) 3.6 0.971 0.971 0.966 0.957 0.931 0.872 0.700 0.299 0.009"
+    source: arxiv_2101.10033.txt
+    priority: load-bearing
+    outcome: partial
+  - id: R2
+    location: "Materials and Methods, Core Architecture (paper.md, line 127)"
+    claim: "both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]]"
+    reference: "28"
+    quote: "The U-VixLSTM exhibits superior performance compared to the state-of-the-art networks in the publicly available Synapse, ISIC and ACDC datasets."
+    source: arxiv_2406.16993.txt
+    priority: load-bearing
+    outcome: partial
+  - id: R3
+    location: "Discussion (paper.md, line 67)"
+    claim: "FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods [[38]]."
+    reference: "38"
+    quote: "One of the main differences in our proposal is that we do not remove the mean prior to normalization."
+    source: arxiv_1911.09737.txt
+    priority: load-bearing
+    outcome: partial
+  - id: R4
+    location: "Introduction (paper.md, line 13)"
+    claim: "StarDist-3D represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to the data, with final shapes obtained via non-maximum suppression [[21], [22]]."
+    reference: "22"
+    quote: "we use rays that are approximately evenly distributed on an ellipsoid representative of the objects in a dataset."
+    source: arxiv_1908.03636.txt
+    priority: load-bearing
+    outcome: partial   # skeptic subagent: 'fitted' too strong; ellipsoid scaled by median bounding-box size
+  - id: R5
+    location: "Discussion (paper.md, line 73)"
+    claim: "Regressing 97 parameters per voxel requires downsampling the image by a factor of 4 to fit the model into GPU memory."
+    reference: "22"
+    quote: "We predict at a grid half the spatial resolution of the input image, except for the anisotropic Z axis of Parhyale."
+    source: arxiv_1908.03636.txt
+    priority: load-bearing
+    outcome: rejected

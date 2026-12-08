@@ -1,0 +1,26 @@
+manuscript: paper.md
+claims:
+  - id: R1
+    location: "Results, Consistent performance gains (paper.md, line 55)"
+    claim: "For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure."
+    reference: "12"
+    source: arxiv:2101.10033
+    priority: load-bearing
+  - id: R2
+    location: "Materials and Methods, Core Architecture (paper.md, line 127)"
+    claim: "both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]]"
+    reference: "28"
+    source: arxiv:2406.16993
+    priority: load-bearing
+  - id: R3
+    location: "Discussion (paper.md, line 67)"
+    claim: "FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods [[38]]."
+    reference: "38"
+    source: arxiv:1911.09737
+    priority: load-bearing
+  - id: R4
+    location: "Introduction (paper.md, line 13)"
+    claim: "StarDist-3D represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to the data, with final shapes obtained via non-maximum suppression [[21], [22]]."
+    reference: "22"
+    source: arxiv:1908.03636
+    priority: load-bearing

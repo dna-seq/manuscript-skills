@@ -1,0 +1,52 @@
+{
+  "seats": [
+    {
+      "seat": "evidence-statistics",
+      "workspace": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/seats/evidence-statistics",
+      "brief": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/briefs/evidence-statistics.md",
+      "modules": [
+        "software-and-methods"
+      ],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "domain-questions.md"
+      ]
+    },
+    {
+      "seat": "skeptic",
+      "workspace": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/seats/skeptic",
+      "brief": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/briefs/skeptic.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md"
+      ]
+    },
+    {
+      "seat": "champion",
+      "workspace": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/seats/champion",
+      "brief": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/briefs/champion.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md"
+      ]
+    }
+  ],
+  "figures": 5,
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 5 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

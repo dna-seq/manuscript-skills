@@ -1,0 +1,16 @@
+{"dismissed": [
+ {"summary": "The scan's 'Serious' finding that the DOI of reference 39 does not resolve", "why": "The scan cut the DOI at its parenthesis (10.1016/s0031-8914(34); the full DOI 10.1016/s0031-8914(34)80259-5 resolves to Zernike's 1934 paper, which Crossref matched with 100% of the title. The real fault, the author given as 'von', is IC-24."},
+ {"summary": "The scan's finding that the text cites reference [128], beyond the 49 entries", "why": "'[128]' is a crop size written in citation brackets ('[[7], [1], [1]]: [128, 128, 128]'), not a citation; the formatting itself is IC-23."},
+ {"summary": "Three references flagged as unverified with no close Crossref match (Xiao 2021, Canterakis 1999, Sabour 2017)", "why": "Known conference papers (NeurIPS 2021, SCIA 1999, NeurIPS 2017) that Crossref does not index; the missing identifiers are folded into IC-24 as minor."},
+ {"summary": "guard.py's pairing of the Abstract's 'state-of-the-art' with a Methods sentence about Scherr et al.", "why": "The flag on 'state-of-the-art' is right (IC-4); the body sentence it was compared with is unrelated."},
+ {"summary": "Stock phrases ('not only ... but also') and style-word density", "why": "Two uses in 5,000 words do not impair clarity; not reported."},
+ {"summary": "Claim that EmbedSeg benchmarked an earlier Cellpose on Platynereis without the failure", "why": "Supported: EmbedSeg's table gives Cellpose (Platynereis-Nuclei-CBG) 0.971 at the lowest threshold; used as evidence in IC-3."}
+],
+"not_checked": [
+ {"check": "Tables 1-3 and Figures 1-5", "why": "Only captions are in the reading copy", "leaves_open": "Every per-threshold score, the percentage leads as computed, and whether the figures show what the text says"},
+ {"check": "Supplementary file 1", "why": "Not supplied (a PDF link only)", "leaves_open": "Baseline settings and the GPU-pipeline ablation"},
+ {"check": "Text against code (code-claims ledger)", "why": "The repository was not cloned for this run", "leaves_open": "Whether the code does what the Methods describe, and how runtimes or scores were measured"},
+ {"check": "Live eLife policy pages (policy_watch.py)", "why": "Not opened in this run; catalogue facts used", "leaves_open": "Changes since 2026-11-15; eLife's software licence policy"},
+ {"check": "Random sample of cited sentences (sample_claims.py)", "why": "Only five load-bearing citations were checked, for time", "leaves_open": "The support of the other cited sentences"},
+ {"check": "Identity and retraction status of references 3, 43, 49", "why": "arXiv did not answer", "leaves_open": "Whether those entries are correct"}
+]}

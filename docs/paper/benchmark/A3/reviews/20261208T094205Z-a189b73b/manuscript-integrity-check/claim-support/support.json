@@ -1,0 +1,226 @@
+{
+  "claims_file": "../../docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-integrity-check/claim-support/claims.yaml",
+  "online": false,
+  "cache_dir": "../../docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-integrity-check/claim-support/sources",
+  "summary": {
+    "source_unavailable": 0,
+    "quote_not_found": 0,
+    "polarity_mismatch": 0,
+    "numbers_missing": 2,
+    "quote_located": 3,
+    "claims": 5,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 4
+  },
+  "results": [
+    {
+      "id": "R1",
+      "location": "Results, Consistent performance gains (paper.md, line 55)",
+      "reference": "12",
+      "claim": "For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure.",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Cellpose (Platynereis-Nuclei-CBG) 3.6 0.971 0.971 0.966 0.957 0.931 0.872 0.700 0.299 0.009",
+      "match": "exact",
+      "source": {
+        "given": "arxiv_2101.10033.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 42574,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": ".8} ap0.9\\text{ap}_{0.9} mouseorganoidcellscbg cellpose (mouseorganoidcellscbg) 3.6 0.217 0.214 0.212 0.210 0.203 0.197 0.183 0.146 0.042 stardist-3d 20 0.988 0.982 0.982 0.982 0.973 0.970 0.958 0.774 0.052 embedseg (ours) 7 0.988 0.982 0.982 0.982 0.973 0.973 0.973 0.970 0.929 platynereisnucleicbg cellpose (platynereisnucleicbg) 3.6 0.971 0.971 0.966 0.957 0.931 0.872 0.700 0.299 0.009 stardist-3d 20 0.973 0.969 0.966 0.966 0.937 0.910 0.736 0.246 0.002 embedseg (ours) 7 0.982 0.982 0.982 0.975 0.964 0.932 0.804 0.361 0.004 mouseskullnucleicbg cellpose (mouseskullnucleicbg) 3.6 0.613 0.587 0.587 0.563 0.515 0.471 0.389 0.316 0.064 stardist-3d 20 0.468 0.468 0.400 0.358 0.264 0.13",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R2",
+      "location": "Materials and Methods, Core Architecture (paper.md, line 127)",
+      "reference": "28",
+      "claim": "both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]]",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The U-VixLSTM exhibits superior performance compared to the state-of-the-art networks in the publicly available Synapse, ISIC and ACDC datasets.",
+      "match": "exact",
+      "source": {
+        "given": "arxiv_2406.16993.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 58212,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the uvixlstm exhibits superior performance compared to the stateoftheart networks in the publicly available synapse, isic and acdc datasets.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R3",
+      "location": "Discussion (paper.md, line 67)",
+      "reference": "38",
+      "claim": "FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods [[38]].",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "One of the main differences in our proposal is that we do not remove the mean prior to normalization.",
+      "match": "exact",
+      "source": {
+        "given": "arxiv_1911.09737.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 49178,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "3"
+        ],
+        "found": [],
+        "missing": [
+          "3"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "one of the main differences in our proposal is that we do not remove the mean prior to normalization.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R4",
+      "location": "Introduction (paper.md, line 13)",
+      "reference": "22",
+      "claim": "StarDist-3D represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to the data, with final shapes obtained via non-maximum suppression [[21], [22]].",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "we use rays that are approximately evenly distributed on an ellipsoid representative of the objects in a dataset.",
+      "match": "exact",
+      "source": {
+        "given": "arxiv_1908.03636.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 32319,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "to obtain a faithful shape model, we use rays that are approximately evenly distributed on an ellipsoid representative of the objects in a dataset.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R5",
+      "location": "Discussion (paper.md, line 73)",
+      "reference": "22",
+      "claim": "Regressing 97 parameters per voxel requires downsampling the image by a factor of 4 to fit the model into GPU memory.",
+      "priority": "load-bearing",
+      "outcome": "rejected",
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "We predict at a grid half the spatial resolution of the input image, except for the anisotropic Z axis of Parhyale.",
+      "match": "exact",
+      "source": {
+        "given": "arxiv_1908.03636.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 32319,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "97",
+          "4"
+        ],
+        "found": [],
+        "missing": [
+          "97",
+          "4"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we predict at a grid half the spatial resolution of the input image, except for the anisotropic z axis of parhyale.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

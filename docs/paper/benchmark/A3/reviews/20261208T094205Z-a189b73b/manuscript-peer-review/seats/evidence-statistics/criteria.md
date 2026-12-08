@@ -1,0 +1,10 @@
+# Criteria (evidence-statistics + reproducibility), written before reading the manuscript
+
+C1. The benchmark lacks the obvious comparator(s) or a simple baseline (default settings, a naive rule, a single-model or single-prompt approach), or comparators are run unfairly (different data, versions, tuning effort, hardware), so a claim of superiority or usefulness is not supported.
+C2. Leakage, circularity or selection in the evaluation: test data overlapping with data used to build, tune or design the tool, labels derived from the tool's own output, or cherry-picked examples, so headline performance may be inflated.
+C3. Headline numbers lack uncertainty, sample sizes, effect sizes or the number of tests, or counts are inconsistent between abstract, results, tables and figures, so the size and reliability of the result cannot be judged.
+C4. Claims about use (speed, scalability, accuracy, generality across data types or organisms) go beyond what was measured; negative results or failure modes are not reported with the same care as successes.
+C5. Another group could not repeat the work: software version not archived, parameters, seeds, environment, data accessions or versions missing, or the main table/figure cannot be regenerated from what is released.
+C6. Constants, thresholds and curated resources the tool ships (lists, panels, prompts, rule sets) are set without stated reasons or a sensitivity check, or their selection and completeness against the source are not stated.
+C7. Procedures appear only in results (not as rules in methods), or method-stated filters/classifiers have outcomes not reported in results.
+C7: no separate finding; checked Results and Materials and Methods. The ablation results (Table 3, SGG 15%) sit only in Methods, and the switch to zero-shot Cellpose-SAM is a procedure stated only in Results; both are covered in substance by EV-1, EV-8 and EV-9, and moving them (ablations to Results, the comparator-substitution rule to Methods) would be a text fix.

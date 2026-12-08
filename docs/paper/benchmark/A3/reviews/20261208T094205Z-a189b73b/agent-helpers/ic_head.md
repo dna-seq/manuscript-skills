@@ -1,0 +1,7 @@
+# Integrity check: Penumbria (version 1)
+
+**Where the paper stands.** The draft is complete in its sections and reads as a first posted version, so this report treats it as a draft before submission to eLife (Reviewed Preprint, Tools and Resources). Nothing found is a desk-rejection risk on its own, but the evidence does not yet carry several of the Abstract's sentences. The smallest next steps are: report the spread over the three runs and the test-set sizes (IC-5), fix the zebrafish volume count and deposit that dataset (IC-1, IC-2), and decide for each of four Abstract claims whether to add the evidence or narrow the wording (IC-3, IC-4, IC-9, IC-12). The ablations of both new layers need a table in the Results (IC-6, IC-7, IC-22).
+
+This run was report only: nothing in paper.md was changed, by the caller's instruction. The tables and figures were not available to this run (only their captions), and neither was Supplementary file 1, so every number below is checked against the text alone.
+
+What was recomputed by hand: the Abstract, Introduction, Results and Discussion state the benchmark consistently with each other (a 38.1% lead on Mouse Skull, 9.5% on Platynereis, 22% on zebrafish, a tie at 0.443 on Parhyale; "9%-38%" in the Discussion matches those three). The Abstract's 1,543 neurons agree with the Methods. The automated numbers check found nothing it could test, which for a benchmark paper without its tables means nothing to test, not a clean result.

@@ -1,0 +1,117 @@
+{
+  "path": "docs/paper/benchmark/A3/paper.md",
+  "online": true,
+  "final": false,
+  "venue": null,
+  "statements": [
+    {
+      "label": "Data availability",
+      "covers": [
+        "data"
+      ],
+      "start": 139,
+      "end": 142,
+      "names": [],
+      "links": [],
+      "in_article": false,
+      "request_route": false,
+      "not_applicable": false
+    },
+    {
+      "label": "Code availability",
+      "covers": [
+        "code"
+      ],
+      "start": 149,
+      "end": 152,
+      "names": [
+        "postnubilaphoebus/Penumbria"
+      ],
+      "links": [
+        "https://github.com/postnubilaphoebus/Penumbria"
+      ],
+      "in_article": false,
+      "request_route": false,
+      "not_applicable": false
+    }
+  ],
+  "identifiers": [
+    {
+      "kind": "github",
+      "family": "GitHub",
+      "role": "code",
+      "value": "postnubilaphoebus/Penumbria",
+      "url": "https://github.com/postnubilaphoebus/Penumbria",
+      "line": 151,
+      "lines": [
+        151
+      ],
+      "excerpt": "\u2026yTorch. Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://gith\u2026",
+      "section": "Code availability",
+      "quote": "Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria) under a non-commercial license.",
+      "span": "https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "resolves",
+      "detail": "public repository",
+      "title": "Penumbria: Advanced 3D cell segmentation for biomedical imaging",
+      "licence": "unrecognised licence file",
+      "flags": [
+        "licence-unrecognised",
+        "no-release"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "check": "empty-statement",
+      "severity": "major",
+      "line": 139,
+      "excerpt": "## Data availability",
+      "message": "It gives no accession, DOI, link or other location, so a reader cannot find the data or code it describes.",
+      "suggestion": "Name where each dataset or the code is (accession, DOI or URL), or state why it cannot be shared and how to apply for access.",
+      "rule": "",
+      "title": "The \u201cData availability\u201d statement names nothing a reader could find",
+      "stage": "final",
+      "section": "Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "span": ""
+    },
+    {
+      "check": "code-unversioned",
+      "severity": "optional",
+      "line": 151,
+      "excerpt": "\u2026yTorch. Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://gith\u2026",
+      "message": "The GitHub repository https://github.com/postnubilaphoebus/Penumbria is cited without a release, tag or commit and without an archived copy, so the code behind the results can change after publication. The repository has no release or tag at all.",
+      "suggestion": "Once the code is final, tag a release for the version used, archive it (Zenodo or Software Heritage) and cite the tag and the DOI.",
+      "rule": "",
+      "title": "The repository postnubilaphoebus/Penumbria is cited without a release, tag or commit",
+      "stage": "final",
+      "section": "Code availability",
+      "quote": "Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria) under a non-commercial license.",
+      "span": "https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria"
+    },
+    {
+      "check": "licence-unrecognised",
+      "severity": "uncertain",
+      "line": 151,
+      "excerpt": "\u2026yTorch. Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://gith\u2026",
+      "message": "GitHub cannot tell which licence the licence file of postnubilaphoebus/Penumbria (https://github.com/postnubilaphoebus/Penumbria) grants.",
+      "suggestion": "Read the licence file and confirm it is an open-source licence that allows reuse.",
+      "rule": "",
+      "title": "The licence of postnubilaphoebus/Penumbria could not be identified",
+      "stage": "final",
+      "section": "Code availability",
+      "quote": "Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria) under a non-commercial license.",
+      "span": "https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria"
+    }
+  ]
+}
