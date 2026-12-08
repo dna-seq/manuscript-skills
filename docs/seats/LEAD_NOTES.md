@@ -83,6 +83,13 @@ file, and the kit's role `classes/lead/LEAD.md`.
   `docs/`; F62-F63 from `docs/paper/measure.py`), stories S1 (evaluation), S2 (software), S3 (failure modes), check
   clean. The choice is asked in `#manuscript-skills>human decisions` (648059174), recommending S2 with S1's gaps.
   Blocked on his pick: then `stories.py choose`, the outline (shown to him), the draft.
+- Anton then asked for papers and one run before the story (648071825, 648073741). Done: 52 candidates
+  (`docs/paper/benchmark/candidates.yaml`), the blind pilot on A3 Penumbria (f97bf6c): 21 referee items, 8 full, 4
+  partly, 9 missed; misses are post-cutoff field knowledge. Story asked again (648090766), S2 + S4 recommended.
+- Next, decided (defects against what the plugin says it does): fix the pilot's struggles (run-log.md: `runs.py
+  exec` lock held through the command, no defender brief, venue-key case in check_findings, scan.py DOI cut at
+  "(", "[128]" read as a citation, number_check finding no constants), then RM6 manuscript-retro (Anton's
+  default stood) reading that same log.
 - Asks for his go now open with a red line and get a copy in `human decisions` (Anton, 2026-12-07).
 
 ## Standing word from the maintainer
