@@ -48,7 +48,7 @@ const REFRESH_MS = 15_000
 const RUN_ID = /\d{8}T\d{6}Z-[0-9a-f]{8}/
 const PROJECT_FILE = '.manuscript-skills.yaml'
 // Stages that write no findings.json of their own (runs.py NO_FINDINGS); the dashboard's inventory is read
-const NO_FINDINGS = new Set(['manuscript-improve', 'manuscript-other-models', 'manuscript-mark-people', 'manuscript-write'])
+const NO_FINDINGS = new Set(['manuscript-improve', 'manuscript-other-models', 'manuscript-mark-people', 'manuscript-write', 'manuscript-retro'])
 
 const view = atom({ plugin: 'manuscript-skills', key: 'view' } as const, null)
 const problem = atom({ plugin: 'manuscript-skills', key: 'problem' } as const, null)

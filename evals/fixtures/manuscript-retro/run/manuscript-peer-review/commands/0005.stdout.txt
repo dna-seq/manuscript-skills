@@ -1,0 +1,21 @@
+{
+  "workspace": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/defender",
+  "findings_to_answer": 45,
+  "ids": "docs/paper/benchmark/A3/reviews/20261208T094205Z-a189b73b/manuscript-peer-review/defence-ids.json",
+  "dropped_before_defence": {
+    "EV-21": "The tables and figure images are missing only from the benchmark reading copy (captions only), not from the authors' manuscript; no claim consequence for the paper."
+  },
+  "files": [
+    "manuscript.md",
+    "figures/index.md",
+    "findings-to-answer.json"
+  ],
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 5 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

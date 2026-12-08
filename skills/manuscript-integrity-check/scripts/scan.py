@@ -499,7 +499,10 @@ MODEL_VERSION = re.compile(
     re.IGNORECASE,
 )
 
-DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\"<>)\],;]+)", re.IGNORECASE)
+# A DOI may hold a balanced pair of brackets (10.1016/s0031-8914(34)80259-5, Physica 1934): the pilot's scan cut it
+# at "(" and reported a correct DOI as unresolvable. A bracket that closes one opened before the DOI still ends it.
+DOI_BODY = r"[^\s\"<>()\],;]+(?:\([^\s()\"<>]*\)[^\s\"<>()\],;]*)*"
+DOI_RE = re.compile(rf"\b(10\.\d{{4,9}}/{DOI_BODY})", re.IGNORECASE)
 PMID_RE = re.compile(r"\bPMID:?\s*(\d{1,9})\b", re.IGNORECASE)
 # New-style ids (2101.00001), and old-style ones (hep-th/9901001, math.GT/0309136) after "arXiv:".
 ARXIV_RE = re.compile(r"\barXiv\W{0,3}(\d{4}\.\d{4,5})(?:v\d+)?\b|arxiv\.org/abs/(\d{4}\.\d{4,5})|"
@@ -521,12 +524,23 @@ NOT_AUTHORS = {"january", "february", "march", "april", "may", "june", "july", "
                "dec", "spring", "summer", "autumn", "fall", "winter"}
 PAREN_GROUP_RE = re.compile(r"\(([^()]*?(?:19|20)\d{2}[a-z]?[^()]*)\)")
 NUMERIC_CITE_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
+
+
+def _value_list(line: str, m: re.Match) -> bool:
+    """A bracketed list of values, not citations: "[128, 128, 128]" (a number repeated), "[[7], [1], [1]]" (brackets
+    inside brackets), "size: [64, 64]" or "= [3, 4, 12]". The A3 pilot read crop sizes as a citation of reference 128."""
+    numbers = re.findall(r"\d+", m.group(1))
+    if len(numbers) != len(set(numbers)):
+        return True
+    before = line[:m.start()]
+    inside = before.count("[") > before.count("]")
+    return inside or before.rstrip().endswith((":", "=", "×"))
 # Superscript numbers as citations, as guard.py reads them: "ageing<sup>2,3</sup>", "ageing.^4^"; never an exponent
 # ("R<sup>2</sup>", "cm^2^", "10<sup>-9</sup>"), which follows a short symbol or a digit.
 SUP_CITE_RE = re.compile(r"(?:(?<=[^\W\d_]{3})|(?<=[.,;:)\]\s]))(?:<sup>\s*(\d+(?:\s*[-–—,]\s*\d+)*)\s*</sup>"
                          r"|\^(\d+(?:[-–—,]\d+)*)\^)", re.IGNORECASE)
 # A DOI link written "https://doi.org:10.1038/..." (a colon for the slash), which opens nothing.
-DOI_COLON_LINK = re.compile(r"https?://(?:dx\.|www\.)?doi\.org:(10\.\d{4,9}/[^\s\"<>)\],;]+)", re.IGNORECASE)
+DOI_COLON_LINK = re.compile(rf"https?://(?:dx\.|www\.)?doi\.org:(10\.\d{{4,9}}/{DOI_BODY})", re.IGNORECASE)
 REF_HEADING = re.compile(r"^#{1,6}\s*\**\s*(?:\d+\.?\s*)?(references|bibliography|literature cited|works cited)\b"
                          # a bold label alone on its line, as a Word export writes the heading: "**References**"
                          r"|^\*\*\s*(references|bibliography|literature cited|works cited)\s*:?\s*\*\*\s*:?$",
@@ -1258,6 +1272,8 @@ def _citation_consistency(body: list[tuple[int, str]], refs: list[Reference]) ->
         for m in NARRATIVE_CITE_RE.finditer(line):
             narrative |= set(_name_words(m.group(1)))
         for m in [*NUMERIC_CITE_RE.finditer(line), *SUP_CITE_RE.finditer(line)]:
+            if m.re is NUMERIC_CITE_RE and _value_list(line, m):
+                continue
             for part in re.split(r"[,\s]+", m.group(1) or m.group(2)):
                 bounds = [int(x) for x in re.split(r"[-–]", part) if x.strip().isdigit()]
                 numeric_max = max([numeric_max, *bounds])

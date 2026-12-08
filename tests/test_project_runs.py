@@ -425,6 +425,32 @@ def test_killing_a_real_command_preserves_partial_output_and_attempt_metadata(ma
     assert output.read_text() == 'partial output\n'
 
 
+@pytest.mark.skipif(os.name != 'posix', reason='Uses POSIX process-group termination.')
+def test_a_slow_command_never_blocks_another_exec(manuscript: Path, monkeypatch) -> None:
+    """The A3 pilot (0.78.0): exec held the run's lock for a 9-minute online scan, and every other recorded command
+    gave up after 60 s with "Run is busy". The lock now covers only the two manifest writes."""
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    monkeypatch.setattr(runs, 'LOCK_WAIT', 2)
+    slow = subprocess.Popen([sys.executable, str(SCRIPTS/'runs.py'), 'exec', str(run), '--skill', 'manuscript-prose-edit',
+                             '--', sys.executable, '-c', "import time; print('slow', flush=True); time.sleep(30)"],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+    try:
+        output = run/'manuscript-prose-edit/commands/0001.stdout.txt'
+        deadline = time.monotonic()+10
+        while time.monotonic() < deadline and not (output.exists() and 'slow' in output.read_text()):
+            time.sleep(0.02)
+        assert 'slow' in output.read_text()
+        result = runner.invoke(runs.app, ['exec', str(run), '--skill', 'manuscript-prose-edit', '--', sys.executable, '-c', "print('fast')"])
+        assert result.exit_code == 0, (result.output, result.exception)
+        commands = runs.read(run)['skills']['manuscript-prose-edit']['commands']
+        assert [(c['attempt'], c['state']) for c in commands] == [(1, 'running'), (2, 'finished')]
+        assert (run/'manuscript-prose-edit/commands/0002.stdout.txt').read_text() == 'fast\n'
+    finally:
+        os.killpg(slow.pid, signal.SIGKILL)
+        slow.communicate(timeout=5)
+
+
 def test_exec_runs_where_it_was_called_so_relative_paths_resolve_for_the_caller(tmp_path, monkeypatch) -> None:
     """The 2026-10-22 run: a relative script path resolved against the project folder and failed."""
     import importlib.util, json, sys

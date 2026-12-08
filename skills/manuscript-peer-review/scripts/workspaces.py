@@ -539,6 +539,25 @@ def seats(
                            "warnings": prepared.warnings}, indent=2, ensure_ascii=False))
 
 
+def defender_brief(workspace: Path, files: list[str]) -> str:
+    """The defender brief of references/adjudication.md ("The defender brief"), filled with the workspace and its files.
+    The A3 pilot's coordinator had no brief to give and wrote one from section 5 by hand."""
+    text = (Path(__file__).resolve().parents[1] / "references" / "adjudication.md").read_text(encoding="utf-8")
+    section = re.search(r"^### The defender brief\n(.*?)(?=^#|^[^>\n])", text, re.S | re.M)
+    if not section:
+        raise Refused("references/adjudication.md has no quoted brief under \"The defender brief\".")
+    quoted = [line[2:] if line.startswith("> ") else line.lstrip(">") for line in section.group(1).splitlines()]
+    body = "\n".join(quoted).strip()
+    paragraphs = [" ".join(l.strip() for l in p.splitlines()) if not re.match(r"\s*\d+\.", p) else
+                  re.sub(r"\n\s+", " ", p) for p in body.split("\n\n")]
+    named = ", ".join(f"`{f}`" for f in files)
+    out = "\n\n".join(paragraphs).replace("{workspace}", workspace.resolve().as_posix()).replace("{files}", named)
+    left = re.findall(r"\{[a-z_]+\}", out)
+    if left:
+        raise Refused(f"The defender brief in references/adjudication.md has a placeholder this script does not fill: {left[0]}")
+    return out + "\n"
+
+
 @app.command()
 def defender(
     work: Annotated[Path, typer.Argument(file_okay=False, help="This skill's folder in the run")],
@@ -570,6 +589,9 @@ def defender(
             (workspace / "findings-to-answer.json").write_text(
                 json.dumps({"findings": packet}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             attempt = workspace.name.removeprefix("defender")
+            brief = work / "briefs" / f"defender{attempt}.md"
+            brief.parent.mkdir(parents=True, exist_ok=True)
+            brief.write_text(defender_brief(workspace, [*prepared.listing(), "findings-to-answer.json"]), encoding="utf-8")
             ids = work / f"defence-ids{attempt}.json"
             ids.write_text(json.dumps({"seed": seed, "findings": findings.name, "map": mapping,
                                        "dropped_before_defence": dropped}, indent=2, ensure_ascii=False) + "\n",
@@ -577,10 +599,58 @@ def defender(
     except Refused as exc:
         refuse(str(exc))
         return
-    typer.echo(json.dumps({"workspace": str(workspace.resolve()), "findings_to_answer": len(packet),
+    typer.echo(json.dumps({"workspace": str(workspace.resolve()), "brief": str(brief.resolve()), "findings_to_answer": len(packet),
                            "ids": str(ids.resolve()), "dropped_before_defence": dropped,
                            "files": [*prepared.listing(), "findings-to-answer.json"], "left_out": prepared.left_out,
                            "warnings": prepared.warnings + warnings}, indent=2, ensure_ascii=False))
+
+
+@app.command()
+def merge(
+    work: Annotated[Path, typer.Argument(file_okay=False, exists=True, help="This skill's folder in the run")],
+    seats: Annotated[list[str], typer.Argument(help="The seats' workspace names under WORK/seats (evidence-statistics, skeptic@codex, ...)")],
+    replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.merged.json")] = False,
+) -> None:
+    """The seats' findings.json files as one, WORK/findings.merged.json: each finding and strength with its `seat`,
+    each seat's `report` in `reports`. Ids are kept as written; one without its seat's prefix is listed, to renumber.
+    (The A3 pilot's coordinator wrote this merge itself.)"""
+    out = work / "findings.merged.json"
+    if out.exists() and not replace:
+        refuse(f"{out} exists; pass --replace to write over it.")
+        return
+    merged: dict = {"findings": [], "strengths": [], "reports": []}
+    summary, unprefixed, missing = {}, [], []
+    for name in seats:
+        path = work / "seats" / name / "findings.json"
+        if not path.is_file():
+            missing.append(name)
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            refuse(f"{path} is not JSON: {exc}")
+            return
+        data = {"findings": data} if isinstance(data, list) else data
+        seat = name.split("@")[0]
+        for f in data.get("findings") or []:
+            f.setdefault("seat", seat)
+            if not re.match(r"[A-Z]{2}[A-Z]?-\d+$", str(f.get("id") or "")):
+                unprefixed.append(f"{name}: {f.get('id')}")
+            merged["findings"].append(f)
+        for st in data.get("strengths") or []:
+            st.setdefault("seat", seat)
+            merged["strengths"].append(st)
+        report = data.get("report")
+        if report:
+            merged["reports"].append({**report, "seat": report.get("seat") or seat})
+        summary[name] = {"findings": len(data.get("findings") or []), "strengths": len(data.get("strengths") or []),
+                         "report": bool(report)}
+    if missing:
+        refuse(f"No findings.json for: {', '.join(missing)} (looked in {work / 'seats'}).")
+        return
+    out.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    typer.echo(json.dumps({"merged": str(out.resolve()), "seats": summary, "ids_without_prefix": unprefixed},
+                          indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

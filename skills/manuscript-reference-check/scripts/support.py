@@ -298,7 +298,8 @@ def secondary_markers(context: str) -> list[str]:
 # --------------------------------------------------------------------------------------------------
 
 SCI_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)x10(-?)(\d+)\b|(?<![\w.])(\d+(?:\.\d+)?)e(-?)(\d+)\b")
-NUM_RE = re.compile(r"(?<![\w.])(?<![a-z]-)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?!\d)")
+# "3D" and "2d" name dimensions, not numbers the passage must hold (the A3 pilot: "3" flagged from "3D").
+NUM_RE = re.compile(r"(?<![\w.])(?<![a-z]-)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?!\d)(?![dD](?![A-Za-z]))")
 CITATION_MARKERS = [
     re.compile(r"\[\s*\d+(?:\s*[-\u2013,]\s*\d+)*\s*\]"),                               # [3], [3-5], [3, 7]
     re.compile(r"\\(?:no)?cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{[^}]*\}"),                   # \citep{key}

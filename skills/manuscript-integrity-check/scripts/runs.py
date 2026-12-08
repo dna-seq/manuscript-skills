@@ -69,7 +69,9 @@ import itertools
 import json
 import posixpath
 import re
+import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -103,6 +105,7 @@ class Role(str, Enum):
     failure = 'failure'
     contradiction = 'contradiction'
     input = 'input'
+    brief = 'brief'  # a seat's, reader's or the defender's brief, registered as the workflow says
     other = 'other'
 
 
@@ -161,7 +164,7 @@ HANDOVER = {'dashboard': (DASHBOARD, '.dashboard', True),  # regenerated each ru
 # name in older runs), other-models' seats report into the panel that ran them, mark-people writes a people list,
 # and the coordinator's findings are the dashboard's adjudicated inventory, which final validation requires.
 NO_FINDINGS = {'manuscript-dashboard', 'manuscript-visualize', 'manuscript-other-models', 'manuscript-mark-people',
-               'manuscript-write',
+               'manuscript-write', 'manuscript-retro',
                'manuscript-improve'}
 # A stage finished with one of these, and its reason, is the recorded reason an improvement run lacks a deliverable.
 EXCUSED = {'partial', 'blocked', 'not_run'}
@@ -176,24 +179,53 @@ T = TypeVar('T')
 LOCK_WAIT = 60
 
 
+class writer_lock:
+    """The run's writer lock, held only while the manifest is read and written. Waits up to LOCK_WAIT seconds for a
+    concurrent writer; never loses a manifest update or overwrites an attempt."""
+
+    def __init__(self, run: Path, name: str):
+        self.run, self.name = run, name
+        self.lock = FileLock(run / '.writer.lock', timeout=LOCK_WAIT)
+
+    def __enter__(self) -> None:
+        try:
+            self.lock.acquire()
+        except Timeout as exc:
+            typer.echo(f"Run is busy: {self.run}. Another writer held it for {LOCK_WAIT} s; retry once it finishes. "
+                       "No evidence was overwritten.", err=True)
+            raise typer.Exit(3) from exc
+        if self.name not in WHEN_PACKED and read(self.run).get('packed'):
+            self.lock.release()
+            typer.echo(f"This run's evidence is packed in {ARCHIVE}; run `runs.py unpack {self.run}` before "
+                       "adding to it. Nothing was changed.", err=True)
+            raise typer.Exit(3)
+
+    def __exit__(self, *exc: object) -> None:
+        self.lock.release()
+
+
 def serialized(function: Callable[P, T]) -> Callable[P, T]:
-    """Wait up to LOCK_WAIT seconds for a concurrent writer; never lose a manifest update or overwrite an attempt."""
+    """Run the whole command under the run's writer lock (a manifest write; `exec` takes the lock itself, only
+    around its two writes, so a long command never blocks the run)."""
     @wraps(function)
     def call(*args: P.args, **kwargs: P.kwargs) -> T:
         arguments = inspect.signature(function).bind(*args, **kwargs).arguments
-        run = arguments['run'].resolve()
-        try:
-            with FileLock(run / '.writer.lock', timeout=LOCK_WAIT):
-                if function.__name__ not in WHEN_PACKED and read(run).get('packed'):
-                    typer.echo(f"This run's evidence is packed in {ARCHIVE}; run `runs.py unpack {run}` before "
-                               "adding to it. Nothing was changed.", err=True)
-                    raise typer.Exit(3)
-                return function(*args, **kwargs)
-        except Timeout as exc:
-            typer.echo(f"Run is busy: {run}. Another writer held it for {LOCK_WAIT} s; retry once it finishes. No evidence "
-                       "was overwritten.", err=True)
-            raise typer.Exit(3) from exc
+        with writer_lock(arguments['run'].resolve(), function.__name__):
+            return function(*args, **kwargs)
     return call
+
+
+def _alive_here(command: dict) -> bool:
+    """Whether a command another `exec` recorded as running is still running on this machine."""
+    if command.get('host') != socket.gethostname() or not command.get('pid'):
+        return False
+    try:
+        os.kill(int(command['pid']), 0)
+    except ProcessLookupError:
+        return False
+    except (PermissionError, OSError, ValueError, OverflowError):
+        return True
+    return True
 
 
 PLUGIN_ROOT = Path(__file__).resolve().parents[3]
@@ -845,51 +877,65 @@ def add(run: Path, skill: Annotated[str, typer.Option('--skill')],
 
 
 @app.command('exec', context_settings={'allow_extra_args': True, 'ignore_unknown_options': True})
-@serialized
 def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('--skill')], cwd: Path | None = None) -> None:
     """Capture a real command: exec RUN --skill NAME -- PROGRAM ARGS. Preserve failures and return its exit code.
 
     The command runs where exec was called, so relative paths mean what they mean to the caller; --cwd
-    runs it elsewhere. The directory is recorded with the attempt."""
+    runs it elsewhere. The directory is recorded with the attempt. The run's lock is held only while the attempt is
+    numbered and while its result is recorded, never while the command runs, so a slow command (an online scan)
+    never blocks the run's other commands."""
     if not ctx.args:
         raise typer.BadParameter('Supply a command after --.')
     run = run.resolve()
-    data = read(run)
-    entry = ensure_skill(data, skill)
-    folder = run / skill / 'commands'
-    folder.mkdir(parents=True, exist_ok=True)
-    known = {item['path'] for item in entry['artifacts']}
-    previous = sorted(folder.glob('*.txt'))
-    for command in entry['commands']:
-        if command.get('state') == 'running':
+    working = (cwd or Path.cwd()).resolve()
+    with writer_lock(run, 'execute'):
+        data = read(run)
+        entry = ensure_skill(data, skill)
+        folder = run / skill / 'commands'
+        folder.mkdir(parents=True, exist_ok=True)
+        known = {item['path'] for item in entry['artifacts']}
+        running = set()
+        for command in entry['commands']:
+            if command.get('state') != 'running':
+                continue
+            if _alive_here(command):
+                running.update(command.get('outputs') or [])
+                continue
             command['state'] = 'interrupted'
             entry['issues'].append({'kind': 'interrupted_attempt', 'message': f"Prior command attempt {command['attempt']} has no completion record; its original exit status is unknown.", 'recorded_at': now()})
-    for output in previous:
-        relative = output.relative_to(run).as_posix()
-        if relative not in known:
-            artifact(run, data, skill, output, 'check', f'commands/{output.name}', allow_empty=True)
-            entry['issues'].append({'kind': 'interrupted_attempt', 'message': f"Recovered an unregistered command log: {relative}; original exit status is unknown.", 'recorded_at': now()})
-    numbers = [int(p.name.split('.')[0]) for p in previous if p.name.split('.')[0].isdigit()]
-    number = max([len(entry['commands']), *numbers]) + 1
-    working = (cwd or Path.cwd()).resolve()
-    stdout_path, stderr_path = (folder / f'{number:04d}.{label}.txt' for label in ('stdout', 'stderr'))
-    command = {'attempt': number, 'argv': ctx.args, 'cwd': working.as_posix(), 'state': 'running',
-               'exit_code': None, 'outputs': [p.relative_to(run).as_posix() for p in (stdout_path, stderr_path)], 'recorded_at': now()}
-    with stdout_path.open('xb') as stdout, stderr_path.open('xb') as stderr:
-        entry['commands'].append(command)
+        previous = sorted(folder.glob('*.txt'))
+        for output in previous:
+            relative = output.relative_to(run).as_posix()
+            if relative not in known and relative not in running:
+                artifact(run, data, skill, output, 'check', f'commands/{output.name}', allow_empty=True)
+                entry['issues'].append({'kind': 'interrupted_attempt', 'message': f"Recovered an unregistered command log: {relative}; original exit status is unknown.", 'recorded_at': now()})
+        numbers = [int(p.name.split('.')[0]) for p in previous if p.name.split('.')[0].isdigit()]
+        number = max([len(entry['commands']), *numbers]) + 1
+        stdout_path, stderr_path = (folder / f'{number:04d}.{label}.txt' for label in ('stdout', 'stderr'))
+        stdout_path.touch(exist_ok=False)
+        stderr_path.touch(exist_ok=False)
+        entry['commands'].append({'attempt': number, 'argv': ctx.args, 'cwd': working.as_posix(), 'state': 'running',
+                                  'exit_code': None, 'pid': os.getpid(), 'host': socket.gethostname(),
+                                  'outputs': [p.relative_to(run).as_posix() for p in (stdout_path, stderr_path)],
+                                  'recorded_at': now()})
         save(run, data)
+    with stdout_path.open('ab') as stdout, stderr_path.open('ab') as stderr:
         try:
             result = subprocess.run(ctx.args, cwd=working, stdout=stdout, stderr=stderr, check=False)
             code = result.returncode
         except OSError as exc:
             stderr.write(str(exc).encode('utf-8'))
             code = 127
-    for output in (stdout_path, stderr_path):
-        artifact(run, data, skill, output, 'check', f'commands/{output.name}', allow_empty=True)
-    command.update(state='finished', exit_code=code, finished_at=now())
-    if code:
-        entry['issues'].append({'kind': 'command_failure', 'message': f"Command attempt {number} exited {code}; inspect its saved stdout/stderr.", 'recorded_at': now()})
-    save(run, data)
+    with writer_lock(run, 'execute'):
+        data = read(run)
+        entry = ensure_skill(data, skill)
+        command = next(c for c in entry['commands'] if c.get('attempt') == number)
+        for output in (stdout_path, stderr_path):
+            artifact(run, data, skill, output, 'check', f'commands/{output.name}', allow_empty=True)
+        command.update(state='finished', exit_code=code, finished_at=now())
+        if code:
+            entry['issues'].append({'kind': 'command_failure', 'message': f"Command attempt {number} exited {code}; inspect its saved stdout/stderr.", 'recorded_at': now()})
+        save(run, data)
     typer.echo(f"Exit {code}; outputs: {run / skill / 'commands'}")
     raise typer.Exit(code if 0 <= code <= 255 else 1)
 

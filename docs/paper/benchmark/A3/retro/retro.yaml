@@ -1,0 +1,116 @@
+summary: >-
+  The blind A3 pilot (integrity check and referee panel on 0.77.1) finished, but its agent lost minutes to a lock,
+  dismissed four false alarms from our scripts, and wrote four scripts of its own to do what ours left to it.
+  Defects marked fixed_in were fixed in 0.78.0; the rest are open.
+defects:
+  - id: R1
+    kind: blocked
+    cost: time
+    owner: skills/manuscript-integrity-check/scripts/runs.py
+    what: runs.py exec held the run's lock for the whole of a nine-minute online scan, so three other recorded commands gave up after 60 s each.
+    evidence: [G18, G19, G20]
+    fix: Hold the lock only while the attempt is numbered and while its result is recorded.
+    fixed_in: 0.78.0
+  - id: R2
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: The scan cut a correct DOI at its bracket (10.1016/s0031-8914(34)80259-5) and reported it as unresolvable, its only Serious item and its exit 1.
+    evidence: [G1, G3]
+    fix: Read a balanced pair of brackets inside a DOI.
+    fixed_in: 0.78.0
+  - id: R3
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: Crop sizes written in brackets ("[128, 128, 128]") were read as a citation of reference 128.
+    evidence: [G4]
+    fix: Skip a bracketed list with a repeated number, inside another bracket, or after ":" or "=".
+    fixed_in: 0.78.0
+  - id: R4
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-integrity-check/scripts/number_check.py
+    what: The constants check found none in a paper full of unexplained training settings (learning rate, momentum, iterations, a background value).
+    evidence: [G21, G22, G25]
+    fix: Read training constants (learning rate, momentum, batch size, iterations, "set to").
+    fixed_in: 0.78.0
+  - id: R5
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: support.py read the "3" of "3D" as a number the cited passage must hold.
+    evidence: [G24]
+    fix: A number followed by "D" or "d" and no other letter is a dimension.
+    fixed_in: 0.78.0
+  - id: R6
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-prose-edit/scripts/guard.py
+    what: guard.py's summary paired the Abstract's "state-of-the-art" with an unrelated Methods sentence as the body that should carry it; the flag was right, the pairing noise.
+    evidence: [G6]
+    fix: Pair an Abstract claim only with a body sentence that shares its subject words, or show none.
+  - id: R7
+    kind: manual-work
+    cost: time
+    owner: manuscript-integrity-check
+    what: The stage asks for every finding twice, in the report's prose and in findings.json with quotes verbatim from that prose; the agent wrote a 249-line generator to keep the two in step.
+    evidence: [G14, G26, G27]
+    fix: A script that writes findings.json and the report's finding list from one list, as the agent's ic_build.py did.
+  - id: R8
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    what: No script merged the seats' findings files; the agent wrote one.
+    evidence: [G17]
+    fix: workspaces.py merge.
+    fixed_in: 0.78.0
+  - id: R9
+    kind: manual-work
+    cost: time
+    owner: manuscript-peer-review
+    what: Adjudicating 46 findings (verdict, its evidence, the defence's outcome, triage, route, stage, severity, narrowed concerns) was all by hand; the agent wrote a 100-line script for it. The defender also had no brief.
+    evidence: [G15, G29]
+    fix: A script that fills each finding's defence outcome from defence.json through the id map and leaves only the verdicts to write; the defender's brief (done in 0.78.0).
+  - id: R10
+    kind: failed
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    what: The contract check failed five times; among the causes, a verdict demanded of a dropped finding (the agent wrote a fudge to pass it) and a concern's wording read as a prior-work claim twice.
+    evidence: [G9, G11, G12, G28]
+    fix: No verdict for a dropped finding (done in 0.78.0); say in the message which words read as a prior-work claim, so the seat can reword or set external_claim.
+  - id: R11
+    kind: failed
+    cost: confusion
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    what: One referee wrote the journal as "elife", the others "eLife"; the check then said each had skipped the other's recommendation.
+    evidence: [G30]
+    fix: Compare venue names without case.
+    fixed_in: 0.78.0
+  - id: R12
+    kind: unclear-instruction
+    cost: confusion
+    owner: skills/manuscript-integrity-check/scripts/runs.py
+    what: The workflow says to register the briefs, and runs.py had no brief role.
+    evidence: [G31]
+    fix: A brief role.
+    fixed_in: 0.78.0
+  - id: R13
+    kind: manual-work
+    cost: time
+    owner: manuscript-peer-review
+    what: The three referee reports (Part 1) and the ranked list with findings.json (Part 2) were written by hand and with a 214-line script of the agent's.
+    evidence: [G16, G32]
+    fix: A script that writes Part 2 and findings.json from findings.adjudicated.json, as pr_build.py did.
+  - id: R14
+    kind: unclear-instruction
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: support.py wants each claim's quote copied from the source "after reading it", but it fetches the source itself; the agent ran it once empty to fill the cache, read the texts, then wrote the claims.
+    evidence: [G23]
+    fix: A fetch-only command that fills the cache and says where each text is, before the claims are written.
+not_defects:
+  - {signal: G5, why: "Crossref does not index these conference papers; the scan says unverified, which is true, and the stage dismissed it with that reason."}
+  - {signal: G7, why: "A style flag the stage judged too slight to report; the flag itself was right."}
+  - {signal: G8, why: "A claim the stage checked and found supported; the check worked as meant."}
+  - {signal: G13, why: "The benchmark's reading copy had no table bodies or figure images; a property of this run's setup, not of the plugin."}

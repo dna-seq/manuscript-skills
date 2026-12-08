@@ -1875,6 +1875,21 @@ def _request_finding(where: dict[str, Any], sentence: str, venue: Optional[Venue
                               "requests through a controlled-access archive or a data access committee.")
 
 
+RELEASE_CLAIM = re.compile(r"\b(?:we (?:release|provide|share|publish|make available)|(?:is|are) (?:released|made "
+                           r"(?:publicly )?available|publicly available|freely available)|(?:new|novel|annotated|"
+                           r"hand-labell?ed)\s+(?:\w+\s+){0,3}(?:data ?set|dataset|resource|atlas))\b", re.IGNORECASE)
+
+
+def _abstract_releases(lines: list[str], abstract: Optional[tuple[int, int]]) -> Optional[str]:
+    """The Abstract's words that offer data or a resource as released now, if any. The A3 pilot's Abstract offered a
+    hand-labelled dataset while its Data availability statement named nothing; the check filed that under "once the
+    code is final"."""
+    if not abstract:
+        return None
+    m = RELEASE_CLAIM.search(" ".join(lines[abstract[0]:abstract[1]]))
+    return m.group(0) if m else None
+
+
 def findings_for(lines: list[str], skip: list[bool], statements: list[Statement], identifiers: list[Identifier],
                  abstract: Optional[tuple[int, int]], venue: Optional[VenueRules], online: bool,
                  sections: Optional[list[str]] = None, tables: Optional[list[bool]] = None) -> list[Finding]:
@@ -1904,10 +1919,14 @@ def findings_for(lines: list[str], skip: list[bool], statements: list[Statement]
         if s.in_article:
             out.append(in_article)
             continue
-        out.append(Finding(check="empty-statement", severity=Severity.major, stage=Stage.final, **where,
+        released = _abstract_releases(lines, abstract)
+        out.append(Finding(check="empty-statement", severity=Severity.major,
+                           stage=Stage.now if released else Stage.final, **where,
                            title=f"The “{s.label}” statement names nothing a reader could find",
                            message="It gives no accession, DOI, link or other location, so a reader cannot find the "
-                                   "data or code it describes.",
+                                   "data or code it describes." + (
+                                       f" The Abstract already presents it as released (“{released}”), so this is "
+                                       "missing now, not at the end." if released else ""),
                            suggestion="Name where each dataset or the code is (accession, DOI or URL), or state why "
                                       "it cannot be shared and how to apply for access."))
     out += _unidentified_archives(statements, lines, identifiers, sections, tables)

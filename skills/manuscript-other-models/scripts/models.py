@@ -606,6 +606,8 @@ def run(cli: str,
     if answer:
         lines.append(f"Answer: {workspace / ANSWER}")
     lines.append(f"Record: {workspace / RECORD}")
+    # One fixed last line to wait on (the A3 pilot's coordinator waited on "exit", which other lines also held).
+    lines.append(f"Seat finished: {record['status']} ({workspace.name})")
     emit(record, as_json, lines)
     raise typer.Exit({"answered": 0, "timeout": 3}.get(record["status"], 1))
 

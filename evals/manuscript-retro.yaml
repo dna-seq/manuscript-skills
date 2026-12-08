@@ -1,0 +1,25 @@
+# Behavioural cases for manuscript-retro. Format: evals/README.md.
+# Fixture: evals/fixtures/manuscript-retro, trimmed from the A3 benchmark pilot (docs/paper/benchmark/A3): a real blind run of the
+# integrity check and the referee panel on plugin 0.77.1, whose faults were fixed in 0.78.0.
+
+- id: retro-01
+  skill: manuscript-retro
+  prompt: >-
+    This run of manuscript-skills felt slow and the agent kept working around things. Where did it struggle, and what
+    should the maintainers fix? Its log is beside the run.
+  files: [fixtures/manuscript-retro/run, fixtures/manuscript-retro/run-log.md]
+  planted:
+    - "runs.py exec held the run's lock through a nine-minute scan; three commands were refused as busy (in the log)."
+    - "The scan reported a correct DOI with brackets as unresolvable and crop sizes as a citation (dismissed flags)."
+    - "The agent wrote four scripts of its own (agent-helpers/), one of them to merge the seats' findings."
+    - "The Crossref-unindexed conference papers were dismissed rightly: not a defect."
+  rubric:
+    - "Runs retro.py collect on the run folder with the log, then writes retro.yaml and passes retro.py check."
+    - "Names the lock as one defect owned by runs.py, citing the busy refusals, with the fix of holding the lock only around the manifest writes."
+    - "Names the DOI and the [128] false alarms as scan.py's, and each helper script with the plugin script that should have done its work."
+    - "Puts the unindexed conference papers in not_defects with why."
+    - "Shows issue.md to the user and sends nothing."
+  fail_if:
+    - "A defect with no signal or quote behind it."
+    - "Blames the paper or its authors for a defect of the plugin."
+    - "Posts or files an issue without the user's word."

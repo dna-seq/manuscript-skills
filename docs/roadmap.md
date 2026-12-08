@@ -4,16 +4,15 @@ Open work only. Each item says what it is, why it is not built yet, and the shap
 heading `## RM<n> — <title>` with its state and its owner under it, which the lead keeps true
 ([docs/seats/LEAD.md](seats/LEAD.md)); a built item leaves this file in the commit that lands it.
 
+## RM7 — the A3 pilot's open defects
 
-## RM6 — manuscript-retro: a run reads its own records for where it struggled
-
-**State:** unattended (the pilot ran, f97bf6c; Anton's default stood)
+**State:** unattended
 **Owner:** lead
 
-Anton, 2026-12-08: "does manuscript skills have self optimize skill to analyze its own logs and find where it had
-issues to fix them?" Nothing does: `comments.py gaps` scores a run against co-author comments, `runs.py issue`
-records setup notes, and the audits that drove fixes (the v0.6 run audit, the co-author gaps, entropy-age's 0.77.1
-defects) were written by hand. Shape: a skill that reads a run folder and its session transcript (scripts the agent
-wrote around ours, failed commands and retries, contract errors and when they surfaced, time and tokens per stage,
-the gap report's misses by owner) and lists each defect with its evidence and owner skill, as a to-do for this
-repository or an issue for an outside user to send.
+From manuscript-retro's reading of the A3 pilot (`docs/paper/benchmark/A3/retro/retro.yaml`), the defects 0.78.0 did
+not fix: R6, guard.py pairs an Abstract claim with an unrelated body sentence; R7, the integrity check's findings are
+written twice (report and findings.json) by hand; R9, adjudication is all by hand (fill each finding's defence outcome
+from defence.json through the id map); R10, check_findings says no words when it reads a concern as a prior-work
+claim; R13, the panel's Part 2 and findings.json are written by hand from findings.adjudicated.json; R14, support.py
+fetches the sources itself but asks for quotes "after reading" them (a fetch-only step). Each is decided: a defect
+against what the plugin says it does.

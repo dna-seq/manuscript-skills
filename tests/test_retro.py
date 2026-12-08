@@ -1,0 +1,108 @@
+"""manuscript-retro (RM6): where a run of the plugin made its agent struggle.
+
+On the A3 benchmark pilot (docs/paper/benchmark/A3): the signals its run folder and its agent's log hold, the
+worked retro.yaml that accounts for each, and the checks that refuse a defect with no evidence. A transcript is
+tested on a small one written here: a real session's stays on the machine that ran it.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import yaml
+from typer.testing import CliRunner
+
+ROOT = Path(__file__).resolve().parents[1]
+A3 = ROOT / "docs/paper/benchmark/A3"
+RUN = A3 / "reviews/20261208T094205Z-a189b73b"
+spec = importlib.util.spec_from_file_location("retro", ROOT / "skills/manuscript-retro/scripts/retro.py")
+assert spec and spec.loader
+retro = importlib.util.module_from_spec(spec)
+sys.modules["retro"] = retro
+spec.loader.exec_module(retro)
+runner = CliRunner()
+
+
+def _collect(tmp_path: Path, *extra: str) -> dict:
+    out = tmp_path / "signals.json"
+    result = runner.invoke(retro.app, ["collect", str(RUN), "--out", str(out), *extra])
+    assert result.exit_code == 0, result.output
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
+def test_the_pilot_run_folder_shows_its_struggles(tmp_path: Path):
+    signals = _collect(tmp_path, "--log", str(A3 / "run-log.md"))
+    kinds = [s["kind"] for s in signals["signals"]]
+    assert signals["plugin"]["version"] == "0.77.1"
+    assert kinds.count("failed_command") == 2 and kinds.count("helper_script") == 4
+    assert kinds.count("dismissed") == 7 and kinds.count("repeated_check") == 2
+    assert any("Run is busy" in s["evidence"] for s in signals["signals"] if s["kind"] == "log_line")
+    assert any("DOI" in s["evidence"] and "dismissed" in s["evidence"] for s in signals["signals"])
+    assert not any("/home/" in json.dumps(s) for s in signals["signals"])
+
+
+def test_the_worked_retro_accounts_for_every_signal(tmp_path: Path):
+    signals = json.loads((A3 / "retro/signals.json").read_text(encoding="utf-8"))["signals"]
+    data = yaml.safe_load((A3 / "retro/retro.yaml").read_text(encoding="utf-8"))
+    assert retro.problems_of(data, signals, ROOT) == []
+    issue = tmp_path / "issue.md"
+    result = runner.invoke(retro.app, ["issue", str(A3 / "retro/retro.yaml"), "--signals", str(A3 / "retro/signals.json"),
+                                       "--out", str(issue), "--root", str(ROOT)])
+    assert result.exit_code == 0, result.output
+    text = issue.read_text(encoding="utf-8")
+    assert text.startswith("Where a run of manuscript-skills 0.77.1") and "## skills/manuscript-integrity-check/scripts/runs.py" in text
+    assert "/home/" not in text and "/tmp/" not in text
+
+
+def test_a_defect_needs_evidence_an_owner_and_every_signal_a_place():
+    signals = [{"id": "G1", "kind": "failed_command", "where": "x", "evidence": "y"},
+               {"id": "G2", "kind": "dismissed", "where": "x", "evidence": "y"},
+               {"id": "G3", "kind": "stage_time", "where": "x", "evidence": "y"}]
+    bad = {"defects": [{"id": "R1", "kind": "failed", "cost": "time", "owner": "manuscript-nonexistent",
+                        "what": "w", "fix": "f", "evidence": ["G9"]},
+                       {"id": "R2", "kind": "oops", "cost": "time", "owner": "manuscript-peer-review", "what": "w",
+                        "fix": "", "evidence": []}]}
+    problems = " | ".join(retro.problems_of(bad, signals, ROOT))
+    assert "owner 'manuscript-nonexistent'" in problems and "cites G9, which is no signal" in problems
+    assert "R2: kind is one of" in problems and "R2: needs `fix`" in problems and "R2: needs evidence" in problems
+    assert "G1 (failed_command" in problems and "G2 (dismissed" in problems and "G3" not in problems.replace("G3,", "")
+    good = {"defects": [{"id": "R1", "kind": "failed", "cost": "time", "owner": "skills/manuscript-integrity-check/scripts/runs.py",
+                         "what": "w", "fix": "f", "evidence": ["G1"]}],
+            "not_defects": [{"signal": "G2", "why": "the dismissal was right"}]}
+    assert retro.problems_of(good, signals, ROOT) == []
+
+
+def test_a_quote_must_be_in_its_file(tmp_path: Path):
+    log = tmp_path / "log.md"
+    log.write_text("the scan took nine minutes\n", encoding="utf-8")
+    signals = [{"id": "G1", "kind": "log_line", "where": "x", "evidence": "y"}]
+    data = {"defects": [{"id": "R1", "kind": "slow", "cost": "time", "owner": "manuscript-integrity-check",
+                         "what": "w", "fix": "f", "evidence": ["G1", {"quote": "took ten minutes", "file": str(log)}]}]}
+    assert any("the quote is not in" in p for p in retro.problems_of(data, signals, ROOT))
+
+
+def test_a_transcript_gives_busy_refusals_tool_errors_and_scripts_the_agent_wrote(tmp_path: Path):
+    lines = [
+        {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "a", "name": "Bash",
+                                                       "input": {"command": "uv run --script scripts/runs.py exec RUN"}}]}},
+        {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "a", "is_error": True,
+                                                  "content": "Run is busy: /home/someone/x. Another writer held it"}]}},
+        {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "b", "name": "Write",
+                                                       "input": {"file_path": "/home/someone/scratch/merge.py"}}]}},
+        {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "c", "name": "Bash",
+                                                       "input": {"command": "check_findings.py F"}}]}},
+        {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "c", "is_error": "True",
+                                                  "content": [{"type": "text", "text": "Exit code 1\nEV-14 not yet a finding"}]}]}},
+    ]
+    transcript = tmp_path / "session.jsonl"
+    transcript.write_text("\n".join(json.dumps(l) for l in lines) + "\nnot json\n", encoding="utf-8")
+    signals = _collect(tmp_path, "--transcript", str(transcript))["signals"]
+    busy = [s for s in signals if s["kind"] == "busy"]
+    errors = [s for s in signals if s["kind"] == "tool_error"]
+    wrote = [s for s in signals if s["kind"] == "helper_script" and "merge.py" in s["evidence"]]
+    assert len(busy) == 1 and "/home/someone" not in busy[0]["evidence"]
+    assert len(errors) == 1 and "EV-14 not yet a finding" in errors[0]["evidence"]
+    assert len(wrote) == 1 and wrote[0]["file"] == "~/scratch/merge.py"

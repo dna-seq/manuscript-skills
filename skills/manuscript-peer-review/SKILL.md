@@ -212,7 +212,8 @@ the whole paper).
 ## Step 4: check the finding contract and resolve prior work
 
 Merge the seats' JSON into one file, `$WORK/findings.merged.json`, keeping each finding's `seat` and
-putting each seat's `report`, with its `seat`, in `reports`. Every id carries its seat's prefix
+putting each seat's `report`, with its `seat`, in `reports`: `uv run --script scripts/workspaces.py merge "$WORK"
+SEAT ...` (the seats' workspace names) does it and lists any id without its seat's prefix. Every id carries its seat's prefix
 ([finding-schema.md](references/finding-schema.md#finding-ids); a seat on another model adds its CLI's
 letter, `SKX-1`): renumber any that do not, and the ids each recommendation rests on with them. Then run
 (from this skill directory):

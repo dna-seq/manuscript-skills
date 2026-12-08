@@ -1630,7 +1630,13 @@ CONSTANT = re.compile(
     r"\b(?:outer(?:most)?|top|bottom|upper|lower)\s+\d+(?:\.\d+)?\s*%|\bfactor of\s+\d+(?:\.\d+)?|"
     r"\b(?:threshold|cut-?off|cutoff)\s+(?:of\s+|at\s+|=\s*)?\d+(?:\.\d+)?|\bscaled by\s+(?:a factor of\s+)?\d+(?:\.\d+)?|"
     r"\bweight(?:ed)?\s+(?:of|by)\s+\d+(?:\.\d+)?|\b\w+\s+(?:labels|categories|classes|bins|tiers|levels)\s+(?:are\s+|were\s+)?"
-    r"(?:mapped|grouped|collapsed|merged)\s+(?:to|into|onto)\b", re.IGNORECASE)
+    r"(?:mapped|grouped|collapsed|merged)\s+(?:to|into|onto)\b|"
+    # Training constants (the A3 pilot, a segmentation network, found none of its own): a learning rate, momentum,
+    # batch size, dropout, weight decay, a count of iterations or trials, a value "set to" a number.
+    r"\b(?:learning rate|momentum|batch size|dropout(?: rate)?|weight decay|patience|temperature|margin)\s+"
+    r"(?:of\s+|=\s*|was\s+|is\s+)?[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?|\blr\s*=\s*[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?|"
+    r"\b\d[\d,]*(?:\.\d+)?\s*k?\s+(?:iterations|epochs|training steps|steps|trials|warm-?up steps)\b|"
+    r"\b(?:set|fixed|clipped|capped)\s+(?:to|at)\s+[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?", re.IGNORECASE)
 # Where a reader meets the design: everything but the framing sections (a paper's own "Implementation" or
 # "Algorithm" section is read as `other`) and the back matter.
 NOT_DESIGN = {"abstract", "introduction", "results", "discussion", "conclusion", "references", "back"}

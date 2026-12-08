@@ -1,0 +1,583 @@
+{
+ "skill": "manuscript-integrity-check",
+ "findings": [
+  {
+   "id": "IC-1",
+   "category": "Numbers and statistics",
+   "section": "Data availability",
+   "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+   "summary": "The zebrafish dataset is seven volumes in two places and six in a third.",
+   "action": "Give one count everywhere; if one volume is held back, say which and why, and give the neuron count of what is released.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The Abstract says “a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes” and Data preprocessing says “seven labeled image cubes from zebrafish neurons (N = 1,543)”, while Data availability says “6 annotated images of confocal h2bgcamp neurons in zebrafish.” A reader cannot tell whether one volume is withheld (for example a test volume) or whether one of the counts is wrong, and the dataset is a contribution the Abstract names.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The released zebrafish dataset is described as seven volumes in the Abstract and Methods but as six images in the Data availability statement."
+    }
+   ]
+  },
+  {
+   "id": "IC-2",
+   "category": "Reporting and availability",
+   "section": "Data availability",
+   "quote": null,
+   "summary": "The released zebrafish dataset has no location, though the Abstract presents it as released.",
+   "action": "Deposit the volumes and labels (Zenodo, the BioImage Archive or similar), give the DOI or accession in Data availability, and name where each of the three public datasets was downloaded from.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The Abstract says “We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes”. For a paper submitted as a tool and resource, a dataset that a reader cannot find does not yet support that sentence, and the three public datasets are named only by citation, with no download location or version.",
+   "looked_in": [
+    "Abstract",
+    "Data preprocessing",
+    "Data availability",
+    "Code availability",
+    "Additional files"
+   ],
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Abstract presents the zebrafish dataset as a released resource, but the Data availability statement names no repository, accession, DOI or link."
+    }
+   ]
+  },
+  {
+   "id": "IC-3",
+   "category": "Claims and evidence",
+   "section": "Abstract",
+   "quote": "Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three",
+   "summary": "“Outperforms Cellpose-SAM on all four” counts a zero-shot Cellpose-SAM on Platynereis.",
+   "action": "Either report a trained Cellpose (the earlier Cellpose 3D model, as EmbedSeg did) on Platynereis, or say in the Abstract and Results that the Platynereis comparison is with zero-shot Cellpose-SAM and count three datasets, not four.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": true,
+   "detail": "The Results say: “Cellpose-SAM produced much lower results here when finetuned [...] We therefore report Cellpose-SAM zero-shot performance.” A model trained on the dataset is compared with one that never saw it, so this comparison shows a failure of the fine-tuned release, not that Penumbria is more accurate than a trained Cellpose. The sentence that EmbedSeg reported an earlier Cellpose without this failure is borne out by EmbedSeg's own table (Cellpose trained on Platynereis-Nuclei-CBG reaches 0.971 at the lowest threshold), which makes the gap more likely a property of this run than of Cellpose.",
+   "options": [
+    "Train and report the earlier Cellpose version on Platynereis, so that all four comparisons are with a trained model.",
+    "Keep the zero-shot result and reword the Abstract to say Penumbria outperforms a trained Cellpose-SAM on three datasets and a zero-shot Cellpose-SAM on the fourth."
+   ],
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Abstract counts Platynereis among the four datasets where Penumbria outperforms Cellpose-SAM, but on that dataset the Results report Cellpose-SAM without training on it."
+    }
+   ]
+  },
+  {
+   "id": "IC-4",
+   "category": "Claims and evidence",
+   "section": "Abstract",
+   "quote": "achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions",
+   "summary": "“State-of-the-art” rests on two baselines; EmbedSeg's own numbers on two datasets go unused.",
+   "action": "Either add EmbedSeg (and a plain 3D U-Net with the same post-processing) to the benchmark, or replace “state-of-the-art” with what was shown: higher mean average precision than Cellpose-SAM and StarDist-3D on these four datasets.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": true,
+   "detail": "EmbedSeg's paper (https://arxiv.org/abs/2101.10033) reports per-threshold scores for EmbedSeg, StarDist-3D and Cellpose on Platynereis-Nuclei-CBG and Mouse-Skull-Nuclei-CBG; on Mouse-Skull its EmbedSeg row averages about 0.64 over the nine thresholds (0.837 at the lowest, 0.053 at the highest), against Penumbria's reported 0.732. Whether Penumbria leads EmbedSeg cannot be read from the paper, because the test images may differ and EmbedSeg was not run. PlantSeg, which the Introduction cites, and a plain 3D U-Net or nnU-Net with the same watershed are also absent. A claim of the best accuracy needs the strongest comparators on the same data.",
+   "options": [
+    "Add EmbedSeg and a plain 3D U-Net with the same watershed post-processing to the benchmark on all four datasets.",
+    "Replace “state-of-the-art accuracy” in the Abstract with “higher accuracy than Cellpose-SAM and StarDist-3D on four datasets”."
+   ],
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "“State-of-the-art accuracy” rests on a comparison with two methods, while the paper takes two of its four datasets from EmbedSeg, whose authors published results on them, and compares with neither EmbedSeg nor other 3D methods it cites."
+    }
+   ]
+  },
+  {
+   "id": "IC-5",
+   "category": "Numbers and statistics",
+   "section": "Results, Evaluation on challenging 3D microscopy datasets",
+   "quote": "the standard deviation was calculated for each threshold across all images",
+   "summary": "Three runs per method are made but their spread is never reported; no difference is tested.",
+   "action": "Report each method's mean and spread over the three runs per dataset (or an interval from a paired bootstrap over test images), and the number of test images per dataset.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "Without the run-to-run spread a reader cannot tell whether “ties StarDist-3D at a mean mAP of 0.443”, the 9.5% lead on Platynereis or the per-layer gains are larger than retraining noise. The number of test images per dataset is not stated either, so the image-level standard deviation cannot be turned into an interval.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "Each method ran three times per dataset, but the paper reports the spread across images only, never across runs, and gives no interval or test for any difference."
+    }
+   ]
+  },
+  {
+   "id": "IC-6",
+   "category": "Claims and evidence",
+   "section": "Materials and Methods, Adaptive Optical Preprocessing",
+   "quote": "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.",
+   "summary": "Zernike-layer gains of 0.11% to 1.45% are called robust, below the paper's own noise margin.",
+   "action": "Give the per-dataset gains with their spread over the three runs, and word the conclusion to match: a gain on the datasets where it exceeds the run-to-run spread, none shown elsewhere.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The Scaled Grid GeoCaps section says “results for all other datasets remained within a noise margin of 0.5%”. By that yardstick at least the zebrafish gain is noise, and no spread over runs is given for any of them; the Discussion calls them “small but consistent”. The Zernike layer is one of the two contributions the Abstract names.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Zernike layer's gains of +0.11% to +1.45% are called “robust” and said to “confirm the utility” of the layer, while the next section treats changes within 0.5% as noise."
+    }
+   ]
+  },
+  {
+   "id": "IC-7",
+   "category": "Claims and evidence",
+   "section": "Materials and Methods, Scaled Grid GeoCaps Layer",
+   "quote": "While we do not provide a formal improvement table for this tuning, we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+   "summary": "The Scaled Grid GeoCaps layer's 15% gain has no table, yet the Discussion cites ablations.",
+   "action": "Add the ablation table (with and without the layer, and with and without the label hints, on all four datasets, with spread over runs), and point the Discussion to it by its table number.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The Discussion reads: “Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s effective receptive field (Online Methods).” The paper has no section called Online Methods, and the Methods say no formal table is provided. The localized feature distillation, a part of the layer's training, is not ablated on its own.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The second named contribution, the Scaled Grid GeoCaps layer, rests on a 15% gain on one dataset for which no table is given, yet the Discussion says ablation experiments demonstrated its value “(Online Methods)”."
+    }
+   ]
+  },
+  {
+   "id": "IC-8",
+   "category": "Methods and reproducibility",
+   "section": "Materials and Methods, Adaptive Optical Preprocessing",
+   "quote": "representing longitudinal shift, defocus, and primary spherical aberration",
+   "summary": "The Zernike modes j=3, 4, 12 are named three different ways and their index convention is not stated.",
+   "action": "State the convention (Noll, OSA/ANSI or the 3D indexing of Canterakis) and the (n, m) or (n, l, m) of each mode used, and make the Abstract, Results and Discussion name the same modes.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "Methods: indices j∈{3,4,12} are “longitudinal shift, defocus, and primary spherical aberration”; the Discussion: “low-order, primarily rotationally symmetric modes [...] such as defocus and spherical aberration”; the Abstract: “optical aberrations such as defocus and tilt”. Tilt is not rotationally symmetric, and in the common single-index conventions j=3 is a tilt (Noll) or an astigmatism (OSA/ANSI), not a longitudinal shift; primary spherical aberration is j=11 in Noll's convention. The layer uses the 3D extension on the unit ball (Canterakis), whose indexing is different again. A reader cannot rebuild the layer from the text.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The three Zernike modes the layer uses are named differently in three places, and the paper does not say which index convention j follows."
+    }
+   ]
+  },
+  {
+   "id": "IC-9",
+   "category": "Claims and evidence",
+   "section": "Results, Design choices for Penumbria",
+   "quote": "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain",
+   "summary": "That the Zernike layer corrects optical aberrations is asserted, not tested.",
+   "action": "Either show it (apply known defocus or spherical aberration to a dataset and report what the layer learns and recovers), or describe the layer as a learnable frequency-domain filter parameterised by Zernike modes, inspired by aberration correction.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "candidate",
+   "decision": true,
+   "detail": "The layer multiplies the Fourier transform of the intensity volume by a learned phase, which is a learned filter on the image; whether its learned coefficients match the aberrations of each microscope, or whether it helps more on aberrated data, is not shown (no synthetic aberration, no learned coefficients per dataset, no comparison with an unconstrained learned filter). The Abstract repeats it as a capability (“to deal with optical aberrations such as defocus and tilt”).",
+   "options": [
+    "Add a test with synthetic known aberrations and report the learned coefficients per dataset.",
+    "Describe the layer as a learnable Zernike-parameterised frequency filter inspired by aberration correction, without claiming that it corrects aberrations."
+   ],
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "That the Zernike layer corrects optical aberrations is stated as what it does, but nothing in the paper tests it: the only evidence is a small change in segmentation accuracy."
+    }
+   ]
+  },
+  {
+   "id": "IC-10",
+   "category": "Claims and evidence",
+   "section": "Abstract",
+   "quote": "supporting instance reconstruction without shape priors and permitting end-to-end GPU inference",
+   "summary": "The Abstract's end-to-end GPU inference belongs to an auxiliary variant the benchmark did not use.",
+   "action": "Say in the Abstract that a GPU-only variant exists with lower or less stable accuracy, or move the phrase out of the Abstract; report inference time and memory for the benchmarked pipeline.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "Methods: “because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result”. The benchmarked pipeline uses the h-dome transform, and no runtime of either is reported.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Abstract presents end-to-end GPU inference as a property of Penumbria, but the Methods say it holds only for an auxiliary variant with simple thresholding, whose results are only in the supplement."
+    }
+   ]
+  },
+  {
+   "id": "IC-11",
+   "category": "Claims and evidence",
+   "section": "Abstract",
+   "quote": "on which Penumbria can be easily and quickly trained",
+   "summary": "“Easily and quickly trained” and “as well on a lab desktop” are unmeasured.",
+   "action": "Report training and post-processing time and peak GPU memory per dataset on both machines, or remove “easily and quickly” and the desktop sentence.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "This run could not check either claim against anything in the paper. Training runs “for up to 120,000 iterations” with 300 Optuna trials for post-processing, which a reader cannot translate into hours. For a tool paper, the cost to a new user is part of the claim.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Abstract says Penumbria “can be easily and quickly trained”, and the Methods that it was trained on an RTX 4090 “to ensure it performs as well on a lab desktop as on an HPC”, but no training time, memory use or desktop-versus-cluster comparison is reported."
+    }
+   ]
+  },
+  {
+   "id": "IC-12",
+   "category": "Claims and evidence",
+   "section": "Abstract",
+   "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+   "summary": "Downstream uses (membrane dynamics, protein localisation) are claimed but never tried.",
+   "action": "Write “could support” and name it as a prospect in the Discussion, or add one downstream measurement whose error is compared across the three methods.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The evidence is a higher mean average precision at strict overlap thresholds on nuclear and neuronal datasets; none of the four datasets is a membrane stain, and no downstream measurement is compared between methods (a measured surrogate presented as the outcome).",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Abstract and Discussion say Penumbria's boundary accuracy supports measuring membrane dynamics and protein localisation, but no such analysis is in the paper."
+    }
+   ]
+  },
+  {
+   "id": "IC-13",
+   "category": "References",
+   "section": "Discussion",
+   "quote": "Regressing 97 parameters per voxel requires downsampling the image by a factor of 4 to fit the model into GPU memory.",
+   "summary": "The Discussion's account of StarDist-3D's weakness contradicts the StarDist-3D paper.",
+   "action": "State the StarDist-3D grid used in the benchmark, correct the description to the source's, and present both architectural explanations as hypotheses, or test one (StarDist-3D at grid 1 on a cropped volume).",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The StarDist-3D paper (reference 22, https://arxiv.org/abs/1908.03636) says “We predict at a grid half the spatial resolution of the input image, except for the anisotropic Z axis of Parhyale” and gives the reason as “To save computation and memory [...] since a dense (i.e., per input pixel) output is often not necessary”; the input image is not downsampled, and 97 is 96 rays plus one probability, a number the source does not print. The paper does not say which grid its own StarDist-3D runs used, and the sentence “This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds” is an explanation no experiment in the paper tests.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Discussion explains StarDist-3D's drop at high overlap thresholds by a fourfold downsampling forced by GPU memory, which the StarDist-3D paper does not describe."
+    }
+   ]
+  },
+  {
+   "id": "IC-14",
+   "category": "Claims and evidence",
+   "section": "Results, Consistent performance gains across datasets and IoU thresholds",
+   "quote": "To our knowledge, this is the first method to match StarDist-3D on Parhyale",
+   "summary": "Two priority claims (“first”) rest on no reported search.",
+   "action": "Remove both “first” sentences, or report the search (databases, terms, date) that supports each.",
+   "severity": "major",
+   "stage": "writing",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The first is also hard to state at all, since results on Parhyale depend on the split and metric (the StarDist-3D paper introduced the dataset's benchmark with its own split). Learned phase masks are common in computational microscopy, so the second needs the search that rules out prior learnable Zernike-parameterised layers. “To our knowledge” does not replace the search.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "Two priority claims rest on no reported literature search: “the first method to match StarDist-3D on Parhyale” and “the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline”."
+    }
+   ]
+  },
+  {
+   "id": "IC-15",
+   "category": "Methods and reproducibility",
+   "section": "Consistent performance gains across datasets and IoU thresholds",
+   "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+   "summary": "Penumbria's post-processing is tuned for 300 trials per dataset; the baselines' tuning is not described.",
+   "action": "In the main Methods, state for each baseline its version, training length, the thresholds tuned and on which images, and whether test-time augmentation was used; if the baselines were not tuned as much, tune them or say so beside the results.",
+   "severity": "major",
+   "stage": "now",
+   "confidence": "candidate",
+   "decision": false,
+   "detail": "Equal tuning effort is what makes a benchmark fair: StarDist-3D, for one, has its own threshold optimisation on validation data, and whether it ran, and whether the baselines used test-time augmentation, decides how much of the gap is the model and how much the tuning. The “multiple configurations” tried for Cellpose-SAM on Platynereis are not described either.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "Penumbria's watershed parameters are tuned with 300 Optuna trials on each dataset's validation images and it uses eight-fold test-time augmentation, while the baselines ran with “their recommended settings”, described only in a supplement this run did not have."
+    }
+   ]
+  },
+  {
+   "id": "IC-16",
+   "category": "References",
+   "section": "Materials and Methods, Core Architecture",
+   "quote": "both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d",
+   "summary": "Reference 28 tested U-vixLSTM on organ and skin datasets, not against Segformer3d; the own experiments are not shown.",
+   "action": "Report the backbone comparison on the four datasets (U-vixLSTM against a 3D U-Net with the same training and post-processing), or narrow the sentence to what reference 28 shows.",
+   "severity": "minor",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The cited paper's claim is: “The U-VixLSTM exhibits superior performance compared to the state-of-the-art networks in the publicly available Synapse, ISIC and ACDC datasets.” (https://arxiv.org/abs/2406.16993, now published in Neural Networks 2025, https://doi.org/10.1016/j.neunet.2025.107925). Without a backbone comparison on cell data a reader cannot tell how much of Penumbria's lead comes from the backbone, the three additions or the post-processing.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The choice of U-vixLSTM is justified by results in its paper and by the authors' own experiments, but the cited paper evaluates it on organ and skin-lesion datasets (Synapse, ISIC, ACDC), not on microscopy and not against Segformer3d, and the own experiments are not reported."
+    }
+   ]
+  },
+  {
+   "id": "IC-17",
+   "category": "Claims and evidence",
+   "section": "Discussion",
+   "quote": "preserves the brightness cues that EDT regression relies on more effectively than other normalization methods",
+   "summary": "FRN's advantages are asserted without data; the citation supports only that FRN does not subtract the mean.",
+   "action": "Add the normalisation comparison you ran (FRN against BatchNorm, GroupNorm, InstanceNorm) or reword to what reference 38 shows and drop “significantly” and “optimal”.",
+   "severity": "minor",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "Reference 38 (https://arxiv.org/abs/1911.09737) supports only part of it: “One of the main differences in our proposal is that we do not remove the mean prior to normalization.” FRN still divides each channel by its own second moment, so absolute brightness is not kept as such. No comparison of normalisations on these datasets is reported, and “significantly” implies a test that is not there.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The case for Filter Response Normalization rests on assertions without data: it “preserves the brightness cues [...] more effectively than other normalization methods”, “significantly reduces false positives” and “represents the optimal normalization choice”."
+    }
+   ]
+  },
+  {
+   "id": "IC-18",
+   "category": "Methods and reproducibility",
+   "section": "Materials and Methods",
+   "quote": "with foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0",
+   "summary": "Several design constants are given without where their values come from.",
+   "action": "For each, say in a clause whether it came from a source, a pilot on validation data, or was chosen by hand, and whether results move when it changes.",
+   "severity": "minor",
+   "stage": "now",
+   "confidence": "candidate",
+   "decision": false,
+   "detail": "Referees read an unexplained constant as tuning on the test data. The crop sizes and upsampling factors do have a reason (divisibility by 32 and the anisotropy), and the Zernike indices one by experiment; the others do not. Only you know where each value came from.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "Several constants that shape the method are given without a reason for their value: the heatmap target range (−2.0 to +20.0, background −5.0), label hints “during 20% of training”, the learning rate of 1e-4 with SGD, 120,000 iterations, 300 Optuna trials, and skipping test-time augmentation on “the darkest percentile”."
+    }
+   ]
+  },
+  {
+   "id": "IC-19",
+   "category": "Methods and reproducibility",
+   "section": "Training and Inference",
+   "quote": "Each algorithm is run 3 times on different folds for each dataset.",
+   "summary": "The folds are described two ways, and the test-set sizes are missing.",
+   "action": "Describe the split once in Methods: folds, volumes per role and dataset, and whether EmbedSeg's and StarDist-3D's published splits were used.",
+   "severity": "minor",
+   "stage": "now",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The likely meaning is three folds, the same three for every method, but the reader also needs the number of training, validation and test volumes per dataset, and whether the reported numbers pool the three folds. For EmbedSeg's datasets, saying whether its published split was kept would let readers compare with EmbedSeg's numbers.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The split is described two ways: “We evaluated each algorithm on the same data folds across runs” and “Each algorithm is run 3 times on different folds for each dataset.”"
+    }
+   ]
+  },
+  {
+   "id": "IC-20",
+   "category": "Writing and clarity",
+   "section": "Results, Evaluation on challenging 3D microscopy datasets",
+   "quote": "Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds between 0.1 and 0.9",
+   "summary": "The metric is called mean average precision but defined as TP/(TP+FP+FN); MaP and mAP alternate.",
+   "action": "Name the metric as defined (accuracy, as in StarDist), use one abbreviation, give the formula for the percentage lead, and say what the high-to-low ratio adds.",
+   "severity": "minor",
+   "stage": "writing",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The paper writes it both “MaP” and “mAP”. The “percentage lead” is “the average percentage difference between the best and second-best methods, computed by averaging MaPs across all IoU thresholds”, which leaves open whether it is the ratio of the averages or the average of the per-threshold ratios; the two differ when scores near 0.9 are close to zero. The new high-to-low ratio is introduced without saying why a reader should prefer it to the scores at 0.5 and 0.75.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The metric is called mean average precision but is defined as “dividing the number of true positives by the sum of true positives, false positives, and false negatives”, which is the matching accuracy used by StarDist and EmbedSeg, not average precision in the object-detection sense."
+    }
+   ]
+  },
+  {
+   "id": "IC-21",
+   "category": "Claims and evidence",
+   "section": "Discussion",
+   "quote": "Finally, it is worth noting that Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.",
+   "summary": "The training-data limitation is stated without what it costs a user.",
+   "action": "Add one clause with the cost (no pretrained model; each dataset needs labelled volumes, at least N cells in this paper), from the training sets you used.",
+   "severity": "minor",
+   "stage": "writing",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "Cellpose-SAM is offered zero-shot; Penumbria is trained from scratch per dataset, so a user without labels cannot use it at all. The zebrafish set of 1,543 neurons gives one data point, but no learning curve is shown.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The limitation that Penumbria needs training data is stated without its cost to a user: how many annotated cells or volumes a new dataset needs, and what happens without them."
+    }
+   ]
+  },
+  {
+   "id": "IC-22",
+   "category": "Misplaced detail",
+   "section": "Materials and Methods, Adaptive Optical Preprocessing",
+   "quote": "Ablation results against the baseline network ([Table 3](#tbl3)) confirm the utility of the Zernike phase layer.",
+   "summary": "Ablation results sit in Methods (Zernike layer and Scaled Grid GeoCaps layer).",
+   "action": "Move both ablations to a Results subsection; Methods keeps how each ablation was run and a pointer.",
+   "severity": "minor",
+   "stage": "writing",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The Results section reports only the comparison with the baselines, so the evidence for the two named contributions never appears in the section that presents results.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "Both ablation results, the Zernike layer's gains with Table 3 and the Scaled Grid GeoCaps layer's 15% on Mouse Skull, are reported only in Methods, where a reader of the Results will not find them."
+    }
+   ]
+  },
+  {
+   "id": "IC-23",
+   "category": "Writing and clarity",
+   "section": "Materials and Methods",
+   "quote": "[[7], [1], [1]]: [128, 128, 128]",
+   "summary": "The upsampling factors are written like citation brackets, and module names vary.",
+   "action": "Write factors as (7, 1, 1) and sizes as 128 × 128 × 128; pick one name per layer; fix the “on top of” sentence and the equation.",
+   "severity": "minor",
+   "stage": "writing",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "The mechanical scan read “[128]” as a citation of a reference that does not exist. The input layer is the “Global Zernike Phase Layer”, “Global Zernike Layer” and “Zernike phase layer”; the other is the “Scaled Geocaps Layer”, “Scaled Grid Geocaps” and “Scaled GeoCaps (SGG)”, and Core Architecture says “adding the Zernike phase layer on top of a Scaled GeoCaps (SGG) layer”, although one sits at the input and the other feeds the bottleneck. The equation names its output “Xaberrated” for what the text calls a correction, and leaves out the inverse transform.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The upsampling factors and crop sizes are written as “[[7], [1], [1]]: [128, 128, 128]”, which renders as citations of references 7 and 1; and the two new layers carry several names."
+    }
+   ]
+  },
+  {
+   "id": "IC-24",
+   "category": "References",
+   "section": "References",
+   "quote": "39. von (1934). Beugungstheorie des schneidenverfahrens und seiner verbesserten form der phasenkontrastmethode.",
+   "summary": "Two reference entries name the wrong authors (Zernike as “von”; U-Net without Ronneberger).",
+   "action": "Correct the two author lists and add identifiers to the seven entries.",
+   "severity": "minor",
+   "stage": "writing",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "Both DOIs resolve to the intended works (https://doi.org/10.1016/s0031-8914(34)80259-5 and https://doi.org/10.1007/978-3-319-24574-4_28). Seven other entries have no identifier (Geirhos 2018, Xiao 2021, d’Ascoli 2021, Ioffe 2015, Schwiegerling 2016, Canterakis 1999, Sabour 2017); they are known works, mostly conference papers Crossref does not index, so this is a matter of adding the arXiv or proceedings links.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "Two reference entries name the wrong authors: Zernike's 1934 paper is attributed to “von”, and the U-Net paper to “Fischer, Brox” without its first author, Ronneberger."
+    }
+   ]
+  },
+  {
+   "id": "IC-25",
+   "category": "Journal fit",
+   "section": "Abstract",
+   "quote": "Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.",
+   "summary": "The Abstract has 261 words; eLife suggests 150 to 200.",
+   "action": "Shorten the Abstract to about 200 words once the claims above are settled.",
+   "severity": "minor",
+   "stage": "journal",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "This is a recommendation, not a limit (eLife author guide, https://reviewer.elifesciences.org/author-guide/editorial-process, as recorded in the plugin's catalogue on 2026-11-15; the page was not re-read in this run). The two architecture sentences are the easiest to shorten.",
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "The Abstract has about 261 words; eLife's author guide says “The abstract would normally be 150–200 words.”"
+    }
+   ]
+  },
+  {
+   "id": "IC-26",
+   "category": "Submission package",
+   "section": "Additional information",
+   "quote": null,
+   "summary": "No competing-interests statement; the code has no release or archive, under a non-commercial licence.",
+   "action": "Before submission: add a competing-interests statement, tag the release used for the paper, archive it (Zenodo or Software Heritage) and cite the DOI; check eLife's software and licence policy.",
+   "severity": "minor",
+   "stage": "final",
+   "confidence": "confirmed",
+   "decision": false,
+   "detail": "These wait until the code and results are final. Whether eLife accepts a non-commercial licence for a Tools and Resources paper was not checked in this run, because its software policy page was not read.",
+   "looked_in": [
+    "Additional information",
+    "Code availability",
+    "Funding",
+    "Author Contributions"
+   ],
+   "evidence": [
+    {
+     "path": "stage-report.md",
+     "quote": "There is no competing-interests statement, and the code repository has no release, tag or archived copy; its licence is described as non-commercial and GitHub does not recognise the licence file."
+    }
+   ]
+  }
+ ],
+ "changes": [],
+ "dismissed": [
+  {
+   "summary": "The scan's 'Serious' finding that the DOI of reference 39 does not resolve",
+   "why": "The scan cut the DOI at its parenthesis (10.1016/s0031-8914(34); the full DOI 10.1016/s0031-8914(34)80259-5 resolves to Zernike's 1934 paper, which Crossref matched with 100% of the title. The real fault, the author given as 'von', is IC-24."
+  },
+  {
+   "summary": "The scan's finding that the text cites reference [128], beyond the 49 entries",
+   "why": "'[128]' is a crop size written in citation brackets ('[[7], [1], [1]]: [128, 128, 128]'), not a citation; the formatting itself is IC-23."
+  },
+  {
+   "summary": "Three references flagged as unverified with no close Crossref match (Xiao 2021, Canterakis 1999, Sabour 2017)",
+   "why": "Known conference papers (NeurIPS 2021, SCIA 1999, NeurIPS 2017) that Crossref does not index; the missing identifiers are folded into IC-24 as minor."
+  },
+  {
+   "summary": "guard.py's pairing of the Abstract's 'state-of-the-art' with a Methods sentence about Scherr et al.",
+   "why": "The flag on 'state-of-the-art' is right (IC-4); the body sentence it was compared with is unrelated."
+  },
+  {
+   "summary": "Stock phrases ('not only ... but also') and style-word density",
+   "why": "Two uses in 5,000 words do not impair clarity; not reported."
+  },
+  {
+   "summary": "Claim that EmbedSeg benchmarked an earlier Cellpose on Platynereis without the failure",
+   "why": "Supported: EmbedSeg's table gives Cellpose (Platynereis-Nuclei-CBG) 0.971 at the lowest threshold; used as evidence in IC-3."
+  }
+ ],
+ "not_checked": [
+  {
+   "check": "Tables 1-3 and Figures 1-5",
+   "why": "Only captions are in the reading copy",
+   "leaves_open": "Every per-threshold score, the percentage leads as computed, and whether the figures show what the text says"
+  },
+  {
+   "check": "Supplementary file 1",
+   "why": "Not supplied (a PDF link only)",
+   "leaves_open": "Baseline settings and the GPU-pipeline ablation"
+  },
+  {
+   "check": "Text against code (code-claims ledger)",
+   "why": "The repository was not cloned for this run",
+   "leaves_open": "Whether the code does what the Methods describe, and how runtimes or scores were measured"
+  },
+  {
+   "check": "Live eLife policy pages (policy_watch.py)",
+   "why": "Not opened in this run; catalogue facts used",
+   "leaves_open": "Changes since 2026-11-15; eLife's software licence policy"
+  },
+  {
+   "check": "Random sample of cited sentences (sample_claims.py)",
+   "why": "Only five load-bearing citations were checked, for time",
+   "leaves_open": "The support of the other cited sentences"
+  },
+  {
+   "check": "Identity and retraction status of references 3, 43, 49",
+   "why": "arXiv did not answer",
+   "leaves_open": "Whether those entries are correct"
+  }
+ ]
+}

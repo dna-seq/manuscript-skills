@@ -691,9 +691,9 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
     if f.get("route") == "dropped" and not _nonempty_str(f.get("drop_reason")):
         problems.append("It is dropped without a reason (drop_reason).")
     verdict = f.get("verdict")
-    if adjudicated and verdict is None:
+    if adjudicated and verdict is None and f.get("route") != "dropped":
         problems.append("After the defence pass every finding needs a verdict: confirmed, refuted or "
-                        "downgraded.")
+                        "downgraded (a finding dropped with its drop_reason needs none).")
     if verdict in ("confirmed", "downgraded") and f.get("triage") is None:
         problems.append(f"A {verdict} finding needs a triage class: substance, misread-risk or polish.")
     if verdict in VERDICTS and not _nonempty_str(f.get("verdict_evidence")):
@@ -1099,8 +1099,16 @@ def check(data: Any, manuscript: Path, supplements: Optional[list[Path]] = None,
     # pass, or a file from before referees gave recommendations, has none at all.
     writers = sorted(set(panel) | {s["seat"] for s in strengths if _nonempty_str(s.get("seat"))})
     missing = [s for s in writers if s not in written] if reports else []
-    venues = sorted({rec["venue"] for r in reports for rec in r["recommendations"] if _nonempty_str(rec["venue"])})
-    partial = {r["seat"]: [v for v in venues if v not in {rec["venue"] for rec in r["recommendations"]}]
+    # One journal under two spellings ("eLife", "elife") is one venue: the A3 pilot's champion wrote it in lower case
+    # and every referee then seemed to have skipped the other spelling's recommendation.
+    spelled: dict[str, str] = {}
+    for r in reports:
+        for rec in r["recommendations"]:
+            if _nonempty_str(rec["venue"]):
+                spelled.setdefault(rec["venue"].strip().casefold(), rec["venue"].strip())
+    venues = sorted(spelled.values())
+    partial = {r["seat"]: [v for v in venues if v.casefold() not in
+                           {str(rec["venue"]).strip().casefold() for rec in r["recommendations"]}]
                for r in reports if r["seat"]}
     return {
         "manuscript": manuscript.name,

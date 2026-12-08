@@ -8,7 +8,7 @@ the referees after a decision. They work with manuscripts written with or withou
 
 Start with `manuscript-improve`. One request runs the relevant checks and edits across the whole paper
 and ends with a corrected version and a dashboard of what the run found. For a single task, use
-[one of the eighteen focused skills](#choose-the-task-you-need).
+[one of the nineteen focused skills](#choose-the-task-you-need).
 
 The aim is to help you publish sound research with less avoidable delay, expense and paperwork. You
 decide which journal to pursue and how to handle uncertain or burdensome requirements. Made by
@@ -215,6 +215,7 @@ answers are saved in `.manuscript-skills.yaml` beside your manuscript, and every
 | See who revised what, and which AI edits await review | [manuscript-revision-marks](skills/manuscript-revision-marks/SKILL.md) | For manuscripts with revision marks: notes in the Markdown or LaTeX source recording who rewrote each passage, when and why. The marks are checked and reported: which passages each review comment changed, in how many rounds and by whom, which AI edits no person has reviewed and which prose no round has read. You also get a heat map, a review PDF with those edits shaded, a PDF measured against a page limit, and the list a changelog between two rounds starts from: every passage that changed, with what it was and what it is now, for the co-authors. |
 | List the people behind the revision marks | [manuscript-mark-people](skills/manuscript-mark-people/SKILL.md) | The people in the repository, from its history and author lists, kept apart from AI models and bots. You confirm the list, so an unlisted name never counts as a person's review. |
 | Find the paper in your results, before any draft | [manuscript-write](skills/manuscript-write/SKILL.md) | Lists what your repository's results show, each number traced to its file, then two to four candidate stories they could tell, each with the analyses it still needs and its weakest link. You choose (or it chooses and says why); it then outlines and drafts that paper, every number traced to its file and each missing analysis marked as a gap, never filled. |
+| Find where a run of the plugin struggled, and what to fix | [manuscript-retro](skills/manuscript-retro/SKILL.md) | Reads what a run left (and, if you give it, the session's transcript): commands that failed or were refused, checks redone, scripts the agent had to write, false alarms. Each defect gets its evidence, the skill that owns it and the fix, ready as an issue you can send the maintainers. |
 | Have more than one AI model read the paper | [manuscript-other-models](skills/manuscript-other-models/SKILL.md) | Only when you ask: the simulated referees and readers also read on another model, through the command-line agents you already use and pay for (from Claude Code on Codex, from Codex on Claude Code, or on Gemini), using each one's own sign-in: provider API keys in your environment are not passed on. Each seat runs in a fresh session in its own copy of the paper: Claude Code cannot read outside it, while Codex and Gemini can write only there and are told to read nothing else. Every report says which model wrote it. |
 
 manuscript-improve runs the other skills as its stages, so you do not need to run them first. Each
@@ -697,7 +698,7 @@ In Codex, to add the whole **DNA Seq Genomics** catalog instead, paste
 `https://github.com/dna-seq/dna-seq-claude-marketplace` as the marketplace source and install
 **manuscript-skills** from it.
 
-The plugin installs all nineteen skills. The automated checks need [uv](https://docs.astral.sh/uv/) on
+The plugin installs all twenty skills. The automated checks need [uv](https://docs.astral.sh/uv/) on
 the computer running the assistant; their dependencies install on first use. Building a PDF from a
 marked manuscript also needs the document tools [pandoc](https://pandoc.org/) and
 [tectonic](https://tectonic-typesetting.github.io/), which uv does not install. Looking up references
@@ -716,7 +717,7 @@ button, on the right of the repository page, gives the reference in APA and BibT
   author  = {Kulaga, Anton and {DNA Seq}},
   title   = {Manuscript Skills},
   year    = {2026},
-  version = {0.77.1},
+  version = {0.78.0},
   url     = {https://github.com/dna-seq/manuscript-skills},
   license = {MIT}
 }

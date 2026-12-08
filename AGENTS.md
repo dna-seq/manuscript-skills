@@ -26,6 +26,7 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
 | manuscript-mark-people | Who counts as a person for the marks (`rev-marks.toml`). |
 | manuscript-other-models | Panels' seats also run on other CLIs/models, on request. |
 | manuscript-write | A paper from a repository's code and results: the inventory, findings traced to files, candidate stories with their analysis to-dos, the choice, the claim plan, the locked outline and the traced draft with its gaps marked. |
+| manuscript-retro | Where a run of the plugin made its agent struggle: signals from the run folder, the transcript and the agent's log; defects with evidence, owner and fix; an issue to send. |
 | manuscript-coauthors | Rounds with co-authors on Google Drive: the `coauthors` project settings, comments pulled from Google Doc exports into `vX.Y/comments.yaml`, how the next round answers each, what was accepted or edited in the Docs carried back into the masters (`rounds.py sync`), whether the run that produced the round had caught each (the gap report), the changelog Why from comments, releasing rounds to Drive. |
 
 ## Features to remember
@@ -365,6 +366,33 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   original, and leaves it unplaced only on a tie. `reader_metrics.parse`: a subsection named like a result or a
   method keeps its section's kind between Results and Methods ("Matched comparison" under Methods is methods), so
   `--check` no longer fails on Methods text. Tests: `tests/test_improve_revise.py`, `tests/test_results_numbers_0_75.py`.
+- **The faults of the first benchmark run (0.78.0).** A blind run of the integrity check and the referee panel on
+  an eLife reviewed preprint (`docs/paper/benchmark/A3/`, its `run-log.md`). `runs.py exec` takes the run's lock
+  only to number an attempt and to record its result (`writer_lock`), never while the command runs, and leaves a
+  command another exec still runs on this machine alone (`pid`, `host`; `_alive_here`); it held the lock through a
+  9-minute online scan and every other command gave up. `scan.py` reads a DOI with brackets whole (`DOI_BODY`:
+  10.1016/s0031-8914(34)80259-5) and no bracketed list of values as citations (`_value_list`: a repeated number,
+  brackets inside brackets, after ":" or "="). `support.py` reads "3D" as no number. `number_check.py`'s
+  constants find training settings (learning rate, momentum, batch size, iterations, "set to"). `check_findings.py`
+  takes one journal under two spellings as one venue and asks no verdict of a dropped finding. `workspaces.py
+  defender` writes the defender's brief from `adjudication.md` ("The defender brief"), and `workspaces.py merge`
+  merges the seats' findings. `check_availability.py` makes a data statement that names nothing a current finding
+  when the Abstract already offers the data (`_abstract_releases`). `runs.py` has a `brief` role; `models.py run`
+  ends with `Seat finished: STATUS (WORKSPACE)`. Tests: `tests/test_pilot_0_78.py`, `tests/test_project_runs.py`.
+- **Where a run struggled (manuscript-retro, RM6).** Anton, 2026-12-08: "does manuscript skills have self optimize
+  skill to analyze its own logs and find where it had issues to fix them?" `retro.py collect RUN [--transcript
+  SESSION.jsonl] [--log LOG]` lists signals (G1, ...): failed or interrupted commands, run issues, checks written more
+  than once, workspaces built again, scripts in the run or written in the session, flags a stage dismissed, each
+  stage's time, tool errors and "Run is busy" refusals from a Claude Code transcript, a log's struggle lines; machine
+  paths replaced. The agent writes `retro.yaml` (defects with kind, cost, owner: a skill or a script under skills/,
+  what, evidence, fix; `not_defects` with why), `check` refuses a defect with no evidence or owner, a quote its file
+  lacks, a signal accounted for nowhere; `issue` writes one issue grouped by owner, with the run's plugin version. It
+  writes no findings (`NO_FINDINGS`). Worked example: `docs/paper/benchmark/A3/retro/` (14 defects: 8 fixed in 0.78.0, 2 in part; the
+  rest open). Tests: `tests/test_retro.py`; eval: `evals/manuscript-retro.yaml`.
+- **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
+  63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
+  retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
+  eLife's API, the reviews kept apart), and each run with its score against the real reviews.
 - Open work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Shared machinery

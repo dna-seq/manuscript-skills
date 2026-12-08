@@ -117,7 +117,8 @@ an answer rather than a file. `seat-run.json` records the CLI and its version, t
 command, the exit status, the duration, the files returned, where the prompt as sent, the CLI's output
 and its errors were saved, how far the seat was kept to its copy (`read_isolation`), and the sign-in
 route: the names of the key variables left out and of any setting that sends the CLI's requests another
-way (a gateway, a cloud account), never their values.
+way (a gateway, a cloud account), never their values. Its printed output ends with one line, `Seat finished: STATUS (WORKSPACE)`, to wait on when it runs
+in the background.
 
 Working in a copy keeps the project's own instructions (CLAUDE.md, AGENTS.md, GEMINI.md), its git history
 and the agent's memory of the project away from the seat. The authors' own setup in their home folder stays
