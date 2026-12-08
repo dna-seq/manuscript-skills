@@ -1,0 +1,70 @@
+story: S5
+paragraphs:
+  - section: Introduction
+    says: Coding agents can now review and edit a whole manuscript, but an edit nobody can trace may change a claim or a number unseen.
+  - section: Introduction
+    says: AI reviewers are judged on one paper or by their own authors, never against what real referees and retractions later showed.
+  - section: Introduction
+    says: Skill collections for agents exist, but none records each edit, guards each claim and replays a run.
+  - section: Introduction
+    says: We present manuscript-skills, an open plugin whose runs are recorded and replayable, and score it on recent papers whose reviews and retraction reasons are public.
+  - section: Results
+    heading: Nineteen skills from draft to submission, tested without a model
+    says: The plugin covers the path from draft to submission in 19 skills, tested deterministically.
+    claims: [1]
+    figure: Figure 1
+  - section: Results
+    heading: A run can be replayed from its records
+    says: Every edit of a run replays byte for byte, and each stage's output is checked when it is written.
+    claims: [2]
+    figure: Figure 2
+  - section: Results
+    heading: The checks find real errors in real drafts
+    says: On the maintainers' own drafts the checks found unreproduced evaluation numbers, stale journal facts and misplaced detail.
+    claims: [3]
+    figure: Table 1
+  - section: Results
+    heading: Scoring an AI reviewer without fooling ourselves
+    says: Referee models differ by family and inflate severity, so the benchmark scores each family apart.
+    claims: [4]
+    figure: Table 2
+  - section: Results
+    says: A catch counts only against the public outcome, never against a false alarm or a harness that tested nothing.
+    claims: [5]
+  - section: Results
+    heading: What a blind run caught on one draft
+    says: On one draft a blind run matched about half of what people raised, and what it missed was mostly for the reader.
+    claims: [6]
+    figure: Figure 3
+  - section: Results
+    heading: Papers with open peer review
+    says: On papers with public reviews, the run raises the concerns the referees raised in round one.
+    claims: [7]
+    figure: Figure 4
+  - section: Results
+    heading: Retracted papers
+    says: On retracted papers, the run flags the problem the retraction notice gives as its reason.
+    claims: [8]
+    figure: Figure 5
+  - section: Results
+    heading: Papers the referees resisted
+    says: On papers referees resisted that later proved useful, the run does not repeat the referees' rejection.
+    claims: [9]
+  - section: Results
+    says: The scores do not depend on the model already knowing a paper or its outcome.
+    claims: [10]
+  - section: Discussion
+    says: A recorded, guarded run makes an agent's review something authors can check rather than trust.
+  - section: Discussion
+    says: The plugin works in the authors' own Google Docs and differs from the skill collections people use.
+    claims: [11]
+  - section: Discussion
+    says: Later rounds cost less because the sources repeat, while verdicts are never reused.
+    claims: [12]
+  - section: Discussion
+    says: Its use beyond the maintainers' own papers is not yet shown, and newer field knowledge is what it misses most.
+    claims: [13]
+  - section: Methods
+    says: Each skill is a contract with scripts that check its output, and every run is a folder of recorded commands and edits.
+  - section: Methods
+    says: Benchmark papers postdate the model's training, are read blind without their reviews, and each run is scored item by item against the public reviews or notice.

@@ -103,6 +103,11 @@ file, and the kit's role `classes/lead/LEAD.md`.
   verdict on the dropped EV-21); `stage_findings.py` rebuilt Part 2 and findings.json from the agent's 20 items and
   `stage_check` passed them; guard.py `--summary` no longer pairs "state-of-the-art" with the Methods sentence. The
   roadmap is empty. Still waiting on him: desk #157 (the story), any further benchmark run.
+- Anton chose story 1 (648200157): S5, the software paper with the benchmark as its evaluation, relayed to desk #157;
+  claim plan `docs/paper/CLAIMS.md` (d70c6f3), outline locked (`docs/paper/outline.yaml`, 20 paragraphs; claims 7 to 10
+  and 13 are gaps). The benchmark runs wait until Friday 2026-12-11, when an account's week resets (Anton, 648201321:
+  "otherwise we will burn week limits"): RM8. The draft waits with them. Astra, an open point of RM5: a Codex model
+  the seat may call (Anton, 648200476).
 
 ## Standing word from the maintainer
 
