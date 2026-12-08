@@ -1,0 +1,740 @@
+# Candidate papers for the manuscript-skills benchmark: would the plugin, run on a paper's first
+# submitted version, have raised what real referees raised, or what later got the paper retracted?
+# Collected 2026-12-08. The model under test has a training cutoff of June 2026, so `after_cutoff`
+# says whether the outcome (reports, retraction) became public after 2026-06-30.
+# Every DOI, date and URL below was read from a page or API answer during collection; a field left
+# empty was not found. eLife report URLs follow the pattern
+# https://elifesciences.org/reviewed-preprints/<id>/reviews (the site refuses scripted fetches; the
+# reports were read through eLife's API, https://prod--epp.elifesciences.org/api/preprints/<id>v1).
+
+searched:
+  - date: 2026-12-08
+    source: Crossref REST API
+    query: "api.crossref.org/works?filter=update-type:retraction,from-update-date:2026-07-01 (12,787 notices; 4,555 with a Retraction Watch retraction date on or after 2026-07-01)"
+  - date: 2026-12-08
+    source: PubMed E-utilities
+    query: 'retraction notice[pt] AND ("2026/07/01"[edat] : "2026/12/31"[edat])  (2,611 notices; 911 with abstract text, screened by keyword for statistics, analysis, inconsistency, consent)'
+  - date: 2026-12-08
+    source: Retraction notices read in full
+    query: "doi.org pages of Nature, Nature Communications, Nature Chemical Biology, Nature Biomedical Engineering, npj Precision Oncology, Communications Biology, BMJ Public Health, PLOS Genetics notices; PNAS notice via Europe PMC full text (PMC13684036)"
+  - date: 2026-12-08
+    source: OpenAlex works API
+    query: "open-access status and first author of each retracted original"
+  - date: 2026-12-08
+    source: eLife reviewed-preprints API
+    query: "api.elifesciences.org/reviewed-preprints?order=desc, pages 1-14 (1,400 reviewed preprints, statusDate back to 2026-01-30); filtered to first published on or after 2026-07-01 in genetics-genomics, computational-systems-biology, cell-biology, chromosomes-gene-expression, evolutionary-biology, medicine"
+  - date: 2026-12-08
+    source: eLife EPP API
+    query: "prod--epp.elifesciences.org/api/preprints/<id>v1 for preprint URL, posting date, number and dates of public reviews, review text"
+  - date: 2026-12-08
+    source: Nature / Nature Communications article pages
+    query: "checked for a Peer Review File on retracted originals"
+  - date: 2026-12-08
+    source: WebSearch and WebFetch
+    query: "documented rejections: Wikipedia (Mojica, Margulis, Krebs, Lauterbur, Hayflick, Hayflick limit, False discovery rate), Benjamini 2010 JRSS B (stat.cmu.edu copy), Karikó profile PNAS 2024 (Europe PMC PMC10907315), Yalow Nobel lecture 1977 (nobelprize.org PDF), ACP discussion page for Hansen et al. 2016"
+  - date: 2026-12-08
+    source: not reached
+    query: "F1000Research, Review Commons, PLOS peer-review histories, GigaScience, PeerJ were not searched for set A (eLife alone gave enough); bioRxiv MCP tools have no keyword search and were not needed"
+
+open_review:
+  # All from eLife's reviewed-preprint model: version 1 = the preprint version that was reviewed;
+  # public reviews and an eLife assessment posted with the reviewed preprint; a revised version
+  # (v2) carries the authors' response and updated reviews.
+  - id: A1
+    title: "Fourfold lifespan extension in C. elegans daf-2 mutant males"
+    first_author: Russell
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.111931.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2025.12.02.691904v2
+    reports: https://elifesciences.org/reviewed-preprints/111931/reviews
+    outcome_public: 2026-07-13
+    after_cutoff: true
+    concerns: "male-specificity asserted without direct hermaphrodite healthspan comparison; single daf-2 allele (background mutations); missing methods for housing density, censoring, replication"
+    open_access: true
+    note: "3 referees, substantive and checkable from the text (claims beyond evidence, missing methods); assessment useful/incomplete; ageing; preprint posted 2026-05-12, before the cutoff"
+  - id: A2
+    title: "Single-cell transcriptome-wide Mendelian randomization and colocalization analyses reveal immune-cell-specific mechanisms and actionable drug targets in prostate cancer"
+    first_author: Hong
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.110928.1
+    v1_full_text: https://www.medrxiv.org/content/10.64898/2026.03.10.26348013v1
+    reports: https://elifesciences.org/reviewed-preprints/110928/reviews
+    outcome_public: 2026-07-08
+    after_cutoff: true
+    concerns: "biological interpretation incomplete; putative causal genes need validation; integration of two consortia's eQTLs"
+    open_access: true
+    note: "2 referees; computational genomics (MR, colocalization); useful/incomplete; no revision yet"
+  - id: A3
+    title: "Penumbria: Advanced 3D cell segmentation for biomedical imaging"
+    first_author: Stockert
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.112118.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.06.30.735527v1
+    reports: https://elifesciences.org/reviewed-preprints/112118/reviews
+    outcome_public: 2026-10-12
+    after_cutoff: true
+    concerns: "main text does not state the competitor's setting and the one used suits the data poorly; leading methods missing from the comparison; datasets label nuclei, not cells"
+    open_access: true
+    note: "2 referees; a software tool; preprint itself posted 2026-07-01, so text and reports are both after the cutoff; concerns are the kind a methods/benchmark reader can find"
+  - id: A4
+    title: "Systematic cross-study assessment of RNA-Seq experimental workflows for plasma cell-free transcriptome profiling"
+    first_author: Tuñí-Domínguez
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.112419.1
+    v1_full_text: https://www.biorxiv.org/content/10.1101/2025.07.10.664092v5
+    reports: https://elifesciences.org/reviewed-preprints/112419/reviews
+    outcome_public: 2026-08-27
+    after_cutoff: true
+    concerns: "conclusions broader than the cross-study design supports: protocol confounded with study and lab; 'technical over biological variation' and universal QC criteria overgeneralised"
+    open_access: true
+    note: "2 referees; genomics benchmark; overclaiming and confounding, both text-checkable; reviewed version v5 posted 2026-07-28 (earlier versions from 2025)"
+  - id: A5
+    title: "dbGIST: An LLM-Assisted Multi-Omics Resource for Target Exploration and Cross-Dataset Validation in Gastrointestinal Stromal Tumors"
+    first_author: Sun
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.111894.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.05.22.727292v1
+    reports: https://elifesciences.org/reviewed-preprints/111894/reviews
+    outcome_public: 2026-08-10
+    after_cutoff: true
+    concerns: "biology rests on one gene tested one way; analyses lack sample sizes and multiple-testing correction; LLM assistant claims not evaluated; harmonised data not deposited"
+    open_access: true
+    note: "3 referees; bioinformatics resource; statistics reporting and data availability concerns map directly to the plugin's checks"
+  - id: A6
+    title: "RegEvol: detection of directional selection in regulatory sequences through phenotypic predictions and phenotype-to-fitness functions"
+    first_author: Laverré
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.111237.1
+    v1_full_text: https://www.biorxiv.org/content/10.1101/2025.11.26.690685v3
+    reports: https://elifesciences.org/reviewed-preprints/111237/reviews
+    outcome_public: 2026-07-01
+    after_cutoff: borderline
+    concerns: "methods inadequate for the primary claims; ascertainment bias raised by Jiang and Zhang (2024) not resolved"
+    open_access: true
+    note: "2 referees; assessment 'inadequate'; reviews dated 2026-06-30 in the API, reviewed preprint published 2026-07-01: borderline on the cutoff"
+  - id: A7
+    title: "Human mitochondrial DNA variants influence telomere length: evidence from a transmitochondrial cybrid model"
+    first_author: Mahieu
+    year: 2026
+    venue: eLife (reviewed preprint, revised)
+    doi: 10.7554/eLife.111391.1
+    v1_full_text: https://www.biorxiv.org/content/10.1101/2025.06.27.661964v2
+    reports: https://elifesciences.org/reviewed-preprints/111391/reviews
+    outcome_public: 2026-07-15
+    after_cutoff: true
+    concerns: "central in vivo correlation (R2=0.794, p=0.007) built on 7 donors chosen from distribution extremes; telomere length at one time point; mechanism needs validation"
+    open_access: true
+    note: "3 referees; ageing; v2 (2026-11-02) with author response and v3 exist, so revision can be verified; the 7-donor extreme sampling is a statistics point a reader of the text can catch"
+  - id: A8
+    title: "Multiple Molecular Pathways to Longevity: Opposing Gene Expression Programs Define Distinct Aging Strategies"
+    first_author: Rudich
+    year: 2026
+    venue: eLife (reviewed preprint, revised)
+    doi: 10.7554/eLife.112139.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2025.12.29.696944v2
+    reports: https://elifesciences.org/reviewed-preprints/112139/reviews
+    outcome_public: 2026-07-23
+    after_cutoff: true
+    concerns: "limited advance on unknown ageing mechanisms (well-studied mutants); grouping of osm-5 and daf-2 needs justification"
+    open_access: true
+    note: "2 referees; ageing transcriptomics; v2 and v3 exist with comments on the revised version"
+  - id: A9
+    title: "Intersecting experimental evolution and CRISPR screens to identify novel toxin resistance loci"
+    first_author: Marconcini
+    year: 2026
+    venue: eLife (reviewed preprint, revised)
+    doi: 10.7554/eLife.111773.1
+    v1_full_text: https://www.biorxiv.org/content/10.1101/2025.07.23.666417v4
+    reports: https://elifesciences.org/reviewed-preprints/111773/reviews
+    outcome_public: 2026-07-01
+    after_cutoff: borderline
+    concerns: "the intersection assumes null alleles are selected in experimental evolution, untested; upregulation results hard to reconcile"
+    open_access: true
+    note: "2 referees; v2 (2026-08-19) with response; reviews dated 2026-06-30 in the API, published 2026-07-01: borderline"
+  - id: A10
+    title: "Genome-wide mapping of Cas9-induced sister chromatid exchange across single and over 200 genomic targets"
+    first_author: Chovanec
+    year: 2026
+    venue: eLife (reviewed preprint, revised)
+    doi: 10.7554/eLife.112073.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.05.13.724813v1
+    reports: https://elifesciences.org/reviewed-preprints/112073/reviews
+    outcome_public: 2026-08-19
+    after_cutoff: true
+    concerns: "few informative daughter-cell pairs; mechanistic interpretation suggestive; relies on a companion method paper the text does not summarise"
+    open_access: true
+    note: "3 referees; genomics method; v2 and v3 exist; 'unreadable without the companion paper' is a comprehension-stage finding"
+  - id: A11
+    title: "Genomic variation and ancestry of Helicobacter pylori in the admixed population of Cabo Verde reveal host adaptation, limited host-pathogen ancestry concordance, and signatures of trans-Atlantic slave trade migrations"
+    first_author: Archampong
+    year: 2026
+    venue: eLife (reviewed preprint, revised)
+    doi: 10.7554/eLife.112292.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.06.05.730320v1
+    reports: https://elifesciences.org/reviewed-preprints/112292/reviews
+    outcome_public: 2026-08-27
+    after_cutoff: true
+    concerns: "GWAS confounded by population structure (cag island); expansion attributed to adaptation without excluding founder effects or transmission; wording too strong"
+    open_access: true
+    note: "2 referees; population genomics; v2 2026-12-07; preprint posted 2026-06-05, before the cutoff"
+  - id: A12
+    title: "Scale dependence decouple life history traits from transposable element evolution in sauropsids"
+    first_author: Liang
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.112906.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.08.26.747309v1
+    reports: https://elifesciences.org/reviewed-preprints/112906/reviews
+    outcome_public: 2026-10-22
+    after_cutoff: true
+    concerns: "pooled conclusions rest on Pearson correlations ignoring phylogenetic non-independence; statistical analyses and methodological alternatives need checks"
+    open_access: true
+    note: "2 referees; preprint posted 2026-08-28, so the whole case is after the cutoff; statistics concern is text-checkable"
+  - id: A13
+    title: "The Proteome as a Whole: From a Passive Reflection of the Transcriptome to an Active Cellular Organizer"
+    first_author: Lazareva
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.113149.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.09.15.751782v1
+    reports: https://elifesciences.org/reviewed-preprints/113149/reviews
+    outcome_public: 2026-12-01
+    after_cutoff: true
+    concerns: "specific mechanisms (LLPS by top 17 proteins, 38-protein network, IDR switching) not supported; Abstract says 'stress' broadly while only two conditions were tested"
+    open_access: true
+    note: "2 referees; preprint posted 2026-09-18, all after the cutoff; abstract-overclaiming concern suits the integrity check"
+  - id: A14
+    title: "Genome-wide structural variant landscape following HDR-enhanced CRISPR editing in human hematopoietic stem and progenitor cells"
+    first_author: Cloarec-Ung
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.113294.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.06.13.732078v2
+    reports: https://elifesciences.org/reviewed-preprints/113294/reviews
+    outcome_public: 2026-11-13
+    after_cutoff: true
+    concerns: "genome-wide SVs need independent validation; few cells for statistics between conditions; cultured cells, not long-term HSCs, limit safety conclusions"
+    open_access: true
+    note: "3 referees; reviewed preprint version posted 2026-09-15"
+  - id: A15
+    title: "Metabolic Trans-Omic Analysis Reveals Key Regulatory Disruption of Energy Metabolism in Alzheimer's Disease"
+    first_author: Katayama
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.111228.1
+    v1_full_text: https://www.biorxiv.org/content/10.1101/2025.09.26.678758v3
+    reports: https://elifesciences.org/reviewed-preprints/111228/reviews
+    outcome_public: 2026-07-13
+    after_cutoff: true
+    concerns: "claims of new regulatory relationships only partly supported: bulk data lack cell-type resolution, network robustness untested, no functional validation"
+    open_access: true
+    note: "1 referee only (weaker ground truth); computational systems biology"
+  - id: A16
+    title: "AGES for Ageing: Evaluating the auxin-inducible gene expression system for use in Drosophila ageing studies"
+    first_author: McGilvary
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.112498.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.05.28.728476v1
+    reports: https://elifesciences.org/reviewed-preprints/112498/reviews
+    outcome_public: 2026-09-09
+    after_cutoff: true
+    concerns: "lifespan and stress assays in females only; vehicle control leaves chloride unmatched; auxin doses inconsistent between figures"
+    open_access: true
+    note: "3 referees; ageing method; 'doses inconsistent between figures' is a numbers-consistency finding"
+  - id: A17
+    title: "Targeting Lysosomal MCOLN1/TRPML1 Ion Channels to Finely Alleviate Diabetes Mellitus via a Ca2+- CaMKKbeta-AMPK pathway"
+    first_author: Zhu
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.112056.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.06.16.732532v1
+    reports: https://elifesciences.org/reviewed-preprints/112056/reviews
+    outcome_public: 2026-08-21
+    after_cutoff: true
+    concerns: "GLUT4 movement and glucose uptake not measured in the relevant tissues; hepatic GLUT4 physiologically minor; male mice only; missing loading controls"
+    open_access: true
+    note: "3 referees; assessment 'inadequate'; cell biology; mechanism-vs-evidence gap"
+  - id: A18
+    title: "mTOR regulates longevity through a bile-acid like hormonal mechanism and DHS-26/DHRS1"
+    first_author: Schilling
+    year: 2026
+    venue: eLife (reviewed preprint)
+    doi: 10.7554/eLife.111898.1
+    v1_full_text: https://www.biorxiv.org/content/10.64898/2026.05.13.724957v1
+    reports: https://elifesciences.org/reviewed-preprints/111898/reviews
+    outcome_public: 2026-08-14
+    after_cutoff: true
+    concerns: "link between reduced mTOR and increased dafachronic acid production unresolved; one referee found no weaknesses"
+    open_access: true
+    note: "3 referees, assessment fundamental/compelling: a low-concern control to measure false alarms"
+
+retractions:
+  - id: B1
+    title: "The Understanding of Complex Syntax in Children From 5 to 9 Years, Using a Novel Assessment Approach - The Test of Complex Syntax- Electronic (TECS-E)"
+    first_author: Frizelle
+    year: 2025
+    venue: International Journal of Language & Communication Disorders
+    doi: 10.1111/1460-6984.70079
+    v1_full_text: https://doi.org/10.1111/1460-6984.70079
+    notice: https://doi.org/10.1111/1460-6984.70366
+    outcome_public: 2026-11-11
+    after_cutoff: true
+    reason: "statistics: inconsistent sample sizes, incorrect p-values for correlations, wrong ANOVA degrees of freedom, multiple testing, conclusions too strong; interactions non-significant when properly specified (PubPeer)"
+    open_access: "hybrid (OpenAlex)"
+    note: "best text-catchable case: every reason is visible in the published numbers; outside biomedicine (speech and language)"
+  - id: B2
+    title: "Associated Factors for Adhesions Post Surgery: A Case Control Study"
+    first_author: Mariem
+    year: 2026
+    venue: ANZ Journal of Surgery
+    doi: 10.1111/ans.70634
+    v1_full_text: https://pmc.ncbi.nlm.nih.gov/articles/PMC13536259/
+    notice: https://doi.org/10.1111/ans.71076
+    outcome_public: 2026-11-20
+    after_cutoff: true
+    reason: "statistically implausible values in Table 1, errors in Tables 1-2, statistical methods lacking detail, risk factor claimed without confounding discussion, terminology errors"
+    open_access: "green (PMC)"
+    note: "paper published 2026-04-02 (before cutoff), retraction after; fully text-catchable"
+  - id: B3
+    title: "Prospective Study of the Effect of Maternal Body Mass Index on Labor Progress in Nulliparous Women in Egypt"
+    first_author: Maged
+    year: 2017
+    venue: International Journal of Gynecology & Obstetrics
+    doi: 10.1002/ijgo.12322
+    v1_full_text: ""
+    notice: https://doi.org/10.1002/ijgo.71442
+    outcome_public: 2026-10-11
+    after_cutoff: true
+    reason: "p-values in Table 1 inconsistent with the summary statistics (recalculated: highly significant, reported non-significant); raw data unavailable"
+    open_access: "closed (OpenAlex): full text needs a subscription"
+    note: "ideal recomputation case if a copy can be obtained; old paper, outcome after the cutoff"
+  - id: B4
+    title: "Prognosis and Determinants of Pregnancy Outcome among Patients with Post-Hepatitis Liver Cirrhosis"
+    first_author: Rasheed
+    year: 2013
+    venue: International Journal of Gynecology & Obstetrics
+    doi: 10.1016/j.ijgo.2012.12.020
+    v1_full_text: ""
+    notice: https://doi.org/10.1002/ijgo.71505
+    outcome_public: 2026-11-11
+    after_cutoff: true
+    reason: "patient numbers and Child-Pugh scores differ between Tables 1 and 3; irreproducible odds ratios; no reference category; confidence intervals contradict p-values"
+    open_access: "closed (OpenAlex)"
+    note: "every reason is a cross-table numbers check; access is the obstacle"
+  - id: B5
+    title: "Omission of a Bladder Flap during Cesarean Birth in Primiparous Women"
+    first_author: Çetin
+    year: 2017
+    venue: Gynecologic and Obstetric Investigation
+    doi: 10.1159/000481283
+    v1_full_text: ""
+    notice: https://doi.org/10.1159/goi/aczag018
+    outcome_public: 2026-10-28
+    after_cutoff: true
+    reason: "statistics in Table 1 wrong (BMI, gestational age, birth weight, operating times, blood loss, haemoglobin and others); errors alter the conclusions"
+    open_access: "closed (OpenAlex)"
+    note: "authors disagreed with the retraction; text-catchable only if implausible values show"
+  - id: B6
+    title: "Vitamin D Improves Autoimmune Diseases by Inhibiting Wnt Signaling Pathway"
+    first_author: Zou
+    year: 2024
+    venue: Immunity, Inflammation and Disease
+    doi: 10.1002/iid3.1192
+    v1_full_text: https://doi.org/10.1002/iid3.1192
+    notice: https://doi.org/10.1002/iid3.70504
+    outcome_public: 2026-09-10
+    after_cutoff: true
+    reason: "findings in the Abstract differ from those in the Results; ambiguous and inconsistent methods (dosing, design) prevent reproduction"
+    open_access: "gold"
+    note: "abstract-vs-results discrepancy is exactly what the integrity check compares"
+  - id: B7
+    title: "President Xi's Soft Power 'She Power' Initiative's Impact on Women's Maternal Health and Schoolgirls in Bal[...] (title truncated in the source read)"
+    first_author: Saddique
+    year: 2026
+    venue: African Journal of Reproductive Health
+    doi: 10.29063/ajrh2026/v30i16.9
+    v1_full_text: https://doi.org/10.29063/ajrh2026/v30i16.9
+    notice: https://doi.org/10.29063/ajrh2026/v30i22.11
+    outcome_public: 2026-11-30
+    after_cutoff: true
+    reason: "inconsistent methods: the questionnaire study described as proposed in some sections and completed (1,500 respondents) in others; 100% response rate; uniformly positive answers; provenance of materials unverified"
+    open_access: "diamond"
+    note: "paper published 2026-08-31 and retracted 2026-11-30: wholly after the cutoff; internal contradictions are text-catchable"
+  - id: B8
+    title: "Evaluation of efficacy and safety of generic tacrolimus (Suprotac) compared to reference tacrolimus (Prograf) in kidney transplantation: a phase IV study"
+    first_author: Einollahi
+    year: 2025
+    venue: European Journal of Translational Myology
+    doi: 10.4081/ejtm.2025.13203
+    v1_full_text: https://doi.org/10.4081/ejtm.2025.13203
+    notice: https://doi.org/10.4081/ejtm.2026.16987
+    outcome_public: 2026-11-26
+    after_cutoff: true
+    reason: "conclusions of clinical comparability not supported by the statistical framework used (reporting and interpretation)"
+    open_access: "gold"
+    note: "overclaiming equivalence from a non-equivalence design: a claims/statistics check should flag it"
+  - id: B9
+    title: "Excess mortality across countries in the Western World since the COVID-19 pandemic: 'Our World in Data' estimates of January 2020 to December 2022"
+    first_author: Mostert
+    year: 2024
+    venue: BMJ Public Health
+    doi: 10.1136/bmjph-2023-000282
+    v1_full_text: https://doi.org/10.1136/bmjph-2023-000282
+    notice: https://doi.org/10.1136/bmjph-2023-000282ret
+    outcome_public: 2026-08-11
+    after_cutoff: true
+    reason: "quality, originality and messaging: disproportionate attention to vaccination and containment as causes the work did not investigate; selective citation; data prepared by others"
+    open_access: "gold"
+    note: "overclaiming/causal language and one-sided citation; an expression of concern preceded it (2024), so the concern itself may be known to the model"
+  - id: B10
+    title: "Decoding the elite soccer player's psychological profile"
+    first_author: Bonetti
+    year: 2025
+    venue: PNAS
+    doi: 10.1073/pnas.2415126122
+    v1_full_text: https://pmc.ncbi.nlm.nih.gov/articles/PMC11760505/
+    notice: https://doi.org/10.1073/pnas.2634399123
+    outcome_public: 2026-10-15
+    after_cutoff: true
+    reason: "methodological and reporting inaccuracies, scoring and processing errors, statistical irregularities in the control participants of the Brazilian dataset; data could not be reconstructed"
+    open_access: "PMC (open access per Europe PMC record of the notice)"
+    note: "partly text-catchable (statistics, controls); notice read via Europe PMC PMC13684036 because pnas.org refuses scripted fetches; outside biomedicine (psychology)"
+  - id: B11
+    title: "Warming accelerates global drought severity"
+    first_author: Gebrechorkos
+    year: 2025
+    venue: Nature
+    doi: 10.1038/s41586-025-09047-2
+    v1_full_text: https://doi.org/10.1038/s41586-025-09047-2
+    notice: https://doi.org/10.1038/s41586-026-11027-z
+    outcome_public: 2026-09-02
+    after_cutoff: true
+    reason: "analysis errors: averages not area-weighted; wrong dataset version in one figure; time-stepping bug in code; masking not explained"
+    open_access: "hybrid"
+    note: "the paper's Peer Review File is public (static-content.springer.com .../41586_2025_9047_MOESM1_ESM.pdf), so this is also an open-review case; code-level error, catchable only with code; climate, not biomedicine"
+  - id: B12
+    title: "Global energy use and carbon emissions from irrigated agriculture"
+    first_author: Qin
+    year: 2024
+    venue: Nature Communications
+    doi: 10.1038/s41467-024-47383-5
+    v1_full_text: https://doi.org/10.1038/s41467-024-47383-5
+    notice: https://doi.org/10.1038/s41467-026-77951-w
+    outcome_public: 2026-09-22
+    after_cutoff: true
+    reason: "methods misreported: the authors used the GCWM model, not the WATNEEDS model the article states"
+    open_access: "gold"
+    note: "Peer Review File public; text-vs-code mismatch, catchable only with the code; not biomedicine; authors disagree"
+  - id: B13
+    title: "Senescent immune cells accumulation promotes brown adipose tissue dysfunction durin[g ...] (title truncated in the source read)"
+    first_author: Xu
+    year: 2023
+    venue: Nature Communications
+    doi: 10.1038/s41467-023-38842-6
+    v1_full_text: https://doi.org/10.1038/s41467-023-38842-6
+    notice: https://doi.org/10.1038/s41467-026-79227-9
+    outcome_public: 2026-11-09
+    after_cutoff: true
+    reason: "multiple data errors: duplicated source-data values, incorrect values, data-entry errors, wrong condition labels, incorrect statistical comparison labels, figure labelling; provenance of Fig. S6g values unresolved"
+    open_access: "gold"
+    note: "ageing; partly catchable (statistical labels, source data); Peer Review File not found on the page by a scripted check"
+  - id: B14
+    title: "Combination of PARP and KRASG12D inhibitors enhances therapeutic efficacy by exploiting ..."
+    first_author: Xu
+    year: 2026
+    venue: Nature Communications
+    doi: 10.1038/s41467-026-69695-4
+    v1_full_text: https://doi.org/10.1038/s41467-026-69695-4
+    notice: https://doi.org/10.1038/s41467-026-80283-4
+    outcome_public: 2026-11-24
+    after_cutoff: true
+    reason: "incorrect numerical entries in several figures and Source Data; duplicated range of values; mislabelled column headers"
+    open_access: "gold"
+    note: "published 2026-02-24; Transparent Peer Review file public, so referees' round-one reports exist too; catchable from Source Data, not from prose; full title truncated in the notice listing, left incomplete here"
+  - id: B15
+    title: "alpha-Ketoglutarate dictates AMPK protein synthesis for energy sensing in human cancers"
+    first_author: Mi
+    year: 2025
+    venue: Nature Chemical Biology
+    doi: 10.1038/s41589-025-02013-z
+    v1_full_text: https://doi.org/10.1038/s41589-025-02013-z
+    notice: https://doi.org/10.1038/s41589-026-02346-3
+    outcome_public: 2026-10-07
+    after_cutoff: true
+    reason: "numerical source data show regular distribution of digits after the decimal within and between independent measurements (authenticity)"
+    open_access: "hybrid"
+    note: "a digit-pattern test on source data would catch it; prose alone would not"
+  - id: B16
+    title: "Engineered outer membrane vesicles enhance solid tumour CAR-T cell therapy"
+    first_author: Li
+    year: 2026
+    venue: Nature Biomedical Engineering
+    doi: 10.1038/s41551-025-01575-6
+    v1_full_text: https://doi.org/10.1038/s41551-025-01575-6
+    notice: https://doi.org/10.1038/s41551-026-01838-w
+    outcome_public: 2026-10-26
+    after_cutoff: true
+    reason: "source data blocks mathematically related to blocks that should be independent"
+    open_access: "hybrid"
+    note: "published online 2026-01-07; source-data check only"
+  - id: B17
+    title: "Human HDAC6 senses valine abundancy to regulate DNA damage"
+    first_author: Jin
+    year: 2024
+    venue: Nature
+    doi: 10.1038/s41586-024-08248-5
+    v1_full_text: ""
+    notice: https://doi.org/10.1038/s41586-026-10942-5
+    outcome_public: 2026-07-29
+    after_cutoff: true
+    reason: "unusual similarities in numerical source data (gammaH2AX quantification) plus duplicated blot bands"
+    open_access: "closed (OpenAlex)"
+    note: "mixed numbers and image reason; full text not open"
+  - id: B18
+    title: "Identification of LGR5 and TFF2 as Biomarkers in High-Risk Chronic Atrophic Gastritis: From Multi-Omics Mining to Clinical Validation"
+    first_author: Zhang
+    year: 2026
+    venue: Digestion
+    doi: 10.1159/000549887
+    v1_full_text: https://pmc.ncbi.nlm.nih.gov/articles/PMC13421305/
+    notice: https://doi.org/10.1159/000553198
+    outcome_public: 2026-07-31
+    after_cutoff: true
+    reason: "Table 1 cohort identical (subgroup sizes, sex, H. pylori rates) to an uncited earlier paper by the same group; reused images"
+    open_access: "green (PMC)"
+    note: "bioinformatics + clinical; catchable only by comparing with the group's earlier paper (reference check could, if it searched the authors' prior work)"
+  - id: B19
+    title: "Predictive Value of SAA, AOPP and eNOS for Poor Prognosis of Cystitis and Construction of a Nomogram Mo[...] (title truncated in the source read)"
+    first_author: Feng
+    year: 2026
+    venue: Archivos Espanoles de Urologia
+    doi: 10.56434/j.arch.esp.urol.20267903.59
+    v1_full_text: https://doi.org/10.56434/j.arch.esp.urol.20267903.59
+    notice: https://doi.org/10.56434/j.arch.esp.urol.20267905.83
+    outcome_public: 2026-07-13
+    after_cutoff: true
+    reason: "authors found discrepancies in the original data and the statistical methods"
+    open_access: "hybrid"
+    note: "notice is vague; useful only as a 'did the tool find anything' case"
+  - id: B20
+    title: "Dysregulation of miR-551b-5p and SETD2 Predicts Poor Prognosis and Promotes Migration and Invasion of Thyroid Cancers"
+    first_author: Dong
+    year: 2023
+    venue: "Endocrine, Metabolic & Immune Disorders - Drug Targets"
+    doi: 10.2174/1871530323666230417083509
+    v1_full_text: ""
+    notice: https://doi.org/10.2174/1871530326999261105155308
+    outcome_public: 2026-11-06
+    after_cutoff: true
+    reason: "statistical inconsistencies, analytical bias, insufficient methods reporting, inconsistent description of procedures"
+    open_access: "closed (OpenAlex)"
+    note: "text-catchable reasons; access is the obstacle"
+  - id: B21
+    title: "Treatment trajectories among children and adolescents referred to the Norwegian National Center for Gender Incongruence"
+    first_author: Nyquist
+    year: 2024
+    venue: Acta Paediatrica
+    doi: 10.1111/apa.17530
+    v1_full_text: https://doi.org/10.1111/apa.17530
+    notice: https://doi.org/10.1111/apa.70717
+    outcome_public: 2026-07-30
+    after_cutoff: true
+    reason: "ethics: no approval from the regional ethics committee (REK); informed consent procedures not followed"
+    open_access: "hybrid"
+    note: "tests the policy-fit stage: does the ethics statement in the text claim an approval that the study design should have required?"
+  - id: B22
+    title: "Loss-of-Function CARS1 Variants in a Patient With Microcephaly, Developmental Delay, and a Brittle Hair Phenotype"
+    first_author: Del Greco
+    year: 2025
+    venue: Molecular Genetics & Genomic Medicine
+    doi: 10.1002/mgg3.70078
+    v1_full_text: https://doi.org/10.1002/mgg3.70078
+    notice: https://doi.org/10.1002/mgg3.70301
+    outcome_public: 2026-09-13
+    after_cutoff: true
+    reason: "consent: no written consent for publication from the child's guardian; variants published without authorization"
+    open_access: "gold"
+    note: "genomics case report; catchable only if the consent statement is missing or vague in the text"
+  - id: B23
+    title: "Development of a stemness-related prognostic index to provide therapeutic strategie[s ...] (title truncated in the source read)"
+    first_author: Fu
+    year: 2024
+    venue: npj Precision Oncology
+    doi: 10.1038/s41698-024-00510-3
+    v1_full_text: https://doi.org/10.1038/s41698-024-00510-3
+    notice: https://doi.org/10.1038/s41698-026-01712-7
+    outcome_public: 2026-10-07
+    after_cutoff: true
+    reason: "authors could not document ethical approval"
+    open_access: "gold"
+    note: "bioinformatics prognostic signature"
+  - id: B24
+    title: "Proteomic characterization identifies clinically relevant subgroups of soft tissue sarcoma"
+    first_author: Tang
+    year: 2024
+    venue: Nature Communications
+    doi: 10.1038/s41467-024-45306-y
+    v1_full_text: https://doi.org/10.1038/s41467-024-45306-y
+    notice: https://doi.org/10.1038/s41467-026-76422-6
+    outcome_public: 2026-08-06
+    after_cutoff: true
+    reason: "image similarities across many figure panels and with another paper"
+    open_access: "gold"
+    note: "image-only reason; a sibling proteogenomics glioma paper (10.1038/s41467-023-36005-1) was retracted the same day for the same kind of reason"
+  - id: B25
+    title: "The PU.1-Modulated MicroRNA-22 Is a Regulator of Monocyte/Macrophage Differentiation and Acute Myeloid Leukemia"
+    first_author: Shen
+    year: 2016
+    venue: PLOS Genetics
+    doi: 10.1371/journal.pgen.1006259
+    v1_full_text: https://doi.org/10.1371/journal.pgen.1006259
+    notice: https://doi.org/10.1371/journal.pgen.1012224
+    outcome_public: 2026-07-09
+    after_cutoff: true
+    reason: "blot panels similar within the article and to panels in other papers"
+    open_access: "gold"
+    note: "image-only reason; a negative control for a text tool"
+  - id: B26
+    title: "Ocean Acidification Disrupts the Innate Ability of Fish to Detect Predator Olfactory Cues"
+    first_author: Dixson
+    year: 2010
+    venue: Ecology Letters
+    doi: 10.1111/j.1461-0248.2009.01400.x
+    v1_full_text: ""
+    notice: https://doi.org/10.1111/ele.70445
+    outcome_public: 2026-08-06
+    after_cutoff: true
+    reason: "statistically implausible variance; dataset with repeated blocks, missing data, structural errors; data not consistent with the described observation methods"
+    open_access: "closed (OpenAlex)"
+    note: "the wider dispute over this group's ocean-acidification work was public long before the cutoff, so the model likely knows the suspicion; ecology"
+
+resisted_useful:
+  # These need time to be "widely used", so all are old and all are surely known to a model
+  # trained to June 2026. None meets the after-cutoff rule.
+  - id: C1
+    title: "Insulin-I131 metabolism in human subjects: demonstration of insulin binding globulin in the circulation of insulin treated subjects"
+    first_author: Berson
+    year: 1956
+    venue: Journal of Clinical Investigation
+    doi: 10.1172/jci103262
+    v1_full_text: ""
+    reports: https://www.nobelprize.org/uploads/2018/06/yalow-lecture.pdf
+    outcome_public: "1977"
+    after_cutoff: false
+    concerns: "rejected by Science and first by JCI: immunologists would not accept that insulin-binding globulin was an antibody; accepted only after 'insulin antibody' was dropped from the title (rejection letter reproduced as Fig. 3 of Yalow's Nobel lecture)"
+    open_access: "JCI back issues are free; not checked for this article"
+    widely_used: "foundation of radioimmunoassay; Crossref cites 607"
+    model_knows: surely
+    note: "the only C case where the referee's actual objection is on record; outcome date is the year of the Nobel lecture (Physiology or Medicine 1977)"
+  - id: C2
+    title: "Suppression of RNA Recognition by Toll-like Receptors: The Impact of Nucleoside Modification and the Evolutionary Origin of RNA"
+    first_author: Karikó
+    year: 2005
+    venue: Immunity
+    doi: 10.1016/j.immuni.2005.06.008
+    v1_full_text: ""
+    reports: https://doi.org/10.1073/pnas.2400423121
+    outcome_public: 2024
+    after_cutoff: false
+    concerns: "initially rejected by both Science and Nature (PNAS 2024 profile); reasons not recorded"
+    open_access: "not checked"
+    widely_used: "basis of mRNA vaccines; Nobel 2023; Crossref cites 2,668"
+    model_knows: surely
+    note: "documented rejection, no reports"
+  - id: C3
+    title: "Intervening Sequences of Regularly Spaced Prokaryotic Repeats Derive from Foreign Genetic Elements"
+    first_author: Mojica
+    year: 2005
+    venue: Journal of Molecular Evolution
+    doi: 10.1007/s00239-004-0046-3
+    v1_full_text: ""
+    reports: https://en.wikipedia.org/wiki/Francisco_Mojica
+    outcome_public: ""
+    after_cutoff: false
+    concerns: "rejected by Nature, PNAS, Molecular Microbiology and Nucleic Acids Research before J Mol Evol (Wikipedia); reasons not recorded"
+    open_access: "not checked"
+    widely_used: "CRISPR as adaptive immunity; Crossref cites 2,053"
+    model_knows: surely
+    note: "secondary source only (Wikipedia); Lander's 'Heroes of CRISPR' (Cell 2016) is the usual primary account, not read here"
+  - id: C4
+    title: "On the origin of mitosing cells"
+    first_author: Sagan
+    year: 1967
+    venue: Journal of Theoretical Biology
+    doi: 10.1016/0022-5193(67)90079-3
+    v1_full_text: ""
+    reports: https://en.wikipedia.org/wiki/Lynn_Margulis
+    outcome_public: 1995
+    after_cutoff: false
+    concerns: "rejected by about fifteen journals (Margulis in Brockman, The Third Culture, 1995)"
+    open_access: "not checked"
+    widely_used: "endosymbiotic theory; Crossref cites 1,585"
+    model_knows: surely
+    note: "first author is Lynn Sagan (later Margulis)"
+  - id: C5
+    title: "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"
+    first_author: Benjamini
+    year: 1995
+    venue: Journal of the Royal Statistical Society Series B
+    doi: 10.1111/j.2517-6161.1995.tb02031.x
+    v1_full_text: ""
+    reports: https://doi.org/10.1111/j.1467-9868.2010.00746.x
+    outcome_public: 2010-08-05
+    after_cutoff: false
+    concerns: "'5 years and three journals later the paper was accepted' (Benjamini 2010); the adaptive version took '5 years and two journals' more; reasons not recorded"
+    open_access: "not checked"
+    widely_used: "standard multiple-testing correction in genomics; Crossref cites 101,224"
+    model_knows: surely
+    note: "statistics, but central to computational biology"
+  - id: C6
+    title: "The Role of Citric Acid in Intermediate Metabolism in Animal Tissues"
+    first_author: Krebs
+    year: 1937
+    venue: Enzymologia
+    doi: ""
+    v1_full_text: ""
+    reports: https://en.wikipedia.org/wiki/Hans_Krebs_(biochemist)
+    outcome_public: ""
+    after_cutoff: false
+    concerns: "sent to Nature on 10 June 1937, rejected 14 June 1937 (Wikipedia, citing Borrel, The Scientist, 2010)"
+    open_access: ""
+    widely_used: "the citric acid cycle"
+    model_knows: surely
+    note: "no DOI found for the Enzymologia original (a 1980 FEBS Letters reprint has 10.1016/0014-5793(80)80564-3)"
+  - id: C7
+    title: "Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance"
+    first_author: Lauterbur
+    year: 1973
+    venue: Nature
+    doi: 10.1038/242190a0
+    v1_full_text: ""
+    reports: https://en.wikipedia.org/wiki/Paul_Lauterbur
+    outcome_public: ""
+    after_cutoff: false
+    concerns: "initially rejected by Nature's editors (Wikipedia; source attribution there unclear)"
+    open_access: "not checked"
+    widely_used: "MRI; Nobel 2003"
+    model_knows: surely
+    note: "weakly sourced; medical imaging rather than biology"
+  - id: C8
+    title: "Ice melt, sea level rise and superstorms: evidence from paleoclimate data, climate modeling, and modern observations that 2 C global warming could be dangerous"
+    first_author: Hansen
+    year: 2016
+    venue: Atmospheric Chemistry and Physics
+    doi: 10.5194/acp-16-3761-2016
+    v1_full_text: https://doi.org/10.5194/acpd-15-20059-2015
+    reports: https://acp.copernicus.org/articles/16/3761/2016/acp-16-3761-2016-discussion.html
+    outcome_public: 2015-12-16
+    after_cutoff: false
+    concerns: "4 public referee reports (Nov-Dec 2015): restructure, shorten, retitle, remove policy and ethics from conclusions ('should be published but not in its current form'); editor: reconsider after major revisions"
+    open_access: gold
+    widely_used: "Crossref cites 432 (final) and 49 (discussion paper)"
+    model_knows: likely
+    note: "the one C case with full public reports and a public v1; resisted only moderately (no referee recommended rejection); climate, not biomedicine"
