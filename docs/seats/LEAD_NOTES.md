@@ -109,6 +109,12 @@ file, and the kit's role `classes/lead/LEAD.md`.
   "otherwise we will burn week limits"): RM8. The draft waits with them. Astra, an open point of RM5: a Codex model
   the seat may call (Anton, 648200476).
 
+## 2026-12-09 — the decisions ledger
+
+- Kit D267: each of the maintainer's decisions goes in `docs/DECISIONS.md`; D3 to D7 added (54dc732). Owed, as night
+  work once this seat runs kit v0.1.351 or later: the backfill over past sessions (`rules/DECISIONS_BACKFILL.md`), one
+  week a night, oldest first, when idle and the quota has room.
+
 ## Standing word from the maintainer
 
 - **No manuscript runs without asking** (Anton, 2026-11-19, relayed by the desk's secretary to every lead): no
