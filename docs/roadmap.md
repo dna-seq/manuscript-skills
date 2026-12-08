@@ -7,7 +7,7 @@ heading `## RM<n> — <title>` with its state and its owner under it, which the 
 
 ## RM6 — manuscript-retro: a run reads its own records for where it struggled
 
-**State:** after: the benchmark pilot run (its first input); default build, asked in #manuscript-skills>human decisions (648074050)
+**State:** unattended (the pilot ran, f97bf6c; Anton's default stood)
 **Owner:** lead
 
 Anton, 2026-12-08: "does manuscript skills have self optimize skill to analyze its own logs and find where it had
