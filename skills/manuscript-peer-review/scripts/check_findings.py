@@ -630,7 +630,10 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
 
     concern = f.get("concern") if isinstance(f.get("concern"), str) else ""
     prior = f.get("prior_work")
-    needs_prior = bool(_PRIOR_WORK_CUE.search(concern)) or f.get("external_claim") is True
+    cue = _PRIOR_WORK_CUE.search(concern)
+    needs_prior = bool(cue) or f.get("external_claim") is True
+    # Say which words read as a claim about prior work, so the seat can reword them or set external_claim (A3 pilot, R10).
+    read_as = f" (read from \"{cue.group(0)}\")" if cue else " (external_claim is true)"
     if prior is not None:
         if not isinstance(prior, list):
             problems.append("The prior work (prior_work) must be a list.")
@@ -651,11 +654,12 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
         usable = [e for e in (prior or []) if isinstance(e, dict) and _nonempty_str(e.get("citation")) and
                   (e.get("status") == "unverified" or (e.get("status") == "verified" and _nonempty_str(e.get("identifier"))))]
         if f.get("external_claim") is False:
-            warnings.append("The concern reads like a claim about prior work, but it is marked as not being one "
-                            "(external_claim is false); check that it names no existing work.")
+            warnings.append(f"The concern reads like a claim about prior work{read_as}, but it is marked as not "
+                            "being one (external_claim is false); check that it names no existing work.")
         elif not usable:
-            problems.append("The concern says the work is not new or that other work exists, but it names no "
-                            "prior work with an identifier or the status unverified (prior_work).")
+            problems.append(f"The concern says the work is not new or that other work exists{read_as}, but it names "
+                            "no prior work with an identifier or the status unverified (prior_work). Name that work, "
+                            "or, if the concern claims nothing about other work, reword it or set external_claim: false.")
 
     for name, (rx, message) in _LINTS.items():
         if rx.search(concern):

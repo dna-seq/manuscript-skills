@@ -1467,11 +1467,14 @@ def claim_movements(original: str, proposed: str, requested: Path | None) -> dic
         checked = {"findings": []}
     summary = []
     for f in checked["findings"]:
+        paired = f["body_sentence"] is not None  # none when no body sentence is about the same thing (guard, R6)
         item = {"kind": f["kind"], "where": guard._summary_place(f, title), "sentence": f["sentence"],
-                "body": guard._section({"section": f["body_section"]}, title) + f" (line {f['body_line']})",
-                "body_sentence": f["body_sentence"], "words": guard._summary_problem(f)}
+                "body": (guard._section({"section": f["body_section"]}, title) + f" (line {f['body_line']})"
+                         if paired else "no sentence about the same thing"),
+                "body_sentence": f["body_sentence"] or "", "words": guard._summary_problem(f)}
         if f["kind"] in ladders:
-            item |= {"ladder": f["kind"], "from": level(f["body_sentence"], f["kind"]), "to": level(f["sentence"], f["kind"])}
+            item |= {"ladder": f["kind"], "from": level(f["body_sentence"] if paired else "", f["kind"]),
+                     "to": level(f["sentence"], f["kind"])}
         summary.append(item)
     if not (moves or others or summary):
         return None

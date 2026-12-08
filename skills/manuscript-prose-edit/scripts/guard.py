@@ -2195,9 +2195,13 @@ def summary_check(text: str) -> dict[str, object]:
                     continue  # "measured" or "observed" describes the method; leaving it out widens nothing
                 if lost and lost <= {k for k, _ in keys(stated[(part, x.section)])}:
                     continue  # the part states it once, in another of its sentences
+            # A raised claim no body sentence supports is shown beside the closest one only when that one is about the
+            # same thing; else beside none (A3 pilot, R6: "state-of-the-art" beside an unrelated Methods sentence).
+            shown = matches[0] if close else None
             findings.append({"kind": kind, "change": f["change"], "part": part, "section": x.section,
-                             "line": x.line, "sentence": x.text, "body_section": matches[0].section,
-                             "body_line": matches[0].line, "body_sentence": matches[0].text,
+                             "line": x.line, "sentence": x.text, "body_section": shown.section if shown else None,
+                             "body_line": shown.line if shown else None,
+                             "body_sentence": shown.text if shown else None,
                              "removed": f["removed"], "added": f["added"], "strength_summary": f["strength_after"],
                              "strength_body": f["strength_before"]})
     return {"mode": "summary", "title": title, "summary_sentences": len(summary), "body_sentences": len(body),
@@ -2818,6 +2822,9 @@ def _summary_problem(f: dict[str, object]) -> str:
     if kind in ("causal", "evidential"):
         words = CAUSAL_WORDS if kind == "causal" else EVIDENTIAL_WORDS
         measure = "The relation it states is" if kind == "causal" else "Its certainty is"
+        if f["change"] == "raised" and f.get("body_sentence") is None:
+            return (f"{measure} {_strength_words(f['strength_summary'], words)}, and no body sentence about the same "
+                    f"thing states it.")
         if f["change"] == "raised":
             return (f"{measure} {_strength_words(f['strength_summary'], words)}, where the body's is "
                     f"{_strength_words(f['strength_body'], words)}.")
@@ -2864,7 +2871,9 @@ def summary_markdown(report: dict[str, object]) -> str:
             lines += [f"- In {_summary_place(f, title)}: {_summary_problem(f)}",
                       f"  - The summary: {excerpt(f['sentence'], f['added'])}",
                       f"  - The body, in {_section(body, title)} (line {f['body_line']}): "
-                      f"{excerpt(f['body_sentence'], f['removed'])}"]
+                      f"{excerpt(f['body_sentence'], f['removed'])}" if f["body_sentence"] else
+                      "  - The body: no sentence about the same thing states it; the body sentences it shares words "
+                      "with say less."]
         lines.append("")
     if unmatched:
         lines += ["## Summary sentences with no close body sentence", "",

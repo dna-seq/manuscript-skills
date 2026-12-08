@@ -389,6 +389,20 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   lacks, a signal accounted for nowhere; `issue` writes one issue grouped by owner, with the run's plugin version. It
   writes no findings (`NO_FINDINGS`). Worked example: `docs/paper/benchmark/A3/retro/` (14 defects: 8 fixed in 0.78.0, 2 in part; the
   rest open). Tests: `tests/test_retro.py`; eval: `evals/manuscript-retro.yaml`.
+- **The pilot's last six defects (0.79.0, RM7).** What the A3 pilot's agent did by hand or with scripts of its own.
+  `manuscript-dashboard/scripts/stage_findings.py ITEMS.yaml --run RUN --skill SKILL --paper PAPER [--head] [--tail]
+  [--heading]` writes a stage's list of findings in its report (by stage; another check's points, `owner`, apart;
+  set aside; not checked) and its `findings.json` from one items file, each record's evidence the report's line,
+  `merges` appended to `detail`, and refuses a quote the manuscript lacks before writing; a written attempt is never
+  overwritten (R7, R13; project-workflow's end-of-stage checklist and peer review's step 7 name it).
+  `workspaces.py adjudicate WORK [--decisions YAML] [--replace]` puts each defence answer on its finding through
+  `defence-ids*.json` (`defence_outcome`, `defence_quote`, a drafted `verdict_evidence`), marks the findings dropped
+  before the defence, applies `groups` and per-finding fields (a new `concern` keeps `original_concern` and, on a
+  partly answered finding, sets `narrowed`), and lists `to_judge`, `to_narrow`, `ungrouped` (R9). `check_findings.py`
+  names the words it read as a prior-work claim and offers `external_claim: false` (R10). `support.py --fetch-only`
+  reads each source into the cache and says which file holds its text, before any passage is copied (R14). guard.py's
+  `--summary` shows a raised claim beside a body sentence only when one is about the same thing, else says none
+  does (`body_sentence: null`; the dashboard's ladder tooltip too) (R6). Tests: `tests/test_rm7.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

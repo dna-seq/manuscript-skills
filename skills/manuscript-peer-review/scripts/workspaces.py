@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["typer>=0.12", "pillow>=10", "pymupdf>=1.24,<2"]  # figures.py's: this script imports it
+# dependencies = ["typer>=0.12", "pillow>=10", "pymupdf>=1.24,<2", "pyyaml>=6"]  # figures.py's; yaml for adjudicate
 # ///
 """Build the referees' and the defender's workspaces for a simulated review, and fill in each seat's brief.
 
@@ -12,6 +12,8 @@
         --module skeptic=genomics,human-data-and-clinical
     uv run --script workspaces.py defender WORK --paper PAPER.md --supplement SUPPLEMENT.md \\
         --files SUPPLEMENTARY_DIR --findings WORK/findings.merged.json [--drop "CH-8=why it went no further"]
+    uv run --script workspaces.py merge WORK evidence-statistics skeptic champion
+    uv run --script workspaces.py adjudicate WORK --decisions DECISIONS.yaml [--replace]
 
 WORK is this skill's folder in the run (RUN/manuscript-peer-review). Both commands put in a workspace only what
 SKILL.md (step 3) and adjudication.md (the defence pass) allow:
@@ -650,6 +652,139 @@ def merge(
         return
     out.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     typer.echo(json.dumps({"merged": str(out.resolve()), "seats": summary, "ids_without_prefix": unprefixed},
+                          indent=2, ensure_ascii=False))
+
+
+DEFENCE_OUTCOMES = ("premise not supported", "answered", "partly answered", "not answered")
+GROUP_FIELDS = ("severity", "triage", "stage", "route", "hand_to", "placement", "cost")
+
+
+def drafted_evidence(answer: dict[str, Any]) -> str:
+    """The defender's answer in the words verdict_evidence takes (adjudication.md, section 6): the coordinator keeps,
+    shortens or replaces it."""
+    note = str(answer.get("note") or "").strip()
+    quote, where = answer.get("quote"), answer.get("location")
+    cited = f" Answering text: “{quote}” ({where})." if quote else ""
+    looked = answer.get("looked_in") or []
+    if answer.get("outcome") == "partly answered":
+        return f"Partly answered: {note}{cited} Open part: {answer.get('open_part') or '(not stated)'}".strip()
+    if answer.get("outcome") == "not answered":
+        return (note + (f" The defender looked in: {'; '.join(map(str, looked))}." if looked else "")).strip()
+    return (note + cited).strip()
+
+
+def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[str, str], answers: list[dict[str, Any]],
+                decisions: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The merged findings with the defence on each, through the id map, and the coordinator's decisions applied:
+    `groups` (NAME: {findings: [ids], severity, triage, stage, route, hand_to, placement, cost}) and `findings` (ID:
+    any fields, `verdict` and `verdict_evidence` among them; a new `concern` on a partly answered finding keeps the
+    referee's words as `original_concern` and sets `narrowed`). Returns the file and what is left to judge."""
+    out = json.loads(json.dumps(merged))
+    findings = {str(f.get("id")): f for f in out.get("findings", []) if isinstance(f, dict)}
+    problems: list[str] = []
+    by_original: dict[str, dict[str, Any]] = {}
+    for a in answers:
+        did = str(a.get("id"))
+        if did not in mapping:
+            problems.append(f"The defence answers {did}, which the id map does not have.")
+            continue
+        if a.get("outcome") not in DEFENCE_OUTCOMES:
+            problems.append(f"{did} ({mapping[did]}): the outcome '{a.get('outcome')}' is none of "
+                            f"{', '.join(DEFENCE_OUTCOMES)}.")
+            continue
+        by_original[mapping[did]] = a
+    unanswered = sorted(d for d, fid in mapping.items() if fid not in by_original)
+    for fid, f in findings.items():
+        if fid in dropped:
+            f.setdefault("route", "dropped")
+            f.setdefault("drop_reason", dropped[fid])
+            continue
+        a = by_original.get(fid)
+        if a is None:
+            continue
+        f["defence_outcome"] = a["outcome"]
+        if a.get("quote") and a["outcome"] != "not answered":
+            f.setdefault("defence_quote", a["quote"])
+        f.setdefault("verdict_evidence", drafted_evidence(a))
+    groups = decisions.get("groups") or {}
+    for name, spec in groups.items():
+        for fid in spec.get("findings") or []:
+            if str(fid) not in findings:
+                problems.append(f"Group {name} names {fid}, which the findings file does not have.")
+                continue
+            f = findings[str(fid)]
+            f["group"] = name
+            for key in GROUP_FIELDS:
+                if spec.get(key) is not None:
+                    f[key] = spec[key]
+    for fid, fields in (decisions.get("findings") or {}).items():
+        f = findings.get(str(fid))
+        if f is None:
+            problems.append(f"The decisions name {fid}, which the findings file does not have.")
+            continue
+        if "concern" in fields and fields["concern"] != f.get("concern"):
+            f.setdefault("original_concern", f.get("concern"))
+            if f.get("defence_outcome") == "partly answered":
+                f["narrowed"] = True
+        f.update(fields)
+    live = [f for fid, f in findings.items() if f.get("route") != "dropped"]
+    left = {"to_judge": [fid for fid, f in findings.items() if f.get("route") != "dropped" and not f.get("verdict")],
+            "to_narrow": [str(f.get("id")) for f in live if f.get("defence_outcome") == "partly answered"
+                          and f.get("verdict") == "confirmed" and not f.get("narrowed")],
+            "ungrouped": [str(f.get("id")) for f in live if not f.get("group")],
+            "unanswered": unanswered, "problems": problems,
+            "defence": {o: sum(f.get("defence_outcome") == o for f in live) for o in DEFENCE_OUTCOMES}}
+    return out, left
+
+
+@app.command()
+def adjudicate(
+    work: Annotated[Path, typer.Argument(file_okay=False, exists=True, help="This skill's folder in the run")],
+    decisions: Annotated[Optional[Path], typer.Option(help="The coordinator's groups and per-finding fields (YAML or JSON)")] = None,
+    ids: Annotated[Optional[Path], typer.Option(help="The id map (default: the newest WORK/defence-ids*.json)")] = None,
+    defence: Annotated[Optional[Path], typer.Option(help="The defender's answers (default: defence.json in the "
+                                                         "defender workspace the id map belongs to)")] = None,
+    replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.adjudicated.json")] = False,
+) -> None:
+    """WORK/findings.merged.json with the defence and the decisions on it, as WORK/findings.adjudicated.json: each
+    answer's outcome as `defence_outcome` through the id map, its answering text as `defence_quote`, a drafted
+    `verdict_evidence`; findings dropped before the defence carry `route: dropped`. Lists what is still to judge (no
+    verdict), to narrow (partly answered, confirmed, not narrowed) and to group. Run it again with --replace as the
+    decisions file grows. (The A3 pilot's coordinator wrote this step by hand.)"""
+    out = work / "findings.adjudicated.json"
+    if out.exists() and not replace:
+        refuse(f"{out} exists; pass --replace to write over it.")
+        return
+    if ids is None:
+        found = sorted(work.glob("defence-ids*.json"), key=lambda p: (len(p.name), p.name))
+        if not found:
+            refuse(f"No defence-ids*.json in {work}: run `workspaces.py defender` first, or give --ids.")
+            return
+        ids = found[-1]
+    attempt = ids.name[len("defence-ids"):-len(".json")]
+    defence = defence or work / f"defender{attempt}" / "defence.json"
+    try:
+        idmap = json.loads(ids.read_text(encoding="utf-8"))
+        merged = json.loads((work / str(idmap.get("findings") or "findings.merged.json")).read_text(encoding="utf-8"))
+        answers = json.loads(defence.read_text(encoding="utf-8"))
+        given: dict[str, Any] = {}
+        if decisions is not None:
+            text = decisions.read_text(encoding="utf-8")
+            if decisions.suffix.lower() == ".json":
+                given = json.loads(text)
+            else:
+                import yaml  # only a YAML decisions file needs it
+                given = yaml.safe_load(text) or {}
+    except (OSError, ValueError) as exc:
+        refuse(str(exc))
+        return
+    answers = answers.get("answers", []) if isinstance(answers, dict) else answers
+    result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given)
+    if left["problems"]:
+        refuse("\n".join(left["problems"]))
+        return
+    out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    typer.echo(json.dumps({"adjudicated": str(out.resolve()), "ids": str(ids), "defence_file": str(defence), **left},
                           indent=2, ensure_ascii=False))
 
 

@@ -278,7 +278,13 @@ Follow [adjudication.md](references/adjudication.md):
    ([adjudication.md](references/adjudication.md#9-the-referees-recommendations)): when the defence
    refuted or narrowed what it rests on, its report says so in one sentence; the recommendation stays as
    the referee gave it.
-6. Write the adjudicated findings, with the `reports`, to `$WORK/findings.adjudicated.json` and rerun
+6. Write the adjudicated findings, with the `reports`, to `$WORK/findings.adjudicated.json`: `uv run --script
+   scripts/workspaces.py adjudicate "$WORK" --decisions DECISIONS.yaml` puts each defence answer on its
+   original finding through the id map (`defence_outcome`, `defence_quote`, a drafted `verdict_evidence` to keep,
+   shorten or replace) and applies your decisions: `groups` (name: findings, severity, triage, stage, route,
+   hand_to, placement, cost) and `findings` (id: verdict, and a narrowed `concern` and `change_my_mind`; the
+   referee's words are kept as `original_concern`). It lists what is still to judge, to narrow and to group;
+   run it again with `--replace` as the decisions grow. Then rerun
    the step 4 command on it, with the same supplementary files, criteria and `venue.md`, plus
    `--adjudicated`; every reported finding and report must pass.
 
@@ -331,7 +337,12 @@ cause as in Part 2, mapped from the adjudicated findings as the table in
 dropped concerns under `dismissed`, the choice between new work and a narrower claim as `decision: true`, what
 the review did not have under `not_checked`). Each record's `detail` ends with the ids of the concerns it
 merges, in parentheses ("(EV-1, SK-3)"), so that the dashboard links each referee's concern to it; the
-referees' reports stay in `findings.adjudicated.json`. The `reports` choice controls chat:
+referees' reports stay in `findings.adjudicated.json`. Write Part 2 and `findings.json` from one list, so the
+two never disagree: the items (each root cause's `summary`, `detail`, `action`, `quote`, `merges` with the concern
+ids, `options` on a decision, `owner` for another check's point), `dismissed` and `not_checked` in one YAML file,
+then `uv run --script ../manuscript-dashboard/scripts/stage_findings.py ITEMS.yaml --run RUN --skill
+manuscript-peer-review --paper PAPER.md --head PART1.md --tail CLOSING.md --heading "## Part 2: what to fix, in
+order"` (Part 1 and the opening go in the head). The `reports` choice controls chat:
 `file` gives links, the journal recommendations and urgent findings; `chat` and `both` show the whole
 report too. See [output-format.md](references/output-format.md#saving-and-the-shared-record).
 

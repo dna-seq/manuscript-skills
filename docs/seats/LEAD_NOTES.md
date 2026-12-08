@@ -98,6 +98,11 @@ file, and the kit's role `classes/lead/LEAD.md`.
   text read from the journal's page, and elifesciences.org refused scripted fetches. A benchmark referee panel at
   eLife therefore uses accept/minor/major/reject; read the page by hand next time and record its reviewer_form.
 - Asks for his go now open with a red line and get a copy in `human decisions` (Anton, 2026-12-07).
+- RM7 built (0.79.0) while Anton was away: the pilot's last six defects. Tried on the pilot's own files: `workspaces.py
+  adjudicate` with the agent's groups as decisions gave the agent's adjudicated file (plus `defence_quote`, and no
+  verdict on the dropped EV-21); `stage_findings.py` rebuilt Part 2 and findings.json from the agent's 20 items and
+  `stage_check` passed them; guard.py `--summary` no longer pairs "state-of-the-art" with the Methods sentence. The
+  roadmap is empty. Still waiting on him: desk #157 (the story), any further benchmark run.
 
 ## Standing word from the maintainer
 

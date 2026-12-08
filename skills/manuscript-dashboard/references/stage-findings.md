@@ -47,6 +47,13 @@ proposal's before-text once in its file. Run it yourself before finishing:
 `uv run --script ../manuscript-dashboard/scripts/stage_check.py RUN --skill SKILL`. Fix a refused record in
 the next attempt (`findings.2.json`), never in a registered file.
 
+Write each finding once: `uv run --script ../manuscript-dashboard/scripts/stage_findings.py ITEMS.yaml --run RUN
+--skill SKILL --paper PAPER.md [--head HEAD.md] [--tail TAIL.md]` writes the report's list of findings (by stage,
+another check's points apart, what was set aside and not checked) and `findings.json` from one items file, each
+record's evidence the report's line that states it, and refuses a quote the manuscript lacks before writing (the
+A3 benchmark pilot's agent wrote its own 249-line generator for this). The report's other prose goes in the head
+and the tail.
+
 ## Rules
 
 - IDs start with the skill's prefix and are unique within the file: IC integrity-check, RF

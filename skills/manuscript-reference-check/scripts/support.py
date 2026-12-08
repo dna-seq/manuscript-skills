@@ -23,6 +23,7 @@ these signals into confirmed / partial / rejected / blocked belongs to the skill
     uv run --script support.py claims.yaml --online            # also fetch legal open-access full text
     uv run --script support.py claims.yaml --json out.json --md out.md
     uv run --script support.py claims.yaml --online --cache-dir RUN/manuscript-reference-check/sources
+    uv run --script support.py claims.yaml --online --cache-dir ... --fetch-only   # read the sources first, check nothing
 
 Fetched texts are kept in --cache-dir; in a run, give the run's folder (as above) so the texts a report rests on
 stay with it. Without it they go to the platform's cache folder (~/.cache on Linux, ~/Library/Caches on macOS,
@@ -1001,6 +1002,46 @@ def estimate(meta: dict[str, Any], results: list["ClaimResult"]) -> dict[str, An
     return out
 
 
+def fetch_sources(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True) -> list[dict[str, Any]]:
+    """Each distinct source of the claims file, read into the cache with nothing checked: where its text is, how much
+    of the work it holds, or why there is none. The claims may have no quote yet: the texts are read first, the
+    passages copied from them after (A3 pilot, R14: the agent ran the gate once empty to fill the cache)."""
+    claims, base = load_claims(claims_path)
+    fetch = Fetcher() if online else None
+    sources: dict[str, dict[str, Any]] = {}
+    try:
+        for claim in claims:
+            key = claim.source or ""
+            if key in sources:
+                sources[key]["claims"].append(claim.id)
+                continue
+            text, info = load_source(claim.source, base, fetch, cache_dir, shared)
+            path = info.cache_file
+            if text is not None and info.kind == "file":
+                given = Path(claim.source or "").expanduser()
+                path = str(given if given.is_absolute() else base / given)
+            sources[key] = {"source": claim.source, "claims": [claim.id], "scope": info.scope if text else "none",
+                            "text": path if text is not None else None, "characters": len(text or ""),
+                            "via": info.via, "reason": None if text is not None else info.reason,
+                            "free_urls": info.free_urls, "url": info.url}
+    finally:
+        if fetch is not None:
+            fetch.close()
+    return list(sources.values())
+
+
+def fetched_markdown(sources: list[dict[str, Any]]) -> str:
+    out = ["# Sources read for the claims", ""]
+    for s in sources:
+        head = f"- **{s['source'] or '(no source)'}** ({', '.join(s['claims'])}): "
+        if s["text"]:
+            out.append(head + f"{s['scope'].replace('_', ' ')}, {s['characters']} characters, in `{s['text']}`")
+        else:
+            free = f" Free pages: {', '.join(s['free_urls'])}." if s["free_urls"] else ""
+            out.append(head + f"no text. {s['reason'] or ''}{free}".rstrip())
+    return "\n".join(out) + "\n"
+
+
 def run(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True) -> SupportReport:
     claims, base = load_claims(claims_path)
     fetch = Fetcher() if online else None
@@ -1246,6 +1287,9 @@ def main(
     shared_cache: Annotated[bool, typer.Option(help="Use and add to the texts read for each work in earlier runs "
                                                     "(source_cache.py); --no-shared-cache reads afresh")] = True,
     md_out: Annotated[Optional[Path], typer.Option("--md", help="Write the Markdown report here (default: stdout)")] = None,
+    fetch_only: Annotated[bool, typer.Option(help="Only read each source into the cache and say where its text is; "
+                                                  "check nothing (claims need no quote yet). Exit 3 when a source "
+                                                  "has no text")] = False,
 ) -> None:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 on the console whatever the platform's default
         if hasattr(stream, "reconfigure"):
@@ -1253,6 +1297,23 @@ def main(
                 stream.reconfigure(encoding="utf-8", errors="replace")
             except (ValueError, OSError):
                 pass
+    if fetch_only:
+        try:
+            sources = fetch_sources(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache)
+        except ClaimsFileError as exc:
+            typer.echo(f"malformed claims file {claims_file}:", err=True)
+            for problem in exc.problems:
+                typer.echo(f"  - {problem}", err=True)
+            raise typer.Exit(code=2) from exc
+        if json_out:
+            json_out.write_text(json.dumps({"sources": sources}, indent=2, ensure_ascii=False), encoding="utf-8")
+        md = fetched_markdown(sources)
+        if md_out:
+            md_out.write_text(md, encoding="utf-8")
+            typer.echo(f"wrote {md_out}")
+        else:
+            typer.echo(md)
+        raise typer.Exit(code=3 if any(s["text"] is None for s in sources) else 0)
     try:
         report = run(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache)
     except ClaimsFileError as exc:

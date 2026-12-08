@@ -1164,7 +1164,7 @@ __REVISION_HTML__
           h('span', {class: 'dot from', style: `left: calc(${at(m.from)}% - 6px)`}),
           h('span', {class: 'dot', style: `left: calc(${at(m.to)}% - 6px); background: ${color}`}));
         const tipLines = m.status === 'summary'
-          ? [m.words, `Summary: "${m.sentence}"`, `Body, ${m.body}: "${m.body_sentence}"`]
+          ? [m.words, `Summary: "${m.sentence}"`, m.body_sentence ? `Body, ${m.body}: "${m.body_sentence}"` : `Body: ${m.body}`]
           : [m.words, `Now: "${m.after}"`, `Before: "${m.before}"`, m.asked_by.length ? `Asked for by ${m.asked_by.join(', ')}` : (C.requested && m.to > m.from ? 'No finding or request asked for this.' : null)];
         grid.append(withTip(h('div', {class: 'ladder-row', tabindex: 0}, h('span', {class: 'ladder-label'}, m.where.replace(/^the /, ''),
           h('span', {class: 'note'}, ` · ${label}`)), track), tipLines));

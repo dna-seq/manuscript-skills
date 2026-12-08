@@ -101,7 +101,10 @@ Follow [claim-support.md](references/claim-support.md). In short:
    and check it like the rest, so the report can estimate how many of the unchecked sentences may not be
    supported.
 2. **Locate the passage** in the source's full text and write a claims file (claim, location, reference,
-   the verbatim passage, the source's text file or identifier).
+   the verbatim passage, the source's text file or identifier). To read the texts before the passages are
+   written, list the claims with their sources and no `quote`, and run `support.py claims.yaml --online
+   --cache-dir RUN/manuscript-reference-check/sources --fetch-only`: it reads each source into the run and says
+   which file holds its text (exit 3 when one has none); then copy each passage from that file.
 3. **Run the mechanical gate on every quoted passage:** `uv run --script scripts/support.py claims.yaml
    [--online] --cache-dir RUN/manuscript-reference-check/sources --json RUN/manuscript-reference-check/support.json
    --md RUN/manuscript-reference-check/support.md`, so the source texts the report rests on stay in the run. It

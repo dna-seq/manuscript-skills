@@ -1,7 +1,7 @@
 summary: >-
   The blind A3 pilot (integrity check and referee panel on 0.77.1) finished, but its agent lost minutes to a lock,
   dismissed four false alarms from our scripts, and wrote four scripts of its own to do what ours left to it.
-  Defects marked fixed_in were fixed in 0.78.0; the rest are open.
+  Defects marked fixed_in were fixed in that release: eight in 0.78.0, the other six in 0.79.0 (RM7).
 defects:
   - id: R1
     kind: blocked
@@ -50,6 +50,7 @@ defects:
     what: guard.py's summary paired the Abstract's "state-of-the-art" with an unrelated Methods sentence as the body that should carry it; the flag was right, the pairing noise.
     evidence: [G6]
     fix: Pair an Abstract claim only with a body sentence that shares its subject words, or show none.
+    fixed_in: 0.79.0
   - id: R7
     kind: manual-work
     cost: time
@@ -57,6 +58,7 @@ defects:
     what: The stage asks for every finding twice, in the report's prose and in findings.json with quotes verbatim from that prose; the agent wrote a 249-line generator to keep the two in step.
     evidence: [G14, G26, G27]
     fix: A script that writes findings.json and the report's finding list from one list, as the agent's ic_build.py did.
+    fixed_in: 0.79.0
   - id: R8
     kind: manual-work
     cost: time
@@ -72,6 +74,7 @@ defects:
     what: Adjudicating 46 findings (verdict, its evidence, the defence's outcome, triage, route, stage, severity, narrowed concerns) was all by hand; the agent wrote a 100-line script for it. The defender also had no brief.
     evidence: [G15, G29]
     fix: A script that fills each finding's defence outcome from defence.json through the id map and leaves only the verdicts to write; the defender's brief (done in 0.78.0).
+    fixed_in: 0.79.0
   - id: R10
     kind: failed
     cost: time
@@ -79,6 +82,7 @@ defects:
     what: The contract check failed five times; among the causes, a verdict demanded of a dropped finding (the agent wrote a fudge to pass it) and a concern's wording read as a prior-work claim twice.
     evidence: [G9, G11, G12, G28]
     fix: No verdict for a dropped finding (done in 0.78.0); say in the message which words read as a prior-work claim, so the seat can reword or set external_claim.
+    fixed_in: 0.79.0
   - id: R11
     kind: failed
     cost: confusion
@@ -102,6 +106,7 @@ defects:
     what: The three referee reports (Part 1) and the ranked list with findings.json (Part 2) were written by hand and with a 214-line script of the agent's.
     evidence: [G16, G32]
     fix: A script that writes Part 2 and findings.json from findings.adjudicated.json, as pr_build.py did.
+    fixed_in: 0.79.0
   - id: R14
     kind: unclear-instruction
     cost: time
@@ -109,6 +114,7 @@ defects:
     what: support.py wants each claim's quote copied from the source "after reading it", but it fetches the source itself; the agent ran it once empty to fill the cache, read the texts, then wrote the claims.
     evidence: [G23]
     fix: A fetch-only command that fills the cache and says where each text is, before the claims are written.
+    fixed_in: 0.79.0
 not_defects:
   - {signal: G5, why: "Crossref does not index these conference papers; the scan says unverified, which is true, and the stage dismissed it with that reason."}
   - {signal: G7, why: "A style flag the stage judged too slight to report; the flag itself was right."}
