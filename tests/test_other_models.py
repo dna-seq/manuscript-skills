@@ -53,6 +53,19 @@ if name == "codex" and mode == "refresh":
     Path(home, "auth.json").write_text('{{"tokens": "SECRET-FRESH"}}')
 if mode == "sleep":
     time.sleep(60)
+if mode == "limit":
+    if name == "claude":
+        print(json.dumps({{"type": "result", "subtype": "success", "is_error": True, "api_error_status": 429,
+                          "result": "You've hit your 5-hour limit \u00b7 resets 9:50pm (Europe/Berlin)"}}))
+    elif name == "codex":
+        inner = json.dumps({{"error": {{"type": "usage_limit_reached", "message": "You've hit your usage limit.",
+                                      "resets_in_seconds": 1800}}}})
+        print(json.dumps({{"type": "turn.failed", "error": {{"message": inner}}}}))
+    else:
+        sys.stderr.write(json.dumps({{"error": {{"code": 429, "status": "RESOURCE_EXHAUSTED",
+                                                "message": "Quota exceeded. Please retry in 30s.",
+                                                "details": [{{"retryDelay": "30s"}}]}}}}))
+    sys.exit(1)
 if mode == "ok" and prompt.startswith("Reply with the single word READY") is False:
     Path("findings.json").write_text("[]")
     Path("notes").mkdir(exist_ok=True)
@@ -343,3 +356,23 @@ def test_a_private_codex_home_and_its_temp_folder_are_the_users_alone(tmp_path) 
     assert (tmp_path / "state" / "tmp").stat().st_mode & 0o777 == 0o700
     env = models.environment("codex", tmp_path / "state")
     assert env["TMPDIR"] == str(tmp_path / "state" / "tmp")
+
+
+@pytest.mark.parametrize("cli, reset", [("claude", "9:50pm (Europe/Berlin)"), ("codex", "in 1800 seconds"),
+                                        ("gemini", "30s")])
+def test_a_seat_stopped_by_the_usage_limit_is_limited_with_its_reset_time(fakes, tmp_path, monkeypatch, cli: str,
+                                                                            reset: str) -> None:
+    monkeypatch.setenv("FAKE_MODE", "limit")
+    workspace, brief = seat(tmp_path)
+    result = runner.invoke(models.app, ["run", cli, "--workspace", str(workspace), "--brief", str(brief)])
+    assert result.exit_code == 4, result.output  # distinct from a failure (1) and a timeout (3)
+    record = json.loads((workspace / "seat-run.json").read_text())
+    assert record["status"] == "limited" and reset in record["limit"]["reset"]
+    assert "Wait until the limit resets" in result.output
+    assert result.output.rstrip().endswith(f"Seat finished: limited ({workspace.name})")
+
+
+def test_a_failure_that_names_a_number_429_is_no_usage_limit() -> None:
+    assert models.usage_limit("I reviewed 429 papers within the word limit") is None
+    assert models.usage_limit("Not logged in") is None
+    assert models.usage_limit("HTTP 429 Too Many Requests")["reset"] is None

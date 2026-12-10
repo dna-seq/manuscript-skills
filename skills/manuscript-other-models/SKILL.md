@@ -131,7 +131,10 @@ command, the exit status, the duration, the files returned, where the prompt as 
 and its errors were saved, how far the seat was kept to its copy (`read_isolation`), and the sign-in
 route: the names of the key variables left out and of any setting that sends the CLI's requests another
 way (a gateway, a cloud account), never their values. Its printed output ends with one line, `Seat finished: STATUS (WORKSPACE)`, to wait on when it runs
-in the background.
+in the background. STATUS is `answered` (exit 0), `failed` (1), `timeout` (3) or `limited` (4): the CLI
+stopped on the account's usage or rate limit (an HTTP 429, `usage_limit_reached`, "You've hit your limit",
+`RESOURCE_EXHAUSTED`); `seat-run.json`'s `limit` keeps the CLI's line and the reset time it gave, and the output
+says to wait for that time and run the seat again in a fresh workspace.
 
 Working in a copy keeps the project's own instructions (CLAUDE.md, AGENTS.md, GEMINI.md), its git history
 and the agent's memory of the project away from the seat. The authors' own setup in their home folder stays

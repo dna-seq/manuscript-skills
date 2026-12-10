@@ -203,7 +203,9 @@ the whole paper).
   in the report. Never a fork of this conversation. Launch all seats at once, so that they run in parallel
   (each `run` in the background), and receive every result before merging: as blocking calls, or in the
   background where the host reports each one's completion (a coordinator running other stages meanwhile). Never merge, adjudicate or end the workflow while a seat is still running. Retry a seat that fails to start (for example at a concurrency
-  limit). Before merging, check that each seat's `findings.json` exists, parses and ends with its
+  limit). A seat that ends `limited` (exit 4) stopped on the account's usage or rate limit,
+  not on anything in its brief: wait until the reset time `models.py` prints, then run that seat again in a
+  fresh workspace (`SEAT.2`); never read it as the seat's failure, and never retry before the reset. Before merging, check that each seat's `findings.json` exists, parses and ends with its
   `report`; ask a seat that left the report out again (below), and never write one for it.
 - **Other models, when chosen, start now.** When the authors asked for more than one model, or the
   project saves `other_models`, start every seat on each chosen model as well, in the same message as

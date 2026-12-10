@@ -40,7 +40,9 @@ The path of WS written in BRIEF (as the system writes it, or with forward slashe
 path, so a brief that names its workspace works; otherwise the brief is sent as it is.
 
 Exit codes: 0 the session finished and answered; 1 it ran but failed or gave no answer (seat-run.json says
-why); 2 bad arguments, an unknown or missing CLI, or a workspace a seat already ran in; 3 it timed out.
+why); 2 bad arguments, an unknown or missing CLI, or a workspace a seat already ran in; 3 it timed out; 4 the CLI
+stopped on the account's usage or rate limit (status `limited`, with the reset time the CLI gave in seat-run.json's
+`limit`): no fault of the seat, so wait for the reset and run it again in a fresh workspace.
 """
 
 from __future__ import annotations
@@ -68,6 +70,7 @@ import typer
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 
 RECORD, ANSWER = "seat-run.json", "seat-answer.md"
+EXIT_CODES = {"answered": 0, "failed": 1, "timeout": 3, "limited": 4}
 MODEL_NAME = re.compile(r"[\w.:@/\[\]-]+")
 PING = "Reply with the single word READY and nothing else."
 WINDOWS = os.name == "nt"
@@ -429,6 +432,60 @@ def read_only_cause(*texts: str) -> str | None:
     return None
 
 
+# A usage or rate limit, in the words each CLI writes it: Claude Code's `api_error_status 429` and "You've hit your
+# 5-hour limit", Codex's `usage_limit_reached` / `rate_limit_exceeded` / "You've hit your usage limit", Gemini's
+# `RESOURCE_EXHAUSTED` / "Quota exceeded", and an HTTP 429 or "Too Many Requests" from any of them.
+LIMIT = re.compile(
+    r"usage[_ ]limit[_ ]reached|rate[_ ]limit[_ ](?:reached|exceeded|error)|\bRESOURCE_EXHAUSTED\b|too many requests"
+    r"|quota (?:exceeded|exhausted)|exceeded your (?:current )?quota"
+    r"|hit (?:your|the) (?:[\w-]+ ){0,3}(?:usage |rate )?limit"
+    r"|(?:status|code)[\"'\s:=_]*429\b|\bHTTP[/\d.]*\s*429\b|\b429\b[\s:()-]*(?:too many|rate|quota|usage)",
+    re.IGNORECASE)
+# The time the limit lifts, as the CLI gives it: "resets 9:50pm (Europe/Berlin)", "try again at 9:50 PM",
+# "try again in 2h 3m", "retry after 30 seconds", Codex's "resets_in_seconds": 1234, Gemini's "retryDelay": "30s".
+RESET = (
+    re.compile(r"\bresets?\s+(?:at\s+|on\s+|in\s+)?([^\"\n.·|;]*?\d[^\"\n.·|;]*?(?:\([^)\n]*\))?)(?=\s*(?:[\"\n.·|;]|$))",
+               re.IGNORECASE),
+    re.compile(r"try again (?:at|in|after)\s+([^\"\n.|;]*?\d[^\"\n.|;]*?)(?=\s*(?:[\"\n.|;,]|$))", re.IGNORECASE),
+    re.compile(r"retry (?:after|in)\s+([^\"\n.|;]*?\d[^\"\n.|;]*?)(?=\s*(?:[\"\n.|;,]|$))", re.IGNORECASE),
+)
+RESET_SECONDS = re.compile(r"(?:resets_in_seconds|retry_after_seconds|retry_after)[\\\"']*\s*[:=]\s*[\\\"']*(\d+)",
+                           re.IGNORECASE)
+RETRY_DELAY = re.compile(r"retryDelay[\\\"']*\s*[:=]\s*[\\\"']*(\d+(?:\.\d+)?)s", re.IGNORECASE)
+
+
+def usage_limit(*texts: str) -> dict[str, Any] | None:
+    """When the CLI stopped on the account's usage or rate limit: the line that says so and the reset time the CLI
+    gave (None when it gave none). A limit is the host's, not the seat's: the seat failed for no fault of its own,
+    and rerunning at once fails the same way."""
+    for text in texts:
+        found = LIMIT.search(text or "")
+        if not found:
+            continue
+        start = text.rfind("\n", 0, found.start()) + 1
+        end = text.find("\n", found.end())
+        line = text[start:end if end >= 0 else len(text)].strip()[:300]
+        reset = None
+        for every in texts:
+            for pattern in RESET:
+                if match := pattern.search(every or ""):
+                    reset = match.group(1).strip()
+                    break
+            if reset is None and (match := RESET_SECONDS.search(every or "") or RETRY_DELAY.search(every or "")):
+                reset = f"in {round(float(match.group(1)))} seconds"
+            if reset:
+                break
+        return {"line": line, "reset": reset}
+    return None
+
+
+def limit_advice(limit: dict[str, Any]) -> str:
+    return ("The CLI stopped on the account's usage or rate limit"
+            + (f"; it resets {limit['reset']}" if limit.get("reset") else "; it gave no reset time")
+            + ". This is no fault of the seat: wait until the limit resets, then run the seat again in a fresh "
+            "workspace (the same command makes SEAT.2). Rerunning before then fails the same way.")
+
+
 def sign_in(key: str) -> dict[str, Any]:
     """How the CLI was signed in, without any secret: the key variables removed and the route settings left that
     this CLI reads (a gateway for Claude Code says nothing about how Codex reached its model)."""
@@ -547,6 +604,9 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
             error = f"{cause} ({error})"
         if tail and not (outcome.error and outcome.error in stderr_text):
             error += " Its error output ended: " + " | ".join(tail[-3:])
+        if limit := usage_limit(outcome.error, stderr_text, stdout_text):
+            status, error = "limited", f"{limit_advice(limit)} The CLI said: {limit['line']}"
+            record["limit"] = limit
     if status != "answered" and tail:
         record["stderr_tail"] = tail
     reported = outcome.models[0] if outcome.models else None
@@ -633,7 +693,7 @@ def check(cli: str, model: Annotated[str | None, typer.Option()] = None,
           *(["Its error output:", *(f"  {line}" for line in result.get("stderr_tail", []))]
             if not ok and result.get("stderr_tail") else []),
           *([codex_account_line(result["account"])] if cli == "codex" else []), *sign_in_lines(result["sign_in"])])
-    raise typer.Exit(0 if ok else 3 if result["status"] == "timeout" else 1)
+    raise typer.Exit(EXIT_CODES.get(result["status"], 1))
 
 
 @app.command()
@@ -698,11 +758,15 @@ def run(cli: str,
         stderr_text = (workspace / "seat-run.stderr.txt").read_text(encoding="utf-8", errors="replace")
         cause = read_only_cause(stderr_text, (workspace / "seat-run.stdout.txt").read_text(encoding="utf-8",
                                                                                           errors="replace"))
+        stdout_text = (workspace / "seat-run.stdout.txt").read_text(encoding="utf-8", errors="replace")
         tail = error_tail(stderr_text)
         result |= {"status": "failed",
                    "error": (f"The session answered but wrote none of what it must ({', '.join(missing)})."
                              + (f" {cause}" if cause else "")
                              + (" Its error output ended: " + " | ".join(tail[-3:]) if tail and not cause else ""))}
+        if limit := usage_limit(answer, stderr_text, stdout_text):
+            result |= {"status": "limited", "limit": limit,
+                       "error": f"{limit_advice(limit)} The CLI said: {limit['line']}"}
         if tail:
             result["stderr_tail"] = tail
     record = {"cli": cli, "name": info.name, "family": info.family, "version": version(cli), "host": host()} | result | {
@@ -729,9 +793,13 @@ def run(cli: str,
         lines.append(f"Answer: {workspace / ANSWER}")
     lines.append(f"Record: {workspace / RECORD}")
     # One fixed last line to wait on ("exit" alone also appears in other lines).
+    if record["status"] == "limited":
+        lines.append("Wait until the limit resets"
+                     + (f" ({record['limit']['reset']})" if record["limit"].get("reset") else "")
+                     + ", then run this seat again: the same workspace command makes a fresh SEAT.2.")
     lines.append(f"Seat finished: {record['status']} ({workspace.name})")
     emit(record, as_json, lines)
-    raise typer.Exit({"answered": 0, "timeout": 3}.get(record["status"], 1))
+    raise typer.Exit(EXIT_CODES.get(record["status"], 1))
 
 
 def sign_in_lines(route: dict[str, Any]) -> list[str]:
