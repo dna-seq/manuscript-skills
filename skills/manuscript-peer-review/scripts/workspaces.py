@@ -891,11 +891,16 @@ def drafted_evidence(answer: dict[str, Any]) -> str:
 def value_problems(where: str, fields: dict[str, Any]) -> list[str]:
     """Each value of a closed field check_findings.py would refuse, said where it was set."""
     out = []
-    for key, allowed in check_findings().ENUM_FIELDS:
+    checks = check_findings()
+    meanings = {"cost": {**checks.COST_WORDS, "unknown": "not known yet"}}
+    for key, allowed in checks.ENUM_FIELDS:
         value = fields.get(key)
         if value is not None and value not in allowed:
+            words = meanings.get(key, {})
+            listed = ", ".join(f"{v} ({words[v]})" if v in words else str(v) for v in allowed)
             out.append(f"{where} sets {key} to '{value}', which check_findings.py refuses: {key} is one of "
-                       f"{', '.join(allowed)}.")
+                       f"{listed}." + (" Say the cost in plain words in the report; the field takes one of these."
+                                       if key == "cost" else ""))
     return out
 
 
@@ -984,7 +989,8 @@ def draft_decisions(result: dict[str, Any], left: dict[str, Any], given: dict[st
              "# A partly answered finding is confirmed only narrowed: keep the offered concern (the defender's open",
              "# part, edited as you see fit) or downgrade it.",
              "# groups: NAME: {findings: [ids], severity: " + " | ".join(checks.SEVERITIES) + ", triage, stage: "
-             + " | ".join(checks.STAGE_KEYS) + ", route: " + " | ".join(checks.ROUTES) + ", hand_to, placement, cost}"]
+             + " | ".join(checks.STAGE_KEYS) + ", route: " + " | ".join(checks.ROUTES) + ", hand_to, placement, cost: "
+             + " | ".join(checks.COSTS) + "}"]
     lines.append("groups:" + ("" if given.get("groups") else " {}"))
     for name, spec in (given.get("groups") or {}).items():
         lines.append(f"  {scalar(name)}: {scalar(spec)}")

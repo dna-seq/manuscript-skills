@@ -623,3 +623,19 @@ def test_a_command_in_another_pid_namespace_counts_as_running_until_the_grace_pa
     assert runs_bench._alive_here(stale) is False
     same = dict(fresh, pid_namespace=runs_bench._pid_namespace())
     assert runs_bench._alive_here(same) is False  # visible here, and no such process
+# --- A5 retro (docs/paper/benchmark/A5/retro/retro.yaml) ------------------------------------------------------------
+
+def test_a5_adjudicate_names_the_cost_values_when_it_refuses_one(tmp_path: Path):
+    import yaml
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    decisions = tmp_path / "decisions.yaml"
+    decisions.write_text(yaml.safe_dump({"groups": {"split": {"findings": ["SK-1"], "cost": "a sentence"}}}),
+                         encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--decisions", str(decisions)])
+    assert result.exit_code == 1
+    assert "Group split sets cost to 'a sentence'" in result.output
+    assert all(v in result.output for v in ("text (a change of wording)", "reanalysis", "new-data", "unknown"))
+    text = (ROOT / "skills/manuscript-peer-review/references/adjudication.md").read_text(encoding="utf-8")
+    assert all(f"`{v}`" in text for v in ("text", "reanalysis", "new-data", "unknown"))
+

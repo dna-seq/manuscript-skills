@@ -240,7 +240,10 @@ describes:
 stage. Within a stage, rank confirmed concerns by consequence first: a threat to a headline claim before
 a secondary one, validity and support before scope and interpretation. Then by cost: `text` before
 `reanalysis` before `new-data`, and an item that depends on another after it. State the cost in plain
-terms ("a sentence", "rerun the benchmark on a gene-disjoint split", "a replication cohort").
+terms in the report ("a sentence", "rerun the benchmark on a gene-disjoint split", "a replication cohort"),
+and give the `cost` field of a group or finding one of four values: `text` (a change of wording),
+`reanalysis` (a reanalysis of data the authors have), `new-data` (new data or experiments) or `unknown`.
+`workspaces.py adjudicate` refuses any other value and lists these.
 
 The field names and values in this file (verdicts, routes, triage classes, stages, `verified` and
 `unverified`) are the panel's working vocabulary. The report says what they mean in words
