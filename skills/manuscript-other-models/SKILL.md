@@ -57,6 +57,13 @@ model to use unless they choose another. Run `check` once before the first seat 
 - **From inside Codex**, its sandbox has no network for commands: run `check` and `run` with escalated
   permissions (Codex asks the authors to approve), or the other CLI cannot reach its model. `detect` says
   so. A Claude Code session with its sandbox switched on needs the same.
+- **What a host's sandbox must allow** for a seat to start inside it: network to the child CLI's provider,
+  starting the CLI as a process, and writes to the system's temporary folder, where `run` puts the seat's copy
+  and, for Codex, a state directory of its own (`CODEX_HOME` beside the copy, holding only a copy of the
+  sign-in, `auth.json`; never in the workspace, never logged, deleted after; a sign-in Codex refreshed there is
+  written back to the authors' Codex home). Codex's own workspace sandbox keeps `~/.codex` read-only, which is why a
+  seat started from Codex failed with "Read-only file system (os error 30)" before; `check` and `run` now name such
+  a cause and show the CLI's last error lines. `--shared-state` uses the authors' Codex home instead.
 
 A second model of the host's own family (Claude Sonnet from a Claude Opus session) is another model, not
 another family; say so when the authors choose it.

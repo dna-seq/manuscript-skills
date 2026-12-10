@@ -28,6 +28,14 @@ project,local`, so not the user's CLAUDE.md, hooks or plugins), and Codex no use
 not its plugins, skills or MCP servers; its configured model and effort are named on the command line instead).
 Gemini CLI still loads the user's GEMINI.md. seat-run.json says which (`standing_instructions`).
 
+A Codex session gets a state directory of its own (CODEX_HOME in the seat's temporary folder, beside the copy),
+holding only a copy of the sign-in files from the authors' Codex home (auth.json): inside a host's sandbox the
+authors' ~/.codex is often read-only, and Codex fails at startup with "Read-only file system (os error 30)". The
+copy is never written into the workspace, never logged, and is deleted with the folder; a sign-in Codex refreshed in
+it is written back to the authors' Codex home when that is writable. --shared-state uses the authors' Codex home as
+it is. When a session fails, the record and the message keep the last lines of the CLI's own error output, and a
+read-only state directory is named as the cause.
+
 The path of WS written in BRIEF (as the system writes it, or with forward slashes) is replaced by the copy's
 path, so a brief that names its workspace works; otherwise the brief is sent as it is.
 
@@ -96,8 +104,9 @@ CLIS = {
                   "settings (not the user's CLAUDE.md, hooks or plugins)"),
     "codex": Cli("codex", "Codex CLI", "OpenAI", ("CODEX_THREAD_ID", "CODEX_SESSION_ID"),
                  ("minimal", "low", "medium", "high", "xhigh"), instructions=(
-                     "left out: no project folder above the copy (no AGENTS.md), and no user config (not its plugins, "
-                     "skills or MCP servers); the user's own AGENTS.md in CODEX_HOME, if there is one, still loads")),
+                     "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, "
+                     "skills or MCP servers), and a state directory of its own holding only the sign-in (so not the "
+                     "user's AGENTS.md in CODEX_HOME either, unless --shared-state)")),
     "gemini": Cli("gemini", "Gemini CLI", "Google", ("GEMINI_CLI",), (), "a Gemini model id, e.g. gemini-2.5-pro",
                   instructions="partly: no project folder above the copy, but the user's own GEMINI.md still loads"),
 }
@@ -333,13 +342,75 @@ ADAPTERS: dict[str, tuple[Callable[[str | None, str | None, Path], list[str]], C
 }
 
 
-def environment(key: str) -> dict[str, str]:
+def environment(key: str, state_dir: Path | None = None) -> dict[str, str]:
     """The environment a CLI is started with: the session's own, without provider keys, so that the CLI uses its
-    own sign-in."""
+    own sign-in; for Codex with a state directory of its own, CODEX_HOME pointing there."""
     env = {name: value for name, value in os.environ.items() if name.upper() not in CREDENTIALS}
     if key == "claude":
         env.pop("CLAUDECODE", None)  # Claude Code refuses to start inside a variable it set for its own session
+    if key == "codex" and state_dir is not None:
+        env["CODEX_HOME"] = str(state_dir)
     return env
+
+
+CODEX_SIGN_IN_FILES = ("auth.json",)  # what a Codex session needs from the authors' home to be signed in
+
+
+def private_codex_home(folder: Path) -> dict[str, Any]:
+    """A writable Codex state directory in FOLDER holding a copy of the sign-in files only (readable by the user
+    alone). Returns what the record says of it: never a path inside the workspace, never a secret."""
+    folder.mkdir(parents=True, exist_ok=True)
+    copied = []
+    for name in CODEX_SIGN_IN_FILES:
+        source = codex_home() / name
+        if source.is_file():
+            target = folder / name
+            shutil.copy2(source, target)
+            try:
+                target.chmod(0o600)
+            except OSError:
+                pass
+            copied.append(name)
+    return {"state": "a directory of its own beside the copy, deleted after the session", "sign_in_copied": copied}
+
+
+def return_sign_in(folder: Path) -> str | None:
+    """A sign-in Codex refreshed in the private state directory goes back to the authors' Codex home, so the one
+    there is not left with a used refresh token; a note when it could not be written."""
+    for name in CODEX_SIGN_IN_FILES:
+        fresh, home = folder / name, codex_home() / name
+        if not fresh.is_file() or (home.is_file() and digest(home) == digest(fresh)):
+            continue
+        try:
+            temporary = home.with_name(home.name + ".manuscript-seat")
+            shutil.copy2(fresh, temporary)
+            os.replace(temporary, home)
+        except OSError:
+            return ("Codex refreshed its sign-in during the session and the authors' Codex home is not writable here; "
+                    "if Codex later asks to sign in again, run `codex login`.")
+    return None
+
+
+READ_ONLY = re.compile(r"read-only file system|os error 30\b|\bEROFS\b", re.IGNORECASE)
+PATH_IN_ERROR = re.compile(r"(?:(?<=\s)|(?<=[\"'`(]))(/[^\s\"'`:,)]+|[A-Za-z]:\\[^\s\"'`:,)]+)")
+
+
+def error_tail(text: str, lines: int = 12) -> list[str]:
+    """The last lines of a CLI's error output, as it wrote them (no secret is put there by this script)."""
+    return [line.rstrip() for line in text.strip().splitlines()[-lines:] if line.strip()]
+
+
+def read_only_cause(*texts: str) -> str | None:
+    """When a CLI failed because it could not write its state directory: that, with the directory it named."""
+    for text in texts:
+        for line in text.splitlines():
+            if READ_ONLY.search(line):
+                where = PATH_IN_ERROR.search(line)
+                return ("The CLI could not write its state directory: a read-only file system (OS error 30, EROFS)"
+                        + (f" at {where.group(1)}" if where else "") + ". The host's sandbox lets it write only some "
+                        "folders; allow writes to the system's temporary folder (where the seat's copy and its own "
+                        "state directory live), or run this command outside the sandbox.")
+    return None
 
 
 def sign_in(key: str) -> dict[str, Any]:
@@ -409,8 +480,9 @@ def stop(process: subprocess.Popen) -> None:
 
 
 def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | None, timeout: float,
-            stdout_path: Path, stderr_path: Path) -> dict[str, Any]:
-    """Start one fresh session of the CLI in COPY with PROMPT on stdin and wait for it, at most TIMEOUT seconds."""
+            stdout_path: Path, stderr_path: Path, state_dir: Path | None = None) -> dict[str, Any]:
+    """Start one fresh session of the CLI in COPY with PROMPT on stdin and wait for it, at most TIMEOUT seconds. For
+    Codex, STATE_DIR (outside the workspace) becomes its own CODEX_HOME with a copy of the sign-in."""
     build, read = ADAPTERS[key]
     last = Path(tempfile.mkdtemp(prefix="manuscript-seat-last-")) / "last-message.txt"
     # Codex without a model runs the default the authors configured: name it on the command line, so the command the
@@ -419,11 +491,14 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
     effort = effort or (codex_effort() if key == "codex" else None)
     argv = build(model or configured, effort, last)
     argv[0] = shutil.which(argv[0]) or argv[0]
+    state = private_codex_home(state_dir) if key == "codex" and state_dir is not None else None
     started = time.monotonic()
     record: dict[str, Any] = {"command": argv, "started_at": now()}
+    if key == "codex":
+        record["codex_state"] = state or {"state": "the authors' Codex home (--shared-state)"}
     with stdout_path.open("wb") as out, stderr_path.open("wb") as err:
         process = subprocess.Popen(argv, cwd=copy, stdin=subprocess.PIPE, stdout=out, stderr=err,
-                                   env=environment(key), **group_options())
+                                   env=environment(key, state_dir if state else None), **group_options())
         try:
             process.stdin.write(prompt.encode("utf-8"))
             process.stdin.close()
@@ -437,9 +512,13 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
             timed_out = True
     record |= {"finished_at": now(), "seconds": round(time.monotonic() - started, 1),
                "exit_code": process.returncode}
-    outcome = read(stdout_path.read_text(encoding="utf-8", errors="replace"),
-                   stderr_path.read_text(encoding="utf-8", errors="replace"), last)
+    stdout_text = stdout_path.read_text(encoding="utf-8", errors="replace")
+    stderr_text = stderr_path.read_text(encoding="utf-8", errors="replace")
+    outcome = read(stdout_text, stderr_text, last)
     shutil.rmtree(last.parent, ignore_errors=True)
+    if state is not None and (note := return_sign_in(state_dir)):
+        record["codex_state"]["note"] = note
+    tail = error_tail(stderr_text)
     if timed_out:
         status, error = "timeout", f"No answer within {timeout:g} seconds; the session was stopped."
     elif outcome.answer and process.returncode == 0:
@@ -447,9 +526,13 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
     else:
         status = "failed"
         error = outcome.error or f"{CLIS[key].name} exited with status {process.returncode} and no answer."
-        if not outcome.error and stderr_path.stat().st_size:
-            tail = stderr_path.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-3:]
-            error += " Last error output: " + " | ".join(tail)
+        cause = read_only_cause(stderr_text, stdout_text)
+        if cause:
+            error = f"{cause} ({error})"
+        if tail and not (outcome.error and outcome.error in stderr_text):
+            error += " Its error output ended: " + " | ".join(tail[-3:])
+    if status != "answered" and tail:
+        record["stderr_tail"] = tail
     reported = outcome.models[0] if outcome.models else None
     return record | {"status": status, "error": error, "answer": outcome.answer, "session_id": outcome.session,
                      "model_requested": model, "models_reported": outcome.models, "usage": outcome.usage,
@@ -513,13 +596,16 @@ def detect(as_json: Annotated[bool, typer.Option("--json")] = False) -> None:
 def check(cli: str, model: Annotated[str | None, typer.Option()] = None,
           effort: Annotated[str | None, typer.Option()] = None,
           timeout: Annotated[float, typer.Option(help="Seconds")] = 180,
+          shared_state: Annotated[bool, typer.Option("--shared-state", help="Codex: use the authors' Codex home as "
+                                                     "its state directory, not one of its own")] = False,
           as_json: Annotated[bool, typer.Option("--json")] = False) -> None:
     """One tiny call in an empty folder: is the CLI signed in, and does it accept the model? Sends no manuscript."""
     info = validate(cli, model, effort)
     with tempfile.TemporaryDirectory(prefix="manuscript-seat-check-") as folder:
         base = Path(folder)
         (base / "copy").mkdir()
-        result = session(cli, base / "copy", PING, model, effort, timeout, base / "stdout", base / "stderr")
+        result = session(cli, base / "copy", PING, model, effort, timeout, base / "stdout", base / "stderr",
+                         None if shared_state else base / "codex-home")
     result = {"cli": cli, "name": info.name, "version": version(cli)} | result
     ok = result["status"] == "answered"
     advice = codex_refusal_advice(result["error"], result["version"]) if cli == "codex" and not ok else ""
@@ -528,6 +614,8 @@ def check(cli: str, model: Annotated[str | None, typer.Option()] = None,
     emit(result | ({"advice": advice} if advice else {}), as_json,
          [f"{info.name}: {'ready' if ok else result['status']}, model {result['model']}"
           + ("" if ok else f". {result['error']}"), *([advice] if advice else []),
+          *(["Its error output:", *(f"  {line}" for line in result.get("stderr_tail", []))]
+            if not ok and result.get("stderr_tail") else []),
           *([codex_account_line(result["account"])] if cli == "codex" else []), *sign_in_lines(result["sign_in"])])
     raise typer.Exit(0 if ok else 3 if result["status"] == "timeout" else 1)
 
@@ -540,6 +628,8 @@ def run(cli: str,
         model: Annotated[str | None, typer.Option()] = None,
         effort: Annotated[str | None, typer.Option()] = None,
         timeout: Annotated[float, typer.Option(help="Seconds before the session is stopped")] = 3600,
+        shared_state: Annotated[bool, typer.Option("--shared-state", help="Codex: use the authors' Codex home as "
+                                                   "its state directory, not one of its own")] = False,
         as_json: Annotated[bool, typer.Option("--json")] = False) -> None:
     """Run one seat as a fresh session of CLI in a copy of WORKSPACE; copy back the files it wrote."""
     info = validate(cli, model, effort)
@@ -563,7 +653,8 @@ def run(cli: str,
             prompt = prompt.replace(given_path, copy_path)
         (workspace / "seat-run.prompt.md").write_text(prompt, encoding="utf-8")
         result = session(cli, copy, prompt, model, effort, timeout,
-                         workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt")
+                         workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt",
+                         None if shared_state else parent / "codex-home")
         after = snapshot(copy)
         returned, changed = [], []
         for name, sha in after.items():
