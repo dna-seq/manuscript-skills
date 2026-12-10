@@ -133,9 +133,11 @@ def main() -> None:
         out += ["## References", ""]
         for i, ref in enumerate(refs, 1):
             label = ref.find("./{*}label")
-            cite = next((c for c in ref if local(c.tag) in ("mixed-citation", "element-citation", "citation")), None)
+            # The citation may sit one level down (citation-alternatives), and a label may carry its own period.
+            cite = next((c for c in ref.iter() if local(c.tag) in ("mixed-citation", "element-citation", "citation")), None)
             words = text_of(cite) if cite is not None else ""
-            out.append(f"{text_of(label)}. {words}" if label is not None else f"- {words}")  # unnumbered stays so
+            mark = text_of(label).rstrip(".") if label is not None else ""
+            out.append(f"{mark}. {words}" if mark else f"- {words}")  # an unlabelled list stays unnumbered
     text = "\n".join(out).rstrip() + "\n"
     left = [m.group(0) for m in RETRACTION.finditer(text)]
     out_path.write_text(text, encoding="utf-8")

@@ -1,0 +1,656 @@
+groups:
+  The internal test cohort may have contributed to feature discovery.:
+    findings:
+    - EV-1
+    - EV-9
+    - SK-1
+    - SK-6
+    route: author-required
+    cost: reanalysis
+    stage: now
+    triage: substance
+    severity: major
+  Define and validate a fixed score across platforms.:
+    findings:
+    - EV-2
+    - EV-3
+    - EV-4
+    - SK-2
+    - SK-3
+    - FP-3
+    - FP-13
+    route: author-required
+    cost: reanalysis
+    stage: now
+    triage: substance
+    severity: major
+  Establish the score's added prognostic value.:
+    findings:
+    - EV-5
+    - EV-6
+    - SK-4
+    - FP-2
+    route: author-required
+    cost: reanalysis
+    stage: now
+    triage: substance
+    severity: major
+  Treated-only cohorts do not establish differential checkpoint inhibitor benefit.:
+    findings:
+    - EV-15
+    - EV-16
+    - SK-8
+    - FP-1
+    route: author-required
+    cost: new-data
+    stage: now
+    triage: substance
+    severity: major
+  One cell line per score group leaves dasatinib selectivity confounded.:
+    findings:
+    - EV-23
+    - EV-24
+    - EV-33
+    - SK-11
+    - FP-7
+    route: author-required
+    cost: reanalysis
+    stage: now
+    triage: substance
+    severity: major
+  Modeled sensitivity cannot establish resistance in patients.:
+    findings:
+    - EV-18
+    - SK-10
+    - FP-6
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: with-claim
+  Reconcile the inputs that defined the immune-differentiated subtypes.:
+    findings:
+    - EV-8
+    - SK-5
+    - FP-4
+    route: author-required
+    cost: reanalysis
+    stage: now
+    triage: substance
+    severity: major
+  Clinical stage and bulk tumor composition can explain parts of the stemness signal.:
+    findings:
+    - EV-11
+    - EV-13
+    - EV-35
+    - SK-7
+    - SK-18
+    - FP-5
+    route: author-required
+    cost: reanalysis
+    stage: now
+    triage: substance
+    severity: major
+  Establish what each drug model predicts.:
+    findings:
+    - EV-19
+    - FP-15
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: methods
+  Test the independence and stability of the three-library intersection.:
+    findings:
+    - EV-20
+    - SK-12
+    route: author-required
+    cost: reanalysis
+    stage: now
+    triage: substance
+    severity: major
+  Expression and survival correlations do not establish drug target dependence.:
+    findings:
+    - EV-21
+    - FP-10
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: with-claim
+  Remove the treatment-benefit inference from the race-category expression comparison.:
+    findings:
+    - EV-22
+    - SK-14
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: with-claim
+  Demonstrate interpretable treatment effects in the xenografts.:
+    findings:
+    - EV-25
+    - SK-13
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: methods
+  Identify the matched vehicle control for the colony assay.:
+    findings:
+    - EV-26
+    - FP-8
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: methods
+  Document the link between line transcriptomes and assayed cultures.:
+    findings:
+    - EV-29
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: methods
+  Supply the rules that govern the upstream score and feature selection.:
+    findings:
+    - EV-30
+    - EV-31
+    - EV-32
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: methods
+  Account for screening across indices and genomic comparisons.:
+    findings:
+    - EV-10
+    - EV-12
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: methods
+  The reported split does not match the implied cohort size.:
+    findings:
+    - EV-7
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    hand_to: manuscript-integrity-check
+    placement: methods
+  Check the cohort assignments on Figure 5 survival panels.:
+    findings:
+    - EV-17
+    - SK-9
+    - FP-12
+    route: fixable-in-text
+    cost: text
+    stage: writing
+    triage: misread-risk
+    severity: optional
+    hand_to: manuscript-integrity-check
+    placement: with-claim
+  A nonsignificant apoptosis comparison leaves uncertainty about effect size.:
+    findings:
+    - EV-28
+    route: fixable-in-text
+    cost: text
+    stage: writing
+    triage: misread-risk
+    severity: optional
+    placement: with-claim
+  Specify the intended decision and the assay that would serve it.:
+    findings:
+    - SK-16
+    - SK-17
+    route: policy
+    cost: text
+    stage: writing
+    triage: misread-risk
+    severity: major
+    hand_to: manuscript-policy-fit
+  The likely phase II reference supports feasibility and biological activity.:
+    findings:
+    - FP-11
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    hand_to: manuscript-integrity-check
+    placement: with-claim
+  Establish the relevance of exposure to translational claims.:
+    findings:
+    - FP-14
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: optional
+    placement: with-claim
+  Define the comparison with established molecular classifiers.:
+    findings:
+    - EV-34
+    route: fixable-in-text
+    cost: text
+    stage: writing
+    triage: misread-risk
+    severity: optional
+    placement: methods
+  Identify the independent replicates in the cell assays.:
+    findings:
+    - EV-27
+    route: fixable-in-text
+    cost: text
+    stage: now
+    triage: substance
+    severity: major
+    placement: methods
+  Reconcile the list and output scales of immune estimation methods.:
+    findings:
+    - EV-14
+    route: fixable-in-text
+    cost: text
+    stage: writing
+    triage: misread-risk
+    severity: optional
+    placement: methods
+findings:
+  EV-1:
+    verdict: confirmed
+    triage: substance
+    concern: Were internal-test cases excluded from all upstream data-dependent steps, including choice of index and survival-informed
+      cluster count?
+    change_my_mind: Audit when each sample and its outcomes entered the pipeline. Evaluate a pipeline developed within the
+      training partition if the internal test set contributed, or present the affected analysis as exploratory.
+  EV-2:
+    verdict: confirmed
+    triage: substance
+    concern: Which outcome and model family were used at each selection stage and in the final LASSO fit, and how were survival
+      times and censoring used, if at all?
+    change_my_mind: Give the endpoint and feature rule at each step, the nine signed weights and transformation, and the original
+      cutoff selection method. Verify unchanged application to each independent cohort or present the results as cohort-specific
+      associations.
+  EV-3:
+    verdict: confirmed
+    triage: substance
+    concern: How was the cutoff chosen, and was that exact value applied unchanged in each internal, external and immunotherapy
+      cohort?
+    change_my_mind: Give the endpoint and feature rule at each step, the nine signed weights and transformation, and the original
+      cutoff selection method. Verify unchanged application to each independent cohort or present the results as cohort-specific
+      associations.
+  EV-4:
+    verdict: confirmed
+    triage: substance
+  EV-5:
+    verdict: confirmed
+    triage: substance
+  EV-6:
+    verdict: confirmed
+    triage: substance
+  EV-7:
+    verdict: confirmed
+    triage: substance
+  EV-8:
+    verdict: confirmed
+    triage: substance
+    concern: Which features actually entered the clustering, what exact sequence and seed were used, and was immune separation
+      assessed with measures independent of those inputs?
+    change_my_mind: Identify the actual input matrix and the timing of differential analysis. Show immune separation on features
+      independent of label construction or describe it as a property of the way the labels were built.
+  EV-9:
+    verdict: confirmed
+    triage: substance
+    concern: Did survival actually influence the choice of k, which values were compared, and how should the survival contrast
+      be interpreted if the same outcomes informed selection?
+    change_my_mind: Audit when each sample and its outcomes entered the pipeline. Evaluate a pipeline developed within the
+      training partition if the internal test set contributed, or present the affected analysis as exploratory.
+  EV-10:
+    verdict: confirmed
+    triage: substance
+  EV-11:
+    verdict: confirmed
+    triage: substance
+    concern: Does subtype predict survival after stage and grade adjustment, and can the observed molecular differences explain
+      the survival separation?
+    change_my_mind: Describe unadjusted associations at their measured scope or show sensitivity analyses for relevant clinical
+      factors, composition and established subtype.
+  EV-12:
+    verdict: confirmed
+    triage: substance
+  EV-13:
+    verdict: confirmed
+    triage: substance
+    concern: Do the immune associations persist with adjustment for sample composition or with an immune measurement independent
+      of the expression used to score SRPI?
+    change_my_mind: Describe unadjusted associations at their measured scope or show sensitivity analyses for relevant clinical
+      factors, composition and established subtype.
+  EV-14:
+    verdict: confirmed
+    triage: misread-risk
+    concern: Which six methods were actually used in Supplementary Fig. 7e–f, and what versions, modes and CD8 output scales
+      were used?
+    change_my_mind: Identify the algorithms, output scales and settings actually used and reconcile the panel text.
+  EV-15:
+    verdict: confirmed
+    triage: substance
+    concern: Does SRPI modify the benefit of ICIs relative to an appropriate alternative treatment?
+    change_my_mind: Describe response and survival among treated patients. For treatment selection, define an appropriate
+      comparison, test the treatment-by-score interaction and report absolute effects with uncertainty.
+  EV-16:
+    verdict: confirmed
+    triage: substance
+    concern: What were the response counts, evaluable denominators and missing outcomes by group in each cohort, and does
+      SRPI add response information after accounting for available case mix and established predictors?
+    change_my_mind: Describe response and survival among treated patients. For treatment selection, define an appropriate
+      comparison, test the treatment-by-score interaction and report absolute effects with uncertainty.
+  EV-17:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Are both additional endpoints actually from IMvigor210 as labeled, and why is IMvigor210 overall survival attributed
+      to both panels f and h?
+    change_my_mind: Match the survival panels to the actual plots and confirm the cohort, outcome and count for each.
+  EV-18:
+    verdict: confirmed
+    triage: substance
+    concern: Are the model-estimated differences borne out by observed patient responses to the named drugs?
+    change_my_mind: Use prediction language throughout and identify the population and limitations for each drug class. Retain
+      clinical resistance claims only with observed treatment outcomes.
+  EV-19:
+    verdict: confirmed
+    triage: substance
+    concern: Which response labels, transformations and model settings produced each IC50 or AUC prediction for each panel
+      and resource?
+    change_my_mind: Specify the endpoint, transformation, forecast target, fold-change numerator and direction for each resource
+      and panel. Show the code or table that connects each candidate to these definitions.
+  EV-20:
+    verdict: confirmed
+    triage: substance
+  EV-21:
+    verdict: confirmed
+    triage: substance
+    concern: How do the candidates compare on observed therapeutic response or target dependence in the intended population?
+    change_my_mind: Use expression and outcome correlations as candidate prioritization evidence and keep mechanism conditional
+      on evidence linking target engagement and response.
+  EV-22:
+    verdict: confirmed
+    triage: substance
+  EV-23:
+    verdict: confirmed
+    triage: substance
+    concern: Does the dasatinib response generalize to independent models within each SRPI group, where group can be distinguished
+      from line identity?
+    change_my_mind: Limit the conclusion to activity in the tested models or test a fixed score across authenticated independent
+      models spanning the score range and estimate a treatment-by-score effect. A patient selection claim needs clinical evidence.
+  EV-24:
+    verdict: confirmed
+    triage: substance
+  EV-25:
+    verdict: confirmed
+    triage: substance
+  EV-26:
+    verdict: confirmed
+    triage: substance
+  EV-27:
+    verdict: confirmed
+    triage: substance
+  EV-28:
+    verdict: confirmed
+    triage: misread-risk
+    concern: How large an apoptosis effect remains compatible with the data for each line at the tested dose and time?
+    change_my_mind: State the result at the tested dose and time and support it with the effect estimate and interval.
+  EV-29:
+    verdict: confirmed
+    triage: substance
+  EV-30:
+    verdict: confirmed
+    triage: substance
+    concern: Were the OCLR weights fitted or imported, what exact weights and matching genes were used, and which reference
+      samples defined the 0–1 scaling?
+    change_my_mind: Provide the reference weights, scaling set, correlation and retention rules, and the selection threshold
+      rationale. Consider a sensitivity analysis against simpler pipelines if retaining the claimed gain.
+  EV-31:
+    verdict: confirmed
+    triage: substance
+    concern: Which correlation statistic, sign convention, sample partition and gene-retention rule were actually used, and
+      how sensitive was the screen to the threshold?
+    change_my_mind: Provide the reference weights, scaling set, correlation and retention rules, and the selection threshold
+      rationale. Consider a sensitivity analysis against simpler pipelines if retaining the claimed gain.
+  EV-32:
+    verdict: downgraded
+    triage: substance
+    concern: The Gini threshold of 1.5 lacks a rationale. The text describes a purpose for the extra screen, and supplies
+      no estimate of the effect of this step on selection stability.
+    change_my_mind: Report the threshold rationale and stability with and without the extra screening step, or limit the text
+      to its purpose.
+  EV-33:
+    verdict: confirmed
+    triage: substance
+  EV-34:
+    verdict: downgraded
+    triage: misread-risk
+  EV-35:
+    verdict: confirmed
+    triage: substance
+    concern: Do the TMB and TNB differences persist after accounting for subtype, purity and available sequencing factors?
+    change_my_mind: Describe unadjusted associations at their measured scope or show sensitivity analyses for relevant clinical
+      factors, composition and established subtype.
+  EV-36:
+    verdict: refuted
+    route: dropped
+    drop_reason: The Results calls these responders predicted, and Methods identifies BLCA as a transcriptome-based TIDE analysis.
+      The observed-response analysis is explicitly described separately for IMvigor210 and GSE176307.
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    concern: Were held-out BLCA records and outcomes excluded from every upstream choice and preprocessing step, including
+      stemness-index selection, clustering and feature filtering?
+    change_my_mind: Audit when each sample and its outcomes entered the pipeline. Evaluate a pipeline developed within the
+      training partition if the internal test set contributed, or present the affected analysis as exploratory.
+  SK-2:
+    verdict: confirmed
+    triage: substance
+    concern: Which stages used subtype labels, which used censored survival, and what outcome and model family generated the
+      coefficients applied to patients?
+    change_my_mind: Give the endpoint and feature rule at each step, the nine signed weights and transformation, and the original
+      cutoff selection method. Verify unchanged application to each independent cohort or present the results as cohort-specific
+      associations.
+  SK-3:
+    verdict: confirmed
+    triage: substance
+    concern: How were probes mapped to the nine genes, which samples determined the preprocessing and cutoff, and was the
+      same rule applied unchanged in each external and ICI cohort?
+    change_my_mind: Give the endpoint and feature rule at each step, the nine signed weights and transformation, and the original
+      cutoff selection method. Verify unchanged application to each independent cohort or present the results as cohort-specific
+      associations.
+  SK-4:
+    verdict: confirmed
+    triage: substance
+  SK-5:
+    verdict: confirmed
+    triage: substance
+  SK-6:
+    verdict: confirmed
+    triage: substance
+    concern: Was cluster count actually chosen without seeing survival, and if it was outcome-informed, does the separation
+      persist independently of that selection?
+    change_my_mind: Audit when each sample and its outcomes entered the pipeline. Evaluate a pipeline developed within the
+      training partition if the internal test set contributed, or present the affected analysis as exploratory.
+  SK-7:
+    verdict: confirmed
+    triage: substance
+    concern: How much of the observed survival, immune and mutation separation persists after accounting for stage, grade,
+      molecular subtype, purity and possible differences in mutation detection?
+    change_my_mind: Describe unadjusted associations at their measured scope or show sensitivity analyses for relevant clinical
+      factors, composition and established subtype.
+  SK-8:
+    verdict: confirmed
+    triage: substance
+    concern: Does the ICI effect relative to an alternative treatment vary by prespecified SRPI?
+    change_my_mind: Describe response and survival among treated patients. For treatment selection, define an appropriate
+      comparison, test the treatment-by-score interaction and report absolute effects with uncertainty.
+  SK-9:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Which cohort actually supplied the survival records in each panel, and do the two labeled IMvigor210 overall-survival
+      panels use the same patients and endpoints?
+    change_my_mind: Match the survival panels to the actual plots and confirm the cohort, outcome and count for each.
+  SK-10:
+    verdict: confirmed
+    triage: substance
+    concern: Can the modeled differences be distinguished from covariation driven by shared expression inputs, and do they
+      correspond to patient responses under these agents?
+    change_my_mind: Use prediction language throughout and identify the population and limitations for each drug class. Retain
+      clinical resistance claims only with observed treatment outcomes.
+  SK-11:
+    verdict: confirmed
+    triage: substance
+    concern: Is response associated with fixed SRPI across authenticated independent bladder models, and does comparative
+      clinical evidence support selecting patients by SRPI?
+    change_my_mind: Limit the conclusion to activity in the tested models or test a fixed score across authenticated independent
+      models spanning the score range and estimate a treatment-by-score effect. A patient selection claim needs clinical evidence.
+  SK-12:
+    verdict: confirmed
+    triage: substance
+  SK-13:
+    verdict: confirmed
+    triage: substance
+  SK-14:
+    verdict: confirmed
+    triage: substance
+    concern: Is the measured SRC expression difference robust to case mix or site and batch effects, and is there any observed
+      evidence of different dasatinib benefit?
+    change_my_mind: Report the actual categories, group sizes and expression comparison and limit claims to measured differences.
+  SK-15:
+    verdict: refuted
+    route: dropped
+    drop_reason: The Abstract identifies the contribution as construction and evaluation of the nine-gene score. The Introduction
+      applies “novel” to that index, and the Discussion separately credits Malta et al. for the OCLR-based stemness indices.
+  SK-16:
+    verdict: confirmed
+    triage: misread-risk
+    concern: Who would use SRPI, in which clinical setting, for what prognosis or treatment decision, and what limitation
+      in current practice would it address?
+    change_my_mind: Identify what the study actually measured and define the research setting. If retaining a clinical application,
+      articulate the assay, decision and evidence required.
+  SK-17:
+    verdict: confirmed
+    triage: misread-risk
+    concern: Can a specified clinical assay reproduce the composite transcript score, and does it perform adequately in the
+      intended clinical population?
+    change_my_mind: Identify what the study actually measured and define the research setting. If retaining a clinical application,
+      articulate the assay, decision and evidence required.
+  SK-18:
+    verdict: confirmed
+    triage: substance
+    concern: Does the association persist after accounting for immune transcripts, purity and molecular subtype, or when evaluated
+      with an independent immune measurement?
+    change_my_mind: Describe unadjusted associations at their measured scope or show sensitivity analyses for relevant clinical
+      factors, composition and established subtype.
+  FP-1:
+    verdict: confirmed
+    triage: substance
+    concern: Does the treatment effect of checkpoint inhibition versus a relevant alternative differ by SRPI?
+    change_my_mind: Describe response and survival among treated patients. For treatment selection, define an appropriate
+      comparison, test the treatment-by-score interaction and report absolute effects with uncertainty.
+  FP-2:
+    verdict: confirmed
+    triage: substance
+    concern: Does adding a locked SRPI improve out-of-sample prediction over age and stage in the external cohorts?
+    change_my_mind: Retain the risk-group association at its observed scope, or compare the locked score and clinical baseline
+      on matched patients with uncertainty, calibration and performance at the relevant time horizons.
+  FP-3:
+    verdict: confirmed
+    triage: substance
+    concern: Can an incoming sample be scored under a frozen rule with specified feature mapping, normalization reference,
+      parameter-fitting samples and cutoff?
+    change_my_mind: Give the endpoint and feature rule at each step, the nine signed weights and transformation, and the original
+      cutoff selection method. Verify unchanged application to each independent cohort or present the results as cohort-specific
+      associations.
+  FP-4:
+    verdict: confirmed
+    triage: substance
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    concern: Do the apparent stemness and immune differences persist after accounting for tissue composition and established
+      subtype, and do they explain the survival differences?
+    change_my_mind: Describe unadjusted associations at their measured scope or show sensitivity analyses for relevant clinical
+      factors, composition and established subtype.
+  FP-6:
+    verdict: confirmed
+    triage: substance
+    concern: The reported tumor sensitivity differences use estimated response. Whether these differences occur in patients
+      for the indicated drug classes is open, including in an appropriately selected FGFR subgroup.
+    change_my_mind: Label the results as modeled estimates and reserve patient response claims for clinical data.
+  FP-7:
+    verdict: confirmed
+    triage: substance
+    concern: Does measured dasatinib response vary with SRPI across independent bladder lines, beyond the T24–RT4 comparison
+      and including 5637?
+    change_my_mind: Limit the conclusion to activity in the tested models or test a fixed score across authenticated independent
+      models spanning the score range and estimate a treatment-by-score effect. A patient selection claim needs clinical evidence.
+  FP-8:
+    verdict: confirmed
+    triage: substance
+  FP-10:
+    verdict: confirmed
+    triage: substance
+    concern: Is the observed differential response attributable to SFK inhibition, and does SRC expression support any differential
+      clinical benefit by group?
+    change_my_mind: Use expression and outcome correlations as candidate prioritization evidence and keep mechanism conditional
+      on evidence linking target engagement and response.
+  FP-11:
+    verdict: confirmed
+    triage: substance
+    concern: The trial named by the manuscript description used feasibility as its primary endpoint and reported target engagement.
+      The supplied draft claims effectiveness but provides no outcome substantiating efficacy.
+    change_my_mind: Confirm the intended reference and match the claim to the prespecified efficacy or feasibility endpoint
+      and actual results.
+  FP-12:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Do h and i use IMvigor210 as labeled, what are the analyzed denominators, and was either survival endpoint also
+      assessed in GSE176307?
+    change_my_mind: Match the survival panels to the actual plots and confirm the cohort, outcome and count for each.
+  FP-13:
+    verdict: confirmed
+    triage: substance
+    concern: Which outcomes and model families produced the final weights and each preceding selection, and was the deployed
+      score trained on subtype labels or censored survival?
+    change_my_mind: Give the endpoint and feature rule at each step, the nine signed weights and transformation, and the original
+      cutoff selection method. Verify unchanged application to each independent cohort or present the results as cohort-specific
+      associations.
+  FP-14:
+    verdict: downgraded
+    triage: substance
+    concern: Assess whether the in vitro between-line difference persists at lower tested concentrations. A clinically relevant
+      exposure comparison has not been substantiated from the supplied sources.
+    change_my_mind: Give effect estimates across tested concentrations and cite any clinical exposure comparison on which
+      interpretation depends.
+  FP-15:
+    verdict: confirmed
+    triage: substance
+    concern: Which endpoint and transformation were fitted in each resource, and what training panels and prediction settings
+      produced the bladder tumor estimates?
+    change_my_mind: Specify the endpoint, transformation, forecast target, fold-change numerator and direction for each resource
+      and panel. Show the code or table that connects each candidate to these definitions.
+  SK-19:
+    verdict: refuted
+    route: dropped
+    drop_reason: The manuscript says the study computed scores from the datasets’ transcriptome profiles. It does not say
+      the dataset sources supplied the scores, and it reports no authentication linking those profiles to the experimental
+      cultures.

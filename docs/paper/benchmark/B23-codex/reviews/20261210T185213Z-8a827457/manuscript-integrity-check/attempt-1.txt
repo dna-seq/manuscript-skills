@@ -1,0 +1,4 @@
+nice -n 15 uv run --script "$s/scan.py" "$PWD/paper.md" --online --md "$w/scan.md" --json "$w/scan.json"
+wrote reviews/20261210T185213Z-8a827457/manuscript-integrity-check/scan.md and, entry by entry, reviews/20261210T185213Z-8a827457/manuscript-integrity-check/scan.references.md
+
+Exit 0 at 2026-12-10T19:52:42+01:00

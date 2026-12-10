@@ -1,0 +1,167 @@
+{
+  "designs": [
+    "prediction-model",
+    "observational-human",
+    "omics-profiling",
+    "animal-experiment",
+    "in-vitro-experiment"
+  ],
+  "venue": null,
+  "apply": [
+    {
+      "id": "strobe",
+      "name": "STROBE 2007",
+      "kind": "reporting-guideline",
+      "extends": null,
+      "applies_if": null,
+      "note": null,
+      "source": "https://www.equator-network.org/reporting-guidelines/strobe/, https://doi.org/10.1371/journal.pmed.0040296 and https://www.strobe-statement.org/checklists/",
+      "licence": "CC BY (PLoS Medicine version of the statement); the checklist PDF itself states no licence",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 34,
+      "matched": [
+        "observational-human"
+      ]
+    },
+    {
+      "id": "arrive",
+      "name": "ARRIVE 2.0",
+      "kind": "reporting-guideline",
+      "extends": null,
+      "applies_if": null,
+      "note": null,
+      "source": "https://www.equator-network.org/reporting-guidelines/improving-bioscience-research-reporting-the-arrive-guidelines-for-reporting-animal-research/, https://doi.org/10.1371/journal.pbio.3000410 and https://arriveguidelines.org/resources/author-checklists",
+      "licence": "CC0 1.0",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 38,
+      "matched": [
+        "animal-experiment"
+      ]
+    }
+  ],
+  "confirm_first": [
+    {
+      "id": "stard",
+      "name": "STARD 2015",
+      "kind": "reporting-guideline",
+      "extends": null,
+      "applies_if": "the study estimates how accurately a test, marker or classifier identifies a condition against a reference standard",
+      "note": null,
+      "source": "https://www.equator-network.org/reporting-guidelines/stard/, https://doi.org/10.1136/bmj.h5527 and https://www.equator-network.org/wp-content/uploads/2015/03/STARD-2015-checklist.pdf",
+      "licence": "CC BY 4.0 (BMJ version)",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 34,
+      "matched": [
+        "prediction-model",
+        "observational-human"
+      ]
+    },
+    {
+      "id": "stard-ai",
+      "name": "STARD-AI 2025",
+      "kind": "extension",
+      "extends": "stard",
+      "applies_if": "STARD applies and the index test is an AI system",
+      "note": null,
+      "source": "https://www.equator-network.org/reporting-guidelines/the-stard-ai-reporting-guideline-for-diagnostic-accuracy-studies-using-artificial-intelligence/, https://doi.org/10.1038/s41591-025-03953-8 and https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41591-025-03953-8/MediaObjects/41591_2025_3953_MOESM3_ESM.pdf",
+      "licence": "no open licence found (summaries only)",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 18,
+      "matched": [
+        "prediction-model",
+        "observational-human"
+      ]
+    },
+    {
+      "id": "tripod-ai",
+      "name": "TRIPOD+AI 2024",
+      "kind": "reporting-guideline",
+      "extends": null,
+      "applies_if": "a model that predicts an individual's diagnosis or outcome is developed, validated or updated",
+      "note": null,
+      "source": "https://www.equator-network.org/reporting-guidelines/tripod-statement/, https://doi.org/10.1136/bmj-2023-078378 and https://www.tripod-statement.org/wp-content/uploads/2019/12/TRIPODAI_checklist.pdf",
+      "licence": "CC BY 4.0",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 52,
+      "matched": [
+        "prediction-model"
+      ]
+    },
+    {
+      "id": "mdar",
+      "name": "MDAR 2021",
+      "kind": "reporting-guideline",
+      "extends": null,
+      "applies_if": "a laboratory life-science study; most useful when the venue uses MDAR or a checklist built on it",
+      "note": null,
+      "source": "https://doi.org/10.1073/pnas.2103238118 and https://osf.io/bj3mu/",
+      "licence": "CC BY 4.0",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 18,
+      "matched": [
+        "omics-profiling",
+        "animal-experiment",
+        "in-vitro-experiment"
+      ]
+    },
+    {
+      "id": "dome",
+      "name": "DOME 2021",
+      "kind": "reporting-guideline",
+      "extends": null,
+      "applies_if": "a supervised machine-learning model is trained, tuned or evaluated",
+      "note": null,
+      "source": "https://doi.org/10.1038/s41592-021-01205-4 and https://dome-ml.org/guidelines",
+      "licence": "no open licence found for the defining paper (summaries only)",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 21,
+      "matched": [
+        "prediction-model"
+      ]
+    },
+    {
+      "id": "minseqe",
+      "name": "MINSEQE 1.0",
+      "kind": "minimum-information",
+      "extends": null,
+      "applies_if": "high-throughput sequencing data (RNA-seq, ChIP-seq, ATAC-seq and similar) are reported",
+      "note": null,
+      "source": "https://doi.org/10.5281/zenodo.5706412 and https://zenodo.org/records/5706412",
+      "licence": "CC BY 4.0",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 5,
+      "matched": [
+        "omics-profiling"
+      ]
+    },
+    {
+      "id": "miame",
+      "name": "MIAME 2001",
+      "kind": "minimum-information",
+      "extends": null,
+      "applies_if": "microarray data are reported",
+      "note": null,
+      "source": "https://doi.org/10.1038/ng1201-365 and https://www.fged.org/projects/miame/",
+      "licence": "none stated (not openly licensed)",
+      "checked": "2026-10-15",
+      "status": "verified",
+      "items": 6,
+      "matched": [
+        "omics-profiling"
+      ]
+    }
+  ],
+  "venue_checklists": [],
+  "notes": {
+    "omics-profiling": "The minimum-information standard follows the assay (MINSEQE for sequencing, MIAME for microarrays) and the archive's own submission requirements; the study design adds its own guideline.",
+    "in-vitro-experiment": "MDAR is the cross-cutting framework for laboratory studies. Venues often ask for their own form built on it (EMBO Press, eLife); use the venue's form when it is the target."
+  }
+}

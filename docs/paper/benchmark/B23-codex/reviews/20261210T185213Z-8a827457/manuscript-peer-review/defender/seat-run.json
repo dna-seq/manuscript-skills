@@ -1,0 +1,65 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.171.0",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "danger-full-access",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-d58ds64a/last-message.txt",
+    "-m",
+    "gpt-6.2-sol",
+    "-"
+  ],
+  "started_at": "2026-12-10T19:02:05+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-10T19:05:52+00:00",
+  "seconds": 227.4,
+  "exit_code": 0,
+  "status": "answered",
+  "error": "",
+  "session_id": "01a26155-8a6d-7201-b4e3-669c14528e9e",
+  "model_requested": "gpt-6.2-sol",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 505750,
+    "cached_input_tokens": 458624,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10343,
+    "reasoning_output_tokens": 1225
+  },
+  "model": "codex/gpt-6.2-sol",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "read_isolation": "instruction-only",
+  "write_isolation": "by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/defender",
+  "brief": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/briefs/defender.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [
+    "defence.json"
+  ],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

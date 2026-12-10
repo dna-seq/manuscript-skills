@@ -1,0 +1,42 @@
+sources_dir: sources
+claims:
+  - id: R34
+    location: Discussion, stemness indices (57)
+    claim: "Furthermore, Malta et al. obtained stemness indices by multi-platform analyses of the transcriptome, methylome, and transcription factor binding sites using an OCLR algorithm^[34]^, which provides insight into the genomic, epigenomic, and transcriptomic features of CSCs."
+    reference: "34"
+    source: doi_10.1016_j.cell.2018.03.034.txt
+    quote: "We used an innovative one-class logistic regression (OCLR) machine-learning algorithm to extract transcriptomic and epigenetic feature sets derived from non-transformed pluripotent stem cells and their differentiated progeny."
+    priority: load-bearing
+    outcome: partial
+  - id: R21
+    location: Results, Correlation between the SRPI and BC molecular subtypes (41)
+    claim: "Besides, the low-risk group contained more Ba/Sq tumors, which are characterized by high expression of stemness markers (CD44, KRT5, KRT6A, KRT14), immune markers (PD-L1 and CTLA4), and other signs of immune cell infiltration (including lower purity, higher T-cell markers, and inflammation genes)^[21]^."
+    reference: "21"
+    source: doi_10.1016_j.eururo.2019.09.006.txt
+    quote: "These consensus classes differ regarding underlying oncogenic mechanisms, infiltration by immune and stromal cells, and histological and clinical characteristics, including outcomes."
+    priority: load-bearing
+    outcome: partial
+  - id: R23
+    location: Results, Correlation between the SRPI and BC molecular subtypes (41)
+    claim: "Meanwhile, the luminal-papillary subtype is characterized by FGFR3 mutations and a low likelihood of responding to cisplatin-based neoadjuvant chemotherapy^[23]^."
+    reference: "23"
+    source: doi_10.1016_j.cell.2017.09.007.txt
+    quote: "Our analyses identified 5 expression subtypes that may stratify response to different treatments."
+    priority: load-bearing
+    outcome: blocked
+  - id: R24
+    location: Results, Correlation between the SRPI and BC molecular subtypes (41)
+    claim: "Results from the IMvigor210 trial suggest that patients with this subtype seemed to benefit most from checkpoint inhibition with azetolizumab^[24]^."
+    reference: "24"
+    source: doi_10.1038_nature25501.txt
+    quote: "Response to treatment was associated with CD8 +  T-effector cell phenotype and, to an even greater extent, high neoantigen or tumour mutation burden."
+    priority: load-bearing
+    outcome: blocked
+  - id: R30
+    location: Results, Identification of potential therapeutic agents (53)
+    claim: "Recently, a phase II trial demonstrated the safety and effectiveness of dasatinib in the neoadjuvant therapy of muscle-invasive BC (MIBC)^[30]^."
+    reference: "30"
+    source: doi_10.1016_j.urolonc.2015.08.005.txt
+    quote: "The study achieved its primary end point with 15 patients (65%) completing therapy without treatment-related DLTs."
+    priority: load-bearing
+    outcome: partial

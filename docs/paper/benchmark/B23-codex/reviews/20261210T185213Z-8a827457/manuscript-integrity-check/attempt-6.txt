@@ -1,0 +1,28 @@
+nice -n 15 uv run --script "$p/manuscript-reporting-check/scripts/check_availability.py" "$PWD/paper.md"
+# Availability check: paper.md
+
+This report checks where the data, code and software of paper.md can be found. This was an offline run, so nothing was looked up and no identifier is counted as found. Nothing in the current draft needs to change for availability. 1 item for the end, once the code, data and results are final, is listed last and does not count against the draft. What could not be checked is listed after the findings; none of it counts as passed.
+
+## Before submission, once the code is final
+
+None of these is a problem with the current draft. They are done once the code, data and results are final, and they do not count against the draft.
+
+1. **There is no data or code availability statement.** Major. No section or paragraph is headed as a data or code availability statement, so readers have no single place that says where the data and code are. Once the data and code are deposited, add a statement that names each dataset and the code with its location (accession, DOI or URL), or says why a dataset cannot be shared and how to apply for it.
+
+## What this run could not check
+
+This was an offline run, so none of the identifiers listed at the end was looked up. Whether each one exists, and the licences and releases of the authors' code, are not assessed; a run with the online lookups checks them.
+
+## Identifiers found
+
+Each identifier outside the reference list, where it first appears and what the lookup found. Licences, releases and versions are checked only for the authors' own code; an identifier cited as context (a tool in a comparison table, software the paper only cites, an identifier the text excludes) is checked only for existence.
+
+| Identifier | Link | First appears | Whose | Version cited | Result |
+|---|---|---|---|---|---|
+| GEO GSE13507 | https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE13507 | in the section “Development and validation of the SRPI” (line 35) | mentioned in the text | none | not checked (not looked up in this offline run) |
+| GEO GSE31684 | https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE31684 | in the section “Development and validation of the SRPI” (line 35) | mentioned in the text | none | not checked (not looked up in this offline run) |
+| GEO GSE176307 | https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE176307 | in the section “Correlation between the SRPI and immune profiles” (line 45) | mentioned in the text | none | not checked (not looked up in this offline run) |
+| GEO GSE5845 | https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE5845 | in the section “Data acquisition and processing” (line 77) | mentioned in the text | none | not checked (not looked up in this offline run) |
+
+
+Exit 0 at 2026-12-10T19:52:38+01:00

@@ -1,0 +1,300 @@
+{
+  "path": "paper.md",
+  "words": 7091,
+  "abstract_words": 233,
+  "findings": [
+    {
+      "check": "declarations",
+      "severity": "major",
+      "line": null,
+      "excerpt": "",
+      "message": "No 'Data availability' statement was found in the manuscript.",
+      "suggestion": "Add the 'Data availability' statement in the form the chosen journal asks for, once the code, data and results are final.",
+      "section": "Whole manuscript",
+      "quote": "",
+      "quote_span": null,
+      "stage": "final",
+      "why": "Most journals require one.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "declarations",
+      "severity": "major",
+      "line": null,
+      "excerpt": "",
+      "message": "No 'Code or software availability' statement was found in the manuscript.",
+      "suggestion": "Add the 'Code or software availability' statement in the form the chosen journal asks for, once the code, data and results are final.",
+      "section": "Whole manuscript",
+      "quote": "",
+      "quote_span": null,
+      "stage": "final",
+      "why": "Most journals require one.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "declarations",
+      "severity": "major",
+      "line": null,
+      "excerpt": "",
+      "message": "No 'Competing interests' statement was found in the manuscript.",
+      "suggestion": "Add the 'Competing interests' statement in the form the chosen journal asks for, once the code, data and results are final.",
+      "section": "Whole manuscript",
+      "quote": "",
+      "quote_span": null,
+      "stage": "final",
+      "why": "Most journals require one.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "declarations",
+      "severity": "major",
+      "line": null,
+      "excerpt": "",
+      "message": "No 'Funding' statement was found in the manuscript.",
+      "suggestion": "Add the 'Funding' statement in the form the chosen journal asks for, once the code, data and results are final.",
+      "section": "Whole manuscript",
+      "quote": "",
+      "quote_span": null,
+      "stage": "final",
+      "why": "Most journals require one.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "declarations",
+      "severity": "major",
+      "line": null,
+      "excerpt": "",
+      "message": "No 'Author contributions' statement was found in the manuscript.",
+      "suggestion": "Add the 'Author contributions' statement in the form the chosen journal asks for, once the code, data and results are final.",
+      "section": "Whole manuscript",
+      "quote": "",
+      "quote_span": null,
+      "stage": "final",
+      "why": "Most journals require one.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "references",
+      "severity": "major",
+      "line": null,
+      "excerpt": "",
+      "message": "No bibliography entries could be read, so the references were not checked.",
+      "suggestion": "Check how the bibliography is written, and read the entries by hand.",
+      "section": "References",
+      "quote": "",
+      "quote_span": null,
+      "stage": "now",
+      "why": "",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "stock-phrase",
+      "severity": "minor",
+      "line": 63,
+      "excerpt": "Interestingly, the screened nine genes are associated not only with tumor-infiltrating immune cells but also with the activation of the EMT pathway (Supplementary Fig.…",
+      "message": "'not only with tumor-infiltrating immune cells but also' is a stock phrase.",
+      "suggestion": "Say the specific thing instead, or cut the phrase.",
+      "section": "Discussion",
+      "quote": "[...] the screened nine genes are associated not only with tumor-infiltrating immune cells but also with the activation of the EMT pathway [...]",
+      "quote_span": [
+        45,
+        99
+      ],
+      "stage": "writing",
+      "why": "Such phrases say little, and readers and screeners associate them with text written by a language model.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "stock-phrase",
+      "severity": "minor",
+      "line": 67,
+      "excerpt": "…ocess of cell migration^[57]^. Secondly, SFKs are expressed not only in hematological cells but also in solid cancer tissues^[58]^. Notably, Src is expressed at…",
+      "message": "'not only in hematological cells but also' is a stock phrase.",
+      "suggestion": "Say the specific thing instead, or cut the phrase.",
+      "section": "Discussion",
+      "quote": "[...] of cell migration^[57]^. Secondly, SFKs are expressed not only in hematological cells but also in solid cancer tissues^[58]^. Notably, Src is expressed [...]",
+      "quote_span": [
+        60,
+        100
+      ],
+      "stage": "writing",
+      "why": "Such phrases say little, and readers and screeners associate them with text written by a language model.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "stock-phrase",
+      "severity": "minor",
+      "line": 69,
+      "excerpt": "…idated in immunotherapy cohorts to confirm its associations not only with survival outcomes but also with immunotherapy responses. Third, we proposed using SFK…",
+      "message": "'not only with survival outcomes but also' is a stock phrase.",
+      "suggestion": "Say the specific thing instead, or cut the phrase.",
+      "section": "Discussion",
+      "quote": "[...] in immunotherapy cohorts to confirm its associations not only with survival outcomes but also with immunotherapy responses. Third, we proposed using SFK [...]",
+      "quote_span": [
+        59,
+        99
+      ],
+      "stage": "writing",
+      "why": "Such phrases say little, and readers and screeners associate them with text written by a language model.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "stock-phrase",
+      "severity": "minor",
+      "line": 71,
+      "excerpt": "In summary, SRPI is a promising biomarker for predicting prognosis and…",
+      "message": "'In summary,' is a stock phrase.",
+      "suggestion": "Say the specific thing instead, or cut the phrase.",
+      "section": "Discussion",
+      "quote": "In summary, SRPI is a promising biomarker for predicting prognosis and therapeutic opportunities in BC. SRPI may help in distinguishing clinical, genomic, [...]",
+      "quote_span": [
+        0,
+        11
+      ],
+      "stage": "writing",
+      "why": "Such phrases say little, and readers and screeners associate them with text written by a language model.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "availability",
+      "severity": "info",
+      "line": null,
+      "excerpt": "",
+      "message": "No archived copy of the software or data is cited (for example on Zenodo, Software Heritage, figshare, Bioconductor or CRAN).",
+      "suggestion": "Whether the journal or the paper's reproducibility needs an archive is checked with the availability statement (manuscript-reporting-check).",
+      "section": "Whole manuscript",
+      "quote": "",
+      "quote_span": null,
+      "stage": "final",
+      "why": "An archive and its DOI come once the code is final.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "overclaim",
+      "severity": "info",
+      "line": 9,
+      "excerpt": "…nding the pathogenesis of BC have led to the development of novel therapies, including immunotherapy^[1]^. There is some evid…",
+      "message": "The word 'novel' claims more than many results can show.",
+      "suggestion": "Keep such a word only where the evidence in this paper supports it. Prefer 'rediscovery' for known answers, and drop 'first' or 'novel' unless a literature search shows it.",
+      "section": "Introduction",
+      "quote": "[...] in understanding the pathogenesis of BC have led to the development of novel therapies, including immunotherapy^[1]^. There is some evidence that [...]",
+      "quote_span": [
+        77,
+        82
+      ],
+      "stage": "writing",
+      "why": "Editors and referees read such words as hype unless the paper's own evidence supports them.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "overclaim",
+      "severity": "info",
+      "line": 13,
+      "excerpt": "…nomic variations and immune profiles. We also constructed a novel stemness-related prognostic index (SRPI) that was highly pr…",
+      "message": "The word 'novel' claims more than many results can show.",
+      "suggestion": "Keep such a word only where the evidence in this paper supports it. Prefer 'rediscovery' for known answers, and drop 'first' or 'novel' unless a literature search shows it.",
+      "section": "Introduction",
+      "quote": "[...] annotations, genomic variations and immune profiles. We also constructed a novel stemness-related prognostic index (SRPI) that was highly prognostic in [...]",
+      "quote_span": [
+        81,
+        86
+      ],
+      "stage": "writing",
+      "why": "Editors and referees read such words as hype unless the paper's own evidence supports them.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "overclaim",
+      "severity": "info",
+      "line": 59,
+      "excerpt": "In this study, we discovered that mRNAsi, instead of DNA methylation-based stemness inde…",
+      "message": "The word 'we discovered' claims more than many results can show.",
+      "suggestion": "Keep such a word only where the evidence in this paper supports it. Prefer 'rediscovery' for known answers, and drop 'first' or 'novel' unless a literature search shows it.",
+      "section": "Discussion",
+      "quote": "In this study, we discovered that mRNAsi, instead of DNA methylation-based stemness index or epigenomic-based stemness index, was significantly related to the [...]",
+      "quote_span": [
+        15,
+        28
+      ],
+      "stage": "writing",
+      "why": "Editors and referees read such words as hype unless the paper's own evidence supports them.",
+      "repair": "",
+      "repair_kind": ""
+    },
+    {
+      "check": "references",
+      "severity": "info",
+      "line": 109,
+      "excerpt": "http://tide.dfci.harvard.edu",
+      "message": "The text gives the link http://tide.dfci.harvard.edu, which could not be checked (HTTP 403).",
+      "suggestion": "Open it by hand to confirm that it works.",
+      "section": "Methods, Prediction of immunotherapy response",
+      "quote": "The TIDE algorithm was used to predict immunotherapy responses of BC patients. The TIDE score, T cell dysfunction score, T cell exclusion score, MSI score, [...]",
+      "quote_span": null,
+      "stage": "now",
+      "why": "",
+      "repair": "",
+      "repair_kind": ""
+    }
+  ],
+  "references": [],
+  "vocabulary_per_1000_words": {
+    "kobak2025_r>=2": 0.71,
+    "juzek_ward2025": 0.0,
+    "wikipedia_aivocab": 0.85
+  },
+  "top_vocabulary": [
+    [
+      "robust",
+      4
+    ],
+    [
+      "notably",
+      2
+    ],
+    [
+      "valuable",
+      2
+    ],
+    [
+      "insights",
+      1
+    ]
+  ],
+  "ing_tails": 1,
+  "final": false,
+  "inline_ids": [
+    {
+      "line": 77,
+      "kind": "url",
+      "id": "https://portal.gdc.cancer.gov/",
+      "section": "Methods, Data acquisition and processing",
+      "state": "ok",
+      "title": null,
+      "detail": "HTTP 200"
+    },
+    {
+      "line": 109,
+      "kind": "url",
+      "id": "http://tide.dfci.harvard.edu",
+      "section": "Methods, Prediction of immunotherapy response",
+      "state": "blocked",
+      "title": null,
+      "detail": "HTTP 403"
+    }
+  ],
+  "unanswered": []
+}

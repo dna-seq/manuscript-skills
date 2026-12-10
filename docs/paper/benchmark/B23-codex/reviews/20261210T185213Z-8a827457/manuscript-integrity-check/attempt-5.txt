@@ -1,0 +1,4 @@
+nice -n 15 uv run --script "$s/hygiene.py" "$PWD/paper.md" --md "$w/hygiene.md" --json "$w/hygiene.json"
+wrote reviews/20261210T185213Z-8a827457/manuscript-integrity-check/hygiene.md
+
+Exit 0 at 2026-12-10T19:52:38+01:00

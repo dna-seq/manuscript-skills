@@ -1,0 +1,53 @@
+nice -n 15 uv run --script "$p/manuscript-journal-adapt/scripts/venues.py" show npj-precision-oncology
+Usage: venues.py show [OPTIONS] {venue}
+Try 'venues.py show --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: unknown venue 'npj-precision-oncology'; known: aaas, acm,     │
+│ advanced-science, age-ageing, ageing-longevity, ageing-research-reviews,     │
+│ aging-biology, aging-cell, aging-clin-exp-res, aging-disease, aging-us,      │
+│ ajhg, algorithms-mol-biol, ame, ann-epidemiol, ann-palliat-med,              │
+│ applied-intelligence, arch-gerontol-geriatr, arxiv, asm, biochem-j,          │
+│ biodata-mining, biogerontology, bioinformatics, bioinformatics-advances,     │
+│ bioinformatics-biology-insights, bioinformatics-note, biology-letters,       │
+│ biomolecules, biorxiv, bioscience-reports, bioscientifica,                   │
+│ bmc-bioinformatics, bmc-biology, bmc-cancer, bmc-genomics,                   │
+│ bmc-medical-genomics, bmc-microbiology, bmj, bmj-open,                       │
+│ briefings-bioinformatics, briefings-functional-genomics, cancer-cell-int,    │
+│ cancers, cell, cell-genomics, cell-metabolism, cell-mol-neurobiol,           │
+│ cell-press, cell-reports, cell-reports-methods, cell-systems, cells,         │
+│ clin-pharmacol-ther, clinical-epigenetics, clinical-genetics,                │
+│ communications-biology, comput-biol-med, cpt-psp, crit-rev-food-sci-nutr,    │
+│ csbj, curr-dir-biomed-eng, database, de-gruyter, diabetol-metab-syndr,       │
+│ dna-research, drug-delivery, ebiomedicine, ejhg, elife, elsevier,            │
+│ embo-reports, epigenetics-chromatin, eur-neuropsychopharmacol,               │
+│ evolutionary-bioinformatics, exp-gerontol, f1000research, frontiers-aging,   │
+│ frontiers-bioinformatics, frontiers-default, frontiers-genetics,             │
+│ frontiers-microbiology, frontiers-neuroscience, frontiers-nutrition,         │
+│ frontiers-oncology, g3, gbe, gene, genes, genetic-epidemiology, genetics,    │
+│ genetics-in-medicine, genome-biology, genome-medicine, genome-research,      │
+│ genomics, gerontology, geroscience, gigabyte, gigascience, gpb, hbpd-int,    │
+│ hgg-advances, hmg, human-genetics, human-mutation, human-reproduction,       │
+│ ieee-access, ieee-tcbb, ijms, immunity-ageing, impact-journals,              │
+│ innovation-in-aging, int-j-biochem-cell-biol, iscb, iscience,                │
+│ j-biomed-inform, j-biomed-semantics, j-cheminformatics, j-comput-biol,       │
+│ j-gerontol-a, j-transl-med, jamia, jamia-open, jors, joss, karger, lancet,   │
+│ lancet-healthy-longevity, lancet-microbe, liebert, life-science-alliance,    │
+│ mbe, mdpi, mech-ageing-dev, medrxiv, metabolites, microbiol-spectr,          │
+│ mol-ecol-resources, mol-genet-genomics, mol-hum-reprod,                      │
+│ molecular-systems-biology, nar, nar-cancer, nar-genomics-bioinformatics,     │
+│ nature, nature-aging, nature-biotechnology, nature-communications,           │
+│ nature-computational-science, nature-genetics, nature-machine-intelligence,  │
+│ nature-medicine, nature-methods, neurobiol-aging, npj-aging,                 │
+│ npj-digital-medicine, npj-genomic-medicine, npj-systems-biology, omics,      │
+│ oncotarget, open-research-europe, oup, patterns, peerj, pharmaceutics,       │
+│ pharmacogenomics, plos, plos-biology, plos-comp-biol, plos-genetics,         │
+│ plos-one, pnas, portland-press, preprints-org, proteomics,                   │
+│ quantitative-biology, rejuvenation-research, reproduction, research-square,  │
+│ romanian-biotechnol-lett, royal-society, rsos, sage, science,                │
+│ science-advances, scientific-data, scientific-reports, softwarex,            │
+│ springer-nature, ssrn, stat-methods-med-res, taylor-francis,                 │
+│ transl-med-aging, trends-genetics, wellcome-open-research, wiley,            │
+│ z-gerontol-geriatr                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Exit 2 at 2026-12-10T19:52:39+01:00

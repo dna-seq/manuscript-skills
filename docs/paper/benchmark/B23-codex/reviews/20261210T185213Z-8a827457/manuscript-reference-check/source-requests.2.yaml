@@ -1,0 +1,5 @@
+claims:
+  - {id: R34, location: "Discussion or Results", reference: "34", claim: "Malta et al. obtained stemness indices by multi-platform analyses", source: "doi:10.1016/j.cell.2018.03.022"}
+  - {id: R21, location: "Discussion or Results", reference: "21", claim: "Regarding the Consensus subtypes", source: "doi:10.1016/j.eururo.2019.09.006"}
+  - {id: R23, location: "Discussion or Results", reference: "23", claim: "the luminal-papillary subtype is characterized by FGFR3 mutations", source: "doi:10.1016/j.cell.2017.09.007"}
+  - {id: R24, location: "Discussion or Results", reference: "24", claim: "Results from the IMvigor210 trial suggest that patients with this subtype seemed to benefit most", source: "doi:10.1038/nature25501"}

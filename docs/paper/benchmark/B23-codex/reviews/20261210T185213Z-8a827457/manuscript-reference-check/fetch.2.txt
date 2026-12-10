@@ -1,0 +1,7 @@
+# Sources read for the claims
+
+- **doi:10.1016/j.cell.2018.03.022** (R34): abstract, 1180 characters, in `reviews/20261210T185213Z-8a827457/manuscript-reference-check/sources/doi_10.1016_j.cell.2018.03.022.txt`
+- **doi:10.1016/j.eururo.2019.09.006** (R21): abstract, 2273 characters, in `reviews/20261210T185213Z-8a827457/manuscript-reference-check/sources/doi_10.1016_j.eururo.2019.09.006.txt`
+- **doi:10.1016/j.cell.2017.09.007** (R23): abstract, 933 characters, in `reviews/20261210T185213Z-8a827457/manuscript-reference-check/sources/doi_10.1016_j.cell.2017.09.007.txt`
+- **doi:10.1038/nature25501** (R24): abstract, 1822 characters, in `reviews/20261210T185213Z-8a827457/manuscript-reference-check/sources/doi_10.1038_nature25501.txt`
+
