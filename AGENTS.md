@@ -443,6 +443,12 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   datasets offered for use. `check_findings.py` reads "these prior studies" as no novelty claim. The evidence seat asks
   about claims resting on tests that missed their threshold and repeated measures counted as independent. The
   benchmark's `pmc_to_md.py` reads PubMed Central with every mark of a retraction left out.
+- **Codex runs read-only, and the retraction cases' last defects (0.83.0, RM9).** A cross-skill script path is written
+  from the skill's own folder (`../manuscript-X/scripts/...`); one joined to `scripts/` names no file, and uv then
+  falls back to the plugin's pyproject and tries to change its read-only `.venv`. `runs.py exec` refuses a `--script`
+  file that does not exist (`missing_script`) and names the path meant; a test checks every documented `uv run` in
+  skills/**/*.md. `scan.py` counts a structured Abstract's every part; `guard.py --summary` leaves out lines that
+  only spell out abbreviations; `check_findings.py --resolve-prior` keeps a status only when a lookup skill set it.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
