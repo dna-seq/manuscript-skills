@@ -1,0 +1,81 @@
+{
+  "path": "docs/paper/benchmark/B22-fable/paper.md",
+  "sha256": "eb7bab3c46a68b2cf8cdedaff7f7fe781625e5e4accbdb26697ea76515e7bc9e",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [],
+  "checks": {
+    "ledger": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "1 p-value stands without a test statistic beside it, so it cannot be recomputed",
+          "section": null
+        }
+      ]
+    },
+    "constant": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "named-sample": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [],
+  "ledger": {}
+}

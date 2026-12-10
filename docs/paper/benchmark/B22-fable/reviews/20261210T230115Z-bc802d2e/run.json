@@ -1,0 +1,1412 @@
+{
+  "schema_version": 1,
+  "run_id": "20261210T230115Z-bc802d2e",
+  "started_at": "2026-12-10T23:01:15.579732+00:00",
+  "plan": [
+    "manuscript-integrity-check",
+    "manuscript-policy-fit",
+    "manuscript-peer-review"
+  ],
+  "plugin": {
+    "version": "0.83.0",
+    "path": ".worktrees/bench-B22f",
+    "commit": "f7192370f2538ac5676266d58bf4634070322439",
+    "dirty": null
+  },
+  "context": {
+    "status": "ready",
+    "project_file": "docs/paper/benchmark/B22-fable/.manuscript-skills.yaml",
+    "project_root": "docs/paper/benchmark/B22-fable",
+    "project": {
+      "schema_version": 1,
+      "manuscripts": [
+        "paper.md"
+      ],
+      "code_roots": null,
+      "output_dir": "reviews",
+      "settings": {
+        "edits": "none"
+      }
+    },
+    "effective": {
+      "reports": "file",
+      "edits": "none",
+      "versions": "in-place",
+      "keep": "everything",
+      "peer_review": "auto"
+    },
+    "sources": {
+      "reports": "default",
+      "edits": "project",
+      "versions": "default",
+      "keep": "default",
+      "peer_review": "default"
+    },
+    "output_dir": "docs/paper/benchmark/B22-fable/reviews",
+    "questions": [],
+    "preferences": [
+      {
+        "key": "reports",
+        "question": "Where should the manuscript skills put their reports (reviews, audits, check results)?",
+        "current": null,
+        "default": "file",
+        "recommended": "file",
+        "why": "The chat stays short enough to follow, and the full reports are kept where you and your co-authors can open them: every report in the run folder, a single skill's report also beside the manuscript, and an improvement run's dashboard linking them all. Consequential before/after changes are shown in the chat whatever you choose.",
+        "options": [
+          {
+            "value": "file",
+            "meaning": "Keep each report in the run folder, with a copy beside the manuscript when one skill ran on its own, and give the headline and the most urgent points in the chat."
+          },
+          {
+            "value": "chat",
+            "meaning": "Show each report in full in the chat; the run folder still keeps it, but no copy goes beside the manuscript."
+          },
+          {
+            "value": "both",
+            "meaning": "Keep the files as with file, and also show each report in full in the chat."
+          }
+        ]
+      },
+      {
+        "key": "versions",
+        "question": "When a run changes your manuscript, may it write into the file you gave it?",
+        "current": null,
+        "default": "in-place",
+        "recommended": "in-place",
+        "why": "One file stays the manuscript and the version before the run is still there, in git or as the backup copy beside it. Choose immutable if you keep each version as a file of its own and want none of them changed.",
+        "options": [
+          {
+            "value": "in-place",
+            "meaning": "Yes: the edits go into the manuscript file itself. The version before them is your last git commit or, without git, a copy saved beside it (paper.pre-edit.md)."
+          },
+          {
+            "value": "immutable",
+            "meaning": "No, a file once written is never changed: the edits go into a new version beside it (paper_v2.docx becomes paper_v3.docx, paper.md becomes paper_v2.md), which the rest of the run and the next run work from, and nothing already handed over beside the manuscript (the dashboard, the Word file, the corrected version) is replaced."
+          }
+        ]
+      },
+      {
+        "key": "keep",
+        "question": "When a run ends, which of its files should stay in the run folder?",
+        "current": null,
+        "default": "everything",
+        "recommended": "everything",
+        "why": "The intermediate files are how the work holds together: a resumed run and the dashboard read what earlier steps kept instead of repeating them, and every finding can be traced to the check, referee or reader behind it. Choose results if you only want to see the outcome.",
+        "options": [
+          {
+            "value": "everything",
+            "meaning": "Keep every file the run produced: each referee's and reader's report, every check and its output, the commands that ran and the before/after of each edit."
+          },
+          {
+            "value": "results",
+            "meaning": "Keep the run index, each skill's report, the dashboard and the corrected version, and pack everything else into one verified archive, evidence.zip, in the same folder: the content is kept in the archive, the loose copies are removed, and unpacking restores them (a run that continues unpacks it first)."
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "settings_error": null,
+    "decisions": []
+  },
+  "inputs": [
+    {
+      "original": "docs/paper/benchmark/B22-fable/paper.md",
+      "snapshot": "inputs/01-paper.md",
+      "sha256": "eb7bab3c46a68b2cf8cdedaff7f7fe781625e5e4accbdb26697ea76515e7bc9e",
+      "words": 3014
+    }
+  ],
+  "skills": {
+    "manuscript-integrity-check": {
+      "status": "completed",
+      "started_at": "2026-12-10T23:01:15.579732+00:00",
+      "artifacts": [
+        {
+          "path": "manuscript-integrity-check/commands/0001.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "5dcfefff372c38e8ec36bad91520c0950e551099bbf0e88cc7d84cbc46f61e82",
+          "recorded_at": "2026-12-10T23:03:39.346106+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0001.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "8732e18e7915f0b802e26f5b5630022202b4e8a947e0915ccc03baa27b9b67c0",
+          "recorded_at": "2026-12-10T23:03:39.346774+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0002.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "83af982f7e3b1fcfc7c655c3dd0b104c4b178fecb6af52d01acbb54fcffe2696",
+          "recorded_at": "2026-12-10T23:03:49.553888+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0002.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "8788e74ff0350bb72f92559b567aa7380c12176f57c81c0edfeedf79ae39a0ae",
+          "recorded_at": "2026-12-10T23:03:49.554759+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0003.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "fcce3d276b4806e7334eb7531748f8fc6a4936fff677f0ba2a161dcdce849345",
+          "recorded_at": "2026-12-10T23:03:52.065465+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0003.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "f228d6ebb0a25597b487793c3935db40dbd1c972cdf8286946ccad1c90cf7ea7",
+          "recorded_at": "2026-12-10T23:03:52.066414+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0004.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "01fefa1199b3ca00979ab9b01c3b846f23b2ae35c6fea290b434214eebed6a51",
+          "recorded_at": "2026-12-10T23:03:53.703056+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0004.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "27d2baafb7ce71dc345edd1b985ab1cb7e088ef1dfd6c1f702bfd9887895444d",
+          "recorded_at": "2026-12-10T23:03:53.703999+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0005.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "3e23e9f9328f95d472d8bcdb6b0e22350abf6c60d9ad1dc27589fef9998f7380",
+          "recorded_at": "2026-12-10T23:03:56.170141+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0005.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "cbf6558a32f434aead244c85fd5329a133d5694c41a0e04d87086977bc05128e",
+          "recorded_at": "2026-12-10T23:03:56.171168+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0006.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "9207c8959d2c0b6011ad467890ddc08e465598eb3c457c208d827450277886ee",
+          "recorded_at": "2026-12-10T23:03:57.849853+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0006.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "ba696554e6ee910c337688d25a3ce98035f606f2e69a44db9faa2f23167d8359",
+          "recorded_at": "2026-12-10T23:03:57.851123+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0007.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "dc39e59de051b50fbab118ebba0bf597557bb2c34ced1f2e3b0d8d22c7405be2",
+          "recorded_at": "2026-12-10T23:07:51.013293+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0007.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:07:51.015645+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0008.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "745ac55ee295d83b66bbd9e68eb9d641511547033ace244eb7b2d416a7cb4a4f",
+          "recorded_at": "2026-12-10T23:08:12.633113+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0008.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:08:12.634603+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0009.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "6587fa9a9666946e3c8091da9b0ec5a407594b96de3ed1c54074ea2f23ac3139",
+          "recorded_at": "2026-12-10T23:08:32.641815+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/commands/0009.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "d5227b1d1d359c2d6267ee39bf3649276c63bd89ccdac205fda44f36e714f74d",
+          "recorded_at": "2026-12-10T23:08:32.643477+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/stage-report.md",
+          "role": "report",
+          "seat": null,
+          "sha256": "dba8980158c782f5f535cefb12f619b5bf2b6eac20705fefadee42b5b3e3c1fa",
+          "recorded_at": "2026-12-10T23:11:17.003955+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/findings.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "0b66d2225679e6dee0ff76263a4e3e6d14cced19960ea28f6a9226b50b61f611",
+          "recorded_at": "2026-12-10T23:11:17.488480+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/scan.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "21743d3b201e03293f337656ccfc819853cda986cbad522703b1f53e19367d7a",
+          "recorded_at": "2026-12-10T23:11:18.023009+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/scan.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "9974b347148f50716b56cae3432438b080f516af2cbe539e6c95a6da351b081c",
+          "recorded_at": "2026-12-10T23:11:18.599047+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/scan.references.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "df14039dc887902828449fc9338f79c7b417b7a4df1bc10c2e0a6a1514938b1c",
+          "recorded_at": "2026-12-10T23:11:19.092131+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/numbers.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "65afdf210ae91bd0c2911010cac363d9000a5b0d14de326f66e405616147a200",
+          "recorded_at": "2026-12-10T23:11:19.602811+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/numbers.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "82448b62717c8ddaf0cbe4d61ce4b2422861c68983e5a7758e21caa3db253572",
+          "recorded_at": "2026-12-10T23:11:20.096895+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/section-roles.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "01fefa1199b3ca00979ab9b01c3b846f23b2ae35c6fea290b434214eebed6a51",
+          "recorded_at": "2026-12-10T23:11:20.577786+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/hygiene.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "65cace2306dee323d9be0818ff3096b1ab9c7d0768e24dc16e0ca48530b09de4",
+          "recorded_at": "2026-12-10T23:11:21.092942+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/hygiene.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "9fdcfba317bac9301c3938bcd26accd157709863324b528535850db3e8ae9d33",
+          "recorded_at": "2026-12-10T23:11:21.716423+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/items.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "58274ca79caf6aa3e82fcec095c58e000563d339c8ec112c0905f45969e9e676",
+          "recorded_at": "2026-12-10T23:11:22.446118+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/items-2.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "bda37f221e3228abd43edb06e03293b42db8cc6fbcb38b1e5244993a291feaf6",
+          "recorded_at": "2026-12-10T23:11:22.984525+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/support/claims.2.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "c9af3854339d267a32cbc4f49f6248dbe7a09a29cc2263a4edf26663cc76f910",
+          "recorded_at": "2026-12-10T23:11:23.451929+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/support/support.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "3cc58e79b2ae6ff7cfee328a74c465942feca5295babf848a6fd1292f9e58917",
+          "recorded_at": "2026-12-10T23:11:23.912236+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/support/support.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "60e39b81b4d2b0fb48e31ae3cd4b87f2556d23361532eb778eb999b8b611861e",
+          "recorded_at": "2026-12-10T23:11:24.374486+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/findings.2.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "556954e7054f6efbba2d805e01bb023f50b4009a7211fbbf498626532292a73d",
+          "recorded_at": "2026-12-10T23:29:52.403501+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/findings.3.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "a43dce1b2ea28a78ffaf2ec5834c50ce15dc7b8cca738964f622fee896e67c8e",
+          "recorded_at": "2026-12-10T23:29:52.877267+00:00"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "command_failure",
+          "message": "Command attempt 3 exited 1; inspect its saved stdout/stderr.",
+          "recorded_at": "2026-12-10T23:03:52.066441+00:00"
+        },
+        {
+          "kind": "command_failure",
+          "message": "Command attempt 9 exited 3; inspect its saved stdout/stderr.",
+          "recorded_at": "2026-12-10T23:08:32.643507+00:00"
+        }
+      ],
+      "changes": [],
+      "commands": [
+        {
+          "attempt": 1,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/scan.py",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--venue",
+            "wiley",
+            "--online",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/scan.md",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/scan.json"
+          ],
+          "cwd": "skills/manuscript-integrity-check",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 871454,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0001.stdout.txt",
+            "manuscript-integrity-check/commands/0001.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:01:33.953125+00:00",
+          "finished_at": "2026-12-10T23:03:39.346783+00:00"
+        },
+        {
+          "attempt": 2,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/number_check.py",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/numbers.md",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/numbers.json"
+          ],
+          "cwd": "skills/manuscript-integrity-check",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 888326,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0002.stdout.txt",
+            "manuscript-integrity-check/commands/0002.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:03:47.214108+00:00",
+          "finished_at": "2026-12-10T23:03:49.554774+00:00"
+        },
+        {
+          "attempt": 3,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "../manuscript-prose-edit/scripts/guard.py",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--summary"
+          ],
+          "cwd": "skills/manuscript-integrity-check",
+          "state": "finished",
+          "exit_code": 1,
+          "pid": 888477,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0003.stdout.txt",
+            "manuscript-integrity-check/commands/0003.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:03:50.071677+00:00",
+          "finished_at": "2026-12-10T23:03:52.066429+00:00"
+        },
+        {
+          "attempt": 4,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/section_roles.py",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/section-roles.md"
+          ],
+          "cwd": "skills/manuscript-integrity-check",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 888546,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0004.stdout.txt",
+            "manuscript-integrity-check/commands/0004.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:03:52.672034+00:00",
+          "finished_at": "2026-12-10T23:03:53.704008+00:00"
+        },
+        {
+          "attempt": 5,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "../manuscript-reporting-check/scripts/check_availability.py",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--online"
+          ],
+          "cwd": "skills/manuscript-integrity-check",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 888597,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0005.stdout.txt",
+            "manuscript-integrity-check/commands/0005.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:03:54.152363+00:00",
+          "finished_at": "2026-12-10T23:03:56.171176+00:00"
+        },
+        {
+          "attempt": 6,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/hygiene.py",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/hygiene.md",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/hygiene.json"
+          ],
+          "cwd": "skills/manuscript-integrity-check",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 888661,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0006.stdout.txt",
+            "manuscript-integrity-check/commands/0006.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:03:56.627553+00:00",
+          "finished_at": "2026-12-10T23:03:57.851140+00:00"
+        },
+        {
+          "attempt": 7,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/support.py",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/claims.yaml",
+            "--online",
+            "--cache-dir",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources",
+            "--fetch-only",
+            "--no-shared-cache"
+          ],
+          "cwd": "skills/manuscript-reference-check",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 900404,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0007.stdout.txt",
+            "manuscript-integrity-check/commands/0007.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:05:21.084813+00:00",
+          "finished_at": "2026-12-10T23:07:51.015659+00:00"
+        },
+        {
+          "attempt": 8,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/support.py",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/claims.2.yaml",
+            "--online",
+            "--cache-dir",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources",
+            "--no-shared-cache",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/support.json",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/support.md"
+          ],
+          "cwd": "skills/manuscript-reference-check",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 927359,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0008.stdout.txt",
+            "manuscript-integrity-check/commands/0008.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:08:11.640243+00:00",
+          "finished_at": "2026-12-10T23:08:12.634613+00:00"
+        },
+        {
+          "attempt": 9,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "../manuscript-journal-adapt/scripts/policy_watch.py",
+            "check",
+            "--venue",
+            "wiley"
+          ],
+          "cwd": "skills/manuscript-integrity-check",
+          "state": "finished",
+          "exit_code": 3,
+          "pid": 928636,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-integrity-check/commands/0009.stdout.txt",
+            "manuscript-integrity-check/commands/0009.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:08:23.492523+00:00",
+          "finished_at": "2026-12-10T23:08:32.643494+00:00"
+        }
+      ],
+      "reason": "",
+      "routine_only_reason": "",
+      "finished_at": "2026-12-10T23:11:24.822854+00:00",
+      "counts": {
+        "findings": 18,
+        "proposals": 0,
+        "decisions": 2
+      }
+    },
+    "manuscript-policy-fit": {
+      "status": "completed",
+      "started_at": "2026-12-10T23:16:30.455789+00:00",
+      "artifacts": [
+        {
+          "path": "manuscript-policy-fit/stage-report.md",
+          "role": "report",
+          "seat": null,
+          "sha256": "4ff1286fd4eb9c5559509ca3445d9be76a7ae7a2749fa870b5411b268e5f2101",
+          "recorded_at": "2026-12-10T23:16:32.930035+00:00"
+        },
+        {
+          "path": "manuscript-policy-fit/findings.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "ae2cc2f56691cfbb0d31393e15655f4eed46c166ddc52311c8895f35af009410",
+          "recorded_at": "2026-12-10T23:16:33.398914+00:00"
+        },
+        {
+          "path": "manuscript-policy-fit/items.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "d4cebf16a6278fe67d0072a7c9484694ea52af68bb83f667c587c21109eb555f",
+          "recorded_at": "2026-12-10T23:16:33.868375+00:00"
+        },
+        {
+          "path": "manuscript-policy-fit/items-2.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "381b4f4cae6b24e857049ffdacfe57c254fc52d877e5bb3eb1ad6003f4d25e17",
+          "recorded_at": "2026-12-10T23:16:34.400660+00:00"
+        },
+        {
+          "path": "manuscript-policy-fit/sources/wiley-ethics-guidelines-2026-12-11.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "dc685b7920849c7ce462766c3086da03f38846d7493c476435fdf86a213f12e2",
+          "recorded_at": "2026-12-10T23:16:35.036197+00:00"
+        },
+        {
+          "path": "manuscript-policy-fit/findings.2.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "b77f0c367fa81d20c7c6a700f778c47b51eaf35c4c82d663370be775aceed5e9",
+          "recorded_at": "2026-12-10T23:29:53.338188+00:00"
+        }
+      ],
+      "issues": [],
+      "changes": [],
+      "commands": [],
+      "reason": "",
+      "routine_only_reason": "",
+      "finished_at": "2026-12-10T23:16:35.582793+00:00",
+      "counts": {
+        "findings": 6,
+        "proposals": 0,
+        "decisions": 1
+      }
+    },
+    "manuscript-peer-review": {
+      "status": "completed",
+      "started_at": "2026-12-10T23:17:20.799669+00:00",
+      "artifacts": [
+        {
+          "path": "manuscript-peer-review/commands/0001.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "596ce5dd12ecc61131110397ea62883ab189ed4cf8ef0747b2261d55ef624e2c",
+          "recorded_at": "2026-12-10T23:17:42.896636+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0001.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:17:42.897372+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0002.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "1e4011fa9e7867d3b312f15071a6b1b40fcac70374ffbd7f984e6d4fb3999859",
+          "recorded_at": "2026-12-10T23:17:52.762455+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0002.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:17:52.763206+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/evidence-statistics.md",
+          "role": "brief",
+          "seat": "evidence-statistics",
+          "sha256": "4132f5629ca4d9eb51fea08ccbf4d1c12525f48dbae6ac917a7b9689038e32ea",
+          "recorded_at": "2026-12-10T23:21:18.233436+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/evidence-statistics/findings.json",
+          "role": "referee",
+          "seat": "evidence-statistics",
+          "sha256": "11dee4f9d621bca081e3b888ab3dc23b5acbba83fe9bf7e03f970ae8859cb685",
+          "recorded_at": "2026-12-10T23:21:18.766120+00:00",
+          "model": "claude/claude-fable-5-2",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/skeptic.md",
+          "role": "brief",
+          "seat": "skeptic",
+          "sha256": "42081ae47f5e0dfdf1de01ccd47cfca58458434b676ec8dc0de2bbbcc63cb198",
+          "recorded_at": "2026-12-10T23:21:19.293124+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/skeptic/findings.json",
+          "role": "referee",
+          "seat": "skeptic",
+          "sha256": "d4ec29a91bdfe9b8bfb1839762e863aa6a94755cf793f1c1defd46bdd0016975",
+          "recorded_at": "2026-12-10T23:21:19.833352+00:00",
+          "model": "claude/claude-fable-5-2",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/practitioner.md",
+          "role": "brief",
+          "seat": "practitioner",
+          "sha256": "5bd6e0dd2b5dfbc0be2aa36e8b4bd982bee73d4bce179cb13f6d0b786d5349f4",
+          "recorded_at": "2026-12-10T23:21:20.412170+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/practitioner/findings.json",
+          "role": "referee",
+          "seat": "practitioner",
+          "sha256": "6fe315ec4361d2f5352a8584178ab0f1f8aa86b17b84bee9b4b1f3520156c33d",
+          "recorded_at": "2026-12-10T23:21:21.022064+00:00",
+          "model": "claude/claude-fable-5-2",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0003.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "f948850af3d3e982fb22b311c4123b8b0edd61aa1b7be0ae12a64c4dceb201fa",
+          "recorded_at": "2026-12-10T23:21:22.043965+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0003.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:21:22.045309+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0004.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:21:25.419733+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0004.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "a44861385451c0b2d183bb64fac5fbb5646884f9a0393c9722a70d49055977f7",
+          "recorded_at": "2026-12-10T23:21:25.421089+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0005.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:21:29.465043+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0005.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "9c9e2827b769e218df058ff39cdbb039ef0f5f27f04a10bcec406aebb93ca147",
+          "recorded_at": "2026-12-10T23:21:29.472360+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0006.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:21:47.064837+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0006.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:21:47.066420+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0007.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "1d88fcd2520ddc0b588ba992dc90b11ae3a89953c191b7c828c44de7d57f08fd",
+          "recorded_at": "2026-12-10T23:21:48.135576+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0007.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:21:48.137136+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/defender.md",
+          "role": "brief",
+          "seat": "defender",
+          "sha256": "baa21ec42f3729e9b842c43bf99b39d9e8b50a6130bcdfdd1b907c0b343f7995",
+          "recorded_at": "2026-12-10T23:25:27.774632+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/defender/defence.json",
+          "role": "defence",
+          "seat": "defender",
+          "sha256": "32b75151bdcd3103162fe4f3078e30e8baee5073772f25046a49d11ed44c5692",
+          "recorded_at": "2026-12-10T23:25:28.277419+00:00",
+          "model": "claude/claude-fable-5-2",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0008.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "0ba02bb308591a43d22316f1c2c1a825730f224560fab9d8c82b7dd48298b706",
+          "recorded_at": "2026-12-10T23:26:12.644211+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0008.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:26:12.646227+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0009.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:26:21.659900+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0009.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-10T23:26:21.661806+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/stage-report.md",
+          "role": "report",
+          "seat": null,
+          "sha256": "9f1b792523117eb17af638222599ed1a4f24279ef4a08ab57a6c8f48fdc363bb",
+          "recorded_at": "2026-12-10T23:29:35.223750+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/findings.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "69809019fc5bd732a7c38c940661435061570c0222cfc64f42aa14298081d625",
+          "recorded_at": "2026-12-10T23:29:35.839307+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/findings.adjudicated.json",
+          "role": "adjudication",
+          "seat": null,
+          "sha256": "b91f1720271ecb1eb348f3b0f05ac8cb18a7d8dab6b69ebbb68823a0d27da603",
+          "recorded_at": "2026-12-10T23:29:36.357127+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/findings.merged.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "1f47bdfa70bf8f49db3dd52431d2f73cc1a2ee72d688db6dd9cd911f1ae9a6d1",
+          "recorded_at": "2026-12-10T23:29:36.832358+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/decisions.yaml",
+          "role": "adjudication",
+          "seat": null,
+          "sha256": "78121258737bbafddb3886b2d1f796bd20677bd03afb617f1a5051ea043cc6b5",
+          "recorded_at": "2026-12-10T23:29:37.329435+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/decisions.draft.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "fb2db835a393717fadc90a5dd63d0c310bb2d1e154367ec6be749730bf893ff6",
+          "recorded_at": "2026-12-10T23:29:37.972499+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/defence-ids.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "b5af5915f1e3a900376d9c6dd14233dc2d31072eaee412c1e3f0b62257e1a78f",
+          "recorded_at": "2026-12-10T23:29:38.541760+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/venue.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "bac9a64f572b9afa27ae33795fcb1db0a092ddce223f821475312eea3d07ecea",
+          "recorded_at": "2026-12-10T23:29:39.229301+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/literature.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "0319fca796455e790acd6eb604c6487252dd954a7a854bab6f4aef56d2c7427e",
+          "recorded_at": "2026-12-10T23:29:40.063629+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/claim-map.md",
+          "role": "other",
+          "seat": null,
+          "sha256": "562731796a28e40cd880578302bda74d10f3b222dc615342e8c63d78e09d4c51",
+          "recorded_at": "2026-12-10T23:29:40.668757+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/items.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "6efb8996c8f24d7dc8425af68206e60d621df8c8b82dc3e1c6d59b65dbc000b4",
+          "recorded_at": "2026-12-10T23:29:41.465001+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/items-2.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "0454f754a857dce8bda787b2bf363d68d891cb1ec65c89644dc6ed02e2f6e73f",
+          "recorded_at": "2026-12-10T23:29:42.196870+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/check.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "cefb4588990a59e550a4441ce3b1263fa7e1847b6f14c7bfe285831fdcb9b3bd",
+          "recorded_at": "2026-12-10T23:29:42.796171+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/check.2.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "3c223e8ace6f2fff7e5b55d7373a4d9692a2da65663d396d32bd81cba6f7bdc4",
+          "recorded_at": "2026-12-10T23:29:43.294314+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/check.3.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "1bb75aa2b2cd3e1923153fc8c1ed1b561ff850e5a61098ff1f5672f851f31362",
+          "recorded_at": "2026-12-10T23:29:43.760160+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/check.adjudicated.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "4188388c745c688c566c461aa116302bc9fc8c45c87e41f48435b7ec53d13c4b",
+          "recorded_at": "2026-12-10T23:29:44.230406+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/check.adjudicated.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "8f68de6a39726df0ac9ba9808e0b96109048be452b9c6bb6382386f34e177698",
+          "recorded_at": "2026-12-10T23:29:44.763773+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/fill_decisions.py",
+          "role": "other",
+          "seat": null,
+          "sha256": "01d012fbd78d5db6cef9fcf85e80bb094c048ec06a4bcd6293ed58105813ad46",
+          "recorded_at": "2026-12-10T23:29:45.253612+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/evidence-statistics/criteria.md",
+          "role": "referee",
+          "seat": "evidence-statistics",
+          "sha256": "e724056ab6f51652a82dcf9dee6edd552531a07d35daaa79e8c98eb2b3e81024",
+          "recorded_at": "2026-12-10T23:29:45.736041+00:00",
+          "model": "claude/claude-fable-5-2",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/seats/evidence-statistics/seat-run.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "6b41662170dccf249249fc93167e92dd3ae9a4d3f2c6b514b8b06189015ee26c",
+          "recorded_at": "2026-12-10T23:29:46.226559+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seat-logs/evidence-statistics.log",
+          "role": "check",
+          "seat": null,
+          "sha256": "2193fa285cefae7c41617da03f60f90e8a6fdabb8441f8aa88a533c4f8411cb2",
+          "recorded_at": "2026-12-10T23:29:47.076747+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/skeptic/criteria.md",
+          "role": "referee",
+          "seat": "skeptic",
+          "sha256": "2a5f4650fe013b12635e1422addb05059a828f52e346464d443aa5d39cc365de",
+          "recorded_at": "2026-12-10T23:29:47.788122+00:00",
+          "model": "claude/claude-fable-5-2",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/seats/skeptic/seat-run.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "fba39174b9161e4b4ba3b6edd58cd584f049579f03b2afa4ce9eb4edc67b4939",
+          "recorded_at": "2026-12-10T23:29:48.424831+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seat-logs/skeptic.log",
+          "role": "check",
+          "seat": null,
+          "sha256": "86cc00995ffd8b4a9b4710d2132a9b8c06c3e30f6735510a4fd94ed5f0ebc4b7",
+          "recorded_at": "2026-12-10T23:29:49.058472+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/practitioner/criteria.md",
+          "role": "referee",
+          "seat": "practitioner",
+          "sha256": "2544e0c481a82a4215254075e520645598ca5c2befc10426f4e8c4a3c7ea7a3c",
+          "recorded_at": "2026-12-10T23:29:49.659196+00:00",
+          "model": "claude/claude-fable-5-2",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/seats/practitioner/seat-run.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "3e931882890e5fa6c246b98304d1d80a402b66333000ffefb1784f80f7cbb80a",
+          "recorded_at": "2026-12-10T23:29:50.210602+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seat-logs/practitioner.log",
+          "role": "check",
+          "seat": null,
+          "sha256": "a71b8c6ea1f0448e71011b9fadf2f279e680cf8f9e9ebe205f507c5249afb7a7",
+          "recorded_at": "2026-12-10T23:29:50.842537+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/defender/seat-run.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "55b250469edef914cc85c0d5329910dc65668f0017a5296f57f037158790478b",
+          "recorded_at": "2026-12-10T23:29:51.436659+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seat-logs/defender.log",
+          "role": "check",
+          "seat": null,
+          "sha256": "62164a43da0cf7446ef8108a0425cbba49af8722fa1928652f23ed06c53b8b52",
+          "recorded_at": "2026-12-10T23:29:51.917489+00:00"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "command_failure",
+          "message": "Command attempt 4 exited 1; inspect its saved stdout/stderr.",
+          "recorded_at": "2026-12-10T23:21:25.421107+00:00"
+        },
+        {
+          "kind": "command_failure",
+          "message": "Command attempt 5 exited 1; inspect its saved stdout/stderr.",
+          "recorded_at": "2026-12-10T23:21:29.472393+00:00"
+        }
+      ],
+      "changes": [],
+      "commands": [
+        {
+          "attempt": 1,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/workspaces.py",
+            "literature",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/literature.md",
+            "--paper",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--query",
+            "cysteinyl-tRNA synthetase CARS1 variants recessive disease",
+            "--query",
+            "aminoacyl-tRNA synthetase deficiency brittle hair trichothiodystrophy",
+            "--query",
+            "yeast complementation assay aminoacyl-tRNA synthetase missense variants pathogenicity",
+            "--query",
+            "aminoacyl-tRNA synthetase fibroblast aminoacylation activity LC-MS/MS patients",
+            "--since",
+            "2021"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 1023251,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0001.stdout.txt",
+            "manuscript-peer-review/commands/0001.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:17:21.705543+00:00",
+          "finished_at": "2026-12-10T23:17:42.897384+00:00"
+        },
+        {
+          "attempt": 2,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/workspaces.py",
+            "seats",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review",
+            "--paper",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--venue",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/venue.md",
+            "--journal",
+            "Molecular Genetics & Genomic Medicine=Clinical Report",
+            "--design",
+            "case-report, in-vitro-experiment",
+            "--seat",
+            "evidence-statistics",
+            "--seat",
+            "skeptic",
+            "--seat",
+            "practitioner",
+            "--literature",
+            "practitioner=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/literature.md",
+            "--module",
+            "evidence-statistics=human-data-and-clinical,genomics"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 1047001,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0002.stdout.txt",
+            "manuscript-peer-review/commands/0002.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:17:51.545345+00:00",
+          "finished_at": "2026-12-10T23:17:52.763224+00:00"
+        },
+        {
+          "attempt": 3,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/workspaces.py",
+            "merge",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review",
+            "evidence-statistics",
+            "skeptic",
+            "practitioner"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 1101065,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0003.stdout.txt",
+            "manuscript-peer-review/commands/0003.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:21:21.523613+00:00",
+          "finished_at": "2026-12-10T23:21:22.045326+00:00"
+        },
+        {
+          "attempt": 4,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/check_findings.py",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/findings.merged.json",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--criteria",
+            "evidence-statistics=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/evidence-statistics/criteria.md",
+            "--criteria",
+            "skeptic=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/skeptic/criteria.md",
+            "--criteria",
+            "practitioner=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/practitioner/criteria.md",
+            "--venue",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/venue.md",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.md",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.json"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 1,
+          "pid": 1101079,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0004.stdout.txt",
+            "manuscript-peer-review/commands/0004.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:21:22.784017+00:00",
+          "finished_at": "2026-12-10T23:21:25.421097+00:00"
+        },
+        {
+          "attempt": 5,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/check_findings.py",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/findings.merged.json",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--criteria",
+            "evidence-statistics=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/evidence-statistics/criteria.md",
+            "--criteria",
+            "skeptic=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/skeptic/criteria.md",
+            "--criteria",
+            "practitioner=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/practitioner/criteria.md",
+            "--venue",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/venue.md",
+            "--resolve-prior",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.2.md",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.2.json"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 1,
+          "pid": 1101195,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0005.stdout.txt",
+            "manuscript-peer-review/commands/0005.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:21:25.891461+00:00",
+          "finished_at": "2026-12-10T23:21:29.472378+00:00"
+        },
+        {
+          "attempt": 6,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/check_findings.py",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/findings.merged.json",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--criteria",
+            "evidence-statistics=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/evidence-statistics/criteria.md",
+            "--criteria",
+            "skeptic=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/skeptic/criteria.md",
+            "--criteria",
+            "practitioner=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/practitioner/criteria.md",
+            "--venue",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/venue.md",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.3.md",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.3.json"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 1102831,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0006.stdout.txt",
+            "manuscript-peer-review/commands/0006.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:21:46.530254+00:00",
+          "finished_at": "2026-12-10T23:21:47.066428+00:00"
+        },
+        {
+          "attempt": 7,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/workspaces.py",
+            "defender",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review",
+            "--paper",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--findings",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/findings.merged.json",
+            "--drop",
+            "FP-2=fairness filter: it rests on a report published in 2025, after this manuscript was written (its last clinical date is March 2024); a later paper is not an omission"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 1102898,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0007.stdout.txt",
+            "manuscript-peer-review/commands/0007.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:21:47.601429+00:00",
+          "finished_at": "2026-12-10T23:21:48.137144+00:00"
+        },
+        {
+          "attempt": 8,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/workspaces.py",
+            "adjudicate",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review",
+            "--decisions",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/decisions.yaml"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 1148556,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0008.stdout.txt",
+            "manuscript-peer-review/commands/0008.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:26:12.011701+00:00",
+          "finished_at": "2026-12-10T23:26:12.646243+00:00"
+        },
+        {
+          "attempt": 9,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "scripts/check_findings.py",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/findings.adjudicated.json",
+            "docs/paper/benchmark/B22-fable/paper.md",
+            "--criteria",
+            "evidence-statistics=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/evidence-statistics/criteria.md",
+            "--criteria",
+            "skeptic=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/skeptic/criteria.md",
+            "--criteria",
+            "practitioner=docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/seats/practitioner/criteria.md",
+            "--venue",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/venue.md",
+            "--adjudicated",
+            "--md",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.adjudicated.md",
+            "--json",
+            "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/check.adjudicated.json"
+          ],
+          "cwd": "skills/manuscript-peer-review",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 1154932,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026531836]",
+          "outputs": [
+            "manuscript-peer-review/commands/0009.stdout.txt",
+            "manuscript-peer-review/commands/0009.stderr.txt"
+          ],
+          "recorded_at": "2026-12-10T23:26:20.734714+00:00",
+          "finished_at": "2026-12-10T23:26:21.661815+00:00"
+        }
+      ],
+      "reason": "",
+      "routine_only_reason": "",
+      "finished_at": "2026-12-10T23:29:53.901542+00:00",
+      "counts": {
+        "findings": 19,
+        "proposals": 0,
+        "decisions": 6
+      }
+    }
+  }
+}

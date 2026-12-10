@@ -1,0 +1,17 @@
+dismissed:
+  - summary: "Is this a clinical trial needing registration?"
+    why: "Does not apply: the treatments listed (L-thyroxin, ursodeoxycholic acid, levetiracetam, glutathione spray, vitamin C) are described as the child's care, nobody was assigned to an intervention, and no outcome of a treatment is evaluated."
+  - summary: "Is any software or test presented for clinical use (device or diagnostic regulation)?"
+    why: "Does not apply: the yeast assay and the enzyme assay are reported as research findings on one family; the paper names no users and offers no test."
+  - summary: "Preprint-server clinical-scope questions"
+    why: "Not raised: the stated destination is a journal's Clinical Report section; no preprint is planned in the brief."
+not_checked:
+  - check: "Molecular Genetics & Genomic Medicine's own instructions on consent forms, ethics statements and patient photographs"
+    why: "The journal's author guidelines page refused automated reading (HTTP 403) and no other copy could be read in this session; the publisher-wide Wiley guidelines were read word for word instead."
+    leaves_open: "Whether the journal asks for its own consent form or a statement beyond the publisher's rules."
+  - check: "Whether national law or institutional rules in the countries involved exempt single case reports from ethics committee review"
+    why: "The manuscript names no institution for the clinical work, and this is a determination for the authors' institutions."
+    leaves_open: "Which form the ethics statement takes: approval, waiver, or a statement that none is required."
+  - check: "The consent documents and Figure 1B"
+    why: "Neither was supplied, and the skill does not ask for private approval documents to review wording."
+    leaves_open: "Whether the photograph shows the face and whether the consent covers publication."

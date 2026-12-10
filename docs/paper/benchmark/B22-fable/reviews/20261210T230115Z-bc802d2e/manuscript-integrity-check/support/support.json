@@ -1,0 +1,193 @@
+{
+  "claims_file": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/claims.2.yaml",
+  "online": true,
+  "cache_dir": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources",
+  "summary": {
+    "source_unavailable": 0,
+    "quote_not_found": 0,
+    "polarity_mismatch": 0,
+    "numbers_missing": 0,
+    "quote_located": 4,
+    "claims": 4,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 3
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 2,
+      "partly supported": 1,
+      "not supported": 1,
+      "could not be checked": 0
+    },
+    "unrated": [],
+    "skeptic_stricter": [],
+    "sentence": "Of the 4 claims read, 2 supported, 1 partly supported, 1 not supported, 0 could not be checked."
+  },
+  "results": [
+    {
+      "id": "C1",
+      "location": "Background",
+      "reference": "Kuo et al. 2019",
+      "claim": "Here, we present a patient with biallelic CARS1 variants—one previously identified by Kuo et al. and one previously unreported",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "one individual is compound heterozygous for c.1138C>T (p.Gln380∗) and c.1022G>A (p.Arg341His)",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 1973,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "each affected person carries biallelic cars variants: one individual is compound heterozygous for c.1138c>t (p.gln380∗) and c.1022g>a (p.arg341his), two related individuals are compound heterozygous for c.1076c>t (p.ser359leu) and c.1199t>a (p.leu400gln), and one individual is homozygous for c.2061dup (p.ser688glnfs∗2).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C2",
+      "location": "Discussion",
+      "reference": "Botta et al. 2021",
+      "claim": "As described in previous CARS1 patients, the proband presents with brittle hair, which has also been described in patients with AARS1- and MARS1-associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here, we identify novel bi-allelic variants in the AARS1 and MARS1 genes associated with the rare NPS-TTD disorder, making tRNA synthetases, together with the previously identified CARS1 and TARS1 genes, the largest gene family within TTD.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/hmg/ddab123",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources/doi_10.1093_hmg_ddab123.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 40041,
+        "url": "https://doi.org/10.1093/hmg/ddab123",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we identify novel biallelic variants in the aars1 and mars1 genes associated with the rare npsttd disorder, making trna synthetases, together with the previously identified cars1 and tars1 genes, the largest gene family within ttd.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C3",
+      "location": "Background",
+      "reference": "Kuo and Antonellis 2020",
+      "claim": "All 37 ARSs have been associated with recessive, multisystem phenotypes that often affect the central nervous system (Kuo and Antonellis 2020).",
+      "priority": "other",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Nearly all 37 human ARS loci are associated with recessive multi-system disorders, and every genotype result in severely impaired ARS function.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.tig.2019.11.007",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources/doi_10.1016_j.tig.2019.11.007.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 38100,
+        "url": "https://doi.org/10.1016/j.tig.2019.11.007",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "37"
+        ],
+        "found": [
+          "37"
+        ],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "nearly all 37 human ars loci are associated with recessive multisystem disorders, and every genotype result in severely impaired ars function.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C4",
+      "location": "Discussion",
+      "reference": "Kuo and Antonellis 2020",
+      "claim": "In addition, further investigation is required into why the brittle hair phenotype currently remains unique to CARS1 patients.",
+      "priority": "load-bearing",
+      "outcome": "rejected",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Variants in two ARS loci, cysteinyl-tRNA synthetase 1 (CARS1) and threonyl-tRNA synthetase 1 (TARS1; MIM 187790), cause brittle hair and nails, suggesting that keratinocytes may be particularly sensitive to impaired tRNA charging with cysteine and threonine.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.tig.2019.11.007",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources/doi_10.1016_j.tig.2019.11.007.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 38100,
+        "url": "https://doi.org/10.1016/j.tig.2019.11.007",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "variants in two ars loci, cysteinyltrna synthetase 1 (cars1) and threonyltrna synthetase 1 (tars1; mim 187790), cause brittle hair and nails, suggesting that keratinocytes may be particularly sensitive to impaired trna charging with cysteine and threonine.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

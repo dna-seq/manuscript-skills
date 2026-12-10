@@ -1,0 +1,262 @@
+{
+  "findings": [
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Abstract, Conclusion",
+      "quote": "This study is the second report of pathogenic",
+      "concern": "The priority claim does not match the published record: Sanders et al. 2025 describe their patient as the sixth individual with biallelic CARS1 variants and state that five had been reported before, so there are reports of recessive CARS1 disease beyond Kuo et al. 2019 that the manuscript neither cites nor compares with. A dominant CARS1 missense family (Liu et al. 2024) is also uncited.",
+      "claim": "Abstract: 'This study is the second report of pathogenic CARS1 variants and expands the allelic and phenotypic heterogeneity of CARS1-associated disease.'",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Remove or correct the 'second report' statement, cite every published CARS1 patient (including Sanders et al. 2025 and the fifth individual it counts), and add a table comparing this proband's variants and features with each of them.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5",
+      "group": "cars1-prior-patients",
+      "prior_work": [
+        {"citation": "Sanders VR et al. Expanding the phenotype of CARS1 variants to include congenital hyperinsulinism. BMC Medical Genomics 2025", "identifier": "10.1186/s12920-025-02237-x", "status": "verified", "checked_by": "literature.md (coordinator search; abstract read)"},
+        {"citation": "Liu HK et al. A Cysteinyl-tRNA Synthetase Mutation Causes Novel Autosomal-Dominant Inheritance of a Parkinsonism/Spinocerebellar-Ataxia Complex. Neuroscience Bulletin 2024", "identifier": "10.1007/s12264-024-01231-0", "status": "verified", "checked_by": "literature.md (coordinator search; abstract read)"}
+      ]
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph 2, and Table 2",
+      "quote": "Other phenotypes observed in this case, while not previously observed in",
+      "concern": "Table 2 lists hypoglycemia among features not previously seen in CARS1 patients, but Sanders et al. 2025 report persistent hypoglycemia (congenital hyperinsulinism) in a CARS1 patient and note endocrine involvement among the earlier five. The cause of this proband's hypoglycemia (insulin, ketones, cortisol, growth hormone at the time of hypoglycemia) is not given in the main text, so it cannot be compared with that report.",
+      "claim": "Discussion: 'This study expands both the clinical and genotypic heterogeneity of CARS1-associated disease', with the features of Table 2 as the expansion.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "A feature-by-feature comparison with all published CARS1 patients showing which of the Table 2 features are in fact new, and the hypoglycemia work-up (or a statement that it was not done).",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5",
+      "group": "cars1-prior-patients",
+      "prior_work": [
+        {"citation": "Sanders VR et al. BMC Medical Genomics 2025", "identifier": "10.1186/s12920-025-02237-x", "status": "verified", "checked_by": "literature.md (coordinator search; abstract read)"}
+      ]
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph 2",
+      "quote": "including developmental delay, failure to thrive, seizures, and liver dysfunction",
+      "concern": "The text says liver dysfunction was already described in CARS1 patients, yet the next sentence presents Table 2, which contains 'Elevated liver transaminases' and 'Hypoalbuminemia', as features not previously observed in CARS1 patients. The two statements cannot both hold, and 'hepatopathy' heads the list of features in the abstract.",
+      "claim": "Discussion and Table 2: which features of the proband extend the CARS1 phenotype.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "State, per patient of Kuo et al. 2019, which liver findings were reported, and move rows out of Table 2 that are not new for CARS1.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5",
+      "group": "cars1-prior-patients"
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph 2, last sentence",
+      "quote": "further investigation is required into why the brittle hair phenotype currently remains unique to",
+      "concern": "Brittle hair is not unique to CARS1 among ARS disorders. The same paragraph cites AARS1- and MARS1-associated trichothiodystrophy (Botta et al. 2021), and TARS1 variants have been implicated in a recessive brittle-hair phenotype (Meyer-Schuman et al. 2024, uncited).",
+      "claim": "Discussion: brittle hair 'remains unique to CARS1 patients'.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Reword to say that brittle hair is shared by a subset of cytoplasmic ARS disorders (CARS1, AARS1, MARS1, TARS1) and discuss it in that frame.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5",
+      "prior_work": [
+        {"citation": "Botta E et al. Protein instability associated with AARS1 and MARS1 mutations causes trichothiodystrophy. Human Molecular Genetics 2021", "identifier": "10.1093/hmg/ddab123", "status": "verified", "checked_by": "manuscript reference list and literature.md"},
+        {"citation": "Meyer-Schuman R et al. A model organism pipeline provides insight into the clinical heterogeneity of TARS1 loss-of-function variants. HGG Advances 2024", "identifier": "10.1016/j.xhgg.2024.100324", "status": "verified", "checked_by": "literature.md (coordinator search; abstract read)"}
+      ]
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "location": "Results, Functional Data, paragraph 1; Methods, Enzyme Analysis; Figure S1",
+      "quote": "however, there was significant variability in the samples",
+      "concern": "The only patient-derived functional evidence is inconclusive: the 37% mean CARS1 activity is not statistically different from control, the comparison is with 'a control cell line' (one line, so no reference range), the number of replicates is not given, and the GARS1 internal control is itself at 80%. The published LC-MS/MS method from the same assay group (Mendes et al. 2024) validates each cytosolic ARS activity against a set of control fibroblast lines; nothing comparable is reported here.",
+      "claim": "Title 'Loss-of-Function CARS1 Variants in a Patient...' and Conclusion: the data support 'the hypothesis that a depletion in ARS function leads to the recessive disease phenotypes'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "The individual replicate values for patient and controls, the number of independent lysates and of control lines, the control range for CARS1 in this assay, and the CARS1 result expressed relative to GARS1 in the same lysate; or wording that says plainly that loss of function is shown in yeast only and that the patient-cell assay neither confirms nor refutes it.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2",
+      "norm_source": "own: a single control line gives no reference range, and the assay's own published validation (Mendes et al. 2024, doi:10.1093/nar/gkae1134) uses multiple control lines; narrowing the claim to the yeast result would also do",
+      "prior_work": [
+        {"citation": "Mendes MI et al. Simultaneous determination of cytosolic aminoacyl-tRNA synthetase activities by LC-MS/MS. Nucleic Acids Research 2024", "identifier": "10.1093/nar/gkae1134", "status": "verified", "checked_by": "literature.md (coordinator search; abstract read)"}
+      ]
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "location": "Methods, Yeast Spot Quantification; Figure 2A,B",
+      "quote": "Image brightness was adjusted using brightness/contrast set to",
+      "concern": "The quantification rests on undiluted spots after an automatic per-image brightness/contrast adjustment. Dense undiluted spots of a concentrated saturated culture are the least sensitive to growth differences, and auto-contrast rescales gray values differently in each image, so the size of the p.Arg341His deficit is not a measured quantity; the 1:10 and 1:100 dilutions described in Methods, where a hypomorph is normally read, are neither shown nor quantified.",
+      "claim": "Results: 'p.Arg341His is hypomorphic (p adj < 0.0001)' and Abstract: 'the p.Arg341His variant has a hypomorphic effect'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "The full dilution series for every construct in Figure 2A (or a supplement), quantification from unadjusted images, and the same conclusion from the diluted spots.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2",
+      "group": "yeast-quantification"
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "location": "Methods, Yeast Complementation Assays, last sentence; Figure 2B",
+      "quote": "two independently‐generated expression constructs were tested across three experimental replicates, and two to four colonies were spotted for analysis, per experiment",
+      "concern": "The unit of replication behind the ANOVA is not stated: colonies spotted within one transformation are not independent, and pooling them as n inflates the significance. The statement that two independent constructs were tested for each variant also does not fit p.Arg341His, whose single construct 'was generated in previous studies' and appears once in Figure 2.",
+      "claim": "Figure 2B: 'Quantification of all replicates (one-way ANOVA p < 0.0001)'.",
+      "consequence": "validity",
+      "severity": "optional",
+      "change_my_mind": "The n per group and what one data point is (colony, transformation or experiment), with the test run on per-experiment means; and the number of p.Arg341His constructs actually tested.",
+      "route": "fixable-in-text",
+      "cost": "reanalysis",
+      "criterion": "C2",
+      "group": "yeast-quantification"
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "location": "Results, Functional Data, paragraph 2",
+      "quote": "did not support any yeast growth",
+      "concern": "No evidence is given that the p.Arg370Trp (or p.Arg341His) human protein is expressed in yeast at wild-type levels, so 'complete loss-of-function' cannot be separated from failure of the heterologous protein to accumulate. Arg370 is, by the authors' alignment, not conserved in yeast, and a human enzyme rescuing a yeast deletion is a sensitised background in which a human hypomorph can read as a null; with one hypomorphic allele in trans, a true null is plausible, but its degree is not established.",
+      "claim": "Abstract: 'the p.Arg370Trp variant causes a complete loss-of-function effect'.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "An immunoblot of wild-type and variant CARS1 in the yeast strains (or in patient fibroblasts), or wording that the variant is non-complementing in yeast without claiming the mechanism or the degree of loss in human cells.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C2",
+      "norm_source": "own: protein instability is a documented mechanism for ARS variants in brittle-hair disease (Botta et al. 2021, doi:10.1093/hmg/ddab123), so expression is the first alternative a reader in this field asks about; narrowing the wording would do"
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Results, Variant Data; Table 1",
+      "looked_in": ["Abstract", "Methods, Exome Sequencing", "Methods, Multiple-Species Alignment", "Results, Variant Data", "Table 1", "Discussion", "Supporting information list (Table S1 and Clinical Data S1 not supplied)"],
+      "quote": "Exome sequencing determined that the patient is compound heterozygous for p.Arg341His and p.Arg370Trp",
+      "concern": "The variants are called pathogenic without a classification: no ACMG/AMP criteria or class for either variant, no reference transcript (NM_) or genome build with genomic coordinates for the c. notation, no in-silico predictions, and no ClinVar status or submission. For the unreported p.Arg370Trp the reader cannot tell which evidence types (in trans with a known variant, functional, frequency, computational) the authors count, nor whether the yeast assay is being used as functional evidence at a strength the field's guidance for PS3 would allow for an assay without known benign and pathogenic controls run alongside.",
+      "claim": "Abstract: 'This study is the second report of pathogenic CARS1 variants'; Background: 'one previously unreported' variant.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "HGVS names on a stated RefSeq transcript and genome build, an ACMG/AMP classification of each variant with the criteria applied and their strength, predictor scores, and ClinVar accession numbers.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C1",
+      "norm_source": "venue: \"a report of one patient or family with the molecular findings and the evidence that the variants explain the phenotype\"",
+      "prior_work": [
+        {"citation": "Richards S et al. Standards and guidelines for the interpretation of sequence variants (ACMG/AMP). Genetics in Medicine 2015", "identifier": "10.1038/gim.2015.30", "status": "unverified", "checked_by": "referee's memory; not in literature.md"},
+        {"citation": "Brnich SE et al. Recommendations for application of the functional evidence PS3/BS3 criterion. Genome Medicine 2020", "identifier": "10.1186/s13073-019-0690-2", "status": "unverified", "checked_by": "referee's memory; not in literature.md"}
+      ]
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "location": "Results, Variant Data; Table 1",
+      "quote": "The frequency of these variants in the general population was assessed using the gnomAD database (Table 1) (Karczewski et al. 2020).",
+      "concern": "The allele-number denominators in Table 1 (599,544 and 1,526,966) cannot come from the release the citation describes, which holds 141,456 individuals (at most about 283,000 alleles); they are on the scale of gnomAD v4. The release is not named, and the p.Arg341His denominator is well under half that of the other site in the same gene, which in gnomAD usually signals poor exome coverage or genotype-quality filtering at that position, so the stated frequency and the absence of homozygotes at that site are less secure than the table suggests.",
+      "claim": "Results: 'The p.Arg341His variant is present in gnomAD at a low frequency (26/599,544) ... None of these variants were found in the homozygous state.'",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "The gnomAD release with its correct citation, the exome and genome counts separately, any site-level quality flag for c.1022G>A, and the highest population-specific frequency.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C1"
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Methods, Exome Sequencing; Results, Variant Data",
+      "looked_in": ["Methods, Exome Sequencing", "Methods, Sanger Sequencing", "Results, Variant Data", "Discussion", "Supporting information list (no exome methods or variant list among the named items)"],
+      "quote": "data was processed through PhenoSystems by GensearchNGS",
+      "concern": "Nothing is said about how the exome was analysed or what else it showed: capture kit, coverage, reference build, frequency and inheritance filters, whether copy-number changes were called, and whether other rare variants were considered and excluded. The proband has features not established for CARS1 (dysmorphism, ventricular septal defect, liver lesions, dyslipidemia, hypothyroidism), and attributing all of them to CARS1 as a phenotypic expansion requires that a second genetic diagnosis was looked for.",
+      "claim": "Conclusion: 'our data support an expansion of the allelic and phenotypic heterogeneity of CARS1-associated recessive disease'.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "The exome metrics and filtering strategy, a statement of the other candidate variants (or that none remained) and of CNV analysis; or wording that presents the non-CARS1-typical features as observed in this patient without attributing them to CARS1.",
+      "route": "fixable-in-text",
+      "cost": "reanalysis",
+      "criterion": ["C3", "C4"],
+      "norm_source": "guideline: CARE 8b (diagnostic methods) and 8d (diagnosis, including other diagnoses considered); venue: \"Authors are encouraged to follow the CARE guidelines when preparing case reports.\""
+    },
+    {
+      "id": "FP-12",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Results, Clinical Data",
+      "looked_in": ["Methods, Clinical Methods", "Results, Clinical Data", "Figure 1 legend", "Discussion", "Clinical Data S1 (named in Supporting information; not supplied)"],
+      "quote": "developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia",
+      "concern": "Microcephaly is in the title and abstract and is a defining feature of the published CARS1 disorder, but the clinical description gives no head circumference at birth or at any later age, and does not mention microcephaly or hypotonia at all; weight and height are given with SDS. With severe proportionate growth failure (height -4.49 SDS), whether the head is small relative to body size, and whether the microcephaly is congenital or postnatal, changes how closely this case matches the earlier patients.",
+      "claim": "Title: 'a Patient With Microcephaly, Developmental Delay, and a Brittle Hair Phenotype'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Occipitofrontal circumference with SDS at birth and at follow-up in the main text, and the examination findings on which hypotonia was diagnosed.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C6",
+      "norm_source": "guideline: CARE 6 (clinical findings) and 7 (timeline); venue: \"Authors are encouraged to follow the CARE guidelines when preparing case reports.\""
+    },
+    {
+      "id": "FP-13",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Figure 1B; Results, Clinical Data",
+      "looked_in": ["Methods, Clinical Methods", "Results, Clinical Data", "Figure 1 legend", "Discussion", "Clinical Data S1 (not supplied)"],
+      "quote": "Photograph showing brittle hair phenotype of the proband.",
+      "concern": "The brittle-hair phenotype is documented by a photograph only. The field characterises this phenotype by hair-shaft light and polarised microscopy (tiger-tail banding, trichoschisis) and hair amino-acid or sulphur content, as was done for the original CARS1 patients and for the AARS1/MARS1 cases the authors cite, and the nails, part of the published CARS1 phenotype, are not described. Without these the hair finding cannot be equated with the trichothiodystrophy-like phenotype the Discussion compares it to.",
+      "claim": "Discussion: 'As described in previous CARS1 patients, the proband presents with brittle hair, which has also been described in patients with AARS1- and MARS1-associated trichothiodystrophy'.",
+      "consequence": "support",
+      "severity": "optional",
+      "change_my_mind": "Hair microscopy (and cysteine or sulphur content if hair is available) and a description of the nails; or a statement that hair was assessed clinically only, with the comparison to trichothiodystrophy worded accordingly.",
+      "route": "author-required",
+      "cost": "new-data",
+      "criterion": "C6",
+      "norm_source": "own: polarised microscopy and sulphur/cysteine content are how the cited comparison papers (Kuo et al. 2019, doi:10.1016/j.ajhg.2019.01.006; Botta et al. 2021, doi:10.1093/hmg/ddab123) establish the hair phenotype; narrowing the wording would do instead of new data"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "practitioner",
+      "location": "Results, Variant Data",
+      "quote": "Sequencing of the parents revealed that the mother is heterozygous for the c.1022G>A allele and the father is heterozygous for the c.1108C>T allele.",
+      "note": "Parental testing establishes that the two variants are in trans, the point on which a compound-heterozygous diagnosis most often fails."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Methods, Yeast Complementation Assays",
+      "quote": "the *CARS1* open reading frame was fully sequenced to confirm the presence of only the desired variant",
+      "note": "Full-ORF sequencing after mutagenesis and two independently generated p.Arg370Trp constructs guard against a second-site mutation explaining the non-complementation; empty-vector and wild-type controls behave as in the assay's original description."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Methods, Enzyme Analysis",
+      "quote": "In addition, GARS1 activity was simultaneously measured as an internal control.",
+      "note": "Measuring a second synthetase in the same lysate is the right control for lysate quality in the fibroblast aminoacylation assay."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Discussion, paragraph 1",
+      "quote": "Although enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates",
+      "note": "The inconclusive patient-cell result is reported openly rather than omitted, and p.Arg341His reproduces the hypomorphic behaviour reported for it in the earlier study, which is the one known-variant benchmark the yeast assay has here."
+    }
+  ],
+  "report": {
+    "seat": "practitioner",
+    "summary": "The authors describe a boy with growth failure, developmental delay, liver and endocrine involvement, seizures and brittle hair who is compound heterozygous for CARS1 p.Arg341His (previously reported) and p.Arg370Trp (new), with the variants shown in trans by parental testing, and they show in a yeast complementation assay that the first is hypomorphic and the second non-complementing. The genetics and the yeast design are sound in outline and the case is worth reporting, but the manuscript is written as though only the 2019 report existed: a 2025 report counts five earlier CARS1 patients and describes hypoglycemia in a sixth, which undoes both the 'second report' statement and part of the claimed phenotypic expansion. The variants are called pathogenic without a formal classification, a named transcript or any account of the exome analysis, the patient-cell enzyme assay is inconclusive against a single control line, and the hypomorph call is quantified from undiluted, auto-contrasted spots. Microcephaly, which is in the title, is not documented by any head measurement in the text I was given. Most of this can be repaired with text and reanalysis of existing data; no figure images or supplementary files were supplied, so Figures 1, 2 and S1 and the supplemental clinical data were not examined.",
+    "recommendations": [
+      {
+        "venue": "Molecular Genetics & Genomic Medicine",
+        "recommendation": "major-revision",
+        "reason": "A Clinical Report here has to show that the variants explain the phenotype and place the case among published ones; the case is suitable, but the prior CARS1 patients are missing, the variants are unclassified with the exome analysis undescribed, a titled feature is undocumented, and the functional claims need their quantification and patient-cell data shown or their wording narrowed.",
+        "rests_on": ["FP-1", "FP-2", "FP-5", "FP-6", "FP-9", "FP-11", "FP-12"],
+        "fit": "In scope and of the right article type; the journal's own reviewer form and author guidelines could not be read, so the four-way scale is the panel's."
+      }
+    ]
+  }
+}

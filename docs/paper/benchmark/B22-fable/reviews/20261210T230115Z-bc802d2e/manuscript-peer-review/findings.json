@@ -1,0 +1,427 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Claims and evidence",
+      "section": "Results, Functional Data; Abstract; Discussion",
+      "quote": "did not support any yeast growth (Figure 2A,B), indicating that p.Arg370Trp",
+      "summary": "No check that the variant CARS1 protein is present in yeast",
+      "detail": "Absent growth with p.Arg370Trp shows that the construct does not complement; it does not separate a catalytically dead enzyme from a human protein that is not made, is unstable or misfolds in yeast. The Results limit the claim to 'this model', but the Abstract and the Discussion state a complete loss-of-function effect without that limit. Raised by all three referees (Referee 1 major concern 1, Referee 2 major concern 1, Referee 3 minor concern 5); the paper answers part of it by sequencing the whole open reading frame and testing two independent constructs. (EV-1, SK-1, FP-8)",
+      "action": "The cheaper route is the narrower wording; the fuller one is an immunoblot of the yeast strains.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Word the p.Arg370Trp result as failure to complement in yeast, say that protein level was not measured, and add 'in yeast' where the Abstract and Discussion say complete loss of function.",
+        "Measure wild-type and variant CARS1 protein in the yeast strains (immunoblot or a tagged construct) and keep 'complete loss of function' if the variant protein is present."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "No check that the variant CARS1 protein is present in yeast"
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Claims and evidence",
+      "section": "Title; Abstract; Discussion",
+      "quote": "Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation.",
+      "summary": "Title, Abstract and closing sentence do not carry the inconclusive patient-cell assay",
+      "detail": "The body reports that fibroblast aminoacylation was not significantly different from control and says further analysis is needed, but the Abstract omits the assay, the title states loss of function without 'in yeast', the Results still read the mean as 'decreased' while calling GARS1 at 80% 'similar', and the last sentence claims support for a depletion mechanism. Raised by Referee 1 (major concern 4) and Referee 2 (major concern 2, minor concern 4). The integrity check of 11 December 2026 found the same omission. (SK-2, EV-7, SK-10)",
+      "action": "A text fix: one sentence in the Abstract giving the fibroblast result as not significant, 'in a yeast model' in the title or conclusion, the same wording for the CARS1 and GARS1 comparisons, and the closing sentence limited to what the yeast assay shows.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Title, Abstract and closing sentence do not carry the inconclusive patient-cell assay"
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Numbers and statistics",
+      "section": "Results, Functional Data; Methods, Enzyme Analysis",
+      "quote": "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%)",
+      "summary": "The fibroblast assay gives no replicate number, control range, spread or test",
+      "detail": "The meaning of '(37%)', the number of lysates and runs, the number of control lines (one in the Methods, 'controls' in the Results), the individual values and the test are not given, so a reader cannot judge whether the experiment could have detected a reduction. Raised by Referee 1 (major concern 5), Referee 2 (minor concern 1) and Referee 3 (major concern 1); the paper answers part of it by stating that the result was not significant. (EV-8, SK-3, FP-5)",
+      "action": "Report the values the authors already have: n, control lines, mean and spread, the test, CARS1 relative to GARS1 in the same lysate, and '37% of control' or 'reduced by 37%'. More control lines would be new work and are optional.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The fibroblast assay gives no replicate number, control range, spread or test"
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Numbers and statistics",
+      "section": "Methods, Yeast Spot Quantification; Figure 2B",
+      "quote": "To quantify, gray value densitometry measures were taken for four background samples and one for each spot at the undiluted concentration.",
+      "summary": "The yeast statistics do not say what a replicate is and use only undiluted day-3 spots",
+      "detail": "Colonies from one transformation are not independent, normalised and floor-level groups do not fit the equal-variance model, an automatic brightness adjustment precedes densitometry, and the dilutions and later days that show a partial defect best were plated but not quantified. The 'hypomorphic' call for p.Arg341His is the claim at stake; the complete failure of p.Arg370Trp does not depend on it. Raised by all three referees (Referee 1 major concerns 2 and 3 and minor concern 2, Referee 2 minor concern 5, Referee 3 major concern 2 and minor concern 4); the paper answers part of it, since the call is also made from the images and matches the earlier report. (EV-3, EV-4, EV-5, FP-6, FP-7, SK-11)",
+      "action": "The cheaper route is descriptive wording; the fuller one is a reanalysis of images the authors have.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the p.Arg341His result as visibly reduced growth in agreement with the earlier study, and drop the p-values or present the densitometry as descriptive.",
+        "Requantify from unadjusted images with one value per independent transformation, include the diluted spots and day 5, and report n, effect size and interval."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The yeast statistics do not say what a replicate is and use only undiluted day-3 spots"
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Exome Sequencing; Results, Variant Data",
+      "quote": "data was processed through PhenoSystems by GensearchNGS",
+      "summary": "The exome analysis is not described and a second diagnosis is not excluded",
+      "detail": "No capture kit, coverage, build, filters or list of other candidates is given. For a child with features not reported for this gene, a second molecular diagnosis is the plain alternative, and the data that would exclude it are not reported. Raised by all three referees (Referee 1 major concern 6, Referee 2 major concern 3, Referee 3 major concern 4). The integrity check of 11 December 2026 lists the same gap. (EV-9, SK-4, FP-11)",
+      "action": "The methods details are a text fix in either case; the choice is whether to re-read the exome or to state the limit.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the exome analysis as it was done and state as a limitation that a second genetic cause of the features new to CARS1 was not excluded.",
+        "Re-read the exome for other rare variants in genes relevant to the liver, thyroid, glucose and growth findings, and report what was found and set aside."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The exome analysis is not described and a second diagnosis is not excluded"
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Claims and evidence",
+      "section": "Abstract, Conclusion; Results, Variant Data",
+      "quote": "These data indicate that these variants occur at",
+      "summary": "'Pathogenic' is stated with no classification of either variant",
+      "detail": "No ACMG/AMP criteria or class, in-silico predictions or ClinVar status are given, and the paper's own summary of the variant evidence is that the residues are 'potentially important for enzyme function'. The reader cannot tell which evidence carries the word or at what strength the yeast assay is counted. Raised by all three referees (Referee 1 major concern 7, Referee 2 major concern 6, Referee 3 major concern 3). (EV-11, SK-7, FP-9)",
+      "action": "A text fix: list the criteria met by each variant and the resulting class, and use that class in the Abstract; submit both variants to ClinVar.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "'Pathogenic' is stated with no classification of either variant"
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Claims and evidence",
+      "section": "Title; Abstract; Results, Clinical Data",
+      "quote": "Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.",
+      "summary": "Microcephaly and hypotonia are claimed but not documented in the clinical results",
+      "detail": "The title's first feature has no head circumference at any age in the text, and hypotonia is not mentioned in the clinical description, which reports a normal brain MRI. The match to the published CARS1 phenotype is asserted, not shown. Raised by all three referees (Referee 1 question 1, Referee 2 major concern 5, Referee 3 major concern 5); the supplementary clinical data were not supplied and may hold it. The integrity check of 11 December 2026 found the same. (SK-6, FP-12, EV-15)",
+      "action": "A text fix if the measurement exists: head circumference with age and standard deviation score, and the examination that showed hypotonia, in Results, Clinical Data.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Microcephaly and hypotonia are claimed but not documented in the clinical results"
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Claims and evidence",
+      "section": "Discussion; Table 2",
+      "quote": "It is currently unclear what leads to differential phenotypes between the proband and previously reported cases of",
+      "summary": "The phenotype expansion rests on one child and on analogy with other synthetase genes",
+      "detail": "Hypothyroidism, hypoglycaemia, dyslipidaemia, hypoalbuminaemia and the liver findings are assigned to CARS1 because other synthetase disorders show them. That is plausible, but the brother with anomalies of his own is untested and no other cause is discussed. Raised by Referee 1 (minor concern 4) and Referee 2 (major concern 4). (SK-5, EV-12, EV-10)",
+      "action": "The cheaper route is the narrower wording; the fuller one needs the brother's genotype and the exome re-read of item PR-5.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present the features new to CARS1 as observed in this child and possibly related, and say that Table 2 shows analogy with other synthetase disorders, not attribution.",
+        "Genotype the brother and exclude other causes of the new features, and keep the claim that the phenotype is expanded."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The phenotype expansion rests on one child and on analogy with other synthetase genes"
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Methods and reproducibility",
+      "section": "Results, Variant Data; Table 1",
+      "quote": "WES analysis found biallelic variants in the",
+      "summary": "No transcript, genome build or genomic coordinates for the two variants",
+      "detail": "The c. and p. names cannot be placed unambiguously without a versioned transcript, because CARS1 has several isoforms; only a protein accession appears, in the alignment methods. Raised by Referee 1 (major concern 8) and within Referee 3's major concern 3. (EV-14)",
+      "action": "A sentence: the NM_ and NP_ accessions with versions, the build and the genomic coordinates.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "No transcript, genome build or genomic coordinates for the two variants"
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "In addition, further investigation is required into why the brittle hair phenotype currently remains unique to",
+      "summary": "Brittle hair is called unique to CARS1 against the paper's own citations",
+      "detail": "The paragraph cites AARS1 and MARS1 trichothiodystrophy two sentences earlier, and TARS1 variants also give brittle hair (https://doi.org/10.1016/j.xhgg.2024.100324). Raised by Referee 2 (minor concern 3) and Referee 3 (minor concern 3). The integrity check of 11 December 2026 found the same contradiction and rates it higher, because the cited review itself names TARS1. (SK-9, FP-4)",
+      "action": "A text fix: say which synthetase genes share the hair phenotype and what remains unexplained.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Brittle hair is called unique to CARS1 against the paper's own citations"
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Yeast Complementation Assays",
+      "quote": "Yeast complementation assays to study the functional consequences of",
+      "summary": "The yeast assay has no variant expected to be neutral",
+      "detail": "Without one it is not shown that a harmless substitution in the human gene complements fully, which matters most for a partial reduction. This is Referee 1's own expectation (minor concern 1); the publisher's pages read for this review do not ask for it. (EV-2)",
+      "action": "Optional: one sentence, or one more construct.",
+      "severity": "info",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "State that no neutral variant was run and that the assay's specificity rests on the earlier study.",
+        "Add a common or benign CARS1 missense variant to the assay as a neutral control."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The yeast assay has no variant expected to be neutral"
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Claims and evidence",
+      "section": "Figure 1B; Discussion",
+      "quote": "Photograph showing brittle hair phenotype of the proband.",
+      "summary": "The hair phenotype is shown by a photograph only, and the nails are not described",
+      "detail": "The cited comparison papers establish the phenotype by microscopy and amino-acid content. This is Referee 3's own expectation from those papers (minor concern 7). (FP-13)",
+      "action": "Optional: narrower wording, or the hair analysis.",
+      "severity": "info",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Call the finding brittle hair on clinical examination and do not equate it with trichothiodystrophy.",
+        "Add hair-shaft polarised microscopy and sulphur or cysteine content, and describe the nails."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The hair phenotype is shown by a photograph only, and the nails are not described"
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Methods and reproducibility",
+      "section": "Results, Variant Data; Methods",
+      "quote": "Sequencing of the parents revealed that the mother is heterozygous for the c.1022G>A allele",
+      "summary": "How the parents were sequenced and where the fibroblasts came from is not stated",
+      "detail": "The trans configuration depends on the parental genotypes, but the Sanger methods cover the patient only and Figure 1D shows the proband only; the origin and culture of the fibroblasts are not described. Raised by Referee 2 (minor concern 7). (SK-13)",
+      "action": "A sentence each in the Methods.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "How the parents were sequenced and where the fibroblasts came from is not stated"
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "Claims and evidence",
+      "section": "Abstract, Conclusion",
+      "quote": "This study is the second report of pathogenic",
+      "summary": "'Second report' counts earlier reports with no dated search",
+      "detail": "A referee who knows of any other CARS1 family will read the count as careless. Referee 3 named a 2025 report as evidence against it; that report is later than this manuscript and is not an omission, so what stands is the missing search statement (Referee 2 minor concern 2, Referee 3 minor concern 1). A dominant CARS1 family published in 2024 (https://doi.org/10.1007/s12264-024-01231-0) is a reason to say 'recessive' or 'biallelic' in the sentence. (SK-8, FP-1)",
+      "action": "State the search and its date, or write 'a further patient with biallelic CARS1 variants'.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "'Second report' counts earlier reports with no dated search"
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "category": "Figures and tables",
+      "section": "Discussion; Table 2",
+      "quote": "Other phenotypes observed in this case, while not previously observed in",
+      "summary": "Table 2 lists liver findings as new after the text calls liver dysfunction known",
+      "detail": "The sentence before says liver dysfunction was described in CARS1 patients; Table 2 then lists raised transaminases and hypoalbuminaemia among features not previously observed in them. Raised by Referee 3 (minor concern 2); the integrity check lists the same. (FP-3)",
+      "action": "Remove the rows that were seen before, or say how they differ.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Table 2 lists liver findings as new after the text calls liver dysfunction known"
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Yeast Complementation Assays",
+      "quote": "expression constructs were tested across three experimental replicates",
+      "summary": "Two constructs 'for each variant', but one p.Arg341His construct from an earlier study",
+      "detail": "A reader cannot tell how much independent replication the p.Arg341His result had. Raised by Referee 1 (minor concern 3); the integrity check lists the same. (EV-6)",
+      "action": "State the number of constructs per variant.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Two constructs 'for each variant', but one p.Arg341His construct from an earlier study"
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Numbers and statistics",
+      "section": "Results, Variant Data; Table 1",
+      "quote": "The frequency of these variants in the general population was assessed using the gnomAD database (Table 1) (Karczewski et al. 2020).",
+      "summary": "The gnomAD counts cannot come from the cited release",
+      "detail": "All three referees noticed it (Referee 1 minor concern 5, Referee 2 minor concern 6, Referee 3 minor concern 6). The integrity check of 11 December 2026 found the same mismatch and handles it. (EV-13, SK-12, FP-10)",
+      "action": "Name and cite the gnomAD release used and recheck the lower allele number.",
+      "severity": "info",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The gnomAD counts cannot come from the cited release"
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Enzyme Analysis",
+      "quote": "12 mmol/L MgCl, 25 mol/L KCl",
+      "summary": "The enzyme assay buffer is written with an impossible KCl concentration",
+      "detail": "Referee 1 noticed it (minor concern 5), with missing incubation time and protein amount. The integrity check of 11 December 2026 found it, with the impossible isotope label, and handles it. (EV-16)",
+      "action": "Correct the recipe and cite the assay's published method.",
+      "severity": "info",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The enzyme assay buffer is written with an impossible KCl concentration"
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "category": "Ethics, privacy and scope",
+      "section": "Consent; Methods, Clinical Methods",
+      "quote": "specific analyses are listed in the supplemental clinical data. Informed consent was obtained from the proband's parents.",
+      "summary": "No ethics approval statement, and consent does not say whether it covers publication",
+      "detail": "Referee 2 raised it as a condition for the paper to proceed (major concern 7), quoting the publisher's rule. The policy check of 11 December 2026 treats consent, ethics oversight and identifying details and handles them. (SK-14)",
+      "action": "Add the ethics and consent-to-publish statements as the policy check sets out.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-policy-fit",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "No ethics approval statement, and consent does not say whether it covers publication"
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Referee 3: Table 2 calls hypoglycaemia new for CARS1 although a 2025 report describes it (FP-2)",
+      "why": "Dropped under the fairness rule on later work: the report appeared in 2025, after this manuscript's last clinical date of March 2024, so it is not an omission. The authors may still wish to cite it in a revision."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Figures 1 and 2 and Figure S1 as images",
+      "why": "The reviewed file holds the legends only.",
+      "leaves_open": "Whether the spot images, the plotted replicates, the Sanger traces and the pedigree show what the text says."
+    },
+    {
+      "check": "Table S1 and Clinical Data S1",
+      "why": "The supplementary files were not supplied.",
+      "leaves_open": "Whether the supplement documents microcephaly, hypotonia, the developmental test results and the hair findings."
+    },
+    {
+      "check": "The journal's author guidelines, limits and guidelines for reviewers",
+      "why": "The page refused automated reading and no other copy could be read; the journal is not in the plugin's venue catalogue.",
+      "leaves_open": "The desk screen, the reviewer form and the recommendation options; the four-way scale used is the panel's own."
+    },
+    {
+      "check": "A second model family and the robustness rewrite",
+      "why": "All four readers ran on Claude Fable 5.2, as asked; agreement between them is not independent corroboration.",
+      "leaves_open": "Blind spots the model's readers share."
+    },
+    {
+      "check": "Whether each prior work the referees named says what the referee says it does",
+      "why": "The identifiers were resolved (all seven to the named works); the reference check that reads the sources was not part of this run.",
+      "leaves_open": "The content of Mendes et al. 2024, Brnich et al. 2020, Liu et al. 2024 and Meyer-Schuman et al. 2024 as cited by Referee 3."
+    }
+  ],
+  "changes": []
+}

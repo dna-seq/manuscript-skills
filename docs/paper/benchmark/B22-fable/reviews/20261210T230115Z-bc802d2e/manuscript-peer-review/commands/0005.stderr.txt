@@ -1,0 +1,8 @@
+FP-1: Sanders VR et al. Expanding the phenotype of CARS1 variants to include congenital hyperinsulinism. BMC Medical Genomics 2025 (10.1186/s12920-025-02237-x): verified, resolved in Crossref
+FP-1: Liu HK et al. A Cysteinyl-tRNA Synthetase Mutation Causes Novel Autosomal-Dominant Inheritance of a Parkinsonism/Spinocerebellar-Ataxia Complex. Neuroscience Bulletin 2024 (10.1007/s12264-024-01231-0): verified, resolved in Crossref
+FP-2: Sanders VR et al. BMC Medical Genomics 2025 (10.1186/s12920-025-02237-x): verified, resolved in Crossref
+FP-4: Botta E et al. Protein instability associated with AARS1 and MARS1 mutations causes trichothiodystrophy. Human Molecular Genetics 2021 (10.1093/hmg/ddab123): verified, resolved in Crossref
+FP-4: Meyer-Schuman R et al. A model organism pipeline provides insight into the clinical heterogeneity of TARS1 loss-of-function variants. HGG Advances 2024 (10.1016/j.xhgg.2024.100324): verified, resolved in Crossref
+FP-5: Mendes MI et al. Simultaneous determination of cytosolic aminoacyl-tRNA synthetase activities by LC-MS/MS. Nucleic Acids Research 2024 (10.1093/nar/gkae1134): verified, resolved in Crossref
+FP-9: Richards S et al. Standards and guidelines for the interpretation of sequence variants (ACMG/AMP). Genetics in Medicine 2015 (10.1038/gim.2015.30): verified, resolved in Crossref
+FP-9: Brnich SE et al. Recommendations for application of the functional evidence PS3/BS3 criterion. Genome Medicine 2020 (10.1186/s13073-019-0690-2): verified, resolved in Crossref

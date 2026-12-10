@@ -1,0 +1,110 @@
+findings:
+- id: PF-1
+  summary: The consent sentence does not say what the parents consented to
+  detail: 'The same sentence stands in the Methods and under Consent and names no object: clinical care, research testing
+    (exome sequencing abroad, a fibroblast culture, functional work in another country), or publication of the child''s history
+    and photograph. These are separate permissions. Wiley''s publication ethics guidelines (https://authorservices.wiley.com/ethics-guidelines/index.html,
+    last updated July 2026, read 11 December 2026) say: ''Authors must provide details on how freely-given, informed consent
+    for participation in research or treatment was obtained from human participants and, where applicable, whether consent
+    for publication of their data was also granted.'' Whether each consent exists is a fact only the authors have; this is
+    an unresolved fact, not a finding that consent is missing.'
+  action: State separately, from the signed forms, that the parents gave written consent for the genetic and functional studies
+    and for publication of the clinical details and the photograph, and whether the child's assent was sought at his age.
+  quote: specific analyses are listed in the supplemental clinical data. Informed consent was obtained from the proband's
+    parents.
+  severity: major
+  stage: now
+  category: Ethics, privacy and scope
+  section: Methods, Clinical Methods; Consent
+  confidence: candidate
+- id: PF-2
+  summary: No ethics approval, waiver or statement that none was needed
+  detail: 'The work goes beyond a description of routine care: a fibroblast culture from a child was assayed for enzyme activity,
+    and samples or data moved between a clinic, a sequencing centre in Slovenia and laboratories elsewhere. Wiley''s publication
+    ethics guidelines (https://authorservices.wiley.com/ethics-guidelines/index.html, last updated July 2026, read 11 December
+    2026) say: ''Authors must confirm in their manuscript that ethical approval was received before the beginning of the study.
+    The name of the approving ethics committee or institutional review board must also be included, along with any associated
+    approval numbers'', and, where none applies, ''If ethical approval is not required or has been formally waived by an institutional
+    ethics committee, authors must clearly state this in their manuscript.'' The manuscript says neither. The absence of the
+    wording does not show that approval was absent; which committee covered which part is for the authors to state.'
+  action: Add one sentence naming the committee and approval number that covered the research testing (or the waiver, or the
+    institutional rule that single case reports need none), for each institution that handled the child's samples.
+  quote: null
+  severity: major
+  stage: now
+  looked_in:
+  - Methods, Clinical Methods
+  - Methods, Enzyme Analysis
+  - Consent
+  - Conflicts of Interest
+  category: Ethics, privacy and scope
+  section: Methods; back matter
+  confidence: candidate
+- id: PF-3
+  summary: The child can be recognised from the details given together with a photograph
+  detail: 'The paper gives national origin, a calendar date tied to his age (''As of March 2024, he was 7 years old''), birth
+    measurements, a brother with named anomalies, the treating region through the sequencing centre, and a photograph (Figure
+    1B), for a disease the paper itself calls only the second report. Together these let neighbours, teachers or relatives
+    identify the child. Wiley''s publication ethics guidelines (https://authorservices.wiley.com/ethics-guidelines/index.html,
+    last updated July 2026, read 11 December 2026) say: ''Identifying information or images of human participants or human
+    remains must not be published unless it is essential for the research and explicit consent for publication has been obtained.''
+    The photograph was not supplied to this check, so whether it shows the face is not known.'
+  action: Decide which identifying details the science needs; remove the others or state the explicit consent for them.
+  quote: As of March 2024, he was 7 years old
+  severity: major
+  stage: now
+  category: Ethics, privacy and scope
+  section: Results, Clinical Data; Figure 1
+  confidence: confirmed
+  options:
+  - Keep the photograph and the details, and state that the parents gave explicit written consent to publish them knowing
+    the child may be recognised.
+  - Remove the calendar date and the national origin, give ages in years, crop the photograph to the hair alone, and keep
+    the rest.
+  decision: true
+- id: PF-4
+  summary: Health details of the brother and genotypes of the parents are published with no word on their consent
+  detail: The brother is a second child whose health information appears in the paper although he is not its subject and has
+    not been tested, and both parents' carrier genotypes are shown in the pedigree. Wiley's publication ethics guidelines
+    (https://authorservices.wiley.com/ethics-guidelines/index.html, last updated July 2026, read 11 December 2026) note that
+    for genetic sequences or family pedigrees authors may need consent from several family members. The consent sentence speaks
+    only of consent from the parents, which may cover all of this, but it does not say so.
+  action: Say that the parents consented to publication of their own genotypes and of the brother's clinical details, or describe
+    the brother only as an untested sibling.
+  quote: The proband's brother, who has cryptorchidism and refractory eye anomalies, has not yet undergone genetic analysis
+  severity: minor
+  stage: now
+  category: Ethics, privacy and scope
+  section: Results, Variant Data; Figure 1A
+  confidence: candidate
+- id: PF-5
+  summary: Where the patient's fibroblasts and the control cells came from is not stated
+  detail: A fibroblast culture needs a skin biopsy, an invasive procedure on a child that the Clinical Methods do not list,
+    and the control cells have no source, donor age or consent basis. A reader cannot tell whether the biopsy was taken for
+    care or for research, which changes the ethics statement needed, and an unmatched adult or commercial control also bears
+    on the comparison.
+  action: State when and why the biopsy was taken, under which consent, and the source of the control cells (supplier or donor,
+    age, passage).
+  quote: Aminoacylation activity of CARS1 was assayed in fibroblast lysates of the patient and a control cell line.
+  severity: minor
+  stage: now
+  category: Ethics, privacy and scope
+  section: Methods, Enzyme Analysis
+  confidence: confirmed
+- id: PF-6
+  summary: The publisher encourages the CARE checklist for case reports
+  detail: 'Wiley''s publication ethics guidelines (https://authorservices.wiley.com/ethics-guidelines/index.html, last updated
+    July 2026, read 11 December 2026) say: ''Authors are encouraged to follow the CARE guidelines when preparing case reports.''
+    It is an encouragement, not a condition. The draft already has most CARE items; the ones it lacks are a timeline, the
+    patient''s or family''s perspective and the consent detail above. The journal''s own instructions for Clinical Reports
+    could not be read in this check.'
+  action: Once the journal is fixed, read its Clinical Report instructions and fill in the CARE checklist if it asks for one.
+  quote: null
+  severity: info
+  stage: journal
+  looked_in:
+  - Methods
+  - Results, Clinical Data
+  category: Ethics, privacy and scope
+  section: Whole manuscript
+  confidence: confirmed

@@ -1,0 +1,331 @@
+groups:
+  protein-in-yeast:
+    findings:
+    - EV-1
+    - SK-1
+    - FP-8
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  fibroblast-claim:
+    findings:
+    - SK-2
+    - EV-7
+    - SK-10
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  fibroblast-reporting:
+    findings:
+    - EV-8
+    - SK-3
+    - FP-5
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  exome-analysis:
+    findings:
+    - EV-9
+    - SK-4
+    - FP-11
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  classification:
+    findings:
+    - EV-11
+    - SK-7
+    - FP-9
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  variant-description:
+    findings:
+    - EV-14
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  microcephaly:
+    findings:
+    - SK-6
+    - FP-12
+    - EV-15
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  phenotype-expansion:
+    findings:
+    - SK-5
+    - EV-12
+    - EV-10
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  yeast-quantification:
+    findings:
+    - EV-3
+    - EV-4
+    - EV-5
+    - FP-6
+    - FP-7
+    - SK-11
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  neutral-control:
+    findings:
+    - EV-2
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  hair-characterisation:
+    findings:
+    - FP-13
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  brittle-hair-unique:
+    findings:
+    - SK-9
+    - FP-4
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  priority-claim:
+    findings:
+    - SK-8
+    - FP-1
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  table2-liver:
+    findings:
+    - FP-3
+    severity: optional
+    triage: polish
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  construct-count:
+    findings:
+    - EV-6
+    severity: optional
+    triage: polish
+    stage: writing
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  parents-and-cells:
+    findings:
+    - SK-13
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  gnomad-release:
+    findings:
+    - EV-13
+    - SK-12
+    - FP-10
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    hand_to: manuscript-integrity-check
+    placement: methods
+    cost: text
+  assay-recipe:
+    findings:
+    - EV-16
+    severity: optional
+    triage: polish
+    stage: now
+    route: fixable-in-text
+    hand_to: manuscript-integrity-check
+    placement: methods
+    cost: text
+  ethics-consent:
+    findings:
+    - SK-14
+    severity: major
+    triage: substance
+    stage: now
+    route: policy
+    hand_to: manuscript-policy-fit
+    cost: text
+findings:
+  EV-1:
+    verdict: confirmed
+    triage: substance
+    concern: No measurement of wild-type or variant CARS1 protein or transcript level in the yeast strains is described, and reduced expression, instability or misfolding in yeast is not named as an alternative; the Discussion sentence 'a complete loss‐of‐function effect for p.Arg370Trp *CARS1*' carries no 'in yeast' qualifier.
+  EV-2:
+    verdict: confirmed
+    triage: substance
+  EV-3:
+    verdict: confirmed
+    triage: substance
+  EV-4:
+    verdict: confirmed
+    triage: substance
+    concern: No reason is given for quantifying only the undiluted spots and only 'day 3 images' when 1:10 and 1:100 dilutions were spotted and plates were inspected 'after 3–5 days', and no data at the dilutions or at day 5 are shown.
+  EV-5:
+    verdict: confirmed
+    triage: substance
+  EV-6:
+    verdict: confirmed
+    triage: polish
+  EV-7:
+    verdict: confirmed
+    triage: substance
+    concern: The non-significant CARS1 mean is still worded as 'decreased' and 'similar to levels previously shown in Kuo et al.' while GARS1 at 80% of control is worded as 'similar to the control activity'; no CARS1-to-GARS1 comparison or test of it is reported, and the title and closing sentence are not limited to the yeast result.
+  EV-8:
+    verdict: confirmed
+    triage: substance
+  EV-9:
+    verdict: confirmed
+    triage: substance
+  EV-10:
+    verdict: confirmed
+    triage: substance
+  EV-11:
+    verdict: confirmed
+    triage: substance
+  EV-12:
+    verdict: confirmed
+    triage: substance
+  EV-13:
+    verdict: confirmed
+    triage: substance
+  EV-14:
+    verdict: confirmed
+    triage: substance
+  EV-15:
+    verdict: confirmed
+    triage: substance
+  EV-16:
+    verdict: confirmed
+    triage: polish
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    concern: CARS1 protein level in the transformed yeast is not measured for any construct, instability or misfolding in yeast is not named as an alternative, and the Abstract keeps 'a complete loss‐of‐function effect' for p.Arg370Trp.
+  SK-2:
+    verdict: confirmed
+    triage: substance
+    concern: The Abstract does not mention that a fibroblast aminoacylation assay was done or that it was inconclusive, and the title states loss of function without limiting it to yeast.
+  SK-3:
+    verdict: confirmed
+    triage: substance
+  SK-4:
+    verdict: confirmed
+    triage: substance
+  SK-5:
+    verdict: confirmed
+    triage: substance
+  SK-6:
+    verdict: confirmed
+    triage: substance
+  SK-7:
+    verdict: confirmed
+    triage: substance
+  SK-8:
+    verdict: confirmed
+    triage: misread-risk
+  SK-9:
+    verdict: confirmed
+    triage: substance
+  SK-10:
+    verdict: confirmed
+    triage: substance
+    concern: The closing sentence still says the data 'supports the hypothesis that a depletion in ARS function leads to the recessive disease phenotypes', although the yeast assay tests each allele singly and the patient-cell measurement was not significant.
+  SK-11:
+    verdict: confirmed
+    triage: substance
+    concern: The unit of replication entering the ANOVA is not stated (Methods give constructs, 'three experimental replicates' and 'two to four colonies ... per experiment', then 'Replicates were averaged to get final values'); the dilution series is not shown or quantified; whether compared spots shared an image is not stated; and no effect size is given in the text.
+  SK-12:
+    verdict: confirmed
+    triage: substance
+  SK-13:
+    verdict: confirmed
+    triage: substance
+  SK-14:
+    verdict: confirmed
+    triage: substance
+  FP-1:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The sentence counts earlier reports ('second report') and the paper describes no search of the literature or of variant databases, with a date, that would support the count. The later report the referee named (Sanders et al. 2025) appeared after this manuscript's last clinical date and is not an omission; the dominant CARS1 family (Liu et al. 2024) is a different disease mechanism and bears only on how the sentence is worded.
+    change_my_mind: A dated search statement, or the count dropped ('a further patient with biallelic CARS1 variants').
+    verdict_evidence: 'Downgraded under the fairness rule on later work: the Abstract reads ''This study is the second report of pathogenic CARS1 variants'' and the Results date the patient ''As of March 2024'', while the report named is from 2025. The defender found no search statement in the Abstract, Background, Methods or Discussion, so the part that stands is the unsupported count.'
+  FP-3:
+    verdict: confirmed
+    triage: polish
+  FP-4:
+    verdict: confirmed
+    triage: substance
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    concern: The number of replicates and of control lines, individual values, a control reference range and the CARS1 result relative to GARS1 in the same lysate are not given in the text; Methods name 'a control cell line' while Results say 'controls'; and the title is not limited to the yeast result.
+  FP-6:
+    verdict: confirmed
+    triage: substance
+    concern: The 1:10 and 1:100 dilutions described in Methods are neither shown nor quantified, the quantification uses only undiluted spots after an 'auto' brightness/contrast adjustment, and no effect size for p.Arg341His is given in the text.
+  FP-7:
+    verdict: confirmed
+    triage: substance
+  FP-8:
+    verdict: confirmed
+    triage: substance
+    concern: Expression or accumulation of the variant human protein in yeast is not measured, and the Abstract and Discussion state a 'complete loss‐of‐function effect' for p.Arg370Trp without saying that the degree of loss in human cells is not established.
+  FP-9:
+    verdict: confirmed
+    triage: substance
+  FP-10:
+    verdict: confirmed
+    triage: substance
+  FP-11:
+    verdict: confirmed
+    triage: substance
+  FP-12:
+    verdict: confirmed
+    triage: substance
+  FP-13:
+    verdict: confirmed
+    triage: substance
