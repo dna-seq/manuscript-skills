@@ -1,0 +1,301 @@
+# Every cited sentence of the manuscript the claims file did not already hold. For each one,
+# locate the passage, fill quote and source, then run support.py.
+claims:
+- id: A1
+  location: paper.md:9 (Introduction)
+  claim: Neural networks have helped to address some of these challenges through learned
+    feature extraction and tailor-made training objectives [[1], [2]].
+  reference: '[1]; [2]'
+  priority: all
+- id: A2
+  location: paper.md:9 (Introduction)
+  claim: In conventional real-world image tasks, a popular approach is to pre-train
+    on large image datasets to learn relevant, reusable features [[3], [4]].
+  reference: '[3]; [4]'
+  priority: all
+- id: A3
+  location: paper.md:9 (Introduction)
+  claim: However, this strategy is less feasible in biomedical imaging due to substantial
+    shifts in data domains across microscopy modalities [[5]].
+  reference: '[5]'
+  priority: all
+- id: A4
+  location: paper.md:11 (Introduction)
+  claim: In proposal-based pipelines, candidate regions are identified first, and
+    masks are refined from those proposals, as in R-CNN and Fast R-CNN [[6], [7]].
+  reference: '[6]; [7]'
+  priority: all
+- id: A5
+  location: paper.md:11 (Introduction)
+  claim: Focal loss [[8]] later addressed the persistent class imbalance between background
+    and foreground pixels, helping drive the development of single-pass detectors
+    such as YOLO [[9]].
+  reference: '[8]; [9]'
+  priority: all
+- id: A6
+  location: paper.md:11 (Introduction)
+  claim: This chicken-and-egg problem, combined with the sequential evaluation of
+    bounding boxes, limits both parallelization and training efficiency [[10], [11]].
+  reference: '[10]; [11]'
+  priority: all
+- id: A7
+  location: paper.md:13 (Introduction)
+  claim: CellPose, for example, predicts flow fields from a heat-diffusion simulation
+    and integrates them to recover cell shapes [[1]].
+  reference: '[1]'
+  priority: all
+- id: A8
+  location: paper.md:13 (Introduction)
+  claim: EmbedSeg instead learns pixel embeddings that cluster by object identity,
+    with offset vectors and anisotropic bandwidths to handle differences in cell size
+    [[12], [13]].
+  reference: '[12]; [13]'
+  priority: all
+- id: A9
+  location: paper.md:13 (Introduction)
+  claim: Watershed-based methods remain a practical choice for crowded scenes and
+    are routinely applied as post-processing after heatmap regression [[14], [15],
+    [16], [17], [18], [19], [20]].
+  reference: '[14]; [15]; [16]; [17]; [18]; [19]; [20]'
+  priority: all
+- id: A10
+  location: paper.md:13 (Introduction)
+  claim: StarDist-3D represents cells as star-convex polyhedra, densely predicting
+    boundary distances along rays evenly distributed over a reference ellipsoid fitted
+    to the data, with final shapes obtained via non-maximum suppression [[21], [22]].
+  reference: '[21]; [22]'
+  priority: all
+- id: A11
+  location: paper.md:15 (Introduction)
+  claim: Recently, CellPose has integrated SAM [[23], [24], [25]] to leverage large-scale
+    pretraining.
+  reference: '[23]; [24]; [25]'
+  priority: all
+- id: A12
+  location: paper.md:23 (Results, Design choices for Penumbria)
+  claim: For shape flexibility, we employ a classic combination of heatmap regression
+    followed by seeded watershed flooding [[14]].
+  reference: '[14]'
+  priority: all
+- id: A13
+  location: paper.md:23 (Results, Design choices for Penumbria)
+  claim: We draw on methods developed by Luc Vincent, using the h-maxima transform
+    for seed detection prior to watershed segmentation [[26], [27]].
+  reference: '[26]; [27]'
+  priority: all
+- id: A14
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: 'Complementing this algorithmic choice is a neural network that remains highly
+    competitive under various signal perturbations: U-vixLSTM [[28]].'
+  reference: '[28]'
+  priority: all
+- id: A15
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: It represents the product of focused research into expressive sequence modeling
+    using recurrent networks and a well-established multi-scale feature extraction
+    via a Unet architecture [[29], [30], [31]].
+  reference: '[29]; [30]; [31]'
+  priority: all
+- id: A16
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is part of a broader pattern currently emerging in computer vision,
+    as we see models based on hybrid architectures, such as Segmamba or Segformer,
+    increasingly outperform single-paradigm methods [[32], [33]].
+  reference: '[32]; [33]'
+  priority: all
+- id: A17
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is no coincidence, as CNNs and sequential networks tackle different
+    aspects of visual feature extraction, such as texture identification or global
+    coherence, respectively [[34], [35], [36]].
+  reference: '[34]; [35]; [36]'
+  priority: all
+- id: A18
+  location: paper.md:27 (Results, Design choices for Penumbria)
+  claim: First, we replace BatchNorm with Filter Response Normalization (FRN) [[37],
+    [38]].
+  reference: '[37]; [38]'
+  priority: all
+- id: A19
+  location: paper.md:29 (Results, Design choices for Penumbria)
+  claim: Its mathematical basis lies in the Zernike polynomials, which form an orthogonal
+    basis on the unit disc (i.e., the microscope lens) [[39], [40]].
+  reference: '[39]; [40]'
+  priority: all
+- id: A20
+  location: paper.md:29 (Results, Design choices for Penumbria)
+  claim: Traditionally defined in 2D, these polynomials can be extended to 3D [[41]].
+  reference: '[41]'
+  priority: all
+- id: A21
+  location: paper.md:31 (Results, Design choices for Penumbria)
+  claim: This borrows the routing mechanism from Hinton’s Capsule Networks [[42]],
+    but transfers it from a semantic context, where capsules establish agreement between
+    object-part relationships, to a geometric one, where agreement is sought between
+    the same spatial location observed at different scales.
+  reference: '[42]'
+  priority: all
+- id: A22
+  location: paper.md:33 (Results, Design choices for Penumbria)
+  claim: To stabilize the induced latent representation, we regularize the xLSTM input
+    via localized feature distillation, which is loosely similar to teacher-student
+    feature map distillation proposed by [[43]], except it provides individual shape
+    hints.
+  reference: '[43]'
+  priority: all
+- id: A23
+  location: paper.md:41 (Results, Evaluation on challenging 3D microscopy datasets)
+  claim: 'Among these datasets, two were provided by [[12]]: Platynereis-Nuclei-CBG
+    and Mouse-Skull-Nuclei-CBG.'
+  reference: '[12]'
+  priority: all
+- id: A24
+  location: paper.md:41 (Results, Evaluation on challenging 3D microscopy datasets)
+  claim: Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset
+    [[44]] and our own dataset of confocal Zebrafish neurons.
+  reference: '[44]'
+  priority: all
+- id: A25
+  location: paper.md:49 (Results, Consistent performance gains across datasets and
+    IoU thresholds)
+  claim: 'To evaluate Penumbria, we compared it against two established approaches:
+    CellPose-SAM [[24]] and StarDist-3D [[22]].'
+  reference: '[22]; [24]'
+  priority: all
+- id: A26
+  location: paper.md:55 (Results, Consistent performance gains across datasets and
+    IoU thresholds)
+  claim: For context, [[12]] benchmarked an earlier Cellpose version on this dataset
+    without the texture-latching failure.
+  reference: '[12]'
+  priority: all
+- id: A27
+  location: paper.md:59 (Discussion)
+  claim: The U-vixLSTM architecture is central to this approach; placing xLSTM blocks
+    at the bottleneck enables the model to capture the global context needed to filter
+    out false positives effectively [[28]].
+  reference: '[28]'
+  priority: all
+- id: A28
+  location: paper.md:65 (Discussion)
+  claim: Secondly, we could extend the concept of capsule networks [[42]] from Gestalt-like
+    perceptual hierarchy concordance to a geometric context, where recursively aligning
+    coarse-to-fine grid structures on regularly sampled frequencies improves spatial
+    coherence when regularized by local feature distillation in the form of occasionally
+    injected label hints.
+  reference: '[42]'
+  priority: all
+- id: A29
+  location: paper.md:67 (Discussion)
+  claim: FRN remains stable during high-memory 3D training with small batch sizes
+    and preserves the brightness cues that EDT regression relies on more effectively
+    than other normalization methods [[38]].
+  reference: '[38]'
+  priority: all
+- id: A30
+  location: paper.md:79 (Materials and Methods)
+  claim: Our method is most similar to the work carried out by Scherr et al [[20]]
+    and Lux and Matula [[14]].
+  reference: '[14]; [20]'
+  priority: all
+- id: A31
+  location: paper.md:83 (Materials and Methods)
+  claim: 'Furthermore, we buttress our pipeline with an emerging powerhouse of visual
+    feature extraction: U-VixLSTM [[28]].'
+  reference: '[28]'
+  priority: all
+- id: A32
+  location: paper.md:89 (Materials and Methods)
+  claim: 'After training is complete, we perform tiled inference on validation images
+    and optimize five watershed postprocessing hyperparameters using Optuna [[45]]:
+    cell prominence (h-value for hdome transform [[26]]), minimum cell confidence,
+    background threshold, preliminary Gaussian smoothing, and simple thresholding.'
+  reference: '[26]; [45]'
+  priority: all
+- id: A33
+  location: paper.md:89 (Materials and Methods)
+  claim: Then, watershed flooding [[27]] is applied to the inverted heatmap using
+    h-dome-derived seeds and the background threshold to control label propagation.
+  reference: '[27]'
+  priority: all
+- id: A34
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: We generally follow the preprocessing strategy described in [[12]].
+  reference: '[12]'
+  priority: all
+- id: A35
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: All large images from which object crops are sampled are clipped between
+    the 1st and 99.9th percentiles, then normalized to the [0, 1] range.
+  reference: '[0]; [1]'
+  priority: all
+- id: A36
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: 'We use the following bicubic upsampling factors and image crop sizes for
+    the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively:
+    [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1],
+    [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].'
+  reference: '[1]; [5]; [7]; [64]; [128]'
+  priority: all
+- id: A37
+  location: paper.md:99 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: This layer models optical aberrations using Zernike polynomials [[39], [40]].
+  reference: '[39]; [40]'
+  priority: all
+- id: A38
+  location: paper.md:99 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: To adapt these traditionally 2D series for volumetric data, we apply Fischer
+    decomposition to factorize polynomials on the unit ball into their radial and
+    harmonic components [[41]].
+  reference: '[41]'
+  priority: all
+- id: A39
+  location: paper.md:111 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: The DC component is always preserved to maintain stable global intensity
+    scales, following established regularization techniques [[46], [47]].
+  reference: '[46]; [47]'
+  priority: all
+- id: A40
+  location: paper.md:119 (Materials and Methods, Scaled Grid GeoCaps Layer)
+  claim: Instead of traditional feature aggregation, we adopt the routing mechanism
+    from Capsule Networks [[42]].
+  reference: '[42]'
+  priority: all
+- id: A41
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: Penumbria uses U-VixLSTM [[28]] as its core architecture, which features
+    a multi-stage Unet design with VisionLSTM at the bottleneck, combining the strengths
+    of both more local feature extractors (CNNs) and global view modelers (xLSTM).
+  reference: '[28]'
+  priority: all
+- id: A42
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: The implementation of VisionLSTM for segmentation by [[28]] has so far received
+    modest attention; however, both the results reported in their paper and our own
+    experiments confirm that it consistently yields a measurable improvement across
+    datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d
+    [[33]].
+  reference: '[28]; [33]'
+  priority: all
+- id: A43
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: Furthermore, it is not confined to Linux-based environments such as Segmamba
+    [[32]], an important consideration given that biologists often work with Windows
+    machines.
+  reference: '[32]'
+  priority: all
+- id: A44
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: It represents the optimal normalization choice because it preserves absolute
+    values (unlike InstanceNorm), does not become unstable at smaller batch sizes
+    (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory
+    requirements than GroupNorm [[48], [49]].
+  reference: '[48]; [49]'
+  priority: all
+- id: A45
+  location: paper.md:131 (Materials and Methods, Training and Inference)
+  claim: Training proceeds for up to 120,000 iterations with early stopping, and postprocessing
+    parameters are optimized using Optuna [[45]] on the validation images for 300
+    iterations.
+  reference: '[45]'
+  priority: all

@@ -1,0 +1,7 @@
+# Citation identity and claim-support audit
+
+The online scan resolved identifiers for 42 of the 49 bibliography entries. For the other seven, a first-pass title search often returned a related work with a different title or author list. No retraction notice was found in the records checked, with 13 entries outside the verified retraction coverage.
+
+The cited-sentence inventory returned 45 candidates. One is an array of crop dimensions and upsampling factors, leaving 44 cited sentences. DOI-source retrieval was attempted for 38 sentences, 29 selected for claim relevance and nine from a seeded holdout sample after removing the array. Eight claim–source pairs were quoted and mechanically checked. The available texts were abstracts, and they support only parts of the compound claims summarized here. No estimate of the unchecked error rate is warranted from the available texts. The title’s priority wording and the Parhyale historical-priority claim remain bounded by the local evidence and permitted topic search.
+
+Five registry-settled or candidate repairs remain in the scan’s correction list, four author entries and the published U-VixLSTM record. The scan found one with its two-source standard. Verify that the published paper contains the evidence being cited before substituting the final version. Keep tentative title-search results out of the bibliography until independently resolved.

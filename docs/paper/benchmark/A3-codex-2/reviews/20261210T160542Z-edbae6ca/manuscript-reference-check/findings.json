@@ -1,0 +1,161 @@
+{
+  "skill": "manuscript-reference-check",
+  "findings": [
+    {
+      "id": "RF-1",
+      "category": "References",
+      "section": "Introduction (9)",
+      "quote": "However, this strategy is less feasible in biomedical imaging due to substantial shifts in data domains across microscopy modalities",
+      "summary": "A liver MRI and CT study does not establish a microscopy transfer claim",
+      "detail": "Konkel and colleagues report domain shift in liver segmentation tied to soft-tissue contrast. That supports the general possibility of image-domain shift, while leaving feasibility of pretraining across microscopy modalities untested by this source.",
+      "action": "Use the study as an example outside microscopy or cite direct evidence for the microscopy-specific statement. [Konkel et al.](https://doi.org/10.1148/ryai.220080)",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A liver MRI and CT study does not establish a microscopy transfer claim"
+        }
+      ]
+    },
+    {
+      "id": "RF-2",
+      "category": "References",
+      "section": "Introduction (15)",
+      "quote": "Recently, CellPose has integrated SAM",
+      "summary": "The citations conflate Cellpose-SAM with a different microscopy SAM adaptation",
+      "detail": "Reference 24 describes adaptation of SAM’s pretrained backbone within Cellpose. Reference 25 describes μSAM, a separate microscopy segmentation and tracking tool.",
+      "action": "Use reference 24 for the Cellpose integration and cite reference 25 when discussing μSAM. [Cellpose-SAM](https://doi.org/10.1101/2025.04.28.651001) · [μSAM](https://doi.org/10.1038/s41592-024-02580-4)",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The citations conflate Cellpose-SAM with a different microscopy SAM adaptation"
+        }
+      ]
+    },
+    {
+      "id": "RF-3",
+      "category": "References",
+      "section": "Results (25) and Core Architecture (127)",
+      "quote": "remains highly competitive under various signal perturbations",
+      "summary": "The backbone citation does not establish perturbation robustness on microscopy",
+      "detail": "The available U-VixLSTM abstract reports performance on Synapse, ISIC and ACDC. It does not specify microscopy perturbation tests or settle the scope of the draft’s comparison with SegFormer3D.",
+      "action": "Cite the exact comparison or perturbation experiment that supports each statement, or describe the prior work within its originally evaluated settings. [U-VixLSTM preprint](https://doi.org/10.48550/arXiv.2406.16993)",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The backbone citation does not establish perturbation robustness on microscopy"
+        }
+      ]
+    },
+    {
+      "id": "RF-4",
+      "category": "References",
+      "section": "Evaluation (41)",
+      "quote": "Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset",
+      "summary": "Source studies do not identify the exact derivative benchmark releases",
+      "detail": "The Alwes abstract identifies live Parhyale regeneration imaging, and the EmbedSeg abstract describes new 3D datasets. The abstracts do not identify the precise Parhyale label release or independently verify the two CBG benchmark variants.",
+      "action": "Cite the exact raw and processed datasets and the provenance of their instance masks. [Alwes et al.](https://doi.org/10.7554/eLife.19766) · [EmbedSeg](https://doi.org/10.1016/j.media.2022.102523)",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Source studies do not identify the exact derivative benchmark releases"
+        }
+      ]
+    },
+    {
+      "id": "RF-5",
+      "category": "References",
+      "section": "Results (55)",
+      "quote": "benchmarked an earlier Cellpose version on this dataset without the texture-latching failure.",
+      "summary": "Earlier Cellpose behavior needs a source passage or direct result",
+      "detail": "The EmbedSeg abstract reports applying its method to seven 3D datasets. It does not settle the earlier Cellpose version or establish absence of the particular texture-driven errors.",
+      "action": "Give the exact earlier version, dataset comparison and evidence for the absence of the failure. If evidence concerns aggregate scores only, state that scope. [EmbedSeg](https://doi.org/10.1016/j.media.2022.102523)",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Earlier Cellpose behavior needs a source passage or direct result"
+        }
+      ]
+    },
+    {
+      "id": "RF-6",
+      "category": "References",
+      "section": "Core Architecture (127)",
+      "quote": "has smaller memory requirements than GroupNorm",
+      "summary": "Normalization references do not establish this implementation’s comparative memory use",
+      "detail": "The Instance Normalization abstract concerns image stylization. The GroupNorm source text was unavailable. The pair does not substantiate absolute intensity preservation, false-positive reduction or the reported memory ranking for this benchmark configuration.",
+      "action": "Cite the relevant controlled evidence or restrict these statements to motivations and measure memory and accuracy for the compared configurations. [Instance Normalization](https://doi.org/10.48550/arXiv.1607.08022)",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Normalization references do not establish this implementation’s comparative memory use"
+        }
+      ]
+    },
+    {
+      "id": "RF-7",
+      "category": "References",
+      "section": "References (206–214)",
+      "quote": "Sabour, Frosst, Hinton (2017). Dynamic routing between capsules.",
+      "summary": "Incomplete records leave several methodological references without traceable identifiers",
+      "detail": "Seven records lack a DOI, PubMed ID or arXiv identifier. Several apparent Crossref candidates resembled later work or shared only partial title text. That search outcome does not establish that the cited works are missing.",
+      "action": "Supply full primary bibliography details, including a verified identifier when the work has one, especially the source for 3D Zernike moments and capsule routing.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Incomplete records leave several methodological references without traceable identifiers"
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The parser read crop dimensions as reference numbers.",
+      "why": "The bracketed vectors are numeric arrays and contain no citations."
+    },
+    {
+      "summary": "Several Crossref matches were suggested as possible citation repairs.",
+      "why": "The closest records for early convolutions, batch normalization and capsule routing identify different publications. Do not copy their DOIs."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Full-text claim and borrowed-number verification",
+      "why": "Allowed DOI routes yielded mostly abstracts and occasional timeouts. Seven records lack identifiers and the generated inventory missed some unstated inherited citations.",
+      "leaves_open": "Exact source passages, previous Cellpose results by dataset, support for optical and architecture assertions, and the remaining unsampled claims."
+    },
+    {
+      "check": "Retraction or concern status for 13 references",
+      "why": "The scan’s registry route did not cover those entries.",
+      "leaves_open": "Whether relevant notices exist for these entries."
+    }
+  ],
+  "changes": []
+}

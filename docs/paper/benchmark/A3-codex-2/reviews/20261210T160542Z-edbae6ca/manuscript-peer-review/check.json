@@ -1,0 +1,1548 @@
+{
+  "manuscript": "paper.md",
+  "supplements": [],
+  "unreadable": {},
+  "stage": "seat findings",
+  "summary": {
+    "findings": 14,
+    "pass": 14,
+    "fail": 0,
+    "not_assessed": 0,
+    "groups": 14,
+    "seats": 3,
+    "strengths": 6,
+    "strengths_not_anchored": 0,
+    "reports": 3,
+    "reports_failed": 0
+  },
+  "panel": [
+    "practitioner",
+    "skeptic",
+    "software-methods"
+  ],
+  "findings": [
+    {
+      "id": "SW-1",
+      "seat": "software-methods",
+      "location": "Results, Consistent performance gains",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Recommended baseline settings are compared with dataset-specific search over five watershed settings for 300 iterations. The available text does not show comparable validation-based tuning for the baselines, including StarDist scale, anisotropy and memory settings and Cellpose-SAM adaptation and 3D assembly.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 49,
+        "end_line": 49,
+        "start": 13349,
+        "end": 13440,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The baseline methods were trained with their recommended settings (supplementary Material)."
+      },
+      "defence": null,
+      "quote_text": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SW-2",
+      "seat": "software-methods",
+      "location": "Methods, Scaled Grid GeoCaps Layer",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The auxiliary shape hints and SGG routing move together, so this improvement cannot be attributed to spatial routing. A matched backbone and postprocessing baseline, and tests that isolate routing and hints on the same folds, would show which added complexity is warranted.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 123,
+        "end_line": 123,
+        "start": 32189,
+        "end": 32305,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] we found that **the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset**, while results for [...]"
+      },
+      "defence": null,
+      "quote_text": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SW-3",
+      "seat": "software-methods",
+      "location": "Materials and Methods, Training and Inference",
+      "kind": "absence",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "I cannot reconstruct which acquisition, animal, volume or patches belonged to each fold, or tell whether all choices of features and postprocessing were made without using test volumes. The headline ranking requires identifiable test units.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 131,
+        "end_line": 131,
+        "start": 34705,
+        "end": 34821,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against."
+      },
+      "defence": null,
+      "quote_text": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "looked_in": [
+        "Evaluation on challenging 3D microscopy datasets",
+        "Data preprocessing",
+        "Training and Inference",
+        "Code availability"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SW-4",
+      "seat": "software-methods",
+      "location": "Abstract and Methods",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The primary morphological reconstruction route and auxiliary fully GPU threshold route are distinct. I cannot infer the runtime or memory cost of obtaining the reported headline performance from the description of the GPU alternative.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 5,
+        "end_line": 5,
+        "start": 788,
+        "end": 823,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and **permitting end-to-end GPU inference**."
+      },
+      "defence": null,
+      "quote_text": "permitting end-to-end GPU inference",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "location": "Abstract; Results, Platy-CBG",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "One of the four comparisons uses zero-shot Cellpose-SAM after fine-tuning produced many false positives. Selecting the displayed operating mode after observing failures makes the pooled claim hard to interpret and the abstract hides the change in conditions.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 5,
+        "end_line": 5,
+        "start": 1548,
+        "end": 1594,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] selected to probe the limits of existing methods, **Penumbria outperforms Cellpose-SAM on all four** and StarDist-3D on three, with comparable accuracy on [...]"
+      },
+      "defence": null,
+      "quote_text": "Penumbria outperforms Cellpose-SAM on all four",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "location": "Results, Evaluation",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "This is a fixed-threshold detection score and the name alone does not identify a confidence-ranked precision–recall integration. Different one-to-one matching and image/fold weighting rules can change the ranking and relative lead.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 45,
+        "end_line": 45,
+        "start": 12671,
+        "end": 12797,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives."
+      },
+      "defence": null,
+      "quote_text": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "location": "Discussion, Global Zernike Layer",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "An improvement on the segmentation objective need not recover the microscope aberration. The text does not compare inferred phase with known shifts or PSFs, and phase-only operations cannot by themselves reverse arbitrary contrast loss.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 61,
+        "end_line": 61,
+        "start": 16493,
+        "end": 16548,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] of a Global Zernike Layer at the input stage **provides a learnable correction for optical aberrations**, as an ablation analysis demonstrated small but [...]"
+      },
+      "defence": null,
+      "quote_text": "provides a learnable correction for optical aberrations",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "location": "Abstract",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "A thresholded IoU match can preserve object detection while shifting small structures or specific membrane segments. No result validates boundary displacement or localization in physical units or on membrane-labeled targets.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 5,
+        "end_line": 5,
+        "start": 1750,
+        "end": 1886,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization."
+      },
+      "defence": null,
+      "quote_text": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "new-data",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "location": "Figure 2 caption; Results, Evaluation",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Dispersion across images does not show the uncertainty in a difference between two methods on the same images, and thresholds reuse the same masks. The 9.5% and small ablation gains could be driven by a few volumes or splits.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 37,
+        "end_line": 37,
+        "start": 11267,
+        "end": 11328,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Shaded regions indicate one standard deviation across images."
+      },
+      "defence": null,
+      "quote_text": "Shaded regions indicate one standard deviation across images.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Materials and Methods, Data preprocessing",
+      "kind": "absence",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "I cannot tell how volumes were sampled, what constitutes the edge of a neuron in the nuclear signal, or how dim, touching and truncated cells were annotated and adjudicated. These choices matter most at the stricter overlaps and determine what I can learn from the new reference data.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 95,
+        "end_line": 95,
+        "start": 25915,
+        "end": 26026,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] we incorporate **our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy**, which pose particular [...]"
+      },
+      "defence": null,
+      "quote_text": "our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy",
+      "looked_in": [
+        "Abstract",
+        "Data preprocessing",
+        "Evaluation on challenging 3D microscopy datasets",
+        "Data availability"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "location": "Results, Consistent performance gains",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Both selected baselines differ materially from unconstrained native 3D segmentation. EmbedSeg, already cited as the source for two datasets, uses a native 3D embedding approach without a star-convex representation. A matched comparison would show whether this benefit is specific to the proposed pipeline or shared by an existing 3D alternative.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "Lalit, Tomancak and Jug, EmbedSeg: Embedding-based instance segmentation for biomedical microscopy data",
+          "identifier": "10.1016/j.media.2022.102523",
+          "status": "unverified"
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 49,
+        "end_line": 49,
+        "start": 13254,
+        "end": 13348,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "To evaluate Penumbria, **we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]].**"
+      },
+      "defence": null,
+      "quote_text": "we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]].",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "location": "Results, Evaluation; Discussion",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The transfer from annotation to routine use depends on distinguishing nuclei from whole-cell boundaries and on what happens without labels for the next microscopy setup. Dataset-specific training and tuning show fit to these data, while leaving portability to new labeled volumes or other stains uncertain.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 41,
+        "end_line": 41,
+        "start": 11506,
+        "end": 11579,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "**The datasets cover multiple imaging modalities, cell types, and densities**, and include cells with eccentric shapes, anisotropic resolution, and intracellular [...]"
+      },
+      "defence": null,
+      "quote_text": "The datasets cover multiple imaging modalities, cell types, and densities",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Abstract; Methods, Training and Inference",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Methods name the two GPUs but give no elapsed time or peak memory for training, validation search, or inference on a specified volume. A lab cannot tell whether the training and deployment burden is feasible on its own workstation.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 5,
+        "end_line": 5,
+        "start": 1984,
+        "end": 2037,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes, **on which Penumbria can be easily and quickly trained.**"
+      },
+      "defence": null,
+      "quote_text": "on which Penumbria can be easily and quickly trained.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "location": "Data availability",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The release statement gives no data locator and describes six images against seven volumes in the main text. This prevents a prospective user from identifying the exact training or benchmark package.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 141,
+        "end_line": 141,
+        "start": 36614,
+        "end": 36675,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "6 annotated images of confocal h2bgcamp neurons in zebrafish."
+      },
+      "defence": null,
+      "quote_text": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    }
+  ],
+  "groups": [
+    {
+      "findings": [
+        "SW-4"
+      ],
+      "seats": [
+        "software-methods"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:5"
+      ],
+      "locations": [
+        "Abstract and Methods"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The primary morphological reconstruction route and auxiliary fully GPU threshold route are distinct. I cannot infer the runtime or memory cost of obtaining the reported headline performance from the description of the GPU alternative.",
+      "concern_from": "SW-4",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SW-4",
+          "location": "Abstract and Methods",
+          "file": "paper.md",
+          "line": 5,
+          "excerpt": "[...] as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and **permitting end-to-end GPU inference**."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G1"
+    },
+    {
+      "findings": [
+        "SK-1"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:5"
+      ],
+      "locations": [
+        "Abstract; Results, Platy-CBG"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "One of the four comparisons uses zero-shot Cellpose-SAM after fine-tuning produced many false positives. Selecting the displayed operating mode after observing failures makes the pooled claim hard to interpret and the abstract hides the change in conditions.",
+      "concern_from": "SK-1",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-1",
+          "location": "Abstract; Results, Platy-CBG",
+          "file": "paper.md",
+          "line": 5,
+          "excerpt": "[...] selected to probe the limits of existing methods, **Penumbria outperforms Cellpose-SAM on all four** and StarDist-3D on three, with comparable accuracy on [...]"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G2"
+    },
+    {
+      "findings": [
+        "SK-4"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:5"
+      ],
+      "locations": [
+        "Abstract"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "A thresholded IoU match can preserve object detection while shifting small structures or specific membrane segments. No result validates boundary displacement or localization in physical units or on membrane-labeled targets.",
+      "concern_from": "SK-4",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-4",
+          "location": "Abstract",
+          "file": "paper.md",
+          "line": 5,
+          "excerpt": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "new-data"
+      ],
+      "hand_to": [],
+      "group": "G3"
+    },
+    {
+      "findings": [
+        "FP-4"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:5"
+      ],
+      "locations": [
+        "Abstract; Methods, Training and Inference"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The Methods name the two GPUs but give no elapsed time or peak memory for training, validation search, or inference on a specified volume. A lab cannot tell whether the training and deployment burden is feasible on its own workstation.",
+      "concern_from": "FP-4",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-4",
+          "location": "Abstract; Methods, Training and Inference",
+          "file": "paper.md",
+          "line": 5,
+          "excerpt": "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes, **on which Penumbria can be easily and quickly trained.**"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G4"
+    },
+    {
+      "findings": [
+        "SK-5"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:37"
+      ],
+      "locations": [
+        "Figure 2 caption; Results, Evaluation"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Dispersion across images does not show the uncertainty in a difference between two methods on the same images, and thresholds reuse the same masks. The 9.5% and small ablation gains could be driven by a few volumes or splits.",
+      "concern_from": "SK-5",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-5",
+          "location": "Figure 2 caption; Results, Evaluation",
+          "file": "paper.md",
+          "line": 37,
+          "excerpt": "Shaded regions indicate one standard deviation across images."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G5"
+    },
+    {
+      "findings": [
+        "FP-3"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:41"
+      ],
+      "locations": [
+        "Results, Evaluation; Discussion"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The transfer from annotation to routine use depends on distinguishing nuclei from whole-cell boundaries and on what happens without labels for the next microscopy setup. Dataset-specific training and tuning show fit to these data, while leaving portability to new labeled volumes or other stains uncertain.",
+      "concern_from": "FP-3",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-3",
+          "location": "Results, Evaluation; Discussion",
+          "file": "paper.md",
+          "line": 41,
+          "excerpt": "**The datasets cover multiple imaging modalities, cell types, and densities**, and include cells with eccentric shapes, anisotropic resolution, and intracellular [...]"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G6"
+    },
+    {
+      "findings": [
+        "SK-2"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:45"
+      ],
+      "locations": [
+        "Results, Evaluation"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "This is a fixed-threshold detection score and the name alone does not identify a confidence-ranked precision–recall integration. Different one-to-one matching and image/fold weighting rules can change the ranking and relative lead.",
+      "concern_from": "SK-2",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-2",
+          "location": "Results, Evaluation",
+          "file": "paper.md",
+          "line": 45,
+          "excerpt": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G7"
+    },
+    {
+      "findings": [
+        "FP-2"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:49"
+      ],
+      "locations": [
+        "Results, Consistent performance gains"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Both selected baselines differ materially from unconstrained native 3D segmentation. EmbedSeg, already cited as the source for two datasets, uses a native 3D embedding approach without a star-convex representation. A matched comparison would show whether this benefit is specific to the proposed pipeline or shared by an existing 3D alternative.",
+      "concern_from": "FP-2",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-2",
+          "location": "Results, Consistent performance gains",
+          "file": "paper.md",
+          "line": 49,
+          "excerpt": "To evaluate Penumbria, **we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]].**"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G8"
+    },
+    {
+      "findings": [
+        "SW-1"
+      ],
+      "seats": [
+        "software-methods"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:49"
+      ],
+      "locations": [
+        "Results, Consistent performance gains"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Recommended baseline settings are compared with dataset-specific search over five watershed settings for 300 iterations. The available text does not show comparable validation-based tuning for the baselines, including StarDist scale, anisotropy and memory settings and Cellpose-SAM adaptation and 3D assembly.",
+      "concern_from": "SW-1",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SW-1",
+          "location": "Results, Consistent performance gains",
+          "file": "paper.md",
+          "line": 49,
+          "excerpt": "The baseline methods were trained with their recommended settings (supplementary Material)."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G9"
+    },
+    {
+      "findings": [
+        "SK-3"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:61"
+      ],
+      "locations": [
+        "Discussion, Global Zernike Layer"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "An improvement on the segmentation objective need not recover the microscope aberration. The text does not compare inferred phase with known shifts or PSFs, and phase-only operations cannot by themselves reverse arbitrary contrast loss.",
+      "concern_from": "SK-3",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-3",
+          "location": "Discussion, Global Zernike Layer",
+          "file": "paper.md",
+          "line": 61,
+          "excerpt": "[...] of a Global Zernike Layer at the input stage **provides a learnable correction for optical aberrations**, as an ablation analysis demonstrated small but [...]"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G10"
+    },
+    {
+      "findings": [
+        "FP-1"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:95"
+      ],
+      "locations": [
+        "Materials and Methods, Data preprocessing"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "I cannot tell how volumes were sampled, what constitutes the edge of a neuron in the nuclear signal, or how dim, touching and truncated cells were annotated and adjudicated. These choices matter most at the stricter overlaps and determine what I can learn from the new reference data.",
+      "concern_from": "FP-1",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-1",
+          "location": "Materials and Methods, Data preprocessing",
+          "file": "paper.md",
+          "line": 95,
+          "excerpt": "[...] we incorporate **our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy**, which pose particular [...]"
+        }
+      ],
+      "absences": [
+        {
+          "finding": "FP-1",
+          "location": "Materials and Methods, Data preprocessing",
+          "looked_in": [
+            "Abstract",
+            "Data preprocessing",
+            "Evaluation on challenging 3D microscopy datasets",
+            "Data availability"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G11"
+    },
+    {
+      "findings": [
+        "SW-2"
+      ],
+      "seats": [
+        "software-methods"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:123"
+      ],
+      "locations": [
+        "Methods, Scaled Grid GeoCaps Layer"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The auxiliary shape hints and SGG routing move together, so this improvement cannot be attributed to spatial routing. A matched backbone and postprocessing baseline, and tests that isolate routing and hints on the same folds, would show which added complexity is warranted.",
+      "concern_from": "SW-2",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SW-2",
+          "location": "Methods, Scaled Grid GeoCaps Layer",
+          "file": "paper.md",
+          "line": 123,
+          "excerpt": "[...] we found that **the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset**, while results for [...]"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G12"
+    },
+    {
+      "findings": [
+        "SW-3"
+      ],
+      "seats": [
+        "software-methods"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:131"
+      ],
+      "locations": [
+        "Materials and Methods, Training and Inference"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "I cannot reconstruct which acquisition, animal, volume or patches belonged to each fold, or tell whether all choices of features and postprocessing were made without using test volumes. The headline ranking requires identifiable test units.",
+      "concern_from": "SW-3",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SW-3",
+          "location": "Materials and Methods, Training and Inference",
+          "file": "paper.md",
+          "line": 131,
+          "excerpt": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "SW-3",
+          "location": "Materials and Methods, Training and Inference",
+          "looked_in": [
+            "Evaluation on challenging 3D microscopy datasets",
+            "Data preprocessing",
+            "Training and Inference",
+            "Code availability"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G13"
+    },
+    {
+      "findings": [
+        "FP-5"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:141"
+      ],
+      "locations": [
+        "Data availability"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The release statement gives no data locator and describes six images against seven volumes in the main text. This prevents a prospective user from identifying the exact training or benchmark package.",
+      "concern_from": "FP-5",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-5",
+          "location": "Data availability",
+          "file": "paper.md",
+          "line": 141,
+          "excerpt": "6 annotated images of confocal h2bgcamp neurons in zebrafish."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G14"
+    }
+  ],
+  "strengths": [
+    {
+      "index": 1,
+      "seat": "software-methods",
+      "location": "Methods, Training and Inference",
+      "note": "Using common splits is the right foundation for paired comparisons.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 131,
+        "end_line": 131,
+        "start": 34705,
+        "end": 34821,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against."
+      },
+      "quote_text": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against."
+    },
+    {
+      "index": 2,
+      "seat": "software-methods",
+      "location": "Materials and Methods",
+      "note": "Selecting watershed thresholds on validation volumes is a sensible starting protocol.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 89,
+        "end_line": 89,
+        "start": 23895,
+        "end": 24014,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] is complete, **we perform tiled inference on validation images and optimize five watershed postprocessing hyperparameters using Optuna** [[45]]: cell [...]"
+      },
+      "quote_text": "we perform tiled inference on validation images and optimize five watershed postprocessing hyperparameters using Optuna"
+    },
+    {
+      "index": 3,
+      "seat": "skeptic",
+      "location": "Results, Consistent performance gains",
+      "note": "The tie is described with useful threshold-specific detail that a single mean could conceal.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 53,
+        "end_line": 53,
+        "start": 14360,
+        "end": 14472,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] profiles: **StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements**, which require [...]"
+      },
+      "quote_text": "StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements"
+    },
+    {
+      "index": 4,
+      "seat": "skeptic",
+      "location": "Results, Platy-CBG",
+      "note": "The paper discloses a baseline failure and repeated it rather than silently discarding it.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 55,
+        "end_line": 55,
+        "start": 15183,
+        "end": 15231,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We replicated this failure on multiple machines."
+      },
+      "quote_text": "We replicated this failure on multiple machines."
+    },
+    {
+      "index": 5,
+      "seat": "practitioner",
+      "location": "Methods, Data preprocessing",
+      "note": "Explicitly addressing axial sampling is useful for laboratories with anisotropic stacks.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 95,
+        "end_line": 95,
+        "start": 26761,
+        "end": 26862,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "**Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset**, for example, 7 for Parhyale and 5 for Platy-CBG."
+      },
+      "quote_text": "Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset"
+    },
+    {
+      "index": 6,
+      "seat": "practitioner",
+      "location": "Results, Evaluation",
+      "note": "The chosen settings cover several real failure modes that make throughput hard in practice.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 41,
+        "end_line": 41,
+        "start": 11585,
+        "end": 11717,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] and **include cells with eccentric shapes, anisotropic resolution, and intracellular features such as nuclei, chromatin, and invaginations** that can [...]"
+      },
+      "quote_text": "include cells with eccentric shapes, anisotropic resolution, and intracellular features such as nuclei, chromatin, and invaginations"
+    }
+  ],
+  "reports": [
+    {
+      "index": 1,
+      "seat": "software-methods",
+      "summary": "The manuscript presents an instance-segmentation system for 3D microscopy, with a regressed distance representation feeding a seeded watershed. The authors report a practical pipeline and substantial gains on selected datasets. The benchmark configuration and the combined ablations leave the source and reliability of the gains unresolved.",
+      "recommendations": [
+        {
+          "venue": "elife",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The comparison needs matched validation and transparent fold assignments, and the ablations do not identify which architecture changes contribute to the gains.",
+          "fit": null,
+          "rests_on": [
+            "SW-1",
+            "SW-2",
+            "SW-3"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    },
+    {
+      "index": 2,
+      "seat": "skeptic",
+      "summary": "The tool couples seeded watershed with a learned 3D distance map and reports performance on four deliberately varied datasets. The observed margins are promising, especially given the disclosed Parhyale tie and its threshold-specific trade-off. The headline ranking and mechanistic conclusions are stronger than the supplied comparisons support.",
+      "recommendations": [
+        {
+          "venue": "elife",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The comparison changes Cellpose-SAM mode across datasets and does not establish how robust the reported gains are. The biological and optical claims also outrun the measured outputs.",
+          "fit": null,
+          "rests_on": [
+            "SK-1",
+            "SK-2",
+            "SK-3",
+            "SK-4",
+            "SK-5"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    },
+    {
+      "index": 3,
+      "seat": "practitioner",
+      "summary": "The manuscript addresses a practical need in 3D fluorescence imaging by combining a shape-flexible instance reconstruction with a volumetric predictor. The selected datasets include difficult signal and geometry, and the draft reports useful gains. Adoption still requires a clearer account of what was annotated, where the data are, and when its comparison and resource claims apply.",
+      "recommendations": [
+        {
+          "venue": "elife",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The new zebrafish benchmark needs an identifiable, documented reference and the applicability claim needs a native 3D comparison or narrower wording.",
+          "fit": null,
+          "rests_on": [
+            "FP-1",
+            "FP-2",
+            "FP-3",
+            "FP-5"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    }
+  ],
+  "venues": [
+    "elife"
+  ],
+  "reports_missing": [],
+  "venues_missing": {},
+  "by_referee": null,
+  "criteria": {
+    "software-methods": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "Headline comparisons cannot be attributed to the methods when input, adaptation or tuning budgets differ across arms.",
+          "findings": [
+            "SW-1"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "Gains attributed to a mechanism need controls that separate it from backbone, training and postprocessing changes.",
+          "findings": [
+            "SW-2"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "A benchmark is irreproducible when its test manifest, evaluation code or fitted versions cannot identify a run.",
+          "findings": [
+            "SW-3"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "Architecture, hardware or throughput claims need a reproducible procedure and reference measurements.",
+          "findings": [
+            "SW-4"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    },
+    "skeptic": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "Headline superiority claims exceed the coverage and operating modes actually tested.",
+          "findings": [
+            "SK-1"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "Comparative conclusions hinge on a metric whose matching or sampling unit is ambiguous.",
+          "findings": [
+            "SK-2"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "A proposed causal mechanism is unsupported by direct measurements or a controlled intervention.",
+          "findings": [
+            "SK-3"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "A downstream biological claim substitutes a surrogate for the measurement a reader would use.",
+          "findings": [
+            "SK-4"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "Apparent reliability depends on pooling or variability summaries that can hide inconsistent paired effects.",
+          "findings": [
+            "SK-5"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    },
+    "practitioner": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "A laboratory cannot tell whether its specimens and labels fall within the validated use case.",
+          "findings": [
+            "FP-3"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "Lack of a specimen-level annotation and curation description prevents judgment of segmentation quality or portability.",
+          "findings": [
+            "FP-1"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "A claimed workflow improvement omits material hardware, training, or inference constraints.",
+          "findings": [
+            "FP-4"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "The comparison omits a practically relevant alternative for the same data and output or fails to reveal task-level failure modes.",
+          "findings": [
+            "FP-2"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "A new microscopy resource lacks the material needed for a reader to retrieve and reuse it.",
+          "findings": [
+            "FP-5"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    }
+  },
+  "ids": {
+    "unlinked": [],
+    "stage_prefix": []
+  }
+}

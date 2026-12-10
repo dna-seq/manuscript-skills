@@ -1,0 +1,4 @@
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp/seat-runtime.yc9JJUk7/tmp" (codex_home: AbsolutePathBuf("/tmp/seat-runtime.yc9JJUk7/tmp/manuscript-seat-xezpmwl1/codex-home"))
+2026-12-10T16:10:26.908277Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/seat-runtime.yc9JJUk7/tmp/manuscript-seat-xezpmwl1/workspace/venue.md:
+__venue_probe_no_match__
+2026-12-10T16:10:30.501093Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data

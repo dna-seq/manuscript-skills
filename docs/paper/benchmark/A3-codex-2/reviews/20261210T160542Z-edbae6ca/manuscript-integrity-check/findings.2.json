@@ -1,0 +1,301 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "Claims and evidence",
+      "section": "Abstract (5)",
+      "quote": "achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions in volumetric microscopy",
+      "summary": "The abstract generalizes beyond the evaluated comparators and settings",
+      "detail": "The study uses four selected datasets and two baseline families. The Results report a StarDist-3D tie and use zero-shot Cellpose-SAM on Platy-CBG after fine-tuning failed. Those conditions bound what the ranking establishes.",
+      "action": "In the abstract, identify the compared methods and the tested datasets and disclose the change of Cellpose-SAM mode beside the relevant result.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The abstract generalizes beyond the evaluated comparators and settings"
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Numbers and statistics",
+      "section": "Data availability (141), Abstract (5), Data preprocessing (95)",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "summary": "The released zebrafish image count differs from the benchmark volume count",
+      "detail": "The Abstract and Methods give seven volumes and 1,543 labels, while the availability statement gives six images. Whether the release omits a benchmark volume or uses a different counting unit is unresolved.",
+      "action": "Reconcile the inventory by specimen and volume, give the released and benchmark counts explicitly, and say which folds use any unavailable image.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The released zebrafish image count differs from the benchmark volume count"
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Claims and evidence",
+      "section": "Results (29), Adaptive Optical Preprocessing (101–115)",
+      "quote": "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain",
+      "summary": "Segmentation gains do not verify recovery of optical aberrations",
+      "detail": "The ablation described in Methods measures changes in segmentation scores, and the Figure 4 caption describes a synthetic illustration. Neither supplies measured aberrations, recovered corrections, or a reference PSF. Other effects of the learned filter could explain a score change.",
+      "action": "Describe the layer as adaptive frequency-domain preprocessing or show recovery under known aberrations and its effect on segmentation.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present the layer as a learned frequency-domain preprocessing module with a segmentation ablation.",
+        "Validate optical correction under known aberrations and quantify the associated segmentation effect."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Segmentation gains do not verify recovery of optical aberrations"
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Claims and evidence",
+      "section": "Abstract (5), Discussion (69)",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "summary": "Stricter overlap scores do not validate downstream boundary measurements",
+      "detail": "Whole-object overlap at higher thresholds measures closer mask agreement. It cannot establish local membrane registration or localization accuracy, which can fail even when overlap remains high.",
+      "action": "Describe these as prospective uses or measure their error against appropriate reference annotations.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present the downstream examples as potential applications and state that they were unevaluated.",
+        "Measure local boundary error and validate representative downstream readouts."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Stricter overlap scores do not validate downstream boundary measurements"
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Claims and evidence",
+      "section": "Scaled Grid GeoCaps Layer (119–123)",
+      "quote": "effectively reducing split errors in large or elongated structures.",
+      "summary": "The reported ablation does not isolate routing, label hints or split errors",
+      "detail": "The reported 15% Mouse Skull improvement combines SGG with feature distillation. The text gives no split-error count stratified by object size or shape and reports little change elsewhere, so it cannot attribute the mechanism to routing or conclude that it recovers structure beyond the crop.",
+      "action": "Report the paired component results and size-dependent split rates or restrict the statement to the combined Mouse Skull result.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Limit the attribution to the combined SGG and label-hint configuration on Mouse Skull.",
+        "Compare SGG and the training hints separately and report split errors by object size."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The reported ablation does not isolate routing, label hints or split errors"
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Claims and evidence",
+      "section": "Core Architecture (127), Discussion (67)",
+      "quote": "We observe that FRN significantly reduces false positives",
+      "summary": "The text supplies no false-positive comparison to establish the normalization effect",
+      "detail": "The manuscript attributes better false-positive filtering and brightness retention to FRN and calls it optimal. It does not show false-positive counts or a controlled normalization comparison supporting those assertions.",
+      "action": "Give the comparison and its uncertainty or describe FRN as a design choice for batch-size-one training.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The text supplies no false-positive comparison to establish the normalization effect"
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Claims and evidence",
+      "section": "Abstract (5), Materials and Methods (91)",
+      "quote": "permitting end-to-end GPU inference",
+      "summary": "The GPU statement obscures which postprocessing produced the main scores",
+      "detail": "Methods describes the fully GPU-based simple-threshold variant as auxiliary and uses morphological reconstruction as the primary route. The difference matters if users expect the headline scores from the fully GPU route.",
+      "action": "Name the auxiliary variant at first mention and label the postprocessing path for each benchmark and resource result.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The GPU statement obscures which postprocessing produced the main scores"
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Claims and evidence",
+      "section": "Abstract (5), Training and Inference (131–133)",
+      "quote": "on which Penumbria can be easily and quickly trained.",
+      "summary": "Training speed and effort are asserted without a measurement",
+      "detail": "The Methods name hardware, a maximum iteration count and postprocessing tuning, but give no elapsed time, memory peak or setup effort for these data.",
+      "action": "Report the hardware, end-to-end time and training budget for a typical zebrafish run or qualify ease and speed as unmeasured.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Training speed and effort are asserted without a measurement"
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Claims and evidence",
+      "section": "Discussion (71–73), Results (55)",
+      "quote": "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds",
+      "summary": "Baseline failure mechanisms are presented as demonstrated causal explanations",
+      "detail": "The text cites StarDist-3D downsampling and Cellpose axial coherence as causes, but does not show a controlled change of resolution or 3D assembly. Configuration, morphology and anisotropy also vary. The Platy-CBG observation cannot by itself isolate the SAM release.",
+      "action": "Give the exact configurations and treat these mechanisms as hypotheses unless controlled comparisons support them.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Baseline failure mechanisms are presented as demonstrated causal explanations"
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Methods and reproducibility",
+      "section": "Materials and Methods (85), Data preprocessing (95), Training and Inference (131–133)",
+      "quote": "foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0",
+      "summary": "Several design constants lack a provenance or sensitivity explanation",
+      "detail": "No source or calibration is given for target rescaling and background offset, the intensity clipping quantiles, the optimizer settings and tuning budget, or the 20% frequency of training hints. The crop and axial resampling rationale is stated and should be retained.",
+      "action": "Distinguish borrowed defaults, practical constraints and choices tuned on validation data. State the tested range and sensitivity where a constant materially changes results.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Several design constants lack a provenance or sensitivity explanation"
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Claims and evidence",
+      "section": "Discussion (69)",
+      "quote": "Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.",
+      "summary": "The training-data caveat omits the practical cost for a new dataset",
+      "detail": "The paper identifies manual data and postprocessing tuning as constraints but does not tell users what happens when labels are sparse or a new stack differs from the training volumes.",
+      "action": "State the minimum data used successfully, the amount reserved for tuning, and the practical consequence when those inputs are unavailable.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The training-data caveat omits the practical cost for a new dataset"
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Misplaced detail",
+      "section": "Adaptive Optical Preprocessing (113), Scaled Grid GeoCaps Layer (123)",
+      "quote": "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.",
+      "summary": "Component performance is reported only in methods subsections",
+      "detail": "The Zernike gains and the combined SGG and label-hint result are necessary to judge the claims about architecture. Readers otherwise reach the Discussion without seeing both comparisons and their baselines together.",
+      "action": "Put the measured gains, comparators and fold variability in an ablation subsection of Results. Keep the module implementation and training settings in Methods.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Component performance is reported only in methods subsections"
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Claims and evidence",
+      "section": "Results (53), Adaptive Optical Preprocessing (103)",
+      "quote": "To our knowledge, this is the first method to match StarDist-3D on Parhyale",
+      "summary": "Two priority assertions exceed the documented comparisons",
+      "detail": "The experiment shows a tie under the reported configurations. It does not establish the absence of earlier ties. The separate claim that no prior imaging pipeline used a learnable Zernike phase-mask module also has no documented search scope or comparison.",
+      "action": "State the Parhyale tie and describe what is distinct about the module in this pipeline. Retain historical priority only with a documented, bounded prior-work assessment.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Two priority assertions exceed the documented comparisons"
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The 0.6 IoU boundary was flagged as an unexplained algorithm default.",
+      "why": "The threshold is part of the evaluation summary and does not tune the method. Its interpretation belongs with the metric definition."
+    },
+    {
+      "summary": "The axial resampling factors were candidates for unexplained design constants.",
+      "why": "The Data preprocessing section ties those factors to the nearest integer of each dataset’s voxel anisotropy."
+    },
+    {
+      "summary": "The words about a critical bottleneck were flagged by the abstract guard.",
+      "why": "They motivate the study and do not claim a result obtained by the tool."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Benchmark gains, H/L values and variability",
+      "why": "Table bodies, figures, per-image predictions and result logs were unavailable.",
+      "leaves_open": "Exact score aggregation, relative gains, comparative uncertainty and run-to-run stability."
+    },
+    {
+      "check": "Exact implementation, repository availability and license",
+      "why": "No code root was configured. The blind protocol excluded opening the manuscript’s external links.",
+      "leaves_open": "Software behavior, rerun feasibility, exact releases and redistribution terms."
+    },
+    {
+      "check": "Live eLife submission policy and final package",
+      "why": "The blind protocol excluded eLife sites, and the final upload package was unavailable.",
+      "leaves_open": "Current requirements for Tools and Resources, image metadata and final package hygiene."
+    },
+    {
+      "check": "Annotation integrity and image-panel claims",
+      "why": "Only captions and text were provided.",
+      "leaves_open": "Annotation agreement, visual split and merge modes, and boundary accuracy."
+    }
+  ],
+  "changes": []
+}

@@ -1,0 +1,1 @@
+I couldn’t read the workspace files. The execution tool rejected every attempt before the commands ran because the app-server socket directory failed its ownership or permissions check. I left `defence.json` unwritten because I couldn’t verify the concerns or copy verbatim quotes. Restoring workspace access or attaching the three files would let me complete the review.

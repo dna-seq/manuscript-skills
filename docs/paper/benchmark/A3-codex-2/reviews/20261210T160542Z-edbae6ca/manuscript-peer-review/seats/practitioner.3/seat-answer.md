@@ -1,0 +1,1 @@
+The workspace shell failed before it could read `venue.md`. It reported that the sandbox’s app-server socket directory must be user-owned and have mode `0700`. I left the manuscript unopened to preserve the required review order. `criteria.md` and `findings.json` were not created. The review can proceed once workspace shell access is restored.

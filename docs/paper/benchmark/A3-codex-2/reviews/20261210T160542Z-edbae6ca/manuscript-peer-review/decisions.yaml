@@ -1,0 +1,131 @@
+groups:
+  Comparator configuration and mode:
+    findings: [SW-1, SK-1]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Component attribution:
+    findings: [SW-2]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Evaluation partition and provenance:
+    findings: [SW-3]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+    hand_to: manuscript-reporting-check
+  Resource costs by inference path:
+    findings: [SW-4, FP-4]
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Score definition and aggregation:
+    findings: [SK-2]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+    hand_to: manuscript-reporting-check
+  Optical mechanism:
+    findings: [SK-3]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Downstream boundary validation:
+    findings: [SK-4]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  Paired uncertainty:
+    findings: [SK-5]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Annotation provenance:
+    findings: [FP-1]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  Native 3D alternative:
+    findings: [FP-2]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Stated use case:
+    findings: [FP-3]
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  Zebrafish release:
+    findings: [FP-5]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+    hand_to: manuscript-reporting-check
+findings:
+  SW-1:
+    verdict: confirmed
+    concern: The paper says it uses recommended settings and common folds. The available material does not show comparable tuning and compute constraints, including resampling and model-specific inference settings.
+    change_my_mind: Provide the supplementary configurations and how they were chosen. Where the validation and compute conditions differ materially, show a matched rerun or state the comparison as performance under the published configurations.
+  SW-2:
+    verdict: confirmed
+    concern: The quantified Mouse Skull gain is explicitly joint. The claim that routing itself reduces splitting in large objects remains unsupported by an SGG versus hints comparison with split errors by object size.
+    change_my_mind: Isolate routing from label hints and report size-stratified split rates on matched folds or state the result as the joint improvement only.
+  SW-3:
+    verdict: confirmed
+    concern: Postprocessing optimization is stated to use validation images. The fold membership by specimen and stack and the timing of architectural choices relative to held-out scoring remain unspecified.
+    change_my_mind: Give the fold manifests and the protocol that distinguishes model or design selection from final test scoring.
+  SW-4:
+    verdict: downgraded
+    concern: Methods identifies the GPU variant as auxiliary. The remaining usability issue is identifying the route used for reported scores and the resource cost of that route.
+    change_my_mind: Label benchmark routes and report wall time and peak memory if making performance or practicality claims.
+  SK-1:
+    verdict: confirmed
+    concern: Results discloses use of zero-shot Cellpose-SAM after fine-tuning failed. The abstract does not identify this comparison mode and the text does not show both Platy-CBG scores or whether selection used validation data.
+    change_my_mind: State the evaluated mode by dataset, quantify the two Platy-CBG modes and clarify how the comparison mode was selected.
+  SK-2:
+    verdict: confirmed
+    concern: The denominator is stated. The one-to-one assignment rule, handling of empty volumes and order of averaging across thresholds, images and folds remain unspecified.
+    change_my_mind: State the missing scoring rules and supply the aggregation script or a worked example reproducing the headline lead.
+  SK-3: {verdict: confirmed}
+  SK-4: {verdict: confirmed}
+  SK-5: {verdict: confirmed}
+  FP-1: {verdict: confirmed}
+  FP-2: {verdict: confirmed}
+  FP-3:
+    verdict: downgraded
+    concern: Discussion already states the training-data requirement. Identify what was labeled in each dataset and keep the headline scope within dataset-specific fits.
+    change_my_mind: Name labeled compartments and put the per-dataset fitting scope beside the general-purpose claim.
+  FP-4:
+    verdict: downgraded
+    verdict_evidence: Training and Inference gives GPU models and iterations but no end-to-end resource measurements. This narrows claims about practicality while leaving the accuracy findings intact.
+  FP-5: {verdict: confirmed}

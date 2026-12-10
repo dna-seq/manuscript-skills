@@ -1,0 +1,20 @@
+Installed 13 packages in 380ms
+# Do the title, Abstract and Conclusions claim more than the body?
+
+One sentence of the summary claims more than the body or leaves out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared ten summary sentences with 206 body sentences (the Introduction and the back matter are neither). Two summary sentences have no close body sentence and are listed at the end.
+
+## Claims stronger than the body
+
+- In the Abstract (line 5): It reaches further than the body: “state-of-the-art”.
+  - The summary: “…3D cell segmentation framework that achieves **state-of-the-art** accuracy across morphologically distinct cell populations and imaging conditions in…”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.” Strong words: fundamental.
+- In the Abstract (line 5): “There are effective approaches for 2D segmentation, yet 3D cell segmentation remains a critical bottleneck due to diverse cell morphologies, low signal-to-noise ratios, and data scarcity.”
+

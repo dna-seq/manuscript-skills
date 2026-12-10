@@ -1,0 +1,58 @@
+sources_dir: sources
+claims:
+- id: A3-R5
+  location: Introduction (9)
+  claim: However, this strategy is less feasible in biomedical imaging due to substantial shifts in data domains across microscopy modalities.
+  reference: '5'
+  source: doi_10.1148_ryai.220080.txt
+  quote: Domain shift in liver segmentation appears to be tied to variations in soft-tissue contrast
+  outcome: partial
+- id: A11-R25
+  location: Introduction (15)
+  claim: Recently, CellPose has integrated SAM to leverage large-scale pretraining.
+  reference: '25'
+  source: doi_10.1038_s41592-024-02580-4.txt
+  quote: Here, we present Segment Anything for Microscopy (μSAM), a tool for segmentation and tracking in multidimensional microscopy data.
+  outcome: partial
+- id: A14-R28
+  location: Results (25)
+  claim: 'Complementing this algorithmic choice is a neural network that remains highly competitive under various signal perturbations: U-vixLSTM.'
+  reference: '28'
+  source: arxiv_2406.16993.txt
+  quote: The U-VixLSTM exhibits superior performance compared to the state-of-the-art networks in the publicly available Synapse, ISIC and ACDC datasets.
+  outcome: partial
+- id: A23-R12
+  location: Results (41)
+  claim: 'Among these datasets, two were provided by Lalit et al.: Platynereis-Nuclei-CBG and Mouse-Skull-Nuclei-CBG.'
+  reference: '12'
+  source: doi_10.1016_j.media.2022.102523.txt
+  quote: we have created the required training data for four new 3D datasets
+  outcome: partial
+- id: A24-R44
+  location: Results (41)
+  claim: Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset and our own dataset of confocal Zebrafish neurons.
+  reference: '44'
+  source: doi_10.7554_eLife.19766.txt
+  quote: Here, we establish continuous live imaging of leg regeneration at single-cell resolution
+  outcome: partial
+- id: A26-R12
+  location: Results (55)
+  claim: For context, Lalit et al. benchmarked an earlier Cellpose version on this dataset without the texture-latching failure.
+  reference: '12'
+  source: doi_10.1016_j.media.2022.102523.txt
+  quote: We apply our method to four 2D and seven 3D benchmark datasets
+  outcome: blocked
+- id: S9-R28
+  location: Core Architecture (127)
+  claim: The results confirm that it consistently yields a measurable improvement across datasets compared to vanilla Unet-based approaches or even Segformer3d.
+  reference: '28'
+  source: arxiv_2406.16993.txt
+  quote: The U-VixLSTM exhibits superior performance compared to the state-of-the-art networks in the publicly available Synapse, ISIC and ACDC datasets.
+  outcome: partial
+- id: S10-R49
+  location: Core Architecture (127)
+  claim: FRN represents the optimal normalization choice for retaining absolute values and using smaller memory than GroupNorm.
+  reference: '49'
+  source: arxiv_1607.08022.txt
+  quote: swapping batch normalization with instance normalization
+  outcome: partial

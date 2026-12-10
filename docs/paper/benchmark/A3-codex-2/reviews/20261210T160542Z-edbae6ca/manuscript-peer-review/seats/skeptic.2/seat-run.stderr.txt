@@ -1,0 +1,2 @@
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp/seat-runtime.43lELqs7/tmp" (codex_home: AbsolutePathBuf("/tmp/seat-runtime.43lELqs7/tmp/manuscript-seat-04nasbs0/codex-home"))
+2026-12-10T16:10:27.429973Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data

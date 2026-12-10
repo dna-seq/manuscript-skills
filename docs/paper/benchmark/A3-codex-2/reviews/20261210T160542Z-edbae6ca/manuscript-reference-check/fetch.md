@@ -1,0 +1,31 @@
+# Sources read for the claims
+
+- **doi:10.1148/ryai.220080** (A3-R5): abstract, 2211 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1148_ryai.220080.txt`
+- **doi:10.1109/iccv.2017.324** (A5-R8): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1016/j.procs.2022.01.135** (A5-R9): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1038/s41592-020-01018-x** (A7-R1): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.48550/arxiv.2004.01607** (A9-R14, A12-R14, A30-R14): abstract, 1038 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/arxiv_2004.01607.txt`
+- **doi:10.1007/978-3-030-32778-1_9** (A9-R15): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1109/isbi.2019.8759242** (A9-R16): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1016/j.compbiomed.2019.04.006** (A9-R17): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1007/978-3-030-58539-6_13** (A9-R18): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.7554/eLife.57613** (A9-R19): abstract, 1067 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.7554_eLife.57613.txt`
+- **doi:10.1101/2021.06.26.450019** (A9-R20, A30-R20): abstract, 1118 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1101_2021.06.26.450019.txt`
+- **doi:10.1007/978-3-030-00934-2_30** (A10-R21): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1109/WACV45572.2020.9093435** (A10-R22, A25-R22): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1109/ICCV51070.2023.00371** (A11-R23): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1101/2025.04.28.651001** (A11-R24, A25-R24): abstract, 978 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1101_2025.04.28.651001.txt`
+- **doi:10.1038/s41592-024-02580-4** (A11-R25): abstract, 980 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1038_s41592-024-02580-4.txt`
+- **doi:10.1109/83.217222** (A13-R26, A32-R26): abstract, 887 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1109_83.217222.txt`
+- **doi:10.1201/9781482277234-12** (A13-R27, A33-R27): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.48550/arxiv.2406.16993** (A14-R28, A27-R28, A31-R28): abstract, 1480 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/arxiv_2406.16993.txt`
+- **(no source)** (A17-R34, A17-R35, A17-R36, A18-R37, A19-R40, A20-R41, A21-R42, A28-R42): no text. No source was given for this claim.
+- **doi:10.1109/cvpr42600.2020.01125** (A18-R38, A29-R38): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1016/s0031-8914(34)80259-5** (A19-R39): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.48550/arXiv.1412.6550** (A22-R43): abstract, 1230 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/arxiv_1412.6550.txt`
+- **doi:10.1016/j.media.2022.102523** (A23-R12, A26-R12): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.7554/eLife.19766** (A24-R44): abstract, 1037 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.7554_eLife.19766.txt`
+- **doi:10.1145/3292500.3330701** (A32-R45, A45-R45): no text. Reading this source took more than its 40 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1016/j.neunet.2018.09.009** (A39-R46): abstract, 1187 characters, in `reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1016_j.neunet.2018.09.009.txt`
+- **doi:10.3390/info16060475** (A39-R47): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1007/978-3-031-72111-3_54** (A43-R32): no text. Europe PMC does not index this work, so no legal open-access copy was found.
