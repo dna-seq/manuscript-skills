@@ -449,6 +449,12 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   file that does not exist (`missing_script`) and names the path meant; a test checks every documented `uv run` in
   skills/**/*.md. `scan.py` counts a structured Abstract's every part; `guard.py --summary` leaves out lines that
   only spell out abbreviations; `check_findings.py --resolve-prior` keeps a status only when a lookup skill set it.
+- **The B22 runs' defects (0.84.0, RM10).** `workspaces.py literature --until` (default: the latest date the paper
+  states near its top, else its newest cited year), so the practitioner gets no work the paper could not cite.
+  `scan.py --online` reads initials of non-inverted later authors right ("Fuchs, S. A., I. F. Schene, G. Kok") and never
+  offers a registry's full list for a shortened entry. `support.py` counts a JATS answer as full text only with a body
+  over 200 words. `check_findings.py` reads the paper's own "previously shown", quoted or reported, as no prior-work
+  claim of the referee's.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

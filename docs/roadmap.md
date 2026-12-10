@@ -19,14 +19,3 @@ lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). A run Opus 5.5
 Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on Fable with Fable seats. The draft
 from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four runs), A4, A5, B1; B2 holds only its
 notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fable (both 2 of 2); B21 and B23 ran in Codex.
-
-## RM10 — the defects of the B22 Fable run
-
-**State:** unattended
-**Owner:** lead
-
-From `docs/paper/benchmark/B22-fable/score.md`: `workspaces.py literature` takes an upper date (the manuscript's own
-date, or the newest work it cites) so the practitioner never gets work the paper could not have cited; `scan.py
---online` compares the right author of an entry shortened with "et al." and never offers to apply a correction it
-derived from a shortened list; `support.py` labels an abstract an abstract; `check_findings.py` reads the paper's own
-"previously shown" or "has been shown" as no prior-work claim of the referee's. Each fix general, with a test.
