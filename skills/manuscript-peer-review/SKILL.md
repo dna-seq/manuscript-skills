@@ -264,7 +264,10 @@ Then resolve every prior work the findings name, including works the manuscript 
 identifier. This is the one check this skill runs
 ([adjudication.md](references/adjudication.md#3-prior-work-claims)): `verified` means the identifier
 resolved to the named work; only an identifier that could not be resolved, or a work without one, stays
-`unverified`.
+`unverified`. Run the step's command once more with `--resolve-prior`: it looks up each named work's DOI
+(Crossref, then DataCite), PubMed ID or arXiv id and writes `status`, `resolution` (not found, resolved to
+another work, no answer) and `checked_by` onto the entry in the findings file itself, so no status is edited
+by hand; a status another skill set is kept, and an ISBN or URL is left for you to check.
 
 ## Step 5: adjudicate
 

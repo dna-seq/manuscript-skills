@@ -40,7 +40,9 @@ label used two ways, a build or version left unstated where it changes a result.
 Resolving prior-work identifiers is the one check this skill runs. Resolve every work a finding names,
 including works the manuscript itself cites with an identifier: reuse a current
 manuscript-reference-check result for that reference, or put just those works in a standalone `.bib`
-and run `../manuscript-integrity-check/scripts/scan.py --references-only --online`. A work's identity is `verified`
+and run `../manuscript-integrity-check/scripts/scan.py --references-only --online`. For the works the referees
+name, `check_findings.py FINDINGS PAPER --resolve-prior` resolves each identifier (Crossref or DataCite for a DOI,
+PubMed, arXiv) and records the status on the entry in the findings file. A work's identity is `verified`
 when its identifier resolved to the named work, and `unverified` only when the identifier could not be
 resolved or the work has none. Never fill an identifier from memory. An `unverified` prior-work concern
 can still be confirmed on other grounds, but the report says the work was not resolved. Whether a

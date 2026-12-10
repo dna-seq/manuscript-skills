@@ -209,3 +209,55 @@ def test_adjudicate_drafts_a_decisions_file_that_it_reads_back(tmp_path: Path):
     assert left["to_judge"] == [] and left["to_narrow"] == []
     found = {f["id"]: f for f in json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))["findings"]}
     assert found["SK-1"]["narrowed"] is True and found["SK-1"]["original_concern"] == "The split leaks."
+
+
+check_findings = _load("check_findings_bench", ROOT / "skills/manuscript-peer-review/scripts/check_findings.py")
+
+
+def test_named_prior_works_are_resolved_online_and_their_status_written(tmp_path: Path, monkeypatch):
+    import json
+    import httpx
+    from typer.testing import CliRunner
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        url = request.url
+        if url.host == "api.crossref.org" and url.path == "/works/10.1186/s13059-019-1835-8":
+            return httpx.Response(200, json={"message": {"title": ["Benchmarking cfRNA workflows"],
+                                                         "author": [{"family": "Larson"}], "issued": {"date-parts": [[2021]]}}})
+        if url.host == "api.crossref.org" and url.path == "/works/10.1000/other":
+            return httpx.Response(200, json={"message": {"title": ["A paper on soil microbes"],
+                                                         "author": [{"family": "Okafor"}], "issued": {"date-parts": [[2019]]}}})
+        if url.host == "eutils.ncbi.nlm.nih.gov":
+            return httpx.Response(200, json={"result": {url.params["id"]: {"error": "cannot get document summary"}}})
+        if url.host == "export.arxiv.org":
+            return httpx.Response(200, text="<feed><entry><title>Plasma RNA atlas</title><published>2024-01-02</published>"
+                                            "<author><name>Mei Chen</name></author></entry></feed>")
+        return httpx.Response(404)
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(answer), **kw))
+    paper = tmp_path / "paper.md"
+    paper.write_text("# T\n\n## Results\n\nOur workflow is the first tool to quantify plasma RNA end to end.\n",
+                     encoding="utf-8")
+    prior = [{"citation": "Larson MH et al. 2021", "identifier": "10.1186/s13059-019-1835-8"},
+             {"citation": "Smith 2020, Genome Biology", "identifier": "doi:10.1000/other"},
+             {"citation": "Nobody 2018", "identifier": "PMID: 99999999"},
+             {"citation": "Chen M et al., arXiv 2024", "identifier": "arXiv:2401.01234"},
+             {"citation": "A book", "identifier": "ISBN 978-0-12-345678-9"},
+             {"citation": "Kept", "identifier": "10.1/kept", "status": "verified", "checked_by": "manuscript-reference-check"}]
+    findings = tmp_path / "merged.json"
+    findings.write_text(json.dumps({"findings": [{"id": "SK-1", "seat": "skeptic", "location": "Results", "kind": "present",
+        "quote": "the first tool to quantify plasma RNA", "concern": "This is not the first tool.", "claim": "novelty",
+        "consequence": "support", "severity": "major", "change_my_mind": "a comparison", "route": "author-required",
+        "prior_work": prior}]}), encoding="utf-8")
+    result = CliRunner().invoke(check_findings.app, [str(findings), str(paper), "--resolve-prior"])
+    entries = json.loads(findings.read_text(encoding="utf-8"))["findings"][0]["prior_work"]
+    status = {e["citation"]: (e["status"], e.get("resolution", "")) for e in entries}
+    assert status["Larson MH et al. 2021"] == ("verified", "resolved in Crossref")
+    assert status["Smith 2020, Genome Biology"][0] == "unverified" and "another work" in status["Smith 2020, Genome Biology"][1]
+    assert status["Nobody 2018"] == ("unverified", "not found in PubMed")
+    assert status["Chen M et al., arXiv 2024"][0] == "verified"
+    assert status["A book"][0] == "unverified" and "ISBN" in status["A book"][1]
+    assert status["Kept"][0] == "verified" and entries[-1]["checked_by"] == "manuscript-reference-check"
+    assert all(e["checked_by"] == check_findings.RESOLVER for e in entries[:-1])
+    assert "not found in PubMed" in result.output

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["typer>=0.12"]
+# dependencies = ["typer>=0.12", "httpx>=0.27"]  # httpx only for --resolve-prior
 # ///
 """Check simulated-referee findings against the finding contract and the manuscript text.
 
@@ -34,6 +34,15 @@ them. The JSON keeps every field, code and line number for other tools.
     uv run --script check_findings.py findings.json PAPER.md --adjudicated      # also require verdict fields
     uv run --script check_findings.py merged.json PAPER.md --criteria skeptic=skeptic/criteria.md  # per seat
     uv run --script check_findings.py merged.json PAPER.md --venue venue.md     # check norm_source quotes
+    uv run --script check_findings.py merged.json PAPER.md --resolve-prior      # resolve the named prior works
+
+--resolve-prior looks up every prior work a finding names by its identifier (a DOI in Crossref, then DataCite; a
+PubMed ID in NCBI's E-utilities; an arXiv id in arXiv's API) and writes the outcome onto the entry in the findings
+file itself, before the check: `status: verified` when the identifier resolved to a work whose first author or title
+the citation names, else `status: unverified` with `resolution` saying why (not found, resolved to another work, no
+answer, no identifier, an ISBN or URL this lookup does not resolve), and `checked_by`, `resolved_title`,
+`resolved_on`. A status set by someone else (checked_by another skill) is kept. Only the identifiers leave the
+machine.
 
 A finding that asks for what the field or the journal expects (replication, more samples, an external cohort, a
 standard analysis) says where that is written in `norm_source` (venue:, guideline:, module: or own:); without it
@@ -66,6 +75,9 @@ from typing import Annotated, Any, Optional
 import typer
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
+
+RESOLVER = "check_findings.py --resolve-prior"
+USER_AGENT = "manuscript-skills/1.0 (prior-work lookup for a simulated review; https://github.com/dna-seq/manuscript-skills)"
 
 
 SEATS = ("claims-novelty", "evidence-statistics", "reproducibility", "champion", "skeptic", "practitioner",
@@ -1458,6 +1470,8 @@ def to_markdown(report: dict[str, Any]) -> str:
             if e.get("status") == "verified":
                 state = "Its identifier resolved to this work" + (
                     f" (checked by {e['checked_by']})." if _nonempty_str(e.get("checked_by")) else ".")
+            elif e.get("status") == "unverified" and _nonempty_str(e.get("resolution")):
+                state = f"Its identity is not confirmed: {e['resolution']}."
             elif e.get("status") == "unverified":
                 state = ("Its identity is not confirmed, because the identifier could not be resolved."
                          if _nonempty_str(ident) else "Its identity is not confirmed, because it has no identifier.")
@@ -1466,6 +1480,145 @@ def to_markdown(report: dict[str, Any]) -> str:
             lines.append(f"- **{fid}** names {named}. {state}")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
+
+
+# --- resolving the prior works the referees name (--resolve-prior) ---------------------------------------------
+
+_DOI = re.compile(r"^(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?(10\.\d{4,9}/\S+)$", re.IGNORECASE)
+_PMID = re.compile(r"^(?:PMID:?\s*)?(\d{1,9})$", re.IGNORECASE)
+_ARXIV = re.compile(r"^(?:arXiv:\s*|https?://arxiv\.org/abs/)?(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
+
+
+def identifier_kind(identifier: str) -> Optional[tuple[str, str]]:
+    """(doi | pmid | arxiv, value) for an identifier this lookup resolves; None for an ISBN, a URL or anything else."""
+    ident = identifier.strip().rstrip(".,;")
+    for kind, rx in (("doi", _DOI), ("arxiv", _ARXIV), ("pmid", _PMID)):
+        m = rx.match(ident)
+        if m:
+            return kind, m.group(1)
+    return None
+
+
+def _get(client: Any, url: str, **params: str) -> Any:
+    """One GET with two retries on a 429, a 5xx or a dropped connection; None when the service gives no answer."""
+    import time
+    import httpx
+    for attempt in range(3):
+        try:
+            r = client.get(url, params=params or None)
+        except httpx.HTTPError:
+            r = None
+        if r is not None and r.status_code != 429 and r.status_code < 500:
+            return r
+        time.sleep(2 ** attempt)
+    return None
+
+
+def lookup_work(kind: str, value: str, client: Any) -> dict[str, Any]:
+    """What a registry says about an identifier: {found: True, title, authors (family names), year, via},
+    {found: False, via} when it has no such record, or {found: None, via} when it did not answer."""
+    if kind == "doi":
+        r = _get(client, f"https://api.crossref.org/works/{value}")
+        if r is not None and r.status_code == 200:
+            m = r.json().get("message", {})
+            year = ((m.get("issued") or {}).get("date-parts") or [[None]])[0][0]
+            return {"found": True, "title": " ".join(m.get("title") or []), "year": year, "via": "Crossref",
+                    "authors": [a.get("family") or a.get("name") or "" for a in m.get("author") or []]}
+        d = _get(client, f"https://api.datacite.org/dois/{value}")
+        if d is not None and d.status_code == 200:
+            a = (d.json().get("data") or {}).get("attributes") or {}
+            return {"found": True, "title": " ".join(t.get("title", "") for t in a.get("titles") or []),
+                    "year": a.get("publicationYear"), "via": "DataCite",
+                    "authors": [c.get("familyName") or c.get("name") or "" for c in a.get("creators") or []]}
+        answered = r is not None and r.status_code == 404 and d is not None and d.status_code == 404
+        return {"found": False if answered else None, "via": "Crossref and DataCite"}
+    if kind == "pmid":
+        r = _get(client, "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi", db="pubmed", id=value,
+                 retmode="json")
+        if r is None or r.status_code != 200:
+            return {"found": None, "via": "PubMed"}
+        doc = (r.json().get("result") or {}).get(value) or {}
+        if not doc or doc.get("error"):
+            return {"found": False, "via": "PubMed"}
+        return {"found": True, "title": doc.get("title", ""), "year": (doc.get("pubdate") or "")[:4], "via": "PubMed",
+                "authors": [a.get("name", "").split(" ")[0] for a in doc.get("authors") or []]}
+    r = _get(client, "https://export.arxiv.org/api/query", id_list=value)
+    if r is None or r.status_code != 200:
+        return {"found": None, "via": "arXiv"}
+    entry = re.search(r"<entry>(.*?)</entry>", r.text, re.DOTALL)
+    title = re.search(r"<title>(.*?)</title>", entry.group(1), re.DOTALL) if entry else None
+    if not title or title.group(1).strip().lower() == "error":
+        return {"found": False, "via": "arXiv"}
+    published = re.search(r"<published>(\d{4})", entry.group(1))
+    return {"found": True, "title": " ".join(title.group(1).split()), "year": published.group(1) if published else None,
+            "via": "arXiv", "authors": [n.split()[-1] for n in re.findall(r"<name>(.*?)</name>", entry.group(1))]}
+
+
+def _fold(text: str) -> set[str]:
+    text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().casefold()
+    return set(re.findall(r"[a-z0-9]+", text))
+
+
+def names_the_work(citation: str, record: dict[str, Any]) -> bool:
+    """Does the citation name the work the identifier resolved to: one of its first three authors' family names, or
+    three of its title's longer words?"""
+    words = _fold(citation)
+    authors = [_fold(a) for a in (record.get("authors") or [])[:3] if a]
+    if any(a and a <= words for a in authors):
+        return True
+    title = {w for w in _fold(record.get("title") or "") if len(w) > 3}
+    return len(title & words) >= min(3, len(title)) and bool(title)
+
+
+def resolve_prior(data: Any, client: Any, today: Optional[str] = None) -> list[dict[str, Any]]:
+    """Resolve every prior work the findings name and write the outcome onto its entry (see the module's text).
+    Returns one line per entry: finding, citation, identifier, status, resolution."""
+    import datetime
+    today = today or datetime.date.today().isoformat()
+    raw = data.get("findings", []) if isinstance(data, dict) else data
+    seen: dict[tuple[str, str], dict[str, Any]] = {}
+    out: list[dict[str, Any]] = []
+    for f in raw if isinstance(raw, list) else []:
+        if not isinstance(f, dict) or not isinstance(f.get("prior_work"), list):
+            continue
+        for entry in f["prior_work"]:
+            if not isinstance(entry, dict):
+                continue
+            if _nonempty_str(entry.get("checked_by")) and entry["checked_by"] != RESOLVER and \
+                    entry.get("status") in PRIOR_STATUS:
+                out.append({"finding": f.get("id"), "citation": entry.get("citation"), "identifier": entry.get("identifier"),
+                            "status": entry["status"], "resolution": f"kept: checked by {entry['checked_by']}"})
+                continue
+            ident = entry.get("identifier")
+            kind = identifier_kind(ident) if _nonempty_str(ident) else None
+            if kind is None:
+                status = "unverified"
+                resolution = ("no identifier" if not _nonempty_str(ident) else
+                              "an identifier this lookup does not resolve (an ISBN or a URL): check it by hand")
+                record: dict[str, Any] = {}
+            else:
+                if kind not in seen:
+                    seen[kind] = lookup_work(*kind, client)
+                record = seen[kind]
+                if record["found"] is None:
+                    status, resolution = "unverified", f"no answer from {record['via']}; run it again"
+                elif not record["found"]:
+                    status, resolution = "unverified", f"not found in {record['via']}"
+                elif names_the_work(str(entry.get("citation") or ""), record):
+                    status, resolution = "verified", f"resolved in {record['via']}"
+                else:
+                    status = "unverified"
+                    resolution = (f"resolved in {record['via']} to another work than the citation names: "
+                                  f"\"{record.get('title') or 'no title'}\"")
+            entry["status"], entry["resolution"] = status, resolution
+            entry["checked_by"], entry["resolved_on"] = RESOLVER, today
+            if record.get("found"):
+                entry["resolved_title"] = record.get("title")
+            else:
+                entry.pop("resolved_title", None)
+            out.append({"finding": f.get("id"), "citation": entry.get("citation"), "identifier": ident,
+                        "status": status, "resolution": resolution})
+    return out
 
 
 def _criteria_files(given: list[str], data: Any) -> dict[str, str]:
@@ -1502,6 +1655,9 @@ def main(
                         "(repeatable); a bare PATH when the file has one seat's findings")] = None,
     venue: Annotated[Optional[Path], typer.Option("--venue", exists=True, dir_okay=False,
                      help="The referees' venue.md: a norm_source starting venue: must quote it")] = None,
+    resolve_prior_works: Annotated[bool, typer.Option("--resolve-prior", help="Online: resolve each named prior "
+                                   "work's identifier (Crossref/DataCite, PubMed, arXiv) and write its status into "
+                                   "the findings file before checking")] = False,
 ) -> None:
     """Check findings against the contract and the manuscript; list failures as not yet findings."""
     try:
@@ -1509,6 +1665,15 @@ def main(
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         typer.echo(f"{findings.name}: malformed JSON: {exc}", err=True)
         raise typer.Exit(code=2)
+    if resolve_prior_works:
+        import httpx
+        with httpx.Client(timeout=httpx.Timeout(20, read=60), follow_redirects=True,
+                          headers={"User-Agent": USER_AGENT}) as client:
+            resolved = resolve_prior(data, client)
+        findings.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        for line in resolved:
+            typer.echo(f"{line['finding']}: {line['citation']} ({line['identifier'] or 'no identifier'}): "
+                       f"{line['status']}, {line['resolution']}", err=True)
     try:
         written = _criteria_files(criteria or [], data)
         report = check(data, manuscript, supplement, adjudicated, written or None, venue)
