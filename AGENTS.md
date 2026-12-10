@@ -421,6 +421,18 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   Codex's sandbox; `merge` strips `.2`/`@codex`; smaller false alarms in `number_check.py`, `section_roles.py`,
   `check_availability.py`, `style_profile.py`, `guard.py --summary`. Skill texts carry no history (D8); retro fixes
   cover the class of mistake (D9). Tests: `tests/test_benchmark_runs.py` and the scripts' own test files.
+- **Independent referees in Codex, and the A5 run's fixes (0.81.0, RM8).** `models.py run --expect FILE` fails a
+  seat that answers but writes none of its files; inside a Codex session (`CODEX_THREAD_ID`) a Codex seat starts
+  with no sandbox of its own (Codex cannot nest its bubblewrap sandbox; the outer one confines writes, and
+  `seat-run.json` says so in `write_isolation`); a usage or rate limit is status `limited` (exit 4) with the CLI's
+  reset time. `runs.py exec` records its PID namespace and counts a command from another namespace as running.
+  `workspaces.py`: a finding dropped before the defence stays dropped; refusals list allowed values (cost: text,
+  reanalysis, new-data, unknown). `manuscript-reference-check/scripts/skeptic.py build|apply` (the reference
+  skeptic's workspace and brief), outcome counts in `support.py`, value lists no citations in `sample_claims.py`.
+  `check_availability.py` `own-data-unlocated`; `scan.py` lists uncited reference entries and citations the list
+  lacks; `guard.py --summary` `no_result` (a summary claim only descriptions support). Seats ask whether a
+  resource's own product is archived apart from its web service and what every score means and which way is better.
+  Codex install: `codex plugin marketplace add <repo>` then `codex plugin add manuscript-skills@manuscript-skills`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
