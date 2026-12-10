@@ -15,4 +15,6 @@ The paper's story is S5 (Anton, desk #157): the plugin, with a benchmark as its 
 against its public reviews or notice like the A3 pilot, one paper at a time with each score reported before the next.
 Started 2026-12-10 on Anton's word (D8): each run by a fresh agent that knows nothing of the others, then
 manuscript-retro on it and the skills fixed, and each miss sorted into the referee's taste or a check the skills
-lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). The draft from the locked outline follows.
+lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). A run Opus 5.5's safeguards stop is rerun on
+Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on Fable with Fable seats. The draft
+from the locked outline follows.

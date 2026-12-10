@@ -99,3 +99,10 @@ optionaly visualize the graph. Also, make sure it is not shallow one-depth gragh
 twoo shallow it can be a sign that something is wrong". Built on `experiment/argument-trees` (the skill
 manuscript-argument-map, a structural checker with shape flags, a Mermaid graph); the pass mark is set in that
 branch's `docs/argument-map-experiment.md` before any run. Rejected: merging before the experiment is judged.
+
+## D12 — A run the Opus safeguard stops is rerun on Fable (2026-12-10)
+
+"if A1 fails on say opus 5.5 safeguard bullshit, rerun on fable 6.2". The account's Fable is Fable 5.2
+(`claude-fable-5-2`), used for it. Any benchmark run or argument map that Opus 5.5's safeguards stop is rerun
+fresh on Fable, its referee seats too (`models.py run claude --model claude-fable-5-2`), and its score says the
+model, so the Fable runs are a marked arm. Rejected: dropping biology papers, or recording the stop as the result.
