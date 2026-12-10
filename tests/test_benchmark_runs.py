@@ -1117,3 +1117,18 @@ def test_b1_norms_or_a_reference_dataset_offered_for_use_must_say_where_they_are
     # A paper that only says norms are lacking offers none.
     assert not offered(OFFERS.replace("This study furnishes a reference dataset of children's understanding of complex "
                                       "sentences.", "Children understood complex sentences.").format(more=""))
+
+
+def test_b1_a_concern_about_the_papers_own_cited_prior_studies_makes_no_novelty_claim():
+    cue = check_findings._prior_work_cue
+    for own in ("The Discussion uses it to explain disagreements with prior studies (Kidd et al., Blything et al.).",
+                "The Discussion explains away disagreements with prior studies [12, 14].",
+                "These prior studies used a different task, which the comparison ignores.",
+                "The paper's prior work used a smaller sample."):
+        assert cue(own) is None, own
+    for claim in ("Prior studies have already shown this effect.",
+                  "Prior work has done the same; the tool is not novel.",
+                  "Prior studies (Kidd et al.) report the same, so the work is incremental."):
+        assert cue(claim) is not None, claim
+    # The last one is caught by its own words, not by "prior studies".
+    assert cue("Prior studies (Kidd et al.) report the same, so the work is incremental.").group(0) == "incremental"

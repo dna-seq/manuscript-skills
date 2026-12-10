@@ -407,6 +407,26 @@ _PRIOR_WORK_CUE = re.compile(
     r"predictors?|scores?|resources?|databases?)|has been (?:done|shown|published|reported)|"
     r"(?:is|are|was|were) not the first|first (?:tool|method|study|resource|database|score|to)\b|"
     r"missing (?:citations?|references?|comparisons?) (?:to|with))", re.IGNORECASE)
+# "Prior studies" that are the paper's own cited studies make no claim about other work: "these prior studies", "the
+# paper's prior work", or the phrase followed by the paper's citations ("prior studies (Kidd et al., Blything et al.)",
+# "prior work [12, 14]").
+_OWN_CITED_BEFORE = re.compile(r"\b(?:these|those|the cited|the paper's|the manuscript's|the authors'|its|their|our|"
+                               r"cited)\s+(?:own\s+)?$", re.IGNORECASE)
+_OWN_CITED_AFTER = re.compile(r"^\s*(?:\((?:[^()]*\bet al\.?|[^()]*\b(?:19|20)\d{2}\b|\s*\d+(?:\s*[-–,]\s*\d+)*\s*)"
+                              r"[^()]*\)|\[\s*[\d@][^\]]*\])")
+
+
+def _prior_work_cue(concern: str) -> Optional[re.Match[str]]:
+    """The first words of the concern that claim something about other work; a mention of the paper's own cited
+    prior studies is none."""
+    for m in _PRIOR_WORK_CUE.finditer(concern):
+        if m.group(0).lower().startswith("prior ") and (_OWN_CITED_BEFORE.search(concern[:m.start()])
+                                                        or _OWN_CITED_AFTER.match(concern[m.end():])):
+            continue
+        return m
+    return None
+
+
 _IDENTIFIER = re.compile(
     r"^(?:(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?10\.\d{4,9}/\S+|PMID:?\s*\d{1,9}|\d{6,9}|"
     r"(?:arXiv:\s*)?\d{4}\.\d{4,5}(?:v\d+)?|https?://\S+|(?:ISBN:?\s*)?[\d-]{10,17}[\dX])$", re.IGNORECASE)
@@ -648,7 +668,7 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
 
     concern = f.get("concern") if isinstance(f.get("concern"), str) else ""
     prior = f.get("prior_work")
-    cue = _PRIOR_WORK_CUE.search(concern)
+    cue = _prior_work_cue(concern)
     needs_prior = bool(cue) or f.get("external_claim") is True
     # Say which words read as a claim about prior work, so the seat can reword them or set external_claim.
     read_as = f" (read from \"{cue.group(0)}\")" if cue else " (external_claim is true)"
