@@ -639,3 +639,30 @@ def test_a5_adjudicate_names_the_cost_values_when_it_refuses_one(tmp_path: Path)
     text = (ROOT / "skills/manuscript-peer-review/references/adjudication.md").read_text(encoding="utf-8")
     assert all(f"`{v}`" in text for v in ("text", "reanalysis", "new-data", "unknown"))
 
+
+def test_a5_a_finding_dropped_before_the_defence_stays_dropped_whatever_the_seat_proposed(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    merged = json.loads((work / "findings.merged.json").read_text(encoding="utf-8"))
+    merged["findings"].append({"id": "FP-3", "seat": "practitioner", "concern": "Newer works exist.",
+                               "quote": "Mutant males lived", "route": "fixable-in-text"})
+    (work / "findings.merged.json").write_text(json.dumps(merged), encoding="utf-8")
+    ids = json.loads((work / "defence-ids.json").read_text(encoding="utf-8"))
+    ids["dropped_before_defence"] = {"FP-3": "fairness filter: the works postdate the submission"}
+    (work / "defence-ids.json").write_text(json.dumps(ids), encoding="utf-8")
+    paper = tmp_path / "paper.md"
+    paper.write_text(PAPER, encoding="utf-8")
+    reference = tmp_path / "reference.json"
+    reference.write_text(json.dumps({"findings": [{"id": "RF-1", "summary": "Unsupported.",
+                                                   "quote": "Mutant males lived 73.5 days on average."}]}),
+                         encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--reference", str(reference),
+                                                 "--paper", str(paper)])
+    assert result.exit_code == 0, result.output
+    left = json.loads(result.output)
+    assert "FP-3" not in left["to_judge"] and "FP-3" not in left["reread_with_reference"]
+    assert "FP-3" not in left["ungrouped"]
+    [f] = [f for f in json.loads((work / "findings.adjudicated.json").read_text())["findings"] if f["id"] == "FP-3"]
+    assert f["route"] == "dropped" and f["drop_reason"].startswith("fairness filter")
+    assert f["route_proposed_by_seat"] == "fixable-in-text"

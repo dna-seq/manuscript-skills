@@ -927,9 +927,10 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
         by_original[mapping[did]] = a
     unanswered = sorted(d for d, fid in mapping.items() if fid not in by_original)
     for fid, f in findings.items():
-        if fid in dropped:
-            f.setdefault("route", "dropped")
-            f.setdefault("drop_reason", dropped[fid])
+        if fid in dropped:  # dropped before the defence: final, whatever route the seat proposed
+            if f.get("route") not in (None, "dropped"):
+                f.setdefault("route_proposed_by_seat", f["route"])
+            f["route"], f["drop_reason"] = "dropped", dropped[fid] or f.get("drop_reason") or "dropped before the defence"
             continue
         a = by_original.get(fid)
         if a is None:
@@ -962,12 +963,19 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
             if f.get("defence_outcome") == "partly answered":
                 f["narrowed"] = True
         f.update(fields)
+    kept_dropped = []
+    for fid in dropped:  # no group or decision brings a finding dropped before the defence back
+        if fid in findings and findings[fid].get("route") != "dropped":
+            kept_dropped.append(f"{fid} was dropped before the defence ({dropped[fid]}); the route "
+                                f"'{findings[fid].get('route')}' a group or decision gave it is not taken.")
+            findings[fid]["route"] = "dropped"
     live = [f for fid, f in findings.items() if f.get("route") != "dropped"]
     left = {"to_judge": [fid for fid, f in findings.items() if f.get("route") != "dropped" and not f.get("verdict")],
             "to_narrow": [str(f.get("id")) for f in live if f.get("defence_outcome") == "partly answered"
                           and f.get("verdict") == "confirmed" and not f.get("narrowed")],
             "ungrouped": [str(f.get("id")) for f in live if not f.get("group")],
-            "unanswered": unanswered, "problems": problems,
+            "unanswered": unanswered, "problems": problems, "dropped_before_defence": sorted(dropped),
+            "kept_dropped": kept_dropped,
             "defence": {o: sum(f.get("defence_outcome") == o for f in live) for o in DEFENCE_OUTCOMES}}
     return out, left
 
