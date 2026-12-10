@@ -1,0 +1,271 @@
+paper: ../../A1/paper.md
+nodes:
+  # Title and Abstract roots
+  - {id: T1, kind: claim, root: true, type: comparative, strength: plain, section: Title,
+     compares: [male daf-2, male wild type],
+     quantity: {name: male daf-2 lifespan relative to male wild type, value: "4", unit: fold},
+     quote: "Fourfold lifespan extension in C. elegans daf-2 mutant males",
+     text: "daf-2 mutation extends male lifespan about fourfold."}
+  - {id: A1, kind: claim, root: true, type: general, strength: strong, section: Abstract,
+     quote: "inhibiting its activity has long been established as a primary mechanism to extend lifespan across diverse species",
+     text: "Reduced IIS extends lifespan across species."}
+  - {id: A2, kind: claim, root: true, type: comparative, strength: strong, section: Abstract,
+     compares: [male daf-2, hermaphrodite daf-2],
+     quote: "Here we show that the latent potential of this canonical aging pathway is profoundly amplified by male-specific biology.",
+     text: "Male biology amplifies the lifespan effect of the IIS pathway."}
+  - {id: A3, kind: claim, root: true, type: novel, strength: strong, section: Abstract,
+     quote: "We demonstrate that a classic insulin receptor mutation extends male survival to an unprecedented extreme, vastly surpassing the established benchmarks of the field.",
+     text: "daf-2 males live longer than any benchmark in the field."}
+  - {id: A4, kind: claim, root: true, type: causal, strength: strong, section: Abstract,
+     quote: "this extraordinary lifespan expansion remains strictly dependent on the canonical FOXO transcription factor",
+     text: "The male lifespan extension requires DAF-16/FOXO."}
+  - {id: A5, kind: claim, root: true, type: causal, strength: strong, section: Abstract,
+     compares: [male daf-2, hermaphrodite daf-2],
+     quote: "it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth",
+     text: "The extension drives a male-specific metabolic change that frees longevity from reduced growth."}
+  - {id: A6, kind: claim, root: true, type: causal, strength: strong, section: Abstract,
+     quote: "massively accumulating neutral lipids to support sustained somatic preservation",
+     text: "Neutral lipid accumulation supports somatic maintenance."}
+  - {id: A7, kind: claim, root: true, type: general, strength: strong, section: Abstract,
+     quote: "These findings establish biological sex as a primary determinant of longevity potential",
+     text: "Sex is a primary determinant of longevity potential."}
+  - {id: A8, kind: claim, root: true, type: novel, strength: plain, section: Abstract,
+     quote: "provide a new framework for identifying hidden, sex-specific mechanisms capable of promoting extreme healthy longevity",
+     text: "The work offers a new framework for sex-specific longevity mechanisms."}
+  - {id: AS1, kind: assumption, section: Abstract,
+     quote: "a historical focus on hermaphroditic models, which inherently link longevity extensions to a rigid trade-off involving immense reproductive costs and restricted somatic growth",
+     text: "Hermaphrodite longevity models tie lifespan gains to reproductive cost and small size."}
+  # Introduction
+  - {id: I1, kind: claim, section: Introduction, type: comparative, strength: plain,
+     compares: [male daf-2, hermaphrodite daf-2],
+     quote: "We show that while daf-2 hermaphrodites exhibit the canonical twofold lifespan extension, daf-2 males experience a fourfold increase, coupled with a similar extension of healthspan.",
+     text: "Hermaphrodites gain twofold, males fourfold, with healthspan too."}
+  - {id: I2, kind: claim, section: Introduction, type: general, strength: strong,
+     quote: "This work reveals that sex-specific biology can dramatically amplify the output of a conserved aging pathway, establishing sex as a primary determinant of longevity potential.",
+     text: "Sex amplifies a conserved aging pathway's output."}
+  - {id: CI1, kind: citation, section: Introduction,
+     quote: "demonstrated that a single point mutation in the gene coding for DAF-2",
+     text: "Kenyon 1993: daf-2 mutation doubles lifespan."}
+  - {id: CI2, kind: citation, section: Introduction,
+     quote: "Follow up studies in Drosophila (Clancy et al., 2001; Tatar et al., 2001) and mice",
+     text: "IIS mutants live longer in flies and mice."}
+  - {id: CI3, kind: citation, section: Introduction,
+     quote: "In the Drosophila and mouse studies above, significant longevity benefits were only achieved in one sex.",
+     text: "Prior IIS lifespan gains were sex-specific."}
+  - {id: AS2, kind: assumption, section: Introduction,
+     quote: "Worm studies largely employ hermaphrodites, leaving the impact of sex unstudied.",
+     text: "Worm IIS work is mostly in hermaphrodites."}
+  # Results 1: lifespan
+  - {id: R1, kind: claim, section: Results, type: comparative, strength: plain,
+     compares: [male daf-2, hermaphrodite daf-2],
+     quantity: {name: male daf-2 lifespan relative to hermaphrodite daf-2, value: "2", unit: fold},
+     quote: "Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants",
+     text: "Male daf-2 live twice as long as hermaphrodite daf-2."}
+  - {id: R2, kind: claim, section: Results, type: comparative, strength: plain,
+     compares: [male daf-2, hermaphrodite wild type, male wild type, hermaphrodite daf-2],
+     quote: "Surprisingly, male daf-2 mutants markedly outlived hermaphrodite WTs, male WTs, and even hermaphrodite daf-2 mutants",
+     text: "Male daf-2 outlive all three other groups."}
+  - {id: R3, kind: claim, section: Results, type: causal, strength: plain,
+     quantity: {name: male daf-2 lifespan relative to male wild type, value: "4", unit: fold},
+     quote: "Loss of daf-2 extends male lifespan fourfold.",
+     text: "Figure 1 title: daf-2 loss extends male lifespan fourfold."}
+  - {id: E1, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) at 20C,
+     about: [male daf-2, male wild type], shown_in: "Figure 1, Table 1",
+     quantity: {name: male daf-2 median lifespan relative to male wild type, value: "408.3", unit: "%"},
+     quote: "Male daf-2 median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)",
+     text: "Median 73.5 vs 18 days."}
+  - {id: E2, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) at 20C,
+     about: [male daf-2, male wild type], shown_in: "Figure 1, Table 1",
+     quantity: {name: male daf-2 mean lifespan relative to male wild type, value: "360.3", unit: "%"},
+     quote: "mean lifespan was 360.3% of the WT males (19.4 days vs 69.9 days)",
+     text: "Mean 69.9 vs 19.4 days."}
+  - {id: E3, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) at 20C,
+     about: [male daf-2, male wild type], shown_in: Table 1,
+     quote: "Male daf-2 overall survival was significantly improved over WT males (logrank P<0.0001), and hazard ratio was significantly reduced (HR=0.0185; P<0.0001).",
+     text: "Logrank and HR for male daf-2 vs male WT."}
+  - {id: E4, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) at 20C,
+     about: [hermaphrodite daf-2, hermaphrodite wild type], shown_in: "Figure 1, Table 1",
+     quantity: {name: hermaphrodite daf-2 mean lifespan relative to hermaphrodite wild type, value: "153.1", unit: "%"},
+     quote: "Hermaphrodite daf-2 median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days), however mean lifespan was 153.1% of the WT mean lifespan (14.7 days vs 22.5 days).",
+     text: "Hermaphrodite daf-2 median unchanged, mean +53%."}
+  - {id: E5, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) at 20C,
+     about: [hermaphrodite daf-2, hermaphrodite wild type], shown_in: Table 1,
+     quote: "Hermaphrodite daf-2 overall survival was significantly improved over hermaphrodite WTs (logrank P<0.0001), and hazard ratio was significantly reduced (HR=0.4753; P<0.0001).",
+     text: "Logrank and HR for hermaphrodite daf-2 vs WT."}
+  - {id: E6, kind: evidence, section: Results, design: observation, system: daf-2(e1370) at 20C,
+     about: [male daf-2, hermaphrodite daf-2], shown_in: "Figure 1, Table 1",
+     quantity: {name: male daf-2 lifespan relative to hermaphrodite daf-2, value: "506.9 (median) / 310.7 (mean)", unit: "%"},
+     quote: "Male daf-2 median lifespan was a marked 506.9% of the hermaphrodite daf-2 median (73.5 days vs 14.5 days) and male daf-2 mean lifespan was 310.7% of the hermaphrodite daf-2 mean (69.9 days vs 22.5 days).",
+     text: "Male vs hermaphrodite daf-2: median 5.1x, mean 3.1x."}
+  - {id: E7, kind: evidence, section: Results, design: observation, system: daf-2(e1370) at 20C,
+     about: [male daf-2, hermaphrodite daf-2], shown_in: Table 1,
+     quote: "Male daf-2 overall survival was significantly improved over hermaphrodite daf-2 survival (logrank P<0.0001) and hazard ratio was significantly reduced (HR=0.0585; P<0.0001).",
+     text: "Logrank and HR male vs hermaphrodite daf-2."}
+  - {id: E8, kind: evidence, section: Results, design: observation, system: N2 at 20C,
+     about: [male wild type, hermaphrodite wild type], shown_in: Table 1,
+     quote: "Interestingly, male WT overall survival was significantly improved over hermaphrodite WT (logrank P<0.0001) and hazard ratio was significantly reduced (HR=0.4424; P<0.0001).",
+     text: "WT males outlive WT hermaphrodites."}
+  - {id: E9, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) at 20C,
+     about: [male daf-2, male wild type, hermaphrodite daf-2, hermaphrodite wild type], shown_in: Figure 1,
+     quote: "Kaplan-Meier survival curves for first (A), second (B) and third (C) independent replicates. N=44-118 per group in all panels.",
+     text: "Three replicates, 44-118 animals per group."}
+  - {id: Q1, kind: evidence, section: Methods, design: observation, system: daf-2(e1370) at 20C,
+     quote: "Animals were grown at 15°C until L4 stage, then shifted to 20°C for survival studies.",
+     text: "One temperature regime."}
+  # Results 2: body length and lipids
+  - {id: R4, kind: claim, section: Results, type: comparative, strength: plain,
+     compares: [male daf-2, male wild type],
+     quote: "Together, these indicate that daf-2 male C. elegans accumulate more lipids in adulthood.",
+     text: "daf-2 males store more lipid in adulthood than WT males."}
+  - {id: R5, kind: claim, section: Results, type: comparative, strength: plain,
+     compares: [male daf-2, male wild type],
+     quote: "Post-hoc analyses of these data revealed male daf-2 mutants were significantly longer than male WTs at day 14 of adulthood",
+     text: "daf-2 males are longer than WT males at day 14."}
+  - {id: E10, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) males,
+     about: [male daf-2, male wild type], shown_in: Figure 2A,
+     quote: "Image analysis revealed a significant effect of genotype (P=0.0006) on body length, and a significant interaction effect of genotype X age (Px=0.0450) on body length.",
+     text: "Body length ANOVA."}
+  - {id: E11, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) males,
+     about: [male daf-2, male wild type], shown_in: "Figure 2B, 2D",
+     quote: "significantly less of the daf-2 male body stained for ORO compared to WT males as day 1 adults, however at day 14 and day 20 daf-2 males had significantly greater percentages of their body staining for ORO",
+     text: "ORO area lower at day 1, higher at days 14 and 20."}
+  - {id: E12, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) males,
+     about: [male daf-2, male wild type], shown_in: "Figure 2C, 2D",
+     quote: "Post-hoc analysis revealed significantly reduced ORO stain intensity compared to WT males at day 1, but significantly greater ORO stain intensity at day 14 and day 20 of adulthood",
+     text: "ORO intensity lower at day 1, higher later."}
+  - {id: E13, kind: evidence, section: Results, design: observation, system: daf-2(e1370) males,
+     about: [male daf-2, male wild type],
+     quote: "Male daf-2 mutants were observed to be more optically opaque than male WTs during adulthood.",
+     text: "daf-2 males look more opaque."}
+  # Results 3: health
+  - {id: R6, kind: claim, section: Results, type: comparative, strength: plain,
+     compares: [male daf-2, male wild type],
+     quote: "These data indicate that the male daf-2 longevity is not simply a state of protracted frailty.",
+     text: "The long male life is not prolonged frailty."}
+  - {id: E14, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) males,
+     about: [male daf-2, male wild type], shown_in: Figure 3A,
+     quote: "while thrashing rates were comparable at day 1 of adulthood, day 10 daf-2 males displayed significantly greater thrashing rates compared to WTs",
+     text: "Thrashing equal at day 1, higher at day 10."}
+  - {id: E15, kind: evidence, section: Results, design: intervention, system: daf-2(e1370) males,
+     about: [male daf-2, male wild type], shown_in: Figure 3B,
+     quote: "Hydrogen peroxide stress testing revealed that a significantly greater proportion of daf-2 males survived 5mM and 10mM concentrations of hydrogen peroxide compared to WT males",
+     text: "More daf-2 males survive H2O2 (day 1)."}
+  - {id: CI5, kind: citation, section: Results,
+     quote: "Past work has demonstrated that the motility of daf-2(e1370) mutants is impaired, at least in in early hermaphrodite adulthood",
+     text: "daf-2 hermaphrodites move poorly early in adulthood."}
+  - {id: CI6, kind: citation, section: Results,
+     quote: "daf-2(e1370) hermaphrodites are known to resist oxidative stress, which is among the hypothesized mediators of their longevity",
+     text: "daf-2 hermaphrodites resist oxidative stress."}
+  # Results 4: DAF-16
+  - {id: R7, kind: claim, section: Results, type: causal, strength: plain,
+     quote: "Together, these data indicate that the extreme lifespan of male C. elegans without functional DAF-2 requires functional DAF-16.",
+     text: "The male daf-2 lifespan needs DAF-16."}
+  - {id: E16, kind: evidence, section: Results, design: intervention, system: daf-16(mu86) males,
+     about: [male wild type, male daf-16, male daf-2 daf-16, male daf-2], shown_in: Figure 4,
+     quote: "The lifespan of male WTs, male daf-16, and male daf-2/daf-16 mutants were generally comparable with each other and notably shorter than the male daf-2 mutants",
+     text: "Double mutant lifespan like WT and daf-16, shorter than daf-2."}
+  - {id: E17, kind: evidence, section: Results, design: intervention, system: daf-16(mu86) males,
+     about: [male daf-2 daf-16, male wild type], shown_in: "Figure 4, Table 2",
+     quote: "Median lifespan of male daf-2/daf-16 mutants was 84.2% of the male WTs (16 days vs 19 days)",
+     text: "Double mutant median 16 vs 19 days."}
+  - {id: E18, kind: evidence, section: Results, design: intervention, system: daf-16(mu86) males,
+     about: [male daf-2 daf-16, male wild type], shown_in: Table 2,
+     quote: "Overall survival was not different in male daf-16/daf-2 mutants compared to male WTs (logrank P=0.1877)",
+     text: "Double mutant survival not different from WT."}
+  - {id: X1, kind: evidence, section: Results, design: intervention, system: daf-16(mu86) males,
+     about: [male daf-2 daf-16, male wild type], shown_in: Table 2,
+     quote: "however hazard ratio was significantly greater in male daf-2/daf-16 mutants (HR=1.3443; P=0.0437)",
+     text: "Double mutant hazard higher than WT."}
+  - {id: E19, kind: evidence, section: Results, design: observation, system: daf-2(e1370) males,
+     about: [male daf-2], shown_in: Figure 4,
+     quote: "as well as aggregated daf-2(e1370) male appended from",
+     text: "The daf-2 male curve in Figure 4 is reused from Figure 1, not run alongside."}
+  - {id: CI7, kind: citation, section: Results,
+     quote: "It has previously been demonstrated that improvements in wild-type male C. elegans longevity is not the result of reduced DAF-2 function",
+     text: "Gems and Riddle 2000 on male longevity and DAF-2."}
+  # Discussion
+  - {id: D1, kind: claim, section: Discussion, type: comparative, strength: strong,
+     compares: [male daf-2, hermaphrodite daf-2],
+     quote: "we demonstrate that the male IIS output is not merely a variation of the hermaphrodite program, but a distinct, fourfold amplification of somatic maintenance",
+     text: "Male IIS output is a distinct fourfold amplification."}
+  - {id: D2, kind: claim, section: Discussion, type: descriptive, strength: plain,
+     quantity: {name: male daf-2 maximum lifespan, value: "110", unit: days},
+     quote: "By identifying a 110-day “longevity ceiling,”",
+     text: "A 110-day longevity ceiling."}
+  - {id: D3, kind: claim, section: Discussion, type: causal, strength: strong,
+     quote: "the 110-day longevity expansion is entirely dependent on functional DAF-16",
+     text: "The extension depends entirely on DAF-16."}
+  - {id: D4, kind: claim, section: Discussion, type: comparative, strength: plain,
+     compares: [male daf-2, hermaphrodite daf-2],
+     quote: "in males, the same DAF-16 activation produces a nearly fourfold increase",
+     text: "Same DAF-16 activation, fourfold in males vs twofold in hermaphrodites."}
+  - {id: CI8, kind: citation, section: Discussion,
+     quote: "In hermaphrodites, DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension",
+     text: "Kenyon 1993, Ogg 1997: twofold in hermaphrodites."}
+  - {id: D5, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "This discrepancy suggests that DAF-16 operates within a unique male-specific chromatin environment, potentially binding to an entirely different network of “unknown targets.”",
+     text: "A male chromatin environment may explain the difference."}
+  - {id: D6, kind: claim, section: Discussion, type: causal, strength: plain,
+     quote: "This permissive chromatin landscape allows male DAF-16 to unlock latent survival pathways that remain dormant or suppressed in the hermaphrodite situation.",
+     text: "The chromatin landscape unlocks latent pathways."}
+  - {id: CI9, kind: citation, section: Discussion,
+     quote: "ablation of the daf-2(e1370) germ line precursor cells extends hermaphrodite daf-2(e1370) lifespan to a level comparable to our mutant males",
+     text: "Hsin and Kenyon 1999: germline ablation in daf-2 hermaphrodites."}
+  - {id: D7, kind: claim, section: Discussion, type: causal, strength: plain,
+     quote: "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals.",
+     text: "Oocytes are the source of the lifespan-limiting germline signal."}
+  - {id: D8, kind: claim, section: Discussion, type: causal, strength: strong,
+     quote: "the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis.”",
+     text: "A post-developmental metabolic change underlies the fourfold longevity."}
+  - {id: D9, kind: claim, section: Discussion, type: comparative, strength: plain,
+     compares: [male daf-2, male wild type],
+     quote: "We observed a counter-intuitive lipid inversion",
+     text: "Lipids lower at day 1, higher later in daf-2 males."}
+  - {id: CI10, kind: citation, section: Discussion,
+     quote: "impairments in daf-2 mutant lipid accumulation results in a partial normalization of lifespan",
+     text: "Wang 2008: blocking lipid accumulation partly normalises daf-2 lifespan."}
+  - {id: CI11, kind: citation, section: Discussion,
+     quote: "The loss of DAF-2 function has previously been associated with increased lipid accumulation",
+     text: "daf-2 loss raises lipid stores."}
+  - {id: D10, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our animals.",
+     text: "Lipids may contribute to the long life."}
+  - {id: D11, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "This suggests that IIS disruption in males triggers a critical temporal window of metabolic reprogramming",
+     text: "IIS disruption may trigger metabolic reprogramming."}
+  - {id: D12, kind: claim, section: Discussion, type: general, strength: strong,
+     quote: "this 4-fold lifespan expansion challenges the canonical premise that extreme longevity requires a compensatory reduction in somatic growth",
+     text: "Longevity without reduced growth."}
+  - {id: CI12, kind: citation, section: Discussion,
+     quote: "lifespan extension is usually linked to stunted growth or reduced physical size",
+     text: "Bartke 2017: longevity linked to small size."}
+  - {id: CI13, kind: citation, section: Discussion,
+     quote: "as implied by the disposable soma theory",
+     text: "Kirkwood 1977: disposable soma."}
+  - {id: D13, kind: claim, section: Discussion, type: comparative, strength: plain,
+     compares: [male daf-2, male wild type],
+     quote: "daf-2 mutant males undergo a dynamic, age-progressive physical expansion",
+     text: "daf-2 males grow with age."}
+  - {id: D14, kind: claim, section: Discussion, type: novel, strength: strong,
+     quote: "This temporal phenomenon, in which 110-day survival coexists with continuous late-life somatic enlargement, dictates a radical reallocation of resources unseen in traditional longevity interventions.",
+     text: "A reallocation of resources not seen before."}
+  - {id: D15, kind: claim, section: Discussion, type: comparative, strength: plain,
+     compares: [male daf-2, male wild type, hermaphrodite daf-2],
+     quote: "Our data here reveals a far more focused genetic expansion.",
+     text: "A genetic, not behavioural, male expansion."}
+  - {id: CI14, kind: citation, section: Discussion,
+     quote: "noted that daf-2 mutant males possess a significant survival advantage over their wild-type counterparts",
+     text: "Gems and Riddle 2000 saw the male daf-2 advantage."}
+  # Discussion conclusion roots
+  - {id: S1, kind: claim, root: true, type: causal, strength: strong, section: Discussion (conclusion),
+     quote: "the male-specific DAF-16/FOXO network acts as a hidden “multiplier,” unlocking a survival potential previously unobserved in metazoans",
+     text: "Male DAF-16 is a multiplier of survival never seen in animals."}
+  - {id: S2, kind: claim, root: true, type: general, strength: strong, section: Discussion (conclusion),
+     quote: "identifies the maximal plastic limits of healthy lifespan extension through the allosteric modulation of core signaling pathways",
+     text: "Shows the maximal limits of healthy lifespan extension."}
+  - {id: S3, kind: claim, root: true, type: novel, strength: plain, section: Discussion (conclusion),
+     quote: "This provides not only a new blueprint for sex-specific biomarkers of aging",
+     text: "A blueprint for sex-specific aging biomarkers."}
+  - {id: S4, kind: claim, root: true, type: general, strength: strong, section: Discussion,
+     quote: "the physiological plasticity inherent in the IIS signaling architecture is far more expansive than the benchmarks established over the past three decades",
+     text: "IIS plasticity exceeds three decades of benchmarks."}

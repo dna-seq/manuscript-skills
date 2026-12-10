@@ -1,0 +1,440 @@
+paper: paper.md
+nodes:
+  # --- Roots: Abstract ---
+  - {id: R1, kind: claim, root: true, type: general, strength: strong, section: Abstract,
+     quote: "Penumbria, a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions in volumetric microscopy",
+     text: "Penumbria is a general-purpose 3D segmenter with state-of-the-art accuracy across cell types and imaging conditions."}
+  - {id: R2, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "Penumbria formulates segmentation as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and permitting end-to-end GPU inference",
+     text: "Distance regression gives instances without shape priors and allows end-to-end GPU inference."}
+  - {id: R3, kind: claim, root: true, type: causal, strength: plain, section: Abstract,
+     quote: "A U-Net-based architecture with xLSTM bottleneck blocks and patch embeddings enables multi-scale feature extraction, long-range modeling of spatial context, and convolutional feature-volume tokenization",
+     text: "The U-Net with an xLSTM bottleneck gives multi-scale features and long-range spatial context."}
+  - {id: R4, kind: claim, root: true, type: causal, strength: plain, section: Abstract,
+     quote: "a Global Zernike Phase Layer, which learns Zernike-parameterized phase corrections in the frequency domain to deal with optical aberrations such as defocus and tilt",
+     quantity: {name: aberration modes corrected, value: "defocus and tilt", unit: modes},
+     text: "The Zernike layer learns phase corrections that deal with aberrations such as defocus and tilt."}
+  - {id: R5, kind: claim, root: true, type: causal, strength: plain, section: Abstract,
+     quote: "a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence between them such that a detection is only confident where concordance holds across scales simultaneously",
+     text: "The Scaled Geocaps layer makes a detection confident only where scales agree."}
+  - {id: R6, kind: claim, root: true, type: comparative, strength: plain, section: Abstract,
+     compares: [Penumbria, Cellpose-SAM, StarDist-3D],
+     quote: "Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with comparable accuracy on the fourth",
+     text: "On four datasets Penumbria beats Cellpose-SAM on all and StarDist-3D on three, ties on one."}
+  - {id: R7, kind: claim, root: true, type: comparative, strength: plain, section: Abstract,
+     compares: [Penumbria, Cellpose-SAM],
+     quote: "achieving up to a 38% improvement in mean average precision over the second-best method",
+     quantity: {name: largest MaP gain over second-best, value: "38", unit: "%"},
+     text: "The largest gain over the second-best method is 38% in mean average precision."}
+  - {id: R8, kind: claim, root: true, type: general, strength: plain, section: Abstract,
+     quote: "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization",
+     text: "Its boundary accuracy supports downstream analyses such as membrane dynamics or protein localization."}
+  - {id: R9, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes",
+     quantity: {name: zebrafish labeled volumes, value: "7", unit: volumes},
+     text: "The authors release a hand-labeled confocal zebrafish dataset of 1,543 neurons in seven volumes."}
+  - {id: R10, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "on which Penumbria can be easily and quickly trained",
+     text: "Penumbria trains easily and quickly on that dataset."}
+  # --- Roots: Discussion conclusion ---
+  - {id: R11, kind: claim, root: true, type: causal, strength: strong, section: Discussion,
+     quote: "Penumbria demonstrates that a natively 3D approach with minimal shape priors and morphologically adaptive postprocessing offers a clear advantage in handling complex microscopy volumes",
+     text: "A natively 3D approach with minimal shape priors and adaptive postprocessing gives a clear advantage."}
+  - {id: R12, kind: claim, root: true, type: descriptive, strength: plain, section: Discussion,
+     quote: "It is thus particularly relevant in areas of biomedicine where training data are available, and high morphological fidelity is critical.",
+     text: "It suits fields with training data where shape fidelity matters."}
+  # --- Benchmark: datasets and protocol ---
+  - {id: E1, kind: evidence, section: Results, design: observation, shown_in: Table 1,
+     system: "Platynereis-Nuclei-CBG, Mouse-Skull-Nuclei-CBG, Parhyale-Nuclei-IGFL, zebrafish confocal neurons",
+     about: [four benchmark datasets],
+     quote: "The datasets cover multiple imaging modalities, cell types, and densities, and include cells with eccentric shapes, anisotropic resolution, and intracellular features",
+     text: "The four datasets span modalities, cell types, densities and hard shapes."}
+  - {id: E2, kind: evidence, section: Results, design: observation,
+     system: "four benchmark datasets", about: [four benchmark datasets],
+     quote: "Among these datasets, two were provided by",
+     text: "Two datasets (Platynereis and Mouse Skull nuclei) come from EmbedSeg, one is Parhyale nuclei, one is the authors' zebrafish set."}
+  - {id: E3, kind: evidence, section: Results, design: intervention, system: "four benchmark datasets",
+     about: [Penumbria, Cellpose-SAM, StarDist-3D],
+     quote: "We evaluated each algorithm on the same data folds across runs, and performed three runs per algorithm-dataset pair.",
+     text: "All methods ran on the same folds, three runs each."}
+  - {id: E4, kind: evidence, section: Results, design: intervention, system: "four benchmark datasets",
+     about: [Cellpose-SAM, StarDist-3D],
+     quote: "The baseline methods were trained with their recommended settings (supplementary Material).",
+     text: "Baselines were trained with their recommended settings."}
+  - {id: A1, kind: assumption, section: Results,
+     quote: "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+     text: "The score called mean average precision is TP/(TP+FP+FN)."}
+  # --- Benchmark: results ---
+  - {id: C1, kind: claim, type: comparative, strength: plain, section: Results,
+     compares: [Penumbria, Cellpose-SAM, StarDist-3D],
+     quote: "Penumbria achieves higher performance metrics than both Cellpose-SAM and StarDist-3D across most datasets",
+     text: "Penumbria scores higher than both baselines on most datasets."}
+  - {id: C2, kind: claim, type: comparative, strength: strong, section: Results,
+     compares: [Penumbria, Cellpose-SAM, StarDist-3D],
+     quote: "it demonstrates a superior H/L ratio, indicating higher performance consistency across IoU thresholds",
+     text: "Penumbria keeps its score better at strict IoU thresholds than the baselines."}
+  - {id: E5, kind: evidence, section: Results, design: intervention, system: Mouse-Skull-Nuclei-CBG,
+     about: [Penumbria, Cellpose-SAM], shown_in: Table 2,
+     quantity: {name: largest MaP gain over second-best, value: "38.1", unit: "%"},
+     quote: "For Mouse Skull, Penumbria achieves an average MaP of 0.732, a 38.1% improvement over Cellpose-SAM",
+     text: "On Mouse Skull Penumbria averages 0.732, 38.1% above Cellpose-SAM."}
+  - {id: E6, kind: evidence, section: Results, design: intervention, system: Mouse-Skull-Nuclei-CBG,
+     about: [StarDist-3D], shown_in: Table 2,
+     quote: "StarDist-3D records a lower average mAP of 0.256 in comparison.",
+     text: "StarDist-3D averages 0.256 on Mouse Skull."}
+  - {id: E7, kind: evidence, section: Results, design: intervention, system: Parhyale-Nuclei-IGFL,
+     about: [Penumbria, StarDist-3D], shown_in: Table 2,
+     quote: "On Parhyale, Penumbria ties StarDist-3D at a mean mAP of 0.443",
+     text: "On Parhyale Penumbria and StarDist-3D tie at 0.443."}
+  - {id: E8, kind: evidence, section: Results, design: intervention, system: Parhyale-Nuclei-IGFL,
+     about: [Penumbria, StarDist-3D], shown_in: Figure 2,
+     quote: "StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements",
+     text: "On Parhyale StarDist-3D leads at low IoU, Penumbria at strict IoU."}
+  - {id: C3, kind: claim, type: novel, strength: plain, section: Results,
+     quote: "To our knowledge, this is the first method to match StarDist-3D on Parhyale",
+     text: "Penumbria is the first method to match StarDist-3D on Parhyale."}
+  - {id: E9, kind: evidence, section: Results, design: intervention, system: Parhyale-Nuclei-IGFL,
+     about: [Cellpose-SAM], shown_in: Table 2,
+     quote: "Cellpose records lower results here with an average MaP of 0.324.",
+     text: "Cellpose averages 0.324 on Parhyale."}
+  - {id: E10, kind: evidence, section: Results, design: intervention, system: Platynereis-Nuclei-CBG,
+     about: [Penumbria, StarDist-3D], shown_in: Table 2,
+     quantity: {name: Platynereis MaP gain over StarDist-3D, value: "9.5", unit: "%"},
+     quote: "Penumbria maintains higher scores at stringent overlap requirements, resulting in an average mAP gain of 9.5%",
+     text: "On Platynereis Penumbria is 9.5% above StarDist-3D, from strict thresholds."}
+  - {id: E11, kind: evidence, section: Results, design: intervention, system: Platynereis-Nuclei-CBG,
+     about: [fine-tuned Cellpose-SAM],
+     quote: "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations",
+     text: "Fine-tuned Cellpose-SAM failed on Platynereis by latching onto background texture."}
+  - {id: E12, kind: evidence, section: Results, design: intervention, system: Platynereis-Nuclei-CBG,
+     about: [fine-tuned Cellpose-SAM],
+     quote: "We replicated this failure on multiple machines.",
+     text: "The failure repeated on several machines."}
+  - {id: C4, kind: claim, type: causal, strength: hedged, section: Results,
+     quote: "The behavior appears connected to the SAM-based release rather than the Cellpose approach generally.",
+     text: "The failure seems specific to the SAM-based Cellpose release."}
+  - {id: CT1, kind: citation, section: Results,
+     quote: "benchmarked an earlier Cellpose version on this dataset without the texture-latching failure",
+     text: "EmbedSeg's benchmark of an older Cellpose showed no such failure."}
+  - {id: E13, kind: evidence, section: Results, design: intervention, system: Platynereis-Nuclei-CBG,
+     about: [zero-shot Cellpose-SAM],
+     quote: "We therefore report Cellpose-SAM zero-shot performance.",
+     text: "On Platynereis the Cellpose-SAM baseline is zero-shot, not fine-tuned."}
+  - {id: E14, kind: evidence, section: Results, design: intervention, system: zebrafish confocal neurons,
+     about: [Penumbria, CellPose], shown_in: Table 2,
+     quantity: {name: zebrafish MaP lead over CellPose, value: "22", unit: "%"},
+     quote: "for the Zebrafish neuron confocal dataset, Penumbria maintains an average lead of 22% over CellPose",
+     text: "On zebrafish Penumbria leads CellPose by 22%."}
+  - {id: E15, kind: evidence, section: Results, design: intervention, system: zebrafish confocal neurons,
+     about: [CellPose, StarDist-3D],
+     quote: "Between CellPose and StarDist-3D, the former exhibits higher scores at lower IoU thresholds, while the latter shows higher values at higher IoU thresholds.",
+     text: "On zebrafish CellPose beats StarDist-3D at low IoU, StarDist-3D at high IoU."}
+  # --- Discussion: benchmark reading and mechanisms ---
+  - {id: C5, kind: claim, type: comparative, strength: plain, section: Discussion,
+     compares: [Penumbria, Cellpose-SAM, StarDist-3D],
+     quote: "our benchmarks showed that Penumbria consistently surpassed Cellpose-SAM and either matched or outperformed StarDist-3D, with MaP gains of 9%-38% across most datasets",
+     quantity: {name: largest MaP gain over second-best, value: "38", unit: "%"},
+     text: "Penumbria beat Cellpose-SAM everywhere and matched or beat StarDist-3D, gains 9-38%."}
+  - {id: C6, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "Penumbria handles initial cell detection well, as seen in the high scores at lower IoU thresholds",
+     text: "Penumbria detects cells well, judged by low-IoU scores."}
+  - {id: C7, kind: claim, type: comparative, strength: plain, section: Discussion,
+     compares: [Penumbria, Cellpose-SAM, StarDist-3D],
+     quote: "it maintains a higher accuracy even as overlap requirements become more stringent (IoU ≥ 0.6)",
+     text: "Penumbria stays more accurate at strict overlap (IoU at least 0.6)."}
+  - {id: C8, kind: claim, type: general, strength: plain, section: Discussion,
+     quote: "This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization",
+     text: "So it suits counting and boundary-critical work such as membrane dynamics and protein localization."}
+  - {id: C9, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "We observe that these performance differences are tied to the underlying architectures of each method.",
+     text: "The performance differences come from each method's architecture."}
+  - {id: C10, kind: claim, type: causal, strength: strong, section: Discussion,
+     quote: "the subsequent integration of these 2D predictions into a 3D volume is fundamentally limited by a lack of axial coherence",
+     text: "Cellpose's 2D-to-3D integration is limited by lack of axial coherence."}
+  - {id: C11, kind: claim, type: comparative, strength: plain, section: Introduction,
+     compares: [aggregated 2D features, natively 3D model],
+     quote: "aggregating 2D features for volumetric data remains no substitute for natively 3D expressive power",
+     text: "Aggregated 2D features cannot replace a natively 3D model."}
+  - {id: A2, kind: assumption, section: Discussion,
+     quote: "Regressing 97 parameters per voxel requires downsampling the image by a factor of 4 to fit the model into GPU memory.",
+     text: "StarDist-3D must downsample by 4 to fit in GPU memory."}
+  - {id: C12, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key.",
+     text: "StarDist-3D's downsampling explains its drop at high IoU."}
+  - {id: C13, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "This effect becomes even more pronounced when cells have eccentric or non-convex shapes, as the star-convex assumption no longer holds.",
+     text: "The drop is worse for eccentric or non-convex cells."}
+  - {id: C14, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "By framing the segmentation task as a regression of re-scaled Euclidean distance transforms (EDT), we avoided many of the discretization issues found in standard segmentation methods.",
+     text: "Distance-transform regression avoids discretization issues of standard methods."}
+  - {id: C15, kind: claim, type: descriptive, strength: plain, section: Methods,
+     quote: "we found that combining Euclidean-distance-based heatmap regression with morphological reconstruction for seed extraction and subsequent watershed flooding to be very powerful",
+     text: "Distance regression plus morphological-reconstruction seeds and watershed works very well."}
+  - {id: C16, kind: claim, type: causal, strength: plain, section: Results,
+     quote: "the h-maxima transform highlights local extrema that are not only significant but also well-connected, conferring robustness to internal brightness variabilities within cells and guarding against erroneous splitting",
+     text: "h-maxima seeding resists brightness variation inside cells and avoids false splits."}
+  - {id: CT2, kind: citation, section: Results,
+     quote: "We draw on methods developed by Luc Vincent, using the h-maxima transform for seed detection prior to watershed segmentation",
+     text: "The seeding follows Vincent's h-maxima and watershed methods."}
+  - {id: CT3, kind: citation, section: Methods,
+     quote: "This has the advantage over simple thresholding that local extrema are more reliably detected",
+     text: "Lux and Matula's reconstruction seeds detect extrema more reliably than thresholds."}
+  - {id: C17, kind: claim, type: comparative, strength: plain, section: Methods,
+     compares: [morphological reconstruction seeds, simple thresholding seeds],
+     quote: "morphological reconstruction is our primary choice due to its superior performance consistency across datasets",
+     text: "Reconstruction seeding is more consistent across datasets than thresholding."}
+  - {id: E16, kind: evidence, section: Methods, design: intervention, system: "four benchmark datasets",
+     about: [morphological reconstruction seeds, simple thresholding seeds], shown_in: Supplementary Material,
+     quote: "a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in the Supplementary Material",
+     text: "A supplementary ablation compares seeding with and without reconstruction."}
+  - {id: C18, kind: claim, type: causal, strength: plain, section: Methods,
+     quote: "This substitution enables a fully end-to-end, GPU-based inference pipeline",
+     text: "Thresholded seeds allow a fully GPU, end-to-end pipeline."}
+  - {id: C19, kind: claim, type: descriptive, strength: plain, section: Methods,
+     quote: "because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result",
+     text: "The GPU pipeline fluctuates across datasets, so it is only an auxiliary result."}
+  - {id: C20, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning",
+     text: "Penumbria needs training data, since postprocessing must be tuned."}
+  # --- Backbone: U-vixLSTM ---
+  - {id: C21, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "placing xLSTM blocks at the bottleneck enables the model to capture the global context needed to filter out false positives effectively",
+     text: "The xLSTM bottleneck captures global context that removes false positives."}
+  - {id: C22, kind: claim, type: comparative, strength: strong, section: Methods,
+     compares: [U-vixLSTM, vanilla Unet, Segformer3d],
+     quote: "it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d",
+     text: "U-vixLSTM beats vanilla U-Nets and Segformer3d across datasets."}
+  - {id: E17, kind: evidence, section: Methods, design: intervention, system: unspecified,
+     about: [U-vixLSTM, vanilla Unet, Segformer3d],
+     quote: "our own experiments confirm",
+     text: "The authors' own (unshown) experiments compared backbones."}
+  - {id: CT4, kind: citation, section: Methods,
+     quote: "both the results reported in their paper",
+     text: "The U-vixLSTM paper reports the improvement."}
+  - {id: C23, kind: claim, type: comparative, strength: plain, section: Results,
+     compares: [U-vixLSTM, other networks],
+     quote: "a neural network that remains highly competitive under various signal perturbations: U-vixLSTM",
+     text: "U-vixLSTM stays competitive under signal perturbations."}
+  - {id: CT5, kind: citation, section: Results,
+     quote: "models based on hybrid architectures, such as Segmamba or Segformer, increasingly outperform single-paradigm methods",
+     text: "Hybrid architectures increasingly beat single-paradigm ones."}
+  - {id: CT6, kind: citation, section: Results,
+     quote: "CNNs and sequential networks tackle different aspects of visual feature extraction, such as texture identification or global coherence, respectively",
+     text: "CNNs capture texture, sequence models global coherence."}
+  # --- Filter Response Normalization ---
+  - {id: C24, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "replacing BatchNorm with Filter Response Normalization (FRN) was a practical necessity for 3D work",
+     text: "FRN instead of BatchNorm was necessary for 3D."}
+  - {id: A3, kind: assumption, section: Results,
+     quote: "The former needs larger batch sizes to yield stable estimates of mean and variance across features, which is infeasible for true three-dimensional processing.",
+     text: "BatchNorm needs batch sizes that 3D processing cannot afford."}
+  - {id: CT7, kind: citation, section: Discussion,
+     quote: "FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods",
+     text: "FRN is stable at small batches and keeps brightness cues (Singh and Krishnan)."}
+  - {id: E18, kind: evidence, section: Methods, design: intervention, system: unspecified,
+     about: [FRN, BatchNorm],
+     quote: "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence.",
+     text: "FRN cut false positives, mostly where brightness marks cells (no numbers given)."}
+  - {id: C25, kind: claim, type: comparative, strength: strong, section: Methods,
+     compares: [FRN, InstanceNorm, BatchNorm, GroupNorm],
+     quote: "It represents the optimal normalization choice because it preserves absolute values (unlike InstanceNorm)",
+     text: "FRN is the optimal normalization over InstanceNorm, BatchNorm and GroupNorm."}
+  # --- Global Zernike Layer ---
+  - {id: C26, kind: claim, type: causal, strength: strong, section: Discussion,
+     quote: "we showed that the inclusion of a Global Zernike Layer at the input stage provides a learnable correction for optical aberrations, as an ablation analysis demonstrated small but consistent performance gains across different imaging conditions",
+     text: "The ablation shows the Zernike layer corrects aberrations with small consistent gains."}
+  - {id: E19, kind: evidence, section: Methods, design: intervention, system: "four benchmark datasets",
+     about: [U-vixLSTM with Zernike layer, vanilla U-vixLSTM], shown_in: Table 3,
+     quantity: {name: Zernike layer MaP gain range, value: "+0.11 to +1.45", unit: "%"},
+     quote: "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.",
+     text: "Zernike layer gains range from 0.11% (zebrafish) to 1.45% (Parhyale)."}
+  - {id: E20, kind: evidence, section: Methods, design: intervention, system: "four benchmark datasets",
+     about: [U-vixLSTM with Zernike layer, vanilla U-vixLSTM], shown_in: Table 3,
+     quote: "The layer also generally stabilizes performance across data folds, except for the Mouse Skull dataset.",
+     text: "The Zernike layer steadies fold-to-fold results except on Mouse Skull."}
+  - {id: C27, kind: claim, type: causal, strength: plain, section: Methods,
+     quote: "the Scaled GeoCaps (SGG) layer specifically addresses this outlier",
+     text: "The SGG layer fixes the Mouse Skull outlier."}
+  - {id: E21, kind: evidence, section: Methods, design: intervention, system: unspecified,
+     about: [Zernike indices 3 4 12, other Zernike indices],
+     quantity: {name: aberration modes corrected, value: "longitudinal shift, defocus, spherical aberration", unit: modes},
+     quote: "optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy",
+     text: "Only modes 3, 4, 12 (shift, defocus, spherical) gave the most consistent gains."}
+  - {id: E22, kind: evidence, section: Discussion, design: intervention, system: unspecified,
+     about: [Zernike index 24],
+     quote: "including j=24 can introduce artificial ringing artifacts in the background",
+     text: "Adding mode 24 can create ringing artifacts."}
+  - {id: E23, kind: evidence, section: Methods, design: intervention, system: "four benchmark datasets",
+     about: [Zernike ablation, SGG ablation],
+     quote: "Note that the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer.",
+     text: "The two ablations had different baselines; they were done in sequence."}
+  - {id: C28, kind: claim, type: novel, strength: plain, section: Methods,
+     quote: "To our knowledge, this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline",
+     text: "First learnable Zernike phase mask used as a modular deep-network block."}
+  - {id: C29, kind: claim, type: causal, strength: plain, section: Results,
+     quote: "acting as a physical pre-processor that standardizes volumes before they enter the main segmentation backbone",
+     text: "The Zernike layer standardizes volumes across microscopes."}
+  - {id: CT8, kind: citation, section: Results,
+     quote: "Its mathematical basis lies in the Zernike polynomials, which form an orthogonal basis on the unit disc",
+     text: "Zernike polynomials are an orthogonal basis on the lens disc; extendable to 3D."}
+  # --- Scaled Grid GeoCaps layer and feature distillation ---
+  - {id: C30, kind: claim, type: causal, strength: strong, section: Discussion,
+     quote: "Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s effective receptive field",
+     text: "Ablations show the SGG layer keeps large objects coherent."}
+  - {id: C31, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "recursively aligning coarse-to-fine grid structures on regularly sampled frequencies improves spatial coherence when regularized by local feature distillation",
+     text: "Multi-scale grid alignment plus distillation improves spatial coherence."}
+  - {id: C32, kind: claim, type: causal, strength: plain, section: Methods,
+     quote: "This forced agreement promotes global coherence in the final heatmap output, effectively reducing split errors in large or elongated structures.",
+     text: "Cross-scale agreement reduces split errors in large or elongated cells."}
+  - {id: E24, kind: evidence, section: Methods, design: intervention, system: Mouse-Skull-Nuclei-CBG,
+     about: [SGG with distillation, model without SGG],
+     quantity: {name: SGG gain on Mouse Skull, value: "15", unit: "%"},
+     quote: "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%",
+     text: "SGG plus distillation gave +15% on Mouse Skull and no change elsewhere."}
+  - {id: C33, kind: claim, type: descriptive, strength: plain, section: Methods,
+     quote: "While we do not provide a formal improvement table for this tuning",
+     text: "No table is given for the SGG and distillation result."}
+  - {id: C34, kind: claim, type: causal, strength: plain, section: Methods,
+     quote: "This design specifically addresses cases where cells are larger than the image crops fed into the network, such as in the Mouse Skull dataset",
+     text: "The strided, dilated scales handle cells larger than the crop, as in Mouse Skull."}
+  - {id: C35, kind: claim, type: causal, strength: plain, section: Results,
+     quote: "driving the xLSTM to organize its representations in a spatially meaningful and coherent way, since the injected label is itself spatially coherent",
+     text: "Injected label hints make the xLSTM's representation spatially coherent."}
+  - {id: C36, kind: claim, type: causal, strength: plain, section: Methods,
+     quote: "To stabilize these representations and prevent performance drops on specific morphologies such as the Parhyale dataset, we also apply localized feature distillation.",
+     text: "Distillation prevents performance drops on morphologies such as Parhyale."}
+  - {id: CT9, kind: citation, section: Results,
+     quote: "This borrows the routing mechanism from Hinton’s Capsule Networks",
+     text: "The routing comes from Capsule Networks."}
+  # --- Training, inference and data ---
+  - {id: C37, kind: claim, type: descriptive, strength: plain, section: Methods,
+     quote: "This strategy improves segmentation performance near image boundaries.",
+     text: "Reflective padding with masked loss improves edges."}
+  - {id: C38, kind: claim, type: causal, strength: plain, section: Methods,
+     quote: "enhancing generalizability and improving foreground-background separation",
+     text: "Dynamic crop sampling improves generalization and separation."}
+  - {id: E25, kind: evidence, section: Methods, design: observation, system: "MPCDF Raven A100, RTX 4090",
+     about: [HPC cluster, lab desktop],
+     quote: "We trained Penumbria with mixed precision on both the MPCDF Raven cluster (A100s) and a local RTX 4090",
+     text: "Penumbria was trained on an A100 cluster and on an RTX 4090 desktop."}
+  - {id: C39, kind: claim, type: comparative, strength: plain, section: Methods,
+     compares: [lab desktop, HPC cluster],
+     quote: "to ensure it performs as well on a lab desktop as on an HPC",
+     text: "It performs as well on a desktop as on a cluster."}
+  - {id: E26, kind: evidence, section: Methods, design: observation, system: zebrafish confocal neurons,
+     about: [zebrafish dataset],
+     quantity: {name: zebrafish labeled volumes, value: "7", unit: volumes},
+     quote: "we incorporate our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy",
+     text: "The zebrafish set is seven labeled cubes, 1,543 neurons."}
+  - {id: E27, kind: evidence, section: Data availability, design: observation, system: zebrafish confocal neurons,
+     about: [zebrafish dataset],
+     quantity: {name: zebrafish labeled volumes, value: "6", unit: volumes},
+     quote: "6 annotated images of confocal h2bgcamp neurons in zebrafish",
+     text: "The data statement offers six annotated zebrafish images."}
+  - {id: E28, kind: evidence, section: Methods, design: observation, system: training setup,
+     about: [Penumbria training],
+     quote: "Training proceeds for up to 120,000 iterations with early stopping",
+     text: "Training runs up to 120,000 iterations with early stopping."}
+links:
+  # benchmark
+  - {from: E5, to: C1, type: supports, warrant: "Mouse Skull: Penumbria well above both baselines."}
+  - {from: E6, to: C1, type: supports, warrant: "StarDist-3D far lower on Mouse Skull."}
+  - {from: E7, to: C1, type: supports, warrant: "Parhyale: a tie with StarDist-3D, the 'comparable' case."}
+  - {from: E9, to: C1, type: supports, warrant: "Cellpose lower on Parhyale."}
+  - {from: E10, to: C1, type: supports, warrant: "Platynereis: 9.5% above StarDist-3D."}
+  - {from: E14, to: C1, type: supports, warrant: "Zebrafish: 22% above CellPose."}
+  - {from: E3, to: C1, type: supports, warrant: "Same folds and three runs make the comparison like for like."}
+  - {from: E4, to: C1, type: supports, warrant: "Baselines trained as their authors recommend."}
+  - {from: A1, to: C1, type: supports, warrant: "The comparison is made in this score."}
+  - {from: E1, to: C1, type: supports, warrant: "The datasets are chosen to be diverse and hard."}
+  - {from: E2, to: C1, type: supports, warrant: "Names the benchmark datasets."}
+  - {from: E13, to: C1, type: qualifies}
+  - {from: E13, to: R6, type: qualifies}
+  - {from: E11, to: C1, type: attacks, answered_by: [E12, C4, CT1, E13]}
+  - {from: E12, to: C4, type: supports, warrant: "The failure is reproducible, so not a setup error."}
+  - {from: CT1, to: C4, type: supports, warrant: "An earlier Cellpose did not fail on this dataset."}
+  - {from: E7, to: C3, type: supports, warrant: "The tie on Parhyale is the match."}
+  - {from: C1, to: R6, type: supports, warrant: "Per-dataset wins carry the abstract's comparison."}
+  - {from: C1, to: R1, type: supports, warrant: "Winning across diverse datasets is the state-of-the-art claim."}
+  - {from: C1, to: C5, type: supports, warrant: "The Results comparison is what the Discussion restates."}
+  - {from: E5, to: C5, type: supports, warrant: "The 38% end of the range."}
+  - {from: E10, to: C5, type: supports, warrant: "The 9% end of the range."}
+  - {from: C5, to: R6, type: supports, warrant: "Restates the comparison."}
+  - {from: C5, to: R7, type: supports, warrant: "Gives the 38% maximum."}
+  - {from: C5, to: R11, type: supports, warrant: "The benchmark is the advantage the conclusion names."}
+  - {from: E8, to: C2, type: supports, warrant: "Penumbria holds up at strict IoU on Parhyale."}
+  - {from: E10, to: C2, type: supports, warrant: "Penumbria higher at stringent overlap on Platynereis."}
+  - {from: C2, to: C7, type: supports, warrant: "Better H/L ratio means accuracy kept at high IoU."}
+  - {from: E8, to: C7, type: supports, warrant: "Strict-IoU lead on Parhyale."}
+  - {from: E10, to: C7, type: supports, warrant: "Strict-IoU lead on Platynereis."}
+  - {from: C7, to: C8, type: supports, warrant: "Accurate boundaries suit boundary-critical work."}
+  - {from: C6, to: C8, type: supports, warrant: "Good detection suits counting."}
+  - {from: C8, to: R8, type: supports, warrant: "The Discussion's version of the downstream claim."}
+  - {from: C2, to: R1, type: supports, warrant: "Consistency across thresholds is part of accuracy."}
+  # mechanisms
+  - {from: C9, to: R11, type: supports, warrant: "Differences trace to architecture, so the 3D design is the advantage."}
+  - {from: C10, to: C9, type: supports, warrant: "Cellpose's 2D origin explains its deficit."}
+  - {from: C11, to: C10, type: supports, warrant: "2D aggregation cannot replace native 3D."}
+  - {from: C12, to: C9, type: supports, warrant: "StarDist-3D's resolution loss explains its deficit."}
+  - {from: A2, to: C12, type: supports, warrant: "The factor-4 downsampling is the resolution loss."}
+  - {from: E8, to: C12, type: supports, warrant: "StarDist-3D drops at high IoU on Parhyale."}
+  - {from: E10, to: C12, type: supports, warrant: "StarDist-3D drops at high IoU on Platynereis."}
+  - {from: E15, to: C12, type: supports, warrant: "StarDist-3D's IoU profile on zebrafish."}
+  - {from: C13, to: C9, type: supports, warrant: "Shape prior fails on non-convex cells."}
+  - {from: C14, to: R2, type: supports, warrant: "Distance regression is the formulation of the abstract."}
+  - {from: C14, to: R11, type: supports, warrant: "Minimal shape priors come from the regression target."}
+  - {from: C15, to: R2, type: supports, warrant: "The regression-plus-watershed pipeline is the formulation."}
+  - {from: C15, to: R11, type: supports, warrant: "Morphologically adaptive postprocessing."}
+  - {from: C16, to: C15, type: supports, warrant: "h-maxima seeds avoid false splits."}
+  - {from: CT2, to: C16, type: supports, warrant: "Vincent's method is the basis."}
+  - {from: CT3, to: C15, type: supports, warrant: "Reconstruction seeds detect extrema reliably."}
+  - {from: C17, to: C15, type: supports, warrant: "Reconstruction seeding is the more consistent choice."}
+  - {from: E16, to: C17, type: supports, warrant: "The supplementary ablation compares the two seedings."}
+  - {from: C18, to: R2, type: supports, warrant: "Threshold seeding is what permits end-to-end GPU inference."}
+  - {from: C19, to: R2, type: attacks, answered_by: []}
+  - {from: C20, to: R1, type: attacks, answered_by: []}
+  - {from: C20, to: R10, type: attacks, answered_by: []}
+  - {from: C20, to: R12, type: qualifies}
+  - {from: R11, to: R12, type: supports, warrant: "'It is thus' draws R12 from R11."}
+  # backbone and normalization
+  - {from: C21, to: R3, type: supports, warrant: "The xLSTM bottleneck is the long-range context."}
+  - {from: CT4, to: C21, type: supports, warrant: "The U-vixLSTM paper is cited for it."}
+  - {from: CT4, to: C22, type: supports, warrant: "Their paper reports the improvement."}
+  - {from: E17, to: C22, type: supports, warrant: "The authors' own experiments confirm it."}
+  - {from: C22, to: R3, type: supports, warrant: "The backbone beats alternatives."}
+  - {from: CT5, to: C23, type: supports, warrant: "Hybrid models outperform, so U-vixLSTM is competitive."}
+  - {from: CT6, to: C23, type: supports, warrant: "CNN and sequence parts do complementary work."}
+  - {from: C23, to: R3, type: supports, warrant: "Why this backbone was chosen."}
+  - {from: A3, to: C24, type: supports, warrant: "BatchNorm fails at 3D batch sizes."}
+  - {from: CT7, to: C24, type: supports, warrant: "FRN works at small batches."}
+  - {from: E18, to: C25, type: supports, warrant: "FRN reduced false positives."}
+  - {from: C25, to: C24, type: supports, warrant: "FRN is the best choice of normalization."}
+  - {from: C24, to: R11, type: supports, warrant: "FRN makes native 3D training feasible."}
+  # Zernike
+  - {from: E19, to: C26, type: supports, warrant: "Gains with the layer on every dataset."}
+  - {from: E21, to: C26, type: supports, warrant: "The chosen modes give the most consistent gains."}
+  - {from: E22, to: E21, type: supports, warrant: "Higher modes add artifacts, so the low set is kept."}
+  - {from: E20, to: C26, type: attacks, answered_by: [C27]}
+  - {from: E24, to: C27, type: supports, warrant: "SGG lifts Mouse Skull by 15%."}
+  - {from: E23, to: C26, type: attacks, answered_by: []}
+  - {from: E23, to: C30, type: attacks, answered_by: []}
+  - {from: CT8, to: C29, type: supports, warrant: "Zernike polynomials describe lens aberrations."}
+  - {from: C29, to: R4, type: supports, warrant: "The layer corrects optics before the backbone."}
+  - {from: C26, to: R4, type: supports, warrant: "The ablation shows the correction helps."}
+  - {from: C26, to: R1, type: supports, warrant: "Gains across imaging conditions."}
+  # SGG
+  - {from: E24, to: C30, type: supports, warrant: "The large-cell dataset gains 15%."}
+  - {from: C34, to: C30, type: supports, warrant: "Strided, dilated scales reach cells larger than the crop."}
+  - {from: C33, to: C30, type: attacks, answered_by: []}
+  - {from: C30, to: R5, type: supports, warrant: "The ablation shows the layer matters."}
+  - {from: CT9, to: C32, type: supports, warrant: "Routing by agreement from capsules."}
+  - {from: C32, to: R5, type: supports, warrant: "Cross-scale agreement is the layer's purpose."}
+  - {from: C35, to: C31, type: supports, warrant: "Label hints make the bottleneck coherent."}
+  - {from: C36, to: C31, type: supports, warrant: "Distillation stabilizes the representation."}
+  - {from: C31, to: R5, type: supports, warrant: "Multi-scale alignment with distillation improves coherence."}
+  # training and data
+  - {from: E25, to: C39, type: supports, warrant: "Trained on both a cluster and a desktop."}
+  - {from: C39, to: R10, type: supports, warrant: "Runs on a lab desktop."}
+  - {from: E26, to: R9, type: supports, warrant: "The dataset described in Methods."}
+  - {from: E27, to: R9, type: supports, warrant: "The data statement offering it."}
