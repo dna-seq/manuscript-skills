@@ -85,19 +85,21 @@ Judges whether the design and analysis answer the question. This is the "methods
 pass.
 
 - Do the design, controls, comparators and baselines answer the question asked? Is the obvious
-  comparison present, and is it fair (same data, same tuning effort, same versions)? When a baseline runs in
-  more than one mode or variant (2D slices or 3D, pretrained or from scratch, zero-shot or fine-tuned, one of its
-  published settings), does the text say which one ran? The choice moves its score.
+  comparison present, and is it fair (same data, same tuning effort, same versions)? Does the text say how each
+  compared method was set up wherever its setup changes its result (a mode or variant, pretrained or trained anew, a
+  dose or schedule, a software version, a preprocessing step), and was each given the care the paper's own method
+  got? An unstated setting lets any margin be an artefact of it.
 - Is the simplest method that could do the job run (a linear model, nearest neighbours, a majority class, a
   hand-written rule, a single prompt to the model alone)? Do the ablations ask the different questions a
   reader has (which component matters, where the method fails), or repeat one comparison with one
   competitor under many conditions? Papers written with LLM agents tend to the second: thorough on the
   comparison the prompt named, with no simple baseline.
 - What else could produce the headline result: confounding, selection, leakage between training and
-  test data, batch effects, regression to the mean, multiple comparisons, a circular label? Could a material of
-  the assay itself (a diet, a plate barrier, a vehicle, a stain, a reagent) produce the measured outcome, and act
-  differently on the groups compared?
-- When the paper claims an effect differs between groups (one sex, one strain, one condition), is the difference
+  test data, batch effects, regression to the mean, multiple comparisons, a circular label? Could something the
+  experiment adds or holds fixed (a medium or diet, a solvent or vehicle, a label or stain, a container or barrier,
+  an instrument setting, a questionnaire's wording) itself produce the outcome measured, or act differently on the
+  groups compared?
+- When the paper claims an effect differs between groups (a sex, a strain, a dose, a patient subgroup, a dataset), is the difference
   itself tested (an interaction term, a test of the difference), or only an effect significant in one group and not
   in the other? The second does not show a difference.
 - Is the unit of analysis right; are uncertainty, effect sizes and the number of tests reported; are
@@ -116,13 +118,14 @@ Judges whether another group could repeat the work from what is written and rele
 - Software: versions, parameters, random seeds, environment; code released and archived at the version
   used; supplementary files that the text refers to actually exist.
 - Could the main table or figure be regenerated from the stated inputs?
-- Does every experiment that carries a claim have as many independent replicates as the main one, and does the
-  text say how many each had? A follow-up run once beside a main result run three times is weaker than it reads.
+- Does every experiment or analysis that carries a claim (a follow-up experiment, a validation cohort, an ablation,
+  a rescue) have the independent replication the main result has, and does the text say how much each had? One run
+  beside a main result repeated three times is weaker than it reads.
 - Does each statement of replication say what was repeated and over what: seeds, folds, cohorts, sites,
   machines? "Replicated on multiple machines" or "results were reproducible" says neither.
-- Is each named technique, measure or model used for one thing only? Two named methods used as synonyms (heatmap
-  regression and distance regression), or one name for two things, leave a reader unable to repeat either. Each
-  needs a definition or a citation where it first appears.
+- Is each named technique, measure or model used for one thing only? Two distinct methods or metrics used as
+  synonyms, or one name for two things (an assay, a score, a model family, an interpolation), leave a reader unable
+  to repeat either. Each needs a definition or a citation where it first appears.
 - Are the procedures stated as rules in the methods (a threshold, a filter, how a label is assigned), and is
   every outcome of them reported in the results? A count of what passed a filter, or a classifier's accuracy,
   that appears only in the methods is a result a reader of the results will not find; a procedure explained only
