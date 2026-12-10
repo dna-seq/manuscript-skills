@@ -94,7 +94,12 @@ pass.
   competitor under many conditions? Papers written with LLM agents tend to the second: thorough on the
   comparison the prompt named, with no simple baseline.
 - What else could produce the headline result: confounding, selection, leakage between training and
-  test data, batch effects, regression to the mean, multiple comparisons, a circular label?
+  test data, batch effects, regression to the mean, multiple comparisons, a circular label? Could a material of
+  the assay itself (a diet, a plate barrier, a vehicle, a stain, a reagent) produce the measured outcome, and act
+  differently on the groups compared?
+- When the paper claims an effect differs between groups (one sex, one strain, one condition), is the difference
+  itself tested (an interaction term, a test of the difference), or only an effect significant in one group and not
+  in the other? The second does not show a difference.
 - Is the unit of analysis right; are uncertainty, effect sizes and the number of tests reported; are
   sample sizes consistent between the abstract, methods, tables and figures?
 - Is the step from each result to its claim valid, and does a negative or null result get the same
@@ -111,6 +116,8 @@ Judges whether another group could repeat the work from what is written and rele
 - Software: versions, parameters, random seeds, environment; code released and archived at the version
   used; supplementary files that the text refers to actually exist.
 - Could the main table or figure be regenerated from the stated inputs?
+- Does every experiment that carries a claim have as many independent replicates as the main one, and does the
+  text say how many each had? A follow-up run once beside a main result run three times is weaker than it reads.
 - Does each statement of replication say what was repeated and over what: seeds, folds, cohorts, sites,
   machines? "Replicated on multiple machines" or "results were reproducible" says neither.
 - Is each named technique, measure or model used for one thing only? Two named methods used as synonyms (heatmap
