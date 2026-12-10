@@ -1,0 +1,444 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "Numbers and statistics",
+      "section": "Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "summary": "The zebrafish release and manuscript give different volume counts",
+      "detail": "The data statement says six images, while Data preprocessing says seven labeled image cubes and 1,543 neurons. The source does not establish whether an image is a volume, whether one volume is withheld, or whether the counts describe different versions.",
+      "action": "List every volume, its instance count and its release and split status. Reconcile the abstract, methods and data statement against that inventory.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The zebrafish release and manuscript give different volume counts"
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Data, code and materials",
+      "section": "Data availability",
+      "quote": "Good for benchmarking and training models.",
+      "summary": "The released zebrafish benchmark has no retrieval route in the draft",
+      "detail": "The abstract says the annotations are released, but the availability statement gives no link, persistent identifier or access instructions. The three reused datasets also need exact image and mask versions and split manifests.",
+      "action": "Give the zebrafish archive, license and download instructions, and identify the same inputs and annotations used for each public benchmark.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The released zebrafish benchmark has no retrieval route in the draft"
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Numbers and statistics",
+      "section": "Results, Evaluation on challenging 3D microscopy datasets",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "summary": "The named average precision metric is a fixed-threshold detection score",
+      "detail": "This formula defines the intersection-over-union-like score on matched instances at a fixed overlap threshold. It lacks confidence-ranked precision–recall integration. Matching, aggregation across images and folds, and handling of empty volumes are unspecified, so the benchmark cannot be reproduced from the formula.",
+      "action": "Rename the score, state one-to-one matching and aggregation rules, and label the threshold average and high-to-low ratio explicitly.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The named average precision metric is a fixed-threshold detection score"
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions in volumetric microscopy.",
+      "summary": "Two comparator families on selected datasets establish a narrower performance claim",
+      "detail": "The experiments compare two comparator families on four chosen datasets with per-dataset fitting. The comparison does not establish field-wide superiority or out-of-domain generalization.",
+      "action": "Report the tested datasets and versions in the headline claim, or substantiate broader accuracy with appropriately matched benchmarks.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Restrict the accuracy claim to the two tested comparator families and four datasets.",
+        "Benchmark against additional well-matched 3D methods and demonstrate transfer before claiming broader accuracy."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Two comparator families on selected datasets establish a narrower performance claim"
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Methods and reproducibility",
+      "section": "Results, Consistent performance gains across datasets and IoU thresholds",
+      "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "summary": "The supplied benchmark does not identify comparable baseline configurations",
+      "detail": "The methods disclose validation-set optimization for Penumbria, while the baseline configurations are referred to a missing supplement. Platynereis switches to zero-shot Cellpose-SAM after fine-tuning failed. The available record cannot establish comparable preprocessing, tuning, and model selection or which Cellpose variant contributes each headline result.",
+      "action": "Supply exact versions, 3D inference mode, preprocessing and tuning budgets, checkpoint-selection rules, and labeled test results for both Cellpose-SAM configurations where run.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The supplied benchmark does not identify comparable baseline configurations"
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Numbers and statistics",
+      "section": "Materials and Methods, Training and Inference",
+      "quote": "Each algorithm is run 3 times on different folds for each dataset.",
+      "summary": "Fold assignments and independent units are unspecified",
+      "detail": "The benchmark describes shared folds and image-level standard deviations. It gives no fold manifest, group identifiers, seed scheme, numbers of independent specimens, or paired uncertainty on method differences. Image-level spread cannot tell readers how stable the ranking is across independent specimens or trained models.",
+      "action": "Document train, validation and test groups with counts and IDs, clarify runs versus folds, and report paired per-volume and per-fold differences with uncertainty suited to the available independent units.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Fold assignments and independent units are unspecified"
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Claims and evidence",
+      "section": "Results, Design choices for Penumbria",
+      "quote": "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain",
+      "summary": "Segmentation gains do not verify physical aberration correction",
+      "detail": "The manuscript applies a Fourier-domain phase mask to acquired volumes and reports small score gains. It gives no measured point spread function or aberration recovery, or a description of how the complex inverse and conjugate symmetry are handled. For incoherent fluorescence the Fourier phase of measured intensity is distinct from pupil phase.",
+      "action": "Describe the image-formation model, frequency convention and real output. Validate correction under known aberrations, or describe the layer as a learned spectral preprocessing block.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present the layer as learned spectral preprocessing with the measured segmentation gains.",
+        "Support the correction claim with optical calibration under known aberrations and document the reconstruction."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Segmentation gains do not verify physical aberration correction"
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Claims and evidence",
+      "section": "Materials and Methods, Scaled Grid GeoCaps Layer",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "summary": "The bundled ablation cannot assign the gain to GeoCaps",
+      "detail": "The observed change combines routing and training-time shape hints. The manuscript attributes fewer splits and better large-object coherence to routing, but gives no isolated component effects or size-stratified split-error results. It does not define the 0.5% noise margin or whether the 15% is relative or in percentage points.",
+      "action": "Report the paired ablation rows and uncertainty and distinguish routing from hints, or state the joint change and scope the mechanism to a hypothesis.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the effect of the combined change and describe the proposed routing mechanism as a hypothesis.",
+        "Isolate routing and label hints under matched conditions and quantify errors by object size and shape."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The bundled ablation cannot assign the gain to GeoCaps"
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key.",
+      "summary": "StarDist resolution is a possible contributor to the error pattern",
+      "detail": "Shape representation, voxel grid, sampling anisotropy and the fitted configuration vary together. The reported comparison does not isolate a fourfold resolution change or show that it was required for every feasible StarDist configuration.",
+      "action": "Document the ray count, prediction grid and memory settings. Compare native-resolution tiling or matched resolutions if attributing the score change to downsampling.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "StarDist resolution is a possible contributor to the error pattern"
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "summary": "Instance overlap does not validate downstream membrane or localization measurements",
+      "detail": "At high overlap thresholds a detection must match its reference volume more closely. The benchmark mainly uses nuclei and gives no surface-distance errors, membrane tracking or protein-localization measurements to establish performance on those tasks.",
+      "action": "Frame the applications as prospective or add membrane and downstream measurement validation appropriate to them.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe membrane dynamics and protein localization as possible applications.",
+        "Validate the downstream measurements and report boundary errors in physical units."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Instance overlap does not validate downstream membrane or localization measurements"
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "permitting end-to-end GPU inference.",
+      "summary": "GPU-only inference is documented for the auxiliary seed detection path",
+      "detail": "Materials and Methods describes simple thresholding as the GPU-compatible substitute for morphological reconstruction. The reader cannot tell which path generated each accuracy result or what accuracy and runtime to expect from GPU-only deployment.",
+      "action": "Name the GPU-only variant in the abstract, specify which variant each result uses, and report its speed, memory and accuracy trade-off if making a deployment claim.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "GPU-only inference is documented for the auxiliary seed detection path"
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "on which Penumbria can be easily and quickly trained.",
+      "summary": "Ease and speed of training are unsupported by a timed example",
+      "detail": "Training and Inference gives GPU models and a 120,000-iteration cap but no elapsed time, memory requirement, annotation burden or worked setup. The training figures therefore cannot guide a laboratory's adoption decision.",
+      "action": "Give a representative end-to-end training and tuning example with hardware, wall time and data requirements, or describe only the supplied training inputs.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Ease and speed of training are unsupported by a timed example"
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Claims and evidence",
+      "section": "Materials and Methods, Core Architecture",
+      "quote": "It represents the optimal normalization choice",
+      "summary": "The paper does not quantify the claimed advantages of filter response normalization",
+      "detail": "The comparison asserts fewer false positives and lower memory without a controlled normalization comparison or measurements. The cited methods describe normalization alternatives and cannot establish the optimal choice for these data.",
+      "action": "Describe filter response normalization as the chosen implementation, or provide comparable false-positive, stability and memory measurements that support the stated advantages.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper does not quantify the claimed advantages of filter response normalization"
+        }
+      ]
+    },
+    {
+      "id": "IC-14",
+      "category": "References",
+      "section": "Materials and Methods, Adaptive Optical Preprocessing",
+      "quote": "To our knowledge, this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline",
+      "summary": "Priority claims for the phase block and Parhyale benchmark lack supporting searches",
+      "detail": "The cited Zernike work explains a mathematical basis and does not establish publication priority. The Results similarly assert a first tie on Parhyale with no documented comparison against prior scores and protocols.",
+      "action": "State the concrete design contribution and observed Parhyale tie, or define the scope and support the priority claims with a documented prior-work comparison.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Priority claims for the phase block and Parhyale benchmark lack supporting searches"
+        }
+      ]
+    },
+    {
+      "id": "IC-15",
+      "category": "Methods and reproducibility",
+      "section": "Materials and Methods",
+      "quote": "with foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0.",
+      "summary": "Important training and postprocessing constants lack provenance",
+      "detail": "The crop sizes and axial factors have a rationale, but the label scaling, background level, hint frequency, SGD settings, threshold ranges and their sensitivity are unclear. It is difficult to transfer the method or interpret its dependence on local tuning.",
+      "action": "Distinguish fixed choices from values selected on validation data. Report ranges, objectives and available sensitivity evidence for the consequential settings.",
+      "severity": "minor",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Important training and postprocessing constants lack provenance"
+        }
+      ]
+    },
+    {
+      "id": "IC-16",
+      "category": "Writing and structure",
+      "section": "Materials and Methods, Adaptive Optical Preprocessing",
+      "quote": "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.",
+      "summary": "The architectural ablation results sit in the procedure sections",
+      "detail": "Both the Zernike range and the Mouse Skull GeoCaps gain appear in Materials and Methods, while Discussion points to Online Methods. The placement makes the evidence hard to compare with the main benchmark.",
+      "action": "Put the measured ablations with their configurations and uncertainty in Results. Keep the mechanism and protocol in Methods.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The architectural ablation results sit in the procedure sections"
+        }
+      ]
+    },
+    {
+      "id": "IC-17",
+      "category": "Submission requirements",
+      "section": "Abstract",
+      "quote": "Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.",
+      "summary": "The abstract exceeds eLife’s recorded normal length",
+      "detail": "The supplied abstract is 261 words by the plugin’s count. The plugin's eLife catalogue records 150–200 words as normal, not mandatory, in the editorial process guidance as read on 2026-11-15. Current Tools and Resources instructions were outside the benchmark source boundary.",
+      "action": "Use the catalogue range as a drafting target while retaining the comparator scope, dataset contribution and training requirement.",
+      "severity": "minor",
+      "stage": "journal",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The abstract exceeds eLife’s recorded normal length"
+        }
+      ]
+    },
+    {
+      "id": "IC-18",
+      "category": "Data, code and materials",
+      "section": "Code availability",
+      "quote": "under a non-commercial license.",
+      "summary": "The cited repository does not identify the version that produced the results",
+      "detail": "The paper gives a repository and a license description with no tagged benchmark version, archived snapshot, named license or versioned weights.",
+      "action": "Cite the benchmark commit or archived release and exact license with the environment, configuration, trained weights and reproduction instructions.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited repository does not identify the version that produced the results"
+        }
+      ]
+    },
+    {
+      "id": "IC-19",
+      "category": "Methods and reproducibility",
+      "section": "Materials and Methods, Data preprocessing",
+      "quote": "seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy",
+      "summary": "The zebrafish annotations need a reproducible definition and quality-control protocol",
+      "detail": "The data description does not specify whether the masks outline nuclei or whole cells, identify the specimens and acquisition settings, or explain how ambiguous and truncated instances were adjudicated. These choices can change instance counts and boundary scores.",
+      "action": "Report the reference target, annotation and exclusion rules, annotator review and any available quality-control evidence.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The zebrafish annotations need a reproducible definition and quality-control protocol"
+        }
+      ]
+    },
+    {
+      "id": "IC-20",
+      "category": "References",
+      "section": "References",
+      "quote": "3D Zernike moments and Zernike affine invariants for 3D image analysis and recognition.",
+      "summary": "The 3D Zernike source needs a retrievable bibliographic record",
+      "detail": "Reference 41 gives a title and author but omits the venue, pages and locator. The Crossref candidate has a different title, leaving readers without a verified route to the specific basis used in the formulation.",
+      "action": "Supply the full proceedings or archival citation and point to the equation used to define the 3D basis and indexing.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The 3D Zernike source needs a retrievable bibliographic record"
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Caption headings alone are not evidence of absent display items in the original posting.",
+      "why": "The supplied benchmark copy contains captions but explicitly omits figure images and table rows. Coverage of the original display items cannot be inferred."
+    },
+    {
+      "summary": "The 0.6 IoU boundary and 0.5% noise margin are not established model constants.",
+      "why": "The first defines a reporting range and the second is a result interpretation. Clarification is called for where inference depends on them."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Benchmark tables, figure images and Supplementary file 1",
+      "why": "The project contains their captions or link only.",
+      "leaves_open": "Exact per-fold values, relative gains, uncertainty, segmentation examples, baseline tuning and postprocessing ablations."
+    },
+    {
+      "check": "Code-level behavior and online availability",
+      "why": "No code root or local raw data was provided, and external repository and archive access is outside the blind benchmark scope.",
+      "leaves_open": "Code and license status, implementations, assets, versioning and full reproducibility."
+    },
+    {
+      "check": "Current eLife Tools and Resources submission policy",
+      "why": "The benchmark excludes eLife-domain access. The cached catalogue does not specify those current requirements.",
+      "leaves_open": "Article-type-specific submission rules, software licensing, length, reporting forms and final upload requirements."
+    },
+    {
+      "check": "Final package hygiene",
+      "why": "The source file was checked and no issue was detected. The final package was not supplied.",
+      "leaves_open": "Metadata and hidden material in the upload figures, supplementary files and rendered article."
+    },
+    {
+      "check": "Source support for all cited sentences",
+      "why": "The source lookup returned six full texts and two abstracts for the priority set. Other records timed out, were unindexed, or lacked a usable identifier. The source-passage gate verified four quoted passages.",
+      "leaves_open": "Full support for key assertions about comparator behavior, optical precedent and source datasets. Identity checks alone cannot settle these assertions."
+    },
+    {
+      "check": "Retraction notices for 13 references",
+      "why": "The available registries had no supported notice coverage for some records, or did not return a usable response.",
+      "leaves_open": "The notice status of those entries."
+    }
+  ],
+  "changes": []
+}

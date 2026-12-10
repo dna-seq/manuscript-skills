@@ -1,0 +1,53 @@
+{
+  "seats": [
+    {
+      "seat": "software-methods",
+      "workspace": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/seats/software-methods.3",
+      "brief": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/briefs/software-methods.3.md",
+      "modules": [
+        "software-and-methods"
+      ],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "domain-questions.md"
+      ]
+    },
+    {
+      "seat": "skeptic",
+      "workspace": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/seats/skeptic.3",
+      "brief": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/briefs/skeptic.3.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md"
+      ]
+    },
+    {
+      "seat": "practitioner",
+      "workspace": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/seats/practitioner.3",
+      "brief": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/briefs/practitioner.3.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "literature.md"
+      ]
+    }
+  ],
+  "figures": 5,
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 5 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

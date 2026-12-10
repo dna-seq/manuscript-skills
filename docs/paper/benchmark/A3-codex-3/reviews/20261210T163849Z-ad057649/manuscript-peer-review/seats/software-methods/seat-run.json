@@ -1,0 +1,67 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.171.0",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "workspace-write",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-ntwyc6th/last-message.txt",
+    "-m",
+    "gpt-6.2-sol",
+    "-"
+  ],
+  "started_at": "2026-12-10T16:42:34+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-10T16:42:59+00:00",
+  "seconds": 24.9,
+  "exit_code": 0,
+  "status": "failed",
+  "error": "The session answered but wrote none of what it must (criteria.md, findings.json). The CLI's own sandbox could not start inside the host's sandbox ({\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"command_execution\",\"command\":\"/usr/bin/bash -lc \\\"cat venue.md\\nrg --files --hidden -g '\\\"'!.git/**'\\\"' -). A Codex session started from inside Codex's sandbox cannot sandbox itself; run the coordinating session with its sandbox off for this step, or run the seats on another CLI.",
+  "session_id": "01a260d5-d06f-7b60-9eb0-2077bb99de84",
+  "model_requested": "gpt-6.2-sol",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 148251,
+    "cached_input_tokens": 119296,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 522,
+    "reasoning_output_tokens": 113
+  },
+  "model": "codex/gpt-6.2-sol",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "stderr_tail": [
+    "2026-12-10T16:42:46.186603Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid hunk at line 4, Update hunk does not contain any lines",
+    "2026-12-10T16:42:54.816410Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data"
+  ],
+  "read_isolation": "instruction-only",
+  "write_isolation": "enforced",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/seats/software-methods",
+  "brief": "reviews/20261210T163849Z-ad057649/manuscript-peer-review/briefs/software-methods.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

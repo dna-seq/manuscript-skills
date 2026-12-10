@@ -1,0 +1,348 @@
+claims:
+- id: A3-R5
+  location: paper.md:9 (Introduction)
+  claim: However, this strategy is less feasible in biomedical imaging due to substantial
+    shifts in data domains across microscopy modalities [[5]].
+  reference: '5'
+  priority: load-bearing
+  source: doi:10.1148/ryai.220080
+- id: A7-R1
+  location: paper.md:13 (Introduction)
+  claim: CellPose, for example, predicts flow fields from a heat-diffusion simulation
+    and integrates them to recover cell shapes [[1]].
+  reference: '1'
+  priority: load-bearing
+  source: doi:10.1038/s41592-020-01018-x
+- id: A8-R12
+  location: paper.md:13 (Introduction)
+  claim: EmbedSeg instead learns pixel embeddings that cluster by object identity,
+    with offset vectors and anisotropic bandwidths to handle differences in cell size
+    [[12], [13]].
+  reference: '12'
+  priority: load-bearing
+  source: doi:10.1016/j.media.2022.102523
+- id: A8-R13
+  location: paper.md:13 (Introduction)
+  claim: EmbedSeg instead learns pixel embeddings that cluster by object identity,
+    with offset vectors and anisotropic bandwidths to handle differences in cell size
+    [[12], [13]].
+  reference: '13'
+  priority: load-bearing
+  source: doi:10.1109/cvpr.2019.00904
+- id: A10-R21
+  location: paper.md:13 (Introduction)
+  claim: StarDist-3D represents cells as star-convex polyhedra, densely predicting
+    boundary distances along rays evenly distributed over a reference ellipsoid fitted
+    to the data, with final shapes obtained via non-maximum suppression [[21], [22]].
+  reference: '21'
+  priority: load-bearing
+  source: doi:10.1007/978-3-030-00934-2_30
+- id: A10-R22
+  location: paper.md:13 (Introduction)
+  claim: StarDist-3D represents cells as star-convex polyhedra, densely predicting
+    boundary distances along rays evenly distributed over a reference ellipsoid fitted
+    to the data, with final shapes obtained via non-maximum suppression [[21], [22]].
+  reference: '22'
+  priority: load-bearing
+  source: doi:10.1109/WACV45572.2020.9093435
+- id: A12-R14
+  location: paper.md:23 (Results, Design choices for Penumbria)
+  claim: For shape flexibility, we employ a classic combination of heatmap regression
+    followed by seeded watershed flooding [[14]].
+  reference: '14'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.2004.01607
+- id: A13-R26
+  location: paper.md:23 (Results, Design choices for Penumbria)
+  claim: We draw on methods developed by Luc Vincent, using the h-maxima transform
+    for seed detection prior to watershed segmentation [[26], [27]].
+  reference: '26'
+  priority: load-bearing
+  source: doi:10.1109/83.217222
+- id: A13-R27
+  location: paper.md:23 (Results, Design choices for Penumbria)
+  claim: We draw on methods developed by Luc Vincent, using the h-maxima transform
+    for seed detection prior to watershed segmentation [[26], [27]].
+  reference: '27'
+  priority: load-bearing
+  source: doi:10.1201/9781482277234-12
+- id: A14-R28
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: 'Complementing this algorithmic choice is a neural network that remains highly
+    competitive under various signal perturbations: U-vixLSTM [[28]].'
+  reference: '28'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.2406.16993
+- id: A15-R29
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: It represents the product of focused research into expressive sequence modeling
+    using recurrent networks and a well-established multi-scale feature extraction
+    via a Unet architecture [[29], [30], [31]].
+  reference: '29'
+  priority: load-bearing
+  source: doi:10.1007/978-3-319-24574-4_28
+- id: A15-R30
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: It represents the product of focused research into expressive sequence modeling
+    using recurrent networks and a well-established multi-scale feature extraction
+    via a Unet architecture [[29], [30], [31]].
+  reference: '30'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.2406.04303
+- id: A15-R31
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: It represents the product of focused research into expressive sequence modeling
+    using recurrent networks and a well-established multi-scale feature extraction
+    via a Unet architecture [[29], [30], [31]].
+  reference: '31'
+  priority: load-bearing
+  source: doi:10.52202/079017-3417
+- id: A16-R32
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is part of a broader pattern currently emerging in computer vision,
+    as we see models based on hybrid architectures, such as Segmamba or Segformer,
+    increasingly outperform single-paradigm methods [[32], [33]].
+  reference: '32'
+  priority: load-bearing
+  source: doi:10.1007/978-3-031-72111-3_54
+- id: A16-R33
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is part of a broader pattern currently emerging in computer vision,
+    as we see models based on hybrid architectures, such as Segmamba or Segformer,
+    increasingly outperform single-paradigm methods [[32], [33]].
+  reference: '33'
+  priority: load-bearing
+  source: doi:10.1109/cvprw63382.2024.00503
+- id: A17-R34
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is no coincidence, as CNNs and sequential networks tackle different
+    aspects of visual feature extraction, such as texture identification or global
+    coherence, respectively [[34], [35], [36]].
+  reference: '34'
+  priority: load-bearing
+- id: A17-R35
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is no coincidence, as CNNs and sequential networks tackle different
+    aspects of visual feature extraction, such as texture identification or global
+    coherence, respectively [[34], [35], [36]].
+  reference: '35'
+  priority: load-bearing
+- id: A17-R36
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is no coincidence, as CNNs and sequential networks tackle different
+    aspects of visual feature extraction, such as texture identification or global
+    coherence, respectively [[34], [35], [36]].
+  reference: '36'
+  priority: load-bearing
+- id: A18-R37
+  location: paper.md:27 (Results, Design choices for Penumbria)
+  claim: First, we replace BatchNorm with Filter Response Normalization (FRN) [[37],
+    [38]].
+  reference: '37'
+  priority: load-bearing
+- id: A18-R38
+  location: paper.md:27 (Results, Design choices for Penumbria)
+  claim: First, we replace BatchNorm with Filter Response Normalization (FRN) [[37],
+    [38]].
+  reference: '38'
+  priority: load-bearing
+  source: doi:10.1109/cvpr42600.2020.01125
+- id: A19-R39
+  location: paper.md:29 (Results, Design choices for Penumbria)
+  claim: Its mathematical basis lies in the Zernike polynomials, which form an orthogonal
+    basis on the unit disc (i.e., the microscope lens) [[39], [40]].
+  reference: '39'
+  priority: load-bearing
+  source: doi:10.1016/s0031-8914(34)80259-5
+- id: A19-R40
+  location: paper.md:29 (Results, Design choices for Penumbria)
+  claim: Its mathematical basis lies in the Zernike polynomials, which form an orthogonal
+    basis on the unit disc (i.e., the microscope lens) [[39], [40]].
+  reference: '40'
+  priority: load-bearing
+- id: A20-R41
+  location: paper.md:29 (Results, Design choices for Penumbria)
+  claim: Traditionally defined in 2D, these polynomials can be extended to 3D [[41]].
+  reference: '41'
+  priority: load-bearing
+- id: A21-R42
+  location: paper.md:31 (Results, Design choices for Penumbria)
+  claim: This borrows the routing mechanism from Hinton’s Capsule Networks [[42]],
+    but transfers it from a semantic context, where capsules establish agreement between
+    object-part relationships, to a geometric one, where agreement is sought between
+    the same spatial location observed at different scales.
+  reference: '42'
+  priority: load-bearing
+- id: A22-R43
+  location: paper.md:33 (Results, Design choices for Penumbria)
+  claim: To stabilize the induced latent representation, we regularize the xLSTM input
+    via localized feature distillation, which is loosely similar to teacher-student
+    feature map distillation proposed by [[43]], except it provides individual shape
+    hints.
+  reference: '43'
+  priority: load-bearing
+  source: doi:10.48550/arXiv.1412.6550
+- id: A23-R12
+  location: paper.md:41 (Results, Evaluation on challenging 3D microscopy datasets)
+  claim: 'Among these datasets, two were provided by [[12]]: Platynereis-Nuclei-CBG
+    and Mouse-Skull-Nuclei-CBG.'
+  reference: '12'
+  priority: load-bearing
+  source: doi:10.1016/j.media.2022.102523
+- id: A24-R44
+  location: paper.md:41 (Results, Evaluation on challenging 3D microscopy datasets)
+  claim: Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset
+    [[44]] and our own dataset of confocal Zebrafish neurons.
+  reference: '44'
+  priority: load-bearing
+  source: doi:10.7554/eLife.19766
+- id: A25-R22
+  location: paper.md:49 (Results, Consistent performance gains across datasets and
+    IoU thresholds)
+  claim: 'To evaluate Penumbria, we compared it against two established approaches:
+    CellPose-SAM [[24]] and StarDist-3D [[22]].'
+  reference: '22'
+  priority: load-bearing
+  source: doi:10.1109/WACV45572.2020.9093435
+- id: A25-R24
+  location: paper.md:49 (Results, Consistent performance gains across datasets and
+    IoU thresholds)
+  claim: 'To evaluate Penumbria, we compared it against two established approaches:
+    CellPose-SAM [[24]] and StarDist-3D [[22]].'
+  reference: '24'
+  priority: load-bearing
+  source: doi:10.1101/2025.04.28.651001
+- id: A26-R12
+  location: paper.md:55 (Results, Consistent performance gains across datasets and
+    IoU thresholds)
+  claim: For context, [[12]] benchmarked an earlier Cellpose version on this dataset
+    without the texture-latching failure.
+  reference: '12'
+  priority: load-bearing
+  source: doi:10.1016/j.media.2022.102523
+- id: A27-R28
+  location: paper.md:59 (Discussion)
+  claim: The U-vixLSTM architecture is central to this approach; placing xLSTM blocks
+    at the bottleneck enables the model to capture the global context needed to filter
+    out false positives effectively [[28]].
+  reference: '28'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.2406.16993
+- id: A28-R42
+  location: paper.md:65 (Discussion)
+  claim: Secondly, we could extend the concept of capsule networks [[42]] from Gestalt-like
+    perceptual hierarchy concordance to a geometric context, where recursively aligning
+    coarse-to-fine grid structures on regularly sampled frequencies improves spatial
+    coherence when regularized by local feature distillation in the form of occasionally
+    injected label hints.
+  reference: '42'
+  priority: load-bearing
+- id: A29-R38
+  location: paper.md:67 (Discussion)
+  claim: FRN remains stable during high-memory 3D training with small batch sizes
+    and preserves the brightness cues that EDT regression relies on more effectively
+    than other normalization methods [[38]].
+  reference: '38'
+  priority: load-bearing
+  source: doi:10.1109/cvpr42600.2020.01125
+- id: A30-R14
+  location: paper.md:79 (Materials and Methods)
+  claim: Our method is most similar to the work carried out by Scherr et al [[20]]
+    and Lux and Matula [[14]].
+  reference: '14'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.2004.01607
+- id: A30-R20
+  location: paper.md:79 (Materials and Methods)
+  claim: Our method is most similar to the work carried out by Scherr et al [[20]]
+    and Lux and Matula [[14]].
+  reference: '20'
+  priority: load-bearing
+  source: doi:10.1101/2021.06.26.450019
+- id: A31-R28
+  location: paper.md:83 (Materials and Methods)
+  claim: 'Furthermore, we buttress our pipeline with an emerging powerhouse of visual
+    feature extraction: U-VixLSTM [[28]].'
+  reference: '28'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.2406.16993
+- id: A32-R26
+  location: paper.md:89 (Materials and Methods)
+  claim: 'After training is complete, we perform tiled inference on validation images
+    and optimize five watershed postprocessing hyperparameters using Optuna [[45]]:
+    cell prominence (h-value for hdome transform [[26]]), minimum cell confidence,
+    background threshold, preliminary Gaussian smoothing, and simple thresholding.'
+  reference: '26'
+  priority: load-bearing
+  source: doi:10.1109/83.217222
+- id: A32-R45
+  location: paper.md:89 (Materials and Methods)
+  claim: 'After training is complete, we perform tiled inference on validation images
+    and optimize five watershed postprocessing hyperparameters using Optuna [[45]]:
+    cell prominence (h-value for hdome transform [[26]]), minimum cell confidence,
+    background threshold, preliminary Gaussian smoothing, and simple thresholding.'
+  reference: '45'
+  priority: load-bearing
+  source: doi:10.1145/3292500.3330701
+- id: A33-R27
+  location: paper.md:89 (Materials and Methods)
+  claim: Then, watershed flooding [[27]] is applied to the inverted heatmap using
+    h-dome-derived seeds and the background threshold to control label propagation.
+  reference: '27'
+  priority: load-bearing
+  source: doi:10.1201/9781482277234-12
+- id: A38-R41
+  location: paper.md:99 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: To adapt these traditionally 2D series for volumetric data, we apply Fischer
+    decomposition to factorize polynomials on the unit ball into their radial and
+    harmonic components [[41]].
+  reference: '41'
+  priority: load-bearing
+- id: A39-R46
+  location: paper.md:111 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: The DC component is always preserved to maintain stable global intensity
+    scales, following established regularization techniques [[46], [47]].
+  reference: '46'
+  priority: load-bearing
+  source: doi:10.1016/j.neunet.2018.09.009
+- id: A39-R47
+  location: paper.md:111 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: The DC component is always preserved to maintain stable global intensity
+    scales, following established regularization techniques [[46], [47]].
+  reference: '47'
+  priority: load-bearing
+  source: doi:10.3390/info16060475
+- id: A41-R28
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: Penumbria uses U-VixLSTM [[28]] as its core architecture, which features
+    a multi-stage Unet design with VisionLSTM at the bottleneck, combining the strengths
+    of both more local feature extractors (CNNs) and global view modelers (xLSTM).
+  reference: '28'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.2406.16993
+- id: A43-R32
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: Furthermore, it is not confined to Linux-based environments such as Segmamba
+    [[32]], an important consideration given that biologists often work with Windows
+    machines.
+  reference: '32'
+  priority: load-bearing
+  source: doi:10.1007/978-3-031-72111-3_54
+- id: A44-R48
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: It represents the optimal normalization choice because it preserves absolute
+    values (unlike InstanceNorm), does not become unstable at smaller batch sizes
+    (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory
+    requirements than GroupNorm [[48], [49]].
+  reference: '48'
+  priority: load-bearing
+  source: doi:10.1007/978-3-030-01261-8_1
+- id: A44-R49
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: It represents the optimal normalization choice because it preserves absolute
+    values (unlike InstanceNorm), does not become unstable at smaller batch sizes
+    (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory
+    requirements than GroupNorm [[48], [49]].
+  reference: '49'
+  priority: load-bearing
+  source: doi:10.48550/arxiv.1607.08022

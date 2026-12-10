@@ -1,0 +1,3 @@
+2026-12-10T16:44:22.724747Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/manuscript-seat-73fc2y0x/workspace/venue.md:
+__codex_workspace_access_probe_699d5b__
+2026-12-10T16:44:27.850155Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data

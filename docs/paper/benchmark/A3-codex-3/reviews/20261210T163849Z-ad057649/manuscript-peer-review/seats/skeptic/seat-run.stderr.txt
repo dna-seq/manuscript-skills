@@ -1,0 +1,2 @@
+2026-12-10T16:42:47.284678Z ERROR codex_core::tools::router: error=patch rejected: empty patch
+2026-12-10T16:42:51.919834Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data

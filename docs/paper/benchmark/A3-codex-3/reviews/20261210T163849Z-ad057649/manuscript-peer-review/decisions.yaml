@@ -1,0 +1,222 @@
+groups:
+  comparison setup:
+    findings:
+    - SW-1
+    - FP-3
+    - SK-6
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  fold independence:
+    findings:
+    - SK-2
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  score interpretation:
+    findings:
+    - SW-2
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: text
+  routing attribution:
+    findings:
+    - SW-3
+    - SK-4
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  optical mechanism:
+    findings:
+    - SK-3
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  comparative scope:
+    findings:
+    - SK-1
+    - FP-6
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  native comparator:
+    findings:
+    - FP-2
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  reference annotation:
+    findings:
+    - FP-4
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: text
+  practical cost:
+    findings:
+    - SW-4
+    - FP-1
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  operating point:
+    findings:
+    - FP-5
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  GPU path:
+    findings:
+    - SW-5
+    severity: major
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  boundary uses:
+    findings:
+    - SK-5
+    severity: major
+    triage: substance
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  benchmark release:
+    findings:
+    - SW-6
+    severity: optional
+    triage: substance
+    stage: final
+    route: author-required
+    hand_to: manuscript-reporting-check
+    cost: text
+findings:
+  SW-1:
+    verdict: confirmed
+    triage: substance
+    concern: Matched preprocessing, tuning and selection are not assessable from the
+      supplied text. The supplementary settings might answer some of this concern.
+    change_my_mind: Put a versioned cross-method protocol beside the comparison and
+      supply the cited settings, including comparable selection and preprocessing.
+  SW-2:
+    verdict: confirmed
+    triage: substance
+    concern: Matching, pooling and empty cases remain unspecified, and the name obscures
+      that this is a fixed-threshold detection score.
+    change_my_mind: Keep the formula, rename the score, and define assignments, empty
+      cases and averaging.
+  SW-3:
+    verdict: confirmed
+    triage: substance
+    concern: The separate evidence required for routing's attributed changes in large-object
+      morphology and split rates is missing.
+    change_my_mind: Isolate routing and shape hints or limit the conclusion to the
+      observed combined gain.
+  SW-4:
+    verdict: confirmed
+    triage: substance
+    concern: No reported time or peak memory establishes fast training or inference
+      on either system.
+    change_my_mind: Report measured training, tuning and inference wall time and peak
+      memory or remove the speed claim.
+  SW-5:
+    verdict: confirmed
+    triage: misread-risk
+    concern: The abstract lacks the variant qualifier and the benchmark does not identify
+      the runtime and accuracy trade-off in the supplied text.
+    change_my_mind: Name the supplemental thresholding variant in the abstract and
+      indicate which variant generated the reported scores.
+  SW-6:
+    verdict: confirmed
+    triage: substance
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    concern: The abstract still makes a field-wide accuracy and scope claim on four
+      selected, fitted datasets.
+    change_my_mind: Place the training prerequisites and two-comparator scope next
+      to the abstract result, or demonstrate wider generalization.
+  SK-2:
+    verdict: confirmed
+    triage: substance
+    concern: The grouping of volumes, specimen-level independence and paired variability
+      remain undocumented.
+    change_my_mind: Document the specimen-level split grouping and report paired differences
+      at the independent unit.
+  SK-3:
+    verdict: confirmed
+    triage: substance
+  SK-4:
+    verdict: confirmed
+    triage: substance
+    concern: The pipeline stitches predictions, but the specific claim about GeoCaps
+      and cells larger than a crop needs size-stratified evidence about connectivity.
+    change_my_mind: Distinguish heatmap stitching from the routing effect and test
+      connectivity by object size and tile position.
+  SK-5:
+    verdict: confirmed
+    triage: substance
+  SK-6:
+    verdict: confirmed
+    triage: substance
+  FP-1:
+    verdict: confirmed
+    triage: substance
+    concern: The demonstrated desktop route still lacks elapsed time, memory and annotation
+      or reuse requirements.
+    change_my_mind: Add a timed desktop example giving the labeled inputs, weights
+      and memory required.
+  FP-2:
+    verdict: confirmed
+    triage: substance
+  FP-3:
+    verdict: confirmed
+    triage: substance
+    concern: The exact failed and zero-shot configurations and side-by-side errors
+      are needed before attributing the behavior to the release.
+    change_my_mind: Give side-by-side results and settings for the fine-tuned and
+      zero-shot cases and restrict the version attribution to the evidence.
+  FP-4:
+    verdict: confirmed
+    triage: substance
+  FP-5:
+    verdict: downgraded
+    triage: substance
+    concern: Penumbria's own split, merge and miss rates by condition and size remain
+      unquantified.
+    change_my_mind: Show the proposed method’s split, merge and miss rates on the
+      difficult cases where the paper claims advantages.
+    verdict_evidence: The Results already identify a comparator failure and caption
+      a visual comparison. Additional error counts would sharpen the claimed practical
+      interpretation.
+  FP-6:
+    verdict: downgraded
+    triage: substance
+    concern: The broader presentation still leaves the annotation and retuning costs
+      for acquisition transfer unmeasured.
+    change_my_mind: Move the stated training requirement next to the broad claim and
+      quantify transfer costs only if making a transfer claim.
+    verdict_evidence: The Discussion already makes target training data a condition
+      of use. Moving that condition to the abstract is justified without treating
+      transfer as a separately asserted result.

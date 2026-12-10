@@ -1,0 +1,562 @@
+
+
+
+Instance Normalization:The Missing Ingredient for Fast Stylization
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+
+arXiv:1607.08022v3 [cs.CV] 06 Nov 2017
+
+
+
+
+
+
+Instance Normalization:
+
+The Missing Ingredient for Fast Stylization
+
+
+
+
+Dmitry Ulyanov
+
+Affiliation: Computer Vision Group
+
+Affiliation: Skoltech & Yandex
+
+Affiliation: Russia
+
+Email: dmitry.ulyanov@skoltech.ru
+
+  
+Andrea Vedaldi
+
+Affiliation: Visual Geometry Group
+
+Affiliation: University of Oxford
+
+Affiliation: United Kingdom
+
+Email: vedaldi@robots.ox.ac.uk
+
+  
+Victor Lempitsky
+
+Affiliation: Computer Vision Group
+
+Affiliation: Skoltech
+
+Affiliation: Russia
+
+Email: lempitsky@skoltech.ru
+
+
+
+
+
+Abstract
+
+ 
+
+It this paper we revisit the fast stylization method introduced in Ulyanov et al., (2016). We show how a small change in the stylization architecture results in a significant qualitative improvement in the generated images. The change is limited to swapping batch normalization with instance normalization, and to apply the latter both at training and testing times. The resulting method can be used to train high-performance architectures for real-time image generation. The code is available at https://github.com/DmitryUlyanov/texture_nets. Full paper can be found at https://arxiv.org/abs/1701.02096.
+
+ 
+
+
+
+
+  
+  
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+1 Introduction
+
+
+
+
+
+The recent work of Gatys et al., (2016) introduced a method for transferring a style from an image onto another one, as demonstrated in fig. 1. The stylized image matches simultaneously selected statistics of the style image and of the content image. Both style and content statistics are obtained from a deep convolutional network pre-trained for image classification. The style statistics are extracted from shallower layers and averaged across spatial locations whereas the content statistics are extracted form deeper layers and preserve spatial information. In this manner, the style statistics capture the “texture” of the style image whereas the content statistics capture the “structure” of the content image.
+
+
+
+
+
+
+Although the method of Gatys et. al produces remarkably good results, it is computationally inefficient. The stylized image is, in fact, obtained by iterative optimization until it matches the desired statistics. In practice, it takes several minutes to stylize an image of size 512×512512\times 512. Two recent works, Ulyanov et al., (2016) Johnson et al., (2016), sought to address this problem by learning equivalent feed-forward generator networks that can generate the stylized image in a single pass. These two methods differ mainly by the details of the generator architecture and produce results of a comparable quality; however, neither achieved as good results as the slower optimization-based method of Gatys et. al.
+
+
+
+
+
+
+In this paper we revisit the method for feed-forward stylization of Ulyanov et al., (2016) and show that a small change in a generator architecture leads to much improved results. The results are in fact of comparable quality as the slow optimization method of Gatys et al. but can be obtained in real time on standard GPU hardware. The key idea (section 2) is to replace batch normalization layers in the generator architecture with instance normalization layers, and to keep them at test time (as opposed to freeze and simplify them out as done for batch normalization). Intuitively, the normalization process allows to remove instance-specific contrast information from the content image, which simplifies generation. In practice, this results in vastly improved images (section 3).
+
+
+
+
+
+Figure 1: Artistic style transfer example of Gatys et al., (2016) method. 
+
+
+
+
+
+
+
+
+
+(a) Content image.
+
+
+
+
+
+
+(b) Stylized image.
+
+
+
+
+
+
+
+
+(c) Low contrast content image.
+
+
+
+
+
+
+(d) Stylized low contrast image.
+
+
+
+
+
+Figure 2: A contrast of a stylized image is mostly determined by a contrast of a style image and almost independent of a content image contrast. The stylization is performed with method of Gatys et al., (2016).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure 3: Row 1: content image (left), style image (middle) and style transfer using method of Gatys et. al (right). Row 2: typical stylization results when trained for a large number of iterations using fast stylization method from Ulyanov et al., (2016): with zero padding (left), with a better padding technique (middle), with zero padding and instance normalization (right).
+
+
+
+
+
+
+
+2 Method
+
+
+
+
+
+The work of Ulyanov et al., (2016) showed that it is possible to learn a generator network g⁡(𝐱,𝐳)g(\mathbf{x},\mathbf{z}) that can apply to a given input image 𝐱\mathbf{x} the style of another 𝐱0\mathbf{x}_{0}, reproducing to some extent the results of the optimization method of Gatys et al. Here, the style image 𝐱0\mathbf{x}_{0} is fixed and the generator gg is learned to apply the style to any input image 𝐱\mathbf{x}. The variable 𝐳\mathbf{z} is a random seed that can be used to obtain sample stylization results.
+
+
+
+
+
+
+The function gg is a convolutional neural network learned from examples. Here an example is just a content image 𝐱t,t=1,…,n\mathbf{x}_{t},t=1,\dots,n and learning solves the problem
+
+
+
+
+
+
+
+ming⁡1n​∑t=1nℒ⁡(𝐱0,𝐱t,g⁡(𝐱t,𝐳t))\min_{g}\frac{1}{n}\sum_{t=1}^{n}\mathcal{L}(\mathbf{x}_{0},\mathbf{x}_{t},g(\mathbf{x}_{t},\mathbf{z}_{t}))
+
+
+
+
+
+where 𝐳t∼𝒩⁡(0,1)\mathbf{z}_{t}\sim\mathcal{N}(0,1) are i.i.d. samples from a Gaussian distribution. The loss ℒ\mathcal{L} uses a pre-trained CNN (not shown) to extracts features from the style 𝐱0\mathbf{x}_{0} image, the content image 𝐱t\mathbf{x}_{t}, and the stylized image g⁡(𝐱t,𝐳t)g(\mathbf{x}_{t},\mathbf{z}_{t}), and compares their statistics as explained before.
+
+
+
+
+
+
+While the generator network gg is fast, the authors of Ulyanov et al., (2016) observed that learning it from too many training examples yield poorer qualitative results. In particular, a network trained on just 16 example images produced better results than one trained from thousands of those. The most serious artifacts were found along the border of the image due to the zero padding added before every convolution operation (see fig. 3). Even by using more complex padding techniques it was not possible to solve this issue. Ultimately, the best results presented in Ulyanov et al., (2016) were obtained using a small number of training images and stopping the learning process early. We conjectured that the training objective was too hard to learn for a standard neural network architecture.
+
+
+
+
+
+
+A simple observation is that the result of stylization should not, in general, depend on the contrast of the content image (see fig. 2). In fact, the style loss is designed to transfer elements from a style image to the content image such that the contrast of the stylized image is similar to the contrast of the style image. Thus, the generator network should discard contrast information in the content image. The question is whether contrast normalization can be implemented efficiently by combining standard CNN building blocks or whether, instead, is best implemented directly in the architecture.
+
+
+
+
+
+
+The generators used in Ulyanov et al., (2016) and Johnson et al., (2016) use convolution, pooling, upsampling, and batch normalization. In practice, it may be difficult to learn a highly nonlinear contrast normalization function as a combination of such layers. To see why, let x∈ℝT×C×W×Hx\in\mathbb{R}^{T\times C\times W\times H} be an input tensor containing a batch of TT images. Let xt​i​j​kx_{tijk} denote its t​i​j​ktijk-th element, where kk and jj span spatial dimensions, ii is the feature channel (color channel if the input is an RGB image), and tt is the index of the image in the batch. Then a simple version of contrast normalization is given by:
+
+
+
+
+
+
+
+yt​i​j​k=xt​i​j​k∑l=1W∑m=1Hxt​i​l​m.y_{tijk}=\frac{x_{tijk}}{\sum_{l=1}^{W}\sum_{m=1}^{H}x_{tilm}}.
+
+(1)
+
+
+
+
+It is unclear how such as function could be implemented as a sequence of ReLU and convolution operator.
+
+
+
+
+
+
+On the other hand, the generator network of Ulyanov et al., (2016) does contain a normalization layers, and precisely batch normalization ones. The key difference between eq. 1 and batch normalization is that the latter applies the normalization to a whole batch of images instead for single ones:
+
+
+
+
+
+
+
+yt​i​j​k=xt​i​j​k−μiσi2+ϵ,μi=1H​W​T​∑t=1T∑l=1W∑m=1Hxt​i​l​m,σi2=1H​W​T​∑t=1T∑l=1W∑m=1H(xt​i​l​m−m​ui)2.y_{tijk}=\frac{x_{tijk}-\mu_{i}}{\sqrt{\sigma_{i}^{2}+\epsilon}},\quad\mu_{i}=\frac{1}{HWT}\sum_{t=1}^{T}\sum_{l=1}^{W}\sum_{m=1}^{H}x_{tilm},\quad\sigma_{i}^{2}=\frac{1}{HWT}\sum_{t=1}^{T}\sum_{l=1}^{W}\sum_{m=1}^{H}(x_{tilm}-mu_{i})^{2}.
+
+(2)
+
+
+
+
+In order to combine the effects of instance-specific normalization and batch normalization, we propose to replace the latter by the instance normalization (also known as “contrast normalization”) layer:
+
+
+
+
+
+
+
+yt​i​j​k=xt​i​j​k−μt​iσt​i2+ϵ,μt​i=1H​W​∑l=1W∑m=1Hxt​i​l​m,σt​i2=1H​W​∑l=1W∑m=1H(xt​i​l​m−m​ut​i)2.y_{tijk}=\frac{x_{tijk}-\mu_{ti}}{\sqrt{\sigma_{ti}^{2}+\epsilon}},\quad\mu_{ti}=\frac{1}{HW}\sum_{l=1}^{W}\sum_{m=1}^{H}x_{tilm},\quad\sigma_{ti}^{2}=\frac{1}{HW}\sum_{l=1}^{W}\sum_{m=1}^{H}(x_{tilm}-mu_{ti})^{2}.
+
+(3)
+
+
+
+
+We replace batch normalization with instance normalization everywhere in the generator network gg. This prevents instance-specific mean and covariance shift simplifying the learning process. Differently from batch normalization, furthermore, the instance normalization layer is applied at test time as well.
+
+
+
+
+
+
+
+
+3 Experiments
+
+
+
+
+
+In this section, we evaluate the effect of the modification proposed in section 2 and replace batch normalization with instance normalization. We tested both generator architectures described in Ulyanov et al., (2016) and Johnson et al., (2016) in order too see whether the modification applies to different architectures. While we did not have access to the original network by Johnson et al., (2016), we carefully reproduced their model from the description in the paper. Ultimately, we found that both generator networks have similar performance and shortcomings (fig. 5 first row).
+
+
+
+
+
+
+Next, the replaced batch normalization with instance normalization and retrained the generators using the same hyperparameters. We found that both architectures significantly improved by the use of instance normalization (fig. 5 second row). The quality of both generators is similar, but we found the residuals architecture of Johnson et al., (2016) to be somewhat more efficient and easy to use, so we adopted it for the results shown in fig. 4.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure 4: Stylization examples using proposed method. First row: style images; second row: original image and its stylized versions.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure 5: Qualitative comparison of generators proposed in Ulyanov et al., (2016) (left), Johnson et al., (2016) (right) with batch normalization (first row) and instance normalization (second row). Both architectures benefit from instance normalization.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure 6: Processing a content image from fig. 4 with Delaunay style at different resolutions: 512 (left) and 1080 (right).
+
+
+
+
+
+
+
+4 Conclusion
+
+
+
+
+
+In this short note, we demonstrate that by replacing batch normalization with instance normalization it is possible to dramatically improve the performance of certain deep neural networks for image generation. The result is suggestive, and we are currently experimenting with similar ideas for image discrimination tasks as well.
+
+
+
+
+
+
+
+
+References
+
+
+
+ 
+
+Gatys et al., (2016)
+
+Gatys, L. A., Ecker, A. S., and Bethge, M. (2016).
+
+
+Image style transfer using convolutional neural networks.
+
+
+In The IEEE Conference on Computer Vision and Pattern
+Recognition (CVPR).
+
+
+
+ 
+
+Johnson et al., (2016)
+
+Johnson, J., Alahi, A., and Li, F. (2016).
+
+
+Perceptual losses for real-time style transfer and super-resolution.
+
+
+CoRR, abs/1603.08155.
+
+
+
+ 
+
+Ulyanov et al., (2016)
+
+Ulyanov, D., Lebedev, V., Vedaldi, A., and Lempitsky, V. S. (2016).
+
+
+Texture networks: Feed-forward synthesis of textures and stylized
+images.
+
+
+In Proceedings of the 33nd International Conference on Machine
+Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016, pages
+1349–1357.
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+

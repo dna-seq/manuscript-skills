@@ -1,0 +1,40 @@
+# Availability check: paper.md
+
+This report checks where the data, code and software of paper.md can be found, against the rules recorded for eLife. This was an offline run, so nothing was looked up and no identifier is counted as found. One finding concerns the current draft, and it is major. 1 item for the end, once the code, data and results are final, is listed last and does not count against the draft. What could not be checked is listed after the findings; none of it counts as passed.
+
+## Fix now
+
+1. **The “Data availability” statement names nothing a reader could find.** Major. In the section “Data availability” (line 139), the manuscript says “6 annotated images of confocal h2bgcamp neurons in zebrafish.” It gives no accession, DOI, link or other location, so a reader cannot find the data or code it describes. The Abstract already presents it as released (“hand-labeled confocal dataset”), so this is missing now, not at the end. Name where each dataset or the code is (accession, DOI or URL), or state why it cannot be shared and how to apply for access.
+
+## Before submission, once the code is final
+
+None of these is a problem with the current draft. They are done once the code, data and results are final, and they do not count against the draft.
+
+2. **The repository postnubilaphoebus/Penumbria is cited without a release, tag or commit.** Optional. In the section “Code availability” (line 151), the manuscript says “Code is available at [**https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria**) under a non-commercial license.” The GitHub repository https://github.com/postnubilaphoebus/Penumbria is cited without a release, tag or commit and without an archived copy, so the code behind the results can change after publication. Once the code is final, tag a release for the version used, archive it (Zenodo or Software Heritage) and cite the tag and the DOI.
+
+## What this run could not check
+
+This was an offline run, so none of the identifiers listed at the end was looked up. Whether each one exists, and the licences and releases of the authors' code, are not assessed; a run with the online lookups checks them.
+
+## The journal's recorded rules
+
+These availability rules for eLife were recorded on 2026-10-15 from https://reviewer.elifesciences.org/author-guide/journal-policies. Check them on the journal's own page before treating any of them as binding.
+
+- No availability rule is recorded; read the journal's page.
+
+Read together, they ask for none of these: an archived copy of the code, an open-source licence, the software's location in the abstract and a reporting checklist.
+
+## Availability statements found
+
+| Statement | Where | Covers | What it names | Links | Notes |
+|---|---|---|---|---|---|
+| “Data availability” | In the section “Data availability” (lines 139 to 142) | data | nothing | none | none |
+| “Code availability” | In the section “Code availability” (lines 149 to 152) | code | postnubilaphoebus/Penumbria | https://github.com/postnubilaphoebus/Penumbria | none |
+
+## Identifiers found
+
+Each identifier outside the reference list, where it first appears and what the lookup found. Licences, releases and versions are checked only for the authors' own code; an identifier cited as context (a tool in a comparison table, software the paper only cites, an identifier the text excludes) is checked only for existence.
+
+| Identifier | Link | First appears | Whose | Version cited | Result |
+|---|---|---|---|---|---|
+| GitHub postnubilaphoebus/Penumbria | https://github.com/postnubilaphoebus/Penumbria | in the section “Code availability” (line 151) | named in an availability statement | none | not checked (not looked up in this offline run) |

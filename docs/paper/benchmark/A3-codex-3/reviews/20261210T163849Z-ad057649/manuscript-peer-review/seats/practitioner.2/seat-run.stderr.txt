@@ -1,0 +1,6 @@
+2026-12-10T16:43:47.036967Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0 seconds
+Output:
+Failed to write file /tmp/manuscript-seat-upbemdw7/workspace/venue.md
+
+2026-12-10T16:43:52.549251Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data
