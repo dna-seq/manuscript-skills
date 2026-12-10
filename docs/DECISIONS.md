@@ -82,3 +82,11 @@ do yyy' if such phrases exist than also make things in order". Supersedes D7's w
 reviwer valid concerns pass) but geenric enough to catch similar mistakes in other papers". Each fix names a class
 of mistake, with examples from more than one field; manuscript-retro's SKILL.md says so. Rejected: a check written
 around the one paper's case.
+
+## D10 — A field practitioner on the default referee panel (2026-12-10)
+
+Asked which archetype the benchmark shows missing, the lead proposed a referee who works in the paper's own field;
+Anton: "I think practiotioner is good archetype". He named no placement, so the stated default holds: the
+practitioner replaces the champion in the default three seats, the champion stays in the five-seat panel, and a
+literature search on the paper's topic is put in the practitioner's workspace. Rejected: a fourth default seat
+(a third more tokens per panel) and the practitioner only on request (the misses would stay).
