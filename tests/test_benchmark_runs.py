@@ -461,3 +461,22 @@ def test_software_and_data_records_are_left_out_of_the_retraction_check():
     assert not scan.retraction_not_covered(preprint)
     paper = scan.Reference(line=4, text="A paper.", doi="10.1038/s41586-020-1")
     assert not scan.retraction_not_covered(paper)
+
+
+def test_a_retried_seats_folder_names_its_seat_without_the_attempt_or_model(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    for folder, seat_written in (("skeptic.2", None), ("evidence-statistics@codex.3", "evidence-statistics@codex"),
+                                 ("champion.2@codex", "champion.2")):
+        (tmp_path / "seats" / folder).mkdir(parents=True)
+        finding = {"id": "SK-1", "concern": "c"} | ({"seat": seat_written} if seat_written else {})
+        (tmp_path / "seats" / folder / "findings.json").write_text(json.dumps(
+            {"findings": [finding], "report": {"summary": "s"} | ({"seat": seat_written} if seat_written else {})}),
+            encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["merge", str(tmp_path), "skeptic.2", "evidence-statistics@codex.3",
+                                                 "champion.2@codex"])
+    assert result.exit_code == 0, result.output
+    merged = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))
+    assert [f["seat"] for f in merged["findings"]] == ["skeptic", "evidence-statistics", "champion"]
+    assert [r["seat"] for r in merged["reports"]] == ["skeptic", "evidence-statistics", "champion"]
+    assert workspaces.seat_of("custom:ux-1") == "custom:ux-1"

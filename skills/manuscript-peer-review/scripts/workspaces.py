@@ -476,6 +476,15 @@ def folder_name(seat: str) -> str:
     return seat.replace(":", "-")
 
 
+ATTEMPT_OR_MODEL = re.compile(r"(?:\.\d+|@[a-z][\w-]*)+$", re.IGNORECASE)
+
+
+def seat_of(name: str) -> str:
+    """The seat a workspace folder (or a name a seat wrote) stands for: a retry's attempt suffix (skeptic.2) and a
+    model suffix (skeptic@codex, skeptic@codex.2) taken off, so a retried seat's report and findings name one seat."""
+    return ATTEMPT_OR_MODEL.sub("", name.strip()) or name.strip()
+
+
 def refuse(message: str) -> None:
     typer.echo(message, err=True)
     raise typer.Exit(1)
@@ -736,7 +745,8 @@ def merge(
     replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.merged.json")] = False,
 ) -> None:
     """The seats' findings.json files as one, WORK/findings.merged.json: each finding and strength with its `seat`,
-    each seat's `report` in `reports`. Ids are kept as written; one without its seat's prefix is listed, to renumber."""
+    each seat's `report` in `reports`, the seat named without a retry's attempt suffix or a model suffix (the folder
+    skeptic.2 or skeptic@codex is the seat skeptic). Ids are kept as written; one without its seat's prefix is listed, to renumber."""
     out = work / "findings.merged.json"
     if out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")
@@ -754,18 +764,18 @@ def merge(
             refuse(f"{path} is not JSON: {exc}")
             return
         data = {"findings": data} if isinstance(data, list) else data
-        seat = name.split("@")[0]
+        seat = seat_of(name)
         for f in data.get("findings") or []:
-            f.setdefault("seat", seat)
+            f["seat"] = seat_of(str(f.get("seat") or seat))
             if not re.match(r"[A-Z]{2}[A-Z]?-\d+$", str(f.get("id") or "")):
                 unprefixed.append(f"{name}: {f.get('id')}")
             merged["findings"].append(f)
         for st in data.get("strengths") or []:
-            st.setdefault("seat", seat)
+            st["seat"] = seat_of(str(st.get("seat") or seat))
             merged["strengths"].append(st)
         report = data.get("report")
         if report:
-            merged["reports"].append({**report, "seat": report.get("seat") or seat})
+            merged["reports"].append({**report, "seat": seat_of(str(report.get("seat") or seat))})
         summary[name] = {"findings": len(data.get("findings") or []), "strengths": len(data.get("strengths") or []),
                          "report": bool(report)}
     if missing:
