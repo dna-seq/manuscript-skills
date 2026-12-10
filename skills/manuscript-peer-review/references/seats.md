@@ -112,6 +112,10 @@ pass.
 - When the paper proposes a new metric, score or criterion, does it show what that adds over the measures it is
   built from or correlates with, that it is stable across the groups it is applied to, and how its cut-offs were
   chosen?
+- Does any claim of the Abstract or the conclusions rest on a test that missed the paper's own threshold, or one
+  re-read at a looser level after the fact ("a trend", "at the 90 % level")? And does each analysis treat repeated
+  measures on one subject as one subject's (check the error degrees of freedom against the number of subjects and
+  conditions)?
 - When the paper claims an effect differs between groups (a sex, a strain, a dose, a patient subgroup, a dataset), is the difference
   itself tested (an interaction term, a test of the difference), or only an effect significant in one group and not
   in the other? The second does not show a difference.
