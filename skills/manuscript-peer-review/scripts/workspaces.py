@@ -7,13 +7,15 @@
     uv run --script workspaces.py seats WORK --paper PAPER.md --supplement SUPPLEMENT.md --files SUPPLEMENTARY_DIR \\
         --venue WORK/venue.md --journal "iScience=Research Article" --journal "JAMIA Open=Application Note" \\
         --design "software-tool (main), database-resource" \\
-        --seat software-methods --seat skeptic --seat champion \\
+        --seat software-methods --seat skeptic --seat practitioner --literature practitioner=WORK/literature.md \\
         --remit software-methods=@REMIT.md --module software-methods=software-and-methods \\
         --module skeptic=genomics,human-data-and-clinical
     uv run --script workspaces.py defender WORK --paper PAPER.md --supplement SUPPLEMENT.md \\
         --files SUPPLEMENTARY_DIR --findings WORK/findings.merged.json [--drop "CH-8=why it went no further"]
     uv run --script workspaces.py merge WORK evidence-statistics skeptic champion
     uv run --script workspaces.py adjudicate WORK --decisions DECISIONS.yaml [--replace]
+    uv run --script workspaces.py literature WORK/literature.md --paper PAPER.md --query "QUERY" [--query ...] \\
+        [--since YEAR] [--per-query 15]
 
 WORK is this skill's folder in the run (RUN/manuscript-peer-review). Both commands put in a workspace only what
 SKILL.md (step 3) and adjudication.md (the defence pass) allow:
@@ -28,17 +30,23 @@ SKILL.md (step 3) and adjudication.md (the defence pass) allow:
   the paper, each supplement and each supplementary text file, merged into one index (a figure found twice
   keeps its first rendering with an image).
 
+`literature` searches Europe PMC (journal articles and preprints) for each --query, most relevant first, from --since, and
+writes the hits once each (title, first author, year, venue, DOI, the abstract's opening) to a Markdown file for the
+practitioner seat, which has no network. A hit whose title is the paper's own, or that reviews or comments on it, is
+left out, so no seat reads this paper's reviews. Offline or with no answer it writes the file saying so.
+
 `seats` adds, for each seat, `finding-schema.md`, `venue.md` and, with --module, `domain-questions.md`: the
 named domain modules without their when-to-load sections and the section on running the authors' code, with
 links shown as text, since a seat opens nothing outside its workspace. It writes the seat's brief to
 WORK/briefs/SEAT.md from the template in references/seats.md ("The seat brief"), with the journals, the
 design, the remit, the modules, the workspace's absolute path and the seat's prefix filled in, and a last line
 naming the files in the workspace. A seat's remit is its own section of seats.md; in the default panel the main
-seat (the first that is neither the skeptic nor the champion) also takes the reproducibility remit and the
+seat (the first that is not the skeptic, the practitioner or the champion) also takes the reproducibility remit and the
 skeptic claims and novelty, unless that remit has a seat of its own. --also SEAT=SECTION adds another
 section; --remit SEAT=TEXT (or SEAT=@FILE) replaces the seat's own section (what --also and the default panel
 add still follow it), and a seat without a section of its own
 (software-methods, genomics, a custom seat) needs one. A custom seat (custom:NAME) also needs --prefix.
+--literature SEAT=FILE puts FILE in that seat's workspace as `literature.md` (the practitioner's search).
 
 `defender` adds `findings-to-answer.json`: every finding of the merged file except those dropped before the
 defence (`route: dropped`, or --drop), in an order shuffled with a seed (--seed; by default one taken from the
@@ -99,7 +107,7 @@ DEFENDER_FIELDS = ("location", "kind", "quote", "looked_in", "source", "concern"
 ORIGINAL_ID = re.compile(r"\b[A-Z]{2}[A-Z]?-\d+\b")
 # Words that would tell the defender whose finding it is; ordinary words that name a seat ("figures",
 # "reproducibility", "genomics") are left out, since concerns use them in their own sense.
-WHOSE = re.compile(r"\b(?:skeptic|champion|reviewer 2|[a-z]+-(?:novelty|statistics|methods|editor|clinical|systems))\b",
+WHOSE = re.compile(r"\b(?:skeptic|champion|practitioner|reviewer 2|[a-z]+-(?:novelty|statistics|methods|editor|clinical|systems))\b",
                    re.I)
 
 
@@ -373,7 +381,7 @@ def remit_for(seat: str, seats: list[str], given: dict[str, str], also: dict[str
         raise Refused(f"The seat {seat} has no remit of its own in references/seats.md; give one with "
                       f"--remit {seat}=TEXT (or {seat}=@FILE).")
     extra = list(also.get(seat, []))
-    main = next((s for s in seats if s not in {"skeptic", "champion"}), None)
+    main = next((s for s in seats if s not in {"skeptic", "champion", "practitioner"}), None)
     if seat == main and "reproducibility" not in seats and seat != "reproducibility":
         extra.append("reproducibility")
     if seat == "skeptic" and "claims-novelty" not in seats:
@@ -490,6 +498,8 @@ def seats(
     remit: Annotated[Optional[list[str]], typer.Option("--remit", help="SEAT=TEXT or SEAT=@FILE")] = None,
     also: Annotated[Optional[list[str]], typer.Option("--also", help="SEAT=SECTION of seats.md to add")] = None,
     prefix: Annotated[Optional[list[str]], typer.Option("--prefix", help="SEAT=XY for a custom seat")] = None,
+    literature: Annotated[Optional[list[str]], typer.Option("--literature", help="SEAT=FILE: the literature search "
+                                                            "for that seat, as literature.md")] = None,
     suffix: Annotated[str, typer.Option("--suffix", help="Added to folder and brief names: @codex")] = "",
     width: Width = 1600,
 ) -> None:
@@ -503,7 +513,10 @@ def seats(
         for k, v in pairs(also, "--also").items():
             extra.setdefault(k, []).extend(s.strip() for s in v.split(",") if s.strip())
         prefixes = {**seat_prefixes(), **pairs(prefix, "--prefix")}
-        for option, named in (("--module", modules), ("--remit", given), ("--also", extra)):
+        reading = {k: Path(v) for k, v in pairs(literature, "--literature").items()}
+        if missing := [str(v) for v in reading.values() if not v.is_file()]:
+            raise Refused(f"--literature names no file: {', '.join(missing)}")
+        for option, named in (("--module", modules), ("--remit", given), ("--also", extra), ("--literature", reading)):
             if stray := sorted(set(named) - set(panel)):
                 raise Refused(f"{option} names {', '.join(stray)}, which is not a --seat.")
         for s in panel:
@@ -527,6 +540,9 @@ def seats(
                 if s in questions:
                     (workspace / "domain-questions.md").write_text(questions[s], encoding="utf-8")
                     listing.append("domain-questions.md")
+                if s in reading:
+                    shutil.copyfile(reading[s], workspace / "literature.md")
+                    listing.append("literature.md")
                 brief = work / "briefs" / f"{workspace.name}.md"
                 brief.parent.mkdir(parents=True, exist_ok=True)
                 brief.write_text(fill_brief(s, prefixes[s], remits[s], s in questions, workspace, journals, design,
@@ -539,6 +555,102 @@ def seats(
         return
     typer.echo(json.dumps({"seats": built, "figures": figures, "left_out": prepared.left_out,
                            "warnings": prepared.warnings}, indent=2, ensure_ascii=False))
+
+
+EUROPE_PMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+ABOUT_IT = re.compile(r"\b(?:review(?:er)?s? of|assessment of|comments? on|response to|reply to|correction to|"
+                      r"erratum|retraction of|expression of concern)\b", re.IGNORECASE)
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 3}
+
+
+def same_title(a: str, b: str) -> bool:
+    """One work under two spellings: most of the shorter title's longer words are the other's."""
+    wa, wb = _words(a), _words(b)
+    small = min(len(wa), len(wb))
+    return bool(small) and len(wa & wb) / small >= 0.7
+
+
+def literature_hits(results: list[dict], title: str) -> list[dict]:
+    """The search's records worth a referee's reading: never the paper itself nor a text about it."""
+    out, seen = [], set()
+    for r in results:
+        import html as html_module
+        name = re.sub(r"<[^>]+>", "", html_module.unescape(r.get("title") or "")).strip().rstrip(".")
+        key = (r.get("doi") or name).lower()
+        if not name or key in seen or (title and same_title(name, title)):
+            continue
+        if title and ABOUT_IT.search(name) and len(_words(name) & _words(title)) >= 3:
+            continue
+        seen.add(key)
+        abstract = re.sub(r"\s+([.,;:)])", r"\1", " ".join(
+            re.sub(r"<[^>]+>", " ", html_module.unescape(r.get("abstractText") or "")).split()))
+        journal = ((r.get("journalInfo") or {}).get("journal") or {}).get("title") or r.get("journalTitle")
+        words = abstract.split()
+        out.append({"title": name, "author": (r.get("authorString") or "").split(",")[0].strip(),
+                    "year": r.get("pubYear") or "", "venue": "preprint" if r.get("source") == "PPR" else journal or "",
+                    "doi": r.get("doi") or "", "pmid": r.get("pmid") or "",
+                    "abstract": " ".join(words[:120]) + (" ..." if len(words) > 120 else "")})
+    return out  # each query's most relevant first, as Europe PMC ranked them
+
+
+def literature_markdown(hits: list[dict], queries: list[str], since: Optional[int], failed: list[str]) -> str:
+    lines = ["# Recent literature on this paper's topic", "",
+             "Found by searching Europe PMC (journal articles and preprints) for: "
+             + "; ".join(f"\"{q}\"" for q in queries) + (f", from {since} on" if since else "") + ". "
+             "These are leads, not a review of the field: read a record before you rely on it, cite it by its DOI, "
+             "and say when the work you have in mind is not among them.", ""]
+    if failed:
+        lines += [f"Not searched (no answer): {'; '.join(failed)}.", ""]
+    if not hits:
+        lines.append("Nothing was found.")
+    for h in hits:
+        ident = f"doi:{h['doi']}" if h["doi"] else (f"PMID {h['pmid']}" if h["pmid"] else "no identifier")
+        lines += [f"- **{h['title']}** {h['author']} et al., {h['venue']} {h['year']}, {ident}.",
+                  f"  {h['abstract']}" if h["abstract"] else "  (no abstract)"]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def europe_pmc(query: str, since: Optional[int], size: int) -> list[dict]:
+    import urllib.parse
+    import urllib.request
+    q = f"({query})" + (f" AND PUB_YEAR:[{since} TO 3000]" if since else "")
+    url = EUROPE_PMC + "?" + urllib.parse.urlencode({"query": q, "format": "json", "resultType": "core",
+                                                     "pageSize": str(size)})  # Europe PMC's relevance order
+    req = urllib.request.Request(url, headers={"User-Agent": "manuscript-skills (referee literature search)"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.load(r).get("resultList", {}).get("result", [])
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise
+    return []
+
+
+@app.command()
+def literature(
+    out: Annotated[Path, typer.Argument(dir_okay=False, help="The file to write, e.g. WORK/literature.md")],
+    paper: Paper,
+    query: Annotated[list[str], typer.Option("--query", help="A search on the paper's topic; repeat for each")],
+    since: Annotated[Optional[int], typer.Option(help="The first publication year to search")] = None,
+    per_query: Annotated[int, typer.Option("--per-query", help="Records per query")] = 15,
+) -> None:
+    """Recent literature on the paper's topic for the practitioner seat, never the paper itself or texts about it."""
+    title = next((line.lstrip("# ").strip() for line in paper.read_text(encoding="utf-8").splitlines()
+                  if line.startswith("# ")), "")
+    results, failed = [], []
+    for q in query:
+        try:
+            results += europe_pmc(q, since, per_query)
+        except (OSError, ValueError):
+            failed.append(q)
+    hits = literature_hits(results, title)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(literature_markdown(hits, query, since, failed), encoding="utf-8")
+    typer.echo(json.dumps({"out": str(out), "records": len(hits), "not_searched": failed}, indent=2))
 
 
 def defender_brief(workspace: Path, files: list[str]) -> str:

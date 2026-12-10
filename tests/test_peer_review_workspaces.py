@@ -229,9 +229,9 @@ def test_the_template_in_seats_md_has_only_placeholders_the_script_fills() -> No
 
 def test_every_seat_in_the_prefix_table_is_known() -> None:
     prefixes = workspaces.seat_prefixes()
-    assert prefixes["skeptic"] == "SK" and prefixes["software-methods"] == "SW" and len(prefixes) == 11
+    assert prefixes["skeptic"] == "SK" and prefixes["software-methods"] == "SW" and len(prefixes) == 12
     remits = workspaces.seat_remits()
-    assert {"claims-novelty", "evidence-statistics", "reproducibility", "champion", "skeptic", "desk-editor",
+    assert {"claims-novelty", "evidence-statistics", "reproducibility", "champion", "skeptic", "practitioner", "desk-editor",
             "figures"} <= set(remits)
     assert "software-methods" not in remits
 

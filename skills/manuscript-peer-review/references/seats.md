@@ -18,15 +18,16 @@ the manuscript (the design keys are listed in
 Add the journal and article type from step 2 of SKILL.md: referees and a desk editor judge against the
 journal's scope and bar.
 
-- **Three seats** by default: the design's main seat from the table, the skeptic and the champion, then
-  the defender in adjudication (four whole-paper reads). The main seat also covers reproducibility, and
+- **Three seats** by default: the design's main seat from the table, the skeptic and the practitioner,
+  then the defender in adjudication (four whole-paper reads). The main seat also covers reproducibility, and
   the skeptic also covers claims and novelty. These are the three referees a journal would send the
-  paper to: an expert on its main method, a hard expert reader, and a reader who values what the
-  paper adds. When the simulation covers three journals, the same three seats each write one report
+  paper to: an expert on its main method, a hard expert reader, and a scientist who works in the paper's
+  own field and knows what it gets and does now. Every seat writes the paper's strengths, so the panel is
+  never complaints alone. When the simulation covers three journals, the same three seats each write one report
   with a recommendation for each journal; a separate panel per journal is the fuller option
   ([options.md](options.md#a-separate-panel-for-each-journal)).
-- **Five seats** when the authors take up the offer or ask for a fuller panel: add the two seats of the
-  "Five-seat panel adds" column. Never more than five: extra seats repeat each other and multiply the
+- **Five seats** when the authors take up the offer or ask for a fuller panel: add the champion and the
+  first seat of the "Five-seat panel adds" column, or both of its seats when the authors want no champion. Never more than five: extra seats repeat each other and multiply the
   cost, since each one reads the whole paper.
 - Load a domain module into the seat whose remit it serves (usually the main seat), or give it its own
   seat in a five-seat panel when the paper's main risk lies in that domain.
@@ -142,6 +143,27 @@ Judges whether another group could repeat the work from what is written and rele
 Leaves the formal availability statements to manuscript-reporting-check and
 manuscript-integrity-check. Never installs or runs the authors' code unless asked (see
 [software-and-methods.md](domains/software-and-methods.md)).
+
+### practitioner
+
+A scientist who works in the paper's own field: its organism or material, its assay or data type, its tools. Judges
+the work against what the field gets and does now, which the other seats know only in general.
+
+- Does each control, reference sample and baseline behave as the field's published work says it should (a
+  wild-type value, a known treatment's effect size, a standard dataset's score, a reference material's
+  measurement)? Give the published value with its source. A control that misbehaves changes how every comparison
+  built on it reads.
+- Are the methods and tools compared the ones the field uses now, run the way their authors advise? Is a newer
+  method, dataset or standard missing that a reader in the field would expect?
+- What does the field know goes wrong with this kind of experiment or analysis: how the organism, sample or
+  population behaves, how handling or conditions change the outcome, known artefacts of the instrument, protocol
+  or software? Is each guarded against, or reported?
+- Which recent work does the paper need to engage: the closest results, agreeing or not, and the discrepancies it
+  should explain?
+
+When the coordinator gave this seat a literature search (`literature.md`), read it before the manuscript's
+Discussion and cite what you use by its identifier; the search holds recent work you may not know. Say when the work
+you have in mind is not in it, and mark such a citation unverified.
 
 ### champion
 

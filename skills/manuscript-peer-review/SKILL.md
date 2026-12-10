@@ -127,7 +127,7 @@ fails is reported first in Part 1 of the result, quoted with its page. A rule th
 ("papers of less significance") is left to the referees.
 
 **The panel.** By default run **three seats plus the defender**, chosen from the study design with
-[seats.md](references/seats.md#choosing-the-panel): the design's main seat, the skeptic and the champion.
+[seats.md](references/seats.md#choosing-the-panel): the design's main seat, the skeptic and the practitioner.
 Add the domain modules whose trigger cues match and whose exclusion cues do not:
 
 - [domains/genomics.md](references/domains/genomics.md)
@@ -158,12 +158,24 @@ the whole paper).
   `manuscript-record.yaml`, no other seat's output, no cover letter, earlier reviews, notes or the
   authors' view of their paper. Quotes are still checked against the original, where comments are not
   quotable either.
+- The practitioner seat has no network, so search the literature for it first: two to four queries on the paper's
+  topic in the field's words (its organism or material, its assay or data type, its method), never its title or
+  authors, from three years before the paper on (`--since`). The search leaves out the paper itself and any text
+  about it:
+
+  ```bash
+  uv run --script scripts/workspaces.py literature "$WORK/literature.md" --paper PAPER.md \
+      --query "QUERY 1" --query "QUERY 2" --since YEAR
+  ```
+
+  Offline, it writes the file saying nothing was searched; the seat then works from what it knows and says so.
 - Build the workspaces and fill in the briefs with one command, from this skill directory, never by hand:
 
   ```bash
   uv run --script scripts/workspaces.py seats "$WORK" --paper PAPER.md --supplement SUPPLEMENT.md \
       --files SUPPLEMENTARY_FOLDER --venue "$WORK/venue.md" --journal "JOURNAL=ARTICLE TYPE" \
-      --design "DESIGN KEYS" --seat MAIN_SEAT --seat skeptic --seat champion --module SEAT=MODULE[,MODULE]
+      --design "DESIGN KEYS" --seat MAIN_SEAT --seat skeptic --seat practitioner \
+      --literature practitioner="$WORK/literature.md" --module SEAT=MODULE[,MODULE]
   ```
 
   Give the manuscript and its supplement where they are, beside their figures (the run's snapshot in

@@ -525,7 +525,7 @@ class Fetcher:
             self.last[host] = time.monotonic()
             try:
                 r = self.client.get(url, params=params or None)
-            except httpx.TransportError:  # a timeout or a dropped connection through a slow proxy: try again
+            except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.ReadError):  # a slow proxy: try again
                 time.sleep(2 ** attempt)
                 continue
             except httpx.HTTPError:

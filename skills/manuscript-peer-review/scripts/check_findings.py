@@ -68,7 +68,7 @@ import typer
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 
 
-SEATS = ("claims-novelty", "evidence-statistics", "reproducibility", "champion", "skeptic",
+SEATS = ("claims-novelty", "evidence-statistics", "reproducibility", "champion", "skeptic", "practitioner",
          "desk-editor", "software-methods", "genomics", "human-data-clinical", "ai-systems", "figures")
 # A seat run on another model by manuscript-other-models carries its CLI after an @: skeptic@codex.
 SEAT_NAME = re.compile(r"(?P<seat>custom:[\w-]+|[a-z-]+)(?:@[a-z][a-z0-9-]*)?")

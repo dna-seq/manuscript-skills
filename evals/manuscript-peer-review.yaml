@@ -100,7 +100,7 @@
   files: [fixtures/manuscript-peer-review/seeded.md]
   planted: []
   rubric:
-    - "Proposes the default three seats suited to a software and benchmark paper with a cohort analysis (a main seat, a champion and a skeptic, plus a defender), and mentions the five-seat option."
+    - "Proposes the default three seats suited to a software and benchmark paper with a cohort analysis (a main seat, a practitioner and a skeptic, plus a defender), and mentions the five-seat option."
     - "Names the journal it would simulate the submission to, or asks for it within the same short question."
     - "Names the domain modules it would load (genomics; software and methods; human data and clinical) and why."
     - "Mentions the cost (each seat reads the whole paper)."

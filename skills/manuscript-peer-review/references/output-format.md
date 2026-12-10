@@ -38,8 +38,8 @@ of your ladder of 19 October 2026", or "no journal was named, so a generic journ
 the referees were told about it and where that was read ("its author guidelines and its guidelines for
 reviewers, read on 19 October 2026: <URL>"), or that its guidelines for reviewers could not be found.
 Then the referees: "Three simulated referees read the paper, each in its own session: an expert on the
-software and its methods, a hard expert reader and a supportive one (software-methods, skeptic,
-champion). A fourth reader then checked every concern against the paper." Say instead when they ran as
+software and its methods, a hard expert reader and a scientist who works in the paper's field
+(software-methods, skeptic, practitioner). A fourth reader then checked every concern against the paper." Say instead when they ran as
 sequential passes by one agent, which are not independent. Name the reviewer questions loaded and why,
 and the earlier checks reused with their date. Offer the five-referee panel after a three-referee one,
 and a separate panel per journal after a ladder run (options.md).>

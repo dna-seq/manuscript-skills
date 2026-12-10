@@ -68,3 +68,43 @@ def test_a_contributions_heading_counts_and_two_funding_sections_are_flagged():
     said = [f.message for f in found]
     assert not any("Author contributions" in m for m in said)
     assert "The manuscript has 2 'Funding' sections." in said
+
+
+workspaces = _load("workspaces_bench", ROOT / "skills/manuscript-peer-review/scripts/workspaces.py")
+
+
+def test_the_literature_search_never_returns_the_paper_or_a_text_about_it():
+    title = "Fourfold lifespan extension in C. elegans daf-2 mutant males"
+    results = [
+        {"title": "Fourfold lifespan extension in <i>C. elegans</i> daf-2 mutant males", "doi": "10.1/self", "pubYear": "2026"},
+        {"title": "Reviewer comments on fourfold lifespan extension in daf-2 mutant males", "doi": "10.1/rev", "pubYear": "2026"},
+        {"title": "Sex differences in C. elegans ageing", "doi": "10.1/a", "pubYear": "2024",
+         "authorString": "Smith A, Jones B", "journalTitle": "Aging Cell", "abstractText": "Males outlive <b>hermaphrodites</b>."},
+        {"title": "Sex differences in C. elegans ageing", "doi": "10.1/a", "pubYear": "2024"},
+        {"title": "Plate barriers and male survival", "doi": "10.1/b", "pubYear": "2025", "source": "PPR"},
+    ]
+    hits = workspaces.literature_hits(results, title)
+    assert [h["doi"] for h in hits] == ["10.1/a", "10.1/b"]
+    assert hits[1]["venue"] == "preprint" and hits[0]["abstract"] == "Males outlive hermaphrodites." and hits[0]["venue"] == "Aging Cell"
+    said = workspaces.literature_markdown(hits, ["daf-2 male lifespan"], 2023, ["sex differences ageing"])
+    assert "doi:10.1/a" in said and "Not searched (no answer): sex differences ageing." in said
+
+
+def test_only_the_named_seat_gets_the_literature(tmp_path: Path):
+    from typer.testing import CliRunner
+    paper = tmp_path / "paper.md"
+    paper.write_text("# A tool\n\n## Results\n\nIt works.\n", encoding="utf-8")
+    venue = tmp_path / "venue.md"
+    venue.write_text("# Venue\n", encoding="utf-8")
+    found = tmp_path / "literature.md"
+    found.write_text("# Recent literature\n", encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, [
+        "seats", str(tmp_path / "work"), "--paper", str(paper), "--venue", str(venue), "--journal", "eLife=Research Article",
+        "--design", "software-tool", "--seat", "evidence-statistics", "--seat", "skeptic", "--seat", "practitioner",
+        "--literature", f"practitioner={found}"])
+    assert result.exit_code == 0, result.output
+    seats_dir = tmp_path / "work/seats"
+    assert (seats_dir / "practitioner/literature.md").is_file()
+    assert not (seats_dir / "skeptic/literature.md").exists()
+    assert "literature.md" in (tmp_path / "work/briefs/practitioner.md").read_text(encoding="utf-8")
+    assert "Prefix" not in result.output and "FP-1" in (tmp_path / "work/briefs/practitioner.md").read_text(encoding="utf-8")
