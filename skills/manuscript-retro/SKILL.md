@@ -78,6 +78,10 @@ not_defects:
   the reason before deciding.
 - **A script the agent wrote** is manual work our scripts left to it: name what it did, and the plugin script that
   should have done it.
+- **A fix covers the class, not the case**: it names the kind of mistake the run shows and catches it in other
+  papers too (any repeated declaration section, not the two Funding headings of this paper; any setting of a
+  compared method, not this tool's 3D mode). A fix that only makes this run's missed point pass is too narrow; its
+  examples come from more than one field.
 - Never write a fix the evidence does not support, and never guess a cause: when the signals show what happened but
   not why, say so in `what` and make the fix the question to answer.
 
