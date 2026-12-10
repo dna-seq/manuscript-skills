@@ -115,6 +115,23 @@ file, and the kit's role `classes/lead/LEAD.md`.
   work once this seat runs kit v0.1.351 or later: the backfill over past sessions (`rules/DECISIONS_BACKFILL.md`), one
   week a night, oldest first, when idle and the quota has room.
 
+## 2026-12-10 — RM8 under way (D8 to D12), 0.80.0
+
+- Anton started the benchmark runs (D8). Scored blind against eLife's referees: A1 on Fable 5.2 18/1/1 (full,
+  partly, missed), A4 on Opus 11/2/1, A3 on Codex 9/6/6 (seats not independent), the unfinished A1 Opus run 12/5/3,
+  the A3 pilot 8/4/9. Each has `score.md`, `misses.md` (taste, field knowledge, gap) and `retro/`.
+- Opus 5.5's safeguards stop biology papers part-way (`[bio]`); such runs are rerun on Fable 5.2 (D12). Fable 6.2
+  does not exist here (the CLI refuses `claude-fable-6-2`).
+- Default panel: main seat, skeptic, practitioner with a literature search (D10). Fixes are general (D9); skill texts
+  carry no history (D8).
+- 0.80.0 released and pinned (01cd073). Codex has the plugin installed from this repository
+  (`codex plugin marketplace add` + `codex plugin add manuscript-skills@manuscript-skills`); Codex runs live in
+  `/data/<user>/manuscript-bench/`, outside the repository, and are copied in with paths made relative.
+- Benchmark runs read a frozen worktree (`.worktrees/bench-*` at the release commit), never main, since commits to
+  main during a run showed up as "the plugin changed" in its retro.
+- Argument maps: experiment branch `experiment/argument-trees` (D11), passed its preset mark with caveats; not merged.
+- Running: A3 on Codex with 0.80.0 (independent seats this time), A5 on Opus in `.worktrees/bench-A5`. Then B1, B2.
+
 ## Standing word from the maintainer
 
 - **No manuscript runs without asking** (Anton, 2026-11-19, relayed by the desk's secretary to every lead): no
