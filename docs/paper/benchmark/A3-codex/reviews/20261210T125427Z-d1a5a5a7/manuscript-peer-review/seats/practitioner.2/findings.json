@@ -1,0 +1,131 @@
+{
+  "findings": [
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Results, Evaluation (41)",
+      "quote": "The datasets cover multiple imaging modalities, cell types, and densities",
+      "concern": "I cannot tell which labels are nuclei versus cell bodies, how anisotropic and crowded the test images are, or whether the reported examples resemble a new user's data. Three datasets are identified as nuclear tasks in the text, making the target definition of the new confocal dataset particularly important.",
+      "claim": "Utility across distinctly shaped cells and imaging conditions.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Give sample-level spacing, modality, marker, label target, independent specimen counts and annotation protocol. Tie conclusions about morphology to the labels actually measured.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C1"
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "location": "Results, Consistent performance gains (49)",
+      "quote": "we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]].",
+      "concern": "For nuclear datasets inherited from EmbedSeg the study would be more informative against EmbedSeg itself or another applicable native 3D microscopy comparator. The comparisons currently tell me how the tool fares against these two configurations, while the Abstract makes a broader superiority claim.",
+      "claim": "State-of-the-art accuracy for volumetric microscopy.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Limit the comparison to the named tools or benchmark a competent native 3D nuclear segmentation baseline on the same splits.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2",
+      "prior_work": [
+        {
+          "citation": "Lalit et al., EmbedSeg: Embedding-based instance segmentation for biomedical microscopy data",
+          "identifier": "10.1016/j.media.2022.102523",
+          "status": "unverified"
+        },
+        {
+          "citation": "Achard et al., CellSeg3D, Self-supervised 3D cell segmentation for fluorescence microscopy",
+          "identifier": "10.7554/elife.99848",
+          "status": "unverified"
+        }
+      ],
+      "norm_source": "own: these are relevant comparisons for a broad claim about fluorescence microscopy and a benchmark using EmbedSeg datasets"
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "location": "Results, Consistent performance gains (55)",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations.",
+      "concern": "The account treats the hypothesized texture failure as release-specific, but a switch to zero-shot makes it hard to separate model behavior from fine-tuning, thresholds and preprocessing. I would need to see the failure to choose a model for a similarly noisy stack.",
+      "claim": "Robust superiority over Cellpose-SAM under challenging imaging conditions.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Give paired zero-shot and fine-tuned results with both presets and validation choices, plus representative false positives and an earlier Cellpose control if the release-specific explanation is retained.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2"
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Discussion (69)",
+      "quote": "it maintains a higher accuracy even as overlap requirements become more stringent (IoU ≥ 0.6).",
+      "concern": "Averages cannot tell me whether strict-overlap gains come from fewer merges, fewer splits, better z-axis contours or slightly larger masks. For dense neuroimaging, those failure modes change whether the masks can be used without manual corrections.",
+      "claim": "Practical morphological fidelity on complex volumes.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Show representative failure cases and break out merge, split, missed-cell and boundary errors by sample or object stratum, or present the result as an overlap advantage only.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3"
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "location": "Abstract (5)",
+      "quote": "on which Penumbria can be easily and quickly trained.",
+      "concern": "A new lab needs to know how much annotation and parameter search are required. The paper describes dataset-dependent tuning but gives no evidence that a small number of annotated volumes or a short setup will suffice on another sample.",
+      "claim": "Quick practical adoption on a user's confocal data.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "State the annotation and validation burden, time and memory for a documented small run, or remove the ease and speed inference.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4"
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "location": "Methods, Scaled Grid GeoCaps Layer (121)",
+      "quote": "cells are larger than the image crops fed into the network, such as in the Mouse Skull dataset",
+      "concern": "A tile-local context branch cannot directly observe voxels outside its input crop. The text does not show how the tile and feathering protocol can preserve identities across tiles when objects are larger than the crop.",
+      "claim": "Robust preservation of large objects.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Give object size and receptive field in physical units, show an object that crosses tile boundaries, and quantify split errors by size or tile overlap.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C5"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "practitioner",
+      "location": "Methods, Data preprocessing (95)",
+      "quote": "Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset",
+      "note": "Accounting for axial sampling is an important practical point in comparing volumetric methods."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Consistent performance gains (55)",
+      "quote": "We therefore report Cellpose-SAM zero-shot performance.",
+      "note": "The paper reports a practical fine-tuning failure instead of hiding why a different configuration is shown."
+    }
+  ],
+  "report": {
+    "summary": "I would use a method that tolerates dense, anisotropic fluorescence volumes and permits custom training. This paper addresses that need with a useful set of benchmark cases and a neuronal annotation resource. I would need clearer label definitions, an applicable 3D comparator, and examples of errors and deployment effort to decide where it would improve my workflow.",
+    "recommendations": [
+      {
+        "venue": "elife",
+        "recommendation": "major-revision",
+        "reason": "The current manuscript does not give enough evidence to choose the tool for a new imaging or annotation regime, especially where cell boundaries or large objects matter.",
+        "rests_on": [
+          "FP-1",
+          "FP-2",
+          "FP-4",
+          "FP-6"
+        ]
+      }
+    ]
+  }
+}

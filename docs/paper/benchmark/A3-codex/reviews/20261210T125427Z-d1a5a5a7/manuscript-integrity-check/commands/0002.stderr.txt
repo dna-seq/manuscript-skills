@@ -1,0 +1,5 @@
+Installed 19 packages in 220ms
+  File "reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/blind-reference.py", line 6
+    """Run an installed reference checker under a metadata and cited-source host allowlist."""
+                                                                                           ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 32)

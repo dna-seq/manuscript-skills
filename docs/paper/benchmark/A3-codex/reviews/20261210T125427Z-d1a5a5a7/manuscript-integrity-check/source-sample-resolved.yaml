@@ -1,0 +1,83 @@
+# A seeded random sample of the cited sentences the priority classes did not take. For each one,
+# locate the passage, fill quote and source, run support.py, then record outcome.
+sample:
+  manuscript: paper.md
+  manuscript_sha256: b15ea836dfb85acb41d646ac8d7eb03e636cb96c5859bc935d6d790b53684ff9
+  seed: 2975770678
+  cited_sentences: 45
+  by_priority: 4
+  population: 41
+  drawn: 10
+claims:
+- id: S1
+  location: paper.md:9 (Introduction)
+  claim: However, this strategy is less feasible in biomedical imaging due to substantial
+    shifts in data domains across microscopy modalities [[5]].
+  reference: '[5]'
+  priority: sample
+  source: doi:10.1148/ryai.220080
+- id: S2
+  location: paper.md:13 (Introduction)
+  claim: CellPose, for example, predicts flow fields from a heat-diffusion simulation
+    and integrates them to recover cell shapes [[1]].
+  reference: '[1]'
+  priority: sample
+  source: doi:10.1038/s41592-020-01018-x
+- id: S3
+  location: paper.md:15 (Introduction)
+  claim: Recently, CellPose has integrated SAM [[23], [24], [25]] to leverage large-scale
+    pretraining.
+  reference: '[23]; [24]; [25]'
+  priority: sample
+  source: doi:10.1101/2025.04.28.651001
+- id: S4
+  location: paper.md:23 (Results, Design choices for Penumbria)
+  claim: We draw on methods developed by Luc Vincent, using the h-maxima transform
+    for seed detection prior to watershed segmentation [[26], [27]].
+  reference: '[26]; [27]'
+  priority: sample
+  source: doi:10.1109/83.217222
+- id: S5
+  location: paper.md:67 (Discussion)
+  claim: FRN remains stable during high-memory 3D training with small batch sizes
+    and preserves the brightness cues that EDT regression relies on more effectively
+    than other normalization methods [[38]].
+  reference: '[38]'
+  priority: sample
+  source: doi:10.1109/CVPR42600.2020.01125
+- id: S6
+  location: paper.md:83 (Materials and Methods)
+  claim: 'Furthermore, we buttress our pipeline with an emerging powerhouse of visual
+    feature extraction: U-VixLSTM [[28]].'
+  reference: '[28]'
+  priority: sample
+  source: doi:10.48550/arXiv.2406.16993
+- id: S7
+  location: paper.md:89 (Materials and Methods)
+  claim: Then, watershed flooding [[27]] is applied to the inverted heatmap using
+    h-dome-derived seeds and the background threshold to control label propagation.
+  reference: '[27]'
+  priority: sample
+  source: doi:10.1201/9781482277234-12
+- id: S8
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: We generally follow the preprocessing strategy described in [[12]].
+  reference: '[12]'
+  priority: sample
+  source: doi:10.1016/j.media.2022.102523
+- id: S9
+  location: paper.md:119 (Materials and Methods, Scaled Grid GeoCaps Layer)
+  claim: Instead of traditional feature aggregation, we adopt the routing mechanism
+    from Capsule Networks [[42]].
+  reference: '[42]'
+  priority: sample
+  source: doi:10.48550/arXiv.1710.09829
+- id: S10
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: It represents the optimal normalization choice because it preserves absolute
+    values (unlike InstanceNorm), does not become unstable at smaller batch sizes
+    (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory
+    requirements than GroupNorm [[48], [49]].
+  reference: '[48]; [49]'
+  priority: sample
+  source: doi:10.1007/978-3-030-01261-8_1

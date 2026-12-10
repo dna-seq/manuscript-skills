@@ -1,0 +1,9 @@
+# Sources read for the claims
+
+- **doi:10.1109/WACV45572.2020.9093435** (C1): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1016/j.media.2022.102523** (C2): abstract, 1613 characters, in `reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/sources/doi_10.1016_j.media.2022.102523.txt`
+- **doi:10.7554/eLife.19766** (C3): full text, 48058 characters, in `reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/sources/doi_10.7554_eLife.19766.txt`
+- **doi:10.1007/978-3-031-72111-3_54** (C4): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.48550/arXiv.2406.16993** (C5): full text, 58212 characters, in `reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/sources/arxiv_2406.16993.txt`
+- **doi:10.1101/2021.06.26.450019** (C6): abstract, 1118 characters, in `reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/sources/doi_10.1101_2021.06.26.450019.txt`
+

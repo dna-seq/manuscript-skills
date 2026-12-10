@@ -1,0 +1,257 @@
+{
+  "groups": {
+    "fair-comparison": {
+      "findings": [
+        "SW-2",
+        "FP-3",
+        "SK-5"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "folds": {
+      "findings": [
+        "SW-1"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "evaluation": {
+      "findings": [
+        "SW-3"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "methods"
+    },
+    "native-3d-comparison": {
+      "findings": [
+        "SK-1",
+        "FP-2"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "simple-control": {
+      "findings": [
+        "SW-4"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "geo-caps": {
+      "findings": [
+        "SK-3",
+        "FP-6"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "phase-correction": {
+      "findings": [
+        "SK-2"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "normalization": {
+      "findings": [
+        "SK-4"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "boundary-validity": {
+      "findings": [
+        "SK-6",
+        "FP-4"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "deployment": {
+      "findings": [
+        "SW-6",
+        "FP-5"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "dataset-characterization": {
+      "findings": [
+        "FP-1"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "methods"
+    },
+    "hint-path": {
+      "findings": [
+        "SW-5"
+      ],
+      "severity": "optional",
+      "triage": "misread-risk",
+      "stage": "writing",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "methods"
+    },
+    "contribution": {
+      "findings": [
+        "SK-7"
+      ],
+      "severity": "optional",
+      "triage": "misread-risk",
+      "stage": "writing",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    }
+  },
+  "findings": {
+    "SK-2": {
+      "verdict": "confirmed"
+    },
+    "SK-6": {
+      "verdict": "confirmed"
+    },
+    "FP-4": {
+      "verdict": "confirmed"
+    },
+    "SK-4": {
+      "verdict": "confirmed"
+    },
+    "FP-2": {
+      "verdict": "confirmed",
+      "prior_work": [
+        {
+          "citation": "Lalit et al., EmbedSeg",
+          "identifier": "10.1016/j.media.2022.102523",
+          "status": "verified",
+          "checked_by": "Crossref"
+        },
+        {
+          "citation": "Achard et al., CellSeg3D",
+          "identifier": "10.7554/elife.99848",
+          "status": "unverified",
+          "checked_by": "Crossref and DataCite attempted"
+        }
+      ]
+    },
+    "SK-5": {
+      "verdict": "confirmed"
+    },
+    "FP-3": {
+      "verdict": "confirmed",
+      "concern": "The draft reports a plausible texture failure, but the Platynereis result changes to zero-shot after fine-tuning. The evidence cannot distinguish the proposed release-specific behavior from the treatment of the baseline.",
+      "change_my_mind": "Report paired zero-shot and fine-tuned results with preprocessing, thresholds and failure cases, and describe the release explanation as a hypothesis unless controlled."
+    },
+    "SW-5": {
+      "verdict": "confirmed",
+      "concern": "The label hints are supplied during training. The reader needs the exact validation and inference behavior of the hint branch to reproduce the pipeline.",
+      "change_my_mind": "Specify the hint branch's inference input or bypass and whether that same path is used for validation."
+    },
+    "SW-6": {
+      "verdict": "confirmed",
+      "concern": "Training was run on two GPU types. Without time and peak memory for stated inputs and pipeline variants, the speed and resource implications remain unknown.",
+      "change_my_mind": "Report wall time and peak memory for both training and full-volume inference, or remove the speed claim."
+    },
+    "SW-4": {
+      "verdict": "confirmed",
+      "concern": "The module comparisons address parts of the architecture, but do not establish the performance of a simpler backbone with the same targets, preprocessing and postprocessing.",
+      "change_my_mind": "Compare against a matched 3D distance-transform U-Net or attribute the improvement only to the whole configured pipeline."
+    },
+    "FP-6": {
+      "verdict": "confirmed",
+      "concern": "The pipeline blends overlapping tile heatmaps and then applies watershed. It remains unclear how well that preserves objects spanning multiple tiles.",
+      "change_my_mind": "Measure split or merge errors by object size and tile overlap, or qualify the claim about objects larger than a crop."
+    },
+    "FP-5": {
+      "verdict": "confirmed",
+      "concern": "The manuscript acknowledges training and tuning dependence. The ease and time needed to obtain an adequate fit with a new dataset remain unsupported.",
+      "change_my_mind": "Report annotation, setup and tuning effort for a documented use case or remove the ease and speed claims."
+    },
+    "SK-1": {
+      "verdict": "confirmed",
+      "concern": "The Discussion qualifies training dependence. The Abstract should still scope its general-purpose accuracy claim to the tested tasks and configurations.",
+      "change_my_mind": "State that the reported models were separately trained and tuned on the evaluated datasets. Add a held-out-domain test only if claiming transfer."
+    },
+    "SW-3": {
+      "verdict": "confirmed",
+      "concern": "The plotted standard deviation is across images. The one-to-one matching rule, aggregation order and variability of the paired comparison across test folds remain unclear.",
+      "change_my_mind": "Define matching and aggregation and report the paired fold-level scores."
+    },
+    "SK-7": {
+      "verdict": "confirmed",
+      "concern": "The Methods distinguishes the closest prior methods. Bringing the concrete distinction into the Introduction would help readers identify the paper's contribution sooner.",
+      "change_my_mind": "Move or summarize the existing target, seed-extraction and architecture comparison in the contribution statement.",
+      "prior_work": [
+        {
+          "citation": "Scherr et al., On Improving an Already Competitive Segmentation Algorithm",
+          "identifier": "10.1101/2021.06.26.450019",
+          "status": "verified",
+          "checked_by": "Crossref"
+        },
+        {
+          "citation": "Lux and Matula, Cell Segmentation by Combining Marker-Controlled Watershed and Deep Learning",
+          "identifier": "10.48550/arXiv.2004.01607",
+          "status": "verified",
+          "checked_by": "DataCite"
+        }
+      ]
+    },
+    "SK-3": {
+      "verdict": "confirmed",
+      "concern": "The reported 15% applies to GeoCaps plus label hints. That leaves the independent contribution of routing and its effect on large-object splits unresolved.",
+      "change_my_mind": "Show branch and hint controls and split errors by size, or describe the gain of the combined additions only."
+    },
+    "SW-2": {
+      "verdict": "confirmed",
+      "concern": "The study names shared folds and recommended baseline settings. The supplied text cannot establish whether baseline preprocessing and validation tuning support a fair comparison with the heavily tuned proposed pipeline.",
+      "change_my_mind": "Provide configurations and comparable tuning and data treatment, and repeat affected comparisons if the protocols differ materially."
+    },
+    "FP-1": {
+      "verdict": "confirmed",
+      "concern": "The nuclear datasets and a zebrafish confocal dataset are named, but readers need the labeled structure, specimen unit, voxel spacing and annotation rules to know which data the result applies to.",
+      "change_my_mind": "Provide dataset and label definitions and summarize the important strata or conditions in the benchmark."
+    },
+    "SW-1": {
+      "verdict": "confirmed",
+      "concern": "The Methods state that Optuna used validation images and the compared models shared folds. Split membership and independence at the specimen or acquisition level remain unclear.",
+      "change_my_mind": "Give the split manifest and grouping, and rerun any comparison where the manifest reveals reuse of test information."
+    }
+  }
+}

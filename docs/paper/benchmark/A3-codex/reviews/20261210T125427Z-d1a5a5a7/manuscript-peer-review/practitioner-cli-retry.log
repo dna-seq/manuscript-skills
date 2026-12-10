@@ -1,0 +1,5 @@
+Codex CLI (codex/gpt-6.2-sol): failed in 0.5 s. Codex gave no final message.
+Isolation: writes limited to the copy by the CLI; reads only by the brief's instruction; the authors' own instructions, memory and plugins left out: no project folder above the copy (no AGENTS.md), and no user config (not its plugins, skills or MCP servers); the user's own AGENTS.md in CODEX_HOME, if there is one, still loads.
+Record: reviews/20261210T125427Z-d1a5a5a7/manuscript-peer-review/seats/practitioner.2/seat-run.json
+Seat finished: failed (practitioner.2)
+exit 1

@@ -1,0 +1,912 @@
+[
+  {
+    "reference": 1,
+    "citation": "Stringer, Wang, Michaelos (2021). Cellpose: a generalist algorithm for cellular segmentation.",
+    "doi": "10.1038/s41592-020-01018-x",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 2,
+    "citation": "Plaksyvyi, Skublewska-Paszkowska, Powroźnik (2023). A comparative analysis of image segmentation using classical and deep learning approach.",
+    "doi": "10.12913/22998624/172771",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "A Comparative Analysis of Image Segmentation Using Classical and Deep Learning Approach"
+        ],
+        "DOI": "10.12913/22998624/172771",
+        "issued": {
+          "date-parts": [
+            [
+              2023,
+              12,
+              1
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              12,
+              1
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Arsen",
+            "family": "Plaksyvyi",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-0760-7126",
+            "authenticated-orcid": false,
+            "given": "Maria",
+            "family": "Skublewska-Paszkowska",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-5705-4785",
+            "authenticated-orcid": false,
+            "given": "Pawel",
+            "family": "Powroznik",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 6,
+    "citation": "Girshick, Donahue, Darrell (2014). Rich feature hierarchies for accurate object detection and semantic segmentation.",
+    "doi": "10.1109/cvpr.2014.81",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 7,
+    "citation": "Girshick (2015). Fast r-cnn.",
+    "doi": "10.1109/iccv.2015.169",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Fast R-CNN"
+        ],
+        "DOI": "10.1109/iccv.2015.169",
+        "issued": {
+          "date-parts": [
+            [
+              2015,
+              12
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              12
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Ross",
+            "family": "Girshick",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 33,
+    "citation": "Perera, Navard, Yilmaz (2024). Segformer3d: an efficient transformer for 3d medical image segmentation.",
+    "doi": "10.1109/cvprw63382.2024.00503",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "SegFormer3D: an Efficient Transformer for 3D Medical Image Segmentation"
+        ],
+        "DOI": "10.1109/cvprw63382.2024.00503",
+        "issued": {
+          "date-parts": [
+            [
+              2024,
+              6,
+              17
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              6,
+              17
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Shehan",
+            "family": "Perera",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "The Ohio State University,Photogrammetric Computer Vision Lab"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Pouyan",
+            "family": "Navard",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "The Ohio State University,Photogrammetric Computer Vision Lab"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Alper",
+            "family": "Yilmaz",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "The Ohio State University,Photogrammetric Computer Vision Lab"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 35,
+    "citation": "Xiao, Singh, Mintun (2021). Early convolutions help transformers see better.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Transformer Help CNN See Better: A Lightweight Hybrid Apple Disease Identification Model Based on Transformers"
+        ],
+        "DOI": "10.3390/agriculture12060884",
+        "issued": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              19
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              19
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Xiaopeng",
+            "family": "Li",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "College of Information Engineering, Northwest A&F University, Xianyang 712100, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shuqin",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "College of Information Engineering, Northwest A&F University, Xianyang 712100, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 32.862083
+      },
+      {
+        "title": [
+          "CvT: Introducing Convolutions to Vision Transformers"
+        ],
+        "DOI": "10.1109/iccv48922.2021.00009",
+        "issued": {
+          "date-parts": [
+            [
+              2021,
+              10
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              10
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Haiping",
+            "family": "Wu",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "McGill University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Bin",
+            "family": "Xiao",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Cloud + AI"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Noel",
+            "family": "Codella",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Cloud + AI"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Mengchen",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Cloud + AI"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiyang",
+            "family": "Dai",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Cloud + AI"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lu",
+            "family": "Yuan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Cloud + AI"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lei",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Cloud + AI"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 29.819149
+      }
+    ]
+  },
+  {
+    "reference": 38,
+    "citation": "Singh, Krishnan (2020). Filter response normalization layer: Eliminating batch dependence in the training of deep neural networks.",
+    "doi": "10.1109/cvpr42600.2020.01125",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Filter Response Normalization Layer: Eliminating Batch Dependence in the Training of Deep Neural Networks"
+        ],
+        "DOI": "10.1109/cvpr42600.2020.01125",
+        "issued": {
+          "date-parts": [
+            [
+              2020,
+              6
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              6
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Saurabh",
+            "family": "Singh",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shankar",
+            "family": "Krishnan",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 41,
+    "citation": "Canterakis (1999). 3D Zernike moments and Zernike affine invariants for 3D image analysis and recognition.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Affine Moment Invariants in 2D and 3D"
+        ],
+        "DOI": "10.1002/9781119039402.ch5",
+        "issued": {
+          "date-parts": [
+            [
+              2016,
+              10,
+              28
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              10,
+              28
+            ]
+          ]
+        },
+        "type": "other",
+        "score": 59.24957
+      },
+      {
+        "title": [
+          "3D facial expression recognition using Zernike moments on depth images"
+        ],
+        "DOI": "10.1109/icip.2011.6116669",
+        "issued": {
+          "date-parts": [
+            [
+              2011,
+              9
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2011,
+              9
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Nicholas",
+            "family": "Vretos",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Nikos",
+            "family": "Nikolaidis",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ioannis",
+            "family": "Pitas",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 56.95717
+      }
+    ]
+  },
+  {
+    "reference": 42,
+    "citation": "Sabour, Frosst, Hinton (2017). Dynamic routing between capsules.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Melanoma Recognition by Fusing Convolutional Blocks and Dynamic Routing between Capsules"
+        ],
+        "DOI": "10.3390/cancers13194974",
+        "issued": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              3
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              3
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0003-2343-2634",
+            "authenticated-orcid": false,
+            "given": "Eduardo",
+            "family": "Pérez",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Knowledge Discovery and Intelligent Systems in Biomedicine Laboratory Maimónides Biomedical Research Institute of Córdoba, 14004 Córdoba, Spain"
+              },
+              {
+                "name": "Department of Computer Science and Numerical Analysis, University of Córdoba, 14071 Córdoba, Spain"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-4216-6378",
+            "authenticated-orcid": false,
+            "given": "Sebastián",
+            "family": "Ventura",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Knowledge Discovery and Intelligent Systems in Biomedicine Laboratory Maimónides Biomedical Research Institute of Córdoba, 14004 Córdoba, Spain"
+              },
+              {
+                "name": "Department of Computer Science and Numerical Analysis, University of Córdoba, 14071 Córdoba, Spain"
+              },
+              {
+                "name": "Department of Information Systems, King Abdulaziz University, Jeddah 21413, Saudi Arabia"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 30.074703
+      },
+      {
+        "title": [
+          "Dynamic Routing Using Inter Capsule Routing Protocol between Capsules"
+        ],
+        "DOI": "10.1109/uksim.2018.00012",
+        "issued": {
+          "date-parts": [
+            [
+              2018,
+              3
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              3
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Sanjib Kumar",
+            "family": "Sahu",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Pankaj",
+            "family": "Kumar",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Amit Prakash",
+            "family": "Singh",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 29.661348
+      }
+    ]
+  },
+  {
+    "reference": 44,
+    "citation": "Alwes, Enjolras, Averof (2016). Live imaging reveals the progenitors and cell dynamics of limb regeneration.",
+    "doi": "10.7554/eLife.19766",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 45,
+    "citation": "Akiba, Sano, Yanase (2019). Optuna: A next-generation hyperparameter optimization framework.",
+    "doi": "10.1145/3292500.3330701",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Optuna"
+        ],
+        "DOI": "10.1145/3292500.3330701",
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              7,
+              25
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              7,
+              25
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Takuya",
+            "family": "Akiba",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Preferred Networks, Inc., Tokyo, Japan"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shotaro",
+            "family": "Sano",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Preferred Networks, Inc., Tokyo, Japan"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Toshihiko",
+            "family": "Yanase",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Preferred Networks, Inc., Tokyo, Japan"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Takeru",
+            "family": "Ohta",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Preferred Networks, Inc., Tokyo, Japan"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Masanori",
+            "family": "Koyama",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Preferred Networks, Inc., Tokyo, Japan"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  }
+]

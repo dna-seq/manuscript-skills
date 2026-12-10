@@ -1,0 +1,83 @@
+findings:
+- id: IC-11
+  summary: Report the protocol behind the easy and quick training claim
+  category: Claims and evidence
+  section: Abstract and Materials and Methods, Training and Inference (5, 131–133)
+  quote: on which Penumbria can be easily and quickly trained.
+  detail: "The manuscript says “on which Penumbria can be easily and quickly trained.” (Abstract and Materials and Methods, Training and Inference (5, 131–133)). An iteration limit, hardware list and batch size do not give elapsed time, memory, or how much manual work configuration takes. Comparable desktop and cluster performance is also asserted without resource or accuracy measurements by platform."
+  action: Give training and inference wall time, peak GPU memory, image sizes and configuration, or describe training on the dataset without an ease or speed claim.
+  severity: major
+- id: IC-12
+  summary: Explain fixed training and postprocessing choices and their consequences
+  category: Methods and reproducibility
+  section: Materials and Methods, target generation and Training and Inference (85–95, 123, 131–133)
+  quote: with foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0
+  detail: "The manuscript says “with foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0” (Materials and Methods, target generation and Training and Inference (85–95, 123, 131–133)). The crop and axial scaling rationale is stated. The origins of the heatmap range, label-hint rate, optimizer settings, tuning budget and background TTA percentile are unclear. Exact operating ranges and the consequence of difficult or anisotropic samples matter to a user tuning postprocessing."
+  action: Distinguish tuned settings from defaults and author choices, give the missing percentile and search spaces, and state what changes when key settings vary or resampling is unsuitable.
+  severity: minor
+- id: IC-13
+  summary: Name the demonstrated contribution without an unverified priority claim
+  category: Claims and evidence
+  section: Results and Materials and Methods, Adaptive Optical Preprocessing (53, 103)
+  quote: this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline
+  detail: "The manuscript says “this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline” (Results and Materials and Methods, Adaptive Optical Preprocessing (53, 103)). The supplied evidence demonstrates a parameterization and a benchmark. It does not establish a field-wide first for the Zernike block or a first tie with StarDist-3D on Parhyale."
+  action: Describe the precise difference from the cited methods and give the observed tie and the scope of any supporting comparisons.
+  severity: minor
+- id: IC-14
+  summary: Move the architecture ablation results into Results
+  category: Misplaced detail
+  section: Materials and Methods, Adaptive Optical Preprocessing and Scaled Grid GeoCaps Layer (113–123)
+  quote: Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.
+  detail: "The manuscript says “Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.” (Materials and Methods, Adaptive Optical Preprocessing and Scaled Grid GeoCaps Layer (113–123)). Both module ablation results are first quantified in Methods, making the evidence behind the Discussion hard to find."
+  action: Move the numerical outcomes and their uncertainty to a Results subsection, leaving the ablation procedure and a pointer in Methods.
+  stage: writing
+  severity: minor
+- id: IC-15
+  summary: Resolve the software-license fit for Tools and Resources
+  category: Journal fit
+  section: Additional information, Code availability (151)
+  quote: under a non-commercial license.
+  detail: "The manuscript says “under a non-commercial license.” (Additional information, Code availability (151)). The eLife policy notes checked on 15 October 2026 quote a requirement that relevant code must conform to the Open Source Definition and be deposited in an appropriate public repository. A non-commercial restriction would conflict with that definition if the license is as described. The live rule and actual license were outside this blind run."
+  action: Confirm the exact license and current Tools and Resources terms before submitting. See https://reviewer.elifesciences.org/author-guide/journal-policies.
+  decision: true
+  options:
+  - Release the relevant code under an Open Source Definition-compliant license if the authors have the rights to do so.
+  - Retain the non-commercial terms and confirm whether eLife can consider the manuscript under those terms.
+  stage: journal
+  severity: major
+  confidence: candidate
+- id: IC-16
+  summary: Shorten the abstract to the recorded eLife range
+  category: Journal fit
+  section: Abstract (5)
+  quote: Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.
+  detail: "The manuscript says “Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.” (Abstract (5)). The script counted 261 words. The saved guidance checked 15 November 2026 says “The abstract would normally be 150–200 words.” That wording is a recommendation."
+  action: Cut about 60 words, retaining the comparison conditions and largest observed effect. See https://reviewer.elifesciences.org/author-guide/editorial-process.
+  severity: minor
+  stage: journal
+- id: IC-17
+  summary: Pin the exact software and benchmark release
+  category: Reporting and availability
+  section: Additional information, Code availability (151)
+  quote: Our method is implemented in Python using PyTorch.
+  detail: "The manuscript says “Our method is implemented in Python using PyTorch.” (Additional information, Code availability (151)). The repository is named but the text does not pin the benchmark version or identify the release containing checkpoints, environment specifications, scripts and example input."
+  action: Cite an immutable benchmark release and include matched configurations, example inputs and commands from training through scoring for all methods.
+  severity: minor
+  stage: final
+dismissed:
+- summary: Detector vocabulary counts
+  why: Corpus-frequency signals do not establish authorship or a scientific problem. Specific overstated sentences were examined on their merits.
+- summary: Core Architecture current-number warning
+  why: The flagged paragraph describes a literature impression and a divisibility constraint, not a time-sensitive statistic.
+- summary: Competing-interests declaration as a present blocker
+  why: The scan supplies a generic rule. The current venue-specific requirement and complete upload package were outside this audit.
+not_checked:
+- check: Figure and table contents and final upload package
+  why: The supplied Markdown contains captions and a relative supplement link only.
+  leaves_open: Per-fold table values, visual claims, image metadata and package completeness.
+- check: Live eLife rules and repository contents
+  why: The blind benchmark limits sources to local materials and cited-reference verification.
+  leaves_open: Current requirements, actual software license, installability, code-to-text agreement, and persistent archive access.
+- check: Benchmark reconstruction
+  why: No raw predictions, split file, configuration or run outputs were supplied.
+  leaves_open: Exact benchmark arithmetic and repeatability for scores unavailable in the text.

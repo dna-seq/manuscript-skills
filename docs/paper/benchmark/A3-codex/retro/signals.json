@@ -1,0 +1,194 @@
+{
+  "run": "20261210T125427Z-d1a5a5a7",
+  "plugin": {
+    "version": "0.79.0",
+    "commit": "6bee9d494d37271096efb162093d46122117d458"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "interrupted",
+      "where": "manuscript-integrity-check command 1",
+      "evidence": "nice -n 15 uv run --script ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.79.0/skills/manuscript-integrity-check/scripts/scan.py paper.md --venue elife --online --md reviews/20261210T125",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G2",
+      "kind": "failed_command",
+      "where": "manuscript-integrity-check command 2 (exit 1)",
+      "evidence": "nice -n 15 uv run --script reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/blind-reference.py ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.79.0/skills/manuscript-integrity → Installed 19 packages in 220ms | File \"reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/blind-reference.py\", line 6 | \"\"\"Run an installed reference checker under a metadata and cited-source host allowlist.\"\"\"",
+      "skill": "manuscript-integrity-check",
+      "exit_code": 1
+    },
+    {
+      "id": "G3",
+      "kind": "failed_command",
+      "where": "manuscript-integrity-check command 3 (exit 3)",
+      "evidence": "nice -n 15 uv run --script reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/blind-reference.py ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.79.0/skills/manuscript-integrity → 5 online lookups did not answer, so the run cannot be called clean (exit code 3).",
+      "skill": "manuscript-integrity-check",
+      "exit_code": 3
+    },
+    {
+      "id": "G4",
+      "kind": "failed_command",
+      "where": "manuscript-integrity-check command 4 (exit 3)",
+      "evidence": "nice -n 15 uv run --script reviews/20261210T125427Z-d1a5a5a7/manuscript-integrity-check/blind-reference.py ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.79.0/skills/manuscript-reference → Blind scope omitted request to www.biorxiv.org",
+      "skill": "manuscript-integrity-check",
+      "exit_code": 3
+    },
+    {
+      "id": "G5",
+      "kind": "run_issue",
+      "where": "manuscript-integrity-check: interrupted_attempt",
+      "evidence": "Prior command attempt 1 has no completion record; its original exit status is unknown.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G6",
+      "kind": "run_issue",
+      "where": "manuscript-integrity-check: interrupted_attempt",
+      "evidence": "Recovered an unregistered command log: manuscript-integrity-check/commands/0001.stderr.txt; original exit status is unknown.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G7",
+      "kind": "run_issue",
+      "where": "manuscript-integrity-check: interrupted_attempt",
+      "evidence": "Recovered an unregistered command log: manuscript-integrity-check/commands/0001.stdout.txt; original exit status is unknown.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G8",
+      "kind": "run_issue",
+      "where": "manuscript-integrity-check: setup",
+      "evidence": "The benchmark archive, supplements and image/table bodies were unavailable locally. Live venue and link checks were outside the blind scope, and registry or full-text access did not settle every cited source.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G9",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "16.2 minutes, status partial",
+      "skill": "manuscript-integrity-check",
+      "minutes": 16.2
+    },
+    {
+      "id": "G10",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Detector vocabulary counts — dismissed: Corpus-frequency signals do not establish authorship or a scientific problem. Specific overstated sentences were examined on their merits.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G11",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Core Architecture current-number warning — dismissed: The flagged paragraph describes a literature impression and a divisibility constraint, not a time-sensitive statistic.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G12",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Competing-interests declaration as a present blocker — dismissed: The scan supplies a generic rule. The current venue-specific requirement and complete upload package were outside this audit.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G13",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: not_independent",
+      "evidence": "software-methods: read by one agent in turn, not independent; its agreement with other seats is not corroboration.",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G14",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: not_independent",
+      "evidence": "skeptic: read by one agent in turn, not independent; its agreement with other seats is not corroboration.",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G15",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: not_independent",
+      "evidence": "practitioner: read by one agent in turn, not independent; its agreement with other seats is not corroboration.",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G16",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: not_independent",
+      "evidence": "defender: read by one agent in turn, not independent; its agreement with other seats is not corroboration.",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G17",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: setup",
+      "evidence": "Fresh Codex referee and defender sessions failed on startup because the CLI needs writable runtime state. One agent used the generated briefs in order. Separate sessions require a host on which the plugin-launched CLI can initialize.",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G18",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "9.9 minutes, status partial",
+      "skill": "manuscript-peer-review",
+      "minutes": 9.9
+    },
+    {
+      "id": "G19",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/briefs/defender.2.md",
+      "evidence": "built again beside defender.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G20",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/briefs/practitioner.2.md",
+      "evidence": "built again beside practitioner.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G21",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/briefs/skeptic.2.md",
+      "evidence": "built again beside skeptic.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G22",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/briefs/software-methods.2.md",
+      "evidence": "built again beside software-methods.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G23",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/defence-ids.2.json",
+      "evidence": "built again beside defence-ids.json",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G24",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/defender.2",
+      "evidence": "built again beside defender",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G25",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/blind-reference.py",
+      "evidence": "31 lines in the run folder"
+    },
+    {
+      "id": "G26",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/registry-crosscheck.py",
+      "evidence": "50 lines in the run folder"
+    }
+  ]
+}
