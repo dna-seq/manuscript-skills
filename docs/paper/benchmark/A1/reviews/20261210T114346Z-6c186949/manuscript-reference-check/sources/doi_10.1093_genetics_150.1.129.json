@@ -1,0 +1,19 @@
+{
+  "given": "doi:10.1093/genetics/150.1.129",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+  "free_urls": [
+    "http://intl.genetics.org/cgi/content/abstract/150/1/129",
+    "https://europepmc.org/articles/PMC1460297",
+    "https://europepmc.org/articles/PMC1460297?pdf=render",
+    "https://doi.org/10.1093/genetics/150.1.129"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

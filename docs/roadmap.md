@@ -6,7 +6,7 @@ heading `## RM<n> — <title>` with its state and its owner under it, which the 
 
 ## RM8 — the benchmark runs for the paper
 
-**State:** in progress (D8, 2026-12-10)
+**State:** building (D8, 2026-12-10)
 **Owner:** lead
 
 The paper's story is S5 (Anton, desk #157): the plugin, with a benchmark as its evaluation. Claims 7 to 10 of

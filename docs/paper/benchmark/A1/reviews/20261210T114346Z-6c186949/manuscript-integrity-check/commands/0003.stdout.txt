@@ -1,0 +1,18 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+No sentence of the title, the Abstract or the Conclusions claims more than the body sentences closest to it, or leaves out a limit the closest one states. The check compares wording, so still read the summary against the Results.
+
+It compared eight summary sentences with 153 body sentences (the Introduction and the back matter are neither). Seven summary sentences have no close body sentence and are listed at the end.
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “Aging is a universal biological process driven by conserved genetic networks that balance somatic maintenance with growth and reproduction.”
+- In the Abstract (line 5): “The insulin/insulin-like growth factor I signaling pathway is a central architect of this balance, and inhibiting its activity has long been established as a…”
+- In the Abstract (line 5): “However, our understanding of this pathway’s limits has been constrained by a historical focus on hermaphroditic models, which inherently link longevity…”
+- In the Abstract (line 5): “Here we show that the latent potential of this canonical aging pathway is profoundly amplified by male-specific biology.”
+- In the Abstract (line 5): “We demonstrate that a classic insulin receptor mutation extends male survival to an unprecedented extreme, vastly surpassing the established benchmarks of the field.”
+- In the Abstract (line 5): “We reveal that this extraordinary lifespan expansion remains strictly dependent on the canonical FOXO transcription factor, yet it fuels a male-specific…”
+- In the Abstract (line 5): “These findings establish biological sex as a primary determinant of longevity potential and provide a new framework for identifying hidden, sex-specific…”
+

@@ -1,0 +1,51 @@
+{
+  "path": "docs/paper/benchmark/A1/paper.md",
+  "online": true,
+  "final": false,
+  "venue": {
+    "key": "elife",
+    "name": "eLife",
+    "publisher": "eLife",
+    "url": "https://reviewer.elifesciences.org/author-guide/journal-policies",
+    "checked": "2026-10-15",
+    "rules": [],
+    "wants_archive": false,
+    "wants_licence": false,
+    "request_refused": false,
+    "availability_years": null,
+    "in_abstract": false,
+    "reporting_checklist": false
+  },
+  "statements": [
+    {
+      "label": "Data availability",
+      "covers": [
+        "data"
+      ],
+      "start": 85,
+      "end": 88,
+      "names": [],
+      "links": [],
+      "in_article": false,
+      "request_route": true,
+      "not_applicable": false
+    }
+  ],
+  "identifiers": [],
+  "findings": [
+    {
+      "check": "request-only",
+      "severity": "major",
+      "line": 87,
+      "excerpt": "All data used to generate the statistical analyses and figures in this manuscript are available from the corresponding a",
+      "message": "Readers cannot obtain material that is only available from the authors, and the text does not say why it cannot be deposited.",
+      "suggestion": "Deposit it and give the accession or DOI; if it cannot be public, say why and route requests through a controlled-access archive or a data access committee.",
+      "rule": "",
+      "title": "Material is offered only on request, with no reason given",
+      "stage": "final",
+      "section": "Data availability",
+      "quote": "All data used to generate the statistical analyses and figures in this manuscript are available from the corresponding author upon reasonable request.",
+      "span": "available from the corresponding author"
+    }
+  ]
+}

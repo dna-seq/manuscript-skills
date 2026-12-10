@@ -1,0 +1,76 @@
+summary: >-
+  A blind run of the integrity check, the reference check and a three-seat panel on an ageing preprint. It stopped
+  before any stage wrote its findings, when one items file written in a single call ran past what the agent may
+  write at once; the scripts before that missed or misread five things the agent then did by hand.
+defects:
+  - id: R1
+    kind: blocked
+    cost: blocks the run
+    owner: skills/manuscript-dashboard/scripts/stage_findings.py
+    what: >-
+      The stage's findings go in one items file, and the agent wrote the integrity stage's whole list in one Write
+      call; the call was cut off before it finished, the classifier had nothing to judge, and the run stopped there.
+    evidence: [G2]
+    fix: >-
+      stage_findings.py takes several items files read in order, and the contract and the end-of-stage checklist say
+      to write a long list as files of about ten findings each.
+  - id: R2
+    kind: failed
+    cost: wrong result
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: >-
+      For open-access papers in PubMed Central the fetch kept only the abstract and said the full text was paywalled:
+      a slow full-text download through the proxy timed out once and was not tried again.
+    evidence:
+      - {quote: "stored only the abstract", file: docs/paper/benchmark/A1/run-log.md}
+    fix: >-
+      Retry a timed-out or dropped request, allow 90 s to read a full text, and when PubMed Central holds the full
+      text but it was not read, say so with its page instead of calling it paywalled.
+  - id: R3
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: >-
+      scan.py reported no author-contributions statement under a "Contributions" heading, and said nothing of two
+      Funding sections naming different grants.
+    evidence: [G4, {quote: "It did not flag the two \"### Funding\" sections", file: docs/paper/benchmark/A1/run-log.md}]
+    fix: >-
+      A heading "Contributions" counts as the statement; two or more Funding, Competing interests or Data
+      availability sections are a minor finding.
+  - id: R4
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-integrity-check/scripts/section_roles.py
+    what: A heat-shock step and a staining buffer in the Methods were read as results for their range and percentage.
+    evidence:
+      - {quote: "a heat-shock step and the PBST recipe read as", file: docs/paper/benchmark/A1/run-log.md}
+    fix: In the Methods, a bench step's ranges and percentages are its conditions, not a measured result.
+  - id: R5
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-prose-edit/scripts/guard.py
+    what: >-
+      guard.py --summary compared one of eight summary sentences and still opened with "No sentence ... claims more
+      than the body"; the Abstract's "unprecedented extreme" and "strictly dependent" were never read against the
+      Results.
+    evidence:
+      - {quote: "all 7 Abstract claim sentences", file: docs/paper/benchmark/A1/run-log.md}
+    fix: >-
+      When most summary sentences could not be compared, the report says so first and lists each with the strong
+      words it carries, to read against the Results by hand.
+  - id: R6
+    kind: unclear-instruction
+    cost: confusion
+    owner: manuscript-peer-review
+    what: >-
+      The skill's referees give accept, minor, major or reject; eLife's reviewed preprints get an assessment and no
+      decision, and the agent wrote a sentence of its own to keep the four-way scale.
+    evidence:
+      - G5
+      - {quote: "The skill has no guidance for a venue whose model has no recommendation scale.", file: docs/paper/benchmark/A1/run-log.md}
+    fix: >-
+      Where the venue's referees give no such recommendation, each gives what the venue's form asks, in its terms;
+      without a recorded form the four-way scale stays, said to be the panel's and not the venue's.
+not_defects:
+  - {signal: G1, why: "The host refused a foreground sleep the agent wrote; no script or text of the plugin led there."}
+  - {signal: G3, why: "The ARRIVE table is generated empty to be filled row by row; filling it is the step, not manual work around a gap."}

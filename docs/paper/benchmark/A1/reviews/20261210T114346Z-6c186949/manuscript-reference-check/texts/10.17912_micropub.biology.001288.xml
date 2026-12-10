@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?><article xml:lang="en" article-type="brief-report"><front><journal-meta><journal-id journal-id-type="pmc-domain-id">3859</journal-id><journal-id journal-id-type="pmc-domain">micropubbio</journal-id><journal-title-group><journal-title>microPublication Biology</journal-title><abbrev-journal-title>MicroPubl Biol</abbrev-journal-title></journal-title-group><publisher><publisher-name>California Institute of Technology</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC11342081</article-id><article-id pub-id-type="pmcaid">11342081</article-id><article-id pub-id-type="pmcaiid">11342081</article-id><article-id pub-id-type="pmid">39185016</article-id><article-id pub-id-type="doi">10.17912/micropub.biology.001288</article-id><title-group><article-title>
+Polyethylene glycol as an improved barrier to prevent fleeing in
+<italic>C. elegans</italic>
+</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Beydoun</surname><given-names initials="S">Safa</given-names></name><xref ref-type="aff" rid="aff1">1</xref><xref rid="cor1" ref-type="author-notes">§</xref></contrib><contrib><name name-style="western"><surname>Sridhar</surname><given-names initials="A">Aditya</given-names></name><xref ref-type="aff" rid="aff2">2</xref></contrib><contrib><name name-style="western"><surname>Bhandari</surname><given-names initials="M">Mira</given-names></name><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Kitto</surname><given-names initials="ES">Elizabeth S</given-names></name><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Leiser</surname><given-names initials="SF">Scott F</given-names></name><xref ref-type="aff" rid="aff1">1</xref><xref ref-type="aff" rid="aff3">3</xref><xref rid="cor2" ref-type="author-notes">§</xref></contrib></contrib-group><contrib-group content-type="reviewer"><contrib><name name-style="given-only"><given-names initials="">Anonymous</given-names></name></contrib></contrib-group><aff id="aff1">
+<label>1</label>
+Molecular and Integrative Physiology, University of Michigan–Ann Arbor, Ann Arbor, Michigan, United States
+</aff><aff id="aff2">
+<label>2</label>
+Molecular, Cellular and Developmental Biology, University of Michigan–Ann Arbor, Ann Arbor, Michigan, United States
+</aff><aff id="aff3">
+<label>3</label>
+Department of Internal Medicine, University of Michigan–Ann Arbor, Ann Arbor, Michigan, United States
+</aff><author-notes><fn id="cor1"><label>§</label><p>
+
+Correspondence to: Safa Beydoun (
+<email>safab@umich.edu</email>
+)
+</p></fn><fn id="cor2"><label>§</label><p>
+
+Correspondence to: Scott F Leiser (
+<email>leiser@umich.edu</email>
+)
+</p></fn><fn id="fn1"><p>The authors declare that there are no conflicts of interest present.</p></fn></author-notes><pub-date><day>8</day><month>8</month><year>2024</year></pub-date><volume>2024</volume><fpage>10.17912/micropub.biology.001288</fpage><page-range>10.17912/micropub.biology.001288</page-range><pub-history><event event-type="pmc-release"><date><day>23</day><month>8</month><year>2024</year></date></event></pub-history><permissions><copyright-statement>Copyright: © 2024 by the authors</copyright-statement><license><license-p>This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="25789430-2024-micropub.biology.001288.pdf" content-type="pmc-pdf"><?cloudpmc-path fff3/11342081/6959fd1ff880/25789430-2024-micropub.biology.001288.pdf?><?cloudpmc-bucket app?><?size 379473?></self-uri><abstract id="abstract1"><title>Abstract</title><p>
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=6239" ext-link-type="uri">Caenorhabditis elegans</ext-link>
+</italic>
+studies can be constrained by worms escaping standard solid nematode growth medium (NGM) plates. When worms are in search of food or are avoiding pathogens, chemicals, and environmental stressors, they often exhibit a behavior known as “fleeing”. Palmitic acid (PA) is sometimes used as a barrier “fence” to reduce fleeing under limited food and oxygen conditions. Here, we evaluate the efficacy of palmitic acid, polyethylene glycol (PEG) and copper as potential barriers to reduce fleeing under various environmental conditions. Our results indicate that PA and PEG each reduce fasted flee rate and do not obviously alter overall health and lifespan of the worms, while copper blunts worm growth and development. We also find that PEG is a more optimal tool than PA since it is more effective in fasted conditions, reduces flee rate in a pathogenic environment, and does not alter worm size.
+</p></abstract><custom-meta-group><custom-meta><meta-name>status</meta-name><meta-value>released</meta-value></custom-meta><custom-meta><meta-name>display-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-journal-matter</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-scanned</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-retracted</meta-name><meta-value>no</meta-value></custom-meta></custom-meta-group></article-meta><notes notes-type="article-notes"><sec id="historyarticle-meta1" sec-type="history" disp-level="2"><p>Received 2024 Jul 17; Revised 2024 Jul 31; Accepted 2024 Aug 2; Collection date 2024.</p></sec></notes></front><body><fig id="f1" position="anchor"><?disp-level 1?><label>
+Figure 1.
+<bold>
+Use of barriers to prevent fleeing in
+<italic>C. elegans</italic>
+</bold>
+</label><caption><p>
+(
+<bold>A</bold>
+) Schematic of worms on plates with food (left), no food (middle), and no food with a barrier/fence (right). (
+<bold>B</bold>
+) Representative images of palmitic acid (PA), polyethylene glycol (PEG), and copper fences (edge of barrier is shown by an arrow) placed on the edge of NGM plates. Note: PEG is not visible when it dries. (
+<bold>C</bold>
+) Representative bright-field images of wildtype fed worms following a 96-hour exposure to PA, PEG 2,000, PEG 20,000, and copper as compared to a no fence control. (
+<bold>D</bold>
+) Quantification of images in (D) to determine the effect of each fencing tool on worm size. (
+<bold>E</bold>
+) Flee rate of day 1 adult wildtype worms under 24 hours of fed and fasted conditions with PA and PEG 20,000 fences as compared to a no fence control. (
+<bold>F</bold>
+) Flee rate of day 1 adult wildtype worms after a 24-hour exposure to pathogenic bacteria
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=1351" ext-link-type="uri">Enterococcus faecalis</ext-link>
+</italic>
+with PA and PEG 20,000 fences as compared to a no fence control. (
+<bold>G</bold>
+) Pharyngeal pumping and (
+<bold>H</bold>
+) thrashing rates of wildtype worms after a 24-hour exposure to PA and PEG 20,000 as compared to no fence fed control. (
+<bold>I</bold>
+) Lifespan of wildtype fed and DR (bacterial deprivation, or BD) worms at 20°C with PA and PEG 20,000 fences as compared to a no fence control. (
+<bold>J</bold>
+) Quantification of flee rate during lifespans shown in (I). One-way ANOVA with Tukey Post-Hoc analysis was used to derive p-values for worm size, flee rate, pumping and thrashing comparisons. Log-rank test was used to derive p-value for lifespan comparisons. All error bars shown in the figures represent the standard error of the mean (SEM). ns, not significant, * denotes p-value &lt; 0.05, ** denotes p-value &lt; 0.01, *** denotes p-value &lt;0.001 and **** denotes p-value &lt; 0.0001.
+</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="25789430-2024-micropub.biology.001288.jpg"><?cloudpmc-path blobs/fff3/11342081/784f01f747e5/25789430-2024-micropub.biology.001288.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 720?><?original-width 1280?><?scaled-height 360?><?scaled-width 640?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="25789430-2024-micropub.biology.001288.gif"><?cloudpmc-path blobs/fff3/11342081/0b3d638960cb/25789430-2024-micropub.biology.001288.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><sec id="sec1" disp-level="1"><title>Description</title><p>
+The nematode
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=6239" ext-link-type="uri">Caenorhabditis elegans</ext-link>
+</italic>
+is a valuable model organism in stress response, pathogen, and aging studies due to its short lifespan, genetic tractability, and ease of maintenance
+<xref rid="R23" ref-type="bibr">(Tissenbaum, 2015)</xref>
+. Several conserved longevity pathways were initially discovered in
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=6239" ext-link-type="uri">C. elegans</ext-link>
+</italic>
+(Garigan et al., 2002, Houthoofd et al., 2005, Olsen et al., 2006a, Olsen et al., 2006b).
+Standard growth and maintenance of
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=6239" ext-link-type="uri">C. elegans</ext-link>
+</italic>
+utilizes nematode growth medium (NGM) in a solid agar mixture on a Petri dish, typically 60 mm in diameter. When worms on these plates are faced with adverse conditions such as dietary restriction (DR), they begin a multi-stage search for food known as foraging. This behavior is characterized by an initial intensive “local” search, followed by a larger “global” search
+<xref rid="R2" ref-type="bibr">(Calhoun et al., 2014)</xref>
+. In a DR environment, foraging is inherently unable to yield a local food source. Once this local search is exhausted, individual worms will often “flee” or crawl off the agar to conduct a global search. Such a search can yield one of three outcomes: (1) a return to the NGM agar, (2) burrowing to the interior of the agar, or (3) desiccation on the side of the dish. While the first outcome is largely benign, both burrowing and desiccation lead to a reduction in the experimental population. The ratio of worms that flee the Petri dish relative to the initial population is known as the flee rate. Prior studies have reported this percentage as low as 50%
+<xref rid="R9" ref-type="bibr">(Kaeberlein et al., 2006)</xref>
+and as high as 70%
+<xref rid="R22" ref-type="bibr">(Sutphin and Kaeberlein, 2009)</xref>
+over the course of a lifespan under DR. Not only do worms roam the environment in search of food, but they also flee from pathogens (e.g.,
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=287" ext-link-type="uri">Pseudomonas aeruginosa</ext-link>
+</italic>
+<xref rid="R10" ref-type="bibr">(Kaletsky et al., 2020)</xref>
+and
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=1351" ext-link-type="uri">Enterococcus faecalis</ext-link>
+</italic>
+<xref rid="R24" ref-type="bibr">(Yuen and Ausubel, 2018)</xref>
+), chemicals (e.g., osmotic
+<xref rid="R4" ref-type="bibr">(Culotti and Russell, 1978)</xref>
+and oxidative
+<xref rid="R14" ref-type="bibr">(Oh et al., 2015)</xref>
+), and environmental stressors (e.g., thermal
+<xref rid="R11" ref-type="bibr">(Mohammadi et al., 2013)</xref>
+and hypoxic
+<xref rid="R25" ref-type="bibr">(Zhao et al., 2022)</xref>
+).
+</p><p>
+A palmitic acid (PA) barrier has been used as an aversive barrier or “fence” (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1A</xref>
+</bold>
+) to reduce fleeing under dietary restriction and in a low oxygen (hypoxic) environment
+<xref rid="R5" ref-type="bibr">(Fawcett et al., 2012)</xref>
+. In this study, we compare the efficacy of PA with two novel barrier “fences” consisting of polyethylene glycol (PEG) and solid copper (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1A</xref>
+-B
+</bold>
+). PEG has been used as a tool to immobilize worms for live imaging
+<xref rid="R1" ref-type="bibr">(Burnett et al., 2018, Pittman et al., 2017)</xref>
+, while copper has been used in CuSO
+<sub>4</sub>
+solution in multi-well plates to prevent worms from escaping their wells
+<xref rid="R3" ref-type="bibr">(Churgin et al., 2017)</xref>
+. PA was dissolved in 100% ethanol while PEG was dissolved in M9 buffer
+<xref rid="R21" ref-type="bibr">(Stiernagle, 2006)</xref>
+. All fencing techniques were prepared 24 hours before the onset of experiments. To initially test whether they affect worm physiology, we grew wild-type worms with these fences from egg for 96 hours. On normal NGM growth plates, we found that copper blunted worm growth as shown by decreased worm size as compared to the no fence control, while PA led to a small but statistically significant increase in worm size (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1C</xref>
+-D
+</bold>
+). PEG did not alter
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=6239" ext-link-type="uri">C. elegans</ext-link>
+</italic>
+size compared to the control unfenced condition. This was consistent across the two available sizes of PEG, 2,000 and 20,000 (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1C</xref>
+-D
+</bold>
+). Since copper slowed growth, may have leached into the agar, and has been shown to lead to toxicity
+<xref rid="R12" ref-type="bibr">(Moyson et al., 2019, Moyson et al., 2018, Song et al., 2014)</xref>
+, it was excluded from further evaluation. We also chose to move forward with the larger PEG molecules to best prevent the possibility that the worms consume PEG. Thus, we further tested PA and PEG 20,000 barrier fences in comparison with control conditions.
+</p><p>
+We next compared the flee rate of worms fenced with PA and PEG under various conditions. When worms were placed in a fed (
+<italic>E. coli </italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00041969" ext-link-type="uri">OP50</ext-link>
+) environment, we did not see a difference in flee rate among the PA, PEG and no fence control, as &lt; 3% fleeing was observed (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1E</xref>
+</bold>
+). However, upon exposure to a DR environment, in this case 24 hours of fasting, the flee rate of day 1 adult wildtype worms increased to 30% in the absence of a fence, but this rate was lower using a PA (20%) and a PEG 20,000 (5%) fence (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1E</xref>
+</bold>
+). This result suggests that both PA and PEG limit flee rate under DR with PEG being more effective. Since worms also flee when exposed to a repellant/pathogen, we next tested the efficacy of PA and PEG in preventing fleeing when worms are exposed to the pathogen,
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=1351" ext-link-type="uri">Enterococcus faecalis</ext-link>
+</italic>
+(EF). In the absence of a fence, the flee rate of worms after 24 hours on EF is about 30% and is not improved with the addition of a PA fence (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1F</xref>
+</bold>
+). However, a PEG fence significantly reduces the flee rate of worms exposed to the pathogenic bacteria by ~10% (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1F</xref>
+</bold>
+). These results suggest that PEG is a more effective barrier in a pathogenic environment.
+</p><p>
+Since the goal of a barrier is to maintain worms on the plate without changing their physiology, we next tested whether the barriers affect measures of health and longevity. We placed day 1 adult worms on condition plates for 24 hours and tested the effect of PA and PEG on pumping and thrashing. Neither pumping (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1G</xref>
+</bold>
+) nor thrashing (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1H</xref>
+</bold>
+) was altered by PA and PEG exposure. We were also interested in testing whether long term exposure to PA and PEG influenced lifespan under fed and dietary restriction conditions. Similar to the health measures, long term exposure to PA and PEG did not have a significant effect on fed or DR (bacterial deprivation, or BD
+<xref rid="R9" ref-type="bibr">(Kaeberlein et al., 2006)</xref>
+) lifespan (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1I</xref>
+</bold>
+), which was extended compared to control fed in all conditions. This result suggests that neither PA nor PEG modify the rate of aging in normal fed and DR environments.
+</p><p>
+Together, our results indicate that both PA and PEG are viable tools to prevent fleeing in
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=6239" ext-link-type="uri">C. elegans</ext-link>
+,
+</italic>
+with PEG being more effective across conditions. PEG reduces the flee rate beyond that exhibited by PA and does so consistently across conditions of BD and EF. While PA does not modulate lifespan in control fed and DR conditions, its small effect on worm size does raise concerns that the compound may modify growth and/or metabolism and could confound studies when PA is employed as a barrier. We also find that maintaining additional worms on the plate through fencing in DR lifespans did not significantly affect the lifespan, suggesting that the worms who flee are not greatly “healthier” or “sicker” than worms who stay on the plate. 50% of worms fled throughout the lifespan when exposed to BD without a fence while less than 10% of worms fled under BD with either PEG or PA as a barrier (
+<bold>
+<xref rid="f1" ref-type="fig">Fig. 1J</xref>
+</bold>
+). Together, these results suggest that PEG can be a useful tool for maintaining worms in environments where fleeing is problematic.
+</p></sec><sec id="sec2" disp-level="1"><title>Methods</title><p>
+<bold>Strains and growth conditions</bold>
+</p><p>
+Standard
+<italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&amp;id=6239" ext-link-type="uri">Caenorhabditis elegans</ext-link>
+</italic>
+cultivation procedures were used as previously described
+<xref rid="R9" ref-type="bibr">(Kaeberlein et al., 2006, Smith et al., 2008)</xref>
+. Briefly,
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00000001" ext-link-type="uri">N2</ext-link>
+wild type worms were maintained on solid nematode growth media (NGM) seeded with 200 μL live
+<italic>E. coli </italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00041969" ext-link-type="uri">OP50</ext-link>
+(OD
+<sub>600</sub>
+3.0) throughout life and housed in a 20°C Percival incubator. All experiments were conducted at 20°C unless stated otherwise.
+</p><p>
+<bold>Fencing interventions</bold>
+</p><p>
+Palmitic acid (PA): 0.5 g palmitic acid (MP Biomedicals 100905) was dissolved in 50 mL of 100% ethanol. 80 μL of the PA solution was added to the edge of the agar and allowed to dry for 24 hours before use. Polyethylene glycol 2,000 (PEG 2,000): 5 g of PEG 2,000 (Alfa Aesar 25322-68-3) was dissolved in 25 mL of M9 buffer
+<xref rid="R21" ref-type="bibr">(Stiernagle, 2006)</xref>
+(3 g KH
+<sub>2</sub>
+PO
+<sub>4</sub>
+, 6 g Na
+<sub>2</sub>
+HPO
+<sub>4</sub>
+, 5 g NaCl, 1 mL 1 M MgSO
+<sub>4</sub>
+, H
+<sub>2</sub>
+O to 1 liter. Sterilized by autoclaving). Polyethylene glycol 20,000 (PEG 20,000): 5 g of PEG 20,000 (Thermo Scientific A17925.30) was dissolved in 25 mL of M9 buffer. 160 μL of each PEG solution was added to the edge of the agar plates and allowed to dry for 24 hours before use. PEG is more viscous than PA and requires a larger volume to fully fence the plates. Copper: Copper washers (0.5 cm in width) that fit inside a 60 mm plate were autoclaved then individually heated before adding on top of the agar to create a seal and prevent worms from crawling between the copper and the agar. Copper plates were also prepared 24 hours before use.
+</p><p>
+<bold>Worm size</bold>
+</p><p>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00000001" ext-link-type="uri">N2</ext-link>
+wildtype worms were synchronized by a timed-egg-lay on NGM plates. The animals (n=50) were allowed to develop and were transferred to test plates as day 1 adults and imaged after 96 hours. Microscope slides were prepared 1 h prior to microscopy with a 3% agarose mount. The worms were immobilized in 10 μL of 0.5 M sodium azide placed on the agarose pad for 2 min. Pictures were taken immediately after slide preparation using a Leica M165FC dissecting microscope. Worm size comparisons were quantified in ImageJ
+<xref rid="R18" ref-type="bibr">(Schneider et al., 2012)</xref>
+bundled with 64-bit Java 1.8.0 using polygon tool and saved as macros. Data were plotted by R version 4.1.0, Microsoft Excel 365, and GraphPad Prism.
+</p><p>
+<bold>Flee rate</bold>
+</p><p>10 gravid adults were placed on new NGM plates and allowed to lay eggs for 4 hours before they were removed. The plates with synchronized eggs were placed back in the 20°C incubator until they reached day 1 of adulthood. 30 worms were transferred to each condition plate and the number of worms that fled was tabulated after 24 hours. A minimum of three plates per condition were used per replicate experiment.</p><p>
+<bold>Pumping rate</bold>
+</p><p>
+Animals were synchronized by placing 10
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00000001" ext-link-type="uri">N2</ext-link>
+gravid adult worms on NGM plates seeded with
+<italic>E. coli </italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00041969" ext-link-type="uri">OP50</ext-link>
+and allowing them to lay eggs for 2 hours at 20°C. The gravid adult worms were then removed, and the eggs were allowed to hatch and grow at 20°C until they reached day 1 of adulthood. Worms were transferred to condition plates and the pumping rate was determined after 24 hours. Individual worms were starved for 1 hour, then transferred to food for the assay. The number of contractions of the pharyngeal bulb of 15-20 worms per condition was counted over 30 seconds. A Leica M205C microscope was used with focus on the pharynx.
+</p><p>
+<bold>Thrashing rate</bold>
+</p><p>
+Animals were synchronized by placing 10
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00000001" ext-link-type="uri">N2</ext-link>
+gravid adult worms on NGM plates seeded with
+<italic>E. coli </italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00041969" ext-link-type="uri">OP50</ext-link>
+and allowing them to lay eggs for 2 hours at 20°C. The gravid adult worms were then removed, and the eggs were allowed to hatch and grow at 20°C until they reached day 1 of adulthood. Worms were transferred to condition plates and the thrashing rate was determined after 24 hours. 15-20 worms per condition were transferred to 20 μL of M9 and the thrashing rate of each worm was counted over 30 seconds.
+</p><p>
+<bold>Lifespan</bold>
+</p><p>
+Synchronization and preparation of animals for lifespan experiments followed previously published techniques
+<xref rid="R22" ref-type="bibr">(Sutphin and Kaeberlein, 2009)</xref>
+. Briefly, 15 gravid adults were placed on new NGM plates. After 4 hours the gravid adults were removed and the plates with synchronized eggs were placed back in the 20°C incubator until they reached young adulthood (~2.5 days). Fed conditions- Approximately 60 worms were transferred to fresh 5-Fluoro-2′-deoxyuridine (FUdR) plates seeded with 200 μL live
+<italic>E. coli </italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00041969" ext-link-type="uri">OP50</ext-link>
+(OD
+<sub>600</sub>
+3.0) concentrated 5x on days 3, 4, 5, 7 and 10 from egg. Bacterial Deprivation (BD) conditions-
+Approximately 60 worms were transferred to fresh fed FUdR plates seeded with 200 μL live
+<italic>E. coli </italic>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wormbase.org/search/all/WBStrain00041969" ext-link-type="uri">OP50</ext-link>
+(OD
+<sub>600</sub>
+3.0) concentrated 5x on days 3 and 4 from egg, then transferred to FUdR plates without food on days 5, 7 and 10 from egg where they remained for the duration of the lifespan.
+A minimum of two plates per condition were used per replicate experiment. Experimental animals were scored every 2-3 days and considered dead when they did not move in response to gentle prodding with a platinum wire pick under a dissection microscope.
+</p><p>
+<bold>Statistics and reproducibility</bold>
+</p><p>
+One-way ANOVA with Tukey Post-Hoc analysis was used to derive p-values for worm size, flee rate, pumping and thrashing comparisons. Log-rank test was used to derive p-value for lifespan comparisons
+<xref rid="R7" ref-type="bibr">(Han et al., 2024)</xref>
+. All error bars shown in the figures represent the standard error of the mean (SEM).
+</p></sec><sec id="funding-statement1" xml:lang="en" disp-level="1"><title>Funding Statement</title><p>&lt;p&gt;This work was funded by the NIH R01AG075061, NIH R01AG058717, and the Paul F. Glenn Laboratories for Biology of Aging Research at the University of Michigan.&lt;/p&gt;</p></sec><sec id="ref-list1" sec-type="ref-list" disp-level="1"><title>References</title><sec id="ref-list1_sec2" disp-level="2"><ref-list><ref id="R1"><mixed-citation><named-content content-type="citation-string">Burnett Kyra, Edsinger Eric, Albrecht Dirk R. Rapid and gentle hydrogel encapsulation of living organisms enables long-term microscopy over multiple hours. Communications Biology. 2018 Jun 21;1(1) doi: 10.1038/s42003-018-0079-6.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s42003-018-0079-6"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6123791"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30271954"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Communications Biology&amp;title=Rapid and gentle hydrogel encapsulation of living organisms enables long-term microscopy over multiple hours&amp;author=Kyra Burnett&amp;author=Eric Edsinger&amp;author=Dirk R. Albrecht&amp;volume=1&amp;issue=1&amp;publication_year=2018&amp;issn=2399-3642&amp;pmid=30271954&amp;doi=10.1038/s42003-018-0079-6&amp;"/></mixed-citation></ref><ref id="R2"><mixed-citation><named-content content-type="citation-string">Calhoun Adam J, Chalasani Sreekanth H, Sharpee Tatyana O. Maximally informative foraging by Caenorhabditis elegans. eLife. 2014 Dec 9;3 doi: 10.7554/elife.04220.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.7554/elife.04220"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4358340"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25490069"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=eLife&amp;title=Maximally informative foraging by Caenorhabditis elegans&amp;author=Adam J Calhoun&amp;author=Sreekanth H Chalasani&amp;author=Tatyana O Sharpee&amp;volume=3&amp;publication_year=2014&amp;issn=2050-084X&amp;pmid=25490069&amp;doi=10.7554/elife.04220&amp;"/></mixed-citation></ref><ref id="R3"><mixed-citation><named-content content-type="citation-string">Churgin Matthew A, Jung Sang-Kyu, Yu Chih-Chieh, Chen Xiangmei, Raizen David M, Fang-Yen Christopher. Longitudinal imaging of Caenorhabditis elegans in a microfabricated device reveals variation in behavioral decline during aging. eLife. 2017 May 31;6 doi: 10.7554/elife.26652.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.7554/elife.26652"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC5484621"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28537553"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=eLife&amp;title=Longitudinal imaging of Caenorhabditis elegans in a microfabricated device reveals variation in behavioral decline during aging&amp;author=Matthew A Churgin&amp;author=Sang-Kyu Jung&amp;author=Chih-Chieh Yu&amp;author=Xiangmei Chen&amp;author=David M Raizen&amp;volume=6&amp;publication_year=2017&amp;issn=2050-084X&amp;pmid=28537553&amp;doi=10.7554/elife.26652&amp;"/></mixed-citation></ref><ref id="R4"><mixed-citation><named-content content-type="citation-string">Culotti Joseph G, Russell Richard L. 
+OSMOTIC AVOIDANCE DEFECTIVE MUTANTS OF THE NEMATODE
+CAENORHABDITIS ELEGANS
+. Genetics. 1978 Oct 25;90(2):243–256. doi: 10.1093/genetics/90.2.243.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/genetics/90.2.243"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC1213887"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="730048"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Genetics&amp;title=OSMOTIC AVOIDANCE DEFECTIVE MUTANTS OF THE NEMATODE CAENORHABDITIS ELEGANS&amp;author=Joseph G Culotti&amp;author=Richard L Russell&amp;volume=90&amp;issue=2&amp;publication_year=1978&amp;pages=243-256&amp;issn=1943-2631&amp;pmid=730048&amp;doi=10.1093/genetics/90.2.243&amp;"/></mixed-citation></ref><ref id="R5"><mixed-citation><named-content content-type="citation-string">Fawcett Emily M., Horsman Joseph W., Miller Dana L. Creating Defined Gaseous Environments to Study the Effects of Hypoxia on &lt;em&gt;C. elegans&lt;/em&gt;. Journal of Visualized Experiments. 2012 Jul 20;(65) doi: 10.3791/4088.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3791/4088"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC3570071"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="22850348"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Journal of Visualized Experiments&amp;title=Creating Defined Gaseous Environments to Study the Effects of Hypoxia on &lt;em&gt;C. elegans&lt;/em&gt;&amp;author=Emily M. Fawcett&amp;author=Joseph W. Horsman&amp;author=Dana L. Miller&amp;issue=65&amp;publication_year=2012&amp;issn=1940-087X&amp;pmid=22850348&amp;doi=10.3791/4088&amp;"/></mixed-citation></ref><ref id="R6"><mixed-citation><named-content content-type="citation-string">Garigan Delia, Hsu Ao-Lin, Fraser Andrew G, Kamath Ravi S, Ahringer Julie, Kenyon Cynthia. 
+Genetic Analysis of Tissue Aging in
+Caenorhabditis elegans
+: A Role for Heat-Shock Factor and Bacterial Proliferation
+. Genetics. 2002 Jul 1;161(3):1101–1112. doi: 10.1093/genetics/161.3.1101.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/genetics/161.3.1101"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC1462187"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="12136014"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Genetics&amp;title=Genetic Analysis of Tissue Aging in Caenorhabditis elegans : A Role for Heat-Shock Factor and Bacterial Proliferation&amp;author=Delia Garigan&amp;author=Ao-Lin Hsu&amp;author=Andrew G Fraser&amp;author=Ravi S Kamath&amp;author=Julie Ahringer&amp;volume=161&amp;issue=3&amp;publication_year=2002&amp;pages=1101-1112&amp;issn=1943-2631&amp;pmid=12136014&amp;doi=10.1093/genetics/161.3.1101&amp;"/></mixed-citation></ref><ref id="R7"><mixed-citation><named-content content-type="citation-string">Han Seong Kyu, Kwon Hyunwoo C., Yang Jae-Seong, Kim Sanguk, Lee Seung-Jae V. OASIS portable: User-friendly offline suite for secure survival analysis. Molecules and Cells. 2024 Jan 1;:100011–100011. doi: 10.1016/j.mocell.2024.100011.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.mocell.2024.100011"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC10960101"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="38242235"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Molecules and Cells&amp;title=OASIS portable: User-friendly offline suite for secure survival analysis&amp;author=Seong Kyu Han&amp;author=Hyunwoo C. Kwon&amp;author=Jae-Seong Yang&amp;author=Sanguk Kim&amp;author=Seung-Jae V. Lee&amp;publication_year=2024&amp;pages=100011-100011&amp;issn=1016-8478&amp;pmid=38242235&amp;doi=10.1016/j.mocell.2024.100011&amp;"/></mixed-citation></ref><ref id="R8"><mixed-citation><named-content content-type="citation-string">Houthoofd K., Johnson T. E., Vanfleteren J. R. Dietary Restriction in the Nematode Caenorhabditis elegans. The Journals of Gerontology Series A: Biological Sciences and Medical Sciences. 2005 Sep 1;60(9):1125–1131. doi: 10.1093/gerona/60.9.1125.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/gerona/60.9.1125"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16183950"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=The Journals of Gerontology Series A: Biological Sciences and Medical Sciences&amp;title=Dietary Restriction in the Nematode Caenorhabditis elegans&amp;author=K. Houthoofd&amp;author=T. E. Johnson&amp;author=J. R. Vanfleteren&amp;volume=60&amp;issue=9&amp;publication_year=2005&amp;pages=1125-1131&amp;issn=1079-5006&amp;pmid=16183950&amp;doi=10.1093/gerona/60.9.1125&amp;"/></mixed-citation></ref><ref id="R9"><mixed-citation><named-content content-type="citation-string">Kaeberlein Tammi L., Smith Erica D., Tsuchiya Mitsuhiro, Welton K. Linnea, Thomas James H., Fields Stanley, Kennedy Brian K., Kaeberlein Matt. 
+Lifespan extension in
+Caenorhabditis elegans
+by complete removal of food
+. Aging Cell. 2006 Oct 20;5(6):487–494. doi: 10.1111/j.1474-9726.2006.00238.x.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1111/j.1474-9726.2006.00238.x"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="17081160"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Aging Cell&amp;title=Lifespan extension in Caenorhabditis elegans by complete removal of food&amp;author=Tammi L. Kaeberlein&amp;author=Erica D. Smith&amp;author=Mitsuhiro Tsuchiya&amp;author=K. Linnea Welton&amp;author=James H. Thomas&amp;volume=5&amp;issue=6&amp;publication_year=2006&amp;pages=487-494&amp;issn=1474-9718&amp;pmid=17081160&amp;doi=10.1111/j.1474-9726.2006.00238.x&amp;"/></mixed-citation></ref><ref id="R10"><mixed-citation><named-content content-type="citation-string">Kaletsky Rachel, Moore Rebecca S., Vrla Geoffrey D., Parsons Lance R., Gitai Zemer, Murphy Coleen T. C.&amp;nbsp;elegans interprets bacterial non-coding RNAs to learn pathogenic avoidance. Nature. 2020 Sep 9;586(7829):445–451. doi: 10.1038/s41586-020-2699-5.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s41586-020-2699-5"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC8547118"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32908307"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nature&amp;title=C.&amp;nbsp;elegans interprets bacterial non-coding RNAs to learn pathogenic avoidance&amp;author=Rachel Kaletsky&amp;author=Rebecca S. Moore&amp;author=Geoffrey D. Vrla&amp;author=Lance R. Parsons&amp;author=Zemer Gitai&amp;volume=586&amp;issue=7829&amp;publication_year=2020&amp;pages=445-451&amp;issn=0028-0836&amp;pmid=32908307&amp;doi=10.1038/s41586-020-2699-5&amp;"/></mixed-citation></ref><ref id="R11"><mixed-citation><named-content content-type="citation-string">Mohammadi Aylia, Byrne Rodgers Jarlath, Kotera Ippei, Ryu William S. Behavioral response of Caenorhabditis elegansto localized thermal stimuli. BMC Neuroscience. 2013 Jul 3;14(1) doi: 10.1186/1471-2202-14-66.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1186/1471-2202-14-66"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC3703451"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="23822173"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=BMC Neuroscience&amp;title=Behavioral response of Caenorhabditis elegansto localized thermal stimuli&amp;author=Aylia Mohammadi&amp;author=Jarlath Byrne Rodgers&amp;author=Ippei Kotera&amp;author=William S Ryu&amp;volume=14&amp;issue=1&amp;publication_year=2013&amp;issn=1471-2202&amp;pmid=23822173&amp;doi=10.1186/1471-2202-14-66&amp;"/></mixed-citation></ref><ref id="R12"><mixed-citation><named-content content-type="citation-string">Moyson Sofie, Town Raewyn M., Vissenberg Kris, Blust Ronny. The effect of metal mixture composition on toxicity to C. elegans at individual and population levels. PLOS ONE. 2019 Jun 25;14(6):e0218929–e0218929. doi: 10.1371/journal.pone.0218929.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1371/journal.pone.0218929"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6592602"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31237916"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=PLOS ONE&amp;title=The effect of metal mixture composition on toxicity to C. elegans at individual and population levels&amp;author=Sofie Moyson&amp;author=Raewyn M. Town&amp;author=Kris Vissenberg&amp;author=Ronny Blust&amp;volume=14&amp;issue=6&amp;publication_year=2019&amp;pages=e0218929-e0218929&amp;issn=1932-6203&amp;pmid=31237916&amp;doi=10.1371/journal.pone.0218929&amp;"/></mixed-citation></ref><ref id="R13"><mixed-citation><named-content content-type="citation-string">Moyson Sofie, Vissenberg Kris, Fransen Erik, Blust Ronny, Husson Steven J. 
+Mixture effects of copper, cadmium, and zinc on mortality and behavior of
+Caenorhabditis elegans
+. Environmental Toxicology and Chemistry. 2017 Nov 10;37(1):145–159. doi: 10.1002/etc.3937.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/etc.3937"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28786503"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Environmental Toxicology and Chemistry&amp;title=Mixture effects of copper, cadmium, and zinc on mortality and behavior of Caenorhabditis elegans&amp;author=Sofie Moyson&amp;author=Kris Vissenberg&amp;author=Erik Fransen&amp;author=Ronny Blust&amp;author=Steven J. Husson&amp;volume=37&amp;issue=1&amp;publication_year=2017&amp;pages=145-159&amp;issn=0730-7268&amp;pmid=28786503&amp;doi=10.1002/etc.3937&amp;"/></mixed-citation></ref><ref id="R14"><mixed-citation><named-content content-type="citation-string">Oh Seung-Il, Park Jin-Kook, Park Sang-Kyu. Lifespan extension and increased resistance to environmental stressors by N-Acetyl-L-Cysteine in Caenorhabditis elegans. Clinics. 2015 May 1;70(5):380–386. doi: 10.6061/clinics/2015(05)13.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.6061/clinics/2015(05)13"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4449467"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26039957"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Clinics&amp;title=Lifespan extension and increased resistance to environmental stressors by N-Acetyl-L-Cysteine in Caenorhabditis elegans&amp;author=Seung-Il Oh&amp;author=Jin-Kook Park&amp;author=Sang-Kyu Park&amp;volume=70&amp;issue=5&amp;publication_year=2015&amp;pages=380-386&amp;issn=1807-5932&amp;pmid=26039957&amp;doi=10.6061/clinics/2015(05)13&amp;"/></mixed-citation></ref><ref id="R15"><mixed-citation><named-content content-type="citation-string">Olsen Anders, Vantipalli Maithili C., Lithgow Gordon J. Lifespan extension of Caenorhabditis elegans following repeated mild hormetic heat treatments. Biogerontology. 2006 Jul 7;7(4):221–230. doi: 10.1007/s10522-006-9018-x.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s10522-006-9018-x"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16826446"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Biogerontology&amp;title=Lifespan extension of Caenorhabditis elegans following repeated mild hormetic heat treatments&amp;author=Anders Olsen&amp;author=Maithili C. Vantipalli&amp;author=Gordon J. Lithgow&amp;volume=7&amp;issue=4&amp;publication_year=2006&amp;pages=221-230&amp;issn=1389-5729&amp;pmid=16826446&amp;doi=10.1007/s10522-006-9018-x&amp;"/></mixed-citation></ref><ref id="R16"><mixed-citation><named-content content-type="citation-string">OLSEN ANDERS, VANTIPALLI MAITHILI C., LITHGOW GORDON J. 
+Using
+Caenorhabditis elegans
+as a Model for Aging and Age‐Related Diseases
+. Annals of the New York Academy of Sciences. 2006 May 1;1067(1):120–128. doi: 10.1196/annals.1354.015.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1196/annals.1354.015"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16803977"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Annals of the New York Academy of Sciences&amp;title=Using Caenorhabditis elegans as a Model for Aging and Age‐Related Diseases&amp;author=ANDERS OLSEN&amp;author=MAITHILI C. VANTIPALLI&amp;author=GORDON J. LITHGOW&amp;volume=1067&amp;issue=1&amp;publication_year=2006&amp;pages=120-128&amp;issn=0077-8923&amp;pmid=16803977&amp;doi=10.1196/annals.1354.015&amp;"/></mixed-citation></ref><ref id="R17"><mixed-citation><named-content content-type="citation-string">Pittman William E., Sinha Drew B., Zhang William B., Kinser Holly E., Pincus Zachary. A simple culture system for long-term imaging of individual C. elegans. Lab on a Chip. 2017;17(22):3909–3920. doi: 10.1039/c7lc00916j.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/c7lc00916j"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC5675786"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29063084"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Lab on a Chip&amp;title=A simple culture system for long-term imaging of individual C. elegans&amp;author=William E. Pittman&amp;author=Drew B. Sinha&amp;author=William B. Zhang&amp;author=Holly E. Kinser&amp;author=Zachary Pincus&amp;volume=17&amp;issue=22&amp;publication_year=2017&amp;pages=3909-3920&amp;issn=1473-0197&amp;pmid=29063084&amp;doi=10.1039/c7lc00916j&amp;"/></mixed-citation></ref><ref id="R18"><mixed-citation><named-content content-type="citation-string">Schneider Caroline A, Rasband Wayne S, Eliceiri Kevin W. NIH Image to ImageJ: 25 years of image analysis. Nature Methods. 2012 Jun 28;9(7):671–675. doi: 10.1038/nmeth.2089.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/nmeth.2089"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC5554542"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="22930834"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nature Methods&amp;title=NIH Image to ImageJ: 25 years of image analysis&amp;author=Caroline A Schneider&amp;author=Wayne S Rasband&amp;author=Kevin W Eliceiri&amp;volume=9&amp;issue=7&amp;publication_year=2012&amp;pages=671-675&amp;issn=1548-7091&amp;pmid=22930834&amp;doi=10.1038/nmeth.2089&amp;"/></mixed-citation></ref><ref id="R19"><mixed-citation><named-content content-type="citation-string">Smith Erica D, Kaeberlein Tammi L, Lydum Brynn T, Sager Jennifer, Welton K Linnea, Kennedy Brian K, Kaeberlein Matt. Age- and calorie-independent life span extension from dietary restriction by bacterial deprivation in Caenorhabditis elegans. BMC Developmental Biology. 2008 May 5;8(1) doi: 10.1186/1471-213x-8-49.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1186/1471-213x-8-49"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC2408926"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="18457595"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=BMC Developmental Biology&amp;title=Age- and calorie-independent life span extension from dietary restriction by bacterial deprivation in Caenorhabditis elegans&amp;author=Erica D Smith&amp;author=Tammi L Kaeberlein&amp;author=Brynn T Lydum&amp;author=Jennifer Sager&amp;author=K Linnea Welton&amp;volume=8&amp;issue=1&amp;publication_year=2008&amp;issn=1471-213X&amp;pmid=18457595&amp;doi=10.1186/1471-213x-8-49&amp;"/></mixed-citation></ref><ref id="R20"><mixed-citation><named-content content-type="citation-string">Song Shaojuan, Guo Yaping, Zhang Xiaomin, Zhang Xueyao, Zhang Jianzhen, Ma Enbo. Changes to Cuticle Surface Ultrastructure and Some Biological Functions in the Nematode Caenorhabditis Elegans Exposed to Excessive Copper. Archives of Environmental Contamination and Toxicology. 2014 Jan 29;66(3):390–399. doi: 10.1007/s00244-013-9991-4.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s00244-013-9991-4"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24468967"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Archives of Environmental Contamination and Toxicology&amp;title=Changes to Cuticle Surface Ultrastructure and Some Biological Functions in the Nematode Caenorhabditis Elegans Exposed to Excessive Copper&amp;author=Shaojuan Song&amp;author=Yaping Guo&amp;author=Xiaomin Zhang&amp;author=Xueyao Zhang&amp;author=Jianzhen Zhang&amp;volume=66&amp;issue=3&amp;publication_year=2014&amp;pages=390-399&amp;issn=0090-4341&amp;pmid=24468967&amp;doi=10.1007/s00244-013-9991-4&amp;"/></mixed-citation></ref><ref id="R21"><mixed-citation><named-content content-type="citation-string">Stiernagle Theresa. Maintenance of C. elegans. WormBook. 2006 doi: 10.1895/wormbook.1.101.1.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1895/wormbook.1.101.1"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4781397"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="18050451"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=WormBook&amp;title=Maintenance of C. elegans&amp;author=Theresa Stiernagle&amp;publication_year=2006&amp;issn=1551-8507&amp;pmid=18050451&amp;doi=10.1895/wormbook.1.101.1&amp;"/></mixed-citation></ref><ref id="R22"><mixed-citation><named-content content-type="citation-string">Sutphin George L., Kaeberlein Matt. Measuring &lt;em&gt;Caenorhabditis elegans&lt;/em&gt; Life Span on Solid Media. Journal of Visualized Experiments. 2009 May 12;(27) doi: 10.3791/1152.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3791/1152"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC2794294"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="19488025"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Journal of Visualized Experiments&amp;title=Measuring &lt;em&gt;Caenorhabditis elegans&lt;/em&gt; Life Span on Solid Media&amp;author=George L. Sutphin&amp;author=Matt Kaeberlein&amp;issue=27&amp;publication_year=2009&amp;issn=1940-087X&amp;pmid=19488025&amp;doi=10.3791/1152&amp;"/></mixed-citation></ref><ref id="R23"><mixed-citation><named-content content-type="citation-string">Tissenbaum Heidi A. 
+Using
+C. elegans
+for aging research
+. Invertebrate Reproduction &amp; Development. 2014 Dec 9;59(sup1):59–63. doi: 10.1080/07924259.2014.940470.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1080/07924259.2014.940470"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4464094"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26136622"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Invertebrate Reproduction &amp; Development&amp;title=Using C. elegans for aging research&amp;author=Heidi A. Tissenbaum&amp;volume=59&amp;issue=sup1&amp;publication_year=2014&amp;pages=59-63&amp;issn=0792-4259&amp;pmid=26136622&amp;doi=10.1080/07924259.2014.940470&amp;"/></mixed-citation></ref><ref id="R24"><mixed-citation><named-content content-type="citation-string">Yuen Grace J., Ausubel Frederick M. 
+Both live and dead
+Enterococci
+activate
+Caenorhabditis elegans
+host defense via immune and stress pathways
+. Virulence. 2018 Mar 19;9(1):683–699. doi: 10.1080/21505594.2018.1438025.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1080/21505594.2018.1438025"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC5955442"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29436902"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Virulence&amp;title=Both live and dead Enterococci activate Caenorhabditis elegans host defense via immune and stress pathways&amp;author=Grace J. Yuen&amp;author=Frederick M. Ausubel&amp;volume=9&amp;issue=1&amp;publication_year=2018&amp;pages=683-699&amp;issn=2150-5594&amp;pmid=29436902&amp;doi=10.1080/21505594.2018.1438025&amp;"/></mixed-citation></ref><ref id="R25"><mixed-citation><named-content content-type="citation-string">Zhao Lina, Fenk Lorenz A., Nilsson Lars, Amin-Wetzel Niko Paresh, Ramirez-Suarez Nelson Javier, de Bono Mario, Chen Changchun. ROS and cGMP signaling modulate persistent escape from hypoxia in Caenorhabditis elegans. PLOS Biology. 2022 Jun 21;20(6):e3001684–e3001684. doi: 10.1371/journal.pbio.3001684.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1371/journal.pbio.3001684"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC9249223"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35727855"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=PLOS Biology&amp;title=ROS and cGMP signaling modulate persistent escape from hypoxia in Caenorhabditis elegans&amp;author=Lina Zhao&amp;author=Lorenz A. Fenk&amp;author=Lars Nilsson&amp;author=Niko Paresh Amin-Wetzel&amp;author=Nelson Javier Ramirez-Suarez&amp;volume=20&amp;issue=6&amp;publication_year=2022&amp;pages=e3001684-e3001684&amp;issn=1545-7885&amp;pmid=35727855&amp;doi=10.1371/journal.pbio.3001684&amp;"/></mixed-citation></ref></ref-list></sec></sec></body></article>

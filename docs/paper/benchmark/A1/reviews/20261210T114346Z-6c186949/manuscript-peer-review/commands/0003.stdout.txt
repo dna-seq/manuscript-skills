@@ -1,0 +1,63 @@
+{
+  "cli": "claude",
+  "name": "Claude Code",
+  "family": "Anthropic",
+  "version": "2.1.341 (Claude Code)",
+  "host": "claude",
+  "command": [
+    "~/.local/bin/claude",
+    "-p",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Glob,Grep,Write,Edit",
+    "--permission-mode",
+    "acceptEdits",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--setting-sources",
+    "project,local",
+    "--model",
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-12-10T11:52:09+00:00",
+  "finished_at": "2026-12-10T11:56:11+00:00",
+  "seconds": 242.3,
+  "exit_code": 0,
+  "status": "answered",
+  "error": "",
+  "session_id": "0bf2903c-6a29-4586-a1e3-e2977523ddf1",
+  "model_requested": "claude-opus-5-5",
+  "models_reported": [
+    "claude-opus-5-5",
+    "claude-opus-5"
+  ],
+  "usage": {
+    "total_cost_usd": 1.1640945,
+    "num_turns": 10,
+    "duration_ms": 241125
+  },
+  "model": "claude/claude-opus-5-5",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "read_isolation": "enforced",
+  "write_isolation": "enforced",
+  "standing_instructions": "left out: no project folder above the copy (no CLAUDE.md, no memory of the project), and no user settings (not the user's CLAUDE.md, hooks or plugins)",
+  "workspace": "docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-peer-review/seats/skeptic",
+  "brief": "docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-peer-review/briefs/skeptic.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [
+    "criteria.md",
+    "findings.json"
+  ],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

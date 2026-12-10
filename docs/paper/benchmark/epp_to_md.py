@@ -80,9 +80,11 @@ def block(node, out: list[str]) -> None:
         label = inline(node.get("label"))
         caption = []
         block(node.get("caption") or [], caption)
+        caption = [line.lstrip("#").strip() for line in caption]  # a caption's title is no section heading
         out.append(f"**{label}** " + " ".join(caption) if label else " ".join(caption))
-        if kind == "Table":
-            out.extend(table_md(node))
+        if kind == "Table" or label.lower().startswith("table"):
+            rows = table_md(node)
+            out.extend(rows or ["[The source gives this table only as an image; its contents are not in this text.]"])
     elif "content" in node:
         block(node["content"], out)
 

@@ -1,0 +1,230 @@
+[
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "1a",
+    "topic": "Study design (Essential 10)",
+    "text": "Groups compared in each experiment, controls included, or why there is no control."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "1b",
+    "topic": "Study design (Essential 10)",
+    "text": "The experimental unit (single animal, litter, cage)."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "2a",
+    "topic": "Sample size (Essential 10)",
+    "text": "Exact experimental units per group and per experiment, and total animals used."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "2b",
+    "topic": "Sample size (Essential 10)",
+    "text": "How sample size was chosen, with any a priori calculation."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "3a",
+    "topic": "Inclusion and exclusion criteria (Essential 10)",
+    "text": "Criteria for including or excluding animals, units or data points, whether preset, or that none existed."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "3b",
+    "topic": "Inclusion and exclusion criteria (Essential 10)",
+    "text": "Per group, any animals, units or data points excluded from analysis and why, or that none were."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "3c",
+    "topic": "Inclusion and exclusion criteria (Essential 10)",
+    "text": "Exact n per group in every analysis."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "4a",
+    "topic": "Randomisation (Essential 10)",
+    "text": "Whether allocation was randomised and how the sequence was generated."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "4b",
+    "topic": "Randomisation (Essential 10)",
+    "text": "How confounders such as treatment order or cage position were controlled, or that they were not."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "5",
+    "topic": "Blinding (Essential 10)",
+    "text": "Who knew group allocation during allocation, conduct, outcome assessment and analysis."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "6a",
+    "topic": "Outcome measures (Essential 10)",
+    "text": "Definition of every outcome measure assessed."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "6b",
+    "topic": "Outcome measures (Essential 10)",
+    "text": "For hypothesis tests, the primary outcome that drove the sample size."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "7a",
+    "topic": "Statistical methods (Essential 10)",
+    "text": "Statistical method for each analysis, with software."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "7b",
+    "topic": "Statistical methods (Essential 10)",
+    "text": "How test assumptions were checked and what was done if unmet."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "8a",
+    "topic": "Experimental animals (Essential 10)",
+    "text": "Species, strain/substrain, sex, life stage or age, and body weight where it matters."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "8b",
+    "topic": "Experimental animals (Essential 10)",
+    "text": "Source, health or immune status, genetic modification, genotype and prior procedures."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "9a",
+    "topic": "Experimental procedures (Essential 10)",
+    "text": "For each group, what was done, how, and with which materials, in replicable detail."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "9b",
+    "topic": "Experimental procedures (Essential 10)",
+    "text": "When and how often procedures were done."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "9c",
+    "topic": "Experimental procedures (Essential 10)",
+    "text": "Where procedures took place, including acclimatisation."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "9d",
+    "topic": "Experimental procedures (Essential 10)",
+    "text": "Rationale for the procedures."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "10a",
+    "topic": "Results (Essential 10)",
+    "text": "Per group descriptive statistics with variability, for each experiment and replication."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "10b",
+    "topic": "Results (Essential 10)",
+    "text": "Effect size with confidence interval where applicable."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "11",
+    "topic": "Abstract (Recommended Set)",
+    "text": "Accurate summary of aims, species, strain and sex, methods, findings and conclusions."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "12a",
+    "topic": "Background (Recommended Set)",
+    "text": "Scientific context and rationale, and the experimental approach."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "12b",
+    "topic": "Background (Recommended Set)",
+    "text": "Why the species and model suit the aims and, where apt, their relevance to humans."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "13",
+    "topic": "Objectives (Recommended Set)",
+    "text": "Research question, objectives and any specific hypotheses."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "14",
+    "topic": "Ethical statement (Recommended Set)",
+    "text": "Approving ethics body and licence or protocol numbers, or justification for no approval."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "15",
+    "topic": "Housing and husbandry (Recommended Set)",
+    "text": "Housing and husbandry conditions, including enrichment."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "16a",
+    "topic": "Animal care and monitoring (Recommended Set)",
+    "text": "Measures used to lessen pain, suffering and distress."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "16b",
+    "topic": "Animal care and monitoring (Recommended Set)",
+    "text": "Expected and unexpected adverse events."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "16c",
+    "topic": "Animal care and monitoring (Recommended Set)",
+    "text": "Humane endpoints, signs and frequency of monitoring, or that none were set."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "17a",
+    "topic": "Interpretation/scientific implications (Recommended Set)",
+    "text": "Interpretation against aims, hypotheses, theory and other studies."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "17b",
+    "topic": "Interpretation/scientific implications (Recommended Set)",
+    "text": "Limitations: bias sources, animal-model limits, imprecision."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "18",
+    "topic": "Generalisability/translation (Recommended Set)",
+    "text": "Whether findings may transfer to other species or conditions, including humans."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "19",
+    "topic": "Protocol registration (Recommended Set)",
+    "text": "Whether a protocol existed beforehand and where it was registered."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "20",
+    "topic": "Data access (Recommended Set)",
+    "text": "Whether and where the study data are available."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "21a",
+    "topic": "Declaration of interests (Recommended Set)",
+    "text": "Financial and non-financial conflicts of interest, or that none exist."
+  },
+  {
+    "guideline": "ARRIVE 2.0",
+    "n": "21b",
+    "topic": "Declaration of interests (Recommended Set)",
+    "text": "All funding sources with grant identifiers and funders' role."
+  }
+]

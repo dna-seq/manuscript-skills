@@ -1,0 +1,32 @@
+# Sources read for the claims
+
+- **doi:10.1038/366461a0** (C1): abstract, 831 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1038_366461a0.txt`
+- **doi:10.1126/science.277.5328.942** (C2, C22): abstract, 794 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1126_science.277.5328.942.txt`
+- **doi:10.1126/science.1057991** (C3): abstract, 796 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1126_science.1057991.txt`
+- **doi:10.1126/science.1057987** (C4): abstract, 927 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1126_science.1057987.txt`
+- **doi:10.1371/journal.pone.0026891** (C5, C7): abstract, 1585 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1371_journal.pone.0026891.txt`
+- **doi:10.1038/nature01298** (C6): no text. Europe PMC did not answer, so no open-access text was found.
+- **doi:10.1073/pnas.0705467105** (C8): abstract, 1586 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1073_pnas.0705467105.txt`
+- **doi:10.1016/j.cmet.2016.05.019** (C9): abstract, 1164 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1016_j.cmet.2016.05.019.txt`
+- **doi:10.1183/09031936.00134014** (C10): abstract, 1332 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1183_09031936.00134014.txt`
+- **doi:10.1098/rstb.2010.0276** (C11): full text, 38895 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1098_rstb.2010.0276.txt`
+- **doi:10.1073/pnas.1412192112** (C12): abstract, 1324 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1073_pnas.1412192112.txt`
+- **doi:10.1093/genetics/150.1.129** (C13): abstract, 2125 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1093_genetics_150.1.129.txt`
+- **doi:10.1111/acel.13660** (C14): full text, 51273 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1111_acel.13660.txt`
+- **doi:10.1242/jeb.068734** (C15): abstract, 1853 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1242_jeb.068734.txt`
+- **doi:10.1096/fasebj.13.11.1385** (C16): abstract, 1919 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1096_fasebj.13.11.1385.txt`
+- **doi:10.1093/gerona/gly213** (C17): full text, 34768 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1093_gerona_gly213.txt`
+- **doi:10.1093/genetics/154.4.1597** (C18, C19): abstract, 1474 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1093_genetics_154.4.1597.txt`
+- **doi:10.1038/40194** (C20): abstract, 1742 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1038_40194.txt`
+- **doi:10.1038/20694** (C21): abstract, 1481 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1038_20694.txt`
+- **doi:10.1038/nature01789** (C23): abstract, 1037 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1038_nature01789.txt`
+- **doi:10.1126/science.1162011** (C24): abstract, 809 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1126_science.1162011.txt`
+- **doi:10.1038/s41514-017-0014-y** (C25): full text, 21326 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1038_s41514-017-0014-y.txt`
+- **doi:10.1038/270301a0** (C26): abstract, 342 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1038_270301a0.txt`
+- **doi:10.17912/micropub.biology.001288** (C27): no text. Europe PMC did not answer, so no open-access text was found.
+- **doi:10.14348/molcells.2017.0017** (C28): full text, 35232 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.14348_molcells.2017.0017.txt`
+- **doi:10.21769/BioProtoc.4340** (C29): abstract, 1407 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.21769_BioProtoc.4340.txt`
+- **doi:10.1038/nmeth.2019** (C30): abstract, 616 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1038_nmeth.2019.txt`
+- **doi:10.7554/eLife.74812** (C31): abstract, 1714 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.7554_eLife.74812.txt`
+- **doi:10.1016/j.mad.2004.07.003** (C32): abstract, 901 characters, in `docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-reference-check/sources/doi_10.1016_j.mad.2004.07.003.txt`
+

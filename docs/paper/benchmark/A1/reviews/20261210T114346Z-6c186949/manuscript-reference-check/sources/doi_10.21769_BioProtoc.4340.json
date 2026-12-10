@@ -1,0 +1,19 @@
+{
+  "given": "doi:10.21769/BioProtoc.4340",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+  "free_urls": [
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8918222",
+    "https://europepmc.org/articles/PMC8918222",
+    "https://europepmc.org/articles/PMC8918222?pdf=render",
+    "https://doi.org/10.21769/bioprotoc.4340"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

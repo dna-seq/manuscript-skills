@@ -1,0 +1,39 @@
+{
+  "run": "20261210T114346Z-6c186949",
+  "plugin": {
+    "version": "0.79.0",
+    "commit": "cf82230be2928a16a729559a14b1b213d92cb2f3"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "tool_error",
+      "where": "a3c6ebe04699a9e60.output: Bash",
+      "evidence": "sleep 60; date +%H:%M; cat <tmp> | head -5; tail  → <tool_use_error>Blocked: sleep 60 followed by: date +%H:%M cat <tmp> head -5 tail -3 <tmp> To wait for a condition, use Monitor with an until-loop (e.g. `until <check>; do sleep 2; done`). To wait for a command you started, use run_in_backg"
+    },
+    {
+      "id": "G2",
+      "kind": "tool_error",
+      "where": "a3c6ebe04699a9e60.output: Write",
+      "evidence": "~/sources/manuscript-skills/docs/paper/benchmark/A1/reviews/20261210T114346Z-6c186949/manuscript-integrity-check/items.yaml → The server-side auto mode classifier gave no verdict for Write: the response ended before this tool call was complete. Issue the action again once, as-is; if it is denied again, continue with other tasks that don't require it and tell the u"
+    },
+    {
+      "id": "G3",
+      "kind": "log_line",
+      "where": "run-log.md:28",
+      "evidence": "applied loosely to C. elegans. Filled the Essential 10 by hand into arrive-audit.filled.md (the generated table"
+    },
+    {
+      "id": "G4",
+      "kind": "log_line",
+      "where": "run-log.md:34",
+      "evidence": "- 12:51 scan.py --online finished (exit 0, about 4-5 min). Readiness \"nothing serious or important\". False positive:"
+    },
+    {
+      "id": "G5",
+      "kind": "log_line",
+      "where": "run-log.md:39",
+      "evidence": "reviewers not read, because both are on elifesciences.org (blindness rule). Wrote venue.md by hand from the"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+manuscript: paper.md
+claims:
+- {id: C1, location: "Introduction (paper.md, line 9)", reference: "Kenyon 1993", priority: load-bearing, source: "doi:10.1038/366461a0",
+   claim: "Initial studies from Cynthia [Kenyon and colleagues (1993)] demonstrated that a single point mutation in the gene coding for DAF-2 ... effectively doubled lifespan."}
+- {id: C2, location: "Introduction (paper.md, line 9)", reference: "Kimura 1997", priority: other, source: "doi:10.1126/science.277.5328.942",
+   claim: "DAF-2, a Caenorhabditis elegans homolog of the mammalian insulin or IGF-I receptor ([Kimura et al., 1997])"}
+- {id: C3, location: "Introduction (paper.md, line 9)", reference: "Clancy 2001", priority: other, source: "doi:10.1126/science.1057991",
+   claim: "Follow up studies in Drosophila ([Clancy et al., 2001]; [Tatar et al., 2001]) ... have also reported lifespan extension in mutants with interruptions along the IIS pathway."}
+- {id: C4, location: "Introduction (paper.md, line 9)", reference: "Tatar 2001", priority: other, source: "doi:10.1126/science.1057987",
+   claim: "Follow up studies in Drosophila ([Clancy et al., 2001]; [Tatar et al., 2001]) ... have also reported lifespan extension in mutants with interruptions along the IIS pathway."}
+- {id: C5, location: "Introduction (paper.md, line 9)", reference: "Bokov 2011", priority: other, source: "doi:10.1371/journal.pone.0026891",
+   claim: "... and mice ([Bokov et al., 2011]; [Holzenberger et al., 2003]) have also reported lifespan extension in mutants with interruptions along the IIS pathway."}
+- {id: C6, location: "Introduction (paper.md, line 9)", reference: "Holzenberger 2003", priority: other, source: "doi:10.1038/nature01298",
+   claim: "... and mice ([Bokov et al., 2011]; [Holzenberger et al., 2003]) have also reported lifespan extension in mutants with interruptions along the IIS pathway."}
+- {id: C7, location: "Introduction (paper.md, line 11)", reference: "Bokov 2011; Holzenberger 2003; Clancy 2001; Tatar 2001", priority: load-bearing, source: "doi:10.1371/journal.pone.0026891",
+   claim: "In the Drosophila and mouse studies above, significant longevity benefits were only achieved in one sex."}
+- {id: C8, location: "Introduction (paper.md, line 9)", reference: "Suh 2008", priority: other, source: "doi:10.1073/pnas.0705467105",
+   claim: "Further, mutations in the human IGF1R gene conferring reduced IGF-IR function have been identified in families with exceptional longevity ([Suh et al., 2008])."}
+- {id: C9, location: "Introduction (paper.md, line 11)", reference: "Austad 2016", priority: other, source: "doi:10.1016/j.cmet.2016.05.019",
+   claim: "Profound differences in metabolism, reproductive strategy, and stress response between the sexes could fundamentally alter the output of core aging pathways ([Austad & Fischer, 2016])."}
+- {id: C10, location: "Introduction (paper.md, line 9)", reference: "MacNee 2014", priority: other, source: "doi:10.1183/09031936.00134014",
+   claim: "Aging is a universal biological process and is among the greatest risk factors for chronic disease ([MacNee et al., 2014])."}
+- {id: C11, location: "Introduction (paper.md, line 9)", reference: "Kenyon 2011", priority: other, source: "doi:10.1098/rstb.2010.0276",
+   claim: "the insulin/insulin-like growth factor I (IGF-I) signaling (IIS) pathway was the first discovered and remains one of the most powerful central determinants of longevity ([Kenyon, 2011])."}
+- {id: C12, location: "Results (paper.md, line 31)", reference: "Bansal 2015", priority: other, source: "doi:10.1073/pnas.1412192112",
+   claim: "Past work has demonstrated that the motility of daf-2(e1370) mutants is impaired, at least in in early hermaphrodite adulthood ([Bansal et al., 2015]; [Gems et al., 1998]; [Mulcahy et al., 2013]; [Roy et al., 2022])."}
+- {id: C13, location: "Results (paper.md, line 31)", reference: "Gems 1998", priority: other, source: "doi:10.1093/genetics/150.1.129",
+   claim: "Past work has demonstrated that the motility of daf-2(e1370) mutants is impaired, at least in in early hermaphrodite adulthood."}
+- {id: C14, location: "Results (paper.md, line 31)", reference: "Roy 2022", priority: other, source: "doi:10.1111/acel.13660",
+   claim: "Past work has demonstrated that the motility of daf-2(e1370) mutants is impaired, at least in in early hermaphrodite adulthood."}
+- {id: C15, location: "Results (paper.md, line 31)", reference: "Mulcahy 2013", priority: other, source: "doi:10.1242/jeb.068734",
+   claim: "Past work has demonstrated that the motility of daf-2(e1370) mutants is impaired, at least in in early hermaphrodite adulthood."}
+- {id: C16, location: "Results (paper.md, line 31)", reference: "Honda 1999", priority: other, source: "doi:10.1096/fasebj.13.11.1385",
+   claim: "daf-2(e1370) hermaphrodites are known to resist oxidative stress, which is among the hypothesized mediators of their longevity ([Bansal et al., 2015]; [Dues et al., 2019]; [Honda & Honda, 1999])."}
+- {id: C17, location: "Results (paper.md, line 31)", reference: "Dues 2019", priority: other, source: "doi:10.1093/gerona/gly213",
+   claim: "daf-2(e1370) hermaphrodites are known to resist oxidative stress, which is among the hypothesized mediators of their longevity."}
+- {id: C18, location: "Results (paper.md, line 37)", reference: "Gems 2000", priority: load-bearing, source: "doi:10.1093/genetics/154.4.1597",
+   claim: "It has previously been demonstrated that improvements in wild-type male C. elegans longevity is not the result of reduced DAF-2 function ([Gems & Riddle, 2000])."}
+- {id: C19, location: "Discussion (paper.md, line 47)", reference: "Gems 2000", priority: first-only, source: "doi:10.1093/genetics/154.4.1597",
+   claim: "This work builds upon the seminal findings of Gems and Riddle, who first identified the sex-dependent lifespan effects of IIS and noted that daf-2 mutant males possess a significant survival advantage over their wild-type counterparts ([Gems & Riddle, 2000])."}
+- {id: C20, location: "Discussion (paper.md, line 49)", reference: "Ogg 1997", priority: borrowed-number, source: "doi:10.1038/40194",
+   claim: "In hermaphrodites, DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension ([Kenyon et al., 1993]; [Ogg et al., 1997])"}
+- {id: C21, location: "Discussion (paper.md, line 49)", reference: "Hsin 1999", priority: load-bearing, source: "doi:10.1038/20694",
+   claim: "In this vein, our work is consistent with previous reports that ablation of the daf-2(e1370) germ line precursor cells extends hermaphrodite daf-2(e1370) lifespan to a level comparable to our mutant males ([Hsin & Kenyon, 1999])."}
+- {id: C22, location: "Discussion (paper.md, line 51)", reference: "Kimura 1997", priority: other, source: "doi:10.1126/science.277.5328.942",
+   claim: "The loss of DAF-2 function has previously been associated with increased lipid accumulation ([Kimura et al., 1997]; [Murphy et al., 2003])"}
+- {id: C23, location: "Discussion (paper.md, line 51)", reference: "Murphy 2003", priority: other, source: "doi:10.1038/nature01789",
+   claim: "The loss of DAF-2 function has previously been associated with increased lipid accumulation ([Kimura et al., 1997]; [Murphy et al., 2003])"}
+- {id: C24, location: "Discussion (paper.md, line 51)", reference: "Wang 2008", priority: load-bearing, source: "doi:10.1126/science.1162011",
+   claim: "impairments in daf-2 mutant lipid accumulation results in a partial normalization of lifespan ([Wang et al., 2008])."}
+- {id: C25, location: "Discussion (paper.md, line 53)", reference: "Bartke 2017", priority: load-bearing, source: "doi:10.1038/s41514-017-0014-y",
+   claim: "In classic models of aging, ranging from daf-2 mutant hermaphrodites to dwarf mice and mammals subjected to caloric restriction, lifespan extension is usually linked to stunted growth or reduced physical size ([Bartke, 2017])."}
+- {id: C26, location: "Discussion (paper.md, line 53)", reference: "Kirkwood 1977", priority: other, source: "doi:10.1038/270301a0",
+   claim: "Rather than suffering the developmental penalties, as implied by the disposable soma theory ([Kirkwood, 1977])"}
+- {id: C27, location: "Methods (paper.md, line 67)", reference: "Beydoun 2024", priority: other, source: "doi:10.17912/micropub.biology.001288",
+   claim: "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate ([Beydoun et al., 2024]) and desiccating on the plate walls."}
+- {id: C28, location: "Methods (paper.md, line 67)", reference: "Park 2017", priority: other, source: "doi:10.14348/molcells.2017.0017",
+   claim: "Hermaphrodites were transferred to new plates every other day until egg-laying ceased and then every three days after that ([Park et al., 2017])."}
+- {id: C29, location: "Methods (paper.md, line 71)", reference: "Stuhr 2022", priority: other, source: "doi:10.21769/BioProtoc.4340",
+   claim: "We employed a previously described protocol([Stuhr et al., 2022]) with minor modifications."}
+- {id: C30, location: "Methods (paper.md, line 71)", reference: "Schindelin 2012", priority: other, source: "doi:10.1038/nmeth.2019",
+   claim: "Images were color deconvoluted in Fiji([Schindelin et al., 2012]) using color deconvolution 1.7 with FastRed FastBlue DAB vectors."}
+- {id: C31, location: "Methods (paper.md, line 79)", reference: "Huang 2022", priority: other, source: "doi:10.7554/eLife.74812",
+   claim: "We followed a previously published protocol([Huang et al., 2022]) with minor modifications."}
+- {id: C32, location: "Methods (paper.md, line 83)", reference: "Wang 2004", priority: other, source: "doi:10.1016/j.mad.2004.07.003",
+   claim: "Maximal lifespan was evaluated by comparing the proportion of individuals within each group remaining alive at the 75th and 90th percentiles of survival using the quantile-regression approach previously described([Wang et al., 2004])."}

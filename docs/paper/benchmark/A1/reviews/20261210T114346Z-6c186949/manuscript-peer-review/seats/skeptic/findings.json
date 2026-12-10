@@ -1,0 +1,374 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "location": "Results, 'Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants', paragraph 1",
+      "quote": "median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days)",
+      "concern": "The hermaphrodite daf-2 cohort does not reproduce the canonical daf-2(e1370) phenotype, whose median lifespan at 20C is roughly double wild type, so the hermaphrodite arm that serves as the denominator of the 'fourfold versus twofold' contrast behaves atypically; an equally simple reading of the data is that the hermaphrodite daf-2 cohort underperformed rather than that males were amplified.",
+      "claim": "Introduction and Abstract: 'while daf-2 hermaphrodites exhibit the canonical twofold lifespan extension, daf-2 males experience a fourfold increase'; Abstract: 'a classic insulin receptor mutation extends male survival to an unprecedented extreme'.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Hermaphrodite daf-2 survival curves whose medians are in the published range for e1370 at 20C under the authors' conditions, or an explicit statement and analysis of why the hermaphrodite median extension is absent here, with the fold-comparison restated against the sex-matched wild type only.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1"
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "location": "Introduction, paragraph 2",
+      "quote": "We show that while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension",
+      "concern": "The paper's own numbers do not show a twofold hermaphrodite extension on the measure used for the male claim: hermaphrodite daf-2 median is 103.6% of wild type and the mean is 153.1%, while the male 'fourfold' figure is a median ratio. The sentence states an outcome the results do not report.",
+      "claim": "Introduction: the twofold-versus-fourfold contrast that frames the whole paper.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "The sentence rewritten to the measured values (median and mean, each named), or hermaphrodite data that do show a twofold median extension.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5"
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Methods, 'Worm maintenance and Survival Analysis'",
+      "looked_in": [
+        "Methods, Worm maintenance and Survival Analysis",
+        "Methods, Statistical analysis",
+        "Results, first section",
+        "Figure 1 legend",
+        "Table 1 (referenced as #tbl1; no table body supplied)",
+        "Data availability"
+      ],
+      "quote": "Hermaphrodites were transferred to new plates every other day until egg-laying ceased and then every three days after that",
+      "concern": "No censoring rules are given. Hermaphrodite lifespan assays routinely lose animals to internal hatching, vulval rupture and desiccation, death modes males do not have, and how such animals were scored or censored determines the hermaphrodite curves that the male comparison is measured against.",
+      "claim": "Results: 'Male daf-2 overall survival was significantly improved over hermaphrodite daf-2 survival (logrank P<0.0001)' and the headline sex difference.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Censoring criteria and the number censored per group per replicate, and a sensitivity analysis of the sex comparison with censored animals handled both ways.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: in C. elegans survival work the sex-specific death modes of hermaphrodites (matricidal hatching, vulval rupture) are the first alternative explanation a referee raises for a male-versus-hermaphrodite survival gap, so the censoring rule is needed to read the comparison at all.",
+      "criterion": "C1"
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Methods, 'Worm maintenance and Survival Analysis'",
+      "looked_in": [
+        "Methods, Strains",
+        "Methods, Worm maintenance and Survival Analysis",
+        "Results, first and fourth sections",
+        "Figure 1 and Figure 4 legends"
+      ],
+      "quote": "Animals were grown at 15°C until L4 stage, then shifted to 20°C for survival studies.",
+      "concern": "Male culture conditions that are known to change male survival several-fold are not stated: the number of males per plate, whether hermaphrodites were present or mating was permitted, and whether FUdR or any sterilisation was used. The cited Gems & Riddle work attributes much male lifespan variation to exactly these density and mating factors, so the male result cannot be separated from them as reported.",
+      "claim": "Results and Abstract: the male daf-2 lifespan of 73.5 days median as a genotype effect.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Worms per plate, mating status and any FUdR use stated for every male group, with the same conditions for wild-type and mutant males.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "guideline: ARRIVE 2.0 Essential 10, item 8 (experimental animals) and item 9 (experimental procedures: housing and husbandry detail sufficient to repeat the study).",
+      "criterion": "C1"
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Table 1 and Table 2",
+      "looked_in": [
+        "Table 1 (heading only: 'Survival statistics for the aggregated lifespan data')",
+        "Table 2 (heading only)",
+        "Figure S1 (referenced in the Table 1 heading; not supplied)",
+        "Data availability",
+        "the supplementary files in the workspace (none present)"
+      ],
+      "quote": "Results for statistical analyses of the pooled survival analyses are presented in [Table 1](#tbl1).",
+      "concern": "Both tables are present as headings with no content, so none of the hazard ratios, logrank values, group sizes or quantile tests the Results assert can be checked, including the daf-2 versus daf-2/daf-16 comparison on which the DAF-16 dependence rests.",
+      "claim": "All survival claims in Results sections 1 and 4, including 'the extreme lifespan of male C. elegans without functional DAF-2 requires functional DAF-16'.",
+      "consequence": "support",
+      "severity": "blocker",
+      "change_my_mind": "The two tables supplied with per-group n, median, mean, logrank, HR with confidence interval and quantile-test values, per replicate and pooled.",
+      "route": "author-required",
+      "cost": "text",
+      "criterion": "C4"
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "location": "Results, first section; Figure 1 legend",
+      "quote": "we carried out three independently replicated lifespan analyses",
+      "concern": "The headline statistics are computed on the three replicates pooled, and no per-replicate medians or tests are reported, so a result driven by one favourable cohort cannot be distinguished from a reproducible one, and pooling across cohorts inflates logrank significance when cohorts differ.",
+      "claim": "Results: 'Male daf-2 median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)' and the fourfold headline.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Per-replicate medians, means and tests, or a stratified/frailty model with replicate as a stratum showing the effect holds in each cohort.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2"
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph 1",
+      "quote": "By identifying a 110-day “longevity ceiling,” we demonstrate that the male IIS output is not merely a variation of the hermaphrodite program",
+      "concern": "No 110-day figure appears anywhere in the Results, the figure legends or the reported medians and means, and no analysis of a maximum or ceiling is described; the Discussion introduces a quantitative result that the Results do not contain and then builds three further paragraphs on it.",
+      "claim": "Discussion: the '110-day longevity ceiling' and the 'fourfold amplification of somatic maintenance' built on it.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "The maximum-lifespan analysis that produces 110 days reported in the Results with its definition and n, or the term removed from the Discussion.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5"
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "location": "Results, 'Male daf-2 Mutants are Longer and Accumulate More Lipids in Adulthood'",
+      "quote": "at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO",
+      "concern": "By day 14 and day 20 the wild-type male population has passed its median lifespan (18 days) and is far into mortality, so the wild-type animals stained are survivors and, at day 20, a small and probably moribund remnant; the lipid 'inversion' can be a survivor-selection and near-death artefact rather than a genotype difference.",
+      "claim": "Abstract: 'massively accumulating neutral lipids to support sustained somatic preservation'; Results: 'daf-2 male C. elegans accumulate more lipids in adulthood'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Per-timepoint n and the fraction of each cohort still alive when stained, plus either an age-matched-by-survival comparison or staining at a timepoint where both genotypes are substantially alive.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": ["C1", "C3"]
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Abstract; Results, lipid section",
+      "looked_in": [
+        "Results, 'Male daf-2 Mutants are Longer and Accumulate More Lipids in Adulthood'",
+        "Figure 2 legend (groups named are male daf-2 and male WT only)",
+        "Methods, Oil Red O staining",
+        "Discussion, paragraph 3"
+      ],
+      "quote": "it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth",
+      "concern": "'Male-specific' requires a hermaphrodite comparison, and no hermaphrodite ORO or body-length data are reported; every lipid and length measurement is male daf-2 versus male wild type, which cannot show that the response differs between the sexes.",
+      "claim": "Abstract: the male-specific metabolic reprogramming claim.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "The same ORO and body-length measurements in daf-2 and wild-type hermaphrodites with a sex-by-genotype test; alternatively drop 'male-specific' and state the claim as a male daf-2 versus male wild-type difference.",
+      "route": "author-required",
+      "cost": "new-data",
+      "criterion": ["C3", "C5"]
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph 4",
+      "quote": "Here, we observe a surprising uncoupling of this growth-longevity axis that challenges the “disposable soma” theory.",
+      "concern": "The entire growth evidence is one significant post-hoc body-length difference at day 14 in a two-way ANOVA with a main-effect P of 0.0006 and an interaction P of 0.0450, in animals measured only at three ages; a single length comparison at one timepoint, in survivors, cannot carry a challenge to an evolutionary theory of ageing.",
+      "claim": "Discussion: 'this 4-fold lifespan expansion challenges the canonical premise that extreme longevity requires a compensatory reduction in somatic growth'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Either growth data that separate size from posture, cuticle and lipid-driven opacity (for example volume or dry mass over a denser time course), or the claim narrowed to 'daf-2 males were longer than wild-type males at day 14'.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5"
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "location": "Results, 'Male daf-2 Mutants Retain Motility and Resist Oxidative Stress'; Introduction, paragraph 2",
+      "quote": "coupled with a similar extension of healthspan",
+      "concern": "Healthspan was measured to day 10 only (thrashing at days 1 and 10) and stress resistance at day 1 alone, against a male daf-2 median lifespan of 73.5 days; nothing is measured in the period where a healthspan extension of the claimed size would have to be demonstrated.",
+      "claim": "Introduction: the claimed 'similar extension of healthspan'; Results: 'the male daf-2 longevity is not simply a state of protracted frailty'.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Motility measured across the male daf-2 lifespan (for example days 20, 40 and 60), or the healthspan claim narrowed to the ages actually assayed.",
+      "route": "author-required",
+      "cost": "new-data",
+      "criterion": "C5"
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "location": "Figure 4 legend",
+      "quote": "aggregated *daf-2(e1370)* male appended from [figure 1](#fig1) for visual reference.",
+      "concern": "The daf-2 male arm in the epistasis experiment is a historical control carried over from Figure 1 rather than a contemporaneous cohort, and the Results text reports no statistical comparison between daf-2 males and daf-2/daf-16 males; the DAF-16 requirement is inferred from double mutants resembling wild type, which daf-16 single mutants do too, without the one comparison that tests suppression.",
+      "claim": "Results: 'the extreme lifespan of male C. elegans without functional DAF-2 requires functional DAF-16'; Abstract: 'this extraordinary lifespan expansion remains strictly dependent on the canonical FOXO transcription factor'.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "A daf-2 male cohort run alongside the daf-16 and daf-2/daf-16 cohorts, with the daf-2 versus daf-2/daf-16 logrank, HR and quantile tests reported.",
+      "route": "author-required",
+      "cost": "new-data",
+      "criterion": "C3"
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "location": "Discussion, final paragraph",
+      "quote": "unlocking a survival potential previously unobserved in metazoans",
+      "concern": "The priority claim is contradicted two paragraphs earlier by the paper's own citation: germline-ablated daf-2(e1370) hermaphrodites are described as reaching 'a level comparable to our mutant males', so a comparable survival has been observed and published in this same species.",
+      "claim": "Discussion and Abstract: the priority framing ('unprecedented extreme', 'previously unobserved in metazoans').",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "The claim restated as what is new here - that the extension arises from a single mutation in males without germline manipulation - with the prior maximum lifespans named for comparison.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "prior_work": [
+        {
+          "citation": "Hsin H, Kenyon C. Signals from the reproductive system regulate the lifespan of C. elegans. Nature 1999",
+          "identifier": "10.1038/20694",
+          "status": "verified",
+          "checked_by": "skeptic (identifier given in the manuscript's own reference list and cited by the authors for this comparison)"
+        }
+      ],
+      "criterion": "C7"
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph 2",
+      "quote": "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals.",
+      "concern": "No oocyte, germline or gonad measurement or manipulation appears anywhere in the paper; the sentence converts the absence of oocytes in males into positive evidence about the source of a germline signal, a claim with no experiment of its own.",
+      "claim": "Discussion: the implication of oocytes as the origin of the germline longevity signal.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "A germline manipulation in males (for example glp-1 or germline ablation in daf-2 males) that tests the oocyte hypothesis, or the sentence rewritten as a hypothesis the data are consistent with.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": ["C5", "C8"]
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph 2",
+      "quote": "This discrepancy suggests that DAF-16 operates within a unique male-specific chromatin environment, potentially binding to an entirely different network of “unknown targets.”",
+      "concern": "A paragraph of mechanism - a male-specific chromatin environment, a different DAF-16 target network, a permissive landscape unlocking latent pathways - is asserted with no chromatin, binding or expression experiment anywhere in the paper; the supported claim is only that the extension requires daf-16.",
+      "claim": "Discussion paragraph 2 and the Abstract's framing of a mechanism for the sex asymmetry.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Either DAF-16 binding or transcriptome data in males, or the paragraph reduced to one stated hypothesis labelled as untested, with one idea per paragraph.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C8"
+    },
+    {
+      "id": "SK-16",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Methods, Strains; Data availability",
+      "looked_in": [
+        "Methods, Strains (PCR confirmation is described for transmission of e1370 and mu86 into the crosses)",
+        "Methods, Worm maintenance and Survival Analysis",
+        "Results, all sections",
+        "Data availability"
+      ],
+      "quote": "Successful transmission of the *daf-2(e1370)* mutation was confirmed by PCR with forward primer",
+      "concern": "Genotype confirmation is reported for the strains built by mating, but no check is reported that excludes a cohort-level mix-up or strain drift as the explanation for the unusual pair of results in the same experiment - a male daf-2 median four times wild type together with a hermaphrodite daf-2 median equal to wild type. Nothing is reported that was done per lifespan cohort (genotyping of the animals actually scored, dauer-constitutive or thermosensitive phenotype check at the restrictive temperature, plate-level blinding).",
+      "claim": "Results: the fourfold male extension measured in the same experiment as an essentially absent hermaphrodite median extension.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "A per-cohort genotype or phenotype verification (for example dauer formation at 25C, or PCR/BlpI on animals sampled from the scored plates) for both the male and hermaphrodite daf-2 cohorts, or raw per-plate data showing the two cohorts were handled in parallel.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4"
+    },
+    {
+      "id": "SK-17",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Data availability",
+      "looked_in": [
+        "Data availability",
+        "Methods, Statistical analysis",
+        "Table 1 and Table 2 (headings only)",
+        "the workspace supplementary files (none present)"
+      ],
+      "quote": "All data used to generate the statistical analyses and figures in this manuscript are available from the corresponding author upon reasonable request.",
+      "concern": "With both statistics tables empty and no deposited per-animal survival data or analysis code, no reported number in the paper can be recomputed by a reader, which for a result this far outside the published range is the first thing a referee would want to check.",
+      "claim": "All quantitative claims; specifically the pooled survival statistics 'presented in Table 1'.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Per-animal lifespan records (group, replicate, day of death, censoring status) and the R analysis scripts deposited in a public repository.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: the paper's central number has no supplied table or dataset behind it, so without the per-animal data the headline statistics are unverifiable by any reader.",
+      "criterion": "C4"
+    },
+    {
+      "id": "SK-18",
+      "seat": "skeptic",
+      "location": "Results, 'Male daf-2 Mutants Retain Motility and Resist Oxidative Stress'; Methods, Thrashing assay",
+      "quote": "Approximately five worms were placed in 20uL of M9 buffer",
+      "concern": "Worms were assayed five at a time in a shared drop and the figure presents points as individual animals, so the stated N=15-21 counts animals rather than independent drops or plates; the shared-drop grouping is the level at which handling, buffer and timing vary, and it is not accounted for in the ANOVA.",
+      "claim": "Results: 'day 10 daf-2 males displayed significantly greater thrashing rates compared to WTs'.",
+      "consequence": "validity",
+      "severity": "optional",
+      "change_my_mind": "The number of independent drops and plates per group, and the analysis repeated with drop as a random effect or with drop means as the unit.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2"
+    },
+    {
+      "id": "SK-19",
+      "seat": "skeptic",
+      "location": "Abstract",
+      "quote": "These findings establish biological sex as a primary determinant of longevity potential",
+      "concern": "The evidence is one allele (e1370) of one gene in one species under one temperature regime, with the hermaphrodite arm not reproducing its canonical phenotype; 'establish' and 'primary determinant of longevity potential' are a general conclusion drawn from a single-allele, single-species observation.",
+      "claim": "Abstract and Introduction closing sentence: sex as a primary determinant of longevity potential.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "A second reduction-of-function daf-2 allele (or an upstream/downstream IIS mutant) showing the same sex asymmetry, or the conclusion narrowed to daf-2(e1370) under these conditions.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": ["C3", "C5"]
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Results, first section",
+      "quote": "we carried out three independently replicated lifespan analyses",
+      "note": "The lifespan experiment was repeated three times and the replicates are shown separately as Figure 1A-C rather than only pooled, which is the right design for a claim of this size even though the reported statistics are pooled."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Thrashing assay",
+      "quote": "movements were recorded by an experimenter blinded to the animal’s group membership",
+      "note": "Blinding on the one outcome that depends on an observer's judgement is stated explicitly, which removes the obvious alternative explanation for the motility difference."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Strains",
+      "quote": "followed by a BlpI (New England Biolabs) digestion carried out according to the manufacturer suggested protocol",
+      "note": "The crossed strains were genotyped with a named primer pair and restriction digest rather than scored by phenotype, which is the relevant control against carrying the wrong allele into the epistasis experiment."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Statistical analysis",
+      "quote": "Maximal lifespan was evaluated by comparing the proportion of individuals within each group remaining alive at the 75^th^ and 90^th^ percentiles of survival using the quantile-regression approach previously described",
+      "note": "Maximum lifespan is tested with an established quantile method rather than by comparing the single longest-lived animal, which is the usual error in this literature."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Oil Red O staining",
+      "quote": "The resulting red channels were inverted and subjected to Otsu thresholding without manual adjustment.",
+      "note": "An automatic threshold applied without manual adjustment limits experimenter influence on the lipid quantification, which is otherwise a highly subjective measurement."
+    }
+  ],
+  "reports": [
+    {
+      "seat": "skeptic",
+      "summary": "The authors report that daf-2(e1370) male C. elegans live about fourfold longer than wild-type males (median 73.5 vs 18 days), far beyond the roughly twofold extension seen in hermaphrodites, that this depends on daf-16, and that long-lived males accumulate neutral lipids and grow longer with age rather than paying a growth penalty. The lifespan work is replicated three times, the motility assay is blinded and the crossed strains are genotyped, all of which is to the authors' credit. But the central contrast rests on a hermaphrodite daf-2 cohort whose median lifespan is essentially identical to wild type, which is not the canonical phenotype and is not addressed anywhere in the paper; both statistics tables are empty, so no reported hazard ratio or P value can be checked; the daf-2 arm of the epistasis experiment is a historical control appended from Figure 1 and is never compared statistically to the double mutant; and the lipid 'inversion' is measured at ages where the wild-type comparison group is a dying remnant. The Discussion then adds a '110-day longevity ceiling' that appears in no Results section, a male-specific chromatin mechanism with no chromatin data, and an implication of oocytes with no germline experiment. The observation may well be real and important, but as submitted the headline number cannot be separated from a husbandry, censoring or cohort artefact, and the writing claims several things the experiments do not test.",
+      "recommendations": [
+        {
+          "venue": "elife",
+          "recommendation": "major-revision",
+          "form_wording": "Major revision",
+          "reason": "The core observation is worth reviewing in public, but before a version of record the authors must supply the missing statistics tables and per-animal data, explain or correct the hermaphrodite daf-2 cohort that shows no median extension, run a contemporaneous daf-2 control in the daf-16 epistasis experiment, and bring the Abstract and Discussion back to what was measured.",
+          "rests_on": ["SK-1", "SK-2", "SK-3", "SK-5", "SK-7", "SK-8", "SK-12", "SK-13", "SK-16", "SK-17", "SK-19"],
+          "fit": "eLife publishes the Reviewed Preprint with public reviews rather than rejecting, and venue.md asks for 'the significance of the findings and the strength of the evidence for each claim'; the significance is high if the result holds, so the honest form-equivalent is major revision rather than reject, with the strength-of-evidence concerns stated plainly in the public review."
+        }
+      ]
+    }
+  ]
+}
