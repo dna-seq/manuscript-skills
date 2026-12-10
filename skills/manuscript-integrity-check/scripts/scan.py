@@ -3993,8 +3993,60 @@ def _inline_section(items: list[InlineId]) -> list[str]:
     return out
 
 
-def references_to_markdown(report: ReferenceReport) -> str:
-    """The focused reference check: what manuscript-reference-check's Step 1 reports to the authors."""
+def _action_summary(findings: list[Finding], companion: Optional[str]) -> list[str]:
+    """The short list a long report opens with: per group, how many findings and how serious; the findings about
+    single reference entries counted apart when they are listed in the companion file."""
+    out = ["## What needs action", ""]
+    listed = [f for f in findings if not f.repair]
+    if not listed:
+        return out + ["Nothing: no finding is listed.", ""]
+    for stage in Stage:
+        members = [f for f in listed if (f.stage or Stage.now.value) == stage.value]
+        if not members:
+            continue
+        here = [f for f in members if not (companion and f._entry)]
+        apart = len(members) - len(here)
+        counts = Counter(f.severity for f in members)
+        tiers = _names_listed([f"{counts[s]} {SEVERITY_LEAD[s].lower()}" for s in Severity if counts[s]], len(counts))
+        line = f"- {STAGE_TITLES[stage]}: {_plural(len(members), 'finding')} ({tiers})"
+        if apart:
+            line += (f"; {apart} of them {'is' if apart == 1 else 'are'} about single reference entries, listed in "
+                     f"{companion}")
+        out.append(line + ".")
+    repairs = sum(1 for f in findings if f.repair)
+    if repairs:
+        out.append(f"- {_plural(repairs, 'reference detail')} the registries settle, counted under “Corrected, or ready "
+                   f"to apply”{', each listed in ' + companion if companion else ''}.")
+    return out + [""]
+
+
+def references_companion(report: "Report | ReferenceReport", name: str) -> str:
+    """The per-reference detail a long report leaves out: the findings about single entries, the corrections one by
+    one, and the table of each entry as checked."""
+    out = [f"# References of {Path(report.path).name}, entry by entry", "",
+           f"The detail behind {name}: each finding about one reference entry, each correction, and each entry as "
+           "checked.", ""]
+    entries = [f for f in report.findings if f._entry and not f.repair]
+    if entries:
+        out += [SEVERITY_KEY, ""] + _stage_lines(entries)
+    out += _repair_lines(report.findings)
+    if any(r.status != "not_checked" for r in report.references):
+        out += ["## Each reference as checked", ""] + _reference_rows(report.references)
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def _repair_lead(findings: list[Finding], companion: str) -> list[str]:
+    lines = _repair_lines(findings)
+    if not lines:
+        return []
+    cut = lines.index("<details><summary>The corrections, one per entry</summary>")
+    return lines[:cut] + [f"Each correction is listed in {companion}.", ""]
+
+
+def references_to_markdown(report: ReferenceReport, companion: Optional[str] = None) -> str:
+    """The focused reference check: what manuscript-reference-check's Step 1 reports to the authors. With
+    `companion` (a file name), the findings about single entries, the corrections one by one and the table of
+    entries go to that file (references_companion) and the report opens with what needs action."""
     out = [f"# Reference check of {Path(report.path).name}", "",
            f"The reference list has {_plural(len(report.references), 'entry', 'entries')}. This check compares each "
            "entry with its registry record (Crossref, DataCite, PubMed or arXiv) by title and authors, then by "
@@ -4005,12 +4057,14 @@ def references_to_markdown(report: ReferenceReport) -> str:
         out += ["", "It ran offline, so whether each entry is the work it names, and whether it was retracted, was "
                     "not assessed (offline mode). A run with the online lookups checks the identifiers."]
     listed = [f for f in report.findings if not f.repair]
+    if companion:
+        out[1:1] = ["", *_action_summary(report.findings, companion)[:-1]]
     out += ["", SEVERITY_KEY if listed else "The check found no problem in the entries and citations.", ""]
-    out += _stage_lines(report.findings)
-    out += _repair_lines(report.findings)
+    out += _stage_lines([f for f in report.findings if not (companion and f._entry)])
+    out += _repair_lead(report.findings, companion) if companion else _repair_lines(report.findings)
     if report.online and report.references:
         out += ["## What the retraction search covered", "", _retraction_coverage(report.references), ""]
-    if report.references:
+    if report.references and not companion:
         out += ["## Each entry as checked", ""] + _reference_rows(report.references)
     out += _inline_section(report.inline_ids)
     return "\n".join(out).rstrip("\n") + "\n"
@@ -4051,7 +4105,10 @@ def _vocabulary_sentence(report: Report) -> str:
                    report.ing_tails else "")
 
 
-def to_markdown(report: Report) -> str:
+def to_markdown(report: Report, companion: Optional[str] = None) -> str:
+    """The scan's report. With `companion` (a file name), the findings about single reference entries, the
+    corrections one by one and the table of references go to that file (references_companion), so the report
+    stays short enough to read whole; it opens with what needs action either way."""
     counted = counted_findings(report.findings, report.final)
     later = _clusters([f for f in report.findings if f.stage == Stage.final.value])  # as listed: repeats are one item
     if report.final:
@@ -4069,12 +4126,13 @@ def to_markdown(report: Report) -> str:
            "interfaces, placeholders, required statements, numbers that disagree with their counts, citations and "
            "references, length limits, and wording that screeners count. It reports and never rewrites. Whether a "
            "claim is calibrated, or a denominator reported, is left to the full review.", "",
-           f"**Readiness:** {_verdict(counted)}", "", mode, "", size + " " + _vocabulary_sentence(report), ""]
+           f"**Readiness:** {_verdict(counted)}", "", *_action_summary(report.findings, companion),
+           mode, "", size + " " + _vocabulary_sentence(report), ""]
     if any(not f.repair for f in report.findings):
         out += [SEVERITY_KEY, ""]
-    out += _stage_lines(report.findings)
-    out += _repair_lines(report.findings)
-    if any(r.status != "not_checked" for r in report.references):
+    out += _stage_lines([f for f in report.findings if not (companion and f._entry)])
+    out += _repair_lead(report.findings, companion) if companion else _repair_lines(report.findings)
+    if any(r.status != "not_checked" for r in report.references) and not companion:
         out += ["## Each reference as checked", ""] + _reference_rows(report.references)
     out += _inline_section(report.inline_ids)
     return "\n".join(out).rstrip("\n") + "\n"
@@ -4090,7 +4148,9 @@ def main(
                                                            "resolve; --no-search-unidentified keeps reference "
                                                            "text on this machine")] = True,
     json_out: Annotated[Optional[Path], typer.Option("--json", help="Write the full report as JSON")] = None,
-    md_out: Annotated[Optional[Path], typer.Option("--md", help="Write the Markdown report here (default: stdout)")] = None,
+    md_out: Annotated[Optional[Path], typer.Option("--md", help="Write the Markdown report here (default: stdout); "
+                                                                 "the per-reference detail goes beside it, to "
+                                                                 "STEM.references.md")] = None,
     venue: Annotated[Optional[str], typer.Option(help="Venue key from references/venues.yaml")] = None,
     git: Annotated[bool, typer.Option(help="Only when the authors ask: count commits touching the file that carry an AI "
                                             "co-author trailer (informational; trailers often mark automation)")] = False,
@@ -4121,24 +4181,27 @@ def main(
             earlier = json.loads(retry_unanswered.read_text(encoding="utf-8"))
         except ValueError as exc:
             raise typer.BadParameter(f"{retry_unanswered} is not a scan's JSON: {exc}") from exc
+    companion = md_out.with_name(md_out.stem + ".references.md") if md_out else None
     if references_only:
         if venue or git:
             raise typer.BadParameter("--references-only cannot be combined with --venue or --git")
         report = check_references(path, online, search_unidentified, unidentified=unidentified, earlier=earlier)
-        md = references_to_markdown(report)
+        md = references_to_markdown(report, companion.name if companion else None)
         counted = report.findings
     else:
         known = yaml.safe_load(VENUES_YAML.read_text(encoding="utf-8"))["venues"]
         if venue and venue not in known:
             raise typer.BadParameter(f"unknown venue {venue!r}; known: {', '.join(sorted(known))}")
         report = scan(path, online, search_unidentified, venue, git, final, unidentified, earlier)
-        md = to_markdown(report)
+        md = to_markdown(report, companion.name if companion else None)
         counted = counted_findings(report.findings, final)
     if json_out:
         json_out.write_text(report.model_dump_json(indent=2), encoding="utf-8")
     if md_out:
         md_out.write_text(md, encoding="utf-8")
-        typer.echo(f"wrote {md_out}")
+        assert companion is not None
+        companion.write_text(references_companion(report, md_out.name), encoding="utf-8")
+        typer.echo(f"wrote {md_out} and, entry by entry, {companion}")
     else:
         typer.echo(md)
     if any(f.severity == Severity.blocker for f in counted):

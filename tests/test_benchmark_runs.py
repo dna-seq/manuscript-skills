@@ -882,3 +882,41 @@ def test_b1_a_named_sample_given_two_sizes_is_listed(tmp_path: Path):
     # A name that divides one sample ("low SES", "high SES") names no sample.
     assert "SES" not in said
     assert len(named) == 2
+
+
+REFS_B1 = """# A paper
+
+## Abstract
+
+We studied grammar.
+
+## Results
+
+Grammar grew with age [1].
+
+## References
+
+1. Smith, A. 2001. "Grammar in children." Journal of Speech 12: 1-10.
+2. Jones, B. 2003. "Clauses." Child Language 4: 20-30.
+3. Brown, C. 2005. "Relative clauses." Language 7: 40-50.
+"""
+
+
+def test_b1_the_scan_report_opens_with_what_needs_action_and_puts_entries_beside_it(tmp_path: Path):
+    from typer.testing import CliRunner
+    paper = tmp_path / "paper.md"
+    paper.write_text(REFS_B1, encoding="utf-8")
+    out = tmp_path / "scan.md"
+    result = CliRunner().invoke(scan.app, [str(paper), "--md", str(out)])
+    assert result.exit_code in (0, 1), result.output
+    main = out.read_text(encoding="utf-8")
+    companion = (tmp_path / "scan.references.md").read_text(encoding="utf-8")
+    assert "## What needs action" in main
+    assert main.index("## What needs action") < main.index("Within each group")
+    assert "scan.references.md" in main
+    # The uncited entries are about single entries: listed beside the report, counted in it.
+    assert "Reference 2 is never cited" not in main and "Reference 2 is never cited" in companion
+    assert "about single reference entries" in main
+    # Without a file the whole report is one text, as before.
+    whole = scan.to_markdown(scan.scan(paper, online=False, search_unidentified=False))
+    assert "Reference 2 is never cited" in whole

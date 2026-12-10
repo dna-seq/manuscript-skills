@@ -133,6 +133,9 @@ uv run --script scripts/scan.py PAPER.md --venue <venue-key> --md RUN/manuscript
     --json RUN/manuscript-integrity-check/scan.json
 ```
 
+`scan.md` opens with what needs action and stays short; the findings about single reference entries, each
+correction and the table of entries go beside it to `scan.references.md`, read when a count calls for it.
+
 Add `--online` only when the request covers references (a full audit, a citation check): it resolves every DOI,
 PMID and arXiv id, compares titles and authors, then journal, year, volume and pages, records retraction status
 and flags preprints since published or withdrawn (`../manuscript-reference-check/references/identity-checks.md`).
