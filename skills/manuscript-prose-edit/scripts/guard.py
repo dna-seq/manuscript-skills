@@ -110,7 +110,8 @@ name no heading carries is a usage error that lists the sections.
 The summary against the body (`--summary`, one manuscript): each sentence of the title, the Abstract (or the text
 before the first heading) and the Conclusions is compared with the body sentences about the same thing (sharing
 three content words and a Dice similarity of 0.25; the Introduction and the back matter are neither summary nor
-body). It fails when the summary claims more than every one of them (a higher rung on either ladder, or generality
+body, and neither is a line that only spells out abbreviations or names a term: an Abbreviations list, a key, a
+short phrase alone in its paragraph). It fails when the summary claims more than every one of them (a higher rung on either ladder, or generality
 wording) or leaves out a scope, limiting word, null result or evidence status that the closest one states (when that
 one is 0.4 similar or more, and the summary part does not state it in another sentence). A title that names a topic
 claims nothing and is skipped. Summary sentences no body sentence is close to are listed, never failed. In a paper
@@ -2206,6 +2207,30 @@ def _missed_threshold(b: Sentence) -> tuple[list[str], list[str]]:
     return above, [m.group(0) for m in LOOSER_LEVEL.finditer(b.text)]
 
 
+# A list of abbreviations, a glossary or a key: its lines spell words out and claim nothing.
+DEFINITION_PART = re.compile(r"^(?:abbreviations?|list of abbreviations|glossary|key|nomenclature|"
+                             r"definitions?|acronyms?)\b", re.IGNORECASE)
+# "AFAB, persons assigned female at birth", "GnRHa: gonadotropin-releasing hormone agonists", "OR = odds ratio".
+ABBREVIATION_DEFINED = re.compile(r"^(?:(?=[\w\u2010-]*[A-Z][\w\u2010-]*[A-Z0-9])[\w\u2010-]{2,12}\s*(?:[,:=\u2013\u2014]|\s-)"
+                                  r"\s*[^,;:=]+?[;.]?\s*)+$")
+DEFINITION_WORDS = 12
+
+
+def _definition_only(s: Sentence, paragraph: list[Sentence]) -> bool:
+    """A line that only spells out abbreviations or names a term (an Abbreviations list, a key, keywords): under such
+    a heading, or alone in its paragraph and either an abbreviation with its expansion or a short phrase that ends
+    no sentence ("persons assigned female gender at birth", what is left of a list whose abbreviations a conversion
+    dropped)."""
+    if any(DEFINITION_PART.match(_heading_key(p)) for p in (s.section.split(" > ") if s.section else [])):
+        return True
+    if len(paragraph) != 1:
+        return False
+    words = s.text.split()
+    if ABBREVIATION_DEFINED.match(s.text.strip()) and len(words) <= 3 * DEFINITION_WORDS:
+        return True
+    return len(words) <= DEFINITION_WORDS and not re.search(r"[.!?:][\"\u201d\u2019)*_]*$", s.text.strip())
+
+
 def summary_check(text: str) -> dict[str, object]:
     """Each sentence of the title, the Abstract and the Conclusions against the body sentences closest to it: a claim
     stronger or more general than every one of them, or a scope, limit, null result or evidence status that the
@@ -2214,8 +2239,12 @@ def summary_check(text: str) -> dict[str, object]:
     sents = segment(text)
     headed = any(x.section for x in sents)
     named = _title_sentence(text)
-    summary = ([named] if named else []) + [x for x in sents if _summary_part(x, title, headed)]
-    body = [x for x in sents if _in_body(x, title, headed)]
+    paragraphs: dict[tuple[Optional[str], int], list[Sentence]] = {}
+    for x in sents:
+        paragraphs.setdefault((x.file, x.block), []).append(x)
+    claims = [x for x in sents if not _definition_only(x, paragraphs[(x.file, x.block)])]
+    summary = ([named] if named else []) + [x for x in claims if _summary_part(x, title, headed)]
+    body = [x for x in claims if _in_body(x, title, headed)]
     if not summary or not body:
         raise ValueError("--summary needs a title, an Abstract or Conclusions, and body sections (Results, "
                          "Discussion) under their own headings")

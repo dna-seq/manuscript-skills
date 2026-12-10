@@ -1245,3 +1245,40 @@ def test_a_structured_abstract_counts_the_words_of_all_its_parts(tmp_path: Path)
     # A plain Abstract still ends at the next heading.
     path.write_text("# T\n\n## Abstract\n\nOne two three.\n\n## Introduction\n\nFour five.\n", encoding="utf-8")
     assert scan.scan(path, False, False).abstract_words == 3
+
+
+def test_summary_check_leaves_out_lines_that_only_spell_out_abbreviations():
+    # B21: the Abstract ended in a list of spelled-out abbreviations ("persons assigned female gender at birth"), and
+    # --summary compared each with an unrelated Discussion sentence ("could potentially ... in persons ...").
+    guard = _load("guard_bench", ROOT / "skills/manuscript-prose-edit/scripts/guard.py")
+    text = """# Treatment paths in a cohort
+
+## Abstract
+
+In total, 861 of 1258 persons referred were assigned female gender at birth.
+
+persons assigned female gender at birth
+
+GnRHa: gonadotropin-releasing hormone agonists; GAHT: gender-affirming hormonal treatment
+
+AMAB, persons assigned male gender at birth
+
+## Results
+
+In total, 861 of 1258 persons referred were assigned female gender at birth (68.4%).
+
+## Discussion
+
+Our numbers could potentially be the beginning of an increase in persons assigned female gender at birth
+transitioning back.
+
+## Abbreviations
+
+GAHT, gender-affirming hormonal treatment given to persons assigned female gender at birth.
+"""
+    report = guard.summary_check(text)
+    sentences = [f["sentence"] for f in report["findings"]] + [u["sentence"] for u in report["unmatched"]] + \
+        [n["sentence"] for n in report["no_result"]]
+    assert not [s for s in sentences if "gender at birth" in s and "861" not in s], sentences
+    assert report["summary_sentences"] == 2  # the title and the one claim of the Abstract
+    assert not report["findings"]
