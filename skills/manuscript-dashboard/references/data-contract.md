@@ -50,7 +50,7 @@ findings of its own.
 
 Each finding has `id`, `category`, `section`, `summary`, `severity`, `assessment`, `resolution`,
 `skills` and `evidence`, and in version 2 optionally `stage`, `quote`, `detail`, `action`, `decision`,
-`options` (0.61.0: on a decision only, two to six alternatives, as [stage findings](stage-findings.md#rules) says) and
+`options` (on a decision only, two to six alternatives, as [stage findings](stage-findings.md#rules) says) and
 `sources`. A merge keeps the first merged finding's `options` that has some. Use the category names of [stage findings](stage-findings.md#rules).
 
 - `severity`: `blocker`, `major`, `minor`, `info` or `unknown`, shown as Blocker, Major, Minor, Optional and

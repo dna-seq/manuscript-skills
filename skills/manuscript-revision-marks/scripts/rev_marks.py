@@ -205,7 +205,7 @@ class Code(StrEnum):
     INLINE_AT_LINE_START = "inline-at-line-start"
     INLINE_MARK = "inline-mark"
     UNCLASSIFIED_NAME = "unclassified-name"
-    # The names before 0.19, kept as aliases: a by= name is whoever wrote or approved a round, not a reviewer.
+    # Older names, kept as aliases: a by= name is whoever wrote or approved a round, not a reviewer.
     BAD_REVIEWER = "bad-by-entry"
     ROUNDS_REVIEWERS_MISMATCH = "rounds-by-mismatch"
 

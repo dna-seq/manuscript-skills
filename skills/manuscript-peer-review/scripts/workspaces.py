@@ -542,8 +542,8 @@ def seats(
 
 
 def defender_brief(workspace: Path, files: list[str]) -> str:
-    """The defender brief of references/adjudication.md ("The defender brief"), filled with the workspace and its files.
-    The A3 pilot's coordinator had no brief to give and wrote one from section 5 by hand."""
+    """The defender brief of references/adjudication.md ("The defender brief"), filled with the workspace and its files,
+    so the coordinator never writes one by hand."""
     text = (Path(__file__).resolve().parents[1] / "references" / "adjudication.md").read_text(encoding="utf-8")
     section = re.search(r"^### The defender brief\n(.*?)(?=^#|^[^>\n])", text, re.S | re.M)
     if not section:
@@ -614,8 +614,7 @@ def merge(
     replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.merged.json")] = False,
 ) -> None:
     """The seats' findings.json files as one, WORK/findings.merged.json: each finding and strength with its `seat`,
-    each seat's `report` in `reports`. Ids are kept as written; one without its seat's prefix is listed, to renumber.
-    (The A3 pilot's coordinator wrote this merge itself.)"""
+    each seat's `report` in `reports`. Ids are kept as written; one without its seat's prefix is listed, to renumber."""
     out = work / "findings.merged.json"
     if out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")
@@ -750,7 +749,7 @@ def adjudicate(
     answer's outcome as `defence_outcome` through the id map, its answering text as `defence_quote`, a drafted
     `verdict_evidence`; findings dropped before the defence carry `route: dropped`. Lists what is still to judge (no
     verdict), to narrow (partly answered, confirmed, not narrowed) and to group. Run it again with --replace as the
-    decisions file grows. (The A3 pilot's coordinator wrote this step by hand.)"""
+    decisions file grows."""
     out = work / "findings.adjudicated.json"
     if out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")

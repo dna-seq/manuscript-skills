@@ -50,9 +50,8 @@ the section on an author's **own biomedical or genetic data**. Distinguish:
   (people reading their own genome from a sequencing provider, patients, clinicians), the question is open for that
   group, never dismissed on the scope. Raise it as one problem, `major`, a decision quoting both passages, with two
   options: name only the users the scope covers, or keep the wider group and answer the question for it (the
-  wording, the venue's rule, what the software does for them). On Paper 1 v0.7 the stage dismissed the
-  medical-device question on a research-and-education scope while the paper's first named users were lay people
-  with their own genome; the two co-authors then answered it in opposite directions.
+  wording, the venue's rule, what the software does for them). Which it is stays the authors' choice, and
+  co-authors may answer it in opposite directions.
 
 Use known facts without investigating the author. Ask only unanswered questions that materially change
 an edit or requirement, in a short batch; continue independent work. Neither an accession nor an author

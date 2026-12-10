@@ -1,9 +1,9 @@
 # Stage brief (the template a coordinator fills in for each stage agent)
 
 Each stage of a `manuscript-improve` run that another agent carries out gets this brief, with the `{...}`
-fields filled in and nothing in it paraphrased. A brief the coordinator wrote itself in the Paper 1 v0.6 run
-carried four errors into the run (a wrong finding prefix, evidence as a sentence, proposals without `kind`, a
-report name the host refuses), each found only when the dashboard was assembled hours later. Add the
+fields filled in and nothing in it paraphrased. A brief the coordinator writes itself carries errors into the run
+(a wrong finding prefix, evidence as a sentence, proposals without `kind`, a report name the host refuses), each
+found only when the dashboard is assembled hours later. Add the
 paper-specific facts under "This paper" and the stage's own instructions under "This stage"; keep the rest.
 Panel seats (referees, readers, the defender, critics) never get this brief: theirs is their skill's template.
 

@@ -197,7 +197,7 @@ class Document:
         """Mark an applied edit, newest first: its after-text is found in the text as it stood before the later
         edits, and the words it changed become an edit. An edit a later stage changed again joins that edit.
 
-        A short after-text can occur more than once ("Table S4", a repeated phrase; entropy-age, improve.C50 and C96).
+        A short after-text can occur more than once ("Table S4", a repeated phrase).
         The edit was applied where its before-text stood once, so the occurrence whose words around it match the
         words around the before-text in the original is the one; when no occurrence matches better than the others,
         it is not placed."""

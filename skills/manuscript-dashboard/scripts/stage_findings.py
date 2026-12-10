@@ -8,9 +8,8 @@
         [--head HEAD.md] [--tail TAIL.md] [--heading "## Part 2: what to fix, in order"]
 
 The stage-findings contract (../references/stage-findings.md) asks for every finding twice, in the report's prose
-and in findings.json, with each record's evidence quoted verbatim from that prose; the A3 benchmark pilot's
-coordinator wrote two generators of its own (249 and 214 lines) to keep the two in step (retro R7, R13). Here the
-stage writes ITEMS.yaml once:
+and in findings.json, with each record's evidence quoted verbatim from that prose. Here the stage writes
+ITEMS.yaml once, so no coordinator writes a generator of its own to keep the two in step:
 
     intro: "One paragraph under the heading (optional)."
     findings:

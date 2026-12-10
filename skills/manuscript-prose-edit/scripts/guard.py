@@ -2196,7 +2196,7 @@ def summary_check(text: str) -> dict[str, object]:
                 if lost and lost <= {k for k, _ in keys(stated[(part, x.section)])}:
                     continue  # the part states it once, in another of its sentences
             # A raised claim no body sentence supports is shown beside the closest one only when that one is about the
-            # same thing; else beside none (A3 pilot, R6: "state-of-the-art" beside an unrelated Methods sentence).
+            # same thing; else beside none (never "state-of-the-art" beside an unrelated Methods sentence).
             shown = matches[0] if close else None
             findings.append({"kind": kind, "change": f["change"], "part": part, "section": x.section,
                              "line": x.line, "sentence": x.text, "body_section": shown.section if shown else None,

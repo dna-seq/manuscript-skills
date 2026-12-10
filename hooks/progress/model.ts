@@ -25,7 +25,7 @@ export type RunSkill = {
   issues: (RunRecord & { kind: string; message: string })[]
   changes: RunChange[]
   commands: RunRecord[]
-  // progress records, kept by runs.py from 0.30.0; absent in older runs
+  // progress records, kept by runs.py; absent in older runs
   started_at?: string
   finished_at?: string
   // the stage's newest findings.json, counted by `finish`
@@ -125,7 +125,7 @@ const ASSEMBLY: [string, string][] = [
 ]
 const COORDINATOR = 'manuscript-improve'
 const DASHBOARD = 'manuscript-dashboard'
-// revise/stage-report.md since 0.33; revise/report.md in earlier runs (and their numbered attempts)
+// revise/stage-report.md; revise/report.md in older runs (and their numbered attempts)
 const REVISE_REPORT = /\/revise[^/]*\/(?:stage-)?report[^/]*\.md$/
 const STATUS: Record<string, ManuscriptStageState> = {
   completed: 'done',
@@ -229,7 +229,7 @@ function fromStep(g: Gathered, stage: ManuscriptStage, step: RunStep): Manuscrip
   }
 }
 
-// The newest report a stage registered: stage-report.md (report.md before 0.33), then numbered later attempts.
+// The newest report a stage registered: stage-report.md (report.md in older runs), then numbered later attempts.
 function newestReport(runPath: string, skill: RunSkill): string | null {
   const reports = skill.artifacts.filter(item => item.role === 'report')
   const last = reports.at(-1)
@@ -597,8 +597,8 @@ function alternatives(sentence: string): string[] {
   return options
 }
 
-// The answers the authors can pick for a decision when its findings.json lists no `options` (every run before
-// 0.61.0, and a stage that wrote none): the alternatives the first sentence of its action that lists some names,
+// The answers the authors can pick for a decision when its findings.json lists no `options` (an older run, or
+// a stage that wrote none): the alternatives the first sentence of its action that lists some names,
 // else those of its summary, else the action alone. A sentence ends at a full stop before a capital,
 // outside brackets.
 export function decisionOptions(action: string | null | undefined, summary?: string | null): string[] {
@@ -688,7 +688,7 @@ function decisions(g: Gathered, stages: ManuscriptStage[]): ManuscriptDecision[]
 
 // Each decision's address, the same across refreshes: its run, kind and id, made unique where two share them. Not
 // its stage: once the dashboard's inventory lists the decisions every stage reads "Dashboard", and an address with
-// the stage in it lost every answer given before (0.61.0).
+// the stage in it would lose every answer given before.
 export function decisionKeys(runId: string, list: ManuscriptDecision[]): string[] {
   const seen = new Set<string>()
   return list.map((one, n) => {
@@ -701,7 +701,7 @@ export function decisionKeys(runId: string, list: ManuscriptDecision[]): string[
 
 // The answers with each one this run's list no longer addresses moved to the decision that now holds it: the same
 // id, or the adjudicated decision that links the stage's finding it answered (ST-7 in D3), when that decision has no
-// answer of its own. Answers kept under the addresses of panes before 0.61.0 (run, stage, id) move the same way.
+// answer of its own. Answers kept under older panes' addresses (run, stage, id) move the same way.
 // Null when nothing moves.
 export function carryAnswers(
   view: ManuscriptRunView,

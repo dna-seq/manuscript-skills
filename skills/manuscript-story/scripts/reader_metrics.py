@@ -22,7 +22,7 @@ out, and so are tables, code blocks, images, HTML comments (revision marks inclu
 Figure and table captions are measured separately. A subsection without a recognisable heading takes its
 parent's kind ("4.1 Annotation Speed" under "4. Benchmarking" counts as results).
 
-Numbers in the Results (0.75.0): numbers per 100 words and the share of crowded sentences (more than three numbers,
+Numbers in the Results: numbers per 100 words and the share of crowded sentences (more than three numbers,
 or more than one interval) read harder when they rise in any kind of section but the Methods. Each Results paragraph
 above four numbers per 100 words, with three or more sentences that carry their own numbers (several claims in one
 paragraph), or with a crowded sentence is listed, worst first (`dense_paragraphs` in the JSON; the report shows ten).
@@ -90,10 +90,8 @@ HARDER: dict[str, int | None] = {
 NUMBER_HOME = {"methods"}
 NUMBER_MEASURES = ("numbers_per_100", "crowded_sentence_share")
 
-# Number density in the Results (0.75.0, from the entropy-age paper, whose Results paragraph grew to 1,000 words and
-# about 60 numbers, each claim with its interval list): Anton, 2026-12-02, "we produced a lot of data, but as we do
-# not want to make the reader crazy we have wonderful supplementaries and figures to keep all the data and we focus
-# on meaningful discoveries in the results".
+# Number density in the Results: the figures and the supplement keep all the data, the Results the discoveries
+# that matter, so a paragraph of several claims each with its interval list reads as a table in words.
 CROWDED_NUMBERS = 3     # a sentence with more numbers than this is crowded
 CROWDED_INTERVALS = 1   # and so is one with more intervals than this
 DENSE_PER_100 = 4.0     # a Results paragraph above this many numbers per 100 words is dense

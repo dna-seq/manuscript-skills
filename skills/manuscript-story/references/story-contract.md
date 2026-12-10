@@ -128,13 +128,11 @@ and after.
 
 ## Numbers in the Results
 
-> "we produced a lot of data, but as we do not want to make the reader crazy we have wonderful supplementaries and
-> figures to keep all the data and we focus on meaningful discoveries in the results" (Anton Kulaga, 2026-12-02)
-
-A Results paragraph that reads as a table in words is hard to read: on the entropy-age paper one grew to 1,000 words
-and about 60 numbers, five claims each with its own list of intervals, and passed the story stage because nothing
-measured it. Every interval and robustness variant read as a caveat, so the cheapest edit the guard allowed left
-them all inline. The rule:
+The figures and the supplement keep all the data; the Results keep the discoveries that matter. A Results
+paragraph that reads as a table in words is hard to read: five claims, each with its own list of intervals, can
+grow one paragraph to 1,000 words and about 60 numbers. Every interval and robustness variant reads as a caveat,
+so the cheapest edit the guard allows leaves them all inline, and only a measure (test *Numbers in their place*)
+catches it. The rule:
 
 - **One claim per paragraph** (test *One idea per paragraph*), opened by its headline in plain words.
 - **The headline number with its direction stays** (an effect, a correlation, a count, with n where it matters):

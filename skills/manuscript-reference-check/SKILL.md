@@ -125,8 +125,8 @@ Follow [claim-support.md](references/claim-support.md). In short:
    which run and when. The verdicts are always this run's own. When the cache is new on this machine, index the
    earlier runs of the paper first (`uv run --script scripts/source_cache.py seed EARLIER_RUN...`), and whenever a
    text is read in a browser, keep it for the next run: `source_cache.py save doi:... TEXT.txt --scope excerpt
-   --via browser --url URL --run RUN_ID` (in the Paper 1 v0.6 run, a passage v0.5 had read in the full text was
-   missing, and the stage proposed deleting a word the source supports). `--no-shared-cache` reads afresh.
+   --via browser --url URL --run RUN_ID` (a passage read in full once and not kept goes missing at the next
+   run, and the stage may then propose deleting a word the source supports). `--no-shared-cache` reads afresh.
 4. **Read, then challenge what matters:** `confirmed` needs a verbatim passage that carries the claim as
    written; `partial` supports a weaker or narrower claim (give the narrowed wording); `rejected` means the
    source does not say it or says otherwise; `blocked` means the source text could not be read (paywalled, not

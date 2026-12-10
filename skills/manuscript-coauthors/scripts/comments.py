@@ -40,9 +40,8 @@ the Doc's ids (gdoc_id), so a later pull, by either route, knows each item again
 `import` and `import-gdoc` also say who commented: each commenter's name is mapped to a handle (manuscript-mark-people's
 rules: an alias, an author of the paper by full name or by initials and surname start, else a new handle) and
 written as `by:` on the item or reply. rev-marks.toml is only read: the names it does not list yet are printed as
-`unrecorded`, and `--record-people` adds them to its humans with the name among the handle's aliases (0.74.0, from
-dna-seq/manuscript-skills#6: a pull wrote four names into a paper's file nobody asked it to touch, and the run was
-reverted). --no-people: none of it. A comment or reply that starts with [ai] or [ai:NAME] is an agent's: `ai:` instead of
+`unrecorded`, and `--record-people` adds them to its humans with the name among the handle's aliases (a pull never
+writes a paper's file nobody asked it to touch). --no-people: none of it. A comment or reply that starts with [ai] or [ai:NAME] is an agent's: `ai:` instead of
 `by:`, and such a comment is kept as not-on-point. `add` records nobody.
 
 Ids: C<n> for comments and S<n> for suggested edits, numbered in paper order, continuing past every id
@@ -733,8 +732,8 @@ def merge(ledger_path: Path, found: list[Found], master: Master | None, round_na
                if item.get("by") and item.get("master") == own_master}  # within this Doc only
 
     def loose(date: Any, comment: Any, anchor: Any) -> tuple[str, str]:
-        """The same comment pulled once by each route, from a ledger whose items carry no handle (pulled before
-        0.57.0, or with --no-people): the two routes spell the author differently, so it is known by the minute it
+        """The same comment pulled once by each route, from a ledger whose items carry no handle (an older pull,
+        or one with --no-people): the two routes spell the author differently, so it is known by the minute it
         was written and its first words (a suggestion, which has none, by its anchor's)."""
         words = " ".join(str(comment or "").split())[:40] or " ".join(str(anchor or "").split())[:40]
         return (str(date or "")[:16], words.casefold())
@@ -944,7 +943,7 @@ class Masters:
         self.released: dict[Path, Path | None] = {}
 
     def as_circulated(self, path: Path) -> Path:
-        """A round worked in place (the old and the new round are one file, issue #7): the old side is the master as
+        """A round worked in place (the old and the new round are one file): the old side is the master as
         the co-authors got it, at the round's last circulated commit, as `rounds.py sync` reads it; else the file."""
         key = path.resolve()
         if key not in self.released:

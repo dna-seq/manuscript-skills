@@ -64,8 +64,7 @@ A fourth seat reads sentence by sentence, beside the panel and in every manuscri
    Results-like sections (Sections 2 to 4 of most papers; the authors may name others) every sentence, in order,
    and lists each sentence it could not restate in its own words, quoted, with the problem: a term before its
    definition, a sentence it could not parse, a number that sets a rule with no reason given, a sentence with no
-   link to the one before, or anything else that stopped it, with why. On Paper 1 v0.7 one such co-author left 27
-   comments of these kinds that no stage had caught ([the gap report](../../../docs/coauthor-gaps-2026-11.md)).
+   link to the one before, or anything else that stopped it, with why. No other seat or stage catches these.
    `scripts/comprehension.py prepare PAPER --into RUN/manuscript-story/comprehension [--section 2 ...]` writes its
    folder (the sections, its brief, nothing else) and `check .../answer.json --out RUN/manuscript-story/comprehension.json
    --start N` refuses an answer that skipped a section or quotes words the paper lacks, and drafts each stop as a
@@ -166,8 +165,8 @@ there.
   ([story-tests.md](story-tests.md)), which looks in the rest of the paper for the reason the paragraph is
   there. A topic the readers did not expect is a finding even when the reason sits in a later section: they
   met the topic before the reason. Their silence is not a pass: a reader whom the Abstract has told about a
-  topic does not stop when the Introduction turns to it without saying why (on Paper 1 v0.6 seven readers
-  read past the turn to longevity, two of them told to note exactly that), so the story test reads every
+  topic does not stop when the Introduction turns to it without saying why (readers told to note exactly
+  that read past such a turn), so the story test reads every
   paragraph break whatever the panel reported.
 - Never average, count votes or turn the answers into a score.
 

@@ -344,17 +344,15 @@ text says so. One that names the case and not its consequence ("a GRCh37 file wo
 without a warning"; "an indel written differently is not matched") is a problem, `minor`, asking for the
 consequence in one clause (wrong scores for every variant whose position moved; a missed variant counted as
 absent), from the paper's own results or code where they show it; a cost only the authors can size is the
-proposal's question, never a guess. On Paper 1 v0.7 a co-author asked "how bad is that?" and "is that a problem?" of
-two such sentences.
+proposal's question, never a guess. Without it a reader is left asking "how bad is that?"
 
 **A claim you could not check is a problem, not only a line in the report.** A load-bearing claim (Step 2's) or a
 claim of what the software does or works with that no check of this run could confirm (a client list nobody tried,
 a feature the code does not show, "both engines compute the same score" with no pointer to where it is shown) is
 raised as a problem, `major` for a load-bearing claim, else `minor`, quoting it, saying what was tried and asking
 for one of: where the paper or its supplement shows it, a narrower wording (the clients tested, "designed to"), or
-removal. Listing it only under what could not be checked left it to reach the co-authors on Paper 1 v0.7 (the stage
-listed the claim about one client among its unrun checks and raised nothing). A check that could not run for want
-of access (a paywalled source, a server offline) stays in that list.
+removal. A claim listed only under what could not be checked reaches the co-authors unanswered. A check that could
+not run for want of access (a paywalled source, a server offline) stays in that list.
 
 **Each detail in its section.** A claim reads differently where it stands: a speed-up in the Introduction
 without the setup that makes it fair, or a classifier's accuracy that only Methods report, misleads a reader or

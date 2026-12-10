@@ -129,9 +129,8 @@ an option for the authors.
     reader holds one number per claim. Fix as the contract's "Numbers in the Results" says: one claim per paragraph,
     the headline number and its direction kept, intervals, robustness variants and per-series numbers moved to a
     figure, a table or the supplement with a pointer, side analyses in one short paragraph or the supplement.
-    Never compress instead (test *Accretion* and deslop's K2): a packed sentence is harder than a long one. Anton:
-    "we have wonderful supplementaries and figures to keep all the data and we focus on meaningful discoveries in
-    the results".
+    Never compress instead (test *Accretion* and deslop's K2): a packed sentence is harder than a long one. The
+    figures and the supplement keep all the data; the Results keep the discoveries that matter.
 
 ## Sources
 

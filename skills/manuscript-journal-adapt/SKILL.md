@@ -112,8 +112,7 @@ that by itself does not meet them under most definitions (testing the software, 
 samples, proofreading, funding acquisition alone) is raised as a decision, `major`, quoting it, with two options:
 name what else that person did that meets the criteria, or move them to the Acknowledgements. Which it is stays the
 authors'; the stage never removes an author or credits work nobody named. Asking for CRediT roles is not that
-check: on Paper 1 v0.7 the stage asked for the format, and a co-author asked whether testing the software and
-giving a genome make one an author. Separate requirements for
+check: it asks for the format, not whether each listed contribution makes one an author. Separate requirements for
 initial submission from those for revision or acceptance; use free-format submission when allowed. When
 the venue's page does not say what counts toward a word limit (abstract headings, the Contact line,
 tables, figure legends), give the count both ways and say which one the page leaves open. This

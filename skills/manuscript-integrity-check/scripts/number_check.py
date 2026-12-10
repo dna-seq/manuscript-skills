@@ -1631,7 +1631,7 @@ CONSTANT = re.compile(
     r"\b(?:threshold|cut-?off|cutoff)\s+(?:of\s+|at\s+|=\s*)?\d+(?:\.\d+)?|\bscaled by\s+(?:a factor of\s+)?\d+(?:\.\d+)?|"
     r"\bweight(?:ed)?\s+(?:of|by)\s+\d+(?:\.\d+)?|\b\w+\s+(?:labels|categories|classes|bins|tiers|levels)\s+(?:are\s+|were\s+)?"
     r"(?:mapped|grouped|collapsed|merged)\s+(?:to|into|onto)\b|"
-    # Training constants (the A3 pilot, a segmentation network, found none of its own): a learning rate, momentum,
+    # Training constants (a network's settings, otherwise none found): a learning rate, momentum,
     # batch size, dropout, weight decay, a count of iterations or trials, a value "set to" a number.
     r"\b(?:learning rate|momentum|batch size|dropout(?: rate)?|weight decay|patience|temperature|margin)\s+"
     r"(?:of\s+|=\s*|was\s+|is\s+)?[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?|\blr\s*=\s*[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?|"

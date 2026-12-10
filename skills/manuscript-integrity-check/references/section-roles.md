@@ -47,7 +47,7 @@ from a cleaned copy of the Catalog, places each within a reference population â€
 never the contribution itself or a feature's heading: the cleaning is how the tool works (Methods), and the data
 are someone else's contribution.
 
-Paper 1 of Just-DNA-Lite (v0.6, 28 October 2026) shows the drift and its repair. Its first Key feature was "A
+An example of the drift and its repair, from a genomics software paper. Its first Key feature was "A
 cleaned PGS Catalog, ready to use": a Parquet mirror, normalized genome-build labels, parsed performance metrics,
 860 scores withheld and 847 of them for failing a scale check. The repaired item is "Polygenic scores with the
 context to read them": the engine computes the Catalog's models and adds ancestry, an ancestry-matched percentile,

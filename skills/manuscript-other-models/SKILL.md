@@ -49,8 +49,8 @@ model to use unless they choose another. Run `check` once before the first seat 
 - **A model refused**: Codex answers "not supported when using Codex with a ChatGPT account" both for a CLI
   too old for the model and for a sign-in that is not offered it, so never fall back to an older model it
   lists. First update Codex CLI (`codex update`, or the package manager it came from; its list of models is
-  rewritten by the new version) and run `check` again: on 28 October 2026 an outdated CLI was refused
-  GPT-6.1-Sol on a work workspace, and the updated one accepted it. If it is still refused, look at the
+  rewritten by the new version) and run `check` again: an outdated CLI can be refused a model that the updated
+  one accepts on the same workspace. If it is still refused, look at the
   sign-in `check` reports: Codex offers a personal ChatGPT plan fewer and older models than a work (business
   or enterprise) workspace, so where the authors have one they sign in to it themselves (`codex logout`, then
   `codex login`, choosing the work workspace). A weaker model is the authors' choice, made knowingly.

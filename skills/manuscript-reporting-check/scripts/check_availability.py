@@ -1881,9 +1881,8 @@ RELEASE_CLAIM = re.compile(r"\b(?:we (?:release|provide|share|publish|make avail
 
 
 def _abstract_releases(lines: list[str], abstract: Optional[tuple[int, int]]) -> Optional[str]:
-    """The Abstract's words that offer data or a resource as released now, if any. The A3 pilot's Abstract offered a
-    hand-labelled dataset while its Data availability statement named nothing; the check filed that under "once the
-    code is final"."""
+    """The Abstract's words that offer data or a resource as released now, if any. An Abstract that offers a dataset makes a
+    Data availability statement that names nothing a current problem, not one for "once the code is final"."""
     if not abstract:
         return None
     m = RELEASE_CLAIM.search(" ".join(lines[abstract[0]:abstract[1]]))

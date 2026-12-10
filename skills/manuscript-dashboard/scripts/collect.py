@@ -75,7 +75,7 @@ SKIP = re.compile(r"^(?:findings|merges)(?:\.\d+)?\.json$")
 # Peer review keeps every finding three times (merged, adjudicated, and the check of each): the merged file is
 # what the referees proposed, so it alone counts as raw signals.
 PEER_SIGNALS = re.compile(r"^findings\.merged(?:\.\d+)?\.json$")
-OWN = {"manuscript-dashboard", "manuscript-visualize"}  # this skill, and its name before 0.10.0 in older runs
+OWN = {"manuscript-dashboard", "manuscript-visualize"}  # this skill, and its former name in older runs
 CHANGE_FIELDS = ("id", "kind", "section", "summary", "status", "finding_ids", "before", "after", "anchor", "why", "comment",
                  "evidence", "document")
 REV_MARKS = Path(__file__).resolve().parents[2] / "manuscript-revision-marks" / "scripts" / "rev_marks.py"

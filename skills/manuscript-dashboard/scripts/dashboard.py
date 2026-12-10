@@ -1467,7 +1467,7 @@ def claim_movements(original: str, proposed: str, requested: Path | None) -> dic
         checked = {"findings": []}
     summary = []
     for f in checked["findings"]:
-        paired = f["body_sentence"] is not None  # none when no body sentence is about the same thing (guard, R6)
+        paired = f["body_sentence"] is not None  # none when no body sentence is about the same thing (guard)
         item = {"kind": f["kind"], "where": guard._summary_place(f, title), "sentence": f["sentence"],
                 "body": (guard._section({"section": f["body_section"]}, title) + f" (line {f['body_line']})"
                          if paired else "no sentence about the same thing"),

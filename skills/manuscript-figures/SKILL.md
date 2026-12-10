@@ -125,8 +125,7 @@ for the supplement's items:
   that is true for the authors and opaque to a reader ("Only a dot's horizontal position is data", "height is the
   curve") is a problem, Figures and tables, `minor`, quoting it, with a rewrite that names the axis or mark and what it
   shows; so is a feature the eye goes to that no sentence explains (one model's points standing apart from the
-  rest). On Paper 1 v0.7 a co-author stopped at three caption sentences the stage had checked only for their
-  facts.
+  rest). Checking a caption only for its facts misses the sentences a reader stops at.
 - **The space it takes** ([checklist](references/figure-review.md#the-space-it-takes)): the empty share and
   the cut size the inventory measured; for a figure across the page, whether `column.png` reads in one
   column; legends and axis titles repeated across panels; figures of the same runs or samples on a shared

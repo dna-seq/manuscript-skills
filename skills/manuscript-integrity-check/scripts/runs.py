@@ -113,8 +113,8 @@ ROLES = {role.value for role in Role}
 # Outputs of a simulated reader, referee, quick-pass seat or defender: each records how it ran (project-workflow.md,
 # "Independent readers and referees").
 PANEL = {'reader', 'referee', 'seat', 'defence', 'critic'}
-# A stage's report: stage-report.md since 0.33 (Claude Code refuses a delegated agent's Write of a Markdown file whose
-# name starts with "report"), report.md in earlier runs.
+# A stage's report: stage-report.md (Claude Code refuses a delegated agent's Write of a Markdown file whose
+# name starts with "report"), report.md in older runs.
 REPORT_NAMES = ('stage-report.md', 'report.md')
 
 
@@ -597,7 +597,7 @@ def dashboard_shows(run: Path, data: dict[str, Any]) -> set[tuple[str, str]]:
         listed = None
     if not isinstance(listed, dict):
         return set()
-    # a dashboard rendered on Windows before 0.70.0 wrote its paths with "\\"
+    # an older dashboard rendered on Windows wrote its paths with "\\"
     return {(posixpath.normpath(f"manuscript-dashboard/{path.replace(chr(92), '/')}"), sha) for path, sha in listed.items()}
 
 
@@ -1411,7 +1411,7 @@ def deliver(made: Path, folder: Path, name: str, label: str, replace: bool, stam
 
 
 def report_of(run: Path, data: dict[str, Any], skill: str) -> Path:
-    """The registered report of a skill in this run: SKILL/stage-report.md (SKILL/report.md in runs before 0.33),
+    """The registered report of a skill in this run: SKILL/stage-report.md (SKILL/report.md in older runs),
     else the last report registered."""
     try:
         skill_name(skill)

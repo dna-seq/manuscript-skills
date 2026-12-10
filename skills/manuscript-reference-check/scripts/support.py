@@ -299,7 +299,7 @@ def secondary_markers(context: str) -> list[str]:
 # --------------------------------------------------------------------------------------------------
 
 SCI_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)x10(-?)(\d+)\b|(?<![\w.])(\d+(?:\.\d+)?)e(-?)(\d+)\b")
-# "3D" and "2d" name dimensions, not numbers the passage must hold (the A3 pilot: "3" flagged from "3D").
+# "3D" and "2d" name dimensions, not numbers the passage must hold.
 NUM_RE = re.compile(r"(?<![\w.])(?<![a-z]-)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?!\d)(?![dD](?![A-Za-z]))")
 CITATION_MARKERS = [
     re.compile(r"\[\s*\d+(?:\s*[-\u2013,]\s*\d+)*\s*\]"),                               # [3], [3-5], [3, 7]
@@ -1005,7 +1005,7 @@ def estimate(meta: dict[str, Any], results: list["ClaimResult"]) -> dict[str, An
 def fetch_sources(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True) -> list[dict[str, Any]]:
     """Each distinct source of the claims file, read into the cache with nothing checked: where its text is, how much
     of the work it holds, or why there is none. The claims may have no quote yet: the texts are read first, the
-    passages copied from them after (A3 pilot, R14: the agent ran the gate once empty to fill the cache)."""
+    passages copied from them after, so no agent runs the gate empty to fill the cache."""
     claims, base = load_claims(claims_path)
     fetch = Fetcher() if online else None
     sources: dict[str, dict[str, Any]] = {}

@@ -1,6 +1,6 @@
 # Stage findings: the file every skill writes for the dashboard
 
-Besides its report for the authors (`stage-report.md`; `report.md` in runs before 0.33), each finding-producing skill in a run writes
+Besides its report for the authors (`stage-report.md`; `report.md` in older runs), each finding-producing skill in a run writes
 `findings.json` in its own run folder, `RUN/<skill>/findings.json`, even when it found nothing (an empty
 `findings` list with what it covered, and `not_checked` for what it could not). `runs.py validate --final`
 refuses a finished stage without it. `scripts/collect.py` merges these into one inventory, so a
@@ -50,8 +50,8 @@ the next attempt (`findings.2.json`), never in a registered file.
 Write each finding once: `uv run --script ../manuscript-dashboard/scripts/stage_findings.py ITEMS.yaml --run RUN
 --skill SKILL --paper PAPER.md [--head HEAD.md] [--tail TAIL.md]` writes the report's list of findings (by stage,
 another check's points apart, what was set aside and not checked) and `findings.json` from one items file, each
-record's evidence the report's line that states it, and refuses a quote the manuscript lacks before writing (the
-A3 benchmark pilot's agent wrote its own 249-line generator for this). The report's other prose goes in the head
+record's evidence the report's line that states it, and refuses a quote the manuscript lacks before writing; never
+write a generator of your own for this. The report's other prose goes in the head
 and the tail.
 
 ## Rules
@@ -108,7 +108,7 @@ and the tail.
   (a change of direction, which figures the paper has, a venue's rules before the choice, new analyses or
   data, a fact only they have, a policy conflict) and the choice between more evidence and a narrower
   claim. A correction the evidence settles is not a decision, and neither is a failed check.
-- `options` (0.61.0), on a `decision: true` finding that offers a choice: two to six alternatives, each one sentence
+- `options`, on a `decision: true` finding that offers a choice: two to six alternatives, each one sentence
   that says the whole change on its own, as an instruction ("Keep the paragraph with the bridge (ST-C1)", "Cut it to
   one sentence beside the downloads, the rest to the supplement", "Leave the MCP server out until it has users").
   Each becomes its own button in the Decisions pane and a numbered line in the To-do tab and the reviews, so the

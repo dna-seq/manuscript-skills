@@ -5,8 +5,8 @@
 """Can a scientist from outside the field follow the paper, sentence by sentence?
 
 Co-authors from outside a paper's sub-field stop where its own readers read past: a term used before the paper
-defines it, a sentence they cannot parse, a number given without its reason (Paper 1 v0.7: 27 such comments from one
-co-author, three on passages the run itself wrote, none caught). The story panel reads for the story, the prose
+defines it, a sentence they cannot parse, a number given without its reason, also on passages a run itself wrote. The story
+panel reads for the story, the prose
 stage reads only what it edits and the re-check asks whether an edit is accurate, not whether it reads. This script
 gives that reading its material and holds it to its contract:
 
@@ -23,10 +23,10 @@ spelled out (the Abstract counted on its own, as journals count it), dense sente
 numbers that set a rule (a threshold, a window, "at least nine") with no reason, reference or citation in their
 sentence or the next. Each is a place to read, never a finding by itself. A note before the Abstract (a draft note,
 a statement of how two papers divide the work) is read as the body is, its abbreviations counted on their own: a
-co-author reads it first, and on Paper 1 v0.7 one read it as the paper's only statement of that division. Title,
+co-author reads it first and may take it as the paper's only statement of that division. Title,
 author lines and affiliations are not read. `--before ORIGINAL` marks each item the original also had
 (`in_original`); `--check` exits 1 while any abbreviation is listed, which manuscript-improve uses to finish the
-spelling-out a fix began (Paper 1 v0.7's fix spelled out VCF in the Abstract and stopped there).
+spelling-out a fix began (spelling a term out in the Abstract alone is not enough).
 
 `passages` lists what a revision wrote that is longer than a sentence: each paragraph of the corrected version with
 two or more sentences the original lacks. Those are the passages a run writes for its own referees, which nobody

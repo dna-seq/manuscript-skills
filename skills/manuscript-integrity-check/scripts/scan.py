@@ -499,8 +499,8 @@ MODEL_VERSION = re.compile(
     re.IGNORECASE,
 )
 
-# A DOI may hold a balanced pair of brackets (10.1016/s0031-8914(34)80259-5, Physica 1934): the pilot's scan cut it
-# at "(" and reported a correct DOI as unresolvable. A bracket that closes one opened before the DOI still ends it.
+# A DOI may hold a balanced pair of brackets (10.1016/s0031-8914(34)80259-5, Physica 1934): cut at "(",
+# a correct DOI reads as unresolvable. A bracket that closes one opened before the DOI still ends it.
 DOI_BODY = r"[^\s\"<>()\],;]+(?:\([^\s()\"<>]*\)[^\s\"<>()\],;]*)*"
 DOI_RE = re.compile(rf"\b(10\.\d{{4,9}}/{DOI_BODY})", re.IGNORECASE)
 PMID_RE = re.compile(r"\bPMID:?\s*(\d{1,9})\b", re.IGNORECASE)
@@ -528,7 +528,7 @@ NUMERIC_CITE_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
 
 def _value_list(line: str, m: re.Match) -> bool:
     """A bracketed list of values, not citations: "[128, 128, 128]" (a number repeated), "[[7], [1], [1]]" (brackets
-    inside brackets), "size: [64, 64]" or "= [3, 4, 12]". The A3 pilot read crop sizes as a citation of reference 128."""
+    inside brackets), "size: [64, 64]" or "= [3, 4, 12]", such as crop sizes, never a citation of reference 128."""
     numbers = re.findall(r"\d+", m.group(1))
     if len(numbers) != len(set(numbers)):
         return True

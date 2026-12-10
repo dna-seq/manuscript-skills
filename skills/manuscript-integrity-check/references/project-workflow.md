@@ -126,7 +126,7 @@ run from `runs.py` commands by itself; the call makes sure it opens wherever the
 
 Write conclusions, checks and failed attempts under `RUN/SKILL/`, not in a disposable scratch folder.
 Each skill gets a generated `README.md` linking its evidence and showing its status. Save the actual
-author-facing report as `stage-report.md` (runs before 0.33 used `report.md`; read either). Only the
+author-facing report as `stage-report.md` (older runs used `report.md`; read either). Only the
 skill-root `README.md` is reserved, and no file a delegated agent writes is a Markdown file whose name starts with
 `report`, `summary`, `findings` or `analysis` ([why](#files-a-delegated-agent-cannot-create)); source READMEs can be retained under evidence subfolders. Beside the report, write the same
 findings as `findings.json` ([stage findings](../../manuscript-dashboard/references/stage-findings.md)):
@@ -243,16 +243,16 @@ another's write before it reports the run busy (exit 3), so a stage need not ret
 records the plugin the run's scripts come from (`plugin`: version, and in a git checkout its commit and
 whether files differ from it); when a stage finishes on another, `finish` records it as an issue on that
 stage. Run a whole run from one installed or tagged copy of the plugin, and change the plugin in another
-checkout or a worktree: in the Paper 1 v0.6 run, other sessions committed to the checkout the run used, and
-the record format changed under the story stage.
+checkout or a worktree: a commit to the checkout a run uses can change the record format under a stage that is
+still running.
 
 ### Files a delegated agent cannot create
 
 Claude Code's Write tool refuses a delegated agent (a subagent) any Markdown file whose name starts with
 `report`, `summary`, `findings` or `analysis`, in any case: `report.md` and `report.2.md` included ("Subagents
 should return findings as text, not write report files"). There is no setting for it. That is why a stage's
-report is `stage-report.md` and a reader's answer `answer.md`: in the Paper 1 v0.6 run, every one of 14
-delegated agents lost a turn and resent its whole report when `report.md` was refused. Name every file a
+report is `stage-report.md` and a reader's answer `answer.md`: a delegated agent refused `report.md` loses a
+turn and resends its whole report. Name every file a
 delegated agent writes accordingly (`skeptic-report.md`, `check.md`, `guard.md` are fine). When some other
 host refuses a report file anyway, the agent returns the finished report as text, or leaves it in scratch, and
 the coordinator saves it unchanged under the stage's folder and records an issue saying so; it never rewrites
@@ -272,8 +272,8 @@ coordinator instead of reading the paper. These rules hold in every skill that r
    [manuscript-other-models](../../manuscript-other-models/SKILL.md)' `models.py run` on the host's own CLI
    (`models.py run claude --workspace WS --brief BRIEF --model <the host's model id>` in Claude Code;
    `run codex` in Codex), in a copy of its workspace outside every project. A host's own subagent is not
-   enough: it starts with the authors' standing instructions and the project's memory, and in the Paper 1
-   v0.6 run the sceptical referee left out an objection "following the user's memory rule". The separate
+   enough: it starts with the authors' standing instructions and the project's memory, and a referee that
+   reads them may leave out an objection to follow a memory rule. The separate
    session leaves both out, and the authors' plugins with them (Claude Code reads no user settings, Codex no
    user config); its `seat-run.json` says what reached it (`standing_instructions`). Only when that cannot run
    here (the CLI missing or refused, its usage limit reached, a sandbox without network) does a seat run

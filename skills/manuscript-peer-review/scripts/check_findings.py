@@ -402,8 +402,7 @@ _LINTS = {
                  "The concern asks for new work. Confirm that the claim needs it, and offer narrowing the claim "
                  "as the cheaper alternative."),
     # An objection to the work being simple: "too simple", "simplistic", "a trivial extension", "the method
-    # is trivial". Not "near-trivial scores" or "non-trivial", which describe results, not the contribution
-    # (smoke run on Paper 2, 2026-10-15).
+    # is trivial". Not "near-trivial scores" or "non-trivial", which describe results, not the contribution.
     "simplicity": (re.compile(
         r"\btoo simple\b|\b(?:overly|rather|fairly|quite) simple\b|\bsimplistic\b"
         r"|(?<![-\w])trivial\s+(?:extension|contribution|method|approach|tool|idea|change|modification|"
@@ -632,7 +631,7 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
     prior = f.get("prior_work")
     cue = _PRIOR_WORK_CUE.search(concern)
     needs_prior = bool(cue) or f.get("external_claim") is True
-    # Say which words read as a claim about prior work, so the seat can reword them or set external_claim (A3 pilot, R10).
+    # Say which words read as a claim about prior work, so the seat can reword them or set external_claim.
     read_as = f" (read from \"{cue.group(0)}\")" if cue else " (external_claim is true)"
     if prior is not None:
         if not isinstance(prior, list):
@@ -1103,8 +1102,8 @@ def check(data: Any, manuscript: Path, supplements: Optional[list[Path]] = None,
     # pass, or a file from before referees gave recommendations, has none at all.
     writers = sorted(set(panel) | {s["seat"] for s in strengths if _nonempty_str(s.get("seat"))})
     missing = [s for s in writers if s not in written] if reports else []
-    # One journal under two spellings ("eLife", "elife") is one venue: the A3 pilot's champion wrote it in lower case
-    # and every referee then seemed to have skipped the other spelling's recommendation.
+    # One journal under two spellings ("eLife", "elife") is one venue; otherwise a champion who writes it in lower
+    # case makes every referee seem to have skipped the other spelling's recommendation.
     spelled: dict[str, str] = {}
     for r in reports:
         for rec in r["recommendations"]:

@@ -148,8 +148,8 @@ update says so and that the run will cost several times more, and the run goes o
 **Keep the length in view.** The run records the manuscript's length when it starts and after each stage
 that edits (`runs.py finish`, and `stage --name revise`): the words of the running text up to the references,
 with the change since the run began, in the run index. Under `edits: apply` the stages add conditions, leads,
-subsections and examples that each have their reason; together they took Paper 1 v0.6 from about 6,880 to 7,470
-words, further from every venue's limit, and the re-check rated the length problem worse. So an addition that
+subsections and examples that each have their reason; together they can add several hundred words, take the
+paper further from every venue's limit and make the length problem worse. So an addition that
 no confirmed finding and no requirement every venue shares asks for comes with a cut of about its size in the
 same section, or stays a proposal; each editing stage's summary gives its change in length; and the run's
 summary gives the length before and after and, where a journal is chosen or the ladder's tightest limit is
@@ -287,8 +287,8 @@ inventory, so the end of a run goes in this order:
    folder.
 
    Within the same stage, the passages the run wrote are read from outside the field. The re-check asks whether an
-   edit is accurate, not whether a reader can follow it, and on Paper 1 v0.7 three passages written for the
-   simulated referees were accurate and could not be followed by a co-author outside the sub-field. A fresh agent,
+   edit is accurate, not whether a reader can follow it, and a passage written for the simulated referees can be
+   accurate and still lose a co-author outside the sub-field. A fresh agent,
    the story stage's scientist from outside the field, reads each paragraph of the corrected version with two or
    more new sentences (from this skill's folder):
 
@@ -310,8 +310,8 @@ inventory, so the end of a run goes in this order:
    version still uses before it is spelled out (the note before the Abstract, the Abstract and the body each counted
    on their own). Spell each out at its first use as a recorded routine edit, from the paper's own definition, and
    rebuild, until it exits 0; an abbreviation every reader of the paper's field knows may be passed with `--known`,
-   named in the stage's note. On Paper 1 v0.7 the fix spelled out VCF in the Abstract and stopped there, and both
-   co-authors asked for the rest.
+   named in the stage's note. Spelling out only the Abstract's first use is not enough: readers of the body ask for
+   the rest.
 8. Render the dashboard and the Word file from the same attempts.
 9. Write the summary, run the smell check on it and register it; `finish` every stage, run
    `validate --final`, then `runs.py handover` (between `stage --name handover --status running` and
@@ -323,8 +323,8 @@ statement for a journal not yet chosen, a proposal whose substance is a fact onl
 claim restored after the guard); and an anchor for an addition its stage left without one. A proposal held because
 it moves text (a paragraph swapped, a section reordered) that also brings a term's definition before its first use is
 split first: the definition at the first use is a routine edit of its own, applied and recorded, and only the move is
-held. Defining a term asks no decision, and on Paper 1 v0.7 two held moves carried the only definitions of the terms
-both co-authors then asked about. Every key is optional; revise.py refuses any other key or shape and says what the
+held. Defining a term asks no decision, and a held move may carry the only definition of a term readers will ask
+about. Every key is optional; revise.py refuses any other key or shape and says what the
 file should hold:
 
 ```json
