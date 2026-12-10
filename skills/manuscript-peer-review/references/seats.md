@@ -106,6 +106,9 @@ pass.
 - Is each check of confounding made for every analysis that carries a claim (a subgroup, a deconvolution, a
   sensitivity analysis, a secondary cohort), not only the headline one? The paper's own tables of association between
   factors are where to look.
+- For every score the paper reports or correlates with (a predicted sensitivity, a risk score, an index, a model's
+  output), does the text say what it is, its scale, and which direction is better? Without that, a correlation's
+  sign cannot be read.
 - When the paper proposes a new metric, score or criterion, does it show what that adds over the measures it is
   built from or correlates with, that it is stable across the groups it is applied to, and how its cut-offs were
   chosen?
@@ -144,6 +147,9 @@ Judges whether another group could repeat the work from what is written and rele
   outermost 1 %, a penalty of 0.9. Is the reason given (a source, a pilot, a sensitivity analysis, "chosen by hand"
   said plainly), and would another value change the result? A value stated so the work can be repeated, with no
   reason, still leaves a reader unable to judge it.
+- When the work's product is curated or derived data (a database, an atlas, harmonised matrices, trained models, a
+  benchmark set), is that product itself archived with a persistent identifier, apart from any web site or API that
+  serves it? Raw inputs with accessions and a live service are not the product's archive.
 - How complete is each curated resource the work builds or ships (a module, a panel, a gene or variant list, a
   subset of a database), against the source it was drawn from, and does the text say how items were chosen and
   what was left out? A module of 27 variants for a disease whose catalogue holds thousands needs its selection
