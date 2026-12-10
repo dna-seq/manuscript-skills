@@ -976,3 +976,24 @@ def test_b1_a_source_past_its_budget_is_named_with_how_long_it_took(tmp_path: Pa
     texts = support.read_sources(["doi:10.1/x"], tmp_path, fetch, tmp_path, False, budget=0.5, workers=1)
     reason = texts["doi:10.1/x"][1].reason
     assert "doi:10.1/x" in reason and "more than its 0.5 seconds" in reason and "stopped after" in reason
+
+
+def test_b1_a_finding_id_named_in_another_findings_text_is_replaced_in_the_defenders_copy():
+    merged = {"findings": [
+        {"id": "EV-1", "concern": "The interaction is read at a 90% level.", "quote": "see Table EV-9"},
+        {"id": "SK-4", "concern": "As EV-1 says, and as SK-4 adds, the gap rests on p = 0.066.",
+         "change_my_mind": "A test that answers EV-1 and SK-9."},
+        {"id": "SK-9", "concern": "Repeated measures are counted as independent (see EV-1, SK-4).",
+         "quote": "The p for EV-1 was 0.04."},
+    ]}
+    replaced: list[dict] = []
+    packet, mapping, _, warnings = workspaces.defence_packet(merged, {}, 7, {}, replaced)
+    text = " ".join(str(v) for f in packet for k, v in f.items() if k != "quote")
+    assert "EV-1" not in text and "SK-4" not in text and "SK-9" not in text
+    by_original = {mapping[f["id"]]: f for f in packet}
+    assert by_original["SK-4"]["concern"] == "As another concern says, and as this concern adds, the gap rests on p = 0.066."
+    assert "(see other concerns)" in by_original["SK-9"]["concern"]
+    assert by_original["SK-9"]["quote"] == "The p for EV-1 was 0.04."  # the paper's words are never rewritten
+    named = {r["original"]: r["named"] for r in replaced}
+    assert named == {"SK-4": ["EV-1", "SK-4", "SK-9"], "SK-9": ["EV-1", "SK-4"]}
+    assert not any("names" in w for w in warnings)

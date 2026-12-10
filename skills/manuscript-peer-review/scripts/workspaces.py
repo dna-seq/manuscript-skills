@@ -54,8 +54,10 @@ defence (`route: dropped`, or --drop), in an order shuffled with a seed (--seed;
 file's contents), renumbered D1, D2 ..., with only what the defender may see: location, kind, quote,
 looked_in, source (renamed to the workspace's file name), concern, claim, consequence, change_my_mind and each
 prior work's citation and identifier. No seat, severity, group, criterion, route, cost or norm_source, and no
-`venue.md`. WORK/defence-ids.json maps each D id to the original id and lists what was dropped. A text that
-still names a seat or an original id is listed under warnings for the coordinator to look at.
+`venue.md`. WORK/defence-ids.json maps each D id to the original id and lists what was dropped. An original id
+named inside a finding's text (outside its quote of the paper) is replaced with "another concern" ("this concern"
+for its own), each replacement listed under `replaced_ids`; a text that still names a seat is listed under warnings
+for the coordinator to look at.
 
 A workspace that exists is never written over: the next attempt goes to SEAT.2 (with briefs/SEAT.2.md),
 defender.2 and defence-ids.2.json. For the same seats on another model (manuscript-other-models), --suffix @codex
@@ -430,8 +432,43 @@ def domain_questions(modules: list[str]) -> str:
 
 # ------------------------------------------------------------------------------------------- the defender's findings
 
+UNSPOKEN_FIELDS = ("quote", "source")  # the paper's words and a file name: never rewritten
+
+
+def unname_ids(answer: dict[str, Any], ids: set[str], own: str) -> list[str]:
+    """Replace each original finding id named in the answer's own words with "another concern" ("this concern" for
+    its own id), so the defender cannot tell whose finding it is; the ids replaced, in order."""
+    replaced: list[str] = []
+
+    def swap(text: str) -> str:
+        def one(m: re.Match[str]) -> str:
+            if m.group() not in ids:
+                return m.group()
+            replaced.append(m.group())
+            return "this concern" if m.group() == own else "another concern"
+        text = ORIGINAL_ID.sub(one, text)
+        return re.sub(r"another concern(?:(?:,\s*|\s+and\s+|\s*/\s*)another concern)+", "other concerns", text)
+
+    def walk(value: Any) -> Any:
+        if isinstance(value, str):
+            return swap(value)
+        if isinstance(value, list):
+            return [walk(v) for v in value]
+        if isinstance(value, dict):
+            return {k: walk(v) for k, v in value.items()}
+        return value
+
+    for key in list(answer):
+        if key not in UNSPOKEN_FIELDS and key != "id":
+            answer[key] = walk(answer[key])
+    return list(dict.fromkeys(replaced))
+
+
 def defence_packet(merged: dict[str, Any], drops: dict[str, str], seed: int,
-                   names: dict[str, str]) -> tuple[list[dict[str, Any]], dict[str, str], dict[str, str], list[str]]:
+                   names: dict[str, str], replaced: Optional[list[dict[str, Any]]] = None
+                   ) -> tuple[list[dict[str, Any]], dict[str, str], dict[str, str], list[str]]:
+    """The defender's findings, shuffled and renumbered; `replaced`, when given, collects each original id
+    replaced inside a finding's text ({id, original, named})."""
     findings = [f for f in merged.get("findings", []) if isinstance(f, dict)]
     ids = {str(f.get("id")) for f in findings}
     if unknown := sorted(set(drops) - ids):
@@ -457,7 +494,10 @@ def defence_packet(merged: dict[str, Any], drops: dict[str, str], seed: int,
             answer["prior_work"] = [{k: w[k] for k in ("citation", "identifier") if isinstance(w, dict) and w.get(k)}
                                     for w in works]
         mapping[f"D{n}"] = str(finding.get("id"))
-        text = json.dumps(answer, ensure_ascii=False)
+        named_ids = unname_ids(answer, ids, mapping[f"D{n}"])
+        if named_ids and replaced is not None:
+            replaced.append({"id": f"D{n}", "original": mapping[f"D{n}"], "named": named_ids})
+        text = json.dumps({k: v for k, v in answer.items() if k not in UNSPOKEN_FIELDS}, ensure_ascii=False)
         named = sorted({m for m in ORIGINAL_ID.findall(text) if m in ids} | set(WHOSE.findall(text)))
         if named:
             warnings.append(f"D{n} ({mapping[f'D{n}']}) names {', '.join(named)}: the defender should not learn "
@@ -722,7 +762,9 @@ def defender(
         work.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="defender-workspace-") as scratch:
             prepared = prepare(paper, supplement or [], files, file or [], all_files, width, Path(scratch))
-            packet, mapping, dropped, warnings = defence_packet(merged, pairs(drop, "--drop"), seed, prepared.names)
+            replaced: list[dict[str, Any]] = []
+            packet, mapping, dropped, warnings = defence_packet(merged, pairs(drop, "--drop"), seed, prepared.names,
+                                                                replaced)
             workspace = next_free(work / "defender")
             prepared.install(workspace)
             (workspace / "findings-to-answer.json").write_text(
@@ -733,7 +775,8 @@ def defender(
             brief.write_text(defender_brief(workspace, [*prepared.listing(), "findings-to-answer.json"]), encoding="utf-8")
             ids = work / f"defence-ids{attempt}.json"
             ids.write_text(json.dumps({"seed": seed, "findings": findings.name, "map": mapping,
-                                       "dropped_before_defence": dropped}, indent=2, ensure_ascii=False) + "\n",
+                                       "dropped_before_defence": dropped, "replaced_ids": replaced},
+                                      indent=2, ensure_ascii=False) + "\n",
                            encoding="utf-8")
     except Refused as exc:
         refuse(str(exc))
@@ -741,6 +784,8 @@ def defender(
     typer.echo(json.dumps({"workspace": str(workspace.resolve()), "brief": str(brief.resolve()), "findings_to_answer": len(packet),
                            "ids": str(ids.resolve()), "dropped_before_defence": dropped,
                            "files": [*prepared.listing(), "findings-to-answer.json"], "left_out": prepared.left_out,
+                           "replaced_ids": [f"{r['id']} ({r['original']}): {', '.join(r['named'])} → another concern"
+                                            for r in replaced],
                            "warnings": prepared.warnings + warnings}, indent=2, ensure_ascii=False))
 
 

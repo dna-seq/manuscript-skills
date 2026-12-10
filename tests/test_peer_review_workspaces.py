@@ -311,7 +311,10 @@ def test_the_defender_sees_the_findings_but_not_who_raised_them(project: Path, t
     assert by_original["CH-1"]["source"] == "supplementary.md"  # the run's snapshot name, renamed
     assert not (work / "defender" / "venue.md").exists() and not (work / "defender" / "finding-schema.md").exists()
     leak = [w for w in out["warnings"] if "names" in w]
-    assert len(leak) == 1 and "SK-1" in leak[0] and "skeptic" in leak[0]
+    # The id is replaced in the defender's copy and listed; the seat's name is left for the coordinator.
+    assert len(leak) == 1 and "skeptic" in leak[0] and "SK-1" not in leak[0]
+    assert by_original["CH-1"]["concern"] == "As the skeptic noted in another concern, coverage is thin."
+    assert out["replaced_ids"] == [next(f"{d} (CH-1): SK-1 → another concern" for d, o in ids["map"].items() if o == "CH-1")]
 
 
 def test_the_order_is_fixed_by_the_file_and_a_second_pass_is_numbered(project: Path, tmp_path: Path) -> None:
