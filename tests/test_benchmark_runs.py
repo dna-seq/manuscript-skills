@@ -333,3 +333,67 @@ def test_stage_findings_add_appends_one_checked_finding(tmp_path: Path, capsys):
     run = tmp_path / "run"
     assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
                                 "--paper", str(paper)]) == 0
+
+
+number_check = _load("number_check_bench", ROOT / "skills/manuscript-integrity-check/scripts/number_check.py")
+
+CONSTANTS_PAPER = """# A workflow
+
+## Abstract
+
+We compared 2,356 samples.
+
+## Results
+
+Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as gDNA-free.
+Libraries were diverse (NG80 > 1000 in most), and the difference was significant (p < 0.05).
+
+## Methods
+
+Samples with NG80>1000 and FSR≥20% were kept. Two batches were merged when their canonical correlation exceeds 0.999.
+Reads were retained when the effective fragment length was at least 100 bp. Genes with FDR < 0.05 were called.
+"""
+
+
+def _constants(tmp_path: Path, text: str) -> list[str]:
+    paper = tmp_path / "paper.md"
+    paper.write_text(text, encoding="utf-8")
+    report = number_check.run(paper)
+    return [f.message for f in report.findings if f.check == "constant"]
+
+
+def test_constants_written_as_comparisons_are_found_with_their_variable(tmp_path: Path):
+    said = " ".join(_constants(tmp_path, CONSTANTS_PAPER))
+    for constant in ("FSR > 10%", "FER > 75%", "NG80>1000", "FSR≥20%", "canonical correlation exceeds 0.999",
+                     "at least 100 bp"):
+        assert constant in said, constant
+    assert "p < 0.05" not in said and "FDR < 0.05" not in said
+    assert "NG80 > 1000 in most" not in said  # a Results sentence that applies no rule states no constant
+
+
+def test_a_noun_with_many_values_for_different_populations_is_listed_last(tmp_path: Path):
+    text = """# Flow
+
+## Abstract
+
+We analysed 2,356 plasma samples.
+
+## Methods
+
+In total, 2,799 samples from public studies were collected. We excluded 66 samples lacking phenotypes and
+17 samples from cord blood. A further 443 samples of tissue were removed.
+
+## Results
+
+Of these, 1,586 samples with DNase treatment formed the gDNA-free set, and 2,747 samples passing alignment remained.
+"""
+    paper = tmp_path / "paper.md"
+    paper.write_text(text, encoding="utf-8")
+    ledger = [f for f in number_check.run(paper).findings if f.check == "ledger"]
+    assert all(f.severity == number_check.Severity.info for f in ledger)
+    assert any("different populations" in f.message for f in ledger)
+    # One population stated two ways is still a conflict.
+    paper.write_text("# T\n\n## Abstract\n\nWe enrolled 120 participants.\n\n## Methods\n\n"
+                     "In total, 118 participants were enrolled.\n", encoding="utf-8")
+    ledger = [f for f in number_check.run(paper).findings if f.check == "ledger"]
+    assert ledger and ledger[0].severity == number_check.Severity.major

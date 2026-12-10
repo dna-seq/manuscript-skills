@@ -8,7 +8,10 @@ Four checks. Each reports candidates for the authors to verify, with the arithme
 
 1. **Number ledger.** A named quantity stated with values that disagree between sections: a sample size
    ("412 participants", "patients (n = 412)", a table header "All participants (n = 421)") or a headline
-   metric ("AUROC 0.87") in the Abstract, Methods, Results, tables and Conclusions.
+   metric ("AUROC 0.87") in the Abstract, Methods, Results, tables and Conclusions. Values are compared only
+   when the words around them can name the same population ("15 plasma samples" and "40 tissue samples" are two);
+   a noun stated with many values around which the words name different populations is listed last, as
+   information to look at, never as a conflict.
 2. **GRIM and GRIMMER.** A mean, and its SD, of integer-valued data (Likert ratings, counts) that no set of
    n whole numbers can produce at the reported precision; a percentage of n that is no whole count.
    Applied only where the text gives n and names integer data, or with --assume-integer.
@@ -743,6 +746,8 @@ class LedgerMention:
     offset: int
     total_like: bool
     cited: bool
+    population: frozenset[str] = frozenset()  # the words around the count that say which population it counts
+
 
     @property
     def value(self) -> float:
@@ -751,6 +756,45 @@ class LedgerMention:
     @property
     def line(self) -> int:
         return self.unit.line_at(self.offset)
+
+
+# Words around a count that say nothing about which population it is.
+_POPULATION_STOP = _STOP_ADJ | {"all", "total", "overall", "remaining", "additional", "further", "final", "our", "their",
+                               "its", "this", "that", "which", "who", "whose", "we", "they", "study", "studies", "dataset",
+                               "datasets", "n", "including", "included", "analysed", "analyzed", "used", "only",
+                               "both", "any", "some", "several", "many", "across", "into", "after", "before", "under",
+                               "is", "are", "be", "been", "being", "as", "not", "no", "using", "within", "between"}
+_AFTER_NOUN = re.compile(r"^\s*(?:\([^()]{0,20}\)\s*)?(?:from|of|with|without|in|at|lacking|having|that|which|who)\s+"
+                         r"((?:[A-Za-z][\w-]*\s*){1,3})")
+
+
+def population_words(sentence: str, noun_start: int, noun_end: int, count_start: int) -> frozenset[str]:
+    """The content words between the count and its noun, or just before a noun the count follows, and in the phrase
+    after the noun ("15 [plasma] samples [from healthy donors]", "[plasma] samples (n = 15)"), lower-cased: what tells
+    one population from another. Words before the count ("we sequenced 15 ...") say what was done, not to whom."""
+    if count_start < noun_start:
+        before = re.findall(r"[A-Za-z][\w-]*", sentence[count_start:noun_start])
+    else:
+        before = re.findall(r"[A-Za-z][\w-]*", sentence[max(0, noun_start - 40):noun_start])[-2:]
+    after = _AFTER_NOUN.match(sentence[noun_end:noun_end + 60])
+    words = before + (re.findall(r"[A-Za-z][\w-]*", after.group(1)) if after else [])
+    return frozenset(w.lower() for w in words if w.lower() not in _POPULATION_STOP and len(w) > 2)
+
+
+def same_population(a: LedgerMention, b: LedgerMention) -> bool:
+    """Two counts can describe one population unless both say which and share no word of it."""
+    return not a.population or not b.population or bool(a.population & b.population)
+
+
+MANY_VALUES = 4  # a noun stated with this many values is listed only when its words name one population
+
+
+def one_population(group: list[LedgerMention]) -> bool:
+    """Every count of the noun, where its words say which population, names a shared one."""
+    named = [m.population for m in group if m.population]
+    if len(named) < 2:
+        return True
+    return bool(frozenset.intersection(*named))
 
 
 def _same_value(a_lit: str, a_pct: bool, b_lit: str, b_pct: bool) -> bool:
@@ -796,8 +840,10 @@ def ledger_mentions(doc: Document) -> tuple[list[LedgerMention], dict[str, int]]
                     if key is None or _looks_like_year(sent, m.start("num"), m.group("num")):
                         continue
                     taken.append(span)
+                    noun = m.span(key)
                     found.append(LedgerMention(key, "sample", m.group("num"), False, unit, s_off + span[0],
-                                               total_like or explicit, cited))
+                                               total_like or explicit, cited,
+                                               population_words(sent, noun[0], max(noun[1], span[1]), span[0])))
             for m in OVERALL_N.finditer(sent):
                 if not any(a <= m.start("num") < b for a, b in taken):
                     overall.append(LedgerMention("overall n", "sample", m.group("num"), False, unit,
@@ -889,6 +935,8 @@ def check_ledger(doc: Document, summary: CheckSummary) -> tuple[list[Finding], d
                     others = [o for o in totals if o.unit.section_id != sid]
                     if any(_same_value(m.literal, m.percent, o.literal, o.percent) for m in ms for o in others):
                         continue
+                    if not any(same_population(m, o) for m in ms for o in others):
+                        continue  # each states another population ("15 plasma samples", "40 tissue samples")
                     if any(_appears_in(index, all_sections - {sid}, m.literal, m.percent) for m in ms):
                         continue
                     for m in ms:
@@ -904,6 +952,8 @@ def check_ledger(doc: Document, summary: CheckSummary) -> tuple[list[Finding], d
                 if m.unit.section not in HEADLINE or (m.unit.section_id, m.literal) in reported:
                     continue
                 if any(_same_value(m.literal, m.percent, b.literal, b.percent) for b in body):
+                    continue
+                if body and not any(same_population(m, b) for b in body):
                     continue
                 if _appears_in(index, body_sections, m.literal, m.percent):
                     continue
@@ -921,10 +971,15 @@ def check_ledger(doc: Document, summary: CheckSummary) -> tuple[list[Finding], d
         stated = [f"{v} in {' and '.join(dict.fromkeys(places))}" for v, places in values.items()]
         listing = stated[0] if len(stated) == 1 else ", ".join(stated[:-1]) + " and " + stated[-1]
         assert anchor is not None
+        # Many values whose words name different populations are counts of different things, not one quantity
+        # stated two ways: listed last, to look at, never a conflict.
+        many = len(values) >= MANY_VALUES and group[0].kind == "sample" and not one_population(group)
         findings.append(_placed(Finding(
-            check="ledger", severity=Severity.major, line=anchor.line,
+            check="ledger", severity=Severity.info if many else Severity.major, line=anchor.line,
             excerpt=_excerpt(anchor.unit.text, anchor.offset, anchor.offset + len(anchor.literal)),
-            message=f"'{key}' is stated with different values: {'; '.join(problems)}.",
+            message=(f"'{key}' is stated with {len(values)} values whose surrounding words name different "
+                     f"populations; listed only, to check the flow from one count to the next."
+                     if many else f"'{key}' is stated with different values: {'; '.join(problems)}."),
             arithmetic=f"'{key}' is stated as {listing}.",
             suggestion="Check each value against the data. If both are right (a subset, an exclusion, another "
                        "dataset), say which population or analysis each describes where it is stated."),
@@ -1637,6 +1692,44 @@ CONSTANT = re.compile(
     r"(?:of\s+|=\s*|was\s+|is\s+)?[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?|\blr\s*=\s*[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?|"
     r"\b\d[\d,]*(?:\.\d+)?\s*k?\s+(?:iterations|epochs|training steps|steps|trials|warm-?up steps)\b|"
     r"\b(?:set|fixed|clipped|capped)\s+(?:to|at)\s+[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?", re.IGNORECASE)
+# A constant written as a comparison, with its variable: "FSR > 20%", "NG80>1000", "EFL ≥ 100 bp", "a canonical
+# correlation exceeding 0.999", "coverage below 10", "at least 5 reads". The variable is the word (or the words)
+# before the comparator; a p-value, q-value or FDR cut-off is a convention and is left out.
+_CMP_NUM = r"[-+]?\d[\d,]*(?:\.\d+)?(?:e[-+]?\d+)?\s*(?:%|bp|kb|Mb|nt|x|×|reads|fold)?"
+COMPARISON = re.compile(
+    rf"(?P<var>\b[A-Za-z][\w./-]*?)\s*(?P<op>>=|<=|≥|≤|>|<|⩾|⩽)\s*(?P<num>{_CMP_NUM})(?!\w|\.\d)|"
+    rf"(?P<wvar>\b[A-Za-z][\w./-]*(?:\s+[A-Za-z][\w./-]*){{0,2}}?)\s+(?:(?:was|were|is|are|be|being)\s+)?"
+    rf"(?P<word>exceed(?:s|ed|ing)?|(?:greater|higher|larger|more|lower|less|smaller|fewer) than|above|below|at least|at most|"
+    rf"not (?:less|more) than|under|over)\s+(?:(?:a|an|the)\s+)?(?:(?:threshold|cut-?off|value) of\s+)?"
+    rf"(?P<wnum>{_CMP_NUM})(?!\w|\.\d)", re.IGNORECASE)
+CONVENTIONAL = re.compile(r"^(?:p|q|n|p-?values?|q-?values?|p\.?adj(?:usted)?|adjusted p(?:-?values?)?|fdr|alpha|α|"
+                          r"\w*p-?values?)$", re.IGNORECASE)
+# Outside the Methods a comparison is a constant only in a sentence that applies it as a rule.
+RULE_VERB = re.compile(r"\b(?:classif|categori[sz]|defin|consider|exclud|remov|discard|retain|kept|keep|filter|"
+                       r"select|flag|label|call(?:ed)?\b|requir|threshold|cut-?off|deemed|treated as|regarded as|"
+                       r"assigned|grouped|only (?:samples|genes|reads|datasets|batches|cells))", re.IGNORECASE)
+_NOT_VARIABLE = {"than", "and", "or", "of", "the", "a", "an", "with", "to", "in", "at", "for", "by", "on", "from",
+                 "that", "which", "was", "were", "is", "are", "be", "not", "all", "any", "each", "only", "values",
+                 "value", "when", "where", "if", "had", "have", "has", "we", "it", "they", "this", "these"}
+
+
+def comparison_constants(sentence: str, rule_only: bool) -> list[re.Match[str]]:
+    """Each constant the sentence writes as a comparison with a named variable; with rule_only, none unless the
+    sentence applies it as a rule (classified, excluded, defined, retained ...)."""
+    if rule_only and not RULE_VERB.search(sentence):
+        return []
+    out = []
+    for m in COMPARISON.finditer(sentence):
+        variable = (m.group("var") or m.group("wvar") or "").strip()
+        words = [w for w in variable.split() if w.lower() not in _NOT_VARIABLE]
+        if not words or CONVENTIONAL.match(words[-1]) or any(CONVENTIONAL.match(w) for w in words):
+            continue
+        if re.fullmatch(r"(?:19|20)\d{2}", (m.group("num") or m.group("wnum") or "").strip()):
+            continue  # a year ("after 2010"), not a threshold
+        out.append(m)
+    return out
+
+
 # Where a reader meets the design: everything but the framing sections (a paper's own "Implementation" or
 # "Algorithm" section is read as `other`) and the back matter.
 NOT_DESIGN = {"abstract", "introduction", "results", "discussion", "conclusion", "references", "back"}
@@ -1650,16 +1743,24 @@ CONSTANT_REASON = re.compile(
 
 
 def check_constants(doc: Document, summary: CheckSummary) -> list[Finding]:
-    """Sentences that set a design constant (outside the Abstract, Introduction, Results and Discussion) with no reason in
+    """Sentences that set a design constant (outside the Abstract, Introduction, Results and Discussion; a comparison
+    such as "FSR > 20%" also where a Results, Discussion or legend sentence applies it as a rule) with no reason in
     that sentence or the next one: referees read an unexplained threshold as overfitting, and only the authors know
     where it came from."""
     out = []
     for unit in doc.units:
-        if unit.section in NOT_DESIGN or unit.kind != "prose":
+        framing = unit.section in NOT_DESIGN or unit.kind != "prose"
+        if unit.section in ("abstract", "introduction", "references", "back") or unit.kind == "row":
             continue
         said = sentences(unit)
         for n, (offset, sentence) in enumerate(said):
-            found = list(CONSTANT.finditer(sentence))
+            found = [] if framing else list(CONSTANT.finditer(sentence))
+            spans = [m.span() for m in found]
+            # A comparison is read in the design sections, and in the Results, Discussion and figure legends where
+            # the sentence applies it as a rule ("we classified batches with a median FSR > 10% as gDNA-free").
+            found += [m for m in comparison_constants(sentence, rule_only=framing)
+                      if not any(a < m.end() and m.start() < b for a, b in spans)]
+            found.sort(key=lambda m: m.start())
             if not found:
                 continue
             summary.assessed += 1
