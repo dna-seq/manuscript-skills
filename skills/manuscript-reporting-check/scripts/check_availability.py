@@ -1939,6 +1939,18 @@ DATA_NOUN = re.compile(r"\b(?:data(?:sets?)?|cohorts?|samples?|sequencing|[\w-]*
                        r"patients|participants|images|recordings|spectra|measurements)\b", re.IGNORECASE)
 NOT_OWN = re.compile(r"\b(?:simulat\w*|synthetic|public(?:ly)?|download\w*|retrieved|GEO|TCGA|ArrayExpress|"
                      r"Gene Expression Omnibus|figures?|plots?|models?)\b", re.IGNORECASE)
+# Values or data the paper offers others to use: norms, reference values, cut-offs, a reference dataset. Offered, they
+# are the paper's product and need a place a reader can take them from, as its own data do.
+OFFERED_VALUES = (r"(?:reference (?:data(?:sets?|bases?)?|values?|ranges?|intervals?|norms?|standards?|curves?|charts?)|"
+                  r"normative (?:data(?:sets?|bases?)?|values?|scores?|samples?|reference|tables?)|norms|"
+                  r"cut-?offs?|cut-?points?|(?:per)?centile (?:charts?|curves?|tables?|norms?)|growth charts?)")
+OFFERED = re.compile(
+    r"\b(?:furnish|provid|offer|present|establish|deliver|deriv|construct|creat|publish|releas|report|giv)\w*\s+"
+    r"(?:[\w‐-]+\s+){0,4}?" + OFFERED_VALUES + r"\b|\b" + OFFERED_VALUES +
+    r"\b[^.]{0,80}?\b(?:can|could|may|might|will) (?:be used|serve|guide|help)\b", re.IGNORECASE)
+# Values given in the paper itself (a table, the supplement, an appendix) are located.
+IN_PAPER = re.compile(r"\b(?:(?:Supplementary |Extended Data )?Tables?\s+S?\d|Supplementary (?:Tables?|Files?|Data|"
+                      r"Materials?|Information)|Appendix|online supplement)\b", re.IGNORECASE)
 # Words that tie an accession or a link to the paper's own data: where they were put, or that they are this study's.
 OWN_DEPOSIT = re.compile(r"deposit|submitted to|uploaded|in[- ]house|our own|newly|generated|produced|collected|"
                          r"sequenced", re.IGNORECASE)
@@ -1978,7 +1990,14 @@ def own_data_sentences(sentences: list[tuple[int, str]], statements: list[Statem
     in_statement = {n for s in statements for n in range(s.start, s.end + 1)}
     out = []
     for line_no, sentence in dict.fromkeys(sentences):
-        if line_no in in_statement or not DATA_NOUN.search(sentence):
+        if line_no in in_statement:
+            continue
+        offered = OFFERED.search(sentence)
+        if offered and not IN_PAPER.search(sentence) and not re.search(r"\b(?:no|lack|lacks|without|absence of)\b",
+                                                                        sentence[:offered.start()], re.IGNORECASE):
+            out.append((line_no, sentence, offered.group(0)))
+            continue
+        if not DATA_NOUN.search(sentence):
             continue
         cue = OWN_DATA_STRONG.search(sentence)
         if not cue and (weak := OWN_DATA_WEAK.search(sentence)) and not NOT_OWN.search(sentence):
@@ -2020,18 +2039,32 @@ def _own_data_finding(lines: list[str], skip: list[bool], statements: list[State
                 return []  # a route to the own data that the request and controlled-access checks judge
     line_no, sentence, cue = own[0]
     more = [f"“{_plain(_trim(t, t.find(c), len(c)))}” ({_place(sections[n - 1], n)})" for n, t, c in own[1:4]]
+    if any(OFFERED.search(c) for _, _, c in own):
+        line_no, sentence, cue = next(o for o in own if OFFERED.search(o[2]))
+        more = [f"“{_plain(_trim(t, t.find(c), len(c)))}” ({_place(sections[n - 1], n)})" for n, t, c in own
+                if n != line_no][:3]
+        title = "Values or data the paper offers others to use have no location"
+        thing = re.search(OFFERED_VALUES, cue, re.IGNORECASE)
+        message = (f"The paper offers {thing.group(0) if thing else 'values'} for others to use (“{cue}”), but neither "
+                   "a table of the paper nor an availability statement gives them, and no repository, DOI or link is "
+                   "named for them"
+                   + (", and no statement exists" if not statements else "") + ". A reader, a clinician say, cannot "
+                   "apply norms, reference values or cut-offs that are not published.")
+        suggestion = ("Publish what is offered: a table of the values (by age, sex or group, with their n) in the paper "
+                      "or the supplement, or the dataset in a repository with its DOI; or stop offering them.")
+    else:
+        title = "Data the paper produced itself have no repository or accession"
+        message = ("The paper says it produced data of its own, but no availability statement names a repository, "
+                   "accession, DOI or link for them" + (", and no statement exists" if not statements else "")
+                   + ". Accessions given for public datasets the paper reused do not cover these.")
+        suggestion = ("Deposit the new data in a public or controlled-access archive and give each dataset's "
+                      "accession in the statement; if they cannot be shared, say why and how a reader can apply for "
+                      "access.")
     return [Finding(check="own-data-unlocated", severity=Severity.major, stage=Stage.writing, line=line_no,
                     excerpt=sentence[:120], section=sections[line_no - 1],
-                    quote=_plain(_trim(sentence, sentence.find(cue), len(cue))), span=_plain(cue),
-                    title="Data the paper produced itself have no repository or accession",
-                    message=("The paper says it produced data of its own, but no availability statement names a "
-                             "repository, accession, DOI or link for them" + (", and no statement exists" if not
-                                                                               statements else "")
-                             + ". Accessions given for public datasets the paper reused do not cover these."
-                             + (" It says so also in " + "; ".join(more) + "." if more else "")),
-                    suggestion="Deposit the new data in a public or controlled-access archive and give each "
-                               "dataset's accession in the statement; if they cannot be shared, say why and how a "
-                               "reader can apply for access.")]
+                    quote=_plain(_trim(sentence, sentence.find(cue), len(cue))), span=_plain(cue), title=title,
+                    message=message + (" It says so also in " + "; ".join(more) + "." if more else ""),
+                    suggestion=suggestion)]
 
 
 def findings_for(lines: list[str], skip: list[bool], statements: list[Statement], identifiers: list[Identifier],

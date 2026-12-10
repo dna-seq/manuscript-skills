@@ -1076,3 +1076,44 @@ def test_b1_a_summary_claim_resting_on_a_result_that_missed_its_threshold_is_lis
     loose = MISSED.replace("[F(1, 600) = 3.1, *p* = 0.079], a trend towards significance",
                            "at the 90% confidence level")
     assert guard.summary_check(loose)["missed_threshold"][0]["looser"] == ["90% confidence level"]
+
+
+OFFERS = """# Grammar norms
+
+## Abstract
+
+We tested 600 children aged 5 to 9 years on complex sentences.
+
+## Introduction
+
+There is no normative dataset for these constructions.
+
+## Results
+
+Scores rose with age.
+
+## Conclusion
+
+This study furnishes a reference dataset of children's understanding of complex sentences. {more}
+"""
+
+
+def test_b1_norms_or_a_reference_dataset_offered_for_use_must_say_where_they_are(tmp_path: Path):
+    def offered(text: str) -> list:
+        paper = tmp_path / "paper.md"
+        paper.write_text(text, encoding="utf-8")
+        return [f for f in availability.check(paper).findings if f.check == "own-data-unlocated"]
+
+    [found] = offered(OFFERS.format(more="Clinicians can use the age norms to set goals."))
+    assert found.severity == "major" and "reference dataset" in found.message and "offers" in found.title
+    assert "furnishes a reference dataset" in found.quote
+    # Cut-offs offered for use count the same way.
+    assert offered(OFFERS.replace("This study furnishes a reference dataset of", "We derived cut-offs for")
+                   .format(more=""))
+    # Given in a table of the paper, or deposited with a DOI, they are located.
+    assert not offered(OFFERS.replace("complex sentences. {more}", "complex sentences (Table 3). {more}")
+                       .format(more=""))
+    assert not offered(OFFERS.format(more="The dataset is deposited at OSF (https://doi.org/10.17605/OSF.IO/ABC12)."))
+    # A paper that only says norms are lacking offers none.
+    assert not offered(OFFERS.replace("This study furnishes a reference dataset of children's understanding of complex "
+                                      "sentences.", "Children understood complex sentences.").format(more=""))

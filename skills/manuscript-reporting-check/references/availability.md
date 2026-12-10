@@ -88,7 +88,11 @@ and never a blocker until the authors say they are about to submit.
   do not cover the new ones, nor does a sentence saying they were generated under ethics approval. Major, Then
   the writing: say where each new dataset is deposited, or why it cannot be shared and how to apply. A
   statement sentence that ties an accession or link to the new data (deposited, generated, in-house), or routes
-  them through a request or a controlled-access archive, raises nothing here.
+  them through a request or a controlled-access archive, raises nothing here. The same holds for what the paper
+  offers others to use: norms, reference values or ranges, cut-offs, centile charts, a reference or normative dataset
+  ("this study furnishes a reference dataset", "the norms can be used by clinicians"). Offered, they need a place a
+  reader can take them from: a table of the paper or the supplement named in that sentence, or a repository with its
+  DOI or link. A sentence that says such norms are lacking offers none.
 - **`request-only`**: "available from the corresponding author upon request" with no stated reason.
   Major. Read only inside availability statements, and in Methods sentences that name what is shared;
   table rows, appendices and other prose are not availability claims ("loaded on demand" is not one).
