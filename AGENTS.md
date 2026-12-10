@@ -433,6 +433,16 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   lacks; `guard.py --summary` `no_result` (a summary claim only descriptions support). Seats ask whether a
   resource's own product is archived apart from its web service and what every score means and which way is better.
   Codex install: `codex plugin marketplace add <repo>` then `codex plugin add manuscript-skills@manuscript-skills`.
+- **The first retraction case's fixes (0.82.0, RM8).** From B1, a paper retracted for statistical errors whose six
+  reasons the run caught blind (`docs/paper/benchmark/B1/`). `number_check.py` reads F with df split by a space or
+  semicolon, recomputes r's p from the n of its sentence, paragraph or table, and lists a named sample given two sizes
+  (`named-sample`). `scan.py --md` opens with "What needs action" and moves per-entry lists to `STEM.references.md`.
+  `support.py`'s per-source budget counts only its own requests. `workspaces.py defender` replaces other findings' ids
+  in the defender's copy (`replaced_ids`). `stage_findings.py answer` answers a hand-off to a finished stage.
+  `guard.py --summary` `missed_threshold`. `check_availability.py` own-data-unlocated covers norms and reference
+  datasets offered for use. `check_findings.py` reads "these prior studies" as no novelty claim. The evidence seat asks
+  about claims resting on tests that missed their threshold and repeated measures counted as independent. The
+  benchmark's `pmc_to_md.py` reads PubMed Central with every mark of a retraction left out.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
