@@ -109,8 +109,14 @@ the workspace by its absolute path, as the template says ("Work only from the fi
 /abs/path/to/WS"); the script replaces that path with the copy's and sends the brief otherwise as it is:
 
 ```bash
-uv run --script scripts/models.py run codex --workspace WS --brief BRIEF --model gpt-6.1-sol --timeout 3600
+uv run --script scripts/models.py run codex --workspace WS --brief BRIEF --model gpt-6.1-sol --timeout 3600 \
+    --expect criteria.md --expect findings.json
 ```
+
+`--expect` names the files the seat must write; a session that answers but returns none of them has failed,
+and the record says why (a referee whose own sandbox could not start answers in words and writes nothing). A
+Codex session started from inside Codex's own sandbox cannot sandbox itself: run the coordinating session with its
+sandbox off for the seats' step, or run the seats on another CLI; `run` names that cause when it sees it.
 
 `run` copies the workspace to a new temporary folder outside every project, starts a new session of the
 CLI there (never a resumed or forked one) with the brief as its whole prompt, and lets it write only in that

@@ -197,7 +197,8 @@ the whole paper).
   `--isolation` recorded for every seat and the defender.
 - Start each seat as a fresh session with the seat brief from
   [seats.md](references/seats.md#the-seat-brief): `models.py run` on the host's own CLI
-  ([manuscript-other-models](../manuscript-other-models/SKILL.md), with `--model` the host's model id), so the
+  ([manuscript-other-models](../manuscript-other-models/SKILL.md), with `--model` the host's model id and
+  `--expect criteria.md --expect findings.json`, the defender `--expect defence.json`), so the
   authors' standing instructions and memory stay out of it; a host subagent only when that cannot run, said
   in the report. Never a fork of this conversation. Launch all seats at once, so that they run in parallel
   (each `run` in the background), and receive every result before merging: as blocking calls, or in the

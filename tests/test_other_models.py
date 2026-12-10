@@ -43,6 +43,12 @@ if name == "codex" and mode == "erofs":
     sys.stderr.write("starting\\nError: app-server initialization failed: Read-only file system (os error 30): "
                      "/home/someone/.codex/sessions\\n")
     sys.exit(1)
+if name == "codex" and mode == "nested":
+    sys.stderr.write("ERROR codex_core::exec: error building bubblewrap command: app-server socket directory must be a "
+                     "user-owned directory with mode 0700\\n")
+    Path(args[args.index("-o") + 1]).write_text("I could not read the workspace.")
+    print(json.dumps({{"type": "turn.completed", "usage": {{"input_tokens": 5}}}}))
+    sys.exit(0)
 if name == "codex" and mode == "refresh":
     Path(home, "auth.json").write_text('{{"tokens": "SECRET-FRESH"}}')
 if mode == "sleep":
@@ -311,3 +317,29 @@ def test_a_failed_check_shows_the_clis_error_output_and_names_a_read_only_state_
     text = runner.invoke(models.app, ["check", "codex"]).output
     assert "Its error output:" in text and "app-server initialization failed" in text
     assert "Codex gave no final message." in text  # the CLI's own words are kept beside the cause
+
+
+def test_a_seat_that_answers_but_writes_none_of_its_files_failed_and_says_why(fakes, tmp_path, monkeypatch) -> None:
+    workspace = tmp_path / "seat"
+    workspace.mkdir()
+    (workspace / "paper.md").write_text("A paper.", encoding="utf-8")
+    brief = tmp_path / "brief.md"
+    brief.write_text(f"Work only from the files in {workspace}.", encoding="utf-8")
+    monkeypatch.setenv("FAKE_MODE", "nested")
+    result = runner.invoke(models.app, ["run", "codex", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "criteria.md", "--expect", "findings.json", "--json"])
+    assert result.exit_code == 1, result.output
+    record = json.loads((workspace / "seat-run.json").read_text(encoding="utf-8"))
+    assert record["status"] == "failed" and "criteria.md, findings.json" in record["error"]
+    assert "own sandbox could not start inside the host's sandbox" in record["error"]
+    seen = [json.loads(line) for line in fakes.read_text().splitlines()]
+    home = Path(seen[-1]["codex_home"])
+    assert seen[-1]["codex_home"] and not home.exists()  # private, and gone after the run
+
+
+def test_a_private_codex_home_and_its_temp_folder_are_the_users_alone(tmp_path) -> None:
+    models.private_codex_home(tmp_path / "state")
+    assert (tmp_path / "state").stat().st_mode & 0o777 == 0o700
+    assert (tmp_path / "state" / "tmp").stat().st_mode & 0o777 == 0o700
+    env = models.environment("codex", tmp_path / "state")
+    assert env["TMPDIR"] == str(tmp_path / "state" / "tmp")

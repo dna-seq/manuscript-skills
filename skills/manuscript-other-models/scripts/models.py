@@ -350,6 +350,7 @@ def environment(key: str, state_dir: Path | None = None) -> dict[str, str]:
         env.pop("CLAUDECODE", None)  # Claude Code refuses to start inside a variable it set for its own session
     if key == "codex" and state_dir is not None:
         env["CODEX_HOME"] = str(state_dir)
+        env["TMPDIR"] = str(state_dir / "tmp")  # its sockets and scratch files in a private folder, mode 0700
     return env
 
 
@@ -360,6 +361,13 @@ def private_codex_home(folder: Path) -> dict[str, Any]:
     """A writable Codex state directory in FOLDER holding a copy of the sign-in files only (readable by the user
     alone). Returns what the record says of it: never a path inside the workspace, never a secret."""
     folder.mkdir(parents=True, exist_ok=True)
+    # Codex's sandbox (bubblewrap) refuses a state or socket directory that is not the user's own with mode 0700.
+    for private in (folder, folder / "tmp"):
+        private.mkdir(parents=True, exist_ok=True)
+        try:
+            private.chmod(0o700)
+        except OSError:
+            pass
     copied = []
     for name in CODEX_SIGN_IN_FILES:
         source = codex_home() / name
@@ -400,10 +408,18 @@ def error_tail(text: str, lines: int = 12) -> list[str]:
     return [line.rstrip() for line in text.strip().splitlines()[-lines:] if line.strip()]
 
 
+NESTED_SANDBOX = re.compile(r"bubblewrap|bwrap|socket directory must be|user namespaces?|unshare", re.IGNORECASE)
+
+
 def read_only_cause(*texts: str) -> str | None:
-    """When a CLI failed because it could not write its state directory: that, with the directory it named."""
+    """When a CLI failed because it could not write its state directory, or its own sandbox could not start inside
+    the host's: that, with what to do."""
     for text in texts:
         for line in text.splitlines():
+            if NESTED_SANDBOX.search(line) and "error" in line.lower():
+                return ("The CLI's own sandbox could not start inside the host's sandbox (" + line.strip()[:160] + "). "
+                        "A Codex session started from inside Codex's sandbox cannot sandbox itself; run the coordinating "
+                        "session with its sandbox off for this step, or run the seats on another CLI.")
             if READ_ONLY.search(line):
                 where = PATH_IN_ERROR.search(line)
                 return ("The CLI could not write its state directory: a read-only file system (OS error 30, EROFS)"
@@ -630,6 +646,9 @@ def run(cli: str,
         timeout: Annotated[float, typer.Option(help="Seconds before the session is stopped")] = 3600,
         shared_state: Annotated[bool, typer.Option("--shared-state", help="Codex: use the authors' Codex home as "
                                                    "its state directory, not one of its own")] = False,
+        expect: Annotated[list[str] | None, typer.Option("--expect", help="A file the seat must write (repeat): a "
+                                                          "session that returns none of them failed, whatever it "
+                                                          "answered")] = None,
         as_json: Annotated[bool, typer.Option("--json")] = False) -> None:
     """Run one seat as a fresh session of CLI in a copy of WORKSPACE; copy back the files it wrote."""
     info = validate(cli, model, effort)
@@ -674,6 +693,18 @@ def run(cli: str,
     answer = result.pop("answer")
     if answer:
         (workspace / ANSWER).write_text(answer + "\n", encoding="utf-8")
+    missing = [name for name in expect or [] if not (workspace / name).is_file()]
+    if result["status"] == "answered" and missing:
+        stderr_text = (workspace / "seat-run.stderr.txt").read_text(encoding="utf-8", errors="replace")
+        cause = read_only_cause(stderr_text, (workspace / "seat-run.stdout.txt").read_text(encoding="utf-8",
+                                                                                          errors="replace"))
+        tail = error_tail(stderr_text)
+        result |= {"status": "failed",
+                   "error": (f"The session answered but wrote none of what it must ({', '.join(missing)})."
+                             + (f" {cause}" if cause else "")
+                             + (" Its error output ended: " + " | ".join(tail[-3:]) if tail and not cause else ""))}
+        if tail:
+            result["stderr_tail"] = tail
     record = {"cli": cli, "name": info.name, "family": info.family, "version": version(cli), "host": host()} | result | {
         "read_isolation": info.read_isolation, "write_isolation": "enforced", "standing_instructions": info.instructions,
         "workspace": str(workspace), "brief": str(brief.resolve()),
