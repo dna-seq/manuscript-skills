@@ -90,3 +90,12 @@ Anton: "I think practiotioner is good archetype". He named no placement, so the 
 practitioner replaces the champion in the default three seats, the champion stays in the five-seat panel, and a
 literature search on the paper's topic is put in the practitioner's workspace. Rejected: a fourth default seat
 (a third more tokens per panel) and the practitioner only on request (the misses would stay).
+
+## D11 — Argument maps as an experiment on a branch (2026-12-10)
+
+"I wonder if (for the same of experiment) we can also generate the argumentation trees for papers to see if we have
+issues or conflcing evidence,, treat is as experiments that can fail, do not aupdate main yet", and: "it can
+optionaly visualize the graph. Also, make sure it is not shallow one-depth gragh if graph structure is irregular or
+twoo shallow it can be a sign that something is wrong". Built on `experiment/argument-trees` (the skill
+manuscript-argument-map, a structural checker with shape flags, a Mermaid graph); the pass mark is set in that
+branch's `docs/argument-map-experiment.md` before any run. Rejected: merging before the experiment is judged.
