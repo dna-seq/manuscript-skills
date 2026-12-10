@@ -41,7 +41,8 @@ PubMed ID in NCBI's E-utilities; an arXiv id in arXiv's API) and writes the outc
 file itself, before the check: `status: verified` when the identifier resolved to a work whose first author or title
 the citation names, else `status: unverified` with `resolution` saying why (not found, resolved to another work, no
 answer, no identifier, an ISBN or URL this lookup does not resolve), and `checked_by`, `resolved_title`,
-`resolved_on`. A status set by someone else (checked_by another skill) is kept. Only the identifiers leave the
+`resolved_on`. A status another skill's lookup set (checked_by manuscript-reference-check or
+manuscript-integrity-check) is kept; one a seat, the referee or anyone else wrote is resolved again. Only the identifiers leave the
 machine.
 
 A finding that asks for what the field or the journal expects (replication, more samples, an external cohort, a
@@ -1597,6 +1598,20 @@ def names_the_work(citation: str, record: dict[str, Any]) -> bool:
     return len(title & words) >= min(3, len(title)) and bool(title)
 
 
+# The skills whose own lookups resolve an identifier (manuscript-reference-check's checks, the integrity scan's
+# --online). A status they set is kept; any other checked_by (a seat, the referee, the coordinator, a note such as
+# "Manuscript reference only") records no lookup this check can rely on, and the identifier is resolved.
+LOOKUP_SKILLS = ("manuscript-reference-check", "manuscript-integrity-check")
+
+
+def looked_up_elsewhere(entry: dict[str, Any]) -> bool:
+    """A prior-work entry whose status another skill's lookup set: checked_by names that skill."""
+    by = entry.get("checked_by")
+    if not _nonempty_str(by) or by == RESOLVER or entry.get("status") not in PRIOR_STATUS:
+        return False
+    return bool(re.match(rf"^\s*(?:{'|'.join(map(re.escape, LOOKUP_SKILLS))})\b", by, re.IGNORECASE))
+
+
 def resolve_prior(data: Any, client: Any, today: Optional[str] = None) -> list[dict[str, Any]]:
     """Resolve every prior work the findings name and write the outcome onto its entry (see the module's text).
     Returns one line per entry: finding, citation, identifier, status, resolution."""
@@ -1611,8 +1626,7 @@ def resolve_prior(data: Any, client: Any, today: Optional[str] = None) -> list[d
         for entry in f["prior_work"]:
             if not isinstance(entry, dict):
                 continue
-            if _nonempty_str(entry.get("checked_by")) and entry["checked_by"] != RESOLVER and \
-                    entry.get("status") in PRIOR_STATUS:
+            if looked_up_elsewhere(entry):
                 out.append({"finding": f.get("id"), "citation": entry.get("citation"), "identifier": entry.get("identifier"),
                             "status": entry["status"], "resolution": f"kept: checked by {entry['checked_by']}"})
                 continue

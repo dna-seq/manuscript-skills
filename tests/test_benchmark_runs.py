@@ -1282,3 +1282,33 @@ GAHT, gender-affirming hormonal treatment given to persons assigned female gende
     assert not [s for s in sentences if "gender at birth" in s and "861" not in s], sentences
     assert report["summary_sentences"] == 2  # the title and the one claim of the Abstract
     assert not report["findings"]
+
+
+def test_resolve_prior_looks_up_what_a_seat_marked_checked_without_a_lookup(tmp_path: Path, monkeypatch):
+    # B21: a seat wrote checked_by "Manuscript reference and Discussion only..." with a status, and --resolve-prior
+    # kept it as if another skill had looked it up. Only a status a lookup skill set is kept.
+    import json
+    import httpx
+    asked: list[str] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked.append(request.url.path)
+        return httpx.Response(200, json={"message": {"title": ["Detransition after gender-affirming care"],
+                                                     "author": [{"family": "Roberts"}], "issued": {"date-parts": [[2022]]}}})
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(answer), **kw))
+    seat_notes = ("Manuscript reference and Discussion only. This record is absent from literature.md.",
+                  "skeptic", "practitioner (from memory)", "coordinator")
+    prior = [{"citation": "Roberts 2022", "identifier": f"10.1000/seat{i}", "status": "verified", "checked_by": note}
+             for i, note in enumerate(seat_notes)]
+    prior.append({"citation": "Roberts 2022", "identifier": "10.1000/kept", "status": "unverified",
+                  "checked_by": "manuscript-reference-check (scan.py --online)"})
+    data = {"findings": [{"id": "FP-1", "prior_work": prior}]}
+    lines = check_findings.resolve_prior(data, httpx.Client(), today="2026-12-10")
+    assert sorted(asked) == sorted(f"/works/10.1000/seat{i}" for i in range(len(seat_notes)))
+    entries = data["findings"][0]["prior_work"]
+    assert all(e["checked_by"] == check_findings.RESOLVER and e["status"] == "verified" for e in entries[:-1])
+    assert entries[-1]["status"] == "unverified" and entries[-1]["checked_by"].startswith("manuscript-reference-check")
+    assert lines[-1]["resolution"].startswith("kept: checked by manuscript-reference-check")
+    assert json.dumps(data)  # the entries stay plain data

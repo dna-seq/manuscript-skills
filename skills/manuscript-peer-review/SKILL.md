@@ -270,7 +270,8 @@ resolved to the named work; only an identifier that could not be resolved, or a 
 `unverified`. Run the step's command once more with `--resolve-prior`: it looks up each named work's DOI
 (Crossref, then DataCite), PubMed ID or arXiv id and writes `status`, `resolution` (not found, resolved to
 another work, no answer) and `checked_by` onto the entry in the findings file itself, so no status is edited
-by hand; a status another skill set is kept, and an ISBN or URL is left for you to check.
+by hand; a status that manuscript-reference-check's or the integrity scan's lookup set (its `checked_by` names
+that skill) is kept, any other is looked up again, and an ISBN or URL is left for you to check.
 
 ## Step 5: adjudicate
 
