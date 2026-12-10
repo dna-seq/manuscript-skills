@@ -130,7 +130,14 @@ file, and the kit's role `classes/lead/LEAD.md`.
 - Benchmark runs read a frozen worktree (`.worktrees/bench-*` at the release commit), never main, since commits to
   main during a run showed up as "the plugin changed" in its retro.
 - Argument maps: experiment branch `experiment/argument-trees` (D11), passed its preset mark with caveats; not merged.
-- Running: A3 on Codex with 0.80.0 (independent seats this time), A5 on Opus in `.worktrees/bench-A5`. Then B1, B2.
+- Done since: A5 (Opus) 14/5/0; A3 on Codex four times, the fourth with independent seats (0.81.0) 6/9/6; B1
+  retraction (Opus) 6 of 6 reasons; B22 (Codex, after the Opus safeguard) 2 of 2; B23 (Codex) 1 partly (ethics
+  approval stated but undocumented: a records question). B2's PMC record holds only the notice. Releases 0.81.0
+  (8e278fa) and 0.82.0 (bb9661a), pinned. Retraction texts come from `docs/paper/benchmark/pmc_to_md.py`.
+- Copying a run into the repository: make paths relative and redact the `.leak_words` patterns (Codex seats' JSON
+  logs carry them) before `git add`.
+- Owed: B22 on Fable when its week resets (2026-12-14 09:59); further candidates B21 (ethics) and C (resisted, all
+  known to the model); then the draft from the locked outline.
 
 ## Standing word from the maintainer
 
