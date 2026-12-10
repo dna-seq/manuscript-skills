@@ -1375,3 +1375,22 @@ def test_b22_a_source_that_is_only_its_abstract_is_labelled_the_abstract(tmp_pat
                                             via="ncbi:pmc efetch").model_dump_json(), encoding="utf-8")
     text, info = support.fetch_identifier("doi", "10.1016/j.ajhg.2019.01.006", None, tmp_path, shared=False)
     assert text and info.scope == "abstract" and "length of an abstract" in (info.reason or "")
+
+
+def test_b22_the_papers_own_previously_shown_quoted_or_reported_makes_no_prior_work_claim():
+    cue = check_findings._prior_work_cue
+    for own in (  # the B22 concerns, then other ways of quoting the paper
+            "The only measurement did not reach significance, yet it is still read in the direction of the hypothesis "
+            "('decreased', 'similar to levels previously shown'), while GARS1 at 80% is called 'similar'.",
+            "A CARS1 value that is not significantly different cannot be called 'similar to levels previously shown' "
+            "without those numbers.",
+            "The text says liver dysfunction was already described in CARS1 patients, yet the next sentence presents "
+            "Table 2 as features not previously observed.",
+            "The Discussion's “it has been shown that ARS variants act recessively” rests on one family.",
+            'The authors write that the pathway "has been shown" to matter, which the cited study does not test.'):
+        assert cue(own) is None, own
+    for claim in ("This was previously shown by Kuo et al. in 2019, so the finding is not new.",
+                  "The authors state that their tool is new, but it has been done before (Smith 2020).",
+                  "The paper's 'novel' pathway has been shown in mice already.",
+                  "The authors call it 'the first report'; such cases were already described in 2015."):
+        assert cue(claim) is not None, claim

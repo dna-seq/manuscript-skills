@@ -417,12 +417,40 @@ _OWN_CITED_AFTER = re.compile(r"^\s*(?:\((?:[^()]*\bet al\.?|[^()]*\b(?:19|20)\d
                               r"[^()]*\)|\[\s*[\d@][^\]]*\])")
 
 
+# The paper's own words, quoted in the concern ('similar to levels previously shown'): the authors citing earlier
+# work, not the referee saying the work was done before. A single quote opens only where no letter stands before it,
+# so an apostrophe (the paper's) opens none.
+_QUOTED = re.compile(r"\"[^\"]+\"|“[^”]+”|‘[^’]+’|(?<![\w’])'[^'\n]+?'(?![\w])")
+# The paper's words reported, not quoted: "The text says liver dysfunction was already described", "the authors
+# state that it has been shown". A turn after the report ("..., but it has been shown") is the referee's own.
+_REPORTED = re.compile(r"\b(?:the|this) (?:text|paper|manuscript|article|study|authors?|abstract|introduction|"
+                       r"discussion|results?|sentence|passage|legend|caption)\s+(?:(?:also|then|here|itself)\s+)?"
+                       r"(?:says?|states?|writes?|wrote|claims?|reports?|notes?|asserts?|argues?|suggests?|"
+                       r"describes?|presents?)\b|\baccording to the (?:authors|text|paper|manuscript)\b",
+                       re.IGNORECASE)
+_TURN = re.compile(r"\b(?:but|however|yet|although|though|whereas|while|in fact|actually)\b|;", re.IGNORECASE)
+
+
+def _papers_own_words(concern: str, m: re.Match[str]) -> bool:
+    """The cue at `m` stands inside a quotation of the paper, or inside a sentence that reports what the paper says."""
+    if any(q.start() <= m.start() and m.end() <= q.end() for q in _QUOTED.finditer(concern)):
+        return True
+    start = max(concern.rfind(". ", 0, m.start()), concern.rfind("? ", 0, m.start()), -1) + 1
+    before = concern[start:m.start()]
+    report = None
+    for report in _REPORTED.finditer(before):
+        pass
+    return report is not None and not _TURN.search(before[report.end():])
+
+
 def _prior_work_cue(concern: str) -> Optional[re.Match[str]]:
     """The first words of the concern that claim something about other work; a mention of the paper's own cited
-    prior studies is none."""
+    prior studies is none, and neither are the paper's own words quoted or reported ("previously shown")."""
     for m in _PRIOR_WORK_CUE.finditer(concern):
         if m.group(0).lower().startswith("prior ") and (_OWN_CITED_BEFORE.search(concern[:m.start()])
                                                         or _OWN_CITED_AFTER.match(concern[m.end():])):
+            continue
+        if _papers_own_words(concern, m):
             continue
         return m
     return None
