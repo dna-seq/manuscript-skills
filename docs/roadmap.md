@@ -20,3 +20,15 @@ Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on F
 from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four runs), A4, A5, B1; B2 holds only its
 notice in PMC. B22 was stopped by the Opus safeguard and runs in Codex; its Fable rerun waits until Fable's weekly
 window resets (2026-12-14 09:59).
+
+## RM9 — the defects of the B21 Codex run
+
+**State:** unattended
+**Owner:** lead
+
+From `docs/paper/benchmark/B21-codex/score.md`: under Codex, a script path written through `scripts/../` made uv treat
+the call as a project run and try to change the plugin's read-only `.venv` (guard.py, check_availability.py; find
+the documented paths that do this and make every call a plain `--script` path that never touches the plugin folder's
+project); scan.py counted a 201-word structured Abstract as zero words; guard.py --summary compared abbreviation
+definitions with unrelated Discussion sentences; check_findings.py --resolve-prior skipped identifiers a referee had
+marked `checked_by` without a lookup. Each fix general, with a test.
