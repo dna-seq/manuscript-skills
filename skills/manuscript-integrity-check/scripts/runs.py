@@ -75,6 +75,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from datetime import datetime, timezone
 from fnmatch import fnmatch
@@ -215,10 +216,29 @@ def serialized(function: Callable[P, T]) -> Callable[P, T]:
     return call
 
 
+def _pid_namespace() -> str | None:
+    """This process's PID namespace, where the system shows one: two shells of one agent host can live in different
+    namespaces, and a process of one is invisible to the other."""
+    try:
+        return os.readlink('/proc/self/ns/pid')
+    except OSError:
+        return None
+
+
+UNSEEN_GRACE = 12 * 3600  # seconds a command started in another PID namespace is taken as still running
+
+
 def _alive_here(command: dict) -> bool:
-    """Whether a command another `exec` recorded as running is still running on this machine."""
+    """Whether a command another `exec` recorded as running is still running on this machine. One started in another
+    PID namespace cannot be seen from here, so it counts as running until UNSEEN_GRACE has passed since it started."""
     if command.get('host') != socket.gethostname() or not command.get('pid'):
         return False
+    if command.get('pid_namespace') and command.get('pid_namespace') != _pid_namespace():
+        try:
+            started = datetime.fromisoformat(str(command.get('recorded_at'))).timestamp()
+        except ValueError:
+            return True
+        return time.time() - started < UNSEEN_GRACE
     try:
         os.kill(int(command['pid']), 0)
     except ProcessLookupError:
@@ -915,7 +935,7 @@ def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('-
         stdout_path.touch(exist_ok=False)
         stderr_path.touch(exist_ok=False)
         entry['commands'].append({'attempt': number, 'argv': ctx.args, 'cwd': working.as_posix(), 'state': 'running',
-                                  'exit_code': None, 'pid': os.getpid(), 'host': socket.gethostname(),
+                                  'exit_code': None, 'pid': os.getpid(), 'host': socket.gethostname(), 'pid_namespace': _pid_namespace(),
                                   'outputs': [p.relative_to(run).as_posix() for p in (stdout_path, stderr_path)],
                                   'recorded_at': now()})
         save(run, data)

@@ -606,3 +606,20 @@ def test_a_list_of_values_in_brackets_is_no_citation():
     cited = sampler.cited_sentences(text)
     markers = {m for c in cited for m in c["markers"]}
     assert markers == {"[12]"}
+
+
+runs_bench = _load("runs_bench", ROOT / "skills/manuscript-integrity-check/scripts/runs.py")
+
+
+def test_a_command_in_another_pid_namespace_counts_as_running_until_the_grace_passes():
+    import socket
+    from datetime import datetime, timedelta, timezone
+    fresh = {"host": socket.gethostname(), "pid": 999999, "pid_namespace": "pid:[1]",
+             "recorded_at": datetime.now(timezone.utc).isoformat()}
+    stale = dict(fresh, recorded_at=(datetime.now(timezone.utc) - timedelta(days=2)).isoformat())
+    if runs_bench._pid_namespace() in (None, "pid:[1]"):
+        return  # no namespaces to tell apart here
+    assert runs_bench._alive_here(fresh) is True
+    assert runs_bench._alive_here(stale) is False
+    same = dict(fresh, pid_namespace=runs_bench._pid_namespace())
+    assert runs_bench._alive_here(same) is False  # visible here, and no such process
