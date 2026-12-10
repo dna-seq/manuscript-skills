@@ -31,7 +31,10 @@ read its findings without accusing anyone, and how to merge an independent paper
    version's title or abstract. A comment saying a withdrawal was a mistake is not a withdrawal.
 5. **Authors beyond the first.** Where the record lists authors, the citation's author list (the text
    before its title) is compared with it: names on the record missing from the middle of the citation's
-   list, names in the citation not on the record, a list shortened without "et al.", and differing initials.
+   list, names in the citation not on the record, a list shortened without "et al.", and differing initials. When
+   three or more entries, and at least half of those whose record has more authors, cut the list the same way (the
+   first N authors, with or without "et al."), that is the list's style: said once, and those entries get no
+   author repair each.
    When Crossref (or DataCite) gave the record, the list is compared with Europe PMC's record of the same work
    too, which the retraction check reads anyway: the two agreeing settle the repair; Europe PMC listing the
    authors as the entry does means the registries disagree. A PubMed record has no second source here, since

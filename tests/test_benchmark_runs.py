@@ -545,3 +545,26 @@ def test_list_items_are_paragraphs_and_a_thin_spread_over_a_list_is_no_run():
                                                  for n in range(1, 7)) + "\n"
     doc = style_profile.profile_text(dense, False, smells, kobak, report=True)
     assert style_profile.clusters(doc, None)
+
+
+def _cut_entry(n: int, cited: str, record: list[str]) -> "scan.Reference":
+    title = f"Ageing in worm strain number {n} under dietary restriction"
+    ref = scan.Reference(line=n, text=f"{cited}. {title}. Aging Cell. 2020;{n}:1-9.", doi=f"10.1/x{n}")
+    ref.resolved_title, ref.resolved_authors, ref.status = title, record, "resolved"
+    scan._compare_authors(ref, "Crossref")
+    return ref
+
+
+def test_a_list_that_shortens_every_entry_the_same_way_is_its_style_said_once():
+    record = ["Smith, John", "Jones, Kate", "Lee, Min", "Garcia, Ana", "Novak, Petr"]
+    refs = [_cut_entry(n, "Smith J, Jones K, Lee M", record) for n in range(1, 6)]
+    assert all(r.author_check == "differs" for r in refs)  # each alone reads as an omission
+    other = _cut_entry(9, "Smith J, Novak P", record)  # a real gap stays an author finding
+    findings = scan._reference_findings(refs + [other], online=True)
+    style = [f for f in findings if "shortens author lists the same way" in f.message]
+    assert len(style) == 1 and "at most 3 authors" in style[0].message and "5 of the 6" in style[0].message
+    assert all(r.author_check == "consistent" for r in refs) and other.author_check == "differs"
+    assert not any(f.line in range(1, 6) and "author" in f.message.lower() for f in findings if f is not style[0])
+    # Two shortened entries are no style.
+    few = [_cut_entry(n, "Smith J, Jones K, Lee M", record) for n in range(1, 3)]
+    assert scan.shortened_style(few) is None and all(r.author_check == "differs" for r in few)

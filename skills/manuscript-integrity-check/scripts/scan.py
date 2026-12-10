@@ -169,6 +169,8 @@ class Reference(BaseModel):
     _bib_file: Optional[str] = PrivateAttr(default=None)
     _bib_key: Optional[str] = PrivateAttr(default=None)
     _datacite_kind: Optional[str] = PrivateAttr(default=None)  # resourceTypeGeneral, when DataCite gave the record
+    # When the entry cites the record's first N authors and leaves out only the rest: (N, "et al." written or not).
+    _shortened: Optional[tuple[int, bool]] = PrivateAttr(default=None)
     # For an entry of a reference list in the manuscript: the section its list sits in ("References").
     _list: Optional[str] = PrivateAttr(default=None)
     # A BibTeX entry's own journal, year, volume and pages, compared field by field with the record's.
@@ -1847,6 +1849,8 @@ def _compare_authors(ref: Reference, source: str) -> None:
         notes.append(f"The entry names {len(matched)} of the record's {len(people)} authors and does not say "
                      f"'et al.'")
         level = "differs" if level == "differs" else "omits"
+    if not gaps and matched == list(range(len(matched))) and len(matched) < len(people):
+        ref._shortened = (len(matched), bool(ET_AL_RE.search(segment)))
     known: set[str] = set()
     for f, g in record:
         given_words = _fold(g).split()
@@ -1920,6 +1924,8 @@ def _compare_authors(ref: Reference, source: str) -> None:
                 and not (cited.startswith(record_given[0]) or record_given[0].startswith(cited)):
             notes.append(f"For {who}, the entry gives the given name {raw} and the record gives {shown.rstrip('.')}.")
             level = level if level != "consistent" else "initials"
+    if level != "omits" or len(notes) != 1:
+        ref._shortened = ref._shortened if level == "consistent" and not notes else None  # other differences too
     ref.author_check = {"consistent": "consistent", "omits": "differs", "initials": "differs"}.get(level, "differs")
     ref.author_notes = notes
     ref.author_severity = {"differs": "minor"}.get(level, "info") if ref.author_check == "differs" else None
@@ -2779,10 +2785,43 @@ REPAIR_ACTION = {
 }
 
 
+SHORTENED_SHARE = 0.5  # most of the entries whose record has more authors than the style keeps
+
+
+def shortened_style(refs: list[Reference]) -> Optional[Finding]:
+    """When most entries cut their author lists the same way (the first N authors, with or without "et al."), that
+    is the list's style, said once: the entries cut that way are no longer offered an author repair each."""
+    cut = [r for r in refs if r._shortened]
+    if len(cut) < 3:
+        return None
+    counts = Counter(r._shortened for r in cut)
+    (keep, et_al), n = counts.most_common(1)[0]
+    longer = [r for r in refs if r.author_check != "not_compared" and len(r.resolved_authors) > keep]
+    if n < 3 or n < SHORTENED_SHARE * len(longer):
+        return None
+    styled = [r for r in cut if r._shortened == (keep, et_al)]
+    for r in styled:
+        r.author_check, r.author_notes, r.author_severity = "consistent", [], None
+        r.lookup_notes.append(f"The entry keeps the first {keep} author{'s' if keep > 1 else ''}, the reference "
+                              "list's style.")
+    how = (f"names the first {keep} author{'s' if keep > 1 else ''} and then 'et al.'" if et_al else
+           f"names at most {keep} author{'s' if keep > 1 else ''}, without 'et al.'")
+    return Finding(check="references", severity=Severity.info, section="References",
+                   message=f"The reference list shortens author lists the same way: {len(styled)} of the "
+                           f"{len(longer)} entries whose record has more authors {how}. That is read as the list's "
+                           "style, so those entries are offered no author repair.",
+                   why="A journal's reference style decides how many authors to list; it is not an error per entry.",
+                   suggestion="Check the chosen journal's reference style once" + (
+                       "; most styles that shorten a list write 'et al.' after the names kept." if not et_al else "."))
+
+
 def _reference_findings(refs: list[Reference], online: bool = False, unidentified: str = "strict") -> list[Finding]:
     """Findings per reference. `unidentified="strict"` (the default) never lets an entry with no identifier pass:
     a Crossref match is a candidate to confirm, at least minor; "lax" lets a close match fall to info."""
     out: list[Finding] = []
+    style = shortened_style(refs) if online else None
+    if style:
+        out.append(style)
 
     def add(ref: Reference, severity: Severity, message: str, suggestion: str, why: str = "",
             stage: Stage = Stage.now, repair: str = "", kind: str = "") -> None:
