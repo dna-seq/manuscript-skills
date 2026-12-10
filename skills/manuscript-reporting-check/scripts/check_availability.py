@@ -1924,6 +1924,116 @@ def _abstract_releases(lines: list[str], abstract: Optional[tuple[int, int]]) ->
     return m.group(0) if m else None
 
 
+# Data the authors say they produced themselves. A strong cue names them as the paper's own whatever the verb; a
+# plain "we generated / collected" counts only with a data noun and no sign the data came from elsewhere.
+OWN_DATA_STRONG = re.compile(
+    r"\bin[- ]house\b|\bour own\b|\bnewly (?:generated|collected|sequenced|profiled|acquired|recruited|obtained)\b"
+    r"|\b(?:generated|collected|sequenced|profiled|produced|acquired|obtained) (?:in|for|during|by) (?:this|the present|the "
+    r"current) (?:study|work|project)\b|\bwe (?:newly |also |additionally |prospectively )?(?:sequenced|profiled|"
+    r"recruited|enrolled)\b|\b(?:new|novel) (?:\w+[- ]){0,2}(?:sequencing|proteomic|transcriptomic|single[- ]cell) data\b",
+    re.IGNORECASE)
+OWN_DATA_WEAK = re.compile(r"\bwe (?:newly |also |additionally )?(?:generated|collected|produced|performed|measured|"
+                           r"acquired)\b", re.IGNORECASE)
+DATA_NOUN = re.compile(r"\b(?:data(?:sets?)?|cohorts?|samples?|sequencing|[\w-]*seq\b|proteom\w*|transcriptom\w*|"
+                       r"metabolom\w*|single[- ]cell|genomes?|exomes?|reads|libraries|specimens|biopsies|tissues?|"
+                       r"patients|participants|images|recordings|spectra|measurements)\b", re.IGNORECASE)
+NOT_OWN = re.compile(r"\b(?:simulat\w*|synthetic|public(?:ly)?|download\w*|retrieved|GEO|TCGA|ArrayExpress|"
+                     r"Gene Expression Omnibus|figures?|plots?|models?)\b", re.IGNORECASE)
+# Words that tie an accession or a link to the paper's own data: where they were put, or that they are this study's.
+OWN_DEPOSIT = re.compile(r"deposit|submitted to|uploaded|in[- ]house|our own|newly|generated|produced|collected|"
+                         r"sequenced", re.IGNORECASE)
+# Words that say where data went: in a sentence about the paper's own data, an accession beside them is theirs.
+DEPOSITED = re.compile(r"deposit|submitted to|uploaded|accession (?:numbers?|codes?|IDs?)\b|(?:are|is|were|have been|has "
+                       r"been) (?:made )?(?:publicly |openly |freely )?(?:available|accessible) (?:at|in|from|under|via|"
+                       r"through)", re.IGNORECASE)
+ACCESSION_LIKE = re.compile(r"\b(?:GSE|GSM|PRJ[A-Z]{2}|[SED]R[APRXS]|PXD|MSV|E-[A-Z]{4}-|EGA[SD]|phs|HRA|OMIX|CRA|"
+                            r"MTBLS|syn)\d{3,}|\b10\.\d{4,9}/\S+", re.IGNORECASE)
+
+
+def _sentences(lines: list[str], skip: list[bool], tables: list[bool]) -> list[tuple[int, str]]:
+    """Each sentence of the prose, read across line breaks within a paragraph, with the line it starts on."""
+    out: list[tuple[int, str]] = []
+    paragraph: list[int] = []
+    for i in range(len(lines) + 1):
+        if i < len(lines) and not skip[i] and not tables[i] and lines[i].strip() and not _heading(lines[i]):
+            paragraph.append(i)
+            continue
+        if paragraph:
+            text, starts = "", []
+            for j in paragraph:
+                starts.append((len(text), j))
+                text += lines[j].strip() + " "
+            pos = 0
+            for sentence in SENTENCE.split(text):
+                at = text.index(sentence, pos)
+                pos = at + len(sentence)
+                out.append((max(j for offset, j in starts if offset <= at) + 1, sentence.strip()))
+            paragraph = []
+    return out
+
+
+def own_data_sentences(sentences: list[tuple[int, str]], statements: list[Statement]) -> list[tuple[int, str, str]]:
+    """Sentences outside the availability statements that say the paper produced data of its own, each with the
+    words that say so."""
+    in_statement = {n for s in statements for n in range(s.start, s.end + 1)}
+    out = []
+    for line_no, sentence in dict.fromkeys(sentences):
+        if line_no in in_statement or not DATA_NOUN.search(sentence):
+            continue
+        cue = OWN_DATA_STRONG.search(sentence)
+        if not cue and (weak := OWN_DATA_WEAK.search(sentence)) and not NOT_OWN.search(sentence):
+            cue = weak
+        if cue:
+            out.append((line_no, sentence, cue.group(0)))
+    return out
+
+
+def _names_own_data(sentence: str, values: list[str], links: bool) -> bool:
+    """A sentence that gives a location (an accession, a DOI, in a statement also a link) for data it ties to the
+    paper itself. A link in the prose that says the data were produced is the paper's tool or website, no deposit."""
+    located = (any(v and v in sentence for v in values) or ACCESSION_LIKE.search(sentence)
+               or (links and URL.search(sentence)))
+    # In a statement, words that tie the location to the own data; in the prose, words that say the data went there
+    # (a sentence that lists public accessions beside "one in-house cohort" gives none for the in-house one).
+    tied = OWN_DEPOSIT.search(sentence) if links else DEPOSITED.search(sentence)
+    return bool(located and tied)
+
+
+def _own_data_finding(lines: list[str], skip: list[bool], statements: list[Statement], identifiers: list[Identifier],
+                      sections: list[str], tables: list[bool]) -> list[Finding]:
+    """Data the paper says it produced, with no repository or accession named for them: a statement that lists only
+    the public datasets the paper reused, or that says the new data were generated under ethics approval, leaves a
+    reader no way to the paper's own data."""
+    sentences = _sentences(lines, skip, tables)
+    own = own_data_sentences(sentences, statements)
+    if not own:
+        return []
+    values = [x.value for x in identifiers if x.role in ("data", "archive")]
+    in_statement = {n for s in statements for n in range(s.start, s.end + 1)}
+    own_lines = {n for n, _, _ in own}
+    for line_no, sentence in sentences:
+        if line_no in in_statement or line_no in own_lines:
+            if _names_own_data(sentence, values, links=line_no in in_statement):
+                return []
+            if line_no in in_statement and OWN_DEPOSIT.search(sentence) and (
+                    REQUEST.search(sentence) or CONTROLLED_ARCHIVE.search(sentence)):
+                return []  # a route to the own data that the request and controlled-access checks judge
+    line_no, sentence, cue = own[0]
+    more = [f"“{_plain(_trim(t, t.find(c), len(c)))}” ({_place(sections[n - 1], n)})" for n, t, c in own[1:4]]
+    return [Finding(check="own-data-unlocated", severity=Severity.major, stage=Stage.writing, line=line_no,
+                    excerpt=sentence[:120], section=sections[line_no - 1],
+                    quote=_plain(_trim(sentence, sentence.find(cue), len(cue))), span=_plain(cue),
+                    title="Data the paper produced itself have no repository or accession",
+                    message=("The paper says it produced data of its own, but no availability statement names a "
+                             "repository, accession, DOI or link for them" + (", and no statement exists" if not
+                                                                               statements else "")
+                             + ". Accessions given for public datasets the paper reused do not cover these."
+                             + (" It says so also in " + "; ".join(more) + "." if more else "")),
+                    suggestion="Deposit the new data in a public or controlled-access archive and give each "
+                               "dataset's accession in the statement; if they cannot be shared, say why and how a "
+                               "reader can apply for access.")]
+
+
 def findings_for(lines: list[str], skip: list[bool], statements: list[Statement], identifiers: list[Identifier],
                  abstract: Optional[tuple[int, int]], venue: Optional[VenueRules], online: bool,
                  sections: Optional[list[str]] = None, tables: Optional[list[bool]] = None) -> list[Finding]:
@@ -1964,6 +2074,7 @@ def findings_for(lines: list[str], skip: list[bool], statements: list[Statement]
                            suggestion="Name where each dataset or the code is (accession, DOI or URL), or state why "
                                       "it cannot be shared and how to apply for access."))
     out += _unidentified_archives(statements, lines, identifiers, sections, tables)
+    out += _own_data_finding(lines, skip, statements, identifiers, sections, tables)
     for line_no, sentence, phrase in request_sentences(lines, skip, sections, statements, tables):
         where = {"line": line_no, "excerpt": sentence[:120], "quote": sentence, "span": phrase,
                  "section": sections[line_no - 1]}

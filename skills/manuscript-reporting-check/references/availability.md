@@ -82,6 +82,13 @@ and never a blocker until the authors say they are about to submit.
 
 - **`no-statement`, `empty-statement`**: no availability statement, or one that names nothing ("All data
   are publicly available."). Major: the reader cannot find anything.
+- **`own-data-unlocated`**: the paper says it produced data of its own ("in-house cohorts", "our own samples",
+  "we sequenced", "newly generated", "generated in this study"), and neither the statement nor the sentence that
+  says so names a repository, accession, DOI or link for them. Accessions for the public datasets the paper reused
+  do not cover the new ones, nor does a sentence saying they were generated under ethics approval. Major, Then
+  the writing: say where each new dataset is deposited, or why it cannot be shared and how to apply. A
+  statement sentence that ties an accession or link to the new data (deposited, generated, in-house), or routes
+  them through a request or a controlled-access archive, raises nothing here.
 - **`request-only`**: "available from the corresponding author upon request" with no stated reason.
   Major. Read only inside availability statements, and in Methods sentences that name what is shared;
   table rows, appendices and other prose are not availability claims ("loaded on demand" is not one).

@@ -724,3 +724,40 @@ def test_a5_the_reference_skeptic_gets_a_built_workspace_and_its_outcomes_are_co
     assert "Of the 4 claims read, 2 supported, 1 partly supported, 1 not supported, 0 could not be checked." in md
     assert "C1 (partly supported, the reading said supported)" in md
     assert json.loads(report.model_dump_json())["outcomes"]["counts"]["partly supported"] == 1
+
+
+OWN_DATA = """# A resource
+
+## Abstract
+
+We integrate public cohorts with three in-house cohorts of tumour proteomics.
+
+## Methods
+
+Public datasets were retrieved from GEO (GSE15966, GSE136755). We sequenced 40 tumours from our own patients.
+
+## Data availability
+
+Public datasets used in this study are available from GEO under GSE15966 and GSE136755. {own}
+"""
+
+
+def test_a5_data_the_paper_produced_itself_need_a_repository_in_the_statement(tmp_path: Path):
+    def own_data(text: str) -> list:
+        paper = tmp_path / "paper.md"
+        paper.write_text(text, encoding="utf-8")
+        return [f for f in availability.check(paper).findings if f.check == "own-data-unlocated"]
+
+    # Accessions for the reused public data do not cover the paper's own; nor does a sentence saying how they were made.
+    [found] = own_data(OWN_DATA.format(own="In-house data were generated under ethics approval 2024-KY-1."))
+    assert found.severity == "major" and found.stage == "writing" and found.section == "Abstract"
+    assert "in-house" in found.quote and "do not cover these" in found.message
+    # Named with an accession, or deposited, they are covered.
+    assert not own_data(OWN_DATA.format(own="The in-house proteomics data were deposited in PRIDE (PXD045123)."))
+    assert not own_data(OWN_DATA.format(own="Sequencing data generated in this study are in the SRA under "
+                                            "PRJNA912345."))
+    # A paper that generated nothing of its own, or only simulated data, raises nothing.
+    assert not own_data(OWN_DATA.replace("with three in-house cohorts of tumour proteomics",
+                                         "from GEO").replace("We sequenced 40 tumours from our own patients.",
+                                                             "We generated simulated data to test the model.")
+                        .format(own=""))
