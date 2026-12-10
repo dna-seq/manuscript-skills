@@ -116,7 +116,11 @@ one is 0.4 similar or more, and the summary part does not state it in another se
 claims nothing and is skipped. Summary sentences no body sentence is close to are listed, never failed. In a paper
 with a Results part, a summary sentence whose close body sentences all lie outside it (the Discussion, the Methods)
 or report no measurement or finding there (a resource's description of what it offers) is listed under `no_result`
-as resting on no result, with the closest body sentence; it is listed, never failed.
+as resting on no result, with the closest body sentence; it is listed, never failed. A summary sentence that states
+an effect (no negation) whose closest body sentence, or a sentence of its paragraph sharing two of its words, gives a
+p above 0.05 or reads a result at a looser level ("a trend", "approached significance", "at the 90% level") is listed
+under `missed_threshold` as resting on a result that missed its threshold, with that body sentence; listed, never
+failed.
 
 Moved text (`--moved-to FILE`, once per file): a sentence of BEFORE found in FILE is moved, not deleted (alignment
 `moved_to_other_file`); one changed on the way is compared with its copy there (`after_file`, with `after_line` in
@@ -2185,6 +2189,23 @@ def _reports_result(b: Sentence, title: Optional[str]) -> bool:
     return bool(RESULTS_PART.match(_heading_key(top))) and bool(RESULT_CUE.search(b.text))
 
 
+# A result that missed the paper's threshold: a p above 0.05, or wording that re-reads it at a looser level.
+P_ABOVE = re.compile(r"(?<![\w.])\*?p\*?(?:[- ]?value)?\s*(?P<rel>=|>|≥)\s*(?P<p>0?\.\d+|1(?:\.0+)?)\b", re.IGNORECASE)
+LOOSER_LEVEL = re.compile(
+    r"\b(?:(?:a|the)\s+(?:non-?significant\s+|slight\s+|weak\s+)?trend\s+(?:towards?|for)|trend(?:ed|ing)\s+towards?|"
+    r"tended\s+to|approach(?:ed|es|ing)\s+(?:statistical\s+)?significance|(?:marginal(?:ly)?|borderline|nearly|"
+    r"almost)\s+(?:statistically\s+)?significan\w*|(?:90|85|80)\s*%\s+(?:confidence\s+|significance\s+)?level|"
+    r"at\s+(?:the\s+)?(?:0?\.10?|10\s*%)\s+level)\b", re.IGNORECASE)
+NEGATED = re.compile(r"\b(?:no|not|neither|nor|without|did\s+not|does\s+not|unchanged|similar|comparable)\b", re.IGNORECASE)
+
+
+def _missed_threshold(b: Sentence) -> tuple[list[str], list[str]]:
+    """The p-values above 0.05 a body sentence gives, and its wording that reads a result at a looser level."""
+    above = [m.group("p") for m in P_ABOVE.finditer(b.text)
+             if float(m.group("p")) > 0.05 or (m.group("rel") != "=" and float(m.group("p")) >= 0.05)]
+    return above, [m.group(0) for m in LOOSER_LEVEL.finditer(b.text)]
+
+
 def summary_check(text: str) -> dict[str, object]:
     """Each sentence of the title, the Abstract and the Conclusions against the body sentences closest to it: a claim
     stronger or more general than every one of them, or a scope, limit, null result or evidence status that the
@@ -2205,6 +2226,7 @@ def summary_check(text: str) -> dict[str, object]:
     findings: list[dict[str, object]] = []
     unmatched: list[dict[str, object]] = []
     no_result: list[dict[str, object]] = []
+    missed: list[dict[str, object]] = []
     has_results = any(RESULTS_PART.match(_heading_key(_top_section(b, title) or "")) for b in body)
     pair = Group([0], [0], "changed")
     stems = {id(x): frozenset(_stem(w) for w in x.words) for x in summary + body}  # "tumours" meets "tumour"
@@ -2233,6 +2255,18 @@ def summary_check(text: str) -> dict[str, object]:
             no_result.append({"part": part, "section": x.section, "line": x.line, "sentence": x.text,
                               "strong_words": _strong_words(x.text), "body_section": matches[0].section,
                               "body_line": matches[0].line, "body_sentence": matches[0].text})
+        if not NEGATED.search(x.text):
+            # The closest body sentence, then the sentences of its paragraph that share two of the summary's words.
+            # (A paragraph-wide match on shared words alone lists unrelated claims: "children", "age" and "years"
+            # are in every sentence of a developmental paper.)
+            nearby = [matches[0]] + [b for b in body if b.block == matches[0].block and b is not matches[0]
+                                     and len(_letter_words(sx & stems[id(b)])) >= 2]
+            hit = next(((b, *_missed_threshold(b)) for b in nearby if any(_missed_threshold(b))), None)
+            if hit is not None:
+                b, above, looser = hit
+                missed.append({"part": part, "section": x.section, "line": x.line, "sentence": x.text,
+                               "body_section": b.section, "body_line": b.line, "body_sentence": b.text,
+                               "p_above": above, "looser": looser})
         for f in against[0]:
             kind = str(f["kind"])
             if kind in RAISING and supported or kind not in RAISING and not close:
@@ -2254,8 +2288,9 @@ def summary_check(text: str) -> dict[str, object]:
                              "removed": f["removed"], "added": f["added"], "strength_summary": f["strength_after"],
                              "strength_body": f["strength_before"]})
     return {"mode": "summary", "title": title, "summary_sentences": len(summary), "body_sentences": len(body),
-            "findings": findings, "unmatched": unmatched, "no_result": no_result,
+            "findings": findings, "unmatched": unmatched, "no_result": no_result, "missed_threshold": missed,
             "summary": {"findings": len(findings), "unmatched": len(unmatched), "no_result": len(no_result),
+                        "missed_threshold": len(missed),
                         "by_kind": dict(Counter(str(f["kind"]) for f in findings))}}
 
 
@@ -2947,6 +2982,19 @@ def summary_markdown(report: dict[str, object]) -> str:
             lines += [f"- In {_summary_place(u, title)}: {excerpt(u['sentence'])}"
                       + (f" Strong words: {', '.join(u['strong_words'])}." if u.get("strong_words") else ""),
                       f"  - The closest body sentence, in {_section(body, title)} (line {u['body_line']}): "
+                      f"{excerpt(u['body_sentence'])}"]
+        lines.append("")
+    missed: list[dict[str, object]] = report.get("missed_threshold") or []  # type: ignore[assignment]
+    if missed:
+        lines += ["## Summary sentences that rest on a result that missed its threshold", "",
+                  "The body sentence closest to each gives a p above 0.05, or reads a result at a looser level than "
+                  "the paper's own (a trend, a 90% level, an approach to significance). Say in the summary that the "
+                  "result missed the threshold, or leave the claim out of it.", ""]
+        for u in missed:
+            body = {"section": u["body_section"]}
+            why = ([f"p = {p}" for p in u["p_above"]] + [f"“{w}”" for w in u["looser"]])  # type: ignore[union-attr]
+            lines += [f"- In {_summary_place(u, title)}: {excerpt(u['sentence'])}",
+                      f"  - The body, in {_section(body, title)} (line {u['body_line']}), with {', '.join(why)}: "
                       f"{excerpt(u['body_sentence'])}"]
         lines.append("")
     if unmatched:

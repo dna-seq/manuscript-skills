@@ -1043,3 +1043,36 @@ def test_b1_a_handoff_to_a_finished_stage_is_answered_into_its_next_findings_fil
         ("PR-8", "manuscript-peer-review", "done"), ("PR-9", "manuscript-peer-review", "declined")]
     assert not [h for h in stage_check.handoffs(run) if not h["answer"]]
     assert stage_check.main([str(run), "--skill", skill]) == 0
+
+
+MISSED = """# Grammar in children
+
+## Abstract
+
+Sentence comprehension in girls improved faster between six and seven years than in boys. Reading scores did not
+differ between the two schools.
+
+## Results
+
+Girls' sentence comprehension improved faster between six and seven years than boys' comprehension
+[F(1, 600) = 3.1, *p* = 0.079], a trend towards significance. Reading scores did not differ between the two schools
+(*p* = 0.41).
+
+Vocabulary grew with age in every group (*p* < 0.001).
+"""
+
+
+def test_b1_a_summary_claim_resting_on_a_result_that_missed_its_threshold_is_listed():
+    guard = _load("guard_b1", ROOT / "skills/manuscript-prose-edit/scripts/guard.py")
+    report = guard.summary_check(MISSED)
+    missed = report["missed_threshold"]
+    assert [m["sentence"][:30] for m in missed] == ["Sentence comprehension in girl"]
+    assert missed[0]["p_above"] == ["0.079"] and "a trend towards" in missed[0]["looser"][0]
+    assert report["summary"]["missed_threshold"] == 1
+    # A null result stated as one rests on its p as it should, and is not listed.
+    assert not any("did not differ" in m["sentence"] for m in missed)
+    assert "missed its threshold" in guard.summary_markdown(report)
+    # The looser wording alone is enough.
+    loose = MISSED.replace("[F(1, 600) = 3.1, *p* = 0.079], a trend towards significance",
+                           "at the 90% confidence level")
+    assert guard.summary_check(loose)["missed_threshold"][0]["looser"] == ["90% confidence level"]
