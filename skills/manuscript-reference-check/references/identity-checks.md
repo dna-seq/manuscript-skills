@@ -100,7 +100,7 @@ Every reference carries these fields; the list keeps the names of earlier releas
 | `title_similarity` | the share of the record's title found in the entry (0 to 1); under 0.6 the identifier leads to a different work |
 | `first_author_found` | `true` or `false` when the record's first author was looked for in the entry; `null` when it was not compared (no record, or the entry names no author) |
 | `status` | `resolved`, `mismatch`, `unresolved` (the registry answered that the identifier does not exist), `retracted`, `concern`, `no_identifier`, `lookup_failed` (no registry answered), `not_checked` (offline) |
-| `retraction` | `retracted`, `concern`, `none_found` (the registries asked hold no notice), `not_checked` (offline, arXiv, DataCite, no identifier, or no registry answered). `not_checked` is never clean. |
+| `retraction` | `retracted`, `concern`, `none_found` (the registries asked hold no notice), `not_checked` (offline, arXiv, a DataCite paper, no identifier, or no registry answered), `not_covered` (a DataCite software or data record, a Zenodo, figshare or Dryad DOI: left out of the check, said once in one note). `not_checked` is never clean. |
 | `retraction_source`, `retraction_notice` | which registry answered (`crossref (retraction-watch)`, `crossref+europepmc`, `pubmed`, `europepmc`) and the notice's DOI or citation |
 | `is_preprint`, `published_version` | the published version's DOI, venue, year, how it was found, `title_similarity`, `shared_authors`, its `retraction`, and whether its record was read (`metadata_checked`) |
 | `withdrawn`, `withdrawn_source` | `true`/`false` where arXiv or bioRxiv/medRxiv was asked; `null` = not checked |

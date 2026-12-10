@@ -136,7 +136,8 @@ class Reference(BaseModel):
     # not_checked | resolved | mismatch | unresolved | retracted | concern | no_identifier | lookup_failed
     status: str = "not_checked"
     # Retraction checking with its source, so that an unchecked reference never reads as clean:
-    # retracted | concern | none_found (the registries asked hold no notice) | not_checked
+    # retracted | concern | none_found (the registries asked hold no notice) | not_checked | not_covered (a DataCite
+    # software or data record, a Zenodo, figshare or Dryad DOI: no retraction registry covers it)
     retraction: str = "not_checked"
     retraction_source: Optional[str] = None  # e.g. "crossref (retraction-watch)", "crossref+europepmc", "pubmed"
     retraction_notice: Optional[str] = None
@@ -158,6 +159,7 @@ class Reference(BaseModel):
     # For an entry read from a BibTeX file: the file's name and the entry's key (`line` is then the file's line).
     _bib_file: Optional[str] = PrivateAttr(default=None)
     _bib_key: Optional[str] = PrivateAttr(default=None)
+    _datacite_kind: Optional[str] = PrivateAttr(default=None)  # resourceTypeGeneral, when DataCite gave the record
     # For an entry of a reference list in the manuscript: the section its list sits in ("References").
     _list: Optional[str] = PrivateAttr(default=None)
     # A BibTeX entry's own journal, year, volume and pages, compared field by field with the record's.
@@ -2161,6 +2163,7 @@ def _resolve_datacite(client: httpx.Client, ref: Reference) -> bool:
     ref.resolved_authors = [n for n in names if n][:200]
     ref.resolved_first_author = _split_author(ref.resolved_authors[0])[0] if ref.resolved_authors else None
     kind = ((attrs.get("types") or {}).get("resourceTypeGeneral") or "").lower()
+    ref._datacite_kind = kind or None
     ref.is_preprint = kind == "preprint"
     ref.status = "resolved"
     ref.lookup_notes.append(f"DataCite record ({kind or 'unknown type'}); DataCite carries no retraction notices.")
@@ -2353,6 +2356,23 @@ def _first_author_keys(ref: Reference) -> set[str]:
     return {t for t in _fold(ref.resolved_first_author or "").split() if len(t) > 1}
 
 
+# Software and data archives whose DOIs DataCite registers; their records are no papers, and no retraction registry
+# covers them. A record whose DataCite type is a paper (a preprint or text on Zenodo) is still checked.
+DATA_ARCHIVE_PREFIXES = {"10.5281": "Zenodo", "10.6084": "figshare", "10.5061": "Dryad", "10.17605": "OSF",
+                         "10.7910": "Harvard Dataverse"}
+NOT_PAPERS = {"software", "dataset", "workflow", "model", "image", "audiovisual", "collection", "sound",
+              "physicalobject", "computationalnotebook", "instrument", "service", "interactiveresource"}
+
+
+def retraction_not_covered(ref: "Reference") -> bool:
+    """A DataCite software or data record (by its DataCite type, or by a data archive's DOI prefix when no type was
+    read): left out of the retraction check, which covers papers."""
+    if ref._datacite_kind:
+        return ref._datacite_kind in NOT_PAPERS
+    prefix = (ref.doi or "").split("/", 1)[0].lower()
+    return prefix in DATA_ARCHIVE_PREFIXES and ref.status not in ("retracted", "concern")
+
+
 TITLE_MATCH = 0.9  # a title this close to the record's names the same work, whoever the entry lists as authors
 
 
@@ -2372,7 +2392,9 @@ def resolve_references(refs: list[Reference], search_unidentified: bool) -> None
                 _resolve_arxiv(client, ref)
             elif search_unidentified:
                 _search_crossref(client, ref)
-            if route and ref.status in ("resolved", "retracted", "concern"):
+            if ref.doi and retraction_not_covered(ref):
+                ref.retraction, ref.retraction_source = "not_covered", "DataCite software or data record"
+            elif route and ref.status in ("resolved", "retracted", "concern"):
                 _check_retraction(client, ref, first)
             if ref.status == "unresolved" and search_unidentified:  # the entry's text leaves the machine
                 _title_candidate(client, ref)
@@ -2955,6 +2977,17 @@ def _reference_findings(refs: list[Reference], online: bool = False, unidentifie
                            "transliteration, particles), so this is a metadata repair, not evidence of fabrication.",
                 stage=Stage.journal, repair=how, kind="author list")
     if online:
+        archived = [r for r in refs if r.retraction == "not_covered"]
+        if archived:
+            named = ", ".join(doi_url(r.doi) for r in archived[:8]) + (f" and {len(archived) - 8} more"
+                                                                    if len(archived) > 8 else "")
+            out.append(Finding(check="references", severity=Severity.info, section="References",
+                               message=f"{len(archived)} software or data "
+                                       f"{'record was' if len(archived) == 1 else 'records were'} left out of the "
+                                       f"retraction check ({named}): retraction registries cover papers, not "
+                                       "DataCite's software and data records (Zenodo, figshare, Dryad).",
+                               why="Nothing to fix; said once so the entries do not read as unchecked.",
+                               suggestion="Nothing to do, unless one of them is a paper deposited there."))
         unchecked = [r for r in refs if r.retraction == "not_checked" and r.status not in ("unresolved", "not_checked")]
         if unchecked:
             named = [f"“{_quote(r.text, width=60)[0]}” (line {r.line})" for r in unchecked[:12]]

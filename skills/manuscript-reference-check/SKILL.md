@@ -61,7 +61,8 @@ checks `url` fields by their status, and lists the identifiers written in the te
 resolve to, for you to read against their sentences. Offline it flags BibTeX entries that do not parse and
 live figures with no date ("currently 4,500 scores"). It checks retractions and expressions of concern in
 two registries and records the result per reference as `retracted`, `concern`, `none_found` or
-`not_checked`, with its source. It finds cited preprints that have since been published, and withdrawn
+`not_checked`, with its source (`not_covered` for a DataCite software or data record, which no retraction
+registry covers, said once). It finds cited preprints that have since been published, and withdrawn
 arXiv, bioRxiv and medRxiv preprints. Entries without an identifier, and identifiers that do not
 resolve, are searched in Crossref; supplementary reference lists are read too. Entries run together in one
 paragraph are read as one entry, so when the scanner garbles an entry or reports a cited work as missing, look

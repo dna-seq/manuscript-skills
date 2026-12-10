@@ -448,3 +448,16 @@ def test_a_rule_stated_with_a_comparator_verb_is_procedure_in_the_methods():
     flagged = [c.quote for c in roles.check(text).candidates if c.direction == "results-in-methods"]
     assert not any("0.999" in q or "0.95" in q or "below 10" in q for q in flagged)
     assert any("14 of the 120" in q for q in flagged)
+
+
+def test_software_and_data_records_are_left_out_of_the_retraction_check():
+    software = scan.Reference(line=1, text="nf-core/rnaseq. Zenodo. doi:10.5281/zenodo.1400710", doi="10.5281/zenodo.1400710")
+    assert scan.retraction_not_covered(software)  # no DataCite type read (the lookup failed): the prefix decides
+    figshare = scan.Reference(line=2, text="Data. figshare.", doi="10.6084/m9.figshare.123")
+    figshare._datacite_kind = "dataset"
+    assert scan.retraction_not_covered(figshare)
+    preprint = scan.Reference(line=3, text="A preprint on Zenodo.", doi="10.5281/zenodo.999")
+    preprint._datacite_kind = "preprint"
+    assert not scan.retraction_not_covered(preprint)
+    paper = scan.Reference(line=4, text="A paper.", doi="10.1038/s41586-020-1")
+    assert not scan.retraction_not_covered(paper)

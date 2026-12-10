@@ -784,8 +784,11 @@ def test_a_data_citation_resolves_through_datacite(tmp_path: Path, registry: Cal
                   "Detection Tools. Zenodo. 2026. doi:10.5281/zenodo.21457492"), online=True, search_unidentified=True)
     ref = report.references[0]
     assert (ref.status, ref.retraction, ref.author_check, ref.first_author_found) == (
-        "resolved", "not_checked", "consistent", True)
-    assert any(str(ref.line) in f.message for f in report.findings if "not known to be clean" in f.message)
+        "resolved", "not_covered", "consistent", True)
+    # A data record is left out of the retraction check, said once, and never listed as not known to be clean.
+    assert not any("not known to be clean" in f.message for f in report.findings)
+    said = [f.message for f in report.findings if "left out of the retraction check" in f.message]
+    assert len(said) == 1 and "10.5281/zenodo.21457492" in said[0]
 
 
 def test_an_unknown_identifier_is_unresolved_and_a_wrong_one_is_a_mismatch(tmp_path: Path,
