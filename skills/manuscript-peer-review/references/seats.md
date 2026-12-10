@@ -85,7 +85,9 @@ Judges whether the design and analysis answer the question. This is the "methods
 pass.
 
 - Do the design, controls, comparators and baselines answer the question asked? Is the obvious
-  comparison present, and is it fair (same data, same tuning effort, same versions)?
+  comparison present, and is it fair (same data, same tuning effort, same versions)? When a baseline runs in
+  more than one mode or variant (2D slices or 3D, pretrained or from scratch, zero-shot or fine-tuned, one of its
+  published settings), does the text say which one ran? The choice moves its score.
 - Is the simplest method that could do the job run (a linear model, nearest neighbours, a majority class, a
   hand-written rule, a single prompt to the model alone)? Do the ablations ask the different questions a
   reader has (which component matters, where the method fails), or repeat one comparison with one
@@ -109,6 +111,11 @@ Judges whether another group could repeat the work from what is written and rele
 - Software: versions, parameters, random seeds, environment; code released and archived at the version
   used; supplementary files that the text refers to actually exist.
 - Could the main table or figure be regenerated from the stated inputs?
+- Does each statement of replication say what was repeated and over what: seeds, folds, cohorts, sites,
+  machines? "Replicated on multiple machines" or "results were reproducible" says neither.
+- Is each named technique, measure or model used for one thing only? Two named methods used as synonyms (heatmap
+  regression and distance regression), or one name for two things, leave a reader unable to repeat either. Each
+  needs a definition or a citation where it first appears.
 - Are the procedures stated as rules in the methods (a threshold, a filter, how a label is assigned), and is
   every outcome of them reported in the results? A count of what passed a filter, or a classifier's accuracy,
   that appears only in the methods is a result a reader of the results will not find; a procedure explained only
