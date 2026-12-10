@@ -10,6 +10,16 @@
         --detail "..." --action "..." --quote "verbatim words" --severity major --stage now \\
         [--category ...] [--section ...] [--looked-in WHERE ...] [--decision --option A --option B] [--merge EV-1] \\
         [--owner manuscript-integrity-check] [--confidence ...]
+    uv run --script stage_findings.py answer [ANSWERS.yaml] --run RUN --skill SKILL \
+        [--id PR-8 --answer done|proposed|declined [--from manuscript-peer-review] [--record IC-2 ...] [--why "..."]]
+
+`answer` answers the findings other stages handed to SKILL (`owner: SKILL`) once SKILL has written its findings:
+it copies the stage's newest findings.json to the next one (findings.2.json, ...) with the answers added to its
+`answers` list, as stage_check.py and `runs.py finish` read them. The answers come from the flags (one) or from an
+items file's `answers:` list (`{id, from, answer, records, why}`; `from` may be left out when one stage handed that
+id). An answer to an id nobody handed to SKILL, an answer outside done/proposed/declined, or a declined one with no
+why is refused, and nothing is written. A stage still writing its findings puts the same `answers:` list in its
+items file instead.
 
 `add` appends one finding to ITEMS.yaml (creating it) and checks that finding at once, before it is written: the
 id's prefix (the stage's, with --skill) and that it is new to the file, the summary, detail and action, severity
@@ -43,6 +53,7 @@ ITEMS.yaml once, so no coordinator writes a generator of its own to keep the two
         owner: manuscript-integrity-check  # handed to another stage: listed under "Also found, belongs to other checks"
     dismissed: [{summary: ..., why: ...}]
     not_checked: [{check: ..., why: ..., leaves_open: ...}]
+    answers: [{id: PR-8, from: manuscript-peer-review, answer: done, records: [IC-2], why: ...}]  # hand-offs to it
     changes: []                          # proposals, as the contract writes them
 
 Each finding's line in the report gives its summary, its severity, the quote as the manuscript reads it (or, for an
@@ -359,6 +370,91 @@ def add(argv: list[str]) -> int:
     return 0
 
 
+def answer(argv: list[str]) -> int:
+    """`answer [ANSWERS.yaml] --run RUN --skill SKILL [--id ... --answer ...]`: hand-off answers written into the
+    stage's next findings.json, beside its findings as they stand."""
+    ap = argparse.ArgumentParser(prog="stage_findings.py answer", description="Answer the findings handed to a "
+                                 "stage that has already written its findings")
+    ap.add_argument("items", type=Path, nargs="*", help="Items files whose `answers:` lists are written")
+    ap.add_argument("--run", type=Path, required=True)
+    ap.add_argument("--skill", required=True, help="The stage that answers (the hand-offs' owner)")
+    ap.add_argument("--id", help="The finding handed to this stage")
+    ap.add_argument("--from", dest="source", help="The stage that handed it (default: the one that did)")
+    ap.add_argument("--answer", choices=["done", "proposed", "declined"])
+    ap.add_argument("--record", action="append", dest="records", help="This stage's record that carries it (repeatable)")
+    ap.add_argument("--why")
+    args = ap.parse_args(argv)
+    check = stage_check()
+    folder = args.run / args.skill
+    current = check.newest(folder) if folder.is_dir() else None
+    if current is None:
+        print(f"{args.skill} has written no findings.json in {args.run}: put the answers in its items file "
+              f"(`answers:`) when it writes them.", file=sys.stderr)
+        return 2
+    try:
+        doc = json.loads(current.read_text(encoding="utf-8"))
+        given: list[Any] = []
+        for path in args.items:
+            loaded = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            given += loaded.get("answers") or [] if isinstance(loaded, dict) else []
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    if args.id or args.answer:
+        if not (args.id and args.answer):
+            print("--id and --answer go together", file=sys.stderr)
+            return 2
+        given.append({"id": args.id, "from": args.source, "answer": args.answer, "records": args.records,
+                      "why": args.why})
+    if not given:
+        print("No answer given: pass --id and --answer, or an items file with an `answers:` list.", file=sys.stderr)
+        return 2
+    handed = [h for h in check.handoffs(args.run) if h["owner"] == args.skill and h["from"] != args.skill]
+    own = {str(r.get("id")) for r in doc.get("findings") or [] if isinstance(r, dict)}
+    problems: list[str] = []
+    answers = [a for a in doc.get("answers") or [] if isinstance(a, dict)]
+    for n, item in enumerate(given, 1):
+        if not isinstance(item, dict):
+            problems.append(f"answer {n} is not a mapping")
+            continue
+        item = {k: v for k, v in item.items() if v not in (None, "", [])}
+        fid, source = str(item.get("id") or ""), item.get("from")
+        sources = sorted({h["from"] for h in handed if h["id"] == fid})
+        if not sources:
+            problems.append(f"answer {fid or n}: no stage handed {fid or 'this id'} to {args.skill}"
+                            + (f" (handed to it: {', '.join(sorted({h['id'] for h in handed}))})" if handed else ""))
+            continue
+        if source is None:
+            if len(sources) > 1:
+                problems.append(f"answer {fid}: {', '.join(sources)} each handed {fid}; say which in from")
+                continue
+            item["from"] = sources[0]
+        elif source not in sources:
+            problems.append(f"answer {fid}: {source} did not hand it to {args.skill} ({', '.join(sources)} did)")
+            continue
+        for record in item.get("records") or []:
+            if str(record) not in own:
+                problems.append(f"answer {fid}: {record} is no finding of {args.skill}'s {current.name}")
+        ordered = {k: item[k] for k in ("id", "from", "answer", "records", "why") if k in item}
+        ordered.update({k: v for k, v in item.items() if k not in ordered})
+        answers = [a for a in answers if not (a.get("id") == fid and a.get("from", item["from"]) == item["from"])]
+        answers.append(ordered)
+    doc["answers"] = answers
+    problems += [line for line in check.handoff_problems(doc, args.skill, folder) if line.startswith("answers[")]
+    if problems:
+        print("\n".join(dict.fromkeys(problems)))
+        return 1
+    m = check.FINDINGS_FILE.fullmatch(current.name)
+    target = folder / f"findings.{int(m.group(1) or 1) + 1}.json"
+    target.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    still = [f"{h['from']} handed {h['id']}" for h in handed
+             if not any(a.get("id") == h["id"] and a.get("from") == h["from"] for a in answers)]
+    print(json.dumps({"findings": str(target), "from": current.name, "answers": len(answers), "not_answered": still,
+                      "check": f"uv run --script {STAGE_CHECK} {args.run} --skill {args.skill} --file {target}"},
+                     indent=2, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 on every platform, a Windows console included
         if hasattr(stream, "reconfigure"):
@@ -366,6 +462,8 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "add":
         return add(argv[1:])
+    if argv and argv[0] == "answer":
+        return answer(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("items", type=Path, nargs="+")
     ap.add_argument("--run", type=Path, required=True)

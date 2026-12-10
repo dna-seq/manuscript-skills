@@ -997,3 +997,49 @@ def test_b1_a_finding_id_named_in_another_findings_text_is_replaced_in_the_defen
     named = {r["original"]: r["named"] for r in replaced}
     assert named == {"SK-4": ["EV-1", "SK-4", "SK-9"], "SK-9": ["EV-1", "SK-4"]}
     assert not any("names" in w for w in warnings)
+
+
+def test_b1_a_handoff_to_a_finished_stage_is_answered_into_its_next_findings_file(tmp_path: Path, capsys):
+    import json
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps({"inputs": []}), encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    items.write_text(yaml.safe_dump({"findings": [_item()]}), encoding="utf-8")
+    skill = "manuscript-integrity-check"
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", skill, "--paper", str(paper)]) == 0
+    capsys.readouterr()
+    # Peer review finishes later and hands two findings to the integrity check.
+    review = run / "manuscript-peer-review"
+    review.mkdir()
+    (review / "findings.json").write_text(json.dumps({"skill": "manuscript-peer-review", "findings": [
+        {"id": "PR-8", "summary": "The correlations' p-values.", "owner": skill},
+        {"id": "PR-9", "summary": "Two sample sizes.", "owner": skill}]}), encoding="utf-8")
+    stage_check = stage_findings.stage_check()
+    assert len([h for h in stage_check.handoffs(run) if not h["answer"]]) == 2
+    base = ["answer", "--run", str(run), "--skill", skill]
+    # Refused: an id nobody handed, a record the stage lacks, a declined answer with no why.
+    assert stage_findings.main(base + ["--id", "PR-1", "--answer", "done"]) == 1
+    assert "no stage handed PR-1" in capsys.readouterr().out
+    assert stage_findings.main(base + ["--id", "PR-8", "--answer", "done", "--record", "IC-7"]) == 1
+    assert "IC-7 is no finding" in capsys.readouterr().out
+    assert stage_findings.main(base + ["--id", "PR-8", "--answer", "declined"]) == 1
+    assert "declined needs why" in capsys.readouterr().out
+    assert not (run / skill / "findings.2.json").exists()
+    # One by the flags, then one from an items file: each a new findings file, the findings as they stand.
+    assert stage_findings.main(base + ["--id", "PR-8", "--answer", "done", "--record", "IC-1"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["not_answered"] == ["manuscript-peer-review handed PR-9"]
+    second = tmp_path / "answers.yaml"
+    second.write_text(yaml.safe_dump({"answers": [{"id": "PR-9", "answer": "declined", "why": "Not a count."}]}),
+                      encoding="utf-8")
+    assert stage_findings.main(["answer", str(second), "--run", str(run), "--skill", skill]) == 0
+    written = json.loads((run / skill / "findings.3.json").read_text(encoding="utf-8"))
+    assert [f["id"] for f in written["findings"]] == ["IC-1"]
+    assert [(a["id"], a["from"], a["answer"]) for a in written["answers"]] == [
+        ("PR-8", "manuscript-peer-review", "done"), ("PR-9", "manuscript-peer-review", "declined")]
+    assert not [h for h in stage_check.handoffs(run) if not h["answer"]]
+    assert stage_check.main([str(run), "--skill", skill]) == 0

@@ -105,7 +105,9 @@ and the tail.
   "ST-C2"], "why": "required for declined"}`. `stage_check.py` refuses to let the owner finish while a finding
   handed to it in a findings.json already written has no answer, and `stage_check.py RUN --handoffs` lists every
   unanswered one in the run. "Left to the story stage" in a report's prose, with no `owner`, is a hand-off nobody
-  receives.
+  receives. A stage still writing puts the answers in its items file (`answers:`); a stage already written answers
+  with `stage_findings.py answer --run RUN --skill SKILL --id PE-3 --answer done --record ST-4` (or an items file's
+  `answers:`), which writes its next findings.json with the answers added and its findings as they stand.
 - `stage` follows [Order the work by when it can be done](../../manuscript-integrity-check/references/author-priorities.md#order-the-work-by-when-it-can-be-done):
   `now` (the science and the evidence), `writing`, `journal` (depends on the chosen journal), `final`
   (archives, declarations, versions: before submission only).
