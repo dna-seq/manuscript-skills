@@ -645,12 +645,12 @@ def europe_pmc(query: str, since: Optional[int], size: int) -> list[dict]:
     url = EUROPE_PMC + "?" + urllib.parse.urlencode({"query": q, "format": "json", "resultType": "core",
                                                      "pageSize": str(size)})  # Europe PMC's relevance order
     req = urllib.request.Request(url, headers={"User-Agent": "manuscript-skills (referee literature search)"})
-    for attempt in range(3):
+    for attempt in range(2):  # a search answers in seconds or not at all: two short tries, never minutes per query
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return json.load(r).get("resultList", {}).get("result", [])
         except (OSError, ValueError):
-            if attempt == 2:
+            if attempt == 1:
                 raise
     return []
 

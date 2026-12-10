@@ -595,3 +595,14 @@ def test_adjudication_reads_the_reference_checks_findings_on_a_concerns_sentence
     assert found["SK-1"]["reference_evidence"] == [{"id": "RF-3", "summary": "The cited source warns the barrier "
                                                     "shortens male lifespan.", "quote": "barrier [12] to stop them leaving"}]
     assert "reference_evidence" not in found["EV-2"]
+
+
+sampler = _load("sample_claims_bench", ROOT / "skills/manuscript-reference-check/scripts/sample_claims.py")
+
+
+def test_a_list_of_values_in_brackets_is_no_citation():
+    text = ("# T\n\n## Methods\n\nWe follow the strategy of [12]. Crop sizes per dataset: [[7], [1], [1]]: "
+            "[128, 128, 128], and [[1], [1], [1]]: [64, 64, 64].\n\n## References\n\n1. A.\n")
+    cited = sampler.cited_sentences(text)
+    markers = {m for c in cited for m in c["markers"]}
+    assert markers == {"[12]"}
