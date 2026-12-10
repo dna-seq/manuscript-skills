@@ -11,12 +11,14 @@ Four checks. Each reports candidates for the authors to verify, with the arithme
    metric ("AUROC 0.87") in the Abstract, Methods, Results, tables and Conclusions. Values are compared only
    when the words around them can name the same population ("15 plasma samples" and "40 tissue samples" are two);
    a noun stated with many values around which the words name different populations is listed last, as
-   information to look at, never as a conflict.
+   information to look at, never as a conflict. A named sample (a test, an instrument, a group written as a term
+   of its own: "test-retest (n = 122)", a table row "Test retest | Total (n = 122)") given two sizes is listed.
 2. **GRIM and GRIMMER.** A mean, and its SD, of integer-valued data (Likert ratings, counts) that no set of
    n whole numbers can produce at the reported precision; a percentage of n that is no whole count.
    Applied only where the text gives n and names integer data, or with --assume-integer.
 3. **Statcheck-style recomputation.** The p-value implied by a reported t, F, chi-square, r or z
-   statistic and its degrees of freedom, allowing for the rounding of both. An inconsistency is "gross"
+   statistic and its degrees of freedom, allowing for the rounding of both ("F(2, 1728)" or "F(2 1728)"; an r with
+   no df takes df = n − 2 from the n its sentence, paragraph or table gives). An inconsistency is "gross"
    when it changes significance at the stated alpha (default 0.05).
 4. **Table arithmetic.** A column total, in a "Total" row or in a sentence that cites the table ("across 19
    versions"), against the sum of the column's cells, allowing for their rounding; and a "mean ± SEM" column
@@ -66,7 +68,7 @@ class Severity(str, Enum):  # the same tiers as scan.py; this script never emits
 
 
 class Finding(BaseModel):
-    check: str  # ledger | grim | grimmer | percent-of-n | table-percent | table-total | sem-sd | statcheck | constant
+    check: str  # ledger | grim | grimmer | percent-of-n | table-percent | table-total | sem-sd | statcheck | constant | named-sample
     severity: Severity
     line: Optional[int] = None
     excerpt: str = ""
@@ -995,6 +997,120 @@ def check_ledger(doc: Document, summary: CheckSummary) -> tuple[list[Finding], d
     return findings, ledger
 
 
+# A named sample: a test, an instrument or a group written as a term of its own ("test-retest", "TROG-2", "ICU"),
+# with the n stated beside it. One name given two sizes in two places is one sample counted two ways, or two samples
+# under one name; either way the reader cannot tell which n an analysis used.
+NAME_TERM = re.compile(r"(?<![\w‐‑-])(?:[A-Za-z][A-Za-z0-9]*(?:[-‐‑][A-Za-z0-9]+)+|[A-Z]{2,}[A-Za-z0-9]*(?:[-‐‑ ]\d+\b)?)"
+                       r"(?![\w‐‑-])")
+NOT_A_NAME = {"ci", "sd", "se", "sem", "iqr", "or", "hr", "rr", "anova", "ancova", "manova", "bmi", "us", "uk", "eu",
+              "usa", "dna", "rna", "auc", "roc", "fdr", "n", "nb", "ie", "eg", "vs", "pi", "md", "phd", "covid19"}
+# A word before the name that says which part of it: "low SES (n = 200)", "female CKD (n = 40)".
+NAME_QUALIFIER = re.compile(r"\b(?:low|lower|high|higher|middle|average|male|female|young|younger|old|older|first|second|"
+                            r"third|case|control|treated|untreated|positive|negative|non|without|with|no|each|per|"
+                            r"remaining|excluded|included)\s+$", re.IGNORECASE)
+
+
+def _name_key(term: str) -> str:
+    return re.sub(r"[-‐‑\s]", "", term).lower()
+
+
+def _name_keys(text: str) -> set[str]:
+    keys = set()
+    for t in NAME_TERM.finditer(text):
+        key = _name_key(t.group())
+        if key in NOT_A_NAME or key.isdigit() or NAME_QUALIFIER.search(text[:t.start()]):
+            continue
+        keys.add(key)
+    return keys
+
+
+def named_sample_mentions(doc: Document) -> list[tuple[str, int, Unit, int]]:
+    """(name, n, unit, offset) for each n stated beside a named sample. In prose, the names in the clause before the
+    n (back to the previous n); a total ("total n = 129") after a list of subgroup sizes takes the names before the
+    first of them, and those subgroup sizes take none. In a table row, the row's label is the name."""
+    out: list[tuple[str, int, Unit, int]] = []
+    for unit in doc.units:
+        if unit.section in UNCHECKED or unit.section == "introduction":
+            continue
+        if unit.kind == "row":
+            if not unit.cells:
+                continue
+            label = re.sub(r"[*_`]", "", unit.cells[0])
+            n_here = list(N_IN_TEXT.finditer(unit.text))
+            if not n_here:
+                continue
+            keys = _name_keys(label)
+            words = re.findall(r"[A-Za-z][A-Za-z0-9]*", label)
+            if 1 < len(words) <= 3:
+                keys.add("".join(w.lower() for w in words))
+            first = n_here[0]
+            out += [(k, int(first.group("num").replace(",", "")), unit, first.start("num")) for k in keys]
+            continue
+        if unit.kind != "prose":
+            continue
+        for s_off, sent in sentences(unit):
+            if CITATION.search(sent):
+                continue
+            ns = list(N_IN_TEXT.finditer(sent))
+            if not ns:
+                continue
+            totals = [m for m in ns if OVERALL_N.match(sent, max(0, m.start() - 20)) or
+                      re.search(r"\b(?:all|total|overall)\s*[(\[,]?\s*$", sent[:m.start()], re.IGNORECASE)]
+            per_n: list[tuple[re.Match[str], set[str]]] = []
+            previous = 0
+            for m in ns:
+                segment = re.split(r"[;:]", sent[previous:m.start()])[-1]
+                previous = m.end()
+                if totals and m is not totals[-1]:
+                    per_n.append((m, set()))
+                elif totals and m is totals[-1] and len(ns) > 1:
+                    per_n.append((m, _name_keys(sent[:ns[0].start()])))
+                else:
+                    per_n.append((m, _name_keys(segment)))
+            # A name stated with several sizes in one sentence divides the sample ("SES"), it does not name one.
+            seen: dict[str, set[int]] = {}
+            for m, keys in per_n:
+                for k in keys:
+                    seen.setdefault(k, set()).add(int(m.group("num").replace(",", "")))
+            for m, keys in per_n:
+                for k in keys:
+                    if len(seen[k]) == 1:
+                        out.append((k, int(m.group("num").replace(",", "")), unit, s_off + m.start("num")))
+    return out
+
+
+def check_named_samples(doc: Document, summary: CheckSummary) -> list[Finding]:
+    by_name: dict[str, list[tuple[int, Unit, int]]] = {}
+    for key, n, unit, offset in named_sample_mentions(doc):
+        by_name.setdefault(key, []).append((n, unit, offset))
+    findings: list[Finding] = []
+    for key, group in sorted(by_name.items()):
+        places = {(u.line_at(o)) for _, u, o in group}
+        if len(places) < 2:
+            continue
+        summary.assessed += 1
+        values: dict[int, list[str]] = {}
+        for n, unit, offset in group:
+            values.setdefault(n, []).append(f"{_place_name(unit)} (line {unit.line_at(offset)})")
+        if len(values) < 2:
+            summary.consistent += 1
+            continue
+        summary.candidates += 1
+        n0, unit0, off0 = next(g for g in group if g[0] != group[0][0])
+        listing = "; ".join(f"n = {n} in {', '.join(dict.fromkeys(where))}" for n, where in values.items())
+        written = next((t.group() for _, u, o in group for t in NAME_TERM.finditer(u.text)
+                        if _name_key(t.group()) == key), key)
+        findings.append(_placed(Finding(
+            check="named-sample", severity=Severity.minor, line=unit0.line_at(off0),
+            excerpt=_excerpt(unit0.text, off0, off0 + len(str(n0))),
+            message=f"the sample named “{written}” is given {len(values)} sizes: {listing}.",
+            arithmetic=f"“{written}”: " + ", ".join(str(n) for n in values) + ".",
+            suggestion="Say which n each analysis used and why they differ (drop-out, exclusions, a subsample), or "
+                       "correct the one that is wrong."),
+            unit0, off0, off0 + len(str(n0))))
+    return findings
+
+
 # --------------------------------------------------------------------------------------------------
 # 2. GRIM and GRIMMER
 # --------------------------------------------------------------------------------------------------
@@ -1446,9 +1562,11 @@ def _table_sem(table: Table, header: list[str], data: list[Unit], summary: Check
 P_NUMBER = r"(?P<p>(?:\d+(?:\.\d+)?|\.\d+)(?:\s*[×x*]\s*10\s*\^?\s*[-–]?\s*\d+|[eE][-–]?\d+)?)"
 STAT_RE = re.compile(
     r"(?<![\w^])(?P<kind>t|F|r|z|Z|χ2|X2|chi[- ]?squared?|chi2)"
-    r"\s*(?:[(\[]\s*(?P<df1>\d+(?:\.\d+)?)\s*(?:,\s*(?P<df2>\d+(?:\.\d+)?))?\s*(?:,\s*[nN]\s*=\s*[\d,]+\s*)?[)\]])?"
+    # The two df of an F are separated by a comma, a semicolon or a space alone ("F(2 1728)").
+    r"\s*(?:[(\[]\s*(?P<df1>\d+(?:\.\d+)?)\s*(?:(?:[,;]\s*|\s+)(?P<df2>\d+(?:\.\d+)?))?\s*(?:,\s*[nN]\s*=\s*[\d,]+\s*)?[)\]])?"
     r"\s*(?P<op>=|<|>|≤|≥)\s*(?P<stat>[-–]?\s*(?:\d+(?:\.\d+)?|\.\d+))"
-    r"(?P<mid>[^;]{0,45}?)"
+    # Between the statistic and its p: no semicolon, except one right before the p ("(95% CI 0.8 to 0.9; p = .01)").
+    r"(?P<mid>(?:[^;]|;(?=\s*[pP](?:[- ]?value)?\s*[<>=≤≥])){0,45}?)"
     r"(?<![\w])[pP](?:[- ]?value)?\s*(?P<prel><=|>=|=|<|>|≤|≥)\s*" + P_NUMBER)
 LOOSE_STAT = re.compile(r"(?<![\w^])(?:t|F|r|z|Z|χ2|X2|chi[- ]?squared?|chi2)\s*(?:[(\[][^)\]]{0,25}[)\]])?\s*(?:=|<|>|≤|≥)"
                         r"\s*[-–]?\s*\.?\d")
@@ -1566,6 +1684,33 @@ def check_statistics(doc: Document, alpha: float, summary: CheckSummary,
     return findings, lone_p, other_tests
 
 
+def _correlation_n(unit: Unit, s_off: int, sent: str, position: int) -> Optional[tuple[int, str]]:
+    """The n a correlation was computed over, when no df is printed: an n in its sentence (a total first, else the
+    nearest), else a total n earlier in its paragraph, else the paragraph's only n, else its table's column n."""
+    def total(text: str) -> Optional[re.Match[str]]:
+        found = list(OVERALL_N.finditer(text))
+        return found[-1] if found else None
+    here = total(sent)
+    if here:
+        return int(here.group("num").replace(",", "")), f"“{here.group().strip()}” in the same sentence"
+    ns = list(N_IN_TEXT.finditer(sent))
+    if ns:
+        near = min(ns, key=lambda x: abs(x.start() - position))
+        return int(near.group("num").replace(",", "")), f"“{near.group().strip()}” in the same sentence"
+    before = unit.text[:s_off]
+    earlier = total(before)
+    if earlier:
+        return int(earlier.group("num").replace(",", "")), f"“{earlier.group().strip()}” earlier in the paragraph"
+    ns = {int(x.group("num").replace(",", "")) for x in N_IN_TEXT.finditer(unit.text)}
+    if len(ns) == 1:
+        return ns.pop(), "the paragraph's n"
+    if unit.kind == "row" and unit.table is not None and unit.table.col_n:
+        values = set(unit.table.col_n.values())
+        if len(values) == 1:
+            return values.pop(), "the table's n"
+    return None
+
+
 def _check_one(unit: Unit, s_off: int, sent: str, m: re.Match[str], alpha: float, one_tailed_anywhere: bool,
                summary: CheckSummary, results: list[StatResult]) -> Optional[Finding]:
     kind = _kind(m.group("kind"))
@@ -1575,6 +1720,12 @@ def _check_one(unit: Unit, s_off: int, sent: str, m: re.Match[str], alpha: float
     if df1_s is None:
         df_mid = re.search(r"\bdf\s*=\s*(\d+(?:\.\d+)?)", m.group("mid"))
         df1_s = df_mid.group(1) if df_mid else None
+    n_note = ""
+    if kind == "r" and df1_s is None:  # a correlation's df is n - 2: take the n the sentence, its paragraph or table gives
+        n_found = _correlation_n(unit, s_off, sent, m.start())
+        if n_found is not None and n_found[0] > 2:
+            df1_s = str(n_found[0] - 2)
+            n_note = f" (df = n − 2, from {n_found[1]})"
     missing = {"t": df1_s is None, "r": df1_s is None, "chi2": df1_s is None, "F": df1_s is None or df2_s is None,
                "z": False}[kind]
     if missing:
@@ -1608,6 +1759,9 @@ def _check_one(unit: Unit, s_off: int, sent: str, m: re.Match[str], alpha: float
         note = "p reported as zero; report it as a bound (for example p < .001)."
     elif rel == "=":
         reported = (max(0.0, p_val - p_h), min(1.0, p_val + p_h))
+    elif rel in ("<", "≤") and p_val == 0:  # "p ≤ 0.000" is a rounded zero: below half its last digit
+        reported = (0.0, p_h)
+        note = "p written as below zero; report it as a bound (for example p < .001)."
     elif rel in ("<", "≤"):
         reported = (0.0, p_val)
     else:
@@ -1650,7 +1804,7 @@ def _check_one(unit: Unit, s_off: int, sent: str, m: re.Match[str], alpha: float
     arithmetic = (f"{stat_text} gives a {'two-tailed ' if one else ''}p of {computed_text} (allowing for the rounding "
                   f"of the statistic{' and df' if df1_s and '.' in df1_s else ''})"
                   + (f"; one-tailed {_fmt_p(one[0])}–{_fmt_p(one[1])}" if one else "")
-                  + f". Reported: p {rel} {m.group('p')}.")
+                  + f". Reported: p {rel} {m.group('p')}." + n_note)
     summary.candidates += 1
     if adjusted:
         result.status = "adjusted?"
@@ -1789,7 +1943,7 @@ def run(path: Path, alpha: Optional[float] = None, assume_integer: bool = False)
     else:
         alpha_source = "--alpha"
     checks = {name: CheckSummary() for name in ("ledger", "grim", "grimmer", "percent-of-n", "table-total", "sem-sd",
-                                                "statcheck", "constant")}
+                                                "statcheck", "constant", "named-sample")}
     statistics: list[StatResult] = []
     findings, ledger = check_ledger(doc, checks["ledger"])
     findings += check_grim(doc, assume_integer, checks["grim"], checks["grimmer"], checks["percent-of-n"])
@@ -1797,6 +1951,7 @@ def run(path: Path, alpha: Optional[float] = None, assume_integer: bool = False)
     stat_findings, lone_p, other_tests = check_statistics(doc, alpha, checks["statcheck"], statistics)
     findings += stat_findings
     findings += check_constants(doc, checks["constant"])
+    findings += check_named_samples(doc, checks["named-sample"])
     if lone_p:
         one = lone_p == 1
         checks["statcheck"].not_assessed.append(Skipped(
@@ -1824,7 +1979,8 @@ CHECK_TITLES = {"ledger": "The same quantity stated with different values",
                 "table-total": "Table column totals against their cells",
                 "sem-sd": "Standard errors in a table against the SD and n",
                 "statcheck": "Test statistics against their p-values",
-                "constant": "Design constants and where each comes from"}
+                "constant": "Design constants and where each comes from",
+                "named-sample": "A named sample given two sizes"}
 def _alpha_source(source: str) -> str:
     several = re.search(r"states several: ([^;)]+)", source)
     if several:

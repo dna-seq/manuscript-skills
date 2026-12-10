@@ -835,3 +835,50 @@ def test_a5_a_summary_claim_resting_only_on_descriptions_is_listed_as_resting_on
     assert "## Summary sentences that rest on no result" in md and "The closest body sentence" in md
     # A paper without a Results part is not judged this way.
     assert guard.summary_check(RESTS.replace("## Results", "## Features"))["no_result"] == []
+
+
+# B1: a retracted paper on children's grammar (docs/paper/benchmark/B1/retro).
+
+STATS_B1 = """# A test of grammar
+
+## Abstract
+
+Three groups were recruited: a sample for test-retest reliability (*n* = 122), a sample for concurrent validity
+with the ABC-2 (*n* = 131) and a normative sample (*n* = 600).
+
+## Results
+
+Scores rose with age [F(5 1728) = 101.64, *p* < 0.001], and the construction mattered [F (2, 1728) = 55.34,
+*p* < 0.001]; low SES scored lower [F(1 1728) = 26.71, *p* ≤ 0.000].
+
+Test-retest reliability was examined across age bins: 5;0 (*n* = 13), 6;0 (*n* = 40), 7;0 (*n* = 76) (total *n* = 129).
+The correlation was high at *r* = 0.88 (95% CI 0.83 to 0.91; *p* = 0.15).
+
+We then compared scores on the ABC-2 across all age bins (*n* = 129). Low SES children (*n* = 40) and high SES
+children (*n* = 60) took part.
+"""
+
+
+def test_b1_f_with_a_space_between_its_df_and_r_with_only_an_n_are_recomputed(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    paper.write_text(STATS_B1, encoding="utf-8")
+    report = number_check.run(paper)
+    by_stat = {s.statistic: s for s in report.statistics}
+    assert by_stat["101.64"].df == [5, 1728] and by_stat["55.34"].df == [2, 1728]
+    assert by_stat["26.71"].status == "consistent"  # "p ≤ 0.000" is a rounded zero, not an impossible bound
+    r = by_stat["0.88"]
+    assert r.df == [127] and r.status == "gross"  # df = n - 2 from the paragraph's total n
+    finding = next(f for f in report.findings if f.check == "statcheck" and "0.88" in (f.excerpt or ""))
+    assert "total n = 129" in finding.arithmetic
+
+
+def test_b1_a_named_sample_given_two_sizes_is_listed(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    paper.write_text(STATS_B1, encoding="utf-8")
+    named = [f for f in number_check.run(paper).findings if f.check == "named-sample"]
+    said = " ".join(f.message for f in named)
+    assert "test-retest" in said and "122" in said and "129" in said
+    assert "ABC-2" in said and "131" in said
+    # A name that divides one sample ("low SES", "high SES") names no sample.
+    assert "SES" not in said
+    assert len(named) == 2
