@@ -1,0 +1,21 @@
+{
+  "merged": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/findings.merged.json",
+  "seats": {
+    "evidence-statistics": {
+      "findings": 18,
+      "strengths": 5,
+      "report": true
+    },
+    "skeptic": {
+      "findings": 16,
+      "strengths": 5,
+      "report": true
+    },
+    "practitioner": {
+      "findings": 14,
+      "strengths": 5,
+      "report": true
+    }
+  },
+  "ids_without_prefix": []
+}

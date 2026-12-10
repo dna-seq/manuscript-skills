@@ -1,0 +1,312 @@
+groups:
+  hermaphrodite-comparator:
+    findings: [EV-1, SK-1, FP-1, SK-14]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  male-housing:
+    findings: [EV-2, SK-2, FP-2]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  scoring-censoring-pooling:
+    findings: [EV-3, SK-10, FP-5, EV-5]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: reanalysis
+  sex-interaction-test:
+    findings: [EV-4]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  daf16-concurrent-control:
+    findings: [EV-6, SK-4, FP-4, SK-5]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  unit-and-replicates:
+    findings: [EV-10, EV-7, FP-13]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  male-specific-without-hermaphrodites:
+    findings: [EV-8, SK-6, FP-9]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  late-age-comparisons:
+    findings: [SK-7, FP-8, EV-12, SK-12]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  healthspan:
+    findings: [EV-9, SK-8, FP-10]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  lipid-quantification:
+    findings: [FP-7, EV-11]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  barrier-lipid:
+    findings: [EV-15]
+    severity: optional
+    triage: polish
+    stage: writing
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  single-allele-background:
+    findings: [SK-9, FP-6, EV-17, FP-3]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  ceiling-110-days:
+    findings: [EV-13, FP-14, SK-13]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  mechanism-speculation:
+    findings: [SK-11, FP-11, EV-14, SK-16]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  priority-claims:
+    findings: [SK-3, FP-12]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  peroxide-doses:
+    findings: [EV-18, SK-15]
+    severity: optional
+    triage: polish
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  data-and-husbandry-availability:
+    findings: [EV-16]
+    severity: major
+    triage: substance
+    stage: final
+    route: fixable-in-text
+    hand_to: manuscript-reporting-check
+    placement: methods
+    cost: text
+findings:
+  EV-1:
+    verdict: confirmed
+    verdict_evidence: "Results, first subsection: 'median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days), however mean lifespan was 153.1% of the WT mean lifespan (14.7 days vs 22.5 days)'; Introduction: 'hermaphrodites exhibit the canonical twofold lifespan extension'. The two disagree, and the defence found no explanation of the early deaths in Results, Methods or legends."
+  SK-1:
+    verdict: confirmed
+    verdict_evidence: "Same passage as EV-1: median 14.5 against 14 days, mean 153.1% of wild type. No sentence explains or censors early hermaphrodite deaths; the defence looked in Results, Methods and the Figure 1 legend."
+  FP-1:
+    verdict: confirmed
+    verdict_evidence: "The manuscript's numbers are as quoted. Kenyon et al. 1993 (https://doi.org/10.1038/366461a0, identity resolved) says in its abstract that daf-2 hermaphrodites 'live more than twice as long as wild type'; the referee's exact means (about 42 against 18 days) were recalled and were not checked against the paywalled full text."
+  SK-14:
+    verdict: confirmed
+    verdict_evidence: "Introduction: 'hermaphrodites exhibit the canonical twofold lifespan extension'; Results: median 14.5 against 14 days and mean 153.1%. The defence found no twofold hermaphrodite result in the paper."
+  EV-2:
+    verdict: confirmed
+    verdict_evidence: "Methods, Worm maintenance and Survival Analysis give the transfer schedule and the barrier, and no animals per plate or sex composition; the Discussion names 'the high energetic costs of mating and density-dependent stress' as known modulators. The defence found no housing statement."
+  SK-2:
+    verdict: confirmed
+    verdict_evidence: "As EV-2: no statement of males per plate or of single-sex, solitary or mixed housing anywhere in Methods, Results or legends (the defence looked in all three)."
+  FP-2:
+    verdict: confirmed
+    verdict_evidence: "As EV-2. Gems and Riddle 2000 (https://doi.org/10.1093/genetics/154.4.1597, identity resolved) is the manuscript's own reference for behavioural and density effects on male lifespan; its abstract was read for the reference check of this run and says grouped males are shorter lived and solitary males live longer."
+  EV-3:
+    verdict: confirmed
+    concern: "The Methods give a barrier against animals leaving the plate, the transfer schedule and a cited survival-assay protocol, and stop there: how death was scored, how often, the rule for lost, bagged or ruptured animals, the number censored per group and replicate, and whether scoring was blind are not reported."
+    change_my_mind: "The scoring and censoring rule in the Methods and the number censored per group and replicate in Table 1 and Table 2."
+    verdict_evidence: "Answering text: 'Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate' (Methods). Open part: the death criterion, scoring interval, censoring rule and counts, which the defence did not find."
+  SK-10:
+    verdict: confirmed
+    concern: "A barrier against leaving the plate was used in every group and Figure 1 plots the three replicates separately, but the death criterion, who scored and whether blind, what was censored and how many per group, per-replicate medians and a replicate-stratified test are not reported."
+    change_my_mind: "Scoring and censoring rules, censoring counts per group, and per-replicate medians with a test that keeps replicate in the model."
+    verdict_evidence: "Answering text: the barrier sentence in Methods and the Figure 1 legend ('first (A), second (B) and third (C) independent replicates'). Open part as stated; the statistics in the text are all pooled ('Results for statistical analyses of the pooled survival analyses')."
+  FP-5:
+    verdict: confirmed
+    concern: "The Methods cite a survival-assay protocol and give the transfer schedule, but do not state the death criterion, whether scoring was blind, whether FUdR was used, what counted as a censored event or how many animals per group and trial were lost or censored."
+    change_my_mind: "Those facts stated in the Methods, with censored counts per group; a curve with lost animals treated as censored and as dead, if loss differed by genotype."
+    verdict_evidence: "Answering text: 'Hermaphrodites were transferred to new plates every other day until egg-laying ceased and then every three days after that ([Park et al., 2017])'. Open part as stated; not found by the defence in Methods, Results or legends."
+  EV-5:
+    verdict: confirmed
+    concern: "Figure 1 plots the three replicates separately, but every statistic in the text is pooled: no per-replicate medians, means or tests, no stratification by replicate, and no check of proportional hazards behind hazard ratios such as 0.0185."
+    change_my_mind: "Per-replicate medians and tests, a replicate-stratified model, and either a proportional-hazards check or a summary that does not need it (difference in median or restricted mean survival with an interval)."
+    verdict_evidence: "Answering text: 'Kaplan-Meier survival curves for first (A), second (B) and third (C) independent replicates. N=44-118 per group in all panels.' Open part as stated; Table 1 is an image and could not be read."
+  EV-4:
+    verdict: confirmed
+    verdict_evidence: "Methods, Statistical analysis name logrank tests, Cox proportional hazards and percentile tests between pairs of groups; no model with a genotype-by-sex term is described, and the defence found none."
+  EV-6:
+    verdict: confirmed
+    concern: "The double mutant is compared within one experiment with wild-type and daf-16 males, but there is no daf-2 male group in that experiment and no test of daf-2 against the double mutant; male production also differed (heat shock for the daf-16 lines, mating for daf-2), and 'strictly dependent' and 'entirely dependent' rest on a comparison across experiments."
+    change_my_mind: "A run with wild-type, daf-2, daf-16 and double-mutant males together, with the direct test; or the wording narrowed to what a cross-experiment comparison supports."
+    verdict_evidence: "Answering text: 'The lifespan of male WTs, male *daf-16*, and male *daf-2/daf-16* mutants were generally comparable with each other and notably shorter than the male *daf-2* mutants'. Open part: the Figure 4 legend says the daf-2 curve is 'appended from [figure 1](#fig1) for visual reference'."
+  SK-4:
+    verdict: confirmed
+    concern: "Wild-type males in the Figure 4 experiment had a median of 19 days, close to Figure 1's 18, so the run was not one in which all males were short-lived; but no daf-2 male group was run in it, and neither the number of animals nor the number of repeats is given for Figure 4."
+    change_my_mind: "A concurrent daf-2 male group, or the animals per group and repeats for Figure 4 with the conclusion worded as a cross-experiment comparison."
+    verdict_evidence: "Answering text: 'Median lifespan of male *daf-2/daf-16* mutants was 84.2% of the male WTs (16 days vs 19 days)'. Open part: the Figure 4 legend gives no N and no number of replicates and says the daf-2 curve was appended from Figure 1."
+  FP-4:
+    verdict: confirmed
+    concern: "The legend is open that the daf-2 curve was carried over from Figure 1, and the double mutant is tested against wild-type and daf-16 males of the same run; but no daf-2 male group was run in that experiment, and the legend gives neither group sizes nor the number of trials."
+    change_my_mind: "A trial with all four male genotypes side by side, or the group sizes and trials for Figure 4 and a narrower statement of the dependence."
+    verdict_evidence: "Answering text: the same Results sentence as EV-6. Open part: Figure 4 legend, 'appended from [figure 1](#fig1) for visual reference', with no N."
+  SK-5:
+    verdict: downgraded
+    verdict_evidence: "Methods: daf-2 males came from spontaneous males kept by mating, daf-16 and double-mutant males from parents heat-shocked at 30°C, and the source of wild-type males is not stated. The premise holds; whether a parental heat shock changes the sons' lifespan is the referee's question, raised as uncertain, so it is kept as a minor point within the concurrent-control concern."
+    severity: optional
+  EV-10:
+    verdict: confirmed
+    verdict_evidence: "Methods: 'Approximately five worms were placed in 20uL of M9 buffer' and 'Between 9 and 16 synchronized day 1 adults were transferred into each well'; legends: 'N=15-21 per group (A) or N=27-46 per group (B)' and 'points representing individual animals'. Worms are the n. The number of staining tubes per group is not stated in the Methods (the referee's 'one tube per group' is an inference). The defence found no statement of independent repeats."
+  EV-7:
+    verdict: confirmed
+    verdict_evidence: "Figure 1 legend gives 'N=44-118 per group' and three replicates; the Figure 4 legend gives neither, and the Figure 2 and 3 legends give N without the number of independent experiments. The defence looked in all legends and the Methods."
+    severity: major
+  FP-13:
+    verdict: confirmed
+    verdict_evidence: "As EV-7: 'N=15-21 per group (A) or N=27-46 per group (B)' with no number of independent trials; only Figure 1 is said to be replicated."
+    severity: major
+  EV-8:
+    verdict: confirmed
+    verdict_evidence: "Figure 2 and 3 legends and Results describe wild-type and daf-2 males only; Figure 4 has males only. No hermaphrodite appears in any of these assays, and the defence found none."
+  SK-6:
+    verdict: confirmed
+    verdict_evidence: "As EV-8. The Discussion itself says 'The loss of DAF-2 function has previously been associated with increased lipid accumulation', citing hermaphrodite work."
+  FP-9:
+    verdict: confirmed
+    verdict_evidence: "As EV-8; the Results also cite hermaphrodite oxidative-stress resistance ('*daf-2(e1370)* hermaphrodites are known to resist oxidative stress')."
+  SK-7:
+    verdict: confirmed
+    verdict_evidence: "Results: wild-type male median 18 days (Figure 1) and 19 days (Figure 4); assays at day 10 (thrashing), day 14 and day 20 (staining, length). The comparison is at equal chronological age, and the text gives no within-genotype change from day 1. Not answered by the defence."
+  FP-8:
+    verdict: confirmed
+    verdict_evidence: "As SK-7; Discussion: 'by Day 14 and Day 20, this phenotype completely reverses, with *daf-2* mutant males exhibiting massive neutral lipid accumulation', with no absolute values in the text."
+  EV-12:
+    verdict: confirmed
+    verdict_evidence: "Results: one post-hoc difference, 'significantly longer than male WTs at day 14 of adulthood', interaction 'Px=0.0450'; the Methods describe no body-length measurement. Discussion: 'continuous late-life somatic enlargement'. Not answered by the defence."
+  SK-12:
+    verdict: confirmed
+    verdict_evidence: "As EV-12; no length is reported after day 20 and no hermaphrodite or developmental size data are shown."
+  EV-9:
+    verdict: confirmed
+    verdict_evidence: "Results and Figure 3 legend: thrashing at day 1 and day 10, peroxide 'in day 1 males'; median daf-2 male lifespan 73.5 days. Nothing is measured after day 20. Not answered by the defence."
+  SK-8:
+    verdict: confirmed
+    verdict_evidence: "As EV-9; Introduction: 'coupled with a similar extension of healthspan'."
+  FP-10:
+    verdict: confirmed
+    verdict_evidence: "As EV-9. Bansal et al. 2015 (https://doi.org/10.1073/pnas.1412192112, identity resolved) is the manuscript's own reference; its abstract, read for the reference check, says the long-lived mutants extend the frail period."
+  FP-7:
+    verdict: confirmed
+    verdict_evidence: "Methods: 'The resulting red channels were inverted and subjected to Otsu thresholding without manual adjustment', then 'area fraction and mean grey values'. No fixed threshold, staining-batch control or reference strain is described. Not answered by the defence."
+  EV-11:
+    verdict: confirmed
+    concern: "The Figure 2 legend says intensity was averaged 'within the worm body', but the text does not say whether the Otsu threshold was computed per image or once for all, reports no fixed-threshold analysis, and does not say whether the hand-drawn regions were drawn blind."
+    change_my_mind: "The thresholding rule stated, the result repeated with one fixed threshold, and a statement on blinding of the region drawing."
+    verdict_evidence: "Answering text: 'Quantification of the average ORO stain intensity within the worm body (C).' Open part as stated; blinding is stated for the thrashing counts only."
+    severity: major
+  EV-15:
+    verdict: downgraded
+    concern: "The palmitic acid barrier was used on every plate for both genotypes, but nothing shows or cites that it leaves Oil Red O staining or lifespan unchanged, or that the genotypes contact it equally over 20 days."
+    change_my_mind: "A sentence saying whether animals contact the barrier, or staining from animals kept without it."
+    verdict_evidence: "Answering text: 'Animals were maintained on standard NGM plates with palmitic acid barriers for all assays'. Both genotypes had the same barrier; the open part is a possibility the referee itself marked uncertain, so it is kept as optional."
+  SK-9:
+    verdict: confirmed
+    concern: "The Results and Methods name the allele and the daf-16 experiment bears on whether the effect runs through the pathway, but no outcrossing against the N2 control is reported, no second daf-2 allele, RNAi or rescue is shown, and the Title and Abstract do not limit the conclusion to daf-2(e1370)."
+    change_my_mind: "The outcrossing history, and a second allele or daf-2 RNAi in males; or the title, Abstract and Discussion limited to daf-2(e1370)."
+    verdict_evidence: "Answering text: 'Together, these data indicate that the extreme lifespan of male *C. elegans* without functional DAF-2 requires functional DAF-16.' Open part as stated; Methods, Strains give sources ('a gift from the laboratory of', 'acquired from the Caenorhabditis Genetics Center') and no outcrossing."
+  FP-6:
+    verdict: confirmed
+    concern: "The manuscript names the allele, states the temperature regime and cites this allele's effect on movement, but reports no second allele, RNAi or depletion, and the Abstract, the Figure 1 title ('Loss of *daf-2*') and the Discussion generalise to the pathway."
+    change_my_mind: "A second allele or daf-2 knock-down in males, or wording limited to e1370 with 'reduced', not lost, DAF-2 function."
+    verdict_evidence: "Answering text: 'Past work has demonstrated that the motility of *daf-2(e1370)* mutants is impaired'. Open part as stated. Al-Saadi et al. 2026 (https://doi.org/10.18632/aging.206411, resolved; abstract read in the literature list) reports DAF-2 depletion in males by another method."
+  EV-17:
+    verdict: confirmed
+    concern: "The body names the allele wherever experiments are described, but no outcrossing against the N2 used is given, no second allele or knock-down is shown, and the title does not name the allele."
+    change_my_mind: "The number of outcrosses of each mutant to the control N2, and the allele named in the title and Abstract."
+    verdict_evidence: "Answering text: 'To determine if the *daf-2(e1370)* mutation’s effect on lifespan was dependent on sex'. Open part as stated."
+    severity: major
+  FP-3:
+    verdict: confirmed
+    verdict_evidence: "Methods, Strains: N2 'a gift from the laboratory of Dr. Haoseng Sun', mutants from the Caenorhabditis Genetics Center, no outcrossing stated. Zhao et al. 2019 (https://doi.org/10.1038/s41467-019-13062-z) was resolved by title; whether it shows what the referee recalls was not read."
+    severity: optional
+  EV-13:
+    verdict: confirmed
+    verdict_evidence: "'110-day' occurs three times in the Discussion (paragraphs 1, 2 and 4), not four as the referee wrote, and in no Results, Methods or legend sentence; the Results give a median of 73.5 and a mean of 69.9 days. Not answered by the defence."
+  FP-14:
+    verdict: confirmed
+    verdict_evidence: "As EV-13 (three uses, not four). No maximum lifespan is reported in the Results text or legends; Table 1 is an image."
+    severity: major
+  SK-13:
+    verdict: confirmed
+    verdict_evidence: "Discussion, last paragraph: 'identifies the maximal plastic limits of healthy lifespan extension'; one allele under one condition, with the 110-day figure absent from the Results."
+    severity: major
+  SK-11:
+    verdict: confirmed
+    verdict_evidence: "Discussion: 'Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals.' No experiment in Results or Methods concerns oocytes or the germline; not answered by the defence."
+  FP-11:
+    verdict: confirmed
+    verdict_evidence: "As SK-11. Arantes-Oliveira et al. 2002 (https://doi.org/10.1126/science.1065768) resolved to the work named; its text was not read here, so the referee's account of it (germline stem cells, not gametes) is not checked."
+  EV-14:
+    verdict: confirmed
+    verdict_evidence: "As SK-11."
+    severity: major
+  SK-16:
+    verdict: confirmed
+    verdict_evidence: "Discussion: 'This discrepancy suggests that DAF-16 operates within a unique male-specific chromatin environment' followed by 'This permissive chromatin landscape allows male DAF-16 to unlock latent survival pathways'. No chromatin, binding or expression data in the paper; not answered by the defence."
+  SK-3:
+    verdict: confirmed
+    concern: "The Discussion credits Gems and Riddle with the male daf-2 advantage, but gives no comparison of values with that work (alleles, temperature, housing, fold extension) and does not reconcile 'previously unobserved in metazoans' with its own statement that germline-ablated daf-2(e1370) hermaphrodites reach 'a level comparable to our mutant males'."
+    change_my_mind: "The present values set beside those of Gems and Riddle 2000 and Hsin and Kenyon 1999, and the priority wording replaced by what is new here."
+    verdict_evidence: "Answering text: 'This work builds upon the seminal findings of Gems and Riddle, who first identified the sex-dependent lifespan effects of IIS and noted that *daf-2* mutant males possess a significant survival advantage'. Open part as stated. Gems and Riddle 2000, Hsin and Kenyon 1999 and Ayyadevara et al. 2008 (https://doi.org/10.1111/j.1474-9726.2007.00348.x) all resolved; the last was not read, so the tenfold figure the referee recalls is not checked."
+  FP-12:
+    verdict: confirmed
+    concern: "Gems and Riddle 2000 is credited in the Discussion, but no fold values from it are set beside the present ones, larger extensions in other mutants are not discussed, a 2025 preprint reporting a more than 440% increase in male median lifespan from DAF-2 depletion is not compared, and 'unprecedented' and 'previously unobserved in metazoans' stand unqualified."
+    change_my_mind: "A Discussion that sets the present values beside the earlier male results and drops the superlatives."
+    verdict_evidence: "Answering text: the same Discussion sentence as SK-3. Al-Saadi et al. (https://doi.org/10.1101/2025.11.04.686639, preprint posted November 2025; https://doi.org/10.18632/aging.206411) resolved, and its abstract in the literature list says 'increases median lifespan by more than 440%'. Whether the authors could have known that preprint when they wrote is not established, so its absence is not held against them; the comparison is asked for a revision. Chen et al. 2013 (https://doi.org/10.1016/j.celrep.2013.11.018) and Ayyadevara et al. 2008 resolved by title and were not read."
+  EV-18:
+    verdict: confirmed
+    verdict_evidence: "Methods: '(0mM, 5mM, 10mM, and 15mM)'; Results: 'survived 5mM and 10mM concentrations of hydrogen peroxide'. The 0 mM and 15 mM outcomes are not in the text; not answered by the defence."
+    severity: optional
+  SK-15:
+    verdict: confirmed
+    verdict_evidence: "As EV-18."
+    severity: optional
+  EV-16:
+    verdict: confirmed
+    verdict_evidence: "Data availability: 'available from the corresponding author upon reasonable request'; no code statement; Methods name 'the R programming language' without version or packages. Not answered by the defence. The integrity check of this run found the same (its availability check)."

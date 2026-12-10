@@ -1,0 +1,10 @@
+# Criteria (evidence-statistics and reproducibility; animal experiment; eLife Research Article)
+
+C1. Wrong unit of analysis or pseudoreplication: cells, sections, fields, embryos or littermates counted as independent n when the experimental unit is the animal, litter or cage, so that the headline tests overstate the evidence.
+C2. Missing or unfair controls and comparators: no littermate/genotype/vehicle/sham control, controls not processed alongside, or something the experiment adds (vehicle, Cre driver, tamoxifen, diet, surgery, reporter) that could itself produce the outcome or act differently on the groups.
+C3. Allocation and measurement bias: no randomisation or blinding where outcomes are scored subjectively, undisclosed exclusions or attrition, sex, age, batch or cage confounded with the treatment or genotype.
+C4. A claimed difference between groups (sex, genotype, dose, time, tissue) that rests on significance in one group and not the other, with no test of the difference or interaction; or a null result read as evidence of no effect without the power to say so.
+C5. Statistical reporting that blocks judging a claim: tests not named or unsuited to the data, no correction for many comparisons, no effect sizes or uncertainty, sample sizes missing or inconsistent between abstract, methods, legends and figures, no justification of sample size.
+C6. The step from result to claim is not valid: correlative data read as causal or mechanistic, a single line, clone, reagent or cohort generalised, a figure that does not show what the text citing it says.
+C7. Claim-carrying follow-up experiments (rescue, validation, second model) with less independent replication than the main result, or replication statements that do not say what was repeated and over what.
+C8. The work could not be repeated from what is written and released: strains, reagents, doses, schedules, software versions, analysis parameters, thresholds and their reasons, data and code deposits missing or unspecified.

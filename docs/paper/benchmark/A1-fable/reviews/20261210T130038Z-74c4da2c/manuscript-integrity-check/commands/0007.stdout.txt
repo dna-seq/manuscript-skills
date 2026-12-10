@@ -1,0 +1,20 @@
+# Reporting guidelines for this study
+
+Study designs considered: in vivo experiments in animals (animal-experiment).
+
+The rules recorded for eLife on 2026-10-15 name no reporting checklist. Read the journal's page (https://reviewer.elifesciences.org/author-guide/journal-policies) before treating any guideline as required; until then, missing items are optional advice.
+
+A missing item belongs under "Once you have chosen the journal" in the report, unless its absence shows missing science (an analysis, comparison, correction or method the conclusions need), which belongs under "Fix now".
+
+## Apply
+
+- **ARRIVE 2.0** (arrive) is a reporting guideline. It applies because of the design: in vivo experiments in animals (animal-experiment). The official text is at https://www.equator-network.org/reporting-guidelines/improving-bioscience-research-reporting-the-arrive-guidelines-for-reporting-animal-research/, https://doi.org/10.1371/journal.pbio.3000410 and https://arriveguidelines.org/resources/author-checklists; its licence is recorded as “CC0 1.0”, checked on 2026-10-15.
+
+## Confirm the condition first
+
+- **MDAR 2021** (mdar) is a reporting guideline. It is a candidate because of the design: in vivo experiments in animals (animal-experiment). It applies only if a laboratory life-science study; most useful when the venue uses MDAR or a checklist built on it. The official text is at https://doi.org/10.1073/pnas.2103238118 and https://osf.io/bj3mu/; its licence is recorded as “CC BY 4.0”, checked on 2026-10-15.
+
+## The journal's own checklists
+
+- **eLife MDAR checklist** (elife-mdar-checklist) is the journal's own checklist. The official text is at https://elife-cdn.s3.amazonaws.com/xpub/guides/eLife_MDAR_checklist.pdf; its licence is recorded as “not established”, checked on 2026-10-15.
+

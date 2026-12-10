@@ -1,0 +1,401 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Worm maintenance and Survival Analysis",
+      "quote": "The males were transferred every three days as well.",
+      "summary": "The housing of the males is not reported, and it can explain part of the effect.",
+      "detail": "Raised by all three referees (Referee 1, major concern 2; Referee 2, major concern 2; Referee 3, major concern 2). The Methods say only \"The males were transferred every three days as well.\" Animals per plate and whether males were alone, with males or with hermaphrodites appear nowhere. The paper's own reference for male lifespan, Gems and Riddle 2000 (https://doi.org/10.1093/genetics/154.4.1597), says in its abstract that males in single-sex groups are shorter lived and \"solitary males live longer\", and the allele used reduces adult movement, so daf-2 males may simply escape the cost of male-male contact. The fourfold figure and its reading as a gain in somatic maintenance both depend on this. (EV-2, SK-2, FP-2)",
+      "action": "State the housing for every group. If males were grouped, either run wild-type and daf-2 males singly (one lifespan experiment of about four months for the daf-2 group) or limit the claim to grouped males and drop the somatic-maintenance reading.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "State the housing of every group in the Methods and, if males were grouped, limit the fourfold claim to grouped males and remove the somatic-maintenance interpretation.",
+        "State the housing and add a lifespan experiment with wild-type and daf-2 males housed singly, reporting whether the fold difference holds."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The housing of the males is not reported, and it can explain part of the effect."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Claims and evidence",
+      "section": "Results, first subsection; Introduction, last paragraph",
+      "quote": "median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days)",
+      "summary": "The hermaphrodite daf-2 group, the comparator for sex, did not show the published extension.",
+      "detail": "Raised by all three referees (Referee 1, major concern 1; Referee 2, major concern 1; Referee 3, major concern 1). The Results give \"median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days)\" with a mean 153.1% of wild type, against the Introduction's \"canonical twofold\" and Kenyon et al. 1993 (https://doi.org/10.1038/366461a0), whose abstract reports \"more than twice as long as wild type\". An unchanged median with a longer mean means many early deaths, which in daf-2 hermaphrodites are often progeny hatching inside the mother. The male-to-hermaphrodite ratios (507% and 311%) would then measure a reproductive cause of death in hermaphrodites. The integrity check of this run found the same mismatch between the Introduction and the Results (its second item). (EV-1, SK-1, FP-1, SK-14)",
+      "action": "Report the causes of death and the censored animals in the hermaphrodite groups and recompute the sex comparison with reproductive deaths censored; or limit the paper to the comparison of daf-2 and wild-type males and drop the ratios between the sexes.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Limit the paper's claims to daf-2 males against wild-type males, and correct the Introduction's 'canonical twofold' to the measured hermaphrodite values.",
+        "Report hermaphrodite causes of death and censoring from the existing records, recompute the comparison between the sexes with reproductive deaths censored, and keep the comparison only if it holds."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The hermaphrodite daf-2 group, the comparator for sex, did not show the published extension."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Worm maintenance and Survival Analysis; Methods, Statistical analysis; Results, first subsection",
+      "quote": "Results for statistical analyses of the pooled survival analyses are presented in",
+      "summary": "Death scoring, censoring and per-replicate results are not reported.",
+      "detail": "Raised by all three referees (Referee 1, major concern 3; Referee 2, major concern 9; Referee 3, major concern 4). The paper answers part of this: a barrier \"to prevent animals from leaving the plate\" was used for every group, a survival-assay protocol is cited, and Figure 1 plots the three replicates separately. Still open are the death criterion, how often animals were scored and whether blind, what was censored and how many per group, per-replicate medians, a test with replicate in the model, and a check of proportional hazards behind hazard ratios such as 0.0185. Males leave plates more than hermaphrodites, and slow daf-2 males less than wild type, so the handling of lost animals can change the male curves. (EV-3, SK-10, FP-5, EV-5)",
+      "action": "Add the scoring and censoring rules to the Methods and the censored counts and per-replicate medians to Table 1 and Table 2, and report the tests with replicate in the model. This is text and a reanalysis of existing records.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Death scoring, censoring and per-replicate results are not reported."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Numbers and statistics",
+      "section": "Introduction, last paragraph; Results, first subsection; Methods, Statistical analysis",
+      "quote": "establishing sex as a primary determinant of longevity potential",
+      "summary": "The difference between the sexes in daf-2's effect is never tested.",
+      "detail": "Raised by Referee 1 (major concern 4). The paper claims that sex changes the size of the daf-2 effect (\"establishing sex as a primary determinant of longevity potential\"), and supports it with separate pairwise tests and ratios of medians. An effect that is significant in each sex, or larger in one, does not show that the effects differ; that needs a model with a genotype-by-sex term. (EV-4)",
+      "action": "Fit a survival model to the Figure 1 data with genotype, sex, their interaction and replicate, and report the interaction with its interval; or reword the claim as two separate effects without the comparison.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Reword the claim as two effects reported side by side, without stating that sex amplifies the effect.",
+        "Fit a survival model with a genotype-by-sex interaction and replicate to the Figure 1 data and report the interaction with its confidence interval."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The difference between the sexes in daf-2's effect is never tested."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Methods and reproducibility",
+      "section": "Figure 4 legend; Results, fourth subsection",
+      "quote": "appended from [figure 1](#fig1) for visual reference",
+      "summary": "The DAF-16 experiment has no daf-2 males of its own.",
+      "detail": "Raised by all three referees (Referee 1, major concern 5; Referee 2, major concern 4 and minor concern 1; Referee 3, major concern 3). The paper answers part of this: the legend says openly that the daf-2 curve was \"appended from [figure 1](#fig1) for visual reference\", and the double mutant is compared with wild-type and daf-16 males of the same experiment, whose wild-type median (19 days) matches Figure 1's (18 days). Still open: no daf-2 male group ran alongside, no test of daf-2 against the double mutant is reported, Figure 4 has no animal numbers or repeats, and the males were produced differently (heat shock for the daf-16 lines, mating for daf-2). \"Strictly dependent\" in the Abstract rests on a comparison across experiments. The integrity check of this run raised the same point. (EV-6, SK-4, FP-4, SK-5)",
+      "action": "Give the animals and repeats for Figure 4. Then either repeat the experiment with all four male genotypes together, or say in the Results that the daf-2 group is from earlier experiments and soften \"strictly\" and \"entirely dependent\".",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Keep the data, give the animals and repeats for Figure 4, state that the daf-2 group comes from earlier experiments, and soften 'strictly dependent' and 'entirely dependent'.",
+        "Repeat the lifespan with wild-type, daf-2, daf-16 and double-mutant males run together, produced the same way, and test the double mutant against daf-2 directly."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The DAF-16 experiment has no daf-2 males of its own."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Claims and evidence",
+      "section": "Abstract; Results, Figures 2 and 3; Discussion",
+      "quote": "it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth",
+      "summary": "Male-specific metabolism and growth are claimed, but no hermaphrodite was measured.",
+      "detail": "Raised by all three referees (Referee 1, major concern 6; Referee 2, major concern 5; Referee 3, major concern 8). Lipid staining, body length, thrashing and peroxide survival were measured in wild-type and daf-2 males only, and the daf-16 experiment was done in males only. More fat and more resistance to oxidative stress are known features of daf-2 hermaphrodites, as the paper's own citations say, so the data cannot show that any of this is specific to males. The requirement that the other sex be measured is the referees' own expectation; the journal brief they were given states no rule on it. The integrity check of this run raised the same point. (EV-8, SK-6, FP-9)",
+      "action": "Replace \"male-specific\" with \"in males\" in the Abstract and Discussion, or add hermaphrodite groups to the four assays.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Replace 'male-specific' with 'in males' in the Abstract and Discussion and remove the statement that males escape a growth penalty hermaphrodites pay.",
+        "Add wild-type and daf-2 hermaphrodites to the staining, length, thrashing and peroxide assays, run with the males, and keep 'male-specific' where the sexes differ."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Male-specific metabolism and growth are claimed, but no hermaphrodite was measured."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Claims and evidence",
+      "section": "Results, third subsection; Introduction, last paragraph; Abstract",
+      "quote": "These data indicate that the male *daf-2* longevity is not simply a state of protracted frailty.",
+      "summary": "The healthspan claim rests on the first seventh of the daf-2 males' lives.",
+      "detail": "Raised by all three referees (Referee 1, major concern 7; Referee 2, major concern 7; Referee 3, major concern 9). Thrashing was measured at days 1 and 10 and peroxide survival at day 1, in animals with a median lifespan of 73.5 days. The paper the authors cite for the concept, Bansal et al. 2015 (https://doi.org/10.1073/pnas.1412192112), reports in its abstract that \"all long-lived mutants increased the proportion of time spent in a frail state\", which is the outcome this design cannot see. The integrity check of this run raised the same point. (EV-9, SK-8, FP-10)",
+      "action": "Narrow \"a similar extension of healthspan\" and \"extreme healthy longevity\" to what was measured, or follow motility in daf-2 males to their median lifespan and report the share of life spent mobile.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Narrow the healthspan statements in the Abstract, Introduction and Results to motility at day 10 and peroxide resistance at day 1.",
+        "Measure motility in daf-2 males at intervals up to their median lifespan and report the share of life spent mobile, beside wild type."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The healthspan claim rests on the first seventh of the daf-2 males' lives."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Claims and evidence",
+      "section": "Results, second subsection; Discussion, paragraphs 3 and 4",
+      "quote": "had significantly greater percentages of their body staining for ORO",
+      "summary": "Lipid and length are compared at ages when wild-type males are dying.",
+      "detail": "Raised by all three referees (Referee 1, major concern 9; Referee 2, major concerns 6 and 11; Referee 3, major concern 7). The differences appear at day 14 and day 20; wild-type males have a median lifespan of 18 to 19 days, so by then they are near death or a surviving minority, while daf-2 males are in the first quarter of life. Old wild-type worms lose fat and shrink, so the same differences would appear with no gain in daf-2 males at all. The text gives no comparison of daf-2 males with their own day-1 values, and the growth claim (\"continuous late-life somatic enlargement\") rests on one age at P=0.0450 for the interaction. (SK-7, FP-8, EV-12, SK-12)",
+      "action": "Report the change within each genotype from day 1 (a reanalysis of the existing images), compare at matched fractions of lifespan where data exist, and reword \"massive neutral lipid accumulation\" and \"continuous late-life somatic enlargement\" to what those comparisons show.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Reanalyse the existing images within each genotype across age, and reword the accumulation and growth claims to what the within-genotype change shows.",
+        "Add later ages for daf-2 males (for example days 30, 45 and 60) to the staining and length measurements, to support claims about accumulation and late-life growth."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Lipid and length are compared at ages when wild-type males are dying."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Claims and evidence",
+      "section": "Results, fourth subsection; Methods, Strains; title; Abstract",
+      "quote": "without functional DAF-2 requires functional DAF-16",
+      "summary": "One reduced-function allele, on an unmatched background, carries a claim about the pathway.",
+      "detail": "Raised by all three referees (Referee 1, major concern 12; Referee 2, major concern 8; Referee 3, major concern 5 and minor concern 1). The paper answers part of this: it names daf-2(e1370) wherever experiments are described, states the temperature regime, cites this allele's effect on movement, and shows the extension is lost with daf-16. Still open: the wild type came from another laboratory and the mutants from the stock centre with no outcrossing reported, no second allele or daf-2 knock-down is shown, and the title, the Abstract, the Figure 1 title (\"Loss of *daf-2*\") and \"without functional DAF-2\" speak of the gene and the pathway. A variant in the background, or a property of this one allele that acts in males, would give the same result. (SK-9, FP-6, EV-17, FP-3)",
+      "action": "Give the outcrossing history, and either limit the title, Abstract and Discussion to daf-2(e1370) with \"reduced\" function, or add a second allele or daf-2 RNA interference in males.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the outcrossing history and limit the title, Abstract and Discussion to daf-2(e1370), described as reduced DAF-2 function.",
+        "Add male lifespans for a second daf-2 allele or for daf-2 RNA interference, after outcrossing the mutants to the wild type used."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "One reduced-function allele, on an unmatched background, carries a claim about the pathway."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Numbers and statistics",
+      "section": "Methods, Thrashing assay and Hydrogen Peroxide Stress Assay; Figure 2 to 4 legends",
+      "quote": "Approximately five worms were placed in 20uL of M9 buffer",
+      "summary": "Worms assayed together are counted as independent, and repeats are not stated.",
+      "detail": "Raised by Referee 1 (major concern 8) and Referee 3 (major concern 12). Thrashing was scored on \"Approximately five worms\" per drop (N=15-21 per group) and peroxide survival on 9 to 16 worms per well (N=27-46), with each worm as one data point in the ANOVA and the Fisher test. Worms in one drop or well share its conditions. Only the Figure 1 lifespans are said to be repeated; the legends of Figures 2 to 4 give no number of independent experiments, and the Methods do not say how many tubes were stained per group. The motility and stress-resistance results behind the health claims therefore rest on what may be one experiment each. (EV-10, EV-7, FP-13)",
+      "action": "State the number of independent experiments behind each panel and analyse at that level (or with drop, well and staining batch in the model). If each assay was run once, say so and present it as a single experiment.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "State how many independent experiments each panel of Figures 2 to 4 has and reanalyse with drop, well and batch in the model.",
+        "If each assay was run once, say so in the legends, describe the results as a single experiment, and repeat the thrashing and peroxide assays on separate days."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Worms assayed together are counted as independent, and repeats are not stated."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Oil Red O staining; Figure 2",
+      "quote": "The resulting red channels were inverted and subjected to Otsu thresholding without manual adjustment.",
+      "summary": "The lipid measure uses a threshold that may move with each image.",
+      "detail": "Raised by Referee 3 (major concern 6) and Referee 1 (major concern 11). Otsu's method sets the threshold from each image's own histogram, so the \"percentage of the worm body stained\" is measured against a cut-off that changes with the staining and illumination of that image. The Figure 2 legend says intensity was averaged within the worm body; the text does not say whether the threshold was set per image or once, and reports no fixed-threshold analysis, staining-batch control or blinding of the hand-drawn regions. The Abstract's \"massively accumulating neutral lipids\" rests on this measure. (FP-7, EV-11)",
+      "action": "Say how the threshold was set, and requantify with one threshold for all images (a reanalysis); a second lipid measure would settle it. Otherwise soften \"massive\".",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "State how the threshold was set, requantify the existing images with one fixed threshold, and report both results.",
+        "Keep the current analysis, state its threshold rule as a limitation, and replace 'massive' and 'massively' with the measured difference."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The lipid measure uses a threshold that may move with each image."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Claims and evidence",
+      "section": "Discussion, last paragraph; Abstract",
+      "quote": "unlocking a survival potential previously unobserved in metazoans",
+      "summary": "The priority claims are contradicted by work the paper itself cites.",
+      "detail": "Raised by Referee 2 (major concern 3) and Referee 3 (major concern 11). The paper answers part of this: the Discussion credits Gems and Riddle with noting that daf-2 males \"possess a significant survival advantage\". Still open: no values from that work are set beside the present ones; the Discussion says germline-ablated daf-2 hermaphrodites reach \"a level comparable to our mutant males\" and still ends on \"previously unobserved in metazoans\"; and the Abstract says \"unprecedented extreme\". A preprint posted in November 2025 reports a more than 440% increase in male median lifespan from DAF-2 depletion (https://doi.org/10.1101/2025.11.04.686639; journal version https://doi.org/10.18632/aging.206411). The panel does not know whether the authors could have seen it when they wrote, so its absence is not held against the draft, but a revision should compare with it. The referees also recalled larger extensions in hermaphrodites (https://doi.org/10.1111/j.1474-9726.2007.00348.x and https://doi.org/10.1016/j.celrep.2013.11.018); both identifiers resolve to the works named, and neither text was read for this review. The integrity check of this run raised the same contradiction. (SK-3, FP-12)",
+      "action": "Set the present values beside those of Gems and Riddle 2000, Hsin and Kenyon 1999 and the 2025 preprint, say what is new here, and remove \"unprecedented\", \"vastly surpassing the established benchmarks\" and \"previously unobserved in metazoans\". This is text.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The priority claims are contradicted by work the paper itself cites."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Claims and evidence",
+      "section": "Discussion, paragraphs 1, 2, 4 and 5",
+      "quote": "By identifying a 110-day “longevity ceiling,” we demonstrate",
+      "summary": "The 110-day ceiling is absent from the Results and is not a ceiling.",
+      "detail": "Raised by all three referees (Referee 1, major concern 10; Referee 2, major concern 12; Referee 3, major concern 13). The figure appears three times in the Discussion (two referees wrote four) and in no Results, Methods or legend sentence. The last survivor of a group of 44 to 118 animals is an extreme that grows with the size of the group, and one allele under one condition cannot identify \"the maximal plastic limits of healthy lifespan extension\". The integrity check of this run raised the same point. (EV-13, FP-14, SK-13)",
+      "action": "Report the maximum lifespan in the Results with what it is, and remove \"ceiling\" and \"maximal plastic limits\" from the Discussion. This is text.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The 110-day ceiling is absent from the Results and is not a ceiling."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "Claims and evidence",
+      "section": "Discussion, paragraphs 2 and 5",
+      "quote": "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals.",
+      "summary": "An oocyte signal and a chromatin mechanism are stated without any experiment on either.",
+      "detail": "Raised by all three referees (Referee 1, minor concern 1; Referee 2, major concern 10; Referee 3, major concern 10). The Discussion says the data \"implicate oocytes as the origin for these signals\" and that \"This permissive chromatin landscape allows male DAF-16 to unlock latent survival pathways\". The paper has no germline manipulation and no chromatin, DAF-16 binding or expression data in either sex, and the closing conclusion (a hidden \"multiplier\") is built on these sentences. Referee 3 adds that the recent depletion study reports shorter male life when DAF-2 is degraded in the male germline (https://doi.org/10.18632/aging.206411, abstract), which does not fit a simple oocyte account. The integrity check of this run raised the same two sentences. (SK-11, FP-11, EV-14, SK-16)",
+      "action": "Mark both as hypotheses or remove them, and rest the closing paragraph on what was measured. This is text.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "An oocyte signal and a chromatin mechanism are stated without any experiment on either."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Hydrogen Peroxide Stress Assay; Results, Figure 3B",
+      "quote": "(0mM, 5mM, 10mM, and 15mM)",
+      "summary": "Two of the four peroxide concentrations are not reported.",
+      "detail": "Raised by Referee 1 (minor concern 2) and Referee 2 (minor concern 2). The Methods list four concentrations, \"(0mM, 5mM, 10mM, and 15mM)\", and the Results report the comparison at 5 and 10 mM only, so a reader cannot tell whether the resistance holds across the range tested or whether unexposed animals survived. The integrity check of this run found the same. (EV-18, SK-15)",
+      "action": "Report the 0 mM and 15 mM results in the text. This is a sentence.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Two of the four peroxide concentrations are not reported."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Worm maintenance and Survival Analysis",
+      "quote": "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays",
+      "summary": "A fatty-acid barrier ringed every plate, and its own source says it changes worm size.",
+      "detail": "Raised by Referee 1 (minor concern 3), who marked it uncertain. The paper answers part of it: the palmitic acid barrier was used \"for all assays\", so both genotypes had it, and on that basis the panel first kept the point as optional. The reference check of this run, finished after the panel's reading, then read the study the Methods cite for the barrier (https://doi.org/10.17912/micropub.biology.001288): it reports that palmitic acid \"led to a small but statistically significant increase in worm size\" and warns that it \"may modify growth and/or metabolism and could confound studies when PA is employed as a barrier\". Body length and lipid staining are what this paper measures on those plates, so the point is raised to major here. Whether the barrier acts differently on daf-2 and wild-type males is not known. The reference check lists the same point with its options. (EV-15)",
+      "action": "State the source's caveat in the Methods and limit the length and lipid claims, or repeat the day-14 length and staining measurements without a palmitic acid barrier.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "State in the Methods and Discussion that the cited barrier study found palmitic acid increases worm size and may alter growth or metabolism, and limit the length and lipid claims accordingly.",
+        "Repeat the body-length and Oil Red O measurements at days 1 and 14 without a palmitic acid barrier, or with a polyethylene glycol barrier, and report both."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "A fatty-acid barrier ringed every plate, and its own source says it changes worm size."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "are available from the corresponding author upon reasonable request",
+      "summary": "Per-animal data and code are not public.",
+      "detail": "Raised by Referee 1 (minor concern 4). The data are \"available from the corresponding author upon reasonable request\", no code is released, and the R version and packages are not named. This is an availability point, which the reporting check handles (manuscript-reporting-check); the integrity check of this run found the same and lists it for the end. It is not a problem with the current draft, though every reanalysis asked for above would be easier to accept with the per-animal records public. (EV-16)",
+      "action": "Deposit the per-animal lifespan records, the image measurements and the R scripts, and cite the deposit.",
+      "severity": "major",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Per-animal data and code are not public."
+        }
+      ]
+    }
+  ],
+  "dismissed": [],
+  "not_checked": [
+    {
+      "check": "The four figures and Tables 1 and 2",
+      "why": "No figure image was supplied, and both tables are images in the source; the referees judged them from the legends and the text.",
+      "leaves_open": "Whether the panels and tables answer some concerns (per-replicate results, group sizes, the 110 days, the 15 mM peroxide result)."
+    },
+    {
+      "check": "Figure S1 and any supplementary file",
+      "why": "None was supplied.",
+      "leaves_open": "Whether the supplement holds methods or data the referees asked for."
+    },
+    {
+      "check": "eLife's guidelines for reviewers and its assessment form",
+      "why": "The journal's pages were out of bounds for this run (a blind benchmark), and the venue catalogue records no reviewer form.",
+      "leaves_open": "The recommendations are on the panel's own scale; the assessment words the referees added use a vocabulary given from general knowledge."
+    },
+    {
+      "check": "The texts of four prior works the referees recalled",
+      "why": "Their identifiers resolved to the works named, but their texts were not read: https://doi.org/10.1111/j.1474-9726.2007.00348.x, https://doi.org/10.1016/j.celrep.2013.11.018, https://doi.org/10.1038/s41467-019-13062-z and https://doi.org/10.1126/science.1065768.",
+      "leaves_open": "Whether each says what the referee recalled (a tenfold extension, a larger extension in a double mutant, lifespan differences between wild-type lines, germline stem cells as the source of the signal)."
+    },
+    {
+      "check": "A second model family, and reviewer questions for worm ageing",
+      "why": "All four readers ran on one model, Claude Fable 5.2, and the plugin has no question bank for animal experiments.",
+      "leaves_open": "Blind spots the readers share; agreement among them is not evidence."
+    }
+  ],
+  "changes": []
+}

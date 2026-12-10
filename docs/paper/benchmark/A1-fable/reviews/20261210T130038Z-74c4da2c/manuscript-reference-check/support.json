@@ -1,0 +1,1506 @@
+{
+  "claims_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/claims.yaml",
+  "online": true,
+  "cache_dir": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources",
+  "summary": {
+    "source_unavailable": 4,
+    "quote_not_found": 0,
+    "polarity_mismatch": 1,
+    "numbers_missing": 2,
+    "quote_located": 27,
+    "claims": 34,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 7,
+    "sources_read": 29
+  },
+  "results": [
+    {
+      "id": "C1",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "18 (MacNee 2014)",
+      "claim": "Aging is a universal biological process and is among the greatest risk factors for chronic disease ([MacNee et al., 2014]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "is among the most important known risk factors for most chronic diseases",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1183/09031936.00134014",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1183_09031936.00134014.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1332,
+        "url": "https://doi.org/10.1183/09031936.00134014",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "ageing is associated with a progressive degeneration of the tissues, which has a negative impact on the structure and function of vital organs and is among the most important known risk factors for most chronic diseases.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C2",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "14 (Kenyon 2011)",
+      "claim": "Among these regulators, the insulin/insulin-like growth factor I (IGF-I) signaling (IIS) pathway was the first discovered and remains one of the most powerful central determinants of longevity ([Kenyon, 2011]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "These and other exciting findings grew out of basic genetic research in the small nematode Caenorhabditis elegans, where the first long-lived mutants were isolated",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1098/rstb.2010.0276",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "earlier read: europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1098_rstb.2010.0276.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 38895,
+        "url": "https://doi.org/10.1098/rstb.2010.0276",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": {
+          "texts": 1,
+          "runs": [
+            "20261210T114346Z-6c186949"
+          ],
+          "oldest": "2026-12-10",
+          "scopes": [
+            "full_text"
+          ]
+        }
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "these and other exciting findings grew out of basic genetic research in the small nematode caenorhabditis elegans, where the first longlived mutants were isolated.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C3a",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "15 (Kenyon 1993)",
+      "claim": "Initial studies from Cynthia [Kenyon and colleagues (1993)] demonstrated that a single point mutation in the gene coding for DAF-2, a *Caenorhabditis elegans* homolog of the mammalian insulin or IGF-I receptor ([Kimura et al., 1997]), effectively doubled lifespan.",
+      "priority": "borrowed-number",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We have found that mutations in the gene daf-2 can cause fertile, active, adult Caenorhabditis elegans hermaphrodites to live more than twice as long as wild type",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/366461a0",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_366461a0.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 831,
+        "url": "https://doi.org/10.1038/366461a0",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "1993"
+        ],
+        "found": [],
+        "missing": [],
+        "year_like_missing": [
+          "1993"
+        ]
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we have found that mutations in the gene daf-2 can cause fertile, active, adult caenorhabditis elegans hermaphrodites to live more than twice as long as wild type.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C3b",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "16 (Kimura 1997)",
+      "claim": "Initial studies from Cynthia [Kenyon and colleagues (1993)] demonstrated that a single point mutation in the gene coding for DAF-2, a *Caenorhabditis elegans* homolog of the mammalian insulin or IGF-I receptor ([Kimura et al., 1997]), effectively doubled lifespan.",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "daf-2, a key gene in the genetic pathway that mediates this endocrine signaling, encodes an insulin receptor family member",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1126/science.277.5328.942",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1126_science.277.5328.942.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 794,
+        "url": "https://doi.org/10.1126/science.277.5328.942",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "1993"
+        ],
+        "found": [],
+        "missing": [],
+        "year_like_missing": [
+          "1993"
+        ]
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "daf-2, a key gene in the genetic pathway that mediates this endocrine signaling, encodes an insulin receptor family member.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C4a",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "6 (Clancy 2001)",
+      "claim": "Follow up studies in *Drosophila* ([Clancy et al., 2001]; [Tatar et al., 2001]) and mice ([Bokov et al., 2011]; [Holzenberger et al., 2003]) have also reported lifespan extension in mutants with interruptions along the IIS pathway.",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We found that mutation of chico extends fruit fly median life-span by up to 48% in homozygotes and 36% in heterozygotes",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1126/science.1057991",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1126_science.1057991.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 796,
+        "url": "https://doi.org/10.1126/science.1057991",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we found that mutation of chico extends fruit fly median lifespan by up to 48% in homozygotes and 36% in heterozygotes.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C4b",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "28 (Tatar 2001)",
+      "claim": "Follow up studies in *Drosophila* ([Clancy et al., 2001]; [Tatar et al., 2001]) and mice ([Bokov et al., 2011]; [Holzenberger et al., 2003]) have also reported lifespan extension in mutants with interruptions along the IIS pathway.",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "which yields dwarf females with up to an 85% extension of adult longevity and dwarf males with reduced late age-specific mortality",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1126/science.1057987",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1126_science.1057987.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 927,
+        "url": "https://doi.org/10.1126/science.1057987",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we describe a heteroallelic, hypomorphic genotype of mutant inr, which yields dwarf females with up to an 85% extension of adult longevity and dwarf males with reduced late agespecific mortality.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C4c",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "5 (Bokov 2011)",
+      "claim": "Follow up studies in *Drosophila* ([Clancy et al., 2001]; [Tatar et al., 2001]) and mice ([Bokov et al., 2011]; [Holzenberger et al., 2003]) have also reported lifespan extension in mutants with interruptions along the IIS pathway.",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "However, no significant difference between the lifespans of the male Igf1r+/− and wild type mice was observed; and the mean lifespan of the Igf1r+/− females was increased only slightly (less than 5%) compared to wild type mice. A comprehensive pathological analysis showed no significant difference in end-of-life pathological lesions between the Igf1r+/− and wild type mice. These data show that the Igf1r+/− mouse is not a model of increased longevity and delayed aging as predicted by invertebrate models with mutations in the insulin/IGF-1 signaling pathway.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1371/journal.pone.0026891",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1371_journal.pone.0026891.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 49565,
+        "url": "https://doi.org/10.1371/journal.pone.0026891",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": {
+          "texts": 1,
+          "runs": [
+            "20261210T114346Z-6c186949"
+          ],
+          "oldest": "2026-12-10",
+          "scopes": [
+            "abstract"
+          ]
+        }
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "however, no significant difference between the lifespans of the male igf1r+/- and wild type mice was observed; and the mean lifespan of the igf1r+/- females was increased only slightly (less than 5%) compared to wild type mice. a comprehensive pathological analysis showed no significant difference in endoflife pathological lesions between the igf1r+/- and wild type mice. these data show that the igf1r+/- mouse is not a model of increased longevity and delayed aging as predicted by invertebrate models with mutations in the insulin/igf-1 signaling pathway.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C4d",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "10 (Holzenberger 2003)",
+      "claim": "Follow up studies in *Drosophila* ([Clancy et al., 2001]; [Tatar et al., 2001]) and mice ([Bokov et al., 2011]; [Holzenberger et al., 2003]) have also reported lifespan extension in mutants with interruptions along the IIS pathway.",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Female Igf1r(+/-) mice live 33% longer than wild-type females (P < 0.001), whereas the equivalent male mice show an increase in lifespan of 16%, which is not statistically significant",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/nature01298",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_nature01298.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [
+          "https://hal.sorbonne-universite.fr/hal-01939325"
+        ],
+        "characters": 1322,
+        "url": "https://doi.org/10.1038/nature01298",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "female igf1r(+/-) mice live 33% longer than wildtype females (p < 0.001), whereas the equivalent male mice show an increase in lifespan of 16%, which is not statistically significant.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C5",
+      "location": "Introduction (paper.md, line 9)",
+      "reference": "27 (Suh 2008)",
+      "claim": "Further, mutations in the human *IGF1R* gene conferring reduced IGF-IR function have been identified in families with exceptional longevity ([Suh et al., 2008]).",
+      "priority": "other",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Sequence analysis of the IGF1 and IGF1 receptor (IGF1R) genes of female centenarians showed overrepresentation of heterozygous mutations in the IGF1R gene among centenarians relative to controls that are associated with high serum IGFI levels and reduced activity of the IGFIR as measured in transformed lymphocytes",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1073/pnas.0705467105",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1073_pnas.0705467105.txt",
+        "reason": "The full text is in PubMed Central (PMC2265137), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC2265137",
+          "https://europepmc.org/articles/PMC2265137",
+          "https://europepmc.org/articles/PMC2265137?pdf=render",
+          "https://doi.org/10.1073/pnas.0705467105"
+        ],
+        "characters": 1586,
+        "url": "https://doi.org/10.1073/pnas.0705467105",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "sequence analysis of the igf1 and igf1 receptor (igf1r) genes of female centenarians showed overrepresentation of heterozygous mutations in the igf1r gene among centenarians relative to controls that are associated with high serum igfi levels and reduced activity of the igfir as measured in transformed lymphocytes.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C6",
+      "location": "Introduction (paper.md, line 11)",
+      "reference": "1 (Austad & Fischer 2016)",
+      "claim": "Profound differences in metabolism, reproductive strategy, and stress response between the sexes could fundamentally alter the output of core aging pathways ([Austad & Fischer, 2016]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Sex differences in longevity can provide insights into novel mechanisms of aging, yet they have been little studied",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.cmet.2016.05.019",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1016_j.cmet.2016.05.019.txt",
+        "reason": "The full text is in PubMed Central (PMC4932837), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC4932837",
+          "https://europepmc.org/articles/PMC4932837",
+          "https://europepmc.org/articles/PMC4932837?pdf=render",
+          "https://doi.org/10.1016/j.cmet.2016.05.019"
+        ],
+        "characters": 1164,
+        "url": "https://doi.org/10.1016/j.cmet.2016.05.019",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "sex differences in longevity can provide insights into novel mechanisms of aging, yet they have been little studied.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C7",
+      "location": "Results, lifespan (paper.md, line 17)",
+      "reference": "15 (Kenyon 1993)",
+      "claim": "Hermaphrodite *daf-2* mutants displayed notable extensions in lifespan over hermaphrodite WTs, consistent with previous reports ([Kenyon et al., 1993]).",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We have found that mutations in the gene daf-2 can cause fertile, active, adult Caenorhabditis elegans hermaphrodites to live more than twice as long as wild type",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/366461a0",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_366461a0.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 831,
+        "url": "https://doi.org/10.1038/366461a0",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we have found that mutations in the gene daf-2 can cause fertile, active, adult caenorhabditis elegans hermaphrodites to live more than twice as long as wild type.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C8a",
+      "location": "Results, motility (paper.md, line 33)",
+      "reference": "2 (Bansal 2015)",
+      "claim": "Past work has demonstrated that the motility of *daf-2(e1370)* mutants is impaired, at least in in early hermaphrodite adulthood ([Bansal et al., 2015]; [Gems et al., 1998]; [Mulcahy et al., 2013]; [Roy et al., 2022]).",
+      "priority": "other",
+      "outcome": "blocked",
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1073/pnas.1412192112",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1073_pnas.1412192112.txt",
+        "reason": "The full text is in PubMed Central (PMC4311797), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC4311797",
+          "https://europepmc.org/articles/PMC4311797",
+          "https://europepmc.org/articles/PMC4311797?pdf=render",
+          "https://doi.org/10.1073/pnas.1412192112"
+        ],
+        "characters": 1324,
+        "url": "https://doi.org/10.1073/pnas.1412192112",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "C8b",
+      "location": "Results, motility (paper.md, line 33)",
+      "reference": "9 (Gems 1998)",
+      "claim": "Past work has demonstrated that the motility of *daf-2(e1370)* mutants is impaired, at least in in early hermaphrodite adulthood ([Bansal et al., 2015]; [Gems et al., 1998]; [Mulcahy et al., 2013]; [Roy et al., 2022]).",
+      "priority": "other",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Seven class 2 mutants also exhibit the class 1 defects as well as some or all of the following: reduced adult motility",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/genetics/150.1.129",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1093_genetics_150.1.129.txt",
+        "reason": "The full text is in PubMed Central (PMC1460297), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC1460297",
+          "http://intl.genetics.org/cgi/content/abstract/150/1/129",
+          "https://europepmc.org/articles/PMC1460297",
+          "https://europepmc.org/articles/PMC1460297?pdf=render",
+          "https://doi.org/10.1093/genetics/150.1.129"
+        ],
+        "characters": 2125,
+        "url": "https://doi.org/10.1093/genetics/150.1.129",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "seven class 2 mutants also exhibit the class 1 defects as well as some or all of the following: reduced adult motility, abnormal adult body and gonad morphology, high levels of embryonic and l1 arrest, production of progeny late in life, and reduced brood size.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C8c",
+      "location": "Results, motility (paper.md, line 33)",
+      "reference": "19 (Mulcahy 2013)",
+      "claim": "Past work has demonstrated that the motility of *daf-2(e1370)* mutants is impaired, at least in in early hermaphrodite adulthood ([Bansal et al., 2015]; [Gems et al., 1998]; [Mulcahy et al., 2013]; [Roy et al., 2022]).",
+      "priority": "other",
+      "outcome": "blocked",
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1242/jeb.068734",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1242_jeb.068734.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [
+          "https://jeb.biologists.org/content/jexbio/216/3/492.full.pdf"
+        ],
+        "characters": 1853,
+        "url": "https://doi.org/10.1242/jeb.068734",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "C8d",
+      "location": "Results, motility (paper.md, line 33)",
+      "reference": "24 (Roy 2022)",
+      "claim": "Past work has demonstrated that the motility of *daf-2(e1370)* mutants is impaired, at least in in early hermaphrodite adulthood ([Bansal et al., 2015]; [Gems et al., 1998]; [Mulcahy et al., 2013]; [Roy et al., 2022]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Remarkably, the ubiquitous degradation of DAF‐2 also recapitulated the age‐dependent motility phenotype of daf‐2(e1370) mutants. Indeed, 1‐day‐old and 13‐day‐old daf‐2(kr462) worms expressing TIR1 in all tissues showed a lower and higher frequency of body bends, respectively, compared to control animals of the same age",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1111/acel.13660",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "earlier read: europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1111_acel.13660.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 51273,
+        "url": "https://doi.org/10.1111/acel.13660",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": {
+          "texts": 1,
+          "runs": [
+            "20261210T114346Z-6c186949"
+          ],
+          "oldest": "2026-12-10",
+          "scopes": [
+            "full_text"
+          ]
+        }
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "remarkably, the ubiquitous degradation of daf-2 also recapitulated the agedependent motility phenotype of daf-2(e1370) mutants. indeed, 1-dayold and 13-dayold daf-2(kr462) worms expressing tir1 in all tissues showed a lower and higher frequency of body bends, respectively, compared to control animals of the same age (figure 1d,e).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C9a",
+      "location": "Results, motility (paper.md, line 33)",
+      "reference": "2 (Bansal 2015)",
+      "claim": "*daf-2(e1370)* hermaphrodites are known to resist oxidative stress, which is among the hypothesized mediators of their longevity ([Bansal et al., 2015]; [Dues et al., 2019]; [Honda & Honda, 1999]).",
+      "priority": "other",
+      "outcome": "blocked",
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1073/pnas.1412192112",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1073_pnas.1412192112.txt",
+        "reason": "The full text is in PubMed Central (PMC4311797), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC4311797",
+          "https://europepmc.org/articles/PMC4311797",
+          "https://europepmc.org/articles/PMC4311797?pdf=render",
+          "https://doi.org/10.1073/pnas.1412192112"
+        ],
+        "characters": 1324,
+        "url": "https://doi.org/10.1073/pnas.1412192112",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "C9b",
+      "location": "Results, motility (paper.md, line 33)",
+      "reference": "7 (Dues 2019)",
+      "claim": "*daf-2(e1370)* hermaphrodites are known to resist oxidative stress, which is among the hypothesized mediators of their longevity ([Bansal et al., 2015]; [Dues et al., 2019]; [Honda & Honda, 1999]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "As an initial step, we first sought to confirm that daf-2(e1370) mutants are resistant to stress. We examined sensitivity to 37°C heat stress, oxidative stress on plates containing 4 mM paraquat, bacterial pathogen stress induced by P aeruginosa, osmotic stress on plates containing 700 mM NaCl, and anoxic stress. In each case, we found that daf-2 worms have markedly increased resistance to stress compared to WT worms",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/gerona/gly213",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "earlier read: europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1093_gerona_gly213.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 34768,
+        "url": "https://doi.org/10.1093/gerona/gly213",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": {
+          "texts": 1,
+          "runs": [
+            "20261210T114346Z-6c186949"
+          ],
+          "oldest": "2026-12-10",
+          "scopes": [
+            "full_text"
+          ]
+        }
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "as an initial step, we first sought to confirm that daf-2(e1370) mutants are resistant to stress. we examined sensitivity to 37°c heat stress, oxidative stress on plates containing 4 mm paraquat, bacterial pathogen stress induced by p aeruginosa, osmotic stress on plates containing 700 mm nacl, and anoxic stress. in each case, we found that daf-2 worms have markedly increased resistance to stress compared to wt worms (supplementary figure 1af).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C9c",
+      "location": "Results, motility (paper.md, line 33)",
+      "reference": "11 (Honda & Honda 1999)",
+      "claim": "*daf-2(e1370)* hermaphrodites are known to resist oxidative stress, which is among the hypothesized mediators of their longevity ([Bansal et al., 2015]; [Dues et al., 2019]; [Honda & Honda, 1999]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "In this study, we demonstrated that the daf-2 mutation also conferred an oxidative stress resistance (Oxr) phenotype",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1096/fasebj.13.11.1385",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1096_fasebj.13.11.1385.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [
+          "http://www.fasebj.org/cgi/content/abstract/13/11/1385"
+        ],
+        "characters": 1919,
+        "url": "https://doi.org/10.1096/fasebj.13.11.1385",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "in this study, we demonstrated that the daf-2 mutation also conferred an oxidative stress resistance (oxr) phenotype, which was also enhanced by the clk-1 mutation.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C10",
+      "location": "Results, DAF-16 (paper.md, line 39)",
+      "reference": "8 (Gems & Riddle 2000)",
+      "claim": "It has previously been demonstrated that improvements in wild-type male *C. elegans* longevity is not the result of reduced DAF-2 function ([Gems & Riddle, 2000]).",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The greater longevity of males appears not to be affected by daf-2, but is influenced by daf-16",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/genetics/154.4.1597",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1093_genetics_154.4.1597.txt",
+        "reason": "The full text is in PubMed Central (PMC1461011), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC1461011",
+          "https://academic.oup.com/genetics/article-pdf/154/4/1597/35126298/genetics1597.pdf",
+          "http://intl.genetics.org/cgi/content/abstract/154/4/1597",
+          "https://europepmc.org/articles/PMC1461011",
+          "https://europepmc.org/articles/PMC1461011?pdf=render",
+          "https://doi.org/10.1093/genetics/154.4.1597"
+        ],
+        "characters": 1474,
+        "url": "https://doi.org/10.1093/genetics/154.4.1597",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the greater longevity of males appears not to be affected by daf-2, but is influenced by daf-16.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C11",
+      "location": "Discussion (paper.md, line 51)",
+      "reference": "8 (Gems & Riddle 2000)",
+      "claim": "This work builds upon the seminal findings of Gems and Riddle, who first identified the sex-dependent lifespan effects of IIS and noted that *daf-2* mutant males possess a significant survival advantage over their wild-type counterparts ([Gems & Riddle, 2000]).",
+      "priority": "first-only",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The greater longevity of males appears not to be affected by daf-2, but is influenced by daf-16",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/genetics/154.4.1597",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1093_genetics_154.4.1597.txt",
+        "reason": "The full text is in PubMed Central (PMC1461011), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC1461011",
+          "https://academic.oup.com/genetics/article-pdf/154/4/1597/35126298/genetics1597.pdf",
+          "http://intl.genetics.org/cgi/content/abstract/154/4/1597",
+          "https://europepmc.org/articles/PMC1461011",
+          "https://europepmc.org/articles/PMC1461011?pdf=render",
+          "https://doi.org/10.1093/genetics/154.4.1597"
+        ],
+        "characters": 1474,
+        "url": "https://doi.org/10.1093/genetics/154.4.1597",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the greater longevity of males appears not to be affected by daf-2, but is influenced by daf-16.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C12a",
+      "location": "Discussion (paper.md, line 53)",
+      "reference": "15 (Kenyon 1993)",
+      "claim": "In hermaphrodites, DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension ([Kenyon et al., 1993]; [Ogg et al., 1997]); in males, the same DAF-16 activation produces a nearly fourfold increase.",
+      "priority": "borrowed-number",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We have found that mutations in the gene daf-2 can cause fertile, active, adult Caenorhabditis elegans hermaphrodites to live more than twice as long as wild type",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/366461a0",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_366461a0.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 831,
+        "url": "https://doi.org/10.1038/366461a0",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we have found that mutations in the gene daf-2 can cause fertile, active, adult caenorhabditis elegans hermaphrodites to live more than twice as long as wild type.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C12b",
+      "location": "Discussion (paper.md, line 53)",
+      "reference": "21 (Ogg 1997)",
+      "claim": "In hermaphrodites, DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension ([Kenyon et al., 1993]; [Ogg et al., 1997]); in males, the same DAF-16 activation produces a nearly fourfold increase.",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here we show that null mutations in daf-16 suppress the effects of mutations in daf-2 or age-1",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/40194",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_40194.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1742,
+        "url": "https://doi.org/10.1038/40194",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here we show that null mutations in daf-16 suppress the effects of mutations in daf-2 or age-1; lack of daf-16 bypasses the need for this insulin receptorlike signalling pathway.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C13",
+      "location": "Discussion (paper.md, line 53)",
+      "reference": "12 (Hsin & Kenyon 1999)",
+      "claim": "In this vein, our work is consistent with previous reports that ablation of the *daf-2(e1370)* germ line precursor cells extends hermaphrodite *daf-2(e1370)* lifespan to a level comparable to our mutant males ([Hsin & Kenyon, 1999]).",
+      "priority": "load-bearing",
+      "outcome": "blocked",
+      "status": "polarity_mismatch",
+      "flags": [
+        "polarity_mismatch"
+      ],
+      "quote": "If the cells that give rise to the germ line are killed with a laser microbeam, the lifespan of the animal is extended",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/20694",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_20694.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1481,
+        "url": "https://doi.org/10.1038/20694",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [
+        "The claim states no difference or association, but the passage states an increase."
+      ],
+      "secondary_markers": [],
+      "context": "if the cells that give rise to the germ line are killed with a laser microbeam, the lifespan of the animal is extended.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C14a",
+      "location": "Discussion (paper.md, line 55)",
+      "reference": "16 (Kimura 1997)",
+      "claim": "The loss of DAF-2 function has previously been associated with increased lipid accumulation ([Kimura et al., 1997]; [Murphy et al., 2003]), and impairments in *daf-2* mutant lipid accumulation results in a partial normalization of lifespan ([Wang et al., 2008]).",
+      "priority": "other",
+      "outcome": "blocked",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Decreases in DAF-2 signaling induce metabolic and developmental changes",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1126/science.277.5328.942",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1126_science.277.5328.942.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 794,
+        "url": "https://doi.org/10.1126/science.277.5328.942",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "decreases in daf-2 signaling induce metabolic and developmental changes, as in mammalian metabolic control by the insulin receptor.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C14b",
+      "location": "Discussion (paper.md, line 55)",
+      "reference": "20 (Murphy 2003)",
+      "claim": "The loss of DAF-2 function has previously been associated with increased lipid accumulation ([Kimura et al., 1997]; [Murphy et al., 2003]), and impairments in *daf-2* mutant lipid accumulation results in a partial normalization of lifespan ([Wang et al., 2008]).",
+      "priority": "other",
+      "outcome": "blocked",
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1038/nature01789",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_nature01789.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1037,
+        "url": "https://doi.org/10.1038/nature01789",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "C14c",
+      "location": "Discussion (paper.md, line 55)",
+      "reference": "30 (Wang 2008)",
+      "claim": "The loss of DAF-2 function has previously been associated with increased lipid accumulation ([Kimura et al., 1997]; [Murphy et al., 2003]), and impairments in *daf-2* mutant lipid accumulation results in a partial normalization of lifespan ([Wang et al., 2008]).",
+      "priority": "load-bearing",
+      "outcome": "rejected",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "GSC arrest promotes systemic lipolysis via induction of a specific fat lipase. Subsequently, fat mobilization is promoted and life span is prolonged. Constitutive expression of this lipase in fat storage tissue generates lean and long-lived animals. This lipase is a key factor in the lipid hydrolysis and increased longevity that are induced by decreased insulin signaling",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1126/science.1162011",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1126_science.1162011.txt",
+        "reason": "The full text is in PubMed Central (PMC2760269), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC2760269",
+          "http://www.sciencemag.org/cgi/content/abstract/322/5903/957",
+          "https://europepmc.org/articles/PMC2760269",
+          "https://europepmc.org/articles/PMC2760269?pdf=render",
+          "https://doi.org/10.1126/science.1162011"
+        ],
+        "characters": 809,
+        "url": "https://doi.org/10.1126/science.1162011",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "gsc arrest promotes systemic lipolysis via induction of a specific fat lipase. subsequently, fat mobilization is promoted and life span is prolonged. constitutive expression of this lipase in fat storage tissue generates lean and longlived animals. this lipase is a key factor in the lipid hydrolysis and increased longevity that are induced by decreased insulin signaling.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C15",
+      "location": "Discussion (paper.md, line 57)",
+      "reference": "3 (Bartke 2017)",
+      "claim": "In classic models of aging, ranging from *daf-2* mutant hermaphrodites to dwarf mice and mammals subjected to caloric restriction, lifespan extension is usually linked to stunted growth or reduced physical size ([Bartke, 2017]).",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The longevity advantage of smaller individuals can be considerable and is best documented in laboratory mice and in domestic dogs",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41514-017-0014-y",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "earlier read: europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_s41514-017-0014-y.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 21326,
+        "url": "https://doi.org/10.1038/s41514-017-0014-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": {
+          "texts": 1,
+          "runs": [
+            "20261210T114346Z-6c186949"
+          ],
+          "oldest": "2026-12-10",
+          "scopes": [
+            "full_text"
+          ]
+        }
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the longevity advantage of smaller individuals can be considerable and is best documented in laboratory mice and in domestic dogs.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C16",
+      "location": "Discussion (paper.md, line 57)",
+      "reference": "17 (Kirkwood 1977)",
+      "claim": "Rather than suffering the developmental penalties, as implied by the disposable soma theory ([Kirkwood, 1977]) and typical of these established longevity interventions, *daf-2* mutant males undergo a dynamic, age-progressive physical expansion.",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "An evolutionary view of ageing suggests that mortality may be due to an energy-saving strategy of reduced error regulation in somatic cells",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/270301a0",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_270301a0.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 342,
+        "url": "https://doi.org/10.1038/270301a0",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "an evolutionary view of ageing suggests that mortality may be due to an energysaving strategy of reduced error regulation in somatic cells.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C17",
+      "location": "Methods, Worm maintenance (paper.md, line 71)",
+      "reference": "4 (Beydoun 2024)",
+      "claim": "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate ([Beydoun et al., 2024]) and desiccating on the plate walls.",
+      "priority": "other",
+      "outcome": "partial",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "While PA does not modulate lifespan in control fed and DR conditions, its small effect on worm size does raise concerns that the compound may modify growth and/or metabolism and could confound studies when PA is employed as a barrier",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.17912/micropub.biology.001288",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.17912_micropub.biology.001288.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 15243,
+        "url": "https://doi.org/10.17912/micropub.biology.001288",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "while pa does not modulate lifespan in control fed and dr conditions, its small effect on worm size does raise concerns that the compound may modify growth and/or metabolism and could confound studies when pa is employed as a barrier.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C18",
+      "location": "Methods, Worm maintenance (paper.md, line 71)",
+      "reference": "22 (Park 2017)",
+      "claim": "Hermaphrodites were transferred to new plates every other day until egg-laying ceased and then every three days after that ([Park et al., 2017]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The most straightforward way to resolve this issue is transferring synchronized adult worms for lifespan assays onto new plates every 1 or 2 days until the worms do not produce progeny",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.14348/molcells.2017.0017",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "earlier read: europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.14348_molcells.2017.0017.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 35232,
+        "url": "https://doi.org/10.14348/molcells.2017.0017",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": {
+          "texts": 1,
+          "runs": [
+            "20261210T114346Z-6c186949"
+          ],
+          "oldest": "2026-12-10",
+          "scopes": [
+            "full_text"
+          ]
+        }
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the most straightforward way to resolve this issue is transferring synchronized adult worms for lifespan assays onto new plates every 1 or 2 days until the worms do not produce progeny.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C19",
+      "location": "Methods, Oil Red O (paper.md, line 75)",
+      "reference": "26 (Stuhr 2022)",
+      "claim": "We employed a previously described protocol([Stuhr et al., 2022]) with minor modifications.",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "This is done by fixation and permeabilization, staining with NR or ORO, image capture on a microscope",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.21769/BioProtoc.4340",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.21769_BioProtoc.4340.txt",
+        "reason": "The full text is in PubMed Central (PMC8918222), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC8918222",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8918222",
+          "https://europepmc.org/articles/PMC8918222",
+          "https://europepmc.org/articles/PMC8918222?pdf=render",
+          "https://doi.org/10.21769/bioprotoc.4340"
+        ],
+        "characters": 1407,
+        "url": "https://doi.org/10.21769/BioProtoc.4340",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "this is done by fixation and permeabilization, staining with nr or oro, image capture on a microscope, and computational identification and quantification of lipid droplets in individuals within a cohort.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C20",
+      "location": "Methods, Oil Red O (paper.md, line 75)",
+      "reference": "25 (Schindelin 2012)",
+      "claim": "Images were color deconvoluted in Fiji([Schindelin et al., 2012]) using color deconvolution 1.7 with FastRed FastBlue DAB vectors.",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Fiji is a distribution of the popular open-source software ImageJ focused on biological-image analysis",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/nmeth.2019",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1038_nmeth.2019.txt",
+        "reason": "The full text is in PubMed Central (PMC3855844), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC3855844",
+          "https://europepmc.org/articles/PMC3855844",
+          "https://europepmc.org/articles/PMC3855844?pdf=render",
+          "https://doi.org/10.1038/nmeth.2019"
+        ],
+        "characters": 616,
+        "url": "https://doi.org/10.1038/nmeth.2019",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "1.7"
+        ],
+        "found": [],
+        "missing": [
+          "1.7"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "fiji is a distribution of the popular opensource software imagej focused on biologicalimage analysis.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C21",
+      "location": "Methods, Hydrogen peroxide (paper.md, line 83)",
+      "reference": "13 (Huang 2022)",
+      "claim": "We followed a previously published protocol([Huang et al., 2022]) with minor modifications.",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Ten synchronized worms at day 1 of adulthood were transferred to each well, which contained 1 ml of worm S-basal buffer with various concentrations of H2O2 in a 12-well plate at 20°C. Four hours later, 100 μl of 1 mg/ml catalase (Sigma, C9322) was added to neutralize H2O2, and the mortality of worms was scored",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7554/eLife.74812",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.7554_eLife.74812.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 151363,
+        "url": "https://doi.org/10.7554/eLife.74812",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": {
+          "texts": 1,
+          "runs": [
+            "20261210T114346Z-6c186949"
+          ],
+          "oldest": "2026-12-10",
+          "scopes": [
+            "abstract"
+          ]
+        }
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "hydrogen peroxide assay ten synchronized worms at day 1 of adulthood were transferred to each well, which contained 1 ml of worm sbasal buffer with various concentrations of h2o2 in a 12-well plate at 20°c. four hours later, 100 μl of 1 mg/ml catalase (sigma, c9322) was added to neutralize h2o2, and the mortality of worms was scored.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C22",
+      "location": "Methods, Statistical analysis (paper.md, line 87)",
+      "reference": "29 (Wang 2004)",
+      "claim": "Maximal lifespan was evaluated by comparing the proportion of individuals within each group remaining alive at the 75^th^ and 90^th^ percentiles of survival using the quantile-regression approach previously described([Wang et al., 2004]).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "We then offer a new method based on quantile regression and we show that this method is, at worst, conservative and remains powerful and valid",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.mad.2004.07.003",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/sources/doi_10.1016_j.mad.2004.07.003.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 901,
+        "url": "https://doi.org/10.1016/j.mad.2004.07.003",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "75",
+          "90"
+        ],
+        "found": [],
+        "missing": [
+          "75",
+          "90"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we then offer a new method based on quantile regression and we show that this method is, at worst, conservative and remains powerful and valid.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

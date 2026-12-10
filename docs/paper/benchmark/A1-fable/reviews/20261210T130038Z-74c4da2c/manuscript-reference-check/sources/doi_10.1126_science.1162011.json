@@ -1,0 +1,20 @@
+{
+  "given": "doi:10.1126/science.1162011",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "The full text is in PubMed Central (PMC2760269), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+  "free_urls": [
+    "https://europepmc.org/article/PMC/PMC2760269",
+    "http://www.sciencemag.org/cgi/content/abstract/322/5903/957",
+    "https://europepmc.org/articles/PMC2760269",
+    "https://europepmc.org/articles/PMC2760269?pdf=render",
+    "https://doi.org/10.1126/science.1162011"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

@@ -1,0 +1,46 @@
+{
+  "answers": [
+    {
+      "id": "C3a",
+      "outcome": "partial",
+      "quote": "We have found that mutations in the gene daf-2 can cause fertile, active, adult Caenorhabditis elegans hermaphrodites to live more than twice as long as wild type.",
+      "why": "The source text is the primary record for the daf-2 doubling of lifespan, but it says \"mutations in the gene daf-2\" and never \"a single point mutation\"; the molecular nature of the allele is not given. The effect is reported for hermaphrodites and hedged with \"can cause\", where the sentence says \"demonstrated\" with no scope. The homology to the insulin/IGF-I receptor is cited to Kimura 1997 and was not judged here.",
+      "narrowed_wording": "Initial studies from Kenyon and colleagues (1993) showed that mutations in daf-2 can cause C. elegans hermaphrodites to live more than twice as long as wild type."
+    },
+    {
+      "id": "C4a",
+      "outcome": "confirmed",
+      "quote": "We found that mutation of chico extends fruit fly median life-span by up to 48% in homozygotes and 36% in heterozygotes.",
+      "why": "This is a primary report of lifespan extension in a Drosophila mutant. The same abstract places the gene in the pathway: \"The Drosophila melanogaster gene chico encodes an insulin receptor substrate that functions in an insulin/insulin-like growth factor (IGF) signaling pathway.\" The sentence states no number, so there is nothing further to check.",
+      "narrowed_wording": null
+    },
+    {
+      "id": "C4b",
+      "outcome": "confirmed",
+      "quote": "We describe a heteroallelic, hypomorphic genotype of mutant InR, which yields dwarf females with up to an 85% extension of adult longevity and dwarf males with reduced late age-specific mortality.",
+      "why": "This is a primary report of lifespan extension in a Drosophila insulin-like receptor (IIS pathway) hypomorph, which matches the sentence's unquantified claim. The explicit longevity extension is for females; for males the abstract reports only reduced late age-specific mortality, which the sentence's general wording does not contradict.",
+      "narrowed_wording": null
+    },
+    {
+      "id": "C4d",
+      "outcome": "confirmed",
+      "quote": "Here, using heterozygous knockout mice because null mutants are not viable, we report that Igf1r(+/-) mice live on average 26% longer than their wild-type littermates (P < 0.02).",
+      "why": "This is a primary report of lifespan extension in mice with a heterozygous knockout of the IGF-1 receptor, an IIS pathway component, which matches the sentence as written. The extension is significant overall and in females (33%, P < 0.001), but the abstract states the 16% increase in males \"is not statistically significant\"; the sentence makes no sex-specific claim.",
+      "narrowed_wording": null
+    },
+    {
+      "id": "C12a",
+      "outcome": "partial",
+      "quote": "We have found that mutations in the gene daf-2 can cause fertile, active, adult Caenorhabditis elegans hermaphrodites to live more than twice as long as wild type. This lifespan extension, the largest yet reported in any organism, requires the activity of a second gene, daf-16.",
+      "why": "The source supports the hermaphrodite magnitude (it prints \"more than twice\", not \"approximately twofold\") and that the extension requires daf-16 activity. It does not say the daf-2 mutations are loss of function, nor that DAF-16 is \"activated\" by them; the mechanistic framing goes beyond this text. Nothing in the source concerns males or a fourfold increase, so that clause gets no support from this citation.",
+      "narrowed_wording": "In hermaphrodites, mutations in daf-2 can extend lifespan more than twofold, and this extension requires daf-16 activity (Kenyon et al., 1993)."
+    },
+    {
+      "id": "C14c",
+      "outcome": "rejected",
+      "quote": "This lipase is a key factor in the lipid hydrolysis and increased longevity that are induced by decreased insulin signaling.",
+      "why": "The source points the other way from the sentence: it ties longevity to fat breakdown, not to fat accumulation (\"Constitutive expression of this lipase in fat storage tissue generates lean and long-lived animals\"). What the text supports is that a fat lipase and lipid hydrolysis are needed for the longevity induced by decreased insulin signaling, so the manuscript needs a correction, not just a different source. The abstract also does not mention daf-2 by name, any experiment impairing lipid accumulation, or a \"partial\" normalization of lifespan. A wording the abstract would support: \"a fat lipase that promotes lipid hydrolysis is a key factor in the increased longevity induced by decreased insulin signaling (Wang et al., 2008)\".",
+      "narrowed_wording": null
+    }
+  ]
+}

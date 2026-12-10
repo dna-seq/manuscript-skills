@@ -1,0 +1,38 @@
+{
+  "path": "docs/paper/benchmark/A1-fable/paper.md",
+  "online": true,
+  "final": false,
+  "venue": null,
+  "statements": [
+    {
+      "label": "Data availability",
+      "covers": [
+        "data"
+      ],
+      "start": 89,
+      "end": 92,
+      "names": [],
+      "links": [],
+      "in_article": false,
+      "request_route": true,
+      "not_applicable": false
+    }
+  ],
+  "identifiers": [],
+  "findings": [
+    {
+      "check": "request-only",
+      "severity": "major",
+      "line": 91,
+      "excerpt": "All data used to generate the statistical analyses and figures in this manuscript are available from the corresponding a",
+      "message": "Readers cannot obtain material that is only available from the authors, and the text does not say why it cannot be deposited.",
+      "suggestion": "Deposit it and give the accession or DOI; if it cannot be public, say why and route requests through a controlled-access archive or a data access committee.",
+      "rule": "",
+      "title": "Material is offered only on request, with no reason given",
+      "stage": "final",
+      "section": "Data availability",
+      "quote": "All data used to generate the statistical analyses and figures in this manuscript are available from the corresponding author upon reasonable request.",
+      "span": "available from the corresponding author"
+    }
+  ]
+}
