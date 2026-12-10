@@ -1,0 +1,49 @@
+manuscript: paper.md
+sources_dir: sources/manual
+claims:
+  - id: R1
+    location: "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 71)"
+    claim: "as noted by Adani and Cepanec ([2019], 143), ‘the greatest differences between sexes are noticed at the points of development when children master new communication and language skills’."
+    reference: "1"
+    quote: "greatest differences between sexes are noticed at the points of development when children master new communication and language skills"
+    source: PMC6509633.xml
+    priority: borrowed-number
+    outcome: confirmed
+  - id: R2
+    location: "Method, Data Analysis (paper.md, line 168)"
+    claim: "However, because the correlation measures only the strength of the relationship between the two variables, but not the agreement, a Bland–Altman analysis was also completed (Bland and Altman, [1995])."
+    reference: "8"
+    quote: "Calculating correlation coefficients with repeated observations: Part 2"
+    source: bland1995-crossref.txt
+    priority: load-bearing
+    outcome: rejected
+  - id: R3
+    location: "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 71)"
+    claim: "have been shown to produce word combinations on average 3 months later than girls (Ozçalişkan and Goldin‐Meadow [2010])"
+    reference: "68"
+    quote: "boys not only produced speech + speech (S+S) combinations ('drink juice') 3 months later than girls"
+    source: ozcaliskan2010-abstract.txt
+    priority: borrowed-number
+    outcome: confirmed
+  - id: R4
+    location: "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 69)"
+    claim: "Jiang and colleagues found that children's grammar continued to improve incrementally, with a metric of 3.08 SD units (Cohen's d) over the 5‐year period."
+    reference: "51"
+    quote: "both grammar and vocabulary exhibited decelerating growth from preschool to Grade 2. In Grade 3, grammar growth further flattened"
+    source: jiang2018-abstract.txt
+    priority: borrowed-number
+    outcome: partial
+  - id: R5
+    location: "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 71)"
+    claim: "Boys represent more than 70% of late talkers (Kovačević et al. [2007])"
+    reference: "55"
+    priority: borrowed-number
+    outcome: blocked
+  - id: R7
+    location: "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 73)"
+    claim: "maternal education predicted children's performance at baseline, but not their developmental trajectory."
+    reference: "51"
+    quote: "Demographic characteristics, such as child gender and family socioeconomic status, were found to predict the intercept but not the slope of the growth trajectories."
+    source: jiang2018-abstract.txt
+    priority: load-bearing
+    outcome: confirmed

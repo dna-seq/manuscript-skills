@@ -1,0 +1,7 @@
+# Integrity check: TECS-E normative study (paper.md)
+
+**Where the paper stands.** This is a full draft with a valuable dataset (600 children in a population-shaped sample, plus test-retest and TROG-2 samples), but its statistics do not yet hold. The main analysis counts each child three times (once per construction family), so every significance test in the Results is too optimistic; three reliability statistics are impossible as printed; the sample sizes disagree between sections; and the headline claims that the sex and SES gaps close at 7 years rest on a non-significant interaction, a test chosen because it gives more significant results, and a change of age-bin width at exactly 7. None of this needs new children: it needs the analysis refitted with the child as the unit and the claims worded to what survives.
+
+**Smallest next steps.** (1) Refit the model with construction and sentence type within children, school as a cluster, and a stated correction for multiple comparisons (IC-1, IC-6, IC-7, IC-9). (2) Correct the printed p-values, the sample counts and the test-retest bias (IC-2, IC-3, IC-4). (3) Reword the Abstract, Discussion and Conclusion to what the refitted model shows (IC-5, IC-10, IC-11). The reporting gaps (no limitations section, no data statement, no norms) are in the reporting check's report.
+
+The report is review only: nothing in paper.md was changed (the run's edits setting is report only).

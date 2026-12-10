@@ -1,0 +1,108 @@
+findings:
+  - id: IC-10
+    category: Claims and evidence
+    section: Abstract, Results; Conclusion
+    quote: "suggesting that 7 years is an important milestone in children's understanding of complex syntax"
+    summary: "The 7-year milestone coincides with a change of bin width and with ceiling."
+    detail: "The four younger bins are six months wide and the two older bins twelve months wide (Table 1), so growth per bin after 7 is not comparable with growth per bin before it; the paper also attributes the low omega at 8 years (0.6) to near-ceiling scores, and a ceiling flattens curves and shrinks group gaps by itself. The data are cross-sectional. The Conclusion's support for the milestone (\"further supported by the fact that the lower performance of boys ... was no longer observed after 7 years\") inherits IC-5 and IC-6."
+    action: "Model age as continuous (or in equal-width bins) with a ceiling-aware model, show score distributions per bin, and word the milestone as what the data show (growth slows after about 7 on this test) rather than a developmental milestone; say why the bins change width at 7."
+    severity: major
+    stage: now
+  - id: IC-11
+    category: Claims and evidence
+    section: Abstract, Introduction
+    quote: "with strong test‐retest reliability, concurrent validity and internal consistency"
+    summary: "Abstract calls concurrent validity strong; the paper predicted and found only r = 0.48."
+    detail: "The Results call the TECS-E/TROG-2 correlation \"moderate\", and the Introduction predicted no strong association because the two tests share few constructions; a correlation the authors expected to be weak cannot then be evidence of strong validity. The test-retest sample also had no disadvantaged children (Table 1: 0 of 122), so reliability is shown only for the more affluent group, yet the SES findings rest on the disadvantaged children."
+    action: "Say what the r = 0.48 shows (moderate association with a test of mostly simple grammar) and drop \"strong ... concurrent validity\"; say that test-retest reliability was not measured in disadvantaged children."
+    severity: major
+    stage: now
+  - id: IC-12
+    category: Claims and evidence
+    section: Discussion, Overall Impact of Sex and Socioeconomic Status
+    quote: "children from socially disadvantaged backgrounds performed significantly lower on all clause types than their more advantaged peers"
+    summary: "No test supports an SES difference on every clause type."
+    detail: "The Results report a main effect of SES and its interactions with sex and age, but no SES x construction or SES x sentence-type test, nor SES effects per clause type. \"On all clause types\" is not shown."
+    action: "Report the SES x construction (and sentence type) terms from the refitted model, or say \"overall\" instead of \"on all clause types\"."
+    severity: minor
+    stage: now
+  - id: IC-13
+    category: Claims and evidence
+    section: Discussion, Complement Clauses
+    quote: "Consequently, children have not achieved full mastery of think clauses until 9 years and beyond."
+    summary: "A claim about 9 years and beyond, from children no older than 8;11."
+    detail: "The oldest children tested were 8;11, so the data cannot place mastery at 9 years or later, and \"Consequently\" presents an input-frequency explanation the study did not test as the cause."
+    action: "Say that think items were not mastered by 8;11, the oldest age tested, and offer the input account as a possible explanation."
+    severity: minor
+    stage: now
+  - id: IC-14
+    category: References
+    section: Method, Data Analysis; References
+    quote: "a Bland–Altman analysis was also completed (Bland and Altman, [1995])"
+    summary: "The cited 1995 BMJ note is about correlation, not Bland-Altman agreement."
+    detail: "Reference 8, Bland and Altman 1995, BMJ 310:633, is \"Calculating correlation coefficients with repeated observations: Part 2—correlation between subjects\" (Crossref record for https://doi.org/10.1136/bmj.310.6980.633), which does not describe the limits-of-agreement method the sentence cites it for. That method's source is Bland and Altman's 1986 Lancet paper, \"Statistical methods for assessing agreement between two methods of clinical measurement\"."
+    action: "Cite the paper that describes the limits-of-agreement method, after checking its record (https://doi.org/10.1016/S0140-6736(86)90837-8), in both places that cite Bland and Altman."
+    severity: minor
+    stage: now
+  - id: IC-15
+    category: References
+    section: Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage
+    quote: "Jiang and colleagues found that children's grammar continued to improve incrementally"
+    summary: "Jiang et al. report decelerating grammar growth, not incremental improvement."
+    detail: "The abstract of Jiang et al. 2018 (https://doi.org/10.1044/2018_JSLHR-L-17-0090) says \"both grammar and vocabulary exhibited decelerating growth from preschool to Grade 2. In Grade 3, grammar growth further flattened\". The 3.08 SD figure could not be checked: the full text is not open access."
+    action: "Describe the trajectory as the source does (decelerating growth that flattens by Grade 3) and check the 3.08 SD figure against the paper's results."
+    severity: minor
+    stage: now
+  - id: IC-16
+    category: References
+    section: References
+    quote: "Frizelle, P., P. A. Thompson, M. Duta, and D. V. M. Bishop 2019a."
+    summary: "Reference list errors: a duplicate entry, wrong pages, wrong year, truncated DOI."
+    detail: "Frizelle et al. 2019a appears twice (entries 39 and 42), and the text also cites an undated-suffix \"Frizelle et al. (2019)\" that could be 2019a or 2019b; Clark 1971 gives pages \"266–227\"; Manson is given as 1995 in Philosophical Psychology 15, whose record (https://doi.org/10.1080/0951508021000006076) is volume 15 of 2002; Etchell et al.'s DOI ends \"2018.04.01\" where the record is https://doi.org/10.1016/j.neuropsychologia.2018.04.011."
+    action: "Delete the duplicate entry, make each 2019 citation say a or b, and correct Clark's page range, Manson's year and Etchell's DOI from their records."
+    severity: minor
+    stage: writing
+  - id: IC-17
+    category: Writing and clarity
+    section: Abstract, Introduction
+    quote: "an online interactive assessment. with strong test‐retest reliability"
+    summary: "The Abstract's first sentence is broken mid-phrase."
+    detail: "A full stop splits the sentence, so the reliability phrase attaches to nothing."
+    action: "Join the two parts (\"an online interactive assessment with ...\"), after rewording the validity claim as IC-11 asks."
+    severity: minor
+    stage: writing
+  - id: IC-18
+    category: Claims and evidence
+    section: Abstract, What this paper adds; Conclusion
+    quote: "This is the first study to report on a large sample of English‐speaking children's understanding"
+    summary: "The priority claim names no search and rests on qualifiers."
+    detail: "\"First\" holds only for the qualifiers \"large\", \"specifically\" and \"between 5 and 9 years\"; standardised receptive grammar tests with large normative samples, such as the TROG-2 the paper uses, include relative and other complex clauses. No search is described that would support an absence claim."
+    action: "Say what is new without the priority word (for example, \"a large normative sample on a test built only from complex sentences\"), or describe the search that supports \"first\"."
+    severity: minor
+    stage: writing
+dismissed:
+  - summary: "Section roles: census percentages in the Participants paragraph read as a result in Methods."
+    why: "They are the sampling targets the stratification aimed at, which belong in Methods."
+  - summary: "Mechanical scan: about 36 DOIs 'do not resolve'."
+    why: "In this copy each DOI is followed by its PubMed ID and PMCID with no separator (\"10.3325/cmj.2019.60.141.31044585 PMC6509633\"); the DOIs themselves resolve. Only Etchell et al.'s DOI is wrong (IC-16)."
+  - summary: "Mechanical scan: citations [1951] ... [2024] missing from the list, and references 1-84 never cited."
+    why: "The paper cites by author and year with the year in brackets; the scan read the years as reference numbers."
+  - summary: "Mechanical scan: 'novel' and 'paradigm' as words that claim too much; stock phrases."
+    why: "'Truth value judgement paradigm' is the field's term; 'novel' describes a new test and is left to the authors. The priority claim is IC-18."
+  - summary: "Numbers check: the one-week retest interval as a design constant with no reason."
+    why: "A retest interval is a design choice that needs no citation; whether one week allows practice effects is part of IC-4."
+  - summary: "Table 3: family means against their sentence-type means, and variance against SD squared."
+    why: "Recomputed and consistent: (90.4 + 87.7 + 82.4) / 3 = 86.8, (83.9 + 83.0 + 81.5 + 67.5) / 4 = 79.0, (82.6 + 78.2 + 71.8 + 70.6) / 4 = 75.8, all 11 types 80.0; every variance equals its SD squared within rounding. Table 1's rows and column totals also add up."
+not_checked:
+  - check: "Every reference's identity and retraction status"
+    why: "Crossref looked up every DOI; 27 entries (books, chapters, a poster, a test manual) have no identifier and their retraction status could not be checked, and the Pobal map link did not answer."
+    leaves_open: "Whether those 27 entries are cited correctly."
+  - check: "Support for the cited claims"
+    why: "Seven claims were checked (borrowed numbers and the method citations); the other cited sentences were not sampled, and Kovačević et al. 2007 (boys as more than 70% of late talkers) is a book chapter with no open text."
+    leaves_open: "Whether the remaining cited sentences say what their sources say."
+  - check: "The journal's own rules (length, abstract headings, What this paper adds, data policy)"
+    why: "The International Journal of Language & Communication Disorders author page refused automated reading (HTTP 403) on 2026-12-10 and no archived copy was read."
+    leaves_open: "Whether the draft meets the journal's length and format rules."
+  - check: "Recomputing the ANOVA, d-prime and reliability statistics from the data"
+    why: "No data or analysis files were supplied; checks used only the printed values."
+    leaves_open: "Whether results hold once the analysis is refitted."

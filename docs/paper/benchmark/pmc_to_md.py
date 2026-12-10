@@ -39,7 +39,12 @@ def text_of(node: ET.Element) -> str:
         elif tag == "sup":
             parts.append(f"^{inner}^")
         elif tag == "xref" and child.get("ref-type") == "bibr":
-            parts.append(f"[{inner}]" if not inner.startswith("[") else inner)
+            # A numbered citation is bracketed; an author-year one ("Diessel 2004", "2004") stays as the paper prints it.
+            numbered = re.fullmatch(r"\d+(?:\s*[-–,]\s*\d+)*", inner) and not re.fullmatch(r"(?:1[89]|20)\d{2}[a-z]?", inner)
+            parts.append(f"[{inner}]" if numbered and not inner.startswith("[") else inner)
+        elif tag == "pub-id":
+            kind = {"doi": "doi:", "pmid": "PMID: ", "pmcid": ""}.get(child.get("pub-id-type") or "", "")
+            parts.append(f" {kind}{inner}")
         elif tag in ("related-article", "fn"):
             pass
         else:

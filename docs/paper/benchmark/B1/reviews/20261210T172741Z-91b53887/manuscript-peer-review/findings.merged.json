@@ -1,0 +1,1102 @@
+{
+  "findings": [
+    {
+      "id": "EV-1",
+      "seat": "evidence-statistics",
+      "location": "Results, Children's Overall Understanding of Complex Sentences; Methods, Data Analysis",
+      "quote": "Results from the full factorial ANOVA indicated that the type of construction had a significant main effect on how children performed [F(2 1728) = 55.34, *p* < 0.00001]",
+      "concern": "The error degrees of freedom (1728 = 600 children × 3 construction types − 72 cells of a 3×6×2×2 design) show that construction type was entered as a between-subjects factor, so each child's three family scores were treated as independent observations. Construction type is within-child, and every F test for construction, age, sex, SES and their interactions therefore uses the wrong error term and an inflated sample size, roughly tripling the effective n for the between-child effects.",
+      "claim": "Abstract Results: the effects of age, sex, SES and construction type, and the age × sex and sex × SES interactions; the family hierarchy relative > complement > adverbial.",
+      "consequence": "validity",
+      "severity": "blocker",
+      "change_my_mind": "A reanalysis with construction type (and, for the second analysis, sentence type) as a repeated measure: a mixed ANOVA or a mixed-effects model with child as a random effect (ideally a logistic mixed model on item responses), with the age, sex and SES effects and interactions re-reported from it.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4",
+      "group": "unit-of-analysis"
+    },
+    {
+      "id": "EV-2",
+      "seat": "evidence-statistics",
+      "location": "Methods, Data Analysis, paragraph 3; Results, Understanding of Different Clause Types",
+      "quote": "the full factorial ANOVA was repeated, replacing the families of constructions with the 11 types of sentences within them",
+      "concern": "The same unit-of-analysis problem applies to the sentence-type analysis: each child contributes 11 sentence-type scores and these were evidently pooled as independent observations into a single between-subjects ANOVA, so the single LSD threshold used for every within-family, within-age comparison rests on an error term that ignores within-child correlation.",
+      "claim": "Results and Figure 2a–c: the within-family hierarchies (e.g. think lower than know at all ages; because > before > after/if; the object-relative gap re-emerging at 8 years).",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Within-family comparisons from a repeated-measures or mixed model with child as a random effect, with the resulting pairwise contrasts and their uncertainty reported per age bin.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4",
+      "group": "unit-of-analysis"
+    },
+    {
+      "id": "EV-3",
+      "seat": "evidence-statistics",
+      "location": "Methods, Data Analysis, paragraph 2",
+      "quote": "the significant difference values derived from Fisher LSD are notably smaller number than those provided by the other two commonly used post‐hoc tests (i.e., TUKEY Honest Significant Difference and the Bonferroni Correction)",
+      "concern": "The post-hoc test was chosen because it gives the smallest critical difference, i.e. the most significant results; Fisher LSD does not control family-wise error beyond three groups, and here it is applied to every pair of sentence types within each family in each of six age bins (about 90 comparisons), so several of the reported age-specific differences (e.g. after vs if at 5;06 and 7;11, the object-relative gap re-emerging at 8 years) may be chance.",
+      "claim": "Results, Figure 2 and Discussion: the age-specific within-family hierarchies and their non-monotonic features.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "The pairwise comparisons repeated with a correction that controls error across the set (Tukey, Holm or false discovery rate), stating the number of comparisons, with conclusions kept only where they survive, or the non-monotonic patterns explicitly labelled exploratory.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3"
+    },
+    {
+      "id": "EV-4",
+      "seat": "evidence-statistics",
+      "location": "Results, paragraph on age × SES interaction; Abstract Results; Conclusion",
+      "quote": "while there was no significant interaction between age and SES at a 95% confidence level [F(5 1728) = 2.0701, *p* = 0.066], the interaction was significant at a 90% confidence level. Figure 1c shows how the lower performance in children from low socio‐economic areas was no longer observed in children after 7 years of age.",
+      "concern": "The claim that the SES gap closes at 7 years rests on an interaction that failed the pre-set alpha (and was tested with the inflated error term of EV-1), with the alpha relaxed after the fact; no test of the SES difference within age bins is reported. The abstract nonetheless states the gap as a finding ('until 7 years') and the Conclusion uses it as clinical guidance.",
+      "claim": "Abstract: 'Those from disadvantaged backgrounds scored significantly lower than those who were more affluent, until 7 years'; Conclusion: 'an approximate age at which children living in social disadvantage perform comparably to their more affluent peers'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "A correctly specified model in which the age × SES interaction (or a contrast of the SES gap before vs after 7 years) is tested with its estimate and confidence interval; failing that, the claim removed from the abstract and conclusion and described as a non-significant trend.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C3",
+        "C7"
+      ]
+    },
+    {
+      "id": "EV-5",
+      "seat": "evidence-statistics",
+      "location": "Discussion, Overall Impact of Sex and Socioeconomic Status; Conclusion",
+      "quote": "This is further supported by the fact that the lower performance of boys (versus girls) and children living in social disadvantage (versus those who were more affluent) was no longer observed after 7 years.",
+      "concern": "The disappearance of sex and SES differences after 7 years coincides with near-ceiling performance (relative clauses 95%, omega falling to 0.6 at 8 years, which the authors attribute to ceiling), so compressed variance on a percentage-correct scale can by itself remove group differences; the authors instead attribute it to teacher input and literacy, which were not measured.",
+      "claim": "Conclusion and Discussion: 7 years as a milestone at which sex and SES differences resolve, explained by 'syntactic input from teachers in school'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Analyses that account for ceiling (e.g. a logit or IRT scale, or restricting to items/types not at ceiling such as think, after and if) showing the gaps still close after 7; or text that names ceiling as an alternative explanation and drops the teacher-input attribution to speculation.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C2",
+        "C7"
+      ]
+    },
+    {
+      "id": "EV-6",
+      "seat": "evidence-statistics",
+      "location": "Results, paragraph on age × sex interaction; Figure 1a; Discussion",
+      "quote": "Figure 1a shows how the significant difference in sex is driven by the higher performance of females compared to males between 6 and 7 years of age.",
+      "concern": "The localisation of the sex effect to 6–7 years, and the inference of 'a faster rate of syntactic development in females', rest on visual inspection of Figure 1a; no simple-effects tests of sex within age bins are reported, and the inference about rate of development is drawn from cross-sectional age bins, which compare different children.",
+      "claim": "Abstract: 'Girls performed significantly better than boys, particularly between 6 and 7 years'; Discussion: 'suggesting a faster rate of syntactic development in females in this age range'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Sex differences per age bin with estimates, confidence intervals and multiplicity control from a correctly specified model; 'rate of development' rephrased as a cross-sectional age difference.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "EV-7",
+      "seat": "evidence-statistics",
+      "location": "Results, paragraph on two-way interactions; Methods, Data Analysis",
+      "quote": "an interaction between sex and SES [F(1 1728) = 4.0858, *p* = 0.043]",
+      "concern": "A four-factor full factorial model contains eleven interaction terms, of which two were significant and one at p = 0.043; with no correction and the inflated error term of EV-1, the sex × SES interaction is fragile, yet the abstract reports it as a finding ('more marked in boys than in girls') and the Discussion builds an explanation on it. The cells it depends on are small: 81 disadvantaged children in total, 7–19 per age bin, split by sex.",
+      "claim": "Abstract: 'this was more marked in boys than in girls'; Discussion: the sex × SES interaction 'is not unexpected'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "The interaction re-estimated in a correct model with its effect size and interval, all interaction terms tested reported (including the non-significant three- and four-way terms), and the claim presented as exploratory unless it survives correction.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3"
+    },
+    {
+      "id": "EV-8",
+      "seat": "evidence-statistics",
+      "location": "Methods, Participants; Table 1",
+      "quote": "The participants’ socio‐economic background was determined at the school level using the POBAL1 (Pobal [2016]) map to identify schools in disadvantaged areas.",
+      "concern": "SES is a school-level (area) attribute measured in 17 schools and 4 preschools, so the SES effect is estimated across few clusters and is confounded with every other school difference (teaching, class, test session, group administration); children within a school are not independent, and the analysis does not model school or class.",
+      "claim": "Abstract and Discussion: children from disadvantaged backgrounds scored lower, and the SES × sex and SES × age patterns.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "A model with school (and class/session) as a random effect, reporting how many schools fall in each SES category, and the SES effect with its interval under that model; text that describes SES as school-area deprivation rather than family SES.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "EV-9",
+      "seat": "evidence-statistics",
+      "kind": "absence",
+      "location": "Methods, Data Analysis; Results",
+      "looked_in": [
+        "Methods, Participants",
+        "Methods, Data Analysis",
+        "Results, overall understanding paragraph",
+        "Table 1"
+      ],
+      "quote": "children from low SES backgrounds achieved lower scores compared to children from high or average SES backgrounds [F(1 1728) = 26.71, *p* ≤ 0.000]",
+      "concern": "Table 1 records four Pobal categories, but SES enters the ANOVA with 1 degree of freedom; the rule that collapsed four categories into two (which categories count as 'low') and the reason for the cut are not stated, and the size of the SES difference is never given.",
+      "claim": "Abstract: children from disadvantaged backgrounds scored significantly lower.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "The dichotomisation rule stated in Methods with its rationale, the SES groups' means and effect size reported, and a sensitivity analysis with the four categories (or the continuous Pobal index).",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "EV-10",
+      "seat": "evidence-statistics",
+      "location": "Results, External Reliability; Abstract Method; Table 1",
+      "quote": "5;0 (*n* = 13), 5;6 (*n* = 14), 6;0 (*n* = 14), 6;6 (*n* = 15), 7;0 (*n* = 48), 8;0 (*n* = 25) (total *n* = 129)",
+      "concern": "The test-retest sample is 122 in the Abstract and Table 1 but 129 here, and the TROG-2 sample is 131 in the Abstract and Table 1 but 129 in the Results ('across all age bins (*n* = 129)'); the reader cannot tell which children the reliability and validity estimates come from or why counts differ.",
+      "claim": "Abstract: 'strong test‐retest reliability, concurrent validity'.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "A participant flow for each sample (tested, excluded with reasons, analysed) with consistent counts across Abstract, Table 1 and Results.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C4"
+    },
+    {
+      "id": "EV-11",
+      "seat": "evidence-statistics",
+      "location": "Results, External Reliability",
+      "quote": "The estimated paired‐sample Pearson's correlation (for all items) was high at *r* = 0.88 (95% CI 0.83 to 0.91; *p* = 0.15)",
+      "concern": "A correlation of 0.88 in 122–129 children with a confidence interval of 0.83–0.91 cannot have p = 0.15 (and r = 0.48, CI 0.33–0.60, cannot have p = 0.17); the per-age ANOVA is reported as 'F(1 6556), p = 0.15', which is not a valid test statistic. These numbers cannot be checked or trusted as printed.",
+      "claim": "Abstract and Discussion: 'strong test‐retest reliability' and the non-significant age difference in retest gain.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Corrected test statistics with degrees of freedom and p values that agree with the reported r and confidence intervals, and a valid F test with both degrees of freedom for the age-bin comparison.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C4"
+    },
+    {
+      "id": "EV-12",
+      "seat": "evidence-statistics",
+      "location": "Methods, Data Analysis; Results, External Reliability; Discussion, Reliability of TECS‐E",
+      "quote": "high levels of agreement shown on a Bland Altman analysis (a non‐significant mean difference of ‐1.7 between the first and second test administration)",
+      "concern": "Pearson r is the wrong primary index of test-retest reliability for an instrument proposed for clinical norms (it ignores systematic change; an ICC for absolute agreement and the standard error of measurement are the usual indices), and the Discussion calls the −1.7 bias 'non-significant' although no test of it is reported. The limits of agreement (−11.5 to 8.2 percentage points) are wide relative to the age differences the paper interprets, which bears on individual-level clinical use.",
+      "claim": "Abstract: 'strong test‐retest reliability'; Conclusion: 'The TECS‐E was found to be both internally and externally reliable'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "An ICC (absolute agreement) with CI, the SEM and minimal detectable change, a paired test of the bias, and a statement of what the limits of agreement imply for classifying an individual child.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: an instrument offered to clinicians for identifying individual children needs agreement and measurement-error indices, not only a correlation; the domain question asks whether utility claims are backed by individual-level evidence.",
+      "criterion": [
+        "C5",
+        "C2"
+      ]
+    },
+    {
+      "id": "EV-13",
+      "seat": "evidence-statistics",
+      "location": "Table 1 (Test retest row)",
+      "quote": "Total (*n* = 122) 5;01–8;11",
+      "concern": "The test-retest sample has no disadvantaged children (0.00%), 93% urban and 53% affluent, and 48 of its children in one age bin, so reliability is unestablished for the low-SES children in whom the paper reports its largest group differences and for the youngest children, where retest gains were largest.",
+      "claim": "Abstract and Conclusion: TECS‐E reliability, applied across the normative sample and to clinical use.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Reliability claims restricted to the population tested, or retest data from disadvantaged schools.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C1"
+    },
+    {
+      "id": "EV-14",
+      "seat": "evidence-statistics",
+      "location": "Results, External Reliability (TROG‐2 paragraph); Discussion",
+      "quote": "We then examined if there was an association between children's performance on the TECS‐E and their performance on the TROG‐2 (using standard scores for both measures)",
+      "concern": "How TECS‐E 'standard scores' were derived (from which norms, by which age grouping) is not stated anywhere, and the concurrent-validity argument is unfalsifiable as framed: the authors predicted a weak association, report a moderate one, and call it 'in keeping with our hypothesis', so no value could have counted against validity.",
+      "claim": "Abstract: 'concurrent validity'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "A definition of TECS‐E standard scores; a pre-stated expected range, or a correlation of TECS‐E with the TROG‐2 complex-syntax blocks (e.g. relative clauses) versus its simple-syntax blocks, showing convergent and discriminant patterns.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C5"
+    },
+    {
+      "id": "EV-15",
+      "seat": "evidence-statistics",
+      "location": "Measures, The TECS‐E Complex Syntax Comprehension Task (adverbial item design); Discussion, Adverbial Clauses",
+      "quote": "For *If* constructions, 6 of the 8 test items were subordinate‐main (3 congruent and 3 incongruent) and 2 main‐subordinate (1 congruent and 1 incongruent), and for *Because* constructions the reverse was the case",
+      "concern": "Connective and clause order are confounded by design (if mostly subordinate‐main, because mostly main‐subordinate), so the because > if difference could arise from clause order; the Discussion calls the if result 'difficult to explain' and weighs frequency and semantics but not this design feature, and no analysis by clause order or iconicity is reported although both were manipulated.",
+      "claim": "Abstract and Discussion: the adverbial hierarchy (because, before, after/if) and the explanations offered for the low if performance.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Item-level accuracy split by clause order (and iconicity) within each connective, e.g. a mixed model with connective × clause order, showing whether because > if holds for matched clause orders.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1"
+    },
+    {
+      "id": "EV-16",
+      "seat": "evidence-statistics",
+      "location": "Results, response bias paragraph (Figure S2)",
+      "quote": "we calculated a *d’* prime measure (McNicol, [1972]) by averaging the probabilities of true and false positives for all 100 children in each age bin first and then calculating the *d*’ based on these averages",
+      "concern": "Computing d′ from group-averaged hit and false-alarm rates hides child-level bias, and the description of the plot is self-contradictory ('points below the line indicate no bias (where children are performing much better on the incompatible than the compatible items)'), so the conclusion that only adverbials show a mild yes-bias cannot be judged; with percentage correct as the outcome, a family-specific yes-bias could itself lower adverbial scores and help produce the family hierarchy.",
+      "claim": "Abstract and Results: children performed lowest on adverbial clauses; the hierarchy relative > complement > adverbial.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Child-level d′ (or a bias-corrected score) per family and type, the hierarchy re-tested on it, and a corrected description of Figure S2.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C5"
+    },
+    {
+      "id": "EV-17",
+      "seat": "evidence-statistics",
+      "location": "Methods, Participants, paragraph 3",
+      "quote": "This sample was subsequently reduced to 600 (i.e., 100 children per age bin), using random stratified exclusion",
+      "concern": "A third of the tested children (306 of 906) were discarded by a procedure whose strata, quotas, randomisation and seed are not given, and no result is reported for the full 906; the reduction also yields cells that depart from the stated targets (e.g. disadvantaged 19 at 5;0–5;5 vs 7 at 6;6–6;11), so SES and age are unevenly crossed. Readers cannot repeat the selection or tell whether the age, sex and SES effects depend on which children were dropped.",
+      "claim": "Abstract: n = 600 normative sample 'accurately represented the population'; all group effects.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "The exclusion algorithm (strata, targets, random procedure and seed) in Methods, and the main model re-run on all 906 children (with weights for representativeness if wanted) showing the conclusions unchanged.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C4",
+        "C6"
+      ]
+    },
+    {
+      "id": "EV-18",
+      "seat": "evidence-statistics",
+      "location": "Results, Understanding of Different Clause Types; Table 3",
+      "quote": "if the difference between any two sets of scores was larger than 0.358, we should consider it a significant and meaningful difference",
+      "concern": "The scale of the outcome is not defined: Table 3 gives means as percentages but SDs such as 1.18 and 1.50 that can only be item counts, the number of items per sentence type is stated only for if and because (8 each), and the LSD threshold 0.358 has no unit, so neither the significance threshold nor any effect size can be read.",
+      "claim": "Results and Figure 2: which sentence types differ at each age.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "The number of items per type and family, the scale of every score (items correct or %), SDs on the same scale as the means, and the LSD threshold in those units.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "EV-19",
+      "seat": "evidence-statistics",
+      "kind": "absence",
+      "location": "Whole manuscript",
+      "looked_in": [
+        "Methods, Measures",
+        "Methods, Data Analysis",
+        "Ethics Statement",
+        "Conflicts of Interest",
+        "Supporting information list",
+        "Table 2 (video links)"
+      ],
+      "quote": "This study furnishes a reference dataset of the growth in typically developing children's understanding of complex sentences",
+      "concern": "The 'reference dataset' is not released or archived: there is no data availability statement, no item-level data, no analysis script, no full item list or scoring key for the TECS‐E (only one example video per type, and the app runs on a private Firebase server), and Supplementary Tables S1–S2 and Figures S1–S10 were not supplied for review; the main tables and Figures 1–2 cannot be regenerated, and no norms (percentiles or standard scores by age) are given for clinicians to use.",
+      "claim": "Conclusion and 'What this paper adds': a reference dataset clinicians can use.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Deposit of de-identified child-level item data and analysis code in an archive with a persistent identifier (or a stated access route), the full TECS‐E item list and scoring, and the normative tables by age bin.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "venue: \"Replicable research,\" \"Repeatable methods,\"",
+      "criterion": "C6"
+    },
+    {
+      "id": "EV-20",
+      "seat": "evidence-statistics",
+      "location": "What this paper adds; Conclusion",
+      "quote": "This information can be used by clinicians to identify gaps in understanding and to guide the design and delivery of syntactic interventions.",
+      "concern": "No children with language disorder were tested and no cut-offs, sensitivity, specificity or individual-level measurement error are reported, so the study does not show that TECS‐E or these data can identify individual children's gaps; the evidence supports a description of typical group performance only.",
+      "claim": "Clinical implication in the summary box and Conclusion.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Rewording to 'may inform expectations of typical performance' with the population stated, or a clinical sample with classification accuracy at a stated cut-off.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "module: Diagnostic, prognostic and clinical-utility claims — 'Do phrases like \"can be used to diagnose\" ... go beyond what was evaluated?'",
+      "criterion": "C2"
+    },
+    {
+      "id": "EV-21",
+      "seat": "evidence-statistics",
+      "location": "Table 1 (age bins); Abstract Results",
+      "quote": "Scores increased with age from 5–9 years with considerable growth in development between 5;06 and 7 years, suggesting that 7 years is an important milestone",
+      "concern": "The age bins change width at 7 years (six-month bins up to 6;11, twelve-month bins for 7;0–7;11 and 8;0–8;11), so slopes and 'milestones' read from Figure 1 and 2 line plots across bins are not comparable, and with age treated as a categorical factor no growth model is fitted; the '7 years milestone' is a visual reading of binned cross-sectional means.",
+      "claim": "Abstract and Conclusion: 7 years as 'an important milestone'.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Age modelled continuously (e.g. a spline or piecewise model of age in months) showing where growth slows, with its uncertainty; or the milestone wording softened.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2"
+    },
+    {
+      "id": "EV-22",
+      "seat": "evidence-statistics",
+      "location": "Methods, Data Analysis; Results, Internal Consistency of TECS‐E",
+      "quote": "Based on total mean scores for each item, Cronbach's alpha was 0.924 (SEM 8.789), indicating that the test is internally consistent and that most items are testing the same knowledge.",
+      "concern": "What entered omega ('composite standard scores') and alpha ('total mean raw scores', 'total mean scores for each item') is not defined, and the two disagree markedly (ω = 0.77 vs α = 0.924) without explanation; alpha computed on aggregated scores rather than item responses, or across age-heterogeneous children, would be inflated, and a high alpha does not show that 'most items are testing the same knowledge' (unidimensionality).",
+      "claim": "Abstract: 'internal consistency'; Conclusion: 'internally ... reliable'.",
+      "consequence": "support",
+      "severity": "optional",
+      "change_my_mind": "The input matrix for each coefficient (child × item binary responses), alpha and omega computed on the same input, by age bin, and a factor-analytic check if unidimensionality is claimed.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C5"
+    },
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "location": "Methods, Data Analysis; Results, Children's Overall Understanding of Complex Sentences",
+      "quote": "Results from the full factorial ANOVA indicated that the type of construction had a significant main effect on how children performed",
+      "concern": "The error df of 1728 equals 1800 observations (600 children x 3 construction types) minus the 72 cells of a 3x6x2x2 design, so each child's three scores were entered as independent observations although construction type is a within-child factor. This understates standard errors for every effect and interaction in the model, because the effective sample is 600 children, not 1800 independent units.",
+      "claim": "Results: all four factors 'highly significant' and the age x sex and sex x SES interactions; Abstract results paragraph.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "A reanalysis that treats construction (and, for the second analysis, sentence type) as a repeated measure, e.g. a mixed model with a random intercept per child, reporting which effects and interactions survive.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "group": "anova-independence",
+      "criterion": "C4"
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "location": "Methods, Participants, paragraph 1; Data Analysis",
+      "quote": "The participants’ socio‐economic background was determined at the school level using the POBAL1",
+      "concern": "SES is a school-level (area) label, so the SES effect and its interactions are carried by a small number of schools (17 schools and 4 preschools) and are confounded with everything else that differs between those schools (teaching, class size, testing room, which research assistants attended). The analysis treats children as independent and has no term for school, so a school effect would appear as an SES effect with inflated significance.",
+      "claim": "Abstract: 'Those from disadvantaged backgrounds scored significantly lower than those who were more affluent, until 7 years'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "The number of schools contributing disadvantaged children per age bin, and a model with school as a random effect showing the SES effect persists; or a narrowing of the claim to 'children attending schools in disadvantaged areas' with the clustering stated as a limitation.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "group": "anova-independence",
+      "criterion": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "location": "Conclusion, paragraph 1; Results, final paragraph before 'Understanding of Different Clause Types'; Figure 1c",
+      "quote": "This is further supported by the fact that the lower performance of boys (versus girls) and children living in social disadvantage (versus those who were more affluent) was no longer observed after 7 years.",
+      "concern": "The age x SES interaction was not significant (F(5 1728) = 2.0701, p = 0.066, already with the inflated df of SK-1), and Table 1 shows only 10 and 8 disadvantaged children in the 7;0-7;11 and 8;0-8;11 bins, so 'no longer observed' is an absence of evidence from the smallest cells, not evidence that the gap closes. The Results then rescue it by moving to 'a 90% confidence level', which a hostile referee will read as a post hoc change of threshold.",
+      "claim": "Abstract and Conclusion: the SES gap holds 'until 7 years' and its disappearance supports 7 years as a milestone; Discussion attribution to teacher input and literacy.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Estimates of the SES difference per age bin with confidence intervals (showing that the older-bin intervals exclude a difference of the size seen at younger ages), or removal of the 'until 7 years' claim from the abstract and conclusion and a statement that the study was not powered to detect the interaction.",
+      "route": "fixable-in-text",
+      "cost": "reanalysis",
+      "criterion": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "location": "Discussion, Reliability of TECS-E; Conclusion",
+      "quote": "This is likely driven by the fact that older children performed near ceiling on many of the items.",
+      "concern": "The authors accept a ceiling effect for 8-9-year-olds (omega 0.6; family means up to 95%) yet do not consider that the same ceiling would compress any sex or SES difference after 7 years and flatten growth curves, which is a sufficient alternative explanation for the 'plateau' and for both gaps 'closing'. Convergence of group means near a ceiling is expected even if the underlying difference in ability persists.",
+      "claim": "Conclusion: sex and SES differences 'no longer observed after 7 years' and 7 years as 'an important milestone'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Score distributions per bin showing the proportion of children at maximum, and an analysis robust to ceiling (e.g. on logit/arcsine-transformed accuracy or a model for bounded outcomes); or text stating that ceiling limits the inference about older children.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1"
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "location": "Abstract, Results; Conclusion; Methods, Participants (age bins in Table 1)",
+      "quote": "suggesting that 7 years is an important milestone in children's understanding of complex syntax",
+      "concern": "The 'milestone' rests on cross-sectional data binned in six-month steps up to 6;11 and twelve-month steps afterwards (Table 1), so the apparent flattening after 7 is partly a change in bin width and partly ceiling (SK-4); age is also confounded with school year and setting (preschool vs Junior/Senior infants), so the 5;6-7 rise may reflect schooling exposure rather than developmental timing.",
+      "claim": "Abstract and Conclusion: '7 years is an important milestone in children's understanding of complex syntax'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Performance modelled against continuous age (in months) with a smooth term, showing a change in slope near 7 years that does not depend on binning, plus school year as a covariate; otherwise narrowing to a descriptive statement that scores rose most steeply between 5;6 and 7 in this cross-sectional sample.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C1",
+        "C5"
+      ]
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "location": "Methods, Data Analysis, paragraph 2",
+      "quote": "the significant difference values derived from Fisher LSD are notably smaller number than those provided by the other two commonly used post‐hoc tests",
+      "concern": "This is the sentence most likely to be quoted back: the post hoc test was chosen because it declares more differences significant. Fisher LSD does not control familywise error beyond three groups, and the within-family hierarchy rests on 11 sentence types compared pairwise in each of six age bins, so many of the reported 'significant' orderings (e.g. after vs if at 5;6 and 7;11, the re-emergence of the object-relative gap at 8 years) may be chance.",
+      "claim": "Results, Understanding of Different Clause Types and Figure 2a-c: the order of difficulty within each family per age bin.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Pairwise comparisons with a familywise or false-discovery correction (e.g. Holm or Tukey on a repeated-measures model) and a statement of which orderings survive; removal of the stated rationale.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4"
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "location": "Measures, The TECS-E Complex Syntax Comprehension Task, paragraph 3; Discussion, Adverbial Clauses",
+      "quote": "6 of the 8 test items were subordinate‐main (3 congruent and 3 incongruent)",
+      "concern": "Clause order is not balanced but crossed with connective (if mostly subordinate-main, because mostly main-subordinate), and each connective is represented by only eight specific animations, so the because > if difference that the Discussion calls 'difficult to explain' may be a clause-order or item effect rather than a property of the connective. The paper states this design 'allowed us to control' clause order, but it confounds it.",
+      "claim": "Abstract and Discussion: the adverbial hierarchy 'because, before, after/if'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Accuracy for if and because broken down by clause order and by item, or an item-level model with items as random effects; otherwise a statement that the connective hierarchy is specific to these items and orders.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "location": "Measures, paragraph on sentential complements; Discussion, Complement Clauses",
+      "quote": "we use a false belief task, an understanding of which children would typically have by the age of 5 years",
+      "concern": "The think items embed a false-belief scenario, so low think accuracy may index false-belief or perspective-taking reasoning rather than comprehension of the complement construction; the Discussion attributes the gap to the semantics of think in the input without considering this task-demand explanation, which the Introduction itself raises (complement clauses and false belief).",
+      "claim": "Discussion: think constructions lowest 'across all ages' explained by input semantics of think.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Separate accuracy for true and false think items and know items matched on false-belief demand, or a discussion of the false-belief account alongside the input account with the conclusion narrowed accordingly.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C1"
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "location": "Discussion, Complement Clauses, last sentence",
+      "quote": "Consequently, children have not achieved full mastery of think clauses until 9 years and beyond.",
+      "concern": "No child older than 8;11 was tested, so a claim about mastery at 9 years 'and beyond' extrapolates past the data, and 'consequently' presents an input-based explanation as the established cause.",
+      "claim": "Discussion: age of mastery of think clauses.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Rewording to 'think clauses were not mastered by 8;11 in this sample'.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5"
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "location": "Abstract, Introduction; Results, External Reliability, paragraph 3",
+      "quote": "with strong test‐retest reliability, concurrent validity and internal consistency",
+      "concern": "The only validity evidence is a correlation of 0.48 with TROG-2, which the Results call 'moderate' and the Introduction says was predicted not to be strong because TROG-2 'focuses more on simple syntax'; a correlation the authors expected to be weak because the tests measure different things cannot also be presented as 'strong' concurrent validity.",
+      "claim": "Abstract: TECS-E has 'strong' concurrent validity.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Abstract reworded to 'a moderate correlation with TROG-2'; or validity evidence against a measure of complex-syntax comprehension.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "location": "Results, External Reliability, paragraphs 1-3; Table 1",
+      "quote": "(95% CI 0.83 to 0.91; *p* = 0.15)",
+      "concern": "The reliability statistics cannot all be right: r = 0.88 with n = 129 cannot have p = 0.15, r = 0.48 cannot have p = 0.17, a one-way ANOVA across six bins is reported as F(1 6556) with no F value, and the test-retest and TROG-2 analyses report n = 129 where Table 1 gives 122 and 131. Until these are reconciled the reader cannot tell which data entered the reliability and validity analyses, which is the check that rules out a merged or mislabelled dataset.",
+      "claim": "Conclusion: 'The TECS-E was found to be both internally and externally reliable'.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Corrected statistics with the n actually analysed for each analysis and an explanation of the discrepancy with Table 1.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "hand_to": "manuscript-integrity-check",
+      "criterion": "C3"
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "location": "Results, External Reliability, paragraph 2; Conclusion, paragraph 2",
+      "quote": "The mean difference was −1.7, and the 95% limits of agreement were −11.5 to 8.2",
+      "concern": "Limits of agreement spanning about 20 percentage points mean an individual child's retest score can differ by roughly 10 points, which is comparable to the difference between several adjacent age bins (e.g. family means rise by 26-28 points over the whole 5-9 range); the paper calls this 'high levels of agreement' without relating it to the score differences clinicians would interpret.",
+      "claim": "Conclusion: clinicians can use the data 'to identify gaps in understanding' in individual children.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "The standard error of measurement or limits of agreement expressed against the between-bin differences and the SD within bins, with a statement of the smallest difference that exceeds measurement error for an individual child.",
+      "route": "fixable-in-text",
+      "cost": "reanalysis",
+      "criterion": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Table 1 (test-retest row); Methods, Participants, paragraph 4; Results, External Reliability",
+      "looked_in": [
+        "Table 1",
+        "Methods, Participants",
+        "Results, External Reliability",
+        "Discussion, Reliability of TECS-E"
+      ],
+      "quote": "The TECS‐E was found to be both internally and externally reliable.",
+      "concern": "Table 1 shows the test-retest sample had no disadvantaged children (0%), 93% urban and 53% affluent, against 13.5% disadvantaged in the normative sample, so test-retest reliability is unestablished for the group in which the paper reports the lowest scores and for which it draws clinical conclusions; the limitation is not mentioned.",
+      "claim": "Conclusion: TECS-E 'externally reliable' as a general property.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Test-retest data from disadvantaged children, or narrowing the reliability claim to the population sampled and stating the gap as a limitation.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C3"
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "location": "Conclusion, paragraph 2; What this paper adds, clinical implications",
+      "quote": "The information can be used by clinicians to identify gaps in understanding and to guide the design and delivery of syntactic interventions.",
+      "concern": "The study tested only typically developing children, gives no cut-offs, percentile or standard-score tables (the derivation of the TECS-E 'standard scores' used for the TROG-2 correlation is not described), and includes no clinical group, so nothing shows the tool or the reference data separate children with language disorder from their peers; the clinical claim is asserted, not tested.",
+      "claim": "Conclusion and 'What this paper adds': clinical use for identifying gaps and guiding intervention.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Normative tables with the standard-score derivation, plus either evidence of discrimination in a clinical sample or narrowing to 'a reference dataset that could support future clinical norms'.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: a clinical journal's readers will apply a 'clinical implications' claim to individual children, which needs norms or diagnostic accuracy evidence",
+      "criterion": [
+        "C2",
+        "C5"
+      ]
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "kind": "absence",
+      "location": "Measures, paragraph 2; Procedure; Results, response bias paragraph",
+      "looked_in": [
+        "Measures, The TECS-E Complex Syntax Comprehension Task",
+        "Procedure",
+        "Data Analysis",
+        "Results, response bias paragraph and Table 3"
+      ],
+      "quote": "designed to identify children showing a yes bias",
+      "concern": "The paper never says whether catch items or any other criterion were used to exclude inattentive or random responders in unsupervised group testing, or how many children were excluded; the d' analysis averages probabilities across 100 children per bin and so cannot detect individual responders. Random responding concentrated among the youngest children would depress their scores and inflate apparent growth and group differences.",
+      "claim": "Abstract: growth from 5-9 years and the 'considerable growth' between 5;06 and 7 years.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "The data-quality exclusion rule and counts per bin, and results with children failing the catch items excluded.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "SK-16",
+      "seat": "skeptic",
+      "location": "Methods, Participants, paragraph 3; Table 1",
+      "quote": "This sample was subsequently reduced to 600 (i.e., 100 children per age bin), using random stratified exclusion",
+      "concern": "Table 1 shows that SES composition still varies widely across bins after stratification (disadvantaged 19 at 5;0 vs 7 at 6;6 and 8 at 8;0; affluent 5 vs 17), so age effects are partly confounded with SES mix, and no result on the full 906 children is reported to show the findings do not depend on which 306 children were removed.",
+      "claim": "Results: age effects and age x SES pattern.",
+      "consequence": "validity",
+      "severity": "optional",
+      "change_my_mind": "The main analyses repeated on the full 906 (with SES as a covariate) showing the same pattern.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "SK-17",
+      "seat": "skeptic",
+      "location": "Conclusion, paragraph 1; What this paper adds",
+      "quote": "This is the first study to report on a large sample of English‐speaking children's understanding, specifically of complex syntactic structures, between 5 and 9 years.",
+      "concern": "The priority claim rests on the qualifiers 'large' and 'specifically' and is not supported by a described search; standardised receptive-grammar tests with large normative samples, including the TROG-2 the authors use (Bishop 2003), already test relative and embedded clauses across this age range, so the novelty is the breadth of construction types and the paradigm, not first measurement.",
+      "claim": "Conclusion and 'What this paper adds': priority claim.",
+      "consequence": "support",
+      "severity": "optional",
+      "change_my_mind": "A narrower statement of what is new (three families and 11 sentence types in one truth-value paradigm, n = 600) without 'first'.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "prior_work": [
+        {
+          "citation": "Bishop DVM. Test for Reception of Grammar, 2nd ed. Pearson, 2003",
+          "identifier": null,
+          "status": "unverified",
+          "resolution": "no identifier",
+          "checked_by": "check_findings.py --resolve-prior",
+          "resolved_on": "2026-12-10"
+        }
+      ],
+      "hand_to": "manuscript-reference-check",
+      "criterion": "C6"
+    },
+    {
+      "id": "SK-18",
+      "seat": "skeptic",
+      "location": "Abstract, Results; Results, paragraph on full factorial ANOVA; Figure 1b",
+      "quote": "and this was more marked in boys than in girls",
+      "concern": "The sex x SES interaction (p = 0.043) is one of eleven interaction terms in a full factorial model, reported only because it crossed 0.05, with df inflated by SK-1 and only 81 disadvantaged children split by sex; it is a fragile result to place in the abstract.",
+      "claim": "Abstract: the SES gap 'was more marked in boys than in girls'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "All interaction terms reported, and the interaction re-estimated in a repeated-measures, school-clustered model; if it does not survive, removal from the abstract.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "group": "anova-independence",
+      "criterion": "C4"
+    },
+    {
+      "id": "SK-19",
+      "seat": "skeptic",
+      "location": "Introduction, The Current Study, paragraph 1; research question 1",
+      "quote": "we could obtain a more ecologically valid profile of children's understanding of complex sentences within this age range",
+      "concern": "The premise that TECS-E lowers processing load and is more ecologically valid than picture-selection tests is not tested here (no within-child comparison with another format), yet research question 1 is framed around it and the Discussion uses it to explain disagreements with prior studies (Kidd et al., De Ruiter et al., Blything et al.); the paper therefore answers 'how do children score on TECS-E' rather than the posed question about comprehension 'in a manner more closely related to natural discourse'.",
+      "claim": "Introduction research question 1 and the Discussion explanations of discrepancies with prior work by task differences.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Citing the prior evidence for the reduced-load claim at the point of use and framing the results as TECS-E performance, with task-difference explanations marked as speculative.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C7",
+      "external_claim": false
+    },
+    {
+      "id": "SK-20",
+      "seat": "skeptic",
+      "location": "Discussion, Overall Impact of Sex and Socioeconomic Status, paragraph 2",
+      "quote": "suggesting a faster rate of syntactic development in females in this age range",
+      "concern": "A rate of development cannot be estimated from cross-sectional bins; the age x sex interaction is consistent with cohort or sampling differences in single bins (e.g. 46 girls vs 54 boys at 6;0-6;5).",
+      "claim": "Discussion: faster syntactic development in girls between 6 and 7.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Rewording to a between-group difference at 6-7 years in this cross-sectional sample.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5"
+    },
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Results, Children's Overall Understanding (SES x age); Abstract Results; Conclusion",
+      "quote": "while there was no significant interaction between age and SES at a 95% confidence level [F(5 1728) = 2.0701, *p* = 0.066], the interaction was significant at a 90% confidence level",
+      "concern": "The claim that the SES gap closes by 7 years rests on a non-significant interaction, re-read at a 90% level chosen after the fact, and on very few disadvantaged children in the older bins (Table 1: 10 at 7;0–7;11 and 8 at 8;0–8;11, split further by sex for the sex x SES claim). With cells this small, a missing difference at 7–8 years is what low power would produce, and it cannot be read as the gap resolving.",
+      "claim": "Abstract: 'Those from disadvantaged backgrounds scored significantly lower than those who were more affluent, until 7 years'; Conclusion: the dataset gives clinicians 'an approximate age at which children living in social disadvantage perform comparably to their more affluent peers'.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Per-bin estimates of the SES difference with confidence intervals and the n in each SES x sex x age cell. A model that uses all 906 tested children (with weighting rather than discarding 306) would give more power. If the older-bin intervals turn out to be wide, the Abstract and Conclusion should say that the data cannot show whether the gap closes.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C4",
+        "C5"
+      ],
+      "group": "older-bin-gaps"
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "location": "Discussion, Reliability of TECS-E; Discussion, Overall Impact of Sex and Socioeconomic Status; Figure 1a and 1c",
+      "quote": "This is likely driven by the fact that older children performed near ceiling on many of the items.",
+      "concern": "The authors themselves report near-ceiling performance and lower reliability (omega 0.6) in the 8-year-olds, with relative clauses reaching 95% correct. A ceiling compresses between-group differences, so the sex and SES gaps 'no longer observed after 7 years' may come from the test's limited range in older children rather than from real convergence. The Discussion attributes the convergence to teacher input and literacy without weighing this measurement explanation.",
+      "claim": "Conclusion: 'the lower performance of boys (versus girls) and children living in social disadvantage (versus those who were more affluent) was no longer observed after 7 years'; '7 years is an important milestone'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Score distributions by age bin (proportion at or near maximum, skew), and group comparisons that allow for ceiling (e.g., a censored or ordinal model, or items not at ceiling). Failing that, a statement that convergence after 7 cannot be separated from the ceiling.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C4",
+        "C5"
+      ],
+      "group": "older-bin-gaps"
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "location": "Methods, Participants and Table 1 (age bins); Abstract Results; Conclusion",
+      "quote": "Scores increased with age from 5–9 years with considerable growth in development between 5;06 and 7 years, suggesting that 7 years is an important milestone",
+      "concern": "The four younger bins are six months wide but the two older bins (7;0–7;11, 8;0–8;11) are twelve months wide, and the study is cross-sectional. A 'milestone' at 7 years, where both the bin width and the ceiling change, is not an observed developmental transition. It is also not usable as a clinical milestone without growth estimates per month of age.",
+      "claim": "Abstract and Conclusion: '7 years is an important milestone in children's understanding of complex syntax'.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Scores modelled against continuous age (e.g., a spline or growth-curve fit across all children), showing a change in slope near 7 years that does not depend on how the bins are cut. Otherwise the claim should be rephrased as a cross-sectional description.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C5"
+      ]
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Results, Children's Overall Understanding (response bias paragraph); Supplementary Figure S2; Table 3",
+      "quote": "we calculated a *d’* prime measure (McNicol, [1972]) by averaging the probabilities of true and false positives for all 100 children in each age bin first and then calculating the *d*’ based on these averages",
+      "concern": "In a two-choice truth-value judgement task with 50% chance, the field reports sensitivity (d' or A') per child, or at least corrects for guessing. A d' computed from group-averaged hit and false-alarm rates hides children with strong yes-biases, and every reported score and hierarchy uses raw percent correct. The authors themselves report a 'mild yes bias for the adverbial clauses', so the ranking of adverbials below the other families, and the order within adverbials, may partly reflect response bias rather than comprehension.",
+      "claim": "Abstract: 'Children performed highest on relative clauses, followed by complement clauses, and last on adverbial clauses'; Results: the because > before > after/if hierarchy.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Child-level d' (with a standard correction for extreme rates) or a mixed-effects model of responses with item truth value as a predictor, showing that the family and within-family hierarchies hold on sensitivity, not only on percent correct.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Measures, The TECS-E; Procedure; Table 3",
+      "looked_in": [
+        "Measures, The TECS-E Complex Syntax Comprehension Task",
+        "Procedure",
+        "Data Analysis",
+        "Table 3",
+        "Results, response bias paragraph"
+      ],
+      "quote": "There are an additional 10 simple *‘catch item’* sentences, designed to identify children showing a yes bias.",
+      "concern": "The catch items are described as a tool for identifying children with a yes bias, but no exclusion rule based on them is given, and no count of children who failed them. Without one, the normative distribution in a group-administered, 50%-chance task may include children who were not attending or were responding in a fixed way, which lowers the norms clinicians would compare against.",
+      "claim": "What this paper adds: 'This study furnishes a reference dataset of the growth in typically developing children's understanding of complex sentences.'",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "The pre-specified catch-item criterion, the number of children it would flag in each age bin, and results with and without those children.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "location": "Results, External Reliability (TECS-E/TROG-2); Measures, TROG-2",
+      "quote": "We then examined if there was an association between children's performance on the TECS‐E and their performance on the TROG‐2 (using standard scores for both measures)",
+      "concern": "The TROG-2 is the reference measure for concurrent validity, yet the sample's TROG-2 standard scores (mean, SD, range) are never reported. Whether this sample sits near the published norm (mean 100, SD 15) cannot be checked, even though it over-represents disadvantaged children (20.6%). The paper also does not say how TECS-E 'standard scores' were derived, given that no norm tables are presented.",
+      "claim": "Discussion: the moderate TECS-E/TROG-2 correlation 'was in keeping with our hypothesis' and supports validity.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "TROG-2 descriptive statistics for the validity sample against the manual norms, and a description of how TECS-E standard scores were computed (from which reference sample, by which age bands).",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: a concurrent-validity comparison can only be read if the reference measure behaves as its normative data say it should in the sample.",
+      "criterion": [
+        "C2",
+        "C1"
+      ]
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "location": "Results, External Reliability; Data Analysis; Table 1 (test-retest row)",
+      "quote": "The mean difference was −1.7, and the 95% limits of agreement were −11.5 to 8.2.",
+      "concern": "Limits of agreement of about ±10 percentage points mean a child's score can move by roughly the gap between adjacent age bins in one week, which matters for the individual clinical use the paper proposes. The paper nonetheless describes agreement as 'high'. Test-retest is reported as a Pearson r rather than the ICC the field uses, and the retest sample has no disadvantaged children and 93% urban, so reliability is unknown in exactly the groups the paper reports on.",
+      "claim": "Conclusion: 'The TECS‐E was found to be both internally and externally reliable'; clinical implication that clinicians can 'identify gaps in understanding'.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "An ICC (two-way, absolute agreement), the standard error of measurement and a minimal detectable change in percentage points, and a statement that reliability has not been shown in disadvantaged or rural children; or narrowing reliability claims to group-level use.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: ICC with SEM/MDC is the usual reporting for test-retest reliability of clinical tests (e.g., COSMIN reliability standards, unverified in this workspace); Pearson r measures association, not agreement.",
+      "criterion": [
+        "C1",
+        "C7"
+      ]
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "location": "What this paper adds (clinical implications); Conclusion, final paragraph",
+      "quote": "This information can be used by clinicians to identify gaps in understanding and to guide the design and delivery of syntactic interventions.",
+      "concern": "The paper presents no norm tables (percentiles or standard scores by age band), no cut-offs and no data from children with language disorder. Children with diagnosed learning difficulties were excluded, and it is unclear whether children with diagnosed DLD were among them. A clinician therefore cannot yet use these data to decide that a child has a 'gap'.",
+      "claim": "Clinical implications and Conclusion: the dataset as a clinical reference for identifying gaps and guiding intervention.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Norm-referenced tables by age band (percentiles or standard scores with confidence intervals), a clear statement of which diagnoses were excluded (e.g., DLD, autism), and either evidence in a clinical group or narrowing the implication to 'a description of typical performance; diagnostic use is not yet established'.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: clinical identification needs norm-referenced scores and evidence of diagnostic accuracy; a typical-only sample with exclusions provides neither.",
+      "criterion": [
+        "C5",
+        "C7",
+        "C3"
+      ]
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "location": "Measures (complement clauses); Discussion, Complement Clauses; Figure 2b",
+      "quote": "To assess *think* and *know* items we use a false belief task, an understanding of which children would typically have by the age of 5 years.",
+      "concern": "The true think items can only be passed by attributing a false belief, so low think scores mix complement-clause syntax with theory-of-mind reasoning in a multi-event animation. The literature the paper itself cites (de Villiers and Pyers 2002; Perner et al. 2003) ties think-complements to false-belief understanding. The Discussion attributes the think deficit only to input semantics and concludes that children have not mastered think clauses 'until 9 years and beyond', which goes beyond the data (the oldest bin is 8;11) and does not consider the false-belief load.",
+      "claim": "Discussion: 'Consequently, children have not achieved full mastery of think clauses until 9 years and beyond'; think as the hardest complement type.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Separate true and false think item accuracy by age, and a discussion of false-belief demands as an alternative explanation. The 'until 9 years and beyond' wording should be limited to the age range tested.",
+      "route": "fixable-in-text",
+      "cost": "reanalysis",
+      "criterion": [
+        "C1",
+        "C5"
+      ]
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "location": "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage; Discussion, Overall Impact of Sex and Socioeconomic Status",
+      "quote": "Interestingly, our data indicates that by 7 years the effect of SES was no longer evident.",
+      "concern": "The paper cites Jiang et al. (2018) as support, but Jiang found that maternal education predicted grammar at baseline and not its trajectory. That means parallel trajectories with a gap that persists to age 8–9, not a gap that closes. Population-based UK work cited in the paper (Norbury et al. 2016) likewise shows language risk concentrated in disadvantaged children at school entry and beyond. The discrepancy with the paper's 'gap closes by 7' result is not acknowledged or explained.",
+      "claim": "Discussion and Conclusion: SES effect resolves by 7 years, attributed to teacher input and literacy.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "An explicit discussion of why this result differs from studies that find persistent SES gaps through the early school years (including Jiang et al. 2018), weighing ceiling, small older-bin cells and area-level SES as alternative explanations.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": [
+        "C6"
+      ],
+      "group": "older-bin-gaps"
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "location": "Methods, Participants; Table 1 (standardisation rows)",
+      "quote": "This sample was subsequently reduced to 600 (i.e., 100 children per age bin), using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location",
+      "concern": "After the reduction, the age bins still differ in composition: disadvantaged children range from 19% (5;0–5;5) to 7% (6;6–6;11) and rural children from 19% to 45% (Table 1). SES is a single school-level area index, dichotomised for analysis. Age is therefore partly confounded with SES and locale, and discarding 306 tested children loses power that survey weighting would have kept.",
+      "claim": "Abstract and Methods: the 600-child sample 'accurately represented the population of the Republic of Ireland'; age and SES effects.",
+      "consequence": "validity",
+      "severity": "optional",
+      "change_my_mind": "Analyses on all 906 children with post-stratification weights, or age effects adjusted for SES and locale. State how the four Pobal categories were collapsed into 'low SES' and what share of children in disadvantaged-area schools are themselves disadvantaged.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "id": "FP-12",
+      "seat": "practitioner",
+      "location": "Title; Abstract; Methods, Participants and Measures",
+      "quote": "This is the first study to report on a large sample of English‐speaking children's understanding of complex syntactic structures between 5 and 9 years.",
+      "concern": "All children were recruited in the Republic of Ireland, where Hiberno-English differs in some syntax (e.g., complementation and perfect forms). The accent and variety of the recorded speaker are not stated, and children not speaking English as their primary home language were excluded. The paper does not report whether Irish-medium schools were included. The scope 'English-speaking children' is wider than an Irish monolingual-English sample supports.",
+      "claim": "Title and Abstract: findings about 'English-speaking' children's understanding of complex syntax.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Restrict the scope to Irish English-speaking children, or argue that the constructions tested do not vary across varieties. Report the speaker's accent and whether Irish-medium (Gaelscoil) schools were sampled.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": [
+        "C3",
+        "C7"
+      ]
+    },
+    {
+      "id": "FP-13",
+      "seat": "practitioner",
+      "location": "Procedure",
+      "quote": "the two researchers circulated the classroom during the activity, strategically standing or sitting next to children displaying diminished attention and listening",
+      "concern": "Administration differed across children: preschool 5-year-olds were tested in a separate room with two RAs and a staff member, school classes in groups of up to 15, and RAs gave proximity support to some children. Because preschool setting is confined to the youngest bin, the flat 5;0–5;6 segment may reflect setting as well as age. Clinicians will usually administer the test one to one, so it is also unclear whether the norms transfer to that setting.",
+      "claim": "Results/Discussion: 'little change between 5 and 5;06 years' and the steep rise after 5;06; use of the norms by clinicians.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "The number of 5-year-olds tested in preschool versus school per bin, and a comparison of their scores. Also state whether the norms are intended for group or individual administration, citing the supported-vs-independent comparison in Frizelle et al. 2024.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": [
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "id": "FP-14",
+      "seat": "practitioner",
+      "location": "Data Analysis; Results, Understanding of Different Clause Types; Figure 2a–c",
+      "quote": "the significant difference values derived from Fisher LSD are notably smaller number than those provided by the other two commonly used post‐hoc tests",
+      "concern": "Fisher LSD was chosen because it yields smaller differences, and it was applied across 11 sentence types in 6 age bins with no correction. The ANOVA degrees of freedom (F(2 1728)) indicate that the three construction scores from each child were treated as independent observations rather than repeated measures. Both choices make the within-family hierarchies and the age-specific letter groupings in Figure 2 look firmer than they are, and these are what a clinician would use as a developmental order.",
+      "claim": "Abstract Conclusion: 'This study provides a developmental hierarchy'; Figure 2 letter groupings by age.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "A repeated-measures or mixed-effects model (child as random effect) with multiplicity-adjusted pairwise comparisons, showing which hierarchy steps survive.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "off_criterion": "A statistical choice rather than a field-practice issue, but it decides whether the hierarchy offered to clinicians is real."
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "evidence-statistics",
+      "location": "Methods, Participants, paragraph 2",
+      "quote": "To ensure a less biased sample, we adopted an opt‐out approach",
+      "note": "Opt-out recruitment (only one parent opted out) largely removes volunteer selection within participating schools, a real strength for a normative sample."
+    },
+    {
+      "seat": "evidence-statistics",
+      "location": "Methods, Data Analysis",
+      "quote": "because the correlation measures only the strength of the relationship between the two variables, but not the agreement, a Bland–Altman analysis was also completed",
+      "note": "The authors recognise the limits of correlation for test-retest and add an agreement analysis, including by age bin."
+    },
+    {
+      "seat": "evidence-statistics",
+      "location": "Measures, The TECS‐E Complex Syntax Comprehension Task",
+      "quote": "Iconicity was also controlled for across each adverbial type, such that in half the adverbial constructions the clause order reflected the order of events in the real world",
+      "note": "Item design balances iconicity and true/false items, and includes catch items for yes-bias, which strengthens interpretation of accuracy."
+    },
+    {
+      "seat": "evidence-statistics",
+      "location": "Methods, Participants, paragraph 3",
+      "quote": "For the main sample, a total of 906 children who met the inclusion criteria were initially tested.",
+      "note": "A large, nationally spread sample with equal numbers per age bin is uncommon for comprehension of complex syntax and gives the descriptive data real value."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Participants, paragraph 2",
+      "quote": "To ensure a less biased sample, we adopted an opt‐out approach",
+      "note": "Opt-out recruitment with one refusal removes most self-selection bias, a real advantage for a normative sample."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Data Analysis, paragraph 1",
+      "quote": "However, because the correlation measures only the strength of the relationship between the two variables, but not the agreement, a Bland–Altman analysis was also completed",
+      "note": "Reporting agreement rather than only correlation for test-retest is the right choice and gives readers the limits needed to judge individual use."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Measures, The TECS-E Complex Syntax Comprehension Task, paragraph 3",
+      "quote": "Temporal adverbials were those in which the events did not typically occur in a set order",
+      "note": "Stimuli were designed so world knowledge cannot answer temporal items, removing one obvious artefact."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Introduction, The Current Study, paragraph 2",
+      "quote": "we predicted that boys would perform lower than girls in the younger age groups but that this gap would no longer be evident as children's language matured",
+      "note": "Directional hypotheses for sex and SES were stated in advance, which helps a reader separate predicted from exploratory results."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Methods, Participants",
+      "quote": "To ensure a less biased sample, we adopted an opt‐out approach",
+      "note": "Opt-out recruitment through schools (one opt-out) avoids the self-selection toward advantaged families that weakens most opt-in normative samples in this field."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Measures, The TECS-E",
+      "quote": "object relatives had an inanimate head noun and a pronominal subject (see Kidd et al. [2007])",
+      "note": "Items are built from discourse-typical constructions, following current usage-based work, rather than the atypical sentences of older comprehension tests."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Measures, The TECS-E",
+      "quote": "Iconicity was also controlled for across each adverbial type",
+      "note": "Iconicity and clause order are balanced in a way that matches corpus distributions, which addresses known confounds in adverbial comprehension research."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Data Analysis",
+      "quote": "because the correlation measures only the strength of the relationship between the two variables, but not the agreement, a Bland–Altman analysis was also completed",
+      "note": "Reporting agreement as well as correlation for test-retest goes beyond much of the test-development literature in speech and language therapy."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Discussion, Relative Clauses",
+      "quote": "In contrast to our findings, Kidd et al. ([2007]) reported no asymmetry between subject relatives and this frequently heard subtype of object relative",
+      "note": "The relative-clause discussion engages a contradicting result directly and offers a task-based explanation."
+    }
+  ],
+  "reports": [
+    {
+      "seat": "evidence-statistics",
+      "summary": "The authors give a new app-based truth-value judgement test (TECS‐E) to 600 Irish children aged 5–9 years, selected from 906 to match census proportions. They report its reliability and its correlation with the TROG‐2, a hierarchy of relative > complement > adverbial clauses, and effects of age, sex and school-area SES, with sex and SES gaps said to close by 7 years. The sample and the item design are real strengths. However, the inferential analysis does not hold as reported. The error degrees of freedom show that construction type, a within-child factor, was analysed as between-subjects, so every F test pools about three observations per child. School-level SES and clustering are not modelled, post-hoc tests were chosen for leniency, and the headline claims about 7 years rest on a non-significant interaction and near-ceiling scores. Reported reliability statistics are internally inconsistent, sample sizes differ between sections, and neither the data, the full item set nor the norms are available. The descriptive picture may well survive a correct reanalysis, but the group-difference and clinical claims cannot be judged until that is done.",
+      "recommendations": [
+        {
+          "venue": "International Journal of Language & Communication Disorders",
+          "recommendation": "major-revision",
+          "form_wording": "Major revision",
+          "reason": "The data are valuable and within scope, but the main model treats repeated measures as independent and ignores school clustering. The sex, SES and 7-year claims need reanalysis and probably narrowing, and the reliability statistics, sample counts and data release must be corrected before the normative and clinical claims can stand.",
+          "rests_on": [
+            "EV-1",
+            "EV-2",
+            "EV-3",
+            "EV-4",
+            "EV-5",
+            "EV-7",
+            "EV-8",
+            "EV-10",
+            "EV-11",
+            "EV-12",
+            "EV-17",
+            "EV-19",
+            "EV-20"
+          ]
+        }
+      ]
+    },
+    {
+      "summary": "The authors report TECS-E, a self-administered animated truth-value judgement test of relative, complement and adverbial clause comprehension, in 600 Irish children aged 5-9 selected from 906 to match census proportions, with separate test-retest (n = 122) and TROG-2 (n = 131) samples. They describe a hierarchy relative > complement > adverbial, growth with age that is steepest between 5;6 and 7, and sex and SES gaps that close after 7. The sample and opt-out recruitment are strong and the descriptive data are valuable to clinicians, but the inferential analysis treats each child's three construction scores as independent observations and ignores school clustering for a school-level SES measure, the post hoc test was chosen for its leniency, and the headline 'gaps close after 7' rests on a non-significant interaction in the smallest cells where a ceiling the authors themselves acknowledge offers a simpler explanation. The reliability statistics are internally inconsistent, 'strong concurrent validity' is not what r = 0.48 shows, and the clinical implications go beyond a typically developing sample without norms.",
+      "recommendations": [
+        {
+          "venue": "International Journal of Language & Communication Disorders",
+          "recommendation": "major-revision",
+          "form_wording": "Major revision",
+          "reason": "The data can answer the questions, but the age, sex, SES and hierarchy claims need reanalysis with children as the unit, school clustering and corrected comparisons, and the 7-year milestone, validity and clinical-use claims need to be reconciled with what the data show; none of this requires new recruitment except for reliability in disadvantaged children, which narrowing can handle.",
+          "rests_on": [
+            "SK-1",
+            "SK-2",
+            "SK-3",
+            "SK-4",
+            "SK-5",
+            "SK-6",
+            "SK-10",
+            "SK-11",
+            "SK-14",
+            "SK-15"
+          ],
+          "fit": "Within scope: normative comprehension data for an assessment tool are directly relevant to the journal's assessment remit, which is why the clinical claims must be held to what the sample supports."
+        }
+      ],
+      "seat": "skeptic"
+    },
+    {
+      "seat": "practitioner",
+      "summary": "The authors report TECS-E, a self-administered animated truth-value-judgement test of relative, complement and adverbial clause comprehension, in 600 Irish children aged 5–9 drawn from 906 tested. They claim a developmental hierarchy across and within clause families, a milestone at 7 years, and sex and SES gaps that close after 7, and they offer the data as a clinical reference. The test design is well grounded in usage-based work, the opt-out school sample is unusually inclusive, and the descriptive data will interest clinicians. However, the headline interpretive claims (gap closure after 7, the 7-year milestone, and the adverbial and think hierarchies) rest on percent-correct scores in a 50%-chance task without child-level bias correction, on a non-significant SES x age interaction, on very small disadvantaged cells in the older bins, on near-ceiling performance where the convergence is reported, and on analyses that treat repeated scores as independent. The clinical-use claims outrun what is presented: there are no norm tables, the retest agreement is wide, and there is no clinical group.",
+      "recommendations": [
+        {
+          "venue": "International Journal of Language & Communication Disorders",
+          "recommendation": "major-revision",
+          "form_wording": "Major revision",
+          "reason": "The dataset and instrument are a good fit for IJLCD. The interpretive claims about sex and SES convergence, the 7-year milestone and the within-family hierarchies need reanalysis (child-level sensitivity, repeated-measures models, continuous age, ceiling checks), or else narrower wording. The clinical implications need norm tables and individual-level reliability, or a narrower framing.",
+          "rests_on": [
+            "FP-1",
+            "FP-2",
+            "FP-3",
+            "FP-4",
+            "FP-5",
+            "FP-6",
+            "FP-7",
+            "FP-8",
+            "FP-9",
+            "FP-10",
+            "FP-14"
+          ]
+        }
+      ]
+    }
+  ]
+}

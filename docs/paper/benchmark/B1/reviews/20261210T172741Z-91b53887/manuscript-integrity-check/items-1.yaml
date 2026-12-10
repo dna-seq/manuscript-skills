@@ -1,0 +1,83 @@
+intro: "Each finding below quotes the manuscript, says what is wrong and why it matters, and what to change. Numbers were recomputed from the paper's own printed values (recompute.py in this folder); no data file was available."
+findings:
+  - id: IC-1
+    category: Numbers and statistics
+    section: Method, Data Analysis; Results, Children's Overall Understanding of Complex Sentences
+    quote: "A full factorial ANOVA was conducted to examine the effect of type of construction, age, sex and socioeconomic status on children's understanding of complex sentences as well as any potential interaction between these variables."
+    summary: "The main ANOVA treats each child's three construction scores as independent children."
+    detail: "Every F test is reported with 1728 error degrees of freedom. A 3 (construction) x 6 (age) x 2 (sex) x 2 (SES) design has 72 cells, and 1800 - 72 = 1728, where 1800 = 600 children x 3 construction scores; with one row per child the error df would be 576. So construction type, which every child contributes three times, entered as a between-subjects factor, and the age, sex and SES tests use a sample three times too large and the wrong error term. The same holds for the 11-sentence-type analysis. Every p-value in the Results, and every significance claim in the Abstract and Conclusion, rests on this model."
+    action: "Refit with child as the unit: a mixed (repeated-measures) model with construction or sentence type within children and age, sex and SES between them (ideally with school as a random effect), report the new F tests and df, and revise the claims that depend on them."
+    severity: blocker
+    stage: now
+  - id: IC-2
+    category: Numbers and statistics
+    section: Results, External Reliability
+    quote: "The estimated paired‐sample Pearson's correlation (for all items) was high at"
+    summary: "The p-values printed for both correlations cannot follow from their r and n."
+    detail: "With n = 129, r = 0.88 gives t(127) = 20.9 and p of about 7e-43, not p = 0.15; r = 0.48 gives t(127) = 6.2 and p of about 9e-9, not p = 0.17. The printed 95% intervals (0.83 to 0.91; 0.33 to 0.60) match the Fisher z interval for these r and n, so the r values look right and the p-values wrong. The per-bin comparison is printed as \"F(1 6556), p = 0.15\", which has no F value and a df that matches no sample in the paper. A reader cannot trust any reliability statistic while three of them are impossible as printed."
+    action: "Recompute and print the correct p-values (or drop them: a test-retest correlation needs its interval, not a test against zero), and give the per-bin comparison as F(df1, df2) = value, p = value."
+    severity: major
+    stage: now
+  - id: IC-3
+    category: Numbers and statistics
+    section: Abstract, Method; Results, External Reliability
+    quote: "a sample for whom we could ascertain test‐retest reliability (*n* = 122)"
+    summary: "Test-retest n is 122 in Abstract and Table 1 but 129 in Results."
+    detail: "The Results list the test-retest bins as 13 + 14 + 14 + 15 + 48 + 25 = 129 and say \"total n = 129\", while the Abstract and Table 1 give 122 (61 + 61; 65 + 37 + 20 + 0). The TROG-2 sample is 131 in the Abstract and Table 1 (70 + 61) but n = 129 in the Results. Readers cannot tell which children the reliability and validity statistics describe."
+    action: "Give one count per sample, with how many children were tested, how many were excluded and why, and the n each statistic was computed on."
+    severity: major
+    stage: now
+  - id: IC-4
+    category: Numbers and statistics
+    section: Discussion, Reliability of TECS‐E; Results, External Reliability
+    quote: "a non‐significant mean difference of ‐1.7 between the first and second test administration"
+    summary: "The test-retest bias of -1.7 points is statistically significant, not non-significant."
+    detail: "The limits of agreement (-11.5 to 8.2) imply an SD of the differences of (8.2 + 11.5) / 3.92 = 5.0. With n = 129 the mean difference of -1.7 has a standard error of 0.44, so t(128) = -3.8 and p of about 0.0002 (with n = 122, p of about 0.0003). Children scored about 1.7 points higher at retest one week later, a practice effect the paper reports as absent; no test of the mean difference is reported in the Results."
+    action: "Report the paired test (or the 95% CI of the bias, -2.6 to -0.8 by these figures) and describe the practice effect; drop \"non-significant\"."
+    severity: major
+    stage: now
+  - id: IC-5
+    category: Claims and evidence
+    section: Abstract, Results; Conclusion
+    quote: "Those from disadvantaged backgrounds scored significantly lower than those who were more affluent, until 7 years"
+    summary: "The SES gap closing at 7 years rests on a non-significant interaction."
+    detail: "The age x SES interaction is F(5, 1728) = 2.07, p = 0.066, which the Results call significant \"at a 90% confidence level\", a threshold chosen after the fact against the 95% the Data Analysis set; it is also tested with the inflated error term of IC-1, and only 10 and 8 disadvantaged children sit in the 7;0-7;11 and 8;0-8;11 bins (Table 1). The Abstract, Discussion (\"by 7 years the effect of SES was no longer evident\") and Conclusion state the closing as a finding and build clinical advice on it."
+    action: "Test SES within each age bin in the refitted model of IC-1 and state the result as it comes out; unless it holds, say the study could not tell whether the gap narrows after 7, and remove the clinical guidance on \"an approximate age at which children living in social disadvantage perform comparably\"."
+    severity: major
+    stage: now
+  - id: IC-6
+    category: Claims and evidence
+    section: Abstract, Results; Results, Children's Overall Understanding of Complex Sentences
+    quote: "and this was more marked in boys than in girls"
+    summary: "Sex x SES and age x sex claims rest on uncorrected, inflated interaction tests."
+    detail: "A four-factor full factorial model has eleven interaction terms; two reached p < 0.05, one at p = 0.043, both with the inflated df of IC-1. The sex x SES contrast rests on 81 disadvantaged children split by sex, and the localisation of the sex effect to 6-7 years (\"particularly between 6 and 7 years\") is read from Figure 1a with no simple-effects tests. The Abstract states both as findings."
+    action: "After refitting (IC-1), report all interaction terms with a correction or a pre-stated plan, give simple effects of sex per age bin with intervals, and word the Abstract to what survives."
+    severity: major
+    stage: now
+  - id: IC-7
+    category: Numbers and statistics
+    section: Method, Data Analysis
+    quote: "the significant difference values derived from Fisher LSD are notably smaller number than those provided by the other two commonly used post‐hoc tests"
+    summary: "Fisher LSD was chosen because it yields more significant differences."
+    detail: "Fisher's LSD protects the family-wise error rate only with three groups; here it compares 11 sentence types in 6 age bins, the source of the within-family hierarchies (Figure 2) and their age-by-age differences. Choosing a test because it declares more differences significant reads to a referee as tuning the analysis to the result. The threshold \"larger than 0.358\" has no unit (items, proportion or percentage points)."
+    action: "Use a correction suited to the number of comparisons (Holm, Tukey within age bin, or model-based contrasts with a stated family), say the unit of the critical difference, and report the hierarchy that survives."
+    severity: major
+    stage: now
+  - id: IC-8
+    category: Methods and reproducibility
+    section: Method, Participants; Table 1
+    quote: "using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location"
+    summary: "306 tested children were dropped by an undescribed procedure, and targets are missed."
+    detail: "The reduction from 906 to 600 gives no strata, quotas, random seed or count excluded per cell, and no result is shown for all 906. Table 1 gives 81 of 600 (13.5%) disadvantaged against the 11.6% census target the Methods name, and the share of disadvantaged children per bin falls from 19 (5;0-5;5) to 7 (6;6-6;11) and 8 (8;0-8;11), so age bins differ in SES mix and age effects are partly SES effects."
+    action: "Describe the exclusion rule and seed, give the cell counts before and after, explain the 13.5% versus 11.6%, and show that the main results hold in all 906 children (or use sampling weights instead of exclusion)."
+    severity: major
+    stage: now
+  - id: IC-9
+    category: Methods and reproducibility
+    section: Method, Participants; Results
+    quote: "The participants’ socio‐economic background was determined at the school level using the POBAL1 (Pobal [2016]) map to identify schools in disadvantaged areas."
+    summary: "SES is a school-area label, collapsed from four categories to two without a stated rule."
+    detail: "Table 1 shows four Pobal categories, but SES enters the ANOVA with 1 degree of freedom and the Results speak of \"low SES\" versus \"high or average\"; the cut and its reason are not given. Because the label belongs to the school (17 schools, 4 preschools), the SES effect is confounded with every other difference between those schools and is carried by few clusters; school is not in the model."
+    action: "State which categories count as low SES and why, add school as a clustering term, and describe SES as an area-level index of the school in the Abstract and Discussion."
+    severity: major
+    stage: now

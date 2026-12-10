@@ -1,0 +1,128 @@
+findings:
+  - id: PR-9
+    category: Numbers and statistics
+    section: Results, External Reliability; Discussion
+    quote: "The mean difference was −1.7, and the 95% limits of agreement were −11.5 to 8.2."
+    summary: "Reliability is not shown at the level a clinician uses it, or in disadvantaged children."
+    detail: "Pearson r ignores the systematic gain at retest; no ICC, standard error of measurement or minimal detectable change is given, and limits of agreement about 10 points either side mean one child's score can move by about the gap between adjacent age bins within a week. The test-retest sample had no disadvantaged children (Table 1), the group in which the paper reports its largest differences."
+    action: "Narrower claim: say reliability was shown at group level in more affluent children only and drop individual clinical use from this paper. Or new analysis: report ICC with CI, SEM and minimal detectable change per bin from the existing retest data, and plan retest data in disadvantaged schools."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "State that reliability was measured at group level in more affluent children only, and drop the individual clinical use."
+      - "Report ICC, SEM and minimal detectable change from the existing retest data and add retest data from disadvantaged schools."
+    merges: [EV-12, SK-12, FP-7, EV-13, SK-13]
+  - id: PR-10
+    category: Claims and evidence
+    section: Results, External Reliability; Abstract
+    quote: "indicating a moderate correlation between both measures"
+    summary: "r = 0.48 with TROG-2, predicted to be weak, is presented as strong concurrent validity."
+    detail: "The Abstract lists \"strong test‐retest reliability, concurrent validity and internal consistency\"; the Introduction predicted no strong association, so the moderate result cannot confirm validity either way. How the TECS-E standard scores were derived is not stated, and the sample's TROG-2 scores (mean, SD) are not reported, so a reader cannot place this sample against TROG-2 norms."
+    action: "Report the sample's TROG-2 and TECS-E score distributions and how TECS-E standard scores were derived, and word the Abstract as a moderate association with a test of mostly simple grammar."
+    severity: major
+    stage: now
+    merges: [EV-14, SK-10, FP-6]
+  - id: PR-11
+    category: Methods and reproducibility
+    section: Measures, The TECS‐E Complex Syntax Comprehension Task; Discussion, Adverbial Clauses
+    quote: "6 of the 8 test items were subordinate‐main (3 congruent and 3 incongruent)"
+    summary: "Clause order is confounded with connective, so 'because > if' may be a clause-order effect."
+    detail: "If items are mostly subordinate-main and because items mostly main-subordinate, and each connective has only eight animations, so the because-if difference the Discussion calls \"difficult to explain\" may come from clause order or item content rather than the connective."
+    action: "Narrower claim: say the design cannot separate connective from clause order. Or new analysis: compare connectives within clause order (the 2 + 2 balanced items) and report item-level accuracy."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Say in the Discussion that clause order and connective are confounded by design and that the because-if order may reflect clause order."
+      - "Add a within-clause-order comparison of the connectives and item-level accuracy for the adverbial items."
+    merges: [EV-15, SK-7]
+  - id: PR-12
+    category: Numbers and statistics
+    section: Results, Children's Overall Understanding of Complex Sentences
+    quote: "by averaging the probabilities of true and false positives for all 100 children in each age bin first"
+    summary: "Guessing and response bias are handled only on averages; no exclusion rule is given."
+    detail: "In a two-choice task with 50% chance, d′ from group-averaged hit and false-alarm rates hides children with strong bias; catch items are described but no exclusion rule or count of excluded children is given, and the plot's description calls a no bias \"no bias\". The normative distribution may include children who did not engage."
+    action: "Compute sensitivity per child, report how many children per bin are at chance or biased, state the catch-item exclusion rule with counts, and show the main results with and without them."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "State the catch-item rule and counts and report per-child sensitivity alongside percent correct."
+      - "Keep percent correct, report how many children per bin were at chance, and add the limitation."
+    merges: [EV-16, SK-15, FP-4, FP-5]
+  - id: PR-13
+    category: Numbers and statistics
+    section: Results, Internal Consistency of TECS‐E; Table 3
+    quote: "Based on total mean scores for each item, Cronbach's alpha was 0.924 (SEM 8.789)"
+    summary: "The score's unit, items per type and the inputs to omega and alpha are undefined."
+    detail: "Table 3 mixes percentages with SDs in item counts, item counts are given only for if and because, and what entered omega (\"composite standard scores\") and alpha (\"total mean scores for each item\") is not defined, so the gap between 0.77 and 0.924 cannot be interpreted and the LSD threshold 0.358 has no unit."
+    action: "Give items per sentence type, one unit for all means and SDs, and the data matrix behind each reliability coefficient, with alpha or omega per bin."
+    severity: major
+    stage: now
+    merges: [EV-18, EV-22]
+  - id: PR-14
+    category: Claims and evidence
+    section: Conclusion; Abstract, What this paper adds
+    quote: "The information can be used by clinicians to identify gaps in understanding and to guide the design and delivery of syntactic interventions."
+    summary: "Clinical use is claimed without norms, a clinical group or access to the test."
+    detail: "Only typically developing children were tested; there are no norm tables, cut-offs, sensitivity or specificity, no data release, no full item list and no route to the app. The reporting check raised the same gap (its RP-7)."
+    action: "Narrower claim: present the data as a descriptive reference for research and say clinical use needs norms and a clinical validation. Or new work: publish norm tables by age band and the item set, and validate in children with language disorder."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Reword the clinical implications as future use that needs norms and a clinical validation study."
+      - "Publish norm tables by age band, the item set and access to the app, and plan a clinical validation."
+    merges: [EV-19, EV-20, SK-14, FP-8]
+  - id: PR-15
+    category: Claims and evidence
+    section: Measures; Discussion, Complement Clauses
+    quote: "an understanding of which children would typically have by the age of 5 years"
+    summary: "Think items need false-belief reasoning, a rival explanation for low think scores."
+    detail: "True think items can only be passed by attributing a false belief; no measure shows the children had it, true and false think items are not reported apart, and the Discussion explains the gap by input semantics alone and extends it to 9 years and beyond, past the oldest child tested (8;11)."
+    action: "Report true and false think items separately by age, discuss false-belief load as an alternative, and end the claim at 8;11."
+    severity: major
+    stage: now
+    merges: [SK-8, SK-9, FP-9]
+  - id: PR-16
+    category: Claims and evidence
+    section: Introduction, The Current Study; Abstract, What this paper adds
+    quote: "we could obtain a more ecologically valid profile of children's understanding of complex sentences within this age range"
+    summary: "Reduced load and 'first' are asserted, not shown here."
+    detail: "The lower processing load of TECS-E is not tested in this study, yet research question 1 and several Discussion explanations rest on it; \"the first study\" holds only under its qualifiers, since normed receptive grammar tests such as TROG-2 include complex clauses."
+    action: "Cite the evidence for reduced load where it is used, mark task-difference explanations as possible, and state what is new without \"first\"."
+    severity: info
+    stage: writing
+    merges: [SK-17, SK-19]
+  - id: PR-17
+    category: Claims and evidence
+    section: Measures; Abstract
+    quote: "All test sentences are pre‐recorded by a native female English speaker"
+    summary: "Norms from Irish children are framed as norms for English-speaking children."
+    detail: "The sample is Irish, the speaker's variety is not stated, and the Abstract and Conclusion speak of English-speaking children generally."
+    action: "Name the speaker's variety and narrow the scope to children in Ireland, or say what transfers to other English varieties."
+    severity: info
+    stage: writing
+    merges: [FP-12]
+  - id: PR-18
+    category: Methods and reproducibility
+    section: Method, Procedure
+    quote: "Due to the small number of 5‐year‐olds in the preschools, they were brought into a different room"
+    summary: "Administration differed between preschool and school children in the youngest bin."
+    detail: "Preschool 5-year-olds were tested in small groups with two RAs and staff, school classes in groups of up to 15, so setting and schooling are confounded with age in the youngest bins; the numbers per setting are not given."
+    action: "Report how many children per bin were tested in each setting and compare their scores, or add the limitation."
+    severity: info
+    stage: now
+    merges: [FP-13]
+dismissed: []
+not_checked:
+  - check: "The journal's own author guidelines and referee form"
+    why: "The International Journal of Language & Communication Disorders pages refused automated reading (HTTP 403) on 2026-12-10; the referees used Wiley's general reviewer guide and the four-way recommendation scale."
+    leaves_open: "Length, abstract format and any journal-specific desk rule."
+  - check: "Supplementary Tables S1-S2 and Figures 1-2, S1-S10"
+    why: "No figure images or supplementary files were supplied; the referees read legends only."
+    leaves_open: "Whether the figures and supplementary tables show what the text says."
+  - check: "Prior work for novelty"
+    why: "The literature search for the practitioner returned mostly off-topic records."
+    leaves_open: "Whether a recent normative study of complex-syntax comprehension exists."

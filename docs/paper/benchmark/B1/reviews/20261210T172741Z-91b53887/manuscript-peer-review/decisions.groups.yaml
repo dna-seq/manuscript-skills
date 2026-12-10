@@ -1,0 +1,129 @@
+groups:
+  unit-of-analysis:
+    findings: [EV-1, EV-2, SK-1]
+    severity: blocker
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  posthoc-multiplicity:
+    findings: [EV-3, SK-6, FP-14]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  ses-gap-at-7:
+    findings: [EV-4, SK-3, FP-1, FP-10]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  ceiling-and-bins:
+    findings: [EV-5, SK-4, SK-5, FP-2, FP-3, EV-21]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  fragile-interactions:
+    findings: [EV-6, EV-7, SK-18, SK-20]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  ses-measure-and-clustering:
+    findings: [EV-8, EV-9, SK-2]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  sample-reduction:
+    findings: [EV-17, SK-16, FP-11]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  reliability-numbers:
+    findings: [EV-10, EV-11, SK-11]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    hand_to: manuscript-integrity-check
+    cost: text
+  reliability-for-clinical-use:
+    findings: [EV-12, SK-12, FP-7, EV-13, SK-13]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  concurrent-validity:
+    findings: [EV-14, SK-10, FP-6]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+  clause-order-confound:
+    findings: [EV-15, SK-7]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  response-bias-and-exclusions:
+    findings: [EV-16, SK-15, FP-4, FP-5]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  score-scale-and-consistency:
+    findings: [EV-18, EV-22]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+  clinical-use-and-norms:
+    findings: [EV-19, EV-20, SK-14, FP-8]
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    hand_to: manuscript-reporting-check
+    cost: reanalysis
+  think-items:
+    findings: [SK-8, SK-9, FP-9]
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: reanalysis
+  priority-and-premise-wording:
+    findings: [SK-17, SK-19]
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    cost: text
+  irish-english-scope:
+    findings: [FP-12]
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    cost: text
+  administration-differences:
+    findings: [FP-13]
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis

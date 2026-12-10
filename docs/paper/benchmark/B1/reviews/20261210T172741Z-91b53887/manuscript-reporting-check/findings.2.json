@@ -1,0 +1,235 @@
+{
+  "skill": "manuscript-reporting-check",
+  "findings": [
+    {
+      "id": "RP-1",
+      "category": "Reporting and availability",
+      "section": "Discussion; Conclusion",
+      "looked_in": [
+        "Discussion (all six subsections)",
+        "Conclusion",
+        "Method, Data Analysis"
+      ],
+      "summary": "The paper has no limitations section or paragraph.",
+      "detail": "Nothing states the study's limits: a cross-sectional design read as development, an area-level SES index assigned by school, 17 of 50 schools and 4 of 9 preschools agreeing to take part, group administration with unequal support across settings, unequal age bins, ceiling at 8 years, an Irish sample, and reliability measured only in more affluent children. Readers and clinicians cannot weigh the normative claims without them (STROBE item 19, item 21).",
+      "action": "Add a limitations paragraph that names each limit and what it costs the reader (for example, \"the test-retest sample included no disadvantaged children, so reliability in that group is unknown\").",
+      "severity": "major",
+      "stage": "now",
+      "quote": null,
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The paper has no limitations section or paragraph."
+        }
+      ]
+    },
+    {
+      "id": "RP-2",
+      "category": "Numbers and statistics",
+      "section": "Method, Data Analysis",
+      "quote": "where the independent variable was time and the measured variable was the percentage of items correct",
+      "summary": "Test-retest reliability is reported as Pearson r, with no ICC or SEM.",
+      "detail": "Pearson r ignores systematic change between sessions, which the Bland-Altman bias of -1.7 shows is present. A test offered for clinical norms reports an intraclass correlation for absolute agreement and the standard error of measurement, from which a clinician can tell whether one child's change is real. Time is also not an independent variable in a correlation.",
+      "action": "Report ICC (two-way, absolute agreement) with its 95% CI and the SEM in score units, per age bin where n allows, and describe the correlation without the independent-variable wording.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Test-retest reliability is reported as Pearson r, with no ICC or SEM."
+        }
+      ]
+    },
+    {
+      "id": "RP-3",
+      "category": "Reporting and availability",
+      "section": "Method, Procedure; Results",
+      "quote": "There are an additional 10 simple *‘catch item’* sentences, designed to identify children showing a yes bias.",
+      "summary": "No exclusion rule or count for missing, incomplete or failed-catch sessions.",
+      "detail": "In unsupervised group testing on tablets, some children will stop early, respond at random or say yes throughout. The paper describes catch items but no rule that used them and no count of children excluded for any reason between the 906 tested and the analyses, nor how many sessions were incomplete (STROBE items 12c, 13a, 14b).",
+      "action": "State the exclusion rules (catch-item cut-off, incomplete sessions, technical failures), how many children each removed, and whether the 600 were drawn before or after them.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "No exclusion rule or count for missing, incomplete or failed-catch sessions."
+        }
+      ]
+    },
+    {
+      "id": "RP-4",
+      "category": "Numbers and statistics",
+      "section": "Results, Table 3; Measures",
+      "quote": "Descriptive statistics derived from the number of correct responses in each section for the full sample",
+      "summary": "The score's unit and the number of items per sentence type are not given.",
+      "detail": "Table 3 heads its column \"Mean% correct (SD, variance)\" but gives SDs such as 1.18 and 1.50 that can only be item counts, while the total's SD of 12.13 looks like percentage points. Item counts are stated only for if and because (8 each), so a reader cannot convert between the two, compare SDs across families, or interpret the post hoc threshold of 0.358.",
+      "action": "State the number of items per sentence type and family, and give every mean and SD in one unit (percent correct, or items, with the maximum).",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The score's unit and the number of items per sentence type are not given."
+        }
+      ]
+    },
+    {
+      "id": "RP-5",
+      "category": "Numbers and statistics",
+      "section": "Results, Children's Overall Understanding of Complex Sentences",
+      "quote": "children's performance increased with age [F (5 1728) = 101.64, *p* ≤ 0.000]",
+      "summary": "No effect sizes, group means or intervals for age, sex and SES effects.",
+      "detail": "Only F and p are given. The sizes of the sex and SES differences (points or SD units, with 95% CIs), and the means per group, are not reported in the text or main tables; Figure 1 shows them only as plotted intervals. Clinicians cannot judge whether a significant difference matters (statistics-reporting: effect sizes with intervals).",
+      "action": "Report group means with 95% CIs and an effect size (partial eta squared or a standardised difference) for each effect, from the refitted model.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "No effect sizes, group means or intervals for age, sex and SES effects."
+        }
+      ]
+    },
+    {
+      "id": "RP-6",
+      "category": "Numbers and statistics",
+      "section": "Results, Children's Overall Understanding of Complex Sentences",
+      "quote": "points below the line indicate no bias (where children are performing much better on the incompatible than the compatible items)",
+      "summary": "The response-bias analysis averages across children and contradicts its own description.",
+      "detail": "d′ was computed from hit and false-alarm rates averaged over 100 children per bin, which hides children with strong yes or no bias, and the description calls points below the line both \"no bias\" and better performance on incompatible items, which is a no bias. With 50% chance on each item, the proportion of children at or near chance per sentence type is the figure readers need.",
+      "action": "Compute d′ (or A′) per child, report how many children per bin show a yes or no bias or are at chance, and correct the sentence describing points below the line.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The response-bias analysis averages across children and contradicts its own description."
+        }
+      ]
+    },
+    {
+      "id": "RP-7",
+      "category": "Reporting and availability",
+      "section": "Abstract, What this paper adds; Conclusion",
+      "quote": "This study furnishes a reference dataset of the growth in typically developing children's understanding of complex sentences.",
+      "summary": "A 'reference dataset' for clinicians, but no norms, data or test access.",
+      "detail": "The paper gives no norm tables (percentiles or standard scores by age band), no data deposit, no data availability statement, no full item list or scoring key, and no route for a clinician to obtain the TECS-E app; Table S2 (mean percent per bin) was not supplied with this draft. The clinical-use claim cannot be acted on as written. The derivation of the TECS-E standard scores used for the TROG-2 correlation is also not described.",
+      "action": "Publish the norm tables by age band (with the n behind each), deposit the de-identified item-level data and analysis script (or say why and how to apply for access), say how clinicians obtain the test, and describe how the standard scores were derived.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "A 'reference dataset' for clinicians, but no norms, data or test access."
+        }
+      ]
+    },
+    {
+      "id": "RP-8",
+      "category": "Reporting and availability",
+      "section": "Measures, Table 2",
+      "quote": "along with their respective YouTube links are provided in Table 2",
+      "summary": "Several example-video links in Table 2 are broken.",
+      "detail": "Six of the eleven links contain spaces (\"https://youtube.com/ watch?v = bA6QCvVs4j4\", \"https://youtu.be/mZJLIH 6fzVk\", \"https://youtu.be/No8Cg4 hPECE\", \"https://youtu.be/uyGXN qooyKs\", \"https://youtu.be/uUxdd _BL5wY\", \"https://youtu.be/RFybP X_lSFc\") and the if link reads \"https://youtu.be/yd4iw http://5beHCc\", two URLs run together; readers cannot open the only examples of the stimuli.",
+      "action": "Write each link without spaces, test each, and consider archiving the stimuli (for example on OSF) so they outlive the YouTube channel.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Several example-video links in Table 2 are broken."
+        }
+      ]
+    },
+    {
+      "id": "RP-9",
+      "category": "Methods and reproducibility",
+      "section": "Method, Participants",
+      "quote": "This sample was subsequently reduced to 600 (i.e., 100 children per age bin)",
+      "summary": "Sample sizes have no stated rationale.",
+      "detail": "Neither the 100 children per age bin nor the \"minimum of 100\" for test-retest and TROG-2 samples is justified by a precision target or a power calculation (STROBE item 10); with 7 to 19 disadvantaged children per bin, the SES-by-age estimates rest on small cells.",
+      "action": "Say how the sizes were chosen and give the precision they buy for the per-bin estimates, or state that they were set by feasibility.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Sample sizes have no stated rationale."
+        }
+      ]
+    },
+    {
+      "id": "RP-10",
+      "category": "Reporting and availability",
+      "section": "Back matter",
+      "looked_in": [
+        "Ethics Statement",
+        "Conflicts of Interest",
+        "Supporting information",
+        "back matter"
+      ],
+      "summary": "No funding, author contribution or data availability statements.",
+      "detail": "The back matter has ethics and conflicts of interest only (STROBE item 22).",
+      "action": "Add funding with the funders' role, author contributions and a data availability statement in the journal's form once the journal is chosen.",
+      "severity": "major",
+      "stage": "final",
+      "quote": null,
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "No funding, author contribution or data availability statements."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "STARD 2015 and STARD-AI as candidate guidelines.",
+      "why": "The study estimates no diagnostic accuracy against a reference standard."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "A psychometric reporting guideline (COSMIN, GRRAS) for the reliability and validity part",
+      "why": "Not in the plugin's guideline catalogue; read only against general practice.",
+      "leaves_open": "Items such as the reliability study's design details that such a guideline would list."
+    },
+    {
+      "check": "Supplementary Table S1, Table S2 and Figures S1-S10",
+      "why": "Not supplied with the draft.",
+      "leaves_open": "Whether the norms per bin and the Bland-Altman plots are reported there."
+    },
+    {
+      "check": "The journal's data and reporting policies",
+      "why": "The International Journal of Language & Communication Disorders author page refused automated reading (HTTP 403) on 2026-12-10.",
+      "leaves_open": "Whether the journal requires a reporting checklist or a data availability statement in a set form."
+    },
+    {
+      "check": "Whether the opt-out consent and the testing of children outside the inclusion criteria meet ethics rules",
+      "why": "That is manuscript-policy-fit's remit, which this run did not include.",
+      "leaves_open": "Whether the consent procedure needs more description for the journal."
+    }
+  ],
+  "changes": []
+}

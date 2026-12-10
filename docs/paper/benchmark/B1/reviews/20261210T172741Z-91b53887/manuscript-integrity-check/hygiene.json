@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "docs/paper/benchmark/B1/paper.md"
+  ],
+  "files": {
+    "markdown": 1
+  },
+  "findings": [],
+  "not_assessed": [],
+  "sha256": {
+    "docs/paper/benchmark/B1/paper.md": "597e65f7da17773a17cb136fbb088554758b6c1e3899b03563d35045a2653662"
+  }
+}

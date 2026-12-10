@@ -1,0 +1,3 @@
+# Reporting check: TECS-E normative study (paper.md)
+
+**Readiness.** The study is reported well enough to follow what was done, but not to judge or reuse it. What the conclusions need and the paper lacks: a limitations section, a reliability index fit for clinical use (ICC and the standard error of measurement), the exclusion rules and counts between the 906 children tested and the analyses, effect sizes with intervals, the score's unit and item counts, and the norm tables and data that the "reference dataset" claim promises. These are reporting gaps, not new experiments: each asks the authors to report what they did or computed. The arithmetic of the reported statistics is in the integrity check's report.
