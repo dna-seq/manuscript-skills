@@ -1,0 +1,16 @@
+paper: paper.md
+nodes:
+  - {id: C1, kind: claim, root: true, type: comparative, strength: strong, section: Abstract, compares: [male mutant, hermaphrodite mutant], quote: "Mutant males live fourfold longer", quantity: {name: male extension, value: "4", unit: fold}}
+  - {id: C2, kind: claim, root: true, type: causal, strength: strong, section: Abstract, quote: "Lipid accumulation drives this longevity"}
+  - {id: C3, kind: claim, root: true, type: general, strength: strong, section: Abstract, quote: "These findings establish sex as a primary determinant of longevity"}
+  - {id: C4, kind: claim, type: comparative, strength: plain, section: Results, quote: "Mutant males live twice as long as mutant hermaphrodites", quantity: {name: male extension, value: "2", unit: fold}}
+  - {id: E1, kind: evidence, section: Results, design: intervention, system: e1370, about: [male mutant, male wild type], quote: "Median male lifespan was 408% of wild type"}
+  - {id: E2, kind: evidence, section: Results, design: observation, system: e1370, about: [male mutant], quote: "Stained mutant males held more lipid at day 14"}
+  - {id: E3, kind: evidence, section: Discussion, quote: "We identify a 110-day ceiling"}
+  - {id: A1, kind: claim, section: Discussion, strength: hedged, quote: "Housing density may shorten male lifespan"}
+links:
+  - {from: C4, to: C1, type: supports}
+  - {from: E1, to: C4, type: supports}
+  - {from: E2, to: C2, type: supports}
+  - {from: E1, to: C3, type: supports}
+  - {from: A1, to: C1, type: attacks, answered_by: []}
