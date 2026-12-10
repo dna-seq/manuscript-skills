@@ -61,6 +61,12 @@ A workspace that exists is never written over: the next attempt goes to SEAT.2 (
 defender.2 and defence-ids.2.json. For the same seats on another model (manuscript-other-models), --suffix @codex
 names the folders and briefs SEAT@codex; the brief still names the seat without its model. Each command prints a JSON summary; capture it with `runs.py exec`.
 
+`adjudicate --reference RUN/manuscript-reference-check/findings.json --paper PAPER.md`, when the reference check ran
+in the same run, attaches to each referee concern every reference-check finding whose quote (or an evidence quote
+found in the paper) lies in the same sentence of the manuscript as the concern's quote, as `reference_evidence`
+[{id, summary, quote}], and lists those concerns as `reread_with_reference`, so their verdicts are read again with
+what the cited source says. Sentences are the claim guard's (manuscript-prose-edit's guard.py), whitespace normalised.
+
 `adjudicate` puts the defence on the merged findings and applies the coordinator's decisions (groups, and per finding
 verdict, verdict_evidence, triage, a narrowed concern ...), writing WORK/findings.adjudicated.json. Before it writes, it
 refuses any value check_findings.py would refuse for a field with a closed set (severity, route, verdict, triage,
@@ -787,6 +793,71 @@ def merge(
 
 
 CHECK_FINDINGS_PY = Path(__file__).resolve().parent / "check_findings.py"
+GUARD_PY = SKILL.parent / "manuscript-prose-edit" / "scripts" / "guard.py"
+
+
+@functools.cache
+def guard() -> ModuleType:
+    """The claim guard beside this skill: its sentence segmentation is the one the skills share."""
+    spec = importlib.util.spec_from_file_location("workspaces_guard", GUARD_PY)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["workspaces_guard"] = module  # dataclasses resolve their module through sys.modules
+    spec.loader.exec_module(module)
+    return module
+
+
+def _flat(text: str) -> str:
+    """Whitespace collapsed and emphasis marks set aside, so a quote copied from the paper meets its sentence."""
+    return " ".join(re.sub(r"[*_`]+", "", str(text)).split())
+
+
+class Sentences:
+    """The paper's sentences, to say which ones a quote lies in."""
+
+    def __init__(self, paper_text: str) -> None:
+        self.texts = [_flat(s.text) for s in guard().segment(paper_text)]
+        self.joined, self.starts, at = "", [], 0
+        for text in self.texts:
+            self.starts.append(at)
+            self.joined += text + " "
+            at += len(text) + 1
+
+    def of(self, quote: Any) -> set[int]:
+        """The sentences a quote lies in (all it spans), or none when the paper does not hold it."""
+        flat = _flat(quote or "")
+        if len(flat) < 3:
+            return set()
+        found: set[int] = set()
+        start = self.joined.find(flat)
+        while start != -1:
+            end = start + len(flat)
+            found |= {i for i, s0 in enumerate(self.starts) if s0 < end and start < s0 + len(self.texts[i])}
+            start = self.joined.find(flat, start + 1)
+        return found
+
+
+def reference_links(findings: list[dict[str, Any]], reference: list[dict[str, Any]], sentences: Sentences
+                    ) -> dict[str, list[dict[str, Any]]]:
+    """For each referee concern, the reference-check findings whose quote shares a sentence of the paper with it."""
+    placed = []
+    for r in reference:
+        if not isinstance(r, dict):
+            continue
+        quotes = [r.get("quote")] + [e.get("quote") for e in r.get("evidence") or [] if isinstance(e, dict)]
+        where = set().union(*(sentences.of(q) for q in quotes if q)) if quotes else set()
+        quote = next((q for q in quotes if q and sentences.of(q)), r.get("quote"))
+        if where:
+            placed.append((where, {"id": r.get("id"), "summary": r.get("summary"), "quote": quote}))
+    out: dict[str, list[dict[str, Any]]] = {}
+    for f in findings:
+        if not isinstance(f, dict) or f.get("route") == "dropped":
+            continue
+        mine = sentences.of(f.get("quote"))
+        linked = [item for where, item in placed if where & mine]
+        if linked:
+            out[str(f.get("id"))] = linked
+    return out
 
 
 @functools.cache
@@ -930,6 +1001,8 @@ def draft_decisions(result: dict[str, Any], left: dict[str, Any], given: dict[st
         lines.append(f"    # {f.get('seat') or 'referee'}, {f.get('severity') or f.get('severity_proposed') or 'no severity'}: "
                      + " ".join(str(f.get("concern") or "").split()))
         lines.append(f"    # defence: {outcome}. Drafted evidence: " + " ".join(str(f.get("verdict_evidence") or "").split()))
+        for r in f.get("reference_evidence") or []:
+            lines.append(f"    # reference check {r.get('id')}: " + " ".join(str(r.get("summary") or "").split()))
         lines.append(f"    verdict: {scalar(f['verdict']) if f.get('verdict') else ''}".rstrip())
         lines.append(f"    triage: {scalar(f['triage']) if f.get('triage') else ''}".rstrip())
         for key, value in decided.get(fid, {}).items():
@@ -960,6 +1033,9 @@ def adjudicate(
     defence: Annotated[Optional[Path], typer.Option(help="The defender's answers (default: defence.json in the "
                                                          "defender workspace the id map belongs to)")] = None,
     replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.adjudicated.json")] = False,
+    reference: Annotated[Optional[Path], typer.Option(help="The reference check's findings.json from the same run: "
+                                                      "attach its findings on a concern's sentence (needs --paper)")] = None,
+    paper: Annotated[Optional[Path], typer.Option(help="The manuscript the quotes come from (with --reference)")] = None,
     draft: Annotated[Optional[Path], typer.Option("--draft-decisions", help="Write a decisions file to edit (every "
                                                   "finding to judge, its defence outcome, the fields to fill) "
                                                   "and nothing else")] = None,
@@ -1001,6 +1077,22 @@ def adjudicate(
         return
     answers = answers.get("answers", []) if isinstance(answers, dict) else answers
     result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given)
+    if reference is not None:
+        if paper is None:
+            refuse("--reference needs --paper, the manuscript both checks quote.")
+            return
+        try:
+            ref_doc = json.loads(reference.read_text(encoding="utf-8"))
+            paper_text = paper.read_text(encoding="utf-8")
+        except (OSError, ValueError) as exc:
+            refuse(str(exc))
+            return
+        ref_findings = ref_doc.get("findings", []) if isinstance(ref_doc, dict) else ref_doc
+        links = reference_links(result.get("findings", []), ref_findings or [], Sentences(paper_text))
+        for f in result.get("findings", []):
+            if str(f.get("id")) in links:
+                f["reference_evidence"] = links[str(f.get("id"))]
+        left["reread_with_reference"] = sorted(links)
     if left["problems"]:
         refuse("\n".join(left["problems"]))
         return

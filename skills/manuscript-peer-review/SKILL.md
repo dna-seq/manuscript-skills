@@ -271,7 +271,8 @@ by hand; a status another skill set is kept, and an ISBN or URL is left for you 
 
 ## Step 5: adjudicate
 
-Follow [adjudication.md](references/adjudication.md):
+Follow [adjudication.md](references/adjudication.md). When the reference check runs in the same run, adjudication
+waits for its `findings.json`: a cited source's own words can settle a referee concern on the sentence that cites it.
 
 1. Apply the claim-consequence gate and, with the prior work resolved in step 4, the fairness filter
    (no "not novel" without a named, resolved prior work; no "run experiment X" unless the claim needs it;
@@ -299,7 +300,11 @@ Follow [adjudication.md](references/adjudication.md):
 6. Write the adjudicated findings, with the `reports`, to `$WORK/findings.adjudicated.json`. Start the decisions
    file with `uv run --script scripts/workspaces.py adjudicate "$WORK" --draft-decisions $WORK/decisions.yaml`:
    every finding still to judge, with the defence's outcome and note, `verdict` and `triage` to fill, and a partly
-   answered finding's open part offered as its narrowed `concern` (a blank field decides nothing). Then `uv run
+   answered finding's open part offered as its narrowed `concern` (a blank field decides nothing). With the reference
+   check in the run, add `--reference RUN/manuscript-reference-check/findings.json --paper PAPER.md` to both
+   commands: each concern whose quoted sentence also carries a reference-check finding gets it as
+   `reference_evidence`, and the output lists them as `reread_with_reference`; read each of their verdicts again
+   with what the source says. Then `uv run
    --script scripts/workspaces.py adjudicate "$WORK" --decisions $WORK/decisions.yaml` puts each defence answer on its
    original finding through the id map (`defence_outcome`, `defence_quote`, a drafted `verdict_evidence` to keep,
    shorten or replace) and applies your decisions: `groups` (name: findings, severity, triage, stage, route,

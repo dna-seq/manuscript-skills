@@ -568,3 +568,30 @@ def test_a_list_that_shortens_every_entry_the_same_way_is_its_style_said_once():
     # Two shortened entries are no style.
     few = [_cut_entry(n, "Smith J, Jones K, Lee M", record) for n in range(1, 3)]
     assert scan.shortened_style(few) is None and all(r.author_check == "differs" for r in few)
+
+
+def test_adjudication_reads_the_reference_checks_findings_on_a_concerns_sentence(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    paper = tmp_path / "paper.md"
+    paper.write_text("# Worms\n\n## Methods\n\nMales were kept on plates with a\n**palmitic acid** barrier [12] to "
+                     "stop them leaving. The split leaks here.\n\nOther text about folds.\n", encoding="utf-8")
+    merged = json.loads((work / "findings.merged.json").read_text(encoding="utf-8"))
+    merged["findings"][0]["quote"] = "kept on plates with a palmitic acid barrier"
+    merged["findings"][1]["quote"] = "Other text about folds"
+    (work / "findings.merged.json").write_text(json.dumps(merged), encoding="utf-8")
+    reference = tmp_path / "reference-findings.json"
+    reference.write_text(json.dumps({"skill": "manuscript-reference-check", "findings": [
+        {"id": "RF-3", "summary": "The cited source warns the barrier shortens male lifespan.",
+         "quote": "barrier [12] to stop them leaving", "evidence": [{"path": "stage-report.md", "quote": "x"}]},
+        {"id": "RF-4", "summary": "Elsewhere.", "quote": "not in this paper at all"}]}), encoding="utf-8")
+    runner = CliRunner()
+    assert runner.invoke(workspaces.app, ["adjudicate", str(work), "--reference", str(reference)]).exit_code == 1
+    result = runner.invoke(workspaces.app, ["adjudicate", str(work), "--reference", str(reference), "--paper", str(paper)])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.output)["reread_with_reference"] == ["SK-1"]
+    found = {f["id"]: f for f in json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))["findings"]}
+    assert found["SK-1"]["reference_evidence"] == [{"id": "RF-3", "summary": "The cited source warns the barrier "
+                                                    "shortens male lifespan.", "quote": "barrier [12] to stop them leaving"}]
+    assert "reference_evidence" not in found["EV-2"]
