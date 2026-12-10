@@ -774,7 +774,10 @@ def test_author_lists_beyond_the_first_author(tmp_path: Path, registry: Callable
     else:
         assert any(note in n for n in ref.author_notes), ref.author_notes
         assert [f.severity.value for f in found] == [severity]
-        assert "not evidence of fabrication" in found[0].suggestion
+        if "does not say 'et al.'" in note:  # a list cut short is the style's choice, never a list to replace
+            assert "Add 'et al.'" in found[0].suggestion and not found[0].repair
+        else:
+            assert "not evidence of fabrication" in found[0].suggestion
 
 
 def test_a_429_is_asked_again_after_the_wait_the_service_gives(monkeypatch: pytest.MonkeyPatch) -> None:

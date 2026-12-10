@@ -171,6 +171,10 @@ class Reference(BaseModel):
     _datacite_kind: Optional[str] = PrivateAttr(default=None)  # resourceTypeGeneral, when DataCite gave the record
     # When the entry cites the record's first N authors and leaves out only the rest: (N, "et al." written or not).
     _shortened: Optional[tuple[int, bool]] = PrivateAttr(default=None)
+    # The entry lists only some of the record's authors ("et al.", or fewer names): only the names it gives are
+    # compared, and the record's full list is never a correction to apply. `_only_cut`: that is the one difference.
+    _cut: bool = PrivateAttr(default=False)
+    _only_cut: bool = PrivateAttr(default=False)
     # For an entry of a reference list in the manuscript: the section its list sits in ("References").
     _list: Optional[str] = PrivateAttr(default=None)
     # A BibTeX entry's own journal, year, volume and pages, compared field by field with the record's.
@@ -1992,6 +1996,7 @@ def _compare_authors(ref: Reference, source: str) -> None:
         notes.append(f"{_names_listed(gaps)} {'is' if len(gaps) == 1 else 'are'} on the {source} record but not in "
                      f"the entry's author list.")
         level = "differs"
+    ref._cut = bool(ET_AL_RE.search(segment)) or last < len(people) - 1
     if not ET_AL_RE.search(segment) and last < len(people) - 1:
         notes.append(f"The entry names {len(matched)} of the record's {len(people)} authors and does not say "
                      f"'et al.'")
@@ -2014,6 +2019,19 @@ def _compare_authors(ref: Reference, source: str) -> None:
     def given_run(place: int) -> list[int]:
         """The tokens that spell the given names of the author cited at `place`, in citation order."""
         run: list[int] = []
+        if surname_first and place != min(used):
+            # Only the first author inverted ("Fuchs, S. A., I. F. Schene, G. Kok, et al."): when a comma follows the
+            # surname and initials stand right before it, those initials are this author's, and what follows the
+            # comma is the next author's.
+            k = place + 1
+            direct = k < len(tokens) and not re.search(r"[,;&]|\band\b", segment[spans[place][3]:spans[k][2]],
+                                                         re.IGNORECASE)
+            k = place - 1
+            while not direct and k >= 0 and k not in used and not separated(k, k + 1):
+                run.insert(0, k)
+                k -= 1
+            if run:
+                return [k for k in run if not (tokens[k][1] in NAME_PARTICLES and tokens[k][0].islower())]
         if surname_first:
             k = place + 1
             if k < len(tokens) and k not in used and not separated(place, k, comma=False) \
@@ -2075,6 +2093,7 @@ def _compare_authors(ref: Reference, source: str) -> None:
         ref._shortened = ref._shortened if level == "consistent" and not notes else None  # other differences too
     ref.author_check = {"consistent": "consistent", "omits": "differs", "initials": "differs"}.get(level, "differs")
     ref.author_notes = notes
+    ref._only_cut = level == "omits" and len(notes) == 1
     ref.author_severity = {"differs": "minor"}.get(level, "info") if ref.author_check == "differs" else None
 
 
@@ -2932,6 +2951,10 @@ REPAIR_ACTION = {
 }
 
 
+CUT_LIST_REPAIR = (" The entry lists only some of the authors, so only the names it gives are corrected, in their "
+                   "place; the shortened list stays shortened.")
+
+
 SHORTENED_SHARE = 0.5  # most of the entries whose record has more authors than the style keeps
 
 
@@ -3204,15 +3227,24 @@ def _reference_findings(refs: list[Reference], online: bool = False, unidentifie
                 f"The entry names no author (no author field could be read), so its authors were not compared with "
                 f"the record, which lists {len(ref.resolved_authors)}.",
                 suggestion="Add the author list from the record, or check the entry's author field.")
-        if ref.author_check == "differs" and ref.status not in ("unresolved", "mismatch"):
+        if ref.author_check == "differs" and ref.status not in ("unresolved", "mismatch") and ref._only_cut:
+            # Stopping short is the reference style's choice: the record's full list is no correction to apply.
+            add(ref, Severity.info,
+                f"The entry names the first authors of the {_record_source(ref)} record and stops without 'et al.'. "
+                + " ".join(ref.author_notes),
+                suggestion="Add 'et al.' after the last author named, or list as many authors as the journal's "
+                           "reference style asks. The names the entry gives agree with the record, so they stay.",
+                stage=Stage.journal)
+        elif ref.author_check == "differs" and ref.status not in ("unresolved", "mismatch"):
             # Settled from the registries, never handed to the authors: a list two registries agree on is a
             # counted repair; where they disagree it stays, counted as unverified.
             how = _author_confirmation(ref)
             add(ref, Severity(ref.author_severity or "minor"),
                 f"The author list differs from the {_record_source(ref)} record. " + " ".join(ref.author_notes)
                 + repaired(ref, how),
-                suggestion=REPAIR_ACTION[how] + " Registries cut lists short and spell names differently (initials, "
-                           "transliteration, particles), so this is a metadata repair, not evidence of fabrication.",
+                suggestion=REPAIR_ACTION[how] + (CUT_LIST_REPAIR if ref._cut else "")
+                + " Registries cut lists short and spell names differently (initials, "
+                  "transliteration, particles), so this is a metadata repair, not evidence of fabrication.",
                 stage=Stage.journal, repair=how, kind="author list")
     if online:
         archived = [r for r in refs if r.retraction == "not_covered"]

@@ -1312,3 +1312,45 @@ def test_resolve_prior_looks_up_what_a_seat_marked_checked_without_a_lookup(tmp_
     assert entries[-1]["status"] == "unverified" and entries[-1]["checked_by"].startswith("manuscript-reference-check")
     assert lines[-1]["resolution"].startswith("kept: checked by manuscript-reference-check")
     assert json.dumps(data)  # the entries stay plain data
+
+
+def _wiley_entry(cited: str, record: list[str]) -> "scan.Reference":
+    title = "Aminoacyl-tRNA synthetase deficiencies in search of common themes"
+    ref = scan.Reference(line=7, text=f"- {cited}. 2019. “Aminoacyl‐tRNA Synthetase Deficiencies in Search of Common "
+                                      "Themes.” Genetics in Medicine 21, no. 2: 319–330.", doi="10.1/fuchs")
+    ref.resolved_title, ref.resolved_authors, ref.status = title, record, "resolved"
+    scan._compare_authors(ref, "Crossref")
+    return ref
+
+
+def test_b22_an_entry_with_only_its_first_author_inverted_compares_each_listed_author_with_its_own_initials():
+    record = ["Fuchs, Sabine A.", "Schene, Imre F.", "Kok, Gautam", "Jansen, Jurriaan"]
+    ref = _wiley_entry("Fuchs, S. A., I. F. Schene, G. Kok, et al.", record)
+    assert ref.author_check == "consistent", ref.author_notes  # was: "For Schene, the entry gives the initial G"
+    full = _wiley_entry("Fuchs, S. A., I. F. Schene, G. Kok, and J. Jansen", record)
+    assert full.author_check == "consistent", full.author_notes
+    wrong = _wiley_entry("Fuchs, S. A., J. F. Schene, G. Kok, et al.", record)
+    assert wrong.author_notes == ["For Schene, the entry gives the initial J and the record gives Imre F."]
+    # The usual styles read as before.
+    for cited in ("Fuchs, S. A., Schene, I. F., Kok, G., et al.", "Fuchs SA, Schene IF, Kok G, et al."):
+        assert _wiley_entry(cited, record).author_check == "consistent"
+
+
+def test_b22_a_shortened_entry_is_never_offered_the_records_full_list_as_a_correction():
+    record = ["Fuchs, Sabine A.", "Schene, Imre F.", "Kok, Gautam", "Jansen, Jurriaan"]
+    cut = _wiley_entry("Fuchs, S. A., I. F. Schene, and G. Kok", record)  # no "et al."
+    assert cut.author_check == "differs"
+    cut._second = {"authors": record, "title": cut.resolved_title}
+    cut.second_source = "Europe PMC"
+    findings = [f for f in scan._reference_findings([cut], online=True) if "author" in f.message.lower()]
+    assert len(findings) == 1 and not findings[0].repair and findings[0].severity == scan.Severity.info
+    assert "et al." in findings[0].suggestion and "Correct the entry from the record" not in findings[0].suggestion
+    # A wrong initial among the names a shortened entry gives is still corrected, for those names only.
+    wrong = _wiley_entry("Fuchs, S. A., J. F. Schene, G. Kok, et al.", record)
+    wrong._second = {"authors": record, "title": wrong.resolved_title}
+    wrong.second_source = "Europe PMC"
+    found = [f for f in scan._reference_findings([wrong], online=True) if "author list" in f.message]
+    assert len(found) == 1 and found[0].repair == "agreed"
+    assert "only the names it gives are corrected" in found[0].suggestion
+    report = "\n".join(scan._repair_lines(scan._reference_findings([cut], online=True)))
+    assert "confirmed by two sources" not in report

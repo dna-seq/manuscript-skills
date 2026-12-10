@@ -35,6 +35,10 @@ read its findings without accusing anyone, and how to merge an independent paper
    three or more entries, and at least half of those whose record has more authors, cut the list the same way (the
    first N authors, with or without "et al."), that is the list's style: said once, and those entries get no
    author repair each.
+   An entry that lists some authors and stops (with "et al." or without) is compared on the names it gives, in
+   order, each with its own initials, whichever side of the surname they stand ("Fuchs, S. A., I. F. Schene").
+   The record's full list is never a correction for it: a list stopped without "et al." is a style note, and a
+   correction to a name it gives leaves the list as short as it was.
    When Crossref (or DataCite) gave the record, the list is compared with Europe PMC's record of the same work
    too, which the retraction check reads anyway: the two agreeing settle the repair; Europe PMC listing the
    authors as the entry does means the registries disagree. A PubMed record has no second source here, since
