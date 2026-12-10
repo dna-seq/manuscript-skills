@@ -26,7 +26,7 @@ What is listed, by where the passage stands:
 - Abstract: procedure, the bookkeeping of a filter or an audit ("860 were withheld"), and a sentence of three or more
   measurements. The Abstract gives the main results with their numbers and the setup they were measured on.
 - Methods: a measured result, that is what the procedure produced on the data it was applied to. A rule stated with
-  a comparator ("at least four of the seven") is procedure, and so are data versions and input sizes.
+  a comparator ("at least four of the seven", "a correlation exceeding 0.999", "greater than", "below") is procedure, and so are data versions and input sizes.
 - Results: a paragraph of procedure (two or more preparation steps or rules) that states no number.
 - Discussion and Conclusion: a precise number that no Methods or Results section states.
 
@@ -75,7 +75,8 @@ RM = _reader_metrics()
 
 NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 WORDNUM = r"one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|sixteen|twenty|thirty|sixty|hundred"
-COMPARATOR = re.compile(r"(?:at least|at most|fewer than|more than|less than|greater than|no more than|up to|over|"
+COMPARATOR = re.compile(r"(?:at least|at most|fewer than|more than|less than|greater than|higher than|lower than|"
+                        r"larger than|smaller than|exceed(?:s|ed|ing)?|no more than|up to|over|"
                         r"under|below|above|about|around|approximately|nearly|almost|roughly|~|≥|≤|<|>|=)\s*$",
                         re.IGNORECASE)
 MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
@@ -126,7 +127,7 @@ BENCH_STEP = re.compile(r"\b(?:incubat|wash|transferr|pellet|centrifug|stain|gro
                         re.IGNORECASE)
 CONDITIONS = {"range with a unit", "decimal percentage", "decimal value with a unit"}
 RULE = re.compile(r"\b(?:when|if|unless|whenever)\b[^.;]*\b(?:at least|at most|fewer than|more than|less than|below|"
-                  r"above)\b", re.IGNORECASE)
+                  r"above|greater than|higher than|lower than|exceed(?:s|ed|ing)?)\b", re.IGNORECASE)
 CITES = re.compile(r"\((?=[^()]*\b(?:1[89]|20)\d{2}[a-z]?\b)[^()]*(?:et al\.|[A-Z][\w'’-]+,?\s+(?:1[89]|20)\d{2})[^()]*\)|"
                    r"\[\d+(?:[,–-]\s*\d+)*\]|\\cite[tp]?\*?(?:\[[^\]]*\])*\{")
 PLANNED = re.compile(r"\b(?:will|would|planned|plans? to|underway|future)\b", re.IGNORECASE)

@@ -439,3 +439,12 @@ def test_data_in_a_controlled_access_archive_is_no_offer_on_request(tmp_path: Pa
     assert "controlled-access-accession" in checks["without"] and "request-only" not in checks["without"]
     assert "request-only" in checks["plain"]
     assert found(plain) and found(without)
+
+
+def test_a_rule_stated_with_a_comparator_verb_is_procedure_in_the_methods():
+    text = ("# T\n\n## Abstract\n\nIt works.\n\n## Results\n\nIt worked.\n\n## Methods\n\nVariables with a canonical correlation higher than 0.999 with either factor were "
+            "excluded from the model. Batches whose correlation exceeds 0.95 were merged. Genes below 10 counts were "
+            "removed.\nIn total, 14 of the 120 animals were excluded after leaving the plate.\n")
+    flagged = [c.quote for c in roles.check(text).candidates if c.direction == "results-in-methods"]
+    assert not any("0.999" in q or "0.95" in q or "below 10" in q for q in flagged)
+    assert any("14 of the 120" in q for q in flagged)
