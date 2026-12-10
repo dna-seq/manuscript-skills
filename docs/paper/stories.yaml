@@ -26,6 +26,18 @@ stories:
   - F35
   - F25
   left_out:
+  - finding: F64
+    where: another paper
+  - finding: F65
+    where: another paper
+  - finding: F66
+    where: another paper
+  - finding: F67
+    where: another paper
+  - finding: F68
+    where: another paper
+  - finding: F69
+    where: another paper
   - finding: F1
     where: supplement
   - finding: F2
@@ -210,6 +222,18 @@ stories:
   - F53
   - F54
   left_out:
+  - finding: F64
+    where: another paper
+  - finding: F65
+    where: another paper
+  - finding: F66
+    where: another paper
+  - finding: F67
+    where: another paper
+  - finding: F68
+    where: another paper
+  - finding: F69
+    where: another paper
   - finding: F3
     where: supplement
   - finding: F5
@@ -380,6 +404,12 @@ stories:
   - F11
   - F38
   - F62
+  - F64
+  - F65
+  - F66
+  - F67
+  - F68
+  - F69
   left_out:
   - finding: F1
     where: supplement
@@ -592,6 +622,12 @@ stories:
   - F28
   - F11
   - F38
+  - F64
+  - F65
+  - F66
+  - F67
+  - F68
+  - F69
   left_out:
   - finding: F3
     where: supplement
