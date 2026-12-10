@@ -1,0 +1,310 @@
+{
+  "flags": [
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "A1"
+      ],
+      "why": "No path of support leads from this root claim to the paper's own evidence."
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "A3"
+      ],
+      "why": "A novelty claim with no citation of the closest prior work under it."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A4",
+        "R7"
+      ],
+      "why": "Every line of evidence for this root claim passes through R7; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A5",
+        "R4"
+      ],
+      "why": "Every line of evidence for this root claim passes through R4; if it falls, the claim has none."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "A5",
+        "E11",
+        "E12",
+        "E13"
+      ],
+      "why": "The claim compares male daf-2, hermaphrodite daf-2, but no evidence under it measured hermaphrodite daf-2."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A5c",
+        "D12"
+      ],
+      "why": "Every line of evidence for this root claim passes through D12; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A6",
+        "R4"
+      ],
+      "why": "Every line of evidence for this root claim passes through R4; if it falls, the claim has none."
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "A7",
+        "E1",
+        "E14",
+        "E15",
+        "E2",
+        "E3",
+        "E4b",
+        "E5",
+        "E6a",
+        "E6b",
+        "E7",
+        "E9"
+      ],
+      "why": "A general claim whose evidence comes from one system (c. elegans daf-2(e1370))."
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "A8"
+      ],
+      "why": "No path of support leads from this root claim to the paper's own evidence."
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "A8"
+      ],
+      "why": "A novelty claim with no citation of the closest prior work under it."
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "I2",
+        "E1",
+        "E14",
+        "E15",
+        "E2",
+        "E3",
+        "E4b",
+        "E5",
+        "E9"
+      ],
+      "why": "A general claim whose evidence comes from one system (c. elegans daf-2(e1370))."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "R8",
+        "E16",
+        "E17",
+        "E18",
+        "E20",
+        "E21",
+        "E22"
+      ],
+      "why": "The claim compares male wild type, male daf-16, male daf-2 daf-16, male daf-2, but no evidence under it measured male daf-2."
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "S4",
+        "E1",
+        "E2",
+        "E3",
+        "E6a",
+        "E6b",
+        "E7",
+        "E9"
+      ],
+      "why": "A general claim whose evidence comes from one system (c. elegans daf-2(e1370))."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "D7",
+        "CI15",
+        "CI9"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "D12",
+        "E10"
+      ],
+      "why": "A general claim whose evidence comes from one system (c. elegans daf-2(e1370))."
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "D12b",
+        "E10"
+      ],
+      "why": "A general claim whose evidence comes from one system (c. elegans daf-2(e1370))."
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "D14"
+      ],
+      "why": "A novelty claim with no citation of the closest prior work under it."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "S2",
+        "R6"
+      ],
+      "why": "Every line of evidence for this root claim passes through R6; if it falls, the claim has none."
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "S2",
+        "E14",
+        "E15"
+      ],
+      "why": "A general claim whose evidence comes from one system (c. elegans daf-2(e1370))."
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "S3"
+      ],
+      "why": "No path of support leads from this root claim to the paper's own evidence."
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "S3"
+      ],
+      "why": "A novelty claim with no citation of the closest prior work under it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "CI14",
+        "AS2"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "CI9",
+        "A3"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "X1",
+        "R8"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "X2",
+        "R8"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "X3",
+        "R8"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "X4",
+        "R8"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "CI9",
+        "S1"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E1",
+        "E2",
+        "R3",
+        "T1"
+      ],
+      "why": "'male daf-2 lifespan relative to male wild type' is given as 4 fold (T1, R3) and as 408.3 % (median) (E1) and as 360.3 % (mean) (E2)."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "CI8",
+        "E4b",
+        "I1"
+      ],
+      "why": "'hermaphrodite daf-2 lifespan relative to hermaphrodite wild type' is given as 2 fold (I1, CI8) and as 153.1 % (mean) (E4b)."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E6a",
+        "E6b",
+        "R1"
+      ],
+      "why": "'male daf-2 lifespan relative to hermaphrodite daf-2' is given as 2 fold (R1) and as 506.9 % (median) (E6a) and as 310.7 % (mean) (E6b)."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E20",
+        "E8"
+      ],
+      "why": "'male wild type median lifespan' is given as 18 days (E8) and as 19 days (E20)."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "E8"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "CI5"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "CI7"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    }
+  ]
+}

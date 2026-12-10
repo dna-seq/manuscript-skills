@@ -38,7 +38,41 @@ the referee's main framing point that the panel missed, from the paper's own wor
 reader raised. The map builder found the method's fields fit biology better than software papers (evidence
 "reported but not shown" has no field; group names drive the one-sided flag), which is where the noise came from.
 
-### A1 (daf-2 males)
+### A1 (daf-2 males), 2026-12-10
 
-Not built: Opus 5.5's safeguards stopped the mapping agent ("can sometimes flag biology-research-adjacent work",
-detail `[bio]`). Waiting on the maintainer's word on another model for the biology papers.
+Opus 5.5's safeguards stopped the first mapping agent ("can sometimes flag biology-research-adjacent work", detail
+`[bio]`) after it had written 83 nodes and no links; that partial file was committed with A3's result. The map was
+then built on Fable 5.2 (D12), which read the partial file, kept the nodes it agreed with and wrote all the links,
+so this map is not wholly independent of the first attempt. 91 nodes, 100 links, 13 roots, median depth 3, deepest 6.
+`check` gave 35 flags, judged against `../A1/score.md`:
+
+| Judgement | Flags | Which |
+|---|---|---|
+| Hit, a referee item the panel caught only partly | 3 items | R1.4 ("unstudied" against the paper's own "Gems and Riddle, who first identified the sex-dependent lifespan effects", the referee's very point); R3.1 (germline-ablated daf-2 hermaphrodites cited as living "to a level comparable to our mutant males", against "unprecedented"); R3.2 (the FOXO dependence rests on one double-mutant experiment) |
+| Hit, a referee item the panel caught | 12 | R1.1a (lipids "male-specific" from males only), R2.1 (six general claims from one allele), R1.2 (lipids as cause, two claims on one staining result), R3.3 (the "canonical twofold" against a 153 % mean and medians of 14.5 and 14 days), the healthspan claim on two day-10 tests |
+| New and right, no referee raised it | 9 | the paper's own hazard ratio (1.34, P=0.04) and late-survival tests against "generally comparable"; "Twice as Long" against 506.9 %; the wild-type male median 18 days in Figure 1 and 19 in Figure 4 (two cohorts under an appended curve); "new framework" and "new blueprint" with nothing under them; oocytes as the signal's source from two citations |
+| Noise | 11 of 35 (31 %) | three repeats of one point (one attack flag per statistic); "fourfold" against 408 % (format); three unlinked nodes; a background claim flagged unsupported; three flags whose point a counted flag already makes |
+
+### Verdict against the pass mark
+
+**Passed**: 5 referee items the panel missed or caught only partly (2 in A3, 3 in A1; the mark was 3), and 23 of
+66 flags noise (35 %; the mark was under half). Three things weaken it:
+
+- The judge is the lead, who knew the scores; a second, blind judge has not checked the matches.
+- Four of the five hits are items the panel had caught in part; the maps raised them sharper (the paper's own words
+  against its claim), not from nothing. Only A3's R1.1 was missed outright.
+- A1's map was built partly on the first, stopped attempt.
+
+What the maps did that the panel did not: they set the paper's own sentences against its claims (a cited result
+against "unprecedented", a caveat against "general-purpose", a statistic against "comparable") and caught number
+conflicts no reader raised. What they cannot do: anything that needs the field (A3's Cellpose-SAM modes, A1's fatty-
+acid barrier), which no structure shows.
+
+### What the map builders found hard (to fix before a next round)
+
+- `design` sits on the evidence node, but whether a measurement is an intervention depends on the claim; it belongs
+  on the link, or `causal-from-observation` misses the plainest causal question (A1's lipids).
+- `quantity` compares strings; it needs a number and a unit to compare "fourfold" with 408 %.
+- Evidence "reported but never shown" (no figure, table or number) has no field.
+- A non-root claim that carries others with nothing under it (A1's "110-day ceiling") is not flagged.
+- One attack per statistic floods the flags; one point should be one flag.
