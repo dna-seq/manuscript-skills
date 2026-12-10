@@ -6,12 +6,13 @@ heading `## RM<n> — <title>` with its state and its owner under it, which the 
 
 ## RM8 — the benchmark runs for the paper
 
-**State:** waits until 2026-12-11
+**State:** in progress (D8, 2026-12-10)
 **Owner:** lead
 
 The paper's story is S5 (Anton, desk #157): the plugin, with a benchmark as its evaluation. Claims 7 to 10 of
 `docs/paper/CLAIMS.md` need runs of the integrity check and the referee panel on papers from
 `docs/paper/benchmark/candidates.yaml` (open review, retractions, resisted-but-useful), each read blind and scored
 against its public reviews or notice like the A3 pilot, one paper at a time with each score reported before the next.
-Anton (648201321): wait until Friday, when an account's week resets, "otherwise we will burn week limits". The draft
-from the locked outline waits with them. Before starting, check the quota and say so in the chat.
+Started 2026-12-10 on Anton's word (D8): each run by a fresh agent that knows nothing of the others, then
+manuscript-retro on it and the skills fixed, and each miss sorted into the referee's taste or a check the skills
+lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). The draft from the locked outline follows.

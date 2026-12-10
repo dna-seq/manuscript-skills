@@ -66,3 +66,12 @@ papers).
 "I think we should wait until friday when at least one of our accounts will reset, otherwise we will burn week
 limits" (648201321). The runs and the draft are RM8, waiting until 2026-12-11; the quota is checked before the first.
 Rejected: starting them now, on an account at 98 % of its week.
+
+## D8 — The benchmark runs start now, each followed by a retro and fixes (2026-12-10)
+
+In this session: "I think I switched account and have credits, do the benchmarks, after each run use retrospective
+skill and update the plugin skills". Each run is fresh ("Each run should be fresh without knowing previos context"),
+each miss against the referees is sorted into the referee's taste or a check the skills lack ("check what our of
+reviwers fededback we missed and seee if it is just human tastes or our mistake"), and the skills lose their history:
+"do not do changelog like content inside skills, we have repo for code revisions, so cut all 'after decison on xxxx we
+do yyy' if such phrases exist than also make things in order". Supersedes D7's wait. Rejected: waiting for Friday.
