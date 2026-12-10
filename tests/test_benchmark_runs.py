@@ -519,3 +519,29 @@ def test_each_report_line_quotes_its_passage_or_says_where_it_looked(tmp_path: P
     assert "**No code link.** (Minor) Looked for in: Code availability; Methods." in report
     doc = json.loads((run / "manuscript-integrity-check/findings.json").read_text(encoding="utf-8"))
     assert all(record["evidence"][0]["quote"] in report for record in doc["findings"])
+
+
+style_profile = _load("style_profile_bench", ROOT / "skills/manuscript-deslop/scripts/style_profile.py")
+
+
+def test_list_items_are_paragraphs_and_a_thin_spread_over_a_list_is_no_run():
+    items = []
+    for n in range(1, 16):
+        lead = "Moreover, the" if n in (2, 7, 12) else "The"
+        items.append(f"{n}. {lead} count in table {n} differs from the text by one sample in the cohort.")
+    report = "## What to fix\n\n" + "\n".join(items) + "\n"
+    smells, kobak = style_profile.load_smells(), style_profile.load_kobak()
+    doc = style_profile.profile_text(report, False, smells, kobak, report=True)
+    assert len(doc["paragraphs"]) == 15 and all(p.get("list") == 1 for p in doc["paragraphs"])
+    used = {sid for p in doc["paragraphs"] for sid in p["hits"]}
+    assert used, "the connector is still counted in its own item"
+    assert style_profile.clusters(doc, None) == []
+    # The same three uses in prose paragraphs under one heading are a run.
+    prose = "## What to fix\n\n" + "\n\n".join(i.split(". ", 1)[1] for i in items) + "\n"
+    doc = style_profile.profile_text(prose, False, smells, kobak, report=True)
+    assert style_profile.clusters(doc, None)
+    # A list where most items carry it is a habit.
+    dense = "## What to fix\n\n" + "\n".join(f"{n}. Moreover, the count in table {n} differs from the text by one."
+                                                 for n in range(1, 7)) + "\n"
+    doc = style_profile.profile_text(dense, False, smells, kobak, report=True)
+    assert style_profile.clusters(doc, None)
