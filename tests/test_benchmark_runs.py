@@ -1132,3 +1132,22 @@ def test_b1_a_concern_about_the_papers_own_cited_prior_studies_makes_no_novelty_
         assert cue(claim) is not None, claim
     # The last one is caught by its own words, not by "prior studies".
     assert cue("Prior studies (Kidd et al.) report the same, so the work is incremental.").group(0) == "incremental"
+
+
+def test_an_author_year_paper_with_a_numbered_list_is_not_read_as_numbered():
+    lines = ["# T", "", "## Results", "",
+             "Synthetase variants cause disease (Antonellis and Green 2008; Kuo and Antonellis 2020).",
+             "A second sentence cites (Smith 2019) and mentions isoform [2] of the protein.", "",
+             "## References", "",
+             "1. Antonellis, A., and E. D. Green. 2008. The role of synthetases. Annu Rev 9: 87.",
+             "2. Kuo, M. E., and A. Antonellis. 2020. Ubiquitously expressed proteins. Trends 36: 1.",
+             "3. Smith, J. 2019. A paper. Journal 1: 2."]
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "p.md"
+        path.write_text("\n".join(lines).replace("Antonellis and Green", "Antonellis\u2010Green and Green"), encoding="utf-8")
+        found = scan.scan(path, False, False)
+    findings = found["findings"] if isinstance(found, dict) else getattr(found, "findings", found)
+    messages = [f["message"] if isinstance(f, dict) else f.message for f in findings]
+    assert not any("never cited" in m for m in messages)
+    assert not any("is never cited in the text: no citation names" in m for m in messages)

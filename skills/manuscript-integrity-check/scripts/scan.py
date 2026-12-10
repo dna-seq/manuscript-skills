@@ -1272,6 +1272,9 @@ def _author_year_citations(group: str, whole: bool = False) -> list[tuple[str, s
     return out
 
 
+UNICODE_HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u00ad": ""})
+
+
 def _name_words(name: str) -> list[str]:
     """A name's folded words without particles: 'van der Berg' -> ['berg'], 'Tandy-Connor' -> ['tandy', 'connor']."""
     return [w for w in _fold(name).split() if w not in NAME_PARTICLES]
@@ -1391,6 +1394,7 @@ def _citation_consistency(body: list[tuple[int, str]], refs: list[Reference]) ->
     cited_surnames: set[str] = set()
     narrative: set[str] = set()  # "Shenhar et al. (2025)": counts as citing once the text cites by author and year
     for i, line in body:
+        line = line.translate(UNICODE_HYPHENS)  # "Charbit‐Henrion" (U+2010) reads as "Charbit-Henrion"
         for m in NARRATIVE_CITE_RE.finditer(line):
             narrative |= set(_name_words(m.group(1)))
         groups = [(g.group(1), g.start(), g.end(), False) for g in PAREN_GROUP_RE.finditer(line)]
@@ -1419,6 +1423,9 @@ def _citation_consistency(body: list[tuple[int, str]], refs: list[Reference]) ->
                                 f"and year.",
                         why="Readers cannot find the work it points to.",
                         suggestion="Add the entry, with its DOI, or correct the citation."), line, start, end))
+    author_year = sum(1 for f in out if "in-text citation" in f.message) + len(cited_surnames)
+    if numbered and author_year >= len(set(cited_numbers)):
+        numbered = False  # the text cites by author and year; its few bracketed numbers are no citation style
     if numbered:
         return out + _numbered_list_findings(cited_numbers, refs)
     if cited_numbers and max(cited_numbers) > len(refs):
