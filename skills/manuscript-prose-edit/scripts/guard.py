@@ -113,7 +113,10 @@ three content words and a Dice similarity of 0.25; the Introduction and the back
 body). It fails when the summary claims more than every one of them (a higher rung on either ladder, or generality
 wording) or leaves out a scope, limiting word, null result or evidence status that the closest one states (when that
 one is 0.4 similar or more, and the summary part does not state it in another sentence). A title that names a topic
-claims nothing and is skipped. Summary sentences no body sentence is close to are listed, never failed.
+claims nothing and is skipped. Summary sentences no body sentence is close to are listed, never failed. In a paper
+with a Results part, a summary sentence whose close body sentences all lie outside it (the Discussion, the Methods)
+or report no measurement or finding there (a resource's description of what it offers) is listed under `no_result`
+as resting on no result, with the closest body sentence; it is listed, never failed.
 
 Moved text (`--moved-to FILE`, once per file): a sentence of BEFORE found in FILE is moved, not deleted (alignment
 `moved_to_other_file`); one changed on the way is compared with its copy there (`after_file`, with `after_line` in
@@ -2161,6 +2164,27 @@ def _strong_words(sentence: str) -> list[str]:
     return seen
 
 
+# The parts of the body that report results; a summary claim resting only on sentences elsewhere (the Discussion, the
+# Methods, a resource's description of its features) rests on no result. A paper with no such heading is not judged.
+RESULTS_PART = re.compile(r"^(?:results?|findings|results and discussion|experiments?|experimental results|"
+                          r"evaluation|validation|benchmark(?:s|ing)?|use cases?|applications?|case stud(?:y|ies))\b",
+                          re.IGNORECASE)
+# A sentence that reports what was measured or found, not what a tool offers: a statistic, a comparison, a finding
+# verb in the past tense, or a number with a unit of outcome.
+RESULT_CUE = re.compile(
+    r"\b(?:p|r|rho|n|HR|OR|RR|AUC|AUROC|CI|F1)\s*[=<>≤≥]|\bsignificant(?:ly)?\b|\d\s*(?:%|-fold|fold\b)"
+    r"|\b(?:showed|shown|revealed|found|observed|detected|identified|confirmed|demonstrated|yielded|achieved|reached|"
+    r"outperformed|improved|reduced|increased|decreased|correlated|associated|enriched|predicted|reproduced|"
+    r"recovered|validated|measured)\b|\b(?:higher|lower|better|worse|faster|slower|more|fewer|less) than\b",
+    re.IGNORECASE)
+
+
+def _reports_result(b: Sentence, title: Optional[str]) -> bool:
+    """A body sentence in a Results part that reports a result: under a Results-like heading, with a result's cue."""
+    top = _top_section(b, title) or ""
+    return bool(RESULTS_PART.match(_heading_key(top))) and bool(RESULT_CUE.search(b.text))
+
+
 def summary_check(text: str) -> dict[str, object]:
     """Each sentence of the title, the Abstract and the Conclusions against the body sentences closest to it: a claim
     stronger or more general than every one of them, or a scope, limit, null result or evidence status that the
@@ -2180,6 +2204,8 @@ def summary_check(text: str) -> dict[str, object]:
         stated[key] = (stated.get(key, "") + " " + x.text).strip()
     findings: list[dict[str, object]] = []
     unmatched: list[dict[str, object]] = []
+    no_result: list[dict[str, object]] = []
+    has_results = any(RESULTS_PART.match(_heading_key(_top_section(b, title) or "")) for b in body)
     pair = Group([0], [0], "changed")
     stems = {id(x): frozenset(_stem(w) for w in x.words) for x in summary + body}  # "tumours" meets "tumour"
     for x in summary:
@@ -2202,6 +2228,11 @@ def summary_check(text: str) -> dict[str, object]:
         if part == "title" and not (TITLE_VERB.search(x.text) or _ladder(x.text, CAUSAL)
                                     or _ladder(x.text, EVIDENTIAL)):
             continue
+        if has_results and not any(_reports_result(b, title) for b in matches):
+            # Every body sentence about the same thing restates, describes or interprets: none reports a result.
+            no_result.append({"part": part, "section": x.section, "line": x.line, "sentence": x.text,
+                              "strong_words": _strong_words(x.text), "body_section": matches[0].section,
+                              "body_line": matches[0].line, "body_sentence": matches[0].text})
         for f in against[0]:
             kind = str(f["kind"])
             if kind in RAISING and supported or kind not in RAISING and not close:
@@ -2223,8 +2254,8 @@ def summary_check(text: str) -> dict[str, object]:
                              "removed": f["removed"], "added": f["added"], "strength_summary": f["strength_after"],
                              "strength_body": f["strength_before"]})
     return {"mode": "summary", "title": title, "summary_sentences": len(summary), "body_sentences": len(body),
-            "findings": findings, "unmatched": unmatched,
-            "summary": {"findings": len(findings), "unmatched": len(unmatched),
+            "findings": findings, "unmatched": unmatched, "no_result": no_result,
+            "summary": {"findings": len(findings), "unmatched": len(unmatched), "no_result": len(no_result),
                         "by_kind": dict(Counter(str(f["kind"]) for f in findings))}}
 
 
@@ -2885,7 +2916,12 @@ def summary_markdown(report: dict[str, object]) -> str:
                   "Introduction and the back matter are neither)."
                   + (f" {_upper_first(_count_word(len(unmatched), 'summary sentence has', 'summary sentences have'))}"
                      f" no close body sentence and {'is' if len(unmatched) == 1 else 'are'} listed at the end."
-                     if unmatched else ""), ""]
+                     if unmatched else "")
+                  + (f" {_upper_first(_count_word(len(report.get('no_result') or []), 'summary sentence rests', 'summary sentences rest'))}"  # type: ignore[arg-type]
+                     " on no result: the body sentences close to "
+                     f"{'it' if len(report.get('no_result') or []) == 1 else 'them'} lie outside the Results or "  # type: ignore[arg-type]
+                     "report no measurement or finding."
+                     if report.get("no_result") else ""), ""]
     for heading, group in (("Claims stronger than the body", stronger),
                            ("Limits the body states that the summary leaves out", left_out)):
         if not group:
@@ -2899,6 +2935,19 @@ def summary_markdown(report: dict[str, object]) -> str:
                       f"{excerpt(f['body_sentence'], f['removed'])}" if f["body_sentence"] else
                       "  - The body: no sentence about the same thing states it; the body sentences it shares words "
                       "with say less."]
+        lines.append("")
+    no_result: list[dict[str, object]] = report.get("no_result") or []  # type: ignore[assignment]
+    if no_result:
+        lines += ["## Summary sentences that rest on no result", "",
+                  "Every body sentence close to these lies outside the Results, or restates, describes or interprets "
+                  "without reporting a measurement or a finding. Show the result each claims in the Results, or say "
+                  "it as a description or an aim rather than a finding.", ""]
+        for u in no_result:
+            body = {"section": u["body_section"]}
+            lines += [f"- In {_summary_place(u, title)}: {excerpt(u['sentence'])}"
+                      + (f" Strong words: {', '.join(u['strong_words'])}." if u.get("strong_words") else ""),
+                      f"  - The closest body sentence, in {_section(body, title)} (line {u['body_line']}): "
+                      f"{excerpt(u['body_sentence'])}"]
         lines.append("")
     if unmatched:
         lines += ["## Summary sentences with no close body sentence", "",

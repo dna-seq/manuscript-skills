@@ -796,3 +796,42 @@ def test_a5_numbered_entries_never_cited_and_citations_past_the_list_are_listed(
     assert said == ["Reference 10 is never cited in the text: no citation names [10] or a range that holds it."]
     said = citations(NUMBERED.format(late=", 12"))
     assert any("The text cites [12], which the reference list lacks: it numbers 1 to 10." in m for m in said)
+
+
+RESTS = """# Tool X: a resource for tumour data
+
+## Abstract
+
+Tool X integrates tumour proteomics cohorts into one portal. An assistant layer helps users interpret the tumour
+analysis outputs. High MCM7 tumour expression predicts poor survival in the proteomics cohort.
+
+## Results
+
+### Overview
+
+Tool X provides an assistant layer that helps users interpret the tumour analysis outputs in the portal.
+Tool X integrates eleven tumour proteomics cohorts into one portal with harmonised clinical variables.
+
+### Survival
+
+High MCM7 tumour expression was associated with poor survival in the proteomics cohort (p = 0.011).
+
+## Discussion
+
+The portal could serve many tumour types later.
+"""
+
+
+def test_a5_a_summary_claim_resting_only_on_descriptions_is_listed_as_resting_on_no_result():
+    guard = _load("guard_bench", ROOT / "skills/manuscript-prose-edit/scripts/guard.py")
+    report = guard.summary_check(RESTS)
+    rests = {u["sentence"]: u for u in report["no_result"]}
+    assert "An assistant layer helps users interpret the tumour analysis outputs." in rests
+    assert rests["An assistant layer helps users interpret the tumour analysis outputs."]["body_sentence"].startswith(
+        "Tool X provides an assistant layer")
+    # The survival claim rests on a result in the Results.
+    assert not any("MCM7" in s for s in rests)
+    md = guard.summary_markdown(report)
+    assert "## Summary sentences that rest on no result" in md and "The closest body sentence" in md
+    # A paper without a Results part is not judged this way.
+    assert guard.summary_check(RESTS.replace("## Results", "## Features"))["no_result"] == []
