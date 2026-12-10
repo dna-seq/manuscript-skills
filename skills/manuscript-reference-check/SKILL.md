@@ -146,8 +146,14 @@ Follow [claim-support.md](references/claim-support.md). In short:
    Send every `confirmed` on a load-bearing claim to one batched skeptic subagent whose default is reject; a
    `rejected` stands only after a second independent search of the source finds no support; `partial` and
    `blocked` need neither. Start these subagents yourself: they are part of this check, and the user need not ask
-   for them. A delegated stage that cannot start agents hands the skeptic's brief back to the coordinator, which
-   starts it. Only where the host cannot start agents at all, do both readings in-context, record them as one
+   for them. Build the skeptic's workspace and brief with `uv run --script scripts/skeptic.py build claims.yaml
+   --work RUN/manuscript-reference-check --cache-dir RUN/manuscript-reference-check/sources` (the confirmed and
+   rejected claims, each source's text, the instructions from claim-support.md, the workspace's absolute path),
+   start it with the command it prints, and read its answers back with `skeptic.py apply claims.yaml
+   WORKSPACE/skeptic.json`. Then run support.py again and quote its outcome counts in the report (`outcomes`:
+   supported, partly supported, not supported, could not be checked, the skeptic's stricter outcome counted);
+   never count them by hand. A delegated stage that cannot start agents hands the skeptic's brief back to the
+   coordinator, which starts it. Only where the host cannot start agents at all, do both readings in-context, record them as one
    agent and say in the report that the second reading is not independent
    ([claim-support.md](references/claim-support.md#the-reading-and-a-skeptic-for-what-matters)).
 5. **Name the traps:** a review cited for a primary study's number, a borrowed number that differs from the
@@ -231,6 +237,8 @@ optional suggestion is `info`; a check the scan could not run is `unknown`. Coun
   support.py reads and adds to it.
 - `scripts/support.py`: the mechanical quote, number and polarity gate for claim support, with optional
   open-access fetching (PEP 723; `uv run --script`; exit codes in part 2, step 3).
+- `scripts/skeptic.py`: the skeptic's workspace and brief (`build`), and its answers written back into the claims
+  file as `skeptic_outcome` (`apply`).
 - `scripts/sample_claims.py`: the seeded random sample of the cited sentences the priority claims left out,
   as a claims file whose outcomes support.py turns into an estimate for the unchecked rest; `--all` lists every
   cited sentence instead.

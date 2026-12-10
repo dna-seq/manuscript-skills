@@ -51,6 +51,10 @@ A claims file written by sample_claims.py (a seeded random sample of the cited s
 take) carries a `sample` block; once each sampled claim has the reading's `outcome`, the report gives the share not
 fully supported, its 95% interval and what that means for the cited sentences nobody checked.
 
+Once the reading has recorded each claim's `outcome` (and skeptic.py its `skeptic_outcome`), the report counts the
+claims by outcome in the report's words (supported, partly supported, not supported, could not be checked), at the
+skeptic's outcome where it is stricter, in the JSON's `outcomes` and under "The reading's outcomes".
+
 Exit codes: 0 every quote located with no flag; 1 at least one claim flagged (quote_not_found,
 polarity_mismatch, numbers_missing) or a source that hides text for AI systems; 2 usage error or malformed claims
 file; 3 nothing flagged, but at least one source was unavailable, so the run cannot be called clean.
@@ -90,6 +94,11 @@ FLAGGED = {"quote_not_found", "polarity_mismatch", "numbers_missing"}
 PRIORITIES = {"load-bearing", "abstract", "borrowed-number", "first-only", "other", "sample"}
 # The reading's outcome of a claim (references/claim-support.md), recorded by the agent; the script never sets it.
 OUTCOMES = ("confirmed", "partial", "rejected", "blocked")
+# Each outcome in the report's words (claim-support.md, Outcomes), and how strict it is: a skeptic's outcome stricter
+# than the reading's is the one reported unless a passage it missed settles the claim.
+OUTCOME_WORDS = {"confirmed": "supported", "partial": "partly supported", "rejected": "not supported",
+                 "blocked": "could not be checked"}
+STRICTNESS = {"confirmed": 0, "partial": 1, "rejected": 2}
 MIN_QUOTE_CHARS = 30
 
 
@@ -903,6 +912,7 @@ class ClaimIn(BaseModel):
     source: Optional[str] = None
     priority: Optional[str] = None
     outcome: Optional[str] = None  # confirmed | partial | rejected | blocked, after the reading
+    skeptic_outcome: Optional[str] = None  # the skeptic's outcome, when it read this claim (skeptic.py)
 
     @field_validator("id", "location", "reference", "source", mode="before")
     @classmethod
@@ -923,7 +933,7 @@ class ClaimIn(BaseModel):
             raise ValueError(f"must be one of {', '.join(sorted(PRIORITIES))}")
         return value
 
-    @field_validator("outcome")
+    @field_validator("outcome", "skeptic_outcome")
     @classmethod
     def _known_outcome(cls, value: Optional[str]) -> Optional[str]:
         if value is not None and value not in OUTCOMES:
@@ -993,6 +1003,7 @@ class ClaimResult(BaseModel):
     claim: str
     priority: Optional[str] = None
     outcome: Optional[str] = None
+    skeptic_outcome: Optional[str] = None
     status: str
     flags: list[str] = []
     quote: Optional[str] = None
@@ -1009,7 +1020,8 @@ class ClaimResult(BaseModel):
 
 def check_claim(claim: ClaimIn, text: Optional[str], source: SourceInfo) -> ClaimResult:
     result = ClaimResult(id=claim.id, location=claim.location, reference=claim.reference, claim=claim.claim,
-                         priority=claim.priority, outcome=claim.outcome, status="quote_located", quote=claim.quote,
+                         priority=claim.priority, outcome=claim.outcome, skeptic_outcome=claim.skeptic_outcome,
+                         status="quote_located", quote=claim.quote,
                          source=source)
     if text is not None:
         source.characters = len(text)
@@ -1064,6 +1076,9 @@ class SupportReport(BaseModel):
     online: bool
     cache_dir: str
     summary: dict[str, int]
+    # The reading's outcomes counted from the claims file: {counts (in the report's words), unrated, skeptic_stricter,
+    # sentence}, for the report to quote.
+    outcomes: dict[str, Any] = {}
     results: list[ClaimResult]
     sample: Optional[dict[str, Any]] = None  # the random sample's estimate for the unchecked cited sentences
     note: str = ("Mechanical checks only. A located quote does not show that the source supports the claim, and no "
@@ -1201,7 +1216,33 @@ def run(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True,
     summary["sources_read"] = len({r.source.given for r in results if r.source.characters})
     meta = sample_meta(claims_path)
     return SupportReport(claims_file=str(claims_path), online=online, cache_dir=str(cache_dir), summary=summary,
+                         outcomes=outcome_counts(results),
                          results=results, sample=estimate(meta, results) if meta else None)
+
+
+def final_outcome(r: "ClaimResult") -> Optional[str]:
+    """The reading's outcome, or the skeptic's where it is stricter (claim-support.md: report the stricter outcome
+    unless a passage the skeptic missed settles the claim; then record that outcome as the reading's)."""
+    mine, theirs = r.outcome, r.skeptic_outcome
+    if mine in STRICTNESS and theirs in STRICTNESS and STRICTNESS[theirs] > STRICTNESS[mine]:
+        return theirs
+    return mine
+
+
+def outcome_counts(results: list["ClaimResult"]) -> dict[str, Any]:
+    """How many claims had each outcome, counted from the claims file (the skeptic's where stricter), in the report's
+    words, for the report to quote rather than count by hand."""
+    finals = [final_outcome(r) for r in results]
+    counts = {OUTCOME_WORDS[o]: sum(f == o for f in finals) for o in OUTCOMES}
+    unrated = [r.id for r, f in zip(results, finals) if f is None]
+    stricter = [{"id": r.id, "reading": r.outcome, "skeptic": r.skeptic_outcome} for r, f in zip(results, finals)
+                if f != r.outcome]
+    rated = len(results) - len(unrated)
+    sentence = (f"Of the {_plural(rated, 'claim', 'claims')} read, " + ", ".join(f"{n} {w}" for w, n in counts.items())
+                + "." if rated else "No claim has an outcome yet.")
+    if unrated:
+        sentence += f" {_plural(len(unrated), 'claim has', 'claims have')} no outcome yet ({_listed(unrated)})."
+    return {"counts": counts, "unrated": unrated, "skeptic_stricter": stricter, "sentence": sentence}
 
 
 def exit_code(report: SupportReport) -> int:
@@ -1380,6 +1421,16 @@ def to_markdown(report: SupportReport) -> str:
     counts = [f"For {_plural(s[k], 'claim', 'claims')}, {STATUS_SUMMARY[k]}." for k in
               ("quote_located", "numbers_missing", "polarity_mismatch", "quote_not_found", "source_unavailable") if s[k]]
     out += [" ".join(counts), ""]
+    o = report.outcomes
+    if o and len(o["unrated"]) < s["claims"]:  # once the reading has recorded outcomes
+        out += ["## The reading's outcomes", "", o["sentence"]]
+    if o and o["skeptic_stricter"]:
+        out.append("These count at the skeptic's stricter outcome, not the reading's: "
+                   + "; ".join(f"{x['id']} ({OUTCOME_WORDS[x['skeptic']]}, the reading said "
+                               f"{OUTCOME_WORDS[x['reading']]})" for x in o["skeptic_stricter"])
+                   + ". Where a passage the skeptic missed settles a claim, record that as the claim's outcome and "
+                   "drop its skeptic_outcome.")
+    out.append("")
     if s.get("sources_hiding_text_for_ai"):
         out += [f"{_plural(s['sources_hiding_text_for_ai'], 'source hides', 'sources hide')} text addressed to AI "
                 "systems in invisible characters; the claims citing them say where. The check did not act on it.", ""]

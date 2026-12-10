@@ -666,3 +666,61 @@ def test_a5_a_finding_dropped_before_the_defence_stays_dropped_whatever_the_seat
     [f] = [f for f in json.loads((work / "findings.adjudicated.json").read_text())["findings"] if f["id"] == "FP-3"]
     assert f["route"] == "dropped" and f["drop_reason"].startswith("fairness filter")
     assert f["route_proposed_by_seat"] == "fixable-in-text"
+
+
+def test_a5_the_reference_skeptic_gets_a_built_workspace_and_its_outcomes_are_counted(tmp_path: Path):
+    import json
+    import yaml
+    from typer.testing import CliRunner
+    skeptic = _load("skeptic_bench", ROOT / "skills/manuscript-reference-check/scripts/skeptic.py")
+    support = _load("support_bench", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    work = tmp_path / "RUN" / "manuscript-reference-check"
+    (work / "src").mkdir(parents=True)
+    (work / "src" / "a.txt").write_text("Imatinib response was 80% in the trial cohort of 147 patients.",
+                                        encoding="utf-8")
+    long_text = ("Filler sentence about something else. " * 600 + "Resistance arose through secondary KIT mutations. "
+                 + "More filler on other topics. " * 600)
+    (work / "src" / "b.txt").write_text(long_text, encoding="utf-8")
+    (work / "src" / "c.txt").write_text("A study of colorectal cancer.", encoding="utf-8")
+    claims = work / "claims.yaml"
+    claims.write_text(yaml.safe_dump({"sources_dir": "src", "claims": [
+        {"id": "C1", "location": "Introduction", "claim": "Most patients respond to imatinib [1].", "reference": "1",
+         "quote": "Imatinib response was 80%", "source": "a.txt", "outcome": "confirmed"},
+        {"id": "C2", "location": "Introduction", "claim": "Resistance comes from KIT mutations [2].", "reference": "2",
+         "quote": "Resistance arose through secondary KIT mutations.", "source": "b.txt", "outcome": "confirmed",
+         "priority": "load-bearing"},
+        {"id": "C3", "location": "Discussion", "claim": "GIST is common [3].", "reference": "3",
+         "quote": "A study of colorectal cancer.", "source": "c.txt", "outcome": "rejected"},
+        {"id": "C4", "location": "Discussion", "claim": "Framing [3].", "reference": "3",
+         "quote": "A study of colorectal cancer.", "source": "c.txt", "outcome": "confirmed", "priority": "other"},
+    ]}), encoding="utf-8")
+    runner = CliRunner()
+    built = runner.invoke(skeptic.app, ["build", str(claims), "--work", str(work)])
+    assert built.exit_code == 0, built.output
+    out = json.loads(built.output)
+    ws = Path(out["workspace"])
+    assert ws == (work / "skeptic").resolve() and out["claims"] == ["C1", "C2", "C3"]  # C4 is priority other
+    listed = yaml.safe_load((ws / "claims.yaml").read_text())["claims"]
+    assert [c["asked"] for c in listed] == ["confirm", "confirm", "search the whole source"]
+    assert not any("quote" in c or "outcome" in c for c in listed)  # never why the passage was chosen
+    assert len((ws / "sources" / "C2.txt").read_text()) < len(long_text) // 4  # the passage with its context
+    assert "secondary KIT mutations" in (ws / "sources" / "C2.txt").read_text()
+    brief = Path(out["brief"]).read_text()
+    assert Path(out["brief"]).parent == work.resolve() / "briefs" and str(ws.as_posix()) in brief
+    assert "Default to `rejected`" in brief and "second independent search" in brief
+    assert sorted(p.name for p in ws.iterdir()) == ["README.md", "claims.yaml", "sources"]
+    # A second build makes a fresh workspace, never the first again.
+    again = json.loads(runner.invoke(skeptic.app, ["build", str(claims), "--work", str(work)]).output)
+    assert again["workspace"].endswith("skeptic.2") and again["brief"].endswith("skeptic.2.md")
+
+    (ws / "skeptic.json").write_text(json.dumps([{"id": "C1", "outcome": "partial"}, {"id": "C2", "outcome": "confirmed"},
+                                                 {"id": "C3", "outcome": "rejected"}]), encoding="utf-8")
+    assert runner.invoke(skeptic.app, ["apply", str(claims), str(ws / "skeptic.json")]).exit_code == 0
+    report = support.run(claims, False, tmp_path / "cache", shared=False)
+    assert report.outcomes["counts"] == {"supported": 2, "partly supported": 1, "not supported": 1,
+                                         "could not be checked": 0}
+    assert report.outcomes["skeptic_stricter"] == [{"id": "C1", "reading": "confirmed", "skeptic": "partial"}]
+    md = support.to_markdown(report)
+    assert "Of the 4 claims read, 2 supported, 1 partly supported, 1 not supported, 0 could not be checked." in md
+    assert "C1 (partly supported, the reading said supported)" in md
+    assert json.loads(report.model_dump_json())["outcomes"]["counts"]["partly supported"] == 1
