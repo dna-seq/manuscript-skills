@@ -6,6 +6,16 @@
 
     uv run --script stage_findings.py ITEMS.yaml [MORE.yaml ...] --run RUN --skill SKILL --paper PAPER.md \\
         [--head HEAD.md] [--tail TAIL.md] [--heading "## Part 2: what to fix, in order"]
+    uv run --script stage_findings.py add ITEMS.yaml --skill SKILL --paper PAPER.md --id PR-1 --summary "..." \\
+        --detail "..." --action "..." --quote "verbatim words" --severity major --stage now \\
+        [--category ...] [--section ...] [--looked-in WHERE ...] [--decision --option A --option B] [--merge EV-1] \\
+        [--owner manuscript-integrity-check] [--confidence ...]
+
+`add` appends one finding to ITEMS.yaml (creating it) and checks that finding at once, before it is written: the
+id's prefix (the stage's, with --skill) and that it is new to the file, the summary, detail and action, severity
+and stage on their scales, the quote word for word in --paper (at least three words, no revision mark inside) or
+--looked-in for an absence, options only on a decision. A long list is many short commands, each refused on the
+spot, instead of one long file found wrong at the end. Exit 1 when the finding is refused (nothing written).
 
 Write a long list as several files of about ten findings each (items-1.yaml, items-2.yaml, ...): one file written
 in a single tool call can run past what an agent may write at once. The files are read in order and joined: their
@@ -39,8 +49,11 @@ It writes RUN/SKILL/stage-report.md (HEAD, the heading, the findings by stage: t
 the writing, then what waits on the journal, then those another check takes, then what waits until submission; what
 was set aside and what was not checked; TAIL) and RUN/SKILL/findings.json, each record's evidence the report's line that
 states it. When either file exists the next attempt is written (stage-report.2.md with findings.2.json), never over
-a registered file. Before writing it refuses an id without the stage's prefix or twice, a quote not in the
-manuscript (revision marks stripped), options on no decision, a stage or severity outside the scale.
+a registered file. Before writing anything it refuses an id without the stage's prefix or twice, a quote not in
+the manuscript (revision marks stripped), options on no decision, a stage or severity outside the scale, and then
+runs stage_check.py's own refusals on the drafted records and report (what `runs.py finish` would refuse: a quote
+under three words or not word for word in the run's inputs, a comprehension finding below minor, a finding handed to
+this stage with no answer, an owner that names no stage, ...), printing each problem.
 
 Exit codes: 0 written; 1 refused (each problem printed); 2 usage error.
 """
@@ -112,6 +125,49 @@ def problems_of(items: dict[str, Any], skill: str, paper_text: str) -> list[str]
         if f.get("options") is not None and (not isinstance(f["options"], list) or not 2 <= len(f["options"]) <= 6):
             out.append(f"{where}: options are two to six alternatives")
     return out
+
+
+def paper_inputs(path: Path, raw: str) -> list[dict]:
+    """The manuscript as stage_check reads a run's inputs, for a check without the run's own record of them."""
+    check = stage_check()
+    return [{"name": path.name, "original": path.as_posix(), "copy": path.name, "marked": [raw],
+             "clean": [check.clean(raw, path)]}]
+
+
+def run_inputs(run: Path, paper: Path, raw: str) -> list[dict]:
+    """The run's inputs as stage_check reads them when the run has a run.json, else the --paper text."""
+    check = stage_check()
+    record = run / "run.json"
+    if record.is_file():
+        try:
+            found = check.input_texts(run, json.loads(record.read_text(encoding="utf-8")))
+        except (OSError, ValueError, KeyError):
+            found = []
+        if found:
+            return found
+    return paper_inputs(paper, raw)
+
+
+def drafted_problems(items: dict[str, Any], skill: str, folder: Path, report_name: str, report_text: str,
+                     inputs: list[dict], earlier: list[str]) -> list[str]:
+    """stage_check.py's refusals on the records and report as they would be written, before anything is: the
+    report's own evidence read from the drafted report, every other check as `runs.py finish` runs it."""
+    import tempfile
+    check = stage_check()
+    doc = records(items, skill, report_name)
+    with tempfile.TemporaryDirectory() as tmp:
+        drafted = Path(tmp) / report_name
+        drafted.write_text(report_text, encoding="utf-8")
+        for record in doc["findings"]:
+            for item in record.get("evidence") or []:
+                if isinstance(item, dict) and item.get("path") == report_name:
+                    item["path"] = str(drafted)
+        found = check.problems(doc, skill, folder, inputs)
+    # A quote problems_of already named is not said twice.
+    named = {line.split(":", 1)[0].removeprefix("finding ") for line in earlier if "quote" in line}
+    return [line for line in found
+            if not (line.startswith("finding ") and "its quote is not word for word" in line
+                    and line.split(":", 1)[0].removeprefix("finding ") in named)]
 
 
 def _detail(f: dict[str, Any]) -> str:
@@ -216,10 +272,87 @@ def joined(parts: list[dict]) -> dict:
     return out
 
 
+def add(argv: list[str]) -> int:
+    """`add ITEMS.yaml --id ... ...`: one finding appended to the items file, checked first."""
+    ap = argparse.ArgumentParser(prog="stage_findings.py add", description="Append one finding to an items file, "
+                                 "checked before it is written")
+    ap.add_argument("items", type=Path)
+    ap.add_argument("--paper", type=Path, required=True, help="The manuscript the quote comes from")
+    ap.add_argument("--skill", help="The stage; its prefix is checked (default: any stage's prefix)")
+    ap.add_argument("--id", required=True)
+    ap.add_argument("--summary", required=True)
+    ap.add_argument("--detail", required=True)
+    ap.add_argument("--action", required=True)
+    ap.add_argument("--quote", help="Verbatim from the manuscript; leave out for an absence and give --looked-in")
+    ap.add_argument("--looked-in", action="append", dest="looked_in", help="Where the stage searched (repeatable)")
+    ap.add_argument("--severity", required=True, choices=list(SEVERITY))
+    ap.add_argument("--stage", default="now", choices=list(STAGES))
+    ap.add_argument("--category")
+    ap.add_argument("--section")
+    ap.add_argument("--confidence")
+    ap.add_argument("--decision", action="store_true")
+    ap.add_argument("--option", action="append", dest="options", help="An alternative of a decision (repeatable)")
+    ap.add_argument("--merge", action="append", dest="merges", help="A referee concern it joins (repeatable)")
+    ap.add_argument("--owner", help="The stage it is handed to")
+    args = ap.parse_args(argv)
+    check = stage_check()
+    try:
+        items = (yaml.safe_load(args.items.read_text(encoding="utf-8")) or {}) if args.items.exists() else {}
+        raw = args.paper.read_text(encoding="utf-8")
+    except (OSError, yaml.YAMLError) as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    if not isinstance(items, dict) or not isinstance(items.setdefault("findings", []), list):
+        print(f"{args.items}: not an items file (a mapping with a `findings` list)", file=sys.stderr)
+        return 2
+    finding: dict[str, Any] = {"id": args.id, "summary": args.summary, "detail": args.detail, "action": args.action,
+                               "quote": args.quote, "severity": args.severity, "stage": args.stage}
+    for key in ("looked_in", "category", "section", "confidence", "options", "merges", "owner"):
+        if getattr(args, key):
+            finding[key] = getattr(args, key)
+    if args.decision:
+        finding["decision"] = True
+    problems: list[str] = []
+    prefixes = sorted(set(check.PREFIX.values()))
+    prefix = args.id.split("-", 1)[0]
+    skill = args.skill or next((k for k, v in check.PREFIX.items() if v == prefix), None)
+    if args.skill and args.skill not in check.PREFIX:
+        problems.append(f"{args.skill} writes no findings, or is no skill of the plugin.")
+    elif skill is None:
+        problems.append(f"finding {args.id}: its id needs a stage's prefix ({', '.join(prefixes)}), then a hyphen")
+    others = [str(f.get("id")) for f in items["findings"] if isinstance(f, dict)]
+    if others and skill and not others[0].startswith(f"{check.PREFIX[skill]}-"):
+        problems.append(f"finding {args.id}: the file's findings start with {others[0].split('-', 1)[0]}-, another "
+                        f"stage's prefix")
+    if skill in check.PREFIX:
+        problems += problems_of({"findings": [finding]}, skill, check.clean(raw, args.paper))
+        if args.id in others:
+            problems.append(f"finding {args.id}: the id is already in {args.items.name}")
+        doc = {"findings": [{k: v for k, v in finding.items() if v is not None}]}  # its evidence is written later
+        earlier = list(problems)
+        problems += [line for line in check.placement(doc, skill, args.items.parent, paper_inputs(args.paper, raw))
+                     + check.comprehension_problems(doc) + check.option_problems(doc)
+                     if not (line.startswith(f"finding {args.id}: its quote is not word for word")
+                             and any("quote" in e for e in earlier))]
+        if args.owner and (args.owner not in check.PREFIX or args.owner == skill):
+            problems.append(f"finding {args.id}: owner {args.owner!r} must name another stage (manuscript-story, ...)")
+    if problems:
+        print("\n".join(dict.fromkeys(problems)))
+        return 1
+    items["findings"].append(finding)
+    args.items.parent.mkdir(parents=True, exist_ok=True)
+    args.items.write_text(yaml.safe_dump(items, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
+    print(json.dumps({"items": str(args.items), "added": args.id, "findings": len(items["findings"])}, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 on every platform, a Windows console included
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "add":
+        return add(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("items", type=Path, nargs="+")
     ap.add_argument("--run", type=Path, required=True)
@@ -237,15 +370,24 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, yaml.YAMLError) as exc:
         print(exc, file=sys.stderr)
         return 2
+    raw = paper
     paper = stage_check().clean(paper, args.paper)
-    if found := problems_of(items, args.skill, paper):
-        print("\n".join(found))
-        return 1
+    found = problems_of(items, args.skill, paper)
     folder = args.run / args.skill
-    folder.mkdir(parents=True, exist_ok=True)
-    suffix = free_attempt(folder)
+    suffix = free_attempt(folder) if folder.is_dir() else ""
     report_path, findings_path = folder / f"stage-report{suffix}.md", folder / f"findings{suffix}.json"
-    report_path.write_text(report(items, head, tail, args.heading), encoding="utf-8")
+    buildable = stage_check().PREFIX.get(args.skill) and isinstance(items.get("findings"), list) and all(
+        isinstance(f, dict) and str(f.get("summary") or "").strip() and f.get("severity") in SEVERITY
+        for f in items["findings"])
+    if buildable:
+        text = report(items, head, tail, args.heading)
+        found += drafted_problems(items, args.skill, folder, report_path.name, text,
+                                  run_inputs(args.run, args.paper, raw), found)
+    if found:
+        print("\n".join(dict.fromkeys(found)))
+        return 1
+    folder.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(text, encoding="utf-8")
     doc = records(items, args.skill, report_path.name)
     findings_path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"report": str(report_path), "findings": str(findings_path), "records": len(doc["findings"]),

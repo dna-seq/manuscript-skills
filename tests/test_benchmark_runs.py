@@ -261,3 +261,75 @@ def test_named_prior_works_are_resolved_online_and_their_status_written(tmp_path
     assert status["Kept"][0] == "verified" and entries[-1]["checked_by"] == "manuscript-reference-check"
     assert all(e["checked_by"] == check_findings.RESOLVER for e in entries[:-1])
     assert "not found in PubMed" in result.output
+
+
+stage_findings = _load("stage_findings_bench", ROOT / "skills/manuscript-dashboard/scripts/stage_findings.py")
+
+STAGE_PAPER = "# A workflow\n\n## Methods\n\nReads were aligned with STAR and counted per gene.\n\n## Results\n\nThe workflow ran.\n"
+
+
+def _item(**extra) -> dict:
+    return {"id": "IC-1", "summary": "The aligner version is missing.", "detail": "No version is given.",
+            "action": "Give STAR's version.", "quote": "Reads were aligned with STAR", "severity": "minor",
+            "stage": "writing", **extra}
+
+
+def test_stage_findings_runs_stage_checks_refusals_before_writing(tmp_path: Path, capsys):
+    import json
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps({"inputs": []}), encoding="utf-8")
+    # Another stage handed a finding to this one and it is not answered; this stage's quote is two words.
+    other = run / "manuscript-reporting-check"
+    other.mkdir()
+    (other / "findings.json").write_text(json.dumps({"skill": "manuscript-reporting-check", "findings": [
+        {"id": "RP-4", "summary": "A count is off.", "quote": "counted per gene", "owner": "manuscript-integrity-check"}]}),
+        encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    items.write_text(yaml.safe_dump({"findings": [_item(quote="with STAR"),
+                                                  _item(id="IC-2", category="Comprehension", severity="info",
+                                                        quote="counted per gene")]}), encoding="utf-8")
+    code = stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)])
+    said = capsys.readouterr().out
+    assert code == 1
+    assert "IC-1: its quote has fewer than three words" in said
+    assert "a comprehension finding is at least minor" in said
+    assert "handed RP-4 to this stage" in said
+    assert not (run / "manuscript-integrity-check").exists()
+    # Answered and fixed, it is written once.
+    fixed = {"findings": [_item(), _item(id="IC-2", category="Comprehension", quote="counted per gene")],
+             "answers": [{"id": "RP-4", "from": "manuscript-reporting-check", "answer": "declined", "why": "Not a count."}]}
+    items.write_text(yaml.safe_dump(fixed), encoding="utf-8")
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)]) == 0
+    assert (run / "manuscript-integrity-check/findings.json").is_file()
+
+
+def test_stage_findings_add_appends_one_checked_finding(tmp_path: Path, capsys):
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    base = ["add", str(items), "--paper", str(paper), "--skill", "manuscript-integrity-check"]
+    ok = ["--id", "IC-1", "--summary", "The aligner version is missing.", "--detail", "No version is given.",
+          "--action", "Give STAR's version.", "--quote", "Reads were aligned with STAR", "--severity", "minor",
+          "--stage", "writing"]
+    assert stage_findings.main(base + ok) == 0
+    assert stage_findings.main(base + ok) == 1 and "already in items.yaml" in capsys.readouterr().out
+    bad = ["--id", "PR-2", "--summary", "S.", "--detail", "D.", "--action", "A.", "--quote", "words the paper lacks here",
+           "--severity", "major", "--option", "only one"]
+    assert stage_findings.main(base + bad) == 1
+    said = capsys.readouterr().out
+    assert "prefix IC-" in said and "the quote is not in the manuscript" in said and "options belong only to a decision" in said
+    absent = ["--id", "IC-2", "--summary", "No code link.", "--detail", "D.", "--action", "A.", "--severity", "major"]
+    assert stage_findings.main(base + absent) == 1 and "looked_in" in capsys.readouterr().out
+    assert stage_findings.main(base + absent + ["--looked-in", "Code availability"]) == 0
+    written = yaml.safe_load(items.read_text(encoding="utf-8"))
+    assert [f["id"] for f in written["findings"]] == ["IC-1", "IC-2"] and written["findings"][1]["quote"] is None
+    run = tmp_path / "run"
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)]) == 0
