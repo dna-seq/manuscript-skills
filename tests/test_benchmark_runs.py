@@ -1220,3 +1220,28 @@ def test_exec_refuses_a_script_path_that_names_no_file_and_names_the_one_meant(t
                                            "uv", "run", "--script", wrong])
     assert result.exit_code == 2
     assert not (run / "manuscript-integrity-check").exists()
+
+
+def test_a_structured_abstract_counts_the_words_of_all_its_parts(tmp_path: Path):
+    # B21: "### Aim", "### Methods" ... under "## Abstract" ended the Abstract at its first subheading (0 words).
+    parts = {"Aim": "We describe treatment paths among referred children.",
+             "Methods": "The cohort held all 1258 persons referred from 2000 to 2020.",
+             "Results": "In total 861 of 1258 were assigned female at birth.",
+             "Conclusion": "Paths differed and need long follow-up."}
+    words = sum(len(text.split()) for text in parts.values())
+    subheadings = "\n\n".join(f"### {label}\n\n{text}" for label, text in parts.items())
+    bold = "\n\n".join(f"**{label}**\n\n{text}" for label, text in parts.items())
+    tail = ("\n\npersons assigned female gender at birth\n\ngonadotropin-releasing hormone agonists\n\n"
+            "## Introduction\n\nThe body starts here with words of its own.\n")
+    for body, labels in ((subheadings, 4), (bold, 4)):
+        path = tmp_path / "paper.md"
+        path.write_text(f"# A cohort\n\n## Abstract\n\n{body}{tail}", encoding="utf-8")
+        report = scan.scan(path, False, False)
+        assert report.abstract_words == words + labels, body
+        lines = path.read_text(encoding="utf-8").splitlines()
+        span = scan._abstract_span(lines)
+        assert [label for label, _ in scan._abstract_parts(lines[span[0]:span[1]])] == list(parts)
+        assert "persons assigned" not in "\n".join(lines[span[0]:span[1]])
+    # A plain Abstract still ends at the next heading.
+    path.write_text("# T\n\n## Abstract\n\nOne two three.\n\n## Introduction\n\nFour five.\n", encoding="utf-8")
+    assert scan.scan(path, False, False).abstract_words == 3

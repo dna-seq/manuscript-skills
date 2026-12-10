@@ -1230,13 +1230,13 @@ def _abstract_metric_dump(lines: list[str]) -> list[Finding]:
 
 def _abstract_numbers(lines: list[str], ref_start: Optional[int]) -> list[Finding]:
     """Numbers stated in the abstract that never appear again in the body: check each by hand."""
-    start = next((i for i, l in enumerate(lines) if ABSTRACT_HEADING.search(l.strip())), None)
-    if start is None:
+    span = _abstract_span(lines)
+    if span is None:
         return []
-    end = next((i for i in range(start + 1, len(lines)) if HEADING.match(lines[i].strip())), len(lines))
+    end = span[1]
     body = "\n".join(lines[end:(ref_start or len(lines) + 1) - 1])
     out: list[Finding] = []
-    for i in range(start + 1, end):
+    for i in range(span[0], end):
         for m in NUMBER_RE.finditer(lines[i]):
             if m.group(1) not in body:
                 out.append(_with_quote(Finding(
@@ -1502,11 +1502,53 @@ ARCHIVE_RE = re.compile(r"zenodo|10\.5281/|softwareheritage|swh:1:|figshare|10\.
                         re.IGNORECASE)
 
 
+LATEX_LEVEL = {"part": 0, "chapter": 0, "section": 1, "subsection": 2, "subsubsection": 3, "paragraph": 4}
+
+
+def _heading_level(line: str) -> Optional[int]:
+    """A heading's depth (# is 1, \\section 1, \\subsection 2), or None for a line that is no heading."""
+    s = line.strip()
+    m = re.match(r"^(#{1,6})\s", s)
+    if m:
+        return len(m.group(1))
+    m = re.match(r"^\\(part|chapter|(?:sub)*section|paragraph)\*?\{", s)
+    return LATEX_LEVEL.get(m.group(1), 3) if m else None
+
+
+# A label alone on its line in a structured abstract: "**Aim**", "__Methods.__", "\\textbf{Results}".
+ABSTRACT_LABEL_LINE = re.compile(r"^\s*(?:\*\*|__|\\textbf\s*\{)\s*(?P<label>[A-Z][A-Za-z ,&/-]{2,40}?)\s*[.:]?\s*"
+                                 r"(?:\*\*|__|\})\s*[.:]?\s*$")
+SENTENCE_END = re.compile(r"[.!?:;)\]\"\u201d\u2019*_}]\s*$")
+
+
 def _abstract_span(lines: list[str]) -> Optional[tuple[int, int]]:
+    """The Abstract's lines, from under its heading to the next heading at its own level or above: a structured
+    Abstract's parts under subheadings ("### Aim" under "## Abstract") are inside it. When it has parts under
+    subheadings or labels alone on their lines ("**Aim**"), a line after a part that is no sentence (a list of
+    spelled-out abbreviations, keywords) ends it."""
     start = next((i for i, l in enumerate(lines) if ABSTRACT_HEADING.search(l.strip())), None)
     if start is None:
         return None
-    end = next((i for i in range(start + 1, len(lines)) if HEADING.match(lines[i].strip())), len(lines))
+    if re.search(r"\\begin\{abstract\}", lines[start]):
+        end = next((i for i in range(start, len(lines)) if re.search(r"\\end\{abstract\}", lines[i])), len(lines))
+        return start + 1, end
+    level = _heading_level(lines[start]) or 1
+    end = len(lines)
+    subheadings = 0
+    for i in range(start + 1, len(lines)):
+        depth = _heading_level(lines[i])
+        if depth is not None:
+            if depth <= level:
+                end = i
+                break
+            subheadings += 1
+            continue
+        line = lines[i].strip()
+        if ABSTRACT_LABEL_LINE.match(line):
+            subheadings += 1
+        elif subheadings and line and not SENTENCE_END.search(line):
+            end = i
+            break
     return start + 1, end
 
 
@@ -1532,8 +1574,14 @@ def _abstract_parts(lines: list[str]) -> list[tuple[str, int]]:
     empty unless at least two parts are labelled."""
     parts: list[tuple[str, int]] = []
     for line in lines:
+        heading = MD_HEADING.match(line.strip())
+        alone = ABSTRACT_LABEL_LINE.match(line)
         m = ABSTRACT_PART.match(line)
-        if m:
+        if heading or alone:
+            parts.append(((heading or alone).group(2 if heading else "label").strip().strip("*_ .:"), 0))
+        elif re.match(r"^\s*\\(?:sub)+section\*?\{([^}]*)\}", line):
+            parts.append((re.match(r"^\s*\\(?:sub)+section\*?\{([^}]*)\}", line).group(1).strip(), 0))
+        elif m:
             parts.append((m.group("label").strip(), _count_words(line[m.end():])))
         elif parts:
             parts[-1] = (parts[-1][0], parts[-1][1] + _count_words(line))
