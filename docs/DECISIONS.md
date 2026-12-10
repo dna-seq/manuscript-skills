@@ -75,3 +75,10 @@ each miss against the referees is sorted into the referee's taste or a check the
 reviwers fededback we missed and seee if it is just human tastes or our mistake"), and the skills lose their history:
 "do not do changelog like content inside skills, we have repo for code revisions, so cut all 'after decison on xxxx we
 do yyy' if such phrases exist than also make things in order". Supersedes D7's wait. Rejected: waiting for Friday.
+
+## D9 — Fixes from a benchmark retro are general (2026-12-10)
+
+"when based on our benchmark-lead retrospective you add fixes the fixes must be not very narrow (just to make papers
+reviwer valid concerns pass) but geenric enough to catch similar mistakes in other papers". Each fix names a class
+of mistake, with examples from more than one field; manuscript-retro's SKILL.md says so. Rejected: a check written
+around the one paper's case.
