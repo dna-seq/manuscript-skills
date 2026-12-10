@@ -17,4 +17,6 @@ Started 2026-12-10 on Anton's word (D8): each run by a fresh agent that knows no
 manuscript-retro on it and the skills fixed, and each miss sorted into the referee's taste or a check the skills
 lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). A run Opus 5.5's safeguards stop is rerun on
 Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on Fable with Fable seats. The draft
-from the locked outline follows.
+from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four runs), A4, A5, B1; B2 holds only its
+notice in PMC. B22 was stopped by the Opus safeguard and runs in Codex; its Fable rerun waits until Fable's weekly
+window resets (2026-12-14 09:59).
