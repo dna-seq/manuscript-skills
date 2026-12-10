@@ -500,3 +500,22 @@ def test_an_unknown_prior_work_identifier_is_null_never_a_placeholder(tmp_path: 
     assert problems([{"citation": "Smith 2020", "identifier": None, "status": "unverified"}]) == []
     assert problems([{"citation": "Smith 2020", "status": "unverified"}]) == []
     assert problems([{"citation": "Smith 2020", "identifier": "Unknown", "status": "unverified"}])
+
+
+def test_each_report_line_quotes_its_passage_or_says_where_it_looked(tmp_path: Path):
+    import json
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    items.write_text(yaml.safe_dump({"findings": [
+        _item(), _item(id="IC-2", quote=None, looked_in=["Code availability", "Methods"], summary="No code link.")]}),
+        encoding="utf-8")
+    run = tmp_path / "run"
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)]) == 0
+    report = (run / "manuscript-integrity-check/stage-report.md").read_text(encoding="utf-8")
+    assert "**The aligner version is missing.** (Minor) The manuscript reads “Reads were aligned with STAR”." in report
+    assert "**No code link.** (Minor) Looked for in: Code availability; Methods." in report
+    doc = json.loads((run / "manuscript-integrity-check/findings.json").read_text(encoding="utf-8"))
+    assert all(record["evidence"][0]["quote"] in report for record in doc["findings"])

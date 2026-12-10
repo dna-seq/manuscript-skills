@@ -45,7 +45,9 @@ ITEMS.yaml once, so no coordinator writes a generator of its own to keep the two
     not_checked: [{check: ..., why: ..., leaves_open: ...}]
     changes: []                          # proposals, as the contract writes them
 
-It writes RUN/SKILL/stage-report.md (HEAD, the heading, the findings by stage: the science and the evidence, then
+Each finding's line in the report gives its summary, its severity, the quote as the manuscript reads it (or, for an
+absence, where the stage looked), the detail and the action. It writes RUN/SKILL/stage-report.md (HEAD, the heading,
+the findings by stage: the science and the evidence, then
 the writing, then what waits on the journal, then those another check takes, then what waits until submission; what
 was set aside and what was not checked; TAIL) and RUN/SKILL/findings.json, each record's evidence the report's line that
 states it. When either file exists the next attempt is written (stage-report.2.md with findings.2.json), never over
@@ -176,8 +178,19 @@ def _detail(f: dict[str, Any]) -> str:
     return f"{detail} ({', '.join(merges)})" if merges else detail
 
 
+def _where(f: dict[str, Any]) -> str:
+    """The finding's passage as the manuscript has it, or for an absence where the stage looked, so the report
+    quotes it and nobody types it twice."""
+    quote = " ".join(str(f.get("quote") or "").split())
+    if quote:
+        return f"The manuscript reads “{quote}”. "
+    looked = [str(x).strip() for x in f.get("looked_in") or [] if str(x).strip()]
+    return f"Looked for in: {'; '.join(looked)}. " if looked else ""
+
+
 def _line(f: dict[str, Any], bullet: str) -> list[str]:
-    text = f"{bullet} **{f['summary'].strip()}** ({SEVERITY[f['severity']]}) {_detail(f)} {str(f['action']).strip()}"
+    text = (f"{bullet} **{f['summary'].strip()}** ({SEVERITY[f['severity']]}) {_where(f)}{_detail(f)} "
+            f"{str(f['action']).strip()}")
     if f.get("owner"):
         text += f" ({f['owner']} takes it.)"
     if f.get("decision"):
