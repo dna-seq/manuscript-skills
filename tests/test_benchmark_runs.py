@@ -1394,3 +1394,49 @@ def test_b22_the_papers_own_previously_shown_quoted_or_reported_makes_no_prior_w
                   "The paper's 'novel' pathway has been shown in mice already.",
                   "The authors call it 'the first report'; such cases were already described in 2015."):
         assert cue(claim) is not None, claim
+
+
+def test_b22_the_literature_search_stops_at_the_manuscripts_own_date(tmp_path: Path, monkeypatch):
+    from typer.testing import CliRunner
+    # The newest year among the paper's own references bounds the search when the paper states no date.
+    paper = tmp_path / "paper.md"
+    paper.write_text("# Loss-of-function CARS1 variants\n\n## Results\n\nIn 2025 we plan more (Kuo et al. 2019).\n\n"
+                     "## References\n\n"
+                     "- Kuo, M. E., A. F. Theil, A. Kievit, et al. 2019. “Cysteinyl-tRNA Synthetase Mutations.” "
+                     "AJHG 104: 520–529. doi:10.1016/j.ajhg.2019.01.006\n"
+                     "- Guo, R., Y. Chen, X. Hu, et al. 2023. “Phenylalanyl-tRNA Synthetase Deficiency.” "
+                     "BMC Medical Genomics 16: 2020–2031.\n", encoding="utf-8")
+    assert workspaces.newest_cited_year(paper.read_text(encoding="utf-8")) == 2023
+    assert workspaces.upper_date(paper.read_text(encoding="utf-8")) == (
+        "2023", "the newest year among the paper's references")
+    # A date the paper states for itself comes first.
+    dated = "# A paper\n\nReceived: 3 May 2024; Accepted: June 12, 2024\n\n## References\n\n- A. 2023. T.\n"
+    assert workspaces.upper_date(dated) == ("2024-06-12", "the date the paper states")
+    assert workspaces.stated_date("# A paper\n\nThe drug was approved in 2019.\n") is None
+    assert workspaces.pub_year_query("CARS1", 2021, "2023") == "(CARS1) AND PUB_YEAR:[2021 TO 2023]"
+    assert workspaces.pub_year_query("CARS1", None, "2024-06-12") == "(CARS1) AND PUB_YEAR:[1800 TO 2024]"
+    asked: list[tuple] = []
+
+    def search(query, since, size, until=None):
+        asked.append((query, since, until))
+        return [{"title": "Expanding the phenotype of CARS1 variants", "doi": "10.1/later", "pubYear": "2025",
+                 "firstPublicationDate": "2025-02-01"},
+                {"title": "CARS1 in yeast", "doi": "10.1/before", "pubYear": "2022", "firstPublicationDate": "2022-03-01"}]
+
+    monkeypatch.setattr(workspaces, "europe_pmc", search)
+    out = tmp_path / "literature.md"
+    run = CliRunner().invoke(workspaces.app, ["literature", str(out), "--paper", str(paper), "--query", "CARS1",
+                                              "--since", "2021"])
+    assert run.exit_code == 0, run.output
+    assert asked == [("CARS1", 2021, "2023")]
+    said = out.read_text(encoding="utf-8")
+    assert "from 2021 to 2023" in said and "the newest year among the paper's references" in said
+    # A full date also leaves out a record of that year published after it.
+    run = CliRunner().invoke(workspaces.app, ["literature", str(out), "--paper", str(paper), "--query", "CARS1",
+                                              "--until", "2024-06-12"])
+    assert run.exit_code == 0, run.output
+    said = out.read_text(encoding="utf-8")
+    assert "10.1/later" not in said and "10.1/before" in said and "given with --until" in said
+    run = CliRunner().invoke(workspaces.app, ["literature", str(out), "--paper", str(paper), "--query", "CARS1",
+                                              "--until", "soon"])
+    assert run.exit_code == 2

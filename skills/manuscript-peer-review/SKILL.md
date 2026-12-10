@@ -160,12 +160,15 @@ the whole paper).
   quotable either.
 - The practitioner seat has no network, so search the literature for it first: two to four queries on the paper's
   topic in the field's words (its organism or material, its assay or data type, its method), never its title or
-  authors, from three years before the paper on (`--since`). The search leaves out the paper itself and any text
-  about it:
+  authors, from three years before the paper on (`--since`) up to the manuscript's own date (`--until YEAR` or
+  `--until YYYY-MM-DD`). Without `--until` the search stops at the latest date the paper states near its top
+  (received, accepted, posted), else at the newest year among its own references, so the seat never reads work the
+  authors could not have cited; give `--until` when you know the manuscript's date, and when the output's `until` is
+  null (no date and no reference year found). The search leaves out the paper itself and any text about it:
 
   ```bash
   uv run --script scripts/workspaces.py literature "$WORK/literature.md" --paper PAPER.md \
-      --query "QUERY 1" --query "QUERY 2" --since YEAR
+      --query "QUERY 1" --query "QUERY 2" --since YEAR [--until YEAR]
   ```
 
   Offline, it writes the file saying nothing was searched; the seat then works from what it knows and says so.

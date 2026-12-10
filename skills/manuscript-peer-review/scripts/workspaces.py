@@ -16,7 +16,7 @@
     uv run --script workspaces.py adjudicate WORK --draft-decisions DECISIONS.yaml   # a decisions file to edit
     uv run --script workspaces.py adjudicate WORK --decisions DECISIONS.yaml [--replace]
     uv run --script workspaces.py literature WORK/literature.md --paper PAPER.md --query "QUERY" [--query ...] \\
-        [--since YEAR] [--per-query 15]
+        [--since YEAR] [--until YEAR|DATE] [--per-query 15]
 
 WORK is this skill's folder in the run (RUN/manuscript-peer-review). Both commands put in a workspace only what
 SKILL.md (step 3) and adjudication.md (the defence pass) allow:
@@ -31,8 +31,9 @@ SKILL.md (step 3) and adjudication.md (the defence pass) allow:
   the paper, each supplement and each supplementary text file, merged into one index (a figure found twice
   keeps its first rendering with an image).
 
-`literature` searches Europe PMC (journal articles and preprints) for each --query, most relevant first, from --since, and
-writes the hits once each (title, first author, year, venue, DOI, the abstract's opening) to a Markdown file for the
+`literature` searches Europe PMC (journal articles and preprints) for each --query, most relevant first, from --since
+up to --until (a year or a date; by default the latest date the paper states near its top, else the newest year among
+its own references), so the seat never reads work published after the manuscript, and writes the hits once each (title, first author, year, venue, DOI, the abstract's opening) to a Markdown file for the
 practitioner seat, which has no network. A hit whose title is the paper's own, or that reviews or comments on it, is
 left out, so no seat reads this paper's reviews. Offline or with no answer it writes the file saying so.
 
@@ -661,10 +662,83 @@ def literature_hits(results: list[dict], title: str) -> list[dict]:
     return out  # each query's most relevant first, as Europe PMC ranked them
 
 
-def literature_markdown(hits: list[dict], queries: list[str], since: Optional[int], failed: list[str]) -> str:
+MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
+                                       "september", "october", "november", "december"), start=1)}
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+# A date the paper states for itself, near its top: "Received: 3 May 2024", "Accepted June 12, 2024", "date: 2024-05-03".
+_DATE_LABEL = re.compile(r"\b(?:received|revised|accepted|submitted|posted|published(?: online)?|first published|"
+                         r"version|dated?)\b[^0-9a-z\n]{0,12}(?=[0-9a-z])", re.IGNORECASE)
+_REFERENCES_HEADING = re.compile(r"^(?:#{1,6}\s*|\\section\*?\{|\*\*)\s*(?:references|bibliography|literature cited|"
+                                 r"works cited|reference list|cited literature)\s*(?:\}|\*\*)?\s*:?\s*$",
+                                 re.IGNORECASE | re.MULTILINE)
+# A year in a reference entry, never part of a longer number, a page range or a DOI's numbering.
+_ENTRY_YEAR = re.compile(r"(?<![\d./:–-])((?:19|20)\d{2})(?![\d])(?!\s*[–-]\s*\d)")
+
+
+def _parse_date(text: str) -> Optional[str]:
+    """A date at the start of `text` ('3 May 2024', 'May 3, 2024', 'May 2024', '2024-05-03') as YYYY-MM-DD, the
+    first of the month for a month alone; else None."""
+    text = text.strip().lower()
+    if m := re.match(r"\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b", text):
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    if m := re.match(rf"\b(\d{{1,2}})\s+({_MONTH}),?\s+((?:19|20)\d{{2}})\b", text):
+        day, month, year = m.group(1), m.group(2), m.group(3)
+    elif m := re.match(rf"\b({_MONTH})\s+(?:(\d{{1,2}}),?\s+)?((?:19|20)\d{{2}})\b", text):
+        month, day, year = m.group(1), m.group(2) or "1", m.group(3)
+    else:
+        return None
+    number = next((n for name, n in MONTHS.items() if name.startswith(month.rstrip(".")[:3])), None)
+    return f"{year}-{number:02d}-{int(day):02d}" if number and 1 <= int(day) <= 31 else None
+
+
+def stated_date(text: str) -> Optional[str]:
+    """The latest date the paper states for itself (received, revised, accepted, posted, a front-matter date) in its
+    first 80 lines, as YYYY-MM-DD; None when it states none."""
+    head = "\n".join(text.splitlines()[:80])
+    dates = [d for m in _DATE_LABEL.finditer(head) if (d := _parse_date(head[m.end():m.end() + 40]))]
+    return max(dates) if dates else None
+
+
+def newest_cited_year(text: str) -> Optional[int]:
+    """The newest year among the paper's own reference entries (its references section), or None without one."""
+    heading = None
+    for heading in _REFERENCES_HEADING.finditer(text):
+        pass  # the last such heading: a "References" earlier in the text is rarely the list
+    if heading is None:
+        return None
+    entries = re.split(r"\n#{1,6}\s|\\section", text[heading.end():], maxsplit=1)[0]
+    years = [int(y) for y in _ENTRY_YEAR.findall(entries)]
+    return max(years) if years else None
+
+
+def upper_date(text: str) -> tuple[Optional[str], str]:
+    """The newest work the paper could have cited: a date it states, else the newest year it cites; with how."""
+    if date := stated_date(text):
+        return date, "the date the paper states"
+    if year := newest_cited_year(text):
+        return str(year), "the newest year among the paper's references"
+    return None, ""
+
+
+def _until(value: str) -> str:
+    """--until as given: a year or a date (YYYY-MM-DD, '3 May 2024')."""
+    if re.fullmatch(r"(?:19|20)\d{2}", value.strip()):
+        return value.strip()
+    date = _parse_date(value)
+    if date is None:
+        raise Refused(f"--until takes a year (2023) or a date (2023-05-31), not {value!r}.")
+    return date
+
+
+def literature_markdown(hits: list[dict], queries: list[str], since: Optional[int], failed: list[str],
+                        until: Optional[str] = None, until_how: str = "") -> str:
+    span = (f", from {since} to {until}" if since and until else f", from {since} on" if since else
+            f", up to {until}" if until else "")
+    bound = (f" Nothing published after {until} ({until_how}) is listed, since the authors could not have cited it."
+             if until else "")
     lines = ["# Recent literature on this paper's topic", "",
              "Found by searching Europe PMC (journal articles and preprints) for: "
-             + "; ".join(f"\"{q}\"" for q in queries) + (f", from {since} on" if since else "") + ". "
+             + "; ".join(f"\"{q}\"" for q in queries) + span + "." + bound + " "
              "These are leads, not a review of the field: read a record before you rely on it, cite it by its DOI, "
              "and say when the work you have in mind is not among them.", ""]
     if failed:
@@ -678,10 +752,25 @@ def literature_markdown(hits: list[dict], queries: list[str], since: Optional[in
     return "\n".join(lines).rstrip() + "\n"
 
 
-def europe_pmc(query: str, since: Optional[int], size: int) -> list[dict]:
+def pub_year_query(query: str, since: Optional[int], until: Optional[str]) -> str:
+    """The Europe PMC query with its PUB_YEAR range: from `since`, up to the year of `until`."""
+    if not since and not until:
+        return f"({query})"
+    return f"({query}) AND PUB_YEAR:[{since or 1800} TO {until[:4] if until else 3000}]"
+
+
+def after_until(record: dict, until: Optional[str]) -> bool:
+    """A record first published after `until` (a full date; a year is the query's own bound)."""
+    if not until or len(until) < 10:
+        return False
+    first = record.get("firstPublicationDate") or record.get("electronicPublicationDate") or ""
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", first)) and first > until
+
+
+def europe_pmc(query: str, since: Optional[int], size: int, until: Optional[str] = None) -> list[dict]:
     import urllib.parse
     import urllib.request
-    q = f"({query})" + (f" AND PUB_YEAR:[{since} TO 3000]" if since else "")
+    q = pub_year_query(query, since, until)
     url = EUROPE_PMC + "?" + urllib.parse.urlencode({"query": q, "format": "json", "resultType": "core",
                                                      "pageSize": str(size)})  # Europe PMC's relevance order
     req = urllib.request.Request(url, headers={"User-Agent": "manuscript-skills (referee literature search)"})
@@ -701,21 +790,36 @@ def literature(
     paper: Paper,
     query: Annotated[list[str], typer.Option("--query", help="A search on the paper's topic; repeat for each")],
     since: Annotated[Optional[int], typer.Option(help="The first publication year to search")] = None,
+    until: Annotated[Optional[str], typer.Option(help="The last year (2023) or date (2023-05-31) to search; by "
+                                                      "default the date the paper states, else the newest year "
+                                                      "among its references")] = None,
     per_query: Annotated[int, typer.Option("--per-query", help="Records per query")] = 15,
 ) -> None:
-    """Recent literature on the paper's topic for the practitioner seat, never the paper itself or texts about it."""
-    title = next((line.lstrip("# ").strip() for line in paper.read_text(encoding="utf-8").splitlines()
-                  if line.startswith("# ")), "")
+    """Recent literature on the paper's topic for the practitioner seat, never the paper itself, texts about it, or
+    work published after the manuscript."""
+    text = paper.read_text(encoding="utf-8")
+    title = next((line.lstrip("# ").strip() for line in text.splitlines() if line.startswith("# ")), "")
+    try:
+        bound, how = (_until(until), "given with --until") if until else upper_date(text)
+    except Refused as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(2)
     results, failed = [], []
     for q in query:
         try:
-            results += europe_pmc(q, since, per_query)
+            results += europe_pmc(q, since, per_query, bound)
         except (OSError, ValueError):
             failed.append(q)
-    hits = literature_hits(results, title)
+    later = [r for r in results if after_until(r, bound)]
+    hits = literature_hits([r for r in results if not after_until(r, bound)], title)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(literature_markdown(hits, query, since, failed), encoding="utf-8")
-    typer.echo(json.dumps({"out": str(out), "records": len(hits), "not_searched": failed}, indent=2))
+    out.write_text(literature_markdown(hits, query, since, failed, bound, how), encoding="utf-8")
+    typer.echo(json.dumps({"out": str(out), "records": len(hits), "not_searched": failed, "until": bound,
+                           "until_from": how or None, "left_out_as_later": len(later)}, indent=2))
+    if bound is None:
+        typer.echo("The paper states no date and its references give no year, so the search has no upper date: "
+                   "give --until with the manuscript's date, so no seat reads work the authors could not cite.",
+                   err=True)
 
 
 def defender_brief(workspace: Path, files: list[str]) -> str:
