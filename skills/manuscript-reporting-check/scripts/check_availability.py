@@ -536,11 +536,40 @@ def _near_version(line: str, col: int) -> Optional[str]:
     segments = [line[after_from:nxt]]
     if own is None or own is urls[0]:
         segments.append(line[start:col])
-    for segment in segments:
-        m = VERSION_NEAR.search(segment) or COMMIT_NEAR.search(segment)
-        if m:
-            return next(g for g in m.groups() if g)
+    name = _repo_name(own.group(0)) if own else None
+    for n, segment in enumerate(segments):
+        found = list(VERSION_NEAR.finditer(segment)) + list(COMMIT_NEAR.finditer(segment))
+        found.sort(key=lambda m: m.start(), reverse=n == 1)  # before the link: the nearest first
+        for m in found:
+            gap = segment[:m.start()] if n == 0 else segment[m.end():]
+            if name is None or _adjacent(gap) or _named_before(segment[:m.start()], name):
+                return next(g for g in m.groups() if g)
+            break  # the nearest version belongs to another tool named nearer it
     return None
+
+
+def _repo_name(url: str) -> Optional[str]:
+    """The repository's own name in a code link (github.com/Flomics/fl-kraken2 gives fl-kraken2), or None."""
+    m = re.search(r"(?:github\.com|gitlab\.com|bitbucket\.org|codeberg\.org)/[^/\s]+/([^/\s#?)\]]+)", url)
+    return m.group(1).removesuffix(".git").lower() if m else None
+
+
+def _adjacent(gap: str) -> bool:
+    """Only punctuation, a citation or glue words lie between the link and the version ("version 1.2 at ...",
+    "... (release v2.0)"): the version is the link's."""
+    rest = re.sub(r"\[[^\]]*\]|\^[^^]*\^|<sup>.*?</sup>", " ", gap)
+    words = re.findall(r"[A-Za-z][\w.-]*", rest)
+    return all(w.lower() in {"at", "in", "on", "from", "via", "is", "was", "available", "version", "release", "tag",
+                             "commit", "see", "the", "of", "and", "repository", "code", "source", "github", "gitlab"}
+               for w in words)
+
+
+def _named_before(text: str, name: str) -> bool:
+    """Is the tool named just before the version (its last name-like word, citations aside) the repository?"""
+    rest = re.sub(r"\[[^\]]*\]|\^[^^]*\^|<sup>.*?</sup>", " ", text)
+    words = [w for w in re.findall(r"[A-Za-z][\w.-]*", rest)
+             if w.lower() not in {"version", "release", "tag", "commit", "v"}]
+    return bool(words) and words[-1].lower().strip(".-") == name.strip(".-")
 
 
 def _code(line: str) -> list[Hit]:
@@ -986,6 +1015,12 @@ ACCESS_ROUTE = re.compile(r"apply|application|authori[sz]ed access|data access c
                           r"access (?:is|was) (?:granted|managed|controlled)|controlled[- ]access|\bdbGaP\b|\bEGA\b|"
                           r"reviewer|token", re.IGNORECASE)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(\\])")
+# A controlled-access archive and its accessions: data there are granted by the archive's access committee, which is
+# a valid data statement, not material offered on request by the authors.
+CONTROLLED_ARCHIVE = re.compile(r"\bEGA\b|European Genome[- ]?phenome Archive|\bdbGaP\b|database of Genotypes and "
+                                r"Phenotypes|\bJGA\b|Japanese Genotype[- ]?phenotype Archive|\bNBDC\b", re.IGNORECASE)
+CONTROLLED_ACCESSION = re.compile(r"\bEGA[SDC]\d{11}\b|\bphs\d{6}(?:\.v\d+(?:\.p\d+)?)?\b|\bJGA[SD]\d{6,}\b|"
+                                  r"\bhum\d{4}\b", re.IGNORECASE)
 # Where an offer of material on request is an availability claim: inside an availability statement, or in a
 # Methods-like section in a sentence that names what is shared. Appendices, tables and other prose are not.
 METHODS_TITLE = re.compile(r"\b(?:methods?|materials?|implementation|experimental|procedures?|data|datasets?|software|"
@@ -1932,6 +1967,19 @@ def findings_for(lines: list[str], skip: list[bool], statements: list[Statement]
     for line_no, sentence, phrase in request_sentences(lines, skip, sections, statements, tables):
         where = {"line": line_no, "excerpt": sentence[:120], "quote": sentence, "span": phrase,
                  "section": sections[line_no - 1]}
+        archive = CONTROLLED_ARCHIVE.search(sentence)
+        if archive and CONTROLLED_ACCESSION.search(sentence):
+            continue  # data under controlled access in an archive, with its accession: a valid data statement
+        if archive:
+            out.append(Finding(check="controlled-access-accession", severity=Severity.optional, stage=Stage.final,
+                               **where, title="Data under controlled access are named without their accession",
+                               message=f"The data are in a controlled-access archive ({archive.group(0)}), whose "
+                                       "access committee grants them on application: a valid route, not material "
+                                       "offered only by the authors. The sentence gives no accession, so a reader "
+                                       "cannot find the study to apply for.",
+                               suggestion="Give the archive's study or dataset accession (EGAS/EGAD, phs, JGAS/JGAD) "
+                                          "where the data are named."))
+            continue
         out.append(_request_finding(where, sentence, venue))
     for x in identifiers:
         if not x.well_formed:

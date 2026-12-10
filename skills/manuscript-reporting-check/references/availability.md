@@ -87,8 +87,10 @@ and never a blocker until the authors say they are about to submit.
   table rows, appendices and other prose are not availability claims ("loaded on demand" is not one).
   With a stated restriction (consent, third-party licence, a data access committee) it becomes
   `request-route` (optional): check that it says who decides, on what terms, and what remains public.
-  Controlled access through dbGaP or the EGA is the standard route for individual-level human data and is
-  never a defect; consent and privacy questions go to `manuscript-policy-fit`. When the journal refuses
+  Controlled access through dbGaP, the EGA or the JGA is the standard route for individual-level human data and is
+  never a defect: a request sentence that names such an archive and its accession (EGAS/EGAD, phs, JGAS/JGAD)
+  raises nothing, and one that names the archive without the accession is `controlled-access-accession`
+  (optional: give the accession); consent and privacy questions go to `manuscript-policy-fit`. When the journal refuses
   material on request and the authors decide to keep it, that is their decision: name the consequence
   once among their decisions, not as a finding to fix.
 - **`in-article-only`**: "within the article and its supplementary files". Check that the underlying data,

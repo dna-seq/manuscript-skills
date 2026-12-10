@@ -397,3 +397,45 @@ Of these, 1,586 samples with DNase treatment formed the gDNA-free set, and 2,747
                      "In total, 118 participants were enrolled.\n", encoding="utf-8")
     ledger = [f for f in number_check.run(paper).findings if f.check == "ledger"]
     assert ledger and ledger[0].severity == number_check.Severity.major
+
+
+availability = _load("check_availability_bench", ROOT / "skills/manuscript-reporting-check/scripts/check_availability.py")
+
+
+def test_a_version_belongs_to_the_tool_named_nearest_it():
+    line = ("Kraken2 [35] (version 2.1.2) was run separately to infer the taxonomic composition using fl-kraken2, "
+            "a Nextflow pipeline developed in house (https://github.com/Flomics/fl-kraken2).")
+    col = line.index("https://")
+    assert availability._near_version(line, col) is None
+    assert availability._near_version("Our tool version 1.2 at https://github.com/me/tool is free.",
+                                      len("Our tool version 1.2 at ")) == "1.2"
+    named = "We used fl-kraken2 (version 1.4.0), a pipeline developed in house (https://github.com/Flomics/fl-kraken2)."
+    assert availability._near_version(named, named.index("https://")) == "1.4.0"
+    after = "The code (https://github.com/me/tool) was run with STAR version 2.7.10a."
+    assert availability._near_version(after, after.index("https://")) is None
+
+
+def test_data_in_a_controlled_access_archive_is_no_offer_on_request(tmp_path: Path):
+    def found(text: str) -> list[str]:
+        lines = text.splitlines()
+        skip = [False] * len(lines)
+        sections = ["Data availability"] * len(lines)
+        out = []
+        for line_no, sentence, phrase in availability.request_sentences(lines, skip, sections, [], None):
+            out.append(sentence)
+        return out
+
+    with_accession = ("## Data availability\n\nThe protected data are available upon request from the EGA data access "
+                      "committee under accession EGAS00001004567.\n")
+    without = ("## Data availability\n\nAccess to protected datasets was granted upon request by corresponding "
+               "authors; the FASTQ files were downloaded from the European Genome-phenome Archive (EGA).\n")
+    plain = "## Data availability\n\nThe data are available from the corresponding author upon request.\n"
+    checks = {}
+    for name, text in (("with", with_accession), ("without", without), ("plain", plain)):
+        paper = tmp_path / f"{name}.md"
+        paper.write_text("# T\n\n" + text, encoding="utf-8")
+        checks[name] = {f.check for f in availability.check(paper).findings}
+    assert not checks["with"] & {"request-only", "request-route", "controlled-access-accession"}
+    assert "controlled-access-accession" in checks["without"] and "request-only" not in checks["without"]
+    assert "request-only" in checks["plain"]
+    assert found(plain) and found(without)
