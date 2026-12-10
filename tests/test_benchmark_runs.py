@@ -148,3 +148,64 @@ def test_every_cited_sentence_is_listed_and_a_range_spans_its_numbers(tmp_path: 
     assert [c["id"] for c in listed["claims"]] == ["A1", "A2", "A3"]
     assert {c["priority"] for c in listed["claims"]} == {"all"}
     assert not any("Smith" in c["claim"] for c in listed["claims"])
+
+
+def _defence(tmp_path: Path) -> Path:
+    import json
+    work = tmp_path / "manuscript-peer-review"
+    (work / "defender").mkdir(parents=True)
+    (work / "findings.merged.json").write_text(json.dumps({"findings": [
+        {"id": "SK-1", "seat": "skeptic", "concern": "The split leaks.", "severity": "major"},
+        {"id": "EV-2", "seat": "evidence-statistics", "concern": "No baseline."}], "reports": []}), encoding="utf-8")
+    (work / "defence-ids.json").write_text(json.dumps({"map": {"D1": "EV-2", "D2": "SK-1"},
+                                                       "findings": "findings.merged.json"}), encoding="utf-8")
+    (work / "defender/defence.json").write_text(json.dumps({"answers": [
+        {"id": "D1", "outcome": "not answered", "looked_in": ["Methods"], "note": "No baseline is given."},
+        {"id": "D2", "outcome": "partly answered", "quote": "folds were held out", "location": "Methods",
+         "open_part": "Tuning used the test folds.", "note": "The split is stated."}]}), encoding="utf-8")
+    return work
+
+
+def test_adjudicate_refuses_a_value_check_findings_would_refuse_before_writing(tmp_path: Path):
+    import yaml
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    decisions = tmp_path / "decisions.yaml"
+    decisions.write_text(yaml.safe_dump({"groups": {"split": {"findings": ["SK-1"], "severity": "minor"}},
+                                         "findings": {"EV-2": {"verdict": "accepted", "route": "fix-it"}}}),
+                         encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--decisions", str(decisions)])
+    assert result.exit_code == 1
+    said = result.output
+    assert "Group split sets severity to 'minor'" in said and "blocker, major, optional, uncertain" in said
+    assert "EV-2 sets verdict to 'accepted'" in said and "EV-2 sets route to 'fix-it'" in said
+    assert not (work / "findings.adjudicated.json").exists()
+
+
+def test_adjudicate_drafts_a_decisions_file_that_it_reads_back(tmp_path: Path):
+    import json
+    import yaml
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    draft = tmp_path / "decisions.yaml"
+    runner = CliRunner()
+    result = runner.invoke(workspaces.app, ["adjudicate", str(work), "--draft-decisions", str(draft)])
+    assert result.exit_code == 0, result.output
+    assert not (work / "findings.adjudicated.json").exists()
+    text = draft.read_text(encoding="utf-8")
+    assert "# defence: partly answered" in text and "# defence: not answered" in text
+    data = yaml.safe_load(text)
+    assert set(data["findings"]) == {"SK-1", "EV-2"}
+    assert data["findings"]["SK-1"]["concern"] == "Tuning used the test folds."
+    assert data["findings"]["EV-2"] == {"verdict": None, "triage": None}
+    # The draft, unfilled, decides nothing; filled, it adjudicates.
+    assert runner.invoke(workspaces.app, ["adjudicate", str(work), "--draft-decisions", str(draft)]).exit_code == 1
+    data["findings"]["SK-1"].update(verdict="confirmed", triage="substance")
+    data["findings"]["EV-2"].update(verdict="confirmed", triage="substance")
+    draft.write_text(yaml.safe_dump(data), encoding="utf-8")
+    done = runner.invoke(workspaces.app, ["adjudicate", str(work), "--decisions", str(draft)])
+    assert done.exit_code == 0, done.output
+    left = json.loads(done.output)
+    assert left["to_judge"] == [] and left["to_narrow"] == []
+    found = {f["id"]: f for f in json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))["findings"]}
+    assert found["SK-1"]["narrowed"] is True and found["SK-1"]["original_concern"] == "The split leaks."

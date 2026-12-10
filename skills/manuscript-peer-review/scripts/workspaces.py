@@ -13,6 +13,7 @@
     uv run --script workspaces.py defender WORK --paper PAPER.md --supplement SUPPLEMENT.md \\
         --files SUPPLEMENTARY_DIR --findings WORK/findings.merged.json [--drop "CH-8=why it went no further"]
     uv run --script workspaces.py merge WORK evidence-statistics skeptic champion
+    uv run --script workspaces.py adjudicate WORK --draft-decisions DECISIONS.yaml   # a decisions file to edit
     uv run --script workspaces.py adjudicate WORK --decisions DECISIONS.yaml [--replace]
     uv run --script workspaces.py literature WORK/literature.md --paper PAPER.md --query "QUERY" [--query ...] \\
         [--since YEAR] [--per-query 15]
@@ -59,6 +60,15 @@ still names a seat or an original id is listed under warnings for the coordinato
 A workspace that exists is never written over: the next attempt goes to SEAT.2 (with briefs/SEAT.2.md),
 defender.2 and defence-ids.2.json. For the same seats on another model (manuscript-other-models), --suffix @codex
 names the folders and briefs SEAT@codex; the brief still names the seat without its model. Each command prints a JSON summary; capture it with `runs.py exec`.
+
+`adjudicate` puts the defence on the merged findings and applies the coordinator's decisions (groups, and per finding
+verdict, verdict_evidence, triage, a narrowed concern ...), writing WORK/findings.adjudicated.json. Before it writes, it
+refuses any value check_findings.py would refuse for a field with a closed set (severity, route, verdict, triage,
+stage, cost, hand_to, consequence: check_findings' ENUM_FIELDS), naming the finding or group, the field and the values
+allowed. A field left blank in the decisions file is not decided yet and changes nothing. `--draft-decisions FILE`
+writes, instead, a decisions file to edit: each finding still to judge with the defence's outcome and note as a
+comment, `verdict` and `triage` to fill (`verdict_evidence` drafted from the defence unless replaced), and, for a
+partly answered finding, the defender's open part offered as the narrowed `concern`; it never writes over a file.
 
 Exit codes: 0 built; 1 refused (an unknown seat or module, a seat without a remit or prefix, a journal without
 its article type, a template placeholder this script cannot fill, an unknown --drop id); 2 usage error.
@@ -766,7 +776,20 @@ def merge(
                           indent=2, ensure_ascii=False))
 
 
-DEFENCE_OUTCOMES = ("premise not supported", "answered", "partly answered", "not answered")
+CHECK_FINDINGS_PY = Path(__file__).resolve().parent / "check_findings.py"
+
+
+@functools.cache
+def check_findings() -> ModuleType:
+    """check_findings.py beside this script: its tables of allowed values are the ones adjudicate checks against."""
+    spec = importlib.util.spec_from_file_location("workspaces_check_findings", CHECK_FINDINGS_PY)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["workspaces_check_findings"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
 GROUP_FIELDS = ("severity", "triage", "stage", "route", "hand_to", "placement", "cost")
 
 
@@ -784,12 +807,24 @@ def drafted_evidence(answer: dict[str, Any]) -> str:
     return (note + cited).strip()
 
 
+def value_problems(where: str, fields: dict[str, Any]) -> list[str]:
+    """Each value of a closed field check_findings.py would refuse, said where it was set."""
+    out = []
+    for key, allowed in check_findings().ENUM_FIELDS:
+        value = fields.get(key)
+        if value is not None and value not in allowed:
+            out.append(f"{where} sets {key} to '{value}', which check_findings.py refuses: {key} is one of "
+                       f"{', '.join(allowed)}.")
+    return out
+
+
 def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[str, str], answers: list[dict[str, Any]],
                 decisions: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     """The merged findings with the defence on each, through the id map, and the coordinator's decisions applied:
     `groups` (NAME: {findings: [ids], severity, triage, stage, route, hand_to, placement, cost}) and `findings` (ID:
     any fields, `verdict` and `verdict_evidence` among them; a new `concern` on a partly answered finding keeps the
     referee's words as `original_concern` and sets `narrowed`). Returns the file and what is left to judge."""
+    DEFENCE_OUTCOMES = check_findings().DEFENCE_OUTCOMES
     out = json.loads(json.dumps(merged))
     findings = {str(f.get("id")): f for f in out.get("findings", []) if isinstance(f, dict)}
     problems: list[str] = []
@@ -819,6 +854,7 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
         f.setdefault("verdict_evidence", drafted_evidence(a))
     groups = decisions.get("groups") or {}
     for name, spec in groups.items():
+        problems += value_problems(f"Group {name}", spec or {})
         for fid in spec.get("findings") or []:
             if str(fid) not in findings:
                 problems.append(f"Group {name} names {fid}, which the findings file does not have.")
@@ -833,6 +869,8 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
         if f is None:
             problems.append(f"The decisions name {fid}, which the findings file does not have.")
             continue
+        fields = {k: v for k, v in (fields or {}).items() if v is not None and v != ""}  # blank: not decided yet
+        problems += value_problems(f"The decision on {fid}", fields)
         if "concern" in fields and fields["concern"] != f.get("concern"):
             f.setdefault("original_concern", f.get("concern"))
             if f.get("defence_outcome") == "partly answered":
@@ -848,6 +886,62 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
     return out, left
 
 
+def draft_decisions(result: dict[str, Any], left: dict[str, Any], given: dict[str, Any]) -> str:
+    """A decisions file to edit, in the form --decisions reads: the groups given so far, then each finding still to
+    judge with the defence's outcome and note, the fields to fill, and a partly answered finding's open part offered
+    as its narrowed concern."""
+    import yaml  # only the decisions file needs it
+
+    def scalar(value: Any) -> str:
+        return yaml.safe_dump(value, default_flow_style=True, allow_unicode=True, width=10_000).strip().removesuffix("...").strip()
+
+    findings = {str(f.get("id")): f for f in result.get("findings", []) if isinstance(f, dict)}
+    checks = check_findings()
+    lines = ["# Decisions for workspaces.py adjudicate --decisions. Fill each blank field; a blank field is not decided",
+             "# yet. verdict: " + " | ".join(checks.VERDICTS) + "; triage: " + " | ".join(checks.TRIAGE) + ".",
+             "# verdict_evidence is drafted from the defence when left out; write your own to replace it.",
+             "# A partly answered finding is confirmed only narrowed: keep the offered concern (the defender's open",
+             "# part, edited as you see fit) or downgrade it.",
+             "# groups: NAME: {findings: [ids], severity: " + " | ".join(checks.SEVERITIES) + ", triage, stage: "
+             + " | ".join(checks.STAGE_KEYS) + ", route: " + " | ".join(checks.ROUTES) + ", hand_to, placement, cost}"]
+    lines.append("groups:" + ("" if given.get("groups") else " {}"))
+    for name, spec in (given.get("groups") or {}).items():
+        lines.append(f"  {scalar(name)}: {scalar(spec)}")
+    lines.append("findings:")
+    todo = left["to_judge"] + [fid for fid in left["to_narrow"] if fid not in left["to_judge"]]
+    decided = {str(k): v or {} for k, v in (given.get("findings") or {}).items()}
+    for fid, fields in decided.items():
+        if fid not in todo:
+            lines.append(f"  {scalar(fid)}: {scalar(fields)}")
+    for fid in todo:
+        f = findings.get(fid, {})
+        outcome = f.get("defence_outcome") or "no answer from the defence"
+        lines.append(f"  {scalar(fid)}:")
+        lines.append(f"    # {f.get('seat') or 'referee'}, {f.get('severity') or f.get('severity_proposed') or 'no severity'}: "
+                     + " ".join(str(f.get("concern") or "").split()))
+        lines.append(f"    # defence: {outcome}. Drafted evidence: " + " ".join(str(f.get("verdict_evidence") or "").split()))
+        lines.append(f"    verdict: {scalar(f['verdict']) if f.get('verdict') else ''}".rstrip())
+        lines.append(f"    triage: {scalar(f['triage']) if f.get('triage') else ''}".rstrip())
+        for key, value in decided.get(fid, {}).items():
+            if key not in ("verdict", "triage", "concern") and value not in (None, ""):
+                lines.append(f"    {scalar(key)}: {scalar(value)}")
+        open_part = _open_part(f)
+        if "concern" in decided.get(fid, {}):
+            lines.append(f"    concern: {scalar(f.get('concern'))}")
+        elif f.get("defence_outcome") == "partly answered" and open_part and not f.get("narrowed"):
+            lines.append(f"    concern: {scalar(open_part)}  # the open part, offered as the narrowed concern")
+    return "\n".join(lines) + "\n"
+
+
+def _open_part(f: dict[str, Any]) -> Optional[str]:
+    evidence = str(f.get("verdict_evidence") or "")
+    marker = "Open part: "
+    if marker in evidence:
+        part = evidence.split(marker, 1)[1].strip()
+        return part if part and part != "(not stated)" else None
+    return None
+
+
 @app.command()
 def adjudicate(
     work: Annotated[Path, typer.Argument(file_okay=False, exists=True, help="This skill's folder in the run")],
@@ -856,6 +950,9 @@ def adjudicate(
     defence: Annotated[Optional[Path], typer.Option(help="The defender's answers (default: defence.json in the "
                                                          "defender workspace the id map belongs to)")] = None,
     replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.adjudicated.json")] = False,
+    draft: Annotated[Optional[Path], typer.Option("--draft-decisions", help="Write a decisions file to edit (every "
+                                                  "finding to judge, its defence outcome, the fields to fill) "
+                                                  "and nothing else")] = None,
 ) -> None:
     """WORK/findings.merged.json with the defence and the decisions on it, as WORK/findings.adjudicated.json: each
     answer's outcome as `defence_outcome` through the id map, its answering text as `defence_quote`, a drafted
@@ -863,7 +960,10 @@ def adjudicate(
     verdict), to narrow (partly answered, confirmed, not narrowed) and to group. Run it again with --replace as the
     decisions file grows."""
     out = work / "findings.adjudicated.json"
-    if out.exists() and not replace:
+    if draft is not None and draft.exists():
+        refuse(f"{draft} exists; edit it, or draft the next one under a new name.")
+        return
+    if draft is None and out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")
         return
     if ids is None:
@@ -893,6 +993,12 @@ def adjudicate(
     result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given)
     if left["problems"]:
         refuse("\n".join(left["problems"]))
+        return
+    if draft is not None:
+        draft.parent.mkdir(parents=True, exist_ok=True)
+        draft.write_text(draft_decisions(result, left, given), encoding="utf-8")
+        typer.echo(json.dumps({"draft": str(draft.resolve()), "to_judge": left["to_judge"], "to_narrow": left["to_narrow"]},
+                              indent=2, ensure_ascii=False))
         return
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     typer.echo(json.dumps({"adjudicated": str(out.resolve()), "ids": str(ids), "defence_file": str(defence), **left},

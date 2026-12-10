@@ -293,12 +293,17 @@ Follow [adjudication.md](references/adjudication.md):
    ([adjudication.md](references/adjudication.md#9-the-referees-recommendations)): when the defence
    refuted or narrowed what it rests on, its report says so in one sentence; the recommendation stays as
    the referee gave it.
-6. Write the adjudicated findings, with the `reports`, to `$WORK/findings.adjudicated.json`: `uv run --script
-   scripts/workspaces.py adjudicate "$WORK" --decisions DECISIONS.yaml` puts each defence answer on its
+6. Write the adjudicated findings, with the `reports`, to `$WORK/findings.adjudicated.json`. Start the decisions
+   file with `uv run --script scripts/workspaces.py adjudicate "$WORK" --draft-decisions $WORK/decisions.yaml`:
+   every finding still to judge, with the defence's outcome and note, `verdict` and `triage` to fill, and a partly
+   answered finding's open part offered as its narrowed `concern` (a blank field decides nothing). Then `uv run
+   --script scripts/workspaces.py adjudicate "$WORK" --decisions $WORK/decisions.yaml` puts each defence answer on its
    original finding through the id map (`defence_outcome`, `defence_quote`, a drafted `verdict_evidence` to keep,
    shorten or replace) and applies your decisions: `groups` (name: findings, severity, triage, stage, route,
    hand_to, placement, cost) and `findings` (id: verdict, and a narrowed `concern` and `change_my_mind`; the
-   referee's words are kept as `original_concern`). It lists what is still to judge, to narrow and to group;
+   referee's words are kept as `original_concern`). Before it writes, it refuses a severity, route, verdict,
+   triage, stage, cost or hand-off that `check_findings.py` would refuse, naming each. It lists what is still
+   to judge, to narrow and to group;
    run it again with `--replace` as the decisions grow. Then rerun
    the step 4 command on it, with the same supplementary files, criteria and `venue.md`, plus
    `--adjudicated`; every reported finding and report must pass.

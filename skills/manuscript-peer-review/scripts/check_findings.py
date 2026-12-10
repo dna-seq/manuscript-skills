@@ -87,6 +87,11 @@ HAND_TO = ("manuscript-prose-edit", "manuscript-reference-check", "manuscript-re
 # paper already answers from these words, so they are kept exactly as written here.
 DEFENCE_OUTCOMES = ("premise not supported", "answered", "partly answered", "not answered")
 PRIOR_STATUS = ("verified", "unverified")
+# The fields with a closed set of values, and those values: the check refuses any other, and workspaces.py adjudicate
+# refuses them before it writes, from this same table.
+ENUM_FIELDS = (("severity", SEVERITIES), ("consequence", CONSEQUENCES), ("route", ROUTES), ("triage", TRIAGE),
+               ("verdict", VERDICTS), ("kind", KINDS), ("cost", COSTS), ("hand_to", HAND_TO), ("stage", STAGE_KEYS),
+               ("defence_outcome", DEFENCE_OUTCOMES))
 RECOMMENDATIONS = ("accept", "minor-revision", "major-revision", "reject")
 RECOMMENDATION_WORDS = {"accept": "accept", "minor-revision": "minor revision", "major-revision": "major revision",
                         "reject": "reject"}
@@ -596,9 +601,7 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
     if _nonempty_str(seat) and not _known_seat(seat):
         problems.append(f"The referee '{seat}' (seat) is not one of {_words_list(SEATS)}, or custom:<name>, "
                         "optionally followed by @<cli> for a seat on another model (skeptic@codex).")
-    for key, allowed in (("severity", SEVERITIES), ("consequence", CONSEQUENCES), ("route", ROUTES),
-                         ("triage", TRIAGE), ("verdict", VERDICTS), ("kind", KINDS), ("cost", COSTS),
-                         ("hand_to", HAND_TO), ("stage", STAGE_KEYS), ("defence_outcome", DEFENCE_OUTCOMES)):
+    for key, allowed in ENUM_FIELDS:
         _enum(f, key, allowed, problems)
 
     kind = f.get("kind", "present")
