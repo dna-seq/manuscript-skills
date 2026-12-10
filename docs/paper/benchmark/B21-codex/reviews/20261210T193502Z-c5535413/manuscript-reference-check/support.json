@@ -1,0 +1,584 @@
+{
+  "claims_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/claims-reviewed.yaml",
+  "online": false,
+  "cache_dir": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources",
+  "summary": {
+    "source_unavailable": 3,
+    "quote_not_found": 1,
+    "polarity_mismatch": 0,
+    "numbers_missing": 8,
+    "quote_located": 0,
+    "claims": 12,
+    "with_secondary_markers": 1,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 9
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 0,
+      "partly supported": 8,
+      "not supported": 0,
+      "could not be checked": 4
+    },
+    "unrated": [],
+    "skeptic_stricter": [
+      {
+        "id": "C6",
+        "reading": "confirmed",
+        "skeptic": "partial"
+      }
+    ],
+    "sentence": "Of the 12 claims read, 0 supported, 8 partly supported, 0 not supported, 4 could not be checked."
+  },
+  "results": [
+    {
+      "id": "C1",
+      "location": "Introduction or Discussion (line 43)",
+      "reference": "11",
+      "claim": "In a recent literature review, prevalence estimates of detransition ranged from less than 1% to almost 30%, depending on definitions.^11^",
+      "priority": "borrowed-number",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Prevalence estimates differ according to the criteria used, being lower for detransition/regret (0-13.1%) than for discontinuation of care/medical treatment (1.9%-29.8%)",
+      "match": "exact",
+      "source": {
+        "given": "pmcid:PMC10803846",
+        "kind": "pmcid",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC10803846.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 65928,
+        "url": "https://europepmc.org/article/PMC/PMC10803846",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "1",
+          "30",
+          "11"
+        ],
+        "found": [],
+        "missing": [
+          "1",
+          "30",
+          "11"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [
+        "according to"
+      ],
+      "context": "prevalence estimates differ according to the criteria used, being lower for detransition/regret (0-13.1%) than for discontinuation of care/medical treatment (1.9%-29.8%), and for detransition/ regret after surgery (0-2.4%) than for detransition/ regret after hormonal treatment (0-9.8%).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C2",
+      "location": "Introduction or Discussion (line 204)",
+      "reference": "31",
+      "claim": "Ristori et al. reported persistence rates from 2% to 39% among children with GD in studies conducted up until 2012, before the worldwide increase in referrals to gender clinics.^31^",
+      "priority": "borrowed-number",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1080/09540261.2015.1115754",
+        "kind": "doi",
+        "scope": "none",
+        "via": null,
+        "cache_file": null,
+        "reason": "The source is given as an identifier, and reading it needs the online lookups (or save the source's text and give its path).",
+        "free_urls": [],
+        "characters": 0,
+        "url": "https://doi.org/10.1080/09540261.2015.1115754",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C3",
+      "location": "Introduction or Discussion (line 202)",
+      "reference": "30",
+      "claim": "A recently published article assessing mental health in the same sample of children and adolescents referred to the NCGI, found that 64.5% had one or more registered psychiatric diagnoses.^30^",
+      "priority": "borrowed-number",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1007/s00787-024-02508-5",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1007_s00787-024-02508-5.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 2275,
+        "url": "https://doi.org/10.1007/s00787-024-02508-5",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "C4",
+      "location": "Introduction or Discussion (line 206)",
+      "reference": "15",
+      "claim": "This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018.^15^",
+      "priority": "borrowed-number",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Of possibly eligible adolescents who had their first visit before age 10 years, nearly half started GnRHa vs around two-thirds who had their first visit at or after age 10 years.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/jsxmed/qdac029",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1093_jsxmed_qdac029.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 2749,
+        "url": "https://doi.org/10.1093/jsxmed/qdac029",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "63",
+          "18",
+          "1997",
+          "2018",
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "63",
+          "18",
+          "15"
+        ],
+        "year_like_missing": [
+          "1997",
+          "2018"
+        ]
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "of possibly eligible adolescents who had their first visit before age 10 years, nearly half started gnrha vs around twothirds who had their first visit at or after age 10 years.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C5",
+      "location": "Introduction or Discussion (line 208)",
+      "reference": "19",
+      "claim": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%.^19^",
+      "priority": "borrowed-number",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "704 (98%) people who had started gender-affirming medical treatment in adolescence continued to use gender-affirming hormones at follow-up.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/s2352-4642(22)00254-1",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1016_s2352-4642_22_00254-1.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 2876,
+        "url": "https://doi.org/10.1016/s2352-4642(22)00254-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "98",
+          "19"
+        ],
+        "found": [
+          "98"
+        ],
+        "missing": [
+          "19"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "704 (98%) people who had started genderaffirming medical treatment in adolescence continued to use genderaffirming hormones at followup.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C6",
+      "location": "Introduction or Discussion (line 45)",
+      "reference": "20",
+      "claim": "A study from the UK reported a similar continuation rate of 98%.^20^",
+      "priority": "borrowed-number",
+      "outcome": "confirmed",
+      "skeptic_outcome": "partial",
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "The remaining 43 (98%) elected to start cross-sex hormones.",
+      "match": "exact",
+      "source": {
+        "given": "pmcid:PMC7853497",
+        "kind": "pmcid",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC7853497.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 137974,
+        "url": "https://europepmc.org/article/PMC/PMC7853497",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "98",
+          "20"
+        ],
+        "found": [
+          "98"
+        ],
+        "missing": [
+          "20"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the remaining 43 (98%) elected to start crosssex hormones.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C7",
+      "location": "Introduction or Discussion (line 210)",
+      "reference": "18",
+      "claim": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.^18^",
+      "priority": "borrowed-number",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.jsxm.2017.11.016",
+        "kind": "doi",
+        "scope": "none",
+        "via": null,
+        "cache_file": null,
+        "reason": "The source is given as an identifier, and reading it needs the online lookups (or save the source's text and give its path).",
+        "free_urls": [],
+        "characters": 0,
+        "url": "https://doi.org/10.1016/j.jsxm.2017.11.016",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C8",
+      "location": "Introduction or Discussion (line 210)",
+      "reference": "17",
+      "claim": "Another Dutch study combined GnRHa treatment and GAHT in a probably partly overlapping sample of adolescents, reporting the prevalence of any medical gender‐affirming treatment ranging from 53% to 94% depending on treatment year.^17^",
+      "priority": "borrowed-number",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "started just as often with medical treatment including puberty suppression and/or gender affirming hormone treatment (mean 77.7%; range 53.8–94.9%)",
+      "match": "exact",
+      "source": {
+        "given": "pmcid:PMC7305255",
+        "kind": "pmcid",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC7305255.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 27930,
+        "url": "https://europepmc.org/article/PMC/PMC7305255",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "53",
+          "94",
+          "17"
+        ],
+        "found": [],
+        "missing": [
+          "53",
+          "94",
+          "17"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "our results also showed that recent referrals were as often diagnosed with gd (mean 84.6%; range 75-97.4%) as early referrals and started just as often with medical treatment including puberty suppression and/or gender affirming hormone treatment (mean 77.7%; range 53.8-94.9%).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C9",
+      "location": "Introduction or Discussion (line 214)",
+      "reference": "35",
+      "claim": "A recently published Finnish study using national health registers found a 7.9% discontinuation rate of GAHT, underscoring the possibility of our detransition numbers being an underestimate.^35^",
+      "priority": "borrowed-number",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "7.9% discontinued their established hormonal treatment during an average follow-up of 8.5 years.",
+      "match": "exact",
+      "source": {
+        "given": "pmcid:PMC11334601",
+        "kind": "pmcid",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC11334601.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 37416,
+        "url": "https://europepmc.org/article/PMC/PMC11334601",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "7.9",
+          "35"
+        ],
+        "found": [
+          "7.9"
+        ],
+        "missing": [
+          "35"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "results of the 1,359 subjects who had undergone hormonal gr in finland from 1996 to 2019, 7.9% discontinued their established hormonal treatment during an average followup of 8.5 years.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C10",
+      "location": "Introduction or Discussion (line 216)",
+      "reference": "36",
+      "claim": "In a register‐based study from Finland, the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population, when controlled for psychiatric treatment history.^36^",
+      "priority": "borrowed-number",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "In bivariate analyses, all-cause mortality did not statistically significantly differ between gender-referred adolescents and controls (0.5% vs 0.3%)",
+      "match": "exact",
+      "source": {
+        "given": "pmcid:PMC10875569",
+        "kind": "pmcid",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC10875569.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 29085,
+        "url": "https://europepmc.org/article/PMC/PMC10875569",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "0.5",
+          "36"
+        ],
+        "found": [
+          "0.5"
+        ],
+        "missing": [
+          "36"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "in bivariate analyses, allcause mortality did not statistically significantly differ between genderreferred adolescents and controls (0.5% vs 0.3%); however, the proportion of suicides was higher in the genderreferred group (0.3% vs 0.1%).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "C11",
+      "location": "Introduction or Discussion (line 204)",
+      "reference": "33",
+      "claim": "Our low desistence numbers might be related to the discussion on social transition as an active intervention possibly consolidating transgender identity,^33^",
+      "priority": "load-bearing",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "there are no prospective longitudinal studies with appropriate comparator groups assessing the impact of social transition on mental health or gender-related outcomes for children/adolescents.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1136/archdischild-2023-326112",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1136_archdischild-2023-326112.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [
+          "https://kclpure.kcl.ac.uk/portal/en/publications/9d19b01a-9aeb-4c68-860d-3bced85de693"
+        ],
+        "characters": 2058,
+        "url": "https://doi.org/10.1136/archdischild-2023-326112",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "33"
+        ],
+        "found": [],
+        "missing": [
+          "33"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "importantly, there are no prospective longitudinal studies with appropriate comparator groups assessing the impact of social transition on mental health or genderrelated outcomes for children/adolescents.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "C12",
+      "location": "Introduction or Discussion (line 208)",
+      "reference": "34",
+      "claim": "However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead of contributing to open exploration during the critical developmental period of adolescence.^34^",
+      "priority": "load-bearing",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1007/s00787-024-02440-8",
+        "kind": "doi",
+        "scope": "none",
+        "via": null,
+        "cache_file": null,
+        "reason": "The source is given as an identifier, and reading it needs the online lookups (or save the source's text and give its path).",
+        "free_urls": [],
+        "characters": 0,
+        "url": "https://doi.org/10.1007/s00787-024-02440-8",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

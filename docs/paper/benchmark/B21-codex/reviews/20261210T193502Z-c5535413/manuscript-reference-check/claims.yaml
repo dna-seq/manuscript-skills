@@ -1,0 +1,101 @@
+{
+  "manuscript": "paper.md",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "Introduction or Discussion (line 43)",
+      "claim": "Additionally, the phenomenon known as gender detransition is emerging.^9^, ^10^, ^11^, ^12^, ^13^, ^14^ In a recent literature review, prevalence estimates of detransition ranged from less than 1% to almost 30%, depending on definitions.^11^",
+      "reference": "11",
+      "source": "pmcid:PMC10803846",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C2",
+      "location": "Introduction or Discussion (line 204)",
+      "claim": "Ristori et al. reported persistence rates from 2% to 39% among children with GD in studies conducted up until 2012, before the worldwide increase in referrals to gender clinics.^31^ Importantly, Ristori et al. report persistence rates in childhood GD.",
+      "reference": "31",
+      "source": "doi:10.1080/09540261.2015.1115754",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C3",
+      "location": "Introduction or Discussion (line 202)",
+      "claim": "A recently published article assessing mental health in the same sample of children and adolescents referred to the NCGI, found that 64.5% had one or more registered psychiatric diagnoses.^30^",
+      "reference": "30",
+      "source": "doi:10.1007/s00787-024-02508-5",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C4",
+      "location": "Introduction or Discussion (line 206)",
+      "claim": "This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018.^15^ The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.",
+      "reference": "15",
+      "source": "doi:10.1093/jsxmed/qdac029",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C5",
+      "location": "Introduction or Discussion (line 208)",
+      "claim": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%.^19^ The Dutch study concludes that numbers are reassuring in relation to the risk of detransition.",
+      "reference": "19",
+      "source": "doi:10.1016/s2352-4642(22)00254-1",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C6",
+      "location": "Introduction or Discussion (line 45)",
+      "claim": "Studies report varying rates of GnRHa treatment (40%–63%), prevalence of GAHT (32%–85%) and high rates of continuation from GnRHa treatment to GAHT (98%) depending on inclusion criterias.^15^, ^16^, ^17^, ^18^, ^19^ A study from the UK reported a similar continuation rate of 98%.^20^ However, studies reporting on gender‐affirming medical and surgical treatment among children and adolescents from national gender clinics are sparse, and the approach to the Dutch Protocol might differ between clinics.^21^, ^22^",
+      "reference": "20",
+      "source": "pmcid:PMC7853497",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C7",
+      "location": "Introduction or Discussion (line 210)",
+      "claim": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.^18^ Another Dutch study combined GnRHa treatment and GAHT in a probably partly overlapping sample of adolescents, reporting the prevalence of any medical gender‐affirming treatment ranging from 53% to 94% depending on treatment year.^17^ The high prevalence of GAHT in our Norwegian sample could be due to the inclusion of all registered GAHT regardless of age at initiation.",
+      "reference": "18",
+      "source": "doi:10.1016/j.jsxm.2017.11.016",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C8",
+      "location": "Introduction or Discussion (line 210)",
+      "claim": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.^18^ Another Dutch study combined GnRHa treatment and GAHT in a probably partly overlapping sample of adolescents, reporting the prevalence of any medical gender‐affirming treatment ranging from 53% to 94% depending on treatment year.^17^ The high prevalence of GAHT in our Norwegian sample could be due to the inclusion of all registered GAHT regardless of age at initiation.",
+      "reference": "17",
+      "source": "pmcid:PMC7305255",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C9",
+      "location": "Introduction or Discussion (line 214)",
+      "claim": "A recently published Finnish study using national health registers found a 7.9% discontinuation rate of GAHT, underscoring the possibility of our detransition numbers being an underestimate.^35^",
+      "reference": "35",
+      "source": "pmcid:PMC11334601",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C10",
+      "location": "Introduction or Discussion (line 216)",
+      "claim": "In a register‐based study from Finland, the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population, when controlled for psychiatric treatment history.^36^ Our Norwegian study could not clarify mortality reasons among the referred.",
+      "reference": "36",
+      "source": "pmcid:PMC10875569",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C11",
+      "location": "Introduction or Discussion (line 204)",
+      "claim": "Our low desistence numbers might be related to the discussion on social transition as an active intervention possibly consolidating transgender identity,^33^ as most children and adolescents referred to the NCGI have socially transitioned.",
+      "reference": "33",
+      "source": "doi:10.1136/archdischild-2023-326112",
+      "priority": "load-bearing"
+    },
+    {
+      "id": "C12",
+      "location": "Introduction or Discussion (line 208)",
+      "claim": "However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead of contributing to open exploration during the critical developmental period of adolescence.^34^",
+      "reference": "34",
+      "source": "doi:10.1007/s00787-024-02440-8",
+      "priority": "load-bearing"
+    }
+  ]
+}

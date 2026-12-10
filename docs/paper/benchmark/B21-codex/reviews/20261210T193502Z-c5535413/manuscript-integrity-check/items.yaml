@@ -1,0 +1,150 @@
+findings:
+- id: IC-1
+  category: Numbers and statistics
+  section: Abstract, Results and Conclusion
+  summary: The headline 97% continuation omits its age restriction and care setting
+  quote: The continuation rate from GnRHa to GAHT was 97%.
+  detail: The Results document 96/101 (95.0% when rounded to one decimal) at Oslo University Hospital plus two external starts, giving 98/101 (97.0%). The age-restricted denominator excludes 34 of the 135 recipients, and age at cutoff does not establish clinical eligibility or equal opportunity to start.
+  action: Give 98/101 and the age-at-cutoff criterion in the abstract. Distinguish starts at the centre from those documented elsewhere and report the 34 younger recipients separately.
+  severity: major
+  stage: now
+- id: IC-2
+  category: Numbers and statistics
+  section: Results, Gender‐affirming medical treatment
+  summary: Treatment initiation and continuation at the centre are conflated
+  quote: Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.
+  detail: The same paragraph describes 783 as starts at the centre although it expressly includes 103 starts elsewhere. The analogous GnRHa total includes nine external starts. The 143/783 external GAHT proportion divides a count that includes 40 people apparently outside the treatment total by that treatment total.
+  action: Reconstruct mutually exclusive counts for centre initiation, outside initiation with centre continuation, and known outside-only treatment for each therapy. Use matched numerators and denominators across the abstract, text and tables.
+  severity: major
+  stage: now
+  decision: true
+- id: IC-3
+  category: Claim calibration
+  section: Discussion, detransition paragraph
+  summary: Recorded hormone stops cannot establish a rise in return to birth-assigned gender
+  quote: Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.
+  detail: The manuscript gives 18 chart-recorded stops with heterogeneous reasons, eleven documented identity changes, one small peak-year cell and unequal follow-up. Neither a comparable time trend nor an increase in identity change is estimated. Out-of-service events may be missed.
+  action: Treat discontinuation and identity change as separate observed outcomes. Remove the trend suggestion or estimate identity-specific trajectories with comparable observation and adequate event information.
+  severity: major
+  stage: now
+  decision: true
+- id: IC-4
+  category: Claim calibration
+  section: Discussion, desistance and continuation paragraphs
+  summary: Chart trajectories cannot assess whether social transition or puberty suppression consolidates identity
+  quote: Our low desistence numbers might be related to the discussion on social transition as an active intervention possibly consolidating transgender identity
+  detail: The manuscript supplies no exposure-stratified identity outcomes or comparison capable of distinguishing selection, referral practice and follow-up from an effect of social transition or puberty suppression. Both mechanisms appear alongside this cohort's findings.
+  action: Keep the recorded outcomes as descriptive results. Remove the mechanistic suggestions or locate them explicitly in the external literature with its design limitations.
+  severity: major
+  stage: now
+- id: IC-5
+  category: Claim calibration
+  section: Discussion, treatment by referral year
+  summary: Referral-year percentages cannot isolate a shift toward more restrictive practice
+  quote: Reduction in treatment could be the result of a more restrained clinical practice in Norway
+  detail: Table 3 compares referral cohorts with different observation windows and no adjustment for age or pubertal stage at referral. The Results discuss shorter follow-up for hormones, and the same issue can affect puberty suppression.
+  action: Describe the reported proportions by cutoff. Compare cohorts at a common horizon and describe eligibility if making a practice-change inference.
+  severity: major
+  stage: now
+  decision: true
+- id: IC-6
+  category: Numbers and statistics
+  section: Abstract and Results, Mortality
+  summary: Deaths by the cutoff are a cumulative proportion across unequal follow-up
+  quote: The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%).
+  detail: The numerator and denominator support 0.9% observed deceased by the cutoff. The report gives no common observation window, person-time, cause of death or appropriate comparison for interpreting a mortality rate or treatment-related mortality.
+  action: Name the cumulative observed proportion and limit interpretation. Add person-time or a defined time horizon only if estimating mortality rates or risks.
+  severity: major
+  stage: now
+- id: IC-7
+  category: Numbers and statistics
+  section: Table 1 and Discussion, GAHT eligibility
+  summary: Eligibility labels and denominators need a consistent threshold and numerator
+  quote: Among those who were 16 years or older at the end of data collection and therefore potentially eligible for gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI.
+  detail: Table 1 uses >16 and >18 where the text describes inclusive thresholds. There are GAHT starts below 16, and the report does not establish that each numerator is restricted to the same attained-age group as the denominator.
+  action: Verify the cutoff operator and match each numerator to the people in its denominator. Describe the age restriction as an analytic proxy for eligibility.
+  severity: major
+  stage: now
+  decision: true
+- id: IC-8
+  category: Numbers and statistics
+  section: Results, surgery and discharge
+  summary: Reconcile reported p-value inequalities with test output
+  quote: '*t* (99) =2.17, *p* ≤ 0.03'
+  detail: A two-sided t statistic of 2.17 with 99 degrees of freedom yields p about 0.0324, which rounds to 0.03 but exceeds it. The discharge result likewise uses an inequality where χ² of 1.34 yields p about 0.247.
+  action: Verify sidedness and unrounded output and report rounded equalities for those results.
+  severity: minor
+  stage: now
+- id: IC-9
+  category: Cohort reporting
+  section: Abstract, Methods
+  summary: The abstract overstates coverage of referred patients
+  quote: The cohort included all 1258 persons under 18 years at referral to the NCGI from 2000 to 2020.
+  detail: Participants reports 1258 analyzed after two chart-access exclusions and defines the sampling frame by registry status as of January 2022.
+  action: Report the screened and analyzed totals and the two exclusions consistently. Retain the single-centre referral frame.
+  severity: minor
+  stage: writing
+- id: IC-10
+  category: Misplaced detail
+  section: Discussion, discharge and desistance
+  summary: First reports of desistance and discharge reasons belong in Results
+  quote: Desisting of transgender identity before initiating any gender‐affirming medical treatment was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI
+  detail: The supplied Results prose does not give that count or the claimed leading reason for discharge. The Discussion interprets them before the reader sees their definitions or distributions.
+  action: Define these categories in Methods and report counts and denominators in Results with Figure 1. Keep the contextual interpretation in Discussion.
+  severity: minor
+  stage: writing
+- id: IC-11
+  category: Submission package
+  section: Outcomes and Supporting information
+  summary: Figure 1 and Appendix S1 are absent from the review package
+  quote: See Figure 1 and Appendix S1 for further categorisation of medical treatment and for assessments ending without medical intervention.
+  detail: Only the draft and figure caption were supplied. Table 3 also marks columns with footnotes a and b without their definitions in the supplied text.
+  action: Restore Figure 1, Appendix S1 and the table notes and reconcile their classifications with the manuscript before upload.
+  severity: major
+  stage: final
+- id: IC-12
+  category: Numbers and statistics
+  section: Results, Gender‐affirming surgery
+  summary: Outside-centre mastectomy location percentages need explicit counts and denominators
+  quote: with 111/338 (32.8%) being conducted outside the OUS system
+  detail: The three reported location percentages add to 33.0% while 111/338 rounds to 32.8%. With a common denominator of 338, no integer count rounds to 30.9% to one decimal place.
+  action: Report the count and denominator for each location and reconcile their sum with 111.
+  severity: minor
+  stage: now
+  decision: true
+- id: IC-13
+  category: Claim calibration
+  section: Abstract, Results and Discussion
+  summary: Confirm what the discharge fraction measures and who it excludes
+  quote: Discharge rate from NCGI without gender‐affirming medical treatment among those who attended at least one appointment, was 264/1198 (22.0%).
+  detail: Results specifies no treatment at the centre. This is a discharged subset of attendees, while the Discussion's one-in-five phrasing can read as all referrals who remained untreated. Still-under-assessment and externally treated patients have different trajectories.
+  action: Name the denominator and centre-specific discharge event wherever 22.0% appears. State what is known about outside treatment and ongoing assessment.
+  severity: major
+  stage: now
+- id: IC-14
+  category: Numbers and statistics
+  section: Results, GnRHa continuation and GAHT
+  summary: Two percentages round incorrectly at the stated precision
+  quote: 96/101 (95.1%) continued to GAHT
+  detail: 96/101 is 95.0495%, which rounds to 95.0%. The reported 469/783 (60.0%) rounds to 59.9%. These are display corrections assuming the counts are as intended.
+  action: Verify the counts against the analysis output and correct both displayed percentages.
+  severity: minor
+  stage: now
+dismissed:
+- summary: The abstract has zero words and its abbreviation list overstates the results
+  why: The scanner treated heading and front-matter boundaries incorrectly. The two guard pairings compare abbreviation expansions to an unrelated Discussion sentence.
+- summary: Terminology and one em dash suggest problematic prose
+  why: Affirming and diagnostic are ordinary domain words here, and a single em dash does not impair the paper.
+- summary: Scanner flags incompatible AFAB or AMAB group sizes
+  why: The sizes clearly correspond to different age-restricted subgroups. The threshold wording and numerator membership still need checking.
+- summary: Scanner treats Oslo University Hospital as one sample with two sizes
+  why: The counts concern different treatments.
+- summary: Scanner treats under 18 as an arbitrary tuning cutoff
+  why: This is the stated paediatric-referral inclusion frame.
+not_checked:
+- check: Current Acta Paediatrica Regular Article rules
+  why: No title-specific catalogue entry and live policies were outside permitted benchmark sources.
+  leaves_open: Exact length, structured-abstract headings, checklist and declaration requirements.
+- check: Patient-level arithmetic, classification reproducibility and final upload hygiene
+  why: Source data, analysis output, figure and supplement were not supplied.
+  leaves_open: Raw-record reconciliation, reviewer agreement and final package checks.

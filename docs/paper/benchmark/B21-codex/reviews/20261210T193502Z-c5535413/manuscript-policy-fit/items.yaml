@@ -1,0 +1,48 @@
+findings:
+- id: PF-1
+  category: Research oversight
+  section: Ethics statement and Methods, Study design and sample
+  quote: This study was approved by the Data Protection Officer (DPO) at Oslo University Hospital (OUS).
+  summary: Explain the oversight determination for research using the quality registry
+  detail: The paper describes an internal quality-improvement registry and a later publishable analysis using retrospective chart review plus mortality information. The declaration leaves the scope, reference and date of institutional approval unspecified and gives no research-ethics review or documented outside-scope determination. The applicable Norwegian route depends on the actual institutional classification.
+  action: Cite the study-specific decision, its scope and reference. Give the relevant research ethics approval or classification if documented, including coverage of chart abstraction, adult-team supplementation and mortality information.
+  severity: major
+  stage: now
+  confidence: candidate
+  decision: true
+- id: PF-2
+  category: Consent and data processing
+  section: Methods, Study design and sample
+  quote: The retrospective chart reviews were conducted by the first (CBN) and last (AW) authors, both clinicians with competence in GI.
+  summary: State the documented consent arrangement and basis for secondary use
+  detail: The report analyzes sensitive longitudinal records of people referred as minors. It does not say whether secondary analysis and linkage proceeded under consent, a waiver, another documented basis or an institutional determination on consent. Permission for record access and consent for participation or publication answer different questions.
+  action: State the arrangement actually used and identify the authority for it where applicable. Explain whether it covered records originating in childhood, adult follow-up and register-derived mortality.
+  severity: major
+  stage: now
+  confidence: candidate
+  decision: true
+- id: PF-3
+  category: Disclosure and privacy
+  section: Results, Detransition, and Supporting information
+  quote: The percentage of core and non‐core detransitioners combined per treatment year for AFAB from 2015 to 2021 varied between 1.3% (1/79) and 10.2% (6/59), with 2018 as the peak year.
+  summary: Review combined rare-event detail for disclosure risk
+  detail: Small yearly counts, age and treatment-year ranges, recorded motivations and a single national referral centre can narrow the set of possible individuals. The supplied prose has aggregate counts, and the degree of disclosure depends on how detail is combined with Figure 1 and Appendix S1.
+  action: Check the manuscript and appendices together against the documented release rules. Pool small cells or reduce cross-classified detail where required while preserving the overall findings.
+  severity: minor
+  stage: final
+  confidence: candidate
+  decision: true
+- id: PF-4
+  category: Data availability
+  section: Methods and end matter
+  quote: Information on detransitioners was supplemented by information from the adult gender team.
+  summary: Describe data access conditions for sensitive clinical records
+  detail: The source is an institutionally held clinical dataset and the draft gives no availability statement. Permission to conduct the study does not settle permission to redistribute records.
+  action: Add a statement grounded in the actual access restrictions and any authorized request route. State what aggregated tables or analytic specification can be shared if patient records are restricted.
+  severity: major
+  stage: final
+  decision: true
+not_checked:
+- check: Live Norwegian law, institutional determinations and current journal requirements
+  why: The benchmark limits source reading and supplies no study-specific decision documents.
+  leaves_open: The precise approval and consent route, the applicable disclosure rules and the journal's declaration wording.

@@ -1,0 +1,694 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "partly answered",
+      "quote": "Only the final trajectory for each person by the end of data collection was registered from medical charts. Thus, in case of re‐referrals to the NCGI, only the final trajectory was categorised in the flow chart. The categorisation was established by CBN and AW, and in case of uncertainty discussed between the authors. There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI or if clinicians at OUS were not informed.",
+      "location": "Participants and Methods, Outcomes",
+      "open_part": "What documentation qualified for the 62 events, how was unknown identity status handled, and what supports the persistence and social-transition interpretations?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Participants and treatment trajectories",
+        "Discussion, pretreatment desistance paragraph",
+        "Figure 1 legend and figures/index.md",
+        "Supporting information, Data S1 listing and cited Appendix S1"
+      ],
+      "note": "The Methods identify the chart source and final-trajectory rule, and flag possible gaps after discharge. The Discussion also says some discharged patients may later desist."
+    },
+    {
+      "id": "D2",
+      "outcome": "partly answered",
+      "quote": "Among those who were 16 years or older at the end of data collection and therefore potentially eligible for gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI.",
+      "location": "Discussion, GAHT paragraph",
+      "open_part": "What attained-age convention was used, and how many recipients in each GAHT and external genital surgery row met the corresponding cutoff-age restriction?",
+      "looked_in": [
+        "Participants and Methods, Setting",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Participants and Methods, Statistical analyses",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Results, Gender‐affirming surgery",
+        "Tables 1–3",
+        "Discussion, GAHT paragraph"
+      ],
+      "note": "The prose gives an inclusive age-at-cutoff rule for GAHT, while Table 1 prints >16 and >18. Summing Table 3 gives 783/1171 for GAHT, which reconciles the aggregate but does not verify who met the age rule."
+    },
+    {
+      "id": "D3",
+      "outcome": "partly answered",
+      "quote": "There is a need for ongoing research on gender‐affirming treatment in young people to evaluate the short‐ and long‐term benefits and risks of early treatment interventions, as well as patient‐reported outcome measures.",
+      "location": "Conclusion",
+      "open_part": "What evidence supports the stated necessity of follow-up and support, or any preference among clinical approaches, given the absence of comparative patient outcomes?",
+      "looked_in": [
+        "Abstract, Aim and Conclusion",
+        "Introduction, study aims",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Participants and Methods, Statistical analyses",
+        "Results, Participants and treatment trajectories",
+        "Discussion, Strengths and limitations",
+        "Conclusion"
+      ],
+      "note": "The Conclusion expressly leaves evaluation of benefits, risks and patient-reported outcomes to further research. The measured trajectories still provide descriptive context for care."
+    },
+    {
+      "id": "D4",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, GnRHa-to-GAHT continuation paragraph",
+      "open_part": null,
+      "looked_in": [
+        "Introduction, literature on treatment and continuation",
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Discussion, GnRHa-to-GAHT continuation paragraph",
+        "References, reference 19"
+      ],
+      "note": "The Results establish what counted as Norwegian progression. The Dutch registry linkage and reference title supply no matching denominator or follow-up, and the title frames the endpoint as continuation of GAHT."
+    },
+    {
+      "id": "D5",
+      "outcome": "partly answered",
+      "quote": "Twenty‐five persons started GnRHa treatment at locations other than OUS before a referral to the NCGI, and nine of them had the treatment continued by an endocrinologist at OUS and are included in the total number of persons treated, *N* = 135.",
+      "location": "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+      "open_part": "Which date supplies initiation age for the nine transfers, and what are the frequency and age distribution for first starts at OUS?",
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Tables 1–2"
+      ],
+      "note": "The Results disclose that 9 of 25 known pre-referral outside starts were included because treatment continued at OUS. Table 2 gives the age distribution for the pooled 135."
+    },
+    {
+      "id": "D6",
+      "outcome": "partly answered",
+      "quote": "As can be seen in Table 3, there has been a fluctuating change in the proportion of GnRHa treatment at the NCGI over the two decades. GnRHa was initiated among 3.1% (5/162) of those referred in 2020, compared to 22.5% (23/102) of those referred in 2015. Of those eligible for GAHT per referral year, there are fluctuations in the proportions, but due to shorter follow‐up time among those referred in recent years, one cannot interpret these numbers.",
+      "location": "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+      "open_part": "How much of the GnRHa difference reflects unequal time to assessment or differing age and pubertal eligibility at referral, before attributing any change to prescribing practice?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+        "Table 3",
+        "Discussion, treatment by referral year paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The Results describe the series as fluctuating and explicitly flag shorter follow-up for GAHT. The Methods identify Tanner stage 2 as the service's starting stage for GnRHa."
+    },
+    {
+      "id": "D7",
+      "outcome": "partly answered",
+      "quote": "However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead of contributing to open exploration during the critical developmental period of adolescence.^34^",
+      "location": "Discussion, GnRHa-to-GAHT continuation paragraph",
+      "open_part": "Without comparable baseline identity and treatment intentions or repeated identity measurements, the progression count cannot distinguish selection from an effect of GnRHa on identity.",
+      "looked_in": [
+        "Participants and Methods, Setting",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Discussion, GnRHa-to-GAHT continuation paragraph",
+        "References, reference 34"
+      ],
+      "note": "The Discussion presents consolidation as a hypothesis. The reported endpoint is subsequent GAHT initiation among patients already selected for GnRHa."
+    },
+    {
+      "id": "D8",
+      "outcome": "partly answered",
+      "quote": "Time from GAHT initiation to discontinuation was ranging from one to six years. Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns. The percentage of core and non‐core detransitioners combined per treatment year for AFAB from 2015 to 2021 varied between 1.3% (1/79) and 10.2% (6/59), with 2018 as the peak year.",
+      "location": "Results, Detransition",
+      "open_part": "Is there any increase in return to birth-assigned gender when identity-related events are separated and treatment-year cohorts are observed for comparable durations?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph"
+      ],
+      "note": "The Results explicitly pool the two categories in the 2018 percentage and give the observed time to a stop. The Discussion also says the numbers are too small to draw conclusions."
+    },
+    {
+      "id": "D9",
+      "outcome": "partly answered",
+      "quote": "In our cohort, 135/1258 (10.7%) had initiated GnRHa treatment at the NCGI. This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018.^15^",
+      "location": "Discussion, Norwegian and Dutch GnRHa comparison",
+      "open_part": "Do the cohorts differ in age, pubertal stage, eligibility or observation time enough to account for the difference before invoking a difference in prescribing?",
+      "looked_in": [
+        "Participants and Methods, Participants",
+        "Participants and Methods, Setting",
+        "Results, Participants and treatment trajectories",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Discussion, Norwegian and Dutch GnRHa comparison",
+        "References, reference 15"
+      ],
+      "note": "The Discussion gives the Norwegian referral denominator and identifies the Dutch cohort as clinic visitors. Dividing 135 by the 1,198 Norwegian attendees would still yield only about 11.3%."
+    },
+    {
+      "id": "D10",
+      "outcome": "partly answered",
+      "quote": "In our study, 11/1258 (0.9%) were deceased by the end of 2023.",
+      "location": "Discussion, mortality paragraph",
+      "open_part": "The reported figures provide no common observation period, person-time or age basis for comparing Norwegian and Finnish mortality.",
+      "looked_in": [
+        "Abstract, Aim, Methods and Results",
+        "Participants and Methods, Outcomes",
+        "Results, Mortality",
+        "Discussion, mortality paragraph",
+        "References, reference 36"
+      ],
+      "note": "The Discussion provides a descriptive by-cutoff count, and the Methods identify its National Population Register source. The Abstract and Results use rate terminology."
+    },
+    {
+      "id": "D11",
+      "outcome": "partly answered",
+      "quote": "The prevalence of gender‐affirming medical and surgical treatment was analysed using descriptive statistical analyses for each variable and for group comparisons. Gender differences in GnRHa, GAHT, and genital surgery were analysed using Pearson's chi‐square test, comparing the AFAB and AMAB groups.",
+      "location": "Participants and Methods, Statistical analyses",
+      "open_part": "Do the group contrasts persist at comparable age, eligibility and follow-up, and what evidence supports the proposed clinical or preference explanations?",
+      "looked_in": [
+        "Participants and Methods, Setting",
+        "Participants and Methods, Statistical analyses",
+        "Table 1",
+        "Discussion, Norwegian and Dutch GnRHa comparison",
+        "Discussion, GAHT paragraph",
+        "Results, Gender‐affirming surgery"
+      ],
+      "note": "The Methods identify the tests as descriptive group comparisons, and Table 1 gives some cutoff-age strata. The groups' opportunities to receive each treatment are not matched by those tests."
+    },
+    {
+      "id": "D12",
+      "outcome": "partly answered",
+      "quote": "In our study, 11/1258 (0.9%) were deceased by the end of 2023.",
+      "location": "Discussion, mortality paragraph",
+      "open_part": "The rate terminology and Finnish juxtaposition leave the estimates without a shared time origin, follow-up horizon or comparable population.",
+      "looked_in": [
+        "Abstract, Aim, Methods and Results",
+        "Participants and Methods, Outcomes",
+        "Results, Mortality",
+        "Discussion, mortality paragraph",
+        "References, reference 36"
+      ],
+      "note": "The Discussion expresses 0.9% as the fraction known deceased through the cutoff. The referred cohort spans 2000 to 2020, so that closing date allows different observation durations."
+    },
+    {
+      "id": "D13",
+      "outcome": "partly answered",
+      "quote": "All treatment with GAHT registered in GIRCA was extracted, regardless of treatment initiation age, as long as the primary referral was to the NCGI for children and adolescents. Consequently, our numbers also include those starting treatment after the age of 18 years. Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.^18^",
+      "location": "Discussion, GAHT paragraph",
+      "open_part": "What was the Dutch denominator, and what would Norwegian uptake be under matching age and prior-GnRHa rules?",
+      "looked_in": [
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Table 2",
+        "Discussion, GAHT paragraph",
+        "References, reference 18"
+      ],
+      "note": "The Discussion makes adult starts and the Dutch prior-treatment restriction visible. The Results document that the Norwegian GAHT group also includes people who progressed from GnRHa."
+    },
+    {
+      "id": "D14",
+      "outcome": "partly answered",
+      "quote": "All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition^9^: (1) core detransition with a cessation of transgender identity and reidentification with one's birth sex and (2) non‐core detransitioners, which included anyone who stops or reverses their gender transition but continues to identify as transgender.",
+      "location": "Participants and Methods, Detransition",
+      "open_part": "What dated chart evidence was needed for a stop or an identity assignment, and how were temporary pauses, restarts or uncertain current identity handled?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The Methods give identity criteria for the two categories, and the Results identify satisfaction and fertility concerns among the non-core cases."
+    },
+    {
+      "id": "D15",
+      "outcome": "partly answered",
+      "quote": "More than half started GAHT after the age of 18 years, underlining the importance of close collaboration with an adult service to ensure consistent follow‐up.",
+      "location": "Discussion, GAHT paragraph",
+      "open_part": "The study does not establish which patients need long-term follow-up or support, for how long, or how different follow-up strategies affect outcomes.",
+      "looked_in": [
+        "Participants and Methods, Setting",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Discussion, GAHT paragraph",
+        "Abstract, Conclusion",
+        "Conclusion"
+      ],
+      "note": "Adult starts give a concrete reason for continuity across services. The Conclusion separately calls for research on treatment benefits, risks and patient-reported outcomes."
+    },
+    {
+      "id": "D16",
+      "outcome": "partly answered",
+      "quote": "Initiation of GAHT at other locations than the NCGI was registered in 143/783 (18.3%). Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT)",
+      "open_part": "Were the other 40 counted in the 783, and what are the mutually exclusive counts for first initiation at NCGI, outside initiation with or without OUS continuation, and no known initiation?",
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Tables 1–2",
+        "Discussion, GAHT paragraph"
+      ],
+      "note": "The Results explicitly include 103 outside initiators in the 783 because GAHT continued at OUS. The ratio 143/783 leaves membership of the other 40 unclear."
+    },
+    {
+      "id": "D17",
+      "outcome": "partly answered",
+      "quote": "Among those who were 16 years or older at the end of data collection and therefore potentially eligible for gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI.",
+      "location": "Discussion, GAHT paragraph",
+      "open_part": "How was age 16 handled in the tables, and can each GAHT event numerator be verified against the age rule at cutoff?",
+      "looked_in": [
+        "Participants and Methods, Setting",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Tables 1–3",
+        "Discussion, GAHT paragraph",
+        "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020"
+      ],
+      "note": "The Discussion states an inclusive cutoff age, and the separately reported Table 3 cells sum to 783/1171. The 64 starts before age 16 in Table 2 concern age at initiation and do not determine age at study close."
+    },
+    {
+      "id": "D18",
+      "outcome": "partly answered",
+      "quote": "Only the final trajectory for each person by the end of data collection was registered from medical charts. Thus, in case of re‐referrals to the NCGI, only the final trajectory was categorised in the flow chart. The categorisation was established by CBN and AW, and in case of uncertainty discussed between the authors. There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI or if clinicians at OUS were not informed.",
+      "location": "Participants and Methods, Outcomes",
+      "open_part": "What evidence and observation window establish pretreatment identity status for attendees, and can the documented fraction support the persistence or social-transition inference?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Participants and treatment trajectories",
+        "Discussion, pretreatment desistance paragraph",
+        "Figure 1 legend and figures/index.md",
+        "Supporting information, Data S1 listing and cited Appendix S1"
+      ],
+      "note": "The Methods state that the last chart trajectory was retained and that post-discharge information may be missing. The Discussion recognizes that some discharged patients may later desist."
+    },
+    {
+      "id": "D19",
+      "outcome": "partly answered",
+      "quote": "Time from GAHT initiation to discontinuation was ranging from one to six years. Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns. The percentage of core and non‐core detransitioners combined per treatment year for AFAB from 2015 to 2021 varied between 1.3% (1/79) and 10.2% (6/59), with 2018 as the peak year.",
+      "location": "Results, Detransition",
+      "open_part": "Do the identity-change counts alone show an increase at comparable time since GAHT initiation, with uncertainty reported?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph"
+      ],
+      "note": "The Results identify 6/59 as a combined peak for core and non-core cases. The observed one-to-six-year interval makes the concern about unequal observation relevant."
+    },
+    {
+      "id": "D20",
+      "outcome": "partly answered",
+      "quote": "Among those who attended at least one appointment at the NCGI, 264/1198 (22.0%) were discharged without any gender‐affirming medical treatment at the NCGI, due to either patient decision or a multidisciplinary decision (See Figure 1 and Appendix S1).",
+      "location": "Results, Participants and treatment trajectories",
+      "open_part": "The opening Discussion summary generalizes to all referrals without reporting the total in the broader NCGI-untreated category, including nonattendees and patients still under assessment.",
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Outcomes",
+        "Results, Participants and treatment trajectories",
+        "Discussion, opening and discharge paragraphs",
+        "Figure 1 legend and figures/index.md"
+      ],
+      "note": "The Results identify the 22% precisely as discharge without medical treatment at NCGI among attendees. The following Discussion paragraph also restores the attendee denominator and discharge endpoint."
+    },
+    {
+      "id": "D21",
+      "outcome": "partly answered",
+      "quote": "The categorisation was established by CBN and AW, and in case of uncertainty discussed between the authors.",
+      "location": "Participants and Methods, Outcomes",
+      "open_part": "Was each stop and subsequent identity supported by explicit chart evidence, and how were pauses, restarts, ambiguous identity and agreement on the eleven core cases assessed?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The Methods identify the coders and how they discussed uncertainty in trajectory categorisation. The Detransition subsection provides identity definitions but does not report a separate coding check."
+    },
+    {
+      "id": "D22",
+      "outcome": "partly answered",
+      "quote": "Consequently, our numbers also include those starting treatment after the age of 18 years. Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.^18^",
+      "location": "Discussion, GAHT paragraph",
+      "open_part": "The 32.2% denominator and a Norwegian estimate using the same age and prior-treatment rules are missing.",
+      "looked_in": [
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Discussion, GAHT paragraph",
+        "References, reference 18"
+      ],
+      "note": "The Discussion identifies the adult starts and gives the Dutch restriction as described. The Norwegian numerator includes some recipients with prior GnRHa."
+    },
+    {
+      "id": "D23",
+      "outcome": "partly answered",
+      "quote": "This multidisciplinary service gradually included the use of GnRHa from Tanner stage 2 and GAHT from the age of 16 years, in accordance with the Dutch Protocol,^3^ The Endocrine Society Guidelines^27^ and WPATH guidelines,^28^ during the first decade of the 2000s.",
+      "location": "Participants and Methods, Setting",
+      "open_part": "Were the countries and birth-assigned groups comparable in attendance, pubertal eligibility and observation before drawing inferences about prescribing caution or the relative emphasis on blocking masculine puberty?",
+      "looked_in": [
+        "Participants and Methods, Participants",
+        "Participants and Methods, Setting",
+        "Results, Participants and treatment trajectories",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Tables 1–2",
+        "Discussion, Norwegian and Dutch GnRHa comparison",
+        "References, reference 15"
+      ],
+      "note": "The Methods state the service's puberty-stage rule. The Discussion identifies the Dutch sample as clinic visitors and reports its age-dependent AFAB figures, but gives no corresponding eligibility strata."
+    },
+    {
+      "id": "D24",
+      "outcome": "premise not supported",
+      "quote": "There was a high continuation rate from GnRHa to GAHT.",
+      "location": "Abstract, Conclusion",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Results",
+        "Abstract, Conclusion",
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Discussion, GnRHa-to-GAHT continuation paragraph",
+        "Conclusion"
+      ],
+      "note": "The claim field attributes 97% to the Conclusion as well as the Abstract Results. The Abstract Results give the percentage without its denominator, and the detailed Results identify the 101 age-eligible recipients and the two outside starts."
+    },
+    {
+      "id": "D25",
+      "outcome": "partly answered",
+      "quote": "| GAHT of total | 783 (62.2%) | 570 (66.2%) | 213 (53.7%) | **<0.001** |\n| % of those >16 years at 31.12.23 *N* = 1171 | 66.9% |  |  |  |\n| Testosterone treatment |  | 570 (66.2%) | N/A | N/A |\n| % of AFAB >16 years at 31.12.23 *N* = 827 |  | 68.9% |  |  |\n| Oestrogen treatment |  | N/A | 213 (53.7%) | N/A |\n| % of AMAB >16 years at 31.12.23 *N* = 344 |  |  | 61.9% |  |",
+      "location": "Table 1, GAHT and age-restricted rows",
+      "open_part": "Which events met the age rule, and does the difference persist at comparable ages, time eligible and referral eras?",
+      "looked_in": [
+        "Participants and Methods, Statistical analyses",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Table 1",
+        "Discussion, GAHT paragraph"
+      ],
+      "note": "The table gives both crude and older-denominator percentages, which narrow the displayed gap from 12.5 to 7.0 percentage points. The Discussion says the reason is unknown before proposing earlier puberty and desire for treatment."
+    },
+    {
+      "id": "D26",
+      "outcome": "partly answered",
+      "quote": "In our study, 11/1258 (0.9%) were deceased by the end of 2023. In a register‐based study from Finland, the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population, when controlled for psychiatric treatment history.^36^",
+      "location": "Discussion, mortality paragraph",
+      "open_part": "A comparison between the countries still lacks a common time basis and comparable age and psychiatric-history distributions.",
+      "looked_in": [
+        "Participants and Methods, Participants and Outcomes",
+        "Results, Mortality",
+        "Discussion, mortality paragraph",
+        "References, reference 36"
+      ],
+      "note": "The Discussion gives the Norwegian count through 2023 and attributes the adjusted comparison specifically to the Finnish study. It reports no Norwegian adjusted population comparison."
+    },
+    {
+      "id": "D27",
+      "outcome": "partly answered",
+      "quote": "It is worth noting that even with close collaboration and a follow‐up programme at the adult team, persons discontinuing medical treatment might be lost to follow‐up.",
+      "location": "Discussion, detransition paragraph",
+      "open_part": "Could differential observation explain the all-AFAB pattern, and how completely were stops captured after discharge in each group?",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The Discussion acknowledges that discontinuers may be lost even with adult follow-up. The Methods mention adult-team supplementation, and the Results limit the count to cases registered in GIRCA."
+    },
+    {
+      "id": "D28",
+      "outcome": "partly answered",
+      "quote": "Among the 101 persons treated with GnRHa at the NCGI who were 16 years or older at the end of data collection and therefore potentially eligible for GAHT, 96/101 (95.1%) continued to GAHT. Additionally, two persons treated with GnRHa at the NCGI continued onto GAHT outside OUS, which gives a 97.0% continuation rate.",
+      "location": "Results, Continuation to GAHT among those treated with GnRHa",
+      "open_part": "Time eligible, treatment status of the other eligible patients and independent verification of starts are unreported.",
+      "looked_in": [
+        "Abstract, Results",
+        "Abstract, Conclusion",
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Discussion, GnRHa-to-GAHT continuation paragraph"
+      ],
+      "note": "The detailed Results provide the age-at-close denominator and separate the 96 starts and two outside starts. The percentage describes documented progression by the cutoff."
+    },
+    {
+      "id": "D29",
+      "outcome": "answered",
+      "quote": "Twenty‐five persons started GnRHa treatment at locations other than OUS before a referral to the NCGI, and nine of them had the treatment continued by an endocrinologist at OUS and are included in the total number of persons treated, *N* = 135.",
+      "location": "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Tables 1–2"
+      ],
+      "note": "The Results identify the service-based count as including nine outside starters whose care continued at OUS. The disclosed numbers imply 126 other recipients in the 135 and 16 known outside starters without OUS continuation, although the Abstract labels the total as initiations."
+    },
+    {
+      "id": "D30",
+      "outcome": "partly answered",
+      "quote": "In our cohort, 135/1258 (10.7%) had initiated GnRHa treatment at the NCGI. This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018.^15^",
+      "location": "Discussion, Norwegian and Dutch GnRHa comparison",
+      "open_part": "No attendee-based comparison with shared eligibility, calendar period and observation time establishes whether the difference reflects prescribing practice.",
+      "looked_in": [
+        "Participants and Methods, Participants",
+        "Participants and Methods, Setting",
+        "Results, Participants and treatment trajectories",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Discussion, Norwegian and Dutch GnRHa comparison",
+        "References, reference 15"
+      ],
+      "note": "The Discussion provides the Norwegian referral-based figure and describes the Dutch age-at-visit rule and study years. The Norwegian Methods state the Tanner-stage eligibility rule."
+    },
+    {
+      "id": "D31",
+      "outcome": "partly answered",
+      "quote": "Time from GAHT initiation to discontinuation was ranging from one to six years. Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns. The percentage of core and non‐core detransitioners combined per treatment year for AFAB from 2015 to 2021 varied between 1.3% (1/79) and 10.2% (6/59), with 2018 as the peak year.",
+      "location": "Results, Detransition",
+      "open_part": "The manuscript does not provide identity-change counts by treatment year at comparable follow-up, or their uncertainty, to support an emerging rise.",
+      "looked_in": [
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph"
+      ],
+      "note": "The Results label the 2018 peak as a combined 6/59 and separate the identity categories for the overall case series. The Discussion flags the small numbers but still suggests a possible rise."
+    },
+    {
+      "id": "D32",
+      "outcome": "partly answered",
+      "quote": "Initiation of GAHT at other locations than the NCGI was registered in 143/783 (18.3%). Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT)",
+      "open_part": "How many unique patients initiated at each location, with or without subsequent OUS treatment, and what is the denominator for any-site documented initiation?",
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Table 1",
+        "Discussion, GAHT paragraph"
+      ],
+      "note": "The manuscript confirms inclusion of 103 outside initiators and thereby rules out reading 783 as first initiations at NCGI alone. It leaves the other 40 outside initiators' membership in that count ambiguous."
+    },
+    {
+      "id": "D33",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, GnRHa-to-GAHT continuation paragraph",
+      "open_part": null,
+      "looked_in": [
+        "Introduction, literature on treatment and continuation",
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Discussion, GnRHa-to-GAHT continuation paragraph",
+        "References, reference 19"
+      ],
+      "note": "The reported Norwegian count measures subsequent initiation. The cited title concerns continuation of GAHT after starting puberty suppression in adolescence, and the manuscript gives no equivalent Dutch progression estimate or endpoint reconciliation."
+    },
+    {
+      "id": "D34",
+      "outcome": "premise not supported",
+      "quote": "The study reports varying trajectories, encompassing both medical pathways and assessments ended without gender‐affirming medical treatment. Our findings highlight the necessity for long‐term follow‐up and support of people referred to gender clinics.",
+      "location": "Conclusion",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Results",
+        "Abstract, Conclusion",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Results, Continuation to GAHT among those treated with GnRHa",
+        "Discussion, GnRHa-to-GAHT continuation paragraph",
+        "Conclusion"
+      ],
+      "note": "The main Conclusion summarizes the pathways and need for follow-up, and the Abstract Conclusion describes continuation qualitatively. The Abstract Results give 97% without its denominator, while the detailed Results specify the restriction to 101 recipients aged 16 or older at study close."
+    },
+    {
+      "id": "D35",
+      "outcome": "partly answered",
+      "quote": "It is worth noting that even with close collaboration and a follow‐up programme at the adult team, persons discontinuing medical treatment might be lost to follow‐up.",
+      "location": "Discussion, detransition paragraph",
+      "open_part": "The Finnish percentage cannot quantify Norwegian under-ascertainment without comparable entry criteria, observation time and definitions of discontinuation.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph",
+        "Discussion, Strengths and limitations",
+        "References, reference 35"
+      ],
+      "note": "The Norwegian Discussion independently identifies a local reason for under-ascertainment. The supplied text gives the Finnish percentage and registry source without the study duration or entry denominator supplied by the concern."
+    },
+    {
+      "id": "D36",
+      "outcome": "partly answered",
+      "quote": "We found a reduction in the use of GnRHa in recent years. Reduction in treatment could be the result of a more restrained clinical practice in Norway following increased concern regarding the risk/benefit within part of the medical community.^23^, ^25^ The lower percentage of GAHT reported in the most recent years is more difficult to interpret owing to the different time spans from referral to treatment initiation.",
+      "location": "Discussion, treatment by referral year paragraph",
+      "open_part": "There is no corresponding GnRHa comparison at a common time since referral or within comparable age or pubertal-stage groups.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+        "Table 3",
+        "Discussion, treatment by referral year paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The proposed GnRHa practice change is conditional. The same paragraph applies its unequal-time caveat specifically to GAHT, and the Results describe the GnRHa series as fluctuating."
+    },
+    {
+      "id": "D37",
+      "outcome": "partly answered",
+      "quote": "As can be seen in Table 3, there has been a fluctuating change in the proportion of GnRHa treatment at the NCGI over the two decades. GnRHa was initiated among 3.1% (5/162) of those referred in 2020, compared to 22.5% (23/102) of those referred in 2015. Of those eligible for GAHT per referral year, there are fluctuations in the proportions, but due to shorter follow‐up time among those referred in recent years, one cannot interpret these numbers.",
+      "location": "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+      "open_part": "Age and pubertal-stage composition, comparable observation time, and the chance to receive GnRHa before the pubertal window closed are unaccounted for in the practice interpretation.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+        "Table 3",
+        "Discussion, treatment by referral year paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The Results describe fluctuation and report the two year-specific cutoff proportions. The manuscript also says criteria for gender-affirming treatment may have varied over time."
+    },
+    {
+      "id": "D38",
+      "outcome": "partly answered",
+      "quote": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were registered with a discontinuation of GAHT in GIRCA. All were AFAB and had started GAHT between 2015 and 2021. Age at GAHT initiation ranged from 16 to 20 years, and mean age at the end of 2023 was 23.1 years (21–26). Time from GAHT initiation to discontinuation was ranging from one to six years. Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns. The percentage of core and non‐core detransitioners combined per treatment year for AFAB from 2015 to 2021 varied between 1.3% (1/79) and 10.2% (6/59), with 2018 as the peak year.",
+      "location": "Results, Detransition",
+      "open_part": "The criteria and dates for a stop, treatment status at last contact, and rules for pauses or later restarts remain unspecified.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The Results call the 18 cases registered discontinuations and separate the eleven recorded identity changes. They identify two fertility-related cases, and the Discussion acknowledges loss to follow-up."
+    },
+    {
+      "id": "D39",
+      "outcome": "partly answered",
+      "quote": "Initiation of GAHT at other locations than the NCGI was registered in 143/783 (18.3%). Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT)",
+      "open_part": "Which unique patients make up the 783 and the discontinuation source population, and were the 40 other outside initiators included?",
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Table 1",
+        "Results, Detransition",
+        "Discussion, GAHT paragraph"
+      ],
+      "note": "The 783 include at least 103 starts that occurred elsewhere, and the discontinuation analysis uses the same stated total. The outside-start ratio does not resolve the inclusion of the other 40."
+    },
+    {
+      "id": "D40",
+      "outcome": "answered",
+      "quote": "Among those who attended at least one appointment at the NCGI, 264/1198 (22.0%) were discharged without any gender‐affirming medical treatment at the NCGI, due to either patient decision or a multidisciplinary decision (See Figure 1 and Appendix S1).",
+      "location": "Results, Participants and treatment trajectories",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Gender‐affirming treatment",
+        "Results, Participants and treatment trajectories",
+        "Discussion, opening and discharge paragraphs"
+      ],
+      "note": "The Results expressly restrict the treatment location to NCGI and the denominator to attendees. This establishes what the 22% measures, while the Abstract gives the clinic of discharge without repeating the treatment-location qualifier."
+    },
+    {
+      "id": "D41",
+      "outcome": "partly answered",
+      "quote": "Only the final trajectory for each person by the end of data collection was registered from medical charts. Thus, in case of re‐referrals to the NCGI, only the final trajectory was categorised in the flow chart. The categorisation was established by CBN and AW, and in case of uncertainty discussed between the authors. There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI or if clinicians at OUS were not informed.",
+      "location": "Participants and Methods, Outcomes",
+      "open_part": "The coding evidence, number of unknown identity outcomes and effect of re-referral coding on the 62 events are unreported, leaving the persistence and social-transition interpretations unresolved.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Participants and treatment trajectories",
+        "Discussion, pretreatment desistance paragraph",
+        "Figure 1 legend and figures/index.md",
+        "Supporting information, Data S1 listing and cited Appendix S1"
+      ],
+      "note": "The Methods confirm final-state coding for re-referrals and possible information loss after discharge. The Discussion itself notes that some discharged patients may later desist."
+    },
+    {
+      "id": "D42",
+      "outcome": "partly answered",
+      "quote": "It is worth noting that even with close collaboration and a follow‐up programme at the adult team, persons discontinuing medical treatment might be lost to follow‐up.",
+      "location": "Discussion, detransition paragraph",
+      "open_part": "Post-GAHT observation and completeness by birth-assigned group are unreported, so the absence of recorded AMAB cases cannot establish a difference in discontinuation risk.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Outcomes",
+        "Participants and Methods, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph",
+        "Discussion, Strengths and limitations"
+      ],
+      "note": "The Discussion acknowledges potentially missed stops, presents a possible explanation based on different treatment volumes and cautions that the numbers are too small for conclusions. The Results report elapsed time to recorded stops only for those with events."
+    },
+    {
+      "id": "D43",
+      "outcome": "partly answered",
+      "quote": "As can be seen in Figure 1, trajectories were categorised into those referred who never attended a consultation at the NCGI, those who had at least one consultation, those whose assessment ended without any medical intervention at the NCGI, those who were still under assessment, and those who had received gender‐affirming medical interventions at the NCGI. See Figure 1 and Appendix S1 for further categorisation of medical treatment and for assessments ending without medical intervention. Only the final trajectory for each person by the end of data collection was registered from medical charts. Thus, in case of re‐referrals to the NCGI, only the final trajectory was categorised in the flow chart. The categorisation was established by CBN and AW, and in case of uncertainty discussed between the authors.",
+      "location": "Participants and Methods, Outcomes",
+      "open_part": "The mutually exclusive attendee counts and discharge-reason breakdown cannot be reconciled or checked from the supplied text because the figure image and appendix are unavailable.",
+      "looked_in": [
+        "Participants and Methods, Outcomes",
+        "Results, Participants and treatment trajectories",
+        "Discussion, discharge paragraph",
+        "Figure 1 legend and figures/index.md",
+        "Supporting information, Data S1 listing and cited Appendix S1"
+      ],
+      "note": "The Methods list broad trajectory categories and explicitly state the final-trajectory rule for re-referrals. The Results give the total discharged, and the Discussion names the leading reason without giving its count."
+    },
+    {
+      "id": "D44",
+      "outcome": "partly answered",
+      "quote": "The prevalence of gender‐affirming medical and surgical treatment was analysed using descriptive statistical analyses for each variable and for group comparisons. Gender differences in GnRHa, GAHT, and genital surgery were analysed using Pearson's chi‐square test, comparing the AFAB and AMAB groups.",
+      "location": "Participants and Methods, Statistical analyses",
+      "open_part": "The GnRHa and GAHT contrasts have no common risk sets for age, pubertal eligibility, referral period and follow-up, and do not establish clinical preference or developmental mechanisms.",
+      "looked_in": [
+        "Abstract, Results",
+        "Participants and Methods, Setting",
+        "Participants and Methods, Statistical analyses",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Results, Gender‐affirming hormonal treatment (GAHT)",
+        "Tables 1–3",
+        "Discussion, Norwegian and Dutch GnRHa comparison",
+        "Discussion, GAHT paragraph"
+      ],
+      "note": "The Methods identify descriptive tests, and Table 1 reports additional age-restricted GAHT percentages. The Discussion's proposed explanations are not tested by those contrasts."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "given": "doi:10.1136/archdischild-2023-326112",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+  "free_urls": [
+    "https://kclpure.kcl.ac.uk/portal/en/publications/9d19b01a-9aeb-4c68-860d-3bced85de693"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

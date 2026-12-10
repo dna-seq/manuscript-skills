@@ -1,0 +1,880 @@
+Short-term outcomes of pubertal suppression in a selected cohort of 12 to 15 year old young people with persistent gender dysphoria in the UK
+Short-term outcomes of pubertal suppression in gender dysphoriaBackground
+In adolescents with severe and persistent gender dysphoria (GD), gonadotropin releasing hormone analogues (GnRHa) are used from early/middle puberty with the aim of delaying irreversible and unwanted pubertal body changes. Evidence of outcomes of pubertal suppression in GD is limited.
+
+Methods
+We undertook an uncontrolled prospective observational study of GnRHa as monotherapy in 44 12–15 year olds with persistent and severe GD. Prespecified analyses were limited to key outcomes: bone mineral content (BMC) and bone mineral density (BMD); Child Behaviour CheckList (CBCL) total t-score; Youth Self-Report (YSR) total t-score; CBCL and YSR self-harm indices; at 12, 24 and 36 months. Semistructured interviews were conducted on GnRHa.
+
+Results
+44 patients had data at 12 months follow-up, 24 at 24 months and 14 at 36 months. All had normal karyotype and endocrinology consistent with birth-registered sex. All achieved suppression of gonadotropins by 6 months. At the end of the study one ceased GnRHa and 43 (98%) elected to start cross-sex hormones.
+There was no change from baseline in spine BMD at 12 months nor in hip BMD at 24 and 36 months, but at 24 months lumbar spine BMC and BMD were higher than at baseline (BMC +6.0 (95% CI: 4.0, 7.9); BMD +0.05 (0.03, 0.07)). There were no changes from baseline to 12 or 24 months in CBCL or YSR total t-scores or for CBCL or YSR self-harm indices, nor for CBCL total t-score or self-harm index at 36 months. Most participants reported positive or a mixture of positive and negative life changes on GnRHa. Anticipated adverse events were common.
+
+Conclusions
+Overall patient experience of changes on GnRHa treatment was positive. We identified no changes in psychological function. Changes in BMD were consistent with suppression of growth. Larger and longer-term prospective studies using a range of designs are needed to more fully quantify the benefits and harms of pubertal suppression in GD.
+
+
+Data Availability
+The data underlying this study are available from the UK Data Service (DOI: 10.5255/UKDA-SN-854413).
+Introduction
+Gender dysphoria (GD) describes the experience of incongruence between an individual’s experienced gender and the sex they were assigned at birth. GD [1] in children and young people, also known as Gender Incongruence [2] and previously known as Gender Identity Disorder (GID), is associated with considerable distress or impairment in social, school or other important areas of functioning [3,4]. Interventions include psychosocial support, therapy and medical or surgical interventions to align the body with the identified gender [3,5]. Terminology in this field can be challenging [6]. Here we use birth-registered sex to refer to the sex assigned at birth by clinicians based upon external genitalia [6]. Gender identity refers to a young person’s personal sense of their gender. We use the terms ‘continuation’ and ‘discontinuation’ to refer to GD across childhood and adolescence.
+GD in adolescence is highly likely to continue into adult life where gender dysphoria persists after the onset of puberty [3]. Those with earlier onset or more intense GD and those in whom the development of secondary sexual characteristics in puberty is associated with increasing gender dysphoria or psychological distress are more likely to have persistent GD [3,7]. In adolescents with severe and persistent GD, international [8] and national [9–11] guidelines recommend the use of treatments to suppress the rise in sex hormones (oestradiol or testosterone) in young people during puberty. Gonadotropin releasing hormone analogues (GnRHa) are synthetic peptides that work by stimulating gonadotropin release in a tonic fashion which desensitises the gonadotropin receptors, resulting in reversible suppression of sex hormone production.
+In GD, GnRHa can be used from the early/middle stages of puberty with the aim of delaying irreversible and unwanted pubertal body changes and giving young people the opportunity to explore their gender identity during a period when puberty is not advancing [3]. This period also allows clinicians more time to assess the stability of young people’s gender identity [6]. Despite this treatment being given in mid-puberty it is also called early puberty suppression, where ‘early’ refers to earlier than the historic practice of suppression after completion of puberty.
+Pubertal suppression is currently practised in the majority of international centres across Europe, the Americas and Australasia, as evidenced by a recently published survey of 25 international centres by the European Society of Paediatric Endocrinology (ESPE) [12]. Pubertal suppression with GnRHa as monotherapy is a time-limited strategy, due to the potential for side effects with long-term use. In the UK, for those commencing under age 15 years, use of GnRHa alone ceases after 16 years when young people face a decision to return to the sex hormones produced by their body or begin cross-sex hormones [5]. There are limited data on the outcomes of pubertal suppression in the treatment of young people with GD [3,13]. A recent systematic review included data on the physical and mental health outcomes of pubertal suppression using GnRHa in over 500 young people [4]. Longer-term follow-up data on pubertal suppression in GD are limited to individuals from four cohorts [14–19].
+In 2011 a study was begun to evaluate the proximal outcomes of mid-pubertal suppression using GnRHa in young people with persistent GD (see http://gids.nhs.uk/our-early-intervention-study). Use in the UK began after mid-pubertal suppression had been incorporated into international guidelines [20] and had become available in the USA [21,22], the Netherlands [15], Australia [23] and a number of European countries. The Gender Identity Development Service (GIDS) at the Tavistock and Portman NHS Foundation Trust, London, is a national service for children and young people with GD, drawing from England, Wales and Ireland. Mid-pubertal suppression was offered by the GIDS from 2011 initially only within an ethically approved uncontrolled observational research study with prospective data collection, where all participants received GnRHa. We anticipated that we would recruit 10–15 young people per year for 3 years and follow them up to the end of monotherapy with GnRHa. At the time, a randomised controlled study was not considered feasible due to very small numbers and inability to retain participants in the control arm, as the control treatment would have resulted in progression into near complete puberty and an increasing number of UK families were accessing mid-pubertal suppression internationally. Allocation blinding was also not considered feasible in young people using a product requiring monthly injections.
+Here we describe the short-term outcomes of 44 young people with GD from this research cohort, recruited aged 12–15 years and followed to the end of GnRHa monotherapy after age 16 years. This paper describes their medical, psychological and social outcomes during the GnRHa treatment pathway up to the point of decisions about whether or not to undertake further physical treatment. The aims of the study as defined at inception in 2011 were:
+To evaluate the benefits and risks for physical and mental health and wellbeing of mid-pubertal suppression in adolescents with GD
+
+To add to the evidence base regarding the efficacy of GnRHa treatment for young people with GD
+
+To evaluate continuation and discontinuation of GD and the continued wish for gender reassignment within this group.
+
+
+Methods
+We undertook an uncontrolled prospective observational study of GnRHa monotherapy in a highly selected group of young people with persistent and severe GD.
+Participants
+The cohort consisted of 44 sequentially eligible young people, aged 12 to 15 years, who were recruited between April 2011 and April 2014 and who commenced GnRHa treatment between June 2011 and April 2015. They were all recruited from patients referred to the GIDS.
+Eligibility criteria were chosen to match those used for a Netherlands cohort [24], namely that the young person:
+A. is aged 12–15 years
+B. Psychological criteria
+has been seen by the GIDS for at least 6 months and attended at least 4 interviews for assessment and therapeutic exploration of their gender identity development.
+
+psychological stability sufficient to withstand the stresses of medical treatment for GID.
+
+fulfils the following criteria relating to GID:
+Throughout childhood (defined as over 5 years) the adolescent has demonstrated an intense pattern of cross-gendered behaviours and cross-gender identity.
+
+The adolescent has gender dysphoria that is significantly increased with the onset of puberty. Following assessment the clinician(s) working with the young person deem that there is a high likelihood of the young person experiencing severe psychological distress consequent on experiencing full pubertal development before pubertal suppression is implemented.
+
+
+
+The young person and their parents/guardians are actively requesting pubertal suppression.
+
+is able to give informed consent.
+
+C. Physical/medical criteria
+is in established puberty:
+For birth-registered males Tanner (genital and pubic hair (PH)) stage 3 and above.
+
+For birth-registered females Tanner (breast and PH) stage 2 and above.
+
+
+The rationale for the sex difference was that the pubertal growth spurt which early intervention aims to avoid occurs typically two years earlier in females (Tanner stage 2–3) than in males (Tanner stage 3–4), thus earlier intervention is required in females.
+
+has normal endocrine function and karyotype consistent with birth registered sex.
+
+Note that the presence of mildly elevated androgens in birth registered females consistent with polycystic ovarian syndrome is not an exclusion criterion.
+Exclusion criteria:
+Inability to participate with full investigatory protocol e.g. needle phobia, failure to attend for tests and scans.
+
+Body mass index (BMI) <2nd centile for age and birth-registered sex [20].
+
+Serious psychiatric conditions (e.g. psychosis, bipolar condition, anorexia nervosa, severe body-dysmorphic disorder unrelated to GD).
+
+Inability to give informed consent according to the Fraser/Gillick guidelines.
+
+Low spine or hip bone mineral density (BMD) on DXA scan: more than 2 SD below expected BMD for age and birth-registered sex. In exceptional circumstances a low BMD was acceptable if:
+it was felt to be clinically appropriate by the treating clinicians, who felt that on the balance of risks, pubertal suppression was justified despite the later risk of osteoporosis
+
+the young person and parents understood the risks of GnRHa treatment for bone density (i.e. potential risks of later osteoporosis)
+
+The young person and parents consented to more frequent monitoring of BMD (repeat DXA scans 6 months after starting GnRHa and yearly thereafter while on GnRHa) despite the small DXA radiation dose
+
+The young person and parents consented to stopping treatment if raw BMD fell whilst on GnRHa.
+
+
+
+
+The treatment
+The treatment under study was suppression of puberty using the GnRHa triptorelin together with psychosocial support and therapy, from study entry until the end of the GnRHa monotherapy pathway at age 16 years or older. GnRHa monotherapy ceased when young people either started cross-sex hormones (and continued on GnRHa) or stopped GnRHa. Treatment duration was therefore from 1 to 4 or 5 years depending on age at study entry. Consenting young people were given triptorelin 3.75mg by intramuscular injection every 28 days during the treatment period. Two participants who found monthly injections difficult were moved to a ten-weekly preparation of 11.25mg of triptorelin. The aim of treatment was to suppress gonadotropins and sex hormones to near pre-pubertal levels [13]. Continued regular attendance for psychological support and therapy throughout the study was a precondition of GnRHa prescription. In addition local psychological services provided support for co-occuring difficulties for participants as required.
+
+Procedures and pathway
+All young people and families attending the GIDS during the study period were provided with an information leaflet about research underway within the unit. Those wishing to find out more about the study discussed it with their GIDS clinicians and those deemed likely to be eligible were given detailed written study information. Those wanting to participate were invited to a medical clinic at UCLH for an initial discussion. At the first medical clinic, young people and families were seen by a senior paediatric endocrinology clinician together with a senior GIDS clinician, who discussed with the family the then current state of knowledge and rationale for treatment, eligibility criteria and potential risks and benefits of participation. Risks included the anticipated side-effects of GnRHa treatment including symptoms resulting from the withdrawal of sex steroids (headaches, hot flushes), fatigue, loss of libido and low mood, the potential that treatment could influence the continuation of their GD and the potential for unknown risks. It was emphasised that young people needed to continue with both regular medical and psychosocial follow-up during the study and that treatment would cease if they did not comply with the treatment or monitoring requirements. A full medical history was elicited and the clinicians also reviewed a summary of the psychological history and assessment from the GIDS. In this visit information sheets were re-provided if families had lost them or forgotten details of the study. If young people and families remained interested in participation, medical investigations were organised and families were invited for a repeat discussion and a formal evaluation of eligibility at a second medical clinic visit approximately 3 months later. Families were asked to think about the issues raised in the meeting and to discuss with their GIDS clinicians if necessary, in order to discuss further at the second visit.
+At the second medical clinic visit, the same clinicians repeated the discussion of risks and benefits and explored understanding with the young person and family. A chaperoned medical examination was undertaken including pubertal assessment and the results of medical investigations were reviewed. Endocrine and GIDS clinicians jointly reviewed eligibility and offered participation in the study to those deemed eligible.
+The implications of treatment for fertility were discussed at the first and second medical visits and all young people were urged to consider storing gametes before starting GnRHa. Access to storage depended on regional availability within the NHS. Note that counselling on fertility continued across the study, and clinicians periodically checked with young people who had decided against storage whether they wished to revisit their decision.
+Informed consent was obtained in writing from both the young person and a parent or carer holding parental responsibility. The ability of the young person and parents to give informed consent was assessed jointly by the senior adolescent endocrine and GIDS clinicians, informed by written notes from the GIDS team. The consent forms were read with the young person and the parent by the clinicians to be sure they fully understood the information on the forms before signing.
+48 young people and families attended the medical clinics for discussion of participation in the trial, of whom 44 wished to participate. Eight young people (7 birth assigned males) were not eligible for participation at the second medical visit as they were not yet sufficiently advanced in puberty. They were followed up every 3–6 months and entered the study subsequently when sufficiently advanced in puberty (median waiting time 7 months).
+The date of signing the consent form was taken as the start of study treatment, although it frequently took one to three months for GnRHa treatment to start due to administrative requirements. Participants were followed up in the endocrine clinic, 3–6 monthly in the first 18 months and 12-monthly thereafter, till the end of the treatment pathway, defined as the date on or after the 16th birthday when a decision was made to either cease GnRHa or start cross-sex hormones. The final participant completed the pathway in February 2019.
+
+Outcomes
+The following data were collected:
+A. Baseline explanatory variables
+Sex and gender: Young people were classified by their sex assigned at birth (birth-registered sex) and self-identified gender.
+
+Ethnicity: Ethnicity was obtained from clinic records. For analysis, ethnicity was grouped as white, South Asian, black or mixed.
+
+Puberty: Pubertal status at baseline was classified using information on genital/breast and pubic hair Tanner stages as appropriate. This was summarized into a single pubertal stage, with the breast/genital stage taking precedence if there was discrepancy between breast/genital and public hair stage.
+
+Clinical data: These consisted of a) identification of normal phenotype on physical examination for birth-registered sex; b) venepuncture assessment of endocrinology (gonadotropins, prolactin, oestrogen or testosterone, adrenal androgens, thyroid function; and a short synacthen test in birth-registered females only), karyotype, full blood count, renal and liver function, calcium and vitamin D; and c) imaging including wrist bone age and (in birth-registered females only) pelvic ultrasound scan. Medical assessment at baseline and follow-up was consistent with Endocrine Society guidelines [8,20].
+
+B. Study outcomes
+Study outcomes concerned domains including response to treatment, bone health, safety indicators and adverse events, psychological function; participant experience and satisfaction; and decisions regarding treatment following GnRHa. Outcome data were collected at routine clinic visits to GIDS or medical clinics at UCLH and timings therefore varied. For the purposes of these analyses, data for each participant were assigned to baseline (before treatment) and to the closest of the following outcome periods: 12, 24, 36 and 48 months on treatment. For safety and response to pubertal suppression outcomes, data were also examined at 6 months.
+1. Response to pubertal suppression
+Gonadotropins (LH, FSH), testosterone (in birth-registered males) and oestrogen (birth-registered females) were measured after venepuncture. Height, weight and blood pressure were recorded by trained clinic staff. BMI z-score for age and birth-registered sex was calculated [25]. Menarcheal status and presence/absence of menstrual periods was obtained by report from birth-registered females.
+2. Bone health
+Bone mineral content (BMC) and bone mineral density (BMD) in the lumbar (L1 to L4) spine and hip (total hip) were measured by dual energy X-ray absorptiometry (DEXA) scans using a Hologic Discovery QDR series model 010–1549 (Hologic Inc, Bedford, MA, USA). BMD z-scores for age and birth-registered sex appropriate to this machine were calculated [26]. BMD z-scores for spine and hip were further adjusted for height (height-adjusted z-scores) using published formulae [27].
+3. Safety indicators and adverse events
+Blood samples were collected by venepuncture for liver and renal function, full blood count, calcium and vitamin D, prolactin, adrenal androgens and thyroid function. Participants were routinely questioned about adverse events at medical clinic visits, including anticipated events such as headaches, hot flushes or fatigue plus any other unanticipated events.
+4. Psychological function
+Psychological outcomes included a clinical outcome routinely collected after GIDS appointments and a range of outcomes assessed using questionnaires. A standardised set of psychological questionnaires used in the GIDS clinic was completed at the time young people were deemed potentially eligible and referred to the medical clinic. Questionnaires were completed at home by the young person and parent between GIDS clinical meetings, and a research assistant followed up families to ensure their completion. Questionnaires were repeated approximately every 12 months on treatment.
+i. General psychological functioning
+The Child Behaviour Checklist (CBCL) (parent report) and Youth Self Report (YSR) (self-report) are general measures of psychological functioning and part of the Achenbach System of Empirically Based Assessment (ASEBA; www.aseba.org). The CBCL consists of 113 questions and is validated for children aged 6–18 years in international population samples [28]. The YSR consists of 112 questions and is validated in international populations of young people aged 11–18 years [29]. Questions in both are scored on a three-point Likert scale (0 = absent, 1 = occurs sometimes, 2 = occurs often), with the time frame for item responses being the past six months. Scoring for both instruments provides a total problems score, an internalizing problems score (items which assess anxious/depressed, withdrawn-depressed, and somatic complaints) and an externalizing score (focusing on rule-breaking and aggressive behaviours). Each questionnaire was scored with Assessment Data Manager Software using ASEBA standard norms and t-scores were generated based on reference data for birth-registered sex and broad age-ranges (here 12–18 years). Higher scores indicate greater morbidity. To account for normative change within our age-range, we used international reference data [29] to transform YSR raw scores into z-scores for year of age. As reference data from the UK were not available, reference data from both Australia and the Netherlands were used.
+ii. Self-harm index
+Self-harm actions and thoughts were assessed through two questions in each of the CBCL (parent report) and YSR (self-report): Item 18 (I deliberately try to hurt or kill myself) and Item 91 (I think about killing myself). Possible responses for each question were 0 = not true, 1 = somewhat or sometimes true, or 2 = very true or often true. We followed previous studies in calculating a self-harm index score to avoid multiple statistical comparisons across correlated categorical-response variables. The index was calculated as the sum of the two items in each scale to create an index from 0 to 4 for each of the CBCL and YSR [30–32], a higher score indicating greater self-harm thoughts and behaviour.
+iii. Health related quality of life (HRQoL)
+This was assessed through separate young person and parent Kidscreen-52 questionnaires, each consisting of 52 items which assess HRQoL across ten dimensions: physical well-being; psychological well-being; moods and emotions; self-perception; autonomy; relations with parents and home life; social support and peers; school environment; social acceptance (bullying); and financial resources. All items use five-point Likert-style scales to assess either the frequency (never-seldom-sometimes-often-always) of certain behaviours/feelings or the intensity of an attitude (not at all–slightly-moderately-very-extremely). The measure was developed for young people aged 8–18 years, with the recall period of one week. The questionnaires provide scores in the form of continuous t-scores for the ten subscales derived from a multinational European sample [33]. Lower scores indicate lower HRQoL, i.e. greater morbidity.
+iv. Body image
+The Body Image Scale (BIS) is a self-report measure of 30 items used to assess body image satisfaction or dissatisfaction validated for age 12+. The instrument considers 30 body features which the respondent is asked to rate in terms of satisfaction on a five-point scale (1 = very satisfied, 2 = satisfied, 3 = neutral, 4 = dissatisfied, and 5 = very dissatisfied). The BIS provides a total score in the form of a continuous score for the total scale as well as for three subscales assessing primary sexual characteristics, secondary sexual characteristics and ‘neutral’ characteristics (i.e. non-sexual characteristics, e.g. nose) [34]. Higher scores represent higher degrees of body dissatisfaction.
+v. Gender dysphoria
+The Utrecht Gender Dysphoria Scale (UGDS) is a self-report measure used to assess the intensity of GD validated for age 12+. It comprises of 12 statements with agreement on a five-point scale (1 = agree completely, 2 = agree somewhat, 3 = neutral, 4 = disagree somewhat, and 5 = disagree completely). There are separate versions for birth-registered males and females. Items are summed to give a single total score, with higher scores indicating greater GD.
+vi. Clinical outcomes
+The Children’s Global Assessment Scale (CGAS) is a rating of functioning in children and young people aged 6–17 years, extensively used as a routine clinical measure in child and adolescent mental health services in the UK. Treating clinicians assign young people a single score between 1 and 100, based on a clinician’s assessment of a range of aspects related to a child’s psychological and social functioning, with the time period being the previous month. Higher scores indicate better functioning, with categories ranging from ‘extremely impaired’ (1–10) to ‘doing very well’ (91–100) [35].
+5. Participant experience and satisfaction with GnRHa
+Young people were invited to participate in semi-structured qualitative interviews at 6–15 months and 15–24 months after starting GnRHa. Interviews were conducted in person or by telephone with a research assistant. If young people were unavailable, questions were posted to be completed and returned. The interview consisted of 12 questions related to changes young people had experienced in ten domains since starting on GnRHa: life overall, memory, focus, sense of direction, mood, energy levels, relationships with friends, relationships with family, gender role and sexuality. For each domain, young people were asked first about the general direction of change in that domain (whether changes were positive, neutral, negative or mixed positive and negative) and then asked for examples of changes experienced and why they assigned the chosen change rating. At the end of the interview two further questions were asked about change in any other experiences (i.e. allowing open ended responses) and whether young people wished to continue on GnRHa treatment. Note there was no interview conducted before young people started GnRHa. Interviews were recorded in contemporaneous written notes by the researcher. The questionnaire is provided in the S1 Appendix.
+6. Further treatment decisions
+Decisions made at the end of the GnRHa pathway were recorded in terms of which if any further treatment for GD young people chose.
+Note that other measures of gender dysphoria (Gender Identity Interview; Recalled Childhood Gender Identity Scale) were specified in our original protocol, however they were discontinued during the study as: a) they were historical instruments with poor construct validity and the binary references to male and female roles were challenging for some participants; and b) repeated questioning about gender dysphoria resulted in some distress to respondents. Our protocol had originally included the ASEBA Teacher Report Form (TRF), however we were unable to obtain data from teachers so this outcome was dropped. The Social Responsiveness Scale (SRS) was a baseline only assessment of autistic traits; these data will be analysed in the future.
+
+Analysis plan
+Analyses were conducted according to the Statistical Analysis and Dissemination Plan, lodged with the ethics committee that approved the study before the analysis started (see S2 Appendix: Statistical Analysis Plan). The analysis plan was designed to report data on all outcomes but to minimise the likelihood of chance findings due to the large number of outcomes and small sample size. Sample sizes necessarily varied across follow-up as young people were recruited at different ages (12–15 years) but left the study soon after their 16th birthday. All 44 participants had data at 12 months follow-up. As participants necessarily left the study soon after their 16th birthday, numbers reduced after 12 months follow-up as participants could no longer remain in the study. Note this does not represent drop-out. There were 24 left at 24 months, 14 at 36 months and 4 at 48 months. In view of this, outcome reporting was restricted to change from baseline to 12, 24 and 36 months. We made no attempt to account for missing data due to the small sample size and the likelihood of the data missing not at random.
+We restricted analyses to primarily descriptive statistics, with formal statistical testing of change across the study restricted to six pre-specified outcomes, i.e.:
+Overall psychological functioning
+parent report: CBCL total t-score
+
+young person self-report: YSR total t-score
+
+
+
+Self-harm index
+parent report: CBCL self-harm index
+
+young person self-report: YSR self-harm index
+
+
+
+Bone health
+BMD and BMC for lumbar spine
+
+BMD and BMC for hip
+
+
+
+Assessment of change was through paired t-tests for normally distributed data and the Wilcoxon matched-pairs sign-rank test for non-normal data. The number of formal statistical tests conducted in the study was 16; with overall significance at p = 0.05 and a Bonferroni correction, the appropriate threshold for statistical significance is about p = 0.003.
+In our results and conclusions we refer to change in outcomes only for those that were formally tested. Reporting for other continuous outcomes was restricted to mean and 95% confidence intervals (95%CI) or median and interquartile range (IQR). For categorical outcomes, simple proportions were reported. We reported laboratory tests as normal or abnormal based upon laboratory reference data for age, with the exception of gonadotropins. We did not report data where the sample size was less than 8.
+Analysis of potential predictors of outcome was confined a priori to two factors, birth-registered sex and pubertal stage at baseline. Three pre-specified continuous outcomes were examined at 12 months, namely:
+BMD for lumbar spine
+
+YSR total t-score
+
+CGAS score
+
+Associations were examined using linear regression of follow-up score on baseline score, adding each baseline factor separately to the model and considering the interaction of predictor with baseline score. All analyses were conducted using Stata 16 (Statacorp, College Station TX).
+Responses to the semi-structured interview questionnaires were analysed simply for thematic content in terms of the direction and amount of change that young people experienced in each domain. This involved coding responses about experiences since starting GnRHa into categories; i.e. either positive/improving, negative/deteriorating, both positive and negative, no change or not known. The question on change in sexuality was coded as yes change, no change or not known. Wishes to continue with GnRHa were coded as yes, no or don’t know.
+To compare our findings with the literature, we drew upon recent reviews [3,4,6,13] and updated a recent review [4] from 1 June 2017 to 31 December 2019 using the same search terms in Medline (see S1 Appendix).
+
+Ethics
+Ethical approval for the study was obtained from the National Research Ethics Service (NRES: reference 10/H0713/79) in February 2011. Study consent allowed the use of routinely collected clinical data (medical and psychological) as part of clinical treatment for the study. Study procedures including consent were reviewed by the UK Health Research Authority.
+Data sharing
+These are highly sensitive data from a small group of vulnerable young people treated in a single service and the risk of identification and disclosure is high. Research ethics permissions at the time the study was undertaken did not include permission to share data. After discussions with the Health Research Authority, UK, an anonymised dataset modified to remove sensitive data and minimise disclosure risk of personal information has been deposited with the UK Data Service.
+
+
+
+Results
+Participants received psychosocial assessment and support within the GIDS before entering the study for a median of 2.0 years (IQR 1.4 to 3.2; range 0.7 to 6.6). The median time between first medical assessment at UCLH and starting treatment was 3.9 months (IQR 3.0 to 8.4; range 1.6 to 25.7). Median time in the study was 31 months (IQR 20 to 42, range 12 to 59).
+Baseline characteristics of the participants by birth-registered sex are shown in Table 1. Median age at consent was 13.6 years (IQR 12.8 to 14.6, range 12.0 to 15.3). A total of 25 (57%) were birth-registered as male and 19 (43%) as female. At study entry, birth-registered males were predominantly in stage 3 puberty (68%) whilst birth-registered females were predominantly in stages 4 (58%) or 5 (32%) with 79% (15/19) post-menarcheal. 89% of participants were of white ethnicity. Birth-registered females were on average 6 months older than birth-registered males at study entry.
+Table 1
+Participant characteristics at baseline.
+
+Total sampleBirth-registered sex
+n = 44malefemale
+n = 25n = 19
+Age at consent (years)Median (IQR)13.6 (12.8, 14.6)13.4 (12.7, 14.1)13.9 (13.5, 14.7)
+Ethnic group n (%)white39 (89)24 (96)15 (79)
+South Asian1 (2)1 (4)0
+black2 (5)02 (11)
+Mixed ethnicity2 (5)02 (11)
+Pubertal status n (%)Stage 2000
+Stage 319 (43)17 (68)2 (10)
+Stage 416 (36)5 (20)11 (58)
+Stage 59 (21)3 (12)6 (32)
+Menarcheal status n (%)Premenarcheal--4 (21)
+Post-menarcheal--15 (79)
+Time in study (months)Median (IQR)31 (20, 42)37 (24, 43)29 (17, 36)
+Age at end of pathway (years)Median (IQR)16.1 (16.0, 16.4)16.1 (16.0, 16.5)16.1 (16.0, 16.3)
+At baseline, all participants had normal endocrinology, karyotype, imaging and clinical phenotype on physical examination for birth-registered sex and normal full blood count and liver and renal function. No participants had evidence of disorders of sexual differentiation. Eight participants (18%) had vitamin D insufficiency at baseline and were given vitamin D supplements.
+
+Response to treatment
+All participants achieved adequate suppression of gonadotropins and sex hormones by 6 months (mean LH 0.5IU/L; mean FSH 1.4IU/L) and maintained it throughout the study (see Table 2). Liver function, basic haematology and biochemistry were normal in all participants at 3–6 months. All post-menarcheal birth-registered females reported amenorrhoea in the 3 months after starting GnRHa treatment and remained so throughout treatment. No participants reported progression in pubertal development. Height and weight were normal at baseline. Height growth continued through the study but more slowly than expected for age, thus height z-score fell over time (Table 2). Weight and BMI z-scores were stable from baseline to 24 months but increased at 36 months.
+Table 2
+Growth and gonadotropin levels at baseline, 12, 24 and 36 months.
+
+GrowthBaseline12 months24 months36 months
+nMean (95% CI)nMean (95% CI)nMean (95% CI)nMean (95% CI)
+Heightz-score440.4 (0.1, 0.7)440.2 (-0.1, 0.4)240.0 (-0.4, 0.4)140.0 (-0.5, 0.5)
+Weightz-score440.8 (0.4, 1.3)440.8 (0.3, 1.3)240.6 (-0.1 1.3)141.0 (0.1, 1.9)
+BMIz-score440.7 (0.2, 1.1)440.7 (0.2, 1.2)240.6 (-0.1, 1.3)141.1 (0.3, 1.9)
+Gonadotropins
+LHIU/L42*4.2 (2.8, 5.6)440.60 (0.42, 0.68)170.40 (0.22, 0.60)70.30 (0.14, 0.46)
+FSHIU/L42*3.9 (3.2, 4.5)441.3 (1.0, 1.7)171.0 (0.6, 1.5)71.4 (0.7, 2.2)
+*In two participants data recorded as normal at baseline were not available.
+
+Three participants had brief periods off GnRHa prior to their 16th birthday. In one, treatment was withdrawn by clinicians due to non-attendance at clinics and restarted 4 months later. Another requested a period off GnRHa to think further about treatment in view of other things happening in their life; they restarted 4 months later. A third, birth-registered male, stopped GnRHa for 9 months to attempt to store sperm, contrary to their earlier decision not to, and restarted afterwards.
+Median age at the end of the GnRHa pathway was 16.1 years (Table 1). A quarter of participants made their decision more than six months later, either because they wished to delay due to school exams or other events or because clinicians felt they were not yet ready to make the decision. One young person decided to stop GnRHa and not start cross-sex hormones, due to continued uncertainty and some concerns about side-effects of cross-sex hormones. The remaining 43 (98%) elected to start cross-sex hormones.
+Bone mineral density
+BMD was available on 44 participants at baseline, 43 at 12 months, 24 at 24 months and 12 at 36 months (Table 3). Numbers were lower for hip than for spine as some hip scans were not done for technical reasons. The table shows mean values at baseline and 12, 24 and 36 months, along with mean baseline values corresponding to the paired samples at each time point. There was no change from baseline in spine or hip at 12 months nor in hip at 24 and 36 months, but at 24 months lumbar spine BMC and BMD were higher than at baseline, as was lumbar BMC at 36 months. Lumbar and hip BMD age-adjusted z-scores were in the normal range at baseline but point-estimates fell at 12 and 24 months but not at 36 months. Point-estimates for height-adjusted z-scores for lumbar and hip BMD also fell at 12 and 24 months but not at 36 months.
+Table 3
+Bone mineral density outcomes at baseline, 12, 24 and 36 months.
+
+12 months24 months
+BaselineBaseline for those followed upFollow-upChangepBaseline for those followed upFollow-upChangep
+nMean (95% CI)nMean (95% CI)Mean (95% CI)Mean (95% CI)nMean (95% CI)Mean (95% CI)Mean (95% CI)
+LumbarBMC4439.5 (35.9, 43.1)4239.6 (35.8, 43.4)41.2 (38.2, 44.2)1.6 (0.2, 3.1)0.032434.1 (30.3, 37.9)40.1 (36.7, 43.5)6.0 (4.0, 7.9)<0.0001
+BMD440.76 (0.71, 0.80)430.76 (0.71, 0.80)0.77 (0.72, 0.81)0.01 (-0.00, 0.03)0.17240.68 (0.63, 0.74)0.73 (0.68, 0.78)0.05 (0.03, 0.07)0.0001
+HipBMC4325.2 (23.2, 27.1)3925.5 (23.4, 27.6)26.1 (24.4, 27.9)0.7 (-0.2, 1.5)0.132223.9 (21.2, 26.6)26.3 (24.1, 28.6)2.4 (0.7, 4.1)0.008
+BMD430.80 (0.75, 0.86)390.81 (0.75, 0.87)0.82 (0.78, 0.86)0.01 (-0.02, 0.05)0.6220.76 (0.68, 0.85)0.79 (0.74, 0.84)0.03 (-0.04, 0.10)0.4
+BMD z-scoresSpine44-0.3 (-0.7, 0.0)43-0.3 (-0.7, 0.1)-1.0 (-1.3, -0.7)24-0.5 (-1.1, 0.0)-1.5 (-2.1, -0.8)
+HAZ spine44-0.5(-0.8, -0.1)43-0.4 (-0.8, -0.1)-1.0 (-1.3, -0.6)24-0.7 (-1.2, -0.1)-1.3 (-1.9, -0.7)
+Hip43-0.5 (-0.9, -0.1)39-0.5 (-0.9, -0.1)-1.0 (-1.3, -0.6)21-0.5 (-1.1, 0.1)-1.4 (-2.0, -0.9)
+HAZ hip43-0.7 (-1.0, -0.3)39-0.6 (-1.0, -0.2)-0.9 (-1.3, -0.5)21-0.5 (-1.1, 0.1)-1.2 (-1.7, -0.6)
+36 months
+Baseline for those followed upFollow-upChangep
+nMean (95% CI)Mean (95% CI)Mean (95% CI)
+LumbarBMC1237.05 (31.0, 43.1)42.4 (37.4, 47.4)5.3 (2.8, 7.8)0.0007
+BMD120.72 (0.65, 0.80)0.76 (0.70, 0.82)0.03 (.00, 0.07)0.05
+HipBMC1226.1 (22.1, 30.0)26.8 (21.2, 32.3)0.7 (-3.8, 5.2)0.7
+BMD12(0.82, 0.73, 0.91)0.81 (0.74, 0.88)-0.009 (-0.05, 0.03)0.6
+BMD z-scoresSpine12-0.2 (-1.0, 0.6)-1.5 (-2.2, -0.8)
+HAZ spine12-0.4 (-1.2, 0.3)-1.3 (-2.2, -0.5)
+Hip12-0.3 (-1.3, 0.6)-1.1 (-1.8, -0.5)
+HAZ hip12-0.5 (-1.5, 0.5)-1.0 (-1.8, -0.2)
+BMD: bone mineral density; BMC bone mineral content; HAZ height adjusted z-score.
+BMD z-scores were not formally tested–see Methods.
+
+
+Psychological outcomes
+For the standardised questionnaires, baseline assessments were conducted at a median of 0.5 (IQR 0.4, 0.8) years before starting treatment, and were available for all 44 participants by self-report and 43 by parental report. Data on the CBCL, YSR, Kidscreen-52, BIS and CGAS were normally distributed whilst those for UGDS and the CBCL and YSR self-harm indices were skewed.
+The first psychological follow-up was at a median of 13 (IQR 12, 14) months after start of treatment, with ASEBA data available for 41 participants (parent and self-report). ASEBA data at 24 months (median 25 (21, 28)) were available on 20 young people by parent report and 15 by self-report, and at 36 months (median 36 (29, 39)) on 11 by parent report and 6 by self-report.
+Formal testing was undertaken only for key ASEBA outcomes (Table 4). For the CBCL total t-scores, there was no change from baseline to 12, 24 or 36 months. Similarly for the YSR total t-score, there was no change from baseline to 12 or 24 months; YSR data at 36 months (n = 6) were not analysed. There were no significant changes in parent-report CBCL self-harm index scores from baseline to 12, 24 or 36 months, nor for self-report YSR self-harm index scores.
+Table 4
+ASEBA outcomes at baseline, 12, 24 and 36 months.
+
+12 months24 months
+BaselineBaseline for those followed upFollow-upChangepBaseline for those followed upFollow-upChangep
+nmean (95% CI)nmean (95% CI)mean (95% CI)mean (95% CI)nmean (95% CI)mean (95% CI)mean (95% CI)
+Parent report CBCLTotal problems t-score4361.6(58.4, 64.7)4161.5(58.2, 64.7)61.8(58.4, 65.1)0.3(-2.0, 2.6)0.82061.2(56.5, 65.8)60.2(54.6, 65.8)-1.0(-4.0, 2.1)0.5
+Externalising problems t-score4355.8(52.4, 59.3)4155.7(52.1, 59.3)55.4(51.8, 59.0)2055.4(49.9, 60.9)55.2(48.9, 61.5)
+Internalising problems t-score4362.1(58.7, 65.5)4161.8(58.3, 65.3)62.9(59.5, 66.3)2060.4(55.7, 65.1)60.1(54.6, 65.6)
+Self-report YSRTotal problems t-score4457.9(55.0, 60.8)4157.6(54.5, 60.6)58.4(54.6, 62.2)0.8(-3.1, 4.8)0.71555.1(50.9, 59.2)56.5(50.6, 62.5)1.5(-3.4, 6.3)0.5
+Total problems z-score (ref: Netherlands)441.01(0.67, 1.36)410.97(0.62, 1.33)0.99(0.55, 1.42)150.66(0.17,1.15)0.65(-0.05, 1.36)
+Total problems z-score (ref: Australia)440.72(0.37, 1.06)410.68(0.32, 1.03)0.68(0.24, 1.12)150.39(-0.11,0.89)0.37(-0.32, 1.07)
+Externalising problems t-score4452.3(49.2, 55.5)4152.3(49.2, 55.4)52.5(48.7, 56.3)1553.1(48.5, 57.6)52.3(45.3, 59.4)
+Internalising problems t-score4458.0(54.9, 61.2)4157.7(54.3, 61.0)60.1(55.9, 64.3)1553.9(49.9, 58.0)55.9(50.8, 61.1)
+Self-harm scores
+Parent report CBCLMedian (IQR)430(0, 1)400(0, 1)0(0, 1)0.3200(0, 1)0(0, 1)>0.9
+Self-report YSRMedian (IQR)430(0, 1)390(0, 1)0(0, 2)0.4150(0, 0)0(0, 0)0.3
+36 months
+Baseline for those followed upFollow-upChangep
+nmean (95% CI)mean (95% CI)mean (95% CI)
+Parent report CBCLTotal problems t-score1162.4(55.1, 69.6)61.1(52.3, 69.9)-1.3(-6.6, 4.0)0.6
+Externalising problems t-score1156.8(48.0, 65.6)56.2(48.3, 64.1)
+Internalising problems t-score1160.4(53.5, 67.2)62.5(53.6, 71.5)
+Self-harm scores
+Parent report CBCLMedian (IQR)110(0, 1)0(0, 1)0.8
+
+Other psychological outcomes are described in Table 5. Point-estimates of scores on the Kidscreen-52, BIS, UGDS and CGAS showed little change over time.”
+Table 5
+Other psychological outcomes at baseline, 12, 24 and 36 months.
+
+Baseline12 months24 months36 months
+nmean (95% CI)nmean (95% CI)nmean (95% CI)nmean (95% CI)
+Kidscreen-52 HRQOL
+Parent report CBCL t-scoresPhysical wellbeing4244.9(41.4, 48.5)3640.4(37.5, 43.3)1440.5(36.8, 44.2)
+Psychological Wellbeing4139.8(36.7, 42.8)3639.0(35.4, 42.6)1442.4(36.9, 48)
+Moods and Emotions4140.6(37.6, 43.6)3641.2(37.3, 45.1)1442.5(36.3, 48.7)
+Self-perception4234.6(32.6, 36.5)3634.8(32.0, 37.5)1434.8(31.3, 38.2)
+Autonomy4246.2(43.2, 49.2)3648.2(45.0, 51.4)1446.7(41, 52.4)
+Parent relations and home life4248.1(44.5, 51.6)3546.7(42.9, 50.5)1449.5(44.1, 54.9)
+Social support and peers3948.0(44.7, 51.4)3651.9(48.4, 55.3)1351.4(45.6, 57.2)
+School environment4238.2(35.0, 41.4)3539.4(35.3, 43.4)1343.7(36, 51.3)
+Social acceptance3944.7(40.7, 48.7)3242.3(38.1, 46.4)1343.5(35.9, 51.2)
+Financial resources4237.9(33.9, 41.9)3635.8(31.5, 40.2)1436.3(26.4, 46.3)
+Self-report t-scoresPhysical wellbeing4245.1(41.8, 48.5)3641.5(38.0, 45.0)1343.9(38.9, 48.9)
+Psychological Wellbeing4243.0(39.6, 46.4)3641.1(37.0, 45.2)1451(45.8, 56.2)
+Moods and Emotions4246.3(42.7, 49.9)3643.9(40.4, 47.3)1450.1(45.5, 54.7)
+Self-perception4238.8(36.7, 40.9)3637.9(35.1, 40.6)1443.1(39.9, 46.2)
+Autonomy4246.6(43.6, 49.6)3646.7(42.9, 50.5)1351.9(47.4, 56.4)
+Parent relations and home life4249.7(46.2, 53.2)3648.7(45.2, 52.3)1458.4(53.3, 63.5)
+Social support and peers3745.6(42.5, 48.7)3548.1(44.6, 51.6)1449.7(44.3,55.1)
+School environment4145.9(42.3, 49.4)3644.7(39.7, 49.7)1449(43.6, 54.3)
+Social acceptance4147.4(43.5, 51.3)3345.5(40.9, 50.1)1353.6(46.3, 60.8)
+Financial resources4242.2(38.1, 46.3)3443.2(38.2, 48.1)1446.3(39.1, 53.5)
+Body image scaleOverall score423.1(2.8, 3.3)403.2(3.0, 3.4)163(2.7, 3.2)83.1(2.4, 3.7)
+Primary characteristics score424.5(4.2, 4.7)394.3(4.2, 4.5)164.5(4.3, 4.7)84.2(3.9, 4.5)
+Secondary characteristics score412.9(2.6, 3.1)403(2.8, 3.3)162.9(2.5, 3.2)82.9(2, 3.8)
+Neutral characteristics score422.5(2.203, 2.707)402.7(2.5, 3.0)--
+Utrecht Gender dysphoria scoreMedian (IQR)414.8(4.6, 5.0)404.7(4.6, 5.0)184.7(4.3, 5.0)
+Clinical outcome
+CGAS global scoreMean (95% CI)4262.9(59.6, 66.2)3564.1(59.9, 68.3)1865.7(59.6, 71.8)1266.0(58.1, 73.9)
+Note: Change in outcomes in this Table were not formally tested.
+
+The pre-specified outcomes of BMD at lumbar spine, YSR total t-score and CGAS score at 12 months, adjusted separately for birth-registered sex and baseline pubertal status, along with the baseline level of the outcome, are shown in Table 6. None of the outcomes were associated with birth-registered sex or pubertal status, and there were no important interactions.
+Table 6
+Associations between birth-registered sex and baseline pubertal status and outcomes at 12 months.
+
+Outcomes at 12 months adjusted for baseline
+BMD at lumbar spineYSR total t-scoreGCAS score
+nCoefficient (95% CI)pnCoefficient (95% CI)pnCoefficient (95% CI)p
+Birth-registered sex
+Main effect (baseline value of outcome)430.86 (0.75, 0.97)<0.0001410.43 (0.05, 0.82)0.03330.74 (0.42, 1.06)<0.0001
+Birth-registered sexMale (ref)000
+Female-0.02 (-0.05, 0.01)0.22.1 (-5.2, 9.4)0.6-3.2 (-10.0, 3.5)0.3
+Pubertal status
+Main effect (baseline value of outcome)430.85 (0.72, 0.97)<0.0001410.43 (0.01, 0.84)0.04330.69 (0.37, 1.00)<0.0001
+Pubertal stage at baseline30.008 (-0.03, 0.04)0.70.2 (-8.3, 8.7)0.91.6 (-5.5, 8.8)0.6
+4 (ref)000
+5-0.009 (-0.05, 0.03)0.70.4 (-9.9, 10.8)0.9-7.9 (-17.6, 1.8)0.11
+
+
+Participant experience, satisfaction and side effects
+41 participants completed interviews at 6–15 months (median 9) and 29 at 15–24 months (median 21); 3 missed both. Fig 1 shows proportions with positive or negative changes for life overall, mood and friendships, with summary data for all questions shown in S1 Appendix (S1 and S2 Tables).
+Fig 1
+Ratings of change in life overall, mood and friendships at 6–15 months (n = 41) and 15–24 months (n = 29).
+
+
+Most participants reported positive or a mix of positive-negative changes in their life at both time points. At 6–15 months 46% reported only positive changes, including feeling happier, relieved, less facial hair or stopping periods. A further 37% reported both positive and negative changes such as feeling happier but also experiencing hot flushes and headaches. In addition 12% reported overall negative changes namely hot flushes, tiredness, and feeling more emotional, while 5% reported no change. At 15–24 months, 55% reported solely positive changes such as feeling happier, no longer experiencing side effects and feeling more comfortable with puberty suspended. A further 17% reported both positive and negative changes including less body hair but continued growth in height, or having clearer skin but also experiencing more hunger, weight gain and tiredness. 17% reported largely negative changes such as mood swings, tiredness and hot flushes whilst 10% reported no change.
+Reports of change in mood were mixed. At 6–15 months, the majority reported mood to be improved (49%), mixed changes (such as both feeling happier but experiencing some mood swings; 15%) or no change (7%), however 24% reported negative changes in mood such as experiencing more mood swings or feeling low. Findings at 15–24 months were similar. The most common negative change was reduced energy levels, reported by 29% at 6-15m and 38% at 15-24m.
+Young people’s reports of change in family and peer relationships were predominantly positive or neutral at both time points. Positive changes included feeling closer to the family, feeling more accepted and having fewer arguments. Those reporting both positive and negative change reported feeling closer to some family members but not others. At 6–15 months, negative family changes were largely from family members not accepting their trans status or having more arguments. But by 15–24 months only one young person reported this. Improved relationships with peers related to feeling more sociable or confident and widening their circle of friends; negative changes related to bullying or disagreements at school. Again, at 15–24 months only one young person reported negative change, related to feelings of not trusting friends.
+At 6–15 months, changes in gender role were reported by 66% as positive, including feeling more feminine/masculine, living in their preferred gender identity in more (or all) areas of life and feeling more secure in their gender identity, with no negative change reported. At 15–24 months, most reported no change although 41% reported positive changes including experimenting more with physical appearance and changing their details on legal documents.
+All young people affirmed at each interview that they wished to continue with GnRHa treatment. Note that this was also the case when asked routinely at medical clinics (excepting those who briefly ceased GnRHa as noted above).
+
+Adverse events
+Adverse events are shown in Table 7. All adverse events were minor and anticipated, i.e. they were previously described in study participant information and/or noted in the triptorelin medication package inserts. Anticipated adverse events were common in the first two years, particularly mild headaches or hot flushes which were reported in 25% at 0-6m, 23% at 7-12m and 22% at 13-24m. Moderate or severe headaches and/or hot flushes were uncommon. Birth-registered females with distressing headaches or hot flushes were offered ‘add-back’ oestrogen therapy, and two accepted treatment briefly with very small doses of oestradiol, which was effective in reducing symptoms. Mild fatigue was reported by 5–8% over the first two years and no participants reported moderate or severe fatigue. Sleep problems, mood swings and weight gain were reported by very small numbers and in each case symptoms were mild. Adverse events were less common after 12 months of treatment.
+Table 7
+Adverse events reported across the study.
+
+Participants0-6m7-12m13-24m25+m
+n = 44n = 44n = 36n = 24
+n (%)n (%)n (%)n (%)
+Mild headaches or hot flushes11 (25%)10 (23%)8 (22%)4 (17%)
+Moderate or severe headaches and hot flushes2 (5%)4 (9%)1 (3%)0
+Fatigue—mild2 (5%)3 (7%)3 (8%)1 (4%)
+Fatigue–moderate or severe0000
+Mood swings1 (2%)000
+Weight gain1 (2%)01 (3%)0
+Sleep problems1 (2%)01 (3%)0
+Other events0000
+Total events recorded*1817145
+* individuals may have more than 1 event.
+
+
+
+
+Discussion
+We report the short and medium-term outcomes of a prospective cohort of 44 young people with persistent and severe GD treated with GnRHa resulting in pubertal suppression from mid-puberty for 1–4 years. Young people were considered for recruitment after lengthy assessment, spending an average of 2 years and up to 6 years within the GIDS psychological service before being referred to the endocrine clinic for assessment to enter the study. Medical assessment found no endocrine abnormalities at baseline. GnRHa treatment started in the majority of participants in later stages of puberty, with 57% in puberty stages 4 and 5 and 79% of birth-registered females being post-menarcheal. After starting GnRHa all quickly achieved and maintained suppression of pubertal hormones and none experienced pubertal progression. At the end of the study, 43 (98%) chose to start cross-sex hormones whilst one young person chose to stop GnRHa and continue with puberty consistent with their birth-registered sex.
+As anticipated, pubertal suppression reduced growth that was dependent on puberty hormones, i.e. height and BMD. Height growth continued for those not yet at final height, but more slowly than for their peers so height z-score fell. Similarly for bone strength, BMD and BMC increased in the lumbar spine indicating greater bone strength, but more slowly than in peers so BMD z-score fell. These anticipated changes had been discussed with all participants before recruitment to the study. Young people experienced little change in mean weight or BMI z-score in the first two years. The rise in weight and BMI z-score at 36 months may represent a trend towards greater adiposity in those on GnRHa for a prolonged period, or reflect a higher baseline in this group.
+Information on side-effects was available through routine reporting in medical clinics and in the participant experience interviews. Anticipated side effects of treatment were common, particularly mild symptoms directly related to suppression of sex hormones. Severe symptoms were uncommon. Fatigue or low energy was reported rarely in medical clinic assessments but frequently at interview (38% at 15-24m). The relationship of symptoms such as headaches, fatigue and sleep disturbance to GnRHa treatment is unclear as they are all very common in early adolescence [36,37], although a conservative perspective would regard them as side-effects of treatment.
+Young people experienced little change in psychological functioning across the study. We found no differences between baseline and later outcomes for overall psychological distress as rated by parents and young people, nor for self-harm. Outcomes that were not formally tested also showed little change.
+Participant experience of treatment as reported in interviews was positive for the majority, particularly relating to feeling happier, feeling more comfortable, better relationships with family and peers and positive changes in gender role. Smaller numbers reported having mixed positive and negative changes. A minority (12% at 6–15 months and 17% at 15–24 months) reported only negative changes, which were largely related to anticipated side effects. None wanted to stop treatment due to side effects or negative changes. We are not aware of comparative patient experience data from other cohorts.
+The median age at consent in our study was very similar to that in the earliest published outcome study of mid-pubertal suppression using GnRHa treatment in Dutch young people (13.6 years) [24]. Similarly to this Dutch cohort, all but one of our participants elected to start cross-sex hormones after completing the GnRHa pathway. However they spent an average of 31 months on GnRHa compared with 23 months in the Dutch cohort [24]. In our study, the successful suppression of puberty and cessation of menses with GnRHa, the impact on height growth [4,16,38] and BMD [4,16] and the normality of liver and renal function through treatment were each consistent with previous reports [4,16].
+Our findings that BMD increased over time in the lumbar spine but more slowly than in same age peers, resulting in a fall in z-score, are similar to others [4,14,39,40]. The fall in height-adjusted BMD z-score was consistent with but larger than the fall in height z-score. We found that birth-registered sex and pubertal status at baseline were not associated with later BMD. There is evidence that accretion of bone mass resumes and that BMD increases with the start of cross-sex hormone therapy [4,14,39,41]. Future research needs to examine longer-term change in BMD in young people treated with mid-pubertal suppression.
+We reported a range of adverse events previously described to be associated with pubertal suppression [42], with the exception of mild sleep disturbance although this is a known association with triptorelin use. As anticipated, the withdrawal of sex hormones produces symptoms such as headaches and lack of energy, although in the great majority (11 of 13 at 0–6 months; 10 of 14 at 7–12 months; 8 of 9 at 13–24 months) the symptoms were minor. Symptoms diminished over time as has previously been noted [4], and no young people chose to cease treatment due to the side-effects.
+Our finding that 1 participant ceased pubertal suppression and did not commence cross-sex hormones is somewhat similar to the experience of one US cohort and a second Dutch cohort; Kuper et al. described that 2 of approximately 57 young people aged 10–15 years who commenced pubertal suppression treatment stopped this treatment without commencing cross-sex hormones [17]. Brik et al. reported that in a cohort of 137 young people who began GnRHa between 10 and 18 years and were followed until eligible to commence cross-sex hormones, 5 (3.6%) ceased treatment and did not later commence cross-sex hormones [19].
+Three longitudinal studies from the Netherlands and the USA have examined psychological function over time in cohorts of young people treated with GnRHa and then cross-sex hormones [17,18,24], although the two US cohorts were of limited size. Our study adopted the same psychological outcome measures as the Dutch cohort, to facilitate comparison [24]. Mean baseline YSR scores in our cohort were similar to those previously reported in 141 young people aged 12–18 years from the London GIDS [43], and baseline CBCL and YSR scores were close to those at baseline from the original Dutch cohort [24]. A number of other studies have shown that young people with GD have higher scores on the CBCL or YSR than same-age population peers, and that they are similar to young people referred to clinical services for a range of mental health problems [44–46]. Population-based studies in America support higher baseline levels of mental health problems amongst young people with GD, with the prevalence of self-harm notably higher than for male or female peers [47,48]. Young people in our study had baseline YSR scores 0.7–1.0 SD higher than norms for age in comparable countries [29,46].
+We found no evidence of change in psychological function with GnRHa treatment as indicated by parent report (CBCL) or self-report (YSR) of overall problems, internalising or externalising problems or self-harm. This is in contrast to the Dutch study which reported improved psychological function across total problems, externalising and internalising scores for both CBCL and YSR and small improvements in CGAS [24]. It also contrasts with a previous study from the UK GIDS of change in psychological function with GnRHa treatment in 101 older adolescents with GD (beginning > 15.5 years) which reported moderate improvements in CGAS score over 12 months of GnRHa treatment [49]. CGAS scores in this previous study increased from 61 to 67 with GnRHa treatment, similar to those (63 at baseline, 66 at 24 months) in our study. Follow-up of the Kuper et al. cohort found non-significant changes in depression and anxiety scores in those (n = 25) who had only pubertal suppression treatment, although improvements were seen in the whole sample combining these with those receiving cross-sex hormones [17]. A second US cohort reported that in 23 young people who had received pubertal suppression (using GnRHa or anti-androgens in birth-registered males and either GnRHa or medroxyprogesterone in birth-registered females), there was a reduction in depression scores in birth-registered males but not females.
+A recent large US survey found that those who received pubertal suppression in early or mid adolescence had lower odds of lifetime suicidal ideation when studied in adulthood compared with those who did not, regardless of whether they later received cross-sex hormones and after adjustment for a range of confounding factors [50]. This implies an enduring benefit of pubertal suppression on psychological function, however the cross-sectional design and retrospective exposure classification means the findings require replication. Data are also available from other conditions in which GnRHa is used to suppress puberty during adolescence. A trial of GnRHa suppression of puberty during early adolescence in young people born small-for-gestational-age (SGA) who were also treated with human growth hormone (GH) reported that those treated with GnRHa had similar cognitive and psychological function in adult life to those treated only with GH [51].
+The differences between our findings and the previous GIDS study re change in psychological function may relate simply to sample size. But why our findings differ from those of the Dutch study is unclear. They may relate to the timing of assessments; we assessed young people multiple times whereas in the Dutch study the second assessment was shortly before starting cross-sex hormone treatment. Alternatively, there may have been baseline differences in the two cohorts. Whilst some aspects of psychological function were similar, as noted above, the baseline CGAS scores were notably higher in the Dutch group (indicating better function). A previous international comparison study has found that young people aged 12–18 years with GD from the UK have higher scores indicating greater problems on the CBCL and YSR than those from the Netherlands, Belgium and Switzerland [52].
+Psychological distress and self-harm are known to increase across early adolescence. Normative data show rising YSR total problems scores with age from age 11 to 16 years in non-clinical samples from a range of countries [29]. Self-harm rates in the general population in the UK and elsewhere increase markedly with age from early to mid-adolescence, being very low in 10 year olds and peaking around age 16–17 years [53–56]. Our finding that psychological function and self-harm did not change significantly during the study is consistent with two main alternative explanations. The first is that there was no change, and that GnRHa treatment brought no measurable benefit nor harm to psychological function in these young people with GD. This is consonant with the action of GnRHa, which only stops further pubertal development and does not change the body to be more congruent with a young person’s gender identity. The second possibility is that the lack of change in an outcome that normally worsens in early adolescence may reflect a beneficial change in trajectory for that outcome, i.e. that GnRHa treatment reduced this normative worsening of problems. In the absence of a control group, we cannot distinguish between these possibilities. We aimed to use normative reference data to examine this issue. However age- and gender-standardised t-scores for ASEBA and other outcomes cannot answer this question as they cover a very broad age range (e.g. 12–18 years). We had anticipated that z-scores on the YSR available by calendar year for two comparable countries (Netherlands; Australia) might be informative however confidence intervals were too wide to draw reliable inferences.
+Gender dysphoria and body image changed little across the study. This is consistent with some previous reports [24] and was anticipated, given that GnRHa does not change the body in the desired direction, but only temporarily prevents further masculinization or feminization. Other studies suggest that changes in body image or satisfaction in GD are largely confined to gender affirming treatments such as cross-sex hormones or surgery [57]. We found that birth-registered sex and baseline pubertal status were not associated with later psychological functioning on GnRHa, consistent with previous reports [24,49].
+These data correct reports from a recent letter by Biggs [58] which used preliminary data from our study which were uncleaned and incomplete data used for internal reporting. In addition there were many statistical comparisons which inflated the risk of type 1 error. Our statistical analysis plan restricted testing all outcomes for differences by sex due to the type 1 error risk. Contrary to Biggs’s letter, we found no evidence of reductions over time in any psychological outcomes, and no material differences by sex.
+Strengths and limitations
+Our study provides comprehensive data on this cohort during follow-up, with an anonymised dataset containing standardised scores deposited to allow other researchers to replicate our findings where data-sharing allows. The study size and uncontrolled design were key limitations. The small sample size limited our ability to identify small changes in outcomes. This was an uncontrolled observational study and thus cannot infer causality. Further, many of the outcomes studied here, including psychological function, self-harm and BMD, undergo normative changes by age and developmental stage during puberty that could confound any observed effect of GnRHa treatment in an uncontrolled study. The analysis plan aimed to take these issues into account as far as possible, however this particularly limits the potential for the study to show benefits or harms from treatment. However, some conclusions can be drawn. It is unlikely that the reported adverse events such as headaches do not relate directly to GnRHa treatment. Equally, given that there were no changes in psychological function and differences in point estimates were minimal for nearly all outcomes, it is unlikely that the treatment resulted in psychological harm. Observational studies are important sources of data on harms of treatment [59–61].
+Our data are subject to a number of other limitations. This was an unfunded study undertaken within a clinical service and we were dependent on the clinical service for data collection. There were varying sample sizes for differing tests as some participants did not attend certain investigations and some follow-up medical tests were processed locally to patients; these data are reported as normal or otherwise. Missing items on psychological questionnaires resulted in some unusable data. Some young people found repeated completion of questionnaires about gender issues intrusive and refused to complete them at later follow-ups, as has been reported in other studies [62]. This questionnaire fatigue also affected parent responses. Scoring of psychological questionnaire data was rechecked at the completion of the study however this was not possible in very small numbers of participants in whom only scale scores rather than individual item data were preserved during data migration in hospital clinical information systems. In sensitivity analyses, repeat analysis of ASEBA psychological outcomes restricted to those with rescored data showed highly similar findings to the full sample (see S3 Table in S1 Appendix).
+A more detailed qualitative evaluation of participant experience was not possible due to lack of interviewer time, and reporting of interview data was restricted to perceptions of positive or negative change and the giving of examples.
+
+Implications and conclusions
+Treatment of young people with persistent and severe GD aged 12–15 years with GnRHa was efficacious in suppressing pubertal progression. Anticipated effects of withdrawal of sex hormones on symptoms were common and there were no unexpected adverse events. BMD increased with treatment in the lumbar spine and was stable at the hip, and BMD z-score fell consistent with delay of puberty. Overall participant experience of changes on GnRHa treatment was positive. We identified no changes in psychological function, quality of life or degree of gender dysphoria.
+The great majority of this cohort went on to start cross-sex hormones, as was hypothesized given the severity and continuation of their GD. However one young person did not, providing some evidence that development of gender identity continues on GnRHa treatment and confirming the importance of continuing supportive psychological therapy to allow further exploration of gender identity and a range of future pathways whilst on GnRHa.
+This cohort will be followed up longer term to examine physical and mental health outcomes into early adulthood. However larger and longer-term prospective studies using a range of designs are needed to more fully quantify the harms and benefits of pubertal suppression in GD and better understand factors influencing outcomes [3]. These are beginning to be funded in a number of countries [63].(https://logicstudy.uk) Given that pubertal suppression may be both a treatment in its own right and also an intermediate step in a longer treatment pathway, it is essential for such studies to examine benefits and harms across the longer pathway including pubertal suppression and initiation of cross-sex hormones.
+
+
+Supporting information
+S1 Appendix
+(DOCX)
+
+Click here for additional data file.
+
+S2 Appendix
+Statistical analysis plan.
+(DOCX)
+
+Click here for additional data file.
+
+
+We wish to thank the young people and families who participated in the study and the clinical teams at The Tavistock and Portman NHS Foundation Trust and UCL Hospitals NHS Foundation Trust.
+We wish to acknowledge the inputs of Harriet Gunn, Claudia Zitz and Domenico di Ceglie for their work in formulating the study, collecting data and advising on the manuscript.
+Decision Letter 0
+
+22 Apr 2020
+
+PONE-D-20-03178
+Short-term outcomes of pubertal suppression in a selected cohort of 12 to 15 year old young people with persistent gender dysphoria in the UK
+PLOS ONE
+Dear Prof. Viner,
+Thank you for submitting your manuscript to PLOS ONE. After careful consideration, we feel that it has merit but does not fully meet PLOS ONE’s publication criteria as it currently stands. Therefore, we invite you to submit a revised version of the manuscript that addresses the points raised during the review process.
+We would appreciate receiving your revised manuscript by May 14 2020 11:59PM. When you are ready to submit your revision, log on to https://www.editorialmanager.com/pone/ and select the 'Submissions Needing Revision' folder to locate your manuscript file.
+If you would like to make changes to your financial disclosure, please include your updated statement in your cover letter.
+To enhance the reproducibility of your results, we recommend that if applicable you deposit your laboratory protocols in protocols.io, where a protocol can be assigned its own identifier (DOI) such that it can be cited independently in the future. For instructions see: http://journals.plos.org/plosone/s/submission-guidelines#loc-laboratory-protocols
+Please include the following items when submitting your revised manuscript:
+A rebuttal letter that responds to each point raised by the academic editor and reviewer(s). This letter should be uploaded as separate file and labeled 'Response to Reviewers'.
+
+A marked-up copy of your manuscript that highlights changes made to the original version. This file should be uploaded as separate file and labeled 'Revised Manuscript with Track Changes'.
+
+An unmarked version of your revised paper without tracked changes. This file should be uploaded as separate file and labeled 'Manuscript'.
+
+
+Please note while forming your response, if your article is accepted, you may have the opportunity to make the peer review history publicly available. The record will include editor decision letters (with reviews) and your responses to reviewer comments. If eligible, we will contact you to opt in or out.
+We look forward to receiving your revised manuscript.
+Kind regards,
+Geilson Lima Santana, M.D., Ph.D.
+Academic Editor
+PLOS ONE
+Journal Requirements:
+When submitting your revision, we need you to address these additional requirements:
+1. Please ensure that your manuscript meets PLOS ONE's style requirements, including those for file naming. The PLOS ONE style templates can be found at http://www.plosone.org/attachments/PLOSOne_formatting_sample_main_body.pdf and http://www.plosone.org/attachments/PLOSOne_formatting_sample_title_authors_affiliations.pdf
+2. We note that you have indicated that data from this study are available upon request. PLOS only allows data to be available upon request if there are legal or ethical restrictions on sharing data publicly. For information on unacceptable data access restrictions, please see http://journals.plos.org/plosone/s/data-availability#loc-unacceptable-data-access-restrictions.
+In your revised cover letter, please address the following prompts:
+a) If there are ethical or legal restrictions on sharing a de-identified data set, please explain them in detail (e.g., data contain potentially identifying or sensitive patient information) and who has imposed them (e.g., an ethics committee). Please also provide contact information for a data access committee, ethics committee, or other institutional body to which data requests may be sent.
+b) If there are no restrictions, please upload the minimal anonymized data set necessary to replicate your study findings as either Supporting Information files or to a stable, public repository and provide us with the relevant URLs, DOIs, or accession numbers. Please see http://www.bmj.com/content/340/bmj.c181.long for guidelines on how to de-identify and prepare clinical data for publication. For a list of acceptable repositories, please see http://journals.plos.org/plosone/s/data-availability#loc-recommended-repositories.
+We will update your Data Availability statement on your behalf to reflect the information you provide.
+3. Please include captions for your Supporting Information files at the end of your manuscript, and update any in-text citations to match accordingly. Please see our Supporting Information guidelines for more information: http://journals.plos.org/plosone/s/supporting-information.
+[Note: HTML markup is below. Please do not edit.]
+Reviewers' comments:
+Reviewer's Responses to Questions
+Comments to the Author
+1. Is the manuscript technically sound, and do the data support the conclusions?
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented. 
+Reviewer #1: Partly
+Reviewer #2: Yes
+**********
+2. Has the statistical analysis been performed appropriately and rigorously? 
+Reviewer #1: Yes
+Reviewer #2: Yes
+**********
+3. Have the authors made all data underlying the findings in their manuscript fully available?
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+Reviewer #1: No
+Reviewer #2: No
+**********
+4. Is the manuscript presented in an intelligible fashion and written in standard English?
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+Reviewer #1: Yes
+Reviewer #2: Yes
+**********
+5. Review Comments to the Author
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+Reviewer #1: This is a prospective observational uncontrolled study of a cohort of 44 adolescents with gender dysphoria treated with GnRH analogues, reporting both physical and psychological outcomes. The lack of a control group is an important limitation which the authors acknowledge and discuss. The use of z-scores for various measures does allow some comparison with expected changes with age.
+The sample size is small (n=44), and even smaller for data beyond 12 months of follow-up, but given the fact that very limited outcome data of GnRHa treatment in adolescents with gender dysphoria are available, the study is a valuable addition nonetheless. However, the authors do need to clarify if any data from this cohort have been included in previous reports, for example in the studies by Costa et al. (ref 39) and by Joseph et al. (ref 48).
+The authors provide a clear and detailed description of the methodology. Because of the small sample size the statistical analysis was limited to a small set of key outcomes that had been pre-specified in an analysis plan provided as supplemental material. Data are not being made available because of concerns about disclosure. The manuscript generally reads well.
+Of the three aims of the study described in lines 129-134 the third receives relatively little attention.
+I have the following questions and comments:
+Introduction
+Line 105: >20 years of follow-up is available on a single case only (ref 12) rather than on a cohort.
+Methods
+Lines 178-179: Why was pubic hair stage >2/3 a requirement in addition to breast/genital stage >2/3? (this is not the case in the Endocrine Society guideline for example)
+Line 247: were options to store gametes available to all, for example, were birth-registered females aged <16 years eligible for cryopreservation of oocytes?
+Line 251: was consent from one parent sufficient even if both parents held parental responsibility?
+Line 281: ‘based predominantly on the breast/genital stage’ is unclear.
+Were Tanner stages evaluated by the clinician or self-reported?
+Lines 286-290: was a short synacthen test performed in all birth-assigned females, irrespective of symptoms/baseline adrenal steroid levels? Routinely performing a synacthen test and pelvic ultrasound is not recommended by the Endocrine Society guideline.
+Lines 475: please clarify that ‘sexuality’ refers to sexual orientation rather than sexual activity
+Results
+Line 500: The median time between intake and study entry is 2.0 years. Does the diagnostic process typically take this long? Or did many adolescents have psychiatric disorders, for example autism spectrum disorder, which complicated the diagnostic assessment? This is also relevant in relation to the psychological outcomes.
+Lines 506-507: most clinics report seeing more birth registered females than males in recent years. What might explain this difference in sex ratio with other clinics?
+Lines 545-546: was the attempt to store sperm successful? Did it take 9 months for sperm production to resume?
+Lines 563: the difference in lumbar spine BMD z-score does seem to be larger between 36 months and baseline (-1.5 - -0.2= -1.3) than between 24 months and baseline (-1.5 - -0.5= -1.0) which suggests they the z-score may further decrease between 24 and 36 months. The same is true for the height-adjust z-scores for the spine.
+Line 594: The group at 24 months is not the same as the group at baseline. Were the scores within the subgroup with data at 24 months also higher at 24 months compared to baseline?
+Lines 652-654: but one person eventually decided to stop GnRHa treatment. Could the authors describe the reasons for this decision? Did this person no longer experience gender dysphoria (this is suggested later on in line 889) or were there other reasons to decide against cross-sex hormone treatment?
+Lines 662-663: could the authors provide some more detail on the add-back oestradiol therapy. What dose was prescribed, for what period and how effective was this in reducing symptoms?
+Table 3. Why is the n different for BMC (42) and BMD (43) at the lumbar spine at 12 months follow-up?
+Table 6. It would be helpful to mention in the table or legend that BMD is BMD at the lumber spine.
+Table 7. Why are headaches and hot flushes reported together rather than separately?
+Discussion
+Lines 698-700: could the authors look at baseline BMI z-score of the 14 individuals from whom data are available at 36 months to assess which of the two explanations offered is more likely (true trend towards greater adiposity or effect of different subgroup at 36 months compared to baseline)?
+Lines 714-715: why were side effects reported during interviews not included in table 7? (percentage fatigue at 13-24 months in the table is much lower (8%) than the percentage mentioned here (38%)).
+Lines 715-717: headaches are very common among adolescents too so isn’t it difficult to conclude that they are due to GnRHa treatment, just as it is for fatigue? For example, a Norwegian study reports that the one-year prevalence of any headache type was 88% among 493 adolescents aged 12-18 years, and the point prevalence 38% (Cephalalgia. 2015 Nov;35(13):1181-91. doi: 10.1177/0333102415573512).
+Line 813: ‘consistent with the fall in height z-score’ suggests that the fall in BMD z-score can be explained by the reduced growth rate but height-adjust z-scores also decreased.
+Lines 850-851: see comments above about the headaches (lines 715-717)
+Lines 851-853: perhaps the authors could add something about the potential influence of the treatment on gender identity development. In lines 888-892 they indicate that the fact that one person did not start cross-sex hormones provides evidence that gender identity can change during treatment but it is unknown if this number would have been different if the adolescents had not been treated with GnRHa. One of the aims of the study was to assess the persistence and desistence of GD so this could be discussed in some more detail.
+In lines 194-204 the authors describe low baseline BMD as an exclusion criterion for treatment, although from lines 257-260 it seems that no one was actually excluded because of this. Do the authors still consider low BMD z-scores a contra-indication for GnRHa treatment based on the findings of the current study?
+References
+Reference 9 – author line is incorrect
+Comments relating to language
+Line 77: please remove parentheses
+Line 164: change ‘stresses medical treatment’ into ‘stresses associated with medical treatment’
+Lin 246: change ‘was’ to ‘were’
+Reviewer #2: General;
+This manuscript on the ‘early intervention study’ of the UK Gender Identity Development Service is long awaited and the results are extremely topical. At present, despite the fact that blockers are widely used in increasing numbers of transgender adolescents and recommended according to the Endocrine’s Society and WPATH’s guidelines, a replication of the first longitudinal Dutch study on the outcomes of this intervention is lacking. The current manuscript analyses Psychological Functioning (PF) and Body Image / Gender Dysphoria (GD) in addition to Physical outcomes after 12, 24 (and 36) months of the first 44 adolescents with gender dysphoria receiving blockers in the UK. The manuscript extensively describes the background, aims, methods and results of the study concluded by a detailed discussion of the findings. It refers to much relevant literature. It is sometimes too lengthly and not enough to the point. Below some comments and suggestions for further improvement and clarification.
+Title; I think a title like ‘Physical, Psychological And Body Image Outcomes Of Pubertal Suppression In 12 To 15 Years Old Young People With Persistent Gender Dysphoria In The UK’ better represents the study
+For clarity, in every part of the study (intro, methods, results and discussion) the order should be the same; first physical (including side effects), than psychological, followed by body image (and gender dysphoria). And then follow the same order of sub-subjects again within these main subjects.
+Abstract:
+- ‘semistructured interviews’ ; this part of the study is least explained and vague, also in the complete manuscript. Asks for some further explanation
+- Tanner stages could be added here already
+- ‘most participants reported positive or mixed positive-and-negative life changes’ unclear what this means, looking at the figure representing the outcomes, interview results seem more positive
+- Conclusions; physical outcomes are missing, the results put in international perspective and a concluding message for clinicians is missing
+Introduction:
+- Introduction is rather detailed, especially about the UK situation and the Tavistock clinic, could be more general and shorter
+- Terminology; persistence and desistence are introduced; these terms are under debate, especially since they are in the literature primarily used regarding the persistence or desistence of pre-pubertal GD; I suggest to stick to the ‘continuing or discontinued wish for puberty suppression’
+- On p 3, when describing the guidelines, the criteria for puberty suppression should be added, like they are described in the SOC’s and the Endocrine guidelines, these are extensively described
+- P. 4 when referring to a meta-analysis of over 500 young people, what were the conclusions in the review?
+- Long term follow up data, again, what are the conclusions or outcomes of the referred papers? The 20 year plus follow up is just one case.
+- Aims; change persistence and desistence in ‘continuation’ and ‘discontination’
+- P. 5, last paragraph of the Introduction, ‘many of the … to assess the effects of treatment’; this is a limitation that better belongs in the Discussion
+- Tables; add ‘sex’ to primary characteristics, secondary characteristics
+Methods
+- Methods are lengthy described and a bit diffuse, could be more to the point and shorter
+- Participants; recruited from clinical cohorts…; which cohorts are referred to?
+- ‘potentially eligible’ ; when was an adolescent considered ‘potentially eligible’? what were eligibility criteria?
+- ‘fulfils standard readiness criteria’ ; what were these and weren’t these the same as the eligibility criteria?
+- It might be helpful to provide the eligibility criteria of the SOC and how these were adapted in the GIDS, e.g. the SOC do not ask for ‘6 months of and at least 4 interviews assessment’; it are four criteria (persisting and intensifying GD, no interfering mental health comorbities, family / social support, capacity for informed consent), in addition to Tanner stage 2-3 (and age 12 in the case of the Dutch clinic where suppression was introduced, de Vries 2012, etc)
+- P 6; exclusion criteria; how many adolescents were excluded? Due to what reason? Exclusion criteria overlap with ‘not fulfilling eligibility criteria’ (e.g interfering comorbidties; an example would be needle phobia). BMI < 2nd centile, what about BMI in higher range/ overweight?, 5 ii, iii, and iv; ‘able to give informed consent’
+- P 8, first para; how many families were no longer interested 3 months after the first visit?
+- P.8 third para; how many adolescents stored gametes?
+- P. 8 fifth para; ‘a small number’ ; how many?
+- P. 8 last para; participants were ‘followed up’; how?
+- P. 10; when were questionnaires collected? What was the procedure?
+- P. 11: ‘self harm’, change into ‘suicidal thoughts and self-harm’
+- P 12; 5 participant experience and satisfaction
+o This is an interesting part, what sort of questions were asked and how were they analysed?
+- P 13, third para; ‘note that……a future paper’ doesn’t need to be here, can be deleted or part of the discussion
+Results
+- 7 tables and 1 figure is quite extensive, maybe some findings could be presented in a more compact way, Tables can maybe combined? Is the figure necessary? Could also be presented in text
+- P 20, the description of the individuals temporarily stopping blockers is very interesting; was the sperm storage successful?
+- Table 4; internalizing and externalizing scores are also provided but not discussed in the methods and discussion?
+Discussion
+- The discussion is very extensive and detailed with a lot of repetition of the results, could be more compact and to the point
+- Third para; …or reflect a higher baseline in this group; baseline BMI can be compared with norm reference values?
+- Finding of experiencing ‘fatigue or low energy’ as side effects that are unknown in GnRHanalogues deserve more discussion, might these be subjective attributions of the adolescents?
+- ‘comparison with the literature’ delete this heading, a discussion is always an comparison with the literature
+- After strengths and limitations, a concluding paragraph with clinical implications should be added as a final section
+**********
+6. PLOS authors have the option to publish the peer review history of their article (what does this mean?). If published, this will include your full peer review and any attached files.
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy.
+Reviewer #1: No
+Reviewer #2: No
+[NOTE: If reviewer comments were submitted as an attachment file, they will be attached to this email and accessible via the submission site. Please log into your account, locate the manuscript record, and check for the action link "View Attachments". If this link does not appear, there are no attachment files to be viewed.]
+While revising your submission, please upload your figure files to the Preflight Analysis and Conversion Engine (PACE) digital diagnostic tool, https://pacev2.apexcovantage.com/. PACE helps ensure that figures meet PLOS requirements. To use PACE, you must first register as a user. Registration is free. Then, login and navigate to the UPLOAD tab, where you will find detailed instructions on how to use the tool. If you encounter any issues or have any questions when using PACE, please email us at figures@plos.org. Please note that Supporting Information files do not need this step.
+Author response to Decision Letter 0
+
+9 Jul 2020
+
+Dear Editor
+Many thanks for asking us to revise and resubmit this paper. 
+We thank the reviewers for their thorough evaluations and helpful comments and respond to issues point by point below. 
+Reviewer #1
+1. the authors do need to clarify if any data from this cohort have been included in previous reports, for example in the studies by Costa et al. (ref 39) and by Joseph et al. (ref 48).
+Response: We believe there is no overlap with patients in Costa et al as that group were substantially older when they commenced GnRHa. There is some overlap in patients with Joseph et al.; all 44 patients in our current paper were included and together others in the clinic from 2011-2016 so our patient group is included within the larger cohort of 70 reported in the Joseph et al paper. Note that paper specifically examined bone mineral apparent density (BMAD), an alternative parameter to those reported here. Different methods of analysis of the data show the same trend.
+2. Introduction. Line 105: >20 years of follow-up is available on a single case only (ref 12) rather than on a cohort.
+Response: We have changed this to “Longer-term follow-up data are limited to individuals from one cohort” and included a number of references including the case-report on the single case. 
+3. Methods Lines 178-179: Why was pubic hair stage >2/3 a requirement in addition to breast/genital stage >2/3? (this is not the case in the Endocrine Society guideline for example)
+Response: These were the criteria set out at the time and we recognise they did not entirely match Endocrine Society guidance. We could remove the PH data if this is felt appropriate.
+4. Line 247: were options to store gametes available to all, for example, were birth-registered females aged <16 years eligible for cryopreservation of oocytes?
+Response: No. All patients were offered counselling and referral for available services. The offer of cryopreservation depended on what was available from the National Health Service at the time. The patients were seen from April 2011, a time when cryopreservation was not routinely available. We have noted in the revised paper that “Access to storage depended on regional availability within the NHS.”
+5. Line 251: was consent from one parent sufficient even if both parents held parental responsibility?
+Response: Yes, under English law. 
+6. Line 281: ‘based predominantly on the breast/genital stage’ is unclear. Were Tanner stages evaluated by the clinician or self-reported?
+Response: Tanner stage was evaluated by a clinician – this is now noted Line 243. Line 281 is now clarified: “This was summarized into a single pubertal stage, with the breast/genital stage taking precedence if there was a discrepancy between breast/genital and pubic hair stage.” As noted above, we would be happy to remove the data on PH stage if recommended; this would make no difference as B/G stage was used for the summary if any discrepancy.
+7. Lines 286-290: was a short synacthen test performed in all birth-assigned females, irrespective of symptoms/baseline adrenal steroid levels? Routinely performing a synacthen test and pelvic ultrasound is not recommended by the Endocrine Society guideline.
+Response: Yes. It is important to note that the study was planned in 2008-10 at a time when it was routine to undertake short synacthen tests. Some of the investigations went beyond Endocrine Society recommendations as was appropriate for a consented study at the time. 
+8. Lines 475: please clarify that ‘sexuality’ refers to sexual orientation rather than sexual activity
+Response: Sexuality refers to a general sense of the young person’s sexual sense, broader than but including orientation. 
+9. Results. Line 500: The median time between intake and study entry is 2.0 years. Does the diagnostic process typically take this long? Or did many adolescents have psychiatric disorders, for example autism spectrum disorder, which complicated the diagnostic assessment? This is also relevant in relation to the psychological outcomes.
+Response: The length of assessment can vary depending on individual needs. This can be for a number of reasons including for example, psychological or mental health difficulties or lack of family support. However in this case the median time in the service between intake to the service and intake into the study reflects the age range of participants at the time of referral to the service. It could be a number of years before a young person reached the age of 12 years and was eligible for intake into the study. 
+10. Lines 506-507: most clinics report seeing more birth registered females than males in recent years. What might explain this difference in sex ratio with other clinics?
+Response: First this was a highly selected sample and thus it would be plausible to see a different sex ratio in this group compared with a referred clinical sample. Second, recruitment occurred 2011-14. 
+11. Lines 545-546: was the attempt to store sperm successful? Did it take 9 months for sperm production to resume?
+Response: Apologies however we believe it is not appropriate to include this information. First, the outcomes of gamete storage are outside the remit of this study as they were not included in our protocol and we currently do not access to these data for all patients. This is because fertility assessments/treatments were conducted by the National Health Service locally to the patient and access to these data was not part of our research protocol. Second, providing highly sensitive data on a single patient may be an identification risk in such a small cohort. 
+12. Lines 563: the difference in lumbar spine BMD z-score does seem to be larger between 36 months and baseline (-1.5 - -0.2= -1.3) than between 24 months and baseline (-1.5 - -0.5= -1.0) which suggests they the z-score may further decrease between 24 and 36 months. The same is true for the height-adjust z-scores for the spine.
+Response: We believe that there are insufficient data to comment on this as confidence intervals are very wide. The group at 36 months is different to, and half of the size of, the group at 24 months. 
+13. Line 594: The group at 24 months is not the same as the group at baseline. Were the scores within the subgroup with data at 24 months also higher at 24 months compared to baseline?
+Response: We believe this relates to the testing of differences between baseline and 24 months. Testing using paired t-tests i.e. restricted to those with data at both baseline and 24 months. 
+14. Lines 652-654: but one person eventually decided to stop GnRHa treatment. Could the authors describe the reasons for this decision? Did this person no longer experience gender dysphoria (this is suggested later on in line 889) or were there other reasons to decide against cross-sex hormone treatment?
+Response: Young people continue with therapeutic work alongside GnRHa treatment. The young person had continued uncertainty about taking cross-sex hormones, which included concerns about possible side effects. We have briefly noted this in the revised paper although again we feel it is not appropriate to include detailed data on individuals. 
+15. Lines 662-663: could the authors provide some more detail on the add-back oestradiol therapy. What dose was prescribed, for what period and how effective was this in reducing symptoms?
+Response: Add-back oestradiol was suggested at 5 micrograms of ethinyl oestradiol however this was prescribed by general practitioners and not directly under the control of the clinicians. This was effective at reducing symptoms in each case. This has been added to the revised manuscript. 
+16. Table 3. Why is the n different for BMC (42) and BMD (43) at the lumbar spine at 12 months follow-up?
+Response: This is because only the BMD data were available for this patient at 12 months not the BMC data. 
+17. Table 6. It would be helpful to mention in the table or legend that BMD is BMD at the lumbar spine.
+Response: Done.
+18. Table 7. Why are headaches and hot flushes reported together rather than separately?
+Response: For two reasons; first they likely share a common aetiology in terms of hormone withdrawal; and second these symptoms were frequently about asked together by clinicians. 
+Discussion
+19. Lines 698-700: could the authors look at baseline BMI z-score of the 14 individuals from whom data are available at 36 months to assess which of the two explanations offered is more likely (true trend towards greater adiposity or effect of different subgroup at 36 months compared to baseline)?
+Response: We took a decision to limit the amount of analysis in this very small cohort and feel that to undertake this testing would add to the risk of chance associations being identified. 
+20. Lines 714-715: why were side effects reported during interviews not included in table 7? (percentage fatigue at 13-24 months in the table is much lower (8%) than the percentage mentioned here (38%)).
+Response: We reported potential adverse events identified in clinics in Table 7. These were issues identified through clinician assessment – and here this was 8%. We believe that these are different to perceptions of change in energy levels reported from the semi-structured interviews (i.e. the 38%). One represents a clinical report of fatigue whereas the other represents a response that the young person has perceived some reduction in energy levels although the amount is not quantified.
+21. Lines 715-717: headaches are very common among adolescents too so isn’t it difficult to conclude that they are due to GnRHa treatment, just as it is for fatigue? For example, a Norwegian study reports that the one-year prevalence of any headache type was 88% among 493 adolescents aged 12-18 years, and the point prevalence 38% (Cephalalgia. 2015 Nov;35(13):1181-91. doi: 10.1177/0333102415573512).
+Response: Agreed. We were taking a conservative point of view that headaches might be due to the treatment. We note this now in the revised manuscript, quoting this helpful reference: “The relationship of symptoms such as headaches, fatigue and sleep disturbance to GnRHa treatment is unclear as each of these are very common symptoms amongst early adolescents,[32, 33] although a conservative perspective would regard them as side-effects of treatment.”
+22. Line 813: ‘consistent with the fall in height z-score’ suggests that the fall in BMD z-score can be explained by the reduced growth rate but height-adjusted z-scores also decreased.
+Response: We noted that the fall in BMD z-score was consistent with the same observed fall in height z-score, as both likely occurred because the young people had much reduced growth. As the reviewer noted, height-adjusted BMD z-scores also fell. This may reflect that the fall in BMD z-score was higher than the fall in height z-score – or that height-adjustment of BMI z-score is imperfect. We have reworded this as follows: “Our findings that BMD increased over time in the lumbar spine but more slowly than in same age peers resulting in a fall in z-score, are similar to findings from a larger study from the UK[49] and to international studies.[2, 12, 50] The fall in height-adjusted BMD z-score was consistent with but larger than the fall in height z-score.”
+23. Lines 850-851: see comments above about the headaches (lines 715-717)
+Response: See response 21 above re headaches. 
+24. Lines 851-853: perhaps the authors could add something about the potential influence of the treatment on gender identity development. In lines 888-892 they indicate that the fact that one person did not start cross-sex hormones provides evidence that gender identity can change during treatment but it is unknown if this number would have been different if the adolescents had not been treated with GnRHa. One of the aims of the study was to assess the persistence and desistence of GD so this could be discussed in some more detail.
+Response: See response to point 14 above. 
+25. In lines 194-204 the authors describe low baseline BMD as an exclusion criterion for treatment, although from lines 257-260 it seems that no one was actually excluded because of this. Do the authors still consider low BMD z-scores a contra-indication for GnRHa treatment based on the findings of the current study?
+Response: As outlined in our exclusion criteria, a low BMD was considered acceptable if certain criteria were met. No patients were excluded on this basis. In terms of the question about low BMD z-scores being a contra-indication, our study design does not allow us to confidently answer this question. 
+References
+26. Reference 9 – author line is incorrect
+Response: Corrected.
+27. Comments relating to language
+Line 77: please remove parentheses
+Line 164: change ‘stresses medical treatment’ into ‘stresses associated with medical treatment’
+Lin 246: change ‘was’ to ‘were’
+Response: Done.
+Reviewer #2: 
+1. Title; I think a title like ‘Physical, Psychological And Body Image Outcomes Of Pubertal Suppression In 12 To 15 Years Old Young People With Persistent Gender Dysphoria In The UK’ better represents the study
+Response: We believe that the current title is appropriate, particularly noting it provides only short-term outcomes and is applicable to a highly selected cohort. 
+2. For clarity, in every part of the study (intro, methods, results and discussion) the order should be the same; first physical (including side effects), than psychological, followed by body image (and gender dysphoria). And then follow the same order of sub-subjects again within these main subjects.
+Response: The Methods and Result sections largely take this order, although we believe it is most appropriate to discuss side effects and qualitative findings last. We have further edited the paper to shorten where possible and taken into account this suggestion where appropriate. In the Discussion section we discuss the main findings first and then compare findings with the literature, but within these sections we have used this order. 
+Abstract:
+3. ‘semistructured interviews’ ; this part of the study is least explained and vague, also in the complete manuscript. Asks for some further explanation
+Response: Apologies there is no room for additional detail in the abstract. We have put additional detail into the Methods section although have been mindful of the already high word count. 
+4. Tanner stages could be added here already
+Response: We believe that these data are too detailed for the abstract word count. 
+5. ‘most participants reported positive or mixed positive-and-negative life changes’ unclear what this means, looking at the figure representing the outcomes, interview results seem more positive
+Response: We have reworded this as follows: “Most participants reported positive or a mixture of positive and negative life changes on GnRHa.”
+6. Conclusions; physical outcomes are missing, the results put in international perspective and a concluding message for clinicians is missing
+Response: We added the sentence “Changes in BMD were consistent with suppression of growth.” Apologies however we do not believe that the complexity of messages for clinicians can be summarized in the abstract. 
+Introduction:
+7. Introduction is rather detailed, especially about the UK situation and the Tavistock clinic, could be more general and shorter
+Response: We have re-edited the paper to shorten it where possible.
+8. Terminology; persistence and desistence are introduced; these terms are under debate, especially since they are in the literature primarily used regarding the persistence or desistence of pre-pubertal GD; I suggest to stick to the ‘continuing or discontinued wish for puberty suppression’
+Response: We agree and have amended these in the revised paper.
+9. On p 3, when describing the guidelines, the criteria for puberty suppression should be added, like they are described in the SOC’s and the Endocrine guidelines, these are extensively described
+Response: The criteria used in this study are described in the Methods section. 
+10. P. 4 when referring to a meta-analysis of over 500 young people, what were the conclusions in the review?
+Response: The findings from this review are discussed in the various sections in the Discussion. 
+11. Long term follow up data, again, what are the conclusions or outcomes of the referred papers? The 20 year plus follow up is just one case.
+Response: Again the findings of these studies are outlined in the Discussion. Re the 20 year follow-up we have reworded this as suggested by Reviewer 1.
+12. Aims; change persistence and desistence in ‘continuation’ and ‘discontination’
+Response: See response to point 8.
+13. P. 5, last paragraph of the Introduction, ‘many of the … to assess the effects of treatment’; this is a limitation that better belongs in the Discussion
+Response: We have moved this paragraph to the Discussion as suggested. 
+14. Tables; add ‘sex’ to primary characteristics, secondary characteristics
+Response: Apologies we did not understand this request. 
+Methods:
+15. Methods are lengthy described and a bit diffuse, could be more to the point and shorter
+Response: We have shortened the paper where possible.
+16. Participants; recruited from clinical cohorts…; which cohorts are referred to?
+Response: These were patients referred for specialist treatment. We have reworded this to read “They were all recruited from patients referred to the GIDS.”
+17. ‘potentially eligible’ ; when was an adolescent considered ‘potentially eligible’? what were eligibility criteria?
+Response: We have removed this sentence – as we then define eligibility criteria and procedures which make it clear that those judged potentially eligible by the psychological service were referred to the endocrine liaison clinic for full assessment of eligibility.
+18. ‘fulfils standard readiness criteria’ ; what were these and weren’t these the same as the eligibility criteria?
+Response: These were explicitly part of the eligibility criteria and are defined in the following sentence (“relating to psychological stability sufficient to withstand the stresses of medical treatment for GID.”)
+19. It might be helpful to provide the eligibility criteria of the SOC and how these were adapted in the GIDS, e.g. the SOC do not ask for ‘6 months of and at least 4 interviews assessment’; it are four criteria (persisting and intensifying GD, no interfering mental health comorbities, family / social support, capacity for informed consent), in addition to Tanner stage 2-3 (and age 12 in the case of the Dutch clinic where suppression was introduced, de Vries 2012, etc)
+Response: This paper only relates to the eligibility criteria used in this study and we believe it would be confusing to list other eligibility criteria which were not directly applied to this study. That said, our eligibility criteria were essentially the same as in the Dutch clinic. We list them here in a slightly different format as these were the format used in our protocol. 
+20. P 6; exclusion criteria; how many adolescents were excluded? Due to what reason? Exclusion criteria overlap with ‘not fulfilling eligibility criteria’ (e.g interfering comorbidties; an example would be needle phobia). BMI < 2nd centile, what about BMI in higher range/ overweight?, 5 ii, iii, and iv; ‘able to give informed consent’
+Response: No young people were excluded after assessment, as only those meeting the psychological and consent criteria were counselled about the study and referred by GIDS to the endocrine clinic for consideration. We did not exclude any young people on the basis of high BMI as this was not one of our criteria. As noted in the 4th paragraph of p8, a small number of young people were not eligible for participation at the second medical visit as they were not yet sufficiently advanced in puberty. One of this group also had low BMI initially however this subsequently rose and was above the BMI threshold when the young person met puberty criteria after a number of reviews. 
+21. P 8, first para; how many families were no longer interested 3 months after the first visit?
+Response: We note in the 4th paragraph of p8 that 4 families did not wish to continue after the first/second visits. 
+22. P.8 third para; how many adolescents stored gametes?
+Response: As noted previously, the outcomes of gamete storage are outside the remit of this study as they were not included in our protocol. Additionally fertility assessments/treatments were conducted by the National Health Service locally to the patient and we do not currently have access to those data. 
+23. P. 8 fifth para; ‘a small number’ ; how many?
+Response: Thank you – it was helpful to go back and summarize this. There were 8 subjects and this has been added to the revised paper as follows: “Eight young people (7 birth assigned males) were not eligible for participation at the second medical visit as they were not yet sufficiently advanced in puberty. They were followed-up every 3-6 months and entered the study subsequently when sufficiently advanced in puberty (median waiting time 7 months).” 
+24. P. 8 last para; participants were ‘followed up’; how?
+Response: We have added “in the endocrine clinic” to explain they were followed up in the endocrine clinic. 
+25. P. 10; when were questionnaires collected? What was the procedure?
+Response: This is explained on p10 as follows: “A standardised set of psychological questionnaires used in the GIDS clinic was completed at the time young people were deemed potentially eligible and referred to the medical clinic. Questionnaires were completed at home by the young person and parent between GIDS clinical meetings. A research assistant followed up families to ensure completion of questionnaires. Questionnaires were repeated approximately every 12 months on treatment.”
+26. P. 11: ‘self harm’, change into ‘suicidal thoughts and self-harm’
+Response: We have changed this to read “Self-harm actions and thoughts were assessed…”.
+27. P 12; 5 participant experience and satisfaction
+o This is an interesting part, what sort of questions were asked and how were they analysed?
+Response: We believe this is already described on p12 i.e. for each of the 10 domains (life overall, memory, focus, sense of direction, mood, energy levels, relationships with friends, relationships with family, gender role and sexuality) young people were asked a) about direction of changes since starting GnRHa; b) examples of changes experienced; and c) why they assigned the chosen change rating. To help with clarity we have modified the description on p12. 
+28 P 13, third para; ‘note that……a future paper’ doesn’t need to be here, can be deleted or part of the discussion
+Response: Apologies however we believe it important to note this here as this scale was mentioned in our Protocol. 
+Results:
+29. 7 tables and 1 figure is quite extensive, maybe some findings could be presented in a more compact way, Tables can maybe combined? Is the figure necessary? Could also be presented in text
+Response: We hope the editor will agree that in an online only paper it is reasonable to include these Figures and Tables as our aim is to communicate results as fully as possible. 
+30. P 20, the description of the individuals temporarily stopping blockers is very interesting; was the sperm storage successful?
+Response: See response to point 22 above. 
+31. Table 4; internalizing and externalizing scores are also provided but not discussed in the methods and discussion?
+Response: These scores were provided with 95% CI and not tested. We note that there was no evidence of change in ASEBA scores. 
+Discussion:
+32. The discussion is very extensive and detailed with a lot of repetition of the results, could be more compact and to the point
+Response: We have edited the paper to shorten where possible. 
+33. Third para; …or reflect a higher baseline in this group; baseline BMI can be compared with norm reference values?
+Response: Here we refer to BMI z-scores which are adjusted for age and sex. 
+34. Finding of experiencing ‘fatigue or low energy’ as side effects that are unknown in GnRH analogues deserve more discussion, might these be subjective attributions of the adolescents?
+Response: Apologies we were not exactly certain of the intent of this comment. It is unclear whether the fatigue and low energy are related to treatment or reflect the fact that these symptoms are extremely common in young people, as we noted. 
+35. ‘comparison with the literature’ delete this heading, a discussion is always an comparison with the literature
+Response: Done.
+36. After strengths and limitations, a concluding paragraph with clinical implications should be added as a final section
+Response: Our paper concludes with an Implications and Conclusions section, which summarizes findings and the need for further research. We feel that the role of this paper is to present the data from this small uncontrolled cohort as fully as possible in as balanced a way as possible, but it is not to advise clinicians on how to treat their patients. 
+Editor comments
+When submitting your revision, we need you to address these additional requirements:
+1. Please ensure that your manuscript meets PLOS ONE's style requirements, including those for file naming. The PLOS ONE style templates can be found at http://www.plosone.org/attachments/PLOSOne_formatting_sample_main_body.pdf and http://www.plosone.org/attachments/PLOSOne_formatting_sample_title_authors_affiliations.pdf
+Response: Done
+2. We note that you have indicated that data from this study are available upon request. PLOS only allows data to be available upon request if there are legal or ethical restrictions on sharing data publicly. For information on unacceptable data access restrictions, please see http://journals.plos.org/plosone/s/data-availability#loc-unacceptable-data-access-restrictions.
+In your revised cover letter, please address the following prompts:
+a) If there are ethical or legal restrictions on sharing a de-identified data set, please explain them in detail (e.g., data contain potentially identifying or sensitive patient information) and who has imposed them (e.g., an ethics committee). Please also provide contact information for a data access committee, ethics committee, or other institutional body to which data requests may be sent.
+Response: The data in this study are highly sensitive as they relate to gender identity, sexuality and psychological function. Additionally, the cohort is very small and all were treated in one clinic. Thus the potential for identifiability is very high. We have explored how we can place a dataset on public access that protects patient privacy and respects their rights. We have made progress in this regard and will be placing an anonymised dataset in the UK Data Service ReShare data archive (www.ukdataservice.ac.uk); initial permissions have been obtained from the UK Health Research Authority and outline permission from the Data Service to deposit the data as Data Collection #854413. We are currently finalising the anonymisation and disclosure controls and notifying participants of the deposit. This will go live soon after publication of the results. 
+3. Please include captions for your Supporting Information files at the end of your manuscript, and update any in-text citations to match accordingly. Please see our Supporting Information guidelines for more information: http://journals.plos.org/plosone/s/supporting-information.
+ Response: Done
+Attachment
+Submitted filename: Response to Reviewers PlosOne v2.docx
+
+Click here for additional data file.
+
+Decision Letter 1
+
+4 Aug 2020
+
+PONE-D-20-03178R1
+Short-term outcomes of pubertal suppression in a selected cohort of 12 to 15 year old young people with persistent gender dysphoria in the UK
+PLOS ONE
+Dear Dr. Viner,
+Thank you for submitting your manuscript to PLOS ONE. After careful consideration, we feel that it has merit but does not fully meet PLOS ONE’s publication criteria as it currently stands. Therefore, we invite you to submit a revised version of the manuscript that addresses the points raised during the review process.
+Please submit your revised manuscript by Sep 18 2020 11:59PM. If you will need more time than this to complete your revisions, please reply to this message or contact the journal office at plosone@plos.org. When you're ready to submit your revision, log on to https://www.editorialmanager.com/pone/ and select the 'Submissions Needing Revision' folder to locate your manuscript file.
+Please include the following items when submitting your revised manuscript:
+A rebuttal letter that responds to each point raised by the academic editor and reviewer(s). You should upload this letter as a separate file labeled 'Response to Reviewers'.
+
+A marked-up copy of your manuscript that highlights changes made to the original version. You should upload this as a separate file labeled 'Revised Manuscript with Track Changes'.
+
+An unmarked version of your revised paper without tracked changes. You should upload this as a separate file labeled 'Manuscript'.
+
+
+If you would like to make changes to your financial disclosure, please include your updated statement in your cover letter. Guidelines for resubmitting your figure files are available below the reviewer comments at the end of this letter.
+If applicable, we recommend that you deposit your laboratory protocols in protocols.io to enhance the reproducibility of your results. Protocols.io assigns your protocol its own identifier (DOI) so that it can be cited independently in the future. For instructions see: http://journals.plos.org/plosone/s/submission-guidelines#loc-laboratory-protocols
+We look forward to receiving your revised manuscript.
+Kind regards,
+Geilson Lima Santana, M.D., Ph.D.
+Academic Editor
+PLOS ONE
+Additional Editor Comments (if provided):
+Thank you for addressing reviewer's considerations.
+Some minor aspects still need to be addressed, though. Please, take into consideration the reviewer's orientations, and, please, follow PlosOne's Guideline about the three levels of heading. https://journals.plos.org/plosone/s/file?id=80c1/PLOSOne_formatting_sample_main_body.pdf
+[Note: HTML markup is below. Please do not edit.]
+Reviewers' comments:
+Reviewer's Responses to Questions
+Comments to the Author
+1. If the authors have adequately addressed your comments raised in a previous round of review and you feel that this manuscript is now acceptable for publication, you may indicate that here to bypass the “Comments to the Author” section, enter your conflict of interest statement in the “Confidential to Editor” section, and submit your "Accept" recommendation.
+Reviewer #2: All comments have been addressed
+**********
+2. Is the manuscript technically sound, and do the data support the conclusions?
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented. 
+Reviewer #2: Yes
+**********
+3. Has the statistical analysis been performed appropriately and rigorously? 
+Reviewer #2: Yes
+**********
+4. Have the authors made all data underlying the findings in their manuscript fully available?
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+Reviewer #2: (No Response)
+**********
+5. Is the manuscript presented in an intelligible fashion and written in standard English?
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+Reviewer #2: (No Response)
+**********
+6. Review Comments to the Author
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+Reviewer #2: This revised manuscript addressed most of my previous reviewer comments and deserves publication. The collected data have long been waited for publication, and the findings deserve an open scientific discussion.
+I have just some minor comments that should be addressed before publication. First, while revising the manuscript, two papers have been published that should be incorporated and referred to and discussed. Second, some suggestions to interpret the outcomes in a slighty different way.
+1) The two studies that are published in between revising the manuscript and reviewing are:
+- Kuper LE, Stewart S, Preston S, et al. Body Dissatisfaction and Mental Health Outcomes of Youth on Gender-Affirming Hormone Therapy. Pediatrics. 2020; 145(4):e20193006
+This is another proper follow up study, the first apart from the Dutch studies referred to in the Introduction (line 95, references 14-16), it is an important paper that shows improvement of psychological functioning and body dissatisfaction, although it did not evaluate effects of puberty suppression only but combined with affirming sex hormones
+- Biggs, M, Gender Dysphoria and Psychological Funtioning in Adolescents Treated with GnRHa: comparing Dutch and English Prospective Studies, Arch Sex Beh, 2020
+- This is a letter to the editor presenting the preliminary presented results of the data of the current study in comparison with the published Dutch results; although a detailed discussion of this letter deserves a separate commentary, some sentences should be included in the Discussion or Introduction of the present paper.
+2) The findings of the semi structured interviews showed that the majority reported improved mood, family, friendship and gender role quality, although a smaller minority had more mixed experiences. These qualitative findings received just one sentence in the Discussion (678-681), but seem to me probably the most important finding, given that the numbers were further possibly too small to show improvements in quantitative measures! These more positive (and a bit mixed) results deserve therefor more positive attention in the Discussion and conclusion.
+**********
+7. PLOS authors have the option to publish the peer review history of their article (what does this mean?). If published, this will include your full peer review and any attached files.
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy.
+Reviewer #2: No
+[NOTE: If reviewer comments were submitted as an attachment file, they will be attached to this email and accessible via the submission site. Please log into your account, locate the manuscript record, and check for the action link "View Attachments". If this link does not appear, there are no attachment files.]
+While revising your submission, please upload your figure files to the Preflight Analysis and Conversion Engine (PACE) digital diagnostic tool, https://pacev2.apexcovantage.com/. PACE helps ensure that figures meet PLOS requirements. To use PACE, you must first register as a user. Registration is free. Then, login and navigate to the UPLOAD tab, where you will find detailed instructions on how to use the tool. If you encounter any issues or have any questions when using PACE, please email PLOS at figures@plos.org. Please note that Supporting Information files do not need this step.
+Author response to Decision Letter 1
+
+5 Nov 2020
+
+Editor comments
+please, follow PlosOne's Guideline about the three levels of heading. https://journals.plos.org/plosone/s/file?id=80c1/PLOSOne_formatting_sample_main_body.pdf
+Response: Done
+Reviewer #2: 
+I have just some minor comments that should be addressed before publication. First, while revising the manuscript, two papers have been published that should be incorporated and referred to and discussed. Second, some suggestions to interpret the outcomes in a slighty different way.
+1) The two studies that are published in between revising the manuscript and reviewing are:
+- Kuper LE, Stewart S, Preston S, et al. Body Dissatisfaction and Mental Health Outcomes of Youth on Gender-Affirming Hormone Therapy. Pediatrics. 2020; 145(4):e20193006
+This is another proper follow up study, the first apart from the Dutch studies referred to in the Introduction (line 95, references 14-16), it is an important paper that shows improvement of psychological functioning and body dissatisfaction, although it did not evaluate effects of puberty suppression only but combined with affirming sex hormones
+- Biggs, M, Gender Dysphoria and Psychological Funtioning in Adolescents Treated with GnRHa: comparing Dutch and English Prospective Studies, Arch Sex Beh, 2020
+- This is a letter to the editor presenting the preliminary presented results of the data of the current study in comparison with the published Dutch results; although a detailed discussion of this letter deserves a separate commentary, some sentences should be included in the Discussion or Introduction of the present paper.
+Response: We thank the reviewer and have referenced the first paper as a longitudinal outcome study and discussed psychological findings, although as the reviewer says, only a small number had only GnRHa treatment. We also note an additional paper on a longitudinal US cohort, Achille et al. https://doi.org/10.1186/s13633-020-00078-2, which reported outcomes of 23 having pubertal suppression (using either GnRHa or medroxyprogesterone) over 3 years and an additional paper on a second Dutch cohort (from Leiden) which provides data on the numbers continuing from GnRHa to cross-sex hormones (Brik et al. https://doi.org/10.1007/s10508-020-01660-8) .
+We now note in our Background that longer-term follow-up data are limited to individuals from four cohorts, and provided additional information in the Discussion as follows:
+“Our finding that 1 participant ceased pubertal suppression and did not commence cross-sex hormones is somewhat similar to the experience of one Dutch and one US cohort; Kuper et al. described that 2 of approximately 57 young people aged 10-15 years who commenced pubertal suppression treatment stopped this treatment without commencing cross-sex hormones. Brik et al. reported that in a cohort of 137 young people who began GnRHa between 10 and 18 years and were followed until eligible to commence cross-sex hormones, 5 (3.6%) ceased treatment and did not later commence cross-sex hormones.” 
+“Three longitudinal studies from the Netherlands and the USA have examined psychological function over time in cohorts of young people treated with GnRHa and then cross-sex hormones,[17, 18, 23] although the two US cohorts were of limited size.”
+Follow-up of the Kuper et al. cohort found non-significant changes in depression and anxiety scores in those (n=25) who had only pubertal suppression treatment, although improvements were seen in the whole sample combining these with those receiving cross-sex hormones.[17] A second US cohort reported that in 23 young people who had received pubertal suppression (using GnRHa or anti-androgens in birth-registered males and either GnRHa or medroxyprogesterone in birth-registered females), there was a reduction in depression scores in birth-registered males but not females.”
+The second paper (by Biggs) appears to use fragmentary preliminary data from this study that were used for internal reporting in 2015. These data were both uncleaned and incomplete. We note in our revised paper the following:
+“These data correct reports from a recent letter by Biggs which used preliminary data from our study which were uncleaned and incomplete used for internal reporting. In addition there were many statistical comparisons which inflated the risk of type 1 error. Our statistical analysis plan restricted testing all outcomes for differences by sex due to the type 1 error risk. Contrary to Biggs’s letter, we found no evidence of reductions over time in any psychological outcomes, and no material differences by sex.”
+2) The findings of the semi structured interviews showed that the majority reported improved mood, family, friendship and gender role quality, although a smaller minority had more mixed experiences. These qualitative findings received just one sentence in the Discussion (678-681), but seem to me probably the most important finding, given that the numbers were further possibly too small to show improvements in quantitative measures! These more positive (and a bit mixed)
+results deserve therefor more positive attention in the Discussion and conclusion.
+Response: We have expanded the discussion of the semi-structured interviews as suggested by the reviewer: 
+“Participant experience of treatment as reported in interviews was positive for the majority, particularly relating to feeling happier, feeling more comfortable, better relationships with family and peers and positive changes in gender role. Smaller numbers reported having mixed positive and negative changes. A minority (12% at 6-15 months and 17% at 15-24 months) reported only negative changes, which were largely related to anticipated side effects. None wanted to stop treatment due to side effects or negative changes. We are not aware of comparative patient experience data from other cohorts.”
+Decision Letter 2
+
+1 Dec 2020
+
+Short-term outcomes of pubertal suppression in a selected cohort of 12 to 15 year old young people with persistent gender dysphoria in the UK
+PONE-D-20-03178R2
+Dear Dr. Viner,
+We’re pleased to inform you that your manuscript has been judged scientifically suitable for publication and will be formally accepted for publication once it meets all outstanding technical requirements.
+Within one week, you’ll receive an e-mail detailing the required amendments. When these have been addressed, you’ll receive a formal acceptance letter and your manuscript will be scheduled for publication.
+An invoice for payment will follow shortly after the formal acceptance. To ensure an efficient process, please log into Editorial Manager at http://www.editorialmanager.com/pone/, click the 'Update My Information' link at the top of the page, and double check that your user information is up-to-date. If you have any billing related questions, please contact our Author Billing department directly at authorbilling@plos.org.
+If your institution or institutions have a press office, please notify them about your upcoming paper to help maximize its impact. If they’ll be preparing press materials, please inform our press team as soon as possible -- no later than 48 hours after receiving the formal acceptance. Your manuscript will remain under strict press embargo until 2 pm Eastern Time on the date of publication. For more information, please contact onepress@plos.org.
+Kind regards,
+Geilson Lima Santana, M.D., Ph.D.
+Academic Editor
+PLOS ONE
+Additional Editor Comments (optional):
+Reviewers' comments:
+Reviewer's Responses to Questions
+Comments to the Author
+1. If the authors have adequately addressed your comments raised in a previous round of review and you feel that this manuscript is now acceptable for publication, you may indicate that here to bypass the “Comments to the Author” section, enter your conflict of interest statement in the “Confidential to Editor” section, and submit your "Accept" recommendation.
+Reviewer #2: All comments have been addressed
+**********
+2. Is the manuscript technically sound, and do the data support the conclusions?
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented. 
+Reviewer #2: Yes
+**********
+3. Has the statistical analysis been performed appropriately and rigorously? 
+Reviewer #2: Yes
+**********
+4. Have the authors made all data underlying the findings in their manuscript fully available?
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+Reviewer #2: Yes
+**********
+5. Is the manuscript presented in an intelligible fashion and written in standard English?
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+Reviewer #2: Yes
+**********
+6. Review Comments to the Author
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+Reviewer #2: Authors addressed all my comments on the first revision and even more, which makes the current version up to date and important and relevant for transgender care for adolescents.
+**********
+7. PLOS authors have the option to publish the peer review history of their article (what does this mean?). If published, this will include your full peer review and any attached files.
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy.
+Reviewer #2: No
+Acceptance letter
+
+19 Jan 2021
+
+PONE-D-20-03178R2 
+Short-term outcomes of pubertal suppression in a selected cohort of 12 to 15 year old young people with persistent gender dysphoria in the UK 
+Dear Dr. Viner:
+I'm pleased to inform you that your manuscript has been deemed suitable for publication in PLOS ONE. Congratulations! Your manuscript is now with our production department. 
+If your institution or institutions have a press office, please let them know about your upcoming paper now to help maximize its impact. If they'll be preparing press materials, please inform our press team within the next 48 hours. Your manuscript will remain under strict press embargo until 2 pm Eastern Time on the date of publication. For more information please contact onepress@plos.org.
+If we can help with anything else, please email us at plosone@plos.org. 
+Thank you for submitting your work to PLOS ONE and supporting open access. 
+Kind regards, 
+PLOS ONE Editorial Office Staff
+on behalf of
+Dr. Geilson Lima Santana 
+Academic Editor
+PLOS ONE

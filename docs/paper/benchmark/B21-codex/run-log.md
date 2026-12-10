@@ -1,0 +1,112 @@
+# Blind manuscript benchmark run
+
+- 2026-12-10T20:34:24+01:00 — Wrote contamination.md before reading the draft. Located the project settings and manuscript by filename only. Began reading the requested skills and workflow.
+- 2026-12-10T20:34:35+01:00 — Combined skill read exceeded output limit. Re-reading in smaller outputs.
+- 2026-12-10T20:35:02+01:00 — Resolved project with no setup questions. Used unsaved defaults reports=file, versions=in-place, keep=everything and peer_review=auto. Explicit edits=none. Started integrity stage and saved baseline SHA-256.
+- 2026-12-10T20:35:19+01:00 — ../manuscript-prose-edit/scripts/guard.py exited 2 (working output in run).
+- 2026-12-10T20:35:19+01:00 — ../manuscript-reporting-check/scripts/check_availability.py exited 2 (working output in run).
+- 2026-12-10T20:35:20+01:00 — section_roles.py exited 0 (working output in run).
+- 2026-12-10T20:35:20+01:00 — number_check.py exited 1 (working output in run).
+- 2026-12-10T20:35:21+01:00 — hygiene.py exited 0 (working output in run).
+- 2026-12-10T20:36:05+01:00 — guard.py and check_availability.py first failed before execution (exit 2): uv treated paths with scripts/../ as project runs, then attempted to remove read-only plugin .venv/lib. Retrying with canonical script paths.
+- 2026-12-10T20:36:05+01:00 — models.py detect and check succeeded: work sign-in available, default model through local CLI. CLI model-list metadata is newer than installed binary.
+- 2026-12-10T20:36:06+01:00 — manuscript-prose-edit/scripts/guard.py exited 1.
+- 2026-12-10T20:36:08+01:00 — manuscript-reporting-check/scripts/check_availability.py exited 0.
+- 2026-12-10T20:36:28+01:00 — Began peer-review preparation while independent integrity reference lookups run. Used the observational-human default panel and Acta Paediatrica Regular Article target. Under the blind source restriction, live journal and legal-policy pages are outside the allowed sources.
+- 2026-12-10T20:36:35+01:00 — manuscript-reporting-check/scripts/guidelines.py exited 0.
+- 2026-12-10T20:36:36+01:00 — manuscript-reporting-check/scripts/guidelines.py exited 0.
+- 2026-12-10T20:36:43+01:00 — manuscript-peer-review/scripts/workspaces.py exited 0.
+- 2026-12-10T20:36:54+01:00 — manuscript-peer-review/scripts/workspaces.py exited 0.
+- 2026-12-10T20:36:57+01:00 — Starting the three referee seats concurrently with generated briefs and Codex gpt-6.2-sol.
+- 2026-12-10T20:38:26+01:00 — Began policy-fit assessment. Checked allowed package and installed policy references. No live venue, Norwegian legal or institutional policy source requested under strict source restriction.
+- 2026-12-10T20:38:40+01:00 — manuscript-policy-fit stage_findings.py exit 0.
+- 2026-12-10T20:38:42+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:38:42+01:00 — manuscript-policy-fit stage_check.py exit 0.
+- 2026-12-10T20:38:43+01:00 — manuscript-policy-fit runs.py finish exit 1.
+- 2026-12-10T20:39:02+01:00 — manuscript-reporting-check stage_findings.py exit 0.
+- 2026-12-10T20:39:04+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:39:04+01:00 — manuscript-reporting-check stage_check.py exit 0.
+- 2026-12-10T20:39:05+01:00 — manuscript-reporting-check runs.py finish exit 1.
+- 2026-12-10T20:39:23+01:00 — manuscript-integrity-check stage_findings.py exit 0.
+- 2026-12-10T20:39:24+01:00 — scan.py exited 1 (working output in run).
+- 2026-12-10T20:39:37+01:00 — Policy and reporting finish returned 'no saved report' although stage_findings had written both reports and stage_check passed. Registering stage-report.md explicitly as role report before retrying.
+- 2026-12-10T20:39:41+01:00 — Policy-fit and reporting finishes retried after explicit report registration.
+- 2026-12-10T20:39:42+01:00 — Codex skeptic launch ended with exit 0. See skeptic-launch.txt and seat-run.json for the exact CLI result.
+- 2026-12-10T20:39:49+01:00 — Codex practitioner launch ended with exit 0. See practitioner-launch.txt and seat-run.json for the exact CLI result.
+- 2026-12-10T20:39:57+01:00 — Mechanical scan exited 1 because cited reference 30 is marked retracted. Its DOI resolution (not the benchmark manuscript DOI) returned a publisher notice for that separate cited article. Did not follow notice links or investigate the benchmark paper. Scan counted the structured abstract as zero and guard matched front-matter definitions to unrelated text, so used manual boundaries and calibration.
+- 2026-12-10T20:39:57+01:00 — manuscript-integrity-check stage_findings.py exit 0.
+- 2026-12-10T20:39:57+01:00 — Codex evidence-statistics launch ended with exit 0. See evidence-statistics-launch.txt and seat-run.json for the exact CLI result.
+- 2026-12-10T20:39:59+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:39:59+01:00 — manuscript-integrity-check stage_check.py exit 0.
+- 2026-12-10T20:40:00+01:00 — manuscript-integrity-check runs.py finish exit 0.
+- 2026-12-10T20:40:24+01:00 — manuscript-reference-check/scripts/support.py exited 3.
+- 2026-12-10T20:40:24+01:00 — manuscript-peer-review/scripts/workspaces.py exited 0.
+- 2026-12-10T20:40:40+01:00 — manuscript-peer-review/scripts/check_findings.py exited 0.
+- 2026-12-10T20:40:42+01:00 — manuscript-peer-review/scripts/check_findings.py exited 0.
+- 2026-12-10T20:40:44+01:00 — manuscript-peer-review/scripts/workspaces.py exited 0.
+- 2026-12-10T20:40:44+01:00 — Starting fresh Codex defender using the generated anonymized packet.
+- 2026-12-10T20:40:55+01:00 — Began reference support at 20:36:06. First fetch pass completed with only abstracts for multiple sources and no text for three DOI lookups. Trying PMID variants for those works.
+- 2026-12-10T20:41:30+01:00 — manuscript-reference-check/scripts/support.py exited 1.
+- 2026-12-10T20:41:33+01:00 — manuscript-reference-check/scripts/skeptic.py exited 0.
+- 2026-12-10T20:41:59+01:00 — Citation support skeptic CLI exit 0.
+- 2026-12-10T20:42:03+01:00 — manuscript-reference-check/scripts/support.py exited 3.
+- 2026-12-10T20:42:08+01:00 — Reference findings drafted from identity scan and permissioned claim sources. Held final output for the reference skeptic.
+- 2026-12-10T20:42:43+01:00 — manuscript-reference-check/scripts/skeptic.py exited 0.
+- 2026-12-10T20:42:44+01:00 — Final support.py exit 1. The quote scanner treats superscript reference indices such as ^19^ as claimed quantities; human verdicts and quoted source passages govern.
+- 2026-12-10T20:42:44+01:00 — manuscript-reference-check stage_findings.py exit 0.
+- 2026-12-10T20:42:46+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:42:46+01:00 — manuscript-reference-check stage_check.py exit 0.
+- 2026-12-10T20:42:47+01:00 — manuscript-reference-check runs.py finish exit 0.
+- 2026-12-10T20:43:12+01:00 — Referee packet warned Figure 1 had no image. Appendix S1 and Data S1 were also absent. All three original seats returned files successfully; no sequential fallback needed.
+- 2026-12-10T20:43:30+01:00 — runs.py add rejected --role evidence (exit 2; enum supports check or other). This affected companion items, seat-run and criteria registrations, and audit evidence registration. Retrying with supported roles.
+- 2026-12-10T20:43:31+01:00 — Registered audit files and hand arithmetic as inspectable evidence.
+- 2026-12-10T20:43:44+01:00 — Retried the evidence registrations with role check or other.
+- 2026-12-10T20:43:49+01:00 — Codex defender launch ended with exit 0. See defender-launch.txt and seat-run.json.
+- 2026-12-10T20:43:52+01:00 — Prior-work resolver skipped four entries because the seat's checked_by field said it had only read the draft. Preserved original merge, removed the non-resolution marker in the working merge and reran DOI resolution.
+- 2026-12-10T20:43:54+01:00 — manuscript-peer-review/scripts/check_findings.py exited 0.
+- 2026-12-10T20:44:41+01:00 — manuscript-peer-review/scripts/workspaces.py exited 0.
+- 2026-12-10T20:45:04+01:00 — manuscript-peer-review/scripts/workspaces.py exited 1.
+- 2026-12-10T20:45:07+01:00 — manuscript-peer-review/scripts/check_findings.py exited 2.
+- 2026-12-10T20:45:23+01:00 — Adjudication rejected two minor group severities (peer checker uses optional); dependent check then failed because no adjudicated file existed. Using optional in the peer ledger and running the dependent check only after adjudication succeeds.
+- 2026-12-10T20:45:24+01:00 — manuscript-peer-review/scripts/workspaces.py exited 0.
+- 2026-12-10T20:45:25+01:00 — manuscript-peer-review/scripts/check_findings.py exited 0.
+- 2026-12-10T20:46:41+01:00 — manuscript-peer-review stage_findings.py exit 0.
+- 2026-12-10T20:47:01+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:47:01+01:00 — manuscript-peer-review stage_check.py exit 0.
+- 2026-12-10T20:47:02+01:00 — manuscript-peer-review runs.py finish exit 0.
+- 2026-12-10T20:47:04+01:00 — runs.py validate --final exit 0.
+- 2026-12-10T20:47:57+01:00 — manuscript-integrity-check style revision generation exit 0.
+- 2026-12-10T20:47:59+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:47:59+01:00 — manuscript-integrity-check stage_check.py exit 0.
+- 2026-12-10T20:48:00+01:00 — manuscript-integrity-check runs.py finish exit 0.
+- 2026-12-10T20:48:00+01:00 — manuscript-policy-fit style revision generation exit 0.
+- 2026-12-10T20:48:01+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:48:01+01:00 — manuscript-policy-fit stage_check.py exit 0.
+- 2026-12-10T20:48:03+01:00 — manuscript-policy-fit runs.py finish exit 0.
+- 2026-12-10T20:48:03+01:00 — manuscript-reference-check style revision generation exit 0.
+- 2026-12-10T20:48:04+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:48:04+01:00 — manuscript-reference-check stage_check.py exit 0.
+- 2026-12-10T20:48:05+01:00 — Re-read the style profiles. Combined standalone factual sentences and removed repetitive recommendation labels while retaining quotes. Regenerated the reports and corresponding findings using the plugin rather than editing registered reports.
+- 2026-12-10T20:48:05+01:00 — Linked reference check: three first-pass DOI text gaps; PMID retry yielded one abstract, one host/budget timeout, and one indexed full-text location the text API did not serve. Source support is partial. Citation checker treated reference indices as results; kept exact source quotations and manual relevance verdicts.
+- 2026-12-10T20:48:05+01:00 — Adjudication after independent defence: 44/44 referee records and all three recommendations passed the peer contract, with 40 live concerns merged into 17 distinct findings. Four concerns were refuted as stated, with residual wording or scope issues retained under the appropriate groups. DOI resolution matched all named prior-work identifiers after the retry.
+- 2026-12-10T20:48:05+01:00 — manuscript-reference-check runs.py finish exit 0.
+- 2026-12-10T20:48:05+01:00 — manuscript-reporting-check style revision generation exit 0.
+- 2026-12-10T20:48:07+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:48:07+01:00 — manuscript-reporting-check stage_check.py exit 0.
+- 2026-12-10T20:48:08+01:00 — manuscript-reporting-check runs.py finish exit 0.
+- 2026-12-10T20:48:09+01:00 — manuscript-peer-review style revision generation exit 0.
+- 2026-12-10T20:48:10+01:00 — manuscript-deslop/scripts/style_profile.py exited 0.
+- 2026-12-10T20:48:10+01:00 — manuscript-peer-review stage_check.py exit 0.
+- 2026-12-10T20:48:11+01:00 — manuscript-peer-review runs.py finish exit 0.
+- 2026-12-10T20:48:21+01:00 — Final validation following report revisions exit 0. The run is valid with partial coverage statuses where sources or materials were unavailable.
+- 2026-12-10T20:48:21+01:00 — Rechecked paper.md against the pre-run SHA-256. No commit or push was made.
+
+## Stage wall times
+
+Stages overlap. Local clock times are CET, and completion includes the final report style revisions.
+
+- manuscript-integrity-check: 20:35:02–20:47:59, 12m 57s, 14 findings, partial.
+- manuscript-reference-check: 20:36:19–20:48:04, 11m 46s, 10 findings, partial.
+- manuscript-peer-review: 20:36:28–20:48:11, 11m 43s, 17 findings, completed.
+- manuscript-reporting-check: 20:36:33–20:48:08, 11m 35s, 5 findings, partial.
+- manuscript-policy-fit: 20:38:26–20:48:02, 9m 35s, 4 findings, partial.

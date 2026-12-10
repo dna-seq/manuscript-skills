@@ -1,0 +1,1 @@
+[defence.json](/tmp/manuscript-seat-iflv5qfw/workspace/defence.json) contains one outcome for each of the 44 concerns, in order. I verified every quotation against `manuscript.md`. Where Figure 1 or Appendix S1 was needed, the entries identify what the supplied text leaves open.

@@ -1,0 +1,284 @@
+{
+  "path": "paper.md",
+  "sha256": "b4e7db959651ba0db41c28176f0f510141e2ca8f16f60dc0b28e9ca97617b0c0",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 11,
+      "excerpt": "The cohort included all 1258 persons under 18 years at referral to the NCGI from 2000 to 2020.…",
+      "message": "A design constant with no stated reason: “persons under 18”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Abstract, Methods",
+      "quote": "The cohort included all 1258 persons under 18 years at referral to the NCGI from 2000 to 2020. Trajectories were registered until end of 2023.",
+      "quote_span": [
+        29,
+        45
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "named-sample",
+      "severity": "minor",
+      "line": 113,
+      "excerpt": "% of AFAB >18 years at 31.12.23 N = 759 |  | 44.5% |  |",
+      "message": "The sample named “AFAB” is given 2 sizes: n = 827 in Table 1, row “% of AFAB >16 years at 31.12.23 N = 827” (line 109); n = 759 in Table 1, row “% of AFAB >18 years at 31.12.23 N = 759” (line 113), Table 1, row “% of AFAB >18 years at 31.12.23 N=759” (line 117), Table 1, row “% of AFAB >18 years at 31.12.23 N = 759” (line 120).",
+      "arithmetic": "“AFAB”: 827, 759.",
+      "suggestion": "Say which n each analysis used and why they differ (drop-out, exclusions, a subsample), or correct the one that is wrong.",
+      "section": "Table 1, row “% of AFAB >18 years at 31.12.23 N = 759”",
+      "quote": "% of AFAB >18 years at 31.12.23 N = 759 |  | 44.5% |  |",
+      "quote_span": [
+        36,
+        39
+      ],
+      "stage": "now"
+    },
+    {
+      "check": "named-sample",
+      "severity": "minor",
+      "line": 115,
+      "excerpt": "% of AMAB >18 years at 31.12.23 N = 322 |  |  | 22.1% |",
+      "message": "The sample named “AMAB” is given 2 sizes: n = 344 in Table 1, row “% of AMAB >16 years at 31.12.23 N = 344” (line 111); n = 322 in Table 1, row “% of AMAB >18 years at 31.12.23 N = 322” (line 115), Table 1, row “% of AMAB >18 years at 31.12.23 N = 322” (line 121).",
+      "arithmetic": "“AMAB”: 344, 322.",
+      "suggestion": "Say which n each analysis used and why they differ (drop-out, exclusions, a subsample), or correct the one that is wrong.",
+      "section": "Table 1, row “% of AMAB >18 years at 31.12.23 N = 322”",
+      "quote": "% of AMAB >18 years at 31.12.23 N = 322 |  |  | 22.1% |",
+      "quote_span": [
+        36,
+        39
+      ],
+      "stage": "now"
+    },
+    {
+      "check": "named-sample",
+      "severity": "minor",
+      "line": 156,
+      "excerpt": "…d were included in the total treatment sample N = 783.",
+      "message": "The sample named “OUS” is given 2 sizes: n = 135 in RESULTS, Gender‐affirming medical treatment, Gonadotropin‐releasing hormone agonists (GnRHa) (line 99); n = 783 in RESULTS, Gender‐affirming medical treatment, Gender‐affirming hormonal treatment (GAHT) (line 156).",
+      "arithmetic": "“OUS”: 135, 783.",
+      "suggestion": "Say which n each analysis used and why they differ (drop-out, exclusions, a subsample), or correct the one that is wrong.",
+      "section": "RESULTS, Gender‐affirming medical treatment, Gender‐affirming hormonal treatment (GAHT)",
+      "quote": "[...] in 143/783 (18.3%). Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample N = 783.",
+      "quote_span": [
+        152,
+        155
+      ],
+      "stage": "now"
+    },
+    {
+      "check": "statcheck",
+      "severity": "minor",
+      "line": 160,
+      "excerpt": "t (99) =2.17, p ≤ 0.03",
+      "message": "The reported p does not match the p recomputed from the test statistic and df (the conclusion at α = 0.05 is unchanged).",
+      "arithmetic": "t(99) = 2.17 gives a two-tailed p of 0.0320–0.0328 (allowing for the rounding of the statistic); one-tailed 0.0160–0.0164. Reported: p ≤ 0.03. The value matches a one-tailed test, which the text does not state.",
+      "suggestion": "Recheck the statistic, the df and the p against the analysis output.",
+      "section": "RESULTS, Gender‐affirming surgery",
+      "quote": "[...] AFAB were significantly older when undergoing external genital surgery (22.6 years (SD 2.3)) compared to AMAB (21.4 years (SD 2.6), t (99) =2.17, p ≤ 0.03).",
+      "quote_span": [
+        138,
+        160
+      ],
+      "stage": "now"
+    }
+  ],
+  "checks": {
+    "ledger": {
+      "assessed": 1,
+      "consistent": 1,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 14,
+      "consistent": 14,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 1,
+      "consistent": 1,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": 119,
+          "excerpt": "Total N = 1258",
+          "reason": "Table 1, column 'Total N = 1258': cell '135 (10.7%)' (row 'GnRHa of total') is not a plain number",
+          "section": "Table 1, row “Total of those >18 years at 31.12.23 N = 1081”"
+        }
+      ]
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 3,
+      "consistent": 2,
+      "candidates": 1,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "5 p-values stand without a test statistic beside them, so they cannot be recomputed",
+          "section": null
+        }
+      ]
+    },
+    "constant": {
+      "assessed": 2,
+      "consistent": 1,
+      "candidates": 1,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "named-sample": {
+      "assessed": 3,
+      "consistent": 0,
+      "candidates": 3,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [
+    {
+      "line": 99,
+      "excerpt": "t (133) = -4.27, p ≤ 0.001",
+      "test": "t",
+      "df": [
+        133.0
+      ],
+      "statistic": "-4.27",
+      "reported_p": "p ≤ 0.001",
+      "p_two_tailed": [
+        3.620253070013581e-05,
+        3.765768010722151e-05
+      ],
+      "p_one_tailed": [
+        1.8101265350067905e-05,
+        1.8828840053610756e-05
+      ],
+      "status": "consistent",
+      "note": ""
+    },
+    {
+      "line": 156,
+      "excerpt": "t (781) = -1.61, p = 0.11",
+      "test": "t",
+      "df": [
+        781.0
+      ],
+      "statistic": "-1.61",
+      "reported_p": "p = 0.11",
+      "p_two_tailed": [
+        0.10671458112780785,
+        0.10889806029343208
+      ],
+      "p_one_tailed": [
+        0.053357290563903925,
+        0.05444903014671604
+      ],
+      "status": "consistent",
+      "note": ""
+    },
+    {
+      "line": 160,
+      "excerpt": "t (99) =2.17, p ≤ 0.03",
+      "test": "t",
+      "df": [
+        99.0
+      ],
+      "statistic": "2.17",
+      "reported_p": "p ≤ 0.03",
+      "p_two_tailed": [
+        0.032011365333760235,
+        0.03279085084678906
+      ],
+      "p_one_tailed": [
+        0.016005682666880117,
+        0.01639542542339453
+      ],
+      "status": "inconsistent",
+      "note": ""
+    }
+  ],
+  "ledger": {
+    "children": [
+      {
+        "key": "children",
+        "value": "1200",
+        "line": 220,
+        "section": "DISCUSSION, Strengths and limitations",
+        "excerpt": "…on trajectories in more than 1200 children and adolescents refe…"
+      }
+    ],
+    "people": [
+      {
+        "key": "people",
+        "value": "1258",
+        "line": 11,
+        "section": "Abstract, Methods",
+        "excerpt": "The cohort included all 1258 persons under 18 years at ref…"
+      },
+      {
+        "key": "people",
+        "value": "1258",
+        "line": 93,
+        "section": "RESULTS, Participants and treatment trajectories",
+        "excerpt": "The sample consists of 1258 persons below 18 years at ref…"
+      },
+      {
+        "key": "people",
+        "value": "101",
+        "line": 152,
+        "section": "RESULTS, Gender‐affirming medical treatment, Continuation to GAHT among those treated with GnRHa",
+        "excerpt": "…ue to side effects. Among the 101 persons treated with GnRHa at…"
+      },
+      {
+        "key": "people",
+        "value": "63",
+        "line": 156,
+        "section": "RESULTS, Gender‐affirming medical treatment, Gender‐affirming hormonal treatment (GAHT)",
+        "excerpt": "…) before the age of 16 years; 63 persons were 15 years old, an…"
+      },
+      {
+        "key": "people",
+        "value": "783",
+        "line": 192,
+        "section": "RESULTS, Detransition",
+        "excerpt": "Of the 783 persons who were initiated on…"
+      },
+      {
+        "key": "people",
+        "value": "1258",
+        "line": 103,
+        "section": "Table 1",
+        "excerpt": "| Total N = 1258 | AFAB N = 861 | AMAB N = 397…"
+      }
+    ]
+  }
+}

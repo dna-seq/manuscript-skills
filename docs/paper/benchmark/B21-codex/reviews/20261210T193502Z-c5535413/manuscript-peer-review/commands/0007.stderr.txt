@@ -1,0 +1,6 @@
+FP-3: van der Loos et al., Lancet Child & Adolescent Health 2022, manuscript reference 19 (10.1016/s2352-4642(22)00254-1): verified, resolved in Crossref
+FP-4: van der Loos et al., Journal of Sexual Medicine 2023, manuscript reference 15 (10.1093/jsxmed/qdac029): verified, resolved in Crossref
+FP-8: Kaltiala et al., BMC Psychiatry 2024 (10.1186/s12888-024-06005-6): verified, kept: checked by Supplied Europe PMC record in literature.md
+FP-8: Glintborg et al., Andrology 2022 (10.1111/andr.13181): verified, kept: checked by Supplied Europe PMC record in literature.md
+FP-11: Ruuska et al., BMJ Mental Health 2024, manuscript reference 36 (10.1136/bmjment-2023-300940): verified, resolved in Crossref
+FP-12: Wiepjes et al., Journal of Sexual Medicine 2018, manuscript reference 18 (10.1016/j.jsxm.2018.01.016): verified, resolved in Crossref

@@ -1,0 +1,61 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+Two sentences of the summary claim more than the body or leave out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared 29 summary sentences with 166 body sentences (the Introduction and the back matter are neither). Seven summary sentences have no close body sentence and are listed at the end. Ten summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Claims stronger than the body
+
+- In the Abstract, Conclusion (line 21): Its certainty is a plain assertion, where the body's is a possibility.
+  - The summary: “persons assigned female gender at birth”
+  - The body, in the DISCUSSION (line 214): “Our detransitioning numbers **could** **potentially** be the beginning of an increase in persons transitioning back to their birth‐assigned gender.”
+- In the Abstract, Conclusion (line 23): Its certainty is a plain assertion, where the body's is a possibility.
+  - The summary: “persons assigned male gender at birth”
+  - The body, in the DISCUSSION (line 214): “Our detransitioning numbers **could** **potentially** be the beginning of an increase in persons transitioning back to their birth‐assigned gender.”
+
+## Limits the body states that the summary leaves out
+
+- In the Abstract, Conclusion (line 21): It leaves out the scope the body states: “in persons”.
+  - The summary: “persons assigned female gender at birth”
+  - The body, in the DISCUSSION (line 214): “Our detransitioning numbers could potentially be the beginning of an increase **in persons** transitioning back to their birth‐assigned gender.”
+- In the Abstract, Conclusion (line 23): It leaves out the scope the body states: “in persons”.
+  - The summary: “persons assigned male gender at birth”
+  - The body, in the DISCUSSION (line 214): “Our detransitioning numbers could potentially be the beginning of an increase **in persons** transitioning back to their birth‐assigned gender.”
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the Abstract, Aim (line 7): “We aimed to describe treatment trajectories, detransition and mortality rate among children and adolescents referred to the Norwegian National Center for Gender Incongruence (NCGI).”
+  - The closest body sentence, in the PARTICIPANTS AND METHODS, Outcomes (line 73): “**FIGURE 1** Flow chart of all children and adolescents below 18 years referred to the National Center for Gender Incongruence (NCGI) from 2000 to 2020.”
+- In the Abstract, Methods (line 11): “Trajectories were registered until end of 2023.”
+  - The closest body sentence, in the PARTICIPANTS AND METHODS, Study design and sample (line 55): “Information on trajectories until end of 2023 was collected during an additional chart review in January 2024.”
+- In the Abstract, Results (line 15): “In total, 861/1258 (68.4%) were assigned female gender at birth (AFAB).”
+  - The closest body sentence, in the RESULTS, Gender‐affirming medical treatment, Gonadotropin‐releasing hormone agonists (GnRHa) (line 103): “| | Total *N* = 1258 | AFAB *N* = 861 | AMAB *N* = 397 | Gender comparison |”
+- In the Abstract, Results (line 15): “Mean age at referral was 14.4 years.”
+  - The closest body sentence, in the RESULTS, Participants and treatment trajectories (line 93): “Mean age at referral was 14.4 years (SD 2.7), ranging from 4 to 17 years.”
+- In the Abstract, Conclusion (line 21): “persons assigned female gender at birth”
+  - The closest body sentence, in the DISCUSSION (line 214): “Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.”
+- In the Abstract, Conclusion (line 23): “persons assigned male gender at birth”
+  - The closest body sentence, in the DISCUSSION (line 214): “Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.”
+- In the Abstract, Conclusion (line 25): “gender‐affirming hormonal treatment”
+  - The closest body sentence, in the DISCUSSION (line 200): “Approximately one in five of the referred did not receive any gender‐affirming medical treatment at the NCGI.”
+- In the Abstract, Conclusion (line 33): “Norwegian National Center for Gender Incongruence”
+  - The closest body sentence, in the RESULTS, Gender‐affirming medical treatment, Gonadotropin‐releasing hormone agonists (GnRHa) (line 123): “**TABLE 2** Age spread of persons receiving GnRHa and GAHT at the National Center for Gender Incongruence (NCGI).”
+- In the Abstract, Conclusion (line 37): “Key notesLimited evidence is available regarding treatment trajectories and detransition numbers within transgender health care.Among Norwegian children and…”
+  - The closest body sentence, in the DISCUSSION (line 214): “Indeed, among AFAB started on GAHT in 2018, one in ten have stopped gender‐affirming medical treatment and are followed by the adult gender team supporting…”
+- In the CONCLUSION (line 226): “This study provides valuable insights to gender‐affirming care for children and adolescents, owing to its large sample size, including all children and…” Strong words: all.
+  - The closest body sentence, in the DISCUSSION (line 200): “This study reports on trajectories among children and adolescents referred to the NCGI over two decades.”
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract, Conclusion (line 19): “Various trajectories highlights the need for long‐term follow‐up in care.”
+- In the Abstract, Conclusion (line 27): “gender dysphoria”
+- In the Abstract, Conclusion (line 29): “gender incongruence”
+- In the Abstract, Conclusion (line 31): “gonadotropin‐releasing hormone agonists”
+- In the Abstract, Conclusion (line 35): “Oslo University Hospital”
+- In the CONCLUSION (line 226): “Our findings highlight the necessity for long‐term follow‐up and support of people referred to gender clinics.”
+- In the CONCLUSION (line 226): “There is a need for ongoing research on gender‐affirming treatment in young people to evaluate the short‐ and long‐term benefits and risks of early treatment…”
+
