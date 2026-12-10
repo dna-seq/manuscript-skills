@@ -283,7 +283,8 @@ step 3) builds the workspace and fills in this brief from the text below, so kee
 >    as a referee looks at the page: does it show what its legend and the sentences citing it say? For a
 >    concern about a figure, quote its legend or the sentence that cites it, and give the figure and panel
 >    as the location.
-> 3. Write `findings.json` following `finding-schema.md`, one problem per finding, numbered <prefix>-1,
+> 3. Write `findings.json` following `finding-schema.md` (with many findings, write the first few and add the
+>    rest in further edits: one very long write can be cut off), one problem per finding, numbered <prefix>-1,
 >    <prefix>-2 and so on. Quote the manuscript exactly; for something missing, list where you looked.
 >    Raise a concern only if resolving it could change the validity, support, scope, reproducibility or
 >    interpretation of a claim, and name that claim. Say what would
