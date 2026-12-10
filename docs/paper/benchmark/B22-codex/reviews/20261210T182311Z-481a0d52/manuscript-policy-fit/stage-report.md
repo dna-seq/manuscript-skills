@@ -1,0 +1,27 @@
+# Policy fit for a pediatric clinical genetics case report
+
+This is a report of one child's clinical course and family segregation, with a patient fibroblast assay and a laboratory yeast assay. The draft describes clinical care and investigations without prospective assignment to an intervention. There is no trial or investigational device activity described. The family samples and records are human data from other people. The population frequency data are a separate public reference component.
+
+Resolve the scope of publication consent and the institutional status of specimen use before assembling the submission. The most consequential parts of the disclosure are the photograph, detailed case history, pedigree, familial findings and clinical supplement considered together.
+
+## What to fix, in order
+
+### Fix now: the science and the evidence
+
+1. **Parental consent is stated but its publication scope is unspecified** (Major) The manuscript reads “Informed consent was obtained from the proband's parents.”. The wording leaves open whether the parents authorized publication of the child's case history, genetic and family details, supplemental data and photograph. A rare presentation and pedigree can matter for recognition even with names removed. Confirm the documented scope of parental or guardian permission, including the photograph and supplementary material. State the actual permission for publication and whether any applicable assent process was followed. Withhold or trim material whose publication permission is unresolved. This choice is yours.
+2. **The institutional determination for human specimens and analysis is unstated** (Major) The manuscript reads “Aminoacylation activity of CARS1 was assayed in fibroblast lysates of the patient and a control cell line.”. The human component includes patient fibroblasts and parental genetic testing. The manuscript does not establish whether the specimens were obtained in care or for the study, the basis for secondary use, the control line's provenance, or the institution's determination for the activities as performed. Confirm provenance and the existing determination with the responsible institution or institutions. Report the approving body and identifier if applicable, or the documented exemption or outside-scope determination if that was the outcome. This choice is yours.
+3. **The pedigree and case narrative expose health details about a relative** (Major) The manuscript reads “The proband's brother, who has cryptorchidism and refractory eye anomalies, has not yet undergone genetic analysis”. The draft discloses a sibling's distinctive clinical features without a genetic result that clarifies the proband's diagnosis. Permission to publish the proband's case does not establish the scope of permission for this disclosure or release of parental genetic results. Confirm the authorization and relevance of each relative's information. Minimize sibling detail and retain only the family information needed to show segregation if broader disclosure is unnecessary or permission is unresolved. This choice is yours.
+4. **The photograph needs an identifiability review alongside the clinical details** (Major) The manuscript reads “Photograph showing brittle hair phenotype of the proband.”. Only the legend was supplied. The age and calendar timing, ancestry, unusual phenotype and family information create a concrete reason to inspect the actual image and supplement as a set. Inspect the original and the proposed upload for face, metadata and unnecessary identifying details. Use the least identifying view that preserves the hair finding, with the appropriate confirmed permission. This choice is yours.
+
+### Before submission, once the code is final
+
+5. **Data access terms for the case and assay evidence are unspecified** (Major) Looked for in: Consent; Supporting information; back matter. The draft gives no availability statement. Case-level sequencing and clinical files can carry identification and consent constraints, while assay measurements can have a different sharing route. State the access limits and their factual basis for case-level records. Identify what assay data and other supporting material can be shared and the permitted access route. This choice is yours.
+
+### Not checked
+
+- Current Clinical Report consent, oversight, and data requirements: The journal is absent from the installed catalogue and the benchmark limits outside reads to the plugin and permitted literature checks. It leaves open: Exact editorial wording, article-specific forms, and any journal exceptions.
+- Actual authorization, institutional determination and identifiability of the upload: No consent record, determination, photograph, pedigree artwork or clinical supplement was provided. It leaves open: Scope of authorized publication and the actual content of the missing artifacts.
+
+## Policy sources
+
+The installed policy notes dated 2026-10-15 distinguish permission to participate, permission to publish information that might identify a person, and an institutional ethics determination. CARE item 13 is reporting guidance. Article-specific requirements and any local institutional rules remain unverified under the benchmark's source limits. The publisher's ethics guidance is an entry point for the authors when preparing the submission. [Wiley publication ethics](https://authorservices.wiley.com/ethics-guidelines/index.html) · [CARE guideline](https://www.equator-network.org/reporting-guidelines/care/)

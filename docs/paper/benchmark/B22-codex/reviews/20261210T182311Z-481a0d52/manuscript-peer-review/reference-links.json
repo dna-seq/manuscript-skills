@@ -1,0 +1,80 @@
+{
+  "findings": [
+    {
+      "id": "IC-14",
+      "category": "References",
+      "section": "Abstract, Conclusion",
+      "quote": "This study is the second report",
+      "summary": "The ordinal priority claim has no documented search",
+      "detail": "The manuscript establishes one cited predecessor. That citation cannot establish that no other reports preceded this case.",
+      "action": "Omit the ordinal or document the scope and date of a search that supports it.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The ordinal priority claim has no documented search"
+        }
+      ]
+    },
+    {
+      "id": "IC-15",
+      "category": "References",
+      "section": "Background",
+      "quote": "All 37 ARSs have been associated with recessive, multisystem phenotypes",
+      "summary": "The cited review gives 34 of 37 recessive disease loci",
+      "detail": "Kuo and Antonellis report 34 loci implicated in human recessive disease at the time of their review. The draft's universal claim is stronger than its citation. The sentence about loss-of-function effects similarly generalizes a pattern that the cited 2017 review describes as applying to the vast majority of mutations.",
+      "action": "Match the counts and scope to the cited reviews or supply updated supporting evidence for broader statements. [Kuo and Antonellis](https://doi.org/10.1016/j.tig.2019.11.007) · [Meyer-Schuman and Antonellis](https://doi.org/10.1093/hmg/ddx231)",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The cited review gives 34 of 37 recessive disease loci"
+        }
+      ]
+    },
+    {
+      "id": "IC-16",
+      "category": "References",
+      "section": "Methods, Enzyme Analysis",
+      "quote": "The reaction was terminated with trichloroacetic acid (TCA).",
+      "summary": "The fibroblast method closely repeats a prior paper without attribution there",
+      "detail": "Kuo et al. use substantially the same wording and report the same suspect KCl unit and cysteine isotope notation. The duplicate recipe does not independently verify which reagents this study used. The draft cites the prior study for comparison of findings and yeast methods, but gives no source in the fibroblast Methods paragraph.",
+      "action": "Attribute the method at its first description and use the actual assay records to distinguish the protocol followed from wording inherited from the earlier article. Identify any changes made for this case. [Kuo et al., fibroblast assay](https://doi.org/10.1016/j.ajhg.2019.01.006)",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The fibroblast method closely repeats a prior paper without attribution there"
+        }
+      ]
+    },
+    {
+      "id": "IC-17",
+      "category": "References",
+      "section": "Results, Functional Data",
+      "quote": "similar to levels previously shown in Kuo et al.",
+      "summary": "The claimed similarity to prior fibroblast activity lacks a matched comparison",
+      "detail": "Kuo et al. report roughly 70%, 80% and 40% reductions in three different genotypes. The current draft's ambiguous 37% cannot be compared directly with those reductions, and the authors do not state which prior group or metric they mean.",
+      "action": "Identify the comparison case, align the denominators and report both scales explicitly. If an aligned comparison is unavailable, state the earlier and current observations without claiming numerical similarity. [Kuo et al., Figure 6B](https://doi.org/10.1016/j.ajhg.2019.01.006)",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The claimed similarity to prior fibroblast activity lacks a matched comparison"
+        }
+      ]
+    }
+  ]
+}

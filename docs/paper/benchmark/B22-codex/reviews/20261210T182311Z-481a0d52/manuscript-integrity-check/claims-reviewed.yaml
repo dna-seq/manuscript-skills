@@ -1,0 +1,219 @@
+{
+  "claims": [
+    {
+      "id": "A1",
+      "location": "paper.md:23 (Background)",
+      "claim": "Aminoacyl‐tRNA synthetases (ARSs) are essential enzymes that charge tRNA with cognate amino acids (Antonellis and Green 2008).",
+      "reference": "1",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1146_annurev.genom.9.081307.164204.txt",
+      "outcome": "confirmed",
+      "quote": "f protein synthesis. Specifically, ARSs attach amino acids to their cognate tRNA molecules in the cytoplasm"
+    },
+    {
+      "id": "A2",
+      "location": "paper.md:23 (Background)",
+      "claim": "There are 37 human ARSs—all nuclear‐encoded—that are responsible for charging tRNA in the cytoplasm and the mitochondria (Antonellis and Green 2008).",
+      "reference": "11",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-11.txt",
+      "outcome": "confirmed",
+      "quote": "splicing [14, 15]. In total, there are 37 ARS genes encoded in the human nuclear genome: 17 encode cytoplasmi"
+    },
+    {
+      "id": "A3",
+      "location": "paper.md:23 (Background)",
+      "claim": "All 37 ARSs have been associated with recessive, multisystem phenotypes that often affect the central nervous system (Kuo and Antonellis 2020).",
+      "reference": "11",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-11.txt",
+      "outcome": "partial",
+      "quote": "ined elusive. Additionally, variants in 34 of the 37 ARS loci have been implicated in early-onset, multi-system"
+    },
+    {
+      "id": "A4",
+      "location": "paper.md:23 (Background)",
+      "claim": "Variants in ARS‐associated recessive disease have loss‐of‐function effects on protein function (Meyer‐Schuman and Antonellis 2017).",
+      "reference": "14",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-14.txt",
+      "outcome": "partial",
+      "quote": "hat affect a wide range of tissues. The vast majority of these mutations show loss-of-function effects and impair protein"
+    },
+    {
+      "id": "A5",
+      "location": "paper.md:23 (Background)",
+      "claim": "Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously implicated in a multisystem recessive disease that includes microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. 2019).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "confirmed",
+      "quote": "al data that implicate CARS variants in a multi-system, recessive disease that includes microcephaly, developmental delay, and brittle hair and nails."
+    },
+    {
+      "id": "A8",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "claim": "Yeast complementation assays to study the functional consequences of *CARS1* variants were performed as previously described (Kuo et al. 2019).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "partial",
+      "quote": "ences of each CARS allele in isolation, we developed a yeast complementation assay. In brief, a haploid yeast strain was generated w"
+    },
+    {
+      "id": "A9",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "claim": "After mutagenesis, the *CARS1* open reading frame was fully sequenced to confirm the presence of only the desired variant and then recombined into the pYY1 expression vector bearing the *LEU2* gene (Chien et al. 2014) using Gateway cloning (Invitrogen).",
+      "reference": "6",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-6.txt",
+      "outcome": "partial",
+      "quote": "ivity were carried out by introducing a test plasmid that carries the gene of interest and a LEU2 marker into RJT3/II-1, and the ability of the transforma"
+    },
+    {
+      "id": "A10",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "claim": "The p.Arg341His *CARS1* pYY1 expression construct was generated in previous studies (Kuo et al. 2019).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "partial",
+      "quote": "ector. Each CARS variant was modeled in human CARS, which was reported to rescue loss of YNL247W.49 Wild-type or mutant CARS (or w"
+    },
+    {
+      "id": "A11",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "claim": "These constructs were transformed into a haploid ∆*CRS1* yeast strain with viability maintained using an exogenous copy of *CRS1* on the pRS316 maintenance vector containing the *URA3* gene (Kuo et al. 2019).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "partial",
+      "quote": "d viability was maintained with YNL247W on a URA3-bearing maintenance vector. Each CARS variant was modeled in human CARS, whi"
+    },
+    {
+      "id": "A12",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "claim": "A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10 or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss of the maintenance vector (Boeke et al. 1984).",
+      "reference": "3",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1007_BF00330984.txt",
+      "outcome": "confirmed",
+      "quote": "sphate decarboxylase activity in yeast: 5-fluoro-orotic acid resistance."
+    },
+    {
+      "id": "A13",
+      "location": "paper.md:53 (Methods, Yeast Spot Quantification)",
+      "claim": "Yeast growth was quantified using ImageJ based on the protocol described in Petropavlovskiy et al. 2020 (Petropavlovskiy et al. 2020).",
+      "reference": "15",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-15.txt",
+      "outcome": "confirmed",
+      "quote": "d.” In the newly opened window, set the rolling ball diameter to the diameter measured in step 14 + 20 pixels, select “sliding"
+    },
+    {
+      "id": "A14",
+      "location": "paper.md:65 (Results, Variant Data)",
+      "claim": "The frequency of these variants in the general population was assessed using the gnomAD database (Table 1) (Karczewski et al. 2020).",
+      "reference": "9",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-9.txt",
+      "outcome": "partial",
+      "quote": "predicted loss-of-function variants in 125,748 whole-exome and 15,708 whole-genome sequencing datasets from the Genome Aggregation D"
+    },
+    {
+      "id": "A15",
+      "location": "paper.md:76 (Results, Functional Data)",
+      "claim": "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%), similar to levels previously shown in Kuo et al. (Kuo et al. 2019); however, there was significant variability in the samples.",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "partial",
+      "quote": "activity (Figure 6B; p value < 0.001): ∼70% reduction for subject 1-3, ∼80% reduction for subject 2-4, and ∼40% red"
+    },
+    {
+      "id": "A16",
+      "location": "paper.md:78 (Results, Functional Data)",
+      "claim": "We used a haploid yeast strain with endogenous *CRS1* deleted and with viability maintained via a maintenance vector harboring *CRS1* and *URA3* generated in a previous study (Kuo et al. 2019).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "confirmed",
+      "quote": "d viability was maintained with YNL247W on a URA3-bearing maintenance vector. Each CARS variant was modeled in human CARS, whi"
+    },
+    {
+      "id": "A17",
+      "location": "paper.md:78 (Results, Functional Data)",
+      "claim": "The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "confirmed",
+      "quote": "he p.Arg341His and p.Ser359Leu variants were associated with severely reduced but not ablated yeast cell growth (Figure 7A), consistent with hypomorphic alleles."
+    },
+    {
+      "id": "A18",
+      "location": "paper.md:84 (Discussion)",
+      "claim": "Functional data supports a partial loss‐of‐function effect for p.Arg341His *CARS1*, as previously demonstrated (Kuo et al. 2019), and a complete loss‐of‐function effect for p.Arg370Trp *CARS1*.",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "partial",
+      "quote": "y (Figure 7B and Table S3): p.Arg341His resulted in a 50% reduction in activity compared to that of wild-type CARS, and p.Ser359L"
+    },
+    {
+      "id": "A19",
+      "location": "paper.md:86 (Discussion)",
+      "claim": "As described in previous *CARS1* patients, the proband presents with brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).",
+      "reference": "4",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-4.txt",
+      "outcome": "confirmed",
+      "quote": "al disorder defined by sulfur-deficient brittle hair and nails and scaly skin, but with otherwise remarkably var"
+    },
+    {
+      "id": "A20",
+      "location": "paper.md:86 (Discussion)",
+      "claim": "Additionally, the proband presents with other phenotypes described in *CARS1* patients, including developmental delay, failure to thrive, seizures, and liver dysfunction (Kuo et al. 2019).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "confirmed",
+      "quote": "c parents. Both subjects presented with developmental delay, mild spastic ataxia, a wide-based gait, pyramidal signs, liver steato"
+    },
+    {
+      "id": "A21",
+      "location": "paper.md:92 (Discussion)",
+      "claim": "| Dyslipidemia | *FARSA* (Krenke et al. 2019) |",
+      "reference": "10",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1111_cge.13614.txt",
+      "outcome": "blocked"
+    },
+    {
+      "id": "A22",
+      "location": "paper.md:93 (Discussion)",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "reference": "2",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-2.txt",
+      "outcome": "partial",
+      "quote": "e syndrome with osteopenia and rickets, elevated liver transaminases (AST:100–300; ALT:80–150) and cholestasis (total"
+    },
+    {
+      "id": "A23",
+      "location": "paper.md:94 (Discussion)",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "reference": "8",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-8.txt",
+      "outcome": "partial",
+      "quote": "respiratory and hepatic abnormalities, neurodevelopmental delay, failure to thrive, and hypoalbuminemia. In our patient, hypothyroidism and obvious micro"
+    },
+    {
+      "id": "A24",
+      "location": "paper.md:95 (Discussion)",
+      "claim": "| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "reference": "18",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-18.txt",
+      "outcome": "confirmed",
+      "quote": "Five children had persistent hypoglycemia treated with continuous feeds, IV dextrose, TPN or entera"
+    },
+    {
+      "id": "A25",
+      "location": "paper.md:96 (Discussion)",
+      "claim": "| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |",
+      "reference": "21",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-21.txt",
+      "outcome": "confirmed",
+      "quote": "The patient was diagnosed with primary hypothyroidism. His newborn screening thyroid-stimulating hormon"
+    },
+    {
+      "id": "O1",
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "claim": "The reaction was terminated with trichloroacetic acid (TCA).",
+      "reference": "12",
+      "source": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/ref-12.txt",
+      "outcome": "confirmed",
+      "quote": "[13C4,15N] cysteine and [D2] glycine). The reaction was terminated with trichloroacetic acid (TCA). After reaction termination and washing, am"
+    }
+  ]
+}

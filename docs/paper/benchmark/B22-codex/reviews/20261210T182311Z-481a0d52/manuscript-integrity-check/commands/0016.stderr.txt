@@ -1,0 +1,7 @@
+Usage: support.py [OPTIONS] {claims_file}
+Try 'support.py --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value for 'claims_file': file                                        │
+│ 'reviews/20261210T182311Z-481a0d52/m │
+│ anuscript-integrity-check/claims-reviewed.yaml' does not exist.              │
+╰──────────────────────────────────────────────────────────────────────────────╯

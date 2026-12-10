@@ -1,0 +1,30 @@
+{
+  "adjudicated": "reviews/20261210T182311Z-481a0d52/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261210T182311Z-481a0d52/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261210T182311Z-481a0d52/manuscript-peer-review/defender/defence.json",
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [
+    "EV-4"
+  ],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [
+    "FP-10",
+    "FP-9"
+  ],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 2,
+    "answered": 0,
+    "partly answered": 17,
+    "not answered": 15
+  },
+  "reread_with_reference": [
+    "EV-9",
+    "FP-8",
+    "SK-11",
+    "SK-5",
+    "SK-6"
+  ]
+}

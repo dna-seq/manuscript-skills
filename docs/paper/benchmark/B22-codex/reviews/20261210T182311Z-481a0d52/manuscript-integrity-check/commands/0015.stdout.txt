@@ -1,0 +1,7 @@
+# Sources read for the claims
+
+- **pmcid:PMC6407526** (P1): no text. Reading pmcid:PMC6407526 took more than its 30 seconds of its own requests (it stopped after 122 s, 92 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget. Free pages: https://europepmc.org/article/PMC/PMC6407526.
+- **pmcid:PMC6980692** (P2): no text. Reading pmcid:PMC6980692 took more than its 30 seconds of its own requests (it stopped after 101 s, 70 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget. Free pages: https://europepmc.org/article/PMC/PMC6980692.
+- **pmcid:PMC7757406** (P3): no text. Reading pmcid:PMC7757406 took more than its 30 seconds of its own requests (it stopped after 30 s), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget. Free pages: https://europepmc.org/article/PMC/PMC7757406.
+- **pmcid:PMC5886470** (P4): no text. Reading pmcid:PMC5886470 took more than its 30 seconds of its own requests (it stopped after 80 s, 49 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget. Free pages: https://europepmc.org/article/PMC/PMC5886470.
+

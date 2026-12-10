@@ -1,0 +1,168 @@
+findings:
+  - id: PR-1
+    category: Claims and evidence
+    section: Abstract, Conclusion and Results, Variant Data
+    quote: "This study is the second report of pathogenic *CARS1* variants"
+    summary: Clinical pathogenicity needs an allele-specific rationale
+    detail: The parent-of-origin data and functional screen support candidacy. The diagnostic conclusion still needs stated evidence weights, particularly for p.Arg370Trp, and an account of alternatives assessed by exome analysis.
+    action: Document the classification and alternate diagnoses considered, or present the genotype as a plausible explanation with unresolved clinical classification.
+    severity: major
+    stage: now
+    decision: true
+    merges: [EV-9, SK-5, FP-8]
+  - id: PR-2
+    category: Numbers and statistics
+    section: Methods, Yeast Spot Quantification and Figure 2
+    quote: "Replicates were averaged to get final values."
+    summary: The ANOVA inputs and their independence remain unclear
+    detail: Three transformations and averaged replicates are described. The reader still cannot tell which units entered ANOVA, how spot measurements share controls and plates, or whether the p.Arg341His group pools two independent constructs.
+    action: Reconstruct the run-to-spot and construct map, show variation and effect estimates, and analyze at the independent level. If reconstruction is unavailable, state the qualitative patterns and their limits.
+    severity: major
+    stage: now
+    decision: true
+    merges: [EV-1, EV-10, SK-3, FP-5]
+  - id: PR-3
+    category: Methods and reproducibility
+    section: Results, Functional Data
+    quote: "The p.Arg370Trp *CARS1* variant did not support any yeast growth"
+    summary: The assay floor limits what can be said about residual rescue
+    detail: The paper describes absent visible growth for both the empty vector and p.Arg370Trp, while the reported Tukey contrasts use wild type. Subtraction conceals variation in the baseline, so the quantitative distance to the assay floor is unknown.
+    action: Show the pre-subtraction control and variant values by run if the raw data survive, or report failure to detect rescue under the test conditions.
+    severity: major
+    stage: now
+    decision: true
+    merges: [EV-2, FP-6]
+  - id: PR-4
+    category: Methods and reproducibility
+    section: Methods, Yeast Complementation Assays
+    quote: "A 10 μL of each concentrated culture was spotted"
+    summary: Equal spotting volumes leave differences in viable input open
+    detail: The selection description establishes that transformants had both vectors. A matched permissive-growth or viable-inoculum comparison would help establish whether the growth difference is specific to complementation.
+    action: Show the recorded permissive growth or viable input controls if available. If absent, qualify the rescue comparison accordingly.
+    severity: major
+    stage: now
+    decision: true
+    merges: [EV-3, FP-7]
+  - id: PR-5
+    category: Methods and reproducibility
+    section: Methods, Yeast Spot Quantification
+    quote: "Image brightness was adjusted using brightness/contrast set to “auto.”"
+    summary: Image handling leaves the quantitative growth contrast open
+    detail: The quantitative contrast depends on whether rescaling changed the measured pixels and whether the undiluted day-three spots were within the usable intensity range.
+    action: Document whether automatic contrast was display-only and show that the quantified images had usable signal, or remeasure the original images within the supported range.
+    severity: major
+    stage: now
+    decision: true
+    merges: [EV-13, FP-4]
+  - id: PR-6
+    category: Claims and evidence
+    section: Discussion, first paragraph and Abstract, Results
+    quote: "a complete loss‐of‐function effect for p.Arg370Trp *CARS1*."
+    summary: Keep the yeast assay scope beside the functional conclusion
+    detail: The Abstract identifies yeast as the assay and the Discussion acknowledges the unresolved human enzyme activity. The broader loss-of-function wording in the Discussion still invites an inference about intrinsic enzyme activity, which the growth result cannot distinguish from differences in expression or stability.
+    action: Place the model and endpoint beside the functional conclusion. Reserve any mechanistic attribution for data that distinguish abundance and enzymatic activity.
+    severity: minor
+    stage: writing
+    merges: [EV-4, SK-2]
+  - id: PR-7
+    category: Numbers and statistics
+    section: Results, Functional Data and Methods, Enzyme Analysis
+    quote: "GARS1 activity, determined simultaneously, was similar to the control activity (80% of control)"
+    summary: The fibroblast estimates lack interpretable comparators and replicate data
+    detail: The Methods identify one control line and the Discussion says the CARS1 difference was inconclusive. The passage leaves the denominator of 37%, the GARS1 baseline, independent lysates, cell-line matching and paired run values unresolved.
+    action: Supply per-run CARS1 and GARS1 values, provenance and uncertainty if the comparison is retained. Label the result exploratory if the available observations cannot support a stronger comparison.
+    severity: major
+    stage: now
+    decision: true
+    merges: [EV-5, SK-6, FP-1]
+  - id: PR-8
+    category: Methods and reproducibility
+    section: Methods, Enzyme Analysis
+    quote: "12 mmol/L MgCl, 25 mol/L KCl"
+    summary: The reported fibroblast buffer and tracer require correction
+    detail: The fibroblast comparison depends on the assay chemistry, but the stated KCl concentration is incompatible with the aqueous buffer and the tracer notation assigns four carbon labels to three-carbon cysteine.
+    action: Resolve the units, chemical identities and actual recipe from the primary assay documentation.
+    severity: major
+    stage: now
+    owner: manuscript-integrity-check
+    merges: [EV-6, EV-7, SK-7, SK-8, FP-2, FP-3]
+  - id: PR-9
+    category: Claims and evidence
+    section: Discussion, phenotype comparison
+    quote: "This study expands both the clinical and genotypic heterogeneity of *CARS1*‐associated disease."
+    summary: Additional findings need attribution before claiming phenotypic expansion
+    detail: The Discussion documents overlap while acknowledging unexplained differences. Table 2 compares other genes and cannot show that this child's additional traits are caused by CARS1. Prior cases may also have unavailable phenotype data.
+    action: Distinguish shared findings, additional observations and defensible expansion. Explain the evidence and relevant alternatives for any feature proposed as newly attributable.
+    severity: major
+    stage: now
+    decision: true
+    merges: [EV-8, SK-9]
+  - id: PR-10
+    category: Claims and evidence
+    section: Abstract, Methods and Results, Clinical Data
+    quote: "developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia."
+    summary: The title's microcephaly finding needs a head-size measurement
+    detail: The clinical text reports the child's stature and weight but gives no head circumference or standardized head-size value. The missing supplement could contain this information.
+    action: Give age-specific measurements and the centile or standardized score with the reference used. Qualify or omit the clinical label if it cannot be documented.
+    severity: major
+    stage: now
+    decision: true
+    merges: [FP-12]
+  - id: PR-11
+    category: Methods and reproducibility
+    section: Results, Variant Data and Table 1
+    quote: "The frequency of these variants in the general population was assessed using the gnomAD database"
+    summary: Population rarity cannot be traced to matched allele records
+    detail: The two very different allele denominators are difficult to interpret without the transcript version, build and gnomAD release and subset for each call.
+    action: Identify the versioned transcript and genome-build coordinates and give the gnomAD release, data subset and coverage or quality information for each allele.
+    severity: minor
+    stage: now
+    owner: manuscript-integrity-check
+    merges: [EV-11, SK-4]
+  - id: PR-12
+    category: Claims and evidence
+    section: Discussion, phenotype comparison
+    quote: "the brittle hair phenotype currently remains unique to *CARS1* patients."
+    summary: The claimed specificity conflicts with the described hair differential
+    detail: The same paragraph attributes brittle hair to AARS1- and MARS1-related disorders. The quoted sentence gives no narrower comparison or characteristic that would reconcile the two statements.
+    action: Remove the exclusivity or specify and support the narrower hair feature being compared.
+    severity: major
+    stage: now
+    owner: manuscript-integrity-check
+    merges: [EV-12, SK-12, FP-11]
+  - id: PR-13
+    category: References
+    section: Abstract, Conclusion
+    quote: "This study is the second report"
+    summary: The ordinal and novelty wording exceed the stated literature coverage
+    detail: The earlier report supports an existing association and prior evidence for one allele. The draft supplies no dated search establishing ordinal rank or exhaustiveness.
+    action: Omit the ordinal and qualify the novelty claim unless the documented search supports them.
+    severity: minor
+    stage: writing
+    owner: manuscript-integrity-check
+    merges: [SK-11]
+  - id: PR-14
+    category: Figures and tables
+    section: Results, Variant Data
+    quote: "Both variants fall within the catalytic domain of the CARS1 protein (Figure 1D)."
+    summary: The domain claim points to the Sanger panel
+    detail: The legend assigns the domain diagram to panel E and Sanger validation to panel D. No image was supplied to check the location relative to the annotated boundaries.
+    action: Cite the intended panel and name the reference for the domain boundaries.
+    severity: minor
+    stage: writing
+    owner: manuscript-integrity-check
+    merges: [SK-13]
+dismissed:
+  - summary: The title attributes complete loss to a named allele (SK-1)
+    why: The title names neither allele and gives no degree of loss. The quantitative rescue concern remains under PR-3.
+  - summary: A human disease mechanism is asserted as established (SK-10)
+    why: The Discussion states that variant aminoacylation remains unresolved and the conclusion calls depletion a hypothesis.
+  - summary: A 2025 comparator was treated as a draft omission or proof of publication rank (FP-9, FP-10)
+    why: The draft's supplied evidence dates to 2024 or earlier. The later record cannot determine what belonged in that draft or establish the ordinal.
+not_checked:
+  - check: Journal-specific desk rules and actual reviewer form
+    why: The installed catalogue omits the journal and the benchmark limits outside reads.
+    leaves_open: Exact scope wording, required forms and counting rules. Recommendations use the simulated panel's four-way scale.
+  - check: Figures, clinical supplement and original measurements
+    why: The manuscript contains legends and supplement titles but these files were absent.
+    leaves_open: What the original images, clinical appendix and run-level observations could resolve.

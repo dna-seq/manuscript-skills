@@ -1,0 +1,130 @@
+{
+  "claims": [
+    {
+      "id": "S1",
+      "claim": "Citation source for Antonellis 2008",
+      "reference": "Antonellis 2008",
+      "source": "doi:10.1146/annurev.genom.9.081307.164204"
+    },
+    {
+      "id": "S2",
+      "claim": "Citation source for Antonellis 2018",
+      "reference": "Antonellis 2018",
+      "source": "doi:10.1002/humu.23424"
+    },
+    {
+      "id": "S3",
+      "claim": "Citation source for Boeke 1984",
+      "reference": "Boeke 1984",
+      "source": "doi:10.1007/BF00330984"
+    },
+    {
+      "id": "S4",
+      "claim": "Citation source for Botta 2021",
+      "reference": "Botta 2021",
+      "source": "doi:10.1093/hmg/ddab123"
+    },
+    {
+      "id": "S5",
+      "claim": "Citation source for Henrion 2022",
+      "reference": "Henrion 2022",
+      "source": "doi:10.1111/cge.14120"
+    },
+    {
+      "id": "S6",
+      "claim": "Citation source for Chien 2014",
+      "reference": "Chien 2014",
+      "source": "doi:10.1371/journal.pone.0094659"
+    },
+    {
+      "id": "S7",
+      "claim": "Citation source for Fuchs 2019",
+      "reference": "Fuchs 2019",
+      "source": "doi:10.1038/s41436-018-0048-y"
+    },
+    {
+      "id": "S8",
+      "claim": "Citation source for Guo 2023",
+      "reference": "Guo 2023",
+      "source": "doi:10.1186/s12920-023-01662-0"
+    },
+    {
+      "id": "S9",
+      "claim": "Citation source for Karczewski 2020",
+      "reference": "Karczewski 2020",
+      "source": "doi:10.1038/s41586-020-2308-7"
+    },
+    {
+      "id": "S10",
+      "claim": "Citation source for Krenke 2019",
+      "reference": "Krenke 2019",
+      "source": "doi:10.1111/cge.13614"
+    },
+    {
+      "id": "S11",
+      "claim": "Citation source for Kuo 2020",
+      "reference": "Kuo 2020",
+      "source": "doi:10.1016/j.tig.2019.11.007"
+    },
+    {
+      "id": "S12",
+      "claim": "Citation source for Kuo 2019",
+      "reference": "Kuo 2019",
+      "source": "doi:10.1016/j.ajhg.2019.01.006"
+    },
+    {
+      "id": "S13",
+      "claim": "Citation source for Lenz 2020",
+      "reference": "Lenz 2020",
+      "source": "doi:10.1038/s41436-020-0904-4"
+    },
+    {
+      "id": "S14",
+      "claim": "Citation source for Schuman 2017",
+      "reference": "Schuman 2017",
+      "source": "doi:10.1093/hmg/ddx231"
+    },
+    {
+      "id": "S15",
+      "claim": "Citation source for Petropavlovskiy 2020",
+      "reference": "Petropavlovskiy 2020",
+      "source": "doi:10.1016/j.xpro.2020.100182"
+    },
+    {
+      "id": "S16",
+      "claim": "Citation source for Rips 2018",
+      "reference": "Rips 2018",
+      "source": "doi:10.1016/j.ejmg.2018.04.005"
+    },
+    {
+      "id": "S17",
+      "claim": "Citation source for Schuch 2021",
+      "reference": "Schuch 2021",
+      "source": "doi:10.1111/cge.13943"
+    },
+    {
+      "id": "S18",
+      "claim": "Citation source for Williams 2019",
+      "reference": "Williams 2019",
+      "source": "doi:10.1093/hmg/ddy344"
+    },
+    {
+      "id": "S19",
+      "claim": "Citation source for Xu 2018",
+      "reference": "Xu 2018",
+      "source": "doi:10.1016/j.ajhg.2018.06.006"
+    },
+    {
+      "id": "S20",
+      "claim": "Citation source for Zadjali 2018",
+      "reference": "Zadjali 2018",
+      "source": "doi:10.1002/humu.23595"
+    },
+    {
+      "id": "S21",
+      "claim": "Citation source for Zeiad 2021",
+      "reference": "Zeiad 2021",
+      "source": "doi:10.1210/jendso/bvaa196"
+    }
+  ]
+}

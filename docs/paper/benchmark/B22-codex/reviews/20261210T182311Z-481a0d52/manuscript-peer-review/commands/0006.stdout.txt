@@ -1,0 +1,22 @@
+{
+  "workspace": "reviews/20261210T182311Z-481a0d52/manuscript-peer-review/defender",
+  "brief": "reviews/20261210T182311Z-481a0d52/manuscript-peer-review/briefs/defender.md",
+  "findings_to_answer": 36,
+  "ids": "reviews/20261210T182311Z-481a0d52/manuscript-peer-review/defence-ids.json",
+  "dropped_before_defence": {
+    "FP-9": "The comparator is dated 2025 and cannot fairly be treated as an omission in a draft with 2024 clinical follow-up and references through 2023.",
+    "FP-10": "Publication order cannot be inferred from a later comparator; the unsupported ordinal is independently retained under SK-11."
+  },
+  "files": [
+    "manuscript.md",
+    "figures/index.md",
+    "findings-to-answer.json"
+  ],
+  "left_out": {},
+  "replaced_ids": [],
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure S1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

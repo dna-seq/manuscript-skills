@@ -1,0 +1,298 @@
+{
+  "findings": [
+    {
+      "id": "EV-1",
+      "seat": "evidence-statistics",
+      "criterion": "C3",
+      "location": "Results, Functional Data, Figure 2B legend",
+      "quote": "Quantification of all replicates (one‐way ANOVA *p* < 0.0001) demonstrates decreased growth",
+      "concern": "The methods describe several colonies per experiment, three experimental replicates and normalization to wild type, but do not identify which observations entered the ANOVA or how shared control values were handled. Treating spots from one transformation or observations divided by the same wild-type value as independent could make the adjusted probabilities too small.",
+      "claim": "Figure 2B and Functional Data report adjusted p < 0.0001 for reduced complementation relative to wild type.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Provide the spot-to-colony, construct, transformation and plate mapping and the analysis inputs, degrees of freedom and contrasts. Account for the experimental hierarchy and any shared normalization, for example by showing within-run contrasts at the independent run level when groups were run together. Give effects and uncertainty across independent runs. If the design supports only descriptive inference, show each run and revise the significance claims.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: independent experimental runs determine the uncertainty of the complementation contrasts.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays",
+        "Methods, Yeast Spot Quantification",
+        "Results, Functional Data",
+        "Figure 2A–B legend"
+      ]
+    },
+    {
+      "id": "EV-2",
+      "seat": "evidence-statistics",
+      "criterion": "C3",
+      "location": "Results, Functional Data, citing Figure 2A–B",
+      "quote": "The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B), indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model.",
+      "concern": "The reported contrasts compare the variant with wild type and cannot distinguish weak rescue from an empty-vector-level result. Subtracting the empty-vector signal during image processing also leaves the variability of that assay floor unclear.",
+      "claim": "In this yeast assay, p.Arg370Trp has no detectable rescue above the empty-vector control.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Show the variant and empty-vector spot values before control subtraction across independent runs and state the detectable range of the assay, using the existing dilution series or time points if informative. A description of no detectable complementation under the tested conditions would suffice if residual rescue cannot be ruled out. Retaining a quantitative claim of negligible rescue would require a justified bound and precision sufficient to exclude more than that amount.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: the empty vector defines the experimental floor for a claim of absent rescue."
+    },
+    {
+      "id": "EV-3",
+      "seat": "evidence-statistics",
+      "criterion": "C2",
+      "location": "Methods, Yeast Complementation Assays",
+      "quote": "A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10 or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss of the maintenance vector (Boeke et al. 1984).",
+      "concern": "Equal volumes of saturated cultures can contain different numbers of viable cells. The reported method gives no matched inoculum or permissive growth comparison to show that starting cell abundance or baseline growth did not contribute to the spot-density contrasts.",
+      "claim": "Figure 2A–B and Results attribute lower spot growth to impaired rescue after selection against the maintenance plasmid.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Show existing evidence for comparable viable inocula and permissive growth under matched handling, or document matching if it was performed. If there are no such controls, show them in a repeat to retain the selection-specific attribution, or restrict the result to differences in spotted growth under the reported protocol and state the ambiguity.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: a spot-grown endpoint reflects starting cell input as well as growth during the assay.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays",
+        "Methods, Yeast Spot Quantification",
+        "Results, Functional Data",
+        "Figure 2A–B legend"
+      ]
+    },
+    {
+      "id": "EV-4",
+      "seat": "evidence-statistics",
+      "criterion": "C4",
+      "location": "Abstract, Results, and Discussion, opening paragraph",
+      "quote": "Yeast complementation assays showed that the p.Arg341His variant has a hypomorphic effect and that the p.Arg370Trp variant causes a complete loss‐of‐function effect.",
+      "concern": "The yeast assay measures rescue by each human construct, which depends on protein abundance and function in yeast. The variable fibroblast result compares cells carrying both variants with control cells and cannot establish the intrinsic aminoacylation activity of p.Arg370Trp.",
+      "claim": "The unqualified complete loss of CARS1 function for p.Arg370Trp in the Abstract and Discussion.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Carry the model and endpoint qualification into the Abstract and Discussion, and describe aminoacylation loss as a hypothesis. If the authors retain a claim of abolished intrinsic activity, allele-specific aminoacylation measurements at known protein abundance and with a stated detection limit would address it.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: complementation and allele-specific catalytic activity are different endpoints."
+    },
+    {
+      "id": "EV-5",
+      "seat": "evidence-statistics",
+      "criterion": "C3",
+      "location": "Results, Functional Data, citing Figure S1",
+      "quote": "GARS1 activity, determined simultaneously, was similar to the control activity (80% of control) (Figure S1).",
+      "concern": "The text gives one control cell line in Methods and refers to controls in Results, without saying how many independent control lines or lysate preparations contributed to the percentages. It is therefore unclear whether the patient–control contrast and its variability reflect independent preparations, within-lysate measurements or between-line differences.",
+      "claim": "Functional Data and Figure S1 suggest lower patient CARS1 activity alongside relatively preserved GARS1 activity.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Identify the lines and independent preparations, distinguish technical repeats, and give preparation-level CARS1 and GARS1 values with the denominators for both percentages. Clarify whether 37% is remaining activity or a decrease, and give the uncertainty and analysis behind the stated null result. If the comparison is limited to one patient line and one control line, present it as a descriptive comparison of those lines and qualify the 80% GARS1 observation accordingly.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: line identity and repeat structure determine what the patient–control enzyme contrast can support.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Enzyme Analysis",
+        "Results, Functional Data",
+        "Discussion, opening paragraph",
+        "Supporting information, Figure S1 legend",
+        "figures/index.md (Figure S1 image unavailable)"
+      ]
+    },
+    {
+      "id": "EV-6",
+      "seat": "evidence-statistics",
+      "criterion": "C5",
+      "location": "Methods, Enzyme Analysis",
+      "quote": "assays were performed at 37°C in reaction buffer (50 mmol/L Tris buffer [pH 7.5], 12 mmol/L MgCl, 25 mol/L KCl)",
+      "concern": "The stated 25 mol/L KCl cannot be a final concentration in this aqueous assay. The actual ionic conditions are needed to reproduce the activity measurements.",
+      "claim": "The fibroblast activity comparison in Functional Data and Figure S1.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Check the source protocol or lab record and give the actual final KCl concentration used in the assay.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: the final buffer composition is a required input for repeating the activity assay.",
+      "group": "Fibroblast enzyme-assay recipe"
+    },
+    {
+      "id": "EV-7",
+      "seat": "evidence-statistics",
+      "criterion": "C5",
+      "location": "Methods, Enzyme Analysis",
+      "quote": "ammonia was added to release [^13^C4, ^15^N] cysteine and [D2] glycine from tRNA molecules.",
+      "concern": "Cysteine contains three carbon atoms, so the four-carbon isotope label printed for cysteine does not identify a usable tracer for repeating the CARS1 measurement.",
+      "claim": "The LC–MS/MS measurement underlying the reported patient CARS1 activity in Figure S1.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Verify the reagent and acquisition records and specify the cysteine isotopologue and the monitored LC–MS/MS transitions used to identify and quantify it.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: the isotope identity determines which molecular signal the assay counts.",
+      "group": "Fibroblast enzyme-assay recipe"
+    },
+    {
+      "id": "EV-8",
+      "seat": "evidence-statistics",
+      "criterion": "C1",
+      "location": "Abstract, Conclusion, and Discussion, Table 2 and concluding paragraph",
+      "quote": "This study expands both the clinical and genotypic heterogeneity of *CARS1*‐associated disease.",
+      "concern": "One affected proband can document additional features in a person carrying the variants. Table 2 shows that some features, such as hypothyroidism, occur in disorders involving other synthetases, which does not establish that they arise from CARS1 dysfunction in this patient.",
+      "claim": "This patient establishes an expansion of the CARS1-associated phenotype.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Identify the features that overlap previously reported CARS1 cases and designate the additional findings as observed in the proband with uncertain attribution. If retaining a claim that particular findings are manifestations of CARS1 disease, supply evidence that separates that attribution from plausible alternatives.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "module: human data and clinical claims, Generalisation, Who was studied and do the conclusions stay within that?"
+    },
+    {
+      "id": "EV-9",
+      "seat": "evidence-statistics",
+      "criterion": "C1",
+      "location": "Abstract, Conclusion, and Results, Variant Data",
+      "quote": "This study is the second report of pathogenic *CARS1* variants and expands the allelic and phenotypic heterogeneity of *CARS1*‐associated disease.",
+      "concern": "The observed phase, rarity, phenotype overlap and yeast results make the two variants plausible candidates, but the manuscript does not explain the evidence used to reach a clinical pathogenicity conclusion for the newly described allele. In particular, the exome account gives no candidate-selection or differential-diagnosis assessment that would let the reader judge the strength of the case-level attribution.",
+      "claim": "The newly described p.Arg370Trp allele is pathogenic in the compound-heterozygous clinical case.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Set out the variant-level interpretation and case-level reasoning, including how plausible competing exome findings were evaluated to the extent the data allow. If the evidence does not establish clinical pathogenicity, describe the allele as a candidate and state the genetic and functional evidence in support.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "module: genomics, Variant interpretation, Are pathogenic and observed phenotypes distinguished from predicted effects and classifications?",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Exome Sequencing",
+        "Methods, Sanger Sequencing",
+        "Results, Variant Data and Table 1",
+        "Results, Functional Data",
+        "Discussion"
+      ]
+    },
+    {
+      "id": "EV-10",
+      "seat": "evidence-statistics",
+      "criterion": "C5",
+      "location": "Methods, Yeast Complementation Assays, and Figure 2A–B legend",
+      "quote": "Representative yeast complementation data from three separate transformations showing yeast transformed with the pYY1 yeast expression construct containing either no insert, wild‐type *CARS1*, p.Arg341His *CARS1*, or one of two independently generated p.Arg370Trp *CARS1* constructs.",
+      "concern": "Methods state that two independently generated constructs were tested for each variant, but the figure legend identifies two constructs only for p.Arg370Trp and describes one p.Arg341His contrast. The reader cannot tell whether the p.Arg341His estimate pools two independently generated constructs or repeats one construct across transformations.",
+      "claim": "The p.Arg341His rescue result was independently checked at the construct level as described in Methods.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "change_my_mind": "Identify the constructs used in each transformation, state whether the p.Arg341His values pool constructs and show the mapping to the plotted groups, or correct the stated number of independent constructs. A new clone is unnecessary if the reported claim is limited to the experimental construct and its transformation replicates.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: construct replication and transformation replication probe different sources of variation."
+    },
+    {
+      "id": "EV-11",
+      "seat": "evidence-statistics",
+      "criterion": "C5",
+      "location": "Results, Variant Data, and Table 1",
+      "quote": "The frequency of these variants in the general population was assessed using the gnomAD database (Table 1) (Karczewski et al. 2020).",
+      "concern": "The reference does not identify the release or subset queried, and the two allele-number denominators differ substantially. Without the release and the matching variant records, the rarity and zero-homozygote results used in interpretation cannot be reproduced from the table.",
+      "claim": "Table 1 reports low allele frequencies and no homozygotes in the queried population data.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "Give the gnomAD release and data subset used for each row, with build-specific alleles or stable record identifiers, and give the versioned transcript for the listed coding changes. Explain the differing allele numbers if the rows used different subsets.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "module: genomics, Reference and annotation versions, and Identifiers, HGVS transcript with version.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Exome Sequencing and Multiple‐Species Alignment",
+        "Results, Variant Data and Table 1",
+        "References, Karczewski et al."
+      ]
+    },
+    {
+      "id": "EV-12",
+      "seat": "evidence-statistics",
+      "criterion": "C1",
+      "location": "Discussion, phenotype comparison paragraph",
+      "quote": "In addition, further investigation is required into why the brittle hair phenotype currently remains unique to *CARS1* patients.",
+      "concern": "The same paragraph says brittle hair has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy. As written, the inference of specificity conflicts with the phenotype comparison presented in the manuscript.",
+      "claim": "Brittle hair is specific to patients with CARS1 variants.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Describe brittle hair as a shared feature. If the intended claim concerns a distinct hair phenotype or a narrower comparator group, define it and show how the reported comparisons support it.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: the stated comparator set must support an inference of clinical specificity."
+    },
+    {
+      "id": "EV-13",
+      "seat": "evidence-statistics",
+      "criterion": "C5",
+      "location": "Methods, Yeast Spot Quantification",
+      "quote": "Image brightness was adjusted using brightness/contrast set to “auto.”",
+      "concern": "The workflow does not say whether automatic contrast was display-only or applied to pixels subsequently measured. If pixel values were rescaled separately across images, wild-type normalization need not restore comparability of growth estimates.",
+      "claim": "Relative spot densitometry in Figure 2B measures growth on a comparable scale across conditions and runs.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "change_my_mind": "Specify which image data were measured and how the background, empty-vector and wild-type references were matched to each spot. Provide the original images and spot-level values or equivalent source data to regenerate the panel. If rescaling altered measured pixels across images, repeat the quantification on consistently processed originals.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: reproducible quantitative imaging requires knowing which pixel intensities were used.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Yeast Spot Quantification",
+        "Results, Functional Data",
+        "Figure 2A–B legend",
+        "figures/index.md (Figure 2 image unavailable)"
+      ]
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "evidence-statistics",
+      "location": "Results, Variant Data",
+      "quote": "Sequencing of the parents revealed that the mother is heterozygous for the c.1022G>A allele and the father is heterozygous for the c.1108C>T allele.",
+      "note": "The parental results support phase in trans in the proband and are informative for the recessive case interpretation."
+    },
+    {
+      "seat": "evidence-statistics",
+      "location": "Results, Functional Data",
+      "quote": "Yeast transformed with an empty plasmid did not grow, confirming that *CRS1* is an essential gene. Wild‐type human *CARS1* supported yeast growth, indicating that human *CARS1* is able to complement the loss of yeast *CRS1*.",
+      "note": "The empty vector provides a negative control and wild-type human CARS1 demonstrates that rescue is possible in this yeast system."
+    },
+    {
+      "seat": "evidence-statistics",
+      "location": "Figure 2A legend",
+      "quote": "Representative yeast complementation data from three separate transformations showing yeast transformed with the pYY1 yeast expression construct containing either no insert, wild‐type *CARS1*, p.Arg341His *CARS1*, or one of two independently generated p.Arg370Trp *CARS1* constructs.",
+      "note": "Independent generation of two p.Arg370Trp constructs helps guard against a result specific to a single cloning event, and the legend identifies three transformations."
+    },
+    {
+      "seat": "evidence-statistics",
+      "location": "Methods, Enzyme Analysis",
+      "quote": "In addition, GARS1 activity was simultaneously measured as an internal control.",
+      "note": "The parallel activity measurement can help distinguish a CARS1-specific signal from broader differences in the lysates or assay."
+    },
+    {
+      "seat": "evidence-statistics",
+      "location": "Discussion, opening paragraph",
+      "quote": "Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation.",
+      "note": "The Discussion acknowledges the unresolved biochemical question after reporting the nonsignificant fibroblast comparison."
+    }
+  ],
+  "report": {
+    "seat": "evidence-statistics",
+    "summary": "This Clinical Report describes a child with a multisystem presentation and two rare CARS1 missense variants inherited from different parents. The clinical overlap and parental segregation support a CARS1-associated diagnosis, and yeast complementation provides functional evidence for both alleles. The magnitude and precision of the yeast growth contrasts are difficult to judge from the reported analysis, and the fibroblast data leave the effect on human aminoacylation unresolved. The case is informative if the authors make the assay evidence auditable and qualify the clinical interpretation of the new allele and the additional phenotypes.",
+    "recommendations": [
+      {
+        "venue": "Molecular Genetics & Genomic Medicine",
+        "recommendation": "major-revision",
+        "reason": "The case and functional observations warrant revision as a Clinical Report. The yeast analysis needs to show how the independent runs and controls support the effects, and the interpretation of the fibroblast results, the new allele and the added phenotypes needs to match the available evidence.",
+        "rests_on": [
+          "EV-1",
+          "EV-2",
+          "EV-3",
+          "EV-4",
+          "EV-5",
+          "EV-6",
+          "EV-7",
+          "EV-8",
+          "EV-9"
+        ]
+      }
+    ]
+  }
+}

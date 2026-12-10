@@ -1,0 +1,24 @@
+# Sources read for the claims
+
+- **doi:10.1146/annurev.genom.9.081307.164204** (S1): abstract, 850 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1146_annurev.genom.9.081307.164204.txt`
+- **doi:10.1002/humu.23424** (S2): abstract, 1587 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1002_humu.23424.txt`
+- **doi:10.1007/BF00330984** (S3): abstract, 587 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1007_BF00330984.txt`
+- **doi:10.1093/hmg/ddab123** (S4): abstract, 1471 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1093_hmg_ddab123.txt`
+- **doi:10.1111/cge.14120** (S5): abstract, 846 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1111_cge.14120.txt`
+- **doi:10.1371/journal.pone.0094659** (S6): abstract, 1281 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1371_journal.pone.0094659.txt`
+- **doi:10.1038/s41436-018-0048-y** (S7): full text, 35487 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1038_s41436-018-0048-y.txt`
+- **doi:10.1186/s12920-023-01662-0** (S8): abstract, 1528 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1186_s12920-023-01662-0.txt`
+- **doi:10.1038/s41586-020-2308-7** (S9): abstract, 1265 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1038_s41586-020-2308-7.txt`
+- **doi:10.1111/cge.13614** (S10): abstract, 1363 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1111_cge.13614.txt`
+- **doi:10.1016/j.tig.2019.11.007** (S11): abstract, 1051 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1016_j.tig.2019.11.007.txt`
+- **doi:10.1016/j.ajhg.2019.01.006** (S12): abstract, 1949 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt`
+- **doi:10.1038/s41436-020-0904-4** (S13): abstract, 1623 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1038_s41436-020-0904-4.txt`
+- **doi:10.1093/hmg/ddx231** (S14): abstract, 1452 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1093_hmg_ddx231.txt`
+- **doi:10.1016/j.xpro.2020.100182** (S15): abstract, 720 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1016_j.xpro.2020.100182.txt`
+- **doi:10.1016/j.ejmg.2018.04.005** (S16): abstract, 1581 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1016_j.ejmg.2018.04.005.txt`
+- **doi:10.1111/cge.13943** (S17): abstract, 1436 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1111_cge.13943.txt`
+- **doi:10.1093/hmg/ddy344** (S18): abstract, 1825 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1093_hmg_ddy344.txt`
+- **doi:10.1016/j.ajhg.2018.06.006** (S19): abstract, 1659 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1016_j.ajhg.2018.06.006.txt`
+- **doi:10.1002/humu.23595** (S20): abstract, 1187 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1002_humu.23595.txt`
+- **doi:10.1210/jendso/bvaa196** (S21): full text, 23328 characters, in `reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/sources/doi_10.1210_jendso_bvaa196.txt`
+

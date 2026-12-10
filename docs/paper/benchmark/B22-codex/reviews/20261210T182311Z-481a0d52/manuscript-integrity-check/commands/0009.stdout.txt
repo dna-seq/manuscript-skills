@@ -1,0 +1,100 @@
+# Wiley (publisher default): checklist for adapting a manuscript
+
+- **Publisher:** Wiley
+- **Journal impact factor:** not recorded
+- **Access:** not recorded
+- **Fields:** not recorded
+- **Article types:** not recorded
+- **How this entry was checked:** checked against the journal's own pages. The AI policy was last read on 2026-10-15.
+- **Author guidelines:** https://authorservices.wiley.com/ethics-guidelines/index.html
+- **AI policy page:** https://www.wiley.com/en-gb/publish/article/ai-guidelines/
+
+## AI policy
+
+**AI-policy work:** 2 points (moderate). AI help is allowed if declared; only explicitly recorded exemptions apply (1 point). It asks for the prompts on request and records of AI use kept in case the journal asks for them (1 point). It also lists extra work (1 point): "AI tools whose terms claim rights over or train on the submission may not be used". It also lists "AI-written analysis scripts, software pipelines or models disclosed in Methods with version and date", the same record keeping, counted once above. It says declared AI use does not count against the paper (minus 1 point).
+
+- **If AI corrected the spelling, grammar or clarity of text the authors wrote** (AI use "polish"): Allowed; the recorded disclosure exemptions are: spelling, grammar and general editing, word choice and rephrasing awkward sentences, conciseness, formatting citations and references, code debugging, code style, code documentation and summaries read only for the author's own understanding. Apply only an exemption that covers this use.
+- **If AI substantially reworded or restructured text the authors wrote** (AI use "revision"): Allowed; declare it.
+- **If AI wrote new sentences or sections** (AI use "drafting"): Allowed; declare it.
+- **If what AI did to the text has not been established** (AI use "unknown"): Allowed; declare it. The recorded disclosure exemptions are: spelling, grammar and general editing, word choice and rephrasing awkward sentences, conciseness, formatting citations and references, code debugging, code style, code documentation and summaries read only for the author's own understanding; whether one covers this paper depends on what AI did to the text.
+- **What AI may do in the writing:** AI help is allowed if declared; only explicitly recorded exemptions apply.
+- **Uses that need no declaration:** spelling, grammar and general editing, word choice and rephrasing awkward sentences, conciseness, formatting citations and references, code debugging, code style, code documentation, summaries read only for the author's own understanding.
+- **Prompts:** given on request.
+- **Screening for AI text:** plagiarism and paper-mill checks, with no AI-text detector named (Research Exchange uses AI to flag plagiarism, image manipulation and other integrity issues; Imagetwin image screening, which detects AI-generated image content, rolling out from life sciences (press release 26 May 2026); no AI-text detector named).
+- **Whether declared AI use counts against the paper:** the page says it does not.
+- **Reviewers and AI tools:** reviewers may not use AI tools.
+- **AI in images and figures** (not counted in the points):
+  - [ ] any AI-generated or AI-edited visual disclosed in the caption
+  - [ ] no AI-edited photographs and no AI factual or evidential images
+
+## Now that the journal is chosen
+
+These can be done on the current draft.
+
+- [ ] Length: not researched; read the live page.
+- Abstract headings:
+  - Not researched; read the live page.
+- Required sections (add the headings now; their final contents may wait for the last stage):
+  - Not researched; read the live page.
+- Other rules the editors check on arrival:
+  - Not researched; read the live page.
+- Rules of the author guidelines for the first submission: not researched; read the live page.
+
+## At the end, once the code, data and results are final
+
+These wait until the software version, data and results will not change again; done earlier, they have to be done twice.
+
+- Software and availability (archived release, its DOI and the versions quoted in the paper):
+  - Not researched; read the live page.
+- The AI-use statement goes in:
+  - [ ] at submission
+  - [ ] Acknowledgments (drafting, editing, translation, formatting)
+  - [ ] Methods (methodology, data collection or analysis, literature review, code development)
+- and states:
+  - [ ] tool name and version
+  - [ ] date or year of use
+  - [ ] the tool's role
+  - [ ] sections where used (recommended for Acknowledgments)
+  - [ ] author's role in directing and reviewing the output
+  - [ ] privacy compliance for sensitive or human-subject data (Methods)
+- Extra work this journal asks for about AI:
+  - [ ] AI-written analysis scripts, software pipelines or models disclosed in Methods with version and date
+  - [ ] AI tools whose terms claim rights over or train on the submission may not be used
+- Penalties the journal states: disclosure requested during peer review or after publication if missing, fabricated citations may warrant rejection, editor decides whether a given AI use is permissible.
+
+## What can and cannot be verified
+
+Apply the current rules for the article type, including its exemptions.
+
+- Visible in the files you supply: counts, headings, the required statements and where they sit, links.
+- Testable with the materials: whether references support the claims, and whether deposited code and data exist and run.
+- Known only to the authors: which tools were actually used, the drafting history, complete logs and human oversight.
+- Up to the editors: how the policy is interpreted, whether text is attributed to AI, and what screening finds.
+
+A conflict with the policy is the authors' decision; these checks are advice.
+
+## Policy pages (to re-read them: `policy_watch.py check --venue wiley`)
+
+- https://www.wiley.com/en-gb/publish/article/ai-guidelines/ was read on 2026-10-15 with a plain download; 318 of its passages mention AI.
+- https://authorservices.wiley.com/ethics-guidelines/index.html was read on 2026-10-15 with a plain download; 18 of its passages mention AI.
+- https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Bolsters-Research-Integrity-Efforts-with-Imagetwins-Enhanced-Image-Screening/default.aspx has not yet been read by the policy watcher. The last attempt, on 2026-10-15, could not read it: plain download: blocked (HTTP 403); headless browser: blocked (challenge page); Internet Archive: no archived copy.
+
+## Notes from the catalogue
+
+Ethics page 'Last updated: July 2026'; the AI-guidelines page shows no date. Reviewers may use AI only on their own report text (organise, polish, translate), with disclosure to the editor.
+
+## Selection profile
+
+A missing field has not been researched; it does not mean the journal has no rule.
+
+- **Validation requirements:** not researched.
+- **What it declines or sends to another server:** not researched.
+- **Study designs it excludes:** not researched.
+- **Open science and open source:** not researched.
+- **Editorial profile:** not researched.
+- **Review times:** not researched.
+- **Publication costs:** not researched.
+- **What the journal asks its referees:** not researched.
+- **Figure rules:** not researched.
+
+Abbreviations: DOI, digital object identifier.

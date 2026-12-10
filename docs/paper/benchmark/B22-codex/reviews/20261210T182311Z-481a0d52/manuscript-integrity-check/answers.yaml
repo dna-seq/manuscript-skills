@@ -1,0 +1,10 @@
+answers:
+  - {id: PR-8, from: manuscript-peer-review, answer: proposed, records: [IC-4, IC-16]}
+  - {id: PR-11, from: manuscript-peer-review, answer: proposed, records: [IC-8]}
+  - {id: PR-12, from: manuscript-peer-review, answer: proposed, records: [IC-9]}
+  - {id: PR-13, from: manuscript-peer-review, answer: proposed, records: [IC-14]}
+  - {id: PR-14, from: manuscript-peer-review, answer: proposed, records: [IC-7]}
+not_checked:
+  - check: Confirmation of each supporting reference in the multi-citation phenotype table
+    why: Full clinical text was unavailable for several cited sources. The Krenke abstract did not settle the dyslipidemia cell, and source scope is recorded in the claim ledger.
+    leaves_open: Exact case-level provenance for some table entries.

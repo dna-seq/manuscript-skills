@@ -1,0 +1,24 @@
+A1	1	confirmed	charge tRNA|attach amino acids	Enzyme function is stated in the abstract.
+A2	11	confirmed	37 ARS genes encoded	The figure is corroborated by the later cited review; the 2008 abstract available here does not give the total.
+A3	11	partial	34 of the 37 ARS loci	The cited source counts 34 recessive loci, not all 37.
+A4	14	partial	vast majority of these mutations	The cited review says most tested recessive mutations have loss-of-function effects.
+A5	12	confirmed	a multi-system, recessive disease that includes microcephaly	The prior clinical report describes the phenotype and genetic association.
+A8	12	partial	we developed a yeast complementation assay	The earlier work supports the design, not all modifications in the present study.
+A9	6	partial	test plasmid that carries the gene of interest and a LEU2 marker	The source describes a LEU2 plasmid in a related assay but the accessible text does not name pYY1.
+A10	12	partial	human CARS, which was reported to rescue	The prior report describes construction and testing of human CARS variants but does not establish that the specific current construct was carried forward.
+A11	12	partial	on a URA3-bearing maintenance vector	The deletion and selection design are documented; the precise vector identifier is not locatable in the accessible article text.
+A12	3	confirmed	5-fluoro-orotic acid	The source supports the URA3/5-FOA selection principle; 0.1% is this draft's reported concentration.
+A13	15	confirmed	rolling ball diameter to the diameter	The protocol supports the general imaging approach, including a same-plate control. The authors should state deviations and pixel processing explicitly.
+A14	9	partial	125,748 whole-exome and 15,708 whole-genome	This article supports database provenance only. Its named sample total can supply at most 282,912 diploid alleles per autosomal position. The manuscript's later or differently scoped allele totals need their actual source records.
+A15	12	partial	70% reduction for subject	The earlier subjects had approximate 70%, 80% and 40% reductions. The manuscript's ambiguous 37% cannot be matched to a prior value.
+A16	12	confirmed	on a URA3-bearing maintenance vector	The earlier source describes the deleted yeast strain and complementation design.
+A17	12	confirmed	were associated with severely reduced but not ablated yeast cell growth	The earlier source reports the reduced rescue and direct biochemical testing of Arg341His.
+A18	12	partial	resulted in a 50% reduction in activity	The citation supports Arg341His; Arg370Trp is this draft's new yeast result and the cited paper gives no evidence for that allele.
+A19	4	confirmed	responsible for TTD|brittle hair and nails	Botta et al. link the relevant ARS genes to trichothiodystrophy and hair findings; the prior CARS paper independently documents brittle hair.
+A20	12	confirmed	developmental delay, mild spastic ataxia	The earlier clinical case series documents the reported phenotypes across individuals.
+A21	10	blocked		The cited abstract reports liver dysfunction and cholesterol pneumonitis but does not establish a serum dyslipidemia finding; full detail unavailable.
+A22	2	partial	elevated liver transaminases	Direct support confirmed for several cells. The Krenke abstract gives liver dysfunction generically and the Lenz abstract mainly gives liver failure, so these excerpts do not settle every cell.
+A23	8	partial	neurodevelopmental delay, failure to thrive, and hypoalbuminemia	Several gene and case pairs are documented, including FARSA, FARSB, MARS1, YARS1 and KARS1. Some cited sources lack accessible detailed clinical results.
+A24	18	confirmed	persistent hypoglycemia treated	Antonellis, Fuchs and the YARS1 sources document hypoglycemia in the relevant cases.
+A25	21	confirmed	was diagnosed with primary hypothyroidism	The cited Guo, Xu, Rips and Zeiad reports document hypothyroidism. The Krenke citation alone could not be verified in detail.
+O1	12	confirmed	The reaction was terminated with trichloroacetic acid	Verbatim method text and the same unusual formulation appear in the older CARS1 report; the current method paragraph has no attribution.

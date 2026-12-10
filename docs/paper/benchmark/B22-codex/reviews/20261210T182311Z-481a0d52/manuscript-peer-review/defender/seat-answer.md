@@ -1,0 +1,1 @@
+[defence.json](/tmp/manuscript-seat-1aa9x5gz/workspace/defence.json) contains one outcome for each of the 36 concerns, in the supplied order. I verified every included quote against the manuscript. The supplied figure material contained legends only.

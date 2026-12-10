@@ -1,0 +1,29 @@
+groups:
+  Variant classification:
+    {findings: [EV-9, SK-5, FP-8], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast experimental unit:
+    {findings: [EV-1, EV-10, SK-3, FP-5], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast rescue floor:
+    {findings: [EV-2, FP-6], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast inoculum and permissive growth:
+    {findings: [EV-3, FP-7], severity: major, triage: substance, stage: now, route: author-required, cost: unknown}
+  Yeast pixel processing:
+    {findings: [EV-13, FP-4], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast result mechanism:
+    {findings: [SK-2], severity: optional, triage: misread-risk, stage: writing, route: fixable-in-text, placement: with-claim, cost: text}
+  Fibroblast assay reporting:
+    {findings: [EV-5, SK-6, FP-1], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Fibroblast assay recipe:
+    {findings: [EV-6, EV-7, SK-7, SK-8, FP-2, FP-3], severity: major, triage: substance, stage: now, route: fixable-in-text, placement: methods, hand_to: manuscript-integrity-check, cost: text}
+  New traits:
+    {findings: [EV-8, SK-9], severity: major, triage: substance, stage: now, route: author-required, cost: unknown}
+  Head size:
+    {findings: [FP-12], severity: major, triage: substance, stage: now, route: author-required, cost: unknown}
+  Variant reference:
+    {findings: [EV-11, SK-4], severity: optional, triage: substance, stage: now, route: fixable-in-text, placement: methods, hand_to: manuscript-integrity-check, cost: text}
+  Brittle hair specificity:
+    {findings: [EV-12, SK-12, FP-11], severity: major, triage: substance, stage: now, route: fixable-in-text, placement: with-claim, hand_to: manuscript-integrity-check, cost: text}
+  Publication rank:
+    {findings: [SK-11], severity: optional, triage: misread-risk, stage: writing, route: fixable-in-text, placement: with-claim, hand_to: manuscript-integrity-check, cost: text}
+  Domain panel:
+    {findings: [SK-13], severity: optional, triage: polish, stage: writing, route: fixable-in-text, placement: with-claim, hand_to: manuscript-integrity-check, cost: text}
