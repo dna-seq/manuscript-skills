@@ -403,6 +403,24 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   reads each source into the cache and says which file holds its text, before any passage is copied (R14). guard.py's
   `--summary` shows a raised claim beside a body sentence only when one is about the same thing, else says none
   does (`body_sentence: null`; the dashboard's ladder tooltip too) (R6). Tests: `tests/test_rm7.py`.
+- **What the benchmark runs taught (0.80.0, RM8).** Blind runs on eLife reviewed preprints, scored against the
+  real referees (`docs/paper/benchmark/*/score.md`, misses sorted into taste, field knowledge and gaps in
+  `misses.md`, each run's `retro/`). The default panel is now the main seat, the skeptic and the **practitioner**, a
+  scientist of the paper's own field (prefix FP); the champion moved to the five-seat panel (D10). Seats have no
+  network, so `workspaces.py literature` searches Europe PMC on the paper's topic first (leaving out the paper and any
+  text about it) and `seats --literature practitioner=FILE` puts it in that seat's workspace only. The seats ask
+  general questions drawn from the misses (the setup of each compared method, an untested difference between groups,
+  an unreplicated follow-up, an explanation tested on every case of its cause, confounding in every analysis, what a
+  new metric adds, a material of the experiment as a confound, one name for two things). Scripts: `stage_findings.py`
+  checks before writing and `add` appends one finding at a time (several items files allowed); `support.py` falls
+  back to NCBI's PMC service, fetches concurrently within a per-source budget and unescapes entities;
+  `sample_claims.py --all`; `workspaces.py adjudicate` refuses bad values, `--draft-decisions`, `--reference`
+  (reference-check findings on a concern's sentence); `check_findings.py --resolve-prior`; `scan.py --online`
+  concurrent with `--retry-unanswered`, uniform reference styles said once, DataCite records out of the retraction
+  check; `models.py` shows a child CLI's error and gives a Codex seat its own `CODEX_HOME`, so seats start inside
+  Codex's sandbox; `merge` strips `.2`/`@codex`; smaller false alarms in `number_check.py`, `section_roles.py`,
+  `check_availability.py`, `style_profile.py`, `guard.py --summary`. Skill texts carry no history (D8); retro fixes
+  cover the class of mistake (D9). Tests: `tests/test_benchmark_runs.py` and the scripts' own test files.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
