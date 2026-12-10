@@ -1,0 +1,101 @@
+summary: >-
+  A complete run of three stages on a database-resource preprint, 56 minutes with a five-minute pause for the
+  account's usage limit. What hurt most: three referee seats lost to that limit with no reason shown, two adjudication
+  failures (a cost vocabulary the text does not name, a dropped finding left live), and steps of the reference check
+  done by hand (the skeptic's workspace, the outcome counts).
+defects:
+  - id: R1
+    kind: failed
+    cost: time
+    owner: skills/manuscript-other-models/scripts/models.py
+    what: >-
+      All three seats stopped after about 87 seconds on the account's usage limit (HTTP 429); models.py printed only
+      "Seat finished: failed", and the reason sat in the session's JSON output.
+    evidence: [G11, G14, G15, G16]
+    fix: >-
+      Read a usage or rate limit from the CLI's own output (429, usage_limit_reached, "hit your limit") and report it
+      as status limited, with the reset time the CLI gives, so the coordinator waits and reruns rather than reading a
+      seat's failure.
+  - id: R2
+    kind: unclear-instruction
+    cost: time
+    owner: manuscript-peer-review
+    what: >-
+      adjudicate refused every group's cost, an enum (text, reanalysis, new-data, unknown), while adjudication.md asks
+      for the cost in plain terms.
+    evidence: [G10, G41]
+    fix: adjudication.md names the four values beside its plain-words guidance, and adjudicate's refusal lists them.
+  - id: R3
+    kind: failed
+    cost: wrong result
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    what: >-
+      A finding dropped with defender --drop stayed live (to_judge), because adjudicated() set route only when the
+      seat had proposed none.
+    evidence: [G42]
+    fix: A finding dropped before the defence gets route dropped whatever the seat proposed, and its drop reason.
+  - id: R4
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: >-
+      The reference check's skeptic needed a workspace and brief written by hand (claim-support.md gives its rules but
+      no builder), and the report's outcome counts were counted by hand and got wrong.
+    evidence: [G20, G21, G37, G38, G39]
+    fix: >-
+      A command that builds the skeptic's workspace and fills its brief from claim-support.md, and support.py
+      printing the outcome counts (supported, partly, not supported, unsettled) for the report to quote.
+  - id: R5
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-reporting-check/scripts/check_availability.py
+    what: >-
+      The availability check said nothing needed to change while the paper's own new datasets had no accession; it
+      cannot see data that have no identifier.
+    evidence: [G3, G32]
+    fix: >-
+      When the paper says it generated data (in-house cohorts, new sequencing, "our own" samples), the availability
+      statement must name where they are; data generated with no repository named is a finding.
+  - id: R6
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: A numbered reference entry never cited in the text (reference 33 of 33) went unreported.
+    evidence: [G29]
+    fix: List numbered reference entries the text never cites, and citations to numbers the list lacks.
+  - id: R7
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-prose-edit/scripts/guard.py
+    what: >-
+      The summary check matched the Abstract's claims about the LLM layer and the API to body sentences that restate
+      them, so a claim no result tests passed as supported.
+    evidence: [G31]
+    fix: >-
+      A summary sentence matched only by body sentences outside the Results (Introduction, Discussion, the resource's
+      description) is listed as resting on no result.
+not_defects:
+  - {signal: G1, why: "The online scan's exit 3 is its readiness code for findings; it ran through."}
+  - {signal: G2, why: "number_check's exit 1 listed one design constant; a finding, not a failure."}
+  - {signal: G18, why: "support.py's exit 3 says sources stayed unread offline; the run then read them."}
+  - {signal: G5, why: "Overclaim words in a diagnostic context; list-only, rightly dismissed."}
+  - {signal: G6, why: "The scan's length note names the venue's limit; eLife's excludes Methods, as dismissed."}
+  - {signal: G7, why: "A stock phrase listed for the prose stages."}
+  - {signal: G8, why: "A resource's Abstract names its sample counts; the dismissal is right."}
+  - {signal: G9, why: "The script says what it cannot recompute; the agent recomputed and agreed."}
+  - {signal: G17, why: "A fair drop by the fairness filter: the studies postdate the submission."}
+  - {signal: G22, why: "Citing the model behind an interface is right; the dismissal is right."}
+  - {signal: G23, why: "Partly supported, read in context; the dismissal is right."}
+  - {signal: G13, why: "The first check named fixable fields; one rerun."}
+  - {signal: G24, why: "The authors' code copied into the run as evidence for the code-claims ledger."}
+  - {signal: G25, why: "As G24."}
+  - {signal: G26, why: "As G24."}
+  - {signal: G27, why: "As G24."}
+  - {signal: G28, why: "The host refused a fetch the benchmark's blindness rule also forbids."}
+  - {signal: G30, why: "As G9."}
+  - {signal: G33, why: "Sample counts from GEO for cited accessions: careful checking the skills ask for, by hand where no script exists yet."}
+  - {signal: G34, why: "The catalogue's eLife entry lacks an availability rule; the benchmark forbade reading the page."}
+  - {signal: G35, why: "Items files written as the contract says."}
+  - {signal: G36, why: "The benchmark forbade reading eLife's referee form; the database-resource main seat's remit given by hand is noted for a later fix."}
+  - {signal: G40, why: "A helper filling 52 verdicts; adjudicate --draft-decisions now drafts them."}
+  - {signal: G43, why: "The referees' reports are the coordinator's to write."}

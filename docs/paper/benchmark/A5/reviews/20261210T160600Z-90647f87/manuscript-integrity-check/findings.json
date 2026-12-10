@@ -1,0 +1,573 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "Claims and evidence",
+      "section": "Abstract; 2.2",
+      "quote": "Using MCM7 as a case study, dbGIST linked a resource-derived candidate to survival",
+      "summary": "How MCM7 was chosen from the resource is never stated.",
+      "detail": "The Abstract and Discussion call MCM7 a 'resource-derived candidate' and say dbGIST 'nominates' it, but no section says which screen, cohorts, criterion or ranking picked MCM7 out of the genes the resource holds. Section 2.2 only says it was 'selected' as 'a representative query gene'. Without the selection rule a reader cannot tell whether the cohorts that later 'corroborate' MCM7 were the ones used to pick it, so the associations in 2.2.1 cannot count as cross-dataset validation of a prioritisation.",
+      "action": "Say in Section 2.2 how MCM7 was chosen (the cohorts, the criterion, how many genes were ranked and where MCM7 fell) and which cohorts were not used for the choice; if it was picked from the literature, call it an illustrative query gene and drop 'resource-derived' and 'prioritization'.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "How MCM7 was chosen from the resource is never stated."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Claims and evidence",
+      "section": "2.2.1 Clinical associations",
+      "quote": "Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts",
+      "summary": "Figures show more cohorts than the text reports; the non-significant ones are unreported.",
+      "detail": "Figure 3C shows MCM7 by NIH risk in 'four independent transcriptomic cohorts' and the text reports three p-values; Figure 3E shows 'four transcriptomic cohorts' for metastatic status and the text reports three; Figure 3D shows 'two proteomic cohorts' and the text reports only ZZU-Cohort1. Reporting only the cohorts that reached p < 0.05 overstates the consistency the paper calls cross-dataset validation.",
+      "action": "Report every cohort shown in each panel, with its result whatever the p-value, its n per group and the test, and say how many cohorts were tested for each phenotype.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Figures show more cohorts than the text reports; the non-significant ones are unreported."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Numbers and statistics",
+      "section": "2.2.1 Clinical associations",
+      "quote": "(GSE21315: p = 0.036; GSE132542: p = 6e-06; E-MTAB-373: p = 8.7e-07)",
+      "summary": "Clinical-association p-values come with no n, test, effect size or correction.",
+      "detail": "Section 2.2.1 gives about fifteen p-values over many cohorts and phenotypes with no sample size per group, no named test (Methods say only 'paired or non-parametric procedures according to study design'), no effect size and no correction for the number of genes, cohorts and phenotypes tested. Some cohorts are very small: GEO lists 8 samples for GSE21315 and 16 for GSE47911 (looked up 2026-12-10).",
+      "action": "For each reported comparison give the cohort, the n per group, the test, an effect size with its interval and whether the p-value is adjusted; a table in the main text or the supplement can carry them.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Clinical-association p-values come with no n, test, effect size or correction."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Numbers and statistics",
+      "section": "2.2.1 Clinical associations; 4.5",
+      "quote": "high MCM7 expression was significantly associated with poorer overall survival (OS) and progression-free survival (PFS) (p = 0.011 and p = 0.0012, respectively)",
+      "summary": "Survival result rests on an unnamed cohort and an unstated, likely optimised cut-point.",
+      "detail": "The proteomic survival result names no cohort and gives no n, no hazard ratio, no interval and no adjustment for NIH risk or mitotic index, and the Methods say patients were split by 'cutpoint-based dichotomization' without saying how the cut-point was chosen. A cut-point chosen to minimise the log-rank p-value inflates significance, and MCM7 tracks proliferation, which NIH risk already contains.",
+      "action": "Name the cohort and its n and events, state the cut-point rule (median, or an optimised cut with a corrected p-value), and give the hazard ratio with its interval, ideally also adjusted for risk group or mitotic index.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Survival result rests on an unnamed cohort and an unstated, likely optimised cut-point."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Claims and evidence",
+      "section": "2.2.1 Clinical associations",
+      "quote": "MCM7 expression was elevated in resistant cases (p = 0.00034) and showed discriminatory performance for resistance (AUC = 0.87;",
+      "summary": "The 'resistance' comparison is imatinib-naive against resistant tumours, not responders against non-responders.",
+      "detail": "GSE132542, by its GEO record (read 2026-12-10), profiles 14 imatinib-naive and 15 imatinib-resistant tumours. Naive tumours were never treated, so the comparison mixes treatment exposure and disease stage with resistance; the same dataset gives the metastatic-versus-non-metastatic result (p = 6e-06), which likely splits the same samples. An AUC of 0.87 here does not show that MCM7 predicts or discriminates resistance.",
+      "action": "Describe the groups as naive versus resistant, say whether the metastatic and resistance contrasts in GSE132542 use the same samples, and replace 'discriminatory performance for resistance' with what the comparison shows.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The 'resistance' comparison is imatinib-naive against resistant tumours, not responders against non-responders."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Numbers and statistics",
+      "section": "2.2.1 Clinical associations",
+      "quote": "MCM7 yielded an AUC of 1.0 in this cohort",
+      "summary": "An AUC of 1.0 from macrophages of at most nine treated tumours is over-read.",
+      "detail": "GSE51697 holds macrophages isolated from 12 untreated, 5 imatinib-sensitive and 4 imatinib-resistant tumours (GEO record, read 2026-12-10). A perfect AUC on 4 against 5 (or 12) samples has a very wide interval, the expression is macrophage MCM7, not tumour MCM7, and the paper does not say which groups the ROC compares.",
+      "action": "State the groups and n, give the AUC's confidence interval, and describe it as exploratory; or leave this panel out of the claim of treatment-response association.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "An AUC of 1.0 from macrophages of at most nine treated tumours is over-read."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Numbers and statistics",
+      "section": "2.2.2 Cell type distributions",
+      "quote": "dbGIST further linked MCM7 expression in tumor cells to clinically relevant traits, including NIH risk grade, recurrence status, mitotic index, and imatinib resistance",
+      "summary": "Single-cell clinical associations count cells, not patients.",
+      "detail": "Tumour-cell MCM7 is linked to NIH risk in GSE162115 and to recurrence, mitotic count and imatinib resistance in GSE254762, which GEO lists with 4 and 9 samples. With so few patients per group, tests over thousands of cells treat cells as independent and give p-values that say nothing about patients.",
+      "action": "Test at the patient level (one pseudobulk value per patient) and give the number of patients per group, or present these panels as descriptive.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Single-cell clinical associations count cells, not patients."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Claims and evidence",
+      "section": "2.2.5; Discussion",
+      "quote": "These experiments provide biological support for the dbGIST-derived prioritization of MCM7",
+      "summary": "Every MCM7 association restates proliferation, which the paper reads as validation.",
+      "detail": "MCM7 is a replication-licensing gene expressed in cycling cells. Its links to mitotic index, NIH risk (defined partly by mitotic count), proliferative clusters, MKI67, G2M and DNA-replication gene sets, and reduced proliferation after knockdown all follow from that. None shows that MCM7 carries information beyond proliferation, or that the resource found something a proliferation marker would not.",
+      "action": "Either test whether MCM7 adds to mitotic count or Ki-67 (for example a model with both), or narrow the wording to 'MCM7 tracks proliferation in GIST, and the resource shows this consistently'.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Add an analysis that adjusts MCM7's associations for mitotic count or Ki-67 and report what remains.",
+        "Narrow the case-study claims to MCM7 tracking proliferation, and drop 'prioritization' and 'clinically relevant'."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every MCM7 association restates proliferation, which the paper reads as validation."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Methods and reproducibility",
+      "section": "2.2.5; 4.8",
+      "quote": "Wound-healing assays further indicated reduced migratory potential after MCM7 depletion",
+      "summary": "Wound healing at 48 h in 10% serum cannot separate migration from proliferation.",
+      "detail": "Knockdown reduced proliferation (CCK-8), and the wound assay ran for 48 h in medium with 10% FBS, with no proliferation block (mitomycin C or low serum) stated. Slower closure is then expected from fewer cells alone, so the 'reduced migratory potential' is not shown.",
+      "action": "Repeat the wound assay with proliferation blocked or in low serum, or use a transwell assay; else describe the result as reduced wound closure.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Wound healing at 48 h in 10% serum cannot separate migration from proliferation."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Methods and reproducibility",
+      "section": "4.6 to 4.10",
+      "quote": "followed by incubation for a specified duration",
+      "summary": "Knockdown experiments lack siRNA details, replicate numbers and the statistical test.",
+      "detail": "The Methods do not say how many independent siRNAs were used or give their sequences, how many biological replicates each assay had, which test gave the stars in Figure 7, how CCK-8 and wound widths were normalised, the qPCR primers and quantification method, the antibody sources, or the CCK-8 incubation time ('a specified duration'). With one siRNA an off-target effect cannot be excluded.",
+      "action": "Add the siRNA sequences (at least two independent siRNAs), replicate numbers, the test per panel, primers and the 2^-ΔΔCt or other method, antibody catalogue numbers and the CCK-8 incubation time.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Knockdown experiments lack siRNA details, replicate numbers and the statistical test."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Methods and reproducibility",
+      "section": "4.8 Wound healing assay",
+      "quote": "The wound width was measured again after 48 hours of incubation to quantify cell migration.",
+      "summary": "Wound-healing time points differ between Methods (0, 48 h) and Figure 7 (0, 24, 48 h).",
+      "detail": "The Methods say the width was measured at 0 h and again after 48 h; the Figure 7 legend shows images at 0, 24 and 48 h. A reader cannot tell which time points were quantified.",
+      "action": "Make the Methods and the legend give the same time points, and say which were quantified in panels G and J.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Wound-healing time points differ between Methods (0, 48 h) and Figure 7 (0, 24, 48 h)."
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "In-house proteomic and single-cell transcriptomic data were generated under institutional ethics approval 2024-KY-1592-001 and 2024-KY-2222-02 and with written informed consent.",
+      "summary": "In-house proteomic and single-cell data have no repository accession.",
+      "detail": "The three ZZU-GIST cohorts are the paper's new data, yet the Data availability statement gives no accession for them (iProX, GSA-Human or another archive), only the ethics approvals. eLife's journal policies (https://reviewer.elifesciences.org/author-guide/journal-policies, read 2026-12-10) say that for Tools and Resources articles 'major datasets must be publicly deposited (unless there are strong ethical or legal reasons to restrict access)'. The availability script cannot see a dataset with no identifier, so it reported nothing.",
+      "action": "Deposit the raw and processed in-house proteomic (for example iProX/ProteomeXchange) and single-cell data (for example GSA-Human) and give the accessions, or state the legal or ethical reason access is restricted and how researchers can apply.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "In-house proteomic and single-cell data have no repository accession."
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Text versus code",
+      "section": "Data availability",
+      "quote": "Key code components are hosted on GitHub",
+      "summary": "The public repository holds only the web front end; no analysis code is public.",
+      "detail": "The repository named in the paper (https://github.com/FuLab-ZhaoSun/dbGIST, read 2026-12-10) contains a React/TypeScript front end and a README describing the API; its only manifest is package.json. The R Shiny modules, preprocessing, Seurat, survival, enrichment, deconvolution and drug-prediction code, and the API server are not there (code-claims ledger CC1, CC2). eLife's policy for Tools and Resources says relevant code must be deposited in an appropriate public repository.",
+      "action": "Deposit the analysis modules and preprocessing pipelines that produce the resource's numbers, or say which parts cannot be released and why; reword 'Key code components' to what the repository holds.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The public repository holds only the web front end; no analysis code is public."
+        }
+      ]
+    },
+    {
+      "id": "IC-14",
+      "category": "Claims and evidence",
+      "section": "Discussion; 4.4",
+      "quote": "This significantly lowers the barrier for clinicians and wet-lab researchers, empowering them to directly mine the integrated dataset for insights without relying on specialized bioinformatics support.",
+      "summary": "The LLM layer is claimed to transform usability with no model named and no evaluation.",
+      "detail": "The title, Abstract and Discussion rest the paper's framing on the LLM layer, yet the paper names no model or version (only reference 26, DeepSeek-R1, is cited near it), no prompts, what the model receives, and no test of whether its explanations are correct, nor any user study. The front end's chat on the analysis page sends a screenshot of the chart with a prompt that also asks for 'possible clinical applications' (FloatingChat.tsx line 225; ledger CC4). Statements such as 'significantly lowers the barrier' and 'fundamentally transforms the user experience' have no evidence in the paper.",
+      "action": "Name the model, its version and hosting, what it is given (image or result table) and the system prompt; report an evaluation of its explanations on a set of module outputs (accuracy, errors, hallucinated statistics), or narrow the claims to 'designed to help' and say that the explanations are unchecked.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Add an evaluation of the LLM explanations and name the model, prompt and inputs.",
+        "Keep the LLM layer as a described feature, name the model and prompt, and cut the usability claims to what the paper shows."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The LLM layer is claimed to transform usability with no model named and no evaluation."
+        }
+      ]
+    },
+    {
+      "id": "IC-15",
+      "category": "Text versus code",
+      "section": "Discussion",
+      "quote": "More importantly, it provides real-time, dialogue-based troubleshooting, effectively guiding users with limited computational expertise through the analytical workflow.",
+      "summary": "The analysis-page chat in the published code calls the user's own computer.",
+      "detail": "The floating chat shown beside the analysis modules posts to http://localhost:8000/api/chat (FloatingChat.tsx line 229; ledger CC6), while the home-page chat uses /api/chat. As published, that chat cannot reach the server from a user's browser, so either the repository is not the deployed version or the troubleshooting the Discussion describes does not work on the analysis pages.",
+      "action": "Point the floating chat at the configured API base (as MiniChat does) and say which commit of the repository the site runs.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The analysis-page chat in the published code calls the user's own computer."
+        }
+      ]
+    },
+    {
+      "id": "IC-16",
+      "category": "Claims and evidence",
+      "section": "2.2.4",
+      "quote": "nominating it as a candidate compound for further experimental evaluation in MCM7-high GIST contexts",
+      "summary": "Drug-response model unnamed; a proliferation gene predicting cell-line drug response is expected.",
+      "detail": "The drug-sensitivity module uses 'pharmacogenomic prediction models trained on large public drug-screening resources' without naming the method, the training set, the response measure or its sign. Predicted sensitivities from cell-line models correlate with proliferation signatures in general, so a correlation with MCM7 does not single out C6-ceramide, and without the sign convention a reader cannot tell whether MCM7-high tumours are predicted to be more or less sensitive.",
+      "action": "Name the method and training data, say whether a lower value means more sensitive, and either compare against other proliferation genes or describe C6-ceramide as one of many correlated compounds.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Drug-response model unnamed; a proliferation gene predicting cell-line drug response is expected."
+        }
+      ]
+    },
+    {
+      "id": "IC-17",
+      "category": "Claims and evidence",
+      "section": "2.2.4",
+      "quote": "dbGIST also identified a positive correlation between MCM7 and MEP (megakaryocyte-erythroid progenitor) cell abundance",
+      "summary": "One deconvolved cell type is highlighted from many with no correction; MEP in GIST is implausible.",
+      "detail": "Of the immune cell types estimated by several deconvolution tools, only megakaryocyte-erythroid progenitors are reported, with uncorrected p-values. Bone-marrow progenitors are not expected in GIST tissue, and signature scores for progenitors pick up proliferation genes. The seven-step cancer-immunity cycle scores are used without citing or naming the tool.",
+      "action": "Report all cell types tested with adjusted p-values, name and cite the cancer-immunity-cycle method, and drop or qualify the MEP result.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One deconvolved cell type is highlighted from many with no correction; MEP in GIST is implausible."
+        }
+      ]
+    },
+    {
+      "id": "IC-18",
+      "category": "Reporting and availability",
+      "section": "Abstract; 2.1.1",
+      "quote": "dbGIST harmonizes data from 37 centers and 1,991 samples",
+      "summary": "Cohort and sample counts behind '37 centers and 1,991 samples' are not in the main text.",
+      "detail": "The headline counts are not broken down by modality, cohort or in-house versus public anywhere in the paper, and the sizes of the three in-house cohorts are never given. They may be in Supplementary Tables S1-S3, which this review did not have.",
+      "action": "Add a table of every cohort with modality, platform, n, clinical variables and source (or point to the supplementary table row by row), and give the in-house cohort sizes in the Methods.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Cohort and sample counts behind '37 centers and 1,991 samples' are not in the main text."
+        }
+      ]
+    },
+    {
+      "id": "IC-19",
+      "category": "Text versus code",
+      "section": "Abstract; 2.1.2",
+      "quote": "public APIs for programmatic access to reusable analysis outputs and visualization-ready data",
+      "summary": "The public API is claimed in the Abstract but not documented or checkable.",
+      "detail": "The paper gives no API address, endpoint list or schema; the repository's README documents https://www.dbgist.com/api/v1, which answered HTTP 530 on 2026-12-10, as did the site (ledger CC5). The claim could not be checked in this run.",
+      "action": "Give the API base address and documentation link in the paper and say which results each endpoint returns; confirm the site and API are up before submission.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The public API is claimed in the Abstract but not documented or checkable."
+        }
+      ]
+    },
+    {
+      "id": "IC-20",
+      "category": "Writing and clarity",
+      "section": "Discussion",
+      "quote": "which we have successfully implemented to fundamentally transforms the user experience",
+      "summary": "A Discussion sentence is ungrammatical and repeated in the next sentence.",
+      "detail": "'which we have successfully implemented to fundamentally transforms the user experience by automating the interpretation of analytical results' is followed by 'The conversational AI assistant fundamentally transforms the user experience by automating the interpretation of analytical results', the same claim twice, the first with a grammatical error.",
+      "action": "Keep one sentence, and state what the assistant does rather than that it transforms the experience.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A Discussion sentence is ungrammatical and repeated in the next sentence."
+        }
+      ]
+    },
+    {
+      "id": "IC-21",
+      "category": "References",
+      "section": "References; 2.2.4",
+      "quote": "33. Rink, Skorobogatko, Kossenkov (2009).",
+      "summary": "Reference 33 is never cited in the text.",
+      "detail": "The text cites references 1 to 32; entry 33 (Rink et al. 2009) is the source study of GSE15966, which Section 2.2.4 uses without a citation. The entry also has no DOI.",
+      "action": "Cite reference 33 where GSE15966 is first used, and cite the source study of every dataset the Results use; add its DOI after confirming it.",
+      "severity": "minor",
+      "stage": "writing",
+      "owner": "manuscript-reference-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reference 33 is never cited in the text."
+        }
+      ]
+    },
+    {
+      "id": "IC-22",
+      "category": "Claims and evidence",
+      "section": "Discussion (limitations)",
+      "quote": "The LLM layer is designed as an optional interpretation and navigation assistant; it does not modify the statistical backend and will require continued maintenance, monitoring, and literature updates.",
+      "summary": "The stated limits do not say what they cost a user.",
+      "detail": "The limitations name uneven cohorts, thin phosphoproteomic coverage and an LLM layer needing maintenance, but not what a user meets: a non-significant result in a small cohort read as absence, or an LLM explanation that misreads a plot with nothing on the page to say so.",
+      "action": "Add one clause per limit on its consequence for a user's conclusion, from the paper's own results where it can.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The stated limits do not say what they cost a user."
+        }
+      ]
+    },
+    {
+      "id": "IC-23",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "is not represented as a dedicated disease project in major cancer genomics resources",
+      "summary": "The claim that GIST lacks a dedicated project overlooks cBioPortal, which the paper uses.",
+      "detail": "The Abstract says GIST is not a dedicated disease project in major cancer genomics resources, while the Methods retrieve GIST genomic cohorts from cBioPortal. The point holds for TCGA and ICGC, which the Introduction names.",
+      "action": "Name TCGA and ICGC in the Abstract sentence, or say what cBioPortal's GIST studies lack.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The claim that GIST lacks a dedicated project overlooks cBioPortal, which the paper uses."
+        }
+      ]
+    },
+    {
+      "id": "IC-24",
+      "category": "Reporting and availability",
+      "section": "Discussion; Data availability",
+      "quote": "maintain the platform as a versioned, interoperable, community-oriented resource for GIST research",
+      "summary": "The site and its API did not answer on 2026-12-10; no hosting or versioning plan.",
+      "detail": "https://www.dbgist.com and its API answered HTTP 530 on three attempts on 2026-12-10, and the front end opens the analysis modules over plain http at a fixed IP address (Home.tsx line 260). A Tools and Resources paper is judged partly on whether the resource stays reachable; the paper names no versioning, release or long-term hosting plan beyond 'Future versions'.",
+      "action": "Confirm the site is up, serve every module over https under the domain, and state the hosting, versioning and maintenance plan with a version number for the release described.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The site and its API did not answer on 2026-12-10; no hosting or versioning plan."
+        }
+      ]
+    },
+    {
+      "id": "IC-25",
+      "category": "Reporting and availability",
+      "section": "4.6 Cell culture and transfection",
+      "quote": "The human gastrointestinal stromal tumor (GIST) cell lines GIST-T1 and GIST-882 were cultured in their respective recommended media",
+      "summary": "Cell lines lack source, authentication and mycoplasma status.",
+      "detail": "eLife's journal policies (https://reviewer.elifesciences.org/author-guide/journal-policies, read 2026-12-10) say authors 'must report their source, confirm the identity has been authenticated, state the authentication method (such as STR profiling), and report the mycoplasma contamination testing status'. Section 4.6 gives none of these for GIST-T1 and GIST-882, nor their media.",
+      "action": "Add the source of each line, the STR result, the mycoplasma test and date, and the media; eLife also asks for a Key Resources Table for bench work.",
+      "severity": "major",
+      "stage": "journal",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Cell lines lack source, authentication and mycoplasma status."
+        }
+      ]
+    },
+    {
+      "id": "IC-26",
+      "category": "Submission package",
+      "section": "Back matter",
+      "looked_in": [
+        "the whole manuscript, including Acknowledgements, Additional information and Funding"
+      ],
+      "summary": "No competing interests statement.",
+      "detail": "eLife requires a competing interests statement for each author (journal policies page, read 2026-12-10). The manuscript has none.",
+      "action": "Add a competing interests statement for every author.",
+      "severity": "major",
+      "stage": "final",
+      "quote": null,
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "No competing interests statement."
+        }
+      ]
+    },
+    {
+      "id": "IC-27",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "Key code components are hosted on GitHub ([https://github.com/FuLab-ZhaoSun/dbGIST](https://github.com/FuLab-ZhaoSun/dbGIST)).",
+      "summary": "The repository has no licence, release or archive.",
+      "detail": "GitHub reports no licence and no release or tag for FuLab-ZhaoSun/dbGIST (availability check, 2026-12-10); eLife asks that code be deposited in an open software archive.",
+      "action": "Add an open-source licence, tag the release the paper describes and archive it (Zenodo or Software Heritage) with its DOI in the paper.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The repository has no licence, release or archive."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Scan: 'diagnostic' and 'diagnosis' counted as overclaim words in four places.",
+      "why": "Each describes the diagnostic verification of cohorts, not a claim about the resource's performance."
+    },
+    {
+      "summary": "Scan: body of about 5,507 words over eLife's recommended 5,000.",
+      "why": "eLife's figure excludes Materials and methods, references and figure legends; without the Methods (about 1,300 words) and legends the main text is under 5,000, and the limit is a suggestion."
+    },
+    {
+      "summary": "Scan: 'In conclusion,' as a stock phrase.",
+      "why": "A conventional opener in a Conclusion section; it does not impair clarity."
+    },
+    {
+      "summary": "Section roles: the Abstract's sentence with sample counts and data types.",
+      "why": "A resource paper's Abstract says what the resource holds; the counts belong there."
+    },
+    {
+      "summary": "Numbers: correlation p-values in Section 2.2.4 could not be recomputed for lack of degrees of freedom.",
+      "why": "Recomputed by hand: the n each r and p imply agrees within each cohort (GSE136755 about 63 to 65, GEO 65 samples; GSE15966 about 51 to 53, GEO 54; E-MTAB-373 about 56; GSE225819 37, GEO 40), so the pairs are consistent with Pearson tests on most samples of each cohort."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "The supplementary files (Supplementary Methods, Figures, Tables S1-S6).",
+      "why": "Only paper.md was supplied; the supplement is linked as .docx and .xlsx files that were not available.",
+      "leaves_open": "Cohort manifests, sample counts, inclusion records, statistical settings and software versions the paper places there (IC-18 may be answered there)."
+    },
+    {
+      "check": "The figures as printed.",
+      "why": "No figure images were available, only captions."
+    },
+    {
+      "check": "The live site, the analysis modules and the API.",
+      "why": "https://www.dbgist.com and https://www.dbgist.com/api/v1/health answered HTTP 530 on 2026-12-10; the module address answered 503.",
+      "leaves_open": "Whether the modules, downloads and API behave as described (ledger CC2 to CC5)."
+    },
+    {
+      "check": "Whether each cited source supports its sentence.",
+      "why": "Run as its own stage, manuscript-reference-check, in this run."
+    }
+  ],
+  "changes": []
+}

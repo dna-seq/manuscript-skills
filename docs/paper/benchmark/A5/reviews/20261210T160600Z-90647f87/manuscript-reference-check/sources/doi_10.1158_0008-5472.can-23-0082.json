@@ -1,0 +1,14 @@
+{
+  "given": "doi:10.1158/0008-5472.can-23-0082",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+  "free_urls": [],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

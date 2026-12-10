@@ -1,0 +1,98 @@
+findings:
+  - id: IC-20
+    summary: "A Discussion sentence is ungrammatical and repeated in the next sentence."
+    detail: "'which we have successfully implemented to fundamentally transforms the user experience by automating the interpretation of analytical results' is followed by 'The conversational AI assistant fundamentally transforms the user experience by automating the interpretation of analytical results', the same claim twice, the first with a grammatical error."
+    action: "Keep one sentence, and state what the assistant does rather than that it transforms the experience."
+    quote: "which we have successfully implemented to fundamentally transforms the user experience"
+    category: Writing and clarity
+    section: Discussion
+    severity: minor
+    stage: writing
+  - id: IC-21
+    summary: "Reference 33 is never cited in the text."
+    detail: "The text cites references 1 to 32; entry 33 (Rink et al. 2009) is the source study of GSE15966, which Section 2.2.4 uses without a citation. The entry also has no DOI."
+    action: "Cite reference 33 where GSE15966 is first used, and cite the source study of every dataset the Results use; add its DOI after confirming it."
+    quote: "33. Rink, Skorobogatko, Kossenkov (2009)."
+    category: References
+    section: References; 2.2.4
+    severity: minor
+    stage: writing
+    owner: manuscript-reference-check
+  - id: IC-22
+    summary: "The stated limits do not say what they cost a user."
+    detail: "The limitations name uneven cohorts, thin phosphoproteomic coverage and an LLM layer needing maintenance, but not what a user meets: a non-significant result in a small cohort read as absence, or an LLM explanation that misreads a plot with nothing on the page to say so."
+    action: "Add one clause per limit on its consequence for a user's conclusion, from the paper's own results where it can."
+    quote: "The LLM layer is designed as an optional interpretation and navigation assistant; it does not modify the statistical backend and will require continued maintenance, monitoring, and literature updates."
+    category: Claims and evidence
+    section: Discussion (limitations)
+    severity: minor
+    stage: writing
+  - id: IC-23
+    summary: "The claim that GIST lacks a dedicated project overlooks cBioPortal, which the paper uses."
+    detail: "The Abstract says GIST is not a dedicated disease project in major cancer genomics resources, while the Methods retrieve GIST genomic cohorts from cBioPortal. The point holds for TCGA and ICGC, which the Introduction names."
+    action: "Name TCGA and ICGC in the Abstract sentence, or say what cBioPortal's GIST studies lack."
+    quote: "is not represented as a dedicated disease project in major cancer genomics resources"
+    category: Claims and evidence
+    section: Abstract
+    severity: minor
+    stage: writing
+  - id: IC-24
+    summary: "The site and its API did not answer on 2026-12-10; no hosting or versioning plan."
+    detail: "https://www.dbgist.com and its API answered HTTP 530 on three attempts on 2026-12-10, and the front end opens the analysis modules over plain http at a fixed IP address (Home.tsx line 260). A Tools and Resources paper is judged partly on whether the resource stays reachable; the paper names no versioning, release or long-term hosting plan beyond 'Future versions'."
+    action: "Confirm the site is up, serve every module over https under the domain, and state the hosting, versioning and maintenance plan with a version number for the release described."
+    quote: "maintain the platform as a versioned, interoperable, community-oriented resource for GIST research"
+    category: Reporting and availability
+    section: Discussion; Data availability
+    severity: minor
+    stage: now
+    confidence: candidate
+  - id: IC-25
+    summary: "Cell lines lack source, authentication and mycoplasma status."
+    detail: "eLife's journal policies (https://reviewer.elifesciences.org/author-guide/journal-policies, read 2026-12-10) say authors 'must report their source, confirm the identity has been authenticated, state the authentication method (such as STR profiling), and report the mycoplasma contamination testing status'. Section 4.6 gives none of these for GIST-T1 and GIST-882, nor their media."
+    action: "Add the source of each line, the STR result, the mycoplasma test and date, and the media; eLife also asks for a Key Resources Table for bench work."
+    quote: "The human gastrointestinal stromal tumor (GIST) cell lines GIST-T1 and GIST-882 were cultured in their respective recommended media"
+    category: Reporting and availability
+    section: 4.6 Cell culture and transfection
+    severity: major
+    stage: journal
+  - id: IC-26
+    summary: "No competing interests statement."
+    detail: "eLife requires a competing interests statement for each author (journal policies page, read 2026-12-10). The manuscript has none."
+    action: "Add a competing interests statement for every author."
+    quote: null
+    looked_in: ["the whole manuscript, including Acknowledgements, Additional information and Funding"]
+    category: Submission package
+    section: Back matter
+    severity: major
+    stage: final
+  - id: IC-27
+    summary: "The repository has no licence, release or archive."
+    detail: "GitHub reports no licence and no release or tag for FuLab-ZhaoSun/dbGIST (availability check, 2026-12-10); eLife asks that code be deposited in an open software archive."
+    action: "Add an open-source licence, tag the release the paper describes and archive it (Zenodo or Software Heritage) with its DOI in the paper."
+    quote: "Key code components are hosted on GitHub ([https://github.com/FuLab-ZhaoSun/dbGIST](https://github.com/FuLab-ZhaoSun/dbGIST))."
+    category: Reporting and availability
+    section: Data availability
+    severity: minor
+    stage: final
+dismissed:
+  - summary: "Scan: 'diagnostic' and 'diagnosis' counted as overclaim words in four places."
+    why: "Each describes the diagnostic verification of cohorts, not a claim about the resource's performance."
+  - summary: "Scan: body of about 5,507 words over eLife's recommended 5,000."
+    why: "eLife's figure excludes Materials and methods, references and figure legends; without the Methods (about 1,300 words) and legends the main text is under 5,000, and the limit is a suggestion."
+  - summary: "Scan: 'In conclusion,' as a stock phrase."
+    why: "A conventional opener in a Conclusion section; it does not impair clarity."
+  - summary: "Section roles: the Abstract's sentence with sample counts and data types."
+    why: "A resource paper's Abstract says what the resource holds; the counts belong there."
+  - summary: "Numbers: correlation p-values in Section 2.2.4 could not be recomputed for lack of degrees of freedom."
+    why: "Recomputed by hand: the n each r and p imply agrees within each cohort (GSE136755 about 63 to 65, GEO 65 samples; GSE15966 about 51 to 53, GEO 54; E-MTAB-373 about 56; GSE225819 37, GEO 40), so the pairs are consistent with Pearson tests on most samples of each cohort."
+not_checked:
+  - check: "The supplementary files (Supplementary Methods, Figures, Tables S1-S6)."
+    why: "Only paper.md was supplied; the supplement is linked as .docx and .xlsx files that were not available."
+    leaves_open: "Cohort manifests, sample counts, inclusion records, statistical settings and software versions the paper places there (IC-18 may be answered there)."
+  - check: "The figures as printed."
+    why: "No figure images were available, only captions."
+  - check: "The live site, the analysis modules and the API."
+    why: "https://www.dbgist.com and https://www.dbgist.com/api/v1/health answered HTTP 530 on 2026-12-10; the module address answered 503."
+    leaves_open: "Whether the modules, downloads and API behave as described (ledger CC2 to CC5)."
+  - check: "Whether each cited source supports its sentence."
+    why: "Run as its own stage, manuscript-reference-check, in this run."

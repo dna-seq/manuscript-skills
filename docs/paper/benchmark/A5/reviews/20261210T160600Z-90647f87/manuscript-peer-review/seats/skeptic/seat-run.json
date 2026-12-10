@@ -1,0 +1,62 @@
+{
+  "cli": "claude",
+  "name": "Claude Code",
+  "family": "Anthropic",
+  "version": "2.1.341 (Claude Code)",
+  "host": "claude",
+  "command": [
+    "~/.local/bin/claude",
+    "-p",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Glob,Grep,Write,Edit",
+    "--permission-mode",
+    "acceptEdits",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--setting-sources",
+    "project,local",
+    "--model",
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-12-10T16:23:05+00:00",
+  "finished_at": "2026-12-10T16:24:31+00:00",
+  "seconds": 86.8,
+  "exit_code": 1,
+  "status": "failed",
+  "error": "You've hit your 5-hour limit \u00b7 resets 9:50pm (Europe/Berlin)",
+  "session_id": "4ef2126c-400a-4d3f-a428-4b6132593153",
+  "model_requested": "claude-opus-5-5",
+  "models_reported": [
+    "claude-opus-5-5"
+  ],
+  "usage": {
+    "total_cost_usd": 0.5503136,
+    "num_turns": 9,
+    "duration_ms": 85669
+  },
+  "model": "claude/claude-opus-5-5",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "read_isolation": "enforced",
+  "write_isolation": "enforced",
+  "standing_instructions": "left out: no project folder above the copy (no CLAUDE.md, no memory of the project), and no user settings (not the user's CLAUDE.md, hooks or plugins)",
+  "workspace": "docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-peer-review/seats/skeptic",
+  "brief": "docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-peer-review/briefs/skeptic.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": null,
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [
+    "criteria.md",
+    "findings.json"
+  ],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

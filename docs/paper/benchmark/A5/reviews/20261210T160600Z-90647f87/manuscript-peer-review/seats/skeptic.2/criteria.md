@@ -1,0 +1,13 @@
+# Skeptic + claims-novelty criteria (written before reading the manuscript)
+
+C1. A headline biological or comparative claim drawn from reanalysed public omics data has a plausible alternative explanation (batch, tissue/cell-type composition, study-of-origin, platform, annotation/genome-build mismatch) that the paper neither controls for nor rules out.
+C2. The resource's central utility claim (e.g. that it lets users find something they could not before, or that its derived scores/rankings are valid) is not validated against an independent ground truth or a fair baseline; agreement is circular (validation uses the same data or curated sources that built the resource).
+C3. The in-vitro experiment offered as validation is too weak to carry the claim placed on it: missing controls, n too small, no replication, cell lines not authenticated, or the experiment tests a nearby easier claim than the one stated.
+C4. Abstract, title or conclusions claim more than the results show (causal/mechanistic language from correlational data, generalisation beyond the tissues/species/data analysed, or a switch to an outcome that was not measured).
+C5. A priority or novelty claim ("first", "only", "unlike existing resources", "comprehensive") is unsupported, or the resource is essentially a cleaned copy/aggregation of existing public databases with its added value not stated or demonstrated.
+C6. The introduction does not make clear what problem the resource solves, for whom, and what fails without it, so significance cannot be judged.
+C7. The resource cannot be deployed or checked by prospective users as eLife Tools and Resources requires: data, code or curation decisions not public or not described well enough to reproduce the headline numbers.
+C8. Multiple-testing, threshold choice or selection of highlighted examples (cherry-picking of showcase genes/pathways) inflates the apparent strength of a headline result.
+
+C5: nothing to raise; checked Title, Abstract, Introduction and Discussion for "first", "only", "unique" or "unlike existing" wording (none). The added value over a raw data collection is stated (curation, within-cohort modules, APIs). Whether it is demonstrated is raised under C2 (SK-14), not as a novelty concern.
+C6: nothing to raise; Introduction paragraphs 2-3 state who has the problem (GIST researchers without a TCGA/ICGC cohort) and what fails without the resource (GEPIA2/TIMER2.0 cannot serve GIST; manual harmonisation). Figures 1-7 were supplied only as legends (no images in figures/), and Supplementary Figures, Methods and Tables were not in the workspace, so figure content and supplementary manifests could not be checked against the text.

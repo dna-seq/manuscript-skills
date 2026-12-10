@@ -1,0 +1,89 @@
+findings:
+  - id: PR-10
+    summary: "The LLM layer is neither specified nor evaluated, though the title and Discussion lead with it."
+    detail: "The paper names no model, version, host, prompt or what the model receives, and cites DeepSeek-R1 without saying it is the deployed model. It reports no evaluation of the explanations (test queries, error rate, comparison without dbGIST context) and no user study, yet says the assistant 'fundamentally transforms the user experience' and 'significantly lowers the barrier'. Explanations of 'clinical implications' are where an unchecked model misleads non-expert users. The stated limitations cover the statistics, not the accuracy of the explanations. Raised by Referees 1 and 2 (Referee 1 major concerns 7 and 8; Referee 2 major concern 9)."
+    action: "Name the model, version, hosting, prompt and inputs in Methods 4.4 (text); then either report an evaluation of the explanations on a set of module outputs (new work) or narrow the usability claims to a described feature whose explanations are unchecked."
+    quote: "A cornerstone of dbGIST’s utility lies in its LLM-powered framework"
+    category: Claims and evidence
+    section: Title; Discussion; 4.4
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Name the model and prompt, and narrow the usability claims to a described feature whose explanations are unchecked."
+      - "Name the model and prompt, and add an evaluation of the explanations on a set of module outputs."
+    merges: [SW-4, SW-5, SK-13, SW-6]
+  - id: PR-11
+    summary: "The wound-healing assay cannot separate migration from the proliferation loss."
+    detail: "Knockdown reduces proliferation (Fig. 7F, I), and the scratch was scored over 48 h with no proliferation block or serum reduction stated, so slower closure is expected from fewer cells. The Methods give 0 and 48 h, the legend 0, 24 and 48 h. Raised by all three referees (Referee 1 major concern 9; Referee 2 major concern 8; Referee 3 major concern 4)."
+    action: "New experiment: repeat with mitomycin C or low serum, or a transwell assay; the cheaper alternative is to call the result reduced wound closure and drop 'migratory potential'. Make the time points agree."
+    quote: "Wound-healing assays further indicated reduced migratory potential after MCM7 depletion"
+    category: Methods and reproducibility
+    section: 2.2.5; 4.8; Figure 7
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Describe the result as reduced wound closure and drop 'migratory potential'."
+      - "Repeat the wound assay with proliferation blocked (mitomycin C or low serum), or add a transwell assay."
+    merges: [SK-9, FP-3, SW-17]
+  - id: PR-12
+    summary: "Knockdown experiments lack siRNA details, replicates, tests and a second siRNA or rescue."
+    detail: "No siRNA sequences, number of independent siRNAs, dose, biological replicate numbers, statistical test for the stars in Figure 7, qPCR primers or quantification method, or antibody sources are given; a phenotype from one siRNA without rescue cannot be separated from an off-target effect. Raised by all three referees (Referee 1 major concern 9; Referee 2 major concern 7; Referee 3 major concern 4)."
+    action: "Report what exists (text); if only one siRNA was used, add a second independent siRNA or a rescue (new work)."
+    quote: "For gene silencing experiments, cells were transfected with specific small interfering RNAs (siRNAs) using Lipofectamine 2000 reagent"
+    category: Methods and reproducibility
+    section: 4.6 to 4.10; Figure 7
+    severity: major
+    stage: now
+    merges: [SW-15, SW-16, SK-8, FP-2]
+  - id: PR-13
+    summary: "The main text holds no list of the datasets behind the 1,991 samples."
+    detail: "Every dataset, its accession, platform, access date and sample count, and the counts screened and excluded, are deferred to Supplementary Tables S1-S3, which the referees did not have; the 37 centres and 1,991 samples cannot be checked against their sources from the paper. The defence found the pointer to the supplement, which narrows the concern to the main text. Raised by Referee 1 (major concern 1)."
+    action: "Add a main-text table of cohorts (modality, platform, accession, n, clinical variables, in-house or public); the full manifest stays in the supplement."
+    quote: "the resulting cohort manifests, and inclusion/exclusion records are provided in [Supplementary Tables S1-S3](#supp3)"
+    category: Reporting and availability
+    section: 2.1.1; 4.1
+    severity: major
+    stage: now
+    merges: [SW-1]
+  - id: PR-14
+    summary: "Drug-response predictions are from an unnamed model, and C6-ceramide may reflect proliferation."
+    detail: "The prediction method, training resource and version are not named, GIST is nearly absent from the cell-line panels such models learn from, and predicted sensitivities track proliferation signatures; the sign convention is not stated. Raised by all three referees (Referee 1 minor concern 1; Referee 2 minor concern 1; Referee 3 minor concern 2)."
+    action: "Name the method, training data and version, state the sign convention, and present C6-ceramide as one of the correlated compounds rather than a candidate."
+    quote: "nominating it as a candidate compound for further experimental evaluation in MCM7-high GIST contexts"
+    category: Claims and evidence
+    section: 2.2.4
+    severity: info
+    stage: now
+    merges: [SW-13, SK-11, FP-5]
+  - id: PR-15
+    summary: "The MEP progenitor result is likely a signature artefact in GIST tissue."
+    detail: "Megakaryocyte-erythroid progenitors are not expected in resected GIST; a deconvolution score for them that rises with MCM7 more plausibly reflects shared cell-cycle genes. It is one cell type reported from many. Raised by Referees 2 and 3 (Referee 2 minor concern 2; Referee 3 minor concern 3)."
+    action: "Report all cell types tested with adjusted p-values, and qualify or drop the MEP sentence."
+    quote: "dbGIST also identified a positive correlation between MCM7 and MEP (megakaryocyte-erythroid progenitor) cell abundance"
+    category: Claims and evidence
+    section: 2.2.4
+    severity: info
+    stage: now
+    merges: [SK-12, FP-6]
+  - id: PR-16
+    summary: "Builds, versions and single-cell parameters are not given."
+    detail: "No genome build, annotation tool, transcript set, gene-set or drug-database versions, single-cell QC thresholds, doublet tool, number of PCs or clustering resolution appear in the main text. Raised by Referees 1 and 3 (Referee 1 minor concern 2; Referee 3 minor concern 4)."
+    action: "Give them in the Methods or a supplementary table the Methods cite."
+    quote: "Genomic cohorts were harmonized to a common mutation-annotation framework centered on the MSK-IMPACT convention."
+    category: Methods and reproducibility
+    section: 4.1; 4.3
+    severity: info
+    stage: now
+    merges: [FP-12, SW-18]
+  - id: PR-17
+    summary: "Cycling T-cell clusters could be doublets; no doublet scores are shown."
+    detail: "Proliferating T-cell clusters in tumour single-cell data are often doublets of tumour cells and lymphocytes or ambient RNA. A possibility, not shown. Raised by Referee 3 (minor concern 1)."
+    action: "Show per-cluster doublet scores for the cycling T-cell clusters, or say they were checked."
+    quote: "These proliferative clusters included malignant cells and actively cycling T cells"
+    category: Methods and reproducibility
+    section: 2.2.2
+    severity: info
+    stage: now
+    merges: [FP-13]

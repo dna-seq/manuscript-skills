@@ -1,0 +1,23 @@
+{
+  "adjudicated": "docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-peer-review/defence-ids.json",
+  "defence_file": "docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-peer-review/defender/defence.json",
+  "to_judge": [
+    "FP-16"
+  ],
+  "to_narrow": [],
+  "ungrouped": [
+    "FP-16"
+  ],
+  "unanswered": [],
+  "problems": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 42,
+    "not answered": 10
+  },
+  "reread_with_reference": [
+    "FP-16"
+  ]
+}

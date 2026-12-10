@@ -1,0 +1,167 @@
+{
+  "path": "docs/paper/benchmark/A5/paper.md",
+  "sha256": "7ad61347498eccb49a487ec76a966d45035887f8b2426da1080c6341a3d20b9a",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 143,
+      "excerpt": "…density of 1 × 105 cells per well and allowed to grow until reaching over 90% confluence. A uniform wound was created in the mo…",
+      "message": "A design constant with no stated reason: “grow until reaching over 90%”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "4. Methods, 4.8 Wound healing assay",
+      "quote": "[...] plates at a density of 1 × 105 cells per well and allowed to grow until reaching over 90% confluence. A uniform wound was created in the monolayer by [...]",
+      "quote_span": [
+        67,
+        95
+      ],
+      "stage": "writing"
+    }
+  ],
+  "checks": {
+    "ledger": {
+      "assessed": 1,
+      "consistent": 1,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": 75,
+          "excerpt": "r = 0.41, p = 0.00071",
+          "reason": "no degrees of freedom stated",
+          "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.4 Immune infiltration, immunomodulators, and candidate compounds"
+        },
+        {
+          "line": 75,
+          "excerpt": "r = 0.37, p = 0.0065",
+          "reason": "no degrees of freedom stated",
+          "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.4 Immune infiltration, immunomodulators, and candidate compounds"
+        },
+        {
+          "line": 75,
+          "excerpt": "r = -0.43, p = 0.00044",
+          "reason": "no degrees of freedom stated",
+          "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.4 Immune infiltration, immunomodulators, and candidate compounds"
+        },
+        {
+          "line": 75,
+          "excerpt": "r = -0.54, p =3.9e-05",
+          "reason": "no degrees of freedom stated",
+          "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.4 Immune infiltration, immunomodulators, and candidate compounds"
+        },
+        {
+          "line": 75,
+          "excerpt": "r = -0.64, p = 1.1e-07",
+          "reason": "no degrees of freedom stated",
+          "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.4 Immune infiltration, immunomodulators, and candidate compounds"
+        },
+        {
+          "line": 75,
+          "excerpt": "r = -0.72, p = 5.3e-07",
+          "reason": "no degrees of freedom stated",
+          "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.4 Immune infiltration, immunomodulators, and candidate compounds"
+        },
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "16 p-values stand without a test statistic beside them, so they cannot be recomputed",
+          "section": null
+        }
+      ]
+    },
+    "constant": {
+      "assessed": 1,
+      "consistent": 0,
+      "candidates": 1,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [],
+  "ledger": {
+    "AUROC": [
+      {
+        "key": "AUROC",
+        "value": "0.87",
+        "line": 51,
+        "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.1 Clinical associations",
+        "excerpt": "…ormance for resistance (AUC = 0.87; [Fig. 3H](#fig3)). In a tran…"
+      },
+      {
+        "key": "AUROC",
+        "value": "1.0",
+        "line": 51,
+        "section": "2. Results, 2.2. Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example, 2.2.1 Clinical associations",
+        "excerpt": "…ssues, MCM7 yielded an AUC of 1.0 in this cohort ([Fig. 3I](#fi…"
+      }
+    ],
+    "samples": [
+      {
+        "key": "samples",
+        "value": "1,991",
+        "line": 5,
+        "section": "Abstract",
+        "excerpt": "…izes data from 37 centers and 1,991 samples, including pathologic…"
+      },
+      {
+        "key": "samples",
+        "value": "1,991",
+        "line": 23,
+        "section": "2. Results, 2.1. Overview of dbGIST, 2.1.1 Data and sample type",
+        "excerpt": "…riptomics from 37 centers and 1,991 samples, including three in-h…"
+      },
+      {
+        "key": "samples",
+        "value": "1,991",
+        "line": 87,
+        "section": "3. Discussion",
+        "excerpt": "…ing datasets from 37 centers, 1,991 samples, three in-house GIST…"
+      }
+    ]
+  }
+}

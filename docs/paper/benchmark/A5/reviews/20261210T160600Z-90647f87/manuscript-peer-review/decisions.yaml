@@ -1,0 +1,535 @@
+groups:
+  selection:
+    findings:
+    - SW-12
+    - SK-2
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  benchmark:
+    findings:
+    - SK-14
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  proliferation:
+    findings:
+    - SK-1
+    - FP-9
+    - SK-7
+    - FP-17
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  selective:
+    findings:
+    - SW-11
+    - SK-3
+    - FP-14
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  stats_reporting:
+    findings:
+    - SW-8
+    - FP-4
+    - SK-16
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  cell_unit:
+    findings:
+    - SK-10
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  survival:
+    findings:
+    - SW-7
+    - SK-6
+    - FP-10
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  resistance:
+    findings:
+    - SW-10
+    - SK-4
+    - FP-7
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  auc_one:
+    findings:
+    - SW-9
+    - SK-5
+    - FP-8
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  drug:
+    findings:
+    - SW-13
+    - SK-11
+    - FP-5
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  immune:
+    findings:
+    - SK-12
+    - FP-6
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  wound:
+    findings:
+    - SK-9
+    - FP-3
+    - SW-17
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  invitro_reporting:
+    findings:
+    - SW-15
+    - SW-16
+    - SK-8
+    - FP-2
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: text
+  cell_lines:
+    findings:
+    - SW-14
+    - FP-1
+    severity: major
+    triage: substance
+    stage: journal
+    route: venue
+    hand_to: manuscript-journal-adapt
+    cost: text
+  data_deposit:
+    findings:
+    - SW-3
+    - SK-15
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    hand_to: manuscript-reporting-check
+    cost: new-data
+  code:
+    findings:
+    - SW-2
+    - FP-11
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    hand_to: manuscript-reporting-check
+    cost: new-data
+  manifest:
+    findings:
+    - SW-1
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  llm_spec:
+    findings:
+    - SW-4
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  llm_eval:
+    findings:
+    - SW-5
+    - SK-13
+    - SW-6
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  versions:
+    findings:
+    - FP-12
+    - SW-18
+    severity: optional
+    triage: polish
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  api:
+    findings:
+    - SW-19
+    severity: optional
+    triage: polish
+    stage: writing
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  naming:
+    findings:
+    - SW-20
+    severity: optional
+    triage: polish
+    stage: writing
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  doublets:
+    findings:
+    - FP-13
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  later_work:
+    findings:
+    - FP-16
+    severity: optional
+    triage: polish
+    stage: writing
+    route: dropped
+  cbioportal:
+    findings:
+    - FP-15
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+findings:
+  SW-1:
+    verdict: confirmed
+    triage: substance
+    concern: The main text itself lists no constituent dataset with accession, platform, access date or sample count, and
+      gives no count of datasets screened and excluded; everything is deferred to Supplementary Tables S1-S3, which were not
+      supplied to this panel, so the 1,991 samples and 37 centres cannot be checked against their sources.
+  SW-2:
+    verdict: confirmed
+    triage: substance
+    concern: No tagged release, archive DOI, licence, database version number or release date is given for either the code
+      or the curated data, so the version of the platform that produced Figures 3-7 cannot be identified; 'Key code components
+      are hosted on GitHub' remains the only code statement.
+  SW-3:
+    verdict: confirmed
+    triage: substance
+    concern: No accession is given in the main text for the in-house proteomic or single-cell data, and the Data availability
+      statement promises 'Dataset-level accession information' only within Supplementary Methods and Tables, which were not
+      supplied; no access conditions or consent-based restriction are stated.
+  SW-4:
+    verdict: confirmed
+    triage: substance
+    concern: The main text names no language model, version or snapshot, provider or hosting, no system prompts or decoding
+      settings, and does not say what context is passed to the model; reference 26 (DeepSeek-R1) is cited in the Introduction
+      and Discussion but never stated to be the deployed model.
+  SW-5:
+    verdict: confirmed
+    triage: substance
+    concern: 'No evaluation of the assistant''s interpretations is reported: no test queries, no reference answers, no error
+      rate with a denominator and no comparison against the model without dbGIST context, while Discussion paragraph 5 still
+      says it ''fundamentally transforms the user experience by automating the interpretation of analytical results''.'
+  SW-6:
+    verdict: confirmed
+    triage: substance
+  SW-7:
+    verdict: confirmed
+    triage: substance
+    concern: The cutpoint rule (median, fixed quantile or optimised) is not stated in the main text, no corrected p-value
+      or continuous model is offered, and Fig. 3B's cohort is identified only as 'the proteomics cohort' with no n and no
+      event counts.
+  SW-8:
+    verdict: confirmed
+    triage: substance
+    concern: The main text names no specific test for any panel of Figures 3 or 6, gives no sidedness and no n per group;
+      the detail is deferred entirely to Supplementary Methods Section 2, which was not supplied, and no software or version
+      is named in the main text.
+  SW-9:
+    verdict: confirmed
+    triage: substance
+  SW-10:
+    verdict: confirmed
+    triage: substance
+    concern: The groups compared in Fig. 3H are stated only in the legend and not in the Results text, which calls the result
+      'discriminatory performance for resistance'; no n per group is given and the confounding of resistance with treatment
+      exposure and stage is not discussed anywhere.
+  SW-11:
+    verdict: confirmed
+    triage: substance
+    concern: The identity and result of the fourth cohort in Fig. 3C and in Fig. 3E are not given, and the manuscript does
+      not state how many cohorts were tested for each association, so non-significant results shown in the figures are not
+      reported in the text.
+  SW-12:
+    verdict: confirmed
+    triage: substance
+    concern: The Abstract and Results 2.2.1 nevertheless describe MCM7 as a 'resource-derived candidate' and Results 2.2.5
+      as a 'dbGIST-derived prioritization', while no screen, ranking or threshold that derived it is described; for C6-ceramide,
+      the number of compounds tested and any multiplicity adjustment are not reported.
+  SW-13:
+    verdict: confirmed
+    triage: substance
+    concern: No drug-response prediction method or training resource and release is named, 'related tools' leaves the deconvolution
+      set open, and the cancer-immunity-cycle scoring method is not named; versions and parameters appear nowhere in the main
+      text.
+  SW-14:
+    verdict: confirmed
+    triage: substance
+  SW-15:
+    verdict: confirmed
+    triage: substance
+  SW-16:
+    verdict: confirmed
+    triage: substance
+    concern: No siRNA sequences, number of independent siRNAs or transfection concentration are given; Methods 4.9 gives no
+      primer sequences, qPCR chemistry or quantification method ('Quantitative PCR was performed to amplify the genes of interest,
+      with β-actin serving as an internal control for data normalization'), and Methods 4.10 names no antibody supplier or
+      catalogue number.
+  SW-17:
+    verdict: confirmed
+    triage: substance
+    concern: The Methods describe measurement at 0 and 48 h only, while the Figure 7 legend shows 'Representative wound-healing
+      images at 0, 24, and 48 h'; the serum or proliferation-block conditions during the assay are not stated, and the manuscript
+      nowhere reconciles the two time-point descriptions.
+  SW-18:
+    verdict: confirmed
+    triage: polish
+    concern: The main text gives no threshold values (gene count, UMI, mitochondrial fraction), no doublet tool, no number
+      of variable genes or PCs, no clustering resolution, no Seurat version and no annotation markers, and does not state
+      whether the Figure 4 UMAPs and labels come from the Harmony-integrated or unintegrated object; all of this is deferred
+      to Supplementary Methods 1.4.4 and 2.4, which were not supplied.
+  SW-19:
+    verdict: confirmed
+    triage: polish
+    concern: No endpoint list, input/output schema or example call is given anywhere, and the manuscript does not say whether
+      harmonised per-cohort expression matrices and curated clinical tables can be downloaded in bulk or in what format.
+  SW-20:
+    verdict: confirmed
+    triage: polish
+    concern: Methods 4.2 defines ZZU-Cohort 1 and 2 as the proteomic cohorts, and Results 2.2.2 names ZZU-Cohort3 as the single-cell
+      cohort, but the formatting of the names varies ('ZZU-Cohort1', 'ZZU-Cohort 2', 'ZZU-Cohort3', 'ZZU-GIST cohort', 'ZZU-GIST'
+      in the Fig. 4 legend) and no n is given for any of them; the module counts 'eight core analytical modules' (Results
+      2.1.3) and 'six omics-focused sub-pages' (Results 2.1.2) are stated without being reconciled.
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    concern: 'The paper shows the MCM7-MKI67 correlation but never tests whether MCM7 adds information beyond MKI67 or mitotic
+      count: no MKI67 or other proliferation-gene baseline is run through the same analyses, and no model adjusted for mitotic
+      count or MKI67 is reported, while the text still nominates MCM7 as ''a clinically relevant, resource-derived candidate''.'
+  SK-2:
+    verdict: confirmed
+    triage: substance
+    concern: The manuscript states that MCM7 was selected as a representative gene but never gives a screen, ranking, candidate
+      pool or rank from which it was derived, nor whether the choice preceded the clinical associations; the Abstract's 'resource-derived
+      candidate' and Results 2.2.5's 'dbGIST-derived prioritization' are therefore not traceable to a stated procedure.
+  SK-3:
+    verdict: confirmed
+    triage: substance
+    concern: Figure 3C and 3E legends each describe four transcriptomic cohorts while the Results text reports p-values for
+      three; the fourth cohort in each panel is neither named nor its result given, and no multiplicity adjustment across
+      the cohort x phenotype tests is reported anywhere.
+  SK-4:
+    verdict: confirmed
+    triage: substance
+    concern: The manuscript does not cross-tabulate resistance with metastatic status in GSE132542, nor compare resistant
+      with imatinib-sensitive tumours, and the Results and Abstract describe the result as discrimination of resistance without
+      noting that the comparator is treatment-naive tissue.
+  SK-5:
+    verdict: confirmed
+    triage: substance
+  SK-6:
+    verdict: confirmed
+    triage: substance
+    concern: The rule for choosing the cutpoint is not stated, so whether the Fig. 3B p-values (0.011, 0.0012) are from an
+      optimised search is unknown and no correction is reported; Fig. 3B's cohort is identified only as 'the proteomics cohort',
+      with no n, no event count and no risk-adjusted model.
+  SK-7:
+    verdict: confirmed
+    triage: substance
+    concern: The paper does not acknowledge that MCM7 is a core replicative-helicase component whose knockdown would be expected
+      to slow proliferation in any dividing line, so the CCK-8 result cannot discriminate the resource's prioritisation from
+      that prior expectation; no resource-specific prediction (imatinib response, C6-ceramide) is tested.
+  SK-8:
+    verdict: confirmed
+    triage: substance
+  SK-9:
+    verdict: confirmed
+    triage: substance
+  SK-10:
+    verdict: confirmed
+    triage: substance
+    concern: Cell counts are given but patient counts per clinical group in GSE162115 and GSE254762 are not, and neither the
+      text, the Fig. 4 legend nor Methods 4.5 states whether the Fig. 4J-M comparisons treat cells or patients as the unit
+      of analysis or reports a pseudobulk test.
+  SK-11:
+    verdict: confirmed
+    triage: substance
+    concern: The prediction model and the scale and direction of its output are not stated, so whether the negative correlation
+      means greater or lesser predicted sensitivity is not resolved; no equivalent correlation for MKI67 is shown to establish
+      that MCM7 adds anything beyond a proliferation signal.
+  SK-12:
+    verdict: confirmed
+    triage: substance
+    concern: The result is reported without any caveat that a deconvolution score for a progenitor population implausible
+      in GIST tissue may reflect shared cell-cycle genes, and no analysis removing cell-cycle genes or adjusting for MKI67
+      is presented.
+  SK-13:
+    verdict: confirmed
+    triage: substance
+    concern: No accuracy or hallucination assessment, no user study, and no statement of the model, version or prompts is
+      given, while Discussion paragraph 5 asserts that the assistant 'fundamentally transforms the user experience' and 'significantly
+      lowers the barrier for clinicians and wet-lab researchers'.
+  SK-14:
+    verdict: confirmed
+    triage: substance
+    concern: No positive-control or benchmark analysis showing that dbGIST recovers established GIST biology (e.g. KIT/PDGFRA/SDH-deficient
+      subtype differences, DOG1/KIT expression) or that cross-cohort results agree beyond chance is reported; the only cross-dataset
+      demonstration is the single MCM7 case study, selected without a stated procedure.
+  SK-15:
+    verdict: confirmed
+    triage: substance
+    concern: No repository accession for the in-house ZZU proteomic or single-cell data is given in the main text, and the
+      Data availability statement lists repositories only as sources of the public datasets; the code is described as 'Key
+      code components are hosted on GitHub' with no tagged release or archive.
+  SK-16:
+    verdict: downgraded
+    triage: substance
+    concern: 'No check for duplicated patients or samples across cohorts is described: neither between public series that
+      may re-deposit the same tumours nor between the ZZU in-house cohorts and published datasets from the same institution,
+      so the independence of the replications in Fig. 3 is not established.'
+    verdict_evidence: 'Speculative: no sample overlap is shown, only that the paper does not report checking it.'
+  FP-1:
+    verdict: confirmed
+    triage: substance
+  FP-2:
+    verdict: confirmed
+    triage: substance
+    concern: The number of independent MCM7 siRNAs, their sequences, the transfection dose, the number of biological replicates
+      per panel and the statistical test are not reported, and no rescue experiment is shown, so a seed-mediated off-target
+      effect is not excluded.
+  FP-3:
+    verdict: confirmed
+    triage: substance
+  FP-4:
+    verdict: confirmed
+    triage: substance
+    concern: No group-wise n appears in the Results, in any figure legend, or in the Methods for any comparison in Figures
+      3, 4 or 6; the manuscript provides only the cohort-level totals of 1,991 samples and the single-cell counts per cohort.
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    concern: Neither the prediction algorithm nor its training resource or version is named in the main text, and the number
+      of GIST or GIST-like lines in that training panel, and any calibration check, are not reported; C6-ceramide is still
+      put forward as 'a candidate compound for further experimental evaluation'.
+  FP-6:
+    verdict: confirmed
+    triage: substance
+    concern: The MEP result is reported as a finding ('dbGIST also identified a positive correlation between MCM7 and MEP
+      ... cell abundance estimated by deconvolution across independent cohorts') with no caveat that deconvolution scores
+      for a progenitor type implausible in GIST tissue may reflect shared proliferation genes, no proliferation-adjusted or
+      orthogonal check, and no module documentation of uninterpretable cell types.
+  FP-7:
+    verdict: confirmed
+    triage: substance
+    concern: The confound between resistance and treatment exposure or disease stage is never discussed; the Results text
+      and Abstract report the contrast as 'discriminatory performance for resistance' and 'imatinib-response phenotypes' without
+      the qualification the legend implies, and no within-treated comparison or adjustment for cellularity or mitotic index
+      is reported.
+  FP-8:
+    verdict: confirmed
+    triage: substance
+  FP-9:
+    verdict: confirmed
+    triage: substance
+    concern: No multivariable analysis adjusting for mitotic index, size or site, and no benchmark against MKI67, is presented,
+      so the text's claim of convergent associations with risk, mitotic index, histologic malignancy and survival is not separated
+      from a single underlying proliferation signal.
+  FP-10:
+    verdict: confirmed
+    triage: substance
+    concern: Whether the cutpoint is pre-specified (e.g. median) or data-derived is not stated in the main text, and no corrected
+      p-value or continuous Cox model with hazard ratio is reported for the Fig. 3B results.
+  FP-11:
+    verdict: confirmed
+    triage: substance
+    concern: Only 'Key code components' are stated to be released, with no version, archive DOI or licence, and the manuscript
+      does not state which processed matrices or precomputed module objects are downloadable in full, so the resource cannot
+      be rebuilt or audited from what is released.
+  FP-12:
+    verdict: confirmed
+    triage: polish
+    concern: No genome build, variant-annotation tool or version, and no canonical transcript for KIT, PDGFRA or SDHx is given,
+      and no release date or version is given for the gene-set, deconvolution, drug or non-coding RNA reference resources;
+      all are deferred to Supplementary Methods Section 1 and Table S6, which were not supplied.
+  FP-13:
+    verdict: downgraded
+    triage: substance
+    concern: No per-cluster doublet score, no canonical T-cell marker evidence for the cycling cluster, and no ambient-RNA
+      correction step (e.g. SoupX or CellBender) is reported, so doublets or ambient tumour RNA are not excluded as the source
+      of the 'actively cycling T cells' assertion.
+    verdict_evidence: 'Speculative: an artefact is possible but the figures were not available to check.'
+  FP-14:
+    verdict: confirmed
+    triage: substance
+    concern: Because ZZU-Cohort1 is proteomic, the three named transcriptomic cohorts plus ZZU-Cohort1 cannot account for
+      the 'four independent transcriptomic cohorts' in the Fig. 3C legend; the manuscript nowhere names the cohorts plotted
+      in each panel of Figure 3 with their omics layer.
+  FP-15:
+    verdict: confirmed
+    triage: misread-risk
+    concern: cBioPortal is listed in Methods 4.1 and Data availability as a repository from which GIST data were retrieved,
+      and Methods 4.1 harmonises genomic cohorts 'to a common mutation-annotation framework centered on the MSK-IMPACT convention',
+      which the Abstract's blanket statement that GIST 'is not represented as a dedicated disease project in major cancer
+      genomics resources' does not acknowledge or qualify.
+  FP-16:
+    verdict: null
+    triage: null
+  FP-17:
+    verdict: confirmed
+    triage: substance
+    concern: The in vitro work covers only proliferation and wound closure in GIST-T1 and GIST-882; neither the imatinib-response
+      phenotype nor C6-ceramide is tested, yet the Abstract lists 'imatinib-response phenotypes' and 'in vitro GIST-cell behavior'
+      together in one sentence without stating that the in vitro validation covers proliferation and migration only.

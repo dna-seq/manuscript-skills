@@ -1,0 +1,469 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Claims and evidence",
+      "section": "2.2.1; 2.2.5; Discussion",
+      "quote": "Together, these cohort-level findings nominate MCM7 as a clinically relevant, resource-derived candidate associated with risk, survival, metastatic status, and treatment-response phenotypes.",
+      "summary": "The MCM7 case study measures proliferation, and reads it as validation of a resource-derived target.",
+      "detail": "MCM7 is part of the replicative helicase. NIH risk and the malignant histologic categories are defined partly by mitotic count, so the links to risk, mitotic index, histology, metastasis, survival, proliferative clusters, MKI67 and reduced proliferation after knockdown are what any proliferation marker would show. Nothing in the paper tests whether MCM7 adds to mitotic count or Ki-67, and the in vitro work tests neither the imatinib-resistance phenotype nor C6-ceramide. Raised by Referees 2 and 3 (Referee 2 major concern 5; Referee 3 major concerns 7 and 8). (SK-1, FP-9, SK-7, FP-17)",
+      "action": "New analysis: adjust the clinical associations for mitotic count or a proliferation score, and say what remains; the cheaper alternative is to narrow the case study to 'MCM7 tracks proliferation in GIST across cohorts' and drop 'prioritization' and 'clinically relevant'.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Narrow the case study to MCM7 tracking proliferation, and drop 'prioritization' and 'clinically relevant'.",
+        "Add an analysis adjusting MCM7's associations for mitotic count or Ki-67, and report what remains."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The MCM7 case study measures proliferation, and reads it as validation of a resource-derived target."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Claims and evidence",
+      "section": "Abstract; 2.2; 2.2.5",
+      "quote": "Using MCM7 as a case study, dbGIST linked a resource-derived candidate to survival",
+      "summary": "How MCM7 was chosen is not stated, yet it is called resource-derived.",
+      "detail": "The Abstract calls MCM7 'a resource-derived candidate' and Section 2.2.5 a 'dbGIST-derived prioritization', while Section 2.2 says it was 'selected ... as a representative query gene' with no screen, ranking or threshold. Without the rule, a reader cannot tell whether the cohorts that 'corroborate' it also chose it. C6-ceramide is likewise picked from a drug panel of unstated size. The defence found the 'illustrative' framing in Section 2.2, which narrows but does not settle it. Raised by Referees 1 and 2 (Referee 1 major concern 4; Referee 2 major concern 4). (SW-12, SK-2)",
+      "action": "Say how MCM7 and C6-ceramide were chosen (cohorts, criterion, how many candidates), or describe both as illustrative queries throughout, including the Abstract.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "How MCM7 was chosen is not stated, yet it is called resource-derived."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Claims and evidence",
+      "section": "Title; Introduction; Results 2.1-2.2",
+      "quote": "We therefore designed dbGIST not only as a repository, but as an LLM-enhanced practical resource for target exploration and cross-dataset validation in GIST.",
+      "summary": "No benchmark shows that the curated resource recovers known GIST biology.",
+      "detail": "The title promises cross-dataset validation, but the only demonstration is one gene. The paper does not show that dbGIST reproduces established differences (KIT versus PDGFRA versus SDH-deficient tumours, KIT and DOG1 expression) or that cohorts agree beyond chance, so a reader cannot judge whether harmonisation and clinical-label curation are correct. Raised by Referee 2 (major concern 1). (SK-14)",
+      "action": "New analysis: one positive-control panel of known GIST biology queried through the modules; the cheaper alternative is to drop 'cross-dataset validation' from the title and Abstract.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Drop 'cross-dataset validation' from the title and Abstract and describe the resource as for exploration.",
+        "Add a positive-control analysis showing the resource recovers known GIST subtype and marker differences."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "No benchmark shows that the curated resource recovers known GIST biology."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Numbers and statistics",
+      "section": "2.2.1; Figure 3",
+      "quote": "Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts",
+      "summary": "Figures show four cohorts where the text reports three; non-significant cohorts go unreported.",
+      "detail": "Figure 3C shows 'four independent transcriptomic cohorts' and 3E 'four transcriptomic cohorts', but the text gives three p-values for each and adds ZZU-Cohort1, which the Methods place among the proteomic cohorts; the second proteomic cohort of 3D is not reported either. Reporting only the significant cohorts overstates consistency. Raised by all three referees (Referee 1 major concern 2; Referee 2 major concern 2; Referee 3 major concern 1). (SW-11, SK-3, FP-14)",
+      "action": "Report every cohort shown in each panel with its result, n and test, and say how many cohort-by-phenotype tests were run.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Figures show four cohorts where the text reports three; non-significant cohorts go unreported."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Claims and evidence",
+      "section": "2.2.1; Figure 3H; Abstract",
+      "quote": "MCM7 expression was elevated in resistant cases (p = 0.00034) and showed discriminatory performance for resistance (AUC = 0.87;",
+      "summary": "The imatinib 'resistance' result compares resistant with untreated tumours.",
+      "detail": "The Figure 3H legend says the ROC separates 'imatinib-resistant from imatinib-naive cases in GSE132542'; the text calls this 'discriminatory performance for resistance'. Resistant tumours were treated and naive ones were not, and treated responding GIST becomes mitotically quiet, so a proliferation transcript separates the groups for reasons unrelated to resistance. GEO lists 14 naive and 15 resistant tumours for this series (integrity check, IC-5). Raised by all three referees (Referee 1 major concern 5; Referee 2 major concern 3; Referee 3 major concern 2). (SW-10, SK-4, FP-7)",
+      "action": "Name the contrast as naive versus resistant in the text and the Abstract, give n per group, and say what it cannot show; reserve 'resistance' for a sensitive-versus-resistant comparison.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The imatinib 'resistance' result compares resistant with untreated tumours."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Numbers and statistics",
+      "section": "2.2.1; Figure 3I",
+      "quote": "MCM7 yielded an AUC of 1.0 in this cohort",
+      "summary": "An AUC of 1.0 in sorted macrophages from a small series is reported without n or interval.",
+      "detail": "Perfect separation by one gene in a few samples, in macrophages rather than tumour cells, is what very small groups or tumour-cell carry-over produce. GEO lists macrophages from 12 untreated, 5 sensitive and 4 resistant tumours for GSE51697 (integrity check, IC-6). Raised by all three referees (Referee 1 major concern 12; Referee 2 major concern 11; Referee 3 major concern 3). (SW-9, SK-5, FP-8)",
+      "action": "Give the groups compared, n per class and the AUC's confidence interval, and call the panel exploratory, or leave it out of the treatment-response claim.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "An AUC of 1.0 in sorted macrophages from a small series is reported without n or interval."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Numbers and statistics",
+      "section": "4.5; 2.2.1; 2.2.4",
+      "quote": "tested with paired or non-parametric procedures according to study design and group structure",
+      "summary": "No test, sample size or effect size is given for any cohort comparison.",
+      "detail": "None of the p-values comes with the test, sidedness or n per group; Methods 4.5 says only 'paired or non-parametric procedures' and defers the rest to Supplementary Methods Section 2, which was not available. Several series are small (GSE21315 has 8 samples). Sample overlap between public series that re-deposit the same tumours is not addressed. Raised by all three referees (Referee 1 major concern 3; Referee 2 major concern 2; Referee 3 major concern 1). (SW-8, FP-4, SK-16)",
+      "action": "Add a table of every comparison with cohort, n per group, test, effect size and adjusted p-value, and say whether overlapping samples across series were checked.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "No test, sample size or effect size is given for any cohort comparison."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Numbers and statistics",
+      "section": "2.2.1; 4.5",
+      "quote": "high MCM7 expression was significantly associated with poorer overall survival (OS) and progression-free survival (PFS) (p = 0.011 and p = 0.0012, respectively)",
+      "summary": "Survival rests on an unnamed cohort and an unstated, possibly optimised cut-point.",
+      "detail": "The Methods say 'cutpoint-based dichotomization' without the rule; if the cut is chosen to minimise the log-rank p-value, the reported p = 0.011 and p = 0.0012 are too small. The cohort, n and events behind Figure 3B are not given. Raised by all three referees (Referee 1 major concern 6; Referee 2 major concern 12; Referee 3 major concern 5). (SW-7, SK-6, FP-10)",
+      "action": "Reanalysis: state the cut-point rule, report the hazard ratio with its interval from a continuous or median-split model, name the cohort with n and events, and adjust for risk group or mitotic count.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Survival rests on an unnamed cohort and an unstated, possibly optimised cut-point."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Numbers and statistics",
+      "section": "2.2.2; Figure 4J-M",
+      "quote": "dbGIST further linked MCM7 expression in tumor cells to clinically relevant traits, including NIH risk grade, recurrence status, mitotic index, and imatinib resistance",
+      "summary": "Single-cell clinical associations may count cells as independent samples.",
+      "detail": "Tumour-cell MCM7 is linked to NIH risk, recurrence, mitotic count and imatinib resistance in two public single-cell datasets, without saying how many patients are in each group or whether cells or patients are the unit. With few patients, cell-level tests give small p-values that reflect patients, not clinical groups. Raised by Referee 2 (major concern 6). (SK-10)",
+      "action": "Reanalysis at the patient level (one pseudobulk value per patient) with patients per group stated, or present these panels as descriptive.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Single-cell clinical associations may count cells as independent samples."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Claims and evidence",
+      "section": "Title; Discussion; 4.4",
+      "quote": "A cornerstone of dbGIST’s utility lies in its LLM-powered framework",
+      "summary": "The LLM layer is neither specified nor evaluated, though the title and Discussion lead with it.",
+      "detail": "The paper names no model, version, host, prompt or what the model receives, and cites DeepSeek-R1 without saying it is the deployed model. It reports no evaluation of the explanations (test queries, error rate, comparison without dbGIST context) and no user study, yet says the assistant 'fundamentally transforms the user experience' and 'significantly lowers the barrier'. Explanations of 'clinical implications' are where an unchecked model misleads non-expert users. The stated limitations cover the statistics, not the accuracy of the explanations. Raised by Referees 1 and 2 (Referee 1 major concerns 7 and 8; Referee 2 major concern 9). (SW-4, SW-5, SK-13, SW-6)",
+      "action": "Name the model, version, hosting, prompt and inputs in Methods 4.4 (text); then either report an evaluation of the explanations on a set of module outputs (new work) or narrow the usability claims to a described feature whose explanations are unchecked.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Name the model and prompt, and narrow the usability claims to a described feature whose explanations are unchecked.",
+        "Name the model and prompt, and add an evaluation of the explanations on a set of module outputs."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The LLM layer is neither specified nor evaluated, though the title and Discussion lead with it."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Methods and reproducibility",
+      "section": "2.2.5; 4.8; Figure 7",
+      "quote": "Wound-healing assays further indicated reduced migratory potential after MCM7 depletion",
+      "summary": "The wound-healing assay cannot separate migration from the proliferation loss.",
+      "detail": "Knockdown reduces proliferation (Fig. 7F, I), and the scratch was scored over 48 h with no proliferation block or serum reduction stated, so slower closure is expected from fewer cells. The Methods give 0 and 48 h, the legend 0, 24 and 48 h. Raised by all three referees (Referee 1 major concern 9; Referee 2 major concern 8; Referee 3 major concern 4). (SK-9, FP-3, SW-17)",
+      "action": "New experiment: repeat with mitomycin C or low serum, or a transwell assay; the cheaper alternative is to call the result reduced wound closure and drop 'migratory potential'. Make the time points agree.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the result as reduced wound closure and drop 'migratory potential'.",
+        "Repeat the wound assay with proliferation blocked (mitomycin C or low serum), or add a transwell assay."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The wound-healing assay cannot separate migration from the proliferation loss."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Methods and reproducibility",
+      "section": "4.6 to 4.10; Figure 7",
+      "quote": "For gene silencing experiments, cells were transfected with specific small interfering RNAs (siRNAs) using Lipofectamine 2000 reagent",
+      "summary": "Knockdown experiments lack siRNA details, replicates, tests and a second siRNA or rescue.",
+      "detail": "No siRNA sequences, number of independent siRNAs, dose, biological replicate numbers, statistical test for the stars in Figure 7, qPCR primers or quantification method, or antibody sources are given; a phenotype from one siRNA without rescue cannot be separated from an off-target effect. Raised by all three referees (Referee 1 major concern 9; Referee 2 major concern 7; Referee 3 major concern 4). (SW-15, SW-16, SK-8, FP-2)",
+      "action": "Report what exists (text); if only one siRNA was used, add a second independent siRNA or a rescue (new work).",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Knockdown experiments lack siRNA details, replicates, tests and a second siRNA or rescue."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Reporting and availability",
+      "section": "2.1.1; 4.1",
+      "quote": "the resulting cohort manifests, and inclusion/exclusion records are provided in [Supplementary Tables S1-S3](#supp3)",
+      "summary": "The main text holds no list of the datasets behind the 1,991 samples.",
+      "detail": "Every dataset, its accession, platform, access date and sample count, and the counts screened and excluded, are deferred to Supplementary Tables S1-S3, which the referees did not have; the 37 centres and 1,991 samples cannot be checked against their sources from the paper. The defence found the pointer to the supplement, which narrows the concern to the main text. Raised by Referee 1 (major concern 1). (SW-1)",
+      "action": "Add a main-text table of cohorts (modality, platform, accession, n, clinical variables, in-house or public); the full manifest stays in the supplement.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The main text holds no list of the datasets behind the 1,991 samples."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "Claims and evidence",
+      "section": "2.2.4",
+      "quote": "nominating it as a candidate compound for further experimental evaluation in MCM7-high GIST contexts",
+      "summary": "Drug-response predictions are from an unnamed model, and C6-ceramide may reflect proliferation.",
+      "detail": "The prediction method, training resource and version are not named, GIST is nearly absent from the cell-line panels such models learn from, and predicted sensitivities track proliferation signatures; the sign convention is not stated. Raised by all three referees (Referee 1 minor concern 1; Referee 2 minor concern 1; Referee 3 minor concern 2). (SW-13, SK-11, FP-5)",
+      "action": "Name the method, training data and version, state the sign convention, and present C6-ceramide as one of the correlated compounds rather than a candidate.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Drug-response predictions are from an unnamed model, and C6-ceramide may reflect proliferation."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "category": "Claims and evidence",
+      "section": "2.2.4",
+      "quote": "dbGIST also identified a positive correlation between MCM7 and MEP (megakaryocyte-erythroid progenitor) cell abundance",
+      "summary": "The MEP progenitor result is likely a signature artefact in GIST tissue.",
+      "detail": "Megakaryocyte-erythroid progenitors are not expected in resected GIST; a deconvolution score for them that rises with MCM7 more plausibly reflects shared cell-cycle genes. It is one cell type reported from many. Raised by Referees 2 and 3 (Referee 2 minor concern 2; Referee 3 minor concern 3). (SK-12, FP-6)",
+      "action": "Report all cell types tested with adjusted p-values, and qualify or drop the MEP sentence.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The MEP progenitor result is likely a signature artefact in GIST tissue."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Methods and reproducibility",
+      "section": "4.1; 4.3",
+      "quote": "Genomic cohorts were harmonized to a common mutation-annotation framework centered on the MSK-IMPACT convention.",
+      "summary": "Builds, versions and single-cell parameters are not given.",
+      "detail": "No genome build, annotation tool, transcript set, gene-set or drug-database versions, single-cell QC thresholds, doublet tool, number of PCs or clustering resolution appear in the main text. Raised by Referees 1 and 3 (Referee 1 minor concern 2; Referee 3 minor concern 4). (FP-12, SW-18)",
+      "action": "Give them in the Methods or a supplementary table the Methods cite.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Builds, versions and single-cell parameters are not given."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Methods and reproducibility",
+      "section": "2.2.2",
+      "quote": "These proliferative clusters included malignant cells and actively cycling T cells",
+      "summary": "Cycling T-cell clusters could be doublets; no doublet scores are shown.",
+      "detail": "Proliferating T-cell clusters in tumour single-cell data are often doublets of tumour cells and lymphocytes or ambient RNA. A possibility, not shown. Raised by Referee 3 (minor concern 1). (FP-13)",
+      "action": "Show per-cluster doublet scores for the cycling T-cell clusters, or say they were checked.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Cycling T-cell clusters could be doublets; no doublet scores are shown."
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "category": "Claims and evidence",
+      "section": "Abstract; Introduction",
+      "quote": "is not represented as a dedicated disease project in major cancer genomics resources",
+      "summary": "The gap is stated more strongly than the Methods allow: cBioPortal holds GIST data the authors used.",
+      "detail": "The Introduction says GIST is underrepresented in broad resources, while the Methods retrieve GIST data from cBioPortal (https://doi.org/10.1158/2159-8290.CD-12-0095, resolved) and build the genomics module on the MSK-IMPACT convention. A referee may read the motivation as overstated. Raised by Referee 3 (minor concern 5). (FP-15)",
+      "action": "Say that GIST studies exist in cBioPortal but without the cross-modal clinical curation dbGIST adds.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The gap is stated more strongly than the Methods allow: cBioPortal holds GIST data the authors used."
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "category": "Reporting and availability",
+      "section": "2.1.2",
+      "quote": "public API endpoints expose selected analysis results and visualization-ready data for external workflow integration",
+      "summary": "The API has no endpoint list, schema or documentation link in the paper.",
+      "detail": "The API is a headline access route, but the paper gives no endpoint list, input and output schema or example call, and the Discussion says documentation will improve. Raised by Referee 1 (minor concern 4). (SW-19)",
+      "action": "Give the API base address, a documentation link and one example call.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The API has no endpoint list, schema or documentation link in the paper."
+        }
+      ]
+    },
+    {
+      "id": "PR-20",
+      "category": "Writing and clarity",
+      "section": "2.2.2; 4.2; Figure 4",
+      "quote": "the GSE162115, GSE254762, and ZZU-Cohort3 yielded 31,870, 55,429, and 60,437 high-quality cells",
+      "summary": "In-house cohorts and module counts are named inconsistently.",
+      "detail": "The text uses 'ZZU-GIST cohort', 'ZZU-Cohort1', 'ZZU-Cohort 2' and 'ZZU-Cohort3', and the Figure 4 legend 'ZZU-GIST'; Figure 4's legend orders the cohorts differently from the text. Raised by Referee 1 (minor concern 3). (SW-20)",
+      "action": "One name per cohort, defined once in the Methods with its modality.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "In-house cohorts and module counts are named inconsistently."
+        }
+      ]
+    },
+    {
+      "id": "PR-21",
+      "category": "Journal fit",
+      "section": 4.6,
+      "quote": "The human gastrointestinal stromal tumor (GIST) cell lines GIST-T1 and GIST-882 were cultured in their respective recommended media",
+      "summary": "Cell lines lack source, authentication and mycoplasma status, which eLife requires.",
+      "detail": "eLife's policy (venue.md, read 2026-12-10) says authors 'must report their source, confirm the identity has been authenticated, state the authentication method (such as STR profiling), and report the mycoplasma contamination testing status'. None is given for GIST-T1 and GIST-882. The integrity check found the same (IC-25). Raised by all three referees (Referee 1 major concern 9; Referee 2 major concern 7; Referee 3 major concern 4). (SW-14, FP-1)",
+      "action": "Add source, STR result and mycoplasma test for each line (manuscript-journal-adapt).",
+      "severity": "major",
+      "stage": "journal",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Cell lines lack source, authentication and mycoplasma status, which eLife requires."
+        }
+      ]
+    },
+    {
+      "id": "PR-22",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "Key code components are hosted on GitHub",
+      "summary": "In-house data have no accessions and the analysis code is not deposited.",
+      "detail": "The three ZZU cohorts have no repository accession and no stated access restriction, and only 'Key code components' are on GitHub, with no release, archive or licence; eLife asks for major datasets and relevant code to be deposited for Tools and Resources. The integrity check found the same and confirmed that the repository holds only the web front end (IC-12, IC-13, IC-27). Raised by all three referees (Referee 1 major concerns 10 and 11; Referee 2 major concern 10; Referee 3 major concern 6). Handled by the integrity check's availability findings. (SW-3, SK-15, SW-2, FP-11)",
+      "action": "Deposit the in-house data and the analysis code, then tag, licence and archive the release once the code is final.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "In-house data have no accessions and the analysis code is not deposited."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Two 2026 single-cell and drug studies of imatinib-resistant GIST are not engaged (FP-16).",
+      "why": "Both appeared in 2026 journals, plausibly after the manuscript was written; an omission of later work is not a referee concern (fairness filter)."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "The supplementary files (Supplementary Methods, Figures and Tables S1-S6).",
+      "why": "Not supplied; 42 of 52 concerns were partly answered by a pointer to them.",
+      "leaves_open": "Whether the supplement already gives cohort manifests, tests, cut-point rules, software versions and LLM details."
+    },
+    {
+      "check": "The figures.",
+      "why": "Only captions were available; no referee saw an image.",
+      "leaves_open": "Panel contents, group sizes and statistics shown only in the figures."
+    },
+    {
+      "check": "eLife's guidelines for reviewers.",
+      "why": "Not read for this simulation (blindness rule of the benchmark); the referees were given eLife's review model and assessment terms from general knowledge.",
+      "leaves_open": "The exact questions eLife asks its referees."
+    },
+    {
+      "check": "The live resource and its API.",
+      "why": "https://www.dbgist.com answered HTTP 530 on 2026-12-10; referees had no network in any case.",
+      "leaves_open": "Whether the modules and API behave as described."
+    }
+  ],
+  "changes": []
+}

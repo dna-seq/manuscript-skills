@@ -1,0 +1,5 @@
+Installed 19 packages in 515ms
+2 online lookups did not answer, so the run cannot be called clean (exit code 3):
+  - line 5: https://www.dbgist.com (no answer)
+  - line 15: https://www.dbgist.com (no answer)
+Ask again for these only: add --retry-unanswered docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-integrity-check/scan.json (and a new --json).

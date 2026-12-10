@@ -1,0 +1,186 @@
+{
+  "skill": "manuscript-reference-check",
+  "findings": [
+    {
+      "id": "RF-1",
+      "category": "References",
+      "section": "3. Discussion",
+      "quote": "MCM7 was associated with high-risk features, imatinib response-related phenotypes, adverse survival, and proliferative cell states [[28], [31]].",
+      "summary": "The Discussion cites two reviews for this paper's own MCM7 results.",
+      "detail": "The sentence reports what this study found, yet cites Stillman et al. 2025 (https://doi.org/10.1038/s41594-025-01587-5), a review of how 'the Mcm2-Mcm7 (Mcm2-7) hexamer bound to Cdt1' licenses replication origins, and Kelly et al. 2021 (https://doi.org/10.1186/s13045-020-01026-6), a review of metastatic GIST therapy. Neither abstract mentions MCM7 in GIST, and a review cannot be the record of these associations. Not supported; a second, independent reading agreed.",
+      "action": "Remove [28] and [31] from this sentence and point to the paper's own figures (Fig. 3, 4, 7); cite earlier work on MCM7 in GIST separately, if any, after checking it.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The Discussion cites two reviews for this paper's own MCM7 results."
+        }
+      ]
+    },
+    {
+      "id": "RF-2",
+      "category": "References",
+      "section": "3. Discussion",
+      "quote": "which we have successfully implemented to fundamentally transforms the user experience by automating the interpretation of analytical results [[26]]",
+      "summary": "DeepSeek-R1's paper is cited for the claim that dbGIST's LLM transforms the user experience.",
+      "detail": "Guo et al. 2025 (https://doi.org/10.1038/s41586-025-09422-z) shows 'that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL)'; it says nothing about dbGIST or about users of a bioinformatics resource. The citation may be meant to name the model dbGIST uses, but the text never says so. Not supported; a second reading agreed.",
+      "action": "If DeepSeek-R1 is the model, say so in Section 4.4 and cite it there; drop the citation from this sentence, whose claim needs the authors' own evaluation of the LLM layer.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "DeepSeek-R1's paper is cited for the claim that dbGIST's LLM transforms the user experience."
+        }
+      ]
+    },
+    {
+      "id": "RF-3",
+      "category": "References",
+      "section": "1. Introduction",
+      "quote": "and many analytical workflows remain difficult to access for bench scientists and clinicians [[19]–[21]]",
+      "summary": "The barriers to reusing GIST omics data rest on three generic papers, one off-topic.",
+      "detail": "Reference 21 (Shi et al. 2025, https://doi.org/10.1093/bib/bbaf294) is a review of out-of-distribution machine learning in bioinformatics and never mentions GIST, manual harmonisation, clinical variables or access for bench scientists (full text read; a second reading agreed). Reference 20 (https://doi.org/10.1093/bib/bbx100) supports only the access point: '35% said they had no bioinformatician/statistician from whom to get support'. Reference 19 is a perspective on workflow managers. The GIST-specific barriers are the authors' own observation.",
+      "action": "Drop [21]; keep [20] for the point about bench scientists' access to analysis support; present the GIST-specific barriers as the authors' own observation, ideally with the counts from Supplementary Tables S1-S3.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The barriers to reusing GIST omics data rest on three generic papers, one off-topic."
+        }
+      ]
+    },
+    {
+      "id": "RF-4",
+      "category": "References",
+      "section": "1. Introduction",
+      "quote": "including GEPIA2 and TIMER2.0, cannot directly support GIST-specific interrogation [[14], [15]]",
+      "summary": "GEPIA2 and TIMER2.0 accept user-provided profiles, so 'cannot directly support' overstates.",
+      "detail": "GEPIA2 (https://doi.org/10.1093/nar/gkz430) 'provides customized analysis where users can upload their own RNA-seq data and compare them with TCGA and GTEx samples', and TIMER2.0 (https://doi.org/10.1093/nar/gkaa407) estimates immune infiltration 'for The Cancer Genome Atlas (TCGA) or user-provided tumor profiles'. Both are built on TCGA, as the sentence says, but a user can bring GIST data to them. Only partly supported.",
+      "action": "Narrow to: 'GEPIA2 and TIMER2.0 hold no GIST cohort of their own, so GIST-specific analysis requires users to supply and prepare their own data [14, 15].'",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "GEPIA2 and TIMER2.0 accept user-provided profiles, so 'cannot directly support' overstates."
+        }
+      ]
+    },
+    {
+      "id": "RF-5",
+      "category": "References",
+      "section": "1. Introduction",
+      "quote": "However, GIST remains underrepresented in broad cancer reference resources such as The Cancer Genome Atlas (TCGA) and the International Cancer Genome Consortium (ICGC) [[12], [13]].",
+      "summary": "The cited TCGA and ICGC papers do not say GIST is missing from them.",
+      "detail": "Tomczak et al. 2015 (https://doi.org/10.5114/wo.2014.47136) says TCGA 'analysed large cohorts of over 30 human tumours' without listing them; the ICGC portal paper (https://doi.org/10.1038/s41587-019-0055-9) could not be read (no open text). The absence of a GIST project is a fact about the projects' tumour lists, which the citations do not show.",
+      "action": "Cite the TCGA and ICGC project lists (their portals, with access date), or say the authors checked them, as the Methods already describe for TCGA.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited TCGA and ICGC papers do not say GIST is missing from them."
+        }
+      ]
+    },
+    {
+      "id": "RF-6",
+      "category": "References",
+      "section": "1. Introduction; 3. Discussion",
+      "quote": "thereby substantially improving usability [[24], [25]]",
+      "summary": "The usability claim for an LLM layer cites general AI reviews.",
+      "detail": "References 24 and 25 are broad reviews of AI and foundation models in bioinformatics; reference 25 aims 'to assist scientists in selecting appropriate FMs in bioinformatics'. Neither measures usability of a conversational layer for non-bioinformaticians, so 'thereby substantially improving usability' is only partly supported. In the Discussion, DrBioRight 2.0 (https://doi.org/10.1038/s41467-025-57430-4) supports that such a chatbot lets researchers 'engage in interactive discussions using natural language', not that it 'fundamentally transforms the user experience'.",
+      "action": "Write 'can make ... easier to use' and cite a study that measured it, or keep the sentence as a design aim; in the Discussion cite DrBioRight 2.0 as an example of a similar chatbot, not as evidence of transformed experience.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The usability claim for an LLM layer cites general AI reviews."
+        }
+      ]
+    },
+    {
+      "id": "RF-7",
+      "category": "References",
+      "section": "1. Introduction",
+      "quote": "Multi-omics profiling has transformed target discovery in cancer [[11]].",
+      "summary": "Reference 4-10 range and reference 11 each support only part of their sentence.",
+      "detail": "In the 4-10 range each source carries one piece: secondary imatinib resistance (ref. 6: 'Secondary resistance to imatinib (IM) represents a major challenge'), SDH-deficient wild-type GIST as a distinct subgroup (ref. 5), and limited PD-1 activity (ref. 8); none speaks of target identification. Reference 11 (https://doi.org/10.1016/j.semcancer.2022.12.009) says AI-based multi-omics 'has fuelled the development of cancer precision medicine', not that multi-omics 'transformed target discovery'. Partly supported.",
+      "action": "Attach each reference to the part it supports, and soften 'transformed target discovery' to 'is widely used in target discovery' or cite a source that says so.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reference 4-10 range and reference 11 each support only part of their sentence."
+        }
+      ]
+    },
+    {
+      "id": "RF-8",
+      "category": "References",
+      "section": "References",
+      "quote": "33. Rink, Skorobogatko, Kossenkov (2009). Gene expression signature predictive of rapid response to imatinib mesylate in Gastrointestinal Stromal Tumor (GIST).",
+      "summary": "Reference 33 is never cited, carries a GEO series title and has no DOI.",
+      "detail": "Entry 33's title, 'Gene expression signature predictive of rapid response to imatinib mesylate in Gastrointestinal Stromal Tumor (GIST)', is the title of GEO series GSE15966 (GEO record, read 2026-12-10). The paper by the same authors is Rink et al. 2009, 'Gene expression signatures and response to imatinib mesylate in gastrointestinal stromal tumor', https://doi.org/10.1158/1535-7163.mct-09-0193 (Crossref: Rink, Skorobogatko, Kossenkov, Belinsky, ...; 2009). The text never cites [33], though Section 2.2.4 uses GSE15966.",
+      "action": "Replace entry 33 with the Crossref record (title, journal, DOI), cite it where GSE15966 is first used, and give the dataset's accession; cite the source study of each other dataset the Results use.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reference 33 is never cited, carries a GEO series title and has no DOI."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Reference 26 and 27 cited for dbGIST's own interface in the Introduction.",
+      "why": "Citing the model and the retrieval tool a resource uses is ordinary; OpenScholar's paper (ref. 27) describes the tool. The problem is only that the model is never named (RF-2)."
+    },
+    {
+      "summary": "Reference 1 abstract lacks 'most common mesenchymal neoplasms'.",
+      "why": "The abstract supports the heterogeneity half; 'most common mesenchymal tumour of the gastrointestinal tract' is stated in references 16 and 31 of the same list and is textbook knowledge. Not worth a change."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Full text of most cited sources.",
+      "why": "Only abstracts were open for 26 of the 32 works with a DOI; ICGC's portal paper (ref. 13) had neither text nor abstract.",
+      "leaves_open": "Whether a full text carries the parts of a sentence its abstract does not (refs 1, 5, 12, 13, 16 to 18, 24, 25)."
+    }
+  ],
+  "answers": [
+    {
+      "id": "IC-21",
+      "from": "manuscript-integrity-check",
+      "answer": "done",
+      "records": [
+        "RF-8"
+      ],
+      "why": "Confirmed and extended: the entry carries the GEO series title, and the paper's Crossref record is given."
+    }
+  ],
+  "changes": []
+}

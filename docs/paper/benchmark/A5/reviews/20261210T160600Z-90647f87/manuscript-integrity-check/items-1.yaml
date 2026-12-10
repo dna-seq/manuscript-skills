@@ -1,0 +1,88 @@
+intro: "Each finding quotes the passage it concerns, says what is wrong and what kind of change would fix it. Report only: nothing in paper.md was changed."
+findings:
+  - id: IC-1
+    summary: "How MCM7 was chosen from the resource is never stated."
+    detail: "The Abstract and Discussion call MCM7 a 'resource-derived candidate' and say dbGIST 'nominates' it, but no section says which screen, cohorts, criterion or ranking picked MCM7 out of the genes the resource holds. Section 2.2 only says it was 'selected' as 'a representative query gene'. Without the selection rule a reader cannot tell whether the cohorts that later 'corroborate' MCM7 were the ones used to pick it, so the associations in 2.2.1 cannot count as cross-dataset validation of a prioritisation."
+    action: "Say in Section 2.2 how MCM7 was chosen (the cohorts, the criterion, how many genes were ranked and where MCM7 fell) and which cohorts were not used for the choice; if it was picked from the literature, call it an illustrative query gene and drop 'resource-derived' and 'prioritization'."
+    quote: "Using MCM7 as a case study, dbGIST linked a resource-derived candidate to survival"
+    category: Claims and evidence
+    section: Abstract; 2.2
+    severity: major
+    stage: now
+    decision: true
+  - id: IC-2
+    summary: "Figures show more cohorts than the text reports; the non-significant ones are unreported."
+    detail: "Figure 3C shows MCM7 by NIH risk in 'four independent transcriptomic cohorts' and the text reports three p-values; Figure 3E shows 'four transcriptomic cohorts' for metastatic status and the text reports three; Figure 3D shows 'two proteomic cohorts' and the text reports only ZZU-Cohort1. Reporting only the cohorts that reached p < 0.05 overstates the consistency the paper calls cross-dataset validation."
+    action: "Report every cohort shown in each panel, with its result whatever the p-value, its n per group and the test, and say how many cohorts were tested for each phenotype."
+    quote: "Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts"
+    category: Claims and evidence
+    section: 2.2.1 Clinical associations
+    severity: major
+    stage: now
+  - id: IC-3
+    summary: "Clinical-association p-values come with no n, test, effect size or correction."
+    detail: "Section 2.2.1 gives about fifteen p-values over many cohorts and phenotypes with no sample size per group, no named test (Methods say only 'paired or non-parametric procedures according to study design'), no effect size and no correction for the number of genes, cohorts and phenotypes tested. Some cohorts are very small: GEO lists 8 samples for GSE21315 and 16 for GSE47911 (looked up 2026-12-10)."
+    action: "For each reported comparison give the cohort, the n per group, the test, an effect size with its interval and whether the p-value is adjusted; a table in the main text or the supplement can carry them."
+    quote: "(GSE21315: p = 0.036; GSE132542: p = 6e-06; E-MTAB-373: p = 8.7e-07)"
+    category: Numbers and statistics
+    section: 2.2.1 Clinical associations
+    severity: major
+    stage: now
+  - id: IC-4
+    summary: "Survival result rests on an unnamed cohort and an unstated, likely optimised cut-point."
+    detail: "The proteomic survival result names no cohort and gives no n, no hazard ratio, no interval and no adjustment for NIH risk or mitotic index, and the Methods say patients were split by 'cutpoint-based dichotomization' without saying how the cut-point was chosen. A cut-point chosen to minimise the log-rank p-value inflates significance, and MCM7 tracks proliferation, which NIH risk already contains."
+    action: "Name the cohort and its n and events, state the cut-point rule (median, or an optimised cut with a corrected p-value), and give the hazard ratio with its interval, ideally also adjusted for risk group or mitotic index."
+    quote: "high MCM7 expression was significantly associated with poorer overall survival (OS) and progression-free survival (PFS) (p = 0.011 and p = 0.0012, respectively)"
+    category: Numbers and statistics
+    section: 2.2.1 Clinical associations; 4.5
+    severity: major
+    stage: now
+  - id: IC-5
+    summary: "The 'resistance' comparison is imatinib-naive against resistant tumours, not responders against non-responders."
+    detail: "GSE132542, by its GEO record (read 2026-12-10), profiles 14 imatinib-naive and 15 imatinib-resistant tumours. Naive tumours were never treated, so the comparison mixes treatment exposure and disease stage with resistance; the same dataset gives the metastatic-versus-non-metastatic result (p = 6e-06), which likely splits the same samples. An AUC of 0.87 here does not show that MCM7 predicts or discriminates resistance."
+    action: "Describe the groups as naive versus resistant, say whether the metastatic and resistance contrasts in GSE132542 use the same samples, and replace 'discriminatory performance for resistance' with what the comparison shows."
+    quote: "MCM7 expression was elevated in resistant cases (p = 0.00034) and showed discriminatory performance for resistance (AUC = 0.87;"
+    category: Claims and evidence
+    section: 2.2.1 Clinical associations
+    severity: major
+    stage: now
+  - id: IC-6
+    summary: "An AUC of 1.0 from macrophages of at most nine treated tumours is over-read."
+    detail: "GSE51697 holds macrophages isolated from 12 untreated, 5 imatinib-sensitive and 4 imatinib-resistant tumours (GEO record, read 2026-12-10). A perfect AUC on 4 against 5 (or 12) samples has a very wide interval, the expression is macrophage MCM7, not tumour MCM7, and the paper does not say which groups the ROC compares."
+    action: "State the groups and n, give the AUC's confidence interval, and describe it as exploratory; or leave this panel out of the claim of treatment-response association."
+    quote: "MCM7 yielded an AUC of 1.0 in this cohort"
+    category: Numbers and statistics
+    section: 2.2.1 Clinical associations
+    severity: major
+    stage: now
+  - id: IC-7
+    summary: "Single-cell clinical associations count cells, not patients."
+    detail: "Tumour-cell MCM7 is linked to NIH risk in GSE162115 and to recurrence, mitotic count and imatinib resistance in GSE254762, which GEO lists with 4 and 9 samples. With so few patients per group, tests over thousands of cells treat cells as independent and give p-values that say nothing about patients."
+    action: "Test at the patient level (one pseudobulk value per patient) and give the number of patients per group, or present these panels as descriptive."
+    quote: "dbGIST further linked MCM7 expression in tumor cells to clinically relevant traits, including NIH risk grade, recurrence status, mitotic index, and imatinib resistance"
+    category: Numbers and statistics
+    section: 2.2.2 Cell type distributions
+    severity: major
+    stage: now
+  - id: IC-8
+    summary: "Every MCM7 association restates proliferation, which the paper reads as validation."
+    detail: "MCM7 is a replication-licensing gene expressed in cycling cells. Its links to mitotic index, NIH risk (defined partly by mitotic count), proliferative clusters, MKI67, G2M and DNA-replication gene sets, and reduced proliferation after knockdown all follow from that. None shows that MCM7 carries information beyond proliferation, or that the resource found something a proliferation marker would not."
+    action: "Either test whether MCM7 adds to mitotic count or Ki-67 (for example a model with both), or narrow the wording to 'MCM7 tracks proliferation in GIST, and the resource shows this consistently'."
+    quote: "These experiments provide biological support for the dbGIST-derived prioritization of MCM7"
+    category: Claims and evidence
+    section: 2.2.5; Discussion
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Add an analysis that adjusts MCM7's associations for mitotic count or Ki-67 and report what remains."
+      - "Narrow the case-study claims to MCM7 tracking proliferation, and drop 'prioritization' and 'clinically relevant'."
+  - id: IC-9
+    summary: "Wound healing at 48 h in 10% serum cannot separate migration from proliferation."
+    detail: "Knockdown reduced proliferation (CCK-8), and the wound assay ran for 48 h in medium with 10% FBS, with no proliferation block (mitomycin C or low serum) stated. Slower closure is then expected from fewer cells alone, so the 'reduced migratory potential' is not shown."
+    action: "Repeat the wound assay with proliferation blocked or in low serum, or use a transwell assay; else describe the result as reduced wound closure."
+    quote: "Wound-healing assays further indicated reduced migratory potential after MCM7 depletion"
+    category: Methods and reproducibility
+    section: 2.2.5; 4.8
+    severity: major
+    stage: now
