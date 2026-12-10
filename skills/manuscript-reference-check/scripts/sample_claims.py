@@ -11,6 +11,11 @@ reports with its interval. The draw is seeded (by default from the manuscript's 
 
     uv run --script sample_claims.py PAPER.md --claims claims.yaml --out claims-sample.yaml [--size 10] [--seed 7]
     uv run --script sample_claims.py PAPER.md --claims claims.yaml --count       # the coverage counts only
+    uv run --script sample_claims.py PAPER.md [--claims claims.yaml] --all --out cited.yaml   # every cited sentence
+
+With --all nothing is drawn: every cited sentence is written as a claim (`priority: all`, ids A1, A2, ...), less
+those the --claims file already holds, for a check of every one (a short paper, or a reading that wants them all);
+the file has no `sample` block, since nothing is left to estimate.
 
 The output is a claims file of its own: each drawn sentence as a claim (`priority: sample`, ids S1, S2, ...) with
 its location and citation markers, and a `sample` block (seed, how many cited sentences the manuscript has, how
@@ -20,7 +25,8 @@ source and fill `quote` and `source` as for any claim, run support.py on it, the
 
 Cited sentences are found with the claim guard's sentence splitter and citation patterns (manuscript-prose-edit's
 guard.py): numbered "[12]", author-year "(Duncan et al., 2019)", narrative "Duncan et al. (2019)", LaTeX `\\cite{}`
-and Pandoc `[@key]`. The reference list itself is not counted. A sentence already in the claims file (its `claim`
+and Pandoc `[@key]`. A range is every number it spans: "[14-17]", "[14]–[17]" and "[14]-[17]" are [14], [15], [16]
+and [17]. The reference list itself is not counted. A sentence already in the claims file (its `claim`
 holds the sentence, or the sentence holds it) is a priority claim, not a candidate.
 
 Exit codes: 0 written; 2 usage error (no cited sentence left to draw from, an output that exists).
@@ -63,6 +69,26 @@ def folded(text: str) -> str:
     return " ".join(re.sub(r"[^\w%.]+", " ", text).split())
 
 
+# Two bracketed numbers joined by a dash: a range written as its two ends ("[14]–[17]").
+BRACKET_RANGE = re.compile(r"\[(\d+)\]\s*[-–—]\s*\[(\d+)\]")
+MAX_RANGE = 50
+
+
+def range_markers(sentence: str) -> set[str]:
+    """The numbers a range written as two bracketed ends spans, its ends included: "[14]–[17]" gives [14] to [17]."""
+    out: set[str] = set()
+    for m in BRACKET_RANGE.finditer(sentence):
+        low, high = int(m.group(1)), int(m.group(2))
+        if 0 < high - low <= MAX_RANGE:
+            out.update(f"[{n}]" for n in range(low, high + 1))
+    return out
+
+
+def _marker_order(marker: str) -> tuple[int, int, str]:
+    m = re.fullmatch(r"\[(\d+)\]", marker)
+    return (0, int(m.group(1)), "") if m else (1, 0, marker)
+
+
 def cited_sentences(text: str) -> list[dict]:
     """Every sentence of the manuscript that carries a citation, in reading order, with its line, section and
     citation markers; the reference list is left out."""
@@ -74,7 +100,7 @@ def cited_sentences(text: str) -> list[dict]:
         numbered = guard.NUMBERED_HEADING.match(top)
         if REFERENCE_LIST.match((numbered.group(2) if numbered else top).strip()):
             continue
-        markers = sorted(guard.sentence_tokens(s.text)["citation"])
+        markers = sorted(set(guard.sentence_tokens(s.text)["citation"]) | range_markers(s.text), key=_marker_order)
         if markers:
             section = s.section[len(title) + 3:] if title and s.section.startswith(title + " > ") else s.section
             out.append({"line": s.line, "section": section.replace(" > ", ", "), "sentence": s.text,
@@ -107,6 +133,38 @@ def draw(text: str, chosen: list[str], size: int, seed: int) -> tuple[list[dict]
     return [rest[i] for i in picked], counts
 
 
+def every_cited(text: str, chosen: list[str]) -> tuple[list[dict], dict]:
+    """Every cited sentence the claims file does not already hold, in reading order, and the counts."""
+    cited = cited_sentences(text)
+    rest = [c for c in cited if not is_chosen(c["sentence"], chosen)]
+    return rest, {"cited_sentences": len(cited), "by_priority": len(cited) - len(rest), "listed": len(rest)}
+
+
+def claim_entries(manuscript: Path, found: list[dict], prefix: str, priority: str) -> list[dict]:
+    return [{"id": f"{prefix}{n}", "location": f"{manuscript.name}:{d['line']}" + (f" ({d['section']})" if d["section"] else ""),
+             "claim": d["sentence"], "reference": "; ".join(d["markers"]), "priority": priority}
+            for n, d in enumerate(found, 1)]
+
+
+def write_all(manuscript: Path, text: str, chosen: list[str], out: Optional[Path], count: bool) -> None:
+    found, counts = every_cited(text, chosen)
+    if count:
+        typer.echo(json.dumps(counts, indent=2))
+        return
+    if out is None:
+        raise typer.BadParameter("give --out for the claims file, or --count for the counts only")
+    if out.exists():
+        raise typer.BadParameter(f"{out} exists; write the next attempt under a new name.")
+    if not found:
+        raise typer.BadParameter("every cited sentence is already in the claims file: there is nothing to list")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("# Every cited sentence of the manuscript the claims file did not already hold. For each one,\n"
+                   "# locate the passage, fill quote and source, then run support.py.\n"
+                   + yaml.safe_dump({"claims": claim_entries(manuscript, found, "A", "all")}, sort_keys=False,
+                                    allow_unicode=True), encoding="utf-8")
+    typer.echo(json.dumps({"out": str(out.resolve()), **counts}, indent=2))
+
+
 @app.command()
 def main(
     manuscript: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="The manuscript (Markdown, LaTeX or text)")],
@@ -116,8 +174,13 @@ def main(
     size: Annotated[int, typer.Option(min=1, help="How many sentences to draw")] = DEFAULT_SIZE,
     seed: Annotated[Optional[int], typer.Option(help="The seed; default: from the manuscript's sha256")] = None,
     count: Annotated[bool, typer.Option("--count", help="Print the coverage counts and write nothing")] = False,
+    every: Annotated[bool, typer.Option("--all", help="List every cited sentence (less those --claims holds) "
+                                                      "instead of drawing a sample")] = False,
 ) -> None:
     text = manuscript.read_text(encoding="utf-8")
+    if every:
+        write_all(manuscript, text, chosen_claims(claims), out, count)
+        return
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
     seed = int(sha[:8], 16) if seed is None else seed
     drawn, counts = draw(text, chosen_claims(claims), size, seed)
@@ -131,9 +194,7 @@ def main(
     if not drawn:
         raise typer.BadParameter("every cited sentence is already a priority claim: there is nothing to sample")
     sample = {"manuscript": manuscript.name, "manuscript_sha256": sha, **counts}
-    entries = [{"id": f"S{n}", "location": f"{manuscript.name}:{d['line']}" + (f" ({d['section']})" if d["section"] else ""),
-                "claim": d["sentence"], "reference": "; ".join(d["markers"]), "priority": "sample"}
-               for n, d in enumerate(drawn, 1)]
+    entries = claim_entries(manuscript, drawn, "S", "sample")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("# A seeded random sample of the cited sentences the priority classes did not take. For each one,\n"
                    "# locate the passage, fill quote and source, run support.py, then record outcome.\n"

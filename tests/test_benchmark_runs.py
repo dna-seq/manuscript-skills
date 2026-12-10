@@ -108,3 +108,43 @@ def test_only_the_named_seat_gets_the_literature(tmp_path: Path):
     assert not (seats_dir / "skeptic/literature.md").exists()
     assert "literature.md" in (tmp_path / "work/briefs/practitioner.md").read_text(encoding="utf-8")
     assert "Prefix" not in result.output and "FP-1" in (tmp_path / "work/briefs/practitioner.md").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# A4: the blind run on a cfRNA-Seq workflow study (docs/paper/benchmark/A4/retro/retro.yaml)
+# ---------------------------------------------------------------------------------------------------------------
+
+sample_claims = _load("sample_claims_bench", ROOT / "skills/manuscript-reference-check/scripts/sample_claims.py")
+
+CITED = """# A workflow
+
+## Introduction
+
+Earlier workflows read plasma RNA [1]. Several groups built pipelines for it [14]–[17]. Others used [3-5] and [7].
+A careful study found contamination (Smith et al., 2020). Nothing is cited here.
+
+## References
+
+1. A reference [2].
+"""
+
+
+def test_every_cited_sentence_is_listed_and_a_range_spans_its_numbers(tmp_path: Path):
+    found = {c["sentence"]: c["markers"] for c in sample_claims.cited_sentences(CITED)}
+    assert found["Several groups built pipelines for it [14]–[17]."] == ["[14]", "[15]", "[16]", "[17]"]
+    assert found["Others used [3-5] and [7]."] == ["[3]", "[4]", "[5]", "[7]"]
+    paper = tmp_path / "paper.md"
+    paper.write_text(CITED, encoding="utf-8")
+    claims = tmp_path / "claims.yaml"
+    claims.write_text("claims:\n  - id: C1\n    claim: 'A careful study found contamination (Smith et al., 2020).'\n",
+                      encoding="utf-8")
+    from typer.testing import CliRunner
+    out = tmp_path / "all.yaml"
+    result = CliRunner().invoke(sample_claims.app, [str(paper), "--claims", str(claims), "--all", "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    import yaml
+    listed = yaml.safe_load(out.read_text(encoding="utf-8"))
+    assert "sample" not in listed
+    assert [c["id"] for c in listed["claims"]] == ["A1", "A2", "A3"]
+    assert {c["priority"] for c in listed["claims"]} == {"all"}
+    assert not any("Smith" in c["claim"] for c in listed["claims"])

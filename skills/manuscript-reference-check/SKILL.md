@@ -99,7 +99,10 @@ Follow [claim-support.md](references/claim-support.md). In short:
    sentences" line. Then draw a seeded random sample of the other cited sentences with
    `uv run --script scripts/sample_claims.py PAPER.md --claims claims.yaml --out RUN/manuscript-reference-check/claims-sample.yaml`
    and check it like the rest, so the report can estimate how many of the unchecked sentences may not be
-   supported.
+   supported. To check every cited sentence instead (a short paper, or the authors ask for all), list them with
+   `sample_claims.py PAPER.md [--claims claims.yaml] --all --out RUN/manuscript-reference-check/claims-all.yaml`
+   (`--count` for the numbers only); never draw a sample the size of the whole. A range ("[14]–[17]", "[14-17]")
+   counts as every reference it spans.
 2. **Locate the passage** in the source's full text and write a claims file (claim, location, reference,
    the verbatim passage, the source's text file or identifier). To read the texts before the passages are
    written, list the claims with their sources and no `quote`, and run `support.py claims.yaml --online
@@ -224,7 +227,8 @@ optional suggestion is `info`; a check the scan could not run is `unknown`. Coun
 - `scripts/support.py`: the mechanical quote, number and polarity gate for claim support, with optional
   open-access fetching (PEP 723; `uv run --script`; exit codes in part 2, step 3).
 - `scripts/sample_claims.py`: the seeded random sample of the cited sentences the priority claims left out,
-  as a claims file whose outcomes support.py turns into an estimate for the unchecked rest.
+  as a claims file whose outcomes support.py turns into an estimate for the unchecked rest; `--all` lists every
+  cited sentence instead.
 - `references/claim-support.md`: the claim-support protocol, the claims-file format and the report.
 - `references/identity-checks.md`: the scanner's reference fields, false alarms, and paper-preflight.
 - `../manuscript-integrity-check/scripts/scan.py`: the shared identity and consistency scanner.
