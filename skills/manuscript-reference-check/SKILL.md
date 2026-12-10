@@ -48,7 +48,11 @@ full audit, Step 1 of
 of scanning again, and run part 2 here.
 
 Exit codes of `scan.py`: 0 no blocker and every lookup answered (major and minor findings may remain), 1 a
-blocker, 3 no blocker but a lookup did not answer, so the run is not clean, 2 usage.
+blocker, 3 no blocker but a lookup did not answer, so the run is not clean, 2 usage. The lookups run a few at a
+time, one request at a time per service, and a service's HTTP 429 is retried after the wait it names. On exit 3 the
+lookups that got no answer are listed (and in the JSON's `unanswered`); ask again for those only with
+`--retry-unanswered RUN/manuscript-reference-check/references.json --json RUN/manuscript-reference-check/references.2.json`,
+never with a wrapper of your own.
 
 Omit `--online` for the offline citation and bibliography consistency checks. Markdown, plain text, LaTeX
 with its linked `.bib` files, and standalone `.bib` files are supported; export Word or Google Docs first,

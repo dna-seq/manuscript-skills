@@ -14,6 +14,13 @@ reported?) are the skill's job, not this script's.
     uv run --script scan.py PAPER.md --online --json out.json --md out.md
     uv run --script scan.py PAPER.md --references-only --online  # focused citation check
     uv run --script scan.py PAPER.md --final              # about to submit: end-stage items count too
+    uv run --script scan.py PAPER.md --online --json out.json --retry-unanswered out.json --json out.2.json
+
+With --online the references are looked up a few at a time, never more than one request at a time to one service
+(each with its own spacing: arXiv 3 s, NCBI 0.4 s, doi.org 1 s); a service that answers HTTP 429 is asked again after
+the wait it gives (Retry-After, at most a minute). The lookups that got no answer are listed at the end (stderr, and
+`unanswered` in the JSON); --retry-unanswered EARLIER.json keeps every answer that earlier run got and asks again only
+for those.
 
 The Markdown report groups findings by when the authors can act on them (fix now, then the writing, once the journal
 is chosen, before submission) and quotes each one in its section; reference details a registry settles are counted
@@ -37,7 +44,9 @@ import json
 import re
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import tomllib
 import unicodedata
 import urllib.parse
@@ -188,6 +197,7 @@ class ReferenceReport(BaseModel):
     findings: list[Finding]
     references: list[Reference]
     inline_ids: list[InlineId] = []
+    unanswered: list[str] = []  # the online lookups that got no answer, to ask again with --retry-unanswered
 
 
 class Report(BaseModel):
@@ -201,6 +211,7 @@ class Report(BaseModel):
     ing_tails: int = 0
     final: bool = False  # the authors are about to submit: final-stage findings count in the verdict
     inline_ids: list[InlineId] = []
+    unanswered: list[str] = []  # the online lookups that got no answer, to ask again with --retry-unanswered
 
 
 # --------------------------------------------------------------------------------------------------
@@ -1570,20 +1581,52 @@ def _similarity(title: str, entry: str) -> float:
 # One run asks each URL once, and spaces its requests to one host: doi.org 1 s, NCBI 0.4 s (under its three a
 # second without a key), a web page's host 0.5 s. The registries' own pacing (arXiv 3 s, the per-reference pause)
 # stays where it is.
-HOST_GAP = {"doi.org": 1.0, "eutils.ncbi.nlm.nih.gov": 0.4}
+HOST_GAP = {"doi.org": 1.0, "eutils.ncbi.nlm.nih.gov": 0.4, "export.arxiv.org": 3.1, "api.crossref.org": 0.1}
 API_HOSTS = {"api.crossref.org", "api.datacite.org", "export.arxiv.org", "www.ebi.ac.uk", "api.biorxiv.org",
              "www.medrxiv.org", "www.biorxiv.org", "arxiv.org"}
 _ASKED: dict[tuple, Optional[httpx.Response]] = {}
 _LAST_ASK: dict[str, float] = {}
+_HOST_LOCKS: dict[str, threading.Lock] = {}
+_LOCKS_GUARD = threading.Lock()
+LOOKUP_WORKERS = 6  # references looked up at once; each service still answers one request at a time
+MAX_RETRY_AFTER = 60.0  # the longest wait a 429's Retry-After is honoured for
+
+
+def _host(url: str) -> str:
+    return (urllib.parse.urlsplit(url).hostname or "").lower()
+
+
+def _host_lock(url: str) -> threading.Lock:
+    """One request at a time to one service, whichever thread asks."""
+    with _LOCKS_GUARD:
+        return _HOST_LOCKS.setdefault(_host(url), threading.Lock())
 
 
 def _space(url: str) -> None:
-    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    host = _host(url)
     gap = HOST_GAP.get(host, 0.0 if host in API_HOSTS else 0.5)
     last = _LAST_ASK.get(host)
     if gap and last is not None and time.monotonic() - last < gap:
         time.sleep(gap - (time.monotonic() - last))
     _LAST_ASK[host] = time.monotonic()
+
+
+def retry_after(r: httpx.Response, attempt: int) -> float:
+    """How long a service that answered 429 (or 503) asks us to wait: its Retry-After, in seconds or as a date, at most
+    MAX_RETRY_AFTER; else a doubling backoff."""
+    value = (r.headers.get("Retry-After") or "").strip()
+    if value:
+        try:
+            return min(max(float(value), 0.0), MAX_RETRY_AFTER)
+        except ValueError:
+            try:
+                from email.utils import parsedate_to_datetime
+                import datetime
+                when = parsedate_to_datetime(value)
+                return min(max((when - datetime.datetime.now(when.tzinfo)).total_seconds(), 0.0), MAX_RETRY_AFTER)
+            except (TypeError, ValueError):
+                pass
+    return float(2 ** attempt)
 
 
 def _get(client: httpx.Client, url: str, accept: Optional[str] = None, follow: bool = False,
@@ -1594,31 +1637,36 @@ def _get(client: httpx.Client, url: str, accept: Optional[str] = None, follow: b
     if key in _ASKED:
         return _ASKED[key]
     r = None
-    for attempt in range(3):
-        _space(url)
-        try:
-            r = client.get(url, params=params or None, headers={"Accept": accept} if accept else None,
-                           follow_redirects=follow)
-        except (httpx.HTTPError, httpx.InvalidURL, ValueError):  # an unparseable link is unanswered, never a crash
-            r = None
+    with _host_lock(url):  # the service's wait, a 429's included, holds back this thread's next request to it
+        if key in _ASKED:
+            return _ASKED[key]
+        for attempt in range(3):
+            _space(url)
+            try:
+                r = client.get(url, params=params or None, headers={"Accept": accept} if accept else None,
+                               follow_redirects=follow)
+            except (httpx.HTTPError, httpx.InvalidURL, ValueError):  # an unparseable link is unanswered, never a crash
+                r = None
+                break
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(retry_after(r, attempt) if r.status_code in (429, 503) else 2 ** attempt)
+                r = None
+                continue
             break
-        if r.status_code == 429 or r.status_code >= 500:
-            time.sleep(2 ** attempt)
-            r = None
-            continue
-        break
-    _ASKED[key] = r
+        _ASKED[key] = r
     return r
 
 
 def _head(client: httpx.Client, url: str, follow: bool = False) -> Optional[httpx.Response]:
     key = ("HEAD", url, None, follow, ())
     if key not in _ASKED:
-        _space(url)
-        try:
-            _ASKED[key] = client.head(url, follow_redirects=follow)
-        except (httpx.HTTPError, httpx.InvalidURL, ValueError):
-            _ASKED[key] = None
+        with _host_lock(url):
+            if key not in _ASKED:
+                _space(url)
+                try:
+                    _ASKED[key] = client.head(url, follow_redirects=follow)
+                except (httpx.HTTPError, httpx.InvalidURL, ValueError):
+                    _ASKED[key] = None
     return _ASKED[key]
 
 
@@ -1888,7 +1936,6 @@ RESTORED_RE = re.compile(r"\b(?:erroneously|mistakenly|accidentally|inadvertentl
 EUROPEPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 ARXIV_DOI_RE = re.compile(r"^10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
 RXIV_DOI_RE = re.compile(r"^10\.1101/(?:\d{4}\.\d{2}\.\d{2}\.)?\d{6,}(?:v\d+)?$")
-_ARXIV_LAST = [0.0]
 
 
 def _withdrawn(text: str) -> bool:
@@ -2213,10 +2260,7 @@ def _arxiv_error(entry: str, title: str) -> bool:
 
 
 def _resolve_arxiv(client: httpx.Client, ref: Reference) -> None:
-    wait = 3.1 - (time.monotonic() - _ARXIV_LAST[0])  # arXiv asks for 3 s between calls
-    if wait > 0:
-        time.sleep(wait)
-    _ARXIV_LAST[0] = time.monotonic()
+    # arXiv asks for 3 s between calls: HOST_GAP spaces them, one at a time, whichever thread asks.
     r = _get(client, "https://export.arxiv.org/api/query", id_list=ref.arxiv or "")
     if r is None or r.status_code != 200:
         ref.status = "lookup_failed"
@@ -2376,63 +2420,71 @@ def retraction_not_covered(ref: "Reference") -> bool:
 TITLE_MATCH = 0.9  # a title this close to the record's names the same work, whoever the entry lists as authors
 
 
-def resolve_references(refs: list[Reference], search_unidentified: bool) -> None:
+def resolve_references(refs: list[Reference], search_unidentified: bool, workers: int = LOOKUP_WORKERS) -> None:
+    """Every reference looked up, a few at a time; each service still gets one request at a time (`_get`)."""
     _ASKED.clear()
     with httpx.Client(timeout=20, headers={"User-Agent": USER_AGENT}) as client:
-        for ref in refs:
-            arxiv_doi = ARXIV_DOI_RE.match(ref.doi or "")
-            if arxiv_doi and not ref.arxiv:
-                ref.arxiv = arxiv_doi.group(1)
-            first, route = None, None
-            if ref.doi and not arxiv_doi:
-                first, route = _resolve_doi(client, ref), "doi"
-            elif ref.pmid:
-                first, route = _resolve_pmid(client, ref), "pmid"
-            elif ref.arxiv:
-                _resolve_arxiv(client, ref)
-            elif search_unidentified:
-                _search_crossref(client, ref)
-            if ref.doi and retraction_not_covered(ref):
-                ref.retraction, ref.retraction_source = "not_covered", "DataCite software or data record"
-            elif route and ref.status in ("resolved", "retracted", "concern"):
-                _check_retraction(client, ref, first)
-            if ref.status == "unresolved" and search_unidentified:  # the entry's text leaves the machine
-                _title_candidate(client, ref)
-            # A BibTeX entry without an author field starts with its year: there is no list to compare.
-            names_authors = not re.match(r"\(?(?:19|20)\d{2}", ref.text.strip())
-            if ref.resolved_title:
-                ref.title_similarity = round(_similarity(ref.resolved_title, ref.text), 2)
-                if not names_authors and ref.resolved_authors:
-                    ref.lookup_notes.append("The entry names no author, so authors were not compared with the record.")
-                elif ref.resolved_first_author or ref.resolved_authors:
-                    keys = _first_author_keys(ref)
-                    ref.first_author_found = bool(keys) and bool(keys & _entry_tokens(ref.text))
-                # A title that does not match is a different work. A first author that does not match is a
-                # different work too when the title is only close, or absent; with the title as the record's it
-                # is a wrong author list, an author finding (RefChecker flags both). A mismatch outranks a
-                # retraction notice, which then belongs to the work the identifier points to, not the one cited.
-                untitled = ref._bib_file is not None and not ref.cited_title  # nothing to compare the title with
-                title_holds = not untitled and ref.title_similarity >= TITLE_MATCH
-                if ref.status in ("resolved", "retracted", "concern") and (
-                        (ref.title_similarity < 0.6 and not untitled)
-                        or (ref.first_author_found is False and not title_holds)):
-                    ref.status = "mismatch"
-                if untitled:
-                    ref.title_check = "no_title"
-                elif ref.cited_title and ref.status in ("resolved", "retracted", "concern"):
-                    same = _strict_title(ref.cited_title) == _strict_title(ref.resolved_title)
-                    ref.title_check = "same" if same else "differs"
-                if ref.status in ("resolved", "retracted", "concern") and ref.resolved_authors and names_authors:
-                    _compare_authors(ref, _record_source(ref))
-                if ref.first_author_found is False and ref.status in ("resolved", "retracted", "concern") \
-                        and ref.author_check != "differs":
-                    first = ref.resolved_first_author or _split_author(ref.resolved_authors[0])[0]
-                    ref.author_check, ref.author_severity = "differs", "minor"
-                    ref.author_notes = [f"The record's first author, {first}, is not in the entry."] + ref.author_notes
-            ref.other_id_checks = [_check_other_id(client, ref, other) for other in ref.other_ids]
-            if ref.url:
-                ref.url_status = _url_status(client, ref.url)
-            time.sleep(0.35)  # NCBI allows 3 req/s without a key; Crossref asks for politeness
+        if workers < 2 or len(refs) < 2:
+            for ref in refs:
+                _resolve_one(client, ref, search_unidentified)
+            return
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(lambda ref: _resolve_one(client, ref, search_unidentified), refs))
+
+
+def _resolve_one(client: httpx.Client, ref: Reference, search_unidentified: bool) -> None:
+    arxiv_doi = ARXIV_DOI_RE.match(ref.doi or "")
+    if arxiv_doi and not ref.arxiv:
+        ref.arxiv = arxiv_doi.group(1)
+    first, route = None, None
+    if ref.doi and not arxiv_doi:
+        first, route = _resolve_doi(client, ref), "doi"
+    elif ref.pmid:
+        first, route = _resolve_pmid(client, ref), "pmid"
+    elif ref.arxiv:
+        _resolve_arxiv(client, ref)
+    elif search_unidentified:
+        _search_crossref(client, ref)
+    if ref.doi and retraction_not_covered(ref):
+        ref.retraction, ref.retraction_source = "not_covered", "DataCite software or data record"
+    elif route and ref.status in ("resolved", "retracted", "concern"):
+        _check_retraction(client, ref, first)
+    if ref.status == "unresolved" and search_unidentified:  # the entry's text leaves the machine
+        _title_candidate(client, ref)
+    # A BibTeX entry without an author field starts with its year: there is no list to compare.
+    names_authors = not re.match(r"\(?(?:19|20)\d{2}", ref.text.strip())
+    if ref.resolved_title:
+        ref.title_similarity = round(_similarity(ref.resolved_title, ref.text), 2)
+        if not names_authors and ref.resolved_authors:
+            ref.lookup_notes.append("The entry names no author, so authors were not compared with the record.")
+        elif ref.resolved_first_author or ref.resolved_authors:
+            keys = _first_author_keys(ref)
+            ref.first_author_found = bool(keys) and bool(keys & _entry_tokens(ref.text))
+        # A title that does not match is a different work. A first author that does not match is a
+        # different work too when the title is only close, or absent; with the title as the record's it
+        # is a wrong author list, an author finding (RefChecker flags both). A mismatch outranks a
+        # retraction notice, which then belongs to the work the identifier points to, not the one cited.
+        untitled = ref._bib_file is not None and not ref.cited_title  # nothing to compare the title with
+        title_holds = not untitled and ref.title_similarity >= TITLE_MATCH
+        if ref.status in ("resolved", "retracted", "concern") and (
+                (ref.title_similarity < 0.6 and not untitled)
+                or (ref.first_author_found is False and not title_holds)):
+            ref.status = "mismatch"
+        if untitled:
+            ref.title_check = "no_title"
+        elif ref.cited_title and ref.status in ("resolved", "retracted", "concern"):
+            same = _strict_title(ref.cited_title) == _strict_title(ref.resolved_title)
+            ref.title_check = "same" if same else "differs"
+        if ref.status in ("resolved", "retracted", "concern") and ref.resolved_authors and names_authors:
+            _compare_authors(ref, _record_source(ref))
+        if ref.first_author_found is False and ref.status in ("resolved", "retracted", "concern") \
+                and ref.author_check != "differs":
+            first = ref.resolved_first_author or _split_author(ref.resolved_authors[0])[0]
+            ref.author_check, ref.author_severity = "differs", "minor"
+            ref.author_notes = [f"The record's first author, {first}, is not in the entry."] + ref.author_notes
+    ref.other_id_checks = [_check_other_id(client, ref, other) for other in ref.other_ids]
+    if ref.url:
+        ref.url_status = _url_status(client, ref.url)
 
 
 def _fetched(title: str) -> str:
@@ -3218,7 +3270,8 @@ def _undated_findings(prose: list[tuple[int, str]]) -> list[Finding]:
 
 
 def check_references(path: Path, online: bool, search_unidentified: bool,
-                     sections: Optional[list[str]] = None, unidentified: str = "strict") -> ReferenceReport:
+                     sections: Optional[list[str]] = None, unidentified: str = "strict",
+                     earlier: Optional[dict] = None) -> ReferenceReport:
     """Identity and citation consistency only, shared by focused checks and full audits."""
     _ASKED.clear()  # one run, one cache: never an answer from an earlier run in the same process
     raw = path.read_text(encoding="utf-8")
@@ -3326,20 +3379,23 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
         findings.append(Finding(check="references", severity=Severity.major, section="References",
                                 message="No bibliography entries could be read, so the references were not checked.",
                                 suggestion="Check how the bibliography is written, and read the entries by hand."))
-    if online and refs:
-        resolve_references(refs, search_unidentified)
+    to_ask, inline_to_ask = carry_answers(refs, inline, earlier) if earlier else (refs, inline)
+    if online and to_ask:
+        resolve_references(to_ask, search_unidentified)
     findings += _reference_findings(refs, online, unidentified)
     if online and inline:
-        resolve_inline(inline)
+        if inline_to_ask:
+            resolve_inline(inline_to_ask)
         findings += _inline_findings(inline)
     _place(findings, lines, sections)
     order = {s: i for i, s in enumerate(Severity)}
     findings.sort(key=lambda f: (order[f.severity], f.line or 0))
-    return ReferenceReport(path=str(path), online=online, findings=findings, references=refs, inline_ids=inline)
+    return ReferenceReport(path=str(path), online=online, findings=findings, references=refs, inline_ids=inline,
+                           unanswered=unanswered_lookups(refs, inline) if online else [])
 
 
 def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[str] = None,
-         git: bool = False, final: bool = False, unidentified: str = "strict") -> Report:
+         git: bool = False, final: bool = False, unidentified: str = "strict", earlier: Optional[dict] = None) -> Report:
     VOCAB_SOURCES.update({"kobak2025_r>=2": _kobak_words(), "juzek_ward2025": JUZEK_WARD,
                           "wikipedia_aivocab": WIKIPEDIA_AIVOCAB})
     raw = path.read_text(encoding="utf-8")
@@ -3395,7 +3451,7 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
     findings += _abstract_metric_dump(lines)
     findings += _percentages(body_lines)
 
-    reference_report = check_references(path, online, search_unidentified, sections, unidentified)
+    reference_report = check_references(path, online, search_unidentified, sections, unidentified, earlier)
     refs = reference_report.references
     findings += reference_report.findings
     if git:
@@ -3447,7 +3503,59 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
     findings.sort(key=lambda f: (order[f.severity], f.line or 0))
     return Report(path=str(path), words=n_words, abstract_words=abstract_words, findings=findings, references=refs,
                   vocabulary_per_1000_words=densities, top_vocabulary=top, ing_tails=ing_tails, final=final,
-                  inline_ids=reference_report.inline_ids)
+                  inline_ids=reference_report.inline_ids, unanswered=reference_report.unanswered)
+
+
+def ref_unanswered(ref: Reference) -> list[str]:
+    """What of one reference's lookups got no answer: its identifier, a further identifier, its url field."""
+    out = []
+    ident = ref.doi and f"doi:{ref.doi}" or ref.pmid and f"pmid:{ref.pmid}" or ref.arxiv and f"arXiv:{ref.arxiv}" or ""
+    if ref.status == "lookup_failed":
+        out.append(f"line {ref.line}: {ident or 'the entry'} ({' '.join(ref.lookup_notes) or 'no answer'})")
+    out += [f"line {ref.line}: {c.get('id')} (a further identifier)" for c in ref.other_id_checks
+            if c.get("state") == "unknown"]
+    if ref.url_status and ref.url_status.startswith("unknown"):
+        out.append(f"line {ref.line}: {ref.url} ({ref.url_status})")
+    return out
+
+
+def unanswered_lookups(references: list[Reference], inline: list[InlineId]) -> list[str]:
+    """Each online lookup that got no answer, said so a person (or --retry-unanswered) can ask again."""
+    return [u for r in references for u in ref_unanswered(r)] + [
+        f"line {i.line}: {i.id} ({i.detail or 'no answer'})" for i in inline if i.state == "unknown"]
+
+
+def carry_answers(refs: list[Reference], inline: list[InlineId], earlier: dict) -> tuple[list[Reference], list[InlineId]]:
+    """Copy each answer an earlier run's JSON holds onto this run's entries (the same entry text, the same inline
+    identifier) and return what is left to ask: the entries and identifiers it had no answer for, or did not have."""
+    before = {(r.get("text"), r.get("line")): r for r in earlier.get("references") or [] if isinstance(r, dict)}
+    by_text = {r.get("text"): r for r in earlier.get("references") or [] if isinstance(r, dict)}
+    left: list[Reference] = []
+    for ref in refs:
+        old = before.get((ref.text, ref.line)) or by_text.get(ref.text)
+        if old is None:
+            left.append(ref)
+            continue
+        try:
+            known = Reference.model_validate(old)
+        except ValueError:
+            left.append(ref)
+            continue
+        if known.status == "not_checked" or ref_unanswered(known):
+            left.append(ref)
+            continue
+        for name in Reference.model_fields:
+            if name not in ("line", "text"):
+                setattr(ref, name, getattr(known, name))
+    seen = {(i.get("kind"), i.get("id")): i for i in earlier.get("inline_ids") or [] if isinstance(i, dict)}
+    rest: list[InlineId] = []
+    for item in inline:
+        old = seen.get((item.kind, item.id))
+        if old and old.get("state") not in ("unknown", "not_checked", None):
+            item.state, item.title, item.detail = old["state"], old.get("title"), old.get("detail", "")
+        else:
+            rest.append(item)
+    return left, rest
 
 
 def unchecked_lookups(references: list[Reference], inline: list[InlineId]) -> int:
@@ -3860,6 +3968,9 @@ def main(
     unidentified: Annotated[str, typer.Option(help="strict: an entry with no identifier never passes, a Crossref "
                                                    "match is a candidate to confirm (at least minor); lax: a close "
                                                    "match falls to info")] = "strict",
+    retry_unanswered: Annotated[Optional[Path], typer.Option(exists=True, dir_okay=False,
+                                help="An earlier run's --json: keep every answer it got and, with --online, ask "
+                                     "again only for the lookups that got none")] = None,
 ) -> None:
     """Exit 0 no blocker and every lookup answered (major and minor findings may remain), 1 a blocker, 3 (with
     --online) no blocker but a lookup that did not answer, so the run cannot be called clean; 2 usage."""
@@ -3871,17 +3982,25 @@ def main(
                 pass
     if unidentified not in ("strict", "lax"):
         raise typer.BadParameter("--unidentified takes strict or lax")
+    earlier = None
+    if retry_unanswered:
+        if not online:
+            raise typer.BadParameter("--retry-unanswered asks again online: add --online")
+        try:
+            earlier = json.loads(retry_unanswered.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise typer.BadParameter(f"{retry_unanswered} is not a scan's JSON: {exc}") from exc
     if references_only:
         if venue or git:
             raise typer.BadParameter("--references-only cannot be combined with --venue or --git")
-        report = check_references(path, online, search_unidentified, unidentified=unidentified)
+        report = check_references(path, online, search_unidentified, unidentified=unidentified, earlier=earlier)
         md = references_to_markdown(report)
         counted = report.findings
     else:
         known = yaml.safe_load(VENUES_YAML.read_text(encoding="utf-8"))["venues"]
         if venue and venue not in known:
             raise typer.BadParameter(f"unknown venue {venue!r}; known: {', '.join(sorted(known))}")
-        report = scan(path, online, search_unidentified, venue, git, final, unidentified)
+        report = scan(path, online, search_unidentified, venue, git, final, unidentified, earlier)
         md = to_markdown(report)
         counted = counted_findings(report.findings, final)
     if json_out:
@@ -3896,7 +4015,11 @@ def main(
     unchecked = unchecked_lookups(report.references, report.inline_ids) if online else 0
     if unchecked:
         typer.echo(f"{_plural(unchecked, 'online lookup')} did not answer, so the run cannot be called clean "
-                   f"(exit code 3).", err=True)
+                   f"(exit code 3):", err=True)
+        for line in unanswered_lookups(report.references, report.inline_ids):
+            typer.echo(f"  - {line}", err=True)
+        if json_out:
+            typer.echo(f"Ask again for these only: add --retry-unanswered {json_out} (and a new --json).", err=True)
     raise typer.Exit(code=3 if unchecked else 0)
 
 

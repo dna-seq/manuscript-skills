@@ -777,6 +777,70 @@ def test_author_lists_beyond_the_first_author(tmp_path: Path, registry: Callable
         assert "not evidence of fabrication" in found[0].suggestion
 
 
+def test_a_429_is_asked_again_after_the_wait_the_service_gives(monkeypatch: pytest.MonkeyPatch) -> None:
+    waits: list[float] = []
+    monkeypatch.setattr(scan.time, "sleep", waits.append)
+    answers = iter([httpx.Response(429, headers={"Retry-After": "7"}), httpx.Response(200, json={"ok": True})])
+    scan._ASKED.clear()
+    with httpx.Client(transport=httpx.MockTransport(lambda request: next(answers))) as client:
+        r = scan._get(client, "https://api.crossref.org/works/10.1/x")
+    assert r is not None and r.status_code == 200 and 7.0 in waits
+    late = httpx.Response(429, headers={"Retry-After": "3600"})
+    assert scan.retry_after(late, 0) == scan.MAX_RETRY_AFTER and scan.retry_after(httpx.Response(429), 2) == 4.0
+
+
+def test_each_service_gets_one_request_at_a_time_while_services_run_together() -> None:
+    import threading
+    import time as _time
+    busy: dict[str, int] = {}
+    most: dict[str, int] = {}
+    together = [0, 0]
+    lock = threading.Lock()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        with lock:
+            busy[host] = busy.get(host, 0) + 1
+            most[host] = max(most.get(host, 0), busy[host])
+            together[0] += 1
+            together[1] = max(together[1], together[0])
+        _time.sleep(0.05)
+        with lock:
+            busy[host] -= 1
+            together[0] -= 1
+        return httpx.Response(200, json={})
+
+    scan._ASKED.clear()
+    urls = [f"https://{host}/works/{n}" for n in range(4) for host in ("api.crossref.org", "api.datacite.org")]
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        threads = [threading.Thread(target=scan._get, args=(client, url)) for url in urls]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    assert set(most.values()) == {1} and together[1] == 2
+
+
+def test_lookups_with_no_answer_are_listed_and_only_they_are_asked_again(tmp_path: Path,
+                                                                        registry: Callable[..., Registry]) -> None:
+    paper = _manuscript(tmp_path, "Sebastiani P, Solovieff N, Puca A, et al. Genetic signatures of exceptional "
+                                  "longevity in humans. Science. 2010;329(5987). doi:10.1126/science.1190532",
+                        "Thomas A, Ouangraoua A, Varre JS. Tandem halving problems by DCJ. arXiv:1206.6899")
+    registry(down=("export.arxiv.org",))
+    first = scan.check_references(paper, online=True, search_unidentified=False)
+    assert len(first.unanswered) == 1 and "arXiv:1206.6899" in first.unanswered[0]
+    earlier = json.loads(first.model_dump_json())
+    again = registry()
+    second = scan.check_references(paper, online=True, search_unidentified=False, earlier=earlier)
+    assert second.unanswered == []
+    assert not any("crossref" in c or "ebi.ac.uk" in c for c in again.calls), again.calls
+    assert any("export.arxiv.org" in c for c in again.calls)
+    refs = {r.doi or r.arxiv: r for r in second.references}
+    assert refs["1206.6899"].status == "resolved" and refs["10.1126/science.1190532"].status == "retracted"
+    result = CliRunner().invoke(scan.app, [str(paper), "--references-only", "--retry-unanswered", str(paper)])
+    assert result.exit_code == 2  # it asks again online only
+
+
 def test_a_data_citation_resolves_through_datacite(tmp_path: Path, registry: Callable[..., Registry]) -> None:
     registry()
     report = scan.check_references(_manuscript(
