@@ -1,0 +1,320 @@
+manuscript: paper.md
+sources_dir: sources-ncbi
+claims:
+  - id: S1-r1
+    location: "Introduction (paper.md, line 9)"
+    claim: "Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte of considerable promise, offering a dynamic and systemic view into human physiological and pathological states^[1]–[6]^."
+    reference: "1"
+    quote: "Sensitive methods for detection of cell-free RNA (cfRNA) could facilitate non-invasive gene expression profiling and monitoring of diseases"
+    source: nesselbush.txt
+    priority: other
+    outcome: confirmed
+  - id: S2-r2
+    location: "Introduction (paper.md, line 9)"
+    claim: "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^"
+    reference: "2"
+    quote: "Our data support the diagnostic value of human and microbe-derived plasma cfRNAs for cancer detection"
+    source: doi:10.7554/eLife.75181
+    priority: other
+    outcome: confirmed
+  - id: S2-r9
+    location: "Introduction (paper.md, line 9)"
+    claim: "cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^."
+    reference: "9"
+    quote: "In a pilot study of 31 healthy pregnant women, we found that measurement of nine cell-free RNA (cfRNA) transcripts in maternal blood predicted gestational age with comparable accuracy to ultrasound but at substantially lower cost."
+    source: doi:10.1126/science.aar3819
+    priority: other
+    outcome: confirmed
+  - id: S3-r11
+    location: "Introduction (paper.md, line 13)"
+    claim: "A primary hurdle is the biochemical instability of RNA in solution, which leads to exceedingly low concentrations of cfRNA in plasma, combined with high levels of molecular fragmentation^[11]^."
+    reference: "11"
+    quote: "Femto Pulse analyzes also demonstrated that blood-derived exRNA was highly fragmented"
+    source: doi:10.1038/s41467-025-58607-7
+    priority: other
+    outcome: partial
+  - id: S4-r13
+    location: "Introduction (paper.md, line 13)"
+    claim: "Each step of the cfRNA-Seq workflow (from blood extraction to bioinformatics analysis) represents a critical control point where variability, bias and error can be introduced^[11]–[13]^."
+    reference: "13"
+    quote: "To control for these biases, every step of the study must be well controlled and documented, with balanced cohorts in all of these factors"
+    source: doi:10.1186/s40364-022-00409-w
+    priority: other
+    outcome: confirmed
+  - id: S5-r14
+    location: "Introduction (paper.md, line 15)"
+    claim: "Most studies examining the influence of pre-analytical variables have either been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based methods on a small number of genes^[14]–[17]^."
+    reference: "14"
+    quote: "The relative efficiency with which each method accessed different exRNA carrier subclasses was determined by estimating the proportions of extracellular vesicle (EV)-, ribonucleoprotein (RNP)-, and high-density lipoprotein (HDL)-specific miRNA signatures in each profile."
+    source: doi:10.1016/j.cell.2019.03.024
+    priority: load-bearing
+    outcome: partial
+  - id: S6-r2
+    location: "Results, Lack of standardization (paper.md, line 23)"
+    claim: "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^"
+    reference: "2"
+    quote: "human and microbial cfRNAs both have cancer type specificity"
+    source: doi:10.7554/eLife.75181
+    priority: other
+    outcome: confirmed
+  - id: S7-r29
+    location: "Results, Lack of standardization (paper.md, line 27)"
+    claim: "Furthermore, these critical parameters were often insufficiently reported, as described previously^[29]^, hindering reproducibility."
+    reference: "29"
+    quote: "By evaluating 200 exRNA studies, we pinpoint a lack of reporting pre‐analytical variables associated with blood collection, plasma preparation and RNA purification"
+    source: doi:10.1002/1878-0261.13647
+    priority: load-bearing
+    outcome: confirmed
+  - id: S8-r30
+    location: "Results, Lack of standardization (paper.md, line 29)"
+    claim: "In contrast to the random priming used by most protocols, the Reggiardo dataset employed an oligo-dT-based strategy^[30]^."
+    reference: "30"
+    quote: "converted poly(A)+ RNA to full-length cDNA using oligo(dT) priming and SMART template switching technology"
+    source: doi:10.1038/nbt.2282
+    priority: load-bearing
+    outcome: confirmed
+  - id: S11-r3
+    location: "Results, Cell-free RNA libraries are enriched in microbial sequences (paper.md, line 43)"
+    claim: "Notably, a stark divergence was observed even within the same protocol, with the Roskams-Hieter “pilot” and “validation” cohorts showing markedly different median mapping rates of 31% and 87%, respectively, despite an identical processing workflow^[3]^."
+    reference: "3"
+    quote: "Samples were randomly shuffled for RNA extraction, library preparation, and sequencing in Illumina flow cells"
+    source: doi:10.1038/s41698-022-00270-y
+    priority: load-bearing
+    outcome: partial
+  - id: S12-r35
+    location: "Results, Cell-free RNA libraries are enriched in microbial sequences (paper.md, line 47)"
+    claim: "To test this, we performed taxonomic classification of raw sequencing data for all samples using the Kraken2 software^[35]^."
+    reference: "35"
+    quote: "Here, we introduce Kraken 2, which provides a major reduction in memory usage as well as faster classification"
+    source: doi:10.1186/s13059-019-1891-0
+    priority: other
+    outcome: confirmed
+  - id: S13-r35
+    location: "Results, Cell-free RNA libraries are enriched in microbial sequences (paper.md, line 47)"
+    claim: "This is possibly attributable to the shorter effective fragment length (EFL, which depends on both cDNA fragment size and sequencing fragment length) of these libraries ([Supplementary fig. 1B](#supp4)), a factor known to impair the software’s classification accuracy^[35]^."
+    reference: "35"
+    quote: "We used Mason 2 [ 35 ] to simulate 100-bp paired-end Illumina sequence data from our strains of origin"
+    source: doi:10.1186/s13059-019-1891-0
+    priority: load-bearing
+    outcome: rejected
+  - id: S14-r2
+    location: "Results, Cell-free RNA libraries are enriched in microbial sequences (paper.md, line 49)"
+    claim: "The observed differences in microbial sequence enrichment could stem from several sources: the experimental protocol, laboratory contaminations, or genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^."
+    reference: "2"
+    quote: "human and microbial cfRNAs both have cancer type specificity"
+    source: doi:10.7554/eLife.75181
+    priority: load-bearing
+    outcome: confirmed
+  - id: S14-r24
+    location: "Results, Cell-free RNA libraries are enriched in microbial sequences (paper.md, line 49)"
+    claim: "genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^."
+    reference: "24"
+    quote: "microbial cfRNA abundance (derived from total cfRNA-seq data) more effectively distinguished the two cancer types compared with features derived from human cfRNAs"
+    source: tao.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: S14-r36
+    location: "Results, Cell-free RNA libraries are enriched in microbial sequences (paper.md, line 49)"
+    claim: "genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^."
+    reference: "36"
+    quote: "RNA modification patterns in microbiome-derived cfRNA accurately reflect host microbiota activity and hold potential for the early detection of colorectal cancer."
+    source: ju.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: S15-r12
+    location: "Results, Genomic DNA contamination (paper.md, line 53)"
+    claim: "Prior studies have highlighted genomic DNA (gDNA) contamination as a significant challenge in cfRNA analysis^[12]^."
+    reference: "12"
+    quote: "When DNA gets in the way: A cautionary note for DNA contamination in extracellular RNA-seq studies"
+    source: doi:10.1073/pnas.2001675117
+    priority: load-bearing
+    outcome: confirmed
+  - id: S16-r37
+    location: "Results, Genomic DNA contamination (paper.md, line 53)"
+    claim: "As gDNA fragments lack distinctive features to differentiate them from most RNA-derived reads, they can skew transcriptome profiles and gene quantification^[37],[38]^."
+    reference: "37"
+    quote: "Genomic DNA alters the quantitation of low-abundance transcripts, leading to false-positive results"
+    source: li.txt
+    priority: other
+    outcome: confirmed
+  - id: S17-r1
+    location: "Results, The cellular origin of cfRNA (paper.md, line 77)"
+    claim: "its composition can be biased by experimental factors leading to cellular RNA contamination, as reported previously^[1],[11]^."
+    reference: "1"
+    quote: "We demonstrate that platelet contamination can substantially confound cfRNA analyses and develop an approach to overcome it."
+    source: nesselbush.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: S18-r39
+    location: "Results, The cellular origin of cfRNA (paper.md, line 77)"
+    claim: "Across all studies, the cfRNA landscape was dominated by only six major cell types ... all of them hematopoietic, consistent with previous findings^[5],[39]^."
+    reference: "39"
+    quote: "erythrocyte/erythroid progenitors and leukocytes comprised the majority of observed signal"
+    source: vorperian.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: S18-r5
+    location: "Results, The cellular origin of cfRNA (paper.md, line 77)"
+    claim: "all of them hematopoietic, consistent with previous findings^[5],[39]^."
+    reference: "5"
+    quote: "suggesting that cfRNA and cfDNA in non-cancer plasma share a common etiology derived from normal turnover of blood cells and blood-filtering organs"
+    source: larson.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: S19-r1
+    location: "Results, The cellular origin of cfRNA (paper.md, line 81)"
+    claim: "This finding is consistent with recent studies linking platelet RNA contamination with centrifugation settings in cfRNA-Seq data^[1]^."
+    reference: "1"
+    quote: "average expression of platelet-specific genes (n=130)12 was significantly associated with centrifugation speed"
+    source: nesselbush.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: S20-r1
+    location: "Results, Determinants of cfRNA profile variation (paper.md, line 87)"
+    claim: "A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^."
+    reference: "1"
+    quote: "Sensitive methods for detection of cell-free RNA (cfRNA) could facilitate non-invasive gene expression profiling and monitoring of diseases"
+    source: nesselbush.txt
+    priority: other
+    outcome: confirmed
+  - id: S21-r40
+    location: "Results, Determinants of cfRNA profile variation (paper.md, line 99)"
+    claim: "To provide a more quantitative assessment of these drivers, we performed a variance partition analysis (VPA)^[40]^ across the entire cohort"
+    reference: "40"
+    quote: "We describe a statistical and visualization framework, variancePartition, to prioritize drivers of variation based on a genome-wide summary"
+    source: variancepartition.txt
+    priority: other
+    outcome: confirmed
+  - id: S22-r11
+    location: "Results, Recommendations for cfRNA-Seq studies (paper.md, line 105)"
+    claim: "We do not cover topics that have already been extensively evaluated by the exRNAQC consortium^[11]^, such as blood collection tubes,RNA extraction kits, or small RNA profiling."
+    reference: "11"
+    quote: "a dedicated selection of precise and sensitive exRNA purification methods and blood collection tubes was further evaluated in exRNAQC phase 2"
+    source: doi:10.1038/s41467-025-58607-7
+    priority: load-bearing
+    outcome: confirmed
+  - id: S23-r29
+    location: "Results, Recommendations for cfRNA-Seq studies (paper.md, line 107)"
+    claim: "we strongly advise that all experimental variables be exhaustively reported according to available standards, as proposed previously^[11],[29]^."
+    reference: "29"
+    quote: "our results highlight the lack of reporting pre‐analytical variables in exRNA studies and advocate for a consistent use of available standards"
+    source: doi:10.1002/1878-0261.13647
+    priority: other
+    outcome: confirmed
+  - id: S24-r5
+    location: "Results, Recommendations for cfRNA-Seq studies (paper.md, line 109)"
+    claim: "affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^, is required."
+    reference: "5"
+    quote: "Libraries were depleted of abundant sequences using the AnyDeplete kit for Human rRNA and Mitochondrial RNA (Tecan, 9132)"
+    source: larson.txt
+    priority: load-bearing
+    outcome: partial
+  - id: S24-r41
+    location: "Results, Recommendations for cfRNA-Seq studies (paper.md, line 109)"
+    claim: "affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^, is required."
+    reference: "41"
+    quote: "We developed an easy-to-use strategy based on high-affinity RNA-binding oligonucleotides to block reverse transcription and PCR amplification of specific RNA transcripts"
+    source: everaert.txt
+    priority: load-bearing
+    outcome: partial
+  - id: S24-r1
+    location: "Results, Recommendations for cfRNA-Seq studies (paper.md, line 109)"
+    claim: "affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^, is required."
+    reference: "1"
+    quote: "Here we describe RARE-seq (random priming and affinity capture of cfRNA fragments for enrichment analysis by sequencing), a method optimized for cfRNA analysis."
+    source: nesselbush.txt
+    priority: load-bearing
+    outcome: partial
+  - id: S25-r2
+    location: "Results, Recommendations for cfRNA-Seq studies (paper.md, line 109)"
+    claim: "The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^, is often impractical."
+    reference: "2"
+    quote: "To avoid the impact of potential DNA contamination, only intron-spanning reads were considered."
+    source: doi:10.7554/eLife.75181
+    priority: load-bearing
+    outcome: confirmed
+  - id: S25-r24
+    location: "Results, Recommendations for cfRNA-Seq studies (paper.md, line 109)"
+    claim: "The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^, is often impractical."
+    reference: "24"
+    quote: "To avoid the impact of potential DNA contamination, only intron-spanning reads were considered for gene expression quantification."
+    source: tao.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: S26-r12
+    location: "Discussion (paper.md, line 119)"
+    claim: "While other studies have highlighted the importance of technical factors^[1],[11],[12]^, ours is the first to systematically investigate this issue at such a comprehensive scale using a controlled, uniform bioinformatics pipeline, leading to several novel findings."
+    reference: "12"
+    quote: "When DNA gets in the way: A cautionary note for DNA contamination in extracellular RNA-seq studies"
+    source: doi:10.1073/pnas.2001675117
+    priority: first-only
+    outcome: partial
+  - id: P2-r12
+    location: "Discussion (paper.md, line 121)"
+    claim: "We show for the first time on a large scale that human gDNA contamination of cfRNA creates strong biases in human gene expression quantification."
+    reference: "12"
+    quote: "When DNA gets in the way: A cautionary note for DNA contamination in extracellular RNA-seq studies"
+    source: doi:10.1073/pnas.2001675117
+    priority: first-only
+    outcome: partial
+  - id: S27-r39
+    location: "Methods, Collection and curation of clinical and experimental metadata (paper.md, line 139)"
+    claim: "The collection center information for the Toden dataset was provided by the authors via the GitHub repository associated with the Vorperian *et al.* study^[39]^."
+    reference: "39"
+    source: vorperian.txt
+    priority: other
+    outcome: blocked
+  - id: S28-r31
+    location: "Methods, Primary and secondary bioinformatics analysis (paper.md, line 182)"
+    claim: "All RNA-Seq datasets were processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^ pipeline (version 3.8.1"
+    reference: "31"
+    source: doi:10.5281/zenodo.14537300
+    priority: other
+    outcome: partial
+  - id: S29-r42
+    location: "Methods, Primary and secondary bioinformatics analysis (paper.md, line 182)"
+    claim: "We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation^[42]^."
+    reference: "42"
+    quote: "Table 1 summarizes the annotation statistics from the most recent GENCODE genebuild releases for human and mouse"
+    source: gencode.txt
+    priority: other
+    outcome: partial
+  - id: S32-r42
+    location: "Methods, Biotype representation (paper.md, line 190)"
+    claim: "Based on Ensembl/GENCODE gene-biotype annotation^[42]^, a custom biotype classification was created"
+    reference: "42"
+    quote: "the functional classification we set, is defined by the biotype of the transcripts it contains"
+    source: gencode.txt
+    priority: other
+    outcome: confirmed
+  - id: S33-r34
+    location: "Methods, Biotype representation (paper.md, line 192)"
+    claim: "Gene TPM (transcripts per million) counts were produced by nf-core/rnaseq using Salmon^[34]^"
+    reference: "34"
+    quote: "We introduce Salmon , a method for quantifying transcript abundance from RNA-seq reads that is accurate and fast."
+    source: salmon.txt
+    priority: other
+    outcome: confirmed
+  - id: S34-r39
+    location: "Methods, Cell type of origin deconvolution (paper.md, line 212)"
+    claim: "The nu-SVR deconvolution method, as developed by Vorperian *et al.*^[39]^, was employed"
+    reference: "39"
+    quote: "support vector regression, a deconvolution method previously applied to decompose bulk tissue transcriptomes into fractional cell type contributions"
+    source: vorperian.txt
+    priority: other
+    outcome: confirmed
+  - id: S35-r44
+    location: "Methods, Cell type of origin deconvolution (paper.md, line 212)"
+    claim: "We used Tabula Sapiens^[44]^ 1.0, as provided in the Vorperian *et al.* paper, as the cell type basis matrix for nu-SVR."
+    reference: "44"
+    quote: "We created a human reference atlas comprising nearly 500,000 cells from 24 different tissues and organs, many from the same donor."
+    source: tabulasapiens.txt
+    priority: other
+    outcome: confirmed
+  - id: S10-r33
+    location: "Results, A best-practice, uniform data processing pipeline (paper.md, line 39)"
+    claim: "the pipeline encapsulates best-practice methodologies for NGS analysis of long RNAs, including extensive data quality assessment, mapping of reads with STAR^[33]^"
+    reference: "33"
+    source: doi:10.1093/bioinformatics/bts635
+    priority: other
+    outcome: confirmed

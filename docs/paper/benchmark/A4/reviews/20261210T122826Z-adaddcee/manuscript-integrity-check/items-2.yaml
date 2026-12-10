@@ -1,0 +1,146 @@
+findings:
+  - id: IC-10
+    summary: "Medians are paired with standard deviations, and several comparisons are called significant without a test."
+    detail: "Summary values are given as 'median +/- SD' throughout, which mixes a robust centre with a spread that outliers dominate: '261 +/- 1,023' for gDNA-free whole-cfRNA NG80 and '2.68 +/- 40.90' for the NP80/NG80 ratio give an SD many times the median, so the reader cannot judge the spread. 'Significantly lower mapping rates' (WRR against ENCODE) and the variance partition's 'significant contributions' come with no test, and the eight Mann-Whitney p-values carry no n per group, no effect size and no word on correction for the many comparisons made."
+    action: "Report the median with the interquartile range (or the mean with the SD), give n per group and the test for every 'significantly', state whether p-values were corrected and how, and replace 'significant' in the variance partition with the variance fractions."
+    quote: "gDNA-free whole-cfRNA-Seq studies (including both WRO and WRR datasets) consistently displayed lower library diversities (261 +/- 1,023)."
+    category: Numbers and statistics
+    section: Results, Impact of protocol on cfRNA library diversity; throughout the Results
+    severity: major
+    stage: now
+    confidence: confirmed
+  - id: IC-11
+    summary: "NG80 is computed on raw counts with no common depth, yet read as information content."
+    detail: "The repository's src/ng80.R counts the genes needed to reach 80% of each library's reads directly from the count matrix, with no subsampling to a common depth, while depth varies widely across datasets (Supplementary fig. 1A) and the variance partition finds that depth still explains much variance. NG80 is called 'a faithful proxy to a library's information content' and the main driver of PC1. Without a depth-matched NG80 (or a check that NG80 does not track depth), part of its effect may be depth."
+    action: "Show NG80 against mapped fragments per dataset, or recompute it after subsampling each library to a common number of reads, and say in the Results whether the ranking of protocols changes."
+    quote: "In this context, library diversity (LD) serves as a critical quality metric, providing a faithful proxy to a library’s information content."
+    category: Methods and reproducibility
+    section: Results, Impact of protocol on cfRNA library diversity; Methods, RNA library diversity analysis
+    severity: major
+    stage: now
+    confidence: candidate
+  - id: IC-12
+    summary: "The case for NG80 over Shannon entropy and the Gini index is not shown."
+    detail: "A correlation of R=-1 with the Gini index across 2,356 libraries would mean the two are interchangeable, which reads as a rounding of a rank correlation; and 'mathematically bounded' is no advantage over the Gini index (0 to 1) or Shannon entropy (0 to log of the gene count), both also bounded."
+    action: "Give the correlation type and its unrounded value, and state NG80's advantage as what it is (a count of genes a reader can picture) rather than boundedness."
+    quote: "NG80 offers important advantages over these measures: it is mathematically bounded"
+    category: Claims and evidence
+    section: Results, Impact of protocol on cfRNA library diversity
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: IC-13
+    summary: "The nf-core/rnaseq version in the Methods (3.8.1) differs from the cited release (3.18.0)."
+    detail: "The Methods say version 3.8.1, while reference 31 is the Zenodo record of nf-core/rnaseq v3.18.0. The repository's nextflow/base.config also configures processes the standard pipeline does not have (for example FLOMICS_UMI_DEDUP_QC), while the NG80 Methods speak of 'the standard nf-core/rnaseq pipeline'."
+    action: "Cite the Zenodo record of the release actually run, and say whether a modified pipeline was used and where its code is."
+    quote: "pipeline (version 3.8.1"
+    category: Methods and reproducibility
+    section: Methods, Primary and secondary bioinformatics analysis; References
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: IC-14
+    summary: "Two code claims could not be confirmed from the repository."
+    detail: "The variance partition is said to drop variables whose canonical correlation with BPC or Dataset exceeds 0.999, but src/variance_partition.R computes the correlations (line 137) and then fits every variable in its lists, with no threshold. The model is said to use 'the full cohort of 2,356 samples', but the repository's per-sample table holds 2,355 rows and the script drops rows with missing values before fitting, printing a count that is not stored."
+    action: "Say which variables the 0.999 rule removed and where that step is, and give the number of samples and genes the fitted model used."
+    quote: "The analysis was done on the full cohort of 2,356 samples."
+    category: Text versus code
+    section: Methods, Variance partition analysis
+    severity: minor
+    stage: now
+    confidence: candidate
+  - id: IC-15
+    summary: "The Discussion speaks of microbial gDNA, but the paper measured microbial reads."
+    detail: "Kraken2 classifies reads; it cannot say whether microbial reads came from DNA or RNA, and the paper only argues that fungal and bacterial sequences are contamination. 'Microbial gDNA' adds a claim the data do not test."
+    action: "Write 'human gDNA and microbial sequences'."
+    quote: "particularly susceptible to contamination from both human and microbial gDNA"
+    category: Claims and evidence
+    section: Discussion
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: IC-16
+    summary: "Values given as contamination are FSR, and one 'respectively' has no list."
+    detail: "'A much higher gDNA contamination level ... (18.8% vs 32.3%)' gives fraction of spliced reads, where the lower value means more gDNA, so the numbers read backwards; and 'Custom protocols ... (median fraction: 83.5%, 60.7% and 53.3%, respectively)' names no datasets for the three values."
+    action: "Write 'a lower FSR (18.8% vs 32.3%)', and name the three custom-protocol datasets the medians belong to."
+    quote: "(median fraction: 83.5%, 60.7% and 53.3%, respectively)"
+    category: Writing and clarity
+    section: Results, Cell-free RNA libraries are enriched in microbial sequences; Results, Genomic DNA contamination
+    severity: minor
+    stage: writing
+    confidence: confirmed
+  - id: IC-17
+    summary: "A STAR option is written with an en dash, which STAR would not read."
+    detail: "Every other option has two hyphens; a reader copying the command gets an error."
+    action: "Write --outFilterType."
+    quote: "–outFilterType BySJout --alignSJDBoverhangMin 3"
+    category: Methods and reproducibility
+    section: Methods, Primary and secondary bioinformatics analysis
+    severity: minor
+    stage: writing
+    confidence: confirmed
+  - id: IC-18
+    summary: "Main text and Abstract run slightly over eLife's recommended lengths."
+    detail: "The Abstract has 202 words against the 150 to 200 eLife says is normal, and the main text from Introduction to Discussion, legends left out, about 5,450 words against a suggested 5,000 (both recommendations, read in the plugin's venue catalogue on 2026-11-15 from https://reviewer.elifesciences.org/author-guide/editorial-process; not re-read for this check)."
+    action: "Trim two words from the Abstract; the main text may stay, since eLife sets no maximum."
+    quote: "Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies"
+    category: Journal fit
+    section: Abstract
+    severity: info
+    stage: journal
+    confidence: confirmed
+  - id: IC-19
+    summary: "No competing-interests statement, though most authors work for Flomics."
+    detail: "The in-house dataset, two pipelines and the analysis repository are Flomics's, the funding lists industrial doctorates and Torres Quevedo contracts, and the Recommendations favour the double-DNase random-primed workflow that matches the Flomics protocol. Readers and eLife will expect the relationship declared."
+    action: "Add a competing-interests statement naming each author's relationship with Flomics."
+    quote: null
+    looked_in: ["Acknowledgements", "Additional information", "Funding", "Author contributions"]
+    category: Submission package
+    section: Back matter
+    severity: major
+    stage: final
+    confidence: confirmed
+  - id: IC-20
+    summary: "Donor consent for the Flomics plasma samples is not stated."
+    detail: "The Methods give the biobanks' approval codes but do not say that donors consented to research use; that is for the ethics and consent check to judge."
+    action: "State the consent under which the biobanks released the samples."
+    quote: "All samples were processed following standard operating procedures with the appropriate approval of the Ethics and Scientific Committees."
+    category: Ethics, privacy and scope
+    section: Methods, Flomics cfRNA-Seq library preparation
+    severity: minor
+    stage: final
+    confidence: candidate
+    owner: manuscript-policy-fit
+  - id: IC-21
+    summary: "The three repositories have no release or archive, two have no licence."
+    detail: "fl-cfRNAmeta, fl-kraken2 and fl-KrakenBAM are cited without a tag, commit or archive, and the Methods link scripts on the moving dev branch; GitHub reports no licence for fl-kraken2 and fl-KrakenBAM."
+    action: "Once the code is final, tag a release of each, archive it (Zenodo or Software Heritage), cite the DOI and commit, and add a licence to the two that lack one."
+    quote: "All code produced as part of this analysis is located in GitHub at the following URLs"
+    category: Reporting and availability
+    section: Code availability
+    severity: minor
+    stage: final
+    confidence: confirmed
+dismissed:
+  - summary: "number_check: 'samples' stated with fifteen different values."
+    why: "The values are different populations (exclusion counts per dataset, the phenotype-missing subset, the gDNA-free subset); the real inconsistency is the sample flow, raised as its own finding."
+  - summary: "check_availability: 'Version 2.1.2 of Flomics/fl-kraken2 does not exist'."
+    why: "2.1.2 is the version of Kraken2; the sentence names the fl-kraken2 pipeline beside it, which has no version."
+  - summary: "check_availability: the Decruyenaere data offered only on request."
+    why: "These are another group's data in the European Genome-phenome Archive under controlled access; access by request is the archive's own route."
+  - summary: "section_roles: the 0.999 canonical-correlation sentence as a result in Methods."
+    why: "It states the rule; it reports no outcome."
+  - summary: "scan: four stock phrases and seven hype words such as 'novel' and 'diagnostic'."
+    why: "Style only; the two 'first' claims are taken up by the reference check as priority claims."
+  - summary: "scan: retraction status of the nf-core/rnaseq Zenodo record not checked."
+    why: "A software archive record; retraction registries do not cover DataCite and nothing argues from it."
+not_checked:
+  - check: "The live eLife author guide and guidelines for reviewers"
+    why: "This benchmark run may not open elifesciences.org; venue rules come from the plugin's catalogue (read 2026-11-15)."
+    leaves_open: "Whether eLife's current pages add requirements (a competing-interests form, a reporting checklist) beyond those listed."
+  - check: "Figures and supplementary tables and figures"
+    why: "Only the captions are available; Supplementary tables 1-3 and the Supplementary Figures PDF were not supplied."
+    leaves_open: "Whether the figures show what the text says, and every number given only in the supplement."
+  - check: "The analysis code as it stood when the paper was posted"
+    why: "The repository's head commit (2026-12-02) is later than the posted version; the check read only that head, and did not run any code."
+    leaves_open: "Whether the code used for the posted results differs from the code read."

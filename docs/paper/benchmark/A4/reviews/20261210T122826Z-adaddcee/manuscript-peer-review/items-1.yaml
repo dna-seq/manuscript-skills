@@ -1,0 +1,72 @@
+intro: "One item per root cause, merging the three referees, in the order the authors can act. Of the 49 concerns, the paper already partly answers 19 on a closer reading and one rests on a misreading; none is fully answered."
+findings:
+  - id: PR-1
+    summary: "'Phenotype explains a negligible share' comes from a model where phenotype cannot win."
+    detail: "The pooled variance partition fits Dataset, protocol category and a three-class phenotype together as random effects; phenotype is nested in Dataset, the classes pool unrelated diseases, the fit includes the cfDNA and ENCODE libraries, and the figure reports the genome-wide median, which is near zero even for a real signal carried by a few hundred genes. Raised by Referee 1 (major concern 1), Referee 2 (major concern 1) and Referee 3 (major concern 2). This needs reanalysis of data the authors hold: a plasma-only fit, a variance partition inside each dataset with two or more phenotypes using its own disease labels, and the upper tail of the phenotype distribution (genes where phenotype explains more than 10%). The cheaper alternative is to narrow the Abstract to 'phenotype, as three pooled classes, explained little of the variance across datasets'."
+    action: "Either narrow the Abstract and Results to what the pooled model shows, or add plasma-only and within-dataset variance partitions with the upper tail reported."
+    quote: "while the donor phenotype accounted for only a negligible fraction of the total variance"
+    category: Claims and evidence
+    section: Abstract; Results, Determinants of cfRNA profile variation; Methods, Variance partition analysis
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Narrow the Abstract and Results to say that phenotype, coded as three pooled classes, explained little variance in the pooled model."
+      - "Add a plasma-only fit and within-dataset variance partitions with each study's own labels, and report the genes where phenotype explains more than 10%."
+    merges: [EV-1, EV-3, SK-1, FP-2, FP-3]
+  - id: PR-2
+    summary: "No positive control shows the pipeline can see biology that is known to be there."
+    detail: "The paper never shows that its reprocessing recovers a signal the field knows is in plasma cfRNA (donor sex through XIST and RPS4Y1, placental transcripts in the pregnancy cohorts, or a published within-study signature such as the Moufarrej preeclampsia genes), and the protocol benchmark scores only composition proxies, so it answers 'which protocol gives diverse, spliced libraries' rather than 'which supports biomarker discovery'. Raised by Referee 1 (major concern 2), Referee 2 (major concern 7) and Referee 3 (major concerns 1 and 8). Computing the variance explained by donor sex in the same model, and testing whether one published signature is recovered, is a reanalysis of existing data; without it, the conclusion that technical noise masks phenotype cannot be told from a modelling choice."
+    action: "Either add a positive control (donor sex in the same model; one published signature recovered per dataset), or say in the Discussion that no positive control was run and narrow 'masking' to 'exceeding in the pooled analysis'."
+    quote: "we have compiled our main quality metrics into a comprehensive figure that scores methodologies according to their performance"
+    category: Claims and evidence
+    section: Results, Determinants of cfRNA profile variation; Recommendations; Discussion
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Add donor sex and one published within-study signature as positive controls, per dataset and per protocol."
+      - "State that no positive control was run and narrow the Discussion's masking claim to the pooled analysis."
+    merges: [EV-2, FP-1, SK-7, FP-14]
+  - id: PR-3
+    summary: "The tissue comparison is read by eye from a joint PCA."
+    detail: "The comparison sets variation pooled across many laboratories against ENCODE's 29 tissues from 4 people under one protocol, on PC1 and PC2 of a PCA whose axes the cfRNA and cfDNA samples set; the sentence speaks of gDNA-free datasets but cites the all-datasets panel (Fig. 5A), and no dispersion statistic is given. Raised by all three referees (Referee 1 major concern 3, Referee 2 major concern 3, Referee 3 major concern 3). A dispersion measure on a common gene set (pairwise correlation distances within datasets, between datasets and between tissues) is a short reanalysis; narrowing the Abstract sentence is the alternative."
+    action: "Either compute within-dataset, between-dataset and between-tissue dispersion on a common gene set and cite the gDNA-free panel, or narrow the Abstract to 'cfRNA libraries spread more widely than the ENCODE tissue panel in a joint PCA'."
+    quote: "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues"
+    category: Claims and evidence
+    section: Abstract; Results, Determinants of cfRNA profile variation
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Add a dispersion statistic for within-dataset, between-dataset and between-tissue variation and keep the claim if it holds."
+      - "Narrow the Abstract and Results to what the joint PCA shows."
+    merges: [EV-4, SK-3, FP-4]
+  - id: PR-4
+    summary: "'The only reliable path' rests on one two-covariate correction."
+    detail: "The paper already says more advanced batch correction was not evaluated, but keeps the categorical conclusion. The one correction tried regresses NG80 and FSR with no dataset term and is judged by whether phenotypes separate in a cross-study PCA, which measures how well the technical covariates were removed. Raised by Referee 1 (major concern 9), Referee 2 (major concern 9) and Referee 3 (minor concerns). Narrowing the sentence is a text fix; a within-dataset test of phenotype separation, or one standard method such as ComBat-seq or RUV, is the analysis alternative."
+    action: "Either write 'regressing out NG80 and FSR did not restore phenotype separation' and drop 'the only reliable path', or add a within-dataset or dataset-corrected test of phenotype separation."
+    quote: "these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery"
+    category: Claims and evidence
+    section: Discussion; Methods, Batch effect correction by linear modeling
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Narrow the Discussion to the correction actually tested."
+      - "Add a within-dataset or dataset-corrected test of phenotype separation, with one standard batch-correction method."
+    merges: [EV-10, SK-9, FP-15]
+  - id: PR-5
+    summary: "The protocol recommendations treat a few laboratories as protocols."
+    detail: "The paper says the three exome-capture datasets share one workflow and that oligo-dT has one dataset, but it does not give the number of independent laboratories per protocol category, summarises metrics per sample rather than per dataset, and leaves unused the within-laboratory contrast the data hold (Giráldez standard against phospho-RNA-Seq). Raised by Referee 1 (major concern 7) and Referee 2 (major concern 4)."
+    action: "Give the number of datasets and laboratories per category beside each recommendation, summarise Fig. 3 and Fig. 6 per dataset, and word the recommendations as observations about those laboratories' workflows; use the Giráldez contrast where it applies."
+    quote: "We recommend exome capture based (EB) workflows for studies focusing on known protein-coding genes"
+    category: Claims and evidence
+    section: Results, Recommendations for cfRNA-Seq studies; Figure 6
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Reword the recommendations as observations from the named laboratories, with dataset-level summaries."
+      - "Keep protocol-level recommendations and add the within-laboratory contrast and per-dataset spread that support them."
+    merges: [EV-5, SK-4]

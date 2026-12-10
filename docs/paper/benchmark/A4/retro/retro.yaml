@@ -1,0 +1,127 @@
+summary: >-
+  A complete blind run of the integrity check, the reference check and the default panel on a genomics methods
+  preprint, 30 minutes. What hurt most: the source fetch took 18 minutes for 12 of 27 texts, and the agent wrote
+  helpers for what the scripts left to it (the cited sentences, the adjudication decisions), then wrote each report
+  two or three times because checks ran only after writing.
+defects:
+  - id: R1
+    kind: slow
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: >-
+      support.py --fetch-only read one source a minute or slower and stopped being useful (12 of 27 in 18 minutes);
+      Europe PMC's full-text service answered 500 for one PMC article, and the agent fetched the rest from NCBI's
+      PMC service in about five seconds each.
+    evidence: [G20, G21, G22, G23, G24, G40, G46]
+    fix: >-
+      Fall back to NCBI's PMC service (efetch, db=pmc) when Europe PMC gives no full text for a PMC id; fetch the
+      sources concurrently, one at a time per host; keep a per-source time budget so one slow host never holds the
+      rest.
+  - id: R2
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/sample_claims.py
+    what: >-
+      There is no way to list every cited sentence; the agent ran the sampler with a size equal to the count and a
+      helper of its own, and a citation range such as "[14]–[17]" was read as its two ends only.
+    evidence: [G39, G47]
+    fix: An --all option that lists every cited sentence, and citation ranges expanded to every number they span.
+  - id: R3
+    kind: failed
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    what: >-
+      workspaces.py adjudicate accepted a severity outside the panel's scale ("minor") and check_findings refused it
+      only afterwards, three checks in all.
+    evidence: [G13, G16, G43]
+    fix: adjudicate refuses any field value check_findings would refuse (severity, route, verdict) before it writes.
+  - id: R4
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    what: >-
+      The decisions file for adjudicate was built with a helper the agent wrote: one entry per finding with the
+      defender's open part as the narrowed concern.
+    evidence: [G41, G42]
+    fix: >-
+      adjudicate --draft-decisions writes a decisions.yaml to edit: every finding to judge, with its defence outcome,
+      the defender's open part offered as the narrowed concern and the fields to fill.
+  - id: R5
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    what: >-
+      The prior works the referees named stayed "unresolved" until the agent looked each up in Crossref by hand and
+      edited their status into the decisions file.
+    evidence: [G44]
+    fix: An online option that resolves each named prior work's identifier through Crossref and records it verified or not found.
+  - id: R6
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-dashboard/scripts/stage_findings.py
+    what: >-
+      stage_findings.py wrote reports and records that stage_check then refused (a two-word quote, a hand-off with no
+      answer), so every stage was written two or three times.
+    evidence: [G3, G4, G5, G6, G17, G18, G27, G28, G38, G48]
+    fix: Run stage_check's refusals on the drafted records before writing anything, and say each in the refusal.
+  - id: R7
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-integrity-check/scripts/number_check.py
+    what: >-
+      The constants check found none of the paper's thresholds when they were written with comparison signs or
+      shorthand ("NG80>1000/FSR>20%"); and one noun ("samples") with fifteen values was flagged though each value
+      counted another population.
+    evidence:
+      - G7
+      - G35
+    fix: >-
+      Read a constant written as a comparison (X > N, X ≥ N%, above N, exceeds N); list a noun stated with many values
+      only when the words around each value name the same population.
+  - id: R8
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-reporting-check/scripts/check_availability.py
+    what: >-
+      A tool's version was read as its wrapper pipeline's ("2.1.2 of fl-kraken2"), and data under controlled access in
+      the European Genome-phenome Archive were flagged as offered only on request.
+    evidence: [G8, G9]
+    fix: >-
+      Tie a version to the tool named nearest it; a controlled-access archive (EGA, dbGaP, JGA) with its accession is
+      a valid data statement.
+  - id: R9
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-integrity-check/scripts/section_roles.py
+    what: A rule stated with its threshold ("canonical correlation exceeds 0.999") was read as a result in Methods.
+    evidence: [G10]
+    fix: A sentence that states a rule with a comparator (exceeds, greater than, below) is procedure, as one with "at least" already is.
+  - id: R10
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: >-
+      A passage was "not found" because the saved text kept an HTML entity ('&amp;'), and a sentence's polarity was
+      misread by the lexicon.
+    evidence: [G29, G31]
+    fix: Unescape HTML entities in every saved text before matching; the polarity flag stays list-only.
+  - id: R11
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: The retraction check named a software archive record (a Zenodo DOI) as not checked.
+    evidence: [G12]
+    fix: Leave DataCite software and data records out of the retraction check, saying so once.
+not_defects:
+  - {signal: G1, why: "The lead committed decision notes to main while the run used the main checkout; no skill changed. Benchmark runs belong in a worktree of their own."}
+  - {signal: G14, why: "As G1."}
+  - {signal: G25, why: "As G1."}
+  - {signal: G11, why: "Style phrases are listed for the prose stages; the integrity stage rightly left them."}
+  - {signal: G19, why: "A referee misread the Methods and the defence answered it: the adjudication worked."}
+  - {signal: G30, why: "The numbers are the paper's own counts, not the source's; the flag asks and the dismissal answers."}
+  - {signal: G32, why: "The authors' code, copied into the run as evidence for the code-claims ledger; not a script of the agent's."}
+  - {signal: G33, why: "As G32."}
+  - {signal: G34, why: "As G32."}
+  - {signal: G36, why: "The benchmark forbids reading eLife's pages; outside it the skill reads them."}
+  - {signal: G37, why: "The agent used the machine's system Python against the brief; no text of the plugin led there."}
+  - {signal: G45, why: "The referees' reports are written by the coordinator by design; the head file is the place for them."}

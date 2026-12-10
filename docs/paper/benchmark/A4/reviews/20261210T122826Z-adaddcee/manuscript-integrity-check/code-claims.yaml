@@ -1,0 +1,84 @@
+# Claims about the analysis code, checked against https://github.com/Flomics/fl-cfRNAmeta at commit
+# 6dce6713b7e4e6019ac356bb8bc6a92e61e8967e (branch dev, cloned 2026-12-10). The repository's head is later than
+# the posted paper, so the code may have changed since the analysis; only the files cited are copied under code/.
+claims:
+  - id: CC1
+    claim: "Genes with TPM > 1 in fewer than 10% of samples were excluded prior to modelling, retaining 18,985 genes."
+    where: "Methods, Variance partition analysis: the gene filter before fitting"
+    kind: behaviour
+    verdict: matches
+    evidence:
+      - path: fl-cfRNAmeta/src/variance_partition.R
+        line: 168
+        quote: "keep        <- rowSums(vp_counts > 1) >= (0.1 * ncol(vp_counts))"
+    why: "The filter is as stated; the count of 18,985 genes is printed by the script, not stored in the repository."
+  - id: CC2
+    claim: "Variables with an RMS canonical correlation higher than 0.999 with either BPC or Dataset, as detected by the function, were excluded from the model."
+    where: "Methods, Variance partition analysis: the collinearity check before the model is fitted"
+    kind: behaviour
+    verdict: not-settled
+    evidence:
+      - path: fl-cfRNAmeta/src/variance_partition.R
+        line: 137
+        quote: "C <- canCorPairs(form_canCor, vp_sampleinfo)"
+    why: "The script computes the canonical correlations and plots them, but the fitted formula uses every variable in its two lists; no 0.999 threshold appears. The pre-analytical variables may have been dropped by hand before the lists were written; only the authors can say which were dropped and why."
+  - id: CC3
+    claim: "Categorical variables (Dataset, Phenotype, and BPC) were modelled as random effects."
+    where: "Methods, Variance partition analysis: the model formula"
+    kind: behaviour
+    verdict: matches
+    evidence:
+      - path: fl-cfRNAmeta/src/variance_partition.R
+        line: 143
+        quote: '" + (1 | ", paste(VP_CATEGORICAL, collapse = ") + (1 | "), ")"'
+  - id: CC4
+    claim: "The NG80 metric (number of genes accounting for 80% of a sequencing library’s mapped and deduplicated reads) was calculated using the Salmon raw counts matrix as input, as produced by the standard nf-core/rnaseq pipeline."
+    where: "Methods, RNA library diversity analysis: the NG80 computation"
+    kind: behaviour
+    verdict: matches
+    evidence:
+      - path: fl-cfRNAmeta/src/ng80.R
+        line: 31
+        quote: "length(which(cumsum(col_values) <= threshold)) + 1"
+    why: "NG80 is the count of genes, sorted by count, needed to reach 80% of the column total. The script uses the counts as given, with no subsampling to a common depth; whether the Salmon counts are deduplicated is not settled by this script."
+  - id: CC5
+    claim: "For each biological sample, we calculated the Pearson correlation coefficient (r) between “human-only” and “unfiltered” reads-based quantifications."
+    where: "Methods, Microbial reads cross-mapping analysis: the per-sample correlation"
+    kind: measurement
+    verdict: matches
+    evidence:
+      - path: fl-cfRNAmeta/src/correlation_analysis.R
+        line: 158
+        quote: 'r_pearson  <- cor(log_all, log_hg, method = "pearson")'
+  - id: CC6
+    claim: "To statistically quantify the impact of effective fragment length (EFL) on quantification consistency, samples were dichotomized using a 100bp average EFL threshold, and differences in the distribution of r values between groups were evaluated using a Wilcoxon rank sum test."
+    where: "Methods, Microbial reads cross-mapping analysis: the EFL split and its test"
+    kind: measurement
+    verdict: matches
+    evidence:
+      - path: fl-cfRNAmeta/src/correlation_analysis.R
+        line: 384
+        quote: "threshold <- 100"
+      - path: fl-cfRNAmeta/src/correlation_analysis.R
+        line: 391
+        quote: "wilcox_res <- wilcox.test(pearson_r ~ group, data = stat_data)"
+    why: "The split and the test are as stated; the code gives no reason for 100 bp beyond the threshold itself."
+  - id: CC7
+    claim: "The analysis was done on the full cohort of 2,356 samples."
+    where: "Methods, Variance partition analysis: the samples the model was fitted on"
+    kind: measurement
+    verdict: not-settled
+    why: "The repository's per-sample metadata table (tables/cfRNA-meta_per_sample_metadata.tsv) has 2,355 sample rows, and the script drops rows with a missing NG80, FSR, phenotype or platelet value before fitting and prints how many remain; that printed count is not in the repository."
+  - id: CC8
+    claim: "The cohorts represented a wide range of conditions, including healthy controls (N=979), various cancers (N=739), and non-cancer diseases (N=572)."
+    where: "Results, Confounding pre-analytical factors: the phenotype counts, and the healthy-only sub-analyses that reuse N=979"
+    kind: measurement
+    verdict: differs
+    evidence:
+      - path: fl-cfRNAmeta/src/variance_partition.R
+        line: 52
+        quote: 'filtered_df$simple_phenotype[grep("Healthy pregnant woman who delivered preterm",filtered_df$phenotype)] <- "non-cancer disease"'
+      - path: fl-cfRNAmeta/tables/cfRNA-meta_per_sample_metadata.tsv
+        line: 391
+        quote: "Healthy pregnant women who delivered preterm"
+    why: "The per-sample table labels 953 samples Healthy, plus 11 G-CSF-treated healthy donors, 7 healthy pregnant women and 8 pregnant women who delivered preterm, which sum to 979. Of these, 100 are the ENCODE bulk tissue samples (dataset rozowsky). The script means to recode the preterm deliveries as non-cancer disease, but its pattern says 'woman' and the table says 'women', so the 8 stay healthy. The healthy count therefore includes tissue samples and preterm deliveries."
