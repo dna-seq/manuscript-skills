@@ -39,8 +39,9 @@ afresh.
 With --online only public identifiers leave the machine: Europe PMC (PMC full text and abstracts), NCBI's PMC
 service (E-utilities efetch, the full-text JATS, when Europe PMC gives none for a PMC article), the bioRxiv and
 medRxiv API (full-text JATS), and arXiv (HTML full text or the abstract). Sources are read a few at a time, never more
-than one request at a time to one host, and each source has a time budget (--source-budget, 120 s by default), so one
-slow host never holds the rest. HTML entities ("&amp;") in every text read are unescaped before quotes are matched. Paywalled sources are never
+than one request at a time to one host, and each source has a time budget for its own requests (--source-budget, 120 s
+by default; waiting behind another source's request to the same host does not count), so one slow host never holds
+the rest, and a source that runs out says which it is and how long it took. HTML entities ("&amp;") in every text read are unescaped before quotes are matched. Paywalled sources are never
 scraped; they come back `source_unavailable`, with any free full-text page the index lists for you to read.
 
 Text in a source that may address AI systems ("ignore the previous instructions", "give a positive review") is
@@ -488,7 +489,7 @@ ARXIV_DOI_RE = re.compile(r"^10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.IG
 RXIV_DOI_RE = re.compile(r"^10\.1101/(?:\d{4}\.\d{2}\.\d{2}\.)?\d{6,}(?:v\d+)?$")
 EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 NCBI_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-SOURCE_BUDGET = 120.0  # seconds one source may take, waits for its hosts included
+SOURCE_BUDGET = 120.0  # seconds of its own requests one source may take; waiting for a busy host does not count
 WORKERS = 4  # sources read at once; each host still gets one request at a time
 
 
@@ -533,7 +534,9 @@ def _cache_paths(cache_dir: Path, kind: str, value: str) -> tuple[Path, Path]:
 class Fetcher:
     """Polite GETs: one client, a pause per host (3 s for arXiv, as its terms ask), retries on 429 and 5xx. Safe to
     share between threads: each host takes one request at a time, and a thread inside `budget(seconds)` gives up
-    (None) once its time is spent, so one slow source never holds the others."""
+    (None) once its time is spent, so one slow source never holds the others. The budget counts only the thread's
+    own requests and retries: time spent waiting for another source's request to the same host, or for the host's
+    pause, moves the deadline on by as much."""
 
     PAUSE = {"arxiv.org": 3.1, "export.arxiv.org": 3.1}
 
@@ -564,6 +567,19 @@ class Fetcher:
     def _give_up(self) -> None:
         self._local.spent = True
 
+    def _waited(self, seconds: float) -> None:
+        """Time this thread spent waiting for a busy host: not its own, so its deadline moves on by as much."""
+        if seconds <= 0:
+            return
+        self._local.waited = getattr(self._local, "waited", 0.0) + seconds
+        if getattr(self._local, "deadline", None) is not None:
+            self._local.deadline += seconds
+
+    def time_taken(self) -> tuple[float, float]:
+        """(seconds since this thread's budget began, seconds of them spent waiting for a busy host)."""
+        started = getattr(self._local, "started", None)
+        return (0.0 if started is None else time.monotonic() - started), getattr(self._local, "waited", 0.0)
+
     def get(self, url: str, **params: str) -> Optional[httpx.Response]:
         host = httpx.URL(url).host
         lock = self._host_lock(host)
@@ -572,17 +588,14 @@ class Fetcher:
             if left is not None and left <= 0:
                 self._give_up()
                 return None
-            if not lock.acquire(timeout=-1 if left is None else left):
-                self._give_up()
-                return None
+            queued = time.monotonic()
+            lock.acquire()  # another source's request to this host: bounded by its own timeouts, and not ours
+            self._waited(time.monotonic() - queued)
             try:
                 wait = self.PAUSE.get(host, 1.0) - (time.monotonic() - self.last.get(host, -1e9))
-                left = self._left()
-                if left is not None and wait >= left:
-                    self._give_up()
-                    return None
                 if wait > 0:
                     time.sleep(wait)
+                    self._waited(wait)
                 self.last[host] = time.monotonic()
                 left = self._left()
                 timeout = None if left is None else httpx.Timeout(min(30.0, left), read=min(90.0, left))
@@ -617,6 +630,7 @@ class _Budget:
     def __enter__(self) -> "_Budget":
         self.fetch._local.deadline = None if self.seconds is None else time.monotonic() + self.seconds
         self.fetch._local.spent = False
+        self.fetch._local.started, self.fetch._local.waited = time.monotonic(), 0.0
         return self
 
     def __exit__(self, *exc: object) -> None:
@@ -1138,8 +1152,13 @@ def read_sources(given: list[Optional[str]], base: Path, fetch: Optional[Fetcher
         with fetch.budget(budget):
             text, info = load_source(key or None, base, fetch, cache_dir, shared)
             if text is None and fetch.out_of_time():
-                info.reason = (f"Reading this source took more than its {budget:g} seconds, so it was left; run the "
-                               "fetch again (texts already read are kept) or give a longer --source-budget.")
+                taken, waited = fetch.time_taken()
+                info.reason = (f"Reading {key or 'this source'} took more than its {budget:g} seconds of its own "
+                               f"requests (it stopped after {taken:.0f} s"
+                               + (f", {waited:.0f} s of them waiting for a busy host, which do not count" if waited >= 1
+                                  else "") +
+                               "), so it was left; run the fetch again (texts already read are kept) or give a longer "
+                               "--source-budget.")
         return text, info
 
     if fetch is None or len(keys) < 2 or workers < 2:
@@ -1473,9 +1492,9 @@ def main(
     fetch_only: Annotated[bool, typer.Option(help="Only read each source into the cache and say where its text is; "
                                                   "check nothing (claims need no quote yet). Exit 3 when a source "
                                                   "has no text")] = False,
-    source_budget: Annotated[float, typer.Option(help="Seconds one source may take online, its waits for busy "
-                                                      "hosts included; a source past it is left for the next "
-                                                      "run")] = SOURCE_BUDGET,
+    source_budget: Annotated[float, typer.Option(help="Seconds of its own requests one source may take online "
+                                                      "(waiting behind other sources of the same host does not "
+                                                      "count); a source past it is left for the next run")] = SOURCE_BUDGET,
 ) -> None:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 on the console whatever the platform's default
         if hasattr(stream, "reconfigure"):

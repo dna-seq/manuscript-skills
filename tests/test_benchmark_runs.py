@@ -920,3 +920,59 @@ def test_b1_the_scan_report_opens_with_what_needs_action_and_puts_entries_beside
     # Without a file the whole report is one text, as before.
     whole = scan.to_markdown(scan.scan(paper, online=False, search_unidentified=False))
     assert "Reference 2 is never cited" in whole
+
+
+class _SlowClient:
+    """A client whose answer takes `seconds` per request."""
+
+    def __init__(self, seconds: float) -> None:
+        self.seconds = seconds
+
+    def get(self, url, params=None, timeout=None):
+        import time
+
+        import httpx
+        if timeout is not None and timeout.read is not None and timeout.read < self.seconds:
+            time.sleep(timeout.read)  # the request is cut where the caller's time ends
+            raise httpx.ReadTimeout("slow", request=httpx.Request("GET", url))
+        time.sleep(self.seconds)
+        return httpx.Response(200, text="ok", request=httpx.Request("GET", url))
+
+    def close(self) -> None:
+        pass
+
+
+def test_b1_a_sources_budget_counts_its_own_requests_not_its_wait_for_the_host():
+    import threading
+    import time
+    support = _load("support_b1", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    fetch = support.Fetcher()
+    fetch.client, fetch.PAUSE = _SlowClient(0.8), {"h.test": 0.0}
+    answers: dict[str, object] = {}
+
+    def read(name: str, budget: float) -> None:
+        with fetch.budget(budget):
+            answers[name] = fetch.get("https://h.test/" + name)
+
+    first = threading.Thread(target=read, args=("a", 10.0))
+    first.start()
+    time.sleep(0.1)  # "a" holds the host
+    read("b", 1.0)  # waits about 0.7 s behind "a", then its own 0.8 s request: within its 1 s
+    first.join()
+    assert answers["a"] is not None and answers["b"] is not None
+
+
+def test_b1_a_source_past_its_budget_is_named_with_how_long_it_took(tmp_path: Path, monkeypatch):
+    support = _load("support_b1t", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    fetch = support.Fetcher()
+    fetch.client, fetch.PAUSE = _SlowClient(0.3), {"h.test": 0.0}
+
+    def slow_source(key, base, fetcher, cache_dir, shared):
+        while fetcher.get("https://h.test/x") is not None:
+            pass
+        return None, support.SourceInfo(given=key, kind="doi", reason="Europe PMC did not answer.")
+
+    monkeypatch.setattr(support, "load_source", slow_source)
+    texts = support.read_sources(["doi:10.1/x"], tmp_path, fetch, tmp_path, False, budget=0.5, workers=1)
+    reason = texts["doi:10.1/x"][1].reason
+    assert "doi:10.1/x" in reason and "more than its 0.5 seconds" in reason and "stopped after" in reason
