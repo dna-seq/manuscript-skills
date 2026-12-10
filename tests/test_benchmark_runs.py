@@ -761,3 +761,38 @@ def test_a5_data_the_paper_produced_itself_need_a_repository_in_the_statement(tm
                                          "from GEO").replace("We sequenced 40 tumours from our own patients.",
                                                              "We generated simulated data to test the model.")
                         .format(own=""))
+
+
+NUMBERED = """# Paper
+
+## Introduction
+
+GIST is common [[1]]. Imatinib works [[2], [3]] and resistance arises [[4]–[6]]. Others say so [7]-[8].
+Crop sizes were [128, 128, 64] and kernels [[7], [1], [1]], scaled to the [0, 1] range, as before [9{late}].
+
+## References
+
+1. Alpha, Smith, Jones (2020). A study of tumour response number 1 in patients. https://doi.org/10.1000/test.1
+2. Beta, Smith, Jones (2020). A study of tumour response number 2 in patients. https://doi.org/10.1000/test.2
+3. Gamma, Smith, Jones (2020). A study of tumour response number 3 in patients. https://doi.org/10.1000/test.3
+4. Delta, Smith, Jones (2020). A study of tumour response number 4 in patients. https://doi.org/10.1000/test.4
+5. Epsilon, Smith, Jones (2020). A study of tumour response number 5 in patients. https://doi.org/10.1000/test.5
+6. Zeta, Smith, Jones (2020). A study of tumour response number 6 in patients. https://doi.org/10.1000/test.6
+7. Eta, Smith, Jones (2020). A study of tumour response number 7 in patients. https://doi.org/10.1000/test.7
+8. Theta, Smith, Jones (2020). A study of tumour response number 8 in patients. https://doi.org/10.1000/test.8
+9. Iota, Smith, Jones (2020). A study of tumour response number 9 in patients. https://doi.org/10.1000/test.9
+10. Kappa, Smith, Jones (2020). A study of tumour response number 10 in patients. https://doi.org/10.1000/test.10
+"""
+
+
+def test_a5_numbered_entries_never_cited_and_citations_past_the_list_are_listed(tmp_path: Path):
+    def citations(text: str) -> list[str]:
+        paper = tmp_path / "paper.md"
+        paper.write_text(text, encoding="utf-8")
+        return [f.message for f in scan.check_references(paper, online=False, search_unidentified=False).findings if f.check == "citations"]
+
+    said = citations(NUMBERED.format(late=""))
+    # A range across brackets ([[4]–[6]], [7]-[8]) cites every number in it; value lists cite nothing.
+    assert said == ["Reference 10 is never cited in the text: no citation names [10] or a range that holds it."]
+    said = citations(NUMBERED.format(late=", 12"))
+    assert any("The text cites [12], which the reference list lacks: it numbers 1 to 10." in m for m in said)

@@ -544,13 +544,17 @@ NUMERIC_CITE_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
 
 def _value_list(line: str, m: re.Match) -> bool:
     """A bracketed list of values, not citations: "[128, 128, 128]" (a number repeated), "[[7], [1], [1]]" (brackets
-    inside brackets), "size: [64, 64]" or "= [3, 4, 12]", such as crop sizes, never a citation of reference 128."""
+    inside brackets), "size: [64, 64]" or "= [3, 4, 12]", such as crop sizes, never a citation of reference 128;
+    "[0, 1]" (no reference is numbered 0) and an interval ("the range [1, 10]", "the [1, 5] interval")."""
     numbers = re.findall(r"\d+", m.group(1))
-    if len(numbers) != len(set(numbers)):
+    if len(numbers) != len(set(numbers)) or any(int(n) == 0 for n in numbers):  # no reference is numbered 0
         return True
     before = line[:m.start()]
     inside = before.count("[") > before.count("]")
-    return inside or before.rstrip().endswith((":", "=", "×"))
+    after = line[m.end():m.end() + 12].lower()
+    return (inside or before.rstrip().endswith((":", "=", "×"))
+            or bool(re.search(r"\b(?:range|interval|between|within)\s*$", before.lower()))
+            or after.lstrip().startswith(("range", "interval")))
 # Superscript numbers as citations, as guard.py reads them: "ageing<sup>2,3</sup>", "ageing.^4^"; never an exponent
 # ("R<sup>2</sup>", "cm^2^", "10<sup>-9</sup>"), which follows a short symbol or a digit.
 SUP_CITE_RE = re.compile(r"(?:(?<=[^\W\d_]{3})|(?<=[.,;:)\]\s]))(?:<sup>\s*(\d+(?:\s*[-–—,]\s*\d+)*)\s*</sup>"
@@ -1285,24 +1289,110 @@ NARRATIVE_CITE_RE = re.compile(rf"({_PARTICLES}{_CAP})(?:\s+(?:et\s+al\.?|(?:and
 TABLE_CITE_CUE = re.compile(r",\s*(?:19|20)\d{2}|\bet\s+al\b|&|\band\b")
 
 
+# A group of bracketed numbers inside one pair of brackets, as Markdown exports write numbered citations:
+# "[[11]]", "[[12], [13]]", "[[4]–[10]]" (a range), each number maybe a link "[[3]](#ref3)".
+CITE_GROUP_RE = re.compile(r"\[((?:\[\d+\](?:\([^)\s]*\))?\s*(?:[-–—,;]\s*)?)+)\]")
+# A range written across two brackets at the top level: "[4]-[10]", "[4]–[10]".
+CITE_RANGE_RE = re.compile(r"\[(\d+)\](?:\([^)\s]*\))?\s*[-–—]\s*\[(\d+)\]")
+MAX_RANGE = 200  # a span wider than this is no citation range
+
+
+def _numbers(spec: str) -> list[int]:
+    """'4-10, 12' as [4, ..., 10, 12]; a reversed or implausibly wide range counts its ends only."""
+    out: list[int] = []
+    for part in re.split(r"[,;\s]+", spec):
+        bounds = [int(x) for x in re.split(r"[-–—]", part) if x.strip().isdigit()]
+        if len(bounds) == 2 and 0 < bounds[1] - bounds[0] <= MAX_RANGE:
+            out += range(bounds[0], bounds[1] + 1)
+        else:
+            out += bounds
+    return out
+
+
+def numbered_citations(body: list[tuple[int, str]]) -> dict[int, tuple[int, str, int, int]]:
+    """Each reference number the text cites, with the first place it is cited (line, text, start, end): bracketed
+    numbers and ranges ("[3]", "[4-10]", "[4]-[10]", "[[12], [13]]", "[[4]–[10]]"), superscripts ("^4^",
+    "<sup>2,3</sup>"), never a bracketed list of values ("[128, 128]", "size: [64, 64]")."""
+    cited: dict[int, tuple[int, str, int, int]] = {}
+
+    def note(numbers: list[int], i: int, line: str, m: re.Match) -> None:
+        for n in numbers:
+            cited.setdefault(n, (i, line, m.start(), m.end()))
+
+    for i, line in body:
+        taken: list[tuple[int, int]] = []
+        for m in CITE_GROUP_RE.finditer(line):
+            spec = re.sub(r"\]\([^)\s]*\)", "]", m.group(1))
+            taken.append(m.span())
+            values = re.findall(r"\d+", spec)
+            if len(values) != len(set(values)) or "0" in values or line[:m.start()].rstrip().endswith((":", "=")):
+                continue  # "[[7], [1], [1]]", "= [[0], [1]]": nested values, not citations
+            note(_numbers(re.sub(r"[\[\]]", "", spec)), i, line, m)
+        for m in CITE_RANGE_RE.finditer(line):
+            if not any(a <= m.start() < b for a, b in taken):
+                note(_numbers(f"{m.group(1)}-{m.group(2)}"), i, line, m)
+                taken.append(m.span())
+        for m in [*NUMERIC_CITE_RE.finditer(line), *SUP_CITE_RE.finditer(line)]:
+            if any(a <= m.start() < b for a, b in taken):
+                continue
+            if m.re is NUMERIC_CITE_RE and _value_list(line, m):
+                continue
+            note(_numbers(m.group(1) or m.group(2)), i, line, m)
+    return cited
+
+
+def _entry_number(ref: Reference) -> Optional[int]:
+    m = re.match(r"\s*(?:\[(\d+)\]|(\d+)[.)])\s", ref.text)
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+def _numbered_list_findings(cited: dict[int, tuple[int, str, int, int]], refs: list[Reference]) -> list[Finding]:
+    """Numbered entries the text never cites, and citations to numbers the list lacks. The entries' own numbers
+    are read when every entry has one; otherwise the n-th entry is number n."""
+    numbers = [_entry_number(r) for r in refs]
+    entries = (dict(zip(numbers, refs)) if all(n is not None for n in numbers)
+               else {k: r for k, r in enumerate(refs, start=1)})
+    out: list[Finding] = []
+    missing = sorted(n for n in cited if n not in entries)
+    if missing:
+        i, line, start, end = cited[missing[0]]
+        shown = ", ".join(f"[{n}]" for n in missing[:10]) + (" and more" if len(missing) > 10 else "")
+        out.append(_with_quote(Finding(
+            check="citations", severity=Severity.major, line=i, excerpt=_excerpt(line, start, end),
+            message=f"The text cites {shown}, which the reference list lacks: it numbers "
+                    f"{min(entries)} to {max(entries)}" + ("" if len(entries) == max(entries) - min(entries) + 1
+                                                            else f" ({len(entries)} entries)") + ".",
+            why="A numbered citation that points to no entry leaves readers without its source.",
+            suggestion="Restore the missing entries, or renumber the citations."), line, start, end))
+    for n, ref in sorted(entries.items()):
+        if n not in cited:
+            out.append(_ref_finding(ref, Finding(
+                check="citations", severity=Severity.minor, line=ref.line, excerpt=ref.text[:100],
+                stage=Stage.writing.value,
+                message=f"Reference {n} is never cited in the text: no citation names [{n}] or a range that holds it.",
+                why="Most journals list only works the text cites, and an uncited entry is often a citation lost in "
+                    "editing.",
+                suggestion=f"Cite reference {n} where it supports a claim, or remove it and renumber.")))
+    return out
+
+
 def _citation_consistency(body: list[tuple[int, str]], refs: list[Reference]) -> list[Finding]:
     """In-text citations with no matching bibliography entry, and entries the text never cites."""
     if not refs:
         return []
     out: list[Finding] = []
     ref_tokens = [(_entry_tokens(r.text), r.text, _acronym(r.text), r) for r in refs]
-    numeric_max = 0
+    cited_numbers = numbered_citations(body)
+    # A numbered style: the text cites by number, and the list is numbered or as long as the numbers reach.
+    entry_numbers = [_entry_number(r) for r in refs]
+    numbered = bool(cited_numbers) and (any(n is not None for n in entry_numbers) or len(cited_numbers) >= 3)
+    if any(n is not None for n in entry_numbers) and entry_numbers != list(range(1, len(refs) + 1)):
+        numbered = False  # the list was not read as one entry per number: say only what the count shows
     cited_surnames: set[str] = set()
     narrative: set[str] = set()  # "Shenhar et al. (2025)": counts as citing once the text cites by author and year
     for i, line in body:
         for m in NARRATIVE_CITE_RE.finditer(line):
             narrative |= set(_name_words(m.group(1)))
-        for m in [*NUMERIC_CITE_RE.finditer(line), *SUP_CITE_RE.finditer(line)]:
-            if m.re is NUMERIC_CITE_RE and _value_list(line, m):
-                continue
-            for part in re.split(r"[,\s]+", m.group(1) or m.group(2)):
-                bounds = [int(x) for x in re.split(r"[-–]", part) if x.strip().isdigit()]
-                numeric_max = max([numeric_max, *bounds])
         groups = [(g.group(1), g.start(), g.end(), False) for g in PAREN_GROUP_RE.finditer(line)]
         if line.lstrip().startswith("|"):  # a table's reference column: "| McLaren et al., 2016 |"
             groups += [(c.group(1), c.start(), c.end(), True)
@@ -1329,9 +1419,11 @@ def _citation_consistency(body: list[tuple[int, str]], refs: list[Reference]) ->
                                 f"and year.",
                         why="Readers cannot find the work it points to.",
                         suggestion="Add the entry, with its DOI, or correct the citation."), line, start, end))
-    if numeric_max > len(refs):
+    if numbered:
+        return out + _numbered_list_findings(cited_numbers, refs)
+    if cited_numbers and max(cited_numbers) > len(refs):
         out.append(Finding(check="citations", severity=Severity.major,
-                           message=f"The text cites reference [{numeric_max}], but the bibliography has only "
+                           message=f"The text cites reference [{max(cited_numbers)}], but the bibliography has only "
                                    f"{len(refs)} entries.",
                            why="At least one numbered citation points to no entry, so readers cannot find its source.",
                            suggestion="Renumber the citations, or restore the missing entries."))

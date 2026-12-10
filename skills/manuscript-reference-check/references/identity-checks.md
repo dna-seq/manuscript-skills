@@ -76,7 +76,9 @@ Offline, these checks still run: a BibTeX entry that does not parse is a major f
 and the entries after it may be missing), or a minor one when its key was read and only a later field
 failed (the entry is kept with the fields before the problem, as BibTeX keeps it); in-text citations against
 the reference list (an author-year citation with no entry of that surname and year, an entry never cited, a
-`\cite` key missing from the `.bib`); an entry with no DOI, PubMed ID or arXiv id (minor, for when the journal is
+`\cite` key missing from the `.bib`; in a numbered list, each entry no citation names, a range such as "[4]-[10]" or
+"[[4]–[10]]" counting every number it spans, and each cited number the list lacks; a bracketed list of values such as
+"[128, 128]", "[0, 1]" or "the range [1, 10]" is no citation); an entry with no DOI, PubMed ID or arXiv id (minor, for when the journal is
 chosen); a paragraph that holds several references, and a further reference list read with the main one (notes);
 and a sentence with a number and a live cue but no year, flagged `undated`. The cues are "currently", "as of",
 "to date", "so far", "now", "at present" and "at the time of writing".
