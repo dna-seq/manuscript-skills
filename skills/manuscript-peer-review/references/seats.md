@@ -100,6 +100,15 @@ pass.
   experiment adds or holds fixed (a medium or diet, a solvent or vehicle, a label or stain, a container or barrier,
   an instrument setting, a questionnaire's wording) itself produce the outcome measured, or act differently on the
   groups compared?
+- When the paper explains a pattern by a cause (contamination, a batch, a protocol step, a mutation), does the cause
+  predict the pattern in every case the paper shows that has it, and not in those without? Look for the cases that
+  share the cause and do not show the pattern.
+- Is each check of confounding made for every analysis that carries a claim (a subgroup, a deconvolution, a
+  sensitivity analysis, a secondary cohort), not only the headline one? The paper's own tables of association between
+  factors are where to look.
+- When the paper proposes a new metric, score or criterion, does it show what that adds over the measures it is
+  built from or correlates with, that it is stable across the groups it is applied to, and how its cut-offs were
+  chosen?
 - When the paper claims an effect differs between groups (a sex, a strain, a dose, a patient subgroup, a dataset), is the difference
   itself tested (an interaction term, a test of the difference), or only an effect significant in one group and not
   in the other? The second does not show a difference.
