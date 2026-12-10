@@ -480,3 +480,23 @@ def test_a_retried_seats_folder_names_its_seat_without_the_attempt_or_model(tmp_
     assert [f["seat"] for f in merged["findings"]] == ["skeptic", "evidence-statistics", "champion"]
     assert [r["seat"] for r in merged["reports"]] == ["skeptic", "evidence-statistics", "champion"]
     assert workspaces.seat_of("custom:ux-1") == "custom:ux-1"
+
+
+def test_an_unknown_prior_work_identifier_is_null_never_a_placeholder(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    paper.write_text("# T\n\n## Results\n\nOur tool is the first method to match the gold standard.\n", encoding="utf-8")
+    sources = check_findings.Sources(manuscript=check_findings.Document.load(paper), supplements=[], unreadable={})
+
+    def problems(prior: list[dict]) -> list[str]:
+        finding = {"id": "SK-1", "seat": "skeptic", "location": "Results", "kind": "present",
+                   "quote": "the first method to match the gold standard", "concern": "This is not the first method.",
+                   "claim": "c", "consequence": "support", "change_my_mind": "m", "severity": "major",
+                   "route": "author-required", "prior_work": prior}
+        return [p for p in check_findings._check_finding(finding, 0, sources, False)["problems"] if "Prior work" in p
+                or "prior work" in p]
+
+    said = problems([{"citation": "Smith 2020", "identifier": "none given", "status": "unverified"}])
+    assert len(said) == 1 and "identifier: null" in said[0] and "status: unverified" in said[0]
+    assert problems([{"citation": "Smith 2020", "identifier": None, "status": "unverified"}]) == []
+    assert problems([{"citation": "Smith 2020", "status": "unverified"}]) == []
+    assert problems([{"citation": "Smith 2020", "identifier": "Unknown", "status": "unverified"}])

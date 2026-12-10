@@ -410,6 +410,10 @@ _PRIOR_WORK_CUE = re.compile(
 _IDENTIFIER = re.compile(
     r"^(?:(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?10\.\d{4,9}/\S+|PMID:?\s*\d{1,9}|\d{6,9}|"
     r"(?:arXiv:\s*)?\d{4}\.\d{4,5}(?:v\d+)?|https?://\S+|(?:ISBN:?\s*)?[\d-]{10,17}[\dX])$", re.IGNORECASE)
+# What a referee writes for an identifier it does not know; null (or no identifier) with status unverified says it.
+_PLACEHOLDER_ID = re.compile(r"^\s*(?:none(?: given| found| known)?|unknown|not (?:given|known|available|found)|n/?a|na|"
+                             r"tbd|todo|unavailable|null|nil|missing|-+|\?+|no (?:identifier|doi|id))\s*\.?\s*$",
+                             re.IGNORECASE)
 _LINTS = {
     "state-of-the-art": (re.compile(r"\bstate[- ]of[- ]the[- ]art\b|\bSOTA\b", re.IGNORECASE),
                          "The concern rests on the paper not being state of the art, which matters only if the "
@@ -659,7 +663,10 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
             status, ident = entry.get("status"), entry.get("identifier")
             if status not in PRIOR_STATUS:
                 problems.append(f"Prior work {i} needs the status verified or unverified.")
-            if ident is not None and not (_nonempty_str(ident) and _IDENTIFIER.match(ident.strip())):
+            if isinstance(ident, str) and _PLACEHOLDER_ID.match(ident):
+                problems.append(f"Prior work {i} gives '{ident}' as its identifier. When the referee does not know "
+                                "the identifier, write identifier: null (or leave it out) with status: unverified.")
+            elif ident is not None and not (_nonempty_str(ident) and _IDENTIFIER.match(ident.strip())):
                 problems.append(f"Prior work {i} has the identifier '{ident}', which is not a DOI, PubMed ID, "
                                 f"arXiv id, ISBN or URL.")
             if status == "verified" and not _nonempty_str(ident):
