@@ -648,13 +648,42 @@ def _json(r: Optional[httpx.Response]) -> Optional[dict]:
     return data if isinstance(data, dict) else None
 
 
+def _jats_body_words(xml_text: str) -> Optional[int]:
+    """Words in a JATS article's <body> (0 when it has none), or None when the answer does not parse as XML."""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return None
+    return sum(len(jats_to_text(ET.tostring(node, encoding="unicode")).split())
+               for node in root.iter() if _local(node.tag) == "body")
+
+
 def _jats_answer(r: Optional[httpx.Response]) -> Optional[str]:
     """The text of a full-text JATS answer, or None for an error, a page that is no XML, or a stub (a record whose
-    publisher does not allow the full text, which holds little more than the front matter)."""
+    publisher does not allow the full text: its title and abstract with no body, however long the abstract)."""
     if r is None or r.status_code != 200 or "<" not in r.text[:200]:
         return None
+    body = _jats_body_words(r.text)
     text = jats_to_text(r.text)
-    return text if len(text.split()) > 200 else None
+    enough = len(text.split()) > 200 if body is None else body > 200
+    return text if enough else None
+
+
+# A text under this many words is no article's full text, whatever answered it: the length of an abstract.
+FULL_TEXT_MIN_WORDS = 600
+
+
+def _scope_by_length(text: Optional[str], info: SourceInfo) -> SourceInfo:
+    """A text read as the full text but no longer than an abstract is labelled the abstract, with the reason."""
+    if text is not None and info.scope == "full_text" and len(text.split()) < FULL_TEXT_MIN_WORDS:
+        words = len(text.split())
+        info.scope = "abstract"
+        info.reason = (f"The text {info.via or 'read'} gave is {words} words, the length of an abstract, so it is "
+                       "counted as the abstract: the body of the paper was not read. Read the full text at the link "
+                       "below, or give a saved copy.")
+        if info.url and info.url not in info.free_urls:
+            info.free_urls.insert(0, info.url)
+    return info
 
 
 def _pmc_fulltext(fetch: Fetcher, pmcid: str) -> tuple[Optional[str], Optional[str]]:
@@ -708,9 +737,9 @@ def _europepmc(fetch: Fetcher, kind: str, value: str) -> tuple[Optional[str], So
     if abstract:
         info.scope, info.via = "abstract", "europepmc:abstract"
         info.reason = (f"The full text is in PubMed Central ({pmcid}), but neither Europe PMC's API nor NCBI's "
-                       "returned it "
-                       "(a scanned article, or the request failed); only the abstract was read. Read the full text "
-                       "at the link below, or run the fetch again." if pmcid else
+                       "returned it (a scanned article, a publisher that allows no full text through the API, or "
+                       "the request failed); only the abstract was read. Read the full text at the link below, or run "
+                       "the fetch again." if pmcid else
                        "Only the abstract is openly available; the full text is paywalled or not deposited.")
         return f"{title}\n{abstract}", info
     info.reason = ("Europe PMC lists a free full text (often an author manuscript) that its API does not serve; "
@@ -796,7 +825,8 @@ def fetch_identifier(kind: str, value: str, fetch: Optional[Fetcher], cache_dir:
     if text_path.exists() and meta_path.exists():
         info = SourceInfo.model_validate_json(meta_path.read_text(encoding="utf-8"))
         info.cache_file = str(text_path)
-        return unescaped(text_path.read_text(encoding="utf-8")), info
+        text = unescaped(text_path.read_text(encoding="utf-8"))
+        return text, _scope_by_length(text, info)
     store = _source_cache() if shared else None
     keys = [store.work_key(kind, value)] if store else []
     held = store.lookup(keys) if store else []
@@ -804,7 +834,7 @@ def fetch_identifier(kind: str, value: str, fetch: Optional[Fetcher], cache_dir:
         text_held = store.combined(held)
         info = SourceInfo(given=f"{kind}:{value}", kind=kind, scope=_scope_of(held), via=f"earlier read: {held[0]['via']}",
                           url=held[0].get("url"), reused_from=_reuse(held))
-        return _keep(text_held, info, text_path, meta_path)
+        return _keep(text_held, _scope_by_length(text_held, info), text_path, meta_path)
     if fetch is None:
         return None, SourceInfo(given=f"{kind}:{value}", kind=kind,
                                 reason="The source is given as an identifier, and reading it needs the online "
@@ -855,7 +885,7 @@ def _fetched(kind: str, value: str, fetch: Fetcher) -> tuple[Optional[str], Sour
             text, info = _europepmc(fetch, kind, value)
     else:
         text, info = _europepmc(fetch, kind, value)
-    return text, info
+    return text, _scope_by_length(text, info)
 
 
 def load_source(given: Optional[str], base: Path, fetch: Optional[Fetcher],

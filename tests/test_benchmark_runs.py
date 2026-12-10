@@ -1354,3 +1354,24 @@ def test_b22_a_shortened_entry_is_never_offered_the_records_full_list_as_a_corre
     assert "only the names it gives are corrected" in found[0].suggestion
     report = "\n".join(scan._repair_lines(scan._reference_findings([cut], online=True)))
     assert "confirmed by two sources" not in report
+
+
+def test_b22_a_source_that_is_only_its_abstract_is_labelled_the_abstract(tmp_path: Path):
+    import httpx
+    support = _load("support_b22", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    abstract = " ".join(["Aminoacyl-tRNA synthetases charge tRNA molecules with cognate amino acids."] * 30)  # 270 words
+    stub = (f"<pmc-articleset><article><front><article-meta><title-group><article-title>Cysteinyl-tRNA synthetase "
+            f"mutations</article-title></title-group><abstract><p>{abstract}</p></abstract></article-meta></front>"
+            "</article></pmc-articleset>")
+    # NCBI's answer for a publisher that allows no full text: the front matter only, a long abstract and no body.
+    assert support._jats_answer(httpx.Response(200, text=stub)) is None
+    body = " ".join(["The variant reduced charging in every assay we ran."] * 40)
+    whole = stub.replace("</front>", f"</front><body><sec><p>{body}</p></sec></body>")
+    assert support._jats_answer(httpx.Response(200, text=whole))
+    # A text an earlier run kept as "full text" but no longer than an abstract is read as the abstract.
+    text_path, meta_path = support._cache_paths(tmp_path, "doi", "10.1016/j.ajhg.2019.01.006")
+    text_path.write_text(abstract, encoding="utf-8")
+    meta_path.write_text(support.SourceInfo(given="doi:10.1016/j.ajhg.2019.01.006", kind="doi", scope="full_text",
+                                            via="ncbi:pmc efetch").model_dump_json(), encoding="utf-8")
+    text, info = support.fetch_identifier("doi", "10.1016/j.ajhg.2019.01.006", None, tmp_path, shared=False)
+    assert text and info.scope == "abstract" and "length of an abstract" in (info.reason or "")
