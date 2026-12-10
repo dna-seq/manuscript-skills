@@ -376,3 +376,18 @@ def test_a_failure_that_names_a_number_429_is_no_usage_limit() -> None:
     assert models.usage_limit("I reviewed 429 papers within the word limit") is None
     assert models.usage_limit("Not logged in") is None
     assert models.usage_limit("HTTP 429 Too Many Requests")["reset"] is None
+
+
+def test_inside_a_codex_session_a_codex_seat_starts_without_a_sandbox_of_its_own(fakes, tmp_path, monkeypatch) -> None:
+    assert models.codex_sandbox() == "workspace-write"
+    monkeypatch.setenv("CODEX_THREAD_ID", "t-outer")
+    assert models.codex_sandbox() == "danger-full-access"
+    workspace = tmp_path / "seat"
+    workspace.mkdir()
+    brief = tmp_path / "brief.md"
+    brief.write_text(f"Work only from the files in {workspace}.", encoding="utf-8")
+    result = runner.invoke(models.app, ["run", "codex", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "findings.json", "--json"])
+    assert result.exit_code == 0, result.output
+    record = json.loads((workspace / "seat-run.json").read_text(encoding="utf-8"))
+    assert "danger-full-access" in record["command"] and record["write_isolation"].startswith("by the host's Codex")

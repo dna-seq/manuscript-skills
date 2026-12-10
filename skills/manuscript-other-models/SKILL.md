@@ -115,8 +115,10 @@ uv run --script scripts/models.py run codex --workspace WS --brief BRIEF --model
 
 `--expect` names the files the seat must write; a session that answers but returns none of them has failed,
 and the record says why (a referee whose own sandbox could not start answers in words and writes nothing). A
-Codex session started from inside Codex's own sandbox cannot sandbox itself: run the coordinating session with its
-sandbox off for the seats' step, or run the seats on another CLI; `run` names that cause when it sees it.
+Codex session cannot build its own sandbox inside Codex's, so when `run` itself runs inside a Codex session it starts
+a Codex seat without a sandbox of its own; the coordinating session's sandbox still confines what the seat writes,
+and `seat-run.json` says so (`write_isolation`). When the seat's own sandbox fails for another reason, `run` names
+the cause.
 
 `run` copies the workspace to a new temporary folder outside every project, starts a new session of the
 CLI there (never a resumed or forked one) with the brief as its whole prompt, and lets it write only in that

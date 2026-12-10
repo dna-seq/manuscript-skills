@@ -274,11 +274,22 @@ def claude_read(stdout: str, stderr: str, last: Path) -> Outcome:
     return out
 
 
+def inside_codex() -> bool:
+    """Whether this script runs inside a Codex session, whose own sandbox a Codex child cannot nest in."""
+    return bool(os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID"))
+
+
+def codex_sandbox() -> str:
+    """workspace-write, or, inside a Codex session, no sandbox of the child's own: Codex cannot build its sandbox
+    inside Codex's (bubblewrap refuses), and the outer sandbox still confines what the child writes."""
+    return "danger-full-access" if inside_codex() else "workspace-write"
+
+
 def codex_argv(model: str | None, effort: str | None, last: Path) -> list[str]:
     # workspace-write: it may write inside the copy (and its temporary folder), with no network for commands.
     # No user config: the authors' plugins, skills and MCP servers stay out of a seat; auth still comes from
     # CODEX_HOME, and the configured model and effort are passed by `session`.
-    argv = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "-s", "workspace-write",
+    argv = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "-s", codex_sandbox(),
             "--json", "-o", str(last)]
     argv += ["-m", model] if model else []
     argv += ["-c", f"model_reasoning_effort={effort}"] if effort else []
@@ -770,7 +781,9 @@ def run(cli: str,
         if tail:
             result["stderr_tail"] = tail
     record = {"cli": cli, "name": info.name, "family": info.family, "version": version(cli), "host": host()} | result | {
-        "read_isolation": info.read_isolation, "write_isolation": "enforced", "standing_instructions": info.instructions,
+        "read_isolation": info.read_isolation, "write_isolation": ("by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)"
+                            if cli == "codex" and inside_codex() else "enforced"),
+        "standing_instructions": info.instructions,
         "workspace": str(workspace), "brief": str(brief.resolve()),
         "workspace_path_in_brief_replaced": sum(text.count(given_path) for given_path in named),
         "prompt": "seat-run.prompt.md", "answer": ANSWER if answer else None,
