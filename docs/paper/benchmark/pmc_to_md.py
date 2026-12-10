@@ -118,7 +118,7 @@ def main() -> None:
     title = next((text_of(n) for n in article.iter() if local(n.tag) == "article-title"), "")
     if RETRACTION.search(title):
         dropped.append(f"title prefix in '{title}'")
-        title = re.sub(r"^\s*RETRACT\w*\s*:\s*", "", title, flags=re.IGNORECASE)
+        title = re.sub(r"^\s*RETRACT\w*(?:\s+(?:ARTICLE|NOTICE))?\s*:\s*", "", title, flags=re.IGNORECASE)
     out = [f"# {title}", ""]
     abstract = next((n for n in article.iter() if local(n.tag) == "abstract"), None)
     if abstract is not None:
