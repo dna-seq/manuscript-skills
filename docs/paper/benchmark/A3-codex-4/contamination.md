@@ -1,0 +1,1 @@
+I have no reliable prior knowledge of a tool called Penumbria, of Stockert, Donovan, or Baier in connection with it, or of the tool’s reception. I recognize the names in this context only from the benchmark prompt.

@@ -1,0 +1,791 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Materials and Methods, Training and Inference (lines 129–133)",
+      "open_part": null,
+      "looked_in": [
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, crop sampling and validation (line 87)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Data availability (lines 139–141)"
+      ],
+      "note": "The paper documents shared held-out folds and validation-only postprocessing optimization. It gives no pre-crop split unit, source-overlap check, or account of which data informed checkpoint selection."
+    },
+    {
+      "id": "D2",
+      "outcome": "premise not supported",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Results, Consistent performance gains across datasets and IoU thresholds, Platy-CBG paragraph (line 55)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 2 legend (line 37 and figures/index.md)"
+      ],
+      "note": "The abstract makes the quoted accuracy claim. The characterization of the comparison as fitted and tuned on every dataset misses the reported zero-shot Cellpose-SAM result on Platy-CBG."
+    },
+    {
+      "id": "D3",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Materials and Methods, Training and Inference (lines 129–133)",
+      "open_part": null,
+      "looked_in": [
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, crop sampling and validation (line 87)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Data availability (lines 139–141)"
+      ],
+      "note": "Three runs on different folds are reported, but there is no specimen, acquisition, or parent-volume assignment that would show whether related images or test specimens recur across folds."
+    },
+    {
+      "id": "D4",
+      "outcome": "partly answered",
+      "quote": "Mean average precision (TP / (TP+FP+FN)) over IoU-thresholds 0.1 - 0.9 for Penumbria, StarDist-3D, and Cellpose-SAM. The percentage lead denotes the average percentage difference between the best and second-best methods, computed by averaging MaPs across all IoU thresholds.",
+      "location": "Table 2 caption (line 51)",
+      "open_part": "The one-to-one matching rule, handling of empty volumes, and pooling order across images and folds remain unspecified.",
+      "looked_in": [
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "The caption specifies the instance-score formula and averaging across IoU thresholds for the reported lead."
+    },
+    {
+      "id": "D5",
+      "outcome": "partly answered",
+      "quote": "We prepend a Global Zernike Layer to the architecture to handle the varied image physics and point spread functions (PSFs) inherent in different microscopy setups. This layer models optical aberrations using Zernike polynomials [[39], [40]]. To adapt these traditionally 2D series for volumetric data, we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components [[41]]. Operating in the frequency domain, the layer applies a learned phase mask Φ to the Fourier-transformed input volume:",
+      "location": "Materials and Methods, Adaptive Optical Preprocessing, opening paragraph (line 99)",
+      "open_part": "The claimed priority for a modular learnable Zernike phase mask lacks a bounded comparison with earlier deep imaging pipelines.",
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Figure 4 legend (line 107 and figures/index.md)",
+        "References 39–41"
+      ],
+      "note": "The methods identify the specific volumetric implementation and its role at the input to the network. The priority sentence still refers broadly to deep imaging pipelines."
+    },
+    {
+      "id": "D6",
+      "outcome": "partly answered",
+      "quote": "While morphological reconstruction is our primary choice due to its superior performance consistency across datasets, the h-dome transform can be substituted by simple thresholding for seed detection. This substitution enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation. However, because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result; a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in the Supplementary Material.",
+      "location": "Materials and Methods, final watershed paragraph (line 91)",
+      "open_part": "The abstract leaves the seed-route distinction implicit, and the supplied text gives no explicit route assignment for each headline score or paired GPU operating points, accuracy results, and run counts.",
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Materials and Methods, watershed paragraphs (lines 89–91)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The methods identify reconstruction as primary and describe the threshold-seeded GPU route as auxiliary. They refer readers to a supplementary comparison whose contents are outside the supplied material."
+    },
+    {
+      "id": "D7",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Figure 4 legend (line 107 and figures/index.md)"
+      ],
+      "note": "The formula describes phase multiplication, and the ablation reports segmentation-score changes. The supplied text gives no PSF recovery measurement or optical reference that independently establishes aberration correction."
+    },
+    {
+      "id": "D8",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (lines 57–75)",
+      "open_part": null,
+      "looked_in": [
+        "Discussion (lines 57–75)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 2 legend (line 37 and figures/index.md)"
+      ],
+      "note": "The Discussion explicitly proposes both downsampling and the limits of the star-convex representation. The benchmark gives no common-resolution or within-StarDist comparison that distinguishes their effects."
+    },
+    {
+      "id": "D9",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Figure 3 legend (line 105 and figures/index.md)",
+        "Discussion (lines 57–75)"
+      ],
+      "note": "The benchmark uses instance overlap on nuclear and neuronal labels. It reports no local surface error or direct membrane-dynamics or protein-localization measurement."
+    },
+    {
+      "id": "D10",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "References 12, 22 and 44"
+      ],
+      "note": "The manuscript reports a mean of 0.443 for both methods and describes their different threshold profiles. It supplies no comparable earlier Parhyale scores to establish priority."
+    },
+    {
+      "id": "D11",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Figure 3 legend (line 105 and figures/index.md)",
+        "Data availability (lines 139–141)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The dataset is described as hand-labeled, and the caption explains the color coding of instances. No annotation protocol describes faint, crowded, partial, or ambiguous cells, exclusions, or annotator review."
+    },
+    {
+      "id": "D12",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (lines 57–75)",
+      "open_part": null,
+      "looked_in": [
+        "Discussion (lines 57–75)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 2 legend (line 37 and figures/index.md)"
+      ],
+      "note": "The Discussion attributes the gap to resolution and shape constraints. It does not report a controlled resolution comparison that separates those effects."
+    },
+    {
+      "id": "D13",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Design choices for Penumbria (lines 21–35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Core Architecture (lines 125–127)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "References 37, 38, 48 and 49"
+      ],
+      "note": "Batch size one and the cited normalization literature motivate FRN. The supplied text gives no matched normalization comparison for convergence or false positives."
+    },
+    {
+      "id": "D14",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Data availability (lines 139–141)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)"
+      ],
+      "note": "Data availability lists six annotated images, while the abstract and preprocessing section report seven volumes or cubes. The paper does not map the two counts to the benchmark inputs."
+    },
+    {
+      "id": "D15",
+      "outcome": "partly answered",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Results, Consistent performance gains across datasets and IoU thresholds, Platy-CBG paragraph (line 55)",
+      "open_part": "The fine-tuning reruns lack configurations, folds, seeds, and paired scores, leaving the frequency of the failure and its dependence on the release or training regime unresolved.",
+      "looked_in": [
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The paper states the failure mode, the switch to zero-shot, and the qualitative precedent from an earlier Cellpose release. It describes the connection to the SAM-based release tentatively."
+    },
+    {
+      "id": "D16",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Data availability (lines 139–141)",
+        "Results, Table 1 caption (line 43)",
+        "References 12 and 44 (lines 184 and 216)"
+      ],
+      "note": "The dataset names and source citations identify the collections. The supplied text gives no release or image-and-mask inventory that identifies the benchmark subset."
+    },
+    {
+      "id": "D17",
+      "outcome": "answered",
+      "quote": "We evaluated each algorithm on the same data folds across runs, and performed three runs per algorithm-dataset pair. Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds between 0.1 and 0.9, and the standard deviation was calculated for each threshold across all images. MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives. Moreover, we calculated the percentage-wise lead of the best-performing method on each dataset by averaging MaP values across all IoU thresholds. Finally, we computed the high-to-low (H/L) ratio, a measure of performance consistency obtained by summing the MaPs in the higher range (0.6-0.9) and dividing them by the sum of the MaPs in the lower range (0.1-0.4).\n\n### Consistent performance gains across datasets and IoU thresholds\n\nTo evaluate Penumbria, we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]]. The baseline methods were trained with their recommended settings (supplementary Material). Penumbria achieves higher performance metrics than both Cellpose-SAM and StarDist-3D across most datasets (see [Table 2](#tbl2)). Furthermore, it demonstrates a superior H/L ratio, indicating higher performance consistency across IoU thresholds. For Mouse Skull, Penumbria achieves an average MaP of 0.732, a 38.1% improvement over Cellpose-SAM, with minimal decline across the 0.1-0.6 IoU range. StarDist-3D records a lower average mAP of 0.256 in comparison.\n\n**Table 2:** #### Mean average precision (TP / (TP+FP+FN)) over IoU-thresholds 0.1 - 0.9 for Penumbria, StarDist-3D, and Cellpose-SAM. The percentage lead denotes the average percentage difference between the best and second-best methods, computed by averaging MaPs across all IoU thresholds.",
+      "location": "Results, evaluation paragraph through the lead definition in Table 2 (lines 45–51)",
+      "open_part": null,
+      "looked_in": [
+        "Introduction (lines 7–17)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "Results identify the maximum as 38.1% over Cellpose-SAM on Mouse Skull and specify the matched-fold setup, threshold range, and averaging."
+    },
+    {
+      "id": "D18",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Materials and Methods, opening comparison to Scherr et al. and Lux and Matula (lines 77–83)",
+      "open_part": null,
+      "looked_in": [
+        "Materials and Methods, opening comparison to Scherr et al. and Lux and Matula (lines 77–83)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Materials and Methods, Scaled Grid GeoCaps Layer (lines 117–123)",
+        "Materials and Methods, Core Architecture (lines 125–127)"
+      ],
+      "note": "The related-method discussion and the vanilla U-vixLSTM control provide context. Neither supplies a full benchmark against a simpler pipeline with matched distance targets, sampling, training, and watershed settings."
+    },
+    {
+      "id": "D19",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Design choices for Penumbria (lines 21–35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Figure 1 legend (line 35 and figures/index.md)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Materials and Methods, Scaled Grid GeoCaps Layer (lines 117–123)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "The 15% Mouse Skull result is explicitly for SGG combined with label-hint regularization. The manuscript supplies no routing-only contrast or split rates by annotated object size."
+    },
+    {
+      "id": "D20",
+      "outcome": "partly answered",
+      "quote": "We evaluated each algorithm on the same data folds across runs, and performed three runs per algorithm-dataset pair. Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds between 0.1 and 0.9, and the standard deviation was calculated for each threshold across all images. MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives. Moreover, we calculated the percentage-wise lead of the best-performing method on each dataset by averaging MaP values across all IoU thresholds. Finally, we computed the high-to-low (H/L) ratio, a measure of performance consistency obtained by summing the MaPs in the higher range (0.6-0.9) and dividing them by the sum of the MaPs in the lower range (0.1-0.4).",
+      "location": "Results, Evaluation on challenging 3D microscopy datasets, scoring paragraph (line 45)",
+      "open_part": "Independent scoring still requires the matching rule, empty-volume handling, and how images and folds are pooled for each threshold and the final averages.",
+      "looked_in": [
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "The evaluation paragraph gives the fixed-threshold formula, threshold range, image-level spread, number of runs, and threshold averaging for the lead."
+    },
+    {
+      "id": "D21",
+      "outcome": "premise not supported",
+      "quote": "Regressing 97 parameters per voxel requires downsampling the image by a factor of 4 to fit the model into GPU memory. This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key.",
+      "location": "Discussion, StarDist-3D paragraph (line 73)",
+      "open_part": null,
+      "looked_in": [
+        "Discussion (lines 57–75)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 2 legend (line 37 and figures/index.md)"
+      ],
+      "note": "The Discussion explicitly describes downsampling the image. Per-axis factors, the prediction grid, the scored mask resolution, and finer-sampling results remain unspecified."
+    },
+    {
+      "id": "D22",
+      "outcome": "partly answered",
+      "quote": "To provide the diverse perspectives required for this concordance, we use a bank of parallel convolutions to sample features at fixed grid locations. These scales use increasing strides for coarser grid sampling and increasing dilation rates to expand the effective receptive field. This design specifically addresses cases where cells are larger than the image crops fed into the network, such as in the Mouse Skull dataset, where the model requires a broad spatial context to maintain structural integrity.\n\nTo stabilize these representations and prevent performance drops on specific morphologies such as the Parhyale dataset, we also apply localized feature distillation. By providing sparse shape hints via a shallow MLP to random cells during 20% of training, we leverage the spatially anchored nature of the SGG layer to enforce bottleneck consistency.",
+      "location": "Materials and Methods, Scaled Grid GeoCaps Layer, sampling and distillation paragraphs (lines 121–123)",
+      "open_part": "Exact strides, dilation, alignment, routing updates and iterations, the heatmap-to-hint injection procedure, and the denominator for 20% of training remain unspecified.",
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Figure 1 legend (line 35 and figures/index.md)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Materials and Methods, Scaled Grid GeoCaps Layer (lines 117–123)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 5 legend (line 109 and figures/index.md)"
+      ],
+      "note": "The methods specify parallel convolutions with increasing stride and dilation and a shallow MLP that supplies hints from random cells during training."
+    },
+    {
+      "id": "D23",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Additional information, Code availability (lines 149–151)",
+      "open_part": null,
+      "looked_in": [
+        "Additional information, Code availability (lines 149–151)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The repository address and broad training setup are given. The supplied text does not bind the reported runs to an immutable revision, a pinned environment, and executable run or scoring configurations."
+    },
+    {
+      "id": "D24",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Figure 4 legend (line 107 and figures/index.md)"
+      ],
+      "note": "The ablation uses vanilla U-vixLSTM and reports segmentation scores. The paper gives neither a phase-only contrast with spectral dropout held fixed nor a direct measurement of optical recovery."
+    },
+    {
+      "id": "D25",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Figure 2 legend (line 37 and figures/index.md)",
+      "open_part": null,
+      "looked_in": [
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)"
+      ],
+      "note": "The shaded spread is across images and the protocol describes three fold runs. The supplied results do not give paired fold-level differences or identify independent seed repetitions."
+    },
+    {
+      "id": "D26",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Data availability (lines 139–141)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)"
+      ],
+      "note": "The abstract and preprocessing section report 1,543 neurons in seven volumes or cubes, and Data availability lists six annotated images. No inventory connects the released images to the evaluated volumes."
+    },
+    {
+      "id": "D27",
+      "outcome": "partly answered",
+      "quote": "The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Results, Consistent performance gains across datasets and IoU thresholds, Platy-CBG paragraph (line 55)",
+      "open_part": "The Platy-CBG ranking remains untested against the earlier Cellpose release under matched folds and scoring, and paired fine-tuned and zero-shot results with exact settings are unavailable.",
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Discussion (lines 57–75)",
+        "Reference 12 (line 184)"
+      ],
+      "note": "The Results explicitly delimit the Platy-CBG result to zero-shot Cellpose-SAM and report the earlier release comparison as qualitative context."
+    },
+    {
+      "id": "D28",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Design choices for Penumbria (lines 21–35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Figure 1 legend (line 35 and figures/index.md)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Materials and Methods, Scaled Grid GeoCaps Layer (lines 117–123)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "Methods describe parallel convolutions and overlapping inference tiles, and report a combined SGG-plus-hints gain. They do not measure split errors by object size or tile-boundary crossing with the hint schedule held fixed."
+    },
+    {
+      "id": "D29",
+      "outcome": "partly answered",
+      "quote": "Ablation results against the baseline network ([Table 3](#tbl3)) confirm the utility of the Zernike phase layer. Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale. The layer also generally stabilizes performance across data folds, except for the Mouse Skull dataset. As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier. These results were achieved by focusing on the fundamental optical properties defined by the j∈{3,4,12} Zernike moments. Note that the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer. This reflects how we developed these modifications in turn.\n\n**Table 3:** #### Evaluation of stability and performance of the Zernike phase layer with moments j∈{3,4,12} compared to the baseline architecture. The average MaP boost is calculated over all IoU thresholds (0.1 - 0.9).",
+      "location": "Materials and Methods, Adaptive Optical Preprocessing, ablation paragraph and Table 3 caption (lines 113–115)",
+      "open_part": "The exact FRN and dropout settings, matched fold and seed counts, and paired scores needed to assess the size and recurrence of the gain are missing.",
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Figure 4 legend (line 107 and figures/index.md)",
+        "Materials and Methods, Core Architecture (lines 125–127)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "The ablation paragraph reports the comparison baseline and a qualitative fold-stability result, including a Mouse Skull exception."
+    },
+    {
+      "id": "D30",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Figure 4 legend (line 107 and figures/index.md)"
+      ],
+      "note": "The caption describes a synthetic illustration of applying coefficients. The phase-only operation and segmentation ablation provide no direct test of aberration recovery in measured volumes."
+    },
+    {
+      "id": "D31",
+      "outcome": "partly answered",
+      "quote": "Note that the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer. This reflects how we developed these modifications in turn.",
+      "location": "Materials and Methods, Adaptive Optical Preprocessing, ablation paragraph (line 113)",
+      "open_part": "The joint SGG-plus-hints result lacks a stated metric, run counts, paired variation, an SGG-only control, and split errors stratified by object size.",
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Figure 1 legend (line 35 and figures/index.md)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Materials and Methods, Scaled Grid GeoCaps Layer (lines 117–123)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "The development sequence identifies Zernike preprocessing as part of the SGG ablation setting, and the reported 15% change is explicitly for SGG plus hint regularization."
+    },
+    {
+      "id": "D32",
+      "outcome": "partly answered",
+      "quote": "While morphological reconstruction is our primary choice due to its superior performance consistency across datasets, the h-dome transform can be substituted by simple thresholding for seed detection. This substitution enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation. However, because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result; a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in the Supplementary Material.",
+      "location": "Materials and Methods, final watershed paragraph (line 91)",
+      "open_part": "The abstract leaves the alternative seed method unstated, and the supplied text does not quantify the accuracy of the fully GPU-based route against the main benchmark.",
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Materials and Methods, watershed paragraphs (lines 89–91)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The methods explicitly distinguish simple-threshold GPU inference from primary morphological reconstruction and report a qualitative difference in performance."
+    },
+    {
+      "id": "D33",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Data availability (lines 139–141)",
+        "Additional information, Code availability (lines 149–151)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The hardware and training ceiling describe the setup. There is no zebrafish-specific elapsed time, memory requirement, or worked training example in the supplied text."
+    },
+    {
+      "id": "D34",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Figure 3 legend (line 105 and figures/index.md)",
+        "Discussion (lines 57–75)"
+      ],
+      "note": "The scores measure agreement at instance-overlap thresholds. The manuscript supplies no surface-distance result or validation of a membrane-dynamics or localization readout."
+    },
+    {
+      "id": "D35",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Figure 3 legend (line 105 and figures/index.md)",
+        "Discussion (lines 57–75)"
+      ],
+      "note": "Stricter IoU measures mask overlap at the instance level. No reported surface or downstream measurement establishes accuracy for the two named applications."
+    },
+    {
+      "id": "D36",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Design choices for Penumbria (lines 21–35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Figure 1 legend (line 35 and figures/index.md)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Materials and Methods, Scaled Grid GeoCaps Layer (lines 117–123)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)"
+      ],
+      "note": "Hints are described as a training procedure and the inference paragraph describes tiled image prediction. The paper does not document a training-only guard or a validation and test run with labels inaccessible to inference."
+    },
+    {
+      "id": "D37",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Materials and Methods, EDT training target and watershed (lines 85–91)",
+      "open_part": null,
+      "looked_in": [
+        "Materials and Methods, EDT training target and watershed (lines 85–91)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Materials and Methods, Training and Inference (lines 129–133)"
+      ],
+      "note": "The stated per-cell range, background value, and squared error loss describe the evaluated settings. They do not explain why those constants were selected, give the exact rescaling formula, or report sensitivity."
+    },
+    {
+      "id": "D38",
+      "outcome": "partly answered",
+      "quote": "We evaluated each algorithm on the same data folds across runs, and performed three runs per algorithm-dataset pair. Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds between 0.1 and 0.9, and the standard deviation was calculated for each threshold across all images. MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives. Moreover, we calculated the percentage-wise lead of the best-performing method on each dataset by averaging MaP values across all IoU thresholds. Finally, we computed the high-to-low (H/L) ratio, a measure of performance consistency obtained by summing the MaPs in the higher range (0.6-0.9) and dividing them by the sum of the MaPs in the lower range (0.1-0.4).\n\n### Consistent performance gains across datasets and IoU thresholds\n\nTo evaluate Penumbria, we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]]. The baseline methods were trained with their recommended settings (supplementary Material). Penumbria achieves higher performance metrics than both Cellpose-SAM and StarDist-3D across most datasets (see [Table 2](#tbl2)). Furthermore, it demonstrates a superior H/L ratio, indicating higher performance consistency across IoU thresholds. For Mouse Skull, Penumbria achieves an average MaP of 0.732, a 38.1% improvement over Cellpose-SAM, with minimal decline across the 0.1-0.6 IoU range. StarDist-3D records a lower average mAP of 0.256 in comparison.\n\n**Table 2:** #### Mean average precision (TP / (TP+FP+FN)) over IoU-thresholds 0.1 - 0.9 for Penumbria, StarDist-3D, and Cellpose-SAM. The percentage lead denotes the average percentage difference between the best and second-best methods, computed by averaging MaPs across all IoU thresholds.",
+      "location": "Results, evaluation paragraph through the lead definition in Table 2 (lines 45–51)",
+      "open_part": "The final introductory paragraph still leaves out the mechanism-level account of Penumbria and the Mouse Skull comparison behind its performance preview.",
+      "looked_in": [
+        "Introduction (lines 7–17)",
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Materials and Methods, Scaled Grid GeoCaps Layer (lines 117–123)"
+      ],
+      "note": "Results give the Mouse Skull denominator and threshold averaging. The abstract and design section also identify the reconstruction method and explain both added modules."
+    },
+    {
+      "id": "D39",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The paper states the baseline recommendation and shared folds and gives some method-specific choices. It does not disclose baseline search budgets, validation selection rules, or augmentation settings comparable to the documented Penumbria recipe."
+    },
+    {
+      "id": "D40",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Materials and Methods, Training and Inference (lines 129–133)",
+      "open_part": null,
+      "looked_in": [
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, crop sampling and validation (line 87)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Data availability (lines 139–141)"
+      ],
+      "note": "Shared folds establish a common evaluation split across methods. No mapping to parent volume, specimen, acquisition, or time series establishes independence between validation and test or across runs."
+    },
+    {
+      "id": "D41",
+      "outcome": "partly answered",
+      "quote": "After training is complete, we perform tiled inference on validation images and optimize five watershed postprocessing hyperparameters using Optuna [[45]]: cell prominence (h-value for hdome transform [[26]]), minimum cell confidence, background threshold, preliminary Gaussian smoothing, and simple thresholding. Cell prominence defines the minimum value required for a cell to survive morphological reconstruction, which involves repeatedly dilating a marker image (created by subtracting the prominence value from the original image) while constrained by the original image as a mask. This pixel-connectivity-based process eliminates background variations smaller than the prominence threshold while preserving image peaks, since we threshold the output of morphological reconstruction with the cell prominence. Optional Gaussian smoothing may be applied before this step to improve heatmap cohesion. Then, watershed flooding [[27]] is applied to the inverted heatmap using h-dome-derived seeds and the background threshold to control label propagation. Finally, we threshold each cell obtained via this pipeline against a confidence threshold c. This eliminates background noise and can prevent cells from “leaking” into other parts of the image.\n\nWhile morphological reconstruction is our primary choice due to its superior performance consistency across datasets, the h-dome transform can be substituted by simple thresholding for seed detection. This substitution enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation. However, because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result; a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in the Supplementary Material.",
+      "location": "Materials and Methods, watershed procedure and GPU alternative (lines 89–91)",
+      "open_part": "The objective, aggregation, search space, sampler, seed, selected settings and per-run seed route remain unspecified, along with exact marker extraction, confidence computation, and connectivity.",
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Materials and Methods, watershed paragraphs (lines 89–91)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The methods list the tuned parameters, describe the reconstruction and flooding steps, and state that threshold seeding is auxiliary."
+    },
+    {
+      "id": "D42",
+      "outcome": "partly answered",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Results, Consistent performance gains across datasets and IoU thresholds, Platy-CBG paragraph (line 55)",
+      "open_part": "The supplied text does not establish how comparators were selected on validation data, how test data were excluded from that choice, or whether the reported lead persists under comparable tuning opportunities.",
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "Results disclose the zero-shot substitution on Platy-CBG and explain the observed fine-tuning failure."
+    },
+    {
+      "id": "D43",
+      "outcome": "partly answered",
+      "quote": "We prepend a Global Zernike Layer to the architecture to handle the varied image physics and point spread functions (PSFs) inherent in different microscopy setups. This layer models optical aberrations using Zernike polynomials [[39], [40]]. To adapt these traditionally 2D series for volumetric data, we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components [[41]]. Operating in the frequency domain, the layer applies a learned phase mask Φ to the Fourier-transformed input volume:\n\nXaberrated=F(x)⋅eiΦ\n\nThe mask Φ is a weighted sum of Zernike polynomials Zj. We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy.",
+      "location": "Materials and Methods, Adaptive Optical Preprocessing, basis and phase mask (lines 99–103)",
+      "open_part": "The exact basis and grid conventions, inverse transform and treatment of real-valuedness, spectral dropout probability, and mode selection procedure and split remain unspecified.",
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Adaptive Optical Preprocessing and Table 3 (lines 97–115)",
+        "Figure 4 legend (line 107 and figures/index.md)",
+        "Reference 41 (line 213)"
+      ],
+      "note": "The methods specify Fischer decomposition on the unit ball and identify the physical modes represented by the three selected indices."
+    },
+    {
+      "id": "D44",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Introduction (lines 7–17)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Discussion (lines 57–75)",
+        "Reference 12 (line 184)"
+      ],
+      "note": "The abstract names the two head-to-head comparators, and Results call both established. The manuscript gives no rationale for treating them as sufficient for a field-wide ranking or an equivalent EmbedSeg comparison."
+    },
+    {
+      "id": "D45",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Data availability (lines 139–141)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)",
+        "Additional information, Code availability (lines 149–151)"
+      ],
+      "note": "The code repository and the supplementary file listing are present. The manuscript gives no persistent identifier for the exact zebrafish images and masks used for evaluation."
+    },
+    {
+      "id": "D46",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Design choices for Penumbria (lines 21–35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Design choices for Penumbria (lines 21–35)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Core Architecture (lines 125–127)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "References 37, 38, 48 and 49"
+      ],
+      "note": "The manuscript states the observed reduction and gives a small-batch rationale. It does not report a matched normalization swap, false-positive counts, or variability across runs."
+    },
+    {
+      "id": "D47",
+      "outcome": "partly answered",
+      "quote": "Before performing Optuna tuning on morphological postprocessing parameters for watershed seeding, the predicted heatmaps are resampled to their original resolution using bicubic interpolation.",
+      "location": "Materials and Methods, Training and Inference, inference paragraph (line 133)",
+      "open_part": "The manuscript does not identify a common scoring grid, final mask resampling rules for all methods, or whether evaluation used the same reference labels.",
+      "looked_in": [
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Table 2 caption (line 51)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Discussion (lines 57–75)"
+      ],
+      "note": "The methods identify bicubic resampling to the original resolution for Penumbria heatmaps before watershed tuning."
+    },
+    {
+      "id": "D48",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Data availability (lines 139–141)",
+        "Additional files, Supplementary file 1 listing (lines 167–169)"
+      ],
+      "note": "The text reports an iteration ceiling, hardware, and 300 postprocessing trials. It gives no elapsed training or tuning time for the zebrafish configuration."
+    },
+    {
+      "id": "D49",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Materials and Methods, Training and Inference (lines 129–133)",
+      "open_part": null,
+      "looked_in": [
+        "Materials and Methods, Training and Inference (lines 129–133)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)"
+      ],
+      "note": "The shortcut is described using the darkest percentile of the neural output range. The numerical cutoff, reference population and pass, and observed effects on accuracy or runtime are unspecified."
+    },
+    {
+      "id": "D50",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (line 5)",
+        "Introduction (lines 7–17)",
+        "Results, Evaluation on challenging 3D microscopy datasets (lines 39–45)",
+        "Results, Consistent performance gains across datasets and IoU thresholds (lines 47–55)",
+        "Discussion (lines 57–75)",
+        "Materials and Methods, Data preprocessing (lines 93–95)",
+        "Figure 2 legend (line 37 and figures/index.md)",
+        "Table 2 caption (line 51)",
+        "Reference 12 (line 184)"
+      ],
+      "note": "EmbedSeg is discussed as an embedding-based method and cited as the source of two datasets. The manuscript supplies neither a matched EmbedSeg result nor a justification for the broader ranking despite its omission."
+    }
+  ]
+}

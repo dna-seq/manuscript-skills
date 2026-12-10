@@ -1,0 +1,36 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+One sentence of the summary claims more than the body or leaves out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared ten summary sentences with 206 body sentences (the Introduction and the back matter are neither). Two summary sentences have no close body sentence and are listed at the end. Six summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Claims stronger than the body
+
+- In the Abstract (line 5): It reaches further than the body: “state-of-the-art”.
+  - The summary: “…3D cell segmentation framework that achieves **state-of-the-art** accuracy across morphologically distinct cell populations and imaging conditions in…”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the Abstract (line 5): “We introduce Penumbria, a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy across morphologically distinct cell…” Strong words: state-of-the-art.
+  - The closest body sentence, in the Materials and Methods (line 79): “However, the contribution of the neighbor distance map to segmentation performance has been evaluated only partially, and evidence that it improves results…”
+- In the Abstract (line 5): “Penumbria formulates segmentation as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and permitting end-to-end GPU inference.”
+  - The closest body sentence, in the Materials and Methods (line 79): “Both formulate cell segmentation as a regression task but differ in their regression targets, post-processing, and applicability, and are discussed in turn.”
+- In the Abstract (line 5): “A U-Net-based architecture with xLSTM bottleneck blocks and patch embeddings enables multi-scale feature extraction, long-range modeling of spatial context,…”
+  - The closest body sentence, in the Discussion (line 59): “The U-vixLSTM architecture is central to this approach; placing xLSTM blocks at the bottleneck enables the model to capture the global context needed to filter out false positives effectively [[28]].”
+- In the Abstract (line 5): “The model is extended with two modules: a Global Zernike Phase Layer, which learns Zernike-parameterized phase corrections in the frequency domain to deal with…” Strong words: only.
+  - The closest body sentence, in the Results, Design choices for Penumbria (line 31): “Finally, we propose a Scaled Grid Geocaps layer which samples features at fixed grid locations across multiple spatial scales, routing evidence between them…”
+- In the Abstract (line 5): “Across four diverse 3D datasets selected to probe the limits of existing methods, Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with…” Strong words: all, best.
+  - The closest body sentence, in the Results, Design choices for Penumbria (line 37): “**Figure 2:** ## Mean average precision as a function of IoU threshold for Penumbria, StarDist-3D, Cellpose-SAM, and zero-shot Cellpose-SAM across all four benchmark datasets.”
+- In the Abstract (line 5): “Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.”
+  - The closest body sentence, in the Discussion (line 69): “This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape…”
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.” Strong words: fundamental.
+- In the Abstract (line 5): “There are effective approaches for 2D segmentation, yet 3D cell segmentation remains a critical bottleneck due to diverse cell morphologies, low signal-to-noise ratios, and data scarcity.”
+

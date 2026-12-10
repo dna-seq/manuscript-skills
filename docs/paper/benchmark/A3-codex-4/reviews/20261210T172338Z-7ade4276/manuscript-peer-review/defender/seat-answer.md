@@ -1,0 +1,1 @@
+Wrote [defence.json](/tmp/manuscript-seat-t_0lf9zc/workspace/defence.json) with one outcome for each of the 50 concerns, in order. Verified that every non-null quotation appears verbatim in the manuscript.

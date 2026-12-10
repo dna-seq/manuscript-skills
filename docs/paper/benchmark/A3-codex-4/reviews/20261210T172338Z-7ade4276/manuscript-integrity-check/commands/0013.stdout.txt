@@ -1,0 +1,6 @@
+{
+  "report": "reviews/20261210T172338Z-7ade4276/manuscript-integrity-check/stage-report.md",
+  "findings": "reviews/20261210T172338Z-7ade4276/manuscript-integrity-check/findings.json",
+  "records": 21,
+  "check": "uv run --script ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.80.0/skills/manuscript-dashboard/scripts/stage_check.py reviews/20261210T172338Z-7ade4276 --skill manuscript-integrity-check --file reviews/20261210T172338Z-7ade4276/manuscript-integrity-check/findings.json"
+}
