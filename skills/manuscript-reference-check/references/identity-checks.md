@@ -230,6 +230,6 @@ and near-duplicate entries (CIT002, CIT004); and `bib fix`, which proposes `.bib
 - Reference-list entries, including data and software citations there (a citation that gives only a link is
   checked by the link's status), belong here, and so does every identifier or link written in the prose outside
   the availability statements. Accessions, DOIs and links inside availability statements belong to
-  manuscript-reporting-check (`../../manuscript-reporting-check/scripts/check_availability.py`), and `scan.py`
+  manuscript-reporting-check (`../manuscript-reporting-check/scripts/check_availability.py`), and `scan.py`
   skips those lines. Both read an HTTP 405 answer (the server refuses the method) as not checked, never as dead.
 - Journal reference style (punctuation, abbreviations, ordering) belongs to manuscript-journal-adapt.

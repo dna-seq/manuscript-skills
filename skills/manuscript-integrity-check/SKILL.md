@@ -250,7 +250,7 @@ caller, its version and the build without a full download: read its first 300 li
 included; `curl -sL URL | gzip -dc | head -n 300` does the same in a POSIX shell):
 
 ```bash
-uv run python -X utf8 -c "import gzip, itertools, sys, urllib.request as u; sys.stdout.writelines(itertools.islice(gzip.open(u.urlopen(sys.argv[1]), 'rt', errors='replace'), 300))" URL
+uv run --no-project python -X utf8 -c "import gzip, itertools, sys, urllib.request as u; sys.stdout.writelines(itertools.islice(gzip.open(u.urlopen(sys.argv[1]), 'rt', errors='replace'), 300))" URL
 ```
 
 The paper's description of what the software ships is checked against the project's data as well as its

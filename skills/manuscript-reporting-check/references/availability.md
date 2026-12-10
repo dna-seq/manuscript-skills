@@ -134,7 +134,7 @@ and never a blocker until the authors say they are about to submit.
 
 `--venue KEY` reads the venue's `software`, `required_sections`, `other_desk_rules` and `open_science`
 entries (in `../../manuscript-integrity-check/references/venues.yaml`) through
-`../../manuscript-journal-adapt/scripts/venues.py` and prints them with their read date, plus
+`../manuscript-journal-adapt/scripts/venues.py` and prints them with their read date, plus
 what the script derived from them: whether an archived copy, a licence, the location in the abstract or a
 reporting checklist is asked for, whether "on request" is refused, and any availability period (the
 Bioinformatics Application Note records "software available for 2 years"). These are dated research

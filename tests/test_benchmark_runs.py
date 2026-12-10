@@ -1151,3 +1151,72 @@ def test_an_author_year_paper_with_a_numbered_list_is_not_read_as_numbered():
     messages = [f["message"] if isinstance(f, dict) else f.message for f in findings]
     assert not any("never cited" in m for m in messages)
     assert not any("is never cited in the text: no citation names" in m for m in messages)
+
+
+# B21 (Codex): `scripts/../manuscript-prose-edit/scripts/guard.py` named no file; uv then read the call as a project
+# run in the plugin's folder and tried to change its read-only .venv.
+
+def _documented_uv_runs():
+    """Each `uv run ...` command written in a skill's text, with the skill it belongs to."""
+    import re
+    for md in sorted((ROOT / "skills").rglob("*.md")):
+        skill = md.relative_to(ROOT / "skills").parts[0]
+        text = md.read_text(encoding="utf-8")
+        for match in re.finditer(r"uv\s+run\b", text):
+            fenced = text.count("```", 0, match.start()) % 2 == 1
+            rest = text[match.end():]
+            end = re.search(r"(?<!\\)\n" if fenced else r"`|\n\s*\n", rest)
+            command = rest[:end.start() if end else len(rest)]
+            yield md, skill, command.replace("\\\n", " ").split()
+
+
+def test_every_documented_uv_run_is_a_script_run_whose_path_exists():
+    problems = []
+    for md, skill, words in _documented_uv_runs():
+        where = md.relative_to(ROOT).as_posix()
+        if not words or words[0] == "--script" and len(words) == 1:
+            continue  # the words "uv run --script" in prose
+        if words[:2] == ["manuscript", "build"]:
+            continue  # the authors' own build command in their project (manuscript-coauthors' --release-build)
+        if "--script" not in words:
+            if "--no-project" not in words:
+                problems.append(f"{where}: uv run {' '.join(words[:4])} has neither --script nor --no-project")
+            continue
+        at = words.index("--script")
+        assert at == 0, f"{where}: --script comes first: uv run {' '.join(words[:4])}"
+        path = words[1].strip("\"'")
+        if path.isupper() or path.startswith(("$", "{", "~", "/")) or not path.endswith(".py"):
+            continue  # a placeholder such as METRICS or {PLUGIN}/...
+        if not (ROOT / "skills" / skill / path).is_file():
+            problems.append(f"{where}: {path} is no file from the skill's folder")
+    assert not problems, "\n".join(problems)
+
+
+def test_a_sibling_skill_path_in_a_skill_text_is_written_from_the_skill_folder():
+    import re
+    problems = []
+    for md in sorted((ROOT / "skills").rglob("*.md")):
+        skill = md.relative_to(ROOT / "skills").parts[0]
+        for path in re.findall(r"(?<![\w/.{}])((?:\.\./)+manuscript-[\w-]+/scripts/[\w./-]+\.py)", md.read_text(encoding="utf-8")):
+            if not (ROOT / "skills" / skill / path).is_file():
+                problems.append(f"{md.relative_to(ROOT).as_posix()}: {path}")
+    assert not problems, "\n".join(problems)
+
+
+def test_exec_refuses_a_script_path_that_names_no_file_and_names_the_one_meant(tmp_path: Path):
+    runs = _load("runs_bench", ROOT / "skills/manuscript-integrity-check/scripts/runs.py")
+    scripts = ROOT / "skills/manuscript-integrity-check/scripts"
+    wrong = f"{scripts.as_posix()}/../manuscript-prose-edit/scripts/guard.py"
+    why = runs.missing_script(["nice", "-n", "15", "uv", "run", "--script", wrong, "paper.md", "--summary"], tmp_path)
+    assert why and "relative to a skill's own folder" in why
+    assert (ROOT / "skills/manuscript-prose-edit/scripts/guard.py").as_posix() in why
+    right = (ROOT / "skills/manuscript-prose-edit/scripts/guard.py").as_posix()
+    assert runs.missing_script(["uv", "run", "--script", right, "paper.md"], tmp_path) is None
+    assert runs.missing_script(["python", "x.py"], tmp_path) is None
+    from typer.testing import CliRunner
+    run = tmp_path / "run"
+    run.mkdir()
+    result = CliRunner().invoke(runs.app, ["exec", str(run), "--skill", "manuscript-integrity-check", "--",
+                                           "uv", "run", "--script", wrong])
+    assert result.exit_code == 2
+    assert not (run / "manuscript-integrity-check").exists()

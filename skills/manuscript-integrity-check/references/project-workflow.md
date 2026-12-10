@@ -2,7 +2,13 @@
 
 Read this when starting any manuscript skill, including one invoked directly. It governs saved project
 choices and delivery; the skill still governs its scientific work. Commands below are relative to
-`manuscript-integrity-check/`; use the equivalent sibling path from another skill. The scripts run the same
+`manuscript-integrity-check/`; use the equivalent sibling path from another skill. In every skill, a script path
+such as `scripts/runs.py` or `../manuscript-prose-edit/scripts/guard.py` is relative to the skill's own folder
+(`skills/manuscript-integrity-check/`), never to its `scripts/` folder: run from elsewhere, join it to the skill's
+folder. Always run a script with `uv run --script PATH`. A PATH that does not exist makes uv look for a project in
+the plugin's folder and try to change its `.venv` (under Codex, installed read-only, it fails with "failed to remove
+directory .../.venv/lib"); that error means a wrong path, never something to fix in uv. `runs.py exec` refuses
+such a command before it runs and names the path meant. The scripts run the same
 on Linux, macOS and Windows (`uv run --script`, paths with either slash); shell lines in these skills are
 written for a POSIX shell, so in PowerShell write a variable as `$V = "..."` and a line continuation as a
 backtick.

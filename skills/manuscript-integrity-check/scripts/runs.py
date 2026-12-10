@@ -896,6 +896,40 @@ def add(run: Path, skill: Annotated[str, typer.Option('--skill')],
     typer.echo(str(run / item['path']))
 
 
+SKILLS_ROOT = Path(__file__).resolve().parents[2]
+
+
+def missing_script(argv: list[str], working: Path) -> str | None:
+    """Why a `uv run --script PATH` command must not start, or None.
+
+    uv reads a --script PATH that does not exist as a plain file run, looks for a project from that path upwards,
+    finds the plugin's own pyproject.toml and tries to create or change the plugin's .venv; in a plugin installed
+    read-only (Codex) that fails with "failed to remove directory .../.venv/lib", which says nothing of the wrong
+    path. The usual cause is a sibling skill's path (`../manuscript-X/scripts/y.py`, relative to a skill's folder)
+    joined to that skill's scripts/ folder instead."""
+    for index, word in enumerate(argv):
+        if Path(word).name not in ('uv', 'uv.exe') or argv[index + 1:index + 2] != ['run']:
+            continue
+        rest = argv[index + 2:]
+        if '--script' not in rest or rest.index('--script') + 1 >= len(rest):
+            return None
+        written = rest[rest.index('--script') + 1]
+        path = Path(os.path.expanduser(written))
+        if (path if path.is_absolute() else working / path).is_file():
+            return None
+        parts = Path(written.replace('\\', '/')).parts
+        guess = None
+        if 'scripts' in parts:
+            at = len(parts) - 1 - parts[::-1].index('scripts')
+            if at >= 1 and (SKILLS_ROOT / parts[at - 1] / 'scripts' / Path(*parts[at + 1:])).is_file():
+                guess = SKILLS_ROOT / parts[at - 1] / 'scripts' / Path(*parts[at + 1:])
+        hint = (f" Did you mean {guess.as_posix()}?" if guess else '')
+        return (f"No script at {written} (from {working.as_posix()}). A path such as ../manuscript-X/scripts/y.py is "
+                f"relative to a skill's own folder, not to its scripts/ folder.{hint} Nothing was run: uv would read a "
+                "missing script as a project run and try to change the plugin folder's .venv.")
+    return None
+
+
 @app.command('exec', context_settings={'allow_extra_args': True, 'ignore_unknown_options': True})
 def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('--skill')], cwd: Path | None = None) -> None:
     """Capture a real command: exec RUN --skill NAME -- PROGRAM ARGS. Preserve failures and return its exit code.
@@ -908,6 +942,9 @@ def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('-
         raise typer.BadParameter('Supply a command after --.')
     run = run.resolve()
     working = (cwd or Path.cwd()).resolve()
+    missing = missing_script(ctx.args, working)
+    if missing:
+        raise typer.BadParameter(missing)
     with writer_lock(run, 'execute'):
         data = read(run)
         entry = ensure_skill(data, skill)
