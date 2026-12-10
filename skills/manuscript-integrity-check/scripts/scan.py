@@ -423,7 +423,8 @@ DECLARATIONS = [
     ("Competing interests", [r"competing interests?", r"conflicts? of interest", r"declaration of interests?"],
      Severity.major),
     ("Funding", [r"\bfunding\b"], Severity.major),
-    ("Author contributions", [r"author contributions?", r"contribution statements?", r"credit authorship"],
+    ("Author contributions", [r"author contributions?", r"contribution statements?", r"credit authorship",
+                              r"(?m)^#+\s*\**contributions?\**\s*$"],
      Severity.major),
 ]
 
@@ -1101,6 +1102,16 @@ def _declaration_findings(text_lower: str) -> list[Finding]:
                                why="Most journals require one.",
                                suggestion=f"Add the '{label}' statement in the form the chosen journal asks for, "
                                           f"once the code, data and results are final."))
+    for label, heading in (("Funding", r"funding"), ("Competing interests", r"competing interests?"),
+                           ("Data availability", r"data availability")):
+        places = re.findall(rf"(?m)^#+\s*\**{heading}\**\s*$", text_lower)
+        if len(places) > 1:
+            out.append(Finding(check="declarations", severity=Severity.minor, section=WHOLE_MANUSCRIPT,
+                               message=f"The manuscript has {len(places)} '{label}' sections.",
+                               why="Two statements of one kind can disagree (different grants, different "
+                                   "accessions), and a reader cannot tell which is current.",
+                               suggestion=f"Keep one '{label}' section, with everything the others said that "
+                                          f"still holds."))
     return out
 
 

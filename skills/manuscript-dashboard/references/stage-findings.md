@@ -51,7 +51,9 @@ Write each finding once: `uv run --script ../manuscript-dashboard/scripts/stage_
 --skill SKILL --paper PAPER.md [--head HEAD.md] [--tail TAIL.md]` writes the report's list of findings (by stage,
 another check's points apart, what was set aside and not checked) and `findings.json` from one items file, each
 record's evidence the report's line that states it, and refuses a quote the manuscript lacks before writing; never
-write a generator of your own for this. The report's other prose goes in the head
+write a generator of your own for this. A long list goes in several items files of about ten findings each
+(`items-1.yaml items-2.yaml ...`, read in order), since one file written in a single call can run past what an agent
+may write at once. The report's other prose goes in the head
 and the tail.
 
 ## Rules

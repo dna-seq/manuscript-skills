@@ -4,8 +4,12 @@
 # ///
 """A stage's findings written once: its report's list of findings and its findings.json from one items file.
 
-    uv run --script stage_findings.py ITEMS.yaml --run RUN --skill SKILL --paper PAPER.md \\
+    uv run --script stage_findings.py ITEMS.yaml [MORE.yaml ...] --run RUN --skill SKILL --paper PAPER.md \\
         [--head HEAD.md] [--tail TAIL.md] [--heading "## Part 2: what to fix, in order"]
+
+Write a long list as several files of about ten findings each (items-1.yaml, items-2.yaml, ...): one file written
+in a single tool call can run past what an agent may write at once. The files are read in order and joined: their
+findings, dismissed and not_checked lists one after another, and the first file's intro.
 
 The stage-findings contract (../references/stage-findings.md) asks for every finding twice, in the report's prose
 and in findings.json, with each record's evidence quoted verbatim from that prose. Here the stage writes
@@ -200,12 +204,24 @@ def free_attempt(folder: Path) -> str:
         n += 1
 
 
+def joined(parts: list[dict]) -> dict:
+    """Several items files as one: the lists one after another, the first intro given."""
+    out: dict = {}
+    for part in parts:
+        for key, value in part.items():
+            if isinstance(value, list):
+                out.setdefault(key, []).extend(value)
+            else:
+                out.setdefault(key, value)
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 on every platform, a Windows console included
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("items", type=Path)
+    ap.add_argument("items", type=Path, nargs="+")
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--skill", required=True)
     ap.add_argument("--paper", type=Path, required=True, help="The manuscript the quotes come from")
@@ -214,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--heading", default="## What to fix, in order")
     args = ap.parse_args(argv)
     try:
-        items = yaml.safe_load(args.items.read_text(encoding="utf-8")) or {}
+        items = joined([yaml.safe_load(path.read_text(encoding="utf-8")) or {} for path in args.items])
         paper = args.paper.read_text(encoding="utf-8")
         head = args.head.read_text(encoding="utf-8") if args.head else ""
         tail = args.tail.read_text(encoding="utf-8") if args.tail else ""

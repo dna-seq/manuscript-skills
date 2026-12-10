@@ -2144,6 +2144,23 @@ def _in_body(s: Sentence, title: Optional[str], headed: bool) -> bool:
     return bool(top) and not NOT_BODY.match(_heading_key(top)) and _summary_part(s, title, headed) is None
 
 
+# Words that make a summary sentence a strong claim on their own: novelty, rank, reach and proof. Shown beside a
+# summary sentence no body sentence could be compared with, so the reader knows what to look for in the Results.
+STRONG = re.compile(
+    r"\b(?:unprecedented|novel|first|only|unique(?:ly)?|extreme|extraordinary|dramatic(?:ally)?|profound(?:ly)?|"
+    r"vast(?:ly)?|massive(?:ly)?|strictly|primary|fundamental(?:ly)?|universal|all|every|always|never|"
+    r"establish(?:es|ed)?|prov(?:e|es|ed|en)|demonstrat(?:e|es|ed)|reveal(?:s|ed)?|determin(?:e|es|ed|ant)|"
+    r"caus(?:e|es|ed|al)|drives?|fuels?|state-of-the-art|best|surpass(?:es|ing)?)\b", re.IGNORECASE)
+
+
+def _strong_words(sentence: str) -> list[str]:
+    seen: list[str] = []
+    for m in STRONG.finditer(sentence):
+        if m.group(0).lower() not in seen:
+            seen.append(m.group(0).lower())
+    return seen
+
+
 def summary_check(text: str) -> dict[str, object]:
     """Each sentence of the title, the Abstract and the Conclusions against the body sentences closest to it: a claim
     stronger or more general than every one of them, or a scope, limit, null result or evidence status that the
@@ -2173,7 +2190,8 @@ def summary_check(text: str) -> dict[str, object]:
         matches = [b for d, _, b in scored if d >= SUMMARY_SIMILARITY][:SUMMARY_MATCHES]
         close = bool(scored) and scored[0][0] >= SUMMARY_CLOSE
         if not matches:
-            unmatched.append({"part": part, "section": x.section, "line": x.line, "sentence": x.text})
+            unmatched.append({"part": part, "section": x.section, "line": x.line, "sentence": x.text,
+                              "strong_words": _strong_words(x.text)})
             continue
         # The body sentence is "before" and the summary sentence "after": what the summary adds or leaves out.
         against = [[f for f in _claim_findings(pair, [b], [x]) if f["severity"] == "protected"
@@ -2851,6 +2869,13 @@ def summary_markdown(report: dict[str, object]) -> str:
                      f"{'claims' if n == 1 else 'claim'} more than the body or {'leaves' if n == 1 else 'leave'} out "
                      "a limit the body states. Each is quoted below with the body sentence it was compared with: "
                      "bring the summary down to what the body shows, or give it the qualifier the body has.")
+    elif len(unmatched) * 2 > int(report["summary_sentences"]):
+        compared = int(report["summary_sentences"]) - len(unmatched)
+        lines.append(f"Only {compared} of the "
+                     f"{_count_word(int(report['summary_sentences']), 'summary sentence', 'summary sentences')} "
+                     f"{'shares' if compared == 1 else 'share'} enough words with a body sentence to be compared, and none of those claims more than the body. "
+                     "The rest, listed at the end, say it in other words than the body does: read each against the "
+                     "Results by hand, starting with the strong words it carries.")
     else:
         lines.append("No sentence of the title, the Abstract or the Conclusions claims more than the body sentences "
                      "closest to it, or leaves out a limit the closest one states. The check compares wording, so "
@@ -2879,7 +2904,9 @@ def summary_markdown(report: dict[str, object]) -> str:
         lines += ["## Summary sentences with no close body sentence", "",
                   "No sentence of the body shares enough words with these to be compared. Check that the body "
                   "states each, or that it is background.", ""]
-        lines += [f"- In {_summary_place(u, title)}: {excerpt(u['sentence'])}" for u in unmatched]
+        lines += [f"- In {_summary_place(u, title)}: {excerpt(u['sentence'])}"
+                  + (f" Strong words: {', '.join(u['strong_words'])}." if u.get("strong_words") else "")
+                  for u in unmatched]
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

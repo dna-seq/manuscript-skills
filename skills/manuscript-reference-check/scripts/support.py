@@ -513,7 +513,7 @@ class Fetcher:
     PAUSE = {"arxiv.org": 3.1, "export.arxiv.org": 3.1}
 
     def __init__(self) -> None:
-        self.client = httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": USER_AGENT})
+        self.client = httpx.Client(timeout=httpx.Timeout(30, read=90), follow_redirects=True, headers={"User-Agent": USER_AGENT})
         self.last: dict[str, float] = {}
 
     def get(self, url: str, **params: str) -> Optional[httpx.Response]:
@@ -525,6 +525,9 @@ class Fetcher:
             self.last[host] = time.monotonic()
             try:
                 r = self.client.get(url, params=params or None)
+            except httpx.TransportError:  # a timeout or a dropped connection through a slow proxy: try again
+                time.sleep(2 ** attempt)
+                continue
             except httpx.HTTPError:
                 return None
             if r.status_code == 429 or r.status_code >= 500:
@@ -579,16 +582,23 @@ def _europepmc(fetch: Fetcher, kind: str, value: str) -> tuple[Optional[str], So
     hit = hits[0]
     info.free_urls = [u.get("url") for u in (hit.get("fullTextUrlList") or {}).get("fullTextUrl", [])
                       if u.get("availabilityCode") in ("F", "OA") and u.get("url")]
-    if hit.get("pmcid"):
-        text = _europepmc_fulltext(fetch, hit["pmcid"])
+    pmcid = hit.get("pmcid")
+    if pmcid:
+        text = _europepmc_fulltext(fetch, pmcid)
         if text:
             info.scope, info.via, info.free_urls = "full_text", "europepmc:fullTextXML", []
             return text, info
+        page = f"https://europepmc.org/article/PMC/{pmcid}"
+        if page not in info.free_urls:
+            info.free_urls.insert(0, page)
     abstract = html.unescape(re.sub(r"<[^>]+>", " ", hit.get("abstractText") or "")).strip()
     title = hit.get("title") or ""
     if abstract:
         info.scope, info.via = "abstract", "europepmc:abstract"
-        info.reason = "Only the abstract is openly available; the full text is paywalled or not deposited."
+        info.reason = (f"The full text is in PubMed Central ({pmcid}), but Europe PMC's API did not return it "
+                       "(a scanned article, or the request failed); only the abstract was read. Read the full text "
+                       "at the link below, or run the fetch again." if pmcid else
+                       "Only the abstract is openly available; the full text is paywalled or not deposited.")
         return f"{title}\n{abstract}", info
     info.reason = ("Europe PMC lists a free full text (often an author manuscript) that its API does not serve; "
                    "read it at the link below." if info.free_urls else

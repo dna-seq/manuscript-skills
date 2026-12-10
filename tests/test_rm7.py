@@ -176,3 +176,29 @@ def test_r7_r13_a_quote_the_manuscript_lacks_is_refused_before_writing(tmp_path:
     said = capsys.readouterr().out
     assert code == 1 and "the quote is not in the manuscript" in said and "options belong only to a decision" in said
     assert not (tmp_path / "run").exists()
+
+
+def test_several_items_files_are_joined_in_order(tmp_path: Path):
+    whole = _items("We explicitly hold out the same folds for validation and testing")
+    first = {"findings": whole["findings"][:1], "dismissed": whole["dismissed"]}
+    second = {"findings": whole["findings"][1:], "not_checked": whole["not_checked"]}
+    paths = []
+    for i, part in enumerate((first, second), 1):
+        paths.append(tmp_path / f"items-{i}.yaml")
+        paths[-1].write_text(yaml.safe_dump(part), encoding="utf-8")
+    args = [*map(str, paths), "--run", str(tmp_path / "run"), "--skill", "manuscript-peer-review",
+            "--paper", str(RUN / "inputs/01-paper.md")]
+    assert stage_findings.main(args) == 0
+    doc = json.loads((tmp_path / "run/manuscript-peer-review/findings.json").read_text(encoding="utf-8"))
+    assert [f["id"] for f in doc["findings"]] == ["PR-1", "PR-2", "PR-3"]
+
+
+def test_a_summary_mostly_uncompared_is_said_so_with_its_strong_words(tmp_path: Path):
+    paper = ("# Worms\n\n## Abstract\n\nWe demonstrate an unprecedented and extreme extension of male survival. "
+             "These findings establish sex as a primary determinant of longevity.\n\n## Results\n\n"
+             "Mutant males lived longer than wild-type males in three replicate assays.\n\n"
+             "## Discussion\n\nThe effect needs a second allele.\n")
+    result = guard.summary_check(paper)
+    said = guard.summary_markdown(result)
+    assert said.count("Only 0 of the three summary sentences share") == 1
+    assert "Strong words: demonstrate, unprecedented, extreme" in said

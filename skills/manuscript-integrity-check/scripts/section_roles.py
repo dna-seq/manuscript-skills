@@ -118,6 +118,13 @@ PROCEDURE: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("analysis parameters", re.compile(r"\bk\s*=\s*\d|\bP\s*[<≤]\s*\d|\bminor allele frequency\b|\bMAF\b|"
                                        r"\bHardy[–-]Weinberg\b|\bkinship\b|\blinkage pruning\b|\bLD[- ]pruned\b")),
 )
+# A bench step: its ranges and percentages are the conditions it was run under (5-6 hours at 30°C, 0.01% Triton),
+# not what it measured.
+BENCH_STEP = re.compile(r"\b(?:incubat|wash|transferr|pellet|centrifug|stain|grown|grew|maintain|mount|fix(?:ed|ing)\b|"
+                        r"dilut|plat(?:ed|ing)\b|pick|anaesthet|anesthet|immobili[sz]|heat[- ]shock|treated|exposed|"
+                        r"soaked|rinsed|resuspend|cultur|seeded|synchroni[sz]|bleach|record(?:ed|ing)\b|imaged)",
+                        re.IGNORECASE)
+CONDITIONS = {"range with a unit", "decimal percentage", "decimal value with a unit"}
 RULE = re.compile(r"\b(?:when|if|unless|whenever)\b[^.;]*\b(?:at least|at most|fewer than|more than|less than|below|"
                   r"above)\b", re.IGNORECASE)
 CITES = re.compile(r"\((?=[^()]*\b(?:1[89]|20)\d{2}[a-z]?\b)[^()]*(?:et al\.|[A-Z][\w'’-]+,?\s+(?:1[89]|20)\d{2})[^()]*\)|"
@@ -330,7 +337,7 @@ def check(text: str, file: str = "") -> Report:
                     add("methods-detail-early", s, methods)
             elif b.kind == "methods":
                 results, _ = measured(plain)
-                if results:
+                if results and not (BENCH_STEP.search(plain) and set(results) <= CONDITIONS):
                     add("results-in-methods", s, results)
             elif b.kind in LATE and not PLANNED.search(plain):
                 new = sorted(_precise(plain) - known)

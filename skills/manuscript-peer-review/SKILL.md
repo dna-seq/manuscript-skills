@@ -19,7 +19,10 @@ and, when it exists, the
 
 This is a simulation of what careful referees at a named journal could raise, not a prediction of the
 editor's decision. Each simulated referee gives the recommendation a referee gives (accept, minor
-revision, major revision or reject) with the concerns it rests on. Never give scores, ratings, an
+revision, major revision or reject) with the concerns it rests on. Where the venue's referees give no such
+recommendation (eLife's reviewed preprints get an assessment, not a decision), each referee gives what the venue's
+form asks instead, in its own terms (`reviewer_form`), and says which of its concerns would move it; when no form
+is recorded or readable, the four-way recommendation stays, said to be the panel's scale and not the venue's. Never give scores, ratings, an
 acceptance probability, an average of the recommendations or a predicted editorial decision. This skill
 reports; it never edits the manuscript.
 

@@ -205,7 +205,8 @@ same five steps before `finish`:
    `../manuscript-dashboard/scripts/stage_check.py` and names each record the dashboard could not use; run
    the check first and fix what it lists in the next attempt (`findings.2.json`). Write each finding once, in
    an items file, and let `../manuscript-dashboard/scripts/stage_findings.py` write both the report's list of
-   findings and `findings.json` from it, so the report's prose and the records never disagree.
+   findings and `findings.json` from it, so the report's prose and the records never disagree. Past about ten
+   findings, write several items files and pass them all.
 4. **Every applied edit recorded**, best applied and recorded in one step with `runs.py apply RUN --skill SKILL
    --edits EDITS.json --by NAME [--document SUPPLEMENT]` (a list of clean before/after pairs, each with its reason;
    it finds each in the clean text, marks it when the manuscript keeps revision marks, writes the record and
