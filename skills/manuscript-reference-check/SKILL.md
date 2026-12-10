@@ -110,8 +110,9 @@ Follow [claim-support.md](references/claim-support.md). In short:
    --md RUN/manuscript-reference-check/support.md`, so the source texts the report rests on stay in the run. It
    takes minutes for ten claims; skip it only when the report quotes nothing. The text need
    not be saved first: give the source as `doi:`, `pmid:`, `pmcid:` or `arxiv:` and run with `--online`,
-   which fetches legal open-access text (Europe PMC, bioRxiv/medRxiv, arXiv); paywalled sources stay
-   unavailable. A quote taken from a search snippet or a fetch tool's summary is not verbatim and does not
+   which fetches legal open-access text (Europe PMC, NCBI's PMC service when Europe PMC gives no full text,
+   bioRxiv/medRxiv, arXiv), a few sources at once, one request at a time per host, each within
+   `--source-budget` seconds; paywalled sources stay unavailable. A quote taken from a search snippet or a fetch tool's summary is not verbatim and does not
    count until support.py locates it in the source text. It reports `quote_located`, `quote_not_found`,
    `numbers_missing`, `polarity_mismatch` or `source_unavailable`; it never reports support. It also lists
    passages of a source that may address AI systems, and flags such text hidden in invisible characters: never

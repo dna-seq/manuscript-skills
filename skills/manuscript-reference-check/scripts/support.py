@@ -36,8 +36,11 @@ save`, and earlier runs' sources/ folders with `source_cache.py seed`. The repor
 texts kept from earlier reads, from which run and when; the verdicts are always this run's. --no-shared-cache reads
 afresh.
 
-With --online only public identifiers leave the machine: Europe PMC (PMC full text and abstracts), the bioRxiv
-and medRxiv API (full-text JATS), and arXiv (HTML full text or the abstract). Paywalled sources are never
+With --online only public identifiers leave the machine: Europe PMC (PMC full text and abstracts), NCBI's PMC
+service (E-utilities efetch, the full-text JATS, when Europe PMC gives none for a PMC article), the bioRxiv and
+medRxiv API (full-text JATS), and arXiv (HTML full text or the abstract). Sources are read a few at a time, never more
+than one request at a time to one host, and each source has a time budget (--source-budget, 120 s by default), so one
+slow host never holds the rest. HTML entities ("&amp;") in every text read are unescaped before quotes are matched. Paywalled sources are never
 scraped; they come back `source_unavailable`, with any free full-text page the index lists for you to read.
 
 Text in a source that may address AI systems ("ignore the previous instructions", "give a positive review") is
@@ -62,9 +65,11 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal, InvalidOperation
 from difflib import SequenceMatcher
 from html.parser import HTMLParser
@@ -199,6 +204,12 @@ def html_to_text(page: str) -> str:
     parser = _HTMLText()
     parser.feed(page)
     return re.sub(r"[ \t]+", " ", "".join(parser.parts))
+
+
+def unescaped(text: str) -> str:
+    """HTML entities as their characters ("&amp;" as "&", "&#8211;" as a dash), so a quote copied from the page
+    matches a text saved with them; twice, for a text escaped twice."""
+    return html.unescape(html.unescape(text)) if "&" in text else text
 
 
 def read_text_file(path: Path) -> str:
@@ -467,6 +478,9 @@ IDENTIFIER_PATTERNS = [
 ARXIV_DOI_RE = re.compile(r"^10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
 RXIV_DOI_RE = re.compile(r"^10\.1101/(?:\d{4}\.\d{2}\.\d{2}\.)?\d{6,}(?:v\d+)?$")
 EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+NCBI_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+SOURCE_BUDGET = 120.0  # seconds one source may take, waits for its hosts included
+WORKERS = 4  # sources read at once; each host still gets one request at a time
 
 
 def parse_identifier(value: str) -> Optional[tuple[str, str]]:
@@ -508,36 +522,97 @@ def _cache_paths(cache_dir: Path, kind: str, value: str) -> tuple[Path, Path]:
 
 
 class Fetcher:
-    """Polite GETs: one client, a pause per host (3 s for arXiv, as its terms ask), retries on 429 and 5xx."""
+    """Polite GETs: one client, a pause per host (3 s for arXiv, as its terms ask), retries on 429 and 5xx. Safe to
+    share between threads: each host takes one request at a time, and a thread inside `budget(seconds)` gives up
+    (None) once its time is spent, so one slow source never holds the others."""
 
     PAUSE = {"arxiv.org": 3.1, "export.arxiv.org": 3.1}
 
     def __init__(self) -> None:
         self.client = httpx.Client(timeout=httpx.Timeout(30, read=90), follow_redirects=True, headers={"User-Agent": USER_AGENT})
         self.last: dict[str, float] = {}
+        self._locks: dict[str, threading.Lock] = {}
+        self._guard = threading.Lock()
+        self._local = threading.local()
+
+    def _host_lock(self, host: str) -> threading.Lock:
+        with self._guard:
+            return self._locks.setdefault(host, threading.Lock())
+
+    def budget(self, seconds: Optional[float]) -> "_Budget":
+        """`with fetch.budget(120): ...`: the requests this thread makes inside share 120 seconds."""
+        return _Budget(self, seconds)
+
+    def _left(self) -> Optional[float]:
+        deadline = getattr(self._local, "deadline", None)
+        return None if deadline is None else deadline - time.monotonic()
+
+    def out_of_time(self) -> bool:
+        """Did this thread's budget end a request (or is it spent)?"""
+        left = self._left()
+        return bool(getattr(self._local, "spent", False)) or (left is not None and left <= 0)
+
+    def _give_up(self) -> None:
+        self._local.spent = True
 
     def get(self, url: str, **params: str) -> Optional[httpx.Response]:
         host = httpx.URL(url).host
+        lock = self._host_lock(host)
         for attempt in range(3):
-            wait = self.PAUSE.get(host, 1.0) - (time.monotonic() - self.last.get(host, -1e9))
-            if wait > 0:
-                time.sleep(wait)
-            self.last[host] = time.monotonic()
-            try:
-                r = self.client.get(url, params=params or None)
-            except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.ReadError):  # a slow proxy: try again
-                time.sleep(2 ** attempt)
-                continue
-            except httpx.HTTPError:
+            left = self._left()
+            if left is not None and left <= 0:
+                self._give_up()
                 return None
-            if r.status_code == 429 or r.status_code >= 500:
-                time.sleep(2 ** attempt)
-                continue
-            return r
+            if not lock.acquire(timeout=-1 if left is None else left):
+                self._give_up()
+                return None
+            try:
+                wait = self.PAUSE.get(host, 1.0) - (time.monotonic() - self.last.get(host, -1e9))
+                left = self._left()
+                if left is not None and wait >= left:
+                    self._give_up()
+                    return None
+                if wait > 0:
+                    time.sleep(wait)
+                self.last[host] = time.monotonic()
+                left = self._left()
+                timeout = None if left is None else httpx.Timeout(min(30.0, left), read=min(90.0, left))
+                try:
+                    r = (self.client.get(url, params=params or None) if timeout is None else
+                         self.client.get(url, params=params or None, timeout=timeout))
+                except (httpx.TimeoutException, httpx.RemoteProtocolError, httpx.ReadError):  # a slow proxy: try again
+                    r = None
+                except httpx.HTTPError:
+                    return None
+                finally:
+                    self.last[host] = time.monotonic()
+            finally:
+                lock.release()
+            if r is not None and r.status_code != 429 and r.status_code < 500:
+                return r
+            left = self._left()
+            if left is not None and left <= 2 ** attempt:
+                self._give_up()
+                return None
+            time.sleep(2 ** attempt)
         return None
 
     def close(self) -> None:
         self.client.close()
+
+
+class _Budget:
+    def __init__(self, fetch: Fetcher, seconds: Optional[float]) -> None:
+        self.fetch, self.seconds = fetch, seconds
+
+    def __enter__(self) -> "_Budget":
+        self.fetch._local.deadline = None if self.seconds is None else time.monotonic() + self.seconds
+        self.fetch._local.spent = False
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.fetch._local.deadline = None
+        self.fetch._local.spent = False
 
 
 def _json(r: Optional[httpx.Response]) -> Optional[dict]:
@@ -550,22 +625,36 @@ def _json(r: Optional[httpx.Response]) -> Optional[dict]:
     return data if isinstance(data, dict) else None
 
 
-def _europepmc_fulltext(fetch: Fetcher, pmcid: str) -> Optional[str]:
-    r = fetch.get(f"{EUROPEPMC}/{pmcid}/fullTextXML")
+def _jats_answer(r: Optional[httpx.Response]) -> Optional[str]:
+    """The text of a full-text JATS answer, or None for an error, a page that is no XML, or a stub (a record whose
+    publisher does not allow the full text, which holds little more than the front matter)."""
     if r is None or r.status_code != 200 or "<" not in r.text[:200]:
         return None
     text = jats_to_text(r.text)
     return text if len(text.split()) > 200 else None
 
 
+def _pmc_fulltext(fetch: Fetcher, pmcid: str) -> tuple[Optional[str], Optional[str]]:
+    """A PMC article's full text and where it came from: Europe PMC's fullTextXML, else NCBI's PMC service
+    (E-utilities efetch, db=pmc, the numeric id), which serves the same JATS when Europe PMC errs or is slow."""
+    text = _jats_answer(fetch.get(f"{EUROPEPMC}/{pmcid}/fullTextXML"))
+    if text:
+        return text, "europepmc:fullTextXML"
+    if fetch.out_of_time():
+        return None, None
+    numeric = re.sub(r"(?i)^pmc", "", pmcid)
+    text = _jats_answer(fetch.get(NCBI_EFETCH, db="pmc", id=numeric, retmode="xml"))
+    return (text, "ncbi:pmc efetch") if text else (None, None)
+
+
 def _europepmc(fetch: Fetcher, kind: str, value: str) -> tuple[Optional[str], SourceInfo]:
     info = SourceInfo(given=f"{kind}:{value}", kind=kind)
     if kind == "pmcid":
-        text = _europepmc_fulltext(fetch, value)
+        text, via = _pmc_fulltext(fetch, value)
         if text:
-            info.scope, info.via = "full_text", "europepmc:fullTextXML"
+            info.scope, info.via = "full_text", via
             return text, info
-        info.reason = "Europe PMC serves no full text for this article through its API."
+        info.reason = "Neither Europe PMC nor NCBI's PMC service serves the full text of this article through its API."
         info.free_urls = [f"https://europepmc.org/article/PMC/{value}"]
         return None, info
     query = f'DOI:"{value}"' if kind == "doi" else f"EXT_ID:{value} AND SRC:MED"
@@ -584,9 +673,9 @@ def _europepmc(fetch: Fetcher, kind: str, value: str) -> tuple[Optional[str], So
                       if u.get("availabilityCode") in ("F", "OA") and u.get("url")]
     pmcid = hit.get("pmcid")
     if pmcid:
-        text = _europepmc_fulltext(fetch, pmcid)
+        text, via = _pmc_fulltext(fetch, pmcid)
         if text:
-            info.scope, info.via, info.free_urls = "full_text", "europepmc:fullTextXML", []
+            info.scope, info.via, info.free_urls = "full_text", via, []
             return text, info
         page = f"https://europepmc.org/article/PMC/{pmcid}"
         if page not in info.free_urls:
@@ -595,7 +684,8 @@ def _europepmc(fetch: Fetcher, kind: str, value: str) -> tuple[Optional[str], So
     title = hit.get("title") or ""
     if abstract:
         info.scope, info.via = "abstract", "europepmc:abstract"
-        info.reason = (f"The full text is in PubMed Central ({pmcid}), but Europe PMC's API did not return it "
+        info.reason = (f"The full text is in PubMed Central ({pmcid}), but neither Europe PMC's API nor NCBI's "
+                       "returned it "
                        "(a scanned article, or the request failed); only the abstract was read. Read the full text "
                        "at the link below, or run the fetch again." if pmcid else
                        "Only the abstract is openly available; the full text is paywalled or not deposited.")
@@ -683,22 +773,26 @@ def fetch_identifier(kind: str, value: str, fetch: Optional[Fetcher], cache_dir:
     if text_path.exists() and meta_path.exists():
         info = SourceInfo.model_validate_json(meta_path.read_text(encoding="utf-8"))
         info.cache_file = str(text_path)
-        return text_path.read_text(encoding="utf-8"), info
+        return unescaped(text_path.read_text(encoding="utf-8")), info
     store = _source_cache() if shared else None
     keys = [store.work_key(kind, value)] if store else []
     held = store.lookup(keys) if store else []
     if held and (fetch is None or _scope_of(held) == "full_text"):
+        text_held = store.combined(held)
         info = SourceInfo(given=f"{kind}:{value}", kind=kind, scope=_scope_of(held), via=f"earlier read: {held[0]['via']}",
                           url=held[0].get("url"), reused_from=_reuse(held))
-        return _keep(store.combined(held), info, text_path, meta_path)
+        return _keep(text_held, info, text_path, meta_path)
     if fetch is None:
         return None, SourceInfo(given=f"{kind}:{value}", kind=kind,
                                 reason="The source is given as an identifier, and reading it needs the online "
                                        "lookups (or save the source's text and give its path).")
     text, info = _fetched(kind, value, fetch)
+    if text is not None:
+        text = unescaped(text)
     if text is not None and store:
-        store.store(keys, text, info.scope, info.via or "fetched", info.url or identifier_url(kind, value),
-                    store.run_id(cache_dir))
+        with _STORE_LOCK:  # the shared cache's index is one file that threads append to
+            store.store(keys, text, info.scope, info.via or "fetched", info.url or identifier_url(kind, value),
+                        store.run_id(cache_dir))
     if held:  # a partial text read earlier (a browser excerpt) joins what was fetched, or stands in for it
         earlier = [item for item in held if text is None or store.read(item) != text]
         if earlier:
@@ -716,8 +810,12 @@ def fetch_identifier(kind: str, value: str, fetch: Optional[Fetcher], cache_dir:
     return text, info
 
 
+_STORE_LOCK = threading.Lock()
+
+
 def _keep(text: str, info: SourceInfo, text_path: Path, meta_path: Path) -> tuple[str, SourceInfo]:
-    """This run's copy of a text it read, with its record."""
+    """This run's copy of a text it read, with its record; HTML entities unescaped before anything is matched."""
+    text = unescaped(text)
     text_path.parent.mkdir(parents=True, exist_ok=True)
     text_path.write_text(text, encoding="utf-8")
     meta_path.write_text(info.model_dump_json(indent=2), encoding="utf-8")
@@ -748,7 +846,7 @@ def load_source(given: Optional[str], base: Path, fetch: Optional[Fetcher],
             return None, SourceInfo(given=given, kind="file",
                                     reason="The source is a PDF; convert it to text first (pdftotext -layout "
                                            "FILE.pdf) and give the .txt file.")
-        text = read_text_file(path)
+        text = unescaped(read_text_file(path))
         return text, SourceInfo(given=given, kind="file", scope="supplied", via="file")
     ident = parse_identifier(given)
     if ident is None:
@@ -1012,31 +1110,56 @@ def estimate(meta: dict[str, Any], results: list["ClaimResult"]) -> dict[str, An
     return out
 
 
-def fetch_sources(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True) -> list[dict[str, Any]]:
+def read_sources(given: list[Optional[str]], base: Path, fetch: Optional[Fetcher], cache_dir: Path, shared: bool,
+                 budget: Optional[float] = SOURCE_BUDGET, workers: int = WORKERS
+                 ) -> dict[str, tuple[Optional[str], SourceInfo]]:
+    """Each distinct source read once, a few at a time (each host still one request at a time, through the Fetcher),
+    each within its time budget; a source whose time ran out says so and is not kept, so the next run asks again."""
+    keys = list(dict.fromkeys(g or "" for g in given))
+
+    def one(key: str) -> tuple[Optional[str], SourceInfo]:
+        if fetch is None:
+            return load_source(key or None, base, fetch, cache_dir, shared)
+        with fetch.budget(budget):
+            text, info = load_source(key or None, base, fetch, cache_dir, shared)
+            if text is None and fetch.out_of_time():
+                info.reason = (f"Reading this source took more than its {budget:g} seconds, so it was left; run the "
+                               "fetch again (texts already read are kept) or give a longer --source-budget.")
+        return text, info
+
+    if fetch is None or len(keys) < 2 or workers < 2:
+        return {key: one(key) for key in keys}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return dict(zip(keys, pool.map(one, keys)))
+
+
+def fetch_sources(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True,
+                  budget: Optional[float] = SOURCE_BUDGET) -> list[dict[str, Any]]:
     """Each distinct source of the claims file, read into the cache with nothing checked: where its text is, how much
     of the work it holds, or why there is none. The claims may have no quote yet: the texts are read first, the
     passages copied from them after, so no agent runs the gate empty to fill the cache."""
     claims, base = load_claims(claims_path)
     fetch = Fetcher() if online else None
-    sources: dict[str, dict[str, Any]] = {}
     try:
-        for claim in claims:
-            key = claim.source or ""
-            if key in sources:
-                sources[key]["claims"].append(claim.id)
-                continue
-            text, info = load_source(claim.source, base, fetch, cache_dir, shared)
-            path = info.cache_file
-            if text is not None and info.kind == "file":
-                given = Path(claim.source or "").expanduser()
-                path = str(given if given.is_absolute() else base / given)
-            sources[key] = {"source": claim.source, "claims": [claim.id], "scope": info.scope if text else "none",
-                            "text": path if text is not None else None, "characters": len(text or ""),
-                            "via": info.via, "reason": None if text is not None else info.reason,
-                            "free_urls": info.free_urls, "url": info.url}
+        texts = read_sources([c.source for c in claims], base, fetch, cache_dir, shared, budget)
     finally:
         if fetch is not None:
             fetch.close()
+    sources: dict[str, dict[str, Any]] = {}
+    for claim in claims:
+        key = claim.source or ""
+        if key in sources:
+            sources[key]["claims"].append(claim.id)
+            continue
+        text, info = texts[key]
+        path = info.cache_file
+        if text is not None and info.kind == "file":
+            given = Path(claim.source or "").expanduser()
+            path = str(given if given.is_absolute() else base / given)
+        sources[key] = {"source": claim.source, "claims": [claim.id], "scope": info.scope if text else "none",
+                        "text": path if text is not None else None, "characters": len(text or ""),
+                        "via": info.via, "reason": None if text is not None else info.reason,
+                        "free_urls": info.free_urls, "url": info.url}
     return list(sources.values())
 
 
@@ -1052,23 +1175,22 @@ def fetched_markdown(sources: list[dict[str, Any]]) -> str:
     return "\n".join(out) + "\n"
 
 
-def run(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True) -> SupportReport:
+def run(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True,
+        budget: Optional[float] = SOURCE_BUDGET) -> SupportReport:
     claims, base = load_claims(claims_path)
     fetch = Fetcher() if online else None
     results: list[ClaimResult] = []
-    texts: dict[str, tuple[Optional[str], SourceInfo]] = {}
     try:
-        for claim in claims:
-            key = claim.source or ""
-            if key not in texts:
-                texts[key] = load_source(claim.source, base, fetch, cache_dir, shared)
-                if texts[key][0]:
-                    texts[key][1].aimed_at_ai, texts[key][1].hidden_for_ai = aimed_at_ai(texts[key][0])
-            text, info = texts[key]
-            results.append(check_claim(claim, text, info.model_copy(deep=True)))
+        texts = read_sources([c.source for c in claims], base, fetch, cache_dir, shared, budget)
     finally:
         if fetch is not None:
             fetch.close()
+    for text, info in texts.values():
+        if text:
+            info.aimed_at_ai, info.hidden_for_ai = aimed_at_ai(text)
+    for claim in claims:
+        text, info = texts[claim.source or ""]
+        results.append(check_claim(claim, text, info.model_copy(deep=True)))
     summary = {status: sum(r.status == status for r in results) for status in STATUSES}
     summary["claims"] = len(results)
     summary["with_secondary_markers"] = sum(bool(r.secondary_markers) for r in results)
@@ -1106,7 +1228,7 @@ STATUS_SUMMARY = {
     "source_unavailable": "no source text was available, so the check could not run",
 }
 REPORT_ORDER = ("quote_not_found", "polarity_mismatch", "numbers_missing", "source_unavailable", "quote_located")
-SERVICE_NAMES = {"europepmc": "Europe PMC", "biorxiv": "bioRxiv", "medrxiv": "medRxiv", "arxiv": "arXiv"}
+SERVICE_NAMES = {"europepmc": "Europe PMC", "ncbi": "NCBI's PMC service", "biorxiv": "bioRxiv", "medrxiv": "medRxiv", "arxiv": "arXiv"}
 FILE_LINE = re.compile(r"^(?P<file>[^:()]+?):(?P<line>\d+)(?:\s*\((?P<section>[^)]*)\))?$")
 LINE_ONLY = re.compile(r"^(?:L|line\s*)?(?P<line>\d+)$", re.IGNORECASE)
 
@@ -1300,6 +1422,9 @@ def main(
     fetch_only: Annotated[bool, typer.Option(help="Only read each source into the cache and say where its text is; "
                                                   "check nothing (claims need no quote yet). Exit 3 when a source "
                                                   "has no text")] = False,
+    source_budget: Annotated[float, typer.Option(help="Seconds one source may take online, its waits for busy "
+                                                      "hosts included; a source past it is left for the next "
+                                                      "run")] = SOURCE_BUDGET,
 ) -> None:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 on the console whatever the platform's default
         if hasattr(stream, "reconfigure"):
@@ -1309,7 +1434,8 @@ def main(
                 pass
     if fetch_only:
         try:
-            sources = fetch_sources(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache)
+            sources = fetch_sources(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache,
+                                    source_budget)
         except ClaimsFileError as exc:
             typer.echo(f"malformed claims file {claims_file}:", err=True)
             for problem in exc.problems:
@@ -1325,7 +1451,7 @@ def main(
             typer.echo(md)
         raise typer.Exit(code=3 if any(s["text"] is None for s in sources) else 0)
     try:
-        report = run(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache)
+        report = run(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache, source_budget)
     except ClaimsFileError as exc:
         typer.echo(f"malformed claims file {claims_file}:", err=True)
         for problem in exc.problems:

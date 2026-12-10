@@ -103,8 +103,9 @@ beside the claims file, or `sources_dir: sources` with `source: smith2021.txt` f
 The Markdown report quotes each claim and its passage, gives identifiers as links and says each status in
 words; a `location` written as `paper.md:42 (Results)` is shown as "under Results (paper.md, line 42)".
 A PDF must be converted first (`pdftotext -layout paper.pdf paper.txt`, or the document tool's text export).
-`--online` reads Europe PMC full text for PMC articles, bioRxiv and medRxiv full-text XML, and arXiv HTML,
-and keeps what it reads in `--cache-dir`: in a run, `RUN/manuscript-reference-check/sources`, so the texts a
+`--online` reads Europe PMC full text for PMC articles (NCBI's PMC service, efetch, when Europe PMC errs or
+gives none), bioRxiv and medRxiv full-text XML, and arXiv HTML, a few sources at once with one request at a time
+per host and a time budget per source (`--source-budget`, 120 s), unescapes HTML entities in every text, and keeps what it reads in `--cache-dir`: in a run, `RUN/manuscript-reference-check/sources`, so the texts a
 report rests on stay with it; without the option, the platform's cache folder (`~/.cache` on Linux,
 `~/Library/Caches` on macOS, `%LOCALAPPDATA%` on Windows) under `manuscript-reference-check/sources`. It never scrapes a
 publisher page; a paywalled source comes back `source_unavailable`, with any free page the index lists

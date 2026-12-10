@@ -79,8 +79,9 @@ class Registry:
     """A MockTransport handler serving the recordings; `down` hosts answer 503, `patch` edits a recording."""
 
     def __init__(self, down: tuple[str, ...] = (), patch: Optional[dict[str, Callable[[dict], None]]] = None,
-                 fail_all: bool = False) -> None:
+                 fail_all: bool = False, no_epmc_fulltext: bool = False) -> None:
         self.down, self.patch, self.fail_all = down, patch or {}, fail_all
+        self.no_epmc_fulltext = no_epmc_fulltext  # Europe PMC errs for every full text; NCBI's efetch still serves it
         self.calls: list[str] = []
 
     def _json(self, name: str) -> httpx.Response:
@@ -106,7 +107,7 @@ class Registry:
             name = EUROPEPMC.get(doi)
             return self._json(name) if name else httpx.Response(200, json={"hitCount": 0, "resultList": {"result": []}})
         if url.host == "www.ebi.ac.uk" and path.endswith("/fullTextXML"):
-            if "PMC6658471" in path:
+            if "PMC6658471" in path and not self.no_epmc_fulltext:
                 return httpx.Response(200, text=(REC / "epmc_fulltext_PMC6658471.xml").read_text(encoding="utf-8"))
             return httpx.Response(500)  # what Europe PMC answers for an author manuscript it does not serve
         if url.host == "api.biorxiv.org":
@@ -128,6 +129,13 @@ class Registry:
         if url.host == "doi.org":
             known = path[1:].lower() in CROSSREF or path[1:].lower() in DATACITE
             return httpx.Response(302 if known else 404)
+        if url.host == "eutils.ncbi.nlm.nih.gov" and path.endswith("/efetch.fcgi"):
+            if url.params.get("db") == "pmc" and url.params.get("id") == "6658471":
+                article = (REC / "epmc_fulltext_PMC6658471.xml").read_text(encoding="utf-8")
+                return httpx.Response(200, text=article)
+            return httpx.Response(200, text="<pmc-articleset><article><front><article-meta><title-group><article-title>"
+                                            "Stub</article-title></title-group></article-meta></front></article>"
+                                            "</pmc-articleset>")  # a record whose full text NCBI may not give
         if url.host == "eutils.ncbi.nlm.nih.gov":
             return self._json("pubmed_sift.json") if url.params.get("id") == "12824425" else httpx.Response(
                 200, json={"result": {url.params.get("id", ""): {"error": "cannot get document summary"}}})
@@ -528,6 +536,79 @@ def test_online_sources_come_from_open_routes_and_the_cache(tmp_path: Path, regi
     assert {k: r.status for k, r in again.items()} == {k: r.status for k, r in report.items()}
     # Only the uncached source was asked for again (and failed, which is not cached either).
     assert offline.calls == ["GET www.ebi.ac.uk/europepmc/webservices/rest/search"]
+
+
+def test_a_pmc_text_europe_pmc_will_not_give_comes_from_ncbi(tmp_path: Path, registry: Callable[..., Registry]) -> None:
+    """Europe PMC's fullTextXML errs for some PMC articles; NCBI's PMC service (efetch, db=pmc) serves the same JATS."""
+    claims = tmp_path / "claims.yaml"
+    claims.write_text("""claims:
+  - id: OA
+    location: L1
+    reference: "1"
+    claim: "67% of studies included only European ancestry participants [1]."
+    quote: "67% of studies included exclusively European ancestry participants"
+    source: "PMC6658471"
+  - id: STUB
+    location: L2
+    reference: "2"
+    claim: "Something [2]."
+    quote: "Something"
+    source: "PMC1234567"
+""", encoding="utf-8")
+    calls = registry(no_epmc_fulltext=True)
+    report = {r.id: r for r in support.run(claims, online=True, cache_dir=tmp_path / "cache", shared=False).results}
+    assert (report["OA"].status, report["OA"].source.scope, report["OA"].source.via) == (
+        "quote_located", "full_text", "ncbi:pmc efetch")
+    assert report["STUB"].status == "source_unavailable" and "NCBI" in (report["STUB"].source.reason or "")
+    assert any("efetch.fcgi" in c for c in calls.calls)
+
+
+def test_one_host_gets_one_request_at_a_time_and_a_slow_source_runs_out_of_time(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import threading
+    import time as _time
+    busy: dict[str, int] = {}
+    most: dict[str, int] = {}
+    lock = threading.Lock()
+    original = httpx.Client
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        with lock:
+            busy[host] = busy.get(host, 0) + 1
+            most[host] = max(most.get(host, 0), busy[host])
+        _time.sleep(0.05)
+        with lock:
+            busy[host] -= 1
+        return httpx.Response(500)
+
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(support.Fetcher, "PAUSE", {}, raising=False)
+    fetch = support.Fetcher()
+    monkeypatch.setattr(fetch, "PAUSE", {"www.ebi.ac.uk": 0.0, "eutils.ncbi.nlm.nih.gov": 0.0})
+    started = _time.monotonic()
+    texts = support.read_sources([f"PMC{n}" for n in range(1, 7)], tmp_path, fetch, tmp_path / "cache", False,
+                                 budget=0.5, workers=4)
+    fetch.close()
+    assert _time.monotonic() - started < 5, "the budget bounds each source, retries and waits included"
+    assert set(most.values()) == {1}, "no host ever had two requests at once"
+    assert all(text is None for text, _ in texts.values())
+    assert any("seconds" in (info.reason or "") for _, info in texts.values())
+
+
+def test_html_entities_in_a_saved_text_are_unescaped_before_matching(tmp_path: Path) -> None:
+    source = tmp_path / "source.txt"
+    source.write_text("Reads were trimmed with fastp &amp; aligned with STAR (version 2.7&#46;10a).", encoding="utf-8")
+    claims = tmp_path / "claims.yaml"
+    claims.write_text(f"""claims:
+  - id: E
+    location: L1
+    reference: "1"
+    claim: "Reads were trimmed and aligned [1]."
+    quote: "trimmed with fastp & aligned with STAR (version 2.7.10a)"
+    source: "{source}"
+""", encoding="utf-8")
+    assert support.run(claims, online=False, cache_dir=tmp_path / "cache").results[0].status == "quote_located"
 
 
 # --------------------------------------------------------------------------------------------------
