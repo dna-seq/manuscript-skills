@@ -1,0 +1,390 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Results, Development and validation of the SRPI, paragraphs 1–2 and Fig. 4c–d legend",
+      "quote": "Subsequently, 268 samples from the BLCA dataset were randomly selected at a ratio of 3:2 as the training set.",
+      "concern": "The reported sequence puts subtype derivation and screening of 218 candidate genes before the BLCA split, and the Results say that survival informed the choice of cluster count. No test-exclusion audit is reported, so the internal test AUC may reflect feature selection informed by held-out patients and potentially their outcomes.",
+      "claim": "The BLCA internal test provides a held-out estimate of 1-, 3-, and 5-year SRPI survival performance.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Show each data-dependent step by partition, including normalization, index and cluster selection, gene filtering, coefficient fitting, and threshold selection. If test records fed any of those steps, rerun with the entire derivation confined to training and apply it once to the test set, or label this BLCA result as exploratory and rest validation on properly documented independent cohorts.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "module: Human data and clinical claims, Diagnostic, prognostic and clinical-utility claims, question on evaluation in data separate from development",
+      "looked_in": [
+        "Results, Stemness indices in BC, Identification of stemness subtypes in BC, and Development and validation of the SRPI",
+        "Methods, Data acquisition and processing through Construction of SRPI"
+      ]
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Methods, Construction of SRPI, paragraph 1, and Results, Development and validation of the SRPI",
+      "quote": "the status of stemness subtypes was chosen as the outcome.",
+      "concern": "The Results describe Cox screening and a final LASSO for prognosis, while the Methods name cluster membership as the outcome without assigning it to a particular fitting step. A score fitted to subtype membership and a score fitted to censored overall survival would have different interpretations and can give different rankings.",
+      "claim": "The reported nine-gene weighted score is the fitted survival predictor evaluated in the validation cohorts.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Give the outcome and model family for each selection and refitting step, specify how the survival models use time and censoring, and identify the final model and coefficients that produced the validation predictions.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: The fitted target determines which score the validation results evaluate."
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "kind": "absence",
+      "location": "Results, Development and validation of the SRPI, paragraph 2",
+      "quote": "Patients were classified into the low-risk group and the high-risk group based on the optimal cutoff value of 0.61078738.",
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraphs 1–2 and Fig. 4 legend",
+        "Methods, Data acquisition and processing",
+        "Methods, Construction of SRPI",
+        "Methods, Prediction of immunotherapy response",
+        "Methods, Statistical analysis"
+      ],
+      "concern": "The article gives the cutpoint and reports log transformation and limma normalization, yet supplies no audit of test-cohort involvement or cross-platform probe-to-gene mapping. The external hazard ratios could represent cohort-specific stratification if preprocessing or thresholds were adapted in the test cohorts.",
+      "claim": "SRPI risk groups transfer to two independent prognostic testing cohorts and to the ICI cohorts.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Show the complete scoring rule and its inputs for each study, including how the nine features were mapped and the cutpoint was selected and applied. If cohorts were re-centered or thresholded using their own outcome data, show performance under a frozen rule or narrow the conclusion to the observed cohort-specific associations.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "module: Human data and clinical claims, Diagnostic, prognostic and clinical-utility claims, question on evaluation in data separate from development"
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "kind": "absence",
+      "location": "Results, Development and validation of the SRPI, paragraph 2",
+      "quote": "The results of univariate and multivariate Cox analysis confirmed that age, clinical stage, and SRPI risk score were independent risk factors for predicting the prognosis of BC",
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 2 and Fig. 4 legend",
+        "Methods, Construction of SRPI",
+        "Methods, Statistical analysis",
+        "Discussion, paragraphs on clinical use and limitations"
+      ],
+      "concern": "The reported adjusted association can coexist with little or no improvement over routine staging. The supplied text gives no held-out comparison of a clinical model with and without SRPI on the same patients, so the apparent usefulness of the classifier could largely reflect clinical case mix.",
+      "claim": "SRPI provides a practical additional basis for estimating bladder cancer prognosis.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Compare a prespecified clinical model including age and stage with the same model plus SRPI on identical test cases, reporting the incremental discrimination with uncertainty and calibration if claiming absolute survival probabilities. Otherwise frame SRPI as a retrospective survival association, with incremental clinical value left open.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "module: Human data and clinical claims, Diagnostic, prognostic and clinical-utility claims, question distinguishing discrimination, calibration and patient benefit"
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Results, Identification of stemness subtypes in BC, Fig. 2a–c and 2g, and Methods, Unsupervised consensus clustering",
+      "quote": "We then performed consensus clustering based on the 189 mRNAsi-related genes",
+      "concern": "The Methods specify 218 DEGs and 29 immune-signature scores as clustering inputs, whereas the Results and Fig. 2a legend describe mRNAsi-related genes. If immune scores helped define the labels, separation on immune scores in Fig. 2g is partly built into the comparison.",
+      "claim": "A stemness-defined two-cluster solution displays distinct immune pathways.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Identify the actual clustering matrix and trace each feature set to its role. If immune signatures were input features, describe their separation as a property of the clustering and use a solution fitted without them or an independent immune measure to support independent immune differences.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The distinction between features used to construct labels and evidence used to characterize them determines whether the immune comparison is circular."
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Results, Identification of stemness subtypes in BC, Fig. 2b and accompanying text",
+      "quote": "based on the Kaplan–Meier curves and the relative changes in the area under the CDF curve for different values of",
+      "concern": "The Results use survival curves in choosing the number of clusters, while the Methods describe a stability-based choice followed by the survival test. If the Results give the actual sequence, the same cohort rewarded cluster solutions with larger survival differences and supplied the nominal test of those differences.",
+      "claim": "The two-cluster classification identifies subtypes with different overall survival.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Document an outcome-blind choice of cluster count if that is what was done. Otherwise test the locked classification on untouched cases or describe the survival separation as an exploratory, outcome-selected result.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: An outcome used to choose a partition cannot provide a nominal post-selection test of that partition without accounting for the selection."
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Discussion, paragraph 2, and Results, Figs. 1c, 2d and 3a–h",
+      "quote": "These two subtypes also had distinct intrinsic tumor immunogenicity and genomic alterations, resulting in different survival outcomes.",
+      "concern": "The subtypes already differ in stage and grade, and mRNAsi is lower in stroma-rich and immune-infiltrated samples. Disease severity and tissue composition could explain survival and immune differences and affect mutation detectability, an alternative the reported expression-based deconvolution describes but does not control.",
+      "claim": "Stemness subtypes reflect intrinsic differences in tumor immunogenicity and genomic alterations that account for survival differences.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "First compare the subtypes within stage and grade and account for established molecular subtype and purity, ideally using a purity measure independent of the expression matrix. Show adjusted and unadjusted estimates and qualify the survival mechanism as a hypothesis unless supported by evidence that can distinguish causation.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "module: Human data and clinical claims, Causal language from associations, questions on causal wording and confounding"
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Discussion, paragraph 3, and Results, Fig. 5e–i",
+      "quote": "These results suggest that high-risk patients are less likely to benefit from immunotherapy, as confirmed by higher TIDE scores and lower objective response rates (CR/PR) in two BC cohorts receiving ICIs (IMvigor210 and GSE176307).",
+      "concern": "The recurrence of the CR/PR association in two ICI-treated datasets supports an association under treatment, which could reflect poor baseline prognosis or a different clinical case mix. TIDE adds expression-derived estimates, and neither those estimates nor the treated-only comparisons establish that benefit from an ICI varies by SRPI.",
+      "claim": "SRPI identifies patients less likely to benefit from ICIs and can help choose who receives them.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "For a treatment-selection claim, show how the effect of ICI versus a relevant alternative varies by prespecified SRPI using a randomized comparison or a credible comparative causal design. Narrowing to retrospective associations with observed response and survival among ICI recipients, with TIDE results reported as predicted phenotypes, would suffice for the present study.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "module: Human data and clinical claims, Diagnostic, prognostic and clinical-utility claims, questions on patient benefit and clinically actionable claims"
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Results, Correlation between the SRPI and immune profiles, Fig. 5f and 5h–i legend",
+      "quote": "Kaplan–Meier curve for overall survival (**h**) and progression-free survival (**i**) of the low-risk group and high-risk group in IMvigor210 cohort (Log-rank test).",
+      "concern": "The legend already attributes an OS curve to IMvigor210 in panel f, and panel g switches to GSE176307 before panels h and i are attributed to IMvigor210 again. Cohort identity for the second OS comparison and the PFS comparison is unclear from the supplied text, so the apparent evidence across two cohorts could include repeated results from one.",
+      "claim": "Lower-risk patients had longer OS and PFS in the analysis of the ICI-treated cohorts.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Verify cohort IDs and endpoint fields against the analysis inputs for each panel, report cohort and analysis counts by endpoint, and align the legend and Results with the verified mapping. The images were unavailable for inspection.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: Cohort and endpoint identity determine whether the survival result recurs in a second patient population."
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, opening sentence and Fig. 5j–l legend",
+      "quote": "Sensitivity analysis revealed that the high-risk group was less sensitive to commonly used chemotherapeutic agents, FGFR inhibitors, and EGFR inhibitors",
+      "concern": "The Fig. 5j–l legend calls the IC50 values estimated, and the Methods describe a predictor derived from cell-line data. Shared expression inputs can make modeled drug sensitivity covary with SRPI even if tumor responses to these drugs are similar across risk groups.",
+      "claim": "High-SRPI bladder cancer patients are less sensitive to chemotherapy, FGFR inhibitors and EGFR inhibitors.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Describe the comparison throughout as a difference in imputed IC50. Keep a claim about actual patient sensitivity only if supported by observed outcomes under the named agents in appropriately characterized patient groups.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "module: Human data and clinical claims, Diagnostic, prognostic and clinical-utility claims, question on surrogate outcomes presented as hard outcomes"
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, Fig. 7 title and panels f–j",
+      "quote": "Experimental evidence that dasatinib can be used to treat BC patients in SRPI high-risk group.",
+      "concern": "The focused risk-group contrast amounts to T24 versus RT4, so other differences between the lines could explain the effect, and the viability screen names 5637 as the most sensitive line. The four transcriptome datasets report scores for named lines, and the supplied methods give no authentication result linking those profiles to the experimental cultures.",
+      "claim": "The experiments establish high SRPI as a marker for selecting patients for dasatinib treatment.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Provide authentication for the assayed T24 and RT4 cultures. First show the relation between the fixed SRPI score and dose-response across all bladder lines already profiled, with each line as an independent unit and an estimate of the treatment-by-score interaction. For a general preclinical subgroup claim, use multiple independent high- and low-score models if the existing panel cannot test it. A human selection claim would need comparative clinical treatment evidence. Reporting activity in the tested models and treating SRPI-based selection as a hypothesis would suffice here.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: One line per group makes the proposed effect modifier inseparable from line identity, regardless of the number of mice or wells.",
+      "looked_in": [
+        "Methods, BC cell lines and cell viability assay",
+        "Methods, Colony forming assay and Animal experiments",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, Fig. 7f–j legend"
+      ]
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "kind": "absence",
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, Figs. 6c–k",
+      "quote": "It was screened from all three datasets",
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, screening paragraphs and Fig. 6 legend",
+        "Methods, Data acquisition and processing",
+        "Methods, Drug sensitivity analysis"
+      ],
+      "concern": "Convergence across three screens could reflect shared cell-line identities or lineage composition in the training data and reuse of the same tumor expression inputs to derive and compare imputed drug response. The article reports removing duplicate and blank data, but gives no cross-resource cell-line overlap or identifier-match audit, or test of whether the result persists within bladder lineage.",
+      "claim": "The three screens provide converging evidence that dasatinib is the strongest candidate for high-SRPI bladder tumors.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Audit cross-resource overlap using harmonized cell-line identifiers and first compare measured dasatinib response against fixed SRPI in bladder lines, checking whether the association survives platform and lineage differences where the data allow. In the absence of that evidence, describe convergence as repeated prioritization by related imputation analyses.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Shared training cases and inputs can produce concordant screen results without independent confirmation of subgroup sensitivity."
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Methods, Animal experiments, and Results, Fig. 7j legend",
+      "quote": "Once the tumors were palpable (volume about 80 mm^3^), mice were treated with dasatinib (30 mg/kg/day) or vehicle by oral gavage.",
+      "concern": "The xenograft experiment reports a vehicle arm and an approximate starting size but gives no within-line allocation method or balance at treatment initiation. An imbalance in starting tumor burden or time to engraftment could account for apparent differences in growth under drug.",
+      "claim": "Dasatinib suppresses growth of the tested xenografts, with greater inhibition in the high-SRPI model.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Provide the contemporaneous allocation records and tumor trajectories from treatment start, with group sizes and baseline volumes by line and arm. Show the within-line effect estimates accounting for baseline and repeated measurements. If allocation and baseline comparability cannot be established, present the xenograft result as exploratory.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The vehicle comparison can distinguish a drug effect from starting tumor burden when the arms within a cell line are comparable or the differences are accounted for.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Animal experiments",
+        "Methods, Statistical analysis",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, Fig. 7j legend",
+        "Discussion, limitations paragraph"
+      ]
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, Fig. 7b and 7d",
+      "quote": "Asians had higher expression levels of Src in BC (Fig. 7b, d), indicating a higher likelihood of benefitting from dasatinib for BC patients in Asia.",
+      "concern": "Figure 7d compares expression by recorded race and does not measure geography or response to dasatinib. Stage, molecular subtype, tumor composition or site-linked processing could explain the expression difference, and the supplied text reports no case-mix or site/batch sensitivity analysis.",
+      "claim": "Bladder cancer patients in Asia have greater likelihood of benefit from dasatinib.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Limit the finding to the measured expression association in the studied cohort and categories, with uncertainty and adjustment or stratification if emphasized. A differential benefit claim would need treatment-response evidence in the stated patient population.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "module: Human data and clinical claims, Generalisation, question on who was studied and whether conclusions stay within that population",
+      "placement": "with-claim",
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, Fig. 7b–e legend",
+        "Methods, Data acquisition and processing and Statistical analysis",
+        "Discussion, limitations paragraph"
+      ]
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Introduction, final paragraph, and Discussion, paragraph 1",
+      "quote": "We also constructed a novel stemness-related prognostic index (SRPI) that was highly prognostic in multiple cohorts.",
+      "concern": "The word “novel” leaves the unit of novelty unclear, whether it is the fitted nine-gene score, the modeling method or stemness-based bladder cancer prognostication. The Discussion credits Malta et al. (reference 34) with the upstream OCLR-based stemness indices, while the supplied sources leave any broader priority claim unverified.",
+      "claim": "The new contribution described in the Introduction is a novel stemness-related prognostic index.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "State explicitly that the study derives and evaluates a particular nine-gene score downstream of an existing stemness-index approach. If a broader priority claim is intended, specify it for manuscript-reference-check to adjudicate.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "external_claim": false,
+      "prior_work": [
+        {
+          "citation": "Malta et al., reference 34 in the manuscript, multi-platform OCLR stemness indices",
+          "identifier": null,
+          "status": "unverified",
+          "checked_by": "skeptic"
+        }
+      ]
+    },
+    {
+      "id": "SK-16",
+      "seat": "skeptic",
+      "criterion": "C1",
+      "location": "Introduction, opening and final paragraphs",
+      "quote": "With the increasing use of ICIs in BC, it is becoming imperative to understand why some tumors are not responsive to ICIs",
+      "concern": "The Introduction motivates ICI nonresponse and identifies the clustering and prognostic score, but leaves the intended user, clinical setting, decision and current failure for the prognostic score and broader drug recommendations unstated. The rationale asks why tumors fail to respond, whereas this study evaluates associations with scores and outcomes.",
+      "claim": "The proposed stratification addresses a meaningful prognostic or treatment-selection problem.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "In the Introduction, identify the intended population and user, what decision or scientific question the score addresses, and what is missing from existing information. Describe the objective of each contribution in its own paragraph, with the exploratory aims stated at the level the Results test.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "venue: \"judge how clearly the work advances the use or understanding of patient or tumor differences in cancer prognosis or treatment and whether the evidence supports the scope claimed\"",
+      "kind": "absence",
+      "looked_in": [
+        "Title and Abstract",
+        "Introduction, all three paragraphs",
+        "Discussion, closing summary"
+      ],
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-17",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Discussion, paragraph beginning “Among the screened nine hub genes”",
+      "quote": "Hence, the SRPI is clinically applicable and can be used as biomarkers for predicting prognosis and drug response.",
+      "concern": "The paragraph moves from literature on individual genes and their encoded proteins to clinical use of the composite score. The study evaluates a nine-transcript score in retrospective data, and the discussion of detectability of individual proteins leaves open whether a clinical assay can measure or reproduce the score.",
+      "claim": "The SRPI is clinically applicable, with its constituent secreted proteins presented as supporting clinical use.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Use one paragraph for what was measured with the composite RNA score and a separate paragraph for the hypothesis that protein measurements might be useful. For clinical applicability as a measured claim, specify the clinical assay and intended-use population and show assay performance and validation in that setting. Narrowing to a retrospective RNA-based result avoids needing those data here.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "module: Human data and clinical claims, Diagnostic, prognostic and clinical-utility claims, questions on intended population and clinical actionability",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-18",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Results, Correlation between the SRPI and immune profiles, paragraph 1 and Fig. 5c–d",
+      "quote": "the SRPI may determine a specific immune profile and could help select the right patients for immunotherapy.",
+      "concern": "The score includes immune-associated transcripts such as CXCL9 and CXCL13 and uses the same bulk expression data as the deconvolution and TIDE algorithms, so agreement could reflect leukocyte abundance or overlapping features. The supplied text reports multiple algorithms and ESTIMATE scores but no independent check that separates this explanation from a tumor stemness association.",
+      "claim": "SRPI identifies a distinct stemness-related immune state beyond what bulk immune composition already captures.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "First compare the full SRPI with a simple immune-expression comparator and test how much of the association remains within purity and molecular subtype strata. An immune readout independent of the scoring expression matrix could support the stronger biological interpretation. Otherwise report the result as covariation among expression-derived measures.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Reusing a transcriptome to define both score and immune state can generate concordance without an independent biological signal.",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles, Fig. 5 legend",
+        "Methods, Analysis of TIME and immune infiltration",
+        "Methods, Prediction of immunotherapy response"
+      ]
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Introduction, paragraph 1",
+      "quote": "With the increasing use of ICIs in BC, it is becoming imperative to understand why some tumors are not responsive to ICIs",
+      "note": "The Introduction grounds the immune analyses in a recognizable clinical problem, heterogeneous response to checkpoint blockade."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Development and validation of the SRPI, paragraph 2",
+      "quote": "GSE31684: HR, 2.79 (95% CI, 1.39–5.61); GSE13507: HR, 1.82 (95% CI, 1.13–2.93)",
+      "note": "The article names two external prognostic cohorts and provides effect estimates and intervals for each. The observed directions agree despite different estimated magnitudes."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Correlation between the SRPI and immune profiles, Fig. 5g legend",
+      "quote": "The proportions of ICIs sensitive (CR/PR) and resistant (SD/PD) populations in the two risk groups from GSE176307 cohort (Fisher’s test).",
+      "note": "The study includes observed treatment response categories in a second treated cohort as well as computational immune-response scores."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3",
+      "quote": "Treatment with dasatinib significantly inhibited the growth of BC cell lines but did not affect cell apoptosis.",
+      "note": "The reported assays distinguish growth inhibition from the observed apoptosis readout, helping delimit the preclinical finding."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Animal experiments",
+      "quote": "mice were treated with dasatinib (30 mg/kg/day) or vehicle by oral gavage.",
+      "note": "The xenograft experiment includes a vehicle comparator and reports the drug dose and route of administration."
+    }
+  ],
+  "report": {
+    "summary": "The authors derive two bladder cancer clusters from bulk tumor expression data, fit a nine-gene stemness-related prognostic index, and use it to explore associations with survival, checkpoint inhibitor response and drug sensitivity. The two external survival comparisons show associations in the same direction, and the checkpoint inhibitor cohorts include observed response, but the development sequence and scoring details leave the prognostic performance uncertain. The sentence most likely to be quoted in a rejection letter is the Fig. 7 heading, “Experimental evidence that dasatinib can be used to treat BC patients in SRPI high-risk group.” The focused experiments compare one cell line per risk group, so the weakest link is the inference from those models to treatment selection in patients. The manuscript’s strongest supported contributions are retrospective associations and a preclinical drug hypothesis.",
+    "recommendations": [
+      {
+        "venue": "npj Precision Oncology",
+        "recommendation": "reject",
+        "reason": "The Article centers on using tumor differences to guide prognosis and treatment, yet independent performance of the fixed score and its added value over clinical predictors remain unclear. The ICI analyses lack a treatment comparison, and the dasatinib experiments confound risk group with cell-line identity, leaving the central treatment-selection claim unsupported.",
+        "rests_on": [
+          "SK-1",
+          "SK-3",
+          "SK-4",
+          "SK-8",
+          "SK-11"
+        ]
+      }
+    ]
+  }
+}

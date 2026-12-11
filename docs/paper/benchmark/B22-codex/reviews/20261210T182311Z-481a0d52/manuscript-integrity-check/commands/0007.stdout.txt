@@ -1,0 +1,18 @@
+                                                                                
+ Usage: guidelines.py [OPTIONS] COMMAND [ARGS]...                               
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --help        <bool>  Show this message and exit.                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ───────────────────────────────────────────────────────────────────╮
+│ select    Guidelines for the study's designs, with the venue's checklist     │
+│           rule when a venue is known.                                        │
+│ items     An item-audit table to fill: one row per item, with empty state    │
+│           and location columns.                                              │
+│ designs   The study-design keys select accepts (manuscript-record.md's       │
+│           list), with what each covers.                                      │
+│ list      Every bundled guideline with its version, kind and designs.        │
+│ validate  Check guidelines.yaml against its schema and the shared design     │
+│           keys.                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

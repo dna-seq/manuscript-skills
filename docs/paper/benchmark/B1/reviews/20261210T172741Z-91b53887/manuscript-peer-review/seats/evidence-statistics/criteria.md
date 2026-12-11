@@ -1,0 +1,11 @@
+# Criteria (evidence-statistics + reproducibility), written before reading the manuscript
+
+C1. The design cannot answer the stated question: no appropriate comparison group, or a comparison group differing systematically (age, language background, severity, recruitment route) in ways that would produce the headline difference without adjustment or acknowledgement.
+C2. Causal or clinical-utility language (e.g. "causes", "leads to", "can be used to identify/diagnose") drawn from cross-sectional or observational associations, or diagnostic claims without accuracy at a stated threshold and validation outside the development sample.
+C3. Group differences claimed without a test of the difference itself (interaction), or many outcomes/subgroups tested without accounting for multiplicity, so that the significant pattern could be chance; effect sizes and uncertainty not reported for the claims carried.
+C4. Wrong unit of analysis (repeated utterances/items/sessions per participant treated as independent; nested data analysed as flat), or sample sizes inconsistent across abstract, methods, tables and figures, or exclusions/missing data unexplained.
+C5. Outcome measures (scores, indices, coding schemes, ratings) not defined with scale, direction and reliability (inter-rater agreement, blinding of coders to group), so that the measured outcome could reflect the coder or instrument rather than the participant.
+C6. Another group could not repeat the work: participant selection criteria, assessment protocols/versions, coding rules, thresholds and analysis software/models not stated, or the data/coded transcripts/analysis code not available or not archived, with constants and cut-offs set without stated reason.
+C7. A null or negative result interpreted as evidence of no difference/no effect without power or equivalence reasoning, or treated with less care than positive results.
+
+Coverage: every criterion C1–C7 has at least one finding (C1: EV-8, EV-13, EV-15; C2: EV-5, EV-6, EV-12, EV-20, EV-21; C3: EV-3, EV-4, EV-6, EV-7, EV-9; C4: EV-1, EV-2, EV-8, EV-10, EV-11, EV-17; C5: EV-12, EV-14, EV-16, EV-18, EV-22; C6: EV-9, EV-17, EV-18, EV-19; C7: EV-4, EV-5). No figure images were supplied (figures/index.md lists all as "no image"), so Figures 1–2 and S1–S10 were judged from legends and citing text only.

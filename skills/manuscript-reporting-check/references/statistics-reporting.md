@@ -52,7 +52,7 @@ location; never fill a gap with a value you inferred.
 ## Error bars and summaries
 
 - Table arithmetic (column totals, SEM against SD/√n) is checked by
-  `../../manuscript-integrity-check/scripts/number_check.py`; reuse its output rather than recomputing.
+  `../manuscript-integrity-check/scripts/number_check.py`; reuse its output rather than recomputing.
 - Say what every error bar and ± shows: **SD** (spread of the data), **SEM** (precision of a mean, which
   shrinks with n) or **CI** (with its level). An undefined ± is a gap.
 - Box plots: what the box, whiskers and points show. Medians with interquartile ranges for skewed data.

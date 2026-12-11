@@ -1,0 +1,4 @@
+# Sources read for the claims
+
+- **doi:10.1016/j.urolonc.2015.08.005** (R30): abstract, 1930 characters, in `reviews/20261210T185213Z-8a827457/manuscript-reference-check/sources/doi_10.1016_j.urolonc.2015.08.005.txt`
+

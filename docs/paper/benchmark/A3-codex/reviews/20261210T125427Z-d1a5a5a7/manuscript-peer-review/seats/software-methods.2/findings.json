@@ -1,0 +1,117 @@
+{
+  "findings": [
+    {
+      "id": "SW-1",
+      "seat": "software-methods",
+      "location": "Training and Inference (131)",
+      "quote": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "concern": "The split description leaves open which whole volumes or specimens reached early stopping and watershed tuning, and whether images from a specimen or time series can occur on both sides. A paired benchmark cannot be checked without knowing the experimental unit and disjointness.",
+      "claim": "Headline comparative accuracy on held-out data.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Give each fold's train, validation and test identifiers and group units, and regenerate scores on disjoint test units if the manifest shows overlap.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2"
+    },
+    {
+      "id": "SW-2",
+      "seat": "software-methods",
+      "location": "Results, Consistent performance gains (49)",
+      "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "concern": "The main text gives substantial configuration detail for Penumbria but does not establish parity for baseline preprocessing, validation tuning, postprocessing or allowed inference budget. An apparent architecture gain could arise from this asymmetry.",
+      "claim": "Largest accuracy gains over Cellpose-SAM and StarDist-3D.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Make the protocol and per-method settings explicit and show that the lead survives fair validation tuning and matched evaluation.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1"
+    },
+    {
+      "id": "SW-3",
+      "seat": "software-methods",
+      "location": "Results, Evaluation (45)",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "concern": "This score depends on the one-to-one matching rule and on whether counts are pooled or volume-level scores are averaged. A standard deviation across images cannot show reproducibility of the training or substantiate rank stability across folds.",
+      "claim": "Reported accuracy and high-threshold ranking.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Release the evaluator and fold-level paired scores, state what each plotted spread represents, and make the aggregation order explicit.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C2"
+    },
+    {
+      "id": "SW-4",
+      "seat": "software-methods",
+      "location": "Methods, Training and Inference (133)",
+      "quote": "We use eight-fold test-time augmentation (TTA) in 3D by rotating the image crop axially and radially and averaging predictions.",
+      "concern": "The benchmark does not isolate the effect of this inference ensemble and tuned watershed from the network itself. A compact distance-transform U-Net with the same postprocessing and inference settings would test whether the large pipeline is needed for the gain.",
+      "claim": "Architectural advantage attributed to Penumbria.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Run a matched simpler U-Net with the same targets, watershed and inference budget, or restrict conclusions to performance of the complete configured pipeline.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3"
+    },
+    {
+      "id": "SW-5",
+      "seat": "software-methods",
+      "location": "Methods, Scaled Grid GeoCaps Layer (123)",
+      "quote": "By providing sparse shape hints via a shallow MLP to random cells during 20% of training",
+      "concern": "Training-only label hints change the computation feeding the bottleneck. The described training schedule does not specify what occupies that input at validation and inference or whether the reported inference can run without any label-derived inputs.",
+      "claim": "Deployability of the final GeoCaps model on unlabeled data.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "Show training and inference forward passes, including exactly how the hint branch is disabled or replaced for validation and test.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5"
+    },
+    {
+      "id": "SW-6",
+      "seat": "software-methods",
+      "location": "Methods, Training and Inference (133)",
+      "quote": "We trained Penumbria with mixed precision on both the MPCDF Raven cluster (A100s) and a local RTX 4090 (GPU memory requirements depend on configuration and dataset)",
+      "concern": "Hardware names establish where training ran but give a user no estimate of the resources needed per volume for the advertised GPU workflow.",
+      "claim": "Practical and quick training on new data.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Give elapsed training and full-volume inference time and peak memory for a stated input size, including preprocessing, test-time augmentation and watershed.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "software-methods",
+      "location": "Methods, Training and Inference (131)",
+      "quote": "postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.",
+      "note": "The paper identifies the data role and tuning budget for the Penumbria postprocessor."
+    },
+    {
+      "seat": "software-methods",
+      "location": "Methods (91)",
+      "quote": "we treat this GPU-optimized pipeline as an auxiliary result",
+      "note": "The methods distinguish the acceleration variant from the main seed extraction pipeline."
+    }
+  ],
+  "report": {
+    "summary": "This work combines three-dimensional distance regression, a revised U-Net backbone and configurable seeded watershed. Evaluating several volumetric datasets using the same nominal folds is valuable. I cannot yet tell which part of the accuracy gain is attributable to the method rather than to configuration or evaluation choices, and the paper needs a reproducible benchmark protocol.",
+    "recommendations": [
+      {
+        "venue": "elife",
+        "recommendation": "major-revision",
+        "reason": "The main quantitative result depends on comparable baseline configurations and an auditable set of held-out volumes. A matched simple architecture would also make the architectural contribution interpretable.",
+        "rests_on": [
+          "SW-1",
+          "SW-2",
+          "SW-4"
+        ]
+      }
+    ]
+  }
+}

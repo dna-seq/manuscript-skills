@@ -1,0 +1,20 @@
+{
+  "given": "doi:10.1016/j.cell.2019.03.024",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "The full text is in PubMed Central (PMC6557167), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+  "free_urls": [
+    "https://europepmc.org/article/PMC/PMC6557167",
+    "http://www.cell.com/article/S0092867419302867/pdf",
+    "https://europepmc.org/articles/PMC6557167",
+    "https://europepmc.org/articles/PMC6557167?pdf=render",
+    "https://doi.org/10.1016/j.cell.2019.03.024"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

@@ -1,0 +1,118 @@
+{
+  "skill": "manuscript-policy-fit",
+  "findings": [
+    {
+      "id": "PF-1",
+      "category": "Ethics, privacy and scope",
+      "section": "Consent",
+      "quote": "Informed consent was obtained from the proband's parents.",
+      "summary": "Parental consent is stated but its publication scope is unspecified",
+      "detail": "The wording leaves open whether the parents authorized publication of the child's case history, genetic and family details, supplemental data and photograph. A rare presentation and pedigree can matter for recognition even with names removed.",
+      "action": "Confirm the documented scope of parental or guardian permission, including the photograph and supplementary material. State the actual permission for publication and whether any applicable assent process was followed. Withhold or trim material whose publication permission is unresolved.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Parental consent is stated but its publication scope is unspecified"
+        }
+      ]
+    },
+    {
+      "id": "PF-2",
+      "category": "Ethics, privacy and scope",
+      "section": "Methods, Enzyme Analysis",
+      "quote": "Aminoacylation activity of CARS1 was assayed in fibroblast lysates of the patient and a control cell line.",
+      "summary": "The institutional determination for human specimens and analysis is unstated",
+      "detail": "The human component includes patient fibroblasts and parental genetic testing. The manuscript does not establish whether the specimens were obtained in care or for the study, the basis for secondary use, the control line's provenance, or the institution's determination for the activities as performed.",
+      "action": "Confirm provenance and the existing determination with the responsible institution or institutions. Report the approving body and identifier if applicable, or the documented exemption or outside-scope determination if that was the outcome.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The institutional determination for human specimens and analysis is unstated"
+        }
+      ]
+    },
+    {
+      "id": "PF-3",
+      "category": "Ethics, privacy and scope",
+      "section": "Results, Variant Data",
+      "quote": "The proband's brother, who has cryptorchidism and refractory eye anomalies, has not yet undergone genetic analysis",
+      "summary": "The pedigree and case narrative expose health details about a relative",
+      "detail": "The draft discloses a sibling's distinctive clinical features without a genetic result that clarifies the proband's diagnosis. Permission to publish the proband's case does not establish the scope of permission for this disclosure or release of parental genetic results.",
+      "action": "Confirm the authorization and relevance of each relative's information. Minimize sibling detail and retain only the family information needed to show segregation if broader disclosure is unnecessary or permission is unresolved.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The pedigree and case narrative expose health details about a relative"
+        }
+      ]
+    },
+    {
+      "id": "PF-4",
+      "category": "Ethics, privacy and scope",
+      "section": "Results, Figure 1B and Clinical Data",
+      "quote": "Photograph showing brittle hair phenotype of the proband.",
+      "summary": "The photograph needs an identifiability review alongside the clinical details",
+      "detail": "Only the legend was supplied. The age and calendar timing, ancestry, unusual phenotype and family information create a concrete reason to inspect the actual image and supplement as a set.",
+      "action": "Inspect the original and the proposed upload for face, metadata and unnecessary identifying details. Use the least identifying view that preserves the hair finding, with the appropriate confirmed permission.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The photograph needs an identifiability review alongside the clinical details"
+        }
+      ]
+    },
+    {
+      "id": "PF-5",
+      "category": "Reporting and availability",
+      "section": "Back matter",
+      "looked_in": [
+        "Consent",
+        "Supporting information",
+        "back matter"
+      ],
+      "summary": "Data access terms for the case and assay evidence are unspecified",
+      "detail": "The draft gives no availability statement. Case-level sequencing and clinical files can carry identification and consent constraints, while assay measurements can have a different sharing route.",
+      "action": "State the access limits and their factual basis for case-level records. Identify what assay data and other supporting material can be shared and the permitted access route.",
+      "severity": "major",
+      "stage": "final",
+      "decision": true,
+      "quote": null,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Data access terms for the case and assay evidence are unspecified"
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Current Clinical Report consent, oversight, and data requirements",
+      "why": "The journal is absent from the installed catalogue and the benchmark limits outside reads to the plugin and permitted literature checks.",
+      "leaves_open": "Exact editorial wording, article-specific forms, and any journal exceptions."
+    },
+    {
+      "check": "Actual authorization, institutional determination and identifiability of the upload",
+      "why": "No consent record, determination, photograph, pedigree artwork or clinical supplement was provided.",
+      "leaves_open": "Scope of authorized publication and the actual content of the missing artifacts."
+    }
+  ],
+  "changes": []
+}

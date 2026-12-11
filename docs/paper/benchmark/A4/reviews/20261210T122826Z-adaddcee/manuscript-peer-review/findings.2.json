@@ -1,0 +1,434 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Claims and evidence",
+      "section": "Abstract; Results, Determinants of cfRNA profile variation; Methods, Variance partition analysis",
+      "quote": "while the donor phenotype accounted for only a negligible fraction of the total variance",
+      "summary": "'Phenotype explains a negligible share' comes from a model where phenotype cannot win.",
+      "detail": "The pooled variance partition fits Dataset, protocol category and a three-class phenotype together as random effects; phenotype is nested in Dataset, the classes pool unrelated diseases, the fit includes the cfDNA and ENCODE libraries, and the figure reports the genome-wide median, which is near zero even for a real signal carried by a few hundred genes. Raised by Referee 1 (major concern 1), Referee 2 (major concern 1) and Referee 3 (major concern 2). This needs reanalysis of data the authors hold: a plasma-only fit, a variance partition inside each dataset with two or more phenotypes using its own disease labels, and the upper tail of the phenotype distribution (genes where phenotype explains more than 10%). The cheaper alternative is to narrow the Abstract to 'phenotype, as three pooled classes, explained little of the variance across datasets'. (EV-1, EV-3, SK-1, FP-2, FP-3)",
+      "action": "Either narrow the Abstract and Results to what the pooled model shows, or add plasma-only and within-dataset variance partitions with the upper tail reported.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Narrow the Abstract and Results to say that phenotype, coded as three pooled classes, explained little variance in the pooled model.",
+        "Add a plasma-only fit and within-dataset variance partitions with each study's own labels, and report the genes where phenotype explains more than 10%."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "'Phenotype explains a negligible share' comes from a model where phenotype cannot win."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Claims and evidence",
+      "section": "Results, Determinants of cfRNA profile variation; Recommendations; Discussion",
+      "quote": "we have compiled our main quality metrics into a comprehensive figure that scores methodologies according to their performance",
+      "summary": "No positive control shows the pipeline can see biology that is known to be there.",
+      "detail": "The paper never shows that its reprocessing recovers a signal the field knows is in plasma cfRNA (donor sex through XIST and RPS4Y1, placental transcripts in the pregnancy cohorts, or a published within-study signature such as the Moufarrej preeclampsia genes), and the protocol benchmark scores only composition proxies, so it answers 'which protocol gives diverse, spliced libraries' rather than 'which supports biomarker discovery'. Raised by Referee 1 (major concern 2), Referee 2 (major concern 7) and Referee 3 (major concerns 1 and 8). Computing the variance explained by donor sex in the same model, and testing whether one published signature is recovered, is a reanalysis of existing data; without it, the conclusion that technical noise masks phenotype cannot be told from a modelling choice. (EV-2, FP-1, SK-7, FP-14)",
+      "action": "Either add a positive control (donor sex in the same model; one published signature recovered per dataset), or say in the Discussion that no positive control was run and narrow 'masking' to 'exceeding in the pooled analysis'.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Add donor sex and one published within-study signature as positive controls, per dataset and per protocol.",
+        "State that no positive control was run and narrow the Discussion's masking claim to the pooled analysis."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "No positive control shows the pipeline can see biology that is known to be there."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Claims and evidence",
+      "section": "Abstract; Results, Determinants of cfRNA profile variation",
+      "quote": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues",
+      "summary": "The tissue comparison is read by eye from a joint PCA.",
+      "detail": "The comparison sets variation pooled across many laboratories against ENCODE's 29 tissues from 4 people under one protocol, on PC1 and PC2 of a PCA whose axes the cfRNA and cfDNA samples set; the sentence speaks of gDNA-free datasets but cites the all-datasets panel (Fig. 5A), and no dispersion statistic is given. Raised by all three referees (Referee 1 major concern 3, Referee 2 major concern 3, Referee 3 major concern 3). A dispersion measure on a common gene set (pairwise correlation distances within datasets, between datasets and between tissues) is a short reanalysis; narrowing the Abstract sentence is the alternative. (EV-4, SK-3, FP-4)",
+      "action": "Either compute within-dataset, between-dataset and between-tissue dispersion on a common gene set and cite the gDNA-free panel, or narrow the Abstract to 'cfRNA libraries spread more widely than the ENCODE tissue panel in a joint PCA'.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Add a dispersion statistic for within-dataset, between-dataset and between-tissue variation and keep the claim if it holds.",
+        "Narrow the Abstract and Results to what the joint PCA shows."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The tissue comparison is read by eye from a joint PCA."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Claims and evidence",
+      "section": "Discussion; Methods, Batch effect correction by linear modeling",
+      "quote": "these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery",
+      "summary": "'The only reliable path' rests on one two-covariate correction.",
+      "detail": "The paper already says more advanced batch correction was not evaluated, but keeps the categorical conclusion. The one correction tried regresses NG80 and FSR with no dataset term and is judged by whether phenotypes separate in a cross-study PCA, which measures how well the technical covariates were removed. Raised by Referee 1 (major concern 9), Referee 2 (major concern 9) and Referee 3 (minor concerns). Narrowing the sentence is a text fix; a within-dataset test of phenotype separation, or one standard method such as ComBat-seq or RUV, is the analysis alternative. (EV-10, SK-9, FP-15)",
+      "action": "Either write 'regressing out NG80 and FSR did not restore phenotype separation' and drop 'the only reliable path', or add a within-dataset or dataset-corrected test of phenotype separation.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Narrow the Discussion to the correction actually tested.",
+        "Add a within-dataset or dataset-corrected test of phenotype separation, with one standard batch-correction method."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "'The only reliable path' rests on one two-covariate correction."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Claims and evidence",
+      "section": "Results, Recommendations for cfRNA-Seq studies; Figure 6",
+      "quote": "We recommend exome capture based (EB) workflows for studies focusing on known protein-coding genes",
+      "summary": "The protocol recommendations treat a few laboratories as protocols.",
+      "detail": "The paper says the three exome-capture datasets share one workflow and that oligo-dT has one dataset, but it does not give the number of independent laboratories per protocol category, summarises metrics per sample rather than per dataset, and leaves unused the within-laboratory contrast the data hold (Giráldez standard against phospho-RNA-Seq). Raised by Referee 1 (major concern 7) and Referee 2 (major concern 4). (EV-5, SK-4)",
+      "action": "Give the number of datasets and laboratories per category beside each recommendation, summarise Fig. 3 and Fig. 6 per dataset, and word the recommendations as observations about those laboratories' workflows; use the Giráldez contrast where it applies.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Reword the recommendations as observations from the named laboratories, with dataset-level summaries.",
+        "Keep protocol-level recommendations and add the within-laboratory contrast and per-dataset spread that support them."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The protocol recommendations treat a few laboratories as protocols."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Claims and evidence",
+      "section": "Results, Genomic DNA contamination; Recommendations; Figure 1A legend",
+      "quote": "Rigorous DNase treatment, not the choice of enrichment chemistry",
+      "summary": "DNase and capture cannot be told apart in these data, yet the paper names DNase as the cause.",
+      "detail": "Every exome-capture dataset is treated as DNase-treated, Toden by inference; the paper flags that inference but still states the attribution as a finding, does not estimate how far capture of only exon-overlapping gDNA would cut the gDNA fraction by itself, and gives no per-dataset FSR or antisense fraction for the three capture datasets. Raised by Referee 1 (major concern 5), Referee 2 (major concern 6) and Referee 3 (major concern 5). (EV-6, SK-6, FP-7)",
+      "action": "Either confirm Toden's DNase step with its authors and show per-dataset FSR and antisense fractions for the capture datasets, or word the attribution as a reasoned expectation rather than a finding.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Reword the DNase attribution as an expectation and say that DNase and capture are collinear in these data.",
+        "Confirm Toden's DNase step with its authors and add per-dataset FSR and antisense fractions for the capture datasets."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "DNase and capture cannot be told apart in these data, yet the paper names DNase as the cause."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Claims and evidence",
+      "section": "Results, Recommendations for cfRNA-Seq studies; Methods, Flomics cfRNA-Seq library preparation",
+      "quote": "Our analysis suggests double DNase treatment as a highly effective approach",
+      "summary": "The double-DNase recommendation rests on the authors' own single dataset.",
+      "detail": "The text never names which datasets used double DNase; the only one identifiable is the Flomics set (bovine DNase I and HL-dsDNase), so the step is aliased with one laboratory, kit, cohort and centrifugation protocol. Raised by Referee 1 (major concern 6), Referee 2 (major concern 5) and Referee 3 (major concern 7). A single-versus-double DNase comparison on the same plasma would settle it; naming the datasets and saying the double-DNase observation comes from the authors' own workflow is a text fix. (EV-7, SK-5, FP-12)",
+      "action": "List which datasets used single or double DNase; either add a same-plasma comparison, or say the observation comes from one in-house dataset.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Name the datasets per DNase scheme and say the double-DNase observation comes from the authors' one in-house dataset.",
+        "Run single and double DNase on the same plasma in one laboratory and report the comparison."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The double-DNase recommendation rests on the authors' own single dataset."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Methods and reproducibility",
+      "section": "Results, Genomic DNA contamination; Results, Determinants of cfRNA profile variation",
+      "quote": "Since only RNA-derived fragments are expected to span splice junctions, FSR is inversely correlated with the level of gDNA contamination.",
+      "summary": "FSR, the gDNA measure, may also track fragment length and biotype mix.",
+      "detail": "The paper adds the exonic fraction and strandedness as checks, which answers part of this, but FSR is not normalised for effective fragment or read length, which differ widely between datasets, and the variance and PCA attribution to gDNA rests on FSR alone. Raised by Referee 1 (major concern 4) and Referee 3 (major concern 4). (EV-8, FP-6)",
+      "action": "Recompute FSR on multi-exon protein-coding genes at a common read length, check it against a splicing-independent readout (intergenic fraction, antisense fraction), and repeat the variance attribution with that readout; or call the variable 'FSR' rather than 'gDNA contamination' in the variance results.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Validate FSR against a splicing-independent gDNA readout and repeat the variance attribution with it.",
+        "Name the variable FSR in the variance results and state its dependence on fragment length as a limitation."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "FSR, the gDNA measure, may also track fragment length and biotype mix."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Methods and reproducibility",
+      "section": "Results, Impact of protocol on cfRNA library diversity; Methods, RNA library diversity analysis",
+      "quote": "providing a faithful proxy to a library’s information content",
+      "summary": "NG80 is not validated as information content, and its counts are unclear.",
+      "detail": "NG80 is maximal for gDNA, driven by srpRNA, computed on counts with no common depth, and defined on deduplicated reads although the Salmon counts in nf-core/rnaseq come from the transcriptome BAM; yet it is called 'a faithful proxy to a library's information content', 'the primary driver' of variation, and sets the Fig. 6 ranking. Raised by Referee 2 (major concern 2) and Referee 3 (major concern 6), with Referee 1's minor concern on deduplication. (FP-8, SK-2, EV-17, FP-9)",
+      "action": "State which counts NG80 uses; recompute it at a common subsampled depth and show it tracks a measure a biomarker study needs (protein-coding genes detected, replicate reproducibility in the Chalasani and Toden replicates); call NG80 and FSR descriptors of the profile rather than drivers.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Validate NG80 at a common depth against detected protein-coding genes and replicate reproducibility.",
+        "Describe NG80 as a composition summary, stop calling it information content or a driver, and say which counts it uses."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "NG80 is not validated as information content, and its counts are unclear."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Methods and reproducibility",
+      "section": "Figure 6 legend; Results, Genomic DNA contamination",
+      "quote": "High-quality libraries are defined as those exhibiting an NG80 of more than 1,000 and an FSR greater than 20%",
+      "summary": "The gDNA-free and high-quality thresholds have no source or sensitivity analysis.",
+      "detail": "The gDNA-free filter uses a batch median FSR above 10%, Fig. 6 a per-library FSR above 20% with NG80 above 1,000; with WRR libraries at a median NG80 near 261, the 1,000 cut-off largely decides the ranking. Raised by Referee 1 (major concern 8) and Referee 2 (major concern 8). The integrity check of this run raised the same point. (EV-9, SK-8)",
+      "action": "Give the source of each cut-off and recompute Fig. 6 at neighbouring values (FSR 10/20/30%, NG80 500/1,000/2,000), or with NG80 computed without rRNA and srpRNA genes.",
+      "severity": "major",
+      "stage": "now",
+      "decision": false,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The gDNA-free and high-quality thresholds have no source or sensitivity analysis."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Claims and evidence",
+      "section": "Results, Determinants of cfRNA profile variation; Recommendations",
+      "quote": "we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length",
+      "summary": "The microbial cross-mapping test is too coarse for the claim it carries.",
+      "detail": "A whole-transcriptome Pearson r on log counts stays high when a subset of genes shifts, and the drop below 100 bp (median r 0.61) is explained by misclassification without a test, which the Recommendations then generalise to 'regardless of fragment length'. Raised by Referee 1 (minor concerns) and Referee 3 (minor concerns). (EV-11, FP-17, EV-12)",
+      "action": "Report per sample the number of genes changing more than two-fold after filtering (on expressed genes), break the removed reads in short-fragment samples into unclassified and microbial, and restrict the robustness claim to EFL of at least 100 bp unless that breakdown supports it.",
+      "severity": "minor",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Restrict the robustness claim to fragments of at least 100 bp.",
+        "Add the per-gene fold-change count and the breakdown of removed reads, and keep the claim if they support it."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The microbial cross-mapping test is too coarse for the claim it carries."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Methods and reproducibility",
+      "section": "Methods; Results, The cellular origin of cfRNA; Recommendations",
+      "quote": "All Kraken2 parameters were set to default.",
+      "summary": "Four smaller substance points the text can absorb.",
+      "detail": "Kraken2 at default confidence and with no blanks reported cannot yet give levels of microbial RNA (Referee 3); the Reggiardo erythrocyte signal may reflect oligo-dT priming rather than haemolysis (Referee 3); the paper does not say why depletion workflows such as Larson et al. 2021 (https://doi.org/10.1038/s41467-021-22444-1) are absent while recommending depletion (Referee 3); and TPM inflates short abundant RNAs in the biotype fractions, which NG80 computes from counts (Referee 3). (FP-10, FP-11, FP-13, FP-16)",
+      "action": "Add the Kraken2 confidence and blank limitation, name priming bias as an alternative for Reggiardo, state that depletion and affinity-capture workflows are outside the benchmark and why, and show count-based biotype fractions beside the TPM ones.",
+      "severity": "minor",
+      "stage": "now",
+      "decision": false,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Four smaller substance points the text can absorb."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Finally, we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes",
+      "summary": "The Abstract says 'we demonstrate ... jeopardizing' where the Results say 'could'.",
+      "detail": "The Results word the consequence of confounding as a possibility, which is what the data show; the Abstract upgrades it. Raised by Referee 2 (minor concern). (SK-10)",
+      "action": "Write 'we find that pre-analytical factors are often confounded with phenotype, which can bias biomarker discovery'.",
+      "severity": "minor",
+      "stage": "writing",
+      "decision": false,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The Abstract says 'we demonstrate ... jeopardizing' where the Results say 'could'."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "Writing and clarity",
+      "section": "Results, Determinants of cfRNA profile variation",
+      "quote": "after computationally removing every read classified as non-human by Kraken2",
+      "summary": "The methods say two different things about unclassified reads.",
+      "detail": "One referee read the cross-mapping test as keeping Kraken2-unclassified reads; the Methods say fl-KrakenBAM extracts human-classified reads, but the Results say 'removing every read classified as non-human', which reads the other way. The concern rests on a misreading the wording invites. (SK-12)",
+      "action": "Say in the Results which reads were kept: those Kraken2 classified as human, with unclassified reads removed.",
+      "severity": "minor",
+      "stage": "writing",
+      "decision": false,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The methods say two different things about unclassified reads."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Dataset and sample inclusion criteria; Results, Impact of protocol on cfRNA library diversity",
+      "quote": "We systematically included cfRNA-Seq datasets published prior to February 2024",
+      "summary": "The dataset search and the reference-set selection are not described.",
+      "detail": "The Methods give no search sources, terms or date and no list of datasets found but left out, and do not say how the 100 ENCODE and 90 Wei libraries were chosen, though they are the comparators for the tissue and FSR claims. Raised by Referee 1 (minor concerns). 'Mathematically bounded' and 'R=-1' for NG80 against the Gini index need correcting too (Referee 1). (EV-13, EV-14, EV-18)",
+      "action": "Add the search and a table of candidate datasets with reasons for exclusion, the selection rule and accessions of the ENCODE and Wei libraries, and the type and unrounded value of the NG80-Gini correlation.",
+      "severity": "minor",
+      "stage": "writing",
+      "decision": false,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The dataset search and the reference-set selection are not described."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Numbers and statistics",
+      "section": "Results, Confounding pre-analytical factors; Methods, Batch effect correction by linear modeling",
+      "quote": "including healthy controls (N=979), various cancers (N=739), and non-cancer diseases (N=572)",
+      "summary": "Which libraries are plasma, and which counts include tissue and cfDNA, is unclear.",
+      "detail": "The phenotype counts (979 + 739 + 572 + 66 unknown = 2,356) include the cfDNA and tissue libraries, and the paper does not say which Ibarra batches (plasma, serum, buffy coat) enter the gDNA-free set, the deconvolution and the tissue comparison. Raised by Referee 1 and Referee 3. This belongs to the integrity check, which found the same from the authors' repository: the 979 healthy controls include the 100 ENCODE tissue samples and 8 preterm deliveries, and 87 serum and 28 buffy-coat libraries sit in the plasma set. (FP-5, EV-19)",
+      "action": "See the integrity check: recount the healthy and plasma subsets, add a sample-flow table, and state which batches each analysis uses.",
+      "severity": "major",
+      "stage": "now",
+      "decision": false,
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Which libraries are plasma, and which counts include tissue and cfDNA, is unclear."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "References",
+      "section": "Discussion",
+      "quote": "We show for the first time on a large scale that human gDNA contamination of cfRNA creates strong biases",
+      "summary": "Two priority sentences are not set against Verwilt et al. 2020.",
+      "detail": "'We show for the first time on a large scale' and 'ours is the first' limit priority to scale but do not say what the paper adds to Verwilt et al. 2020 (https://doi.org/10.1073/pnas.2001675117), which showed DNA contamination biases extracellular RNA-seq. Raised by Referee 2 (minor concern). The reference check handles priority claims. (SK-11)",
+      "action": "Drop 'for the first time' and say what this study adds: scale across 15 studies, uniform processing, FSR as a reportable proxy.",
+      "severity": "minor",
+      "stage": "writing",
+      "decision": false,
+      "owner": "manuscript-reference-check",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Two priority sentences are not set against Verwilt et al. 2020."
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Primary and secondary bioinformatics analysis",
+      "quote": "pipeline (version 3.8.1",
+      "summary": "The pipeline version in the Methods differs from the cited release.",
+      "detail": "The Methods give nf-core/rnaseq 3.8.1 and reference 31 is v3.18.0; the deduplication and Salmon-input options are not stated. Raised by Referee 1 and Referee 3; the integrity check found the same. (EV-16, FP-18)",
+      "action": "Cite the release actually run and state the options that control deduplication and the Salmon input.",
+      "severity": "minor",
+      "stage": "now",
+      "decision": false,
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The pipeline version in the Methods differs from the cited release."
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "category": "Reporting and availability",
+      "section": "Methods; Code availability",
+      "quote": "The full analysis script is available in the project’s GitHub repository ([https://github.com/Flomics/fl-cfRNAmeta/blob/dev/src/correlation_analysis.R]",
+      "summary": "Code on a moving branch, tool versions and seeds not stated.",
+      "detail": "The scripts are linked on the dev branch with no tag or archive, and STAR, Salmon, samtools, umi-tools, RSeQC, limma, scikit-learn and the deconvolution code have no versions, nor the t-SNE a seed. Raised by Referee 1 (minor concern); it waits until the code is final. (EV-15)",
+      "action": "Tag and archive a release with a DOI, and add a table of tool versions and seeds.",
+      "severity": "minor",
+      "stage": "final",
+      "decision": false,
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Code on a moving branch, tool versions and seeds not stated."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Kraken2-unclassified reads stay in the filtered quantification (Referee 2).",
+      "why": "The Methods say fl-KrakenBAM extracts human-classified reads, so unclassified reads are removed; the point survives only as the wording problem in PR-14."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "eLife's guidelines for reviewers",
+      "why": "This benchmark run may not open elifesciences.org, so eLife's reviewer form was not read; the referees used the panel's scale.",
+      "leaves_open": "How eLife's own form would frame the recommendations (an assessment of significance and strength of evidence)."
+    },
+    {
+      "check": "Figures and supplementary material",
+      "why": "Only figure captions exist; the figure images, Supplementary tables 1-3 and the Supplementary Figures PDF were not supplied.",
+      "leaves_open": "Whether the panels show what the text says; the referees judged figure-level statements from legends and text."
+    },
+    {
+      "check": "Independent second model",
+      "why": "All seats ran on one model (Claude Opus 5.5); no other model was chosen for this project.",
+      "leaves_open": "Blind spots the panel shares."
+    }
+  ],
+  "changes": []
+}

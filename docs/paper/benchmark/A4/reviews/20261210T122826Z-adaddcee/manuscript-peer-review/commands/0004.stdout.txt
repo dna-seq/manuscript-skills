@@ -1,0 +1,21 @@
+{
+  "workspace": "docs/paper/benchmark/A4/reviews/20261210T122826Z-adaddcee/manuscript-peer-review/defender",
+  "brief": "docs/paper/benchmark/A4/reviews/20261210T122826Z-adaddcee/manuscript-peer-review/briefs/defender.md",
+  "findings_to_answer": 49,
+  "ids": "docs/paper/benchmark/A4/reviews/20261210T122826Z-adaddcee/manuscript-peer-review/defence-ids.json",
+  "dropped_before_defence": {},
+  "files": [
+    "manuscript.md",
+    "figures/index.md",
+    "findings-to-answer.json"
+  ],
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 5 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 6 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

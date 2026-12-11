@@ -1,0 +1,16 @@
+{
+  "given": "arxiv:2406.16993",
+  "kind": "arxiv",
+  "scope": "abstract",
+  "via": "arxiv:abstract",
+  "cache_file": null,
+  "reason": "arXiv has no HTML full text for this paper, so only the abstract was read.",
+  "free_urls": [
+    "https://arxiv.org/pdf/2406.16993"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

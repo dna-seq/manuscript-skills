@@ -1,0 +1,457 @@
+groups:
+  split:
+    findings:
+    - SW-1
+    - SK-3
+    - FP-6
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  parity:
+    findings:
+    - SW-5
+    - SK-2
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  platy:
+    findings:
+    - SW-6
+    - FP-1
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  scoring:
+    findings:
+    - SW-9
+    - SK-4
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    placement: methods
+  star:
+    findings:
+    - SW-7
+    - SK-5
+    - FP-3
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  grid:
+    findings:
+    - FP-7
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    placement: methods
+  spread:
+    findings:
+    - SW-10
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  scope:
+    findings:
+    - SW-21
+    - SK-1
+    - FP-2
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  base:
+    findings:
+    - SW-8
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  optics:
+    findings:
+    - SW-12
+    - SK-6
+    - FP-4
+    severity: major
+    stage: now
+    route: author-required
+    cost: new-data
+    triage: substance
+  zab:
+    findings:
+    - SW-13
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  sgg:
+    findings:
+    - SW-14
+    - SK-7
+    - FP-8
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  hint:
+    findings:
+    - SK-8
+    - SW-23
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    placement: methods
+  frn:
+    findings:
+    - SW-15
+    - SK-9
+    severity: major
+    stage: now
+    route: author-required
+    cost: reanalysis
+    triage: substance
+  surface:
+    findings:
+    - SW-11
+    - SK-10
+    - FP-5
+    severity: major
+    stage: now
+    route: author-required
+    cost: new-data
+    triage: substance
+  fourier:
+    findings:
+    - SW-16
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    placement: methods
+  watershed:
+    findings:
+    - SW-17
+    - SW-25
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    placement: methods
+  tta:
+    findings:
+    - SW-24
+    severity: optional
+    stage: writing
+    route: fixable-in-text
+    cost: text
+    triage: misread-risk
+    placement: methods
+  gpu:
+    findings:
+    - SK-11
+    - SW-20
+    severity: major
+    stage: writing
+    route: fixable-in-text
+    cost: text
+    triage: misread-risk
+    placement: with-claim
+  timing:
+    findings:
+    - SW-19
+    - FP-9
+    severity: optional
+    stage: writing
+    route: fixable-in-text
+    cost: text
+    triage: misread-risk
+    placement: with-claim
+  headline:
+    findings:
+    - SK-14
+    - SK-17
+    severity: optional
+    stage: writing
+    route: fixable-in-text
+    cost: text
+    triage: misread-risk
+    placement: with-claim
+  priority:
+    findings:
+    - SK-12
+    - SK-13
+    severity: optional
+    stage: writing
+    route: fixable-in-text
+    cost: text
+    triage: misread-risk
+    placement: with-claim
+  count:
+    findings:
+    - SW-2
+    - SK-16
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    hand_to: manuscript-integrity-check
+    placement: methods
+  access:
+    findings:
+    - SW-4
+    - SW-3
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    hand_to: manuscript-integrity-check
+    placement: methods
+  annotation:
+    findings:
+    - SW-22
+    severity: major
+    stage: now
+    route: fixable-in-text
+    cost: text
+    triage: substance
+    placement: methods
+  code:
+    findings:
+    - SW-18
+    severity: optional
+    stage: final
+    route: fixable-in-text
+    cost: text
+    triage: polish
+    hand_to: manuscript-integrity-check
+    placement: methods
+findings:
+  SW-1:
+    verdict: confirmed
+  SK-3:
+    verdict: confirmed
+  FP-6:
+    verdict: confirmed
+  SW-5:
+    verdict: confirmed
+  SK-2:
+    verdict: confirmed
+    concern: The supplied text does not establish how comparators were selected on
+      validation data, how test data were excluded from that choice, or whether the
+      reported lead persists under comparable tuning opportunities.
+    change_my_mind: Document the matched validation settings, train–validation–test
+      boundaries and whether rankings persist under comparable tuning.
+  SW-6:
+    verdict: confirmed
+    concern: The fine-tuning reruns lack configurations, folds, seeds, and paired
+      scores, leaving the frequency of the failure and its dependence on the release
+      or training regime unresolved.
+    change_my_mind: Report Platy-CBG fold-wise fine-tuned and zero-shot scores and
+      the settings used for each rerun.
+  FP-1:
+    verdict: confirmed
+    concern: The Platy-CBG ranking remains untested against the earlier Cellpose release
+      under matched folds and scoring, and paired fine-tuned and zero-shot results
+      with exact settings are unavailable.
+    change_my_mind: Report the exact Cellpose release and mode and give paired fine-tuned
+      and zero-shot Platy-CBG scores.
+  SW-9:
+    verdict: confirmed
+    concern: Independent scoring still requires the matching rule, empty-volume handling,
+      and how images and folds are pooled for each threshold and the final averages.
+    change_my_mind: Give the assignment rule and how empty images and multiple folds
+      contribute to the headline score.
+  SK-4:
+    verdict: confirmed
+    concern: The one-to-one matching rule, handling of empty volumes, and pooling
+      order across images and folds remain unspecified.
+    change_my_mind: State the matching algorithm, empty-volume score and pooling order
+      across images and folds.
+  SW-7:
+    verdict: confirmed
+  SK-5:
+    verdict: confirmed
+  FP-3:
+    verdict: downgraded
+    narrowed: true
+    concern: The Discussion describes downsampling the input image. The axes, output
+      prediction-grid stride and final scored resolution remain unspecified, along
+      with evidence that the high-IoU deficit persists at a feasible finer setting.
+    change_my_mind: Specify the fourfold input downsampling by axis independently
+      of prediction-grid stride, and compare a feasible finer setting if attributing
+      the accuracy gap to representation.
+    verdict_evidence: Discussion (73) explicitly says “downsampling the image by a
+      factor of 4.” This settles the input-versus-grid question as written but does
+      not state the axes, the corresponding output prediction grid or matched finer-setting
+      performance.
+  FP-7:
+    verdict: confirmed
+    concern: The manuscript does not identify a common scoring grid, final mask resampling
+      rules for all methods, or whether evaluation used the same reference labels.
+    change_my_mind: Specify one native scoring grid and resampling rule for reference
+      masks and every prediction.
+  SW-10:
+    verdict: confirmed
+  SW-21:
+    verdict: confirmed
+  SK-1:
+    verdict: downgraded
+    narrowed: true
+    concern: Four selected datasets and two baseline families, including a zero-shot
+      Cellpose-SAM run on Platy-CBG, leave field-wide standing untested.
+    change_my_mind: Restrict the ranking to the tested datasets and versions or add
+      a matched comparison with the closest available 3D alternatives.
+    verdict_evidence: Results (55) explicitly report the Platy-CBG zero-shot result.
+      The broader concern survives in narrower form because the Abstract claims state-of-the-art
+      accuracy and Results (49) name only two baseline families.
+  FP-2:
+    verdict: confirmed
+  SW-8:
+    verdict: confirmed
+  SW-12:
+    verdict: confirmed
+  SK-6:
+    verdict: confirmed
+  FP-4:
+    verdict: confirmed
+  SW-13:
+    verdict: confirmed
+    concern: The exact FRN and dropout settings, matched fold and seed counts, and
+      paired scores needed to assess the size and recurrence of the gain are missing.
+    change_my_mind: Give matched fold scores and specify whether phase, FRN and spectral
+      dropout settings were held constant.
+  SW-14:
+    verdict: confirmed
+    concern: The joint SGG-plus-hints result lacks a stated metric, run counts, paired
+      variation, an SGG-only control, and split errors stratified by object size.
+    change_my_mind: Define the metric and variance for the joint estimate and compare
+      a routing-only condition and rates of splits by size.
+  SK-7:
+    verdict: confirmed
+  FP-8:
+    verdict: confirmed
+  SK-8:
+    verdict: downgraded
+    narrowed: true
+    severity: optional
+    concern: The text places label hints in training and describes tiled prediction
+      from images. An explicit statement of which hint input is disabled during validation,
+      tuning and test would make the evaluation boundary auditable.
+    change_my_mind: Document the image-only evaluation path and the configuration
+      that disables the hint input.
+    verdict_evidence: The training description (123) specifies random cell hints “during
+      20% of training”; the inference description (133) gives the tiled image path.
+      No text indicates that labels reached test inputs. A wiring and reporting gap
+      remains.
+  SW-23:
+    verdict: confirmed
+    concern: Exact strides, dilation, alignment, routing updates and iterations, the
+      heatmap-to-hint injection procedure, and the denominator for 20% of training
+      remain unspecified.
+    change_my_mind: Specify the routing and grid settings, heatmap injection procedure
+      and denominator for the 20% rate.
+  SW-15:
+    verdict: confirmed
+  SK-9:
+    verdict: confirmed
+  SW-11:
+    verdict: confirmed
+  SK-10:
+    verdict: confirmed
+  FP-5:
+    verdict: confirmed
+  SW-16:
+    verdict: confirmed
+    concern: The exact basis and grid conventions, inverse transform and treatment
+      of real-valuedness, spectral dropout probability, and mode selection procedure
+      and split remain unspecified.
+    change_my_mind: Give the basis and indexing, Fourier grid and inverse output rule,
+      dropout rate and selection protocol.
+  SW-17:
+    verdict: confirmed
+    concern: The objective, aggregation, search space, sampler, seed, selected settings
+      and per-run seed route remain unspecified, along with exact marker extraction,
+      confidence computation, and connectivity.
+    change_my_mind: Give the Optuna objective, search ranges, sampler and winning
+      parameters for each inference mode.
+  SW-25:
+    verdict: confirmed
+  SW-24:
+    verdict: confirmed
+  SK-11:
+    verdict: confirmed
+    concern: The abstract leaves the alternative seed method unstated, and the supplied
+      text does not quantify the accuracy of the fully GPU-based route against the
+      main benchmark.
+    change_my_mind: Identify the auxiliary GPU mode alongside the benchmark and report
+      its paired results separately.
+  SW-20:
+    verdict: confirmed
+    concern: The abstract leaves the seed-route distinction implicit, and the supplied
+      text gives no explicit route assignment for each headline score or paired GPU
+      operating points, accuracy results, and run counts.
+    change_my_mind: Connect the abstract to the correct inference mode and put the
+      auxiliary comparison where a reader can find it.
+    severity: optional
+  SW-19:
+    verdict: confirmed
+  FP-9:
+    verdict: confirmed
+  SK-14:
+    verdict: confirmed
+    concern: The Introduction previews the 38% gain without naming the Mouse Skull
+      dataset, the Cellpose-SAM baseline or the threshold-averaging step behind it.
+    change_my_mind: Put the dataset, comparator and metric behind the numerical preview
+      in Results.
+    verdict_evidence: Results (45 and 49) resolve the setup and pinpoint the 38.1%
+      lead. In the Introduction (17) the number appears without that context.
+  SK-17:
+    verdict: refuted
+    triage: misread-risk
+    verdict_evidence: Results (45 and 49) give the averaging method and identify Mouse
+      Skull, 0.732 and 38.1% over Cellpose-SAM. Bring that context nearer the abstract
+      maximum.
+  SK-12:
+    verdict: confirmed
+  SK-13:
+    verdict: confirmed
+    concern: The claimed priority for a modular learnable Zernike phase mask lacks
+      a bounded comparison with earlier deep imaging pipelines.
+    change_my_mind: Describe the specific 3D adaptation, or delimit the related literature
+      supporting the priority statement.
+  SW-2:
+    verdict: confirmed
+  SK-16:
+    verdict: confirmed
+    severity: optional
+  SW-4:
+    verdict: confirmed
+  SW-3:
+    verdict: confirmed
+  SW-22:
+    verdict: confirmed
+  SW-18:
+    verdict: confirmed

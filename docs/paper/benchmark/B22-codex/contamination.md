@@ -1,0 +1,1 @@
+I have no independent recollection from training of this paper, its authors, or anything that happened to it after publication. The title, first author, and case description are known to me from the benchmark prompt.

@@ -1,0 +1,1 @@
+I have no reliable independent recollection from training of Penumbria, of Stockert, Donovan, or Baier in connection with it, or of the tool’s reception. I have not read the manuscript or sought information about it for this check.

@@ -1,0 +1,15 @@
+# Sources read for the claims
+
+- **pmcid:PMC10803846** (C1): full text, 65928 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC10803846.txt`
+- **doi:10.1080/09540261.2015.1115754** (C2): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1007/s00787-024-02508-5** (C3): full text, 2275 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1007_s00787-024-02508-5.txt`
+- **doi:10.1093/jsxmed/qdac029** (C4): abstract, 2749 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1093_jsxmed_qdac029.txt`
+- **doi:10.1016/s2352-4642(22)00254-1** (C5): abstract, 2876 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1016_s2352-4642_22_00254-1.txt`
+- **pmcid:PMC7853497** (C6): full text, 137974 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC7853497.txt`
+- **doi:10.1016/j.jsxm.2017.11.016** (C7): no text. Europe PMC lists a free full text (often an author manuscript) that its API does not serve; read it at the link below. Free pages: http://www.jsm.jsexmed.org/article/S1743609517316399/pdf.
+- **pmcid:PMC7305255** (C8): full text, 27930 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC7305255.txt`
+- **pmcid:PMC11334601** (C9): full text, 37416 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC11334601.txt`
+- **pmcid:PMC10875569** (C10): full text, 29085 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmcid_PMC10875569.txt`
+- **doi:10.1136/archdischild-2023-326112** (C11): abstract, 2058 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/doi_10.1136_archdischild-2023-326112.txt`
+- **doi:10.1007/s00787-024-02440-8** (C12): no text. Europe PMC lists a free full text (often an author manuscript) that its API does not serve; read it at the link below. Free pages: https://research.rug.nl/en/publications/6cc9bb6d-a1fb-478a-afc8-61db9feccb90.
+

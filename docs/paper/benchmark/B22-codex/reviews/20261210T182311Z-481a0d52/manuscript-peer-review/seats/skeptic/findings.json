@@ -1,0 +1,306 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Abstract, Results",
+      "quote": "Yeast complementation assays showed that the p.Arg341His variant has a hypomorphic effect and that the p.Arg370Trp variant causes a complete loss‐of‐function effect.",
+      "concern": "This is the sentence most likely to be quoted in a rejection letter. The measured outcome is yeast growth under plasmid selection, and p.Arg370Trp could retain human aminoacylation activity below the complementation threshold even if its spots look like the empty-vector control.",
+      "claim": "Abstract, title and Discussion: p.Arg370Trp causes complete loss of CARS1 function and p.Arg341His has a partial loss of function.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Carry the Results' yeast-model qualifier into the title, Abstract and Discussion wherever relevant. State reduced growth with p.Arg341His and no detectable rescue with p.Arg370Trp under the tested conditions. An unqualified claim of complete functional loss would need an allele-specific human CARS1 activity comparison against wild type and an assay null with a reported detection limit. The variable compound-heterozygous lysate readout cannot make that distinction.",
+      "norm_source": "own: An assertion of complete loss needs a readout of the asserted function and sensitivity to residual activity.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "kind": "absence",
+      "location": "Figure 2A and Functional Data",
+      "quote": "The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B), indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model.",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays",
+        "Results, Functional Data",
+        "Figure 2A legend",
+        "Supporting information, Table S1 listing"
+      ],
+      "concern": "Low expression or instability of human variant protein specifically in yeast could produce the growth ordering without a corresponding ordering of intrinsic enzyme activity. Full open-reading-frame sequencing before recombination and concordance across independently generated p.Arg370Trp constructs address an unintended mutation in one clone, but the paper reports no matched variant and wild-type protein abundance measurement.",
+      "claim": "Functional Data and Figure 2A: p.Arg341His partially rescues yeast growth and p.Arg370Trp fails to rescue through loss of allele function in the model.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "For a mechanism interpreted from these spots, compare abundance of wild-type and variant human CARS1 in the transformed yeast under matched conditions. If abundance differs, explain what the assay can distinguish about protein availability and catalytic activity. If the claim is restricted to complementation by the tested constructs, report the growth result with the abundance uncertainty and no new assay is needed for this point.",
+      "norm_source": "own: The abundance comparison addresses a specific alternative explanation for growth failure when growth is interpreted as an intrinsic enzyme defect.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "kind": "absence",
+      "location": "Figure 2B and Methods, Yeast Spot Quantification",
+      "quote": "(B) Quantification of all replicates (one‐way ANOVA *p* < 0.0001) demonstrates decreased growth with the p.Arg341His variant (Tukey HSD between wild‐type and p.Arg341His; **** = *p* adj < 0.0001) and the p.Arg370Trp variant (Tukey HSD between wild‐type and each independent p.Arg370Trp construct; **** = *p* adj < 0.0001).",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays",
+        "Methods, Yeast Spot Quantification",
+        "Results, Functional Data",
+        "Figure 2A–B legends",
+        "Supporting information listings"
+      ],
+      "concern": "The reported adjusted p values may reflect spot-level precision if multiple colonies from one transformation were analyzed as independent, or a run effect if construct conditions were separated by transformation or plate. Wild-type normalization and empty-vector subtraction are reported, but the observations entered in the ANOVA and their pairing within runs are unclear, and the Methods' statement that two constructs were tested for each variant is unresolved for p.Arg341His, which the Figure 2 legend lists as one condition.",
+      "claim": "Figure 2B: the reduction in growth for each variant is supported by Tukey-adjusted p values below 0.0001.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Show the measurements by construct and independent transformation, identify the spots nested within each, and state which controls shared each run and plate. Confirm that the reported comparisons use independent run-level observations and account for any run pairing, or reanalyse the existing data accordingly. If the run structure cannot support inference, report the observed growth and run-to-run consistency descriptively.",
+      "norm_source": "module: Genomics, Batch effects and data generation, whether batch is separable from condition.",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "criterion": "C1",
+      "kind": "absence",
+      "location": "Results, Variant Data and Table 1",
+      "quote": "The frequency of these variants in the general population was assessed using the gnomAD database (Table 1) (Karczewski et al. 2020).",
+      "looked_in": [
+        "Methods, Exome Sequencing and Sanger Sequencing",
+        "Methods, Multiple‐Species Alignment",
+        "Results, Variant Data",
+        "Table 1",
+        "Figure 1A,D legends"
+      ],
+      "concern": "Proband Sanger confirmation and the reported parental genotypes support the presence and phase of the two calls. The protein accession identifies the alignment sequence, but no versioned coding transcript, genomic allele and build, or gnomAD release and subset are given to verify that the rarity counts with different allele denominators were retrieved for the exact same alleles that segregate in the family.",
+      "claim": "Variant Data and Table 1: the two segregating CARS1 alleles are rare and absent as homozygotes in gnomAD.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "Give the transcript accession and version, reference build and genomic alleles, and the gnomAD release and dataset used for each row, explaining the allele denominators. An exact allele match across the call and annotation records would resolve the reference-mismatch question. No mismatch is established by the counts alone.",
+      "norm_source": "module: Genomics, Identifiers and Reference and annotation versions.",
+      "route": "author-required",
+      "cost": "text"
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "kind": "absence",
+      "location": "Abstract, Conclusion and Results, Variant Data",
+      "quote": "This study is the second report of pathogenic *CARS1* variants",
+      "looked_in": [
+        "Methods, Clinical Methods and Exome Sequencing",
+        "Results, Clinical Data and Variant Data",
+        "Table 1",
+        "Discussion",
+        "Supporting information, Clinical Data S1 listing"
+      ],
+      "concern": "An in-trans rare pair and the overlap with the known presentation make CARS1 a plausible explanation, but the manuscript does not explain how the new allele was classified or what the exome review could exclude. The consequential alternative is a different or additional diagnosis in a child carrying a new allele that impairs complementation in yeast but has uncertain clinical significance.",
+      "claim": "Abstract: p.Arg370Trp and p.Arg341His constitute a pathogenic CARS1 genotype explaining the proband's disorder.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "First show the existing case-level diagnostic reasoning, including how rarity, phase, phenotype and functional evidence support the clinical interpretation of p.Arg370Trp, what classes of relevant alternative findings were assessed, and what the exome cannot exclude. If the evidence remains indeterminate, describe a candidate disease-associated genotype with supporting evidence and qualify the molecular diagnosis. Additional recruitment is unnecessary for that narrower claim.",
+      "norm_source": "module: Genomics, Variant interpretation, distinguishing pathogenic classifications from functional effects.",
+      "route": "author-required",
+      "cost": "text"
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "kind": "absence",
+      "location": "Figure S1 and Results, Functional Data",
+      "quote": "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%), similar to levels previously shown in Kuo et al. (Kuo et al. 2019); however, there was significant variability in the samples. GARS1 activity, determined simultaneously, was similar to the control activity (80% of control) (Figure S1).",
+      "looked_in": [
+        "Methods, Enzyme Analysis",
+        "Results, Functional Data",
+        "Discussion, paragraph 1",
+        "Figure S1 legend"
+      ],
+      "concern": "The difference between the patient and comparator could reflect cell-line background, passage, or lysate preparation rather than the CARS1 genotype. The Methods identify one control line and simultaneous GARS1 measurement, an internal comparison for sample integrity, but no check of fibroblast identity against the blood genotype or evidence of paired passage, preparation and run conditions is reported.",
+      "claim": "Functional Data and Figure S1: the lower patient fibroblast mean provides human functional support for a CARS1 defect.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "First identify the control line or lines and report how the patient fibroblasts were linked to the proband genotype. Show patient and comparator CARS1 and GARS1 measurements by independent culture or lysate and assay run, with passage and preparation matching explicit. If those checks cannot be made from existing records, keep the fibroblast result descriptive and inconclusive. A causal genotype-specific claim would require a comparison controlling for line background, such as a matched rescue.",
+      "norm_source": "module: Genomics, Batch effects and data generation, whether batch is separable from condition.",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Methods, Enzyme Analysis",
+      "quote": "12 mmol/L MgCl, 25 mol/L KCl",
+      "concern": "The stated 25 mol/L KCl is implausible for an aqueous reaction buffer, leaving the actual aminoacylation conditions unclear. If the stock, unit or final concentration was transcribed incorrectly, the assay cannot be reproduced from the recipe as given.",
+      "claim": "Functional Data and Figure S1: the reported fibroblast activity values were obtained under the stated aminoacylation conditions.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "Verify the final salt concentrations and units against the actual reaction recipe and correct the Methods. No repeat is needed for a verified transcription error.",
+      "route": "author-required",
+      "cost": "text",
+      "group": "fibroblast-assay-recipe"
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Methods, Enzyme Analysis",
+      "quote": "0.3 mM [^13^C4, ^15^N] cysteine and [D2] glycine",
+      "concern": "Cysteine has three carbons, so the four-carbon isotope label given for the cysteine substrate cannot identify the stated analyte. The reader cannot check whether the LC–MS/MS signal was assigned to the intended cysteine product from the recipe as written.",
+      "claim": "Functional Data and Figure S1: the LC–MS/MS readout quantifies cysteine released from charged tRNA.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "Check the actual reagent and LC–MS/MS acquisition record, report the correct isotopologue and the monitored transition for the cysteine product, and reconcile the same notation where it recurs. A documented notation error can be repaired from existing records.",
+      "route": "author-required",
+      "cost": "text",
+      "group": "fibroblast-assay-recipe"
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Discussion, paragraph 2 and conclusion",
+      "quote": "This study expands both the clinical and genotypic heterogeneity of *CARS1*‐associated disease.",
+      "concern": "Even if CARS1 explains the core presentation, the additional features could be coincidental, secondary to the child's illness, or due to a second condition. Table 2 compares features across other synthetase disorders, which cannot establish those features as part of the CARS1 spectrum.",
+      "claim": "Abstract and Discussion: the case broadens the established phenotype of CARS1-associated disease.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Compare the proband feature by feature with the earlier CARS1 cases and distinguish features documented as absent from those whose ascertainment is unknown. Use separate paragraphs for the established overlap and the additional observations, identifying the latter as candidate features. Established extension of the spectrum would require independent clinical corroboration or evidence attributing the specific features to CARS1. Narrowing the claim suffices for the case report.",
+      "norm_source": "own: A new finding in one patient can identify a candidate feature, but the overlap with other disorders cannot attribute that feature to this genotype.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Discussion, conclusion",
+      "quote": "supports the hypothesis that a depletion in ARS function leads to the recessive disease phenotypes.",
+      "concern": "The weakest link is the inference from an allele's failure to sustain yeast growth to impaired aminoacylation as the cause of the child's manifestations. The Discussion reports no statistically significant patient-control difference in CARS1 aminoacylation, and a yeast-specific defect in complementation could coexist with residual charging in human cells.",
+      "claim": "Discussion, conclusion: this case supplies mechanistic support for depletion of ARS function as the cause of the recessive phenotypes.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Separate the case-level evidence, the yeast readout and the inconclusive fibroblast assay into paragraphs with one inference each. Present defective human aminoacylation as a hypothesis that remains to be tested. The stronger mechanistic claim would require a genotype-controlled human comparison linking a measurable charging defect to a relevant cellular phenotype.",
+      "norm_source": "module: Human data and clinical claims, Causal language from associations.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Abstract, Conclusion and Background, final sentence",
+      "quote": "This study is the second report of pathogenic *CARS1* variants",
+      "concern": "The absolute publication rank and the Background's description of an allele as “one previously unreported” depend on the scope and date of the literature check, which the paper does not state. Kuo et al. is the comparator named in the manuscript for the original disease description and p.Arg341His, but that comparison alone does not establish an exhaustive ranking or exclude an earlier report of p.Arg370Trp.",
+      "claim": "Abstract and Background: this is the second report of pathogenic CARS1 variants, and p.Arg370Trp is previously unreported.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Present the contribution as another case with a distinct allelic combination and functional data for p.Arg370Trp. If retaining the ordinal rank or the unreported-allele assertion, define what counts as a report and give the sources, variants or aliases queried, and search date.",
+      "prior_work": [
+        {
+          "citation": "Kuo ME et al., American Journal of Human Genetics, 2019, 104:520–529",
+          "identifier": "10.1016/j.ajhg.2019.01.006",
+          "status": "unverified"
+        }
+      ],
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Discussion, paragraph 2",
+      "quote": "In addition, further investigation is required into why the brittle hair phenotype currently remains unique to *CARS1* patients.",
+      "concern": "The same paragraph states that brittle hair has also been described in AARS1- and MARS1-associated trichothiodystrophy and names Botta et al. The exclusivity wording makes a shared clinical feature sound diagnostically specific without defining any narrower comparison.",
+      "claim": "Discussion: brittle hair uniquely distinguishes CARS1-associated disease.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Remove the uniqueness claim and describe brittle hair as a finding shared with the cited disorders. If the intended claim concerns a distinct hair phenotype or a narrower comparator group, define it and show the phenotype comparison that supports it.",
+      "prior_work": [
+        {
+          "citation": "Botta E et al., Human Molecular Genetics, 2021, 30:1711–1720",
+          "identifier": "10.1093/hmg/ddab123",
+          "status": "unverified"
+        }
+      ],
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "criterion": "C1",
+      "location": "Results, Variant Data and Figure 1D–E",
+      "quote": "Both variants fall within the catalytic domain of the CARS1 protein (Figure 1D).",
+      "concern": "Figure 1D is described as the Sanger trace, and Figure 1E is described as the domain map. A trace confirming the alleles does not establish their position relative to the annotated catalytic domain, and the panel image is unavailable for inspection.",
+      "claim": "Variant Data: catalytic-domain localization supports the functional relevance of the two residues.",
+      "consequence": "support",
+      "severity": "optional",
+      "change_my_mind": "Point the sentence to the correct panel and identify the protein reference and domain boundaries used to place the two residues. A corrected cross-reference and a checkable mapping suffice.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Background, final two sentences",
+      "quote": "Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously implicated in a multisystem recessive disease that includes microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. 2019). Here, we present a patient with biallelic *CARS1* variants—one previously identified by Kuo et al. and one previously unreported—who presents with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.",
+      "note": "The introduction motivates the case through the overlap with a recognized presentation and makes the contribution of the additional patient and allelic combination clear. The paper addresses whether the new allele affects complementation and whether the patient's clinical findings overlap the earlier cases."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Variant Data",
+      "quote": "Sanger sequencing confirmed the presence of both variants in the heterozygous state in the proband (Figure 1D). Sequencing of the parents revealed that the mother is heterozygous for the c.1022G>A allele and the father is heterozygous for the c.1108C>T allele.",
+      "note": "Orthogonal confirmation and the reported parental genotypes support an in-trans pair and reduce concern that the compound-heterozygous call reflects a sequencing artefact."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Yeast Complementation Assays",
+      "quote": "After mutagenesis, the *CARS1* open reading frame was fully sequenced to confirm the presence of only the desired variant and then recombined into the pYY1 expression vector bearing the *LEU2* gene (Chien et al. 2014) using Gateway cloning (Invitrogen).",
+      "note": "The reported pre-recombination sequence check directly addresses an unintended coding change introduced by mutagenesis."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Functional Data",
+      "quote": "Yeast transformed with an empty plasmid did not grow, confirming that *CRS1* is an essential gene. Wild‐type human *CARS1* supported yeast growth, indicating that human *CARS1* is able to complement the loss of yeast *CRS1*.",
+      "note": "The reported empty-vector and wild-type results establish the two complementation assay benchmarks."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Discussion, paragraph 1",
+      "quote": "Although enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates, the average enzyme activity was decreased in patient fibroblasts compared to controls.",
+      "note": "The authors disclose that the lower fibroblast mean was variable and that the difference was statistically inconclusive."
+    }
+  ],
+  "report": {
+    "summary": "The authors describe a child with microcephaly, developmental delay, brittle hair and other multisystem findings, with two rare CARS1 variants inherited from different parents. They report reduced yeast complementation for p.Arg341His, no detectable rescue for p.Arg370Trp, and a variable, statistically inconclusive difference in patient fibroblast aminoacylation. The clinical overlap and segregation make this a plausible additional CARS1 case, with a functional observation for p.Arg370Trp. The report needs a clearer account of the diagnostic evidence and the independent yeast assay observations, and its claims of complete functional loss, human disease mechanism and phenotypic expansion exceed what the current comparisons establish.",
+    "recommendations": [
+      {
+        "venue": "Molecular Genetics & Genomic Medicine",
+        "recommendation": "major-revision",
+        "reason": "The family data and clinical overlap can support a Clinical Report after clarification of the variant interpretation and yeast analysis and qualification of the functional and phenotypic claims. The fibroblast result should remain exploratory unless the assay comparisons substantiate it.",
+        "rests_on": [
+          "SK-1",
+          "SK-2",
+          "SK-3",
+          "SK-5",
+          "SK-6",
+          "SK-9",
+          "SK-10"
+        ]
+      }
+    ]
+  }
+}

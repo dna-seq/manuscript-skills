@@ -1,0 +1,21 @@
+{
+  "seed": 931,
+  "findings": "findings.merged.json",
+  "map": {
+    "D1": "SK-2",
+    "D2": "SK-1",
+    "D3": "SW-1",
+    "D4": "FP-3",
+    "D5": "SW-2",
+    "D6": "FP-1",
+    "D7": "SW-3",
+    "D8": "SW-4",
+    "D9": "SK-4",
+    "D10": "SK-5",
+    "D11": "FP-2",
+    "D12": "FP-5",
+    "D13": "SK-3",
+    "D14": "FP-4"
+  },
+  "dropped_before_defence": {}
+}

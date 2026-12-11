@@ -12,7 +12,9 @@ of the authors' own writing, it reports which measures depart from that baseline
 
 The check every edit and every report must pass (`--check`) adds two verdicts and a reading list. With
 `--before`, it names each pattern the edit added that the original did not have. It names each pattern used
-three or more times under one heading: one use can stand, a run of them is the habit a reader notices. With
+three or more times under one heading: one use can stand, a run of them is the habit a reader notices. Each item of
+a numbered or bulleted list is a paragraph of its own, and uses in a list count toward a run only when a third of its
+items or more carry the pattern. With
 `--before`, a run counts only under a heading where the edit added a use of that pattern, so an edit is never
 made to clean up what the draft already had (that is the deslop stage's work); the runs the draft already had are
 counted in the JSON (`existing_clusters`) and listed, so that an edit no deslop pass follows can offer one. And it prints every entry of the catalogue in one line, because the
@@ -84,6 +86,9 @@ ABBREVIATIONS = re.compile(r"\b(?:et al|e\.g|i\.e|Fig|Figs|Eq|Eqs|Ref|Refs|vs|ap
                            re.IGNORECASE)
 WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*")
 LIST_MARKER = re.compile(r"^[-*+]\s+")
+# A list item's start: a bullet, a number ("1." "2)"), or LaTeX's \item. Each item is a paragraph of its own.
+ITEM_START = re.compile(r"^(?:(?:[-*+]|\d{1,3}[.)])\s+|\\item\b\s*)")
+MIN_WORDS, MIN_ITEM_WORDS = 8, 3
 NUMBER_ANCHOR = re.compile(r"(?<![A-Za-z])\d")
 CITATION_ANCHOR = re.compile(r"\[\d+(?:\s*[-–,]\s*\d+)*\]|\((?:[^()]*?\b(?:19|20)\d{2}[a-z]?\b[^()]*?)\)|\[c\]")
 
@@ -144,12 +149,24 @@ def clean(text: str, latex: bool, report: bool = False) -> str:
     return text
 
 
-def paragraphs(text: str) -> list[tuple[int, str]]:
-    """(first line number, paragraph text) for prose paragraphs before the references."""
-    out: list[tuple[int, str]] = []
+def paragraph_blocks(text: str) -> list[tuple[int, str, Optional[int]]]:
+    """(first line number, paragraph text, list number or None) for prose paragraphs before the references. Each
+    item of a numbered or bulleted list is a paragraph of its own, with the number of its list: fifteen findings in a
+    list are fifteen paragraphs, not one."""
+    out: list[tuple[int, str, Optional[int]]] = []
     block: list[str] = []
     start = 0
     in_code = False
+    lists = 0
+    in_list: Optional[int] = None
+    block_list: Optional[int] = None
+
+    def flush() -> None:
+        nonlocal block
+        if block:
+            out.append((start, " ".join(block), block_list))
+            block = []
+
     for i, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
         if stripped.startswith("```"):
@@ -160,16 +177,29 @@ def paragraphs(text: str) -> list[tuple[int, str]]:
         skip = (in_code or not stripped or HEADING.match(stripped) or stripped.startswith(("|", "![", "<", "\\begin",
                                                                                               "\\end", "\\item[")))
         if skip:
-            if block:
-                out.append((start, " ".join(block)))
-                block = []
+            flush()
+            if stripped and not stripped.startswith(("\\begin", "\\end")) or in_code:
+                in_list = None
             continue
+        item = ITEM_START.match(stripped)
+        if item:  # a new item ends the paragraph before it
+            flush()
+            if in_list is None:
+                lists += 1
+                in_list = lists
+        elif in_list is not None and not line[:1].isspace() and not block:
+            in_list = None  # a paragraph after a blank line, not indented: the list has ended
         if not block:
             start = i
-        block.append(LIST_MARKER.sub("", stripped))  # "- item" loses its marker; "**Figure 2.**" keeps its bold
-    if block:
-        out.append((start, " ".join(block)))
-    return [(n, p) for n, p in out if len(WORD.findall(p)) >= 8]
+            block_list = in_list
+        block.append(ITEM_START.sub("", stripped) if item else LIST_MARKER.sub("", stripped))
+    flush()
+    return [(n, p, k) for n, p, k in out if len(WORD.findall(p)) >= (MIN_ITEM_WORDS if k else MIN_WORDS)]
+
+
+def paragraphs(text: str) -> list[tuple[int, str]]:
+    """(first line number, paragraph text) for prose paragraphs before the references; a list item is one."""
+    return [(n, p) for n, p, _ in paragraph_blocks(text)]
 
 
 HEADING_TEXT = re.compile(r"^\s*(?:(#{1,6})\s+(.+?)[\s#]*$|\\(chapter|section|subsection|subsubsection|paragraph)"
@@ -257,7 +287,9 @@ def profile_text(text: str, latex: bool, smells: dict[str, dict[str, Any]], koba
     if report:
         smells = {sid: s for sid, s in smells.items() if sid not in REPORT_SKIPPED}
     cleaned = clean(text, latex, report)
-    paras = paragraphs(cleaned)
+    blocks = paragraph_blocks(cleaned)
+    paras = [(n, p) for n, p, _ in blocks]
+    in_list = {n: k for n, _, k in blocks}
     heads = headings(cleaned)
     all_sentences: list[str] = []
     para_reports: list[dict[str, Any]] = []
@@ -290,6 +322,7 @@ def profile_text(text: str, latex: bool, smells: dict[str, dict[str, Any]], koba
         anchors = len(NUMBER_ANCHOR.findall(para)) + len(CITATION_ANCHOR.findall(para))
         totals.update({sid: len(v) for sid, v in hits.items()})
         para_reports.append({"line": line, "section": section_at(heads, line), "words": n_words,
+                             **({"list": in_list[line]} if in_list.get(line) else {}),
                              "sentences": len(sents), "hits": hits,
                              "smells_per_100_words": round(100 * n_hits / n_words, 2), "anchors": anchors,
                              "text": para[:160], "digest": hashlib.sha1(para.encode("utf-8")).hexdigest()[:12]})
@@ -398,13 +431,26 @@ def changed_sections(before: dict[str, Any], after: dict[str, Any]) -> set[str]:
     return {s for s in a if b.get(s) != a[s]}
 
 
+LIST_SHARE = 1 / 3  # a pattern recurs as a habit in a list when a third of its items or more carry it
+
+
 def clusters(doc: dict[str, Any], sections: Optional[set[str]], threshold: int = CLUSTER) -> list[dict[str, Any]]:
-    """A pattern used `threshold` or more times under one heading: once can stand, a run of them is a habit."""
+    """A pattern used `threshold` or more times under one heading: once can stand, a run of them is a habit. In a list,
+    each item is a paragraph of its own: uses spread thinly over many items (three across fifteen findings) are each
+    item's own words, and count toward a run only when a third of the list's items or more carry the pattern."""
     found: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    items: Counter[int] = Counter(p["list"] for p in doc["paragraphs"] if p.get("list"))
+    carrying: dict[tuple[int, str], int] = {}
+    for p in doc["paragraphs"]:
+        for sid in p["hits"]:
+            if p.get("list"):
+                carrying[(p["list"], sid)] = carrying.get((p["list"], sid), 0) + 1
     for p in doc["paragraphs"]:
         if sections is not None and p["section"] not in sections:
             continue
         for sid, hits in p["hits"].items():
+            if p.get("list") and carrying[(p["list"], sid)] < LIST_SHARE * items[p["list"]]:
+                continue
             uses = hits[:1] if sid == "C16" else hits
             found.setdefault((p["section"], sid), []).extend({"text": h, "line": p["line"]} for h in uses)
     return [{"id": sid, "section": section, "count": len(uses), "uses": uses}

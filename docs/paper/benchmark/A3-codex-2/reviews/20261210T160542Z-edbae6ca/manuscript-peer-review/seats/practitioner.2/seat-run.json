@@ -1,0 +1,63 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.171.0",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "workspace-write",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-ptpyy5wx/last-message.txt",
+    "-m",
+    "gpt-6.2-sol",
+    "-"
+  ],
+  "started_at": "2026-12-10T16:09:04+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-10T16:09:29+00:00",
+  "seconds": 25.0,
+  "exit_code": 0,
+  "status": "answered",
+  "error": "",
+  "session_id": "01a260b7-241a-75f0-be6c-3445b88425de",
+  "model_requested": "gpt-6.2-sol",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 147902,
+    "cached_input_tokens": 132352,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 468,
+    "reasoning_output_tokens": 62
+  },
+  "model": "codex/gpt-6.2-sol",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "read_isolation": "instruction-only",
+  "write_isolation": "enforced",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "reviews/20261210T160542Z-edbae6ca/manuscript-peer-review/seats/practitioner.2",
+  "brief": "reviews/20261210T160542Z-edbae6ca/manuscript-peer-review/briefs/practitioner.2.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

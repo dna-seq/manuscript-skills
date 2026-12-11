@@ -1,0 +1,108 @@
+{
+  "skill": "manuscript-policy-fit",
+  "findings": [
+    {
+      "id": "PF-1",
+      "category": "Ethics, privacy and scope",
+      "section": "Methods, Data acquisition and processing (77)",
+      "quote": "along with the clinical information were obtained through the TCGA portal",
+      "summary": "Clarify the access tier and oversight for each human cohort.",
+      "detail": "The study uses existing expression, genomics and participant-level clinical outcomes from TCGA, GEO and two immunotherapy cohorts. The accessions and portal do not establish which files were public or controlled, whether any identifiers reached the team or which determination covered this analysis. The draft must preserve the distinction between the source studies' oversight and the present reuse.",
+      "action": "Identify each cohort's exact release, license or data-use route and the oversight determination applicable to this specific reuse, including relevant consent or exemption details if documented. Preserve the limits on redistribution in the data statement.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Clarify the access tier and oversight for each human cohort."
+        }
+      ]
+    },
+    {
+      "id": "PF-2",
+      "category": "Ethics, privacy and scope",
+      "section": "Title, Abstract, Discussion and Figure 7 (1, 5, 53, 61, 65, 67, 71)",
+      "quote": "a more practical method for stemness classification in clinical practice.",
+      "summary": "Align intended clinical use with the study performed.",
+      "detail": "The title promises therapeutic strategies, the Discussion describes clinical practice and drug selection, and Figure 7 refers to treating patients. The reported work evaluates a research score in stored data and investigates dasatinib in models. Intended clinical use would change the scope questions, including what decision is being made, by whom and with what validation.",
+      "action": "Align the title, abstract, captions and discussion with the retrospective and preclinical work, or explicitly specify and support any retained clinical decision use.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present the score as retrospective research and dasatinib as a preclinical candidate.",
+        "Retain a clinical decision use and define its intended users, setting, treatment decision and evidence of clinical benefit."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Align intended clinical use with the study performed."
+        }
+      ]
+    },
+    {
+      "id": "PF-3",
+      "category": "Ethics, privacy and scope",
+      "section": "Methods, Animal experiments and Reporting summary (135, 143)",
+      "quote": "All animal procedures were performed under a protocol approved by the Animal Experiment Ethical Committee of Kunming Medical University (kmmu20211135).",
+      "summary": "Carry the animal approval through to the reporting package.",
+      "detail": "The source names the animal oversight body and approval number. The accompanying reporting summary is absent, so animal welfare and humane endpoint disclosures, and their consistency with the reported procedure, cannot be verified from this copy.",
+      "action": "Retain the stated animal approval and supply the actual reporting form and relevant welfare, monitoring and humane endpoint information from the experiment records. Confirm applicable Article instructions before upload.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Carry the animal approval through to the reporting package."
+        }
+      ]
+    },
+    {
+      "id": "PF-4",
+      "category": "Ethics, privacy and scope",
+      "section": "Methods, Data acquisition and processing and Results, Figure 7 (53, 77)",
+      "quote": "obtained from the Human Protein Atlas (HPA) database.",
+      "summary": "Attribute the atlas images and confirm permitted reuse.",
+      "detail": "The images are from an external human tissue atlas and the figure images and their identifiers are absent in the supplied export. The text does not establish which assets were used or whether any distinct permission condition applies.",
+      "action": "Cite the exact image records in the figure legend, check the atlas reuse terms and provide the appropriate attribution.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Attribute the atlas images and confirm permitted reuse."
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Current journal and institutional policy requirements.",
+      "why": "The journal has no exact bundled entry and the source restriction excludes live policies. The project includes no institutional determination or data-use agreements.",
+      "leaves_open": "The precise human oversight, consent, data-use and reporting statements for this submission."
+    },
+    {
+      "check": "Direct identifiability of the files and figure images.",
+      "why": "No underlying patient-level files or figures were available in the workspace.",
+      "leaves_open": "Whether any use or redistribution condition depends on the fields or images actually received."
+    }
+  ],
+  "changes": [],
+  "answers": [
+    {
+      "id": "PR-21",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "PF-2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1090 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "partly answered",
+      "quote": "The differences in the estimated IC50 value of chemotherapeutic agents (**j**), EGFR inhibitors (**k**), and FGFR inhibitors (**l**) between the low-risk group and high-risk group (Wilcoxon’s test).",
+      "location": "Fig. 5j–l legend (manuscript.md:45)",
+      "open_part": "Can the modeled differences be distinguished from covariation driven by shared expression inputs, and do they correspond to patient responses under these agents?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Methods, Drug sensitivity analysis (manuscript.md:115)",
+        "Abstract (manuscript.md:5)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)"
+      ],
+      "note": "The legend identifies the comparison as imputed IC50. The Abstract, Results and Discussion still describe sensitivity in patient groups."
+    },
+    {
+      "id": "D2",
+      "outcome": "partly answered",
+      "quote": "Patients were classified into the low-risk group and the high-risk group based on the optimal cutoff value of 0.61078738.",
+      "location": "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+      "open_part": "How were probes mapped to the nine genes, which samples determined the preprocessing and cutoff, and was the same rule applied unchanged in each external and ICI cohort?",
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)"
+      ],
+      "note": "The text reports a numeric cutoff and a weighted-expression scoring form. It does not document the cutoff or preprocessing provenance study by study."
+    },
+    {
+      "id": "D3",
+      "outcome": "partly answered",
+      "quote": "The differences in the estimated IC50 value of chemotherapeutic agents (**j**), EGFR inhibitors (**k**), and FGFR inhibitors (**l**) between the low-risk group and high-risk group (Wilcoxon’s test).",
+      "location": "Fig. 5j–l legend (manuscript.md:45)",
+      "open_part": "Do observed responses support the reported treatment-specific differences, including among patients with susceptible FGFR alterations?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Methods, Drug sensitivity analysis (manuscript.md:115)",
+        "Abstract (manuscript.md:5)",
+        "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)"
+      ],
+      "note": "The legend identifies estimates. The reported FGFR3 characterization elsewhere does not constitute a treatment-outcome analysis in an FGFR-selected population."
+    },
+    {
+      "id": "D4",
+      "outcome": "partly answered",
+      "quote": "**e** The proportions of ICIs sensitive (CR/PR) and resistant (SD/PD) populations in the two risk groups from IMvigor210 cohort (Fisher’s test).",
+      "location": "Fig. 5e legend (manuscript.md:45)",
+      "open_part": "What were the response counts, evaluable denominators and missing outcomes by group in each cohort, and does SRPI add response information after accounting for available case mix and established predictors?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The legend states the unadjusted test and response grouping for both cohorts. Methods gives cohort totals and response definitions, rather than response-evaluable counts by risk group."
+    },
+    {
+      "id": "D5",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)",
+        "Methods, Animal experiments (manuscript.md:135)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The legend gives a colony-formation test and a nonsignificant apoptosis result. The supplied text gives no direct between-line treatment-effect contrast with uncertainty or a xenograft interaction analysis."
+    },
+    {
+      "id": "D6",
+      "outcome": "partly answered",
+      "quote": "After removing the attributes with an absolute correlation of 0.85, we selected a total of 22 DEGs as an input variables, and the status of stemness subtypes was chosen as the outcome.",
+      "location": "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+      "open_part": "Which correlation statistic, sign convention, sample partition and gene-retention rule were actually used, and how sensitive was the screen to the threshold?",
+      "looked_in": [
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "Methods supplies an absolute-correlation convention, while Results gives a positive threshold and uses the undefined term “Pearman.” The general Spearman statement does not explicitly identify the statistic for this filter."
+    },
+    {
+      "id": "D7",
+      "outcome": "partly answered",
+      "quote": "Patients were classified into the low-risk group and the high-risk group based on the optimal cutoff value of 0.61078738.",
+      "location": "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+      "open_part": "Can an incoming sample be scored under a frozen rule with specified feature mapping, normalization reference, parameter-fitting samples and cutoff?",
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)"
+      ],
+      "note": "The paper provides a cutoff and describes the broad preprocessing and scoring form. These details leave application to a new sample and reuse across cohorts unresolved."
+    },
+    {
+      "id": "D8",
+      "outcome": "partly answered",
+      "quote": "To ensure the stability of classification, the clustering process was repeated 1000 times by resampling 80% of the data.",
+      "location": "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+      "open_part": "Which features actually entered the clustering, what exact sequence and seed were used, and was immune separation assessed with measures independent of those inputs?",
+      "looked_in": [
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Abstract (manuscript.md:5)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Results, Identification of stemness subtypes in BC, paragraph 2 (manuscript.md:25)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 1 (manuscript.md:99)"
+      ],
+      "note": "Methods provides the algorithm and resampling settings, but its inputs conflict with the Results account. The separate immune-subtyping procedure does not reconcile the two."
+    },
+    {
+      "id": "D9",
+      "outcome": "partly answered",
+      "quote": "In the BLCA dataset, we randomly selected 268 samples at a ratio of 3:2 to serve as the training set. We then used Cox regression, LASSO regression, and Random Forest models, implemented using the “survival”, “glmnet” and “randomForest” packages in R, to compute the weight for each variable.",
+      "location": "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+      "open_part": "Were held-out BLCA records and outcomes excluded from every upstream choice and preprocessing step, including stemness-index selection, clustering and feature filtering?",
+      "looked_in": [
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)"
+      ],
+      "note": "Methods places the regression and forest modeling after the split. Results narrates subtype discovery and DEG screening before it, and the two accounts leave upstream test exclusion undocumented."
+    },
+    {
+      "id": "D10",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The quoted wording states the purpose of adding random forest, not a measured improvement attributable to it. The supplied text gives neither a rationale for 1.5 nor a comparison isolating the effect of that stage."
+    },
+    {
+      "id": "D11",
+      "outcome": "partly answered",
+      "quote": "These findings suggest potential differences in intrinsic tumor immunogenicity between the two stemness subtypes, and immune escape may exist in patients of subtype 1.",
+      "location": "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 2 (manuscript.md:31)",
+      "open_part": "Do the apparent stemness and immune differences persist after accounting for tissue composition and established subtype, and do they explain the survival differences?",
+      "looked_in": [
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 2 (manuscript.md:31)",
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Results, Identification of stemness subtypes in BC, paragraph 2 (manuscript.md:25)",
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 1 and Fig. 3 legend (manuscript.md:29)",
+        "Discussion, paragraph 2 (stemness subtypes) (manuscript.md:59)",
+        "Methods, Computation of stemness indices (manuscript.md:81)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)"
+      ],
+      "note": "The Results qualify the immunogenicity interpretation and note low mRNAsi in stroma-rich and immune-infiltrated subtypes. The Discussion makes the stronger intrinsic and survival claim without resolving composition or causation."
+    },
+    {
+      "id": "D12",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 2 (manuscript.md:51)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Drug sensitivity analysis (manuscript.md:115)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)"
+      ],
+      "note": "The Results and Methods describe the resources, compound counts and prediction workflow. They do not report cell-line overlap, harmonized identifier checks or a measured SRPI–dasatinib association confined to bladder lines."
+    },
+    {
+      "id": "D13",
+      "outcome": "partly answered",
+      "quote": "The optimal *k* value (the number of clusters) was determined by the relative change in the area under the cumulative distribution function (CDF) curves and the consensus matrix. Afterward, the Kaplan–Meier curve and Log-rank test were used to assess the prognosis of different stemness subtypes.",
+      "location": "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+      "open_part": "Did survival actually influence the choice of k, which values were compared, and how should the survival contrast be interpreted if the same outcomes informed selection?",
+      "looked_in": [
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "Methods describes an outcome-blind sequence, but Results expressly names Kaplan–Meier curves among the criteria. There is no independent or selection-adjusted survival analysis described."
+    },
+    {
+      "id": "D14",
+      "outcome": "partly answered",
+      "quote": "Briefly, the indicated cells were seeded into 96-well plates at 2000 cells per well and treated with increasing concentrations of dasatinib (0.1–160 μM) (#S1021, Selleckchem).",
+      "location": "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+      "open_part": "Does the between-line activity difference persist at the low concentrations tested, and how do those exposures relate to achievable human exposure?",
+      "looked_in": [
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)",
+        "Methods, Animal experiments (manuscript.md:135)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)"
+      ],
+      "note": "The reported viability range extends below the fixed colony and apoptosis dose. The supplied text gives no low-concentration effect estimates with uncertainty and contains no prescribing information to verify the cited exposure."
+    },
+    {
+      "id": "D15",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)"
+      ],
+      "note": "PBS is named as the colony-assay control and the drug supplier is identified. The text gives no stock solvent or final vehicle composition with which to check matching."
+    },
+    {
+      "id": "D16",
+      "outcome": "partly answered",
+      "quote": "Firstly, high-risk patients had lower TMB and TNB compared to low-risk patients (Fig. 5a, b), which may suggest that patients in the high-risk group may exhibit worse responses to ICIs^[25]^.",
+      "location": "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+      "open_part": "Do the TMB and TNB differences persist after accounting for subtype, purity and available sequencing factors?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The text presents the ICI interpretation as tentative and also reports observed response separately. The Wilcoxon comparisons remain marginal and do not resolve the proposed confounding."
+    },
+    {
+      "id": "D17",
+      "outcome": "partly answered",
+      "quote": "After removing the attributes with an absolute correlation of 0.85, we selected a total of 22 DEGs as an input variables, and the status of stemness subtypes was chosen as the outcome.",
+      "location": "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+      "open_part": "Which outcome and model family were used at each selection stage and in the final LASSO fit, and how were survival times and censoring used, if at all?",
+      "looked_in": [
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The Methods attaches subtype status to the description of the 22 input genes. The Results refers to prognostic selection and a final LASSO without mapping outcomes to individual fits."
+    },
+    {
+      "id": "D18",
+      "outcome": "partly answered",
+      "quote": "Although we obtained experimental data with BC cell lines and murine model (Fig. 7), more robust models (such as spontaneous tumor model, orthotopic or patient-derived xenograft model) are needed to assess the real effect of dasatinib.",
+      "location": "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+      "open_part": "Does the dasatinib response generalize to independent models within each SRPI group, where group can be distinguished from line identity?",
+      "looked_in": [
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)",
+        "Methods, Animal experiments (manuscript.md:135)"
+      ],
+      "note": "The Discussion acknowledges the preclinical evidence and the need for additional models. The decisive group comparison still rests on one line per group, including in mice."
+    },
+    {
+      "id": "D19",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 2 (manuscript.md:51)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 2 (manuscript.md:51)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+        "References, reference 30 (manuscript.md:180)"
+      ],
+      "note": "The Results invokes reference 30 for neoadjuvant safety and effectiveness, and the supplied reference entry has no bibliographic details. The more detailed trials summarized in the Discussion are for other cancers."
+    },
+    {
+      "id": "D20",
+      "outcome": "partly answered",
+      "quote": "Next, the correlation coefficients were calculated between the weight values of the stemness signature and gene expression levels for each sample. Finally, the stemness index was determined by scaling the Spearman correlation coefficients to be between 0 and 1.",
+      "location": "Methods, Computation of stemness indices (manuscript.md:81)",
+      "open_part": "Were the OCLR weights fitted or imported, what exact weights and matching genes were used, and which reference samples defined the 0–1 scaling?",
+      "looked_in": [
+        "Methods, Computation of stemness indices (manuscript.md:81)",
+        "Abstract (manuscript.md:5)",
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Discussion, paragraph 1 (CSC niche and Malta et al.) (manuscript.md:57)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "References, reference 34 (manuscript.md:184)"
+      ],
+      "note": "Methods gives the index calculation after a weight vector is available. The Malta citation identifies the upstream approach but does not state the provenance of the weights actually used."
+    },
+    {
+      "id": "D21",
+      "outcome": "partly answered",
+      "quote": "The area under the dose–response curve (AUC) values were used as a measure of drug sensitivity, and higher AUC values indicate lower sensitivity to treatment.",
+      "location": "Methods, Drug sensitivity analysis (manuscript.md:115)",
+      "open_part": "Which response labels, transformations and model settings produced each IC50 or AUC prediction for each panel and resource?",
+      "looked_in": [
+        "Methods, Drug sensitivity analysis (manuscript.md:115)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Methods, Data acquisition and processing (manuscript.md:77)"
+      ],
+      "note": "The legends and Methods distinguish estimated IC50 in Fig. 5 from dose–response AUC in Fig. 6 and give the direction of AUC. They do not reconcile the collected IC50 values with the endpoints actually fitted."
+    },
+    {
+      "id": "D22",
+      "outcome": "partly answered",
+      "quote": "The optimal *k* value (the number of clusters) was determined by the relative change in the area under the cumulative distribution function (CDF) curves and the consensus matrix. Afterward, the Kaplan–Meier curve and Log-rank test were used to assess the prognosis of different stemness subtypes.",
+      "location": "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+      "open_part": "Was cluster count actually chosen without seeing survival, and if it was outcome-informed, does the separation persist independently of that selection?",
+      "looked_in": [
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "Methods provides a sequence under which the outcome test would follow selection. Results gives another sequence by naming the Kaplan–Meier curves as an input to that choice."
+    },
+    {
+      "id": "D23",
+      "outcome": "partly answered",
+      "quote": "The differences in the estimated IC50 value of chemotherapeutic agents (**j**), EGFR inhibitors (**k**), and FGFR inhibitors (**l**) between the low-risk group and high-risk group (Wilcoxon’s test).",
+      "location": "Fig. 5j–l legend (manuscript.md:45)",
+      "open_part": "Are the model-estimated differences borne out by observed patient responses to the named drugs?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Abstract (manuscript.md:5)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+        "Methods, Drug sensitivity analysis (manuscript.md:115)"
+      ],
+      "note": "The legend and prediction Methods identify the nature of the comparison. The broader statements describing patients as less sensitive remain unsupported by corresponding clinical outcome data in the text."
+    },
+    {
+      "id": "D24",
+      "outcome": "partly answered",
+      "quote": "Immunotherapy response was defined as CR (complete response), PR (partial response), SD (stable disease), and PD (progressive disease). The correlation between the SRPI risk score and immunotherapy response was then evaluated.",
+      "location": "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)",
+      "open_part": "Does SRPI modify the benefit of ICIs relative to an appropriate alternative treatment?",
+      "looked_in": [
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 1 (manuscript.md:109)"
+      ],
+      "note": "The Methods defines the observed response and describes a correlation; cohort eligibility is treatment with anti-PD-1 or anti-PD-L1. These analyses and the further validation proposed in the Discussion do not include a treatment comparator."
+    },
+    {
+      "id": "D25",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)"
+      ],
+      "note": "The 661 total and the two external counts imply 403 BLCA cases if they refer to the same eligible set. The manuscript does not explain how the 268 training cases and stated 3:2 ratio relate to that denominator."
+    },
+    {
+      "id": "D26",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+        "Methods, Prediction of molecular subtypes of BC (manuscript.md:105)",
+        "Methods, Statistical analysis (manuscript.md:139)",
+        "Supplementary information notice (manuscript.md:147)"
+      ],
+      "note": "The Results describes distributions of established molecular labels, and Methods identifies the tools used to assign them. Neither states the shared target or metric behind the claim of comparable classification ability."
+    },
+    {
+      "id": "D27",
+      "outcome": "partly answered",
+      "quote": "Patients were classified into the low-risk group and the high-risk group based on the optimal cutoff value of 0.61078738.",
+      "location": "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+      "open_part": "How was the cutoff chosen, and was that exact value applied unchanged in each internal, external and immunotherapy cohort?",
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)"
+      ],
+      "note": "The numeric cutoff is clear. The paper does not state the criterion or the full set of samples used to derive it and does not give a cohort-by-cohort application rule."
+    },
+    {
+      "id": "D28",
+      "outcome": "partly answered",
+      "quote": "These results suggest that the SFK inhibitor might be effective in targeting BC.",
+      "location": "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+      "open_part": "Is the observed differential response attributable to SFK inhibition, and does SRC expression support any differential clinical benefit by group?",
+      "looked_in": [
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 2 (manuscript.md:51)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Animal experiments (manuscript.md:135)"
+      ],
+      "note": "The Discussion presents the link between SRC abundance and possible efficacy as a suggestion. The Results still extrapolates by race and geography, and the reported assays do not establish SFK-specific target engagement or dependence."
+    },
+    {
+      "id": "D29",
+      "outcome": "partly answered",
+      "quote": "Although we obtained experimental data with BC cell lines and murine model (Fig. 7), more robust models (such as spontaneous tumor model, orthotopic or patient-derived xenograft model) are needed to assess the real effect of dasatinib.",
+      "location": "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+      "open_part": "Does measured dasatinib response vary with SRPI across independent bladder lines, beyond the T24–RT4 comparison and including 5637?",
+      "looked_in": [
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)",
+        "Methods, Animal experiments (manuscript.md:135)"
+      ],
+      "note": "The authors describe the selected lines and call for additional models. The experiments shown in prose do not separate the two lines’ backgrounds from SRPI group."
+    },
+    {
+      "id": "D30",
+      "outcome": "answered",
+      "quote": "Then, we identified nine hub genes to construct a stemness-related prognostic index (SRPI) using Cox regression, LASSO regression and Random Forest methods. We further validated SRPI using two independent datasets.",
+      "location": "Abstract (manuscript.md:5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md:5)",
+        "Introduction, paragraph 3 (manuscript.md:13)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Discussion, paragraph 1 (CSC niche and Malta et al.) (manuscript.md:57)",
+        "Methods, Computation of stemness indices (manuscript.md:81)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)"
+      ],
+      "note": "The Abstract identifies the contribution as construction and evaluation of the nine-gene score. The Introduction applies “novel” to that index, and the Discussion separately credits Malta et al. for the OCLR-based stemness indices."
+    },
+    {
+      "id": "D31",
+      "outcome": "partly answered",
+      "quote": "After removing the attributes with an absolute correlation of 0.85, we selected a total of 22 DEGs as an input variables, and the status of stemness subtypes was chosen as the outcome.",
+      "location": "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+      "open_part": "Which stages used subtype labels, which used censored survival, and what outcome and model family generated the coefficients applied to patients?",
+      "looked_in": [
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "Subtype status is explicit in the input-selection description. Neither that sentence nor the Results on the final LASSO specifies the deployed model’s outcome."
+    },
+    {
+      "id": "D32",
+      "outcome": "partly answered",
+      "quote": "Second, since there are limited BC patients who received immunotherapy alone, the SRPI should be further validated in immunotherapy cohorts to confirm its associations not only with survival outcomes but also with immunotherapy responses.",
+      "location": "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+      "open_part": "Does the ICI effect relative to an alternative treatment vary by prespecified SRPI?",
+      "looked_in": [
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 1 (manuscript.md:109)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)"
+      ],
+      "note": "The limitations describe the clinical evidence as associations that need confirmation. The Discussion still infers likely benefit from predicted response and within-treatment comparisons."
+    },
+    {
+      "id": "D33",
+      "outcome": "partly answered",
+      "quote": "BC patients with high SRPI risk score may benefit from dasatinib treatment, but further studies are needed to clarify this point.",
+      "location": "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)",
+      "open_part": "Is response associated with fixed SRPI across authenticated independent bladder models, and does comparative clinical evidence support selecting patients by SRPI?",
+      "looked_in": [
+        "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)",
+        "Methods, Animal experiments (manuscript.md:135)"
+      ],
+      "note": "The conclusion explicitly treats patient benefit as needing further study. The Results names 5637 as most sensitive and bases the focused risk-group experiments on T24 and RT4."
+    },
+    {
+      "id": "D34",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The adjusted Cox result and the SRPI ROC results address different questions. Neither supplies a held-out comparison of age and stage with and without SRPI or with the starting mRNAsi."
+    },
+    {
+      "id": "D35",
+      "outcome": "partly answered",
+      "quote": "**i** Apoptosis assay for T24 and RT4 cells treated with 10 μM of dasatinib for 48 h (Kruskal–Wallis test, ns not significant).",
+      "location": "Fig. 7i legend (manuscript.md:53)",
+      "open_part": "How large an apoptosis effect remains compatible with the data for each line at the tested dose and time?",
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Apoptosis assay (manuscript.md:131)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The legend reports a nonsignificant test, which supports the narrower statement that a difference was not detected. The prose says apoptosis was unaffected, without effect estimates or confidence intervals."
+    },
+    {
+      "id": "D36",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Animal experiments (manuscript.md:135)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The methods report the approximate tumor size for starting treatment, an oral vehicle arm and weekly measurement. They do not give allocation within each line or baseline balance by arm."
+    },
+    {
+      "id": "D37",
+      "outcome": "partly answered",
+      "quote": "Second, since there are limited BC patients who received immunotherapy alone, the SRPI should be further validated in immunotherapy cohorts to confirm its associations not only with survival outcomes but also with immunotherapy responses.",
+      "location": "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+      "open_part": "Does the treatment effect of checkpoint inhibition versus a relevant alternative differ by SRPI?",
+      "looked_in": [
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 1 (manuscript.md:109)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)",
+        "References (manuscript.md:149)"
+      ],
+      "note": "The limitations explicitly characterize the results as associations, and the reported treated-cohort comparisons and modeled predictions provide no treatment comparator. The review mentioned in the concern is unavailable in the supplied files."
+    },
+    {
+      "id": "D38",
+      "outcome": "partly answered",
+      "quote": "Then, we used multiple methods (ESTIMATE, CIBERSORT, TIMER, quanTIseq, xCELL, mMCP, and TIP algorithms) to estimate the immune cell infiltrations and evaluate their associations with the SRPI.",
+      "location": "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+      "open_part": "Do the immune associations persist with adjustment for sample composition or with an immune measurement independent of the expression used to score SRPI?",
+      "looked_in": [
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 1 and Fig. 3 legend (manuscript.md:29)",
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 2 (manuscript.md:31)",
+        "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 1 (manuscript.md:99)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)"
+      ],
+      "note": "The Discussion explicitly describes the infiltration measures as estimates and the SRPI comparisons as associations. The Results reports group purity differences but supplies no analysis that separates composition from the reported associations."
+    },
+    {
+      "id": "D39",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Discussion, paragraph 5 (nine hub genes and clinical applicability) (manuscript.md:65)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The findings describe survival separation, discrimination and Cox associations. The proposed cutoff is not connected to a specified clinical decision or to calibration of individual survival probabilities."
+    },
+    {
+      "id": "D40",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 1 and Fig. 3 legend (manuscript.md:29)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 1 and Fig. 3 legend (manuscript.md:29)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The legend identifies Fisher’s test and the text gives the nominal TP53 p-value. Methods states a general significance threshold, and the FDR rules in the differential-expression section do not apply to the mutation comparisons as described."
+    },
+    {
+      "id": "D41",
+      "outcome": "partly answered",
+      "quote": "After removing the attributes with an absolute correlation of 0.85, we selected a total of 22 DEGs as an input variables, and the status of stemness subtypes was chosen as the outcome.",
+      "location": "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+      "open_part": "Which outcomes and model families produced the final weights and each preceding selection, and was the deployed score trained on subtype labels or censored survival?",
+      "looked_in": [
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "Methods supplies an outcome in the description of the 22 input genes but does not assign it unambiguously to the final weighting step. Survival evaluation of the score cannot identify its fitting outcome."
+    },
+    {
+      "id": "D42",
+      "outcome": "partly answered",
+      "quote": "Kaplan–Meier curve for overall survival (**h**) and progression-free survival (**i**) of the low-risk group and high-risk group in IMvigor210 cohort (Log-rank test).",
+      "location": "Fig. 5h–i legend (manuscript.md:45)",
+      "open_part": "Are both additional endpoints actually from IMvigor210 as labeled, and why is IMvigor210 overall survival attributed to both panels f and h?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)",
+        "Supplementary information notice (manuscript.md:147)",
+        "figures/index.md"
+      ],
+      "note": "The legend explicitly gives the nominal cohort and endpoints. Results and Methods do not independently corroborate this mapping or give endpoint-specific risk sets."
+    },
+    {
+      "id": "D43",
+      "outcome": "partly answered",
+      "quote": "In addition, the SRPI should be further validated in a cohort contains more African Americans and Asians.",
+      "location": "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+      "open_part": "Is the measured SRC expression difference robust to case mix or site and batch effects, and is there any observed evidence of different dasatinib benefit?",
+      "looked_in": [
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Animal experiments (manuscript.md:135)"
+      ],
+      "note": "The legend describes race categories, and the limitations acknowledge the need for broader representation in SRPI validation. Neither addresses the expression comparison’s potential confounders or verifies the geographic benefit inference."
+    },
+    {
+      "id": "D44",
+      "outcome": "partly answered",
+      "quote": "These findings suggest potential differences in intrinsic tumor immunogenicity between the two stemness subtypes, and immune escape may exist in patients of subtype 1.",
+      "location": "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 2 (manuscript.md:31)",
+      "open_part": "How much of the observed survival, immune and mutation separation persists after accounting for stage, grade, molecular subtype, purity and possible differences in mutation detection?",
+      "looked_in": [
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 2 (manuscript.md:31)",
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Results, Identification of stemness subtypes in BC, paragraph 2 (manuscript.md:25)",
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 1 and Fig. 3 legend (manuscript.md:29)",
+        "Discussion, paragraph 2 (stemness subtypes) (manuscript.md:59)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The Results qualifies the immunogenicity interpretation and reports clinical and composition differences. The Discussion’s survival explanation is stronger, and the reported multivariable Cox analysis concerns SRPI rather than these stemness subtypes."
+    },
+    {
+      "id": "D45",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)"
+      ],
+      "note": "The text specifies log2 transformation, limma and a weighted-expression score. It does not provide probe-to-gene mappings, a normalization reference or a worked external sample that would resolve the cross-platform concern."
+    },
+    {
+      "id": "D46",
+      "outcome": "partly answered",
+      "quote": "Kaplan–Meier curve for overall survival (**h**) and progression-free survival (**i**) of the low-risk group and high-risk group in IMvigor210 cohort (Log-rank test).",
+      "location": "Fig. 5h–i legend (manuscript.md:45)",
+      "open_part": "Which cohort actually supplied the survival records in each panel, and do the two labeled IMvigor210 overall-survival panels use the same patients and endpoints?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)",
+        "Supplementary information notice (manuscript.md:147)",
+        "figures/index.md"
+      ],
+      "note": "The legend gives the nominal mapping, with panel f also assigned to IMvigor210 overall survival. Neither the prose nor the figure index provides independent confirmation."
+    },
+    {
+      "id": "D47",
+      "outcome": "premise not supported",
+      "quote": "Transcriptome data of BC cell lines were obtained from four datasets, and a SRPI risk score was computed for each sample.",
+      "location": "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Reporting summary (manuscript.md:143)",
+        "Supplementary information notice (manuscript.md:147)"
+      ],
+      "note": "The manuscript says the study computed scores from the datasets’ transcriptome profiles. It does not say the dataset sources supplied the scores, and it reports no authentication linking those profiles to the experimental cultures."
+    },
+    {
+      "id": "D48",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (manuscript.md:5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md:5)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Results, Identification of stemness subtypes in BC, paragraph 2 (manuscript.md:25)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 1 (manuscript.md:99)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)"
+      ],
+      "note": "The Results and Fig. 2a legend name mRNAsi-related genes, while Methods names 29 immune-signature scores and 218 DEGs. The separate analysis of immune subtypes and the Fig. 2g legend do not reconcile the conflicting feature lists or establish an independent comparison."
+    },
+    {
+      "id": "D49",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The manuscript specifies plate formats, seeding or staining details and tests for selected panels. It does not identify independent culture runs, distinguish technical wells or give the unit of analysis."
+    },
+    {
+      "id": "D50",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Discussion, paragraph 2 (stemness subtypes) (manuscript.md:59)",
+        "Methods, Computation of stemness indices (manuscript.md:81)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The Results identifies mRNAsi as the significant index and the figure legend names the log-rank test. There are no five individual test results or correction for choosing among the five, and the mRNAsi median for differential expression does not establish how all five survival contrasts were grouped."
+    },
+    {
+      "id": "D51",
+      "outcome": "partly answered",
+      "quote": "Then, we used multiple methods (ESTIMATE, CIBERSORT, TIMER, quanTIseq, xCELL, mMCP, and TIP algorithms) to estimate the immune cell infiltrations and evaluate their associations with the SRPI.",
+      "location": "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+      "open_part": "Does the association persist after accounting for immune transcripts, purity and molecular subtype, or when evaluated with an independent immune measurement?",
+      "looked_in": [
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 5 (nine hub genes and clinical applicability) (manuscript.md:65)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)",
+        "Methods, Prediction of immunotherapy response, paragraph 1 (manuscript.md:109)"
+      ],
+      "note": "The Discussion describes infiltration as estimated and the relationship as an association. Neither method agreement nor ESTIMATE separates the contribution of overlapping expression signals."
+    },
+    {
+      "id": "D52",
+      "outcome": "partly answered",
+      "quote": "These findings suggest potential differences in intrinsic tumor immunogenicity between the two stemness subtypes, and immune escape may exist in patients of subtype 1.",
+      "location": "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 2 (manuscript.md:31)",
+      "open_part": "Does subtype predict survival after stage and grade adjustment, and can the observed molecular differences explain the survival separation?",
+      "looked_in": [
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 2 (manuscript.md:31)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Results, Identification of stemness subtypes in BC, paragraph 2 (manuscript.md:25)",
+        "Results, Stemness subtypes with distinct genomic and TIME patterns, paragraph 1 and Fig. 3 legend (manuscript.md:29)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Discussion, paragraph 2 (stemness subtypes) (manuscript.md:59)",
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The Results frames the immune mechanism as a possibility and documents stage and grade imbalance. The Cox analysis on SRPI does not adjust the Fig. 2 stemness-subtype survival contrast."
+    },
+    {
+      "id": "D53",
+      "outcome": "partly answered",
+      "quote": "Firstly, different immune-infiltrating cells in each BLCA sample were quantified using the “immunedeconv” R package, which includes several accepted algorithms (CIBERSORT, TIMER, xCell, MCP-counter, EPIC, and quanTIseq).",
+      "location": "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)",
+      "open_part": "Which six methods were actually used in Supplementary Fig. 7e–f, and what versions, modes and CD8 output scales were used?",
+      "looked_in": [
+        "Methods, Analysis of TIME and immune infiltration, paragraph 2 (manuscript.md:101)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Supplementary information notice (manuscript.md:147)"
+      ],
+      "note": "Methods identifies an implementation package and its listed algorithms. Results and Discussion instead name TIP, and no panel-specific mapping or output-scale details resolve the discrepancy."
+    },
+    {
+      "id": "D54",
+      "outcome": "answered",
+      "quote": "The TIDE score, T cell dysfunction score, T cell exclusion score, MSI score, INFG, MDSCs, CAFs, and M2-TAM levels were retrieved from the TIDE portal (http://tide.dfci.harvard.edu) based on the transcriptome data of BLCA and IMvigor210 cohorts.",
+      "location": "Methods, Prediction of immunotherapy response, paragraph 1 (manuscript.md:109)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Prediction of immunotherapy response, paragraph 1 (manuscript.md:109)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)"
+      ],
+      "note": "The Results calls these responders predicted, and Methods identifies BLCA as a transcriptome-based TIDE analysis. The observed-response analysis is explicitly described separately for IMvigor210 and GSE176307."
+    },
+    {
+      "id": "D55",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Supplementary information notice (manuscript.md:147)",
+        "figures/index.md"
+      ],
+      "note": "The text names 5637 as most sensitive and assigns RT4 and T24 to risk groups in prose. Neither the Fig. 7 legend nor the supplied supplementary notice gives a paired viability and SRPI result for every line, including 5637."
+    },
+    {
+      "id": "D56",
+      "outcome": "partly answered",
+      "quote": "“pRRophetic” R package was used to predict the drug sensitivity of each sample. The area under the dose–response curve (AUC) values were used as a measure of drug sensitivity, and higher AUC values indicate lower sensitivity to treatment.",
+      "location": "Methods, Drug sensitivity analysis (manuscript.md:115)",
+      "open_part": "Which endpoint and transformation were fitted in each resource, and what training panels and prediction settings produced the bladder tumor estimates?",
+      "looked_in": [
+        "Methods, Drug sensitivity analysis (manuscript.md:115)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Methods, Data acquisition and processing (manuscript.md:77)"
+      ],
+      "note": "The Methods names the prediction package and defines the screening measure and its direction. It does not say how the collected IC50 values relate to the training labels or predictions for each dataset."
+    },
+    {
+      "id": "D57",
+      "outcome": "partly answered",
+      "quote": "Subsequently, multiple screening strategies were employed to select potential therapeutic agents.",
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 2 (manuscript.md:51)",
+      "open_part": "How do the candidates compare on observed therapeutic response or target dependence in the intended population?",
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 2 (manuscript.md:51)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)"
+      ],
+      "note": "The Results frames target expression and survival correlations as candidate-screening criteria, and the closing summary calls for further study. The “most promising” prioritization has no comparative clinical efficacy evidence in the stated patient group."
+    },
+    {
+      "id": "D58",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 2 (manuscript.md:51)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Drug sensitivity analysis (manuscript.md:115)"
+      ],
+      "note": "The Results names both filters and gives resource-specific cutoffs, and Methods gives the screened compound counts. The text does not justify the cutoffs, check stability or quantify how often dependent screens would overlap by chance."
+    },
+    {
+      "id": "D59",
+      "outcome": "partly answered",
+      "quote": "ROC curve displaying the specificity and sensitivity of 1-, 3-, and 5-year overall survival according to the SRPI risk score in BLCA cohort (**d**), GSE31684 testing set (**f**), and GSE13507 testing set (**h**).",
+      "location": "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+      "open_part": "Does adding a locked SRPI improve out-of-sample prediction over age and stage in the external cohorts?",
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Results, Correlation between the SRPI and BC molecular subtypes (manuscript.md:41)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The legend identifies external discrimination analyses in addition to the survival separation reported numerically in the prose. The supplied text gives no clinical baseline comparison."
+    },
+    {
+      "id": "D60",
+      "outcome": "partly answered",
+      "quote": "First, although there were enough samples from independent datasets to support our study conclusions, the SRPI should be further validated in a larger sample size by our center and multicenter data in the future.",
+      "location": "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+      "open_part": "Can a specified clinical assay reproduce the composite transcript score, and does it perform adequately in the intended clinical population?",
+      "looked_in": [
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Discussion, paragraph 5 (nine hub genes and clinical applicability) (manuscript.md:65)",
+        "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)"
+      ],
+      "note": "The limitations acknowledge a need for further validation, while the scoring Methods describes an expression-weighted index. Detectability of individual encoded proteins does not validate an assay for that index."
+    },
+    {
+      "id": "D61",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 1 and Fig. 6 legend (manuscript.md:49)",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Supplementary information notice (manuscript.md:147)",
+        "figures/index.md"
+      ],
+      "note": "One cell-line expression source is named in Data acquisition, but the paper does not identify it as part of a complete list of the four datasets used for assignments. The Results and Methods point to different supplementary data numbers and give no reconciliation or assignment rule."
+    },
+    {
+      "id": "D62",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (manuscript.md:5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md:5)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Results, Identification of stemness subtypes in BC, paragraph 2 (manuscript.md:25)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Methods, Analysis of TIME and immune infiltration, paragraph 1 (manuscript.md:99)"
+      ],
+      "note": "The text gives incompatible descriptions of clustering inputs. The separate immune analysis neither specifies the actual stemness-clustering matrix nor demonstrates that the immune separation is independent of it."
+    },
+    {
+      "id": "D63",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Discussion, paragraph 5 (nine hub genes and clinical applicability) (manuscript.md:65)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "The multivariable Cox result establishes a reported adjusted association and the ROC analyses assess the score’s discrimination. No paired held-out prediction comparison with and without SRPI is described."
+    },
+    {
+      "id": "D64",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Discussion, paragraph 6 (dasatinib rationale) (manuscript.md:67)",
+        "Discussion, paragraph 7 (limitations) (manuscript.md:69)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Animal experiments (manuscript.md:135)"
+      ],
+      "note": "The Fig. 7 legend identifies a race-category expression comparison. No text connects recorded race to place of treatment or supplies observed dasatinib outcomes by group to justify the Results’ inference."
+    },
+    {
+      "id": "D65",
+      "outcome": "partly answered",
+      "quote": "Kaplan–Meier curve for overall survival (**h**) and progression-free survival (**i**) of the low-risk group and high-risk group in IMvigor210 cohort (Log-rank test).",
+      "location": "Fig. 5h–i legend (manuscript.md:45)",
+      "open_part": "Do h and i use IMvigor210 as labeled, what are the analyzed denominators, and was either survival endpoint also assessed in GSE176307?",
+      "looked_in": [
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Prediction of immunotherapy response, paragraph 2 (manuscript.md:111)",
+        "Supplementary information notice (manuscript.md:147)",
+        "figures/index.md"
+      ],
+      "note": "The legend names the endpoints and assigns both panels to IMvigor210, as it also does for f. The explicit two-cohort statement in the Discussion concerns objective response, not replication of survival."
+    },
+    {
+      "id": "D66",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, BC cell lines and cell viability assay (manuscript.md:123)",
+        "Methods, Colony forming assay (manuscript.md:127)",
+        "Methods, Apoptosis assay (manuscript.md:131)"
+      ],
+      "note": "The colony Methods identifies PBS as the control but gives neither the drug stock solvent nor the final vehicle concentrations. The comparison cannot be checked for vehicle matching from the supplied text."
+    },
+    {
+      "id": "D67",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+      "open_part": null,
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients, paragraph 3 and Fig. 7 legend (manuscript.md:53)",
+        "Methods, Animal experiments (manuscript.md:135)",
+        "Methods, Statistical analysis (manuscript.md:139)"
+      ],
+      "note": "Methods gives the treatment trigger, measurement schedule and volume formula. It gives no allocation procedure, arm counts or analysis showing how weekly observations were handled at the mouse level."
+    },
+    {
+      "id": "D68",
+      "outcome": "partly answered",
+      "quote": "In the BLCA dataset, we randomly selected 268 samples at a ratio of 3:2 to serve as the training set. We then used Cox regression, LASSO regression, and Random Forest models, implemented using the “survival”, “glmnet” and “randomForest” packages in R, to compute the weight for each variable.",
+      "location": "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+      "open_part": "Were internal-test cases excluded from all upstream data-dependent steps, including choice of index and survival-informed cluster count?",
+      "looked_in": [
+        "Methods, Construction of SRPI, paragraph 1 (manuscript.md:93)",
+        "Results, Stemness indices in BC and Fig. 1 legend (manuscript.md:19)",
+        "Results, Identification of stemness subtypes in BC, paragraph 1 and Fig. 2 legend (manuscript.md:23)",
+        "Results, Development and validation of the SRPI, paragraph 1 and Fig. 4 legend (manuscript.md:35)",
+        "Results, Development and validation of the SRPI, paragraph 2 (manuscript.md:37)",
+        "Methods, Data acquisition and processing (manuscript.md:77)",
+        "Methods, Differential expression analysis (manuscript.md:85)",
+        "Methods, Unsupervised consensus clustering (manuscript.md:89)",
+        "Methods, Construction of SRPI, paragraph 2 (manuscript.md:95)"
+      ],
+      "note": "The model-fitting description identifies a training split. Results narrates subtype discovery and DEG and correlation filtering before the split, leaving the independence of the internal AUC unresolved."
+    },
+    {
+      "id": "D69",
+      "outcome": "partly answered",
+      "quote": "We then characterized the molecular and immune profiles of SRPI, demonstrating the ability of the SRPI to predict therapeutic opportunities for BC patients.",
+      "location": "Introduction, paragraph 3 (manuscript.md:13)",
+      "open_part": "Who would use SRPI, in which clinical setting, for what prognosis or treatment decision, and what limitation in current practice would it address?",
+      "looked_in": [
+        "Introduction, paragraph 3 (manuscript.md:13)",
+        "Abstract (manuscript.md:5)",
+        "Introduction, paragraph 1 (manuscript.md:9)",
+        "Introduction, paragraph 2 (manuscript.md:11)",
+        "Results, Correlation between the SRPI and immune profiles and Fig. 5 legend (manuscript.md:45)",
+        "Discussion, paragraph 3 (SRPI and immunotherapy) (manuscript.md:61)",
+        "Discussion, closing summary and Fig. 8 legend (manuscript.md:71)"
+      ],
+      "note": "The Introduction identifies bladder cancer patients and gives the broad scientific aims for stratification and therapy. It does not connect them to a defined clinical decision or set out a design that explains why tumors fail to respond to ICIs."
+    }
+  ]
+}

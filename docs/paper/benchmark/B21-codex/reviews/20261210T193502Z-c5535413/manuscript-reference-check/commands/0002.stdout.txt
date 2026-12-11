@@ -1,0 +1,6 @@
+# Sources read for the claims
+
+- **pmid:26754056** (C2): no text. Reading pmid:26754056 took more than its 25 seconds of its own requests (it stopped after 65 s, 40 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **pmid:29463477** (C7): abstract, 2920 characters, in `reviews/20261210T193502Z-c5535413/manuscript-reference-check/sources/pmid_29463477.txt`
+- **pmid:38678135** (C12): no text. Europe PMC lists a free full text (often an author manuscript) that its API does not serve; read it at the link below. Free pages: https://research.rug.nl/en/publications/6cc9bb6d-a1fb-478a-afc8-61db9feccb90.
+

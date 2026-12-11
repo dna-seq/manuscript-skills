@@ -1,0 +1,242 @@
+{
+  "skill": "manuscript-reference-check",
+  "findings": [
+    {
+      "id": "RF-1",
+      "category": "References",
+      "section": "Discussion, paragraph 3",
+      "quote": "impairments in *daf-2* mutant lipid accumulation results in a partial normalization of lifespan ([Wang et al., 2008])",
+      "summary": "The cited study says fat breakdown, not fat accumulation, goes with long life.",
+      "detail": "The Discussion says \"impairments in *daf-2* mutant lipid accumulation results in a partial normalization of lifespan ([Wang et al., 2008])\", and uses it to argue that \"a pro-longevity lipid profile contributes to the extended life of our animals\". Wang et al. 2008 (https://doi.org/10.1126/science.1162011) say in their abstract that germline stem cell arrest \"promotes systemic lipolysis via induction of a specific fat lipase\", that \"Constitutive expression of this lipase in fat storage tissue generates lean and long-lived animals\", and that \"This lipase is a key factor in the lipid hydrolysis and increased longevity that are induced by decreased insulin signaling.\" The source ties the longevity of reduced insulin signalling to breaking fat down, which is the opposite of the sentence. Not supported; a second, independent reading of the abstract found no support either. Only the abstract could be read (the full text is paywalled), so a passage in the full text on a daf-2 experiment cannot be excluded.",
+      "action": "Rewrite the sentence to what the source says (a fat lipase and lipid hydrolysis are needed for the longevity induced by decreased insulin signalling), and reconsider the paragraph's argument, since this source counts against reading more stored lipid as a cause of long life.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited study says fat breakdown, not fat accumulation, goes with long life."
+        }
+      ]
+    },
+    {
+      "id": "RF-2",
+      "category": "References",
+      "section": "Methods, Worm maintenance and Survival Analysis",
+      "quote": "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate ([Beydoun et al., 2024])",
+      "summary": "The source cited for the plate barrier warns that it changes worm size.",
+      "detail": "The Methods say \"Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate ([Beydoun et al., 2024])\". Beydoun et al. 2024 (https://doi.org/10.17912/micropub.biology.001288) do test palmitic acid as a barrier, and report in their Description that it \"led to a small but statistically significant increase in worm size\" and that \"While PA does not modulate lifespan in control fed and DR conditions, its small effect on worm size does raise concerns that the compound may modify growth and/or metabolism and could confound studies when PA is employed as a barrier.\" Their title recommends polyethylene glycol instead. The citation is only partly supported: the source supports the barrier's use against fleeing and warns against it for exactly the outcomes this paper measures on those plates, body length and lipid. Their test was on wild-type worms for 96 hours; whether the effect differs between daf-2 and wild-type males over 20 days is unknown. One of the simulated referees raised the barrier as an open question without knowing this source's result.",
+      "action": "Report the source's caveat beside the barrier in the Methods and as a limit on the length and lipid results; or repeat the day-14 length and Oil Red O measurements without a palmitic acid barrier (or with polyethylene glycol).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "State in the Methods and the Discussion that the cited barrier study found palmitic acid increases worm size and may alter growth or metabolism, and limit the length and lipid claims accordingly.",
+        "Repeat the body-length and Oil Red O measurements at days 1 and 14 on plates without a palmitic acid barrier, or with a polyethylene glycol barrier, and report both."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The source cited for the plate barrier warns that it changes worm size."
+        }
+      ]
+    },
+    {
+      "id": "RF-3",
+      "category": "References",
+      "section": "Discussion, paragraph 4",
+      "quote": "In classic models of aging, ranging from *daf-2* mutant hermaphrodites to dwarf mice and mammals subjected to caloric restriction, lifespan extension is usually linked to stunted growth or reduced physical size ([Bartke, 2017]).",
+      "summary": "The premise that long life requires stunted growth is only partly in the cited works.",
+      "detail": "The Discussion says \"In classic models of aging, ranging from *daf-2* mutant hermaphrodites to dwarf mice and mammals subjected to caloric restriction, lifespan extension is usually linked to stunted growth or reduced physical size ([Bartke, 2017])\", and that the males escape \"the developmental penalties, as implied by the disposable soma theory ([Kirkwood, 1977])\". Bartke 2017 (https://doi.org/10.1038/s41514-017-0014-y, full text read) supports the mammalian part: \"The longevity advantage of smaller individuals can be considerable and is best documented in laboratory mice and in domestic dogs.\" It mentions C. elegans only for the discovery of longevity mutations and says nothing of daf-2 hermaphrodites being small. Kirkwood 1977 (https://doi.org/10.1038/270301a0, abstract only) proposes that \"mortality may be due to an energy-saving strategy of reduced error regulation in somatic cells\"; the abstract speaks of the upkeep of somatic cells and not of body size or developmental penalties. The claim that the paper \"challenges the “disposable soma” theory\" rests on both readings. Only partly supported: the sources support smaller size with longer life in mammals, and no source is given for stunted daf-2 hermaphrodites.",
+      "action": "Limit the sentence to mammals as Bartke reports it, give a source (or the authors' own measurement) for the size of daf-2 hermaphrodites, and drop or justify the statement about the disposable soma theory.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The premise that long life requires stunted growth is only partly in the cited works."
+        }
+      ]
+    },
+    {
+      "id": "RF-4",
+      "category": "References",
+      "section": "Results, first subsection",
+      "quote": "Hermaphrodite *daf-2* mutants displayed notable extensions in lifespan over hermaphrodite WTs, consistent with previous reports ([Kenyon et al., 1993]).",
+      "summary": "The hermaphrodite result is called consistent with a report of more than twofold.",
+      "detail": "The Results say \"Hermaphrodite *daf-2* mutants displayed notable extensions in lifespan over hermaphrodite WTs, consistent with previous reports ([Kenyon et al., 1993]).\" Kenyon et al. 1993 (https://doi.org/10.1038/366461a0, abstract) report that daf-2 mutations \"can cause fertile, active, adult Caenorhabditis elegans hermaphrodites to live more than twice as long as wild type\". This manuscript measured a median of 14.5 against 14 days and a mean of 153.1% of wild type. Only partly supported: the direction agrees and the size does not. The integrity check and the simulated referees of this run raised the same mismatch from the manuscript's side.",
+      "action": "Write that the extension was smaller than the more than twofold of Kenyon et al. 1993, and say why if known.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The hermaphrodite result is called consistent with a report of more than twofold."
+        }
+      ]
+    },
+    {
+      "id": "RF-5",
+      "category": "References",
+      "section": "Results, fourth subsection; Discussion, paragraph 1",
+      "quote": "It has previously been demonstrated that improvements in wild-type male *C. elegans* longevity is not the result of reduced DAF-2 function ([Gems & Riddle, 2000]).",
+      "summary": "The closest earlier work is cited for half of what its abstract says about males.",
+      "detail": "The Results say \"It has previously been demonstrated that improvements in wild-type male *C. elegans* longevity is not the result of reduced DAF-2 function ([Gems & Riddle, 2000])\", and the Discussion that Gems and Riddle \"first identified the sex-dependent lifespan effects of IIS and noted that *daf-2* mutant males possess a significant survival advantage\". The abstract of Gems and Riddle 2000 (https://doi.org/10.1093/genetics/154.4.1597) says \"The greater longevity of males appears not to be affected by daf-2, but is influenced by daf-16.\" The source hedges (\"appears\"), and the manuscript leaves out the second half, which bears on its own Figure 4: there, daf-16 males lived about as long as wild-type males (median 18 against 19 days), and the difference from the earlier report is not discussed. The same abstract says males in single-sex groups are shorter lived than hermaphrodites, where this manuscript finds wild-type males outliving hermaphrodites (18 against 14 days), also without comment. \"First identified\" is a priority statement that one citation cannot carry, and the daf-2 male survival advantage is not in the abstract (the full text was not read). Only partly supported.",
+      "action": "Quote the source's finding in full (\"appears not to be affected by daf-2, but is influenced by daf-16\"), discuss how the present daf-16 and wild-type male results compare with it, and replace \"first identified\" with \"reported\".",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The closest earlier work is cited for half of what its abstract says about males."
+        }
+      ]
+    },
+    {
+      "id": "RF-6",
+      "category": "References",
+      "section": "Introduction, paragraph 1",
+      "quote": "have also reported lifespan extension in mutants with interruptions along the IIS pathway",
+      "summary": "One mouse study cited for lifespan extension concludes there is none.",
+      "detail": "The Introduction says \"Follow up studies in *Drosophila* ([Clancy et al., 2001]; [Tatar et al., 2001]) and mice ([Bokov et al., 2011]; [Holzenberger et al., 2003]) have also reported lifespan extension in mutants with interruptions along the IIS pathway.\" Three of the four support it. Bokov et al. 2011 (https://doi.org/10.1371/journal.pone.0026891) say in their abstract \"no significant difference between the lifespans of the male Igf1r+/− and wild type mice was observed; and the mean lifespan of the Igf1r+/− females was increased only slightly (less than 5%)\", and conclude that \"the Igf1r+/− mouse is not a model of increased longevity and delayed aging\". Only partly supported for this source: it reports a slight increase in females and argues against the sentence.",
+      "action": "Cite Bokov et al. as a study that found little or no extension (it fits the next sentence, on effects in one sex), or remove it from this list.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One mouse study cited for lifespan extension concludes there is none."
+        }
+      ]
+    },
+    {
+      "id": "RF-7",
+      "category": "References",
+      "section": "Introduction, paragraph 1",
+      "quote": "have been identified in families with exceptional longevity ([Suh et al., 2008])",
+      "summary": "The human study found the mutations in centenarians, not in families.",
+      "detail": "The Introduction says mutations in IGF1R \"have been identified in families with exceptional longevity ([Suh et al., 2008])\". Suh et al. 2008 (https://doi.org/10.1073/pnas.0705467105, abstract) studied \"a cohort of Ashkenazi Jewish centenarians, their offspring, and offspring-matched controls\" and found \"overrepresentation of heterozygous mutations in the IGF1R gene among centenarians relative to controls\", in female centenarians. Only partly supported: the finding is in individual centenarians of one population.",
+      "action": "Write \"in centenarians\" (female Ashkenazi Jewish centenarians) in place of \"in families with exceptional longevity\".",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The human study found the mutations in centenarians, not in families."
+        }
+      ]
+    },
+    {
+      "id": "RF-8",
+      "category": "References",
+      "section": "Introduction, paragraph 1; Discussion, paragraph 2",
+      "quote": "demonstrated that a single point mutation in the gene coding for DAF-2",
+      "summary": "Kenyon 1993 is cited for a point mutation and a loss of activity its abstract does not state.",
+      "detail": "The Introduction says Kenyon and colleagues \"demonstrated that a single point mutation in the gene coding for DAF-2 [...] effectively doubled lifespan\", and the Discussion that \"DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension ([Kenyon et al., 1993]; [Ogg et al., 1997])\". The abstract of Kenyon et al. 1993 (https://doi.org/10.1038/366461a0) says \"mutations in the gene daf-2 can cause [...] hermaphrodites to live more than twice as long as wild type\" and that the extension \"requires the activity of a second gene, daf-16\". It gives the doubling and the need for daf-16; it does not describe the mutation as a point mutation or as a loss of activity. An independent second reader returned \"only partly supported\" for both sentences. Ogg et al. 1997 (https://doi.org/10.1038/40194) support the daf-16 part: \"null mutations in daf-16 suppress the effects of mutations in daf-2 or age-1\".",
+      "action": "Write \"mutations in daf-2\" and \"reduced DAF-2 activity\", and \"more than twofold in hermaphrodites\" as the source has it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Kenyon 1993 is cited for a point mutation and a loss of activity its abstract does not state."
+        }
+      ]
+    },
+    {
+      "id": "RF-9",
+      "category": "References",
+      "section": "Introduction, paragraph 2",
+      "quote": "very little work has been carried out on the influence of sex on IIS mutations in *C. elegans*",
+      "summary": "A 2025 study of DAF-2 depletion in males is not cited.",
+      "detail": "The Introduction says \"very little work has been carried out on the influence of sex on IIS mutations in *C. elegans*\". The simulated referees named a study the paper does not cite: Al-Saadi et al., posted as a preprint in November 2025 (https://doi.org/10.1101/2025.11.04.686639) and published in 2026 (https://doi.org/10.18632/aging.206411). Both identifiers resolve to the work named, and its abstract reports that \"ubiquitous degradation of DAF-2 in male C. elegans increases median lifespan by more than 440%\". It was read as an abstract only. Whether it was available when this manuscript was written is not known, so this is a suggestion for the revision.",
+      "action": "Cite it and compare the two results in the Discussion.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A 2025 study of DAF-2 depletion in males is not cited."
+        }
+      ]
+    },
+    {
+      "id": "RF-10",
+      "category": "References",
+      "section": "References, entry 23",
+      "quote": "R Core Team (2025). R: A Language and Environment for Statistical Computing.",
+      "summary": "The R entry has no identifier or version.",
+      "detail": "The entry reads \"R Core Team (2025). R: A Language and Environment for Statistical Computing.\" It gives no version, URL or DOI, and the Methods name no R version or packages. A Crossref title search returned https://doi.org/10.32614/r.manuals as a candidate; it was not confirmed as the work cited.",
+      "action": "Give the R version and the citation R prints with citation(), and name the packages used for the survival analysis.",
+      "severity": "info",
+      "stage": "journal",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The R entry has no identifier or version."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Eighteen entries list fewer authors than the registry record.",
+      "why": "The supplied text shortens every entry to at most three surnames; it is the conversion, not eighteen errors. All 29 DOIs resolve to the titles and first authors given."
+    },
+    {
+      "summary": "The mechanical gate flagged numbers missing from the passages for the Fiji and the maximum-lifespan citations, and a direction mismatch for Hsin and Kenyon.",
+      "why": "The numbers are the authors' own settings (a plug-in version; the 75th and 90th percentiles), not values borrowed from the sources, and the Hsin and Kenyon sentence could not be settled from the abstract in any case (listed below)."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Hsin and Kenyon 1999, for germline-ablated daf-2(e1370) hermaphrodites living as long as these males",
+      "why": "Only the abstract is open (https://doi.org/10.1038/20694); it says germline ablation extends lifespan and needs DAF-16 and DAF-12, and gives no value for daf-2(e1370).",
+      "leaves_open": "Whether the cited lifespan is comparable to 73.5 days; the authors can settle it from the full text."
+    },
+    {
+      "check": "Bansal et al. 2015 and Mulcahy et al. 2013, for impaired motility and oxidative-stress resistance of daf-2(e1370)",
+      "why": "Abstracts only (https://doi.org/10.1073/pnas.1412192112, whose full text is in PubMed Central but was not returned; https://doi.org/10.1242/jeb.068734), and neither abstract states these points.",
+      "leaves_open": "Whether these two works carry the sentences; the other works cited beside them do (Roy et al. 2022, Dues et al. 2019, Honda and Honda 1999)."
+    },
+    {
+      "check": "Gems et al. 1998, for reduced motility of the e1370 allele",
+      "why": "The abstract (https://doi.org/10.1093/genetics/150.1.129) says class 2 mutants show reduced adult motility; that e1370 is class 2 is in the full text, which was not returned.",
+      "leaves_open": "The allele's class, as the source states it."
+    },
+    {
+      "check": "Kimura et al. 1997 and Murphy et al. 2003, for increased lipid accumulation with reduced DAF-2 function",
+      "why": "Abstracts only (https://doi.org/10.1126/science.277.5328.942 says 'metabolic and developmental changes'; https://doi.org/10.1038/nature01789 does not mention lipid).",
+      "leaves_open": "Whether either states increased fat storage; Ogg et al. 1997, which the paper cites elsewhere, says so in its abstract ('increased energy storage')."
+    },
+    {
+      "check": "Gems and Riddle 2000, full text, for the daf-2 male survival advantage",
+      "why": "Only the abstract was returned (https://doi.org/10.1093/genetics/154.4.1597).",
+      "leaves_open": "The alleles, housing and size of the daf-2 male effect in that work, which the Discussion should compare with."
+    },
+    {
+      "check": "Full texts in general",
+      "why": "Of 29 cited works with a DOI, 8 were read in full and 21 as abstracts; publisher pages are never scraped, and Europe PMC did not return several texts that PubMed Central holds.",
+      "leaves_open": "A passage in a full text could support a sentence rated 'only partly supported' from the abstract, the Wang et al. 2008 sentence included."
+    }
+  ],
+  "changes": []
+}

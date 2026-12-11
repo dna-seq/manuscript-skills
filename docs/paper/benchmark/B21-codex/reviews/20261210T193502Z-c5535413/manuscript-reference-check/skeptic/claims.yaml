@@ -1,0 +1,7 @@
+claims:
+- id: C6
+  claim: A study from the UK reported a similar continuation rate of 98%.^20^
+  reference: '20'
+  asked: confirm
+  source: sources/C6.txt
+  source_given: a passage of the source with at least a paragraph either side

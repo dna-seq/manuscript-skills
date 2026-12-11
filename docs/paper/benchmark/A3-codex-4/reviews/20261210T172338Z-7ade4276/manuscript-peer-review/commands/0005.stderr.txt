@@ -1,0 +1,6 @@
+SW-21: Lalit, Tomancak and Jug (2022), EmbedSeg: Embedding-based instance segmentation for biomedical microscopy data (manuscript reference 12) (10.1016/j.media.2022.102523): verified, resolved in Crossref
+SK-1: Scherr, Löffler, Neumann (2021), On improving an already competitive segmentation algorithm for the cell tracking challenge-lessons learned, manuscript reference 20 (10.1101/2021.06.26.450019): verified, resolved in Crossref
+FP-1: Lalit, Tomancak and Jug (2022), EmbedSeg, manuscript reference 12, absent from literature.md (10.1016/j.media.2022.102523): verified, resolved in Crossref
+FP-2: Lalit, Tomancak and Jug (2022), EmbedSeg, manuscript reference 12, absent from literature.md (10.1016/j.media.2022.102523): verified, resolved in Crossref
+FP-2: Martí-Pérez et al. (2026), Microscopy Cell Segmentation: Review and Benchmarking of Task-Specific and Foundation Models (10.3390/jimaging12070297): verified, resolved in Crossref
+FP-3: Weigert, Schmidt, Haase et al. (2020), Star-convex polyhedra for 3D object detection and segmentation in microscopy, manuscript reference 22, absent from literature.md (10.1109/WACV45572.2020.9093435): verified, resolved in Crossref

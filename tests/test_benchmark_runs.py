@@ -108,3 +108,1335 @@ def test_only_the_named_seat_gets_the_literature(tmp_path: Path):
     assert not (seats_dir / "skeptic/literature.md").exists()
     assert "literature.md" in (tmp_path / "work/briefs/practitioner.md").read_text(encoding="utf-8")
     assert "Prefix" not in result.output and "FP-1" in (tmp_path / "work/briefs/practitioner.md").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# A4: the blind run on a cfRNA-Seq workflow study (docs/paper/benchmark/A4/retro/retro.yaml)
+# ---------------------------------------------------------------------------------------------------------------
+
+sample_claims = _load("sample_claims_bench", ROOT / "skills/manuscript-reference-check/scripts/sample_claims.py")
+
+CITED = """# A workflow
+
+## Introduction
+
+Earlier workflows read plasma RNA [1]. Several groups built pipelines for it [14]–[17]. Others used [3-5] and [7].
+A careful study found contamination (Smith et al., 2020). Nothing is cited here.
+
+## References
+
+1. A reference [2].
+"""
+
+
+def test_every_cited_sentence_is_listed_and_a_range_spans_its_numbers(tmp_path: Path):
+    found = {c["sentence"]: c["markers"] for c in sample_claims.cited_sentences(CITED)}
+    assert found["Several groups built pipelines for it [14]–[17]."] == ["[14]", "[15]", "[16]", "[17]"]
+    assert found["Others used [3-5] and [7]."] == ["[3]", "[4]", "[5]", "[7]"]
+    paper = tmp_path / "paper.md"
+    paper.write_text(CITED, encoding="utf-8")
+    claims = tmp_path / "claims.yaml"
+    claims.write_text("claims:\n  - id: C1\n    claim: 'A careful study found contamination (Smith et al., 2020).'\n",
+                      encoding="utf-8")
+    from typer.testing import CliRunner
+    out = tmp_path / "all.yaml"
+    result = CliRunner().invoke(sample_claims.app, [str(paper), "--claims", str(claims), "--all", "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    import yaml
+    listed = yaml.safe_load(out.read_text(encoding="utf-8"))
+    assert "sample" not in listed
+    assert [c["id"] for c in listed["claims"]] == ["A1", "A2", "A3"]
+    assert {c["priority"] for c in listed["claims"]} == {"all"}
+    assert not any("Smith" in c["claim"] for c in listed["claims"])
+
+
+def _defence(tmp_path: Path) -> Path:
+    import json
+    work = tmp_path / "manuscript-peer-review"
+    (work / "defender").mkdir(parents=True)
+    (work / "findings.merged.json").write_text(json.dumps({"findings": [
+        {"id": "SK-1", "seat": "skeptic", "concern": "The split leaks.", "severity": "major"},
+        {"id": "EV-2", "seat": "evidence-statistics", "concern": "No baseline."}], "reports": []}), encoding="utf-8")
+    (work / "defence-ids.json").write_text(json.dumps({"map": {"D1": "EV-2", "D2": "SK-1"},
+                                                       "findings": "findings.merged.json"}), encoding="utf-8")
+    (work / "defender/defence.json").write_text(json.dumps({"answers": [
+        {"id": "D1", "outcome": "not answered", "looked_in": ["Methods"], "note": "No baseline is given."},
+        {"id": "D2", "outcome": "partly answered", "quote": "folds were held out", "location": "Methods",
+         "open_part": "Tuning used the test folds.", "note": "The split is stated."}]}), encoding="utf-8")
+    return work
+
+
+def test_adjudicate_refuses_a_value_check_findings_would_refuse_before_writing(tmp_path: Path):
+    import yaml
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    decisions = tmp_path / "decisions.yaml"
+    decisions.write_text(yaml.safe_dump({"groups": {"split": {"findings": ["SK-1"], "severity": "minor"}},
+                                         "findings": {"EV-2": {"verdict": "accepted", "route": "fix-it"}}}),
+                         encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--decisions", str(decisions)])
+    assert result.exit_code == 1
+    said = result.output
+    assert "Group split sets severity to 'minor'" in said and "blocker, major, optional, uncertain" in said
+    assert "EV-2 sets verdict to 'accepted'" in said and "EV-2 sets route to 'fix-it'" in said
+    assert not (work / "findings.adjudicated.json").exists()
+
+
+def test_adjudicate_drafts_a_decisions_file_that_it_reads_back(tmp_path: Path):
+    import json
+    import yaml
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    draft = tmp_path / "decisions.yaml"
+    runner = CliRunner()
+    result = runner.invoke(workspaces.app, ["adjudicate", str(work), "--draft-decisions", str(draft)])
+    assert result.exit_code == 0, result.output
+    assert not (work / "findings.adjudicated.json").exists()
+    text = draft.read_text(encoding="utf-8")
+    assert "# defence: partly answered" in text and "# defence: not answered" in text
+    data = yaml.safe_load(text)
+    assert set(data["findings"]) == {"SK-1", "EV-2"}
+    assert data["findings"]["SK-1"]["concern"] == "Tuning used the test folds."
+    assert data["findings"]["EV-2"] == {"verdict": None, "triage": None}
+    # The draft, unfilled, decides nothing; filled, it adjudicates.
+    assert runner.invoke(workspaces.app, ["adjudicate", str(work), "--draft-decisions", str(draft)]).exit_code == 1
+    data["findings"]["SK-1"].update(verdict="confirmed", triage="substance")
+    data["findings"]["EV-2"].update(verdict="confirmed", triage="substance")
+    draft.write_text(yaml.safe_dump(data), encoding="utf-8")
+    done = runner.invoke(workspaces.app, ["adjudicate", str(work), "--decisions", str(draft)])
+    assert done.exit_code == 0, done.output
+    left = json.loads(done.output)
+    assert left["to_judge"] == [] and left["to_narrow"] == []
+    found = {f["id"]: f for f in json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))["findings"]}
+    assert found["SK-1"]["narrowed"] is True and found["SK-1"]["original_concern"] == "The split leaks."
+
+
+check_findings = _load("check_findings_bench", ROOT / "skills/manuscript-peer-review/scripts/check_findings.py")
+
+
+def test_named_prior_works_are_resolved_online_and_their_status_written(tmp_path: Path, monkeypatch):
+    import json
+    import httpx
+    from typer.testing import CliRunner
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        url = request.url
+        if url.host == "api.crossref.org" and url.path == "/works/10.1186/s13059-019-1835-8":
+            return httpx.Response(200, json={"message": {"title": ["Benchmarking cfRNA workflows"],
+                                                         "author": [{"family": "Larson"}], "issued": {"date-parts": [[2021]]}}})
+        if url.host == "api.crossref.org" and url.path == "/works/10.1000/other":
+            return httpx.Response(200, json={"message": {"title": ["A paper on soil microbes"],
+                                                         "author": [{"family": "Okafor"}], "issued": {"date-parts": [[2019]]}}})
+        if url.host == "eutils.ncbi.nlm.nih.gov":
+            return httpx.Response(200, json={"result": {url.params["id"]: {"error": "cannot get document summary"}}})
+        if url.host == "export.arxiv.org":
+            return httpx.Response(200, text="<feed><entry><title>Plasma RNA atlas</title><published>2024-01-02</published>"
+                                            "<author><name>Mei Chen</name></author></entry></feed>")
+        return httpx.Response(404)
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(answer), **kw))
+    paper = tmp_path / "paper.md"
+    paper.write_text("# T\n\n## Results\n\nOur workflow is the first tool to quantify plasma RNA end to end.\n",
+                     encoding="utf-8")
+    prior = [{"citation": "Larson MH et al. 2021", "identifier": "10.1186/s13059-019-1835-8"},
+             {"citation": "Smith 2020, Genome Biology", "identifier": "doi:10.1000/other"},
+             {"citation": "Nobody 2018", "identifier": "PMID: 99999999"},
+             {"citation": "Chen M et al., arXiv 2024", "identifier": "arXiv:2401.01234"},
+             {"citation": "A book", "identifier": "ISBN 978-0-12-345678-9"},
+             {"citation": "Kept", "identifier": "10.1/kept", "status": "verified", "checked_by": "manuscript-reference-check"}]
+    findings = tmp_path / "merged.json"
+    findings.write_text(json.dumps({"findings": [{"id": "SK-1", "seat": "skeptic", "location": "Results", "kind": "present",
+        "quote": "the first tool to quantify plasma RNA", "concern": "This is not the first tool.", "claim": "novelty",
+        "consequence": "support", "severity": "major", "change_my_mind": "a comparison", "route": "author-required",
+        "prior_work": prior}]}), encoding="utf-8")
+    result = CliRunner().invoke(check_findings.app, [str(findings), str(paper), "--resolve-prior"])
+    entries = json.loads(findings.read_text(encoding="utf-8"))["findings"][0]["prior_work"]
+    status = {e["citation"]: (e["status"], e.get("resolution", "")) for e in entries}
+    assert status["Larson MH et al. 2021"] == ("verified", "resolved in Crossref")
+    assert status["Smith 2020, Genome Biology"][0] == "unverified" and "another work" in status["Smith 2020, Genome Biology"][1]
+    assert status["Nobody 2018"] == ("unverified", "not found in PubMed")
+    assert status["Chen M et al., arXiv 2024"][0] == "verified"
+    assert status["A book"][0] == "unverified" and "ISBN" in status["A book"][1]
+    assert status["Kept"][0] == "verified" and entries[-1]["checked_by"] == "manuscript-reference-check"
+    assert all(e["checked_by"] == check_findings.RESOLVER for e in entries[:-1])
+    assert "not found in PubMed" in result.output
+
+
+stage_findings = _load("stage_findings_bench", ROOT / "skills/manuscript-dashboard/scripts/stage_findings.py")
+
+STAGE_PAPER = "# A workflow\n\n## Methods\n\nReads were aligned with STAR and counted per gene.\n\n## Results\n\nThe workflow ran.\n"
+
+
+def _item(**extra) -> dict:
+    return {"id": "IC-1", "summary": "The aligner version is missing.", "detail": "No version is given.",
+            "action": "Give STAR's version.", "quote": "Reads were aligned with STAR", "severity": "minor",
+            "stage": "writing", **extra}
+
+
+def test_stage_findings_runs_stage_checks_refusals_before_writing(tmp_path: Path, capsys):
+    import json
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps({"inputs": []}), encoding="utf-8")
+    # Another stage handed a finding to this one and it is not answered; this stage's quote is two words.
+    other = run / "manuscript-reporting-check"
+    other.mkdir()
+    (other / "findings.json").write_text(json.dumps({"skill": "manuscript-reporting-check", "findings": [
+        {"id": "RP-4", "summary": "A count is off.", "quote": "counted per gene", "owner": "manuscript-integrity-check"}]}),
+        encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    items.write_text(yaml.safe_dump({"findings": [_item(quote="with STAR"),
+                                                  _item(id="IC-2", category="Comprehension", severity="info",
+                                                        quote="counted per gene")]}), encoding="utf-8")
+    code = stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)])
+    said = capsys.readouterr().out
+    assert code == 1
+    assert "IC-1: its quote has fewer than three words" in said
+    assert "a comprehension finding is at least minor" in said
+    assert "handed RP-4 to this stage" in said
+    assert not (run / "manuscript-integrity-check").exists()
+    # Answered and fixed, it is written once.
+    fixed = {"findings": [_item(), _item(id="IC-2", category="Comprehension", quote="counted per gene")],
+             "answers": [{"id": "RP-4", "from": "manuscript-reporting-check", "answer": "declined", "why": "Not a count."}]}
+    items.write_text(yaml.safe_dump(fixed), encoding="utf-8")
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)]) == 0
+    assert (run / "manuscript-integrity-check/findings.json").is_file()
+
+
+def test_stage_findings_add_appends_one_checked_finding(tmp_path: Path, capsys):
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    base = ["add", str(items), "--paper", str(paper), "--skill", "manuscript-integrity-check"]
+    ok = ["--id", "IC-1", "--summary", "The aligner version is missing.", "--detail", "No version is given.",
+          "--action", "Give STAR's version.", "--quote", "Reads were aligned with STAR", "--severity", "minor",
+          "--stage", "writing"]
+    assert stage_findings.main(base + ok) == 0
+    assert stage_findings.main(base + ok) == 1 and "already in items.yaml" in capsys.readouterr().out
+    bad = ["--id", "PR-2", "--summary", "S.", "--detail", "D.", "--action", "A.", "--quote", "words the paper lacks here",
+           "--severity", "major", "--option", "only one"]
+    assert stage_findings.main(base + bad) == 1
+    said = capsys.readouterr().out
+    assert "prefix IC-" in said and "the quote is not in the manuscript" in said and "options belong only to a decision" in said
+    absent = ["--id", "IC-2", "--summary", "No code link.", "--detail", "D.", "--action", "A.", "--severity", "major"]
+    assert stage_findings.main(base + absent) == 1 and "looked_in" in capsys.readouterr().out
+    assert stage_findings.main(base + absent + ["--looked-in", "Code availability"]) == 0
+    written = yaml.safe_load(items.read_text(encoding="utf-8"))
+    assert [f["id"] for f in written["findings"]] == ["IC-1", "IC-2"] and written["findings"][1]["quote"] is None
+    run = tmp_path / "run"
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)]) == 0
+
+
+number_check = _load("number_check_bench", ROOT / "skills/manuscript-integrity-check/scripts/number_check.py")
+
+CONSTANTS_PAPER = """# A workflow
+
+## Abstract
+
+We compared 2,356 samples.
+
+## Results
+
+Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as gDNA-free.
+Libraries were diverse (NG80 > 1000 in most), and the difference was significant (p < 0.05).
+
+## Methods
+
+Samples with NG80>1000 and FSR≥20% were kept. Two batches were merged when their canonical correlation exceeds 0.999.
+Reads were retained when the effective fragment length was at least 100 bp. Genes with FDR < 0.05 were called.
+"""
+
+
+def _constants(tmp_path: Path, text: str) -> list[str]:
+    paper = tmp_path / "paper.md"
+    paper.write_text(text, encoding="utf-8")
+    report = number_check.run(paper)
+    return [f.message for f in report.findings if f.check == "constant"]
+
+
+def test_constants_written_as_comparisons_are_found_with_their_variable(tmp_path: Path):
+    said = " ".join(_constants(tmp_path, CONSTANTS_PAPER))
+    for constant in ("FSR > 10%", "FER > 75%", "NG80>1000", "FSR≥20%", "canonical correlation exceeds 0.999",
+                     "at least 100 bp"):
+        assert constant in said, constant
+    assert "p < 0.05" not in said and "FDR < 0.05" not in said
+    assert "NG80 > 1000 in most" not in said  # a Results sentence that applies no rule states no constant
+
+
+def test_a_noun_with_many_values_for_different_populations_is_listed_last(tmp_path: Path):
+    text = """# Flow
+
+## Abstract
+
+We analysed 2,356 plasma samples.
+
+## Methods
+
+In total, 2,799 samples from public studies were collected. We excluded 66 samples lacking phenotypes and
+17 samples from cord blood. A further 443 samples of tissue were removed.
+
+## Results
+
+Of these, 1,586 samples with DNase treatment formed the gDNA-free set, and 2,747 samples passing alignment remained.
+"""
+    paper = tmp_path / "paper.md"
+    paper.write_text(text, encoding="utf-8")
+    ledger = [f for f in number_check.run(paper).findings if f.check == "ledger"]
+    assert all(f.severity == number_check.Severity.info for f in ledger)
+    assert any("different populations" in f.message for f in ledger)
+    # One population stated two ways is still a conflict.
+    paper.write_text("# T\n\n## Abstract\n\nWe enrolled 120 participants.\n\n## Methods\n\n"
+                     "In total, 118 participants were enrolled.\n", encoding="utf-8")
+    ledger = [f for f in number_check.run(paper).findings if f.check == "ledger"]
+    assert ledger and ledger[0].severity == number_check.Severity.major
+
+
+availability = _load("check_availability_bench", ROOT / "skills/manuscript-reporting-check/scripts/check_availability.py")
+
+
+def test_a_version_belongs_to_the_tool_named_nearest_it():
+    line = ("Kraken2 [35] (version 2.1.2) was run separately to infer the taxonomic composition using fl-kraken2, "
+            "a Nextflow pipeline developed in house (https://github.com/Flomics/fl-kraken2).")
+    col = line.index("https://")
+    assert availability._near_version(line, col) is None
+    assert availability._near_version("Our tool version 1.2 at https://github.com/me/tool is free.",
+                                      len("Our tool version 1.2 at ")) == "1.2"
+    named = "We used fl-kraken2 (version 1.4.0), a pipeline developed in house (https://github.com/Flomics/fl-kraken2)."
+    assert availability._near_version(named, named.index("https://")) == "1.4.0"
+    after = "The code (https://github.com/me/tool) was run with STAR version 2.7.10a."
+    assert availability._near_version(after, after.index("https://")) is None
+
+
+def test_data_in_a_controlled_access_archive_is_no_offer_on_request(tmp_path: Path):
+    def found(text: str) -> list[str]:
+        lines = text.splitlines()
+        skip = [False] * len(lines)
+        sections = ["Data availability"] * len(lines)
+        out = []
+        for line_no, sentence, phrase in availability.request_sentences(lines, skip, sections, [], None):
+            out.append(sentence)
+        return out
+
+    with_accession = ("## Data availability\n\nThe protected data are available upon request from the EGA data access "
+                      "committee under accession EGAS00001004567.\n")
+    without = ("## Data availability\n\nAccess to protected datasets was granted upon request by corresponding "
+               "authors; the FASTQ files were downloaded from the European Genome-phenome Archive (EGA).\n")
+    plain = "## Data availability\n\nThe data are available from the corresponding author upon request.\n"
+    checks = {}
+    for name, text in (("with", with_accession), ("without", without), ("plain", plain)):
+        paper = tmp_path / f"{name}.md"
+        paper.write_text("# T\n\n" + text, encoding="utf-8")
+        checks[name] = {f.check for f in availability.check(paper).findings}
+    assert not checks["with"] & {"request-only", "request-route", "controlled-access-accession"}
+    assert "controlled-access-accession" in checks["without"] and "request-only" not in checks["without"]
+    assert "request-only" in checks["plain"]
+    assert found(plain) and found(without)
+
+
+def test_a_rule_stated_with_a_comparator_verb_is_procedure_in_the_methods():
+    text = ("# T\n\n## Abstract\n\nIt works.\n\n## Results\n\nIt worked.\n\n## Methods\n\nVariables with a canonical correlation higher than 0.999 with either factor were "
+            "excluded from the model. Batches whose correlation exceeds 0.95 were merged. Genes below 10 counts were "
+            "removed.\nIn total, 14 of the 120 animals were excluded after leaving the plate.\n")
+    flagged = [c.quote for c in roles.check(text).candidates if c.direction == "results-in-methods"]
+    assert not any("0.999" in q or "0.95" in q or "below 10" in q for q in flagged)
+    assert any("14 of the 120" in q for q in flagged)
+
+
+def test_software_and_data_records_are_left_out_of_the_retraction_check():
+    software = scan.Reference(line=1, text="nf-core/rnaseq. Zenodo. doi:10.5281/zenodo.1400710", doi="10.5281/zenodo.1400710")
+    assert scan.retraction_not_covered(software)  # no DataCite type read (the lookup failed): the prefix decides
+    figshare = scan.Reference(line=2, text="Data. figshare.", doi="10.6084/m9.figshare.123")
+    figshare._datacite_kind = "dataset"
+    assert scan.retraction_not_covered(figshare)
+    preprint = scan.Reference(line=3, text="A preprint on Zenodo.", doi="10.5281/zenodo.999")
+    preprint._datacite_kind = "preprint"
+    assert not scan.retraction_not_covered(preprint)
+    paper = scan.Reference(line=4, text="A paper.", doi="10.1038/s41586-020-1")
+    assert not scan.retraction_not_covered(paper)
+
+
+def test_a_retried_seats_folder_names_its_seat_without_the_attempt_or_model(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    for folder, seat_written in (("skeptic.2", None), ("evidence-statistics@codex.3", "evidence-statistics@codex"),
+                                 ("champion.2@codex", "champion.2")):
+        (tmp_path / "seats" / folder).mkdir(parents=True)
+        finding = {"id": "SK-1", "concern": "c"} | ({"seat": seat_written} if seat_written else {})
+        (tmp_path / "seats" / folder / "findings.json").write_text(json.dumps(
+            {"findings": [finding], "report": {"summary": "s"} | ({"seat": seat_written} if seat_written else {})}),
+            encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["merge", str(tmp_path), "skeptic.2", "evidence-statistics@codex.3",
+                                                 "champion.2@codex"])
+    assert result.exit_code == 0, result.output
+    merged = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))
+    assert [f["seat"] for f in merged["findings"]] == ["skeptic", "evidence-statistics", "champion"]
+    assert [r["seat"] for r in merged["reports"]] == ["skeptic", "evidence-statistics", "champion"]
+    assert workspaces.seat_of("custom:ux-1") == "custom:ux-1"
+
+
+def test_an_unknown_prior_work_identifier_is_null_never_a_placeholder(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    paper.write_text("# T\n\n## Results\n\nOur tool is the first method to match the gold standard.\n", encoding="utf-8")
+    sources = check_findings.Sources(manuscript=check_findings.Document.load(paper), supplements=[], unreadable={})
+
+    def problems(prior: list[dict]) -> list[str]:
+        finding = {"id": "SK-1", "seat": "skeptic", "location": "Results", "kind": "present",
+                   "quote": "the first method to match the gold standard", "concern": "This is not the first method.",
+                   "claim": "c", "consequence": "support", "change_my_mind": "m", "severity": "major",
+                   "route": "author-required", "prior_work": prior}
+        return [p for p in check_findings._check_finding(finding, 0, sources, False)["problems"] if "Prior work" in p
+                or "prior work" in p]
+
+    said = problems([{"citation": "Smith 2020", "identifier": "none given", "status": "unverified"}])
+    assert len(said) == 1 and "identifier: null" in said[0] and "status: unverified" in said[0]
+    assert problems([{"citation": "Smith 2020", "identifier": None, "status": "unverified"}]) == []
+    assert problems([{"citation": "Smith 2020", "status": "unverified"}]) == []
+    assert problems([{"citation": "Smith 2020", "identifier": "Unknown", "status": "unverified"}])
+
+
+def test_each_report_line_quotes_its_passage_or_says_where_it_looked(tmp_path: Path):
+    import json
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    items.write_text(yaml.safe_dump({"findings": [
+        _item(), _item(id="IC-2", quote=None, looked_in=["Code availability", "Methods"], summary="No code link.")]}),
+        encoding="utf-8")
+    run = tmp_path / "run"
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)]) == 0
+    report = (run / "manuscript-integrity-check/stage-report.md").read_text(encoding="utf-8")
+    assert "**The aligner version is missing.** (Minor) The manuscript reads “Reads were aligned with STAR”." in report
+    assert "**No code link.** (Minor) Looked for in: Code availability; Methods." in report
+    doc = json.loads((run / "manuscript-integrity-check/findings.json").read_text(encoding="utf-8"))
+    assert all(record["evidence"][0]["quote"] in report for record in doc["findings"])
+
+
+style_profile = _load("style_profile_bench", ROOT / "skills/manuscript-deslop/scripts/style_profile.py")
+
+
+def test_list_items_are_paragraphs_and_a_thin_spread_over_a_list_is_no_run():
+    items = []
+    for n in range(1, 16):
+        lead = "Moreover, the" if n in (2, 7, 12) else "The"
+        items.append(f"{n}. {lead} count in table {n} differs from the text by one sample in the cohort.")
+    report = "## What to fix\n\n" + "\n".join(items) + "\n"
+    smells, kobak = style_profile.load_smells(), style_profile.load_kobak()
+    doc = style_profile.profile_text(report, False, smells, kobak, report=True)
+    assert len(doc["paragraphs"]) == 15 and all(p.get("list") == 1 for p in doc["paragraphs"])
+    used = {sid for p in doc["paragraphs"] for sid in p["hits"]}
+    assert used, "the connector is still counted in its own item"
+    assert style_profile.clusters(doc, None) == []
+    # The same three uses in prose paragraphs under one heading are a run.
+    prose = "## What to fix\n\n" + "\n\n".join(i.split(". ", 1)[1] for i in items) + "\n"
+    doc = style_profile.profile_text(prose, False, smells, kobak, report=True)
+    assert style_profile.clusters(doc, None)
+    # A list where most items carry it is a habit.
+    dense = "## What to fix\n\n" + "\n".join(f"{n}. Moreover, the count in table {n} differs from the text by one."
+                                                 for n in range(1, 7)) + "\n"
+    doc = style_profile.profile_text(dense, False, smells, kobak, report=True)
+    assert style_profile.clusters(doc, None)
+
+
+def _cut_entry(n: int, cited: str, record: list[str]) -> "scan.Reference":
+    title = f"Ageing in worm strain number {n} under dietary restriction"
+    ref = scan.Reference(line=n, text=f"{cited}. {title}. Aging Cell. 2020;{n}:1-9.", doi=f"10.1/x{n}")
+    ref.resolved_title, ref.resolved_authors, ref.status = title, record, "resolved"
+    scan._compare_authors(ref, "Crossref")
+    return ref
+
+
+def test_a_list_that_shortens_every_entry_the_same_way_is_its_style_said_once():
+    record = ["Smith, John", "Jones, Kate", "Lee, Min", "Garcia, Ana", "Novak, Petr"]
+    refs = [_cut_entry(n, "Smith J, Jones K, Lee M", record) for n in range(1, 6)]
+    assert all(r.author_check == "differs" for r in refs)  # each alone reads as an omission
+    other = _cut_entry(9, "Smith J, Novak P", record)  # a real gap stays an author finding
+    findings = scan._reference_findings(refs + [other], online=True)
+    style = [f for f in findings if "shortens author lists the same way" in f.message]
+    assert len(style) == 1 and "at most 3 authors" in style[0].message and "5 of the 6" in style[0].message
+    assert all(r.author_check == "consistent" for r in refs) and other.author_check == "differs"
+    assert not any(f.line in range(1, 6) and "author" in f.message.lower() for f in findings if f is not style[0])
+    # Two shortened entries are no style.
+    few = [_cut_entry(n, "Smith J, Jones K, Lee M", record) for n in range(1, 3)]
+    assert scan.shortened_style(few) is None and all(r.author_check == "differs" for r in few)
+
+
+def test_adjudication_reads_the_reference_checks_findings_on_a_concerns_sentence(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    paper = tmp_path / "paper.md"
+    paper.write_text("# Worms\n\n## Methods\n\nMales were kept on plates with a\n**palmitic acid** barrier [12] to "
+                     "stop them leaving. The split leaks here.\n\nOther text about folds.\n", encoding="utf-8")
+    merged = json.loads((work / "findings.merged.json").read_text(encoding="utf-8"))
+    merged["findings"][0]["quote"] = "kept on plates with a palmitic acid barrier"
+    merged["findings"][1]["quote"] = "Other text about folds"
+    (work / "findings.merged.json").write_text(json.dumps(merged), encoding="utf-8")
+    reference = tmp_path / "reference-findings.json"
+    reference.write_text(json.dumps({"skill": "manuscript-reference-check", "findings": [
+        {"id": "RF-3", "summary": "The cited source warns the barrier shortens male lifespan.",
+         "quote": "barrier [12] to stop them leaving", "evidence": [{"path": "stage-report.md", "quote": "x"}]},
+        {"id": "RF-4", "summary": "Elsewhere.", "quote": "not in this paper at all"}]}), encoding="utf-8")
+    runner = CliRunner()
+    assert runner.invoke(workspaces.app, ["adjudicate", str(work), "--reference", str(reference)]).exit_code == 1
+    result = runner.invoke(workspaces.app, ["adjudicate", str(work), "--reference", str(reference), "--paper", str(paper)])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.output)["reread_with_reference"] == ["SK-1"]
+    found = {f["id"]: f for f in json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))["findings"]}
+    assert found["SK-1"]["reference_evidence"] == [{"id": "RF-3", "summary": "The cited source warns the barrier "
+                                                    "shortens male lifespan.", "quote": "barrier [12] to stop them leaving"}]
+    assert "reference_evidence" not in found["EV-2"]
+
+
+sampler = _load("sample_claims_bench", ROOT / "skills/manuscript-reference-check/scripts/sample_claims.py")
+
+
+def test_a_list_of_values_in_brackets_is_no_citation():
+    text = ("# T\n\n## Methods\n\nWe follow the strategy of [12]. Crop sizes per dataset: [[7], [1], [1]]: "
+            "[128, 128, 128], and [[1], [1], [1]]: [64, 64, 64].\n\n## References\n\n1. A.\n")
+    cited = sampler.cited_sentences(text)
+    markers = {m for c in cited for m in c["markers"]}
+    assert markers == {"[12]"}
+
+
+runs_bench = _load("runs_bench", ROOT / "skills/manuscript-integrity-check/scripts/runs.py")
+
+
+def test_a_command_in_another_pid_namespace_counts_as_running_until_the_grace_passes():
+    import socket
+    from datetime import datetime, timedelta, timezone
+    fresh = {"host": socket.gethostname(), "pid": 999999, "pid_namespace": "pid:[1]",
+             "recorded_at": datetime.now(timezone.utc).isoformat()}
+    stale = dict(fresh, recorded_at=(datetime.now(timezone.utc) - timedelta(days=2)).isoformat())
+    if runs_bench._pid_namespace() in (None, "pid:[1]"):
+        return  # no namespaces to tell apart here
+    assert runs_bench._alive_here(fresh) is True
+    assert runs_bench._alive_here(stale) is False
+    same = dict(fresh, pid_namespace=runs_bench._pid_namespace())
+    assert runs_bench._alive_here(same) is False  # visible here, and no such process
+# --- A5 retro (docs/paper/benchmark/A5/retro/retro.yaml) ------------------------------------------------------------
+
+def test_a5_adjudicate_names_the_cost_values_when_it_refuses_one(tmp_path: Path):
+    import yaml
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    decisions = tmp_path / "decisions.yaml"
+    decisions.write_text(yaml.safe_dump({"groups": {"split": {"findings": ["SK-1"], "cost": "a sentence"}}}),
+                         encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--decisions", str(decisions)])
+    assert result.exit_code == 1
+    assert "Group split sets cost to 'a sentence'" in result.output
+    assert all(v in result.output for v in ("text (a change of wording)", "reanalysis", "new-data", "unknown"))
+    text = (ROOT / "skills/manuscript-peer-review/references/adjudication.md").read_text(encoding="utf-8")
+    assert all(f"`{v}`" in text for v in ("text", "reanalysis", "new-data", "unknown"))
+
+
+def test_a5_a_finding_dropped_before_the_defence_stays_dropped_whatever_the_seat_proposed(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    merged = json.loads((work / "findings.merged.json").read_text(encoding="utf-8"))
+    merged["findings"].append({"id": "FP-3", "seat": "practitioner", "concern": "Newer works exist.",
+                               "quote": "Mutant males lived", "route": "fixable-in-text"})
+    (work / "findings.merged.json").write_text(json.dumps(merged), encoding="utf-8")
+    ids = json.loads((work / "defence-ids.json").read_text(encoding="utf-8"))
+    ids["dropped_before_defence"] = {"FP-3": "fairness filter: the works postdate the submission"}
+    (work / "defence-ids.json").write_text(json.dumps(ids), encoding="utf-8")
+    paper = tmp_path / "paper.md"
+    paper.write_text(PAPER, encoding="utf-8")
+    reference = tmp_path / "reference.json"
+    reference.write_text(json.dumps({"findings": [{"id": "RF-1", "summary": "Unsupported.",
+                                                   "quote": "Mutant males lived 73.5 days on average."}]}),
+                         encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--reference", str(reference),
+                                                 "--paper", str(paper)])
+    assert result.exit_code == 0, result.output
+    left = json.loads(result.output)
+    assert "FP-3" not in left["to_judge"] and "FP-3" not in left["reread_with_reference"]
+    assert "FP-3" not in left["ungrouped"]
+    [f] = [f for f in json.loads((work / "findings.adjudicated.json").read_text())["findings"] if f["id"] == "FP-3"]
+    assert f["route"] == "dropped" and f["drop_reason"].startswith("fairness filter")
+    assert f["route_proposed_by_seat"] == "fixable-in-text"
+
+
+def test_a5_the_reference_skeptic_gets_a_built_workspace_and_its_outcomes_are_counted(tmp_path: Path):
+    import json
+    import yaml
+    from typer.testing import CliRunner
+    skeptic = _load("skeptic_bench", ROOT / "skills/manuscript-reference-check/scripts/skeptic.py")
+    support = _load("support_bench", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    work = tmp_path / "RUN" / "manuscript-reference-check"
+    (work / "src").mkdir(parents=True)
+    (work / "src" / "a.txt").write_text("Imatinib response was 80% in the trial cohort of 147 patients.",
+                                        encoding="utf-8")
+    long_text = ("Filler sentence about something else. " * 600 + "Resistance arose through secondary KIT mutations. "
+                 + "More filler on other topics. " * 600)
+    (work / "src" / "b.txt").write_text(long_text, encoding="utf-8")
+    (work / "src" / "c.txt").write_text("A study of colorectal cancer.", encoding="utf-8")
+    claims = work / "claims.yaml"
+    claims.write_text(yaml.safe_dump({"sources_dir": "src", "claims": [
+        {"id": "C1", "location": "Introduction", "claim": "Most patients respond to imatinib [1].", "reference": "1",
+         "quote": "Imatinib response was 80%", "source": "a.txt", "outcome": "confirmed"},
+        {"id": "C2", "location": "Introduction", "claim": "Resistance comes from KIT mutations [2].", "reference": "2",
+         "quote": "Resistance arose through secondary KIT mutations.", "source": "b.txt", "outcome": "confirmed",
+         "priority": "load-bearing"},
+        {"id": "C3", "location": "Discussion", "claim": "GIST is common [3].", "reference": "3",
+         "quote": "A study of colorectal cancer.", "source": "c.txt", "outcome": "rejected"},
+        {"id": "C4", "location": "Discussion", "claim": "Framing [3].", "reference": "3",
+         "quote": "A study of colorectal cancer.", "source": "c.txt", "outcome": "confirmed", "priority": "other"},
+    ]}), encoding="utf-8")
+    runner = CliRunner()
+    built = runner.invoke(skeptic.app, ["build", str(claims), "--work", str(work)])
+    assert built.exit_code == 0, built.output
+    out = json.loads(built.output)
+    ws = Path(out["workspace"])
+    assert ws == (work / "skeptic").resolve() and out["claims"] == ["C1", "C2", "C3"]  # C4 is priority other
+    listed = yaml.safe_load((ws / "claims.yaml").read_text())["claims"]
+    assert [c["asked"] for c in listed] == ["confirm", "confirm", "search the whole source"]
+    assert not any("quote" in c or "outcome" in c for c in listed)  # never why the passage was chosen
+    assert len((ws / "sources" / "C2.txt").read_text()) < len(long_text) // 4  # the passage with its context
+    assert "secondary KIT mutations" in (ws / "sources" / "C2.txt").read_text()
+    brief = Path(out["brief"]).read_text()
+    assert Path(out["brief"]).parent == work.resolve() / "briefs" and str(ws.as_posix()) in brief
+    assert "Default to `rejected`" in brief and "second independent search" in brief
+    assert sorted(p.name for p in ws.iterdir()) == ["README.md", "claims.yaml", "sources"]
+    # A second build makes a fresh workspace, never the first again.
+    again = json.loads(runner.invoke(skeptic.app, ["build", str(claims), "--work", str(work)]).output)
+    assert again["workspace"].endswith("skeptic.2") and again["brief"].endswith("skeptic.2.md")
+
+    (ws / "skeptic.json").write_text(json.dumps([{"id": "C1", "outcome": "partial"}, {"id": "C2", "outcome": "confirmed"},
+                                                 {"id": "C3", "outcome": "rejected"}]), encoding="utf-8")
+    assert runner.invoke(skeptic.app, ["apply", str(claims), str(ws / "skeptic.json")]).exit_code == 0
+    report = support.run(claims, False, tmp_path / "cache", shared=False)
+    assert report.outcomes["counts"] == {"supported": 2, "partly supported": 1, "not supported": 1,
+                                         "could not be checked": 0}
+    assert report.outcomes["skeptic_stricter"] == [{"id": "C1", "reading": "confirmed", "skeptic": "partial"}]
+    md = support.to_markdown(report)
+    assert "Of the 4 claims read, 2 supported, 1 partly supported, 1 not supported, 0 could not be checked." in md
+    assert "C1 (partly supported, the reading said supported)" in md
+    assert json.loads(report.model_dump_json())["outcomes"]["counts"]["partly supported"] == 1
+
+
+OWN_DATA = """# A resource
+
+## Abstract
+
+We integrate public cohorts with three in-house cohorts of tumour proteomics.
+
+## Methods
+
+Public datasets were retrieved from GEO (GSE15966, GSE136755). We sequenced 40 tumours from our own patients.
+
+## Data availability
+
+Public datasets used in this study are available from GEO under GSE15966 and GSE136755. {own}
+"""
+
+
+def test_a5_data_the_paper_produced_itself_need_a_repository_in_the_statement(tmp_path: Path):
+    def own_data(text: str) -> list:
+        paper = tmp_path / "paper.md"
+        paper.write_text(text, encoding="utf-8")
+        return [f for f in availability.check(paper).findings if f.check == "own-data-unlocated"]
+
+    # Accessions for the reused public data do not cover the paper's own; nor does a sentence saying how they were made.
+    [found] = own_data(OWN_DATA.format(own="In-house data were generated under ethics approval 2024-KY-1."))
+    assert found.severity == "major" and found.stage == "writing" and found.section == "Abstract"
+    assert "in-house" in found.quote and "do not cover these" in found.message
+    # Named with an accession, or deposited, they are covered.
+    assert not own_data(OWN_DATA.format(own="The in-house proteomics data were deposited in PRIDE (PXD045123)."))
+    assert not own_data(OWN_DATA.format(own="Sequencing data generated in this study are in the SRA under "
+                                            "PRJNA912345."))
+    # A paper that generated nothing of its own, or only simulated data, raises nothing.
+    assert not own_data(OWN_DATA.replace("with three in-house cohorts of tumour proteomics",
+                                         "from GEO").replace("We sequenced 40 tumours from our own patients.",
+                                                             "We generated simulated data to test the model.")
+                        .format(own=""))
+
+
+NUMBERED = """# Paper
+
+## Introduction
+
+GIST is common [[1]]. Imatinib works [[2], [3]] and resistance arises [[4]–[6]]. Others say so [7]-[8].
+Crop sizes were [128, 128, 64] and kernels [[7], [1], [1]], scaled to the [0, 1] range, as before [9{late}].
+
+## References
+
+1. Alpha, Smith, Jones (2020). A study of tumour response number 1 in patients. https://doi.org/10.1000/test.1
+2. Beta, Smith, Jones (2020). A study of tumour response number 2 in patients. https://doi.org/10.1000/test.2
+3. Gamma, Smith, Jones (2020). A study of tumour response number 3 in patients. https://doi.org/10.1000/test.3
+4. Delta, Smith, Jones (2020). A study of tumour response number 4 in patients. https://doi.org/10.1000/test.4
+5. Epsilon, Smith, Jones (2020). A study of tumour response number 5 in patients. https://doi.org/10.1000/test.5
+6. Zeta, Smith, Jones (2020). A study of tumour response number 6 in patients. https://doi.org/10.1000/test.6
+7. Eta, Smith, Jones (2020). A study of tumour response number 7 in patients. https://doi.org/10.1000/test.7
+8. Theta, Smith, Jones (2020). A study of tumour response number 8 in patients. https://doi.org/10.1000/test.8
+9. Iota, Smith, Jones (2020). A study of tumour response number 9 in patients. https://doi.org/10.1000/test.9
+10. Kappa, Smith, Jones (2020). A study of tumour response number 10 in patients. https://doi.org/10.1000/test.10
+"""
+
+
+def test_a5_numbered_entries_never_cited_and_citations_past_the_list_are_listed(tmp_path: Path):
+    def citations(text: str) -> list[str]:
+        paper = tmp_path / "paper.md"
+        paper.write_text(text, encoding="utf-8")
+        return [f.message for f in scan.check_references(paper, online=False, search_unidentified=False).findings if f.check == "citations"]
+
+    said = citations(NUMBERED.format(late=""))
+    # A range across brackets ([[4]–[6]], [7]-[8]) cites every number in it; value lists cite nothing.
+    assert said == ["Reference 10 is never cited in the text: no citation names [10] or a range that holds it."]
+    said = citations(NUMBERED.format(late=", 12"))
+    assert any("The text cites [12], which the reference list lacks: it numbers 1 to 10." in m for m in said)
+
+
+RESTS = """# Tool X: a resource for tumour data
+
+## Abstract
+
+Tool X integrates tumour proteomics cohorts into one portal. An assistant layer helps users interpret the tumour
+analysis outputs. High MCM7 tumour expression predicts poor survival in the proteomics cohort.
+
+## Results
+
+### Overview
+
+Tool X provides an assistant layer that helps users interpret the tumour analysis outputs in the portal.
+Tool X integrates eleven tumour proteomics cohorts into one portal with harmonised clinical variables.
+
+### Survival
+
+High MCM7 tumour expression was associated with poor survival in the proteomics cohort (p = 0.011).
+
+## Discussion
+
+The portal could serve many tumour types later.
+"""
+
+
+def test_a5_a_summary_claim_resting_only_on_descriptions_is_listed_as_resting_on_no_result():
+    guard = _load("guard_bench", ROOT / "skills/manuscript-prose-edit/scripts/guard.py")
+    report = guard.summary_check(RESTS)
+    rests = {u["sentence"]: u for u in report["no_result"]}
+    assert "An assistant layer helps users interpret the tumour analysis outputs." in rests
+    assert rests["An assistant layer helps users interpret the tumour analysis outputs."]["body_sentence"].startswith(
+        "Tool X provides an assistant layer")
+    # The survival claim rests on a result in the Results.
+    assert not any("MCM7" in s for s in rests)
+    md = guard.summary_markdown(report)
+    assert "## Summary sentences that rest on no result" in md and "The closest body sentence" in md
+    # A paper without a Results part is not judged this way.
+    assert guard.summary_check(RESTS.replace("## Results", "## Features"))["no_result"] == []
+
+
+# B1: a retracted paper on children's grammar (docs/paper/benchmark/B1/retro).
+
+STATS_B1 = """# A test of grammar
+
+## Abstract
+
+Three groups were recruited: a sample for test-retest reliability (*n* = 122), a sample for concurrent validity
+with the ABC-2 (*n* = 131) and a normative sample (*n* = 600).
+
+## Results
+
+Scores rose with age [F(5 1728) = 101.64, *p* < 0.001], and the construction mattered [F (2, 1728) = 55.34,
+*p* < 0.001]; low SES scored lower [F(1 1728) = 26.71, *p* ≤ 0.000].
+
+Test-retest reliability was examined across age bins: 5;0 (*n* = 13), 6;0 (*n* = 40), 7;0 (*n* = 76) (total *n* = 129).
+The correlation was high at *r* = 0.88 (95% CI 0.83 to 0.91; *p* = 0.15).
+
+We then compared scores on the ABC-2 across all age bins (*n* = 129). Low SES children (*n* = 40) and high SES
+children (*n* = 60) took part.
+"""
+
+
+def test_b1_f_with_a_space_between_its_df_and_r_with_only_an_n_are_recomputed(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    paper.write_text(STATS_B1, encoding="utf-8")
+    report = number_check.run(paper)
+    by_stat = {s.statistic: s for s in report.statistics}
+    assert by_stat["101.64"].df == [5, 1728] and by_stat["55.34"].df == [2, 1728]
+    assert by_stat["26.71"].status == "consistent"  # "p ≤ 0.000" is a rounded zero, not an impossible bound
+    r = by_stat["0.88"]
+    assert r.df == [127] and r.status == "gross"  # df = n - 2 from the paragraph's total n
+    finding = next(f for f in report.findings if f.check == "statcheck" and "0.88" in (f.excerpt or ""))
+    assert "total n = 129" in finding.arithmetic
+
+
+def test_b1_a_named_sample_given_two_sizes_is_listed(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    paper.write_text(STATS_B1, encoding="utf-8")
+    named = [f for f in number_check.run(paper).findings if f.check == "named-sample"]
+    said = " ".join(f.message for f in named)
+    assert "test-retest" in said and "122" in said and "129" in said
+    assert "ABC-2" in said and "131" in said
+    # A name that divides one sample ("low SES", "high SES") names no sample.
+    assert "SES" not in said
+    assert len(named) == 2
+
+
+REFS_B1 = """# A paper
+
+## Abstract
+
+We studied grammar.
+
+## Results
+
+Grammar grew with age [1].
+
+## References
+
+1. Smith, A. 2001. "Grammar in children." Journal of Speech 12: 1-10.
+2. Jones, B. 2003. "Clauses." Child Language 4: 20-30.
+3. Brown, C. 2005. "Relative clauses." Language 7: 40-50.
+"""
+
+
+def test_b1_the_scan_report_opens_with_what_needs_action_and_puts_entries_beside_it(tmp_path: Path):
+    from typer.testing import CliRunner
+    paper = tmp_path / "paper.md"
+    paper.write_text(REFS_B1, encoding="utf-8")
+    out = tmp_path / "scan.md"
+    result = CliRunner().invoke(scan.app, [str(paper), "--md", str(out)])
+    assert result.exit_code in (0, 1), result.output
+    main = out.read_text(encoding="utf-8")
+    companion = (tmp_path / "scan.references.md").read_text(encoding="utf-8")
+    assert "## What needs action" in main
+    assert main.index("## What needs action") < main.index("Within each group")
+    assert "scan.references.md" in main
+    # The uncited entries are about single entries: listed beside the report, counted in it.
+    assert "Reference 2 is never cited" not in main and "Reference 2 is never cited" in companion
+    assert "about single reference entries" in main
+    # Without a file the whole report is one text, as before.
+    whole = scan.to_markdown(scan.scan(paper, online=False, search_unidentified=False))
+    assert "Reference 2 is never cited" in whole
+
+
+class _SlowClient:
+    """A client whose answer takes `seconds` per request."""
+
+    def __init__(self, seconds: float) -> None:
+        self.seconds = seconds
+
+    def get(self, url, params=None, timeout=None):
+        import time
+
+        import httpx
+        if timeout is not None and timeout.read is not None and timeout.read < self.seconds:
+            time.sleep(timeout.read)  # the request is cut where the caller's time ends
+            raise httpx.ReadTimeout("slow", request=httpx.Request("GET", url))
+        time.sleep(self.seconds)
+        return httpx.Response(200, text="ok", request=httpx.Request("GET", url))
+
+    def close(self) -> None:
+        pass
+
+
+def test_b1_a_sources_budget_counts_its_own_requests_not_its_wait_for_the_host():
+    import threading
+    import time
+    support = _load("support_b1", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    fetch = support.Fetcher()
+    fetch.client, fetch.PAUSE = _SlowClient(0.8), {"h.test": 0.0}
+    answers: dict[str, object] = {}
+
+    def read(name: str, budget: float) -> None:
+        with fetch.budget(budget):
+            answers[name] = fetch.get("https://h.test/" + name)
+
+    first = threading.Thread(target=read, args=("a", 10.0))
+    first.start()
+    time.sleep(0.1)  # "a" holds the host
+    read("b", 1.0)  # waits about 0.7 s behind "a", then its own 0.8 s request: within its 1 s
+    first.join()
+    assert answers["a"] is not None and answers["b"] is not None
+
+
+def test_b1_a_source_past_its_budget_is_named_with_how_long_it_took(tmp_path: Path, monkeypatch):
+    support = _load("support_b1t", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    fetch = support.Fetcher()
+    fetch.client, fetch.PAUSE = _SlowClient(0.3), {"h.test": 0.0}
+
+    def slow_source(key, base, fetcher, cache_dir, shared):
+        while fetcher.get("https://h.test/x") is not None:
+            pass
+        return None, support.SourceInfo(given=key, kind="doi", reason="Europe PMC did not answer.")
+
+    monkeypatch.setattr(support, "load_source", slow_source)
+    texts = support.read_sources(["doi:10.1/x"], tmp_path, fetch, tmp_path, False, budget=0.5, workers=1)
+    reason = texts["doi:10.1/x"][1].reason
+    assert "doi:10.1/x" in reason and "more than its 0.5 seconds" in reason and "stopped after" in reason
+
+
+def test_b1_a_finding_id_named_in_another_findings_text_is_replaced_in_the_defenders_copy():
+    merged = {"findings": [
+        {"id": "EV-1", "concern": "The interaction is read at a 90% level.", "quote": "see Table EV-9"},
+        {"id": "SK-4", "concern": "As EV-1 says, and as SK-4 adds, the gap rests on p = 0.066.",
+         "change_my_mind": "A test that answers EV-1 and SK-9."},
+        {"id": "SK-9", "concern": "Repeated measures are counted as independent (see EV-1, SK-4).",
+         "quote": "The p for EV-1 was 0.04."},
+    ]}
+    replaced: list[dict] = []
+    packet, mapping, _, warnings = workspaces.defence_packet(merged, {}, 7, {}, replaced)
+    text = " ".join(str(v) for f in packet for k, v in f.items() if k != "quote")
+    assert "EV-1" not in text and "SK-4" not in text and "SK-9" not in text
+    by_original = {mapping[f["id"]]: f for f in packet}
+    assert by_original["SK-4"]["concern"] == "As another concern says, and as this concern adds, the gap rests on p = 0.066."
+    assert "(see other concerns)" in by_original["SK-9"]["concern"]
+    assert by_original["SK-9"]["quote"] == "The p for EV-1 was 0.04."  # the paper's words are never rewritten
+    named = {r["original"]: r["named"] for r in replaced}
+    assert named == {"SK-4": ["EV-1", "SK-4", "SK-9"], "SK-9": ["EV-1", "SK-4"]}
+    assert not any("names" in w for w in warnings)
+
+
+def test_b1_a_handoff_to_a_finished_stage_is_answered_into_its_next_findings_file(tmp_path: Path, capsys):
+    import json
+    import yaml
+    paper = tmp_path / "paper.md"
+    paper.write_text(STAGE_PAPER, encoding="utf-8")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps({"inputs": []}), encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    items.write_text(yaml.safe_dump({"findings": [_item()]}), encoding="utf-8")
+    skill = "manuscript-integrity-check"
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", skill, "--paper", str(paper)]) == 0
+    capsys.readouterr()
+    # Peer review finishes later and hands two findings to the integrity check.
+    review = run / "manuscript-peer-review"
+    review.mkdir()
+    (review / "findings.json").write_text(json.dumps({"skill": "manuscript-peer-review", "findings": [
+        {"id": "PR-8", "summary": "The correlations' p-values.", "owner": skill},
+        {"id": "PR-9", "summary": "Two sample sizes.", "owner": skill}]}), encoding="utf-8")
+    stage_check = stage_findings.stage_check()
+    assert len([h for h in stage_check.handoffs(run) if not h["answer"]]) == 2
+    base = ["answer", "--run", str(run), "--skill", skill]
+    # Refused: an id nobody handed, a record the stage lacks, a declined answer with no why.
+    assert stage_findings.main(base + ["--id", "PR-1", "--answer", "done"]) == 1
+    assert "no stage handed PR-1" in capsys.readouterr().out
+    assert stage_findings.main(base + ["--id", "PR-8", "--answer", "done", "--record", "IC-7"]) == 1
+    assert "IC-7 is no finding" in capsys.readouterr().out
+    assert stage_findings.main(base + ["--id", "PR-8", "--answer", "declined"]) == 1
+    assert "declined needs why" in capsys.readouterr().out
+    assert not (run / skill / "findings.2.json").exists()
+    # One by the flags, then one from an items file: each a new findings file, the findings as they stand.
+    assert stage_findings.main(base + ["--id", "PR-8", "--answer", "done", "--record", "IC-1"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["not_answered"] == ["manuscript-peer-review handed PR-9"]
+    second = tmp_path / "answers.yaml"
+    second.write_text(yaml.safe_dump({"answers": [{"id": "PR-9", "answer": "declined", "why": "Not a count."}]}),
+                      encoding="utf-8")
+    assert stage_findings.main(["answer", str(second), "--run", str(run), "--skill", skill]) == 0
+    written = json.loads((run / skill / "findings.3.json").read_text(encoding="utf-8"))
+    assert [f["id"] for f in written["findings"]] == ["IC-1"]
+    assert [(a["id"], a["from"], a["answer"]) for a in written["answers"]] == [
+        ("PR-8", "manuscript-peer-review", "done"), ("PR-9", "manuscript-peer-review", "declined")]
+    assert not [h for h in stage_check.handoffs(run) if not h["answer"]]
+    assert stage_check.main([str(run), "--skill", skill]) == 0
+
+
+MISSED = """# Grammar in children
+
+## Abstract
+
+Sentence comprehension in girls improved faster between six and seven years than in boys. Reading scores did not
+differ between the two schools.
+
+## Results
+
+Girls' sentence comprehension improved faster between six and seven years than boys' comprehension
+[F(1, 600) = 3.1, *p* = 0.079], a trend towards significance. Reading scores did not differ between the two schools
+(*p* = 0.41).
+
+Vocabulary grew with age in every group (*p* < 0.001).
+"""
+
+
+def test_b1_a_summary_claim_resting_on_a_result_that_missed_its_threshold_is_listed():
+    guard = _load("guard_b1", ROOT / "skills/manuscript-prose-edit/scripts/guard.py")
+    report = guard.summary_check(MISSED)
+    missed = report["missed_threshold"]
+    assert [m["sentence"][:30] for m in missed] == ["Sentence comprehension in girl"]
+    assert missed[0]["p_above"] == ["0.079"] and "a trend towards" in missed[0]["looser"][0]
+    assert report["summary"]["missed_threshold"] == 1
+    # A null result stated as one rests on its p as it should, and is not listed.
+    assert not any("did not differ" in m["sentence"] for m in missed)
+    assert "missed its threshold" in guard.summary_markdown(report)
+    # The looser wording alone is enough.
+    loose = MISSED.replace("[F(1, 600) = 3.1, *p* = 0.079], a trend towards significance",
+                           "at the 90% confidence level")
+    assert guard.summary_check(loose)["missed_threshold"][0]["looser"] == ["90% confidence level"]
+
+
+OFFERS = """# Grammar norms
+
+## Abstract
+
+We tested 600 children aged 5 to 9 years on complex sentences.
+
+## Introduction
+
+There is no normative dataset for these constructions.
+
+## Results
+
+Scores rose with age.
+
+## Conclusion
+
+This study furnishes a reference dataset of children's understanding of complex sentences. {more}
+"""
+
+
+def test_b1_norms_or_a_reference_dataset_offered_for_use_must_say_where_they_are(tmp_path: Path):
+    def offered(text: str) -> list:
+        paper = tmp_path / "paper.md"
+        paper.write_text(text, encoding="utf-8")
+        return [f for f in availability.check(paper).findings if f.check == "own-data-unlocated"]
+
+    [found] = offered(OFFERS.format(more="Clinicians can use the age norms to set goals."))
+    assert found.severity == "major" and "reference dataset" in found.message and "offers" in found.title
+    assert "furnishes a reference dataset" in found.quote
+    # Cut-offs offered for use count the same way.
+    assert offered(OFFERS.replace("This study furnishes a reference dataset of", "We derived cut-offs for")
+                   .format(more=""))
+    # Given in a table of the paper, or deposited with a DOI, they are located.
+    assert not offered(OFFERS.replace("complex sentences. {more}", "complex sentences (Table 3). {more}")
+                       .format(more=""))
+    assert not offered(OFFERS.format(more="The dataset is deposited at OSF (https://doi.org/10.17605/OSF.IO/ABC12)."))
+    # A paper that only says norms are lacking offers none.
+    assert not offered(OFFERS.replace("This study furnishes a reference dataset of children's understanding of complex "
+                                      "sentences.", "Children understood complex sentences.").format(more=""))
+
+
+def test_b1_a_concern_about_the_papers_own_cited_prior_studies_makes_no_novelty_claim():
+    cue = check_findings._prior_work_cue
+    for own in ("The Discussion uses it to explain disagreements with prior studies (Kidd et al., Blything et al.).",
+                "The Discussion explains away disagreements with prior studies [12, 14].",
+                "These prior studies used a different task, which the comparison ignores.",
+                "The paper's prior work used a smaller sample."):
+        assert cue(own) is None, own
+    for claim in ("Prior studies have already shown this effect.",
+                  "Prior work has done the same; the tool is not novel.",
+                  "Prior studies (Kidd et al.) report the same, so the work is incremental."):
+        assert cue(claim) is not None, claim
+    # The last one is caught by its own words, not by "prior studies".
+    assert cue("Prior studies (Kidd et al.) report the same, so the work is incremental.").group(0) == "incremental"
+
+
+def test_an_author_year_paper_with_a_numbered_list_is_not_read_as_numbered():
+    lines = ["# T", "", "## Results", "",
+             "Synthetase variants cause disease (Antonellis and Green 2008; Kuo and Antonellis 2020).",
+             "A second sentence cites (Smith 2019) and mentions isoform [2] of the protein.", "",
+             "## References", "",
+             "1. Antonellis, A., and E. D. Green. 2008. The role of synthetases. Annu Rev 9: 87.",
+             "2. Kuo, M. E., and A. Antonellis. 2020. Ubiquitously expressed proteins. Trends 36: 1.",
+             "3. Smith, J. 2019. A paper. Journal 1: 2."]
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "p.md"
+        path.write_text("\n".join(lines).replace("Antonellis and Green", "Antonellis\u2010Green and Green"), encoding="utf-8")
+        found = scan.scan(path, False, False)
+    findings = found["findings"] if isinstance(found, dict) else getattr(found, "findings", found)
+    messages = [f["message"] if isinstance(f, dict) else f.message for f in findings]
+    assert not any("never cited" in m for m in messages)
+    assert not any("is never cited in the text: no citation names" in m for m in messages)
+
+
+# B21 (Codex): `scripts/../manuscript-prose-edit/scripts/guard.py` named no file; uv then read the call as a project
+# run in the plugin's folder and tried to change its read-only .venv.
+
+def _documented_uv_runs():
+    """Each `uv run ...` command written in a skill's text, with the skill it belongs to."""
+    import re
+    for md in sorted((ROOT / "skills").rglob("*.md")):
+        skill = md.relative_to(ROOT / "skills").parts[0]
+        text = md.read_text(encoding="utf-8")
+        for match in re.finditer(r"uv\s+run\b", text):
+            fenced = text.count("```", 0, match.start()) % 2 == 1
+            rest = text[match.end():]
+            end = re.search(r"(?<!\\)\n" if fenced else r"`|\n\s*\n", rest)
+            command = rest[:end.start() if end else len(rest)]
+            yield md, skill, command.replace("\\\n", " ").split()
+
+
+def test_every_documented_uv_run_is_a_script_run_whose_path_exists():
+    problems = []
+    for md, skill, words in _documented_uv_runs():
+        where = md.relative_to(ROOT).as_posix()
+        if not words or words[0] == "--script" and len(words) == 1:
+            continue  # the words "uv run --script" in prose
+        if words[:2] == ["manuscript", "build"]:
+            continue  # the authors' own build command in their project (manuscript-coauthors' --release-build)
+        if "--script" not in words:
+            if "--no-project" not in words:
+                problems.append(f"{where}: uv run {' '.join(words[:4])} has neither --script nor --no-project")
+            continue
+        at = words.index("--script")
+        assert at == 0, f"{where}: --script comes first: uv run {' '.join(words[:4])}"
+        path = words[1].strip("\"'")
+        if path.isupper() or path.startswith(("$", "{", "~", "/")) or not path.endswith(".py"):
+            continue  # a placeholder such as METRICS or {PLUGIN}/...
+        if not (ROOT / "skills" / skill / path).is_file():
+            problems.append(f"{where}: {path} is no file from the skill's folder")
+    assert not problems, "\n".join(problems)
+
+
+def test_a_sibling_skill_path_in_a_skill_text_is_written_from_the_skill_folder():
+    import re
+    problems = []
+    for md in sorted((ROOT / "skills").rglob("*.md")):
+        skill = md.relative_to(ROOT / "skills").parts[0]
+        for path in re.findall(r"(?<![\w/.{}])((?:\.\./)+manuscript-[\w-]+/scripts/[\w./-]+\.py)", md.read_text(encoding="utf-8")):
+            if not (ROOT / "skills" / skill / path).is_file():
+                problems.append(f"{md.relative_to(ROOT).as_posix()}: {path}")
+    assert not problems, "\n".join(problems)
+
+
+def test_exec_refuses_a_script_path_that_names_no_file_and_names_the_one_meant(tmp_path: Path):
+    runs = _load("runs_bench", ROOT / "skills/manuscript-integrity-check/scripts/runs.py")
+    scripts = ROOT / "skills/manuscript-integrity-check/scripts"
+    wrong = f"{scripts.as_posix()}/../manuscript-prose-edit/scripts/guard.py"
+    why = runs.missing_script(["nice", "-n", "15", "uv", "run", "--script", wrong, "paper.md", "--summary"], tmp_path)
+    assert why and "relative to a skill's own folder" in why
+    assert (ROOT / "skills/manuscript-prose-edit/scripts/guard.py").as_posix() in why
+    right = (ROOT / "skills/manuscript-prose-edit/scripts/guard.py").as_posix()
+    assert runs.missing_script(["uv", "run", "--script", right, "paper.md"], tmp_path) is None
+    assert runs.missing_script(["python", "x.py"], tmp_path) is None
+    from typer.testing import CliRunner
+    run = tmp_path / "run"
+    run.mkdir()
+    result = CliRunner().invoke(runs.app, ["exec", str(run), "--skill", "manuscript-integrity-check", "--",
+                                           "uv", "run", "--script", wrong])
+    assert result.exit_code == 2
+    assert not (run / "manuscript-integrity-check").exists()
+
+
+def test_a_structured_abstract_counts_the_words_of_all_its_parts(tmp_path: Path):
+    # B21: "### Aim", "### Methods" ... under "## Abstract" ended the Abstract at its first subheading (0 words).
+    parts = {"Aim": "We describe treatment paths among referred children.",
+             "Methods": "The cohort held all 1258 persons referred from 2000 to 2020.",
+             "Results": "In total 861 of 1258 were assigned female at birth.",
+             "Conclusion": "Paths differed and need long follow-up."}
+    words = sum(len(text.split()) for text in parts.values())
+    subheadings = "\n\n".join(f"### {label}\n\n{text}" for label, text in parts.items())
+    bold = "\n\n".join(f"**{label}**\n\n{text}" for label, text in parts.items())
+    tail = ("\n\npersons assigned female gender at birth\n\ngonadotropin-releasing hormone agonists\n\n"
+            "## Introduction\n\nThe body starts here with words of its own.\n")
+    for body, labels in ((subheadings, 4), (bold, 4)):
+        path = tmp_path / "paper.md"
+        path.write_text(f"# A cohort\n\n## Abstract\n\n{body}{tail}", encoding="utf-8")
+        report = scan.scan(path, False, False)
+        assert report.abstract_words == words + labels, body
+        lines = path.read_text(encoding="utf-8").splitlines()
+        span = scan._abstract_span(lines)
+        assert [label for label, _ in scan._abstract_parts(lines[span[0]:span[1]])] == list(parts)
+        assert "persons assigned" not in "\n".join(lines[span[0]:span[1]])
+    # A plain Abstract still ends at the next heading.
+    path.write_text("# T\n\n## Abstract\n\nOne two three.\n\n## Introduction\n\nFour five.\n", encoding="utf-8")
+    assert scan.scan(path, False, False).abstract_words == 3
+
+
+def test_summary_check_leaves_out_lines_that_only_spell_out_abbreviations():
+    # B21: the Abstract ended in a list of spelled-out abbreviations ("persons assigned female gender at birth"), and
+    # --summary compared each with an unrelated Discussion sentence ("could potentially ... in persons ...").
+    guard = _load("guard_bench", ROOT / "skills/manuscript-prose-edit/scripts/guard.py")
+    text = """# Treatment paths in a cohort
+
+## Abstract
+
+In total, 861 of 1258 persons referred were assigned female gender at birth.
+
+persons assigned female gender at birth
+
+GnRHa: gonadotropin-releasing hormone agonists; GAHT: gender-affirming hormonal treatment
+
+AMAB, persons assigned male gender at birth
+
+## Results
+
+In total, 861 of 1258 persons referred were assigned female gender at birth (68.4%).
+
+## Discussion
+
+Our numbers could potentially be the beginning of an increase in persons assigned female gender at birth
+transitioning back.
+
+## Abbreviations
+
+GAHT, gender-affirming hormonal treatment given to persons assigned female gender at birth.
+"""
+    report = guard.summary_check(text)
+    sentences = [f["sentence"] for f in report["findings"]] + [u["sentence"] for u in report["unmatched"]] + \
+        [n["sentence"] for n in report["no_result"]]
+    assert not [s for s in sentences if "gender at birth" in s and "861" not in s], sentences
+    assert report["summary_sentences"] == 2  # the title and the one claim of the Abstract
+    assert not report["findings"]
+
+
+def test_resolve_prior_looks_up_what_a_seat_marked_checked_without_a_lookup(tmp_path: Path, monkeypatch):
+    # B21: a seat wrote checked_by "Manuscript reference and Discussion only..." with a status, and --resolve-prior
+    # kept it as if another skill had looked it up. Only a status a lookup skill set is kept.
+    import json
+    import httpx
+    asked: list[str] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked.append(request.url.path)
+        return httpx.Response(200, json={"message": {"title": ["Detransition after gender-affirming care"],
+                                                     "author": [{"family": "Roberts"}], "issued": {"date-parts": [[2022]]}}})
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(answer), **kw))
+    seat_notes = ("Manuscript reference and Discussion only. This record is absent from literature.md.",
+                  "skeptic", "practitioner (from memory)", "coordinator")
+    prior = [{"citation": "Roberts 2022", "identifier": f"10.1000/seat{i}", "status": "verified", "checked_by": note}
+             for i, note in enumerate(seat_notes)]
+    prior.append({"citation": "Roberts 2022", "identifier": "10.1000/kept", "status": "unverified",
+                  "checked_by": "manuscript-reference-check (scan.py --online)"})
+    data = {"findings": [{"id": "FP-1", "prior_work": prior}]}
+    lines = check_findings.resolve_prior(data, httpx.Client(), today="2026-12-10")
+    assert sorted(asked) == sorted(f"/works/10.1000/seat{i}" for i in range(len(seat_notes)))
+    entries = data["findings"][0]["prior_work"]
+    assert all(e["checked_by"] == check_findings.RESOLVER and e["status"] == "verified" for e in entries[:-1])
+    assert entries[-1]["status"] == "unverified" and entries[-1]["checked_by"].startswith("manuscript-reference-check")
+    assert lines[-1]["resolution"].startswith("kept: checked by manuscript-reference-check")
+    assert json.dumps(data)  # the entries stay plain data
+
+
+def _wiley_entry(cited: str, record: list[str]) -> "scan.Reference":
+    title = "Aminoacyl-tRNA synthetase deficiencies in search of common themes"
+    ref = scan.Reference(line=7, text=f"- {cited}. 2019. “Aminoacyl‐tRNA Synthetase Deficiencies in Search of Common "
+                                      "Themes.” Genetics in Medicine 21, no. 2: 319–330.", doi="10.1/fuchs")
+    ref.resolved_title, ref.resolved_authors, ref.status = title, record, "resolved"
+    scan._compare_authors(ref, "Crossref")
+    return ref
+
+
+def test_b22_an_entry_with_only_its_first_author_inverted_compares_each_listed_author_with_its_own_initials():
+    record = ["Fuchs, Sabine A.", "Schene, Imre F.", "Kok, Gautam", "Jansen, Jurriaan"]
+    ref = _wiley_entry("Fuchs, S. A., I. F. Schene, G. Kok, et al.", record)
+    assert ref.author_check == "consistent", ref.author_notes  # was: "For Schene, the entry gives the initial G"
+    full = _wiley_entry("Fuchs, S. A., I. F. Schene, G. Kok, and J. Jansen", record)
+    assert full.author_check == "consistent", full.author_notes
+    wrong = _wiley_entry("Fuchs, S. A., J. F. Schene, G. Kok, et al.", record)
+    assert wrong.author_notes == ["For Schene, the entry gives the initial J and the record gives Imre F."]
+    # The usual styles read as before.
+    for cited in ("Fuchs, S. A., Schene, I. F., Kok, G., et al.", "Fuchs SA, Schene IF, Kok G, et al."):
+        assert _wiley_entry(cited, record).author_check == "consistent"
+
+
+def test_b22_a_shortened_entry_is_never_offered_the_records_full_list_as_a_correction():
+    record = ["Fuchs, Sabine A.", "Schene, Imre F.", "Kok, Gautam", "Jansen, Jurriaan"]
+    cut = _wiley_entry("Fuchs, S. A., I. F. Schene, and G. Kok", record)  # no "et al."
+    assert cut.author_check == "differs"
+    cut._second = {"authors": record, "title": cut.resolved_title}
+    cut.second_source = "Europe PMC"
+    findings = [f for f in scan._reference_findings([cut], online=True) if "author" in f.message.lower()]
+    assert len(findings) == 1 and not findings[0].repair and findings[0].severity == scan.Severity.info
+    assert "et al." in findings[0].suggestion and "Correct the entry from the record" not in findings[0].suggestion
+    # A wrong initial among the names a shortened entry gives is still corrected, for those names only.
+    wrong = _wiley_entry("Fuchs, S. A., J. F. Schene, G. Kok, et al.", record)
+    wrong._second = {"authors": record, "title": wrong.resolved_title}
+    wrong.second_source = "Europe PMC"
+    found = [f for f in scan._reference_findings([wrong], online=True) if "author list" in f.message]
+    assert len(found) == 1 and found[0].repair == "agreed"
+    assert "only the names it gives are corrected" in found[0].suggestion
+    report = "\n".join(scan._repair_lines(scan._reference_findings([cut], online=True)))
+    assert "confirmed by two sources" not in report
+
+
+def test_b22_a_source_that_is_only_its_abstract_is_labelled_the_abstract(tmp_path: Path):
+    import httpx
+    support = _load("support_b22", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    abstract = " ".join(["Aminoacyl-tRNA synthetases charge tRNA molecules with cognate amino acids."] * 30)  # 270 words
+    stub = (f"<pmc-articleset><article><front><article-meta><title-group><article-title>Cysteinyl-tRNA synthetase "
+            f"mutations</article-title></title-group><abstract><p>{abstract}</p></abstract></article-meta></front>"
+            "</article></pmc-articleset>")
+    # NCBI's answer for a publisher that allows no full text: the front matter only, a long abstract and no body.
+    assert support._jats_answer(httpx.Response(200, text=stub)) is None
+    body = " ".join(["The variant reduced charging in every assay we ran."] * 40)
+    whole = stub.replace("</front>", f"</front><body><sec><p>{body}</p></sec></body>")
+    assert support._jats_answer(httpx.Response(200, text=whole))
+    # A text an earlier run kept as "full text" but no longer than an abstract is read as the abstract.
+    text_path, meta_path = support._cache_paths(tmp_path, "doi", "10.1016/j.ajhg.2019.01.006")
+    text_path.write_text(abstract, encoding="utf-8")
+    meta_path.write_text(support.SourceInfo(given="doi:10.1016/j.ajhg.2019.01.006", kind="doi", scope="full_text",
+                                            via="ncbi:pmc efetch").model_dump_json(), encoding="utf-8")
+    text, info = support.fetch_identifier("doi", "10.1016/j.ajhg.2019.01.006", None, tmp_path, shared=False)
+    assert text and info.scope == "abstract" and "length of an abstract" in (info.reason or "")
+
+
+def test_b22_the_papers_own_previously_shown_quoted_or_reported_makes_no_prior_work_claim():
+    cue = check_findings._prior_work_cue
+    for own in (  # the B22 concerns, then other ways of quoting the paper
+            "The only measurement did not reach significance, yet it is still read in the direction of the hypothesis "
+            "('decreased', 'similar to levels previously shown'), while GARS1 at 80% is called 'similar'.",
+            "A CARS1 value that is not significantly different cannot be called 'similar to levels previously shown' "
+            "without those numbers.",
+            "The text says liver dysfunction was already described in CARS1 patients, yet the next sentence presents "
+            "Table 2 as features not previously observed.",
+            "The Discussion's “it has been shown that ARS variants act recessively” rests on one family.",
+            'The authors write that the pathway "has been shown" to matter, which the cited study does not test.'):
+        assert cue(own) is None, own
+    for claim in ("This was previously shown by Kuo et al. in 2019, so the finding is not new.",
+                  "The authors state that their tool is new, but it has been done before (Smith 2020).",
+                  "The paper's 'novel' pathway has been shown in mice already.",
+                  "The authors call it 'the first report'; such cases were already described in 2015."):
+        assert cue(claim) is not None, claim
+
+
+def test_b22_the_literature_search_stops_at_the_manuscripts_own_date(tmp_path: Path, monkeypatch):
+    from typer.testing import CliRunner
+    # The newest year among the paper's own references bounds the search when the paper states no date.
+    paper = tmp_path / "paper.md"
+    paper.write_text("# Loss-of-function CARS1 variants\n\n## Results\n\nIn 2025 we plan more (Kuo et al. 2019).\n\n"
+                     "## References\n\n"
+                     "- Kuo, M. E., A. F. Theil, A. Kievit, et al. 2019. “Cysteinyl-tRNA Synthetase Mutations.” "
+                     "AJHG 104: 520–529. doi:10.1016/j.ajhg.2019.01.006\n"
+                     "- Guo, R., Y. Chen, X. Hu, et al. 2023. “Phenylalanyl-tRNA Synthetase Deficiency.” "
+                     "BMC Medical Genomics 16: 2020–2031.\n", encoding="utf-8")
+    assert workspaces.newest_cited_year(paper.read_text(encoding="utf-8")) == 2023
+    assert workspaces.upper_date(paper.read_text(encoding="utf-8")) == (
+        "2023", "the newest year among the paper's references")
+    # A date the paper states for itself comes first.
+    dated = "# A paper\n\nReceived: 3 May 2024; Accepted: June 12, 2024\n\n## References\n\n- A. 2023. T.\n"
+    assert workspaces.upper_date(dated) == ("2024-06-12", "the date the paper states")
+    assert workspaces.stated_date("# A paper\n\nThe drug was approved in 2019.\n") is None
+    assert workspaces.pub_year_query("CARS1", 2021, "2023") == "(CARS1) AND PUB_YEAR:[2021 TO 2023]"
+    assert workspaces.pub_year_query("CARS1", None, "2024-06-12") == "(CARS1) AND PUB_YEAR:[1800 TO 2024]"
+    asked: list[tuple] = []
+
+    def search(query, since, size, until=None):
+        asked.append((query, since, until))
+        return [{"title": "Expanding the phenotype of CARS1 variants", "doi": "10.1/later", "pubYear": "2025",
+                 "firstPublicationDate": "2025-02-01"},
+                {"title": "CARS1 in yeast", "doi": "10.1/before", "pubYear": "2022", "firstPublicationDate": "2022-03-01"}]
+
+    monkeypatch.setattr(workspaces, "europe_pmc", search)
+    out = tmp_path / "literature.md"
+    run = CliRunner().invoke(workspaces.app, ["literature", str(out), "--paper", str(paper), "--query", "CARS1",
+                                              "--since", "2021"])
+    assert run.exit_code == 0, run.output
+    assert asked == [("CARS1", 2021, "2023")]
+    said = out.read_text(encoding="utf-8")
+    assert "from 2021 to 2023" in said and "the newest year among the paper's references" in said
+    # A full date also leaves out a record of that year published after it.
+    run = CliRunner().invoke(workspaces.app, ["literature", str(out), "--paper", str(paper), "--query", "CARS1",
+                                              "--until", "2024-06-12"])
+    assert run.exit_code == 0, run.output
+    said = out.read_text(encoding="utf-8")
+    assert "10.1/later" not in said and "10.1/before" in said and "given with --until" in said
+    run = CliRunner().invoke(workspaces.app, ["literature", str(out), "--paper", str(paper), "--query", "CARS1",
+                                              "--until", "soon"])
+    assert run.exit_code == 2

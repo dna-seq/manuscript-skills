@@ -1,0 +1,29 @@
+# Sources read for the claims
+
+- **doi:10.1148/ryai.220080** (A3-R5): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1038/s41592-020-01018-x** (A7-R1): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1016/j.media.2022.102523** (A8-R12, A23-R12, A26-R12): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1109/cvpr.2019.00904** (A8-R13): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1007/978-3-030-00934-2_30** (A10-R21): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1109/WACV45572.2020.9093435** (A10-R22, A25-R22): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.48550/arxiv.2004.01607** (A12-R14, A30-R14): full text, 57404 characters, in `reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_2004.01607.txt`
+- **doi:10.1109/83.217222** (A13-R26, A32-R26): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1201/9781482277234-12** (A13-R27, A33-R27): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.48550/arxiv.2406.16993** (A14-R28, A27-R28, A31-R28, A41-R28): full text, 58212 characters, in `reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_2406.16993.txt`
+- **doi:10.1007/978-3-319-24574-4_28** (A15-R29): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.48550/arxiv.2406.04303** (A15-R30): full text, 69615 characters, in `reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_2406.04303.txt`
+- **doi:10.52202/079017-3417** (A15-R31): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1007/978-3-031-72111-3_54** (A16-R32, A43-R32): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1109/cvprw63382.2024.00503** (A16-R33): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **(no source)** (A17-R34, A17-R35, A17-R36, A18-R37, A19-R40, A20-R41, A21-R42, A28-R42, A38-R41): no text. No source was given for this claim.
+- **doi:10.1109/cvpr42600.2020.01125** (A18-R38, A29-R38): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1016/s0031-8914(34)80259-5** (A19-R39): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.48550/arXiv.1412.6550** (A22-R43): full text, 54956 characters, in `reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_1412.6550.txt`
+- **doi:10.7554/eLife.19766** (A24-R44): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1101/2025.04.28.651001** (A25-R24): abstract, 978 characters, in `reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/doi_10.1101_2025.04.28.651001.txt`
+- **doi:10.1101/2021.06.26.450019** (A30-R20): abstract, 1118 characters, in `reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/doi_10.1101_2021.06.26.450019.txt`
+- **doi:10.1145/3292500.3330701** (A32-R45): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1016/j.neunet.2018.09.009** (A39-R46): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.3390/info16060475** (A39-R47): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1007/978-3-030-01261-8_1** (A44-R48): no text. Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.48550/arxiv.1607.08022** (A44-R49): full text, 12336 characters, in `reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_1607.08022.txt`

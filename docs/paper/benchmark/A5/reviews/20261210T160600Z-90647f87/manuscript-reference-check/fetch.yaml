@@ -1,0 +1,161 @@
+claims:
+  - id: F1
+    location: "References, entry 1"
+    claim: "Reference 1 (fetch only)."
+    reference: "1"
+    source: "doi:10.1038/s41572-021-00254-5"
+  - id: F2
+    location: "References, entry 2"
+    claim: "Reference 2 (fetch only)."
+    reference: "2"
+    source: "doi:10.1186/s12964-023-01411-x"
+  - id: F3
+    location: "References, entry 3"
+    claim: "Reference 3 (fetch only)."
+    reference: "3"
+    source: "doi:10.1016/j.annonc.2021.01.004"
+  - id: F4
+    location: "References, entry 4"
+    claim: "Reference 4 (fetch only)."
+    reference: "4"
+    source: "doi:10.1200/jco.2007.15.7461"
+  - id: F5
+    location: "References, entry 5"
+    claim: "Reference 5 (fetch only)."
+    reference: "5"
+    source: "doi:10.1073/pnas.1009199108"
+  - id: F6
+    location: "References, entry 6"
+    claim: "Reference 6 (fetch only)."
+    reference: "6"
+    source: "doi:10.1038/s41418-022-01107-8"
+  - id: F7
+    location: "References, entry 7"
+    claim: "Reference 7 (fetch only)."
+    reference: "7"
+    source: "doi:10.1158/0008-5472.can-23-0082"
+  - id: F8
+    location: "References, entry 8"
+    claim: "Reference 8 (fetch only)."
+    reference: "8"
+    source: "doi:10.1001/jamaoncol.2017.1617"
+  - id: F9
+    location: "References, entry 9"
+    claim: "Reference 9 (fetch only)."
+    reference: "9"
+    source: "doi:10.1158/1078-0432.ccr-16-1163"
+  - id: F10
+    location: "References, entry 10"
+    claim: "Reference 10 (fetch only)."
+    reference: "10"
+    source: "doi:10.1158/1078-0432.ccr-18-3127"
+  - id: F11
+    location: "References, entry 11"
+    claim: "Reference 11 (fetch only)."
+    reference: "11"
+    source: "doi:10.1016/j.semcancer.2022.12.009"
+  - id: F12
+    location: "References, entry 12"
+    claim: "Reference 12 (fetch only)."
+    reference: "12"
+    source: "doi:10.5114/wo.2014.47136"
+  - id: F13
+    location: "References, entry 13"
+    claim: "Reference 13 (fetch only)."
+    reference: "13"
+    source: "doi:10.1038/s41587-019-0055-9"
+  - id: F14
+    location: "References, entry 14"
+    claim: "Reference 14 (fetch only)."
+    reference: "14"
+    source: "doi:10.1093/nar/gkz430"
+  - id: F15
+    location: "References, entry 15"
+    claim: "Reference 15 (fetch only)."
+    reference: "15"
+    source: "doi:10.1093/nar/gkaa407"
+  - id: F16
+    location: "References, entry 16"
+    claim: "Reference 16 (fetch only)."
+    reference: "16"
+    source: "doi:10.1053/j.gastro.2023.11.284"
+  - id: F17
+    location: "References, entry 17"
+    claim: "Reference 17 (fetch only)."
+    reference: "17"
+    source: "doi:10.1038/s41467-024-53821-1"
+  - id: F18
+    location: "References, entry 18"
+    claim: "Reference 18 (fetch only)."
+    reference: "18"
+    source: "doi:10.1038/s41419-024-06571-3"
+  - id: F19
+    location: "References, entry 19"
+    claim: "Reference 19 (fetch only)."
+    reference: "19"
+    source: "doi:10.1038/s41592-021-01254-9"
+  - id: F20
+    location: "References, entry 20"
+    claim: "Reference 20 (fetch only)."
+    reference: "20"
+    source: "doi:10.1093/bib/bbx100"
+  - id: F21
+    location: "References, entry 21"
+    claim: "Reference 21 (fetch only)."
+    reference: "21"
+    source: "doi:10.1093/bib/bbaf294"
+  - id: F22
+    location: "References, entry 22"
+    claim: "Reference 22 (fetch only)."
+    reference: "22"
+    source: "doi:10.1016/j.cell.2025.05.018"
+  - id: F23
+    location: "References, entry 23"
+    claim: "Reference 23 (fetch only)."
+    reference: "23"
+    source: "doi:10.1002/advs.202407094"
+  - id: F24
+    location: "References, entry 24"
+    claim: "Reference 24 (fetch only)."
+    reference: "24"
+    source: "doi:10.1007/978-1-0716-4690-8_6"
+  - id: F25
+    location: "References, entry 25"
+    claim: "Reference 25 (fetch only)."
+    reference: "25"
+    source: "doi:10.1093/nsr/nwaf028"
+  - id: F26
+    location: "References, entry 26"
+    claim: "Reference 26 (fetch only)."
+    reference: "26"
+    source: "doi:10.1038/s41586-025-09422-z"
+  - id: F27
+    location: "References, entry 27"
+    claim: "Reference 27 (fetch only)."
+    reference: "27"
+    source: "doi:10.1038/s41586-025-10072-4"
+  - id: F28
+    location: "References, entry 28"
+    claim: "Reference 28 (fetch only)."
+    reference: "28"
+    source: "doi:10.1038/s41594-025-01587-5"
+  - id: F29
+    location: "References, entry 29"
+    claim: "Reference 29 (fetch only)."
+    reference: "29"
+    source: "doi:10.1186/s13059-017-1349-1"
+  - id: F30
+    location: "References, entry 30"
+    claim: "Reference 30 (fetch only)."
+    reference: "30"
+    source: "doi:10.1007/978-1-4939-7493-1_12"
+  - id: F31
+    location: "References, entry 31"
+    claim: "Reference 31 (fetch only)."
+    reference: "31"
+    source: "doi:10.1186/s13045-020-01026-6"
+  - id: F32
+    location: "References, entry 32"
+    claim: "Reference 32 (fetch only)."
+    reference: "32"
+    source: "doi:10.1038/s41467-025-57430-4"

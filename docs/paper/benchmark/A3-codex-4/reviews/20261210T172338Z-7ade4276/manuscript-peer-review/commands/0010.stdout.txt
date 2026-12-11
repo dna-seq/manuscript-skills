@@ -1,0 +1,6 @@
+{
+  "report": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/stage-report.md",
+  "findings": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/findings.json",
+  "records": 26,
+  "check": "uv run --script ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.80.0/skills/manuscript-dashboard/scripts/stage_check.py reviews/20261210T172338Z-7ade4276 --skill manuscript-peer-review --file reviews/20261210T172338Z-7ade4276/manuscript-peer-review/findings.json"
+}

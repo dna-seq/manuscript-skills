@@ -1,0 +1,1 @@
+[defence.json](/tmp/manuscript-seat-ybdiebir/workspace/defence.json) contains one outcome for each of the 69 concerns, in order. I verified every included quotation against its cited manuscript line. The supplied figure index contained no images, so I assessed figure-related concerns using the manuscript’s legends.

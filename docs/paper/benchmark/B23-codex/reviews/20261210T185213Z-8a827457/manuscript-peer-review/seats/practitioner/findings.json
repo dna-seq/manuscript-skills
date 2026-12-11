@@ -1,0 +1,346 @@
+{
+  "findings": [
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Discussion, immunotherapy interpretation",
+      "quote": "These results suggest that high-risk patients are less likely to benefit from immunotherapy, as confirmed by higher TIDE scores and lower objective response rates (CR/PR) in two BC cohorts receiving ICIs (IMvigor210 and GSE176307).",
+      "concern": "Both clinical cohorts received checkpoint inhibitors. Lower observed response and shorter survival can establish an association among treated patients, but neither these contrasts nor TIDE establish that SRPI modifies the benefit of checkpoint inhibition relative to an alternative treatment. The supplied urothelial review illustrates the distinction with PD-L1 enrichment and inconsistent randomized interaction evidence.",
+      "claim": "SRPI can help select patients for checkpoint inhibition by identifying those less likely to benefit.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Restrict the claim to observed response and survival associations in the two treated cohorts. Retaining a treatment-selection claim would require a relevant clinical comparison with a treatment-by-SRPI interaction and its uncertainty, preferably using randomized urothelial cancer data in the intended treatment setting.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1",
+      "norm_source": "own: Selection among treatments requires evidence that outcomes change differently with treatment across biomarker levels.",
+      "prior_work": [
+        {
+          "citation": "Novacescu et al., Predictors of Benefit from Immune Checkpoint Inhibitors in Urothelial Carcinoma of the Bladder, 2026",
+          "identifier": "10.3390/cancers18213581",
+          "status": "unverified",
+          "checked_by": "Supplied literature.md record read, DOI not independently resolved under workspace-only restriction"
+        }
+      ]
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Results, Development and validation of the SRPI, Fig. 4e–h",
+      "looked_in": [
+        "Results, Development and validation of the SRPI and Fig. 4 legend",
+        "Results, Correlation between the SRPI and BC molecular subtypes",
+        "Methods, Construction of SRPI",
+        "Methods, Statistical analysis"
+      ],
+      "quote": "Furthermore, the performance and robust prognostic value of the SRPI was also validated in two independent testing sets",
+      "concern": "The external results quoted in the text establish risk-group survival separation. The reported multivariable association with age and clinical stage does not establish that the score improves prediction over those variables in a new cohort.",
+      "claim": "The SRPI is a clinically useful prognostic index across bladder cancer cohorts.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Compare an age-and-stage baseline with and without the locked SRPI in the existing external cohorts, reporting out-of-sample discrimination with uncertainty and calibration if claiming absolute risk prediction. If the necessary covariates or outputs are unavailable, limit the claim to external risk-group separation.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1",
+      "norm_source": "own: Age and stage are already prognostic in the authors’ analysis, so the incremental contribution of an expression assay needs to be established for claims of clinical value."
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Methods, Data acquisition and processing and Construction of SRPI",
+      "looked_in": [
+        "Methods, Data acquisition and processing",
+        "Methods, Construction of SRPI",
+        "Results, Development and validation of the SRPI",
+        "Methods, Prediction of immunotherapy response"
+      ],
+      "quote": "the TPM values of RNA-Seq and robust multichip analysis (RMA) values of microarray were log2 transformed and normalized using the “limma” package in R.",
+      "concern": "The normalization description leaves open whether the same score and cutoff can be applied to an incoming sample. RNA-seq and microarray measurements are on different scales, and joint or cohort-specific normalization and threshold fitting would change what the external results demonstrate.",
+      "claim": "The fixed nine-gene SRPI identifies high- and low-risk patients across independent platforms and treatment cohorts.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Specify gene and probe mapping, the normalization reference and when its parameters were estimated, and the threshold used in each cohort. Show what happens with a training-defined rule applied as specified to each external cohort, or describe the results as cohort-specific associations if a fixed rule cannot be transferred.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1",
+      "norm_source": "own: External transport of a fixed score requires knowing the input measurement scale and decision rule."
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Results, Identification of stemness subtypes in BC, Fig. 2a–c",
+      "quote": "based on the 189 mRNAsi-related genes",
+      "concern": "The clustering inputs differ between Results and Methods, which name 189 mRNAsi-related genes and 29 immune signatures plus 218 DEGs, respectively. If immune signatures entered the clustering, subsequent immune separation partly follows from how the groups were constructed.",
+      "claim": "Two stemness subtypes derived from mRNAsi-related genes exhibit distinct immune profiles.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Identify the actual clustering inputs and the steps that generated them. If immune signatures were used, show how much of the separation persists in a stemness-only clustering or describe the groups as jointly defined by stemness and immunity.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3"
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "location": "Results, Stemness indices in BC, Fig. 1c, and Discussion, interpretation of subtypes",
+      "quote": "These two subtypes also had distinct intrinsic tumor immunogenicity and genomic alterations, resulting in different survival outcomes.",
+      "concern": "The manuscript itself reports lower mRNAsi in stroma-rich and immune-infiltrated tumors. Bulk tumor RNA and RNA-based immune estimates are both sensitive to the mixture of malignant and nonmalignant cells, so their association leaves the intrinsic immunogenicity and stemness of the malignant cells unresolved.",
+      "claim": "The bulk-expression subtypes capture intrinsic tumor stemness and immunogenicity that explain different survival outcomes.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Check whether subtype and immune associations persist within consensus molecular classes and across purity strata, preferably using a purity measure independent of the expression being tested. Without compartment-resolved evidence, describe the subtypes as bulk transcriptional patterns and the survival differences as associations.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3",
+      "norm_source": "own: In urothelial bulk RNA, a malignant-cell interpretation needs evidence that cell mixture does not account for the signal."
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "location": "Results, Identification of potential therapeutic agents for high-risk BC patients, Fig. 5j–l",
+      "quote": "Sensitivity analysis revealed that the high-risk group was less sensitive to commonly used chemotherapeutic agents, FGFR inhibitors, and EGFR inhibitors (Fig. 5j–l).",
+      "concern": "These comparisons use estimates transferred from cell-line pharmacogenomic data into bulk tumor expression profiles, so differences can reflect sample composition and do not measure clinical resistance. The extrapolation is particularly consequential for FGFR therapy, where the clinically relevant population is defined by a susceptible molecular alteration.",
+      "claim": "High-SRPI patients are clinically less sensitive to chemotherapy, FGFR inhibitors, and EGFR inhibitors.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Call the differences model-estimated sensitivities and limit their use to hypothesis generation. To retain treatment-specific resistance claims, show observed outcomes on the corresponding agents in the intended populations, including susceptible FGFR-altered disease for FGFR inhibition.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C1",
+      "norm_source": "own: Clinical resistance refers to observed clinical drug response in the population eligible for each therapy.",
+      "prior_work": [
+        {
+          "citation": "Pezzicoli et al., Genomic Profiling and Molecular Characterisation of Metastatic Urothelial Carcinoma, 2024",
+          "identifier": "10.3390/medicina60040585",
+          "status": "unverified",
+          "checked_by": "Supplied literature.md record read, DOI not independently resolved under workspace-only restriction"
+        }
+      ]
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "location": "Results, Identification of potential therapeutic agents, Fig. 7g–j",
+      "quote": "The inhibitory effect of dasatinib on high-risk cells was more significant than that on low-risk cells (Fig. 7h–j).",
+      "concern": "T24 is the only high-SRPI line in the colony, apoptosis, and xenograft comparisons, and RT4 is the only low-SRPI line. The line backgrounds are therefore inseparable from SRPI, and repeating those same backgrounds in mice preserves the confounding.",
+      "claim": "High SRPI identifies a biologically distinct subgroup preferentially sensitive to dasatinib.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Analyze measured dasatinib dose responses against prespecified SRPI scores across the bladder lines already profiled, including the 5637 line reported as most sensitive, and show variability across lines. If existing data cannot separate a score association from cell-line identity, describe the evidence as a T24–RT4 comparison and reserve subgroup-specific sensitivity for a study designed to test it.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4",
+      "norm_source": "own: The experimental unit for generalizing a score-response relationship across tumor backgrounds is the independent model."
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "location": "Methods, Colony forming assay, and Fig. 7h",
+      "quote": "Phosphate-buffered saline was used as a control.",
+      "concern": "PBS is an appropriate vehicle control only if it matches the dasatinib preparation apart from the active compound. The manuscript does not identify the stock solvent or its final concentration, so the control could leave solvent effects in the colony counts.",
+      "claim": "Dasatinib suppresses clonogenic growth in the reported bladder cancer models.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Report the stock solvent and its final concentration for each condition, with control and treatment colony counts and variability. If the vehicle was unmatched, provide a matched comparison to retain this assay as evidence, or remove the clonogenic claim.",
+      "route": "author-required",
+      "cost": "unknown",
+      "criterion": "C2",
+      "norm_source": "own: The treated and control wells must share solvent conditions to attribute an effect to the compound."
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "location": "Results, Identification of potential therapeutic agents, Fig. 7h–j",
+      "quote": "Treatment with dasatinib significantly inhibited the growth of BC cell lines but did not affect cell apoptosis.",
+      "concern": "Fig. 7i describes a nonsignificant Annexin V result at one dose and time, whereas Ho et al. report dasatinib-induced apoptosis in a study of T24 and its cisplatin-resistant derivative. The supplied record gives the direction but no comparable numerical apoptosis fraction. The difference matters for interpreting whether dasatinib suppresses growth through an apoptotic component in T24.",
+      "claim": "Dasatinib inhibits bladder cancer cell growth without affecting apoptosis.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Report the Annexin V effect sizes and uncertainty for the tested conditions and compare the models, timing, doses, and endpoints with Ho et al. A statement that no statistically detectable difference was found under the tested conditions would resolve the broad null claim without another experiment.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5",
+      "prior_work": [
+        {
+          "citation": "Ho et al., Dasatinib induces apoptosis and autophagy by suppressing the PI3K/Akt/mTOR pathway in bladder cancer cells, 2024",
+          "identifier": "10.4111/icu.20240250",
+          "status": "unverified",
+          "checked_by": "Supplied literature.md record read, DOI not independently resolved under workspace-only restriction"
+        }
+      ]
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Fig. 7a–j and Discussion, dasatinib rationale",
+      "looked_in": [
+        "Results, Identification of potential therapeutic agents for high-risk BC patients",
+        "Fig. 7 legend, panels a–j",
+        "Methods, BC cell lines and cell viability assay",
+        "Methods, Colony forming assay",
+        "Methods, Apoptosis assay",
+        "Methods, Animal experiments"
+      ],
+      "quote": "Src, the target of dasatinib, is highly expressed in bladder urothelium and is upregulated in BC tissues (Fig. 7a–e).",
+      "concern": "Total Src RNA or protein abundance does not establish kinase activity or target dependence. Dasatinib inhibits multiple kinases, and the reported growth endpoints do not establish that the differential effects are attributable to SFK inhibition.",
+      "claim": "Src expression supports using dasatinib to target high-SRPI tumors and implies higher benefit in the ancestry subgroup highlighted in Fig. 7d.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Present Src abundance as descriptive and remove the inferred treatment benefit by ancestry. To retain an SFK-dependent sensitivity mechanism, demonstrate target engagement and attribution to SFK inhibition at exposures relevant to the proposed use.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C4",
+      "norm_source": "own: Expression of a candidate target alone does not distinguish on-target dependence from growth inhibition through another dasatinib target."
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "location": "Results, Identification of potential therapeutic agents, neoadjuvant trial statement",
+      "quote": "Recently, a phase II trial demonstrated the safety and effectiveness of dasatinib in the neoadjuvant therapy of muscle-invasive BC (MIBC)",
+      "concern": "The paper uses this trial to prioritize dasatinib but supplies no bladder cancer efficacy endpoint, observed effect, comparator, or precision. The cited phase II trial is outside the supplied literature search, so the result and the meaning of effectiveness are unverified here.",
+      "claim": "Prior neoadjuvant clinical evidence establishes dasatinib effectiveness in muscle-invasive bladder cancer and supports prioritizing it.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Give the trial's design, actual safety and efficacy or pharmacodynamic results with denominators and applicable uncertainty, and discuss what they permit one to infer for high-SRPI tumors. If the trial evaluated feasibility or target modulation without evidence of clinical benefit, use that narrower wording.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C5",
+      "prior_work": [
+        {
+          "citation": "Phase II neoadjuvant dasatinib study in muscle-invasive bladder cancer, manuscript reference 30",
+          "identifier": null,
+          "status": "unverified",
+          "checked_by": "Not in supplied literature.md"
+        }
+      ]
+    },
+    {
+      "id": "FP-12",
+      "seat": "practitioner",
+      "location": "Fig. 5e–i legend, particularly h and i",
+      "quote": "Kaplan–Meier curve for overall survival (**h**) and progression-free survival (**i**) of the low-risk group and high-risk group in IMvigor210 cohort (Log-rank test).",
+      "concern": "The legend assigns both h and i to IMvigor210 even though the response panels traverse IMvigor210 and GSE176307 and f already presents IMvigor210 overall survival. This makes it unclear whether the survival association replicated in a second treated cohort.",
+      "claim": "The survival results in Fig. 5f, h, and i support the SRPI outcome association in patients receiving immunotherapy.",
+      "consequence": "interpretation",
+      "severity": "uncertain",
+      "change_my_mind": "Confirm the source cohort, endpoint, and analyzed denominator for f, h, and i and align the legend and results. Clarify which survival endpoints were observed in each cohort.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C6"
+    },
+    {
+      "id": "FP-13",
+      "seat": "practitioner",
+      "location": "Methods, Construction of SRPI",
+      "quote": "the status of stemness subtypes was chosen as the outcome.",
+      "concern": "The fitting outcome stated in Methods is subtype status, while Results describe prognostic Cox and LASSO selection and the final LASSO fit has no stated outcome. This leaves it unclear whether the deployed coefficients are a survival model or a subtype classifier repurposed as a prognostic score.",
+      "claim": "The reported fitting procedure yields the nine-gene prognostic index evaluated across cohorts.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "State the outcome and model family at each selection and refitting step, including the final weighting step and any survival time and censoring treatment. Reconcile this with the risk formula actually applied in each cohort and describe the score as a subtype-derived classifier if it was trained on subtype labels.",
+      "route": "author-required",
+      "cost": "unknown",
+      "criterion": "C1"
+    },
+    {
+      "id": "FP-14",
+      "seat": "practitioner",
+      "location": "Fig. 7h–i legend and Methods, BC cell lines and cell viability assay",
+      "quote": "Colony formation assay for T24 and RT4 cells treated with 10 μM of dasatinib for 48 h",
+      "concern": "The fixed colony and apoptosis exposure is 10 μM for 48 hours. The Sprycel prescribing information reports a steady-state total plasma peak of about 82 ng/mL (approximately 0.17 μM) on the 100 mg once-daily regimen, a reference outside the supplied search and unverified here. Plasma and tumor exposures can differ, and the numerical gap calls for assessing whether the reported differential activity persists at lower concentrations.",
+      "claim": "The cell experiments support dasatinib as a therapeutic option for high-SRPI bladder cancer.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Show the measured concentration–response and uncertainty for the low-concentration range already tested, with a justified comparison to achievable exposure and an explanation of how continuous in vitro exposure relates to dosing in vivo. If no overlap can be demonstrated, limit the interpretation to activity under the experimental conditions.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C4",
+      "norm_source": "own: Translational use of a cell-based drug response depends on the concentration and duration at which that effect occurs.",
+      "prior_work": [
+        {
+          "citation": "Sprycel (dasatinib) US prescribing information, section 12.3 Pharmacokinetics",
+          "identifier": null,
+          "status": "unverified",
+          "checked_by": "Not in supplied literature.md"
+        }
+      ]
+    },
+    {
+      "id": "FP-15",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Methods, Drug sensitivity analysis, and Results, Fig. 6c–h",
+      "looked_in": [
+        "Methods, Data acquisition and processing",
+        "Methods, Drug sensitivity analysis",
+        "Results, Identification of potential therapeutic agents for high-risk BC patients",
+        "Fig. 6 legend"
+      ],
+      "quote": "Gene expression data and their corresponding drug IC50 values for cancer cell lines were collected",
+      "concern": "The workflow introduces IC50 as the collected response label and then screens predictions reported as dose–response AUC. The description does not identify the actual training endpoint per dataset or how the fits were transferred to bladder tumors, so the apparent agreement across screens cannot be reconstructed.",
+      "claim": "Dasatinib passed three pharmacogenomic screens with consistent direction of estimated sensitivity.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Identify the exact response variable, direction and transformation per screen, the training panels, and preprocessing and prediction settings. Reproduce the dasatinib estimates using that specification and report predictive performance against measured drug response in held-out urothelial lines if claiming predictive accuracy.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3",
+      "norm_source": "own: IC50 and dose–response AUC measure different features of a curve and must be traced from training label to clinical inference."
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "practitioner",
+      "location": "Results, Development and validation of the SRPI, Fig. 4e–h",
+      "quote": "(GSE31684: HR, 2.79 (95% CI, 1.39–5.61); GSE13507: HR, 1.82 (95% CI, 1.13–2.93))",
+      "note": "The two independent prognostic datasets give directionally consistent risk-group separation, with confidence intervals reported for both."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Correlation between the SRPI and immune profiles, Fig. 5e and g",
+      "quote": "the low-risk group included more patients who achieved CR or PR after treatment of ICIs",
+      "note": "The observed objective response categories in two treatment cohorts provide a clinical association separate from the transcriptome-based response surrogates."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Methods, Animal experiments and Fig. 7j",
+      "quote": "Once the tumors were palpable (volume about 80 mm^3^), mice were treated with dasatinib (30 mg/kg/day) or vehicle by oral gavage.",
+      "note": "Treatment began after tumors became measurable and included a vehicle group, allowing the study to address growth of established tumors in these models."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Stemness indices in BC, Fig. 1c",
+      "quote": "mRNAsi was lower in the subtypes characterized by low tumor purity and high infiltration of stromal and immune cells",
+      "note": "The comparison with established urothelial subtype labels identifies the direction of an important relationship between the bulk expression index and tissue composition."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Identification of potential therapeutic agents, second screening paragraph",
+      "quote": "It was screened from all three datasets",
+      "note": "The recurrence of the compound across three pharmacogenomic resources supplies a reason to take it forward for experimental follow-up."
+    }
+  ],
+  "report": {
+    "seat": "practitioner",
+    "summary": "This study uses bulk transcriptomes to define bladder cancer subtypes and derive a nine-gene prognostic index, then investigates its relationship to checkpoint inhibitor response and nominates dasatinib for high-score tumors. The two independent prognostic cohorts show survival separation, and two checkpoint inhibitor cohorts provide observed response data. The fitting and cross-platform scoring procedures need clarification, and the reported external comparisons leave the added value over age and stage unresolved. The treated cohorts support response associations, while the dasatinib experiments establish activity in particular models and leave the proposed treatment-selection claims open.",
+    "recommendations": [
+      {
+        "venue": "npj Precision Oncology",
+        "recommendation": "major-revision",
+        "reason": "The prognostic analysis could support a precision oncology Article if the score can be reproduced and its contribution beyond clinical factors can be established. The checkpoint inhibitor and dasatinib results warrant narrower claims unless the authors can establish differential treatment benefit and score-specific drug sensitivity.",
+        "rests_on": [
+          "FP-1",
+          "FP-2",
+          "FP-3",
+          "FP-7",
+          "FP-13",
+          "FP-14"
+        ],
+        "fit": "The study is in scope as research on patient and tumor differences in prognosis and treatment response."
+      }
+    ]
+  }
+}

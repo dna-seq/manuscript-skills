@@ -1,0 +1,37 @@
+{
+  "path": "docs/paper/benchmark/B1/paper.md",
+  "online": true,
+  "final": false,
+  "venue": {
+    "key": "wiley",
+    "name": "Wiley (publisher default)",
+    "publisher": "Wiley",
+    "url": "https://authorservices.wiley.com/ethics-guidelines/index.html",
+    "checked": "2026-10-15",
+    "rules": [],
+    "wants_archive": false,
+    "wants_licence": false,
+    "request_refused": false,
+    "availability_years": null,
+    "in_abstract": false,
+    "reporting_checklist": false
+  },
+  "statements": [],
+  "identifiers": [],
+  "findings": [
+    {
+      "check": "no-statement",
+      "severity": "major",
+      "line": null,
+      "excerpt": "",
+      "message": "No section or paragraph is headed as a data or code availability statement, so readers have no single place that says where the data and code are.",
+      "suggestion": "Once the data and code are deposited, add a statement that names each dataset and the code with its location (accession, DOI or URL), or says why a dataset cannot be shared and how to apply for it.",
+      "rule": "",
+      "title": "There is no data or code availability statement",
+      "stage": "final",
+      "section": "",
+      "quote": "",
+      "span": ""
+    }
+  ]
+}

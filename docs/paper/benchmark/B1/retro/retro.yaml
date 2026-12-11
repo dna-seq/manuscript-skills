@@ -1,0 +1,98 @@
+summary: >-
+  A complete blind run of three stages on a retracted language-development paper, all six reasons of the notice
+  caught. The checks behind them were the agent's arithmetic, not the scripts': number_check parsed none of the test
+  statistics, and two of the scan's false alarms came from the benchmark's own text conversion.
+defects:
+  - id: R1
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-integrity-check/scripts/number_check.py
+    what: >-
+      number_check parsed none of the nine test statistics ("F(2 1728)" written with a space, r with its p and the
+      sample size but no df) and missed two sample sizes stated twice with different values (122 and 129; 131 and 129).
+    evidence: [G1, G21, G23]
+    fix: >-
+      Read F with its two df separated by a space or a comma, recompute r's p from the n the same sentence or its
+      table gives (df = n - 2), and list a sample (a named group, a test) given two different sizes.
+  - id: R2
+    kind: slow
+    cost: time
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: The online scan's report was 122 KB; the agent's reader refused it and it was read in slices.
+    evidence: [G2, G29]
+    fix: >-
+      The report opens with a short summary of what needs action, and long per-reference lists go to a companion file
+      it names, so the main report stays readable whole.
+  - id: R3
+    kind: failed
+    cost: wrong result
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: >-
+      Europe PMC "did not answer" and a retry ran past its 60-second budget, while plain curl through the same proxy
+      fetched the full text in under 20 seconds; the budget counted time spent waiting behind other sources of the
+      same host.
+    evidence: [G4, G5, G6, G30]
+    fix: A source's budget counts only its own requests, not its wait for the host; say which source timed out and after how long.
+  - id: R4
+    kind: manual-work
+    cost: confusion
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    what: >-
+      The defender's findings named other findings' ids (EV-1, SK-4), telling it whose concern each was; the script
+      warned and wrote them anyway, and the agent edited them out by hand.
+    evidence: [G15]
+    fix: Replace a finding id named inside another finding's text with "another concern" in the defender's copy, and list each replacement.
+  - id: R5
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-dashboard/scripts/stage_findings.py
+    what: >-
+      A hand-off from peer review to the already finished integrity stage needed an answer, which stage_findings cannot
+      write, so the agent built that stage's second findings file by hand.
+    evidence: [G8, G35]
+    fix: An items file's `answers` (or an `answer` subcommand) writes the hand-off answers into the stage's next findings file.
+  - id: R6
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-prose-edit/scripts/guard.py
+    what: >-
+      The summary check missed the Abstract's "the gap closes at 7 years", which rests on an interaction at p = 0.066
+      read at a 90 % level; it compares wording, not the strength of the result under a claim.
+    evidence: [G3, G24]
+    fix: >-
+      The evidence referee asks whether any summary claim rests on a test that misses the paper's own threshold or is
+      re-read at a looser one after the fact; guard.py lists a summary sentence whose closest body sentence carries a
+      p above 0.05.
+  - id: R7
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-reporting-check/scripts/check_availability.py
+    what: >-
+      The paper offers clinicians "a reference dataset" and norms but publishes neither; the availability check saw
+      only a missing statement.
+    evidence: [G27]
+    fix: A paper that offers norms, reference values or a reference dataset for others to use must say where they are; own-data-unlocated covers them.
+  - id: R8
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    what: check_findings read "prior studies" in a concern as a claim about prior work and refused it.
+    evidence: [G31]
+    fix: A concern that refers to the paper's own cited studies ("prior studies", "these studies") makes no novelty claim.
+not_defects:
+  - {signal: G10, why: "The benchmark's converter glued each PubMed ID onto its DOI; fixed in docs/paper/benchmark/pmc_to_md.py, not the plugin."}
+  - {signal: G11, why: "The benchmark's converter bracketed author-year citations ('[2004]'); fixed there."}
+  - {signal: G9, why: "Census percentages describing the sample; the dismissal is right."}
+  - {signal: G12, why: "Style words listed for the prose stages."}
+  - {signal: G13, why: "A retest interval needs no reason; list-only, rightly dismissed."}
+  - {signal: G14, why: "The agent recomputed the table and it agreed."}
+  - {signal: G20, why: "Candidate guidelines the agent rightly set aside."}
+  - {signal: G18, why: "A second reporting attempt after a short quote, which stage_findings now refuses before writing."}
+  - {signal: G19, why: "As G18."}
+  - {signal: G22, why: "The agent's reader refused the scan's large report; R2."}
+  - {signal: G25, why: "Guideline selection as designed."}
+  - {signal: G26, why: "The STROBE table is generated empty to fill row by row."}
+  - {signal: G28, why: "The journal's pages refused scripted reads (403); the catalogue is written by hand by design."}
+  - {signal: G32, why: "As G26."}
+  - {signal: G33, why: "adjudicate --draft-decisions as designed; the agent filled it."}
+  - {signal: G34, why: "The referees' reports are the coordinator's to write."}

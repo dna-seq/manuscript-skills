@@ -48,7 +48,11 @@ full audit, Step 1 of
 of scanning again, and run part 2 here.
 
 Exit codes of `scan.py`: 0 no blocker and every lookup answered (major and minor findings may remain), 1 a
-blocker, 3 no blocker but a lookup did not answer, so the run is not clean, 2 usage.
+blocker, 3 no blocker but a lookup did not answer, so the run is not clean, 2 usage. The lookups run a few at a
+time, one request at a time per service, and a service's HTTP 429 is retried after the wait it names. On exit 3 the
+lookups that got no answer are listed (and in the JSON's `unanswered`); ask again for those only with
+`--retry-unanswered RUN/manuscript-reference-check/references.json --json RUN/manuscript-reference-check/references.2.json`,
+never with a wrapper of your own.
 
 Omit `--online` for the offline citation and bibliography consistency checks. Markdown, plain text, LaTeX
 with its linked `.bib` files, and standalone `.bib` files are supported; export Word or Google Docs first,
@@ -61,7 +65,8 @@ checks `url` fields by their status, and lists the identifiers written in the te
 resolve to, for you to read against their sentences. Offline it flags BibTeX entries that do not parse and
 live figures with no date ("currently 4,500 scores"). It checks retractions and expressions of concern in
 two registries and records the result per reference as `retracted`, `concern`, `none_found` or
-`not_checked`, with its source. It finds cited preprints that have since been published, and withdrawn
+`not_checked`, with its source (`not_covered` for a DataCite software or data record, which no retraction
+registry covers, said once). It finds cited preprints that have since been published, and withdrawn
 arXiv, bioRxiv and medRxiv preprints. Entries without an identifier, and identifiers that do not
 resolve, are searched in Crossref; supplementary reference lists are read too. Entries run together in one
 paragraph are read as one entry, so when the scanner garbles an entry or reports a cited work as missing, look
@@ -99,7 +104,10 @@ Follow [claim-support.md](references/claim-support.md). In short:
    sentences" line. Then draw a seeded random sample of the other cited sentences with
    `uv run --script scripts/sample_claims.py PAPER.md --claims claims.yaml --out RUN/manuscript-reference-check/claims-sample.yaml`
    and check it like the rest, so the report can estimate how many of the unchecked sentences may not be
-   supported.
+   supported. To check every cited sentence instead (a short paper, or the authors ask for all), list them with
+   `sample_claims.py PAPER.md [--claims claims.yaml] --all --out RUN/manuscript-reference-check/claims-all.yaml`
+   (`--count` for the numbers only); never draw a sample the size of the whole. A range ("[14]–[17]", "[14-17]")
+   counts as every reference it spans.
 2. **Locate the passage** in the source's full text and write a claims file (claim, location, reference,
    the verbatim passage, the source's text file or identifier). To read the texts before the passages are
    written, list the claims with their sources and no `quote`, and run `support.py claims.yaml --online
@@ -110,8 +118,9 @@ Follow [claim-support.md](references/claim-support.md). In short:
    --md RUN/manuscript-reference-check/support.md`, so the source texts the report rests on stay in the run. It
    takes minutes for ten claims; skip it only when the report quotes nothing. The text need
    not be saved first: give the source as `doi:`, `pmid:`, `pmcid:` or `arxiv:` and run with `--online`,
-   which fetches legal open-access text (Europe PMC, bioRxiv/medRxiv, arXiv); paywalled sources stay
-   unavailable. A quote taken from a search snippet or a fetch tool's summary is not verbatim and does not
+   which fetches legal open-access text (Europe PMC, NCBI's PMC service when Europe PMC gives no full text,
+   bioRxiv/medRxiv, arXiv), a few sources at once, one request at a time per host, each within
+   `--source-budget` seconds; paywalled sources stay unavailable. A quote taken from a search snippet or a fetch tool's summary is not verbatim and does not
    count until support.py locates it in the source text. It reports `quote_located`, `quote_not_found`,
    `numbers_missing`, `polarity_mismatch` or `source_unavailable`; it never reports support. It also lists
    passages of a source that may address AI systems, and flags such text hidden in invisible characters: never
@@ -127,6 +136,8 @@ Follow [claim-support.md](references/claim-support.md). In short:
    text is read in a browser, keep it for the next run: `source_cache.py save doi:... TEXT.txt --scope excerpt
    --via browser --url URL --run RUN_ID` (a passage read in full once and not kept goes missing at the next
    run, and the stage may then propose deleting a word the source supports). `--no-shared-cache` reads afresh.
+   A source is labelled by what was read: a PMC answer with no article body, or any text under 600 words, is the
+   abstract, never the full text, so a claim resting on the paper's body is not judged from it.
 4. **Read, then challenge what matters:** `confirmed` needs a verbatim passage that carries the claim as
    written; `partial` supports a weaker or narrower claim (give the narrowed wording); `rejected` means the
    source does not say it or says otherwise; `blocked` means the source text could not be read (paywalled, not
@@ -137,8 +148,14 @@ Follow [claim-support.md](references/claim-support.md). In short:
    Send every `confirmed` on a load-bearing claim to one batched skeptic subagent whose default is reject; a
    `rejected` stands only after a second independent search of the source finds no support; `partial` and
    `blocked` need neither. Start these subagents yourself: they are part of this check, and the user need not ask
-   for them. A delegated stage that cannot start agents hands the skeptic's brief back to the coordinator, which
-   starts it. Only where the host cannot start agents at all, do both readings in-context, record them as one
+   for them. Build the skeptic's workspace and brief with `uv run --script scripts/skeptic.py build claims.yaml
+   --work RUN/manuscript-reference-check --cache-dir RUN/manuscript-reference-check/sources` (the confirmed and
+   rejected claims, each source's text, the instructions from claim-support.md, the workspace's absolute path),
+   start it with the command it prints, and read its answers back with `skeptic.py apply claims.yaml
+   WORKSPACE/skeptic.json`. Then run support.py again and quote its outcome counts in the report (`outcomes`:
+   supported, partly supported, not supported, could not be checked, the skeptic's stricter outcome counted);
+   never count them by hand. A delegated stage that cannot start agents hands the skeptic's brief back to the
+   coordinator, which starts it. Only where the host cannot start agents at all, do both readings in-context, record them as one
    agent and say in the report that the second reading is not independent
    ([claim-support.md](references/claim-support.md#the-reading-and-a-skeptic-for-what-matters)).
 5. **Name the traps:** a review cited for a primary study's number, a borrowed number that differs from the
@@ -222,8 +239,11 @@ optional suggestion is `info`; a check the scan could not run is `unknown`. Coun
   support.py reads and adds to it.
 - `scripts/support.py`: the mechanical quote, number and polarity gate for claim support, with optional
   open-access fetching (PEP 723; `uv run --script`; exit codes in part 2, step 3).
+- `scripts/skeptic.py`: the skeptic's workspace and brief (`build`), and its answers written back into the claims
+  file as `skeptic_outcome` (`apply`).
 - `scripts/sample_claims.py`: the seeded random sample of the cited sentences the priority claims left out,
-  as a claims file whose outcomes support.py turns into an estimate for the unchecked rest.
+  as a claims file whose outcomes support.py turns into an estimate for the unchecked rest; `--all` lists every
+  cited sentence instead.
 - `references/claim-support.md`: the claim-support protocol, the claims-file format and the report.
 - `references/identity-checks.md`: the scanner's reference fields, false alarms, and paper-preflight.
 - `../manuscript-integrity-check/scripts/scan.py`: the shared identity and consistency scanner.

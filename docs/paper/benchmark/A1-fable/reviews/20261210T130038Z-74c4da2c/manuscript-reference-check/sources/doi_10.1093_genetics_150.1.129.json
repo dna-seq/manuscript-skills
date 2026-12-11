@@ -1,0 +1,20 @@
+{
+  "given": "doi:10.1093/genetics/150.1.129",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "The full text is in PubMed Central (PMC1460297), but Europe PMC's API did not return it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+  "free_urls": [
+    "https://europepmc.org/article/PMC/PMC1460297",
+    "http://intl.genetics.org/cgi/content/abstract/150/1/129",
+    "https://europepmc.org/articles/PMC1460297",
+    "https://europepmc.org/articles/PMC1460297?pdf=render",
+    "https://doi.org/10.1093/genetics/150.1.129"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

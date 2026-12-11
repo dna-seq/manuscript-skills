@@ -1,0 +1,23 @@
+{
+  "given": "doi:10.14348/molcells.2017.0017",
+  "kind": "doi",
+  "scope": "full_text",
+  "via": "earlier read: europepmc:fullTextXML",
+  "cache_file": null,
+  "reason": null,
+  "free_urls": [],
+  "characters": 0,
+  "url": "https://doi.org/10.14348/molcells.2017.0017",
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": {
+    "texts": 1,
+    "runs": [
+      "20261210T114346Z-6c186949"
+    ],
+    "oldest": "2026-12-10",
+    "scopes": [
+      "full_text"
+    ]
+  }
+}

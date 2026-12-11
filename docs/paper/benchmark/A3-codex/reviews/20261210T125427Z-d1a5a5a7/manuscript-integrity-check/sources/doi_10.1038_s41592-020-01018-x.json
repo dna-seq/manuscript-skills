@@ -1,0 +1,16 @@
+{
+  "given": "doi:10.1038/s41592-020-01018-x",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+  "free_urls": [
+    "https://doi.org/10.1101/2020.02.02.931238"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

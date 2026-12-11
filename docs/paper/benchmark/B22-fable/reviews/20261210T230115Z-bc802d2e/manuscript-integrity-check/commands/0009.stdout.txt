@@ -1,0 +1,21 @@
+Policy pages checked on 2026-12-11: 3 pages, compared with the passages about AI stored when each was last read.
+
+## Could not be read (1)
+
+These pages were not checked at all, which is not the same as unchanged.
+
+- https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Bolsters-Research-Integrity-Efforts-with-Imagetwins-Enhanced-Image-Screening/default.aspx
+  Cited for Wiley (publisher default) (`wiley`).
+  It could not be read: the plain download got a page too short to be the policy (a stub, login wall or script shell); the headless browser could not run, because no Chrome or Chromium is installed; the Internet Archive lookup found no archived copy.
+
+## Unchanged (2)
+
+The passages about AI are the same as in the stored copy.
+
+- https://authorservices.wiley.com/ethics-guidelines/index.html
+  Cited for Wiley (publisher default) (`wiley`).
+  Read with a plain download; 18 of its passages mention AI.
+- https://www.wiley.com/en-gb/publish/article/ai-guidelines/
+  Cited for Wiley (publisher default) (`wiley`).
+  Read with a plain download; 318 of its passages mention AI.
+

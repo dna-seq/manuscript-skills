@@ -57,6 +57,13 @@ model to use unless they choose another. Run `check` once before the first seat 
 - **From inside Codex**, its sandbox has no network for commands: run `check` and `run` with escalated
   permissions (Codex asks the authors to approve), or the other CLI cannot reach its model. `detect` says
   so. A Claude Code session with its sandbox switched on needs the same.
+- **What a host's sandbox must allow** for a seat to start inside it: network to the child CLI's provider,
+  starting the CLI as a process, and writes to the system's temporary folder, where `run` puts the seat's copy
+  and, for Codex, a state directory of its own (`CODEX_HOME` beside the copy, holding only a copy of the
+  sign-in, `auth.json`; never in the workspace, never logged, deleted after; a sign-in Codex refreshed there is
+  written back to the authors' Codex home). Codex's own workspace sandbox keeps `~/.codex` read-only, which is why a
+  seat started from Codex failed with "Read-only file system (os error 30)" before; `check` and `run` now name such
+  a cause and show the CLI's last error lines. `--shared-state` uses the authors' Codex home instead.
 
 A second model of the host's own family (Claude Sonnet from a Claude Opus session) is another model, not
 another family; say so when the authors choose it.
@@ -102,8 +109,16 @@ the workspace by its absolute path, as the template says ("Work only from the fi
 /abs/path/to/WS"); the script replaces that path with the copy's and sends the brief otherwise as it is:
 
 ```bash
-uv run --script scripts/models.py run codex --workspace WS --brief BRIEF --model gpt-6.1-sol --timeout 3600
+uv run --script scripts/models.py run codex --workspace WS --brief BRIEF --model gpt-6.1-sol --timeout 3600 \
+    --expect criteria.md --expect findings.json
 ```
+
+`--expect` names the files the seat must write; a session that answers but returns none of them has failed,
+and the record says why (a referee whose own sandbox could not start answers in words and writes nothing). A
+Codex session cannot build its own sandbox inside Codex's, so when `run` itself runs inside a Codex session it starts
+a Codex seat without a sandbox of its own; the coordinating session's sandbox still confines what the seat writes,
+and `seat-run.json` says so (`write_isolation`). When the seat's own sandbox fails for another reason, `run` names
+the cause.
 
 `run` copies the workspace to a new temporary folder outside every project, starts a new session of the
 CLI there (never a resumed or forked one) with the brief as its whole prompt, and lets it write only in that
@@ -118,7 +133,10 @@ command, the exit status, the duration, the files returned, where the prompt as 
 and its errors were saved, how far the seat was kept to its copy (`read_isolation`), and the sign-in
 route: the names of the key variables left out and of any setting that sends the CLI's requests another
 way (a gateway, a cloud account), never their values. Its printed output ends with one line, `Seat finished: STATUS (WORKSPACE)`, to wait on when it runs
-in the background.
+in the background. STATUS is `answered` (exit 0), `failed` (1), `timeout` (3) or `limited` (4): the CLI
+stopped on the account's usage or rate limit (an HTTP 429, `usage_limit_reached`, "You've hit your limit",
+`RESOURCE_EXHAUSTED`); `seat-run.json`'s `limit` keeps the CLI's line and the reset time it gave, and the output
+says to wait for that time and run the seat again in a fresh workspace.
 
 Working in a copy keeps the project's own instructions (CLAUDE.md, AGENTS.md, GEMINI.md), its git history
 and the agent's memory of the project away from the seat. The authors' own setup in their home folder stays

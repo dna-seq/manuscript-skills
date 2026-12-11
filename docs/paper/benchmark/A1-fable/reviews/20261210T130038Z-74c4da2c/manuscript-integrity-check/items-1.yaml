@@ -1,0 +1,194 @@
+intro: >-
+  Each item quotes the passage it concerns. Items marked "This choice is yours" need a decision only the authors
+  can make; the others have one right fix.
+findings:
+  - id: IC-1
+    summary: 'The Abstract says "unprecedented"; the Discussion cites comparable earlier results.'
+    detail: >-
+      The Abstract says "We demonstrate that a classic insulin receptor mutation extends male survival to an
+      unprecedented extreme, vastly surpassing the established benchmarks of the field", and the Discussion ends
+      with "unlocking a survival potential previously unobserved in metazoans". The paper reports no literature
+      search that would support a priority claim, and its own Discussion names two earlier results of the same
+      kind: Gems and Riddle (2000) "noted that *daf-2* mutant males possess a significant survival advantage", and
+      germline ablation in Hsin and Kenyon (1999) "extends hermaphrodite *daf-2(e1370)* lifespan to a level
+      comparable to our mutant males". A referee will set these sentences side by side (a priority claim with no
+      reported search, contradicted by the paper's own citations).
+    action: >-
+      Replace "unprecedented", "vastly surpassing the established benchmarks" and "previously unobserved in
+      metazoans" with what is new here against those two papers, stated with the measured values (median 73.5
+      days, 408.3% of wild-type males), or report the search that supports the priority wording.
+    quote: "We demonstrate that a classic insulin receptor mutation extends male survival to an unprecedented extreme, vastly surpassing the established benchmarks of the field."
+    category: Claims and evidence
+    section: Abstract; Discussion
+    severity: major
+    stage: now
+  - id: IC-2
+    summary: "The Introduction reports a twofold hermaphrodite extension that the Results do not show."
+    detail: >-
+      The Introduction says "We show that while *daf-2* hermaphrodites exhibit the canonical twofold lifespan
+      extension, *daf-2* males experience a fourfold increase". The Results give, for hermaphrodites, "median
+      lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days), however mean lifespan was
+      153.1% of the WT mean lifespan (14.7 days vs 22.5 days)": no change in the median and a 1.5-fold mean. The
+      Results call this "consistent with previous reports", and the Discussion then takes "approximately twofold"
+      from the literature; this study did not measure it. The sex comparison in the title therefore sets this study's males
+      against other studies' hermaphrodites. A median equal to wild type beside a mean 53% higher also means many
+      early deaths in the hermaphrodite daf-2 group, which the text does not explain.
+    action: >-
+      State the hermaphrodite result as measured (median 14.5 against 14 days, mean 153.1%) in the Introduction
+      and Discussion, say that it is smaller than the published twofold, and explain the early deaths (for
+      example, whether animals with internal hatching were counted as deaths or censored).
+    quote: "We show that while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension"
+    category: Numbers and statistics
+    section: Introduction; Results, first subsection; Discussion
+    severity: major
+    stage: now
+  - id: IC-3
+    summary: "A Results heading says twice as long; its own numbers say three to five times."
+    detail: >-
+      The heading reads "Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants". The paragraph
+      under it gives "Male *daf-2* median lifespan was a marked 506.9% of the hermaphrodite *daf-2* median (73.5
+      days vs 14.5 days) and male *daf-2* mean lifespan was 310.7% of the hermaphrodite *daf-2* mean (69.9 days
+      vs 22.5 days)", so 5.1 times by the median and 3.1 times by the mean (73.5/14.5 = 5.07; 69.9/22.5 = 3.11).
+      "Twice" matches neither. The title's "fourfold" likewise rests on the pooled median against wild-type males
+      (73.5/18 = 4.08); the means give 3.6 (69.9/19.4 = 3.60), and the Discussion moves between "fourfold",
+      "nearly fourfold" and "4-fold" without saying which statistic it means.
+    action: >-
+      Correct the heading to the measured ratio, and say once which statistic "fourfold" refers to (the ratio of
+      pooled medians, 4.1; the ratio of means is 3.6).
+    quote: "Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants"
+    category: Numbers and statistics
+    section: Results, first subsection (heading)
+    severity: minor
+    stage: now
+  - id: IC-4
+    summary: "A 110-day figure carries the Discussion but appears nowhere in the Results."
+    detail: >-
+      The Discussion says "By identifying a 110-day “longevity ceiling,” we demonstrate that the male IIS output
+      is not merely a variation of the hermaphrodite program", then "the 110-day longevity expansion" and
+      "110-day survival coexists with continuous late-life somatic enlargement". No sentence of the Results, the
+      Methods or a legend gives 110 days: the Results report a median of 73.5 days, a mean of 69.9 days and tests
+      at the 75th and 90th percentiles. A reader cannot tell whether 110 days is the last death of one animal, of
+      one replicate or of the pooled groups (Table 1 is an image and could not be read here). The longest life in
+      groups of 44 to 118 animals is also not a ceiling: it rises with the size of the group (a result first
+      stated in the Discussion).
+    action: >-
+      Give the maximum lifespan in the Results with what it is (which replicate, how many animals alive past 100
+      days), and replace "ceiling" with that description; or remove the figure from the Discussion.
+    quote: "By identifying a 110-day “longevity ceiling,” we demonstrate"
+    category: Misplaced detail
+    section: Discussion, paragraphs 1, 2 and 4
+    severity: major
+    stage: now
+  - id: IC-5
+    summary: "The Discussion says the data implicate oocytes; no experiment concerns oocytes or the germline."
+    detail: >-
+      The Discussion says "Our data presented here build off this proposed mechanism and implicate oocytes as the
+      origin for these signals." The study compares males with hermaphrodites, which differ in far more than
+      oocytes (the whole soma, behaviour, the male germline), and it removes or measures no germ cell. The
+      sentence states a mechanism where the data show a difference between the sexes (a mechanism claim with no
+      perturbation of the proposed intermediate).
+    action: >-
+      Reword it as a hypothesis ("one possibility is that ..."), or cut it; an experiment that removes oocytes or
+      the germline in daf-2 hermaphrodites, or feminises males, would be needed to keep it.
+    quote: "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals."
+    category: Claims and evidence
+    section: Discussion, paragraph 2
+    severity: major
+    stage: now
+  - id: IC-6
+    summary: "Lipid, growth, motility and stress results are called male-specific, but only males were measured."
+    detail: >-
+      The Abstract says the lifespan extension "fuels a male-specific metabolic reprogramming that uncouples aging
+      from stunted growth". Oil Red O staining, body length, thrashing and hydrogen peroxide survival were
+      measured in wild-type and daf-2 males only, and the daf-16 double mutant was tested in males only (Figures 2
+      to 4). No hermaphrodite was measured in any of these assays, so the paper cannot say that any of them
+      differs between the sexes; the Discussion itself notes that "The loss of DAF-2 function has previously been
+      associated with increased lipid accumulation" in hermaphrodite work. The same holds for "male-specific
+      DAF-16/FOXO network" in the last paragraph.
+    action: >-
+      Write "in males" where the text says "male-specific", or add the hermaphrodite groups to the staining,
+      length, motility and stress assays.
+    quote: "yet it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth"
+    category: Claims and evidence
+    section: Abstract; Results, Figures 2 to 4; Discussion, last paragraph
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Narrow the wording to what was measured: replace 'male-specific' with 'in males' in the Abstract and Discussion."
+      - "Add wild-type and daf-2 hermaphrodites to the Oil Red O, body-length, thrashing and peroxide assays, and keep 'male-specific' only where they differ."
+  - id: IC-7
+    summary: "Lipid accumulation is written as the cause of the long life; the data show it alongside."
+    detail: >-
+      The Discussion says "Further, the physical foundation of this 4-fold longevity lies in a post-developmental
+      “metabolic metamorphosis.”", and the Abstract that the extension "fuels" lipid accumulation "to support
+      sustained somatic preservation". The evidence is more Oil Red O staining in daf-2 males than in wild-type
+      males at days 14 and 20. Nothing in the study changes lipid stores and then measures lifespan, so the data
+      show the two together and not that one rests on the other (a cause stated, an association shown). The
+      Discussion's own next sentence is more careful: "may indicate that a pro-longevity lipid profile
+      contributes".
+    action: >-
+      Keep the careful sentence and bring the Abstract and the "physical foundation" sentence down to it ("is
+      accompanied by").
+    quote: "Further, the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis.”"
+    category: Claims and evidence
+    section: Discussion, paragraph 3; Abstract
+    severity: major
+    stage: now
+  - id: IC-8
+    summary: "Chromatin and allosteric mechanisms are stated as findings without any such data."
+    detail: >-
+      The Discussion first offers "This discrepancy suggests that DAF-16 operates within a unique male-specific
+      chromatin environment" and then states it as fact: "This permissive chromatin landscape allows male DAF-16
+      to unlock latent survival pathways that remain dormant or suppressed in the hermaphrodite situation." The
+      last sentence adds "through the allosteric modulation of core signaling pathways". The study has no
+      chromatin, DAF-16 binding or gene-expression measurement in either sex, and no experiment on allostery: the
+      intervention is one point mutation in daf-2. The paper's closing conclusion ("a hidden “multiplier”") rests
+      on these sentences.
+    action: >-
+      Mark the chromatin idea as a hypothesis in both sentences, and delete "through the allosteric modulation of
+      core signaling pathways" or replace it with what was done (a daf-2 mutation).
+    quote: "This permissive chromatin landscape allows male DAF-16 to unlock latent survival pathways that remain dormant or suppressed in the hermaphrodite situation."
+    category: Claims and evidence
+    section: Discussion, paragraphs 2 and 5
+    severity: major
+    stage: now
+  - id: IC-9
+    summary: "Healthspan is claimed for a 70-day life from measurements at days 1 and 10."
+    detail: >-
+      The Introduction says the fourfold increase is "coupled with a similar extension of healthspan", and the
+      Abstract ends on "extreme healthy longevity". The health measurements are thrashing at day 1 and day 10 and
+      peroxide survival at day 1 (Figure 3), in animals whose median lifespan is 73.5 days. Nothing was measured
+      in the last six sevenths of the daf-2 males' lives, which is where a long period of frailty would lie; the
+      Results conclude more modestly that the longevity "is not simply a state of protracted frailty", and even
+      that needs late-life data (an outcome claimed, an early surrogate measured).
+    action: >-
+      Replace "a similar extension of healthspan" and "extreme healthy longevity" with what was measured (motility
+      kept at day 10, peroxide resistance at day 1), or follow motility across the daf-2 males' lifespan.
+    quote: "coupled with a similar extension of healthspan"
+    category: Claims and evidence
+    section: Introduction, last paragraph; Abstract; Results, Figure 3
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Narrow the healthspan wording in the Abstract and Introduction to the measurements made (thrashing at days 1 and 10, peroxide survival at day 1)."
+      - "Measure motility in daf-2 males at several ages up to their median lifespan and report the share of life spent mobile."
+  - id: IC-10
+    summary: "Continuous late-life growth is claimed from one length difference at day 14."
+    detail: >-
+      The Discussion says "This temporal phenomenon, in which 110-day survival coexists with continuous late-life
+      somatic enlargement, dictates a radical reallocation of resources", and that this "challenges the
+      “disposable soma” theory". The Results report one difference: "male *daf-2* mutants were significantly
+      longer than male WTs at day 14 of adulthood", with an interaction at Px=0.0450. Day 14 is a fifth of the daf-2 males' median life, which is early, and a single age cannot show continuous growth. Wild-type males have a
+      median lifespan of 18 days, so at day 14 the comparison group is near death, and a shorter old wild type
+      would give the same difference as a longer daf-2 male.
+    action: >-
+      State the result as measured (longer than wild type at day 14), drop "continuous late-life somatic
+      enlargement" and the challenge to the disposable soma theory, or report daf-2 male length against its own
+      day-1 value at later ages.
+    quote: "in which 110-day survival coexists with continuous late-life somatic enlargement"
+    category: Claims and evidence
+    section: Discussion, paragraph 4; Results, Figure 2A
+    severity: major
+    stage: now

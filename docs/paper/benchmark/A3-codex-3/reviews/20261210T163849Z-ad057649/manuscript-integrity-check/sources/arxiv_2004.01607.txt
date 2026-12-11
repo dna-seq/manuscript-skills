@@ -1,0 +1,2996 @@
+
+
+
+Cell Segmentation by CombiningMarker-controlled Watershed and Deep Learning
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ License: CC BY-NC-SA 4.0
+ 
+ 
+
+arXiv:2004.01607v1 [eess.IV] 03 Apr 2020
+
+
+
+
+
+
+Cell Segmentation by Combining
+
+Marker-controlled Watershed and Deep Learning
+
+
+
+
+Filip Lux
+
+  
+Petr Matula
+††thanks: The work was funded by the Czech Science Foundation, project no.˜GA17-05048S. Access to computing and storage facilities owned by parties and projects contributing to the National Grid Infrastructure MetaCentrum provided under the program ”Projects of Large Research, Development, and Innovations Infrastructures” (CESNET LM2015042), is greatly appreciated. We gratefully acknowledge the support of the NVIDIA Corporation and their donation of the Quadro P6000 GPU used for this research.
+
+
+
+
+Abstract
+
+ 
+
+We propose a cell segmentation method for analyzing images of densely clustered cells.
+The method combines the strengths of marker-controlled watershed transformation and a convolutional neural network (CNN).
+We demonstrate the method universality and high performance on three Cell Tracking Challenge (CTC) datasets of clustered cells captured by different acquisition techniques.
+For all tested datasets, our method reached the top performance in both cell detection and segmentation.
+Based on a series of experiments, we observed:
+(1) Predicting both watershed marker function and segmentation function significantly improves the accuracy of the segmentation.
+(2) Both functions can be learned independently.
+(3) Training data augmentation by scaling and rigid geometric transformations is superior to augmentation that involves elastic transformations.
+Our method is simple to use, and it generalizes well for various data with state-of-the-art performance.
+
+ 
+
+
+
+
+
+Index Terms: 
+Cell segmentation, Dense cell populations, Watershed, Convolutional neural networks
+
+
+††address: Masaryk University, Faculty of Informatics
+
+Centre for Biomedical Image Analysis
+
+Botanicka´\acute{\text{a}} 68A, 602 00 Brno
+
+
+
+1 INTRODUCTION
+
+
+
+
+
+Cell segmentation is a task of splitting a microscopic image domain into segments, which represent individual instances of cells.
+It is a fundamental step in many biomedical studies, and it is regarded as a cornerstone of image-based cellular research.
+Cellular morphology is an indicator of a physiological state of the cell [1], and a well-segmented image can capture biologically relevant morphological information [2].
+Semi-automatic annotation requires many hours of manual curation, and it depends on procedures that are difficult to share between laboratories.
+Because current automated image acquisition instruments produce large image datasets, fully automatic cell segmentation approaches are inevitable.
+
+
+
+
+
+
+Automatic cell segmentation remains a challenging problem until today.
+Although many approaches have already been developed [3, 4], for cells of more complex shapes or textures, automatic segmentation does not reach the quality of manual annotations [5].
+According to the results of the Cell Tracking Challenge (CTC), the research gap remains for datasets characterized by poor edge information, a low signal-to-noise ratio, low contrast ratio, and high cell density.
+
+
+
+
+
+
+Marker-controlled watershed transform [6] is a mathematical morphology segmentation technique, which is historically popular for splitting clusters of biomedical objects.
+According to the morphological segmentation paradigm [7], watershed-based segmentation consists of selecting first a function indicating the object locations (marker function), and second a function quantifying the segmentation criterion to delineate object borders (segmentation function).
+In cell segmentation, the watershed transform is commonly used for separating circular cells or cell nuclei [8, 9].
+However, with the increasing shape complexity of imagined objects, it becomes complicated to define both marker and segmentation functions properly.
+
+
+
+
+
+
+In recent years, deep learning has become the methodology of choice in medical image processing [10, 11].
+The network called u-net significantly influenced the field of cell segmentation [12].
+It is a deep fully-convolutional neural network of hour-glass topology [13].
+This model is supervised and needs to be adapted using a training dataset.
+The u-net can segment cells of a complicated structure and shape, but it is not suitable for segmenting touching objects.
+
+
+
+
+
+Figure 1: Segmentation schema: An input image is first normalized. A pair of CNNs predicts for each pixel probabilities of being a marker, and of being a cell mask. The CNN predictions are transformed into a marker function and a segmentation function using mathematical morphology operators. The final result is obtained by marker-controlled watershed segmentation.
+
+
+
+
+
+To segment dense cell populations in difficult modalities, we propose to combine watershed transformation with deep learning.
+We used two CNNs inspired by the topology of u-net that predict separately cell markers and image foreground (i.e., cell pixels).
+From these predictions, we compute marker function and segmentation function of marker-controlled watershed segmentation (see Fig. 1).
+We pick three datasets of CTC that capture clustered cell populations, and that were obtained using different imaging techniques.
+For these datasets, our approach reached the first or the second top score in CTC Cell Segmentation Benchmark (CSB), in terms of both segmentation and overall performance.
+
+
+
+
+
+
+This paper is a significant extension of our preliminary work [14].
+We intensively tested the method properties and improved the methodology and performance.
+We verified its robustness for different image modalities by applying the method to two additional datasets, and we show that it can be used universally with top results.
+The main article contributions are the following:
+
+
+
+• 
+
+
+
+We propose a method for segmenting dense cell populations in various modalities that improved the state-of-the-art segmentation accuracy in a public benchmark.
+
+
+
+
+
+• 
+
+
+
+We introduce a pipeline based on mathematical morphology to extract both cell markers and image foreground from CNN predictions.
+
+
+
+
+
+• 
+
+
+
+We identify and discuss critical components of the method that influence the performance.
+
+
+
+
+
+
+
+
+
+
+
+
+2 RELATED WORK
+
+
+
+
+
+Cell segmentation is a wide-ranging topic, and many papers about segmentation approaches have been published over the years [3].
+Recently with the increasing computational power of machines, deep learning [10] has become a technology of choice also in microscopy image analysis [11].
+In this field, the usage of CNNs [15] dominates, often as a part of a more complex image processing pipeline.
+
+
+
+
+
+
+CNN is a type of neural network widely used for image processing, and it has been successful in many technological challenges [16, 17, 18].
+It consists of stacked convolutional layers that transform the input by the operation of convolution with a learnable kernel of a small size.
+The depth of the network relates to the complexity of patterns that the network can recognize.
+
+
+
+
+
+
+In microscopy image analysis, two main types of CNN topology are used nowadays.
+The first one is based on the classification network of Krizhevsky et al. [16], which is used in various deep learning pipelines [19, 20].
+The second type is based on fully convolutional networks of hour-glass topology called u-net [12].
+It focuses on local patterns of the image, and it extracts complex image features at different scales.
+The hour-glass topology was shown to be successful for biomedical use, and it has become popular in many works.
+It can be exploited for tasks of cell classification [21], cell detection [22, 23], and also cell segmentation [24, 25].
+Our work follows the second branch of research.
+
+
+
+
+
+
+Image segmentation can be understood as a task of splitting an image domain into pairwise disjoint subsets, where each subset corresponds to a segmented object or the background.
+In deep learning, the segmentation problem is commonly reformulated as a classification problem on a pixel level.
+A straightforward way to segment cells is a binary classification of foreground and background pixels [26, 12], followed by labeling of the connected components of foreground pixels to get masks of individual cells.
+A deep model learned in this way can successfully segment individual cells of irregular shape and appearance, but it fails for the segmentation of touching objects.
+
+
+
+
+
+
+There are several ways how to segment clustered cells using CNN.
+A frequent option is to define an additional class of pixels, which helps to split cell clusters.
+This class can represent cell boundary [27, 19], pixels touching cells [28], cell nuclei [29], cell centroids [25], or cell membranes [30].
+The critical part is how to split the additional pixel class to get the final segmentation.
+Some approaches [27, 19] label detected cell boundaries as a background.
+The others [28, 29, 25] split touching cells based on various types of distances.
+Such approaches work well for small convex cells, but are prone to errors if segmented cells have a complex shape.
+
+
+
+
+
+
+Besides modifying the classification task, some approaches build their unique deep learning schema to segment clustered cells.
+Yi et al. [31] introduced an end-to-end deep learning pipeline to first detect cell instances by bounding boxes and then segment them individually.
+The method is able to capture the slender and tiny structures of the cells.
+Payer et al. [24] use a recurrent hour-glass network to predict pixel-wise embeddings of individual cell instances and use the mean shift clustering algorithm to assign the correct labels. In our work, we decided to use a different strategy, namely to employ the marker-controlled watershed transform.
+
+
+
+
+
+
+The marker-controlled watershed transformation [7] is a popular technique to segment clustered cells [8, 32, 33, 34, 35, 36, 37, 38].
+All cited papers follow the morphological segmentation paradigm [7], but they differ in the way how marker function and segmentation function are defined.
+The definition usually utilizes knowledge of the structure and the shape of segmented cells.
+Markers can be extracted by analyzing distance transform of a binarized image [8, 32], by variance filtering refined by mathematical morphology operations [33], by image gradient analysis [35, 37], or by utilizing morphological features [36, 38].
+The segmentation function is usually the input image or the image gradient.
+This class of approaches segments correctly circular cells or cell nuclei with clearly visible borders, but their use is problematic for more complex input data.
+
+
+
+
+
+
+The idea to combine the watershed transform with deep learning is not new [29, 39, 40, 41], but the way how it is combined in our approach and the related works is different.
+The related works use a CNN only for object detection, i.e., for getting markers.
+Al-Kofahi et al. [29] predicts cell nuclei and use it as markers of watershed transformation.
+Their approach was developed only for fluorescent images with stained cytoplasm.
+Xie et al. [39] predicts cell markers and image foreground and uses the distance map of image foreground as a segmentation function.
+The last two works [40, 41] use CNN to predict a Euclidian distance transform (EDT) of displayed objects.
+Cell markers are then computed from a predicted EDT, either using mathematical morphology operators  [41] or using a second CNN [40].
+The predicted EDT is then used also as a watershed segmentation function.
+The main drawback of these strategies is that they are inaccurate in the segmentation of cell boundaries.
+
+
+
+
+
+
+
+
+3 METHOD DESCRIPTION
+
+
+
+
+
+The proposed method combines two prominent image processing techniques: a convolutional neural network and a marker-controlled watershed segmentation (see Fig. 1).
+The method is supervised.
+It has to be initialized by training samples with reference annotations.
+Before training, we augment training samples by scaling and by rigid geometric transformations.
+We train two CNNs.
+The first network predicts cell markers, and the second one predicts the image foreground (cell regions).
+We apply a mathematical morphology pipeline to transform CNN predictions into a watershed marker function and segmentation function.
+The final segmentation is produced by the marker-controlled watershed transformation.
+In the following paragraphs, we describe each step of our method in detail.
+
+
+
+
+
+
+
+
+
+3.1 Data preparation
+
+
+
+
+
+In biological and medical research, the usage of deep learning methods is difficult because of the lack of training data, and therefore various strategies, such as data normalization, data augmentation, weak annotations, and transfer learning, are often employed to make it possible [42].
+In our work, we normalize the input images to remove known biases in the datasets (Section 3.1.1), augment training samples to increase the dataset variability (Section 3.1.2), and use full as well as weak annotations (Section 3.1.3) to prepare reference outputs for a successful network training (Section 3.1.4).
+
+
+
+
+
+
+3.1.1 Data normalization
+
+
+
+
+
+The goal of data normalization is to unify the appearance of cell instances within the whole dataset while preserving the information relevant to the segmentation task.
+For each input image xx, we realize it by defining a normalization function fnormf_{\text{norm}}.
+The function is defined over the whole image domain Ω\Omega, and it returns normalized image x′=fnorm​(x)x^{\prime}=f_{\text{norm}}(x), whose values are always mapped to the range from −0.5-0.5 to 0.50.5.
+
+
+
+
+
+
+The optimal choice of the normalization function is data-dependent.
+The source of the biases depends mainly on the image acquisition process, e.g., uneven illumination, level of illumination, or photo-bleaching.
+As a normalization function, we tested histogram equalization (HE), contrast limited histogram equalization (CLAHE) [43], and median scaling, i.e., the image values were linearly scaled so that the overall median intensity was mapped to zero and the maximum value was mapped to 0.5.
+The uneven image illumination can be removed, e.g., by high pass filtering or a top-hat transform.
+We used different normalization functions for each of the tested datasets.
+We describe our specific choice for each tested dataset in Sec. 4.1.
+
+
+
+
+
+
+
+
+3.1.2 Data augmentation
+
+
+
+
+
+We use a data augmentation technique to introduce new patterns into the training dataset, which makes the training procedure more robust to over-fitting.
+We generate new artificial samples from the original ones.
+For the data augmentation, we use randomized rigid geometric transformations and scaling.
+We rescale each training sample by the ratio from 0.60.6 to 1.41.4.
+Then we rotate it by a random angle and eventually flip.
+For all transformations, we extend data outside the domain by mirroring.
+This augmentation strategy turned out to be the most appropriate based on our experiments described in Sec. 4.4.1.
+
+
+
+
+
+
+
+
+3.1.3 Training dataset annotations
+
+
+
+
+
+We consider two types of data annotations that we use for training: full annotation and weak annotation.
+These annotations are typically created manually by experts.
+A full annotation directly corresponds to an image segmentation.
+It consists of cell masks of individual cells, where each cell mask is a set of pixels that altogether represent a single cell.
+A weak annotation is a union of cell markers that are compact subsets of cell masks (typically having a circular shape).
+Each marker corresponds to one displayed cell.
+Weak annotations are less time-consuming to create and cheaper to get than full annotations.
+Training datasets of CTC contain both types of annotations.
+
+
+
+
+
+
+Our method requires a set of training samples with full annotations.
+We can use weak annotations to train cell detection, which we discuss in the following section.
+There is no required size of the training dataset.
+In our experiments, we worked with networks trained on datasets of sizes from 44 to 215215 training samples. In general, more training data implied better performance.
+
+
+
+
+
+
+
+
+3.1.4 Reference outputs
+
+
+
+
+
+For neural network training, we use two types of reference outputs.
+The first one is used to train cell detection by markers (ymy_{m}) and the second one to train the recognition of an image foreground (ycy_{c}).
+Both outputs are binary images, and we compute them from available annotations.
+The reference output ycy_{c} includes all image pixels that represent any cell, and it is given by the full annotation.
+The output ymy_{m} is a union of cell markers, which are not touching to each other.
+If we do not need to distinguish between ymy_{m} and ycy_{c}, we use the symbol yy.
+
+
+
+
+
+
+We can obtain cell markers either from weak or full annotations.
+A weak annotation can be used directly as markers, only if they are not touching each other.
+Otherwise, they have to be post-processed in the same way as full annotations.
+To get markers from full annotations, we erode individual cell masks to introduce a gap in between them.
+The optimal way to define markers depends on the number and quality of available annotations.
+
+
+
+
+
+
+We parametrized and studied the process of creating cell markers from full annotations.
+To this end, we erode each cell mask by a circular structuring element with a diameter defined as:
+
+
+
+
+
+
+
+dSE=(1−k)⋅dm​a​x,d_{\text{SE}}=(1-k)\cdot d_{max},
+
+
+
+
+
+where dm​a​xd_{max} is a diameter of the maximal disk included in the cell mask.
+The parameter k∈[0,1]k\in[0,1] regulates the size of markers, where 11 means no erosion and 00 the ultimate erosion to a single point.
+If the erosion results in a disconnected set of pixels, the largest connected component is taken as a marker.
+In Sec. 4.4.3, we study the impact of parameter kk to the detection performance, and we compare it with a performance of markers defined by weak annotations.
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+ 
+
+
+Figure 2: The CNN architecture. The topology is the same for both networks CNNm\text{CNN}_{m} and CNNc\text{CNN}_{c}.
+
+
+ 
+
+
+
+
+
+
+
+
+
+3.2 CNN training
+
+
+
+
+
+A cornerstone of our method is a pair of fully convolutional CNNs of hour-glass topology (see Fig. 2).
+We use one network (CNNm\text{CNN}_{m}) to predict cell marker pixels, and the second network (CNNc\text{CNN}_{c}) to predict the image foreground (cell regions).
+
+
+
+
+
+
+We train these networks using the reference outputs ymy_{m} and ycy_{c}, respectively.
+Each reference output splits the pixels of the image domain into two classes 00 and 11.
+The network predicts for each pixel probabilities p0​(q)p_{0}(q), and p1​(q)p_{1}(q) that the given pixel qq belongs to these classes.
+The sum of these two probabilities is always 11.
+We map probabilities p1p_{1} into the image domain, and we call the resulting image marker prediction for network CNNm\text{CNN}_{m}, and foreground prediction for network CNNc\text{CNN}_{c}.
+
+
+
+
+
+
+
+
+3.2.1 CNN architecture
+
+
+
+
+
+The architecture of our networks was inspired by a topology of the u-net [12] with the following modifications:
+Firstly, our network has fewer feature maps and learning parameters than u-net.
+It makes our model more robust to over-fitting, especially when the training dataset contains a low number of samples.
+It also lowers the computational time.
+Secondly, for a convolution, we use zero-padding to produce an output image of the same size as the input image.
+Thirdly, we use bilinear interpolation to up-sample feature maps in a decoder part.
+Lastly, we defined our own pixel weighting function incorporated into a loss function.
+
+
+
+
+
+
+Each network consists of 1818 convolutional layers with kernel size 3×33\times 3.
+The layers are formed into hour-glass topology with skip connections.
+The last convolutional layer has a kernel of size 1×11\times 1 and a soft-max activation function.
+We upsample feature maps using bilinear interpolation.
+The input image dimensions m,nm,n have to be divisible by 1616.
+The number of feature maps varies in the range from 22 in an output layer to 512512 in the middle part of the network.
+
+
+
+
+
+
+Because the network is fully convolutional, it has a valuable property that the number of learned parameters is the same for images of different sizes.
+Therefore we can use the same model for any images of sizes m×nm\times n divisible by 16 without image resizing or tiling.
+The divisibility by 16 is the only requirement for the correct behavior of max-pooling and up-sampling layers.
+The images with other sizes can simply be padded with zeros or appropriately cropped to meet this requirement.
+
+
+
+
+
+
+
+
+3.2.2 Loss function
+
+
+
+
+
+The training process is controlled by a loss function, which is a function that measures the error of a network prediction pp with respect to a reference output yy.
+We use weighted cross-entropy loss function that is computed as:
+
+
+
+
+
+
+
+L⁡(p,y)=−∑q∈Ωw⁡(q)​log⁡(py⁡(q)​(q))∑q∈Ωw⁡(q),L(p,y)=-\frac{\sum_{q\in\Omega}w(q)\log(p_{y(q)}(q))}{\sum_{q\in\Omega}w(q)},
+
+(1)
+
+
+
+
+where ww is a pixel weight function that is unique for every training sample.
+To guarantee that every training sample has the same weight, we normalize the loss by the sum of all values in ww.
+
+
+
+
+
+
+The choice of our loss function was inspired by [12], and we modified it for our application.
+We generalized the pixel weight definition to prefer correct classification not only pixels in between cell masks, but all pixels close to the cell borders.
+These pixels are essential both to divide cell markers and also to decide about the correct cell shape.
+Note that we compared the performance of the pixel weight function from [12] with the weight function proposed in this paper, and we have found that our weights improve the results only slightly and the effect on the results presented in Section 4 is minor.
+Nevertheless, we prefer our definition because it better meets the requirements of our application.
+
+
+
+
+
+
+The definition of our pixel weight function is the following.
+Let ϕ\phi is a cell mask and Φ\Phi a set of masks of all the cells in the image.
+To each pixel qq from the image domain Ω\Omega we assign a weight w⁡(q)∈ℝ+w(q)\in\mathbb{R^{+}} by the formula:
+
+
+
+
+
+
+
+w(q)=[1+a∑ϕ∈Φmax(d−||q,ϕ||,0)]⋅b,w(q)=[1+a\sum\limits_{\phi\in\Phi}\max(d-||q,\phi||,0)]\cdot b,
+
+(2)
+
+
+
+
+where ||q,ϕ||||q,\phi|| is the Euclidian distance from qq to the closest pixel in ϕ\phi.
+By setting the parameter a∈ℝ+a\in\mathbb{R^{+}}, we regulate the weight magnitude.
+We set it to 0.0750.075 to meet the range of u-net pixel weights.
+The parameter d∈ℝ+d\in\mathbb{R^{+}} relates to the width of the area around the object border with a higher weight.
+The parameter bb balances the frequency of predicted classes.
+
+
+
+
+
+
+
+
+3.2.3 Training procedure
+
+
+
+
+
+We train both neural networks from scratch using the training schema that follows the standard practice and experience of similar approaches [24, 44].
+We optimize the schema to our task by an analysis of learning curves and by a grid search.
+We train each network for 12​80012~800 iterations, which are divided into 3232 epochs.
+In one iteration, we process a mini-batch of 88 randomly picked training samples.
+Each sample is augmented on-the-fly by a randomized augmentation.
+To find network parameters, we use Adam optimizer [45] with an initial learning rate of 3⋅10−43\cdot 10^{-4}.
+During the training, we gradually decrease the learning rate down to the value of 3⋅10−63\cdot 10^{-6}.
+
+
+
+
+
+
+
+
+
+
+3.3 Marker function
+
+
+
+
+
+The network CNNm\text{CNN}_{m} predicts for each pixel a probability that it represents a marker.
+We use this prediction to compute the watershed marker function.
+The marker function is a binary image, where each connected component of pixels corresponds to a cell marker.
+It is used in a marker-controlled segmentation to define segmentation seeds.
+
+
+
+
+
+
+To get markers from the marker prediction image, we propose a marker extraction technique based on mathematical morphology.
+The technique detects bright objects (cell markers) in marker prediction image and utilizes a prior knowledge about the marker shape.
+Using this technique, we can control the quality of the extracted markers.
+The technique has three parameters: marker diameter dd, lower bound for a probability value tmt_{m}, and minimal contrast between neighboring markers hh.
+
+
+
+
+
+
+The marker extraction has three-steps (see Fig. 3).
+First, we filter out all objects smaller than a minimal marker by the morphological opening.
+The opening has a circular structuring element with a diameter dd.
+The parameter dd is given by equation d=k⋅dinfd=k\cdot d_{\text{inf}}, where dinfd_{\text{inf}} is the minimum of maximal diameters of all cell masks in the training samples (kk in Sec. 3.1.4).
+Second, we remove structures with absolute values lower than tmt_{m}.
+This step filters out objects with small probability to be a marker.
+Third, we process the result by the h-dome (H-CONVEX) transform [46] and pick all the pixels with a value equal to hh as marker pixels.
+It ensures that the local contrast of each marker pixel measured by dynamics [47] is at least hh.
+Cell markers correspond to connected components of marker pixels.
+In our experiments, we set tmt_{m} to a constant value of 0.60.6.
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+ 
+
+
+Figure 3: Marker extraction, (a) marker prediction image, (b) removing objects of small size, (c) removing objects of small probability to be a marker, (d) object splitting based on the contrast and final marker function 
+
+
+ 
+
+
+
+
+
+
+
+3.4 Segmentation function
+
+
+
+
+
+We transform the foreground prediction calculated by the second network CNNc\text{CNN}_{c} to the watershed segmentation function and a mask of cell regions as detailed here.
+
+
+
+
+
+
+The desired segmentation function is an image, which has high values on object boundaries and low values in object interiors.
+We compute it by inverting the foreground prediction image.
+In this image, the probability values are small for pixels close to the cell boundary and high for pixels in the cell interior.
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+ 
+
+
+Figure 4: Selection of the optimal threshold to determine image background. We maximize the Jaccard similarity between thresholded foreground prediction image and a reference image.
+
+
+ 
+
+
+
+
+
+To avoid the necessity of defining a background marker for the watershed transform, we calculate a mask of cell regions and run the watershed only in pixels representing cells.
+The mask of cell regions is a set of pixels with a foreground prediction value higher than a threshold tct_{c}.
+The value tct_{c} is set to maximize the similarity between thresholded foreground prediction image and reference image ycy_{c} over the training dataset.
+We measure the similarity by the Jaccard similarity index.
+In Fig. 4, we show the relation between the threshold value and the similarity for three tested datasets.
+The optimal value of tct_{c} is data-dependent (see Sec 4.1), and to maximize performance, we set the threshold individually for each dataset.
+
+
+
+
+
+Figure 5: Demostration of qualitative results for three datasets from Cell Tracking Challenge: A – DIC-C2DH-HeLa differential interference contrast, whole cells, HeLa cells; B – Fluo-N2DH-SIM+ fluorescence, simulated cell nuclei HL60; C – PhC-C2DL-PSC phase contrast, whole cells, Pancreatic Stem Cells
+
+
+
+
+
+
+
+3.5 Watershed segmentation
+
+
+
+
+
+Marker-controlled watershed segmentation is a non-parametric transformation of marker function, and segmentation function, which were defined in previous chapters.
+Examples of both functions are shown in the middle columns of Fig. 5.
+The watershed segmentation splits the image domain into segments.
+In our work, we apply the watershed only to pixels within the cell regions.
+The segmentation function controls the segmentation process.
+The borderlines between the final segments follow the regions of high values of the segmentation function.
+In the final segmentation, one segment corresponds to one marker.
+
+
+
+
+
+
+If needed, we can refine the result by removing cell masks, which are touching the image boundary.
+The cells are often excluded also from manual annotations.
+
+
+
+
+
+
+
+
+3.6 Technical details
+
+
+
+
+
+Our implementation is written in Python3 using Keras library [48] for deep learning and OpenCV library [49] for image processing.
+The training ran on a machine with a GPU NVIDIA Quadro P6000, and one epoch took approximately 210210 seconds.
+
+
+
+
+
+
+
+
+
+
+4 RESULTS
+
+
+
+
+
+
+
+
+
+DIC-C2DH-HeLa
+
+Fluo-N2DH-SIM+
+
+PhC-C2DL-PSC
+
+
+
+
+
+
+participant
+
+
+
+SEG
+
+
+
+DET
+
+
+
+OPCSB{}_{\text{CSB}}
+
+
+
+
+SEG
+
+
+
+DET
+
+
+
+OPCSB{}_{\text{CSB}}
+
+
+
+
+SEG
+
+
+
+DET
+
+
+
+OPCSB{}_{\text{CSB}}
+
+
+
+
+
+
+
+
+
+MU-Lux-CZ
+
+
+
+0.863(1)
+
+
+
+0.961(1)
+
+
+
+0.912(1)
+
+
+
+
+0.821(2)
+
+
+
+0.971(7)
+
+
+
+0.896(2)
+
+
+
+
+0.715(2)
+
+
+
+0.967(2)
+
+
+
+0.841(2)
+
+
+
+
+
+
+
+UVA-NL
+
+
+
+0.852(2)
+
+
+
+0.958(2)
+
+
+
+0.905(2)
+
+
+
+
+0.822(1)
+
+
+
+0.972(5)
+
+
+
+0.897(1)
+
+
+
+
+0.720(1)
+
+
+
+0.972(1)
+
+
+
+0.846(1)
+
+
+
+
+
+
+
+TUG-AT
+
+
+
+0.834(3)
+
+
+
+0.956(3)
+
+
+
+0.895(3)
+
+
+
+
+0.765(11)
+
+
+
+0.979(3)
+
+
+
+0.872(9)
+
+
+
+
+-
+
+
+
+-
+
+
+
+-
+
+
+
+
+
+
+
+BGU-IL(5)
+
+
+
+0.820(4)
+
+
+
+0.948(4)
+
+
+
+0.884(4)
+
+
+
+
+0.790(6)
+
+
+
+0.983(1)
+
+
+
+0.887(3)
+
+
+
+
+0.654(5)
+
+
+
+0.940(7)
+
+
+
+0.797(6)
+
+
+
+
+
+
+
+FR-Ro-GE
+
+
+
+0.792(7)
+
+
+
+0.902(7)
+
+
+
+0.849(7)
+
+
+
+
+0.781(8)
+
+
+
+0.981(2)
+
+
+
+0.881(6)
+
+
+
+
+0.536(14)
+
+
+
+0.902(13)
+
+
+
+0.719(13)
+
+
+
+
+
+
+
+CVUT-CZ
+
+
+
+0.792(5)
+
+
+
+0.906(6)
+
+
+
+0.849(6)
+
+
+
+
+0.807(3)
+
+
+
+0.959(10)
+
+
+
+0.883(5)
+
+
+
+
+0.682(3)
+
+
+
+0.936(9)
+
+
+
+0.809(3)
+
+
+
+
+
+
+
+KTH-SE
+
+
+
+0.460(10)
+
+
+
+0.855(9)
+
+
+
+0.658(9)
+
+
+
+
+0.792(5)
+
+
+
+0.960(9)
+
+
+
+0.876(7)
+
+
+
+
+0.599(11)
+
+
+
+0.966(3)
+
+
+
+0.782(9)
+
+
+
+
+
+
+
+Table 1: Cell Tracking Challenge - Cell Segmentation Benchmark results, last update 12 Feb. 2020
+
+MU-Lux-CZ — Filip Lux, Masaryk University, Brno, Czech Republic; UVA-NL (based on MU-Lux-CZ)— Andreas Panteli, University of Amsterdam, Amsterdam, The Netherlands; TUG-AT — Christian Payer, Graz University of Technology, Graz, Austria; BGU-IL — Assaf Arbelle, Ben-Gurion University of the Negev, Beer-Sheva, Israel; FR-Ro-GE — Olaf Ronneberger, University of Freiburg, Freiburg, Germany; CVUT-CZ — Tomáš Sixta, Czech Technical University in Prague, Prague, Czech Republic; KTH-SE — Klas Magnusson, KTH Royal Institute of Technology, Stockholm, Sweden & RaySearch Laboratories, Stockholm, Sweden
+
+
+
+
+
+4.1 Datasets
+
+
+
+
+
+To demonstrate our method performance, we chose three CTC datasets: DIC-C2DH-HeLa, Fluo-N2DH-SIM+, and PhC-C2DL-PSC (see Fig. 5 for examples).
+These datasets display cells packed in clusters with low-contrast cell boundaries.
+Datasets differ in cell size and cell appearance.
+Two of them were captured by light microscopy techniques: differential interference contrast (5A) and phase-contrast microscopy (5C).
+The third one consists of simulated fluorescence microscopy images (5B).
+
+
+
+
+
+
+Each dataset of CTC consists of two training sequences released with reference annotations for method development and two challenge sequences used for an official evaluation by the challenge organizers.
+Each training sequence includes full annotation of at least 200200 cell instances and weak annotation of the majority of the frames.
+Full annotations were obtained by majority voting between three independent expert manual annotations.
+The challenge sequences have strictly private reference annotations.
+
+
+
+
+
+
+The first dataset of HeLa cells DIC-C2DH-HeLa was captured in 20102010 by Gert van Cappellen from Erasmus Medical Center, Rotterdam, by differential interference contrast microscopy.
+There are 8484 frames in each training sequence and 155155 frames in each testing sequence.
+Only 1616 training images have full annotation.
+One frame is represented by a grayscale image of size 512×512512\times 512.
+
+
+
+
+
+
+The second dataset Fluo-N2DH-SIM+ contains simulated nuclei of HL60 cells stained with Hoescht, and it was synthesized by Vladimir Ulman and David Svoboda from Centre for Biomedical Image Analysis (CBIA), Masaryk University [50].
+In the training sequences, there are 6565 images of size 628×690628\times 690 pixels, and 150150 images of size 739×773739\times 773 pixels.
+All training images have full annotation.
+
+
+
+
+
+
+The third dataset of pancreatic stem cells PhC-C2DL-PSC was captured by Dr. T. Becker from Fraunhofer Institution for Marine Biotechnology, Lübeck, Germany, in 2011 [51].
+In each training sequence, there are 426426 frames of size 720×576720\times 576 pixels.
+Only 44 training images have full reference annotation.
+Because of the lack of full annotations, we trained CNNm\text{CNN}_{m} using weak annotations.
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+dataset
+
+
+
+A
+
+
+
+B
+
+
+
+C
+
+
+
+
+
+
+
+
+normalization
+
+
+
+HE
+
+
+
+HE
+
+
+
+median
+
+
+
+
+
+
+markers – type
+
+
+
+eroded
+
+
+
+eroded
+
+
+
+weak
+
+
+
+
+
+
+kk
+
+
+
+0.8
+
+
+
+0.8
+
+
+
+–
+
+
+
+
+
+
+tct_{c} – threshold
+
+
+
+216
+
+
+
+229
+
+
+
+156
+
+
+
+
+
+
+hh – dynamic
+
+
+
+5
+
+
+
+30
+
+
+
+3
+
+
+
+
+
+
+dmind_{\text{min}} – cell ⌀\diameter (px)
+
+
+
+60
+
+
+
+20
+
+
+
+6
+
+
+
+
+
+
+
+ 
+
+
+Table 2: Dataset specific parameters
+
+
+ 
+
+
+
+
+
+
+
+4.2 Evaluation metrics
+
+
+
+
+
+We evaluate the method from the perspective of cell segmentation and cell detection by SEG measure and DET measure, which are the official measures of CTC Cell Segmentation Benchmark (CSB).
+The measures compare the method segmentation and detection results with respect to reference annotations.
+Their values are between 00 and 11, and a higher value corresponds to better performance.
+In the benchmark, the methods are compared by the arithmetic mean of both measures called overall performance (OPCSB{}_{\text{CSB}}).
+
+
+
+
+
+
+The SEG measure is to understand how well the segmented regions match the reference regions.
+Let RR be a set of pixels of a reference region, and SS be a set of pixels of one segmented region.
+The set SS matches to the set RR if it holds |R∩S|>0.5⋅|R||R\cap S|>0.5\cdot|R|.
+The Jaccard similarity index then measures the segmentation score JJ in between regions RR and SS:
+
+
+
+
+
+
+
+J⁡(R,S)=|R∩S||R∪S|.J(R,S)=\frac{|R\cap S|}{|R\cup S|}.
+
+(3)
+
+
+
+
+If there is no matching region SS, then the score is zero. The SEG measure is a mean of JJ indices of all regions RR.
+
+
+
+
+
+
+The DET measure is computed by normalized Acyclic Oriented Graph Matching measure for detection (AOGM-D) [52].
+The matching condition between a reference object and a segment is the same as for the SEG measure.
+Perfect matching has DET measure equal to 11.
+The measure penalizes the following three events: (1) the reference object does not match any segment, (2) the cell segment matches no reference object, (3) and the segment matches more than one reference object.
+These events are weighted by constants 10, 1, and 5, respectively, as suggested in [52].
+The measure is normalized by the total number of reference objects, and the measure can not be less than 00.
+
+
+
+
+
+
+
+
+4.3 Evaluation
+
+
+
+
+
+To get objective quantitative results, we submitted our method to the CSB benchmark.
+This benchmark is open for new submissions over the year, and the evaluation is made by challenge organizers on private testing data.
+At the time of our submission in September 2019, our method achieved the first overall score for all tested datasets.
+The method excelled especially in SEG measure, where it reduced the segmentation error relatively by up to 17%17\%.
+The updated results from February 20th, 2020, are listed in Table 1.
+In this snapshot, our method was overcome by Andreas Panteli et al. from the University of Amsterdam (UVA-NL), who directly used our results and improved accuracy by modeling of temporal events through the sequences.
+All competing methods are described in detail on the challenge website11
+ 1
+ 
+ 
+ https://www.celltrackingchallenge.org/participants/.
+
+
+
+
+
+
+A demonstration of qualitative results for tested datasets is in Fig. 5.
+Our method worked well for all tested data.
+The size of segmented cells varied, and the method also worked for cells of a noncircular shape.
+Because of the controlled cell detection by markers, the method did not suffer from over-segmentation or merging of adjacent cells.
+The shape of the segmented cells was visually correct.
+
+
+
+
+
+
+
+
+4.4 Experiments
+
+
+
+
+
+To provide a deeper view of the method behavior, we report the results of four experiments.
+In these experiments, we study: (1) the effect of three data augmentation methods; (2) the impact of predicted segmentation function to the performance (3); different definitions of cell markers; (4) and two different deep learning schemes.
+
+
+
+
+
+
+All the experiments were carried out primarily on the DIC-C2DH-HeLa dataset.
+Because the challenge dataset annotations are available only for CTC organizers, we use CTC training sequences for both training and validation.
+For the purpose of these experiments, we manually annotated both training sequences to be able to present more objective results.
+The subsequent frames in one sequence are correlated, therefore we validated the method across the sequences.
+The experiments were evaluated by SEG and DET measures, where SEG measure corresponds directly to the quality of foreground prediction, and the DET measure relates to the quality of marker function.
+In every experiment, we measured the model performance in 20 time-steps at the end of the training procedure, and then we reported the mean performance score.
+
+
+
+
+
+Figure 6: Comparison of our result with related approaches for DIC-C2DH-HeLa dataset. In our approach, we predict both marker function and segmentation function; (original) – Original image; (a) – Result of a watershed controlled by segmentation function based on the distance. Errors are marked by red circles; (SF) – Predicted segmentation function; (b) – Our result using the predicted segmentation function.
+
+
+
+
+
+4.4.1 Data augmentation
+
+
+
+
+
+The first experiment compares the efficiency of data augmentation by geometric transformations with or without elastic deformations.
+We tested image augmentation by rigid geometrical transformations and scaling (RTS), and augmentation by elastic deformations (ED) [53].
+As a baseline, we trained the network on samples without any data augmentation (no AUG).
+It turned out that it is best to use only rigid transformations and scaling (RTS) for data augmentation (Tab. 3).
+The usage of ED is better than no augmentation, but our experiment indicates that it is not beneficial to combine it with RTSs.
+Elastic deformations enrich the training dataset by new patterns, but it also introduces a high amount of noise.
+Following this observation, in our work, we augmented data only by rigid deformations and scaling.
+
+
+
+
+
+
+
+
+
+
+dataset
+
+
+
+no AUG
+
+
+
+ED
+
+
+
+ED+RTS
+
+
+
+RTS
+
+
+
+
+
+
+DIC – SEG
+
+
+
+0.749
+
+
+
+0.787
+
+
+
+0.844
+
+
+
+0.851
+
+
+
+
+DIC – DET
+
+
+
+0.956
+
+
+
+0.966
+
+
+
+0.969
+
+
+
+0.973
+
+
+
+
+
+Table 3: Augmentation techniques and their impact on the accuracy of detection and segmentation. no AUG – no data augmentation, ED – elastic transformations, RT – rigid geometric transformations and scaling
+
+
+
+
+
+
+
+
+
+4.4.2 Segmentation function
+
+
+
+
+
+In the second experiment, we studied whether the predicted segmentation function has a positive effect on the segmentation quality (Fig. 6).
+As a baseline, we assign labels to foreground pixels based on a distance to the closest marker (a).
+It corresponds to the definition of segmentation function in [39] or the fine segmentation procedure in [25].
+We compared it with our approach (b), where the segmentation process is driven by the predicted segmentation function.
+We observed that the distance to a cell marker is not a sufficient clue to label the image foreground accurately.
+The quality of (a) depends on the cell marker size and location.
+It is low if cells are touching each other, and markers are not in the cell center.
+The result of (b) better segments touching cells, and it is independent of marker location and size.
+
+
+
+
+
+
+Quantitative comparison is presented in Tab. 4.
+The usage of our predicted segmentation function increased the accuracy of segmentation by approximately 33 percentage points.
+The improvement is larger if there are clusters of touching cells.
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+dataset
+
+
+
+(a)
+
+
+
+(b)
+
+
+
+diff
+
+
+
+
+
+
+
+
+DIC – SEG
+
+
+
+0.795
+
+
+
+0.828
+
+
+
++ 0.033
+
+
+
+
+
+
+PhC – SEG
+
+
+
+0.677
+
+
+
+0.691
+
+
+
++ 0.024
+
+
+
+
+
+
+
+ 
+
+
+Table 4: Difference between two segmentation functions (SFs) The performance for distance based SF (a); our predicted SF (b); and the difference between the two (diff).
+
+
+ 
+
+
+
+
+
+
+
+4.4.3 Marker type
+
+
+
+
+
+In the third experiment, we compared the detection performance of markers defined from full annotations and weak annotations (Tab. 5).
+We also wanted to understand the impact of the parameter kk that relates to the marker size.
+
+
+
+
+
+
+We observed markers defined from full annotations were more suitable for cell detection than markers from weak annotations.
+We suppose that it is because the markers in weak annotations do not always lie in the cell center.
+The marker location is then ambiguous, which can lead to detection errors.
+This error is significant for larger cells with complex shapes.
+Parameter kk does not have a significant impact on detection performance.
+Generally, it can be set in the interval from 0.40.4 to 0.60.6 with similar results.
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+full annotations
+
+
+weak ann.
+
+
+
+
+
+
+
+
+dataset \  k
+
+
+
+0.2
+
+
+
+0.4
+
+
+
+0.6
+
+
+
+0.8
+
+
+
+-
+
+
+
+
+
+
+DIC – DET
+
+
+
+0.971
+
+
+
+0.979
+
+
+
+0.976
+
+
+
+0.978
+
+
+
+0.954
+
+
+
+
+
+
+
+ 
+
+
+Table 5: Detection performance for trained markers. The evaluation measure is the DET measure. kk – a ratio of cell diameter and a marker diameter, weak – markers defined by weak annotations
+
+
+ 
+
+
+
+
+
+
+
+4.4.4 Multi-task learning
+
+
+
+
+
+In the last experiment, we compared the performance of two separate networks for marker prediction and foreground prediction with the performance of only one network predicting both tasks at once, as was used in [14].
+The motivation to train only one network was to improve network stability by learning more general features.
+We observed that both options have a similar performance in detection and also in segmentation.
+
+
+
+
+
+
+We observed that multi-task learning has no significant positive effect.
+The difference is not higher than 0.003 in both measures.
+In our method, we decided to use two networks.
+The main advantage is that it simplifies handling with various sources of training annotations for marker and foreground prediction, and different networks can be easily combined.
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+dataset
+
+
+
+multi-task
+
+
+
+this paper
+
+
+
+
+
+
+
+
+DIC – SEG
+
+
+
+0.826
+
+
+
+0.823
+
+
+
+
+
+
+DIC – DET
+
+
+
+0.923
+
+
+
+0.926
+
+
+
+
+
+
+
+ 
+
+
+Table 6: Multi-task learning We tested the performance gain by using a multi-task learning technique: One network trained for both marker prediction and foreground prediction (multi-task); two separated networks (this paper).
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+5 CONCLUSION AND FUTURE WORK
+
+
+
+
+
+We described a cell segmentation method suitable for the segmentation of clustered cells, which achieved state-of-the-art performance for three different datasets in terms of a public cell segmentation benchmark.
+The method is based on two CNNs, the first to detect cell markers, and the second to predict the image foreground.
+We propose a process to transform these predictions into a watershed marker function and a segmentation function.
+The final segmentation is then produced directly by a marker-controlled watershed transform.
+We tested the method on three qualitatively different datasets of dense cell populations from the Cell Tracking Challenge (CTC).
+For all the datasets, the method reached the top scores in cell segmentation as well as cell detection.
+The proposed method showed to be a viable technique for the segmentation of dense cell populations.
+
+
+
+
+
+
+Based on a series of practical experiments we have found that
+(1) using only rigid transformations and scaling to augment training datasets is superior to also incorporate elastic transformations,
+(2) predicted watershed segmentation function improves the watershed segmentation accuracy compared to related works,
+(3) learning markers from eroded full annotations is superior to using only weak annotations, where the erosion size does not have a dramatic influence on the obtained results.
+
+
+
+
+
+
+In future work, we intend to generalize the method for volumetric data and to utilize also the temporal information.
+
+
+
+
+
+
+
+
+References
+
+
+
+ 
+
+[1]
+
+Jens Rittscher,
+
+
+“Characterization of Biological Processes through Automated Image
+Analysis,”
+
+
+Annual Review of Biomedical Engineering, vol. 12, no. 1, pp.
+315–344, jul 2010.
+
+
+
+ 
+
+[2]
+
+Andrew A. Hill, Peter LaPan, Yizheng Li, and Steve Haney,
+
+
+“Impact of image segmentation on high-content screening data
+quality for SK-BR-3 cells,”
+
+
+BMC Bioinformatics, vol. 8, no. 1, pp. 340, dec 2007.
+
+
+
+ 
+
+[3]
+
+Erik Meijering,
+
+
+“Cell Segmentation: 50 Years Down the Road [Life Sciences],”
+
+
+IEEE Signal Processing Magazine, vol. 29, no. 5, pp. 140–145,
+sep 2012.
+
+
+
+ 
+
+[4]
+
+Fuyong Xing, Yuanpu Xie, Hai Su, Fujun Liu, and Lin Yang,
+
+
+“Deep Learning in Microscopy Image Analysis: A Survey,”
+
+
+IEEE Transactions on Neural Networks and Learning Systems, vol.
+29, no. 10, pp. 4550–4568, 2018.
+
+
+
+ 
+
+[5]
+
+Vladimír Ulman, Martin Maška, Klas E G Magnusson, Olaf Ronneberger,
+Carsten Haubold, Nathalie Harder, Pavel Matula, Petr Matula, David Svoboda,
+Miroslav Radojevic, Ihor Smal, Karl Rohr, Joakim Jaldén, Helen M Blau,
+Oleh Dzyubachyk, Boudewijn Lelieveldt, Pengdong Xiao, Yuexiang Li, Siu-Yeung
+Cho, Alexandre C Dufour, Jean-Christophe Olivo-Marin, Constantino C
+Reyes-Aldasoro, Jose A Solis-Lemus, Robert Bensch, Thomas Brox, Johannes
+Stegmaier, Ralf Mikut, Steffen Wolf, Fred A Hamprecht, Tiago Esteves, Pedro
+Quelhas, Ömer Demirel, Lars Malmström, Florian Jug, Pavel
+Tomancak, Erik Meijering, Arrate Muñoz-Barrutia, Michal Kozubek, and
+Carlos Ortiz-de Solorzano,
+
+
+“An objective comparison of cell-tracking algorithms,”
+
+
+Nature Methods, vol. 14, no. 12, pp. 1141–1152, dec 2017.
+
+
+
+ 
+
+[6]
+
+Fernand Meyer and Serege Beucher,
+
+
+“Morphological segmentation,”
+
+
+Journal of Visual Communication and Image Representation, vol.
+1, no. 1, pp. 21–46, sep 1990.
+
+
+
+ 
+
+[7]
+
+Serege Beucher,
+
+
+“The Watershed Transformation Applied to Image Segmentation,”
+
+
+Proceedings of the 10th Pfefferkorn Conference on Signal and
+Image Processing in Microscopy and Microanalysis, pp. 299–314, 1992.
+
+
+
+ 
+
+[8]
+
+Norberto Malpica, Carlos Ortiz de Solórzano, Juan José Vaquero,
+Andrés Santos, Isabel Vallcorba, José Miguel
+García-Sagredo, and Francisco del Pozo,
+
+
+“Applying watershed algorithms to the segmentation of clustered
+nuclei,”
+
+
+Cytometry, vol. 28, no. 4, pp. 289–297, dec 1998.
+
+
+
+ 
+
+[9]
+
+Carolina. Wählby, Ida Maria Sintorn, F. Erlandsson, G. Borgefords, and
+E. Bengtsson,
+
+
+“Combining intensity, edge and shape information for 2D and 3D
+segmentation of cell nuclei in tissue sections,”
+
+
+Journal of Microscopy, vol. 215, no. 1, pp. 67–76, jul 2004.
+
+
+
+ 
+
+[10]
+
+Yann LeCun, Yoshua Bengio, and Geoffrey Hinton,
+
+
+“Deep learning,”
+
+
+Nature, vol. 521, no. 7553, pp. 436–444, may 2015.
+
+
+
+ 
+
+[11]
+
+Geert Litjens, Thijs Kooi, Babak Ehteshami Bejnordi, Arnaud Arindra Adiyoso
+Setio, Francesco Ciompi, Mohsen Ghafoorian, Jeroen A.W.M. van der Laak, Bram
+van Ginneken, and Clara I. Sánchez,
+
+
+“A survey on deep learning in medical image analysis,”
+
+
+Medical Image Analysis, vol. 42, no. December 2017, pp. 60–88,
+dec 2017.
+
+
+
+ 
+
+[12]
+
+Olaf Ronneberger, Philipp Fischer, and Thomas Brox,
+
+
+“U-Net: Convolutional Networks for Biomedical Image
+Segmentation,”
+
+
+in Medical Image Computing and Computer-Assisted Intervention
+(MICCAI), vol. 9351 of LNCS, pp. 234–241. Springer, 2015.
+
+
+
+ 
+
+[13]
+
+Evan Shelhamer, Jonathan Long, and Trevor Darrell,
+
+
+“Fully Convolutional Networks for Semantic Segmentation,”
+
+
+IEEE Transactions on Pattern Analysis and Machine Intelligence,
+vol. 39, no. 4, pp. 640–651, apr 2017.
+
+
+
+ 
+
+[14]
+
+Filip Lux and Petr Matula,
+
+
+“DIC Image Segmentation of Dense Cell Populations by Combining Deep
+Learning and Watershed,”
+
+
+in IEEE 16th International Symposium on Biomedical Imaging,
+2019, pp. 236–239.
+
+
+
+ 
+
+[15]
+
+Yann LeCun, Bernhard E. Boser, John S. Denker, Donnie Henderson, E. R. Howard,
+Wayne E. Hubbard, and D. Lawrence,
+
+
+Handwritten Digit Recognition with a Back-Propagation
+Network,
+
+
+Morgan-Kaufmann, 1990.
+
+
+
+ 
+
+[16]
+
+Alex Krizhevsky, Ilya Sutskever, and Geoffrey E. Hinton,
+
+
+“ImageNet classification with deep convolutional neural
+networks,”
+
+
+Communications of the ACM, vol. 60, no. 6, pp. 84–90, may
+2017.
+
+
+
+ 
+
+[17]
+
+Yaniv Taigman, Ming Yang, Marc’Aurelio Ranzato, and Lior Wolf,
+
+
+“DeepFace: Closing the gap to human-level performance in face
+verification,”
+
+
+Proceedings of the IEEE Computer Society Conference on Computer
+Vision and Pattern Recognition, pp. 1701–1708, 2014.
+
+
+
+ 
+
+[18]
+
+Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun,
+
+
+“Faster R-CNN: Towards Real-Time Object Detection with Region
+Proposal Networks,”
+
+
+IEEE Transactions on Pattern Analysis and Machine Intelligence,
+vol. 39, no. 6, pp. 1137–1149, jun 2017.
+
+
+
+ 
+
+[19]
+
+Hao Chen, Xiaojuan Qi, Lequan Yu, Qi Dou, Jing Qin, and Pheng-Ann Heng,
+
+
+“DCAN: Deep contour-aware networks for object instance segmentation
+from histology images,”
+
+
+Medical Image Analysis, vol. 36, pp. 135–146, feb 2017.
+
+
+
+ 
+
+[20]
+
+Chao Li, Xinggang Wang, Wenyu Liu, and Longin Jan Latecki,
+
+
+“DeepMitosis: Mitosis detection via deep detection, verification
+and segmentation networks,”
+
+
+Medical Image Analysis, vol. 45, pp. 121–133, 2018.
+
+
+
+ 
+
+[21]
+
+Ling Zhang, Le Lu, Isabella Nogues, Ronald M. Summers, Shaoxiong Liu, and
+Jianhua Yao,
+
+
+“DeepPap: Deep convolutional networks for cervical cell
+classification,”
+
+
+IEEE Journal of Biomedical and Health Informatics, vol. 21, no.
+6, pp. 1633–1643, 2017.
+
+
+
+ 
+
+[22]
+
+Korsuk Sirinukunwattana, Shan E.Ahmed Raza, Yee Wah Tsang, David R.J. Snead,
+Ian A. Cree, and Nasir M. Rajpoot,
+
+
+“Locality Sensitive Deep Learning for Detection and Classification
+of Nuclei in Routine Colon Cancer Histology Images,”
+
+
+IEEE Transactions on Medical Imaging, vol. 35, no. 5, pp.
+1196–1206, 2016.
+
+
+
+ 
+
+[23]
+
+Jun Xu, Lei Xiang, Qingshan Liu, Hannah Gilmore, Jianzhong Wu, Jinghai Tang,
+and Anant Madabhushi,
+
+
+“Stacked sparse autoencoder (SSAE) for nuclei detection on breast
+cancer histopathology images,”
+
+
+IEEE Transactions on Medical Imaging, vol. 35, no. 1, pp.
+119–130, 2016.
+
+
+
+ 
+
+[24]
+
+Christian Payer, Darko Štern, Marlies Feiner, Horst Bischof, and Martin
+Urschler,
+
+
+“Segmenting and Tracking Cell Instances with Cosine Embeddings and
+Recurrent Hourglass Networks,”
+
+
+Medical Image Analysis, vol. 57, pp. 106–119, 2019.
+
+
+
+ 
+
+[25]
+
+Zibin Zhou, Fei Wang, Wenjuan Xi, Huaying Chen, Peng Gao, and Chengkang He,
+
+
+“Joint Multi-frame Detection and Segmentation for Multi-cell
+Tracking,”
+
+
+vol. 11902, pp. 435–446, jun 2019.
+
+
+
+ 
+
+[26]
+
+Dan C. Cireşan, Alessandro Giusti, Luca M. Gambardella, and Jürgen
+Schmidhuber,
+
+
+“Mitosis Detection in Breast Cancer Histology Images with Deep
+Neural Networks,”
+
+
+in International Conference on Medical Image Computing and
+Computer-assisted Intervention. Springer, Berlin, Heidelberg, pp. 411–418.
+nov 2013.
+
+
+
+ 
+
+[27]
+
+David A. Van Valen, Takamasa Kudo, Keara M. Lane, Derek N. Macklin,
+Nicolas T. Quach, Mialy M. DeFelice, Inbal Maayan, Yu Tanouchi, Euan A.
+Ashley, and Markus W. Covert,
+
+
+“Deep Learning Automates the Quantitative Analysis of Individual
+Cells in Live-Cell Imaging Experiments,”
+
+
+PLoS Computational Biology, vol. 12, no. 11, pp. 1–24, 2016.
+
+
+
+ 
+
+[28]
+
+Fidel A. Guerrero-Pena, Pedro D. Marrero Fernandez, Tsang Ing Ren, Mary Yui,
+Ellen Rothenberg, and Alexandre Cunha,
+
+
+“Multiclass Weighted Loss for Instance Segmentation of Cluttered
+Cells,”
+
+
+Proceedings - International Conference on Image Processing,
+ICIP, pp. 2451–2455, 2018.
+
+
+
+ 
+
+[29]
+
+Yousef Al-Kofahi, Alla Zaltsman, Robert Graves, Will Marshall, and Mirabela
+Rusu,
+
+
+“A deep learning-based algorithm for 2-D cell segmentation in
+microscopy images,”
+
+
+BMC Bioinformatics, vol. 19, no. 1, pp. 1–12, 2018.
+
+
+
+ 
+
+[30]
+
+Dennis Eschweiler, Thiago V. Spina, Rohan C. Choudhury, Elliot Meyerowitz,
+Alexandre Cunha, and Johannes Stegmaier,
+
+
+“CNN-based preprocessing to optimize watershed-based cell
+segmentation in 3d confocal microscopy images,”
+
+
+Proceedings - International Symposium on Biomedical Imaging,
+vol. 2019-April, no. Isbi, pp. 223–227, 2019.
+
+
+
+ 
+
+[31]
+
+Jingru Yi, Pengxiang Wu, Menglin Jiang, Qiaoying Huang, Daniel J. Hoeppner, and
+Dimitris N. Metaxas,
+
+
+“Attentive neural cell instance segmentation,”
+
+
+Medical Image Analysis, vol. 55, pp. 228–240, 2019.
+
+
+
+ 
+
+[32]
+
+Gang Lin, Umesh Adiga, Kathy Olson, John F. Guzowski, Carol A. Barnes, and
+Badrinath Roysam,
+
+
+“A hybrid 3D watershed algorithm incorporating gradient cues and
+object models for automatic segmentation of nuclei in confocal image
+stacks,”
+
+
+Cytometry, vol. 56A, no. 1, pp. 23–36, 2003.
+
+
+
+ 
+
+[33]
+
+Amalka Pinidiyaarachchi and Carolina Wählby,
+
+
+“Seeded watersheds for combined segmentation and tracking of
+cells,”
+
+
+Lecture Notes in Computer Science (including subseries Lecture
+Notes in Artificial Intelligence and Lecture Notes in Bioinformatics), vol.
+3617 LNCS, pp. 336–343, 2005.
+
+
+
+ 
+
+[34]
+
+Xiaodong Yang, Houqiang Li, and Xiaobo Zhou,
+
+
+“Nuclei segmentation using marker-controlled watershed, tracking
+using mean-shift, and Kalman filter in time-lapse microscopy,”
+
+
+IEEE Transactions on Circuits and Systems I: Regular Papers,
+vol. 53, no. 11, pp. 2405–2414, 2006.
+
+
+
+ 
+
+[35]
+
+Meng Wang, Xiaobo Zhou, Fuhai Li, Jeremy Huckins, Randall W. King, and
+Stephen T.C. Wong,
+
+
+“Novel cell segmentation and online SVM for cell cycle phase
+identification in automated microscopy,”
+
+
+Bioinformatics, vol. 24, no. 1, pp. 94–101, 2008.
+
+
+
+ 
+
+[36]
+
+Can Fahrettin Koyuncu, Salim Arslan, Irem Durmaz, Rengul Cetin-Atalay, and
+Cigdem Gunduz-Demir,
+
+
+“Smart Markers for Watershed-Based Cell Segmentation,”
+
+
+PLoS ONE, vol. 7, no. 11, pp. 1–11, 2012.
+
+
+
+ 
+
+[37]
+
+Mitko Veta, Paul J. van Diest, Robert Kornegoor, André Huisman, Max A.
+Viergever, and Josien P.W. Pluim,
+
+
+“Automatic Nuclei Segmentation in H&E Stained Breast Cancer
+Histopathology Images,”
+
+
+PLoS ONE, vol. 8, no. 7, pp. 1–12, 2013.
+
+
+
+ 
+
+[38]
+
+Jie Shu, Hao Fu, Guoping Qiu, Philip Kaye, and Mohammad Ilyas,
+
+
+“Segmenting overlapping cell nuclei in digital histopathology
+images,”
+
+
+Proceedings of the Annual International Conference of the IEEE
+Engineering in Medicine and Biology Society, EMBS, pp. 5445–5448, 2013.
+
+
+
+ 
+
+[39]
+
+Lipeng Xie, Jin Qi, Lili Pan, and Samad Wali,
+
+
+“Neurocomputing Integrating deep convolutional neural networks with
+marker-controlled watershed for overlapping nuclei segmentation in
+histopathology images,”
+
+
+Neurocomputing, vol. 376, pp. 166–179, 2020.
+
+
+
+ 
+
+[40]
+
+Weikang Wang, David A. Taft, Yi-Jiun Chen, Jingyu Zhang, Callen T. Wallace, Min
+Xu, Simon C. Watkins, and Jianhua Xing,
+
+
+“Learn to segment single cells with deep distance estimator and
+deep cell detector,”
+
+
+Computers in Biology and Medicine, vol. 108, pp. 133–141, may
+2019.
+
+
+
+ 
+
+[41]
+
+Peter Naylor, Marick Lae, Fabien Reyal, and Thomas Walter,
+
+
+“Segmentation of Nuclei in Histopathology Images by Deep Regression
+of the Distance Map,”
+
+
+IEEE Transactions on Medical Imaging, vol. 38, no. 2, pp.
+448–459, feb 2019.
+
+
+
+ 
+
+[42]
+
+Connor Shorten and Taghi M. Khoshgoftaar,
+
+
+“A survey on Image Data Augmentation for Deep Learning,”
+
+
+Journal of Big Data, vol. 6, no. 1, 2019.
+
+
+
+ 
+
+[43]
+
+Zuiderveld K.,
+
+
+“Contrast Limited Adaptive Histogram Equalization,”
+
+
+Graphics Gems, pp. 474–485, 1994.
+
+
+
+ 
+
+[44]
+
+Fabian Isensee, Jens Petersen, Andre Klein, David Zimmerer, Paul F. Jaeger,
+Simon Kohl, Jakob Wasserthal, Gregor Koehler, Tobias Norajitra, Sebastian
+Wirkert, and Klaus H. Maier-Hein,
+
+
+“nnU-Net: Self-adapting Framework for U-Net-Based Medical Image
+Segmentation,”
+
+
+Informatik aktuell, p. 22, 2019.
+
+
+
+ 
+
+[45]
+
+Diederik P Kingma and Jimmy Ba,
+
+
+“Adam: A Method for Stochastic Optimization,”
+
+
+CoRR, vol. abs/1412.6, 2014.
+
+
+
+ 
+
+[46]
+
+Pierre Soille,
+
+
+Morphological Image Analysis,
+
+
+Springer Berlin Heidelberg, Berlin, Heidelberg, 1999.
+
+
+
+ 
+
+[47]
+
+Michel Grimaud,
+
+
+“New measure of contrast: the dynamics,”
+
+
+in Image Algebra and Morphological Image Processing III, Paul D
+Gader, Edward R Dougherty, and Jean C Serra, Eds. International Society for
+Optics and Photonics, 1992, vol. 1769, pp. 292–305, SPIE.
+
+
+
+ 
+
+[48]
+
+François Chollet and Others,
+
+
+“Keras,” 2015.
+
+
+
+ 
+
+[49]
+
+G Bradski,
+
+
+“The OpenCV Library,”
+
+
+Dr. Dobb’s Journal of Software Tools, 2000.
+
+
+
+ 
+
+[50]
+
+David Svoboda and Vladimir Ulman,
+
+
+“{MitoGen}: A Framework for Generating 3D Synthetic
+Time-Lapse Sequences of Cell Populations in Fluorescence Microscopy,”
+
+
+{IEEE} Transactions on Medical Imaging, vol. 36, no. 1,
+pp. 310–321, 2017.
+
+
+
+ 
+
+[51]
+
+Daniel H. Rapoport, Tim Becker, Amir Madany Mamlouk, Simone Schicktanz, and
+Charli Kruse,
+
+
+“A novel validation algorithm allows for automated cell tracking
+and the extraction of biologically meaningful parameters,”
+
+
+PLoS ONE, vol. 6, no. 11, 2011.
+
+
+
+ 
+
+[52]
+
+Pavel Matula, Martin Maška, Dmitry V Sorokin, Petr Matula, Carlos
+Ortiz-de Solórzano, and Michal Kozubek,
+
+
+“Cell Tracking Accuracy Measurement Based on Comparison of Acyclic
+Oriented Graphs,”
+
+
+{PLOS} {ONE}, vol. 10, no. 12, pp. e0144959, 2015.
+
+
+
+ 
+
+[53]
+
+Patrice Y Simard, D Steinkraus, and John C Platt,
+
+
+“Best Practices for Convolutional Neural Networks Applied to Visual
+Document Analysis,”
+
+
+in Proceedings of the Seventh International Conference on
+Document Analysis and Recognition - Volume 2, Washington, DC, USA, 2003,
+ICDAR ’03, pp. 958—-, IEEE Computer Society.
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+

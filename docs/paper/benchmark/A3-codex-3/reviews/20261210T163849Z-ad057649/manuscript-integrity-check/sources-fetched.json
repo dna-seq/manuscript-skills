@@ -1,0 +1,374 @@
+{
+  "sources": [
+    {
+      "source": "doi:10.1148/ryai.220080",
+      "claims": [
+        "A3-R5"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1148/ryai.220080"
+    },
+    {
+      "source": "doi:10.1038/s41592-020-01018-x",
+      "claims": [
+        "A7-R1"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41592-020-01018-x"
+    },
+    {
+      "source": "doi:10.1016/j.media.2022.102523",
+      "claims": [
+        "A8-R12",
+        "A23-R12",
+        "A26-R12"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1016/j.media.2022.102523"
+    },
+    {
+      "source": "doi:10.1109/cvpr.2019.00904",
+      "claims": [
+        "A8-R13"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/cvpr.2019.00904"
+    },
+    {
+      "source": "doi:10.1007/978-3-030-00934-2_30",
+      "claims": [
+        "A10-R21"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1007/978-3-030-00934-2_30"
+    },
+    {
+      "source": "doi:10.1109/WACV45572.2020.9093435",
+      "claims": [
+        "A10-R22",
+        "A25-R22"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/WACV45572.2020.9093435"
+    },
+    {
+      "source": "doi:10.48550/arxiv.2004.01607",
+      "claims": [
+        "A12-R14",
+        "A30-R14"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_2004.01607.txt",
+      "characters": 57404,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/2004.01607"
+    },
+    {
+      "source": "doi:10.1109/83.217222",
+      "claims": [
+        "A13-R26",
+        "A32-R26"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/83.217222"
+    },
+    {
+      "source": "doi:10.1201/9781482277234-12",
+      "claims": [
+        "A13-R27",
+        "A33-R27"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1201/9781482277234-12"
+    },
+    {
+      "source": "doi:10.48550/arxiv.2406.16993",
+      "claims": [
+        "A14-R28",
+        "A27-R28",
+        "A31-R28",
+        "A41-R28"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_2406.16993.txt",
+      "characters": 58212,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/2406.16993"
+    },
+    {
+      "source": "doi:10.1007/978-3-319-24574-4_28",
+      "claims": [
+        "A15-R29"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC does not index this work, so no legal open-access copy was found.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1007/978-3-319-24574-4_28"
+    },
+    {
+      "source": "doi:10.48550/arxiv.2406.04303",
+      "claims": [
+        "A15-R30"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_2406.04303.txt",
+      "characters": 69615,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/2406.04303"
+    },
+    {
+      "source": "doi:10.52202/079017-3417",
+      "claims": [
+        "A15-R31"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC does not index this work, so no legal open-access copy was found.",
+      "free_urls": [],
+      "url": "https://doi.org/10.52202/079017-3417"
+    },
+    {
+      "source": "doi:10.1007/978-3-031-72111-3_54",
+      "claims": [
+        "A16-R32",
+        "A43-R32"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1007/978-3-031-72111-3_54"
+    },
+    {
+      "source": "doi:10.1109/cvprw63382.2024.00503",
+      "claims": [
+        "A16-R33"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/cvprw63382.2024.00503"
+    },
+    {
+      "source": null,
+      "claims": [
+        "A17-R34",
+        "A17-R35",
+        "A17-R36",
+        "A18-R37",
+        "A19-R40",
+        "A20-R41",
+        "A21-R42",
+        "A28-R42",
+        "A38-R41"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "No source was given for this claim.",
+      "free_urls": [],
+      "url": null
+    },
+    {
+      "source": "doi:10.1109/cvpr42600.2020.01125",
+      "claims": [
+        "A18-R38",
+        "A29-R38"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/cvpr42600.2020.01125"
+    },
+    {
+      "source": "doi:10.1016/s0031-8914(34)80259-5",
+      "claims": [
+        "A19-R39"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1016/s0031-8914(34)80259-5"
+    },
+    {
+      "source": "doi:10.48550/arXiv.1412.6550",
+      "claims": [
+        "A22-R43"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_1412.6550.txt",
+      "characters": 54956,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/1412.6550"
+    },
+    {
+      "source": "doi:10.7554/eLife.19766",
+      "claims": [
+        "A24-R44"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.7554/eLife.19766"
+    },
+    {
+      "source": "doi:10.1101/2025.04.28.651001",
+      "claims": [
+        "A25-R24"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/doi_10.1101_2025.04.28.651001.txt",
+      "characters": 978,
+      "via": "biorxiv:abstract",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1101/2025.04.28.651001"
+    },
+    {
+      "source": "doi:10.1101/2021.06.26.450019",
+      "claims": [
+        "A30-R20"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/doi_10.1101_2021.06.26.450019.txt",
+      "characters": 1118,
+      "via": "biorxiv:abstract",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1101/2021.06.26.450019"
+    },
+    {
+      "source": "doi:10.1145/3292500.3330701",
+      "claims": [
+        "A32-R45"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1145/3292500.3330701"
+    },
+    {
+      "source": "doi:10.1016/j.neunet.2018.09.009",
+      "claims": [
+        "A39-R46"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1016/j.neunet.2018.09.009"
+    },
+    {
+      "source": "doi:10.3390/info16060475",
+      "claims": [
+        "A39-R47"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.3390/info16060475"
+    },
+    {
+      "source": "doi:10.1007/978-3-030-01261-8_1",
+      "claims": [
+        "A44-R48"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 16 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1007/978-3-030-01261-8_1"
+    },
+    {
+      "source": "doi:10.48550/arxiv.1607.08022",
+      "claims": [
+        "A44-R49"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T163849Z-ad057649/manuscript-integrity-check/sources/arxiv_1607.08022.txt",
+      "characters": 12336,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/1607.08022"
+    }
+  ]
+}

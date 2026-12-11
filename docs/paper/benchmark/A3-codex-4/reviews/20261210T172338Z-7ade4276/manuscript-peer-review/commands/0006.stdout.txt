@@ -1,0 +1,22 @@
+{
+  "workspace": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/defender",
+  "brief": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/briefs/defender.md",
+  "findings_to_answer": 50,
+  "ids": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/defence-ids.json",
+  "dropped_before_defence": {
+    "SK-15": "The complaint is about introductory organization without a distinct claim consequence. The quantitative ambiguity is separately covered by SK-14 and SK-17."
+  },
+  "files": [
+    "manuscript.md",
+    "figures/index.md",
+    "findings-to-answer.json"
+  ],
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 5 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

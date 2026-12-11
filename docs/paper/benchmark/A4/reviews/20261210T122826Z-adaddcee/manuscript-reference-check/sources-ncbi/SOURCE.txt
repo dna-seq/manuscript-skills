@@ -1,0 +1,2 @@
+Texts fetched 2026-12-10 from NCBI PMC efetch (db=pmc, XML with tags stripped): larson PMC8060291, everaert PMC9996952, vorperian PMC9200634, tao PMC10694666, nesselbush PMC13215214.
+ju PMC13621429, li PMC9351092, variancepartition PMC5123296, salmon PMC5600148, gencode PMC11701607, tabulasapiens PMC9812260 (same route).

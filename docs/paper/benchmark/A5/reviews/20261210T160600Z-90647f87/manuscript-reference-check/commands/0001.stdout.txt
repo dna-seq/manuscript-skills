@@ -1,0 +1,35 @@
+# Sources read for the claims
+
+- **doi:10.1038/s41572-021-00254-5** (F1): abstract, 1431 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41572-021-00254-5.txt`
+- **doi:10.1186/s12964-023-01411-x** (F2): full text, 66393 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1186_s12964-023-01411-x.txt`
+- **doi:10.1016/j.annonc.2021.01.004** (F3): abstract, 2496 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1016_j.annonc.2021.01.004.txt`
+- **doi:10.1200/jco.2007.15.7461** (F4): abstract, 1981 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1200_jco.2007.15.7461.txt`
+- **doi:10.1073/pnas.1009199108** (F5): abstract, 1771 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1073_pnas.1009199108.txt`
+- **doi:10.1038/s41418-022-01107-8** (F6): abstract, 1628 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41418-022-01107-8.txt`
+- **doi:10.1158/0008-5472.can-23-0082** (F7): abstract, 1621 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1158_0008-5472.can-23-0082.txt`
+- **doi:10.1001/jamaoncol.2017.1617** (F8): abstract, 2642 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1001_jamaoncol.2017.1617.txt`
+- **doi:10.1158/1078-0432.ccr-16-1163** (F9): abstract, 1794 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1158_1078-0432.ccr-16-1163.txt`
+- **doi:10.1158/1078-0432.ccr-18-3127** (F10): abstract, 1842 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1158_1078-0432.ccr-18-3127.txt`
+- **doi:10.1016/j.semcancer.2022.12.009** (F11): abstract, 1926 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1016_j.semcancer.2022.12.009.txt`
+- **doi:10.5114/wo.2014.47136** (F12): abstract, 818 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.5114_wo.2014.47136.txt`
+- **doi:10.1038/s41587-019-0055-9** (F13): no text. There is no open-access full text and no abstract; the work is paywalled or not deposited.
+- **doi:10.1093/nar/gkz430** (F14): abstract, 1107 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1093_nar_gkz430.txt`
+- **doi:10.1093/nar/gkaa407** (F15): abstract, 1505 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1093_nar_gkaa407.txt`
+- **doi:10.1053/j.gastro.2023.11.284** (F16): abstract, 1380 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1053_j.gastro.2023.11.284.txt`
+- **doi:10.1038/s41467-024-53821-1** (F17): abstract, 1432 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41467-024-53821-1.txt`
+- **doi:10.1038/s41419-024-06571-3** (F18): abstract, 1609 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41419-024-06571-3.txt`
+- **doi:10.1038/s41592-021-01254-9** (F19): abstract, 1292 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41592-021-01254-9.txt`
+- **doi:10.1093/bib/bbx100** (F20): full text, 34056 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1093_bib_bbx100.txt`
+- **doi:10.1093/bib/bbaf294** (F21): full text, 57709 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1093_bib_bbaf294.txt`
+- **doi:10.1016/j.cell.2025.05.018** (F22): abstract, 761 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1016_j.cell.2025.05.018.txt`
+- **doi:10.1002/advs.202407094** (F23): full text, 51180 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1002_advs.202407094.txt`
+- **doi:10.1007/978-1-0716-4690-8_6** (F24): abstract, 2041 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1007_978-1-0716-4690-8_6.txt`
+- **doi:10.1093/nsr/nwaf028** (F25): abstract, 1273 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1093_nsr_nwaf028.txt`
+- **doi:10.1038/s41586-025-09422-z** (F26): abstract, 1282 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41586-025-09422-z.txt`
+- **doi:10.1038/s41586-025-10072-4** (F27): abstract, 1491 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41586-025-10072-4.txt`
+- **doi:10.1038/s41594-025-01587-5** (F28): abstract, 800 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41594-025-01587-5.txt`
+- **doi:10.1186/s13059-017-1349-1** (F29): abstract, 872 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1186_s13059-017-1349-1.txt`
+- **doi:10.1007/978-1-4939-7493-1_12** (F30): abstract, 1075 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1007_978-1-4939-7493-1_12.txt`
+- **doi:10.1186/s13045-020-01026-6** (F31): abstract, 1296 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1186_s13045-020-01026-6.txt`
+- **doi:10.1038/s41467-025-57430-4** (F32): abstract, 1193 characters, in `docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/sources/doi_10.1038_s41467-025-57430-4.txt`
+

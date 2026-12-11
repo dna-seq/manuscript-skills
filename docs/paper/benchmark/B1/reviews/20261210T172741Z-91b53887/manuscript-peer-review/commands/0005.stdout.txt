@@ -1,0 +1,32 @@
+{
+  "workspace": "docs/paper/benchmark/B1/reviews/20261210T172741Z-91b53887/manuscript-peer-review/defender",
+  "brief": "docs/paper/benchmark/B1/reviews/20261210T172741Z-91b53887/manuscript-peer-review/briefs/defender.md",
+  "findings_to_answer": 56,
+  "ids": "docs/paper/benchmark/B1/reviews/20261210T172741Z-91b53887/manuscript-peer-review/defence-ids.json",
+  "dropped_before_defence": {},
+  "files": [
+    "manuscript.md",
+    "figures/index.md",
+    "findings-to-answer.json"
+  ],
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 5 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 6 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 7 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 8 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 9 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 10 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "D10 (EV-4) names EV-1: the defender should not learn whose finding it is.",
+    "D15 (SK-5) names SK-4: the defender should not learn whose finding it is.",
+    "D30 (EV-7) names EV-1: the defender should not learn whose finding it is.",
+    "D38 (SK-18) names SK-1: the defender should not learn whose finding it is.",
+    "D53 (SK-3) names SK-1: the defender should not learn whose finding it is."
+  ]
+}

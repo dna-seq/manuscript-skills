@@ -1,0 +1,206 @@
+[
+  {
+    "guideline": "STROBE 2007",
+    "n": "1a",
+    "topic": "Title and abstract",
+    "text": "Name the study design with a standard term in the title or abstract."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "1b",
+    "topic": "Title and abstract",
+    "text": "Abstract gives a balanced, informative summary of methods and findings."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "2",
+    "topic": "Background/rationale",
+    "text": "Scientific background and the reasons for doing the study."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "3",
+    "topic": "Objectives",
+    "text": "Specific aims, including any hypotheses fixed in advance."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "4",
+    "topic": "Study design",
+    "text": "Key design features presented early in the paper."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "5",
+    "topic": "Setting",
+    "text": "Locations and dates for recruitment, exposure, follow-up and data collection."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "6a",
+    "topic": "Participants",
+    "text": "Eligibility and how participants, or cases and controls, were found and selected; cohort follow-up methods; case/control rationale."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "6b",
+    "topic": "Participants",
+    "text": "For matched designs, the matching criteria and numbers matched (exposed/unexposed or controls per case)."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "7",
+    "topic": "Variables",
+    "text": "Define every outcome, exposure, predictor, confounder and effect modifier; diagnostic criteria where relevant."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "8",
+    "topic": "Data sources/measurement",
+    "text": "Data source and measurement method for each variable; comparability of methods across groups."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "9",
+    "topic": "Bias",
+    "text": "Steps taken to deal with possible sources of bias."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "10",
+    "topic": "Study size",
+    "text": "How the sample size was arrived at."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "11",
+    "topic": "Quantitative variables",
+    "text": "How continuous variables were analysed, including any groupings and why."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "12a",
+    "topic": "Statistical methods",
+    "text": "All statistical methods, including confounder control."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "12b",
+    "topic": "Statistical methods",
+    "text": "Methods for subgroup and interaction analyses."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "12c",
+    "topic": "Statistical methods",
+    "text": "How missing data were handled."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "12d",
+    "topic": "Statistical methods",
+    "text": "Design-specific handling: loss to follow-up, case-control matching, or survey sampling strategy."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "12e",
+    "topic": "Statistical methods",
+    "text": "Any sensitivity analyses."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "13a",
+    "topic": "Participants (results)",
+    "text": "Counts at each stage from potentially eligible through included, followed up and analysed."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "13b",
+    "topic": "Participants (results)",
+    "text": "Reasons for non-participation at each stage."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "13c",
+    "topic": "Participants (results)",
+    "text": "Consider a flow diagram."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "14a",
+    "topic": "Descriptive data",
+    "text": "Participant characteristics plus information on exposures and potential confounders."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "14b",
+    "topic": "Descriptive data",
+    "text": "Number of participants missing data for each variable of interest."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "14c",
+    "topic": "Descriptive data",
+    "text": "Cohort studies: summary of follow-up time."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "15",
+    "topic": "Outcome data",
+    "text": "Outcome event counts or summary measures (or exposure counts for case-control), by design."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "16a",
+    "topic": "Main results",
+    "text": "Crude and adjusted estimates with precision; which confounders were adjusted for and why."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "16b",
+    "topic": "Main results",
+    "text": "Cut-points used when continuous variables were categorised."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "16c",
+    "topic": "Main results",
+    "text": "Where useful, convert relative risk to absolute risk over a meaningful period."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "17",
+    "topic": "Other analyses",
+    "text": "Results of subgroup, interaction and sensitivity analyses."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "18",
+    "topic": "Key results",
+    "text": "Main findings related back to the objectives."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "19",
+    "topic": "Limitations",
+    "text": "Limitations, including likely direction and size of bias and imprecision."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "20",
+    "topic": "Interpretation",
+    "text": "Cautious interpretation weighing limitations, multiple analyses and other evidence."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "21",
+    "topic": "Generalisability",
+    "text": "External validity of the findings."
+  },
+  {
+    "guideline": "STROBE 2007",
+    "n": "22",
+    "topic": "Funding",
+    "text": "Funding sources and funders' role, for this study and any parent study."
+  }
+]

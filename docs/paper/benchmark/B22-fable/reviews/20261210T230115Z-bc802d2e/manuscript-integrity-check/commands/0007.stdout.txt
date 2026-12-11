@@ -1,0 +1,6 @@
+# Sources read for the claims
+
+- **doi:10.1016/j.ajhg.2019.01.006** (C1): full text, 1973 characters, in `docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources/doi_10.1016_j.ajhg.2019.01.006.txt`
+- **doi:10.1093/hmg/ddab123** (C2): full text, 40041 characters, in `docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources/doi_10.1093_hmg_ddab123.txt`
+- **doi:10.1016/j.tig.2019.11.007** (C3): full text, 38100 characters, in `docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-integrity-check/support/sources/doi_10.1016_j.tig.2019.11.007.txt`
+

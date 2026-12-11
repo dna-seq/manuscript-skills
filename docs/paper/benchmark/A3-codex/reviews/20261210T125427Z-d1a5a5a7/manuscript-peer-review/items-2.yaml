@@ -1,0 +1,41 @@
+findings:
+- id: PR-11
+  category: Methods and reproducibility
+  section: Abstract and Methods, Training and Inference (5, 133)
+  quote: on which Penumbria can be easily and quickly trained.
+  summary: Quantify the resources and supervision needed to adopt the tool
+  detail: The software referee and practitioner find that hardware names and a tuning budget do not answer how much data, setup time, wall time and memory a new user needs.
+  merges: [SW-6, FP-5]
+  action: Describe the supported steps and available resources without an ease or speed claim, or report a reproducible representative training and inference run with time, memory and annotation burden.
+  severity: major
+  decision: true
+- id: PR-12
+  category: Writing and clarity
+  section: Materials and Methods, Scaled Grid GeoCaps Layer (123)
+  quote: By providing sparse shape hints via a shallow MLP to random cells during 20% of training
+  summary: Describe how the shape-hint branch behaves during inference
+  detail: The software referee found the training restriction in the text but could not reconstruct how the validation and inference computation treats the hint input.
+  merges: [SW-5]
+  action: State which tensors the branch receives during validation and testing, and where the training-only path is disabled or replaced.
+  severity: info
+  stage: writing
+- id: PR-13
+  category: Writing and clarity
+  section: Materials and Methods, comparison with closest approaches (79)
+  quote: Our method is most similar to the work carried out by Scherr et al
+  summary: Put the difference from prior watershed pipelines in the contribution statement
+  detail: The skeptic found the comparison in Methods. Readers first encounter the contribution in the Introduction.
+  merges: [SK-7]
+  action: Summarize the difference in regression targets, seeding and feature extraction near the Introduction’s contribution statement, with the supporting comparison in Methods.
+  severity: info
+  stage: writing
+not_checked:
+- check: Fresh referee and defender sessions
+  why: The nested Codex CLI failed at startup, including retries, because it needed writable state on a read-only filesystem.
+  leaves_open: Independent convergence across readers. All four roles were read sequentially by one agent.
+- check: Figures, tables, supplement and source code
+  why: The input contained captions and manuscript text only, and the blind scope excluded opening linked artifacts.
+  leaves_open: Visual and tabular performance, third-party reproduction, and whether the supplement answers some configuration questions.
+- check: Current reviewer form and live policy
+  why: The blind benchmark relied on the installed venue catalogue and saved policy notes.
+  leaves_open: Exact current venue instructions and assessment form.

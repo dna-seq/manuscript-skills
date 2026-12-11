@@ -1,0 +1,6 @@
+SK-15: Malta et al., Machine Learning Identifies Stemness Features Associated with Oncogenic Dedifferentiation (10.1016/j.cell.2018.03.034): verified, resolved in Crossref
+FP-1: Novacescu et al., Predictors of Benefit from Immune Checkpoint Inhibitors in Urothelial Carcinoma of the Bladder, 2026 (10.3390/cancers18213581): unverified, kept: checked by Supplied literature.md record read, DOI not independently resolved under workspace-only restriction
+FP-6: Pezzicoli et al., Genomic Profiling and Molecular Characterisation of Metastatic Urothelial Carcinoma, 2024 (10.3390/medicina60040585): unverified, kept: checked by Supplied literature.md record read, DOI not independently resolved under workspace-only restriction
+FP-9: Ho et al., Dasatinib induces apoptosis and autophagy by suppressing the PI3K/Akt/mTOR pathway in bladder cancer cells, 2024 (10.4111/icu.20240250): unverified, kept: checked by Supplied literature.md record read, DOI not independently resolved under workspace-only restriction
+FP-11: Hahn et al., Neoadjuvant dasatinib for muscle-invasive bladder cancer with tissue analysis of biologic activity (10.1016/j.urolonc.2015.08.005): verified, resolved in Crossref
+FP-14: Sprycel (dasatinib) US prescribing information, section 12.3 Pharmacokinetics (no identifier): unverified, kept: checked by Not in supplied literature.md

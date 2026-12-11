@@ -1,0 +1,29 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+One sentence of the summary claims more than the body or leaves out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared eight summary sentences with 119 body sentences (the Introduction and the back matter are neither). Six summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Limits the body states that the summary leaves out
+
+- In the Abstract, Results (line 15): It leaves out the scope the body states: “in yeast”.
+  - The summary: “Yeast complementation assays showed that the p.Arg341His variant has a hypomorphic effect and that the p.Arg370Trp variant causes a complete loss‐of‐function effect.”
+  - The body, in the Results, Functional Data (line 80): “**FIGURE 2** *CARS1* variants cause a loss‐of‐function effect **in yeast** complementation assays.”
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the Abstract, Background (line 7): “Mutations in cysteinyl‐tRNA synthetase (*CARS1*) have been implicated in a multisystem disease including microcephaly, developmental delay, and brittle hair and nail phenotypes.”
+  - The closest body sentence, in the Discussion (line 84): “Here we present a patient with biallelic *CARS1* variants and a multisystem disease including hepatopathy, hypothyroidism, short stature, developmental delay,…”
+- In the Abstract, Methods (line 11): “Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.”
+  - The closest body sentence, in the Discussion (line 84): “Here we present a patient with biallelic *CARS1* variants and a multisystem disease including hepatopathy, hypothyroidism, short stature, developmental delay,…”
+- In the Abstract, Methods (line 11): “The patient underwent exome sequencing to identify potentially pathogenic genetic variants.”
+  - The closest body sentence, in the Results, Variant Data (line 65): “He underwent whole‐exome sequencing using DNA isolated from lymphocytes in venous blood.”
+- In the Abstract, Methods (line 11): “In addition, identified variants were assessed using yeast complementation assays to determine functional consequences.” Strong words: determine.
+  - The closest body sentence, in the Methods, Yeast Complementation Assays (line 49): “Yeast complementation assays to study the functional consequences of *CARS1* variants were performed as previously described (Kuo et al. 2019).”
+- In the Abstract, Results (line 15): “Yeast complementation assays showed that the p.Arg341His variant has a hypomorphic effect and that the p.Arg370Trp variant causes a complete loss‐of‐function effect.” Strong words: causes.
+  - The closest body sentence, in the Results, Functional Data (line 80): “**FIGURE 2** *CARS1* variants cause a loss‐of‐function effect in yeast complementation assays.”
+- In the Abstract, Conclusion (line 19): “This study is the second report of pathogenic *CARS1* variants and expands the allelic and phenotypic heterogeneity of *CARS1*‐associated disease.”
+  - The closest body sentence, in the Discussion (line 86): “This study expands both the clinical and genotypic heterogeneity of *CARS1*‐associated disease.”
+

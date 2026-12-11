@@ -1,0 +1,182 @@
+[
+  {
+    "guideline": "CARE 2013",
+    "n": "1",
+    "topic": "Title",
+    "text": "Title names the main diagnosis or intervention and labels the article a case report."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "2",
+    "topic": "Key words",
+    "text": "Two to five keywords on diagnoses or interventions, including 'case report'."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "3a",
+    "topic": "Abstract",
+    "text": "What makes the case new and what it adds."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "3b",
+    "topic": "Abstract",
+    "text": "Main symptoms and key clinical findings."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "3c",
+    "topic": "Abstract",
+    "text": "Main diagnoses, treatments and outcomes."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "3d",
+    "topic": "Abstract",
+    "text": "The main lesson or lessons from the case."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "4",
+    "topic": "Introduction",
+    "text": "Short account of why the case is unique, with references if useful."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "5a",
+    "topic": "Patient information",
+    "text": "De-identified patient details."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "5b",
+    "topic": "Patient information",
+    "text": "The patient's main concerns and symptoms."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "5c",
+    "topic": "Patient information",
+    "text": "Medical, family and psychosocial history, including relevant genetic information."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "5d",
+    "topic": "Patient information",
+    "text": "Relevant earlier interventions and their results."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "6",
+    "topic": "Clinical findings",
+    "text": "Significant physical examination and other clinical findings."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "7",
+    "topic": "Timeline",
+    "text": "Past and current events of this care episode arranged as a timeline."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "8a",
+    "topic": "Diagnostic assessment",
+    "text": "Diagnostic testing used, e.g. examination, laboratory, imaging, questionnaires."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "8b",
+    "topic": "Diagnostic assessment",
+    "text": "Diagnostic obstacles such as access, cost or culture."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "8c",
+    "topic": "Diagnostic assessment",
+    "text": "Final diagnosis and other diagnoses considered."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "8d",
+    "topic": "Diagnostic assessment",
+    "text": "Prognosis, e.g. staging, where applicable."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "9a",
+    "topic": "Therapeutic intervention",
+    "text": "Kinds of intervention: drug, surgical, preventive, self-care."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "9b",
+    "topic": "Therapeutic intervention",
+    "text": "How it was given: dose, strength, duration."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "9c",
+    "topic": "Therapeutic intervention",
+    "text": "Changes to treatment and the reasons."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "10a",
+    "topic": "Follow-up and outcomes",
+    "text": "Outcomes judged by clinician and by patient, if available."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "10b",
+    "topic": "Follow-up and outcomes",
+    "text": "Key diagnostic and other test results at follow-up."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "10c",
+    "topic": "Follow-up and outcomes",
+    "text": "Adherence and tolerability, and how they were assessed."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "10d",
+    "topic": "Follow-up and outcomes",
+    "text": "Adverse and unexpected events."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "11a",
+    "topic": "Discussion",
+    "text": "Strengths and limitations of the approach to this case."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "11b",
+    "topic": "Discussion",
+    "text": "Relevant medical literature, with references."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "11c",
+    "topic": "Discussion",
+    "text": "Scientific reasoning behind conclusions, including assessment of possible causes."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "11d",
+    "topic": "Discussion",
+    "text": "One-paragraph conclusion stating the main lessons, without references."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "12",
+    "topic": "Patient perspective",
+    "text": "The patient's own account of the treatment received, in one or two paragraphs."
+  },
+  {
+    "guideline": "CARE 2013",
+    "n": "13",
+    "topic": "Informed consent",
+    "text": "Whether the patient gave informed consent; provide it if asked."
+  }
+]

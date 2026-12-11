@@ -1,0 +1,83 @@
+{
+  "sources": [
+    {
+      "source": "arxiv:1908.03657",
+      "claims": [
+        "C1"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T172338Z-7ade4276/manuscript-reference-check/sources/arxiv_1908.03657.txt",
+      "characters": 37838,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/1908.03657"
+    },
+    {
+      "source": "doi:10.1016/j.media.2022.102523",
+      "claims": [
+        "C2"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261210T172338Z-7ade4276/manuscript-reference-check/sources/doi_10.1016_j.media.2022.102523.txt",
+      "characters": 1613,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1016/j.media.2022.102523"
+    },
+    {
+      "source": "doi:10.7554/eLife.19766",
+      "claims": [
+        "C3"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T172338Z-7ade4276/manuscript-reference-check/sources/doi_10.7554_eLife.19766.txt",
+      "characters": 48058,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.7554/eLife.19766"
+    },
+    {
+      "source": "doi:10.48550/arxiv.2406.16993",
+      "claims": [
+        "C4",
+        "C7"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T172338Z-7ade4276/manuscript-reference-check/sources/arxiv_2406.16993.txt",
+      "characters": 58212,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/2406.16993"
+    },
+    {
+      "source": null,
+      "claims": [
+        "C5"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "No source was given for this claim.",
+      "free_urls": [],
+      "url": null
+    },
+    {
+      "source": "arxiv:1710.09829",
+      "claims": [
+        "C6"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261210T172338Z-7ade4276/manuscript-reference-check/sources/arxiv_1710.09829.txt",
+      "characters": 39791,
+      "via": "arxiv:html",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://arxiv.org/abs/1710.09829"
+    }
+  ]
+}

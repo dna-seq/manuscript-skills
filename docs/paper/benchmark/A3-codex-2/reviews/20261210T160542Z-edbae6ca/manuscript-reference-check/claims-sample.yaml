@@ -1,0 +1,80 @@
+# A seeded random sample of the cited sentences the priority classes did not take. For each one,
+# locate the passage, fill quote and source, run support.py, then record outcome.
+sample:
+  manuscript: paper.md
+  manuscript_sha256: b15ea836dfb85acb41d646ac8d7eb03e636cb96c5859bc935d6d790b53684ff9
+  seed: 2975770678
+  cited_sentences: 45
+  by_priority: 29
+  population: 16
+  drawn: 10
+claims:
+- id: S1
+  location: paper.md:9 (Introduction)
+  claim: Neural networks have helped to address some of these challenges through learned
+    feature extraction and tailor-made training objectives [[1], [2]].
+  reference: '[1]; [2]'
+  priority: sample
+- id: S2
+  location: paper.md:11 (Introduction)
+  claim: This chicken-and-egg problem, combined with the sequential evaluation of
+    bounding boxes, limits both parallelization and training efficiency [[10], [11]].
+  reference: '[10]; [11]'
+  priority: sample
+- id: S3
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is part of a broader pattern currently emerging in computer vision,
+    as we see models based on hybrid architectures, such as Segmamba or Segformer,
+    increasingly outperform single-paradigm methods [[32], [33]].
+  reference: '[32]; [33]'
+  priority: sample
+- id: S4
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: We generally follow the preprocessing strategy described in [[12]].
+  reference: '[12]'
+  priority: sample
+- id: S5
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: 'We use the following bicubic upsampling factors and image crop sizes for
+    the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively:
+    [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1],
+    [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].'
+  reference: '[1]; [5]; [7]; [64]; [128]'
+  priority: sample
+- id: S6
+  location: paper.md:99 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: To adapt these traditionally 2D series for volumetric data, we apply Fischer
+    decomposition to factorize polynomials on the unit ball into their radial and
+    harmonic components [[41]].
+  reference: '[41]'
+  priority: sample
+- id: S7
+  location: paper.md:119 (Materials and Methods, Scaled Grid GeoCaps Layer)
+  claim: Instead of traditional feature aggregation, we adopt the routing mechanism
+    from Capsule Networks [[42]].
+  reference: '[42]'
+  priority: sample
+- id: S8
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: Penumbria uses U-VixLSTM [[28]] as its core architecture, which features
+    a multi-stage Unet design with VisionLSTM at the bottleneck, combining the strengths
+    of both more local feature extractors (CNNs) and global view modelers (xLSTM).
+  reference: '[28]'
+  priority: sample
+- id: S9
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: The implementation of VisionLSTM for segmentation by [[28]] has so far received
+    modest attention; however, both the results reported in their paper and our own
+    experiments confirm that it consistently yields a measurable improvement across
+    datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d
+    [[33]].
+  reference: '[28]; [33]'
+  priority: sample
+- id: S10
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: It represents the optimal normalization choice because it preserves absolute
+    values (unlike InstanceNorm), does not become unstable at smaller batch sizes
+    (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory
+    requirements than GroupNorm [[48], [49]].
+  reference: '[48]; [49]'
+  priority: sample

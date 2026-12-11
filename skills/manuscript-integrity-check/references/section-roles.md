@@ -76,7 +76,7 @@ and tells the referee where to look.
 ## Layouts
 
 The roles above hold in every layout; what changes is the order and the headings. Take a venue's headings, their
-order and the abstract's parts from its author guide, as `../../manuscript-journal-adapt/scripts/venues.py show
+order and the abstract's parts from its author guide, as `../manuscript-journal-adapt/scripts/venues.py show
 <venue>` gives them (`required_sections`, the article type) or, where the catalogue has none, from the guide
 itself, recorded with its date. Never from memory.
 

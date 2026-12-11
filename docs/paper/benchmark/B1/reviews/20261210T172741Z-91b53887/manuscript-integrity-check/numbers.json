@@ -1,0 +1,265 @@
+{
+  "path": "docs/paper/benchmark/B1/paper.md",
+  "sha256": "597e65f7da17773a17cb136fbb088554758b6c1e3899b03563d35045a2653662",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 164,
+      "excerpt": "…ren who completed the TECS‐E twice (test re‐test) did so no more than 1 week apart. The TROG‐2 was completed on the same…",
+      "message": "A design constant with no stated reason: “did so no more than 1”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "The Understanding of Complex Syntax in Children From 5 to 9 Years, Using a Novel Assessment Approach – The Test of Complex Syntax‐ Electronic (TECS‐E), Measures, Procedure",
+      "quote": "Children who completed the TECS‐E twice (test re‐test) did so no more than 1 week apart. The TROG‐2 was completed on the same day as the TECS‐E.",
+      "quote_span": [
+        55,
+        76
+      ],
+      "stage": "writing"
+    }
+  ],
+  "checks": {
+    "ledger": {
+      "assessed": 2,
+      "consistent": 2,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "3 statements were skipped because they report cited prior work",
+          "section": null
+        }
+      ]
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": 182,
+          "excerpt": "…l mean scores for each item, Cronbach's alpha was 0.924 (SEM 8.789), indicating that the test is internal…",
+          "reason": "mean of whole-number data with no n in the sentence",
+          "section": "Results, Internal Consistency of TECS‐E"
+        }
+      ]
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": 186,
+          "excerpt": "…Pearson's correlation (for all items) was high at r = 0.88 (95% CI 0.83 to 0.91; p = 0.15).",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, External Reliability"
+        },
+        {
+          "line": 194,
+          "excerpt": "…ignificant main effect on how children performed [F(2 1728) = 55.34, p < 0.00001].",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Children's Overall Understanding of Complex Sentences"
+        },
+        {
+          "line": 220,
+          "excerpt": "…1 a–c, children's performance increased with age [F (5 1728) = 101.64, p ≤ 0.000].",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Children's Overall Understanding of Complex Sentences"
+        },
+        {
+          "line": 220,
+          "excerpt": "…to children from high or average SES backgrounds [F(1 1728) = 26.71, p ≤ 0.000], and females performed better tha…",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Children's Overall Understanding of Complex Sentences"
+        },
+        {
+          "line": 220,
+          "excerpt": "…0.000], and females performed better than males [F(1 1728) = 14.66, p = 0.000].",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Children's Overall Understanding of Complex Sentences"
+        },
+        {
+          "line": 220,
+          "excerpt": "…specifically, an interaction between age and sex [F(5 1728) = 3.738, p = 0.002] (Figure 1a) and an interaction be…",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Children's Overall Understanding of Complex Sentences"
+        },
+        {
+          "line": 220,
+          "excerpt": "…igure 1a) and an interaction between sex and SES [F(1 1728) = 4.0858, p = 0.043] (Figure 1b).",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Children's Overall Understanding of Complex Sentences"
+        },
+        {
+          "line": 224,
+          "excerpt": "…on between age and SES at a 95% confidence level [F(5 1728) = 2.0701, p = 0.066], the interaction was significant…",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Children's Overall Understanding of Complex Sentences"
+        },
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "12 p-values stand without a test statistic beside them, so they cannot be recomputed",
+          "section": null
+        }
+      ]
+    },
+    "constant": {
+      "assessed": 2,
+      "consistent": 1,
+      "candidates": 1,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [],
+  "ledger": {
+    "children": [
+      {
+        "key": "children",
+        "value": "906",
+        "line": 93,
+        "section": "Method, Participants",
+        "excerpt": "…r the main sample, a total of 906 children who met the inclusio…"
+      },
+      {
+        "key": "children",
+        "value": "100",
+        "line": 93,
+        "section": "Method, Participants",
+        "excerpt": "…quently reduced to 600 (i.e., 100 children per age bin), using…"
+      },
+      {
+        "key": "children",
+        "value": "100",
+        "line": 95,
+        "section": "Method, Participants",
+        "excerpt": "…aimed to recruit a minimum of 100 children with a reasonably ev…"
+      },
+      {
+        "key": "children",
+        "value": "100",
+        "line": 95,
+        "section": "Method, Participants",
+        "excerpt": "…aimed to recruit a minimum of 100 children. Ten primary schools…"
+      },
+      {
+        "key": "children",
+        "value": "15",
+        "line": 160,
+        "section": "The Understanding of Complex Syntax in Children From 5 to 9 Years, Using a Novel Assessment Approach – The Test of Complex Syntax‐ Electronic (TECS‐E), Measures, Procedure",
+        "excerpt": "…ided into two groups of up to 15 children to minimise the effe…"
+      },
+      {
+        "key": "children",
+        "value": "600",
+        "line": 109,
+        "section": "Table 1",
+        "excerpt": "| Total (n = 600) |  | 303 | 50.50 | 297 | 49.…"
+      },
+      {
+        "key": "children",
+        "value": "122",
+        "line": 110,
+        "section": "Table 1",
+        "excerpt": "Test retest | Total (n = 122) 5;01–8;11 |  | 61 | 50.00 |…"
+      },
+      {
+        "key": "children",
+        "value": "131",
+        "line": 111,
+        "section": "Table 1",
+        "excerpt": "TECS‐E/TROG 2 | Total (n = 131) 5;01–8;08 |  | 70 | 53.44 |…"
+      },
+      {
+        "key": "children",
+        "value": "129",
+        "line": 186,
+        "section": "Results, External Reliability",
+        "excerpt": "…48), 8;0 (n = 25) (total n = 129). The estimated paired‐sample…"
+      }
+    ],
+    "people": [
+      {
+        "key": "people",
+        "value": "1500",
+        "line": 93,
+        "section": "Method, Participants",
+        "excerpt": "…size and density (areas with <1500 people), while SES is indexed…"
+      }
+    ],
+    "samples": [
+      {
+        "key": "samples",
+        "value": "906",
+        "line": 11,
+        "section": "Abstract, Method",
+        "excerpt": "…a main normative sample (n = 906). The main sample was reduced…"
+      },
+      {
+        "key": "samples",
+        "value": "2",
+        "line": 97,
+        "section": "Table 1",
+        "excerpt": "…, test‐retest and TECS‐E/TROG‐2 samples based on sex, geograp…"
+      },
+      {
+        "key": "samples",
+        "value": "600",
+        "line": 194,
+        "section": "Results, Children's Overall Understanding of Complex Sentences",
+        "excerpt": "…tion for the full sample (n = 600). As shown, overall, children…"
+      },
+      {
+        "key": "samples",
+        "value": "600",
+        "line": 196,
+        "section": "Table 3",
+        "excerpt": "…tion for the full sample (n = 600)."
+      },
+      {
+        "key": "samples",
+        "value": "600",
+        "line": 198,
+        "section": "Table 3",
+        "excerpt": "|  | Full sample (n = 600) Mean% correct (SD, variance)"
+      }
+    ]
+  }
+}

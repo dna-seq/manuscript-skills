@@ -82,13 +82,26 @@ and never a blocker until the authors say they are about to submit.
 
 - **`no-statement`, `empty-statement`**: no availability statement, or one that names nothing ("All data
   are publicly available."). Major: the reader cannot find anything.
+- **`own-data-unlocated`**: the paper says it produced data of its own ("in-house cohorts", "our own samples",
+  "we sequenced", "newly generated", "generated in this study"), and neither the statement nor the sentence that
+  says so names a repository, accession, DOI or link for them. Accessions for the public datasets the paper reused
+  do not cover the new ones, nor does a sentence saying they were generated under ethics approval. Major, Then
+  the writing: say where each new dataset is deposited, or why it cannot be shared and how to apply. A
+  statement sentence that ties an accession or link to the new data (deposited, generated, in-house), or routes
+  them through a request or a controlled-access archive, raises nothing here. The same holds for what the paper
+  offers others to use: norms, reference values or ranges, cut-offs, centile charts, a reference or normative dataset
+  ("this study furnishes a reference dataset", "the norms can be used by clinicians"). Offered, they need a place a
+  reader can take them from: a table of the paper or the supplement named in that sentence, or a repository with its
+  DOI or link. A sentence that says such norms are lacking offers none.
 - **`request-only`**: "available from the corresponding author upon request" with no stated reason.
   Major. Read only inside availability statements, and in Methods sentences that name what is shared;
   table rows, appendices and other prose are not availability claims ("loaded on demand" is not one).
   With a stated restriction (consent, third-party licence, a data access committee) it becomes
   `request-route` (optional): check that it says who decides, on what terms, and what remains public.
-  Controlled access through dbGaP or the EGA is the standard route for individual-level human data and is
-  never a defect; consent and privacy questions go to `manuscript-policy-fit`. When the journal refuses
+  Controlled access through dbGaP, the EGA or the JGA is the standard route for individual-level human data and is
+  never a defect: a request sentence that names such an archive and its accession (EGAS/EGAD, phs, JGAS/JGAD)
+  raises nothing, and one that names the archive without the accession is `controlled-access-accession`
+  (optional: give the accession); consent and privacy questions go to `manuscript-policy-fit`. When the journal refuses
   material on request and the authors decide to keep it, that is their decision: name the consequence
   once among their decisions, not as a finding to fix.
 - **`in-article-only`**: "within the article and its supplementary files". Check that the underlying data,
@@ -121,7 +134,7 @@ and never a blocker until the authors say they are about to submit.
 
 `--venue KEY` reads the venue's `software`, `required_sections`, `other_desk_rules` and `open_science`
 entries (in `../../manuscript-integrity-check/references/venues.yaml`) through
-`../../manuscript-journal-adapt/scripts/venues.py` and prints them with their read date, plus
+`../manuscript-journal-adapt/scripts/venues.py` and prints them with their read date, plus
 what the script derived from them: whether an archived copy, a licence, the location in the abstract or a
 reporting checklist is asked for, whether "on request" is refused, and any availability period (the
 Bioinformatics Application Note records "software available for 2 years"). These are dated research

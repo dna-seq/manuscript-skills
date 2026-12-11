@@ -1,0 +1,3 @@
+FP-15: cBioPortal for Cancer Genomics (Cerami et al., Cancer Discovery 2012), cited in this manuscript's Methods as a data source (10.1158/2159-8290.CD-12-0095): verified, resolved in Crossref
+FP-16: Su M et al., IGF2-associated tumor cells and APOE-positive macrophages define an imatinib resistance-associated niche in gastrointestinal stromal tumors, Gastric Cancer 2026 (10.1007/s10120-026-01802-2): verified, kept: checked by literature.md
+FP-16: Li Z et al., Targeting the SETD2-FTO-KIT pathway as a pharmacological strategy for TKI-refractory GIST, Acta Pharmaceutica Sinica B 2026 (10.1016/j.apsb.2026.07.016): verified, kept: checked by literature.md

@@ -1,0 +1,6 @@
+Claude Code (claude/claude-fable-5-2): answered in 222.4 s
+Isolation: reads limited to the copy by the CLI; the authors' own instructions, memory and plugins left out: no project folder above the copy (no CLAUDE.md, no memory of the project), and no user settings (not the user's CLAUDE.md, hooks or plugins).
+Returned: criteria.md, findings.json
+Answer: docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/seats/practitioner/seat-answer.md
+Record: docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/seats/practitioner/seat-run.json
+Seat finished: answered (practitioner)

@@ -1,0 +1,46 @@
+findings:
+- id: IC-18
+  category: Methods and reproducibility
+  section: Results, Consistent performance gains across datasets and IoU thresholds
+  quote: "The baseline methods were trained with their recommended settings (supplementary Material)."
+  summary: The comparator protocol leaves tuning parity unresolved
+  detail: Penumbria reports 300 validation trials for watershed tuning and eight-view inference. The available baseline description gives no comparable search budgets or selected versions and configurations, and Platy-CBG switches from fine-tuned to zero-shot Cellpose-SAM after a documented texture failure. The reported difference could reflect tuning, preprocessing or release choice.
+  action: Report matched split-specific baseline settings and tuning opportunities, document both failed and zero-shot Cellpose-SAM outcomes on Platy-CBG, and distinguish runs by version and 3D mode.
+  severity: major
+  stage: now
+- id: IC-19
+  category: Methods and reproducibility
+  section: Materials and Methods, Data preprocessing
+  quote: "which pose particular challenges due to their low SNR and dense cell packing."
+  summary: Document the zebrafish imaging and annotation reference
+  detail: The supplied text gives cell and volume counts and names confocal microscopy. The origins of individual volumes and labeling rules for faint, touching or edge-truncated objects are missing. Those definitions determine how apparent misses, false positives and boundary errors should be counted.
+  action: Document specimens, acquisition, fluorescent target, voxel dimensions, annotators, inclusion and boundary rules, and quality checks for the released masks.
+  severity: major
+  stage: now
+- id: IC-20
+  category: References
+  section: Core Architecture
+  quote: "both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]]."
+  summary: The cited work supports the backbone choice rather than this exact comparison
+  detail: Dutta and colleagues describe volumetric medical segmentation and report experiments on Synapse, ISIC and ACDC. The cited Segformer3D paper identifies that architecture. Neither citation is a matched head-to-head comparison of the two models on this manuscript's microscopy benchmark, and the supplied manuscript does not report those comparison values. Sources consulted on 10 December 2026.
+  action: Distinguish Dutta's benchmark settings from the authors' microscopy experiments, and give the matched comparison values or remove the implied comparative result. Sources are https://arxiv.org/abs/2406.16993 and https://doi.org/10.1109/cvprw63382.2024.00503.
+  severity: major
+  stage: now
+- id: IC-21
+  category: References
+  section: References
+  quote: "41. Canterakis (1999). 3D Zernike moments and Zernike affine invariants for 3D image analysis and recognition."
+  summary: The source for the three-dimensional Zernike construction is hard to locate
+  detail: Crossref's candidate has a different title, and the supplied entry provides no venue or stable link. The adjacent Schwiegerling reference supplies neither its publication venue nor a link. Those references are needed to distinguish the actual three-dimensional basis from standard disk mode names and indices.
+  action: Verify the exact editions and give the proceedings or other primary record and a stable link where it exists. Cite the construction actually implemented.
+  severity: minor
+  stage: writing
+dismissed:
+- summary: Scanner candidates for incomplete identifier matches
+  why: The matched titles for the cited batch normalization and early convolution papers were different works. The capsule paper was identified by its arXiv full text. The suggested Crossref substitutes are not repairs.
+- summary: Detector vocabulary density and boilerplate
+  why: Word frequencies and rhetorical patterns do not establish authorship and do not determine the scientific readiness assessment.
+not_checked:
+- check: Full source coverage and retraction status for cited literature
+  why: Resolver registries or full source text were unavailable for some works, in particular the three-dimensional Zernike source. The online mechanical scan could not establish retraction coverage for 13 entries.
+  leaves_open: Exact support for those source-dependent statements and the publication status of candidates without an authoritative match.

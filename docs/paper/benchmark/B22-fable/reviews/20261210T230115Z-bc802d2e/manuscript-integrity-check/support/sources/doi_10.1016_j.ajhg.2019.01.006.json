@@ -1,0 +1,14 @@
+{
+  "given": "doi:10.1016/j.ajhg.2019.01.006",
+  "kind": "doi",
+  "scope": "full_text",
+  "via": "ncbi:pmc efetch",
+  "cache_file": null,
+  "reason": null,
+  "free_urls": [],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

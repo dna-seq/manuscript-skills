@@ -1,0 +1,68 @@
+findings:
+  - id: PR-18
+    summary: "The gap is stated more strongly than the Methods allow: cBioPortal holds GIST data the authors used."
+    detail: "The Introduction says GIST is underrepresented in broad resources, while the Methods retrieve GIST data from cBioPortal (https://doi.org/10.1158/2159-8290.CD-12-0095, resolved) and build the genomics module on the MSK-IMPACT convention. A referee may read the motivation as overstated. Raised by Referee 3 (minor concern 5)."
+    action: "Say that GIST studies exist in cBioPortal but without the cross-modal clinical curation dbGIST adds."
+    quote: "is not represented as a dedicated disease project in major cancer genomics resources"
+    category: Claims and evidence
+    section: Abstract; Introduction
+    severity: info
+    stage: writing
+    merges: [FP-15]
+  - id: PR-19
+    summary: "The API has no endpoint list, schema or documentation link in the paper."
+    detail: "The API is a headline access route, but the paper gives no endpoint list, input and output schema or example call, and the Discussion says documentation will improve. Raised by Referee 1 (minor concern 4)."
+    action: "Give the API base address, a documentation link and one example call."
+    quote: "public API endpoints expose selected analysis results and visualization-ready data for external workflow integration"
+    category: Reporting and availability
+    section: 2.1.2
+    severity: info
+    stage: writing
+    merges: [SW-19]
+  - id: PR-20
+    summary: "In-house cohorts and module counts are named inconsistently."
+    detail: "The text uses 'ZZU-GIST cohort', 'ZZU-Cohort1', 'ZZU-Cohort 2' and 'ZZU-Cohort3', and the Figure 4 legend 'ZZU-GIST'; Figure 4's legend orders the cohorts differently from the text. Raised by Referee 1 (minor concern 3)."
+    action: "One name per cohort, defined once in the Methods with its modality."
+    quote: "the GSE162115, GSE254762, and ZZU-Cohort3 yielded 31,870, 55,429, and 60,437 high-quality cells"
+    category: Writing and clarity
+    section: 2.2.2; 4.2; Figure 4
+    severity: info
+    stage: writing
+    merges: [SW-20]
+  - id: PR-21
+    summary: "Cell lines lack source, authentication and mycoplasma status, which eLife requires."
+    detail: "eLife's policy (venue.md, read 2026-12-10) says authors 'must report their source, confirm the identity has been authenticated, state the authentication method (such as STR profiling), and report the mycoplasma contamination testing status'. None is given for GIST-T1 and GIST-882. The integrity check found the same (IC-25). Raised by all three referees (Referee 1 major concern 9; Referee 2 major concern 7; Referee 3 major concern 4)."
+    action: "Add source, STR result and mycoplasma test for each line (manuscript-journal-adapt)."
+    quote: "The human gastrointestinal stromal tumor (GIST) cell lines GIST-T1 and GIST-882 were cultured in their respective recommended media"
+    category: Journal fit
+    section: 4.6
+    severity: major
+    stage: journal
+    merges: [SW-14, FP-1]
+  - id: PR-22
+    summary: "In-house data have no accessions and the analysis code is not deposited."
+    detail: "The three ZZU cohorts have no repository accession and no stated access restriction, and only 'Key code components' are on GitHub, with no release, archive or licence; eLife asks for major datasets and relevant code to be deposited for Tools and Resources. The integrity check found the same and confirmed that the repository holds only the web front end (IC-12, IC-13, IC-27). Raised by all three referees (Referee 1 major concerns 10 and 11; Referee 2 major concern 10; Referee 3 major concern 6). Handled by the integrity check's availability findings."
+    action: "Deposit the in-house data and the analysis code, then tag, licence and archive the release once the code is final."
+    quote: "Key code components are hosted on GitHub"
+    category: Reporting and availability
+    section: Data availability
+    severity: major
+    stage: now
+    merges: [SW-3, SK-15, SW-2, FP-11]
+    owner: manuscript-integrity-check
+dismissed:
+  - summary: "Two 2026 single-cell and drug studies of imatinib-resistant GIST are not engaged (FP-16)."
+    why: "Both appeared in 2026 journals, plausibly after the manuscript was written; an omission of later work is not a referee concern (fairness filter)."
+not_checked:
+  - check: "The supplementary files (Supplementary Methods, Figures and Tables S1-S6)."
+    why: "Not supplied; 42 of 52 concerns were partly answered by a pointer to them."
+    leaves_open: "Whether the supplement already gives cohort manifests, tests, cut-point rules, software versions and LLM details."
+  - check: "The figures."
+    why: "Only captions were available; no referee saw an image."
+    leaves_open: "Panel contents, group sizes and statistics shown only in the figures."
+  - check: "eLife's guidelines for reviewers."
+    why: "Not read for this simulation (blindness rule of the benchmark); the referees were given eLife's review model and assessment terms from general knowledge."
+    leaves_open: "The exact questions eLife asks its referees."
+  - check: "The live resource and its API."
+    why: "https://www.dbgist.com answered HTTP 530 on 2026-12-10; referees had no network in any case."
+    leaves_open: "Whether the modules and API behave as described."

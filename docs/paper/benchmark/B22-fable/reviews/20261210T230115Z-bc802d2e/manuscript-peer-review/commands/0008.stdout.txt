@@ -1,0 +1,20 @@
+{
+  "adjudicated": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/defence-ids.json",
+  "defence_file": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/defender/defence.json",
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [
+    "FP-2"
+  ],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 10,
+    "not answered": 32
+  }
+}

@@ -1,0 +1,1 @@
+I have no specific prior knowledge of this paper, its authors, or anything that happened to it after publication. The title, first author, journal, and study type are known to me only from the benchmark prompt.

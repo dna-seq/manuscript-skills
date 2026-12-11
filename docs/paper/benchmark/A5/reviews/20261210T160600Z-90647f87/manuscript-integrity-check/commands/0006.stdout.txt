@@ -1,0 +1,10 @@
+Policy pages checked on 2026-12-10: 1 pages, compared with the passages about AI stored when each was last read.
+
+## Unchanged (1)
+
+The passages about AI are the same as in the stored copy.
+
+- https://reviewer.elifesciences.org/author-guide/journal-policies
+  Cited for eLife (`elife`).
+  Read with a plain download; 8 of its passages mention AI.
+

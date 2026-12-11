@@ -1,0 +1,7 @@
+Usage: check_findings.py [OPTIONS] {findings} {manuscript}
+Try 'check_findings.py --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value for 'findings': file                                           │
+│ 'reviews/20261210T193502Z-c5535413/m │
+│ anuscript-peer-review/findings.adjudicated.json' does not exist.             │
+╰──────────────────────────────────────────────────────────────────────────────╯

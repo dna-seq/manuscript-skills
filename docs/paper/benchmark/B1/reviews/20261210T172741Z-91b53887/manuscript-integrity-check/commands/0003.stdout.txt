@@ -1,0 +1,80 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+Five sentences of the summary claim more than the body or leave out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared 27 summary sentences with 335 body sentences (the Introduction and the back matter are neither). Six summary sentences have no close body sentence and are listed at the end. 14 summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Claims stronger than the body
+
+- In the Abstract, WHAT THIS PAPER ADDS (line 25): It reaches further than the body: “the first study”.
+  - The summary: “*What this paper adds to the existing knowledge* This is **the first study** to report on a large sample of English‐speaking children's understanding of complex syntactic structures between 5 and 9 years.”
+  - The body, in the Discussion (line 240): “In this study, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Conclusion (line 280): It reaches further than the body: “the first study”.
+  - The summary: “This is **the first study** to report on a large sample of English‐speaking children's understanding, specifically of complex syntactic structures, between 5 and 9 years.”
+  - The body, in the Discussion (line 240): “In this study, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Conclusion (line 282): Its claim differs in strength from the body's and one of them is negated: read both.
+  - The summary: “…provides a guide for clinicians regarding when they **might** expect differences between boys’ and girls’ understanding of complex sentences to resolve, as well…”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+
+## Limits the body states that the summary leaves out
+
+- In the Abstract, Results (line 15): It leaves out the scope the body states: “In this study”.
+  - The summary: “…considerable growth in development between 5;06 and 7 years, suggesting that 7 years is an important milestone **in children**'s understanding of complex syntax.”
+  - The body, in the Discussion (line 240): “**In this study**, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Abstract, Conclusion (line 19): It leaves out the scope the body states: “In this study”.
+  - The summary: “This study provides a developmental hierarchy as well as important information regarding growth in English‐speaking children's understanding of complex…”
+  - The body, in the Discussion (line 240): “**In this study**, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Abstract, WHAT THIS PAPER ADDS (line 25): It leaves out the scope the body states: “In this study”.
+  - The summary: “*What this paper adds to the existing knowledge* This is the first study to report on a large sample of English‐speaking children's understanding of complex syntactic structures between 5 and 9 years.”
+  - The body, in the Discussion (line 240): “**In this study**, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Conclusion (line 280): It leaves out the scope the body states: “In this study”.
+  - The summary: “This is the first study to report on a large sample of English‐speaking children's understanding, specifically of complex syntactic structures, between 5 and 9 years.”
+  - The body, in the Discussion (line 240): “**In this study**, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Conclusion (line 280): It leaves out the scope the body states: “In this study”.
+  - The summary: “…considerable growth in development between 5;06 and 7 years, suggesting that 7 years is an important milestone **in children**'s understanding of complex syntax.”
+  - The body, in the Discussion (line 240): “**In this study**, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the Abstract, Introduction (line 7): “The present study investigated English‐speaking 5–9 year olds’ (*n* = 600, normative sample) comprehension of relative, adverbial and complement clauses using…”
+  - The closest body sentence, in the Measures, The TECS‐E Complex Syntax Comprehension Task (line 117): “The Test of Complex Syntax‐Electronic (TECS‐E) was the assessment was used to test children's understanding.”
+- In the Abstract, Method (line 11): “Using an opt out protocol three groups of children were recruited from schools—a sample for whom we could ascertain test‐retest reliability (*n* = 122), a…”
+  - The closest body sentence, in the Method, Participants (line 89): “Three groups of participants were recruited—a main normative sample, a smaller sample for whom we could ascertain test‐retest reliability, and a further sample…”
+- In the Abstract, Method (line 11): “The main sample was reduced to 600, to ensure that the final sample accurately represented the population of the Republic of Ireland, with respect to sex, socio‐economic status and locale.”
+  - The closest body sentence, in the Method, Participants (line 97): “**TABLE 1** Standardisation, test‐retest and TECS‐E/TROG‐2 samples based on sex, geographical location and socio‐economic status.”
+- In the Abstract, Method (line 11): “Children completed the TECS‐E independently in groups within their pre/school classroom.”
+  - The closest body sentence, in the Method, Participants (line 95): “Finally, for the sample who completed both the TECS‐E and the TROG‐2, we aimed to recruit a minimum of 100 children.”
+- In the Abstract, Results (line 15): “Scores increased with age from 5–9 years with considerable growth in development between 5;06 and 7 years, suggesting that 7 years is an important milestone in…”
+  - The closest body sentence, in the Discussion (line 240): “In this study, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Abstract, Results (line 15): “Those from disadvantaged backgrounds scored significantly lower than those who were more affluent, until 7 years, and this was more marked in boys than in girls.”
+  - The closest body sentence, in the Discussion, Overall Impact of Sex and Socioeconomic Status (line 276): “We also note that the lower performance of boys compared to girls is more marked in children from disadvantaged backgrounds.”
+- In the Abstract, Conclusion (line 19): “This study provides a developmental hierarchy as well as important information regarding growth in English‐speaking children's understanding of complex…”
+  - The closest body sentence, in the Discussion (line 240): “In this study, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Abstract, WHAT THIS PAPER ADDS (line 25): “*What this paper adds to the existing knowledge* This is the first study to report on a large sample of English‐speaking children's understanding of complex syntactic structures between 5 and 9 years.” Strong words: first.
+  - The closest body sentence, in the Discussion (line 240): “In this study, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Abstract, WHAT THIS PAPER ADDS (line 25): “In addition, the assessment tool used (the TECS‐E) has been designed to reflect how children process language in everyday interactions, and to include…”
+  - The closest body sentence, in the Discussion (line 240): “In addition, we use an assessment tool designed to minimise the processing load for children and constructions that are reflective of what children say and hear in natural discourse.”
+- In the Conclusion (line 280): “This is the first study to report on a large sample of English‐speaking children's understanding, specifically of complex syntactic structures, between 5 and 9 years.” Strong words: first.
+  - The closest body sentence, in the Discussion (line 240): “In this study, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Conclusion (line 280): “While the TECS‐E does not include less prototypical examples of complex syntactic structures (such as although adverbials or whose relatives), those included…”
+  - The closest body sentence, in the Discussion (line 240): “The study is unique in that we report on a large dataset examining the three main families of complex syntactic constructions, which account for the majority…”
+- In the Conclusion (line 280): “The TECS‐E was designed to be used independently, to reflect how children process language in everyday interactions, and to include constructions that follow…”
+  - The closest body sentence, in the Discussion (line 240): “In addition, we use an assessment tool designed to minimise the processing load for children and constructions that are reflective of what children say and hear in natural discourse.”
+- In the Conclusion (line 282): “This study furnishes a reference dataset of the growth in typically developing children's understanding of complex sentences, indicating their most likely…”
+  - The closest body sentence, in the Discussion (line 240): “In this study, we examined English‐speaking children's understanding of complex syntax between 5 and 9 years.”
+- In the Conclusion (line 282): “In addition, the dataset provides a guide for clinicians regarding when they might expect differences between boys’ and girls’ understanding of complex…”
+  - The closest body sentence, in the Discussion, Overall Impact of Sex and Socioeconomic Status (line 274): “Our findings align with Huttenlocher et al. ([2002]), who also reported significantly poorer understanding of complex sentences in children living in social…”
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract, Method (line 11): “The TROG‐2 was administered individually.”
+- In the Abstract, WHAT THIS PAPER ADDS (line 23): “*What is already known on the subject* Complex sentences play a crucial role in children's language and literacy development.”
+- In the Abstract, WHAT THIS PAPER ADDS (line 23): “They become increasingly relevant as children progress through school, from both an academic and social perspective.”
+- In the Abstract, WHAT THIS PAPER ADDS (line 27): “This information can be used by clinicians to identify gaps in understanding and to guide the design and delivery of syntactic interventions.”
+- In the Conclusion (line 280): “The TECS‐E was found to be both internally and externally reliable.”
+- In the Conclusion (line 282): “The information can be used by clinicians to identify gaps in understanding and to guide the design and delivery of syntactic interventions.”
+

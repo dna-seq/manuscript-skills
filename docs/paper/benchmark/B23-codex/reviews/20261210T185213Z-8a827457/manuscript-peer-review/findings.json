@@ -1,0 +1,567 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Methods and reproducibility",
+      "section": "Results, Identification of stemness subtypes and Development and validation of the SRPI (23, 35–37)",
+      "quote": "Subsequently, 268 samples from the BLCA dataset were randomly selected",
+      "summary": "The internal test cohort may have contributed to feature discovery.",
+      "detail": "The statistics referee and skeptic read the draft as selecting subtypes and candidate features before the split. Survival appears in the Results account of cluster selection, which means outcomes could also have entered the upstream pipeline. (EV-1, EV-9, SK-1, SK-6) (EV-1, EV-9, SK-1, SK-6)",
+      "action": "Audit when each sample and its outcomes entered the pipeline. Evaluate a pipeline developed within the training partition if the internal test set contributed, or present the affected analysis as exploratory.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the affected internal analysis as exploratory if test data entered development.",
+        "Re-evaluate the entire pipeline using partitions untouched by preprocessing, feature selection or outcome-informed tuning."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The internal test cohort may have contributed to feature discovery."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Construction of SRPI and Data acquisition and processing and Results, Figure 4 (35–37, 77, 93)",
+      "quote": "Patients were classified into the low-risk group and the high-risk group based on the optimal cutoff value of 0.61078738.",
+      "summary": "Define and validate a fixed score across platforms.",
+      "detail": "The referees found that subtype status is named as a training outcome while the Results describe survival-based selection. The final fitting endpoint, expression scale, probe mapping, and derivation and reuse of the cutoff need a traceable specification. Cohort-specific tuning would change the interpretation of external validation. (EV-2, EV-3, EV-4, SK-2, SK-3, FP-3, FP-13) (EV-2, EV-3, EV-4, SK-2, SK-3, FP-3, FP-13)",
+      "action": "Give the endpoint and feature rule at each step, the nine signed weights and transformation, and the original cutoff selection method. Verify unchanged application to each independent cohort or present the results as cohort-specific associations.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the results as cohort-specific retrospective stratification if preprocessing or cutoffs were fitted separately.",
+        "Validate the locked score and threshold across the external cohorts with all transformations specified."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Define and validate a fixed score across platforms."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Claims and evidence",
+      "section": "Results, Development and validation of the SRPI (37)",
+      "quote": "the performance and robust prognostic value of the SRPI was also validated in two independent testing sets",
+      "summary": "Establish the score's added prognostic value.",
+      "detail": "The three referees credited directionally concordant external survival associations. The adjusted hazard model and risk-group separation leave open the improvement in held-out prediction over routine clinical information or the original stemness index, as well as the accuracy of absolute risk predictions. (EV-5, EV-6, SK-4, FP-2) (EV-5, EV-6, SK-4, FP-2)",
+      "action": "Retain the risk-group association at its observed scope, or compare the locked score and clinical baseline on matched patients with uncertainty, calibration and performance at the relevant time horizons.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Limit the prognostic conclusion to retrospective risk-group associations.",
+        "Test the added value of the fixed score over a clinical baseline in independent data and report calibration."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Establish the score's added prognostic value."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Claims and evidence",
+      "section": "Results, Correlation between the SRPI and immune profiles (45)",
+      "quote": "could help select the right patients for immunotherapy.",
+      "summary": "Treated-only cohorts do not establish differential checkpoint inhibitor benefit.",
+      "detail": "All three referees credited the observed associations with response in treated cohorts. The statistics referee flagged clinical case mix and response-evaluable denominators. A comparative treatment design is needed to tell whether benefit changes with the prognostic score. (EV-15, EV-16, SK-8, FP-1) (EV-15, EV-16, SK-8, FP-1)",
+      "action": "Describe response and survival among treated patients. For treatment selection, define an appropriate comparison, test the treatment-by-score interaction and report absolute effects with uncertainty.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "State the response and survival associations among patients who received checkpoint inhibitors.",
+        "Evaluate differential treatment benefit against an appropriate comparator before retaining the selection claim."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Treated-only cohorts do not establish differential checkpoint inhibitor benefit."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Claims and evidence",
+      "section": "Results, Identification of potential therapeutic agents and Figure 7 (53)",
+      "quote": "The inhibitory effect of dasatinib on high-risk cells was more significant than that on low-risk cells",
+      "summary": "One cell line per score group leaves dasatinib selectivity confounded.",
+      "detail": "All three referees found that RT4 and T24 determine both score group and cell-line identity in the focused comparison and the xenografts. The statistics referee asked for a direct treatment interaction and the score of 5637, the most sensitive line. A difference in statistical significance cannot establish a difference in treatment effect. (EV-23, EV-24, EV-33, SK-11, FP-7) (EV-23, EV-24, EV-33, SK-11, FP-7)",
+      "action": "Limit the conclusion to activity in the tested models or test a fixed score across authenticated independent models spanning the score range and estimate a treatment-by-score effect. A patient selection claim needs clinical evidence.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present dasatinib as a candidate with activity in the tested models.",
+        "Use multiple independent models or existing eligible lines to estimate a score-dependent drug effect."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One cell line per score group leaves dasatinib selectivity confounded."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Claims and evidence",
+      "section": "Abstract and Figure 5j–l and Results, Drug sensitivity (5, 45, 49)",
+      "quote": "were less sensitive to commonly used chemotherapeutic agents, FGFR inhibitors, and EGFR inhibitors.",
+      "summary": "Modeled sensitivity cannot establish resistance in patients.",
+      "detail": "The referees traced the drug-class results to predictions developed from cell-line data and applied to tumor expression. Shared expression inputs can make predictions and the prognostic score track one another, and a clinically selected molecular subgroup may differ from the full sample. (EV-18, SK-10, FP-6) (EV-18, SK-10, FP-6)",
+      "action": "Use prediction language throughout and identify the population and limitations for each drug class. Retain clinical resistance claims only with observed treatment outcomes.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Modeled sensitivity cannot establish resistance in patients."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Methods and reproducibility",
+      "section": "Results, Identification of stemness subtypes and Methods, Unsupervised consensus clustering (23, 89)",
+      "quote": "We then performed consensus clustering based on the 189 mRNAsi-related genes",
+      "summary": "Reconcile the inputs that defined the immune-differentiated subtypes.",
+      "detail": "The referees found that the Results cite 189 genes and the Methods cite 218 differentially expressed genes and 29 immune signatures. If those immune variables contributed to the labels, the later immune separation would be partly defined by the clustering procedure. (EV-8, SK-5, FP-4) (EV-8, SK-5, FP-4)",
+      "action": "Identify the actual input matrix and the timing of differential analysis. Show immune separation on features independent of label construction or describe it as a property of the way the labels were built.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reconcile the inputs that defined the immune-differentiated subtypes."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Claims and evidence",
+      "section": "Results, Stemness indices, subtype profiles and immune profiles (19, 25, 45)",
+      "quote": "mRNAsi was lower in the subtypes characterized by low tumor purity and high infiltration of stromal and immune cells",
+      "summary": "Clinical stage and bulk tumor composition can explain parts of the stemness signal.",
+      "detail": "The three referees identified measured differences in stage, grade, purity or known molecular subtypes and overlapping bulk transcript inputs. The survival, mutation burden and immune findings can reflect those properties, including differences in mutation detection and expression-based estimates of cell fractions. (EV-11, EV-13, EV-35, SK-7, SK-18, FP-5) (EV-11, EV-13, EV-35, SK-7, SK-18, FP-5)",
+      "action": "Describe unadjusted associations at their measured scope or show sensitivity analyses for relevant clinical factors, composition and established subtype.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the bulk tumor associations as exploratory.",
+        "Assess how the associations change after accounting for stage, grade, established subtype and tumor purity."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Clinical stage and bulk tumor composition can explain parts of the stemness signal."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Drug sensitivity analysis and Results, Identification of potential therapeutic agents (49, 115)",
+      "quote": "higher AUC values indicate lower sensitivity to treatment.",
+      "summary": "Establish what each drug model predicts.",
+      "detail": "The statistics referee and practitioner found that the text names half-maximal inhibitory concentrations as input and dose–response area as output without a mapping by library. The contrast numerator and response orientation determine which drugs pass the screen. (EV-19, FP-15) (EV-19, FP-15)",
+      "action": "Specify the endpoint, transformation, forecast target, fold-change numerator and direction for each resource and panel. Show the code or table that connects each candidate to these definitions.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Establish what each drug model predicts."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Methods and reproducibility",
+      "section": "Results, Identification of potential therapeutic agents and Figure 6 (49–51)",
+      "quote": "It was screened from all three datasets",
+      "summary": "Test the independence and stability of the three-library intersection.",
+      "detail": "The statistics referee and skeptic identified database-specific thresholds and possible shared cell lines, lineages and target tumor expression. Convergence can arise from correlated inputs or unstable selection. (EV-20, SK-12) (EV-20, SK-12)",
+      "action": "Report overlapping lines, threshold sensitivity and whether the result persists within bladder lineage or holdout sets. Describe the three analyses as screens producing a shared candidate if independence and robustness remain untested.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the overlap as an exploratory screen result.",
+        "Quantify overlap and threshold stability and assess recurrence within bladder lineage and across independent inputs."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Test the independence and stability of the three-library intersection."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Claims and evidence",
+      "section": "Results, Identification of potential therapeutic agents (51, 53)",
+      "quote": "A higher fold change value and a more significant correlation with OS indicated a greater potential for the candidate agent",
+      "summary": "Expression and survival correlations do not establish drug target dependence.",
+      "detail": "The statistics referee and practitioner distinguished total target abundance and prognosis from kinase activity or inhibition-specific response. Drug activity in the tested models leaves attribution to SRC family inhibition unresolved. (EV-21, FP-10) (EV-21, FP-10)",
+      "action": "Use expression and outcome correlations as candidate prioritization evidence and keep mechanism conditional on evidence linking target engagement and response.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Expression and survival correlations do not establish drug target dependence."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Claims and evidence",
+      "section": "Results, Figure 7d (53)",
+      "quote": "indicating a higher likelihood of benefitting from dasatinib for BC patients in Asia.",
+      "summary": "Remove the treatment-benefit inference from the race-category expression comparison.",
+      "detail": "The statistics referee and skeptic noted that the plot compares expression by recorded categories and supplies no dasatinib outcomes by group. Clinical case mix, tumor composition and site can also influence the apparent expression difference. (EV-22, SK-14) (EV-22, SK-14)",
+      "action": "Report the actual categories, group sizes and expression comparison and limit claims to measured differences.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Remove the treatment-benefit inference from the race-category expression comparison."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Animal experiments and Figure 7j (53, 135)",
+      "quote": "Once the tumors were palpable (volume about 80 mm^3^), mice were treated with dasatinib",
+      "summary": "Demonstrate interpretable treatment effects in the xenografts.",
+      "detail": "The statistics referee and skeptic could see that a vehicle group and approximate starting volume were specified. Counts, allocation and baseline balance by line, and the mouse-level analysis of weekly tumor volume are needed to judge the drug effect. (EV-25, SK-13) (EV-25, SK-13)",
+      "action": "Report allocation, starting tumor volumes, sample counts, attrition and effects with intervals using the mouse as the independent unit. Supply individual trajectory data and the analysis rule.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Demonstrate interpretable treatment effects in the xenografts."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Colony forming assay and BC cell lines and cell viability assay (123, 127)",
+      "quote": "Phosphate-buffered saline was used as a control.",
+      "summary": "Identify the matched vehicle control for the colony assay.",
+      "detail": "The statistics referee and practitioner identified an unspecified dasatinib stock solvent and final vehicle in the colony comparison. (EV-26, FP-8) (EV-26, FP-8)",
+      "action": "Specify the stock solvent and vehicle matching. If controls differed, reassess drug-specific clonogenic effects before attributing the result to dasatinib.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Identify the matched vehicle control for the colony assay."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "category": "Methods and reproducibility",
+      "section": "Methods, BC cell lines and cell viability assay and Results, Figure 7g (53, 123)",
+      "quote": "Transcriptome data of BC cell lines were obtained from four datasets",
+      "summary": "Document the link between line transcriptomes and assayed cultures.",
+      "detail": "The statistics referee noted that the four source datasets and their score reconciliation rule are missing, with conflicting supplement numbers in Methods and Results. (EV-29) (EV-29)",
+      "action": "Identify the data releases, provide scores by line and release, reconcile the supplement pointers and give the identity checks for the assayed lines from the study records.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Document the link between line transcriptomes and assayed cultures."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Methods and reproducibility",
+      "section": "Methods, Computation of stemness indices and Results, Development and validation of the SRPI (35, 81, 93)",
+      "quote": "the stemness index was determined by scaling the Spearman correlation coefficients to be between 0 and 1.",
+      "summary": "Supply the rules that govern the upstream score and feature selection.",
+      "detail": "The statistics referee found no clear reference weights or scaling population for the starting index. The correlation filter differs between signed and absolute forms and its tie-breaking rule is absent. The random-forest importance threshold lacks justification for the claimed gain in accuracy. (EV-30, EV-31, EV-32) (EV-30, EV-31, EV-32)",
+      "action": "Provide the reference weights, scaling set, correlation and retention rules, and the selection threshold rationale. Consider a sensitivity analysis against simpler pipelines if retaining the claimed gain.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Supply the rules that govern the upstream score and feature selection."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Numbers and statistics",
+      "section": "Results, Stemness indices and genomic patterns (19, 29)",
+      "quote": "Of the five stemness indices, the mRNA expression-based stemness index (mRNAsi) was significantly associated with the prognosis of BC",
+      "summary": "Account for screening across indices and genomic comparisons.",
+      "detail": "The statistics referee found that the paper names the winner of five survival comparisons and gives a nominal TP53 p value of 0.045 among several comparisons without showing which multiplicity correction applies. The integrity audit raised the same concern. (EV-10, EV-12) (EV-10, EV-12)",
+      "action": "Define test families, document the correction and report exploratory results at their appropriate scope.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Account for screening across indices and genomic comparisons."
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "category": "Numbers and statistics",
+      "section": "Methods, Construction of SRPI (93)",
+      "quote": "In the BLCA dataset, we randomly selected 268 samples at a ratio of 3:2",
+      "summary": "The reported split does not match the implied cohort size.",
+      "detail": "The statistics referee and integrity audit calculated that if the published counts share the same analysis population, 661 minus 165 and 93 gives 403, and 268 of 403 is about 66.5%. (EV-7) (EV-7)",
+      "action": "Reconcile the reported flow and link each count to its cohort, split and analysis.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The reported split does not match the implied cohort size."
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "category": "Figures and tables",
+      "section": "Results, Figure 5 (45)",
+      "quote": "Kaplan–Meier curve for overall survival (**h**) and progression-free survival (**i**) of the low-risk group and high-risk group in IMvigor210 cohort",
+      "summary": "Check the cohort assignments on Figure 5 survival panels.",
+      "detail": "The three referees identified an ambiguity in the legend. Panel f already names IMvigor210 overall survival, panel g switches to GSE176307 response, and h and i are then attributed to IMvigor210. The integrity report flags the same unresolved caption issue. (EV-17, SK-9, FP-12) (EV-17, SK-9, FP-12)",
+      "action": "Match the survival panels to the actual plots and confirm the cohort, outcome and count for each.",
+      "severity": "minor",
+      "stage": "writing",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Check the cohort assignments on Figure 5 survival panels."
+        }
+      ]
+    },
+    {
+      "id": "PR-20",
+      "category": "Claims and evidence",
+      "section": "Results, Figure 7i and Discussion (53)",
+      "quote": "did not affect cell apoptosis.",
+      "summary": "A nonsignificant apoptosis comparison leaves uncertainty about effect size.",
+      "detail": "The statistics referee found a nonsignificant result for one dose and time point. The observed estimate and its uncertainty govern what can be inferred about apoptosis. (EV-28) (EV-28)",
+      "action": "State the result at the tested dose and time and support it with the effect estimate and interval.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A nonsignificant apoptosis comparison leaves uncertainty about effect size."
+        }
+      ]
+    },
+    {
+      "id": "PR-21",
+      "category": "Claims and evidence",
+      "section": "Discussion, clinical biomarker interpretation and Introduction (9, 65)",
+      "quote": "which are easily detected clinically and therefore ideal biomarkers.",
+      "summary": "Specify the intended decision and the assay that would serve it.",
+      "detail": "The skeptic found that the route from individual proteins to a usable nine-transcript assay is unspecified, and the Introduction does not define the intended decision. The policy assessment found patient-treatment language that extends beyond the described use. (SK-16, SK-17) (SK-16, SK-17)",
+      "action": "Identify what the study actually measured and define the research setting. If retaining a clinical application, articulate the assay, decision and evidence required.",
+      "severity": "major",
+      "stage": "writing",
+      "owner": "manuscript-policy-fit",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Specify the intended decision and the assay that would serve it."
+        }
+      ]
+    },
+    {
+      "id": "PR-22",
+      "category": "References",
+      "section": "Results, Identification of potential therapeutic agents (53)",
+      "quote": "a phase II trial demonstrated the safety and effectiveness of dasatinib",
+      "summary": "The likely phase II reference supports feasibility and biological activity.",
+      "detail": "The practitioner questioned the efficacy characterization. The integrity check identified a likely source whose primary endpoint was feasibility, with 15 of 23 evaluable patients completing therapy without treatment-related dose-limiting toxicity. The study's authors judged clinical benefit in unselected patients unlikely. (FP-11) (FP-11)",
+      "action": "Confirm the intended reference and match the claim to the prespecified end point and results. [Hahn et al.](https://doi.org/10.1016/j.urolonc.2015.08.005)",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The likely phase II reference supports feasibility and biological activity."
+        }
+      ]
+    },
+    {
+      "id": "PR-23",
+      "category": "Claims and evidence",
+      "section": "Methods, Colony forming assay (127)",
+      "quote": "treated with 10 μM of dasatinib for 48 h",
+      "summary": "Establish the relevance of exposure to translational claims.",
+      "detail": "The practitioner questioned whether the fixed experimental exposure supports clinical extrapolation. The precise prescribing-information benchmark raised by the referee could not be verified within the allowed sources. (FP-14) (FP-14)",
+      "action": "Describe the measured model response at its actual exposure. For a translational claim, substantiate exposure relevance and show whether the effect persists across the relevant concentrations.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Establish the relevance of exposure to translational claims."
+        }
+      ]
+    },
+    {
+      "id": "PR-24",
+      "category": "Methods and reproducibility",
+      "section": "Results, immune profiles and molecular subtypes and Methods, Analysis of TIME (41, 45, 101)",
+      "quote": "the SRPI had a good classification ability comparable to the established classification systems",
+      "summary": "Define the comparison with established molecular classifiers.",
+      "detail": "The statistics referee found agreement with published subtype labels described as comparable classification without a comparison task or metric. (EV-34) (EV-34)",
+      "action": "Describe subtype enrichment as such unless a defined classification comparison with a metric supports the claim.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Define the comparison with established molecular classifiers."
+        }
+      ]
+    },
+    {
+      "id": "PR-26",
+      "category": "Methods and reproducibility",
+      "section": "Methods, cell assays (123–131)",
+      "quote": "Cell viability and dasatinib IC50 were measured using the Cell Counting Kit-8 assay",
+      "summary": "Identify the independent replicates in the cell assays.",
+      "detail": "The statistics referee could not distinguish independent cultures and runs from technical wells in the text. Variability among wells and variability among cultures answer different questions about the reproducibility of the drug effect. (EV-27) (EV-27)",
+      "action": "State the independent replicates, how technical replicates were combined and how dose-response precision was estimated.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Identify the independent replicates in the cell assays."
+        }
+      ]
+    },
+    {
+      "id": "PR-27",
+      "category": "Methods and reproducibility",
+      "section": "Results, immune profiles and Methods, Analysis of TIME (45, 101)",
+      "quote": "CIBERSORT, TIMER, quanTIseq, xCELL, mMCP, TIP",
+      "summary": "Reconcile the list and output scales of immune estimation methods.",
+      "detail": "The statistics referee found that Methods names EPIC where Results names TIP. The output type and settings are relevant when comparing fractions and expression-derived abundance scores. (EV-14) (EV-14)",
+      "action": "Identify the algorithms, output scales and settings actually used and reconcile the panel text.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reconcile the list and output scales of immune estimation methods."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "An apparent discrepancy with a later dasatinib apoptosis study.",
+      "why": "The available later record does not establish a pre-submission omission and provides no matched exposure comparison. The manuscript's interpretation of its own null result is addressed separately."
+    },
+    {
+      "summary": "Concern EV-36 was answered or its premise did not hold.",
+      "why": "The Results calls these responders predicted, and Methods identifies BLCA as a transcriptome-based TIDE analysis. The observed-response analysis is explicitly described separately for IMvigor210 and GSE176307."
+    },
+    {
+      "summary": "Concern SK-15 was answered or its premise did not hold.",
+      "why": "The Abstract identifies the contribution as construction and evaluation of the nine-gene score. The Introduction applies “novel” to that index, and the Discussion separately credits Malta et al. for the OCLR-based stemness indices."
+    },
+    {
+      "summary": "Concern SK-19 was answered or its premise did not hold.",
+      "why": "The manuscript says the study computed scores from the datasets’ transcriptome profiles. It does not say the dataset sources supplied the scores, and it reports no authentication linking those profiles to the experimental cultures."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Figure panels and supplementary methods and data.",
+      "why": "The supplied manuscript includes text and captions but no panel images, supplementary spreadsheets, code or data.",
+      "leaves_open": "Label reconciliation, assay quality, raw longitudinal results, all coefficients and independent reproduction of analyses."
+    },
+    {
+      "check": "Current journal reviewer form and desk rules.",
+      "why": "The journal was absent from the bundled venue catalogue and live policy pages were outside the benchmark sources.",
+      "leaves_open": "The journal's actual referee form and checklist, length and article-specific requirements."
+    },
+    {
+      "check": "Recent background works and clinical exposure label.",
+      "why": "The supplied topic leads were limited. Newer background papers were excluded as omission evidence. The prescribing information was not in the supplied materials.",
+      "leaves_open": "A verified comparison of experiment exposures with clinical tumor exposure and a comprehensive priority check."
+    }
+  ],
+  "changes": []
+}

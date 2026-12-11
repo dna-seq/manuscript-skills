@@ -1,0 +1,11 @@
+# Claims to check (each: the manuscript sentence, the cited work, the source file in sources/)
+
+K1. "Furthermore, these critical parameters were often insufficiently reported, as described previously [29], hindering reproducibility." (parameters = blood centrifugation speed, duration, number of steps). Source: sources/vanpaemel2024.txt
+K2. "In contrast to the random priming used by most protocols, the Reggiardo dataset employed an oligo-dT-based strategy [30]." (ref 30 cited for the oligo-dT strategy). Source: sources/ramskold2012.txt
+K3. "The observed differences in microbial sequence enrichment could stem from ... genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere [2],[24],[36]." Sources: sources/chen2022.txt (ref 2), sources/tao.txt (ref 24), sources/ju.txt (ref 36). Judge each source separately.
+K4. "its composition can be biased by experimental factors leading to cellular RNA contamination, as reported previously [1]." Source: sources/nesselbush.txt
+K5. "the cfRNA landscape was dominated by only six major cell types (platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils), all of them hematopoietic, consistent with previous findings [5],[39]." Sources: sources/larson.txt (ref 5), sources/vorperian.txt (ref 39). Judge each separately.
+K6. "This finding is consistent with recent studies linking platelet RNA contamination with centrifugation settings in cfRNA-Seq data [1]." Source: sources/nesselbush.txt
+K7. "We do not cover topics that have already been extensively evaluated by the exRNAQC consortium [11], such as blood collection tubes, RNA extraction kits, or small RNA profiling." Source: sources/exrnaqc2025.txt
+K8. "The in-silico removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination [2],[5],[24], is often impractical." Sources: sources/chen2022.txt (ref 2), sources/tao.txt (ref 24), sources/larson.txt (ref 5). Judge each separately.
+K9. "This is possibly attributable to the shorter effective fragment length ... of these libraries, a factor known to impair the software's classification accuracy [35]." (the software = Kraken2). Source: sources/wood2019_kraken2.txt. Search the whole source for any passage on read or fragment length and classification accuracy.

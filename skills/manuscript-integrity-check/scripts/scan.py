@@ -14,6 +14,13 @@ reported?) are the skill's job, not this script's.
     uv run --script scan.py PAPER.md --online --json out.json --md out.md
     uv run --script scan.py PAPER.md --references-only --online  # focused citation check
     uv run --script scan.py PAPER.md --final              # about to submit: end-stage items count too
+    uv run --script scan.py PAPER.md --online --json out.json --retry-unanswered out.json --json out.2.json
+
+With --online the references are looked up a few at a time, never more than one request at a time to one service
+(each with its own spacing: arXiv 3 s, NCBI 0.4 s, doi.org 1 s); a service that answers HTTP 429 is asked again after
+the wait it gives (Retry-After, at most a minute). The lookups that got no answer are listed at the end (stderr, and
+`unanswered` in the JSON); --retry-unanswered EARLIER.json keeps every answer that earlier run got and asks again only
+for those.
 
 The Markdown report groups findings by when the authors can act on them (fix now, then the writing, once the journal
 is chosen, before submission) and quotes each one in its section; reference details a registry settles are counted
@@ -37,7 +44,9 @@ import json
 import re
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import tomllib
 import unicodedata
 import urllib.parse
@@ -136,7 +145,8 @@ class Reference(BaseModel):
     # not_checked | resolved | mismatch | unresolved | retracted | concern | no_identifier | lookup_failed
     status: str = "not_checked"
     # Retraction checking with its source, so that an unchecked reference never reads as clean:
-    # retracted | concern | none_found (the registries asked hold no notice) | not_checked
+    # retracted | concern | none_found (the registries asked hold no notice) | not_checked | not_covered (a DataCite
+    # software or data record, a Zenodo, figshare or Dryad DOI: no retraction registry covers it)
     retraction: str = "not_checked"
     retraction_source: Optional[str] = None  # e.g. "crossref (retraction-watch)", "crossref+europepmc", "pubmed"
     retraction_notice: Optional[str] = None
@@ -158,6 +168,13 @@ class Reference(BaseModel):
     # For an entry read from a BibTeX file: the file's name and the entry's key (`line` is then the file's line).
     _bib_file: Optional[str] = PrivateAttr(default=None)
     _bib_key: Optional[str] = PrivateAttr(default=None)
+    _datacite_kind: Optional[str] = PrivateAttr(default=None)  # resourceTypeGeneral, when DataCite gave the record
+    # When the entry cites the record's first N authors and leaves out only the rest: (N, "et al." written or not).
+    _shortened: Optional[tuple[int, bool]] = PrivateAttr(default=None)
+    # The entry lists only some of the record's authors ("et al.", or fewer names): only the names it gives are
+    # compared, and the record's full list is never a correction to apply. `_only_cut`: that is the one difference.
+    _cut: bool = PrivateAttr(default=False)
+    _only_cut: bool = PrivateAttr(default=False)
     # For an entry of a reference list in the manuscript: the section its list sits in ("References").
     _list: Optional[str] = PrivateAttr(default=None)
     # A BibTeX entry's own journal, year, volume and pages, compared field by field with the record's.
@@ -186,6 +203,7 @@ class ReferenceReport(BaseModel):
     findings: list[Finding]
     references: list[Reference]
     inline_ids: list[InlineId] = []
+    unanswered: list[str] = []  # the online lookups that got no answer, to ask again with --retry-unanswered
 
 
 class Report(BaseModel):
@@ -199,6 +217,7 @@ class Report(BaseModel):
     ing_tails: int = 0
     final: bool = False  # the authors are about to submit: final-stage findings count in the verdict
     inline_ids: list[InlineId] = []
+    unanswered: list[str] = []  # the online lookups that got no answer, to ask again with --retry-unanswered
 
 
 # --------------------------------------------------------------------------------------------------
@@ -529,13 +548,17 @@ NUMERIC_CITE_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
 
 def _value_list(line: str, m: re.Match) -> bool:
     """A bracketed list of values, not citations: "[128, 128, 128]" (a number repeated), "[[7], [1], [1]]" (brackets
-    inside brackets), "size: [64, 64]" or "= [3, 4, 12]", such as crop sizes, never a citation of reference 128."""
+    inside brackets), "size: [64, 64]" or "= [3, 4, 12]", such as crop sizes, never a citation of reference 128;
+    "[0, 1]" (no reference is numbered 0) and an interval ("the range [1, 10]", "the [1, 5] interval")."""
     numbers = re.findall(r"\d+", m.group(1))
-    if len(numbers) != len(set(numbers)):
+    if len(numbers) != len(set(numbers)) or any(int(n) == 0 for n in numbers):  # no reference is numbered 0
         return True
     before = line[:m.start()]
     inside = before.count("[") > before.count("]")
-    return inside or before.rstrip().endswith((":", "=", "×"))
+    after = line[m.end():m.end() + 12].lower()
+    return (inside or before.rstrip().endswith((":", "=", "×"))
+            or bool(re.search(r"\b(?:range|interval|between|within)\s*$", before.lower()))
+            or after.lstrip().startswith(("range", "interval")))
 # Superscript numbers as citations, as guard.py reads them: "ageing<sup>2,3</sup>", "ageing.^4^"; never an exponent
 # ("R<sup>2</sup>", "cm^2^", "10<sup>-9</sup>"), which follows a short symbol or a digit.
 SUP_CITE_RE = re.compile(r"(?:(?<=[^\W\d_]{3})|(?<=[.,;:)\]\s]))(?:<sup>\s*(\d+(?:\s*[-–—,]\s*\d+)*)\s*</sup>"
@@ -1211,13 +1234,13 @@ def _abstract_metric_dump(lines: list[str]) -> list[Finding]:
 
 def _abstract_numbers(lines: list[str], ref_start: Optional[int]) -> list[Finding]:
     """Numbers stated in the abstract that never appear again in the body: check each by hand."""
-    start = next((i for i, l in enumerate(lines) if ABSTRACT_HEADING.search(l.strip())), None)
-    if start is None:
+    span = _abstract_span(lines)
+    if span is None:
         return []
-    end = next((i for i in range(start + 1, len(lines)) if HEADING.match(lines[i].strip())), len(lines))
+    end = span[1]
     body = "\n".join(lines[end:(ref_start or len(lines) + 1) - 1])
     out: list[Finding] = []
-    for i in range(start + 1, end):
+    for i in range(span[0], end):
         for m in NUMBER_RE.finditer(lines[i]):
             if m.group(1) not in body:
                 out.append(_with_quote(Finding(
@@ -1253,6 +1276,9 @@ def _author_year_citations(group: str, whole: bool = False) -> list[tuple[str, s
     return out
 
 
+UNICODE_HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u00ad": ""})
+
+
 def _name_words(name: str) -> list[str]:
     """A name's folded words without particles: 'van der Berg' -> ['berg'], 'Tandy-Connor' -> ['tandy', 'connor']."""
     return [w for w in _fold(name).split() if w not in NAME_PARTICLES]
@@ -1270,24 +1296,111 @@ NARRATIVE_CITE_RE = re.compile(rf"({_PARTICLES}{_CAP})(?:\s+(?:et\s+al\.?|(?:and
 TABLE_CITE_CUE = re.compile(r",\s*(?:19|20)\d{2}|\bet\s+al\b|&|\band\b")
 
 
+# A group of bracketed numbers inside one pair of brackets, as Markdown exports write numbered citations:
+# "[[11]]", "[[12], [13]]", "[[4]–[10]]" (a range), each number maybe a link "[[3]](#ref3)".
+CITE_GROUP_RE = re.compile(r"\[((?:\[\d+\](?:\([^)\s]*\))?\s*(?:[-–—,;]\s*)?)+)\]")
+# A range written across two brackets at the top level: "[4]-[10]", "[4]–[10]".
+CITE_RANGE_RE = re.compile(r"\[(\d+)\](?:\([^)\s]*\))?\s*[-–—]\s*\[(\d+)\]")
+MAX_RANGE = 200  # a span wider than this is no citation range
+
+
+def _numbers(spec: str) -> list[int]:
+    """'4-10, 12' as [4, ..., 10, 12]; a reversed or implausibly wide range counts its ends only."""
+    out: list[int] = []
+    for part in re.split(r"[,;\s]+", spec):
+        bounds = [int(x) for x in re.split(r"[-–—]", part) if x.strip().isdigit()]
+        if len(bounds) == 2 and 0 < bounds[1] - bounds[0] <= MAX_RANGE:
+            out += range(bounds[0], bounds[1] + 1)
+        else:
+            out += bounds
+    return out
+
+
+def numbered_citations(body: list[tuple[int, str]]) -> dict[int, tuple[int, str, int, int]]:
+    """Each reference number the text cites, with the first place it is cited (line, text, start, end): bracketed
+    numbers and ranges ("[3]", "[4-10]", "[4]-[10]", "[[12], [13]]", "[[4]–[10]]"), superscripts ("^4^",
+    "<sup>2,3</sup>"), never a bracketed list of values ("[128, 128]", "size: [64, 64]")."""
+    cited: dict[int, tuple[int, str, int, int]] = {}
+
+    def note(numbers: list[int], i: int, line: str, m: re.Match) -> None:
+        for n in numbers:
+            cited.setdefault(n, (i, line, m.start(), m.end()))
+
+    for i, line in body:
+        taken: list[tuple[int, int]] = []
+        for m in CITE_GROUP_RE.finditer(line):
+            spec = re.sub(r"\]\([^)\s]*\)", "]", m.group(1))
+            taken.append(m.span())
+            values = re.findall(r"\d+", spec)
+            if len(values) != len(set(values)) or "0" in values or line[:m.start()].rstrip().endswith((":", "=")):
+                continue  # "[[7], [1], [1]]", "= [[0], [1]]": nested values, not citations
+            note(_numbers(re.sub(r"[\[\]]", "", spec)), i, line, m)
+        for m in CITE_RANGE_RE.finditer(line):
+            if not any(a <= m.start() < b for a, b in taken):
+                note(_numbers(f"{m.group(1)}-{m.group(2)}"), i, line, m)
+                taken.append(m.span())
+        for m in [*NUMERIC_CITE_RE.finditer(line), *SUP_CITE_RE.finditer(line)]:
+            if any(a <= m.start() < b for a, b in taken):
+                continue
+            if m.re is NUMERIC_CITE_RE and _value_list(line, m):
+                continue
+            note(_numbers(m.group(1) or m.group(2)), i, line, m)
+    return cited
+
+
+def _entry_number(ref: Reference) -> Optional[int]:
+    m = re.match(r"\s*(?:\[(\d+)\]|(\d+)[.)])\s", ref.text)
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+def _numbered_list_findings(cited: dict[int, tuple[int, str, int, int]], refs: list[Reference]) -> list[Finding]:
+    """Numbered entries the text never cites, and citations to numbers the list lacks. The entries' own numbers
+    are read when every entry has one; otherwise the n-th entry is number n."""
+    numbers = [_entry_number(r) for r in refs]
+    entries = (dict(zip(numbers, refs)) if all(n is not None for n in numbers)
+               else {k: r for k, r in enumerate(refs, start=1)})
+    out: list[Finding] = []
+    missing = sorted(n for n in cited if n not in entries)
+    if missing:
+        i, line, start, end = cited[missing[0]]
+        shown = ", ".join(f"[{n}]" for n in missing[:10]) + (" and more" if len(missing) > 10 else "")
+        out.append(_with_quote(Finding(
+            check="citations", severity=Severity.major, line=i, excerpt=_excerpt(line, start, end),
+            message=f"The text cites {shown}, which the reference list lacks: it numbers "
+                    f"{min(entries)} to {max(entries)}" + ("" if len(entries) == max(entries) - min(entries) + 1
+                                                            else f" ({len(entries)} entries)") + ".",
+            why="A numbered citation that points to no entry leaves readers without its source.",
+            suggestion="Restore the missing entries, or renumber the citations."), line, start, end))
+    for n, ref in sorted(entries.items()):
+        if n not in cited:
+            out.append(_ref_finding(ref, Finding(
+                check="citations", severity=Severity.minor, line=ref.line, excerpt=ref.text[:100],
+                stage=Stage.writing.value,
+                message=f"Reference {n} is never cited in the text: no citation names [{n}] or a range that holds it.",
+                why="Most journals list only works the text cites, and an uncited entry is often a citation lost in "
+                    "editing.",
+                suggestion=f"Cite reference {n} where it supports a claim, or remove it and renumber.")))
+    return out
+
+
 def _citation_consistency(body: list[tuple[int, str]], refs: list[Reference]) -> list[Finding]:
     """In-text citations with no matching bibliography entry, and entries the text never cites."""
     if not refs:
         return []
     out: list[Finding] = []
     ref_tokens = [(_entry_tokens(r.text), r.text, _acronym(r.text), r) for r in refs]
-    numeric_max = 0
+    cited_numbers = numbered_citations(body)
+    # A numbered style: the text cites by number, and the list is numbered or as long as the numbers reach.
+    entry_numbers = [_entry_number(r) for r in refs]
+    numbered = bool(cited_numbers) and (any(n is not None for n in entry_numbers) or len(cited_numbers) >= 3)
+    if any(n is not None for n in entry_numbers) and entry_numbers != list(range(1, len(refs) + 1)):
+        numbered = False  # the list was not read as one entry per number: say only what the count shows
     cited_surnames: set[str] = set()
     narrative: set[str] = set()  # "Shenhar et al. (2025)": counts as citing once the text cites by author and year
     for i, line in body:
+        line = line.translate(UNICODE_HYPHENS)  # "Charbit‐Henrion" (U+2010) reads as "Charbit-Henrion"
         for m in NARRATIVE_CITE_RE.finditer(line):
             narrative |= set(_name_words(m.group(1)))
-        for m in [*NUMERIC_CITE_RE.finditer(line), *SUP_CITE_RE.finditer(line)]:
-            if m.re is NUMERIC_CITE_RE and _value_list(line, m):
-                continue
-            for part in re.split(r"[,\s]+", m.group(1) or m.group(2)):
-                bounds = [int(x) for x in re.split(r"[-–]", part) if x.strip().isdigit()]
-                numeric_max = max([numeric_max, *bounds])
         groups = [(g.group(1), g.start(), g.end(), False) for g in PAREN_GROUP_RE.finditer(line)]
         if line.lstrip().startswith("|"):  # a table's reference column: "| McLaren et al., 2016 |"
             groups += [(c.group(1), c.start(), c.end(), True)
@@ -1314,9 +1427,14 @@ def _citation_consistency(body: list[tuple[int, str]], refs: list[Reference]) ->
                                 f"and year.",
                         why="Readers cannot find the work it points to.",
                         suggestion="Add the entry, with its DOI, or correct the citation."), line, start, end))
-    if numeric_max > len(refs):
+    author_year = sum(1 for f in out if "in-text citation" in f.message) + len(cited_surnames)
+    if numbered and author_year >= len(set(cited_numbers)):
+        numbered = False  # the text cites by author and year; its few bracketed numbers are no citation style
+    if numbered:
+        return out + _numbered_list_findings(cited_numbers, refs)
+    if cited_numbers and max(cited_numbers) > len(refs):
         out.append(Finding(check="citations", severity=Severity.major,
-                           message=f"The text cites reference [{numeric_max}], but the bibliography has only "
+                           message=f"The text cites reference [{max(cited_numbers)}], but the bibliography has only "
                                    f"{len(refs)} entries.",
                            why="At least one numbered citation points to no entry, so readers cannot find its source.",
                            suggestion="Renumber the citations, or restore the missing entries."))
@@ -1388,11 +1506,53 @@ ARCHIVE_RE = re.compile(r"zenodo|10\.5281/|softwareheritage|swh:1:|figshare|10\.
                         re.IGNORECASE)
 
 
+LATEX_LEVEL = {"part": 0, "chapter": 0, "section": 1, "subsection": 2, "subsubsection": 3, "paragraph": 4}
+
+
+def _heading_level(line: str) -> Optional[int]:
+    """A heading's depth (# is 1, \\section 1, \\subsection 2), or None for a line that is no heading."""
+    s = line.strip()
+    m = re.match(r"^(#{1,6})\s", s)
+    if m:
+        return len(m.group(1))
+    m = re.match(r"^\\(part|chapter|(?:sub)*section|paragraph)\*?\{", s)
+    return LATEX_LEVEL.get(m.group(1), 3) if m else None
+
+
+# A label alone on its line in a structured abstract: "**Aim**", "__Methods.__", "\\textbf{Results}".
+ABSTRACT_LABEL_LINE = re.compile(r"^\s*(?:\*\*|__|\\textbf\s*\{)\s*(?P<label>[A-Z][A-Za-z ,&/-]{2,40}?)\s*[.:]?\s*"
+                                 r"(?:\*\*|__|\})\s*[.:]?\s*$")
+SENTENCE_END = re.compile(r"[.!?:;)\]\"\u201d\u2019*_}]\s*$")
+
+
 def _abstract_span(lines: list[str]) -> Optional[tuple[int, int]]:
+    """The Abstract's lines, from under its heading to the next heading at its own level or above: a structured
+    Abstract's parts under subheadings ("### Aim" under "## Abstract") are inside it. When it has parts under
+    subheadings or labels alone on their lines ("**Aim**"), a line after a part that is no sentence (a list of
+    spelled-out abbreviations, keywords) ends it."""
     start = next((i for i, l in enumerate(lines) if ABSTRACT_HEADING.search(l.strip())), None)
     if start is None:
         return None
-    end = next((i for i in range(start + 1, len(lines)) if HEADING.match(lines[i].strip())), len(lines))
+    if re.search(r"\\begin\{abstract\}", lines[start]):
+        end = next((i for i in range(start, len(lines)) if re.search(r"\\end\{abstract\}", lines[i])), len(lines))
+        return start + 1, end
+    level = _heading_level(lines[start]) or 1
+    end = len(lines)
+    subheadings = 0
+    for i in range(start + 1, len(lines)):
+        depth = _heading_level(lines[i])
+        if depth is not None:
+            if depth <= level:
+                end = i
+                break
+            subheadings += 1
+            continue
+        line = lines[i].strip()
+        if ABSTRACT_LABEL_LINE.match(line):
+            subheadings += 1
+        elif subheadings and line and not SENTENCE_END.search(line):
+            end = i
+            break
     return start + 1, end
 
 
@@ -1418,8 +1578,14 @@ def _abstract_parts(lines: list[str]) -> list[tuple[str, int]]:
     empty unless at least two parts are labelled."""
     parts: list[tuple[str, int]] = []
     for line in lines:
+        heading = MD_HEADING.match(line.strip())
+        alone = ABSTRACT_LABEL_LINE.match(line)
         m = ABSTRACT_PART.match(line)
-        if m:
+        if heading or alone:
+            parts.append(((heading or alone).group(2 if heading else "label").strip().strip("*_ .:"), 0))
+        elif re.match(r"^\s*\\(?:sub)+section\*?\{([^}]*)\}", line):
+            parts.append((re.match(r"^\s*\\(?:sub)+section\*?\{([^}]*)\}", line).group(1).strip(), 0))
+        elif m:
             parts.append((m.group("label").strip(), _count_words(line[m.end():])))
         elif parts:
             parts[-1] = (parts[-1][0], parts[-1][1] + _count_words(line))
@@ -1568,20 +1734,52 @@ def _similarity(title: str, entry: str) -> float:
 # One run asks each URL once, and spaces its requests to one host: doi.org 1 s, NCBI 0.4 s (under its three a
 # second without a key), a web page's host 0.5 s. The registries' own pacing (arXiv 3 s, the per-reference pause)
 # stays where it is.
-HOST_GAP = {"doi.org": 1.0, "eutils.ncbi.nlm.nih.gov": 0.4}
+HOST_GAP = {"doi.org": 1.0, "eutils.ncbi.nlm.nih.gov": 0.4, "export.arxiv.org": 3.1, "api.crossref.org": 0.1}
 API_HOSTS = {"api.crossref.org", "api.datacite.org", "export.arxiv.org", "www.ebi.ac.uk", "api.biorxiv.org",
              "www.medrxiv.org", "www.biorxiv.org", "arxiv.org"}
 _ASKED: dict[tuple, Optional[httpx.Response]] = {}
 _LAST_ASK: dict[str, float] = {}
+_HOST_LOCKS: dict[str, threading.Lock] = {}
+_LOCKS_GUARD = threading.Lock()
+LOOKUP_WORKERS = 6  # references looked up at once; each service still answers one request at a time
+MAX_RETRY_AFTER = 60.0  # the longest wait a 429's Retry-After is honoured for
+
+
+def _host(url: str) -> str:
+    return (urllib.parse.urlsplit(url).hostname or "").lower()
+
+
+def _host_lock(url: str) -> threading.Lock:
+    """One request at a time to one service, whichever thread asks."""
+    with _LOCKS_GUARD:
+        return _HOST_LOCKS.setdefault(_host(url), threading.Lock())
 
 
 def _space(url: str) -> None:
-    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    host = _host(url)
     gap = HOST_GAP.get(host, 0.0 if host in API_HOSTS else 0.5)
     last = _LAST_ASK.get(host)
     if gap and last is not None and time.monotonic() - last < gap:
         time.sleep(gap - (time.monotonic() - last))
     _LAST_ASK[host] = time.monotonic()
+
+
+def retry_after(r: httpx.Response, attempt: int) -> float:
+    """How long a service that answered 429 (or 503) asks us to wait: its Retry-After, in seconds or as a date, at most
+    MAX_RETRY_AFTER; else a doubling backoff."""
+    value = (r.headers.get("Retry-After") or "").strip()
+    if value:
+        try:
+            return min(max(float(value), 0.0), MAX_RETRY_AFTER)
+        except ValueError:
+            try:
+                from email.utils import parsedate_to_datetime
+                import datetime
+                when = parsedate_to_datetime(value)
+                return min(max((when - datetime.datetime.now(when.tzinfo)).total_seconds(), 0.0), MAX_RETRY_AFTER)
+            except (TypeError, ValueError):
+                pass
+    return float(2 ** attempt)
 
 
 def _get(client: httpx.Client, url: str, accept: Optional[str] = None, follow: bool = False,
@@ -1592,31 +1790,36 @@ def _get(client: httpx.Client, url: str, accept: Optional[str] = None, follow: b
     if key in _ASKED:
         return _ASKED[key]
     r = None
-    for attempt in range(3):
-        _space(url)
-        try:
-            r = client.get(url, params=params or None, headers={"Accept": accept} if accept else None,
-                           follow_redirects=follow)
-        except (httpx.HTTPError, httpx.InvalidURL, ValueError):  # an unparseable link is unanswered, never a crash
-            r = None
+    with _host_lock(url):  # the service's wait, a 429's included, holds back this thread's next request to it
+        if key in _ASKED:
+            return _ASKED[key]
+        for attempt in range(3):
+            _space(url)
+            try:
+                r = client.get(url, params=params or None, headers={"Accept": accept} if accept else None,
+                               follow_redirects=follow)
+            except (httpx.HTTPError, httpx.InvalidURL, ValueError):  # an unparseable link is unanswered, never a crash
+                r = None
+                break
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(retry_after(r, attempt) if r.status_code in (429, 503) else 2 ** attempt)
+                r = None
+                continue
             break
-        if r.status_code == 429 or r.status_code >= 500:
-            time.sleep(2 ** attempt)
-            r = None
-            continue
-        break
-    _ASKED[key] = r
+        _ASKED[key] = r
     return r
 
 
 def _head(client: httpx.Client, url: str, follow: bool = False) -> Optional[httpx.Response]:
     key = ("HEAD", url, None, follow, ())
     if key not in _ASKED:
-        _space(url)
-        try:
-            _ASKED[key] = client.head(url, follow_redirects=follow)
-        except (httpx.HTTPError, httpx.InvalidURL, ValueError):
-            _ASKED[key] = None
+        with _host_lock(url):
+            if key not in _ASKED:
+                _space(url)
+                try:
+                    _ASKED[key] = client.head(url, follow_redirects=follow)
+                except (httpx.HTTPError, httpx.InvalidURL, ValueError):
+                    _ASKED[key] = None
     return _ASKED[key]
 
 
@@ -1793,10 +1996,13 @@ def _compare_authors(ref: Reference, source: str) -> None:
         notes.append(f"{_names_listed(gaps)} {'is' if len(gaps) == 1 else 'are'} on the {source} record but not in "
                      f"the entry's author list.")
         level = "differs"
+    ref._cut = bool(ET_AL_RE.search(segment)) or last < len(people) - 1
     if not ET_AL_RE.search(segment) and last < len(people) - 1:
         notes.append(f"The entry names {len(matched)} of the record's {len(people)} authors and does not say "
                      f"'et al.'")
         level = "differs" if level == "differs" else "omits"
+    if not gaps and matched == list(range(len(matched))) and len(matched) < len(people):
+        ref._shortened = (len(matched), bool(ET_AL_RE.search(segment)))
     known: set[str] = set()
     for f, g in record:
         given_words = _fold(g).split()
@@ -1813,6 +2019,19 @@ def _compare_authors(ref: Reference, source: str) -> None:
     def given_run(place: int) -> list[int]:
         """The tokens that spell the given names of the author cited at `place`, in citation order."""
         run: list[int] = []
+        if surname_first and place != min(used):
+            # Only the first author inverted ("Fuchs, S. A., I. F. Schene, G. Kok, et al."): when a comma follows the
+            # surname and initials stand right before it, those initials are this author's, and what follows the
+            # comma is the next author's.
+            k = place + 1
+            direct = k < len(tokens) and not re.search(r"[,;&]|\band\b", segment[spans[place][3]:spans[k][2]],
+                                                         re.IGNORECASE)
+            k = place - 1
+            while not direct and k >= 0 and k not in used and not separated(k, k + 1):
+                run.insert(0, k)
+                k -= 1
+            if run:
+                return [k for k in run if not (tokens[k][1] in NAME_PARTICLES and tokens[k][0].islower())]
         if surname_first:
             k = place + 1
             if k < len(tokens) and k not in used and not separated(place, k, comma=False) \
@@ -1870,8 +2089,11 @@ def _compare_authors(ref: Reference, source: str) -> None:
                 and not (cited.startswith(record_given[0]) or record_given[0].startswith(cited)):
             notes.append(f"For {who}, the entry gives the given name {raw} and the record gives {shown.rstrip('.')}.")
             level = level if level != "consistent" else "initials"
+    if level != "omits" or len(notes) != 1:
+        ref._shortened = ref._shortened if level == "consistent" and not notes else None  # other differences too
     ref.author_check = {"consistent": "consistent", "omits": "differs", "initials": "differs"}.get(level, "differs")
     ref.author_notes = notes
+    ref._only_cut = level == "omits" and len(notes) == 1
     ref.author_severity = {"differs": "minor"}.get(level, "info") if ref.author_check == "differs" else None
 
 
@@ -1886,7 +2108,6 @@ RESTORED_RE = re.compile(r"\b(?:erroneously|mistakenly|accidentally|inadvertentl
 EUROPEPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 ARXIV_DOI_RE = re.compile(r"^10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
 RXIV_DOI_RE = re.compile(r"^10\.1101/(?:\d{4}\.\d{2}\.\d{2}\.)?\d{6,}(?:v\d+)?$")
-_ARXIV_LAST = [0.0]
 
 
 def _withdrawn(text: str) -> bool:
@@ -2161,6 +2382,7 @@ def _resolve_datacite(client: httpx.Client, ref: Reference) -> bool:
     ref.resolved_authors = [n for n in names if n][:200]
     ref.resolved_first_author = _split_author(ref.resolved_authors[0])[0] if ref.resolved_authors else None
     kind = ((attrs.get("types") or {}).get("resourceTypeGeneral") or "").lower()
+    ref._datacite_kind = kind or None
     ref.is_preprint = kind == "preprint"
     ref.status = "resolved"
     ref.lookup_notes.append(f"DataCite record ({kind or 'unknown type'}); DataCite carries no retraction notices.")
@@ -2210,10 +2432,7 @@ def _arxiv_error(entry: str, title: str) -> bool:
 
 
 def _resolve_arxiv(client: httpx.Client, ref: Reference) -> None:
-    wait = 3.1 - (time.monotonic() - _ARXIV_LAST[0])  # arXiv asks for 3 s between calls
-    if wait > 0:
-        time.sleep(wait)
-    _ARXIV_LAST[0] = time.monotonic()
+    # arXiv asks for 3 s between calls: HOST_GAP spaces them, one at a time, whichever thread asks.
     r = _get(client, "https://export.arxiv.org/api/query", id_list=ref.arxiv or "")
     if r is None or r.status_code != 200:
         ref.status = "lookup_failed"
@@ -2353,64 +2572,91 @@ def _first_author_keys(ref: Reference) -> set[str]:
     return {t for t in _fold(ref.resolved_first_author or "").split() if len(t) > 1}
 
 
+# Software and data archives whose DOIs DataCite registers; their records are no papers, and no retraction registry
+# covers them. A record whose DataCite type is a paper (a preprint or text on Zenodo) is still checked.
+DATA_ARCHIVE_PREFIXES = {"10.5281": "Zenodo", "10.6084": "figshare", "10.5061": "Dryad", "10.17605": "OSF",
+                         "10.7910": "Harvard Dataverse"}
+NOT_PAPERS = {"software", "dataset", "workflow", "model", "image", "audiovisual", "collection", "sound",
+              "physicalobject", "computationalnotebook", "instrument", "service", "interactiveresource"}
+
+
+def retraction_not_covered(ref: "Reference") -> bool:
+    """A DataCite software or data record (by its DataCite type, or by a data archive's DOI prefix when no type was
+    read): left out of the retraction check, which covers papers."""
+    if ref._datacite_kind:
+        return ref._datacite_kind in NOT_PAPERS
+    prefix = (ref.doi or "").split("/", 1)[0].lower()
+    return prefix in DATA_ARCHIVE_PREFIXES and ref.status not in ("retracted", "concern")
+
+
 TITLE_MATCH = 0.9  # a title this close to the record's names the same work, whoever the entry lists as authors
 
 
-def resolve_references(refs: list[Reference], search_unidentified: bool) -> None:
+def resolve_references(refs: list[Reference], search_unidentified: bool, workers: int = LOOKUP_WORKERS) -> None:
+    """Every reference looked up, a few at a time; each service still gets one request at a time (`_get`)."""
     _ASKED.clear()
     with httpx.Client(timeout=20, headers={"User-Agent": USER_AGENT}) as client:
-        for ref in refs:
-            arxiv_doi = ARXIV_DOI_RE.match(ref.doi or "")
-            if arxiv_doi and not ref.arxiv:
-                ref.arxiv = arxiv_doi.group(1)
-            first, route = None, None
-            if ref.doi and not arxiv_doi:
-                first, route = _resolve_doi(client, ref), "doi"
-            elif ref.pmid:
-                first, route = _resolve_pmid(client, ref), "pmid"
-            elif ref.arxiv:
-                _resolve_arxiv(client, ref)
-            elif search_unidentified:
-                _search_crossref(client, ref)
-            if route and ref.status in ("resolved", "retracted", "concern"):
-                _check_retraction(client, ref, first)
-            if ref.status == "unresolved" and search_unidentified:  # the entry's text leaves the machine
-                _title_candidate(client, ref)
-            # A BibTeX entry without an author field starts with its year: there is no list to compare.
-            names_authors = not re.match(r"\(?(?:19|20)\d{2}", ref.text.strip())
-            if ref.resolved_title:
-                ref.title_similarity = round(_similarity(ref.resolved_title, ref.text), 2)
-                if not names_authors and ref.resolved_authors:
-                    ref.lookup_notes.append("The entry names no author, so authors were not compared with the record.")
-                elif ref.resolved_first_author or ref.resolved_authors:
-                    keys = _first_author_keys(ref)
-                    ref.first_author_found = bool(keys) and bool(keys & _entry_tokens(ref.text))
-                # A title that does not match is a different work. A first author that does not match is a
-                # different work too when the title is only close, or absent; with the title as the record's it
-                # is a wrong author list, an author finding (RefChecker flags both). A mismatch outranks a
-                # retraction notice, which then belongs to the work the identifier points to, not the one cited.
-                untitled = ref._bib_file is not None and not ref.cited_title  # nothing to compare the title with
-                title_holds = not untitled and ref.title_similarity >= TITLE_MATCH
-                if ref.status in ("resolved", "retracted", "concern") and (
-                        (ref.title_similarity < 0.6 and not untitled)
-                        or (ref.first_author_found is False and not title_holds)):
-                    ref.status = "mismatch"
-                if untitled:
-                    ref.title_check = "no_title"
-                elif ref.cited_title and ref.status in ("resolved", "retracted", "concern"):
-                    same = _strict_title(ref.cited_title) == _strict_title(ref.resolved_title)
-                    ref.title_check = "same" if same else "differs"
-                if ref.status in ("resolved", "retracted", "concern") and ref.resolved_authors and names_authors:
-                    _compare_authors(ref, _record_source(ref))
-                if ref.first_author_found is False and ref.status in ("resolved", "retracted", "concern") \
-                        and ref.author_check != "differs":
-                    first = ref.resolved_first_author or _split_author(ref.resolved_authors[0])[0]
-                    ref.author_check, ref.author_severity = "differs", "minor"
-                    ref.author_notes = [f"The record's first author, {first}, is not in the entry."] + ref.author_notes
-            ref.other_id_checks = [_check_other_id(client, ref, other) for other in ref.other_ids]
-            if ref.url:
-                ref.url_status = _url_status(client, ref.url)
-            time.sleep(0.35)  # NCBI allows 3 req/s without a key; Crossref asks for politeness
+        if workers < 2 or len(refs) < 2:
+            for ref in refs:
+                _resolve_one(client, ref, search_unidentified)
+            return
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(lambda ref: _resolve_one(client, ref, search_unidentified), refs))
+
+
+def _resolve_one(client: httpx.Client, ref: Reference, search_unidentified: bool) -> None:
+    arxiv_doi = ARXIV_DOI_RE.match(ref.doi or "")
+    if arxiv_doi and not ref.arxiv:
+        ref.arxiv = arxiv_doi.group(1)
+    first, route = None, None
+    if ref.doi and not arxiv_doi:
+        first, route = _resolve_doi(client, ref), "doi"
+    elif ref.pmid:
+        first, route = _resolve_pmid(client, ref), "pmid"
+    elif ref.arxiv:
+        _resolve_arxiv(client, ref)
+    elif search_unidentified:
+        _search_crossref(client, ref)
+    if ref.doi and retraction_not_covered(ref):
+        ref.retraction, ref.retraction_source = "not_covered", "DataCite software or data record"
+    elif route and ref.status in ("resolved", "retracted", "concern"):
+        _check_retraction(client, ref, first)
+    if ref.status == "unresolved" and search_unidentified:  # the entry's text leaves the machine
+        _title_candidate(client, ref)
+    # A BibTeX entry without an author field starts with its year: there is no list to compare.
+    names_authors = not re.match(r"\(?(?:19|20)\d{2}", ref.text.strip())
+    if ref.resolved_title:
+        ref.title_similarity = round(_similarity(ref.resolved_title, ref.text), 2)
+        if not names_authors and ref.resolved_authors:
+            ref.lookup_notes.append("The entry names no author, so authors were not compared with the record.")
+        elif ref.resolved_first_author or ref.resolved_authors:
+            keys = _first_author_keys(ref)
+            ref.first_author_found = bool(keys) and bool(keys & _entry_tokens(ref.text))
+        # A title that does not match is a different work. A first author that does not match is a
+        # different work too when the title is only close, or absent; with the title as the record's it
+        # is a wrong author list, an author finding (RefChecker flags both). A mismatch outranks a
+        # retraction notice, which then belongs to the work the identifier points to, not the one cited.
+        untitled = ref._bib_file is not None and not ref.cited_title  # nothing to compare the title with
+        title_holds = not untitled and ref.title_similarity >= TITLE_MATCH
+        if ref.status in ("resolved", "retracted", "concern") and (
+                (ref.title_similarity < 0.6 and not untitled)
+                or (ref.first_author_found is False and not title_holds)):
+            ref.status = "mismatch"
+        if untitled:
+            ref.title_check = "no_title"
+        elif ref.cited_title and ref.status in ("resolved", "retracted", "concern"):
+            same = _strict_title(ref.cited_title) == _strict_title(ref.resolved_title)
+            ref.title_check = "same" if same else "differs"
+        if ref.status in ("resolved", "retracted", "concern") and ref.resolved_authors and names_authors:
+            _compare_authors(ref, _record_source(ref))
+        if ref.first_author_found is False and ref.status in ("resolved", "retracted", "concern") \
+                and ref.author_check != "differs":
+            first = ref.resolved_first_author or _split_author(ref.resolved_authors[0])[0]
+            ref.author_check, ref.author_severity = "differs", "minor"
+            ref.author_notes = [f"The record's first author, {first}, is not in the entry."] + ref.author_notes
+    ref.other_id_checks = [_check_other_id(client, ref, other) for other in ref.other_ids]
+    if ref.url:
+        ref.url_status = _url_status(client, ref.url)
 
 
 def _fetched(title: str) -> str:
@@ -2705,10 +2951,47 @@ REPAIR_ACTION = {
 }
 
 
+CUT_LIST_REPAIR = (" The entry lists only some of the authors, so only the names it gives are corrected, in their "
+                   "place; the shortened list stays shortened.")
+
+
+SHORTENED_SHARE = 0.5  # most of the entries whose record has more authors than the style keeps
+
+
+def shortened_style(refs: list[Reference]) -> Optional[Finding]:
+    """When most entries cut their author lists the same way (the first N authors, with or without "et al."), that
+    is the list's style, said once: the entries cut that way are no longer offered an author repair each."""
+    cut = [r for r in refs if r._shortened]
+    if len(cut) < 3:
+        return None
+    counts = Counter(r._shortened for r in cut)
+    (keep, et_al), n = counts.most_common(1)[0]
+    longer = [r for r in refs if r.author_check != "not_compared" and len(r.resolved_authors) > keep]
+    if n < 3 or n < SHORTENED_SHARE * len(longer):
+        return None
+    styled = [r for r in cut if r._shortened == (keep, et_al)]
+    for r in styled:
+        r.author_check, r.author_notes, r.author_severity = "consistent", [], None
+        r.lookup_notes.append(f"The entry keeps the first {keep} author{'s' if keep > 1 else ''}, the reference "
+                              "list's style.")
+    how = (f"names the first {keep} author{'s' if keep > 1 else ''} and then 'et al.'" if et_al else
+           f"names at most {keep} author{'s' if keep > 1 else ''}, without 'et al.'")
+    return Finding(check="references", severity=Severity.info, section="References",
+                   message=f"The reference list shortens author lists the same way: {len(styled)} of the "
+                           f"{len(longer)} entries whose record has more authors {how}. That is read as the list's "
+                           "style, so those entries are offered no author repair.",
+                   why="A journal's reference style decides how many authors to list; it is not an error per entry.",
+                   suggestion="Check the chosen journal's reference style once" + (
+                       "; most styles that shorten a list write 'et al.' after the names kept." if not et_al else "."))
+
+
 def _reference_findings(refs: list[Reference], online: bool = False, unidentified: str = "strict") -> list[Finding]:
     """Findings per reference. `unidentified="strict"` (the default) never lets an entry with no identifier pass:
     a Crossref match is a candidate to confirm, at least minor; "lax" lets a close match fall to info."""
     out: list[Finding] = []
+    style = shortened_style(refs) if online else None
+    if style:
+        out.append(style)
 
     def add(ref: Reference, severity: Severity, message: str, suggestion: str, why: str = "",
             stage: Stage = Stage.now, repair: str = "", kind: str = "") -> None:
@@ -2944,17 +3227,37 @@ def _reference_findings(refs: list[Reference], online: bool = False, unidentifie
                 f"The entry names no author (no author field could be read), so its authors were not compared with "
                 f"the record, which lists {len(ref.resolved_authors)}.",
                 suggestion="Add the author list from the record, or check the entry's author field.")
-        if ref.author_check == "differs" and ref.status not in ("unresolved", "mismatch"):
+        if ref.author_check == "differs" and ref.status not in ("unresolved", "mismatch") and ref._only_cut:
+            # Stopping short is the reference style's choice: the record's full list is no correction to apply.
+            add(ref, Severity.info,
+                f"The entry names the first authors of the {_record_source(ref)} record and stops without 'et al.'. "
+                + " ".join(ref.author_notes),
+                suggestion="Add 'et al.' after the last author named, or list as many authors as the journal's "
+                           "reference style asks. The names the entry gives agree with the record, so they stay.",
+                stage=Stage.journal)
+        elif ref.author_check == "differs" and ref.status not in ("unresolved", "mismatch"):
             # Settled from the registries, never handed to the authors: a list two registries agree on is a
             # counted repair; where they disagree it stays, counted as unverified.
             how = _author_confirmation(ref)
             add(ref, Severity(ref.author_severity or "minor"),
                 f"The author list differs from the {_record_source(ref)} record. " + " ".join(ref.author_notes)
                 + repaired(ref, how),
-                suggestion=REPAIR_ACTION[how] + " Registries cut lists short and spell names differently (initials, "
-                           "transliteration, particles), so this is a metadata repair, not evidence of fabrication.",
+                suggestion=REPAIR_ACTION[how] + (CUT_LIST_REPAIR if ref._cut else "")
+                + " Registries cut lists short and spell names differently (initials, "
+                  "transliteration, particles), so this is a metadata repair, not evidence of fabrication.",
                 stage=Stage.journal, repair=how, kind="author list")
     if online:
+        archived = [r for r in refs if r.retraction == "not_covered"]
+        if archived:
+            named = ", ".join(doi_url(r.doi) for r in archived[:8]) + (f" and {len(archived) - 8} more"
+                                                                    if len(archived) > 8 else "")
+            out.append(Finding(check="references", severity=Severity.info, section="References",
+                               message=f"{len(archived)} software or data "
+                                       f"{'record was' if len(archived) == 1 else 'records were'} left out of the "
+                                       f"retraction check ({named}): retraction registries cover papers, not "
+                                       "DataCite's software and data records (Zenodo, figshare, Dryad).",
+                               why="Nothing to fix; said once so the entries do not read as unchecked.",
+                               suggestion="Nothing to do, unless one of them is a paper deposited there."))
         unchecked = [r for r in refs if r.retraction == "not_checked" and r.status not in ("unresolved", "not_checked")]
         if unchecked:
             named = [f"“{_quote(r.text, width=60)[0]}” (line {r.line})" for r in unchecked[:12]]
@@ -3185,7 +3488,8 @@ def _undated_findings(prose: list[tuple[int, str]]) -> list[Finding]:
 
 
 def check_references(path: Path, online: bool, search_unidentified: bool,
-                     sections: Optional[list[str]] = None, unidentified: str = "strict") -> ReferenceReport:
+                     sections: Optional[list[str]] = None, unidentified: str = "strict",
+                     earlier: Optional[dict] = None) -> ReferenceReport:
     """Identity and citation consistency only, shared by focused checks and full audits."""
     _ASKED.clear()  # one run, one cache: never an answer from an earlier run in the same process
     raw = path.read_text(encoding="utf-8")
@@ -3293,20 +3597,23 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
         findings.append(Finding(check="references", severity=Severity.major, section="References",
                                 message="No bibliography entries could be read, so the references were not checked.",
                                 suggestion="Check how the bibliography is written, and read the entries by hand."))
-    if online and refs:
-        resolve_references(refs, search_unidentified)
+    to_ask, inline_to_ask = carry_answers(refs, inline, earlier) if earlier else (refs, inline)
+    if online and to_ask:
+        resolve_references(to_ask, search_unidentified)
     findings += _reference_findings(refs, online, unidentified)
     if online and inline:
-        resolve_inline(inline)
+        if inline_to_ask:
+            resolve_inline(inline_to_ask)
         findings += _inline_findings(inline)
     _place(findings, lines, sections)
     order = {s: i for i, s in enumerate(Severity)}
     findings.sort(key=lambda f: (order[f.severity], f.line or 0))
-    return ReferenceReport(path=str(path), online=online, findings=findings, references=refs, inline_ids=inline)
+    return ReferenceReport(path=str(path), online=online, findings=findings, references=refs, inline_ids=inline,
+                           unanswered=unanswered_lookups(refs, inline) if online else [])
 
 
 def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[str] = None,
-         git: bool = False, final: bool = False, unidentified: str = "strict") -> Report:
+         git: bool = False, final: bool = False, unidentified: str = "strict", earlier: Optional[dict] = None) -> Report:
     VOCAB_SOURCES.update({"kobak2025_r>=2": _kobak_words(), "juzek_ward2025": JUZEK_WARD,
                           "wikipedia_aivocab": WIKIPEDIA_AIVOCAB})
     raw = path.read_text(encoding="utf-8")
@@ -3362,7 +3669,7 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
     findings += _abstract_metric_dump(lines)
     findings += _percentages(body_lines)
 
-    reference_report = check_references(path, online, search_unidentified, sections, unidentified)
+    reference_report = check_references(path, online, search_unidentified, sections, unidentified, earlier)
     refs = reference_report.references
     findings += reference_report.findings
     if git:
@@ -3414,7 +3721,59 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
     findings.sort(key=lambda f: (order[f.severity], f.line or 0))
     return Report(path=str(path), words=n_words, abstract_words=abstract_words, findings=findings, references=refs,
                   vocabulary_per_1000_words=densities, top_vocabulary=top, ing_tails=ing_tails, final=final,
-                  inline_ids=reference_report.inline_ids)
+                  inline_ids=reference_report.inline_ids, unanswered=reference_report.unanswered)
+
+
+def ref_unanswered(ref: Reference) -> list[str]:
+    """What of one reference's lookups got no answer: its identifier, a further identifier, its url field."""
+    out = []
+    ident = ref.doi and f"doi:{ref.doi}" or ref.pmid and f"pmid:{ref.pmid}" or ref.arxiv and f"arXiv:{ref.arxiv}" or ""
+    if ref.status == "lookup_failed":
+        out.append(f"line {ref.line}: {ident or 'the entry'} ({' '.join(ref.lookup_notes) or 'no answer'})")
+    out += [f"line {ref.line}: {c.get('id')} (a further identifier)" for c in ref.other_id_checks
+            if c.get("state") == "unknown"]
+    if ref.url_status and ref.url_status.startswith("unknown"):
+        out.append(f"line {ref.line}: {ref.url} ({ref.url_status})")
+    return out
+
+
+def unanswered_lookups(references: list[Reference], inline: list[InlineId]) -> list[str]:
+    """Each online lookup that got no answer, said so a person (or --retry-unanswered) can ask again."""
+    return [u for r in references for u in ref_unanswered(r)] + [
+        f"line {i.line}: {i.id} ({i.detail or 'no answer'})" for i in inline if i.state == "unknown"]
+
+
+def carry_answers(refs: list[Reference], inline: list[InlineId], earlier: dict) -> tuple[list[Reference], list[InlineId]]:
+    """Copy each answer an earlier run's JSON holds onto this run's entries (the same entry text, the same inline
+    identifier) and return what is left to ask: the entries and identifiers it had no answer for, or did not have."""
+    before = {(r.get("text"), r.get("line")): r for r in earlier.get("references") or [] if isinstance(r, dict)}
+    by_text = {r.get("text"): r for r in earlier.get("references") or [] if isinstance(r, dict)}
+    left: list[Reference] = []
+    for ref in refs:
+        old = before.get((ref.text, ref.line)) or by_text.get(ref.text)
+        if old is None:
+            left.append(ref)
+            continue
+        try:
+            known = Reference.model_validate(old)
+        except ValueError:
+            left.append(ref)
+            continue
+        if known.status == "not_checked" or ref_unanswered(known):
+            left.append(ref)
+            continue
+        for name in Reference.model_fields:
+            if name not in ("line", "text"):
+                setattr(ref, name, getattr(known, name))
+    seen = {(i.get("kind"), i.get("id")): i for i in earlier.get("inline_ids") or [] if isinstance(i, dict)}
+    rest: list[InlineId] = []
+    for item in inline:
+        old = seen.get((item.kind, item.id))
+        if old and old.get("state") not in ("unknown", "not_checked", None):
+            item.state, item.title, item.detail = old["state"], old.get("title"), old.get("detail", "")
+        else:
+            rest.append(item)
+    return left, rest
 
 
 def unchecked_lookups(references: list[Reference], inline: list[InlineId]) -> int:
@@ -3721,8 +4080,60 @@ def _inline_section(items: list[InlineId]) -> list[str]:
     return out
 
 
-def references_to_markdown(report: ReferenceReport) -> str:
-    """The focused reference check: what manuscript-reference-check's Step 1 reports to the authors."""
+def _action_summary(findings: list[Finding], companion: Optional[str]) -> list[str]:
+    """The short list a long report opens with: per group, how many findings and how serious; the findings about
+    single reference entries counted apart when they are listed in the companion file."""
+    out = ["## What needs action", ""]
+    listed = [f for f in findings if not f.repair]
+    if not listed:
+        return out + ["Nothing: no finding is listed.", ""]
+    for stage in Stage:
+        members = [f for f in listed if (f.stage or Stage.now.value) == stage.value]
+        if not members:
+            continue
+        here = [f for f in members if not (companion and f._entry)]
+        apart = len(members) - len(here)
+        counts = Counter(f.severity for f in members)
+        tiers = _names_listed([f"{counts[s]} {SEVERITY_LEAD[s].lower()}" for s in Severity if counts[s]], len(counts))
+        line = f"- {STAGE_TITLES[stage]}: {_plural(len(members), 'finding')} ({tiers})"
+        if apart:
+            line += (f"; {apart} of them {'is' if apart == 1 else 'are'} about single reference entries, listed in "
+                     f"{companion}")
+        out.append(line + ".")
+    repairs = sum(1 for f in findings if f.repair)
+    if repairs:
+        out.append(f"- {_plural(repairs, 'reference detail')} the registries settle, counted under “Corrected, or ready "
+                   f"to apply”{', each listed in ' + companion if companion else ''}.")
+    return out + [""]
+
+
+def references_companion(report: "Report | ReferenceReport", name: str) -> str:
+    """The per-reference detail a long report leaves out: the findings about single entries, the corrections one by
+    one, and the table of each entry as checked."""
+    out = [f"# References of {Path(report.path).name}, entry by entry", "",
+           f"The detail behind {name}: each finding about one reference entry, each correction, and each entry as "
+           "checked.", ""]
+    entries = [f for f in report.findings if f._entry and not f.repair]
+    if entries:
+        out += [SEVERITY_KEY, ""] + _stage_lines(entries)
+    out += _repair_lines(report.findings)
+    if any(r.status != "not_checked" for r in report.references):
+        out += ["## Each reference as checked", ""] + _reference_rows(report.references)
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def _repair_lead(findings: list[Finding], companion: str) -> list[str]:
+    lines = _repair_lines(findings)
+    if not lines:
+        return []
+    cut = lines.index("<details><summary>The corrections, one per entry</summary>")
+    return lines[:cut] + [f"Each correction is listed in {companion}.", ""]
+
+
+def references_to_markdown(report: ReferenceReport, companion: Optional[str] = None) -> str:
+    """The focused reference check: what manuscript-reference-check's Step 1 reports to the authors. With
+    `companion` (a file name), the findings about single entries, the corrections one by one and the table of
+    entries go to that file (references_companion) and the report opens with what needs action."""
     out = [f"# Reference check of {Path(report.path).name}", "",
            f"The reference list has {_plural(len(report.references), 'entry', 'entries')}. This check compares each "
            "entry with its registry record (Crossref, DataCite, PubMed or arXiv) by title and authors, then by "
@@ -3733,12 +4144,14 @@ def references_to_markdown(report: ReferenceReport) -> str:
         out += ["", "It ran offline, so whether each entry is the work it names, and whether it was retracted, was "
                     "not assessed (offline mode). A run with the online lookups checks the identifiers."]
     listed = [f for f in report.findings if not f.repair]
+    if companion:
+        out[1:1] = ["", *_action_summary(report.findings, companion)[:-1]]
     out += ["", SEVERITY_KEY if listed else "The check found no problem in the entries and citations.", ""]
-    out += _stage_lines(report.findings)
-    out += _repair_lines(report.findings)
+    out += _stage_lines([f for f in report.findings if not (companion and f._entry)])
+    out += _repair_lead(report.findings, companion) if companion else _repair_lines(report.findings)
     if report.online and report.references:
         out += ["## What the retraction search covered", "", _retraction_coverage(report.references), ""]
-    if report.references:
+    if report.references and not companion:
         out += ["## Each entry as checked", ""] + _reference_rows(report.references)
     out += _inline_section(report.inline_ids)
     return "\n".join(out).rstrip("\n") + "\n"
@@ -3779,7 +4192,10 @@ def _vocabulary_sentence(report: Report) -> str:
                    report.ing_tails else "")
 
 
-def to_markdown(report: Report) -> str:
+def to_markdown(report: Report, companion: Optional[str] = None) -> str:
+    """The scan's report. With `companion` (a file name), the findings about single reference entries, the
+    corrections one by one and the table of references go to that file (references_companion), so the report
+    stays short enough to read whole; it opens with what needs action either way."""
     counted = counted_findings(report.findings, report.final)
     later = _clusters([f for f in report.findings if f.stage == Stage.final.value])  # as listed: repeats are one item
     if report.final:
@@ -3797,12 +4213,13 @@ def to_markdown(report: Report) -> str:
            "interfaces, placeholders, required statements, numbers that disagree with their counts, citations and "
            "references, length limits, and wording that screeners count. It reports and never rewrites. Whether a "
            "claim is calibrated, or a denominator reported, is left to the full review.", "",
-           f"**Readiness:** {_verdict(counted)}", "", mode, "", size + " " + _vocabulary_sentence(report), ""]
+           f"**Readiness:** {_verdict(counted)}", "", *_action_summary(report.findings, companion),
+           mode, "", size + " " + _vocabulary_sentence(report), ""]
     if any(not f.repair for f in report.findings):
         out += [SEVERITY_KEY, ""]
-    out += _stage_lines(report.findings)
-    out += _repair_lines(report.findings)
-    if any(r.status != "not_checked" for r in report.references):
+    out += _stage_lines([f for f in report.findings if not (companion and f._entry)])
+    out += _repair_lead(report.findings, companion) if companion else _repair_lines(report.findings)
+    if any(r.status != "not_checked" for r in report.references) and not companion:
         out += ["## Each reference as checked", ""] + _reference_rows(report.references)
     out += _inline_section(report.inline_ids)
     return "\n".join(out).rstrip("\n") + "\n"
@@ -3818,7 +4235,9 @@ def main(
                                                            "resolve; --no-search-unidentified keeps reference "
                                                            "text on this machine")] = True,
     json_out: Annotated[Optional[Path], typer.Option("--json", help="Write the full report as JSON")] = None,
-    md_out: Annotated[Optional[Path], typer.Option("--md", help="Write the Markdown report here (default: stdout)")] = None,
+    md_out: Annotated[Optional[Path], typer.Option("--md", help="Write the Markdown report here (default: stdout); "
+                                                                 "the per-reference detail goes beside it, to "
+                                                                 "STEM.references.md")] = None,
     venue: Annotated[Optional[str], typer.Option(help="Venue key from references/venues.yaml")] = None,
     git: Annotated[bool, typer.Option(help="Only when the authors ask: count commits touching the file that carry an AI "
                                             "co-author trailer (informational; trailers often mark automation)")] = False,
@@ -3827,6 +4246,9 @@ def main(
     unidentified: Annotated[str, typer.Option(help="strict: an entry with no identifier never passes, a Crossref "
                                                    "match is a candidate to confirm (at least minor); lax: a close "
                                                    "match falls to info")] = "strict",
+    retry_unanswered: Annotated[Optional[Path], typer.Option(exists=True, dir_okay=False,
+                                help="An earlier run's --json: keep every answer it got and, with --online, ask "
+                                     "again only for the lookups that got none")] = None,
 ) -> None:
     """Exit 0 no blocker and every lookup answered (major and minor findings may remain), 1 a blocker, 3 (with
     --online) no blocker but a lookup that did not answer, so the run cannot be called clean; 2 usage."""
@@ -3838,24 +4260,35 @@ def main(
                 pass
     if unidentified not in ("strict", "lax"):
         raise typer.BadParameter("--unidentified takes strict or lax")
+    earlier = None
+    if retry_unanswered:
+        if not online:
+            raise typer.BadParameter("--retry-unanswered asks again online: add --online")
+        try:
+            earlier = json.loads(retry_unanswered.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise typer.BadParameter(f"{retry_unanswered} is not a scan's JSON: {exc}") from exc
+    companion = md_out.with_name(md_out.stem + ".references.md") if md_out else None
     if references_only:
         if venue or git:
             raise typer.BadParameter("--references-only cannot be combined with --venue or --git")
-        report = check_references(path, online, search_unidentified, unidentified=unidentified)
-        md = references_to_markdown(report)
+        report = check_references(path, online, search_unidentified, unidentified=unidentified, earlier=earlier)
+        md = references_to_markdown(report, companion.name if companion else None)
         counted = report.findings
     else:
         known = yaml.safe_load(VENUES_YAML.read_text(encoding="utf-8"))["venues"]
         if venue and venue not in known:
             raise typer.BadParameter(f"unknown venue {venue!r}; known: {', '.join(sorted(known))}")
-        report = scan(path, online, search_unidentified, venue, git, final, unidentified)
-        md = to_markdown(report)
+        report = scan(path, online, search_unidentified, venue, git, final, unidentified, earlier)
+        md = to_markdown(report, companion.name if companion else None)
         counted = counted_findings(report.findings, final)
     if json_out:
         json_out.write_text(report.model_dump_json(indent=2), encoding="utf-8")
     if md_out:
         md_out.write_text(md, encoding="utf-8")
-        typer.echo(f"wrote {md_out}")
+        assert companion is not None
+        companion.write_text(references_companion(report, md_out.name), encoding="utf-8")
+        typer.echo(f"wrote {md_out} and, entry by entry, {companion}")
     else:
         typer.echo(md)
     if any(f.severity == Severity.blocker for f in counted):
@@ -3863,7 +4296,11 @@ def main(
     unchecked = unchecked_lookups(report.references, report.inline_ids) if online else 0
     if unchecked:
         typer.echo(f"{_plural(unchecked, 'online lookup')} did not answer, so the run cannot be called clean "
-                   f"(exit code 3).", err=True)
+                   f"(exit code 3):", err=True)
+        for line in unanswered_lookups(report.references, report.inline_ids):
+            typer.echo(f"  - {line}", err=True)
+        if json_out:
+            typer.echo(f"Ask again for these only: add --retry-unanswered {json_out} (and a new --json).", err=True)
     raise typer.Exit(code=3 if unchecked else 0)
 
 

@@ -34,11 +34,38 @@ if args == ["--version"]:
     sys.exit(0)
 prompt = sys.stdin.read()
 with open(os.environ["FAKE_LOG"], "a") as log:
+    home = os.environ.get("CODEX_HOME") or ""
     log.write(json.dumps({{"cli": name, "argv": args, "cwd": os.getcwd(), "prompt": prompt,
-                          "claudecode": os.environ.get("CLAUDECODE")}}) + "\\n")
+                          "claudecode": os.environ.get("CLAUDECODE"), "codex_home": home,
+                          "auth": Path(home, "auth.json").read_text() if Path(home, "auth.json").is_file() else None}}) + "\\n")
 mode = os.environ.get("FAKE_MODE", "ok")
+if name == "codex" and mode == "erofs":
+    sys.stderr.write("starting\\nError: app-server initialization failed: Read-only file system (os error 30): "
+                     "/home/someone/.codex/sessions\\n")
+    sys.exit(1)
+if name == "codex" and mode == "nested":
+    sys.stderr.write("ERROR codex_core::exec: error building bubblewrap command: app-server socket directory must be a "
+                     "user-owned directory with mode 0700\\n")
+    Path(args[args.index("-o") + 1]).write_text("I could not read the workspace.")
+    print(json.dumps({{"type": "turn.completed", "usage": {{"input_tokens": 5}}}}))
+    sys.exit(0)
+if name == "codex" and mode == "refresh":
+    Path(home, "auth.json").write_text('{{"tokens": "SECRET-FRESH"}}')
 if mode == "sleep":
     time.sleep(60)
+if mode == "limit":
+    if name == "claude":
+        print(json.dumps({{"type": "result", "subtype": "success", "is_error": True, "api_error_status": 429,
+                          "result": "You've hit your 5-hour limit \u00b7 resets 9:50pm (Europe/Berlin)"}}))
+    elif name == "codex":
+        inner = json.dumps({{"error": {{"type": "usage_limit_reached", "message": "You've hit your usage limit.",
+                                      "resets_in_seconds": 1800}}}})
+        print(json.dumps({{"type": "turn.failed", "error": {{"message": inner}}}}))
+    else:
+        sys.stderr.write(json.dumps({{"error": {{"code": 429, "status": "RESOURCE_EXHAUSTED",
+                                                "message": "Quota exceeded. Please retry in 30s.",
+                                                "details": [{{"retryDelay": "30s"}}]}}}}))
+    sys.exit(1)
 if mode == "ok" and prompt.startswith("Reply with the single word READY") is False:
     Path("findings.json").write_text("[]")
     Path("notes").mkdir(exist_ok=True)
@@ -268,3 +295,99 @@ def test_only_the_route_settings_a_cli_reads_are_named(monkeypatch) -> None:
     assert models.sign_in("claude")["route_settings_kept"] == ["ANTHROPIC_BASE_URL"]
     monkeypatch.setenv("OPENAI_BASE_URL", "https://proxy.example.org")
     assert models.sign_in("codex")["route_settings_kept"] == ["OPENAI_BASE_URL"]
+
+
+def test_a_codex_seat_gets_a_state_directory_of_its_own_with_the_sign_in(fakes, tmp_path, monkeypatch) -> None:
+    home = tmp_path / "codex-home"
+    (home / "auth.json").write_text('{"tokens": "SECRET-OLD"}', encoding="utf-8")
+    workspace, brief = seat(tmp_path)
+    monkeypatch.setenv("FAKE_MODE", "refresh")
+    result = runner.invoke(models.app, ["run", "codex", "--workspace", str(workspace), "--brief", str(brief)])
+    assert result.exit_code == 0, result.output
+    [call] = calls(fakes)
+    state = Path(call["codex_home"])
+    assert state != home and call["auth"] == '{"tokens": "SECRET-OLD"}'
+    assert not state.exists() and not state.is_relative_to(workspace)  # beside the copy, deleted with it
+    assert (home / "auth.json").read_text() == '{"tokens": "SECRET-FRESH"}'  # a refreshed sign-in goes back
+    record = json.loads((workspace / "seat-run.json").read_text())
+    assert record["codex_state"]["sign_in_copied"] == ["auth.json"] and "SECRET" not in json.dumps(record)
+    assert not (workspace / "codex-home").exists() and not (workspace / "auth.json").exists()
+    # --shared-state starts it with the authors' Codex home as it is.
+    other, brief2 = seat(tmp_path, "ws2")
+    monkeypatch.setenv("FAKE_MODE", "ok")
+    assert runner.invoke(models.app, ["run", "codex", "--workspace", str(other), "--brief", str(brief2),
+                                      "--shared-state"]).exit_code == 0
+    assert calls(fakes)[-1]["codex_home"] == str(home)
+
+
+def test_a_failed_check_shows_the_clis_error_output_and_names_a_read_only_state_directory(fakes, monkeypatch) -> None:
+    monkeypatch.setenv("FAKE_MODE", "erofs")
+    result = runner.invoke(models.app, ["check", "codex", "--json"])
+    assert result.exit_code == 1
+    data = json.loads(result.output)
+    assert "read-only file system (OS error 30, EROFS) at /home/someone/.codex/sessions" in data["error"]
+    assert any("os error 30" in line for line in data["stderr_tail"])
+    text = runner.invoke(models.app, ["check", "codex"]).output
+    assert "Its error output:" in text and "app-server initialization failed" in text
+    assert "Codex gave no final message." in text  # the CLI's own words are kept beside the cause
+
+
+def test_a_seat_that_answers_but_writes_none_of_its_files_failed_and_says_why(fakes, tmp_path, monkeypatch) -> None:
+    workspace = tmp_path / "seat"
+    workspace.mkdir()
+    (workspace / "paper.md").write_text("A paper.", encoding="utf-8")
+    brief = tmp_path / "brief.md"
+    brief.write_text(f"Work only from the files in {workspace}.", encoding="utf-8")
+    monkeypatch.setenv("FAKE_MODE", "nested")
+    result = runner.invoke(models.app, ["run", "codex", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "criteria.md", "--expect", "findings.json", "--json"])
+    assert result.exit_code == 1, result.output
+    record = json.loads((workspace / "seat-run.json").read_text(encoding="utf-8"))
+    assert record["status"] == "failed" and "criteria.md, findings.json" in record["error"]
+    assert "own sandbox could not start inside the host's sandbox" in record["error"]
+    seen = [json.loads(line) for line in fakes.read_text().splitlines()]
+    home = Path(seen[-1]["codex_home"])
+    assert seen[-1]["codex_home"] and not home.exists()  # private, and gone after the run
+
+
+def test_a_private_codex_home_and_its_temp_folder_are_the_users_alone(tmp_path) -> None:
+    models.private_codex_home(tmp_path / "state")
+    assert (tmp_path / "state").stat().st_mode & 0o777 == 0o700
+    assert (tmp_path / "state" / "tmp").stat().st_mode & 0o777 == 0o700
+    env = models.environment("codex", tmp_path / "state")
+    assert env["TMPDIR"] == str(tmp_path / "state" / "tmp")
+
+
+@pytest.mark.parametrize("cli, reset", [("claude", "9:50pm (Europe/Berlin)"), ("codex", "in 1800 seconds"),
+                                        ("gemini", "30s")])
+def test_a_seat_stopped_by_the_usage_limit_is_limited_with_its_reset_time(fakes, tmp_path, monkeypatch, cli: str,
+                                                                            reset: str) -> None:
+    monkeypatch.setenv("FAKE_MODE", "limit")
+    workspace, brief = seat(tmp_path)
+    result = runner.invoke(models.app, ["run", cli, "--workspace", str(workspace), "--brief", str(brief)])
+    assert result.exit_code == 4, result.output  # distinct from a failure (1) and a timeout (3)
+    record = json.loads((workspace / "seat-run.json").read_text())
+    assert record["status"] == "limited" and reset in record["limit"]["reset"]
+    assert "Wait until the limit resets" in result.output
+    assert result.output.rstrip().endswith(f"Seat finished: limited ({workspace.name})")
+
+
+def test_a_failure_that_names_a_number_429_is_no_usage_limit() -> None:
+    assert models.usage_limit("I reviewed 429 papers within the word limit") is None
+    assert models.usage_limit("Not logged in") is None
+    assert models.usage_limit("HTTP 429 Too Many Requests")["reset"] is None
+
+
+def test_inside_a_codex_session_a_codex_seat_starts_without_a_sandbox_of_its_own(fakes, tmp_path, monkeypatch) -> None:
+    assert models.codex_sandbox() == "workspace-write"
+    monkeypatch.setenv("CODEX_THREAD_ID", "t-outer")
+    assert models.codex_sandbox() == "danger-full-access"
+    workspace = tmp_path / "seat"
+    workspace.mkdir()
+    brief = tmp_path / "brief.md"
+    brief.write_text(f"Work only from the files in {workspace}.", encoding="utf-8")
+    result = runner.invoke(models.app, ["run", "codex", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "findings.json", "--json"])
+    assert result.exit_code == 0, result.output
+    record = json.loads((workspace / "seat-run.json").read_text(encoding="utf-8"))
+    assert "danger-full-access" in record["command"] and record["write_isolation"].startswith("by the host's Codex")

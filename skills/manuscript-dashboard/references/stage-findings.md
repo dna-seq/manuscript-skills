@@ -50,10 +50,14 @@ the next attempt (`findings.2.json`), never in a registered file.
 Write each finding once: `uv run --script ../manuscript-dashboard/scripts/stage_findings.py ITEMS.yaml --run RUN
 --skill SKILL --paper PAPER.md [--head HEAD.md] [--tail TAIL.md]` writes the report's list of findings (by stage,
 another check's points apart, what was set aside and not checked) and `findings.json` from one items file, each
-record's evidence the report's line that states it, and refuses a quote the manuscript lacks before writing; never
-write a generator of your own for this. A long list goes in several items files of about ten findings each
-(`items-1.yaml items-2.yaml ...`, read in order), since one file written in a single call can run past what an agent
-may write at once. The report's other prose goes in the head
+record's evidence the report's line that states it. Before it writes anything it runs `stage_check.py`'s refusals on
+the drafted records and report, the ones `runs.py finish` would raise (a quote the manuscript lacks or of fewer than
+three words, a finding handed to this stage with no answer, a comprehension finding below minor, ...), and names each;
+never write a generator of your own for this. Build the items file one finding at a time with `stage_findings.py add
+ITEMS.yaml --skill SKILL --paper PAPER.md --id ... --summary ... --detail ... --action ... --quote ... --severity ...
+--stage ...` (`--looked-in` for an absence, `--decision --option ...`, `--merge`, `--owner`, `--category`,
+`--section`): each finding is checked as it is added and refused on the spot, so a long list is many short commands.
+Several items files written whole (`items-1.yaml items-2.yaml ...`, read in order) work too. The report's other prose goes in the head
 and the tail.
 
 ## Rules
@@ -101,7 +105,9 @@ and the tail.
   "ST-C2"], "why": "required for declined"}`. `stage_check.py` refuses to let the owner finish while a finding
   handed to it in a findings.json already written has no answer, and `stage_check.py RUN --handoffs` lists every
   unanswered one in the run. "Left to the story stage" in a report's prose, with no `owner`, is a hand-off nobody
-  receives.
+  receives. A stage still writing puts the answers in its items file (`answers:`); a stage already written answers
+  with `stage_findings.py answer --run RUN --skill SKILL --id PE-3 --answer done --record ST-4` (or an items file's
+  `answers:`), which writes its next findings.json with the answers added and its findings as they stand.
 - `stage` follows [Order the work by when it can be done](../../manuscript-integrity-check/references/author-priorities.md#order-the-work-by-when-it-can-be-done):
   `now` (the science and the evidence), `writing`, `journal` (depends on the chosen journal), `final`
   (archives, declarations, versions: before submission only).

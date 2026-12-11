@@ -1,0 +1,19 @@
+{
+  "given": "doi:10.1007/978-1-4939-7493-1_12",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "The full text is in PubMed Central (PMC5895181), but neither Europe PMC's API nor NCBI's returned it (a scanned article, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+  "free_urls": [
+    "https://europepmc.org/article/PMC/PMC5895181",
+    "https://europepmc.org/articles/PMC5895181",
+    "https://europepmc.org/articles/PMC5895181?pdf=render",
+    "https://doi.org/10.1007/978-1-4939-7493-1_12"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

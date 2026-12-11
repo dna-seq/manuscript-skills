@@ -1,0 +1,413 @@
+{
+  "groups": {
+    "Separate centre initiation, centre continuation and known outside-only treatment": {
+      "findings": [
+        "EV-1",
+        "EV-2",
+        "SK-3",
+        "FP-1"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "Show the age-restricted risk set behind 97% continuation": {
+      "findings": [
+        "SK-1"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "Reconcile age thresholds and numerators in the age-restricted tables": {
+      "findings": [
+        "EV-4",
+        "SK-4"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "Account for differential follow-up when comparing discontinuation by birth-assigned group": {
+      "findings": [
+        "EV-11",
+        "SK-5"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "Define chart-recorded discontinuation and identity change as separate outcomes": {
+      "findings": [
+        "EV-9",
+        "SK-7",
+        "FP-7"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "The 2018 peak cannot establish an emerging rise in reidentification": {
+      "findings": [
+        "EV-10",
+        "SK-6",
+        "FP-10"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "Referral-year treatment fractions have unequal opportunity to accrue": {
+      "findings": [
+        "EV-5",
+        "SK-10",
+        "FP-5"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "The charted pretreatment outcome does not establish identity persistence": {
+      "findings": [
+        "EV-8",
+        "SK-12",
+        "FP-9"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "Birth-assigned-group treatment contrasts mix receipt with opportunity": {
+      "findings": [
+        "EV-12",
+        "SK-9",
+        "FP-6"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    "International puberty-suppression percentages use different referral and eligibility populations": {
+      "findings": [
+        "EV-13",
+        "SK-8",
+        "FP-4"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "Dutch 98% and Finnish 7.9% measure different hormone outcomes": {
+      "findings": [
+        "EV-14",
+        "FP-3",
+        "FP-8"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "Do not infer puberty suppression effects on identity from treatment sequence": {
+      "findings": [
+        "SK-2"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "The 22% is a centre-discharge category for attendees": {
+      "findings": [
+        "EV-7"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "The flow diagram and supplement are needed to verify discharge trajectories": {
+      "findings": [
+        "EV-6"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "final",
+      "route": "author-required",
+      "cost": "unknown"
+    },
+    "Report deaths as a crude cumulative proportion": {
+      "findings": [
+        "EV-15",
+        "SK-13",
+        "FP-11"
+      ],
+      "severity": "major",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "Service pathways can motivate follow-up without establishing its clinical effect": {
+      "findings": [
+        "EV-16",
+        "SK-14"
+      ],
+      "severity": "optional",
+      "triage": "misread-risk",
+      "stage": "writing",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    "The additional Dutch GAHT benchmark concerns a different pathway": {
+      "findings": [
+        "EV-17",
+        "FP-12"
+      ],
+      "severity": "optional",
+      "triage": "substance",
+      "stage": "now",
+      "route": "fixable-in-text",
+      "cost": "text"
+    }
+  },
+  "findings": {
+    "EV-1": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Were the other 40 counted in the 783, and what are the mutually exclusive counts for first initiation at NCGI, outside initiation with or without OUS continuation, and no known initiation?"
+    },
+    "EV-2": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Which date supplies initiation age for the nine transfers, and what are the frequency and age distribution for first starts at OUS?"
+    },
+    "EV-3": {
+      "verdict": "refuted",
+      "verdict_evidence": "The defender showed that the exact 97% appears in Abstract Results only. Use SK-1 for the omitted age restriction and unequal opportunity, which remain valid."
+    },
+    "EV-4": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "What attained-age convention was used, and how many recipients in each GAHT and external genital surgery row met the corresponding cutoff-age restriction?"
+    },
+    "EV-5": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Age and pubertal-stage composition, comparable observation time, and the chance to receive GnRHa before the pubertal window closed are unaccounted for in the practice interpretation."
+    },
+    "EV-6": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The mutually exclusive attendee counts and discharge-reason breakdown cannot be reconciled or checked from the supplied text because the figure image and appendix are unavailable."
+    },
+    "EV-7": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The opening Discussion summary generalizes to all referrals without reporting the total in the broader NCGI-untreated category, including nonattendees and patients still under assessment."
+    },
+    "EV-8": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "What evidence and observation window establish pretreatment identity status for attendees, and can the documented fraction support the persistence or social-transition inference?"
+    },
+    "EV-9": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "What dated chart evidence was needed for a stop or an identity assignment, and how were temporary pauses, restarts or uncertain current identity handled?"
+    },
+    "EV-10": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Is there any increase in return to birth-assigned gender when identity-related events are separated and treatment-year cohorts are observed for comparable durations?"
+    },
+    "EV-11": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Post-GAHT observation and completeness by birth-assigned group are unreported, so the absence of recorded AMAB cases cannot establish a difference in discontinuation risk."
+    },
+    "EV-12": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Do the group contrasts persist at comparable age, eligibility and follow-up, and what evidence supports the proposed clinical or preference explanations?"
+    },
+    "EV-13": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "No attendee-based comparison with shared eligibility, calendar period and observation time establishes whether the difference reflects prescribing practice."
+    },
+    "EV-14": {
+      "verdict": "confirmed",
+      "triage": "substance"
+    },
+    "EV-15": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The reported figures provide no common observation period, person-time or age basis for comparing Norwegian and Finnish mortality."
+    },
+    "EV-16": {
+      "verdict": "confirmed",
+      "triage": "misread-risk",
+      "concern": "What evidence supports the stated necessity of follow-up and support, or any preference among clinical approaches, given the absence of comparative patient outcomes?"
+    },
+    "EV-17": {
+      "verdict": "confirmed",
+      "triage": "misread-risk",
+      "concern": "The 32.2% denominator and a Norwegian estimate using the same age and prior-treatment rules are missing."
+    },
+    "SK-1": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Time eligible, treatment status of the other eligible patients and independent verification of starts are unreported."
+    },
+    "SK-2": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Without comparable baseline identity and treatment intentions or repeated identity measurements, the progression count cannot distinguish selection from an effect of GnRHa on identity."
+    },
+    "SK-3": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Which unique patients make up the 783 and the discontinuation source population, and were the 40 other outside initiators included?"
+    },
+    "SK-4": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "How was age 16 handled in the tables, and can each GAHT event numerator be verified against the age rule at cutoff?"
+    },
+    "SK-5": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Could differential observation explain the all-AFAB pattern, and how completely were stops captured after discharge in each group?"
+    },
+    "SK-6": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The manuscript does not provide identity-change counts by treatment year at comparable follow-up, or their uncertainty, to support an emerging rise."
+    },
+    "SK-7": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Was each stop and subsequent identity supported by explicit chart evidence, and how were pauses, restarts, ambiguous identity and agreement on the eleven core cases assessed?"
+    },
+    "SK-8": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Do the cohorts differ in age, pubertal stage, eligibility or observation time enough to account for the difference before invoking a difference in prescribing?"
+    },
+    "SK-9": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The GnRHa and GAHT contrasts have no common risk sets for age, pubertal eligibility, referral period and follow-up, and do not establish clinical preference or developmental mechanisms."
+    },
+    "SK-10": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "There is no corresponding GnRHa comparison at a common time since referral or within comparable age or pubertal-stage groups."
+    },
+    "SK-11": {
+      "verdict": "refuted",
+      "verdict_evidence": "The detailed Results explicitly define NCGI discharge and restrict it to attendees. EV-7 captures the broader Discussion wording and the report retains the abstract wording as a misread risk."
+    },
+    "SK-12": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The coding evidence, number of unknown identity outcomes and effect of re-referral coding on the 62 events are unreported, leaving the persistence and social-transition interpretations unresolved."
+    },
+    "SK-13": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The rate terminology and Finnish juxtaposition leave the estimates without a shared time origin, follow-up horizon or comparable population."
+    },
+    "SK-14": {
+      "verdict": "confirmed",
+      "triage": "misread-risk",
+      "concern": "The study does not establish which patients need long-term follow-up or support, for how long, or how different follow-up strategies affect outcomes."
+    },
+    "SK-15": {
+      "verdict": "refuted",
+      "verdict_evidence": "Detailed Results disclose nine outside starters with onsite continuation. EV-2 retains the first-dose date and the inconsistency of using centre initiation as the label."
+    },
+    "FP-1": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "How many unique patients initiated at each location, with or without subsequent OUS treatment, and what is the denominator for any-site documented initiation?"
+    },
+    "FP-2": {
+      "verdict": "refuted",
+      "verdict_evidence": "The defender showed that the Conclusion is qualitative. The exact percentage and missing risk set are in Abstract Results, already retained under SK-1."
+    },
+    "FP-3": {
+      "verdict": "confirmed",
+      "triage": "substance"
+    },
+    "FP-4": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Were the countries and birth-assigned groups comparable in attendance, pubertal eligibility and observation before drawing inferences about prescribing caution or the relative emphasis on blocking masculine puberty?"
+    },
+    "FP-5": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "How much of the GnRHa difference reflects unequal time to assessment or differing age and pubertal eligibility at referral, before attributing any change to prescribing practice?"
+    },
+    "FP-6": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Which events met the age rule, and does the difference persist at comparable ages, time eligible and referral eras?"
+    },
+    "FP-7": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The criteria and dates for a stop, treatment status at last contact, and rules for pauses or later restarts remain unspecified."
+    },
+    "FP-8": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "The Finnish percentage cannot quantify Norwegian under-ascertainment without comparable entry criteria, observation time and definitions of discontinuation."
+    },
+    "FP-9": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "What documentation qualified for the 62 events, how was unknown identity status handled, and what supports the persistence and social-transition interpretations?"
+    },
+    "FP-10": {
+      "verdict": "confirmed",
+      "triage": "substance",
+      "concern": "Do the identity-change counts alone show an increase at comparable time since GAHT initiation, with uncertainty reported?"
+    },
+    "FP-11": {
+      "verdict": "confirmed",
+      "triage": "misread-risk",
+      "concern": "A comparison between the countries still lacks a common time basis and comparable age and psychiatric-history distributions."
+    },
+    "FP-12": {
+      "verdict": "confirmed",
+      "triage": "misread-risk",
+      "concern": "What was the Dutch denominator, and what would Norwegian uptake be under matching age and prior-GnRHa rules?"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+# Every cited sentence of the manuscript the claims file did not already hold. For each one,
+# locate the passage, fill quote and source, then run support.py.
+claims:
+- id: A1
+  location: paper.md:23 (Background)
+  claim: Aminoacyl‐tRNA synthetases (ARSs) are essential enzymes that charge tRNA
+    with cognate amino acids (Antonellis and Green 2008).
+  reference: Antonellis 2008
+  priority: all
+- id: A2
+  location: paper.md:23 (Background)
+  claim: There are 37 human ARSs—all nuclear‐encoded—that are responsible for charging
+    tRNA in the cytoplasm and the mitochondria (Antonellis and Green 2008).
+  reference: Antonellis 2008
+  priority: all
+- id: A3
+  location: paper.md:23 (Background)
+  claim: All 37 ARSs have been associated with recessive, multisystem phenotypes that
+    often affect the central nervous system (Kuo and Antonellis 2020).
+  reference: Kuo 2020
+  priority: all
+- id: A4
+  location: paper.md:23 (Background)
+  claim: Variants in ARS‐associated recessive disease have loss‐of‐function effects
+    on protein function (Meyer‐Schuman and Antonellis 2017).
+  reference: Schuman 2017
+  priority: all
+- id: A5
+  location: paper.md:23 (Background)
+  claim: 'Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes
+    the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously
+    implicated in a multisystem recessive disease that includes microcephaly, developmental
+    delay, and brittle hair and nail phenotypes (Kuo et al. 2019).'
+  reference: Kuo 2019
+  priority: all
+- id: A6
+  location: paper.md:45 (Methods, Enzyme Analysis)
+  claim: In brief, assays were performed at 37°C in reaction buffer (50 mmol/L Tris
+    buffer [pH 7.5], 12 mmol/L MgCl, 25 mol/L KCl), 1 mg/mL bovine serum albumin,
+    0.5 mmol/L spermine, 1 mmol/L ATP, 0.2 mmol/L yeast total tRNA, 1 mmol/L dithiotreitol,
+    and 0.3 mM [^13^C4, ^15^N] cysteine and [D2] glycine.
+  reference: '[15]'
+  priority: all
+- id: A7
+  location: paper.md:45 (Methods, Enzyme Analysis)
+  claim: After reaction termination and washing, ammonia was added to release [^13^C4,
+    ^15^N] cysteine and [D2] glycine from tRNA molecules. [^13^C2, ^15^N] glycine
+    was added as an internal standard.
+  reference: '[15]'
+  priority: all
+- id: A8
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: Yeast complementation assays to study the functional consequences of *CARS1*
+    variants were performed as previously described (Kuo et al. 2019).
+  reference: Kuo 2019
+  priority: all
+- id: A9
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: After mutagenesis, the *CARS1* open reading frame was fully sequenced to
+    confirm the presence of only the desired variant and then recombined into the
+    pYY1 expression vector bearing the *LEU2* gene (Chien et al. 2014) using Gateway
+    cloning (Invitrogen).
+  reference: Chien 2014
+  priority: all
+- id: A10
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: The p.Arg341His *CARS1* pYY1 expression construct was generated in previous
+    studies (Kuo et al. 2019).
+  reference: Kuo 2019
+  priority: all
+- id: A11
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: These constructs were transformed into a haploid ∆*CRS1* yeast strain with
+    viability maintained using an exogenous copy of *CRS1* on the pRS316 maintenance
+    vector containing the *URA3* gene (Kuo et al. 2019).
+  reference: Kuo 2019
+  priority: all
+- id: A12
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10
+    or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss
+    of the maintenance vector (Boeke et al. 1984).
+  reference: Boeke 1984
+  priority: all
+- id: A13
+  location: paper.md:53 (Methods, Yeast Spot Quantification)
+  claim: Yeast growth was quantified using ImageJ based on the protocol described
+    in Petropavlovskiy et al. 2020 (Petropavlovskiy et al. 2020).
+  reference: Petropavlovskiy 2020
+  priority: all
+- id: A14
+  location: paper.md:65 (Results, Variant Data)
+  claim: The frequency of these variants in the general population was assessed using
+    the gnomAD database (Table 1) (Karczewski et al. 2020).
+  reference: Karczewski 2020
+  priority: all
+- id: A15
+  location: paper.md:76 (Results, Functional Data)
+  claim: The average CARS1 aminoacylation activity was decreased in the patient cells
+    compared to controls (37%), similar to levels previously shown in Kuo et al. (Kuo
+    et al. 2019); however, there was significant variability in the samples.
+  reference: Kuo 2019
+  priority: all
+- id: A16
+  location: paper.md:78 (Results, Functional Data)
+  claim: We used a haploid yeast strain with endogenous *CRS1* deleted and with viability
+    maintained via a maintenance vector harboring *CRS1* and *URA3* generated in a
+    previous study (Kuo et al. 2019).
+  reference: Kuo 2019
+  priority: all
+- id: A17
+  location: paper.md:78 (Results, Functional Data)
+  claim: The p.Arg341His *CARS1* variant supported yeast growth, but not equally to
+    wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic
+    allele in this model as previously demonstrated (Kuo et al. 2019).
+  reference: Kuo 2019
+  priority: all
+- id: A18
+  location: paper.md:84 (Discussion)
+  claim: Functional data supports a partial loss‐of‐function effect for p.Arg341His
+    *CARS1*, as previously demonstrated (Kuo et al. 2019), and a complete loss‐of‐function
+    effect for p.Arg370Trp *CARS1*.
+  reference: Kuo 2019
+  priority: all
+- id: A19
+  location: paper.md:86 (Discussion)
+  claim: As described in previous *CARS1* patients, the proband presents with brittle
+    hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated
+    trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).
+  reference: Botta 2021; Kuo 2019
+  priority: all
+- id: A20
+  location: paper.md:86 (Discussion)
+  claim: Additionally, the proband presents with other phenotypes described in *CARS1*
+    patients, including developmental delay, failure to thrive, seizures, and liver
+    dysfunction (Kuo et al. 2019).
+  reference: Kuo 2019
+  priority: all
+- id: A21
+  location: paper.md:92 (Discussion)
+  claim: '| Dyslipidemia | *FARSA* (Krenke et al. 2019) |'
+  reference: Krenke 2019
+  priority: all
+- id: A22
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: Antonellis 2018; Fuchs 2019; Krenke 2019; Lenz 2020; Rips 2018; Williams
+    2019; Xu 2018; Zeiad 2021
+  priority: all
+- id: A23
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: Antonellis 2018; Fuchs 2019; Guo 2023; Henrion 2022; Krenke 2019; Lenz
+    2020; Rips 2018; Schuch 2021; Williams 2019; Xu 2018; Zadjali 2018; Zeiad 2021
+  priority: all
+- id: A24
+  location: paper.md:95 (Discussion)
+  claim: '| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al.
+    2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: Antonellis 2018; Fuchs 2019; Williams 2019; Zeiad 2021
+  priority: all
+- id: A25
+  location: paper.md:96 (Discussion)
+  claim: '| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB*
+    (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |'
+  reference: Guo 2023; Krenke 2019; Rips 2018; Xu 2018; Zeiad 2021
+  priority: all

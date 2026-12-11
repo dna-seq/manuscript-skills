@@ -133,6 +133,9 @@ uv run --script scripts/scan.py PAPER.md --venue <venue-key> --md RUN/manuscript
     --json RUN/manuscript-integrity-check/scan.json
 ```
 
+`scan.md` opens with what needs action and stays short; the findings about single reference entries, each
+correction and the table of entries go beside it to `scan.references.md`, read when a count calls for it.
+
 Add `--online` only when the request covers references (a full audit, a citation check): it resolves every DOI,
 PMID and arXiv id, compares titles and authors, then journal, year, volume and pages, records retraction status
 and flags preprints since published or withdrawn (`../manuscript-reference-check/references/identity-checks.md`).
@@ -158,7 +161,7 @@ software term). Severities, stages and the readiness line are provisional: the r
 For claims beyond their evidence, also run `uv run --script ../manuscript-prose-edit/scripts/guard.py PAPER.md
 --summary`: it lists each title, Abstract or Conclusions sentence that claims more than the body sentences about
 the same thing (a cause where the Results report an association, "in all patients" for one cohort), or leaves out a
-scope, limit or null result the body states. Quote both sentences in the report under "Fix now"; a summary sentence with no close body sentence is only a passage to reread. AI mentions, style counts and absent generic declarations are not by themselves a submission
+scope, limit or null result the body states. Quote both sentences in the report under "Fix now"; a summary sentence with no close body sentence is only a passage to reread. One listed under `missed_threshold` rests on a body sentence with a p above 0.05 or a result re-read at a looser level ("a trend", "at the 90% level"): read whether the summary states that result as found. AI mentions, style counts and absent generic declarations are not by themselves a submission
 barrier.
 
 Script line numbers count lines of the source file. In a file that keeps each paragraph on one line they name a
@@ -247,7 +250,7 @@ caller, its version and the build without a full download: read its first 300 li
 included; `curl -sL URL | gzip -dc | head -n 300` does the same in a POSIX shell):
 
 ```bash
-uv run python -X utf8 -c "import gzip, itertools, sys, urllib.request as u; sys.stdout.writelines(itertools.islice(gzip.open(u.urlopen(sys.argv[1]), 'rt', errors='replace'), 300))" URL
+uv run --no-project python -X utf8 -c "import gzip, itertools, sys, urllib.request as u; sys.stdout.writelines(itertools.islice(gzip.open(u.urlopen(sys.argv[1]), 'rt', errors='replace'), 300))" URL
 ```
 
 The paper's description of what the software ships is checked against the project's data as well as its

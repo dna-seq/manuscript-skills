@@ -1,0 +1,17 @@
+# Reporting guidelines for this study
+
+Study designs considered: cohort, case-control or cross-sectional study of people (observational-human).
+
+No journal is chosen yet, so missing items are optional advice until a journal's rule makes a guideline required.
+
+A missing item belongs under "Once you have chosen the journal" in the report, unless its absence shows missing science (an analysis, comparison, correction or method the conclusions need), which belongs under "Fix now".
+
+## Apply
+
+- **STROBE 2007** (strobe) is a reporting guideline. It applies because of the design: cohort, case-control or cross-sectional study of people (observational-human). The official text is at https://www.equator-network.org/reporting-guidelines/strobe/, https://doi.org/10.1371/journal.pmed.0040296 and https://www.strobe-statement.org/checklists/; its licence is recorded as “CC BY (PLoS Medicine version of the statement); the checklist PDF itself states no licence”, checked on 2026-10-15.
+
+## Confirm the condition first
+
+- **STARD 2015** (stard) is a reporting guideline. It is a candidate because of the design: cohort, case-control or cross-sectional study of people (observational-human). It applies only if the study estimates how accurately a test, marker or classifier identifies a condition against a reference standard. The official text is at https://www.equator-network.org/reporting-guidelines/stard/, https://doi.org/10.1136/bmj.h5527 and https://www.equator-network.org/wp-content/uploads/2015/03/STARD-2015-checklist.pdf; its licence is recorded as “CC BY 4.0 (BMJ version)”, checked on 2026-10-15.
+- **STARD-AI 2025** (stard-ai) is an extension of STARD 2015. It is a candidate because of the design: cohort, case-control or cross-sectional study of people (observational-human). It applies only if STARD applies and the index test is an AI system. The official text is at https://www.equator-network.org/reporting-guidelines/the-stard-ai-reporting-guideline-for-diagnostic-accuracy-studies-using-artificial-intelligence/, https://doi.org/10.1038/s41591-025-03953-8 and https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41591-025-03953-8/MediaObjects/41591_2025_3953_MOESM3_ESM.pdf; its licence is recorded as “no open licence found (summaries only)”, checked on 2026-10-15.
+

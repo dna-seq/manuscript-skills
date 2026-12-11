@@ -1,0 +1,1 @@
+2026-12-10T16:48:13.562946Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data

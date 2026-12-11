@@ -1,0 +1,4516 @@
+[
+  {
+    "reference": 1,
+    "citation": "Stringer, Wang, Michaelos (2021). Cellpose: a generalist algorithm for cellular segmentation.",
+    "doi": "10.1038/s41592-020-01018-x",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 2,
+    "citation": "Plaksyvyi, Skublewska-Paszkowska, Powroźnik (2023). A comparative analysis of image segmentation using classical and deep learning approach.",
+    "doi": "10.12913/22998624/172771",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 3,
+    "citation": "Plested, Gedeon (2022). Deep transfer learning for image classification: a survey.",
+    "doi": "10.48550/arxiv.2205.09904",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": {
+      "titles": [
+        {
+          "title": "Deep transfer learning for image classification: a survey"
+        }
+      ],
+      "doi": "10.48550/arxiv.2205.09904",
+      "publicationYear": 2022,
+      "creators": [
+        {
+          "name": "Plested, Jo",
+          "nameType": "Personal",
+          "givenName": "Jo",
+          "familyName": "Plested",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Phiri, Musa",
+          "nameType": "Personal",
+          "givenName": "Musa",
+          "familyName": "Phiri",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Gedeon, Tom",
+          "nameType": "Personal",
+          "givenName": "Tom",
+          "familyName": "Gedeon",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    }
+  },
+  {
+    "reference": 4,
+    "citation": "Abou, Zengeler, Handmann (2022). A transfer learning evaluation of deep neural networks for image classification.",
+    "doi": "10.3390/make4010002",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "A Transfer Learning Evaluation of Deep Neural Networks for Image Classification"
+        ],
+        "DOI": "10.3390/make4010002",
+        "issued": {
+          "date-parts": [
+            [
+              2022,
+              1,
+              14
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              1,
+              14
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-9683-5920",
+            "authenticated-orcid": false,
+            "given": "Nermeen",
+            "family": "Abou Baker",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Computer Science Institute, Ruhr West University of Applied Sciences, 46236 Bottrop, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-1319-5877",
+            "authenticated-orcid": false,
+            "given": "Nico",
+            "family": "Zengeler",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Computer Science Institute, Ruhr West University of Applied Sciences, 46236 Bottrop, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-1230-9446",
+            "authenticated-orcid": false,
+            "given": "Uwe",
+            "family": "Handmann",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Computer Science Institute, Ruhr West University of Applied Sciences, 46236 Bottrop, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 5,
+    "citation": "Konkel, Macdonald, Lafata (2023). Systematic analysis of common factors impacting deep learning model generalizability in liver segmentation.",
+    "doi": "10.1148/ryai.220080",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Systematic Analysis of Common Factors Impacting Deep Learning Model Generalizability in Liver Segmentation"
+        ],
+        "DOI": "10.1148/ryai.220080",
+        "issued": {
+          "date-parts": [
+            [
+              2023,
+              5,
+              1
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              5,
+              1
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-4132-7232",
+            "authenticated-orcid": false,
+            "given": "Brandon",
+            "family": "Konkel",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-8463-7628",
+            "authenticated-orcid": false,
+            "given": "Jacob",
+            "family": "Macdonald",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-4513-6249",
+            "authenticated-orcid": false,
+            "given": "Kyle",
+            "family": "Lafata",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7026-5686",
+            "authenticated-orcid": false,
+            "given": "Islam H.",
+            "family": "Zaki",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Erol",
+            "family": "Bozdogan",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0640-6282",
+            "authenticated-orcid": false,
+            "given": "Mohammad",
+            "family": "Chaudhry",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-8008-7294",
+            "authenticated-orcid": false,
+            "given": "Yuqi",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Gemini",
+            "family": "Janas",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-0258-2708",
+            "authenticated-orcid": false,
+            "given": "Walter F.",
+            "family": "Wiggins",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-8800-5057",
+            "authenticated-orcid": false,
+            "given": "Mustafa R.",
+            "family": "Bashir",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 6,
+    "citation": "Girshick, Donahue, Darrell (2014). Rich feature hierarchies for accurate object detection and semantic segmentation.",
+    "doi": "10.1109/cvpr.2014.81",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 7,
+    "citation": "Girshick (2015). Fast r-cnn.",
+    "doi": "10.1109/iccv.2015.169",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 8,
+    "citation": "Lin, Goyal, Girshick (2017). Focal loss for dense object detection.",
+    "doi": "10.1109/iccv.2017.324",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Focal Loss for Dense Object Detection"
+        ],
+        "DOI": "10.1109/iccv.2017.324",
+        "issued": {
+          "date-parts": [
+            [
+              2017,
+              10
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              10
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Tsung-Yi",
+            "family": "Lin",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Priya",
+            "family": "Goyal",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ross",
+            "family": "Girshick",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Kaiming",
+            "family": "He",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Piotr",
+            "family": "Dollar",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 9,
+    "citation": "Jiang, Ergu, Liu (2022). A Review of Yolo algorithm developments.",
+    "doi": "10.1016/j.procs.2022.01.135",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "A Review of Yolo Algorithm Developments"
+        ],
+        "DOI": "10.1016/j.procs.2022.01.135",
+        "issued": {
+          "date-parts": [
+            [
+              2022
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2022
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Peiyuan",
+            "family": "Jiang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Daji",
+            "family": "Ergu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Fangyao",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ying",
+            "family": "Cai",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Bo",
+            "family": "Ma",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 10,
+    "citation": "Wang, Kong, Shen (2020). Solo: Segmenting objects by locations.",
+    "doi": "10.1007/978-3-030-58523-5_38",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "SOLO: Segmenting Objects by Locations"
+        ],
+        "DOI": "10.1007/978-3-030-58523-5_38",
+        "issued": {
+          "date-parts": [
+            [
+              2020
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2020
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Xinlong",
+            "family": "Wang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Tao",
+            "family": "Kong",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Chunhua",
+            "family": "Shen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yuning",
+            "family": "Jiang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lei",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 11,
+    "citation": "Xie, Sun, Song (2020). Polarmask: Single shot instance segmentation with polar representation.",
+    "doi": "10.1109/cvpr42600.2020.01221",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "PolarMask: Single Shot Instance Segmentation With Polar Representation"
+        ],
+        "DOI": "10.1109/cvpr42600.2020.01221",
+        "issued": {
+          "date-parts": [
+            [
+              2020,
+              6
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              6
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Enze",
+            "family": "Xie",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Peize",
+            "family": "Sun",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiaoge",
+            "family": "Song",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Wenhai",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xuebo",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ding",
+            "family": "Liang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Chunhua",
+            "family": "Shen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ping",
+            "family": "Luo",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 12,
+    "citation": "Lalit, Tomancak, Jug (2022). Embedseg: Embedding-based instance segmentation for biomedical microscopy data.",
+    "doi": "10.1016/j.media.2022.102523",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "EmbedSeg: Embedding-based Instance Segmentation for Biomedical Microscopy Data"
+        ],
+        "DOI": "10.1016/j.media.2022.102523",
+        "issued": {
+          "date-parts": [
+            [
+              2022,
+              10
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              10
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-6459-6363",
+            "authenticated-orcid": false,
+            "given": "Manan",
+            "family": "Lalit",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Pavel",
+            "family": "Tomancak",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Florian",
+            "family": "Jug",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 13,
+    "citation": "Neven, Brabandere, Proesmans (2019). Instance segmentation by jointly optimizing spatial embeddings and clustering bandwidth.",
+    "doi": "10.1109/cvpr.2019.00904",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Instance Segmentation by Jointly Optimizing Spatial Embeddings and Clustering Bandwidth"
+        ],
+        "DOI": "10.1109/cvpr.2019.00904",
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              6
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              6
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Davy",
+            "family": "Neven",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "KULeuven"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Bert De",
+            "family": "Brabandere",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "KU Leuven"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Marc",
+            "family": "Proesmans",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "KU Leuven"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Luc",
+            "family": "Van Gool",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "ETH Zurich"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 14,
+    "citation": "Lux, Matula (2020). Cell segmentation by combining marker-controlled watershed and deep learning.",
+    "doi": "10.48550/arxiv.2004.01607",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": {
+      "titles": [
+        {
+          "title": "Cell Segmentation by Combining Marker-Controlled Watershed and Deep Learning"
+        }
+      ],
+      "doi": "10.48550/arxiv.2004.01607",
+      "publicationYear": 2020,
+      "creators": [
+        {
+          "name": "Lux, Filip",
+          "nameType": "Personal",
+          "givenName": "Filip",
+          "familyName": "Lux",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Matula, Petr",
+          "nameType": "Personal",
+          "givenName": "Petr",
+          "familyName": "Matula",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    }
+  },
+  {
+    "reference": 15,
+    "citation": "Eschweiler, Klose, Müller-Fouarge (2019). Towards annotation-free segmentation of fluorescently labeled cell membranes in confocal microscopy images.",
+    "doi": "10.1007/978-3-030-32778-1_9",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Towards Annotation-Free Segmentation of Fluorescently Labeled Cell Membranes in Confocal Microscopy Images"
+        ],
+        "DOI": "10.1007/978-3-030-32778-1_9",
+        "issued": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Dennis",
+            "family": "Eschweiler",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Tim",
+            "family": "Klose",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Florian Nicolas",
+            "family": "Müller-Fouarge",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Marcin",
+            "family": "Kopaczka",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Johannes",
+            "family": "Stegmaier",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 16,
+    "citation": "Eschweiler, Spina, Choudhury (2019). CNN-based preprocessing to optimize watershed-based cell segmentation in 3D confocal microscopy images.",
+    "doi": "10.1109/isbi.2019.8759242",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "CNN-Based Preprocessing to Optimize Watershed-Based Cell Segmentation in 3D Confocal Microscopy Images"
+        ],
+        "DOI": "10.1109/isbi.2019.8759242",
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              4
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              4
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Dennis",
+            "family": "Eschweiler",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Thiago V.",
+            "family": "Spina",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Rohan C.",
+            "family": "Choudhury",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Elliot",
+            "family": "Meyerowitz",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Alexandre",
+            "family": "Cunha",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Johannes",
+            "family": "Stegmaier",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 17,
+    "citation": "Wang, Taft, Chen (2019). Learn to segment single cells with deep distance estimator and deep cell detector.",
+    "doi": "10.1016/j.compbiomed.2019.04.006",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Learn to segment single cells with deep distance estimator and deep cell detector"
+        ],
+        "DOI": "10.1016/j.compbiomed.2019.04.006",
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              5
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              5
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Weikang",
+            "family": "Wang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "David A.",
+            "family": "Taft",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yi-Jiun",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jingyu",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Callen T.",
+            "family": "Wallace",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Min",
+            "family": "Xu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Simon C.",
+            "family": "Watkins",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jianhua",
+            "family": "Xing",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 18,
+    "citation": "Wolf, Li, Pape (2020). The semantic mutex watershed for efficient bottom-up semantic instance segmentation.",
+    "doi": "10.1007/978-3-030-58539-6_13",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "The Semantic Mutex Watershed for Efficient Bottom-Up Semantic Instance Segmentation"
+        ],
+        "DOI": "10.1007/978-3-030-58539-6_13",
+        "issued": {
+          "date-parts": [
+            [
+              2020
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2020
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Steffen",
+            "family": "Wolf",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yuyan",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Constantin",
+            "family": "Pape",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Alberto",
+            "family": "Bailoni",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Anna",
+            "family": "Kreshuk",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Fred A.",
+            "family": "Hamprecht",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 19,
+    "citation": "Wolny, Cerrone, Vijayan (2020). Accurate and versatile 3D segmentation of plant tissues at cellular resolution.",
+    "doi": "10.7554/eLife.57613",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Accurate and versatile 3D segmentation of plant tissues at cellular resolution"
+        ],
+        "DOI": "10.7554/elife.57613",
+        "issued": {
+          "date-parts": [
+            [
+              2020,
+              7,
+              29
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              7,
+              29
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0003-2794-4266",
+            "authenticated-orcid": true,
+            "given": "Adrian",
+            "family": "Wolny",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Heidelberg Collaboratory for Image Processing, Heidelberg University, Heidelberg, Germany"
+              },
+              {
+                "name": "EMBL, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lorenzo",
+            "family": "Cerrone",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Heidelberg Collaboratory for Image Processing, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Athul",
+            "family": "Vijayan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Life Sciences Weihenstephan, Technical University of Munich, Freising, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-5196-1122",
+            "authenticated-orcid": true,
+            "given": "Rachele",
+            "family": "Tofanelli",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Life Sciences Weihenstephan, Technical University of Munich, Freising, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Amaya Vilches",
+            "family": "Barro",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Organismal Studies, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Marion",
+            "family": "Louveaux",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Organismal Studies, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Christian",
+            "family": "Wenzl",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Organismal Studies, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sören",
+            "family": "Strauss",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Comparative Development and Genetics, Max Planck Institute for Plant Breeding Research, Cologne, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "David",
+            "family": "Wilson-Sánchez",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Comparative Development and Genetics, Max Planck Institute for Plant Breeding Research, Cologne, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Rena",
+            "family": "Lymbouridou",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Comparative Development and Genetics, Max Planck Institute for Plant Breeding Research, Cologne, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Susanne S",
+            "family": "Steigleder",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Organismal Studies, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Constantin",
+            "family": "Pape",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Heidelberg Collaboratory for Image Processing, Heidelberg University, Heidelberg, Germany"
+              },
+              {
+                "name": "EMBL, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Alberto",
+            "family": "Bailoni",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Heidelberg Collaboratory for Image Processing, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Salva",
+            "family": "Duran-Nebreda",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Life Sciences, University of Warwick, Coventry, United Kingdom"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "George W",
+            "family": "Bassel",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Life Sciences, University of Warwick, Coventry, United Kingdom"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-3667-187X",
+            "authenticated-orcid": true,
+            "given": "Jan U",
+            "family": "Lohmann",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Organismal Studies, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Miltos",
+            "family": "Tsiantis",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Comparative Development and Genetics, Max Planck Institute for Plant Breeding Research, Cologne, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Fred A",
+            "family": "Hamprecht",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Heidelberg Collaboratory for Image Processing, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6688-0539",
+            "authenticated-orcid": true,
+            "given": "Kay",
+            "family": "Schneitz",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Life Sciences Weihenstephan, Technical University of Munich, Freising, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Alexis",
+            "family": "Maizel",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Organismal Studies, Heidelberg University, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-1334-6388",
+            "authenticated-orcid": true,
+            "given": "Anna",
+            "family": "Kreshuk",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "EMBL, Heidelberg, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 20,
+    "citation": "Scherr, Löffler, Neumann (2021). On improving an already competitive segmentation algorithm for the cell tracking challenge-lessons learned.",
+    "doi": "10.1101/2021.06.26.450019",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "On Improving an Already Competitive Segmentation Algorithm for the Cell Tracking Challenge - Lessons Learned"
+        ],
+        "DOI": "10.1101/2021.06.26.450019",
+        "issued": {
+          "date-parts": [
+            [
+              2021,
+              6,
+              28
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              6,
+              28
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-8755-2825",
+            "authenticated-orcid": false,
+            "given": "Tim",
+            "family": "Scherr",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9769-3517",
+            "authenticated-orcid": false,
+            "given": "Katharina",
+            "family": "Löffler",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Oliver",
+            "family": "Neumann",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9100-5496",
+            "authenticated-orcid": false,
+            "given": "Ralf",
+            "family": "Mikut",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "posted-content",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 21,
+    "citation": "Schmidt, Weigert, Broaddus (2018). Cell detection with star-convex polygons.",
+    "doi": "10.1007/978-3-030-00934-2_30",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Cell Detection with Star-Convex Polygons"
+        ],
+        "DOI": "10.1007/978-3-030-00934-2_30",
+        "issued": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Uwe",
+            "family": "Schmidt",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Martin",
+            "family": "Weigert",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Coleman",
+            "family": "Broaddus",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Gene",
+            "family": "Myers",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 22,
+    "citation": "Weigert, Schmidt, Haase (2020). Star-convex polyhedra for 3D object detection and segmentation in microscopy.",
+    "doi": "10.1109/WACV45572.2020.9093435",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Star-convex Polyhedra for 3D Object Detection and Segmentation in Microscopy"
+        ],
+        "DOI": "10.1109/wacv45572.2020.9093435",
+        "issued": {
+          "date-parts": [
+            [
+              2020,
+              3
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              3
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Martin",
+            "family": "Weigert",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Uwe",
+            "family": "Schmidt",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Robert",
+            "family": "Haase",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ko",
+            "family": "Sugawara",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Gene",
+            "family": "Myers",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 23,
+    "citation": "Kirillov, Mintun, Ravi (2023). Segment anything.",
+    "doi": "10.1109/ICCV51070.2023.00371",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Segment Anything"
+        ],
+        "DOI": "10.1109/iccv51070.2023.00371",
+        "issued": {
+          "date-parts": [
+            [
+              2023,
+              10,
+              1
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              10,
+              1
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Alexander",
+            "family": "Kirillov",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Eric",
+            "family": "Mintun",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Nikhila",
+            "family": "Ravi",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Hanzi",
+            "family": "Mao",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Chloe",
+            "family": "Rolland",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Laura",
+            "family": "Gustafson",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Tete",
+            "family": "Xiao",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Spencer",
+            "family": "Whitehead",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Alexander C.",
+            "family": "Berg",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Wan-Yen",
+            "family": "Lo",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Piotr",
+            "family": "Dollár",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ross",
+            "family": "Girshick",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Meta AI Research,FAIR"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 24,
+    "citation": "Pachitariu, Rariden, Stringer (2025). Cellpose-SAM: superhuman generalization for cellular segmentation.",
+    "doi": "10.1101/2025.04.28.651001",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Cellpose-SAM: superhuman generalization for cellular segmentation"
+        ],
+        "DOI": "10.1101/2025.04.28.651001",
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              1
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              1
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-7106-814X",
+            "authenticated-orcid": false,
+            "given": "Marius",
+            "family": "Pachitariu",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "HHMI Janelia Research Campus, Ashburn, VA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-4328-1004",
+            "authenticated-orcid": false,
+            "given": "Michael",
+            "family": "Rariden",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "HHMI Janelia Research Campus, Ashburn, VA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-9229-4100",
+            "authenticated-orcid": false,
+            "given": "Carsen",
+            "family": "Stringer",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "HHMI Janelia Research Campus, Ashburn, VA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "posted-content",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 25,
+    "citation": "Archit, Freckmann, Nair (2025). Segment anything for microscopy.",
+    "doi": "10.1038/s41592-024-02580-4",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Segment Anything for Microscopy"
+        ],
+        "DOI": "10.1038/s41592-024-02580-4",
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              2,
+              12
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              2,
+              12
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0009-0002-9533-8620",
+            "authenticated-orcid": false,
+            "given": "Anwai",
+            "family": "Archit",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Luca",
+            "family": "Freckmann",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sushmita",
+            "family": "Nair",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9274-3757",
+            "authenticated-orcid": false,
+            "given": "Nabeel",
+            "family": "Khalid",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Paul",
+            "family": "Hilt",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Vikas",
+            "family": "Rajashekar",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0005-0920-2535",
+            "authenticated-orcid": false,
+            "given": "Marei",
+            "family": "Freitag",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0004-3866-191X",
+            "authenticated-orcid": false,
+            "given": "Carolin",
+            "family": "Teuber",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Melanie",
+            "family": "Spitzner",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Constanza",
+            "family": "Tapia Contreras",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-2763-492X",
+            "authenticated-orcid": false,
+            "given": "Genevieve",
+            "family": "Buckley",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sebastian",
+            "family": "von Haaren",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sagnik",
+            "family": "Gupta",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Marian",
+            "family": "Grade",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Matthias",
+            "family": "Wirth",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Günter",
+            "family": "Schneider",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Andreas",
+            "family": "Dengel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sheraz",
+            "family": "Ahmed",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6562-7187",
+            "authenticated-orcid": false,
+            "given": "Constantin",
+            "family": "Pape",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 26,
+    "citation": "Vincent (1993). Morphological grayscale reconstruction in image analysis: applications and efficient algorithms.",
+    "doi": "10.1109/83.217222",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Morphological grayscale reconstruction in image analysis: applications and efficient algorithms"
+        ],
+        "DOI": "10.1109/83.217222",
+        "issued": {
+          "date-parts": [
+            [
+              1993,
+              4
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              1993,
+              4
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "L.",
+            "family": "Vincent",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 27,
+    "citation": "Beucher, Meyer, Dougherty (2018). The morphological approach to segmentation: the watershed transformation.",
+    "doi": "10.1201/9781482277234-12",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "The Morphological Approach to Segmentation: The Watershed Transformation"
+        ],
+        "DOI": "10.1201/9781482277234-12",
+        "issued": {
+          "date-parts": [
+            [
+              2018,
+              10,
+              3
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              10,
+              3
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "S.",
+            "family": "Beucher",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "F.",
+            "family": "Meyer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 28,
+    "citation": "Dutta, Bose, Roy (2024). Are vision xLSTM embedded UNet more reliable in medical 3D image segmentation?.",
+    "doi": "10.48550/arxiv.2406.16993",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": {
+      "titles": [
+        {
+          "title": "Are Vision xLSTM Embedded UNet More Reliable in Medical 3D Image Segmentation?"
+        }
+      ],
+      "doi": "10.48550/arxiv.2406.16993",
+      "publicationYear": 2024,
+      "creators": [
+        {
+          "name": "Dutta, Pallabi",
+          "nameType": "Personal",
+          "givenName": "Pallabi",
+          "familyName": "Dutta",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Bose, Soham",
+          "nameType": "Personal",
+          "givenName": "Soham",
+          "familyName": "Bose",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Roy, Swalpa Kumar",
+          "nameType": "Personal",
+          "givenName": "Swalpa Kumar",
+          "familyName": "Roy",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Mitra, Sushmita",
+          "nameType": "Personal",
+          "givenName": "Sushmita",
+          "familyName": "Mitra",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    }
+  },
+  {
+    "reference": 29,
+    "citation": "Fischer, Brox (2015). U-net: Convolutional networks for biomedical image segmentation.",
+    "doi": "10.1007/978-3-319-24574-4_28",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+        ],
+        "DOI": "10.1007/978-3-319-24574-4_28",
+        "issued": {
+          "date-parts": [
+            [
+              2015
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2015
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Olaf",
+            "family": "Ronneberger",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Philipp",
+            "family": "Fischer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Thomas",
+            "family": "Brox",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 30,
+    "citation": "Alkin, Beck, Pöppel (2024). Vision-lstm: xlstm as generic vision backbone.",
+    "doi": "10.48550/arxiv.2406.04303",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": {
+      "titles": [
+        {
+          "title": "Vision-LSTM: xLSTM as Generic Vision Backbone"
+        }
+      ],
+      "doi": "10.48550/arxiv.2406.04303",
+      "publicationYear": 2024,
+      "creators": [
+        {
+          "name": "Alkin, Benedikt",
+          "nameType": "Personal",
+          "givenName": "Benedikt",
+          "familyName": "Alkin",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Beck, Maximilian",
+          "nameType": "Personal",
+          "givenName": "Maximilian",
+          "familyName": "Beck",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Pöppel, Korbinian",
+          "nameType": "Personal",
+          "givenName": "Korbinian",
+          "familyName": "Pöppel",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Hochreiter, Sepp",
+          "nameType": "Personal",
+          "givenName": "Sepp",
+          "familyName": "Hochreiter",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Brandstetter, Johannes",
+          "nameType": "Personal",
+          "givenName": "Johannes",
+          "familyName": "Brandstetter",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    }
+  },
+  {
+    "reference": 31,
+    "citation": "Beck, Pöppel, Spanring (2024). xlstm: Extended long short-term memory.",
+    "doi": "10.52202/079017-3417",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "xLSTM: Extended Long Short-Term Memory"
+        ],
+        "DOI": "10.52202/079017-3417",
+        "issued": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Maximilian",
+            "family": "Beck",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Korbinian",
+            "family": "Pöppel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Markus",
+            "family": "Spanring",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Andreas",
+            "family": "Auer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Oleksandra",
+            "family": "Prudnikova",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Michael",
+            "family": "Kopp",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Günter",
+            "family": "Klambauer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Johannes",
+            "family": "Brandstetter",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sepp",
+            "family": "Hochreiter",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 32,
+    "citation": "Xing, Ye, Yang (2024). Segmamba: Long-range sequential modeling mamba for 3d medical image segmentation.",
+    "doi": "10.1007/978-3-031-72111-3_54",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "SegMamba: Long-Range Sequential Modeling Mamba for 3D Medical Image Segmentation"
+        ],
+        "DOI": "10.1007/978-3-031-72111-3_54",
+        "issued": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Zhaohu",
+            "family": "Xing",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Tian",
+            "family": "Ye",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yijun",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Guang",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lei",
+            "family": "Zhu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 33,
+    "citation": "Perera, Navard, Yilmaz (2024). Segformer3d: an efficient transformer for 3d medical image segmentation.",
+    "doi": "10.1109/cvprw63382.2024.00503",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 34,
+    "citation": "Geirhos, Rubisch, Michaelis (2018). ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Inducing a human-like shape bias leads to emergent human-level distortion robustness in CNNs"
+        ],
+        "DOI": "10.1167/19.10.209c",
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              9,
+              6
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              9,
+              6
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Robert",
+            "family": "Geirhos",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              },
+              {
+                "name": "International Max Planck Research School for Intelligent Systems"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Patricia",
+            "family": "Rubisch",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              },
+              {
+                "name": "University of Edinburgh"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jonas",
+            "family": "Rauber",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              },
+              {
+                "name": "International Max Planck Research School for Intelligent Systems"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Carlos R Medina",
+            "family": "Temme",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Claudio",
+            "family": "Michaelis",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              },
+              {
+                "name": "International Max Planck Research School for Intelligent Systems"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Wieland",
+            "family": "Brendel",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Matthias",
+            "family": "Bethge",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              },
+              {
+                "name": "Bernstein Center for Computational Neuroscience Tübingen"
+              },
+              {
+                "name": "Max Planck Institute for Biological Cybernetics"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Felix A",
+            "family": "Wichmann",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Tübingen"
+              },
+              {
+                "name": "Bernstein Center for Computational Neuroscience Tübingen"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 59.31539
+      },
+      {
+        "title": [
+          "ImageNet-trained CNNs are not biased towards texture: Revisiting feature reliance through controlled suppression"
+        ],
+        "DOI": "10.52202/085713-2033",
+        "issued": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Tom",
+            "family": "Burgert",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Technische Universität Berlin"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Oliver",
+            "family": "Stoll",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Technische Universität Berlin"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Paolo",
+            "family": "Rota",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Trento"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Begum",
+            "family": "Demir",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "TU Berlin"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 54.29452
+      }
+    ]
+  },
+  {
+    "reference": 35,
+    "citation": "Xiao, Singh, Mintun (2021). Early convolutions help transformers see better.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      }
+    ]
+  },
+  {
+    "reference": 36,
+    "citation": "d’Ascoli, Touvron, Leavitt (2021). Convit: Improving vision transformers with soft convolutional inductive biases.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "ConViT: improving vision transformers with soft convolutional inductive biases*"
+        ],
+        "DOI": "10.1088/1742-5468/ac9830",
+        "issued": {
+          "date-parts": [
+            [
+              2022,
+              11,
+              1
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              11,
+              1
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Stéphane",
+            "family": "d’Ascoli",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Hugo",
+            "family": "Touvron",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Matthew L",
+            "family": "Leavitt",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ari S",
+            "family": "Morcos",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Giulio",
+            "family": "Biroli",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Levent",
+            "family": "Sagun",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 92.42491
+      },
+      {
+        "title": [
+          "Soft Inductive Biases Accelerate In-Context Learning in Tiny Transformers"
+        ],
+        "DOI": "10.1109/ijcnn69854.2026.11730029",
+        "issued": {
+          "date-parts": [
+            [
+              2026,
+              6
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              6
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Zonglin",
+            "family": "Yang",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Guangdong Police College",
+                "place": [
+                  "Guangzhou, China"
+                ],
+                "department": [
+                  "Department of Forensic Science"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "proceedings-article",
+        "score": 36.780098
+      }
+    ]
+  },
+  {
+    "reference": 37,
+    "citation": "Ioffe, Szegedy (2015). Batch normalization: Accelerating deep network training by reducing internal covariate shift.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Accelerating deep network training for radar identification using batch normalization"
+        ],
+        "DOI": "10.14429/dsj.74.19475",
+        "issued": {
+          "date-parts": [
+            [
+              2024,
+              11,
+              25
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              11,
+              25
+            ]
+          ]
+        },
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-8482-3191",
+            "authenticated-orcid": false,
+            "given": "Preeti",
+            "family": "Gupta",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "family": "Pooja Jain",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "family": "O.G. Kakde",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 42.01236
+      },
+      {
+        "title": [
+          "Revisiting Internal Covariate Shift for Batch Normalization"
+        ],
+        "DOI": "10.1109/tnnls.2020.3026784",
+        "issued": {
+          "date-parts": [
+            [
+              2021,
+              11
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              11
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Muhammad",
+            "family": "Awais",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7126-8969",
+            "authenticated-orcid": false,
+            "given": "Md. Tauhid",
+            "family": "Bin Iqbal",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-2677-3186",
+            "authenticated-orcid": false,
+            "given": "Sung-Ho",
+            "family": "Bae",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 37.767086
+      }
+    ]
+  },
+  {
+    "reference": 38,
+    "citation": "Singh, Krishnan (2020). Filter response normalization layer: Eliminating batch dependence in the training of deep neural networks.",
+    "doi": "10.1109/cvpr42600.2020.01125",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 39,
+    "citation": "von (1934). Beugungstheorie des schneidenverfahrens und seiner verbesserten form der phasenkontrastmethode.",
+    "doi": "10.1016/s0031-8914(34)80259-5",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Beugungstheorie des schneidenver-fahrens und seiner verbesserten form, der phasenkontrastmethode"
+        ],
+        "DOI": "10.1016/s0031-8914(34)80259-5",
+        "issued": {
+          "date-parts": [
+            [
+              1934,
+              5
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              1934,
+              5
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "von F.",
+            "family": "Zernike",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 40,
+    "citation": "Schwiegerling (2016). Description of zernike polynomials.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Zernike Polynomials: Useful Formulas"
+        ],
+        "DOI": "10.1117/3.592975.p55",
+        "issued": {
+          "date-parts": [
+            [
+              null
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Jim",
+            "family": "Schwiegerling",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 42.68045
+      },
+      {
+        "title": [
+          "Zernike Polynomials: Cartesian Coordinates"
+        ],
+        "DOI": "10.1117/3.592975.p54",
+        "issued": {
+          "date-parts": [
+            [
+              null
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Jim",
+            "family": "Schwiegerling",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 42.530003
+      }
+    ]
+  },
+  {
+    "reference": 41,
+    "citation": "Canterakis (1999). 3D Zernike moments and Zernike affine invariants for 3D image analysis and recognition.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      }
+    ]
+  },
+  {
+    "reference": 42,
+    "citation": "Sabour, Frosst, Hinton (2017). Dynamic routing between capsules.",
+    "doi": null,
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      }
+    ]
+  },
+  {
+    "reference": 43,
+    "citation": "Romero, Ballas, Kahou (2014). FitNets: hints for thin deep nets.",
+    "doi": "10.48550/arXiv.1412.6550",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": {
+      "titles": [
+        {
+          "title": "FitNets: Hints for Thin Deep Nets"
+        }
+      ],
+      "doi": "10.48550/arxiv.1412.6550",
+      "publicationYear": 2014,
+      "creators": [
+        {
+          "name": "Romero, Adriana",
+          "nameType": "Personal",
+          "givenName": "Adriana",
+          "familyName": "Romero",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Ballas, Nicolas",
+          "nameType": "Personal",
+          "givenName": "Nicolas",
+          "familyName": "Ballas",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Kahou, Samira Ebrahimi",
+          "nameType": "Personal",
+          "givenName": "Samira Ebrahimi",
+          "familyName": "Kahou",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Chassang, Antoine",
+          "nameType": "Personal",
+          "givenName": "Antoine",
+          "familyName": "Chassang",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Gatta, Carlo",
+          "nameType": "Personal",
+          "givenName": "Carlo",
+          "familyName": "Gatta",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Bengio, Yoshua",
+          "nameType": "Personal",
+          "givenName": "Yoshua",
+          "familyName": "Bengio",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    }
+  },
+  {
+    "reference": 44,
+    "citation": "Alwes, Enjolras, Averof (2016). Live imaging reveals the progenitors and cell dynamics of limb regeneration.",
+    "doi": "10.7554/eLife.19766",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 45,
+    "citation": "Akiba, Sano, Yanase (2019). Optuna: A next-generation hyperparameter optimization framework.",
+    "doi": "10.1145/3292500.3330701",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "HTTP Error 404: Not Found"
+      }
+    ]
+  },
+  {
+    "reference": 46,
+    "citation": "Khan, Hayat, Porikli (2019). Regularization of deep neural networks with spectral dropout.",
+    "doi": "10.1016/j.neunet.2018.09.009",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Regularization of deep neural networks with spectral dropout"
+        ],
+        "DOI": "10.1016/j.neunet.2018.09.009",
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              2
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              2
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Salman H.",
+            "family": "Khan",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Munawar",
+            "family": "Hayat",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Fatih",
+            "family": "Porikli",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 47,
+    "citation": "Huang, Chen, Zheng (2025). Spectral Adaptive Dropout: Frequency-Based Regularization for Improved Generalization.",
+    "doi": "10.3390/info16060475",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Spectral Adaptive Dropout: Frequency-Based Regularization for Improved Generalization"
+        ],
+        "DOI": "10.3390/info16060475",
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              6,
+              6
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              6,
+              6
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Zhigao",
+            "family": "Huang",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Department of Physics and Information Engineering, Quanzhou Normal University, Quanzhou 362000, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Musheng",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Physics and Information Engineering, Quanzhou Normal University, Quanzhou 362000, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shiyan",
+            "family": "Zheng",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Physics and Information Engineering, Quanzhou Normal University, Quanzhou 362000, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "journal-article",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 48,
+    "citation": "Wu, He (2018). Group normalization.",
+    "doi": "10.1007/978-3-030-01261-8_1",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": [
+      {
+        "title": [
+          "Group Normalization"
+        ],
+        "DOI": "10.1007/978-3-030-01261-8_1",
+        "issued": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "author": [
+          {
+            "given": "Yuxin",
+            "family": "Wu",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Kaiming",
+            "family": "He",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "type": "book-chapter",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "reference": 49,
+    "citation": "Ulyanov, Vedaldi, Lempitsky (2016). Instance normalization: The missing ingredient for fast stylization.",
+    "doi": "10.48550/arxiv.1607.08022",
+    "registry": [
+      {
+        "host": "api.crossref.org",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "host": "api.datacite.org",
+        "result": "answered"
+      }
+    ],
+    "metadata": {
+      "titles": [
+        {
+          "title": "Instance Normalization: The Missing Ingredient for Fast Stylization"
+        }
+      ],
+      "doi": "10.48550/arxiv.1607.08022",
+      "publicationYear": 2016,
+      "creators": [
+        {
+          "name": "Ulyanov, Dmitry",
+          "nameType": "Personal",
+          "givenName": "Dmitry",
+          "familyName": "Ulyanov",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Vedaldi, Andrea",
+          "nameType": "Personal",
+          "givenName": "Andrea",
+          "familyName": "Vedaldi",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Lempitsky, Victor",
+          "nameType": "Personal",
+          "givenName": "Victor",
+          "familyName": "Lempitsky",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    }
+  }
+]

@@ -1,0 +1,110 @@
+# Decisions for workspaces.py adjudicate --decisions. Fill each blank field; a blank field is not decided
+# yet. verdict: confirmed | refuted | downgraded; triage: substance | misread-risk | polish.
+# verdict_evidence is drafted from the defence when left out; write your own to replace it.
+# A partly answered finding is confirmed only narrowed: keep the offered concern (the defender's open
+# part, edited as you see fit) or downgrade it.
+# groups: NAME: {findings: [ids], severity: blocker | major | optional | uncertain, triage, stage: now | writing | journal | final, route: fixable-in-text | author-required | venue | policy | dropped, hand_to, placement, cost}
+groups: {}
+findings:
+  SW-1:
+    # software-methods, major: The methods specify 300 validation trials for the proposed pipeline, while the comparator settings are referred out. The supplied record does not show comparable normalization, resampling, tuning and selection, so I cannot assign the observed margin to the method.
+    # defence: partly answered. Drafted evidence: Partly answered: The manuscript cites comparator settings and shared folds. Answering text: “The baseline methods were trained with their recommended settings (supplementary Material).” (Results, Consistent performance gains across datasets and IoU thresholds). Open part: Matched preprocessing, tuning and selection are not assessable from the supplied text. The supplementary settings might answer some of this concern.
+    verdict:
+    triage:
+    concern: Matched preprocessing, tuning and selection are not assessable from the supplied text. The supplementary settings might answer some of this concern.  # the open part, offered as the narrowed concern
+  SW-2:
+    # software-methods, major: The fixed-threshold detection score is interpretable, but uses the name of a confidence-ranked measure and does not specify assignment, empty cases or aggregation. These implementation choices can change the ranking when volumes have very different object counts.
+    # defence: partly answered. Drafted evidence: Partly answered: The formula and threshold range are stated and make the score's basic meaning recoverable. Answering text: “MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.” (Results, evaluation). Open part: Matching, pooling and empty cases remain unspecified, and the name obscures that this is a fixed-threshold detection score.
+    verdict:
+    triage:
+    concern: Matching, pooling and empty cases remain unspecified, and the name obscures that this is a fixed-threshold detection score.  # the open part, offered as the narrowed concern
+  SW-3:
+    # software-methods, major: The result changes both routing and training hints. It cannot say which feature improves performance or whether ordinary multiscale fusion with the same hints explains the gain.
+    # defence: partly answered. Drafted evidence: Partly answered: The numerical result explicitly credits the combination rather than SGG in isolation. Answering text: “the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset” (Materials and Methods, Scaled Grid GeoCaps Layer). Open part: The separate evidence required for routing's attributed changes in large-object morphology and split rates is missing.
+    verdict:
+    triage:
+    concern: The separate evidence required for routing's attributed changes in large-object morphology and split rates is missing.  # the open part, offered as the narrowed concern
+  SW-4:
+    # software-methods, major: The text lists accelerators and an iteration cap but gives no elapsed training, tuning or inference time or peak memory. A lab cannot assess what the reported configuration costs on its own volumes.
+    # defence: partly answered. Drafted evidence: Partly answered: The text identifies the accelerators and the optimizer's maximum training budget. Answering text: “We trained Penumbria with mixed precision on both the MPCDF Raven cluster (A100s) and a local RTX 4090 (GPU memory requirements depend on configuration and dataset) to ensure it performs as well on a lab desktop as on an HPC.” (Materials and Methods, Training and Inference). Open part: No reported time or peak memory establishes fast training or inference on either system.
+    verdict:
+    triage:
+    concern: No reported time or peak memory establishes fast training or inference on either system.  # the open part, offered as the narrowed concern
+  SW-5:
+    # software-methods, major: The abstract reads as though the accuracy figures describe the fully GPU path. Methods makes GPU-only inference conditional on the auxiliary thresholding variant, for which the supplied report does not quantify the trade-off.
+    # defence: partly answered. Drafted evidence: Partly answered: The conditional capability is explicitly explained and an ablation is cited in the unavailable supplement. Answering text: “This substitution enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation.” (Materials and Methods). Open part: The abstract lacks the variant qualifier and the benchmark does not identify the runtime and accuracy trade-off in the supplied text.
+    verdict:
+    triage:
+    concern: The abstract lacks the variant qualifier and the benchmark does not identify the runtime and accuracy trade-off in the supplied text.  # the open part, offered as the narrowed concern
+  SW-6:
+    # software-methods, optional: The paper gives a repository without a benchmark revision or a manifest that joins test volumes, model checkpoints, postprocessing configurations and evaluation outputs. The published ranking is difficult to trace to a runnable configuration.
+    # defence: not answered. Drafted evidence: The link exists in the source, while the actual repository and any benchmark manifest were outside the materials available for defence. The defender looked in: Code availability; Training and Inference; Additional files.
+    verdict:
+    triage:
+  SK-1:
+    # skeptic, major: Four selected benchmarks with target-domain training show within-dataset performance. They cannot establish field-wide superiority or reliable performance on a new imaging condition without target-domain tuning.
+    # defence: partly answered. Drafted evidence: Partly answered: The discussion expressly limits deployment to settings with target training data. Answering text: “Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.” (Discussion). Open part: The abstract still makes a field-wide accuracy and scope claim on four selected, fitted datasets.
+    verdict:
+    triage:
+    concern: The abstract still makes a field-wide accuracy and scope claim on four selected, fitted datasets.  # the open part, offered as the narrowed concern
+  SK-2:
+    # skeptic, major: The text does not say whether related stacks or crops from an independent specimen can appear in different roles, or how the architecture and postprocessing choices interacted with the held-out folds. This prevents assessment of leakage and how stable the advantage is across specimens.
+    # defence: partly answered. Drafted evidence: Partly answered: Common evaluation assignments and a validation versus test distinction are claimed. Answering text: “We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.” (Materials and Methods, Training and Inference). Open part: The grouping of volumes, specimen-level independence and paired variability remain undocumented.
+    verdict:
+    triage:
+    concern: The grouping of volumes, specimen-level independence and paired variability remain undocumented.  # the open part, offered as the narrowed concern
+  SK-3:
+    # skeptic, major: A learned phase-only operator on an intensity image and a small score gain do not show that pupil aberrations have been undone. The formulation leaves the point-spread model, inverse transform and treatment of even modes on real volumes unclear.
+    # defence: not answered. Drafted evidence: A synthetic illustration and segmentation ablation are described. The formulation does not provide direct evidence for correction of known physical aberrations. The defender looked in: Design choices for Penumbria; Adaptive Optical Preprocessing; Figure 4 caption; Discussion.
+    verdict:
+    triage:
+  SK-4:
+    # skeptic, major: Increasing dilation changes the context available within a tile. The manuscript does not explain how routing or blending recovers information beyond the crop or assess whether instances spanning tiles stay connected.
+    # defence: partly answered. Drafted evidence: Partly answered: Overlapping tiles and heatmap feathering are an existing answer to how tiles communicate at inference. Answering text: “During inference, we use a sliding-window approach with overlapping tiles to mitigate boundary effects.” (Materials and Methods, Training and Inference). Open part: The pipeline stitches predictions, but the specific claim about GeoCaps and cells larger than a crop needs size-stratified evidence about connectivity.
+    verdict:
+    triage:
+    concern: The pipeline stitches predictions, but the specific claim about GeoCaps and cells larger than a crop needs size-stratified evidence about connectivity.  # the open part, offered as the narrowed concern
+  SK-5:
+    # skeptic, major: Whole-instance overlap is no direct measure of local membrane placement. The predominantly nuclear benchmarks cannot establish quantitative localization or dynamic measurements.
+    # defence: not answered. Drafted evidence: Stricter instance overlap is reported, but I found no direct localization or membrane-dynamics accuracy evidence. The defender looked in: Abstract; Results, evaluation; Discussion.
+    verdict:
+    triage:
+  SK-6:
+    # skeptic, major: This turns one StarDist configuration into an architectural limitation. The text does not show whether grid settings, ray count or tiled inference could avoid the downsampling or explain the large Mouse Skull gap.
+    # defence: not answered. Drafted evidence: The statement gives one ray/output count and a downsampling factor. It does not delimit the configuration where they apply or establish a causal contrast. The defender looked in: Discussion; Results, comparative benchmark; Data preprocessing.
+    verdict:
+    triage:
+  FP-1:
+    # practitioner, major: A laboratory needs to know what annotations are required for a useful model, which weights it can start from, and what training and per-volume inference cost on the stated desktop. A large iteration cap does not tell me whether switching tools saves effort.
+    # defence: partly answered. Drafted evidence: Partly answered: The paper identifies tested hardware and a mixed-precision setting. Answering text: “We trained Penumbria with mixed precision on both the MPCDF Raven cluster (A100s) and a local RTX 4090 (GPU memory requirements depend on configuration and dataset) to ensure it performs as well on a lab desktop as on an HPC.” (Materials and Methods, Training and Inference). Open part: The demonstrated desktop route still lacks elapsed time, memory and annotation or reuse requirements.
+    verdict:
+    triage:
+    concern: The demonstrated desktop route still lacks elapsed time, memory and annotation or reuse requirements.  # the open part, offered as the narrowed concern
+  FP-2:
+    # practitioner, major: EmbedSeg is an immediate practical alternative for the two datasets attributed to it and has a different native volumetric representation from StarDist-3D. Omitting it makes it difficult to tell whether I should switch from a method already validated on these images.
+    # defence: not answered. Drafted evidence: The Introduction describes EmbedSeg and two datasets are attributed to its reference. No direct comparison with it is reported. The defender looked in: Introduction; Evaluation on challenging 3D microscopy datasets; Consistent performance gains across datasets and IoU thresholds.
+    verdict:
+    triage:
+  FP-3:
+    # practitioner, major: The text moves from a failed fine-tuning result to zero-shot reporting in Platynereis. A user cannot tell which checkpoint and native 3D settings were tried, or whether the reported failure reflects background texture, normalization, a training setup, or the release itself.
+    # defence: partly answered. Drafted evidence: Partly answered: The draft discloses the failure, distinguishes versions conceptually and names both conditions in the figure caption. Answering text: “The behavior appears connected to the SAM-based release rather than the Cellpose approach generally.” (Results, Consistent performance gains across datasets and IoU thresholds). Open part: The exact failed and zero-shot configurations and side-by-side errors are needed before attributing the behavior to the release.
+    verdict:
+    triage:
+    concern: The exact failed and zero-shot configurations and side-by-side errors are needed before attributing the behavior to the release.  # the open part, offered as the narrowed concern
+  FP-4:
+    # practitioner, major: The description does not specify whether outlines follow nuclei or entire cells, or how touching, weakly labeled and border-truncated instances were annotated. Readers cannot judge what high-overlap scoring means when the reference itself is uncertain.
+    # defence: not answered. Drafted evidence: The marker is mentioned and annotation counts appear, but the object and ambiguity rules are not stated. The defender looked in: Abstract; Data preprocessing; Data availability.
+    verdict:
+    triage:
+  FP-5:
+    # practitioner, major: Threshold-averaged scores do not distinguish missed dim objects, merged neighbors, broken elongated structures and false detections. Those errors have different costs for counting, morphology and manual correction.
+    # defence: partly answered. Drafted evidence: Partly answered: The text does give a concrete error mode for one comparator and describes a visual comparison. Answering text: “Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations.” (Results, Consistent performance gains across datasets and IoU thresholds). Open part: Penumbria's own split, merge and miss rates by condition and size remain unquantified.
+    verdict:
+    triage:
+    concern: Penumbria's own split, merge and miss rates by condition and size remain unquantified.  # the open part, offered as the narrowed concern
+  FP-6:
+    # practitioner, major: The discussion acknowledges tuning, but the general-purpose presentation leaves the transfer burden unspecified. Four separately fitted datasets do not tell a new user whether a source checkpoint or its thresholds transfer to a different acquisition.
+    # defence: partly answered. Drafted evidence: Partly answered: The paper already states a real limitation on deployment. Answering text: “Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.” (Discussion). Open part: The broader presentation still leaves the annotation and retuning costs for acquisition transfer unmeasured.
+    verdict:
+    triage:
+    concern: The broader presentation still leaves the annotation and retuning costs for acquisition transfer unmeasured.  # the open part, offered as the narrowed concern

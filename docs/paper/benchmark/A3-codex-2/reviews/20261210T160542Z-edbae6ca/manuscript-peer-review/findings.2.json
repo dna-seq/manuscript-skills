@@ -1,0 +1,282 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Methods and reproducibility",
+      "section": "Abstract (5), Results (49–55)",
+      "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "summary": "Baseline tuning and inference choices confound the ranking",
+      "detail": "The software and skeptical reviewers found that the available text leaves comparability of tuning, scaling and 3D assembly unclear. The Platy-CBG entry uses zero-shot Cellpose-SAM after fine-tuning failed. (SW-1, SK-1) (SW-1, SK-1)",
+      "action": "Report exact conditions, both Platy-CBG scores and the rule used to select each setting.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Compare all relevant modes with matched folds, validation selection and documented compute constraints.",
+        "Scope the conclusion to the observed configurations and make the Platy-CBG mode explicit in the abstract."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Baseline tuning and inference choices confound the ranking"
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Claims and evidence",
+      "section": "Results (49), Abstract (5)",
+      "quote": "we compared it against two established approaches",
+      "summary": "The benchmark omits a flexible native 3D comparator",
+      "detail": "The microscopy reviewer identified EmbedSeg as a relevant comparison because it is a native 3D method and a source of two chosen datasets. The study can establish its observed ranking against two named baselines, while broader superiority needs more evidence. (FP-2) (FP-2)",
+      "action": "Test one relevant flexible native 3D alternative using the same scoring protocol or scope the ranking to the reported baselines.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Compare EmbedSeg or an equivalent native 3D alternative on matching folds and resource conditions.",
+        "Limit the headline to the two tested baselines and their configurations."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The benchmark omits a flexible native 3D comparator"
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Numbers and statistics",
+      "section": "Figure 2 caption (37), Results (45–55)",
+      "quote": "Shaded regions indicate one standard deviation across images.",
+      "summary": "Per-image dispersion does not quantify the uncertainty of paired improvements",
+      "detail": "The skeptical reviewer found no paired effect by stack or independently acquired specimen. The same masks contributing at each IoU threshold cannot provide independent repetitions of the comparison. (SK-5) (SK-5)",
+      "action": "Show the paired differences and independent-unit counts or present the ranking as descriptive.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report paired differences by volume and fold with uncertainty based on the independent acquisition unit.",
+        "Present the gains as descriptive summaries and qualify claims of consistency."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Per-image dispersion does not quantify the uncertainty of paired improvements"
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Claims and evidence",
+      "section": "Scaled Grid GeoCaps Layer (119–123)",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "summary": "The Mouse Skull comparison does not isolate routing or the label hints",
+      "detail": "The software reviewer found that the stated gain applies to the combined change. A separate routing effect on large-object splits is still undocumented. (SW-2) (SW-2)",
+      "action": "Hold the backbone and watershed settings constant and show why the added routing is warranted.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Isolate routing from label hints and report split errors across object sizes.",
+        "Attribute the finding to the combined variant and qualify the mechanism as a hypothesis."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The Mouse Skull comparison does not isolate routing or the label hints"
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Claims and evidence",
+      "section": "Discussion (61), Adaptive Optical Preprocessing (99–115)",
+      "quote": "provides a learnable correction for optical aberrations",
+      "summary": "Physical aberration correction needs direct validation",
+      "detail": "The skeptical reviewer found that the synthetic illustration and segmentation gains do not verify recovery of known shifts, defocus or PSFs. (SK-3) (SK-3)",
+      "action": "Test identified aberrations or present the measured outcome as segmentation performance after learned phase filtering.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Validate optical correction with known aberrations and report its relationship to segmentation scores.",
+        "Describe adaptive phase filtering and limit the claim to the benchmarked segmentation gains."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Physical aberration correction needs direct validation"
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Claims and evidence",
+      "section": "Abstract (5), Discussion (69)",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "summary": "Whole-object overlap does not validate biomedical boundary measurements",
+      "detail": "The skeptical reviewer found no measurement of local boundary error or downstream performance on the referenced tasks. (SK-4) (SK-4)",
+      "action": "Link the biological examples to appropriate ground truth or present them as possible uses.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Measure local boundary displacement and the performance of representative downstream analyses.",
+        "Describe membrane dynamics and protein localization as applications that require separate validation."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Whole-object overlap does not validate biomedical boundary measurements"
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Methods and reproducibility",
+      "section": "Data preprocessing (95), Evaluation (41)",
+      "quote": "our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy",
+      "summary": "The reader cannot assess the new ground truth",
+      "detail": "The practitioner found no volume sampling, annotation target, ambiguous-object rules or quality control in the supplied text. The reporting audit identifies the same gaps. (FP-1) (FP-1)",
+      "action": "Document the sample and label construction, with relevant anatomical, imaging and annotation details.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The reader cannot assess the new ground truth"
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Methods and reproducibility",
+      "section": "Abstract (5), Training and Inference (131–133)",
+      "quote": "on which Penumbria can be easily and quickly trained.",
+      "summary": "Users cannot estimate the resource cost of the reported workflow",
+      "detail": "The software and microscopy reviewers found no wall time or memory peak. Methods distinguishes default and fully GPU inference, and the draft should tie performance to each path. (SW-4, FP-4) (SW-4, FP-4)",
+      "action": "Identify the default route and specify resources for a representative volume or qualify the practicality claim.",
+      "severity": "minor",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Time and profile training, validation search and inference for a representative volume on specified hardware.",
+        "Limit the discussion to the described hardware and distinguish the default from the GPU-only variant."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Users cannot estimate the resource cost of the reported workflow"
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Writing and clarity",
+      "section": "Results (41), Discussion (69)",
+      "quote": "The datasets cover multiple imaging modalities, cell types, and densities",
+      "summary": "Name the evaluated compartments beside the general-purpose claim",
+      "detail": "The microscopy reviewer found that the Discussion acknowledges the label and tuning requirements. The abstract still leaves the boundary between nuclear segmentation, whole-cell segmentation and use on a new domain unclear. (FP-3) (FP-3)",
+      "action": "Specify the labeled compartment by dataset and link the headline to separate trained fits on the tested volumes.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Name the evaluated compartments beside the general-purpose claim"
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Methods and reproducibility",
+      "section": "Training and Inference (131)",
+      "quote": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "summary": "Shared folds are stated but specimen and stack membership is unavailable",
+      "detail": "The software reviewer found that validation-only postprocessing is described. The reporting audit identifies absent split manifests and an unclear independent unit. (SW-3) (SW-3)",
+      "action": "Supply fold manifests and document which data informed design and model selection.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Shared folds are stated but specimen and stack membership is unavailable"
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Numbers and statistics",
+      "section": "Results (45), Table 2 caption (51)",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "summary": "The scoring formula omits object assignment and averaging rules",
+      "detail": "The skeptical reviewer and reporting audit identified the published denominator. A reader still needs the matching algorithm, empty-volume handling and averaging order to reproduce the gain. (SK-2) (SK-2)",
+      "action": "Give the exact procedure and a worked example or scoring script.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The scoring formula omits object assignment and averaging rules"
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Reporting and availability",
+      "section": "Data availability (141), Data preprocessing (95)",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "summary": "The zebrafish release cannot be identified and has conflicting counts",
+      "detail": "The practitioner confirmed the integrity and reporting audits’ observations. Six images are named in the release statement, seven volumes in the benchmark description, and the text gives no data locator. (FP-5) (FP-5)",
+      "action": "Reconcile the inventories and give a stable, versioned data locator with exact IDs and reuse terms.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The zebrafish release cannot be identified and has conflicting counts"
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Figures, tables, supplement and code",
+      "why": "The supplied version is caption-only and has no local supplementary material or implementation.",
+      "leaves_open": "Exact figure support, performance estimates and whether missing settings appear in the supplement."
+    },
+    {
+      "check": "Independent reading",
+      "why": "Codex sessions could not read their workspaces due to the socket-directory permissions error.",
+      "leaves_open": "Independent perspectives on the manuscript and defence."
+    },
+    {
+      "check": "Current reviewer form and venue-specific checklist",
+      "why": "The blind protocol excluded eLife sites.",
+      "leaves_open": "The exact wording of the publisher’s reviewer form and article-type requirements."
+    }
+  ],
+  "changes": []
+}

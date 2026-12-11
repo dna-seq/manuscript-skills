@@ -1,0 +1,188 @@
+{
+  "sources": [
+    {
+      "source": "doi:10.1038/s41592-020-01018-x",
+      "claims": [
+        "S1-R1",
+        "S5-R1"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 30 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41592-020-01018-x"
+    },
+    {
+      "source": "doi:10.12913/22998624/172771",
+      "claims": [
+        "S1-R2"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 30 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.12913/22998624/172771"
+    },
+    {
+      "source": "doi:10.1007/978-3-030-58523-5_38",
+      "claims": [
+        "S2-R10"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 30 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1007/978-3-030-58523-5_38"
+    },
+    {
+      "source": "doi:10.1109/cvpr42600.2020.01221",
+      "claims": [
+        "S2-R11"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading this source took more than its 30 seconds, so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/cvpr42600.2020.01221"
+    },
+    {
+      "source": "doi:10.1007/978-3-031-72111-3_54",
+      "claims": [
+        "S3-R32"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC does not index this work, so no legal open-access copy was found.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1007/978-3-031-72111-3_54"
+    },
+    {
+      "source": "doi:10.1109/cvprw63382.2024.00503",
+      "claims": [
+        "S3-R33",
+        "S9-R33"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC does not index this work, so no legal open-access copy was found.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/cvprw63382.2024.00503"
+    },
+    {
+      "source": "doi:10.1016/j.media.2022.102523",
+      "claims": [
+        "S4-R12"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1016_j.media.2022.102523.txt",
+      "characters": 1613,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1016/j.media.2022.102523"
+    },
+    {
+      "source": "doi:10.1148/ryai.220080",
+      "claims": [
+        "S5-R5"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/doi_10.1148_ryai.220080.txt",
+      "characters": 2211,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC10245179",
+        "https://europepmc.org/articles/PMC10245179",
+        "https://europepmc.org/articles/PMC10245179?pdf=render",
+        "https://doi.org/10.1148/ryai.220080"
+      ],
+      "url": "https://doi.org/10.1148/ryai.220080"
+    },
+    {
+      "source": "doi:10.1109/iccv.2015.169",
+      "claims": [
+        "S5-R7"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC does not index this work, so no legal open-access copy was found.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1109/iccv.2015.169"
+    },
+    {
+      "source": null,
+      "claims": [
+        "S5-R64",
+        "S5-R128",
+        "S6-R41",
+        "S7-R42"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "No source was given for this claim.",
+      "free_urls": [],
+      "url": null
+    },
+    {
+      "source": "doi:10.48550/arxiv.2406.16993",
+      "claims": [
+        "S8-R28",
+        "S9-R28"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/arxiv_2406.16993.txt",
+      "characters": 1480,
+      "via": "arxiv:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://arxiv.org/pdf/2406.16993"
+      ],
+      "url": "https://arxiv.org/abs/2406.16993"
+    },
+    {
+      "source": "doi:10.1007/978-3-030-01261-8_1",
+      "claims": [
+        "S10-R48"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC does not index this work, so no legal open-access copy was found.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1007/978-3-030-01261-8_1"
+    },
+    {
+      "source": "doi:10.48550/arxiv.1607.08022",
+      "claims": [
+        "S10-R49"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261210T160542Z-edbae6ca/manuscript-reference-check/sources/arxiv_1607.08022.txt",
+      "characters": 676,
+      "via": "arxiv:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://arxiv.org/pdf/1607.08022"
+      ],
+      "url": "https://arxiv.org/abs/1607.08022"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+claims:
+  - id: C1
+    claim: "The p.Arg341His CARS1 variant supported yeast growth, but not equally to wild-type CARS1, indicating that p.Arg341His CARS1 is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019)."
+    location: "Results, Functional Data"
+    reference: "Kuo et al. 2019"
+    source: doi:10.1016/j.ajhg.2019.01.006
+  - id: C2
+    claim: "As described in previous CARS1 patients, the proband presents with brittle hair, which has also been described in patients with AARS1- and MARS1-associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021)."
+    location: "Discussion"
+    reference: "Botta et al. 2021"
+    source: doi:10.1093/hmg/ddab123
+  - id: C3
+    claim: "All 37 ARSs have been associated with recessive, multisystem phenotypes that often affect the central nervous system (Kuo and Antonellis 2020)."
+    location: "Background"
+    reference: "Kuo and Antonellis 2020"
+    source: doi:10.1016/j.tig.2019.11.007

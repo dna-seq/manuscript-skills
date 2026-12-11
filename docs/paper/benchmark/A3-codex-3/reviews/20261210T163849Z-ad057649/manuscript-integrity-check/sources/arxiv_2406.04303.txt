@@ -1,0 +1,4498 @@
+
+
+
+Vision-LSTM: xLSTM as Generic Vision Backbone
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ License: CC BY 4.0
+ 
+ 
+
+arXiv:2406.04303v3 [cs.CV] 20 Feb 2025
+
+
+
+
+
+
+Vision-LSTM: xLSTM as Generic Vision Backbone
+
+
+
+
+Benedikt Alkin
+
+Affiliation:   ELLIS Unit Linz, Institute for Machine Learning, JKU Linz, Austria
+
+Affiliation:   Emmi AI GmbH, Linz, Austria
+
+Email: alkin@ml.jku.at
+
+  
+Maximilian Beck
+
+Affiliation:   ELLIS Unit Linz, Institute for Machine Learning, JKU Linz, Austria
+
+Affiliation:   NXAI GmbH, Linz, Austria
+
+Email: brandstetter@ml.jku.at
+
+  
+Korbinian Pöppel
+
+Affiliation:   ELLIS Unit Linz, Institute for Machine Learning, JKU Linz, Austria
+
+Affiliation:   NXAI GmbH, Linz, Austria
+
+  
+Sepp Hochreiter
+
+Affiliation:   ELLIS Unit Linz, Institute for Machine Learning, JKU Linz, Austria
+
+Affiliation:   Emmi AI GmbH, Linz, Austria
+
+Affiliation:   NXAI GmbH, Linz, Austria
+
+  
+Johannes Brandstetter
+
+Affiliation:   ELLIS Unit Linz, Institute for Machine Learning, JKU Linz, Austria
+
+Affiliation:   Emmi AI GmbH, Linz, Austria
+
+
+
+
+
+Abstract
+
+ 
+
+Transformers are widely used as generic backbones in computer vision, despite initially introduced for natural language processing. Recently, the Long Short-Term Memory (LSTM) has been extended to a scalable and performant architecture – the xLSTM – which overcomes long-standing LSTM limitations via exponential gating and parallelizable matrix memory structure. In this paper, we introduce Vision-LSTM (ViL), an adaption of the xLSTM building blocks to computer vision. ViL comprises a stack of xLSTM blocks where odd blocks process the sequence of patch tokens from top to bottom while even blocks go from bottom to top.
+ViL achieves strong performances on classification, transfer learning and segmentation tasks as well as a beneficial pre-training cost-to-performance trade-off.
+Experiments show that ViL holds promise to be further deployed as new generic backbone for computer vision architectures. 
+
+Project page: https://nx-ai.github.io/vision-lstm/
+
+ 
+
+
+
+
+  
+  
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+Figure 1: The efficient and scalable design of Vision-LSTM shows strong performances, uses less FLOPS than Transformer/Mamba counterparts and scales linear to higher resolutions. Performance is averaged over ImageNet accuracy, ADE20K mIoU and VTAB-1K accuracy.
+
+††footnotetext: Published as a conference paper at ICLR 2025
+
+
+
+1 Introduction
+
+
+
+
+
+Language modeling architectures — such as Transformers [70, 1, 62] or more recently State Space Models [29, 31] such as Mamba [30] — are commonly adapted to the domain of computer vision to make use of their powerful modeling capabilities. However, in natural language processing, an input sentence is typically encoded into tokens that represent words or common subwords [8] via a discrete vocabulary. To encode images into a set of tokens, Vision Transformer [22] (ViT) proposed to group an input image into non-overlapping patches (of e.g. 16x16 pixel), linearly project them into a sequence of so-called patch tokens and add positional information to these tokens. This sequence can then be processed by language modeling architectures.
+
+
+
+
+
+
+The Extended Long Short-Term Memory (xLSTM) family [5] was recently introduced as a new architecture for language modeling. It demonstrates the resurgence of LSTM in the LLM era, performing favorably against the likes of Transformers and State Space Models (SSMs). Analogous to existing vision versions of Transformers or State Space Models, e.g., ViT [22] or Vision Mamba [82], which have produced great results in various computer vision tasks [59, 44, 55, 57, 3], we introduce Vision LSTM (ViL) – a generic computer vision backbone that uses xLSTM blocks as its core components.
+To adjust xLSTM (an autoregressive model) to computer vision (an often non-autoregressive domain), we employ a stack of alternating mLSTM blocks [5] where odd blocks process patches row-wise from top left to bottom right and even blocks go from bottom right to top left. This simple alternating design allows ViL to efficiently process non-sequential inputs, such as images, without introducing additional computations.
+
+
+
+
+
+Figure 2: Schematic overview of Vision-LSTM (ViL). Following ViT [22], an input image is split into patches and linearly projected. Then, a learnable vector is added per position to the patches, producing a sequence of patch tokens. This sequence is then processed by alternating mLSTM blocks where even blocks flip the sequence before and after the mLSTM layer. For classification, ViL uses the concatenation of the first and the last patch as input to a linear classification head. ViL is an isotropic architecture, i.e., all blocks have the same input and output dimension and no downsampling layers are used except the initial patch embedding. Projection layers process each patch individually and the mLSTM exchanges information between patches. 
+
+
+
+
+
+Similar to vision adaptions of SSMs [49, 82, 73], ViL can exhibit linear computational and memory complexity w.r.t. sequence length which makes it appealing for tasks that benefit from high-resolution images such as medical imaging [10, 32, 69, 77], segmentation [44, 13], or physics simulations [6, 52, 7, 2]. In contrast, ViT’s computational complexity scales quadratically due to the self-attention mechanism, rendering them costly to apply to high-resolution tasks.
+
+
+
+
+
+
+Our contributions summarize as follows:
+
+
+
+• 
+
+
+
+We introduce Vision-LSTM (ViL), an adaption of the mLSTM to computer vision tasks that can serve as a generic vision backbone with linear complexity.
+
+
+
+
+
+• 
+
+
+
+We show modeling capacity and generalization in the common vision benchmark of pre-training models on ImageNet-1K, followed by fine-tuning on transfer classification and semantic segmentation tasks.
+
+
+
+
+
+• 
+
+
+
+We ablate various architectural design choices to evaluate their impact on performance and provide insights into the model design.
+
+
+
+
+
+• 
+
+
+
+We discuss potential future directions and current limitations that, once addressed, will improve ViL even further.
+
+
+
+
+
+
+
+
+
+
+
+
+2 Method
+
+
+
+
+
+Vision-LSTM (ViL) introduces xLSTM [5] to computer vision, similar to other vision adaptions of sequence modeling architectures, e.g., Vision Transformers [22], Vision Mamba [82], or Vision RWKV [23].
+
+
+
+
+
+
+2.1 Preliminaries
+
+
+
+
+
+In the notation of sequence modeling, we consider a series of input vectors 𝒙t∈ℝD{\bm{x}}_{t}\in\mathbb{R}^{D}. This series is created by reshaping an image 𝑿~∈ℝHI×WI×Cin\tilde{{\bm{\mathsfit{X}}}}\in\mathbb{R}^{H_{I}\times W_{I}\times C_{\text{in}}} into a sequence of flattened 2D patches 𝑿¯∈ℝT×(HP⋅WP⋅Cin)\bar{{\bm{X}}}\in\mathbb{R}^{T\times(H_{P}\cdot W_{P}\cdot C_{\text{in}})} and then projected to 𝑿∈ℝT×D{\bm{X}}\in\mathbb{R}^{T\times D} via a shared linear projection. DD is the hidden dimension, (HI,WI)(H_{I},W_{I}) is the image resolution, CinC_{\text{in}} is the number of image channels, TT is the number of patches and (HP,WP)(H_{P},W_{P}) is the patch size. After creating a sequence of patches, ViL iteratively refines the features of the patch sequence by processing it with a stack of mLSTM blocks where the sequence is flipped within every second block.
+
+
+
+
+
+
+The key innovations of the mLSTM [5] are the enhanced storage capacity compared to the classical LSTM [39] by using a matrix memory cell 𝑪∈ℝd×d{\bm{C}}\in\mathbb{R}^{d\times d} instead of a scalar memory cell c∈ℝc\in\mathbb{R} and introducing exponential gates (instead of sigmoid gates) to the input and forget gates, where dd is the hidden dimension within the mLSTM block (typically d=2​Dd=2D).
+
+
+
+
+
+
+Intuitively, the mLSTM is a more expressive and faster version of the classical LSTM that can be efficiently parallelized on modern hardware. In ViL, the mLSTM is used to process dependencies between patches, similar to how the attention exchanges information between patches in a ViT. The mLSTM is embedded into a gated MLP architecture, as shown on the right of Figure 2, where the weight matrices of the MLP process each patch individually and the mLSTM exchanges information between patches. For completeness, we outline the forward pass of the mLSTM in the following paragraphs.
+
+
+
+
+
+
+The mLSTM [5] is a recurrent neural network, which maps a state (𝒉t−1,𝑪t−1,𝒏t−1)({\bm{h}}_{t-1},{\bm{C}}_{t-1},{\bm{n}}_{t-1}) to a successor state (𝒉t,𝑪t,𝒏t)({\bm{h}}_{t},{\bm{C}}_{t},{\bm{n}}_{t}) given input 𝒙t−1{\bm{x}}_{t-1}. Thereby, 𝒉t∈ℝd{\bm{h}}_{t}\in\mathbb{R}^{d} denotes the hidden state, 𝑪t∈ℝd×d{\bm{C}}_{t}\in\mathbb{R}^{d\times d} is the cell state and 𝒏t∈ℝd{\bm{n}}_{t}\in\mathbb{R}^{d} corresponds to a normalizer state.
+The full forward pass of the mLSTM is as follows [5]:
+
+
+
+
+
+
+
+
+
+
+
+𝑪t\displaystyle{\bm{C}}_{t}\ 
+=ft​𝑪t−1+it​𝒗t​𝒌t⊤\displaystyle=\ f_{t}\ {\bm{C}}_{t-1}\ +\ i_{t}\ {\bm{v}}_{t}\ {\bm{k}}_{t}^{\top}
+cell state
+
+(1)
+
+
+
+
+𝒏t\displaystyle{\bm{n}}_{t}\ 
+=ft​𝒏t−1+it​𝒌t\displaystyle=\ f_{t}\ {\bm{n}}_{t-1}\ +\ i_{t}\ {\bm{k}}_{t}
+normalizer state
+
+(2)
+
+
+
+
+𝒉t\displaystyle{\bm{h}}_{t}\ 
+=𝒐t⊙𝒉~t\displaystyle=\ {\bm{o}}_{t}\ \odot\ \tilde{{\bm{h}}}_{t}\ 
+𝒉~t\displaystyle\tilde{{\bm{h}}}_{t}\ 
+=𝑪t​𝒒t/max⁡{|𝒏t⊤​𝒒t|,1}\displaystyle=\ {\bm{C}}_{t}{\bm{q}}_{t}\ /\ \max\left\{|{{\bm{n}}_{t}^{\top}{\bm{q}}_{t}}|,1\right\}
+hidden state
+
+(3)
+
+
+
+
+𝒒t\displaystyle{\bm{q}}_{t}\ 
+=𝑾q​𝒙t+𝒃q\displaystyle=\ {\bm{W}}_{q}\ {\bm{x}}_{t}\ +\ {\bm{b}}_{q}
+query input
+
+(4)
+
+
+
+
+𝒌t\displaystyle{\bm{k}}_{t}\ 
+=1d​𝑾k​𝒙t+𝒃k\displaystyle=\ \frac{1}{\sqrt{d}}{\bm{W}}_{k}\ {\bm{x}}_{t}\ +\ {\bm{b}}_{k}
+key input
+
+(5)
+
+
+
+
+𝒗t\displaystyle{\bm{v}}_{t}\ 
+=𝑾v​𝒙t+𝒃v\displaystyle=\ {\bm{W}}_{v}\ {\bm{x}}_{t}\ +\ {\bm{b}}_{v}
+value input
+
+(6)
+
+
+
+
+it\displaystyle i_{t}\ 
+=exp⁡(i~t)\displaystyle=\ \exp\!\big(\tilde{i}_{t}\big)\ 
+i~t\displaystyle\tilde{i}_{t}\ 
+=𝒘i⊤​𝒙t+bi\displaystyle=\ {\bm{w}}^{\top}_{i}\ {\bm{x}}_{t}\ +\ b_{i}
+input gate
+
+(7)
+
+
+
+
+ft\displaystyle f_{t}\ 
+=exp⁡(f~t)\displaystyle=\ \exp\!\big(\tilde{f}_{t}\big)\ 
+f~t\displaystyle\tilde{f}_{t}\ 
+=𝒘f⊤​𝒙t+bf\displaystyle=\ {\bm{w}}^{\top}_{f}\ {\bm{x}}_{t}\ +\ b_{f}
+forget gate
+
+(8)
+
+
+
+
+𝒐t\displaystyle{\bm{o}}_{t}\ 
+=σ⁡(f​o~t)\displaystyle=\ \sigma\big(\tilde{fo}_{t}\big)\ 
+𝒐~t\displaystyle\tilde{{\bm{o}}}_{t}\ 
+=𝑾𝒐​𝒙t+𝒃𝒐\displaystyle=\ {\bm{W}}_{{\bm{o}}}\ {\bm{x}}_{t}\ +\ {\bm{b}}_{{\bm{o}}}
+output gate
+
+(9)
+
+
+
+
+
+
+
+
+As exponential activation functions can lead to large activations, the input and forget gates are stabilized with an additional state mtm_{t}:
+
+
+
+
+
+
+
+
+
+
+
+mt\displaystyle m_{t}
+=max⁡(log⁡(ft)+𝒎t−1,log⁡(ft))\displaystyle=\max\!\Big(\log(f_{t})+{\bm{m}}_{t-1},\log(f_{t})\Big)
+stabilizer state
+
+(10)
+
+
+
+
+it′\displaystyle i^{\prime}_{t}
+=exp⁡(log⁡(it)−mt)=exp⁡(i~−mt)\displaystyle=\exp\!\Big(\log(i_{t})-m_{t}\Big)=\exp\Big(\tilde{i}-m_{t}\Big)
+stabilized input gate
+
+(11)
+
+
+
+
+ft′\displaystyle f^{\prime}_{t}
+=exp⁡(log⁡(ft)+mt−1−mt)\displaystyle=\exp\!\Big(\log(f_{t})+m_{t-1}-m_{t}\Big)
+stabilized forget gate
+
+(12)
+
+
+
+
+
+
+
+
+As the mLSTM has no memory mixing, i.e, interactions between hidden states from one timestep to the next, it can be fully parallelized for fast computation on modern hardware.
+For a detailed discussion and theory of the cell state update, further details to the mLSTM we refer to the original work [5].
+
+
+
+
+
+
+
+
+2.2 Vision-LSTM (ViL)
+
+
+
+
+
+Vision-LSTM (ViL) is a generic backbone for computer vision tasks, which is residually built from mLSTM blocks, as visualized in Figure 2. Following ViT [22], ViL first splits an image into non-overlapping patches via a shared linear projection, then adds learnable positional embeddings to each patch token. At the core of ViL are alternating mLSTM blocks, which are fully parallelizable and equipped with a matrix memory combined with a covariance update rule. Odd mLSTM blocks process patch tokens from top left to bottom right while even blocks go from bottom right to top left.
+
+
+
+
+
+
+Formally, the forward pass of a pair of ViL blocks is:
+
+
+
+
+
+
+
+
+
+
+
+𝒀′\displaystyle{\bm{Y}}^{\prime}
+=𝑿+Blockθ​(𝑿)\displaystyle={\bm{X}}+\text{Block}_{\theta}({\bm{X}})
+
+(13)
+
+
+
+
+𝒀\displaystyle{\bm{Y}}
+=𝒀′+Flip​(Blockϕ​(Flip​(𝒀′)))\displaystyle={\bm{Y}}^{\prime}+\text{Flip}(\text{Block}_{\phi}(\text{Flip}({\bm{Y}}^{\prime})))
+
+(14)
+
+
+
+
+
+
+
+
+Where “Flip” reverses the sequence and “Blockθ\text{Block}_{\theta}” and “Blockϕ\text{Block}_{\phi}” corresponds to mLSTM blocks with parameters θ\theta and ϕ\phi (shown in Figure 2, right).
+
+
+
+
+
+
+A key motivation of ViL is that the autoregressive mLSTM can operate in a recurrent, parallel or chunkwise mode, each with distinct FLOPS and runtime characteristics. Given a sequence length TT and hidden dimension dd,
+the complexity of the recurrent mode is 𝒪⁡(T​d2)\mathcal{O}(Td^{2}) and needs to be processed sequentially, whereas the parallel mode has complexity 𝒪⁡(T2​d)\mathcal{O}(T^{2}d) and is fully parallelizable. The chunkwise mode combines the advantages of the other modes by introducing a chunksize SS where the parallel mode is used within chunks and the recurrent mode between chunks. This allows high parallelization, minimal operations and linear scaling with TT. Complexity wise, the chunkwise mode has 𝒪⁡(TS​S2​d+TS​d2)\mathcal{O}(\frac{T}{S}S^{2}d+\frac{T}{S}d^{2}) or 𝒪⁡(T​S​d+TS​d2)\mathcal{O}(TSd+\frac{T}{S}d^{2}) where TS\frac{T}{S} corresponds to the number of chunks.
+
+
+
+
+
+
+
+
+
+
+3 Experiments
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure 3: Performance overview of ImageNet-1K pre-trained models in relation to pre-training compute. ViL shows strong performances across classification (ImageNet-1K), semantic segmentation (ADE20K) and transfer classification (VTAB-1K) tasks. 
+
+
+
+
+
+We pre-train models on ImageNet-1K [19], which contains 1.3M training images and 50K validation images where each image belongs to one of 1000 classes. ViL models are trained for 800 epochs (tiny) or 400 epochs (small, base) on 192x192 resolution with a learning rate of 1e-3 using a cosine decay schedule. Afterwards, the model is fine-tuned on 224x224 resolution for 20 epochs using a learning rate of 1e-5. Detailed hyperparameters can be found in Appendix Table 10.
+
+
+
+
+
+
+We then transfer the pre-trained models to serveral benchmark tasks: ImageNet-1K classification on the validation set, ADE20K [81] semantic segmentation and VTAB-1K [79] classification. These benchmarks evaluate global image understanding (ImageNet-1K), semantic local and global understanding (ADE20K) and few-shot generalization to a diverse set of 19 VTAB-1K classification datasets, which include natural images, specialized imagery (medical and satellite) and structured tasks (camera angle prediction, depth estimation, object counting, …).
+
+
+
+
+
+
+Figure 3 shows an overview of performance metrics in relation to total pre-training compute where ViL performs favorably against heavily optimized transformer protocols (DeiT, DeiT-III) and Vision Mamba (Vim). Detailed results are presented in the following sections.
+
+
+
+
+
+
+As ViTs are well established in the vision community, they underwent multiple optimization cycles over the years [22, 64, 66, 65, 67]. Therefore, a vast part of the hyperparameter space for pre-training ViTs has been explored. Since this work is the first to apply xLSTM to computer vision, considerably less effort has been put into hyperparameter tuning and architecture optimization, suggesting that future work could improve ViL even further.
+
+
+
+
+
+
+3.1 ImageNet-1K Classification
+
+
+
+
+
+Table 1 relates parameter counts and FLOPS to validation accuracy after pre-training on ImageNet-1K. ViL outperforms heavily optimized ViT protocols and other backbones on the tiny and small scale. While ViL does not outperform all other models on the base scale, evaluations on downstream tasks (as shown later in Table 2 and Table 3) show that ViL-B still learns strong features, particularly for semantic segmentation and structured tasks.
+
+
+
+
+
+
+
+
+
+Model
+Epochs
+#Params
+FLOPS
+IN-1K
+
+
+
+DeiT-T [64]
+300
+6M
+1.3G
+72.2
+
+
+
+DeiT-II-T [66]
+400
+6M
+1.3G
+73.5
+
+
+
+DeiT-III-T (reimpl.)
+800+20
+6M
+1.3G
+76.2
+
+
+
+VRWKV-T [23]
+300
+6M
+1.2G
+75.1
+
+
+
+Vim-T [82]
+300
+7M
+1.5G
+76.1
+
+
+
+Mamba®-T [73]
+280+20
+9M
+1.6G
+77.4
+
+
+
+ViL-T
+800+20
+6M
+1.3G
+78.3
+
+
+
+DeiT-S [64]
+300
+22M
+4.6G
+79.8
+
+
+
+DeiT-II-S [66]
+400
+22M
+4.6G
+80.7
+
+
+
+DeiT-III-S [67]
+800+20
+22M
+4.6G
+81.4
+
+
+
+ConvNeXt-S (iso.) [50]
+300
+22M
+4.3G
+79.7
+
+
+
+VRWKV-S [23]
+300
+24M
+4.6G
+80.1
+
+
+
+Vim-S [82]
+300
+26M
+5.3G
+80.5
+
+
+
+Mamba®-S [73]
+280+20
+28M
+5.5G
+81.1
+
+
+
+ViL-S
+400+20
+23M
+4.7G
+81.5
+
+
+
+DeiT-B [64]
+300
+86M
+17.6G
+81.8
+
+
+
+DeiT-II-B [66]
+400
+86M
+17.6G
+82.7
+
+
+
+DeiT-III-B [67]
+800+20
+86M
+17.6G
+83.7
+
+
+
+ConvNeXt-B (iso.) [50]
+300
+87M
+16.9G
+82.0
+
+
+
+VRWKV-B [23]
+300
+94M
+18.2G
+82.0
+
+
+
+Mamba®-B [73]
+280+20
+99M
+20.6G
+82.9
+
+
+
+ViL-B
+400+5
+89M
+17.9G
+82.4
+
+
+
+
+
+Table 1: ImageNet-1K pre-training accuracy. All models use a patch size of 16x16 with 224x224 resolution at most. Models with “+” in their “Epochs” column pre-train on lower resolution followed by fine-tuning on 224x224 resolution for some epochs. ViL performs favorably against an isotropic convolutional architecture (ConvNeXt) and vision adaptions of transformers (DeiT series), RWKV (VRWKV) and Mamba (Vim, Mamba®). Appendix Table 9 confirms these results on OOD and robustness evaluations of these classifiers.
+
+
+
+
+
+
+
+
+3.2 ADE20K Semantic Segmentation
+
+
+
+
+
+Table 2 shows results for transferring ImageNet-1K pre-trained models to ADE20K [81] semantic segmentation using UperNet [75].
+Also here, ViL shows strong performances across the board, even outperforming DeiT-III-B despite the lower ImageNet-1K accuracy of ViL-B. The high resolution of the ADE20K segmentation task (512x512) results in a total of 1024 patch tokens where the quadratic complexity of self-attention is significantly more expensive than the linear complexity of the mLSTM, resulting in much fewer FLOPS for ViL. Additionally, the efficient alternating block design results in lower FLOPS than Mamba-based vision models (which also have linear complexity).
+
+
+
+
+
+
+
+
+
+
+
+
+Single-scale
+Multi-scale
+
+
+
+Model
+#Params
+FLOPS
+mIoU
+ACC
+mIoU
+ACC
+
+
+
+DeiT-T
+10M
+10.4G
+38.1
+78.2
+40.3
+79.9
+
+
+
+DeiT-III-T
+10M
+10.4G
+39.8
+79.2
+42.2
+80.7
+
+
+
+Vim-T
+13M
+7.7G
+41.0
+-
+-
+-
+
+
+
+ViL-T
+11M
+6.6G
+41.2
+80.2
+43.1
+81.3
+
+
+
+DeiT-S
+41M
+31.7G
+43.1
+80.7
+45.2
+81.8
+
+
+
+DeiT-III-S
+41M
+31.7G
+45.2
+81.5
+46.3
+82.3
+
+
+
+Vim-S
+46M
+27.3G
+44.9
+-
+-
+-
+
+
+
+Mamba®-S
+56M
+27.6G
+45.3
+-
+-
+-
+
+
+
+ViL-S
+42M
+24.4G
+46.3
+82.0
+47.9
+82.9
+
+
+
+DeiT-B
+113M
+107.0G
+45.8
+82.1
+47.0
+82.9
+
+
+
+DeiT-III-B
+113M
+107.0G
+47.5
+82.6
+49.0
+83.3
+
+
+
+Mamba®-B
+132M
+102.8G
+47.7
+-
+-
+-
+
+
+
+ViL-B
+115M
+93.6G
+48.6
+82.8
+49.6
+83.3
+
+
+
+
+
+Table 2: 
+Semantic segmentation results on ADE20K [81] using UperNet [75]. We report mean intersection over union (mIoU) and pixelwise accuracy (ACC) for single- and multi-scale evaluation.
+Models are trained for 160K updates with a batchsize of 16 on 512x512 resolution. We use a feature pyramid consisting of rescaled feature maps after the 4th, 6th, 8th and final block.
+Detailed hyperparameters are listed in Appendix Table 12. FLOPS are calculated only from the backbone at 512x512 resolution as all models use the same segmentation head.
+
+
+
+
+
+
+
+
+3.3 VTAB-1K Transfer Classification
+
+
+
+
+
+
+
+
+Model
+#Params
+FLOPS
+Natural
+Specialized
+Structured
+Average
+
+
+
+DeiT-T
+6M
+1.3G
+69.2
+82.0
+53.3
+65.2
+
+
+
+DeiT-III-T
+6M
+1.3G
+71.9
+82.6
+55.2
+67.1
+
+
+
+Vim-T
+7M
+1.5G
+68.0
+80.7
+47.1
+61.9
+
+
+
+ViL-T
+6M
+1.3G
+73.6
+83.4
+56.1
+68.3
+
+
+
+DeiT-S
+22M
+4.6G
+73.3
+83.8
+53.2
+67.1
+
+
+
+DeiT-III-S
+22M
+4.6G
+75.0
+83.2
+52.3
+67.2
+
+
+
+Vim-S
+26M
+5.3G
+69.6
+81.7
+49.4
+63.6
+
+
+
+ViL-S
+23M
+4.7G
+75.3
+84.3
+58.3
+70.0
+
+
+
+DeiT-B
+86M
+17.6G
+76.5
+85.2
+55.7
+69.6
+
+
+
+DeiT-III-B
+86M
+17.6G
+77.6
+84.8
+56.6
+70.3
+
+
+
+ViL-B
+89M
+17.9G
+76.6
+84.7
+59.1
+70.9
+
+
+
+
+
+Table 3: Transfer classification accuracies on the VTAB-1K [79] benchmark using ImageNet-1K pre-trained models. VTAB-1K consists of 19 datasets split into 7 natural, 4 specialized and 8 structured datasets. We show averages per category and the average accuracy over all 19 datasets (Appendix Table 8 lists all individual accuracies). ViL shows strong generalization performance, outperforming heavily optimized ViT protocols and Vim on the full VTAB-1K benchmark. ViL performs exceptionally well on the structured category. We tune the learning rate for each model and dataset on the validation set and report the average testset accuracy over 5 seeds. Appendix Table 11 lists further hyperparameters. 
+
+
+
+
+
+Table 3 shows transfer classification results for ImageNet-1K pre-trained models on the VTAB-1K [79] benchmark. VTAB-1K consists of 19 datasets split into 7 natural datasets (such as CIFAR100 [45] or Caltech101 [24]), 4 specialized datasets (medical imaging [71, 43] and remote sensing [35, 14]) and 8 structured datasets (with tasks such as object counting [42] or binned depth estimation [26]). We follow common practices and tune the learning rate per model and dataset on the validation set followed by training with the best learning rate on the union of train and validation set. The performance metric is the average testset accuracy over 5 seeds. ViL shows strong transfer classification performance outperforming all other models on the average over all 19 datasets. ViL performs particularly well on the structured datasets where ViL-B outperforms DeiT-III-B despite ViL-B having lower ImageNet-1K accuracy.
+
+
+
+
+
+
+
+
+
+
+4 Ablation Studies
+
+
+
+
+
+We ablate various design choices of ViL by training ViL-T models for 100 epochs on ImageNet-1K in 224x224 resolution, other hyperparameters follow the ones from Section 3 (see also Appendix B.3). We then report the validation accuracy on ImageNet-1K and fine-tune the model on ADE20K to ensure that design choices are not overfitted to classification. We also use a reduced segmentation pipeline where we use a linear segmentation head and train for 40K updates using a batch size of 16 (other hyperparameters follow Appendix 12).
+
+
+
+
+
+
+4.1 Architectural Design
+
+
+
+
+
+We consider various architecture design choices in Table 4.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Directions
+IN1K
+ADE20K
+
+
+
+
+
+Uni-dir.
+72.2
+28.6
+
+
+
+Bi-dir.
+73.7
+31.7
+
+
+
+Quad-dir.
+73.8
+33.1
+
+
+
+Oct-dir.
+73.5
+32.4
+
+
+
+
+
+(a) 
+
+
+
+
+
+
+
+
+
+
+
+
+Convolution
+IN1K
+ADE20K
+
+
+
+
+
+None
+72.3
+29.2
+
+
+
+Causal-Conv1D
+72.8
+27.8
+
+
+
+Conv1D
+72.8
+28.4
+
+
+
+Conv2D
+73.7
+31.7
+
+
+
+
+
+(b) 
+
+
+
+
+
+
+
+
+
+
+
+
+Pos. Embed.
+IN1K
+ADE20K
+
+
+
+
+
+✗
+73.7
+31.0
+
+
+
+✓
+73.7
+31.7
+
+
+
+
+
+(c) 
+
+
+
+
+
+
+
+
+
+
+
+
+Concurrency
+IN1K
+ADE20K
+
+
+
+
+
+Sequential
+73.7
+31.7
+
+
+
+Parallel
+73.0
+30.6
+
+
+
+
+
+(d) 
+
+
+
+
+
+Table 4: Architecture design ablation studies. Default settings
+
+
+
+
+Figure 4: Uni-directional, bi-directional, quad-directional and oct-directional traversal paths. Squares represent individual patch tokens. Traversal starts at the circle and goes in direction of the arrow, if no further patches are in a row/column, the traversal continues in the next row/column as indicated by the dashed line. 
+
+
+
+
+
+(a) Traversal Directions
+
+
+
+
+
+Traversing the sequence in at least two directions greatly improves performance due to the non-causal 2D structure of images. Adding column-wise traversal directions (Quad-dir.) could even further improve semantic segmentation performance. Additionally using 4 instead of 2 starting positions (Oct-dir.) shows no benefit. Note that all variants have the same amount of FLOPS due to sequential application of different directions. Directions are visualized in Figure 4.
+
+
+
+
+
+
+We use “Bi-dir.” for our final models due to current technical limitations which would slow down training on more than 2 directions. This limitation comes from the current lack of optimized hardware implementations of the mLSTM (e.g., CUDA kernels) where we instead rely on torch.compile, a generic speed optimization method from PyTorch [56], to optimize computations. Our implementation of quad- and oct-directional traversals is not compatible with torch.compile, which results in approximately double the runtime. We therefore train all models from Section 3 with “Bi-dir.”. Note that this is merely a technical limitation, not a methodical one and the ablation study suggest that future ViL models could be even better using a quad-directional design.
+
+
+
+
+
+
+
+
+(b) QK Convolution
+
+
+
+
+
+The mLSTM block design uses a causal 1D convolution to aggregate local context to improve storage/retrieval to/from the cell state 𝑪{\bm{C}}.
+This is done by applying a convolution layer to 𝑿{\bm{X}} before projecting it to 𝑸{\bm{Q}} with 𝑾q{\bm{W}}_{q} and 𝑲{\bm{K}} with 𝑾k{\bm{W}}_{k} respectively. The convolution is shared for 𝑸{\bm{Q}} and 𝑲{\bm{K}}. The causal 1D structure of the convolution from the original mLSTM [5] is necessary due to the causal 1D structure of language modeling. However, as images are neither causal nor 1D structures, we replace the causal 1D convolution with a 2D convolution (with kernel size 3). This allows the mLSTM to make better storage/retrieval decisions through the added local context.
+
+
+
+
+
+
+
+
+(c) Positional Embedding
+
+
+
+
+
+ViTs require positional embedding to tell the model where each patch is located in the image, suffering heavy performance losses if the position is not required [22, 15]. The mLSTM is an autoregressive model, which makes it optional to add positional embeddings as it can recognize the position of the current patch based on how many patches have been processed. However, the ablation shows that it is nevertheless beneficial to provide this information explicitly as it improves segmentation results without hurting classification performance.
+
+
+
+
+
+
+
+
+(d) Sequential vs. Parallel
+
+
+
+
+
+Related architectures use a parallel design where a sequence is processed from multiple directions in a single block [82, 23]. We investigate a similar design where we apply both directions in parallel instead of sequentially. To keep parameters and FLOPS constant, we apply the directions akin to parallel transformer blocks [72] while halving the depth.
+
+
+
+
+
+
+
+
+
+
+
+𝒀=𝑿+Blockθ​(𝑿)+Flip​(Blockϕ​(Flip​(𝑿)))\displaystyle{\bm{Y}}={\bm{X}}+\text{Block}_{\theta}({\bm{X}})+\text{Flip}(\text{Block}_{\phi}(\text{Flip}({\bm{X}})))
+
+(15)
+
+
+
+
+
+
+
+
+
+
+
+
+4.2 Classification Design
+
+
+
+
+
+In order to perform classification from a sequence of tokens, it is common to aggregate information from the whole sequence, which is then used as input to a classification head.
+The most common methods to do this aggregation are (i) adding a learnable [CLS] token to the input sequence or (ii) averaging all patch tokens to produce an [AVG] token. In ViTs, whether to use the [CLS] or [AVG] token is typically a hyperparameter, where both variants achieve comparable performances. On the contrary, other sequence models models often require specialized classification designs.
+For example, Vim [82] requires the [CLS] token to be in the middle of the sequence, suffering heavy performance losses if other classification designs, e.g., an [AVG] token or two [CLS] tokens at start and end of the sequence, are employed.
+
+
+
+
+
+
+We explore different classification designs for ViL in Table 5.
+(a) We choose concatenating the first and last patch as aggregation method due to its strong classification performance. As our final models also perform well in semantic segmentation (see Table 2), we do not retrain models with [AVG] aggregation even though the ablation suggests that this could boost performance even further for segmentation tasks. (b) Adding learnable [CLS] tokens show no benefit. Therefore, we do not use any [CLS] tokens for ViL.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Aggregation
+IN1K
+ADE20K
+
+
+
+
+
+Bilateral Mean
+73.0
+31.5
+
+
+
+Bilateral Concat
+73.7
+31.7
+
+
+
+[[AVG]]
+72.6
+32.8
+
+
+
+Center [AVG]
+72.4
+32.1
+
+
+
+
+
+(a) 
+
+
+
+
+
+
+
+
+
+
+
+
+Aggregation
+IN1K
+
+
+
+
+
+Concat Bilateral Patches
+73.7
+
+
+
+Mid [CLS]
+71.8
+
+
+
+Bilateral [CLS]
+73.5
+
+
+
+Mid + Bilateral [CLS]
+73.0
+
+
+
+
+
+(b) 
+
+
+
+
+
+Table 5: Classification design. (a) ViL aggregates classification information well in the first and the last patches (bilateral), leading to good classification performance if the first and last patches are averaged or concatenated. Averaging all patches ([AVG]) or the 4 center patches (Center [AVG]) results in strong segmentation performances but lackluster classification performances. (b) Adding learnable [CLS] tokens to the start and end of the input sequence (Bilateral [CLS]) offers no benefit over simply using the first and the last patch. Incorporating a [CLS] token in the middle of the sequence, akin to Vim [82], does not improve performance. Default settings
+
+
+
+
+
+
+
+
+
+5 Limitations and Future Work
+
+
+
+
+
+The biggest limitation of ViL is the current lack of an optimized hardware implementation of the mLSTM, which results in longer runtimes than ViTs, which have multiple optimized hardware implementations [18, 17]. This makes a runtime/throughput analysis of models, a vital metric to judge practicability, difficult as the practical relevance of inefficient implementations is quite low. As a proxy, we report FLOP counts, where ViL is comparable to ViT on low-resolution tasks and far better than ViT on high-resolution tasks due to its linear complexity. While FLOPS are far from an optimal proxy for runtime/throughput, they suggest that ViL can be much faster than ViT on high-resolution tasks once an optimized hardware implementation exists. Note that ViL is already faster than Vim (see Appendix A.1) despite its optimized hardware implementation.
+
+
+
+
+
+
+This limitation snowballs in multiple other directions. For example, scaling model size further, tuning hyperparameters, training on larger datasets, exploring self-supervised pre-training or investigating hierarchical architectures are all interesting avenues for future work that are currently quite costly due to the lack of an optimized hardware implementation.
+
+
+
+
+
+
+Please note that this is merely a technical limitation, not a methodical one as the mLSTM is heavily parallelizable. However, implementing fast compute kernels in CUDA [54] or Triton [63] is highly non-trivial as it requires expert hardware architecture knowledge, advanced implementation skills and potentially multiple development cycles to iron out numerical inaccuracies or instabilities.
+
+
+
+
+
+
+However, the results of recent linear attention mechanisms show impressive FLOPS utilization (e.g., [78]). As the mLSTM can be parallelized with similar techniques it is only a matter of time that the mLSTM achieves a similar FLOPS utilization, which will make the mLSTM faster than transformers once an efficient hardware implementation is available.
+
+
+
+
+
+
+Additionally, we made a significant effort to make our architecture as efficient as possible, using the tools that are currently available to us. Notably, our architecture is already much faster (up to 70%) than Vim [82] despite Vim using a custom CUDA kernel, as shown in Appendix A.1. For reference, in language modeling, Mamba is roughly on-par with transformers in terms of speed and 4x faster than than the xLSTM (as mentioned in [5]), again, due to the current lack of efficient hardware implementation of the mLSTM. These considerations further underline the potential of our simple and efficient design for vision applications.
+
+
+
+
+
+
+
+
+6 Related Work
+
+
+
+
+
+Generic Vision Backbones.
+
+
+
+
+
+The inductive bias of CNNs [25, 47] has demonstrated ground-breaking advancements in computer vision [46] in the early deep learning days. Features of CNNs have been found to learn generic visual features that can be used for a variety of tasks [21]. Subsequently, countless works improved various aspects such as architectures [60, 33, 41, 61, 50] or pre-training strategy [20, 53, 80, 27, 12, 28].
+
+
+
+
+
+
+
+
+Sequence Models in Vision.
+
+
+
+
+
+The introduction of transformers [70] demonstrated exceptional scalability in language processing, which motivated the vision community to explore transformers also in computer vision [11, 16] but was applied on pixels or small patches which inhibited large costs due to the quadratic complexity of self-attention. This restriction was alleviated by the seminal work Vision Transformers (ViTs) [22] by using larger patches to aggregate local information and reduce training costs. Similar to CNNs, lots of work improved on the ViT architecture by refining training procedures [64, 65, 67, 9, 4, 76, 34]. The recent advancement of autoregressive models in language processing [30, 58] has also gathered interest in the vision community [82, 23] due to the linear scaling property which allows applications to high-resolution tasks such as medical imaging [51] or video understanding [48].
+
+
+
+
+
+
+
+
+
+
+7 Conclusion
+
+
+
+
+
+Motivated by the success of xLSTM in language modeling, we introduced ViL, an adaption of the xLSTM architecture to vision tasks. ViL processes a sequence of patch tokens in alternating fashion. Odd blocks process image patches row-wise from top left to bottom right and even blocks go row-wise from bottom right to top left. Our new architecture outperforms SSM-based vision architectures, other autoregressive vision architectures and also optimized ViT models on ImageNet-1K classification, VTAB-1K transfer classification and ADE20K semantic segmentation. Remarkably, ViL is able to outperform ViT training pipelines, which are the result of years of hyperparameter tuning and transformer improvements.
+
+
+
+
+
+
+In the future, we see potential in applying ViL when high-resolution images are needed for optimal performance, such as semantic segmentation or medical imaging. In these settings, transformers suffer from high computational costs due to the quadratic complexity of self-attention, where the linear complexity of ViL allows compute efficient processing of long sequences. Additionally, improving pre-training schemes (e.g., via self-supervised learning), exploring better hyperparameter settings or investigating hierarchical architectures are promising future directions.
+
+
+
+
+
+
+
+
+Acknowledgments
+
+
+
+
+
+We acknowledge EuroHPC Joint Undertaking for awarding us access to Karolina at IT4Innovations, Czech Republic, MeluXina at LuxProvide, Luxembourg, Leonardo at CINECA, Italy and LUMI at CSC, Finland.
+
+
+
+
+
+
+The ELLIS Unit Linz, the LIT AI Lab, the Institute for Machine Learning, are supported by the Federal State Upper Austria. We thank the projects Medical Cognitive Computing Center (MC3), INCONTROL-RL (FFG-881064), PRIMAL (FFG-873979), S3AI (FFG-872172), DL for GranularFlow (FFG-871302), EPILEPSIA (FFG-892171), AIRI FG 9-N (FWF-36284, FWF-36235), AI4GreenHeatingGrids (FFG- 899943), INTEGRATE (FFG-892418), ELISE (H2020-ICT-2019-3 ID: 951847), Stars4Waters (HORIZON-CL6-2021-CLIMATE-01-01). We thank Audi.JKU Deep Learning Center, TGW LOGISTICS GROUP GMBH, Silicon Austria Labs (SAL), FILL Gesellschaft mbH, Anyline GmbH, Google, ZF Friedrichshafen AG, Robert Bosch GmbH, UCB Biopharma SRL, Merck Healthcare KGaA, Verbund AG, GLS (Univ. Waterloo), Software Competence Center Hagenberg GmbH, Borealis AG, TÜV Austria, Frauscher Sensonic, TRUMPF and the NVIDIA Corporation.
+
+
+
+
+
+
+
+
+
+
+
+References
+
+
+
+ 
+
+[1]
+
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.
+
+
+Gpt-4 technical report.
+
+
+arXiv preprint arXiv:2303.08774, 2023.
+
+
+
+ 
+
+[2]
+
+Benedikt Alkin, Andreas Fürst, Simon Schmid, Lukas Gruber, Markus Holzleitner, and Johannes Brandstetter.
+
+
+Universal physics transformers.
+
+
+arXiv preprint arXiv:2402.12365, 2024a.
+
+
+
+ 
+
+[3]
+
+Benedikt Alkin, Lukas Miklautz, Sepp Hochreiter, and Johannes Brandstetter.
+
+
+Mim-refiner: A contrastive learning boost from intermediate pre-trained representations.
+
+
+arXiv preprint arXiv:2402.10093, 2024b.
+
+
+
+ 
+
+[4]
+
+Hangbo Bao, Li Dong, Songhao Piao, and Furu Wei.
+
+
+Beit: BERT pre-training of image transformers.
+
+
+In The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022. OpenReview.net, 2022.
+
+
+
+ 
+
+[5]
+
+Maximilian Beck, Korbinian Pöppel, Markus Spanring, Andreas Auer, Oleksandra Prudnikova, Michael Kopp, Günter Klambauer, Johannes Brandstetter, and Sepp Hochreiter.
+
+
+xlstm: Extended long short-term memory, 2024.
+
+
+
+ 
+
+[6]
+
+Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi Tian.
+
+
+Accurate medium-range global weather forecasting with 3d neural networks.
+
+
+Nature, 619(7970):533–538, 2023.
+
+
+
+ 
+
+[7]
+
+Cristian Bodnar, Wessel P Bruinsma, Ana Lucic, Megan Stanley, Johannes Brandstetter, Patrick Garvan, Maik Riechert, Jonathan Weyn, Haiyu Dong, Anna Vaughan, et al.
+
+
+Aurora: A foundation model of the atmosphere.
+
+
+arXiv preprint arXiv:2405.13063, 2024.
+
+
+
+ 
+
+[8]
+
+Kaj Bostrom and Greg Durrett.
+
+
+Byte pair encoding is suboptimal for language model pretraining.
+
+
+arXiv preprint arXiv:2004.03720, 2020.
+
+
+
+ 
+
+[9]
+
+Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jégou, Julien Mairal, Piotr Bojanowski, and Armand Joulin.
+
+
+Emerging properties in self-supervised vision transformers.
+
+
+In 2021 IEEE/CVF International Conference on Computer Vision, ICCV 2021, Montreal, QC, Canada, October 10-17, 2021, pp. 9630–9640. IEEE, 2021.
+
+
+
+ 
+
+[10]
+
+Jieneng Chen, Yongyi Lu, Qihang Yu, Xiangde Luo, Ehsan Adeli, Yan Wang, Le Lu, Alan L. Yuille, and Yuyin Zhou.
+
+
+Transunet: Transformers make strong encoders for medical image segmentation.
+
+
+CoRR, abs/2102.04306, 2021.
+
+
+
+ 
+
+[11]
+
+Mark Chen, Alec Radford, Rewon Child, Jeffrey Wu, Heewoo Jun, David Luan, and Ilya Sutskever.
+
+
+Generative pretraining from pixels.
+
+
+In Proceedings of the 37th International Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event, volume 119 of Proceedings of Machine Learning Research, pp. 1691–1703. PMLR, 2020a.
+
+
+
+ 
+
+[12]
+
+Ting Chen, Simon Kornblith, Mohammad Norouzi, and Geoffrey E. Hinton.
+
+
+A simple framework for contrastive learning of visual representations.
+
+
+In Proceedings of the 37th International Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event, volume 119 of Proceedings of Machine Learning Research, pp. 1597–1607. PMLR, 2020b.
+
+
+
+ 
+
+[13]
+
+Bowen Cheng, Ishan Misra, Alexander G. Schwing, Alexander Kirillov, and Rohit Girdhar.
+
+
+Masked-attention mask transformer for universal image segmentation.
+
+
+In IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2022, New Orleans, LA, USA, June 18-24, 2022, pp. 1280–1289. IEEE, 2022.
+
+
+
+ 
+
+[14]
+
+Gong Cheng, Junwei Han, and Xiaoqiang Lu.
+
+
+Remote sensing image scene classification: Benchmark and state of the art.
+
+
+Proc. IEEE, 105(10):1865–1883, 2017.
+
+
+
+ 
+
+[15]
+
+Xiangxiang Chu, Zhi Tian, Bo Zhang, Xinlong Wang, and Chunhua Shen.
+
+
+Conditional positional encodings for vision transformers.
+
+
+In ICLR. OpenReview.net, 2023.
+
+
+
+ 
+
+[16]
+
+Jean-Baptiste Cordonnier, Andreas Loukas, and Martin Jaggi.
+
+
+On the relationship between self-attention and convolutional layers.
+
+
+In 8th International Conference on Learning Representations, ICLR 2020, Addis Ababa, Ethiopia, April 26-30, 2020. OpenReview.net, 2020.
+
+
+URL https://openreview.net/forum?id=HJlnC1rKPB.
+
+
+
+ 
+
+[17]
+
+Tri Dao.
+
+
+Flashattention-2: Faster attention with better parallelism and work partitioning.
+
+
+CoRR, abs/2307.08691, 2023.
+
+
+
+ 
+
+[18]
+
+Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher Ré.
+
+
+Flashattention: Fast and memory-efficient exact attention with io-awareness.
+
+
+In NeurIPS, 2022.
+
+
+
+ 
+
+[19]
+
+Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei.
+
+
+Imagenet: A large-scale hierarchical image database.
+
+
+In 2009 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR 2009), 20-25 June 2009, Miami, Florida, USA, pp. 248–255. IEEE Computer Society, 2009.
+
+
+
+ 
+
+[20]
+
+Carl Doersch, Abhinav Gupta, and Alexei A. Efros.
+
+
+Unsupervised visual representation learning by context prediction.
+
+
+In 2015 IEEE International Conference on Computer Vision, ICCV 2015, Santiago, Chile, December 7-13, 2015, pp. 1422–1430. IEEE Computer Society, 2015.
+
+
+
+ 
+
+[21]
+
+Jeff Donahue, Yangqing Jia, Oriol Vinyals, Judy Hoffman, Ning Zhang, Eric Tzeng, and Trevor Darrell.
+
+
+Decaf: A deep convolutional activation feature for generic visual recognition.
+
+
+In Proceedings of the 31th International Conference on Machine Learning, ICML 2014, Beijing, China, 21-26 June 2014, volume 32 of JMLR Workshop and Conference Proceedings, pp. 647–655. JMLR.org, 2014.
+
+
+
+ 
+
+[22]
+
+Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby.
+
+
+An image is worth 16x16 words: Transformers for image recognition at scale.
+
+
+In 9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021. OpenReview.net, 2021.
+
+
+
+ 
+
+[23]
+
+Yuchen Duan, Weiyun Wang, Zhe Chen, Xizhou Zhu, Lewei Lu, Tong Lu, Yu Qiao, Hongsheng Li, Jifeng Dai, and Wenhai Wang.
+
+
+Vision-rwkv: Efficient and scalable visual perception with rwkv-like architectures.
+
+
+CoRR, abs/2403.02308, 2024.
+
+
+
+ 
+
+[24]
+
+Li Fei-Fei, Robert Fergus, and Pietro Perona.
+
+
+One-shot learning of object categories.
+
+
+IEEE transactions on pattern analysis and machine intelligence, 28(4):594–611, 2006.
+
+
+
+ 
+
+[25]
+
+Kunihiko Fukushima.
+
+
+Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position.
+
+
+Biological cybernetics, 36(4):193–202, 1980.
+
+
+
+ 
+
+[26]
+
+Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel Urtasun.
+
+
+Vision meets robotics: The KITTI dataset.
+
+
+Int. J. Robotics Res., 32(11):1231–1237, 2013.
+
+
+
+ 
+
+[27]
+
+Spyros Gidaris, Praveer Singh, and Nikos Komodakis.
+
+
+Unsupervised representation learning by predicting image rotations.
+
+
+In 6th International Conference on Learning Representations, ICLR 2018, Vancouver, BC, Canada, April 30 - May 3, 2018, Conference Track Proceedings. OpenReview.net, 2018.
+
+
+URL https://openreview.net/forum?id=S1v4N2l0-.
+
+
+
+ 
+
+[28]
+
+Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre H. Richemond, Elena Buchatskaya, Carl Doersch, Bernardo Ávila Pires, Zhaohan Guo, Mohammad Gheshlaghi Azar, Bilal Piot, Koray Kavukcuoglu, Rémi Munos, and Michal Valko.
+
+
+Bootstrap your own latent - A new approach to self-supervised learning.
+
+
+In Hugo Larochelle, Marc’Aurelio Ranzato, Raia Hadsell, Maria-Florina Balcan, and Hsuan-Tien Lin (eds.), Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual, 2020.
+
+
+
+ 
+
+[29]
+
+A. Gu, K. Goel, and C. Ré.
+
+
+Efficiently modeling long sequences with structured state spaces.
+
+
+ArXiv, 2111.00396, 2021.
+
+
+
+ 
+
+[30]
+
+Albert Gu and Tri Dao.
+
+
+Mamba: Linear-time sequence modeling with selective state spaces.
+
+
+CoRR, abs/2312.00752, 2023.
+
+
+
+ 
+
+[31]
+
+A. Gupta, A. Gu, and J. Berant.
+
+
+Diagonal state spaces are as effective as structured state spaces.
+
+
+ArXiv, 2203.14343, 2022.
+
+
+
+ 
+
+[32]
+
+Ali Hatamizadeh, Yucheng Tang, Vishwesh Nath, Dong Yang, Andriy Myronenko, Bennett A. Landman, Holger R. Roth, and Daguang Xu.
+
+
+UNETR: transformers for 3d medical image segmentation.
+
+
+In IEEE/CVF Winter Conference on Applications of Computer Vision, WACV 2022, Waikoloa, HI, USA, January 3-8, 2022, pp. 1748–1758. IEEE, 2022.
+
+
+
+ 
+
+[33]
+
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+
+
+Deep residual learning for image recognition.
+
+
+In 2016 IEEE Conference on Computer Vision and Pattern Recognition, CVPR 2016, Las Vegas, NV, USA, June 27-30, 2016, pp. 770–778. IEEE Computer Society, 2016.
+
+
+
+ 
+
+[34]
+
+Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross B. Girshick.
+
+
+Masked autoencoders are scalable vision learners.
+
+
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2022, pp. 15979–15988, 2022.
+
+
+
+ 
+
+[35]
+
+Patrick Helber, Benjamin Bischke, Andreas Dengel, and Damian Borth.
+
+
+Eurosat: A novel dataset and deep learning benchmark for land use and land cover classification.
+
+
+IEEE J. Sel. Top. Appl. Earth Obs. Remote. Sens., 12(7):2217–2226, 2019.
+
+
+
+ 
+
+[36]
+
+Dan Hendrycks and Thomas G. Dietterich.
+
+
+Benchmarking neural network robustness to common corruptions and perturbations.
+
+
+In ICLR (Poster). OpenReview.net, 2019.
+
+
+
+ 
+
+[37]
+
+Dan Hendrycks, Steven Basart, Norman Mu, Saurav Kadavath, Frank Wang, Evan Dorundo, Rahul Desai, Tyler Zhu, Samyak Parajuli, Mike Guo, Dawn Song, Jacob Steinhardt, and Justin Gilmer.
+
+
+The many faces of robustness: A critical analysis of out-of-distribution generalization.
+
+
+ICCV, 2021a.
+
+
+
+ 
+
+[38]
+
+Dan Hendrycks, Kevin Zhao, Steven Basart, Jacob Steinhardt, and Dawn Song.
+
+
+Natural adversarial examples.
+
+
+CVPR, 2021b.
+
+
+
+ 
+
+[39]
+
+Sepp Hochreiter and Jürgen Schmidhuber.
+
+
+Long short-term memory.
+
+
+Neural computation, 9(8):1735–1780, 1997.
+
+
+
+ 
+
+[40]
+
+Gao Huang, Yu Sun, Zhuang Liu, Daniel Sedra, and Kilian Q. Weinberger.
+
+
+Deep networks with stochastic depth.
+
+
+In Bastian Leibe, Jiri Matas, Nicu Sebe, and Max Welling (eds.), Computer Vision - ECCV 2016 - 14th European Conference, Amsterdam, The Netherlands, October 11-14, 2016, Proceedings, Part IV, volume 9908 of Lecture Notes in Computer Science, pp. 646–661. Springer, 2016.
+
+
+
+ 
+
+[41]
+
+Gao Huang, Zhuang Liu, Laurens van der Maaten, and Kilian Q. Weinberger.
+
+
+Densely connected convolutional networks.
+
+
+In 2017 IEEE Conference on Computer Vision and Pattern Recognition, CVPR 2017, Honolulu, HI, USA, July 21-26, 2017, pp. 2261–2269. IEEE Computer Society, 2017.
+
+
+
+ 
+
+[42]
+
+Justin Johnson, Bharath Hariharan, Laurens van der Maaten, Li Fei-Fei, C. Lawrence Zitnick, and Ross B. Girshick.
+
+
+CLEVR: A diagnostic dataset for compositional language and elementary visual reasoning.
+
+
+In 2017 IEEE Conference on Computer Vision and Pattern Recognition, CVPR 2017, Honolulu, HI, USA, July 21-26, 2017, pp. 1988–1997. IEEE Computer Society, 2017.
+
+
+
+ 
+
+[43]
+
+Kaggle and EyePacs.
+
+
+Kaggle diabetic retinopathy detection, July 2015.
+
+
+
+ 
+
+[44]
+
+Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloé Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Dollár, and Ross B. Girshick.
+
+
+Segment anything.
+
+
+In ICCV, pp. 3992–4003. IEEE, 2023.
+
+
+
+ 
+
+[45]
+
+Alex Krizhevsky.
+
+
+Learning multiple layers of features from tiny images.
+
+
+2009.
+
+
+
+ 
+
+[46]
+
+Alex Krizhevsky, Ilya Sutskever, and Geoffrey E. Hinton.
+
+
+Imagenet classification with deep convolutional neural networks.
+
+
+In Peter L. Bartlett, Fernando C. N. Pereira, Christopher J. C. Burges, Léon Bottou, and Kilian Q. Weinberger (eds.), Advances in Neural Information Processing Systems 25: 26th Annual Conference on Neural Information Processing Systems 2012. Proceedings of a meeting held December 3-6, 2012, Lake Tahoe, Nevada, United States, pp. 1106–1114, 2012.
+
+
+
+ 
+
+[47]
+
+Yann LeCun, Léon Bottou, Yoshua Bengio, and Patrick Haffner.
+
+
+Gradient-based learning applied to document recognition.
+
+
+Proc. IEEE, 86(11):2278–2324, 1998.
+
+
+
+ 
+
+[48]
+
+Kunchang Li, Xinhao Li, Yi Wang, Yinan He, Yali Wang, Limin Wang, and Yu Qiao.
+
+
+Videomamba: State space model for efficient video understanding.
+
+
+CoRR, abs/2403.06977, 2024.
+
+
+
+ 
+
+[49]
+
+Yue Liu, Yunjie Tian, Yuzhong Zhao, Hongtian Yu, Lingxi Xie, Yaowei Wang, Qixiang Ye, and Yunfan Liu.
+
+
+Vmamba: Visual state space model.
+
+
+CoRR, abs/2401.10166, 2024.
+
+
+
+ 
+
+[50]
+
+Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell, and Saining Xie.
+
+
+A convnet for the 2020s.
+
+
+In IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2022, New Orleans, LA, USA, June 18-24, 2022, pp. 11966–11976. IEEE, 2022.
+
+
+
+ 
+
+[51]
+
+Jun Ma, Feifei Li, and Bo Wang.
+
+
+U-mamba: Enhancing long-range dependency for biomedical image segmentation.
+
+
+CoRR, abs/2401.04722, 2024.
+
+
+
+ 
+
+[52]
+
+Tung Nguyen, Johannes Brandstetter, Ashish Kapoor, Jayesh K Gupta, and Aditya Grover.
+
+
+Climax: A foundation model for weather and climate.
+
+
+arXiv preprint arXiv:2301.10343, 2023.
+
+
+
+ 
+
+[53]
+
+Mehdi Noroozi and Paolo Favaro.
+
+
+Unsupervised learning of visual representations by solving jigsaw puzzles.
+
+
+In Bastian Leibe, Jiri Matas, Nicu Sebe, and Max Welling (eds.), Computer Vision - ECCV 2016 - 14th European Conference, Amsterdam, The Netherlands, October 11-14, 2016, Proceedings, Part VI, volume 9910 of Lecture Notes in Computer Science, pp. 69–84. Springer, 2016.
+
+
+
+ 
+
+[54]
+
+NVIDIA, Péter Vingelmann, and Frank H.P. Fitzek.
+
+
+Cuda, release: 10.2.89, 2020.
+
+
+URL https://developer.nvidia.com/cuda-toolkit.
+
+
+
+ 
+
+[55]
+
+Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, Mahmoud Assran, Nicolas Ballas, Wojciech Galuba, Russell Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael G. Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Hervé Jégou, Julien Mairal, Patrick Labatut, Armand Joulin, and Piotr Bojanowski.
+
+
+Dinov2: Learning robust visual features without supervision.
+
+
+CoRR, abs/2304.07193, 2023.
+
+
+
+ 
+
+[56]
+
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, Andreas Köpf, Edward Z. Yang, Zachary DeVito, Martin Raison, Alykhan Tejani, Sasank Chilamkurthy, Benoit Steiner, Lu Fang, Junjie Bai, and Soumith Chintala.
+
+
+Pytorch: An imperative style, high-performance deep learning library.
+
+
+In NeurIPS, pp. 8024–8035, 2019.
+
+
+
+ 
+
+[57]
+
+William Peebles and Saining Xie.
+
+
+Scalable diffusion models with transformers.
+
+
+In IEEE/CVF International Conference on Computer Vision, ICCV 2023, Paris, France, October 1-6, 2023, pp. 4172–4182. IEEE, 2023.
+
+
+
+ 
+
+[58]
+
+Bo Peng, Eric Alcaide, Quentin Anthony, Alon Albalak, Samuel Arcadinho, Stella Biderman, Huanqi Cao, Xin Cheng, Michael Chung, Leon Derczynski, Xingjian Du, Matteo Grella, Kranthi Kiran GV, Xuzheng He, Haowen Hou, Przemyslaw Kazienko, Jan Kocon, Jiaming Kong, Bartlomiej Koptyra, Hayden Lau, Jiaju Lin, Krishna Sri Ipsit Mantri, Ferdinand Mom, Atsushi Saito, Guangyu Song, Xiangru Tang, Johan S. Wind, Stanislaw Wozniak, Zhenyuan Zhang, Qinghua Zhou, Jian Zhu, and Rui-Jie Zhu.
+
+
+RWKV: reinventing rnns for the transformer era.
+
+
+In EMNLP (Findings), pp. 14048–14077. Association for Computational Linguistics, 2023.
+
+
+
+ 
+
+[59]
+
+Mannat Singh, Quentin Duval, Kalyan Vasudev Alwala, Haoqi Fan, Vaibhav Aggarwal, Aaron Adcock, Armand Joulin, Piotr Dollár, Christoph Feichtenhofer, Ross B. Girshick, Rohit Girdhar, and Ishan Misra.
+
+
+The effectiveness of MAE pre-pretraining for billion-scale pretraining.
+
+
+CoRR, abs/2303.13496, 2023.
+
+
+
+ 
+
+[60]
+
+Christian Szegedy, Wei Liu, Yangqing Jia, Pierre Sermanet, Scott E. Reed, Dragomir Anguelov, Dumitru Erhan, Vincent Vanhoucke, and Andrew Rabinovich.
+
+
+Going deeper with convolutions.
+
+
+In IEEE Conference on Computer Vision and Pattern Recognition, CVPR 2015, Boston, MA, USA, June 7-12, 2015, pp. 1–9. IEEE Computer Society, 2015.
+
+
+
+ 
+
+[61]
+
+Mingxing Tan and Quoc V. Le.
+
+
+Efficientnet: Rethinking model scaling for convolutional neural networks.
+
+
+In Kamalika Chaudhuri and Ruslan Salakhutdinov (eds.), Proceedings of the 36th International Conference on Machine Learning, ICML 2019, 9-15 June 2019, Long Beach, California, USA, volume 97 of Proceedings of Machine Learning Research, pp. 6105–6114. PMLR, 2019.
+
+
+
+ 
+
+[62]
+
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, et al.
+
+
+Gemini: a family of highly capable multimodal models.
+
+
+arXiv preprint arXiv:2312.11805, 2023.
+
+
+
+ 
+
+[63]
+
+Philippe Tillet, Hsiang-Tsung Kung, and David D. Cox.
+
+
+Triton: an intermediate language and compiler for tiled neural network computations.
+
+
+In Tim Mattson, Abdullah Muzahid, and Armando Solar-Lezama (eds.), Proceedings of the 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages, MAPL@PLDI 2019, Phoenix, AZ, USA, June 22, 2019, pp. 10–19. ACM, 2019.
+
+
+
+ 
+
+[64]
+
+Hugo Touvron, Matthieu Cord, Matthijs Douze, Francisco Massa, Alexandre Sablayrolles, and Hervé Jégou.
+
+
+Training data-efficient image transformers & distillation through attention.
+
+
+In ICML, volume 139 of Proceedings of Machine Learning Research, pp. 10347–10357. PMLR, 2021a.
+
+
+
+ 
+
+[65]
+
+Hugo Touvron, Matthieu Cord, Alexandre Sablayrolles, Gabriel Synnaeve, and Hervé Jégou.
+
+
+Going deeper with image transformers.
+
+
+In ICCV, pp. 32–42. IEEE, 2021b.
+
+
+
+ 
+
+[66]
+
+Hugo Touvron, Matthieu Cord, Alaaeldin El-Nouby, Jakob Verbeek, and Hervé Jégou.
+
+
+Three things everyone should know about vision transformers.
+
+
+In ECCV (24), volume 13684 of Lecture Notes in Computer Science, pp. 497–515. Springer, 2022a.
+
+
+
+ 
+
+[67]
+
+Hugo Touvron, Matthieu Cord, and Hervé Jégou.
+
+
+Deit III: revenge of the vit.
+
+
+In ECCV (24), volume 13684 of Lecture Notes in Computer Science, pp. 516–533. Springer, 2022b.
+
+
+
+ 
+
+[68]
+
+Hugo Touvron, Matthieu Cord, Maxime Oquab, Piotr Bojanowski, Jakob Verbeek, and Hervé Jégou.
+
+
+Co-training 2l submodels for visual recognition.
+
+
+In IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2023, Vancouver, BC, Canada, June 17-24, 2023, pp. 11701–11710. IEEE, 2023.
+
+
+
+ 
+
+[69]
+
+Jeya Maria Jose Valanarasu, Poojan Oza, Ilker Hacihaliloglu, and Vishal M. Patel.
+
+
+Medical transformer: Gated axial-attention for medical image segmentation.
+
+
+In Marleen de Bruijne, Philippe C. Cattin, Stéphane Cotin, Nicolas Padoy, Stefanie Speidel, Yefeng Zheng, and Caroline Essert (eds.), Medical Image Computing and Computer Assisted Intervention - MICCAI 2021 - 24th International Conference, Strasbourg, France, September 27 - October 1, 2021, Proceedings, Part I, volume 12901 of Lecture Notes in Computer Science, pp. 36–46. Springer, 2021.
+
+
+
+ 
+
+[70]
+
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin.
+
+
+Attention is all you need.
+
+
+Advances in neural information processing systems, 30, 2017.
+
+
+
+ 
+
+[71]
+
+Bastiaan S. Veeling, Jasper Linmans, Jim Winkens, Taco Cohen, and Max Welling.
+
+
+Rotation equivariant cnns for digital pathology.
+
+
+In Alejandro F. Frangi, Julia A. Schnabel, Christos Davatzikos, Carlos Alberola-López, and Gabor Fichtinger (eds.), Medical Image Computing and Computer Assisted Intervention - MICCAI 2018 - 21st International Conference, Granada, Spain, September 16-20, 2018, Proceedings, Part II, volume 11071 of Lecture Notes in Computer Science, pp. 210–218. Springer, 2018.
+
+
+
+ 
+
+[72]
+
+Ben Wang.
+
+
+Mesh-Transformer-JAX: Model-Parallel Implementation of Transformer Language Model with JAX.
+
+
+https://github.com/kingoflolz/mesh-transformer-jax, 2021.
+
+
+
+ 
+
+[73]
+
+Feng Wang, Jiahao Wang, Sucheng Ren, Guoyizhe Wei, Jieru Mei, Wei Shao, Yuyin Zhou, Alan Yuille, and Cihang Xie.
+
+
+Mamba-r: Vision mamba also needs registers.
+
+
+arXiv preprint arXiv:2405.14858, 2024.
+
+
+
+ 
+
+[74]
+
+Haohan Wang, Songwei Ge, Zachary Lipton, and Eric P Xing.
+
+
+Learning robust global representations by penalizing local predictive power.
+
+
+In Advances in Neural Information Processing Systems, pp. 10506–10518, 2019.
+
+
+
+ 
+
+[75]
+
+Tete Xiao, Yingcheng Liu, Bolei Zhou, Yuning Jiang, and Jian Sun.
+
+
+Unified perceptual parsing for scene understanding.
+
+
+In Vittorio Ferrari, Martial Hebert, Cristian Sminchisescu, and Yair Weiss (eds.), Computer Vision - ECCV 2018 - 15th European Conference, Munich, Germany, September 8-14, 2018, Proceedings, Part V, volume 11209 of Lecture Notes in Computer Science, pp. 432–448. Springer, 2018.
+
+
+
+ 
+
+[76]
+
+Zhenda Xie, Zheng Zhang, Yue Cao, Yutong Lin, Jianmin Bao, Zhuliang Yao, Qi Dai, and Han Hu.
+
+
+Simmim: a simple framework for masked image modeling.
+
+
+In IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2022, New Orleans, LA, USA, June 18-24, 2022, pp. 9643–9653. IEEE, 2022.
+
+
+
+ 
+
+[77]
+
+Hanwen Xu, Naoto Usuyama, Jaspreet Bagga, Sheng Zhang, Rajesh Rao, Tristan Naumann, Cliff Wong, Zelalem Gero, Javier González, Yu Gu, et al.
+
+
+A whole-slide foundation model for digital pathology from real-world data.
+
+
+Nature, pp. 1–8, 2024.
+
+
+
+ 
+
+[78]
+
+Songlin Yang, Bailin Wang, Yikang Shen, Rameswar Panda, and Yoon Kim.
+
+
+Gated linear attention transformers with hardware-efficient training.
+
+
+In ICML. OpenReview.net, 2024.
+
+
+
+ 
+
+[79]
+
+Xiaohua Zhai, Joan Puigcerver, Alexander Kolesnikov, Pierre Ruyssen, Carlos Riquelme, Mario Lucic, Josip Djolonga, Andre Susano Pinto, Maxim Neumann, Alexey Dosovitskiy, et al.
+
+
+A large-scale study of representation learning with the visual task adaptation benchmark.
+
+
+arXiv preprint arXiv:1910.04867, 2019.
+
+
+
+ 
+
+[80]
+
+Richard Zhang, Phillip Isola, and Alexei A. Efros.
+
+
+Colorful image colorization.
+
+
+In Bastian Leibe, Jiri Matas, Nicu Sebe, and Max Welling (eds.), Computer Vision - ECCV 2016 - 14th European Conference, Amsterdam, The Netherlands, October 11-14, 2016, Proceedings, Part III, volume 9907 of Lecture Notes in Computer Science, pp. 649–666. Springer, 2016.
+
+
+
+ 
+
+[81]
+
+Bolei Zhou, Hang Zhao, Xavier Puig, Tete Xiao, Sanja Fidler, Adela Barriuso, and Antonio Torralba.
+
+
+Semantic understanding of scenes through the ADE20K dataset.
+
+
+Int. J. Comput. Vis., 127(3):302–321, 2019.
+
+
+
+ 
+
+[82]
+
+Lianghui Zhu, Bencheng Liao, Qian Zhang, Xinlong Wang, Wenyu Liu, and Xinggang Wang.
+
+
+Vision mamba: Efficient visual representation learning with bidirectional state space model.
+
+
+CoRR, abs/2401.09417, 2024.
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+Appendix A Extended Results
+
+
+
+
+
+A.1 Runtime Comparison of ViL vs Vim
+
+
+
+
+
+We compare the runtime to train ViL and Vim [82] for 10 ImageNet-1K epochs in Table 6. We follow the scaling procedure of ViTs, using 192 (T), 384 (S), 768 (B), 1024 (L) as hidden dimension where the (L)arge scale doubles the number of blocks.
+
+
+
+
+
+
+
+
+
+Model
+Optimization
+(T)iny
+(S)mall
+(B)ase
+(L)arge
+
+
+
+
+
+Vim [82]
+custom CUDA kernel
+7.3h
+14.0h
+28.2h
+76.4h
+
+
+
+ViL
+torch.compile
+5.0h
+8.7h
+16.6h
+45.1h
+
+
+
+Speedup of ViL compared to Vim
+45%
+61%
+69%
+69%
+
+
+
+
+
+Table 6: Runtime comparisons between Vim [82] and ViL. ViL is up to 69% faster despite the current lack of a optimized hardware implementation. As mLSTM (and ViL) can be parallelized analogous to FlashAttention [18, 17] via custom hardware optimizations, ViL will become even faster in the future. Runtimes denote the training time for 10 ImageNet-1K epochs and are extrapolated from short benchmark runs on a single A100-80GB-PCIe using float16 precision and 224x224 images. 
+
+
+
+
+
+
+
+A.2 Impact of Longer Training
+
+
+
+
+
+We investigate the impact of training for a longer duration in Table 7.
+
+
+
+
+
+
+
+
+
+Model
+Epochs
+IN-1K ACC
+VTAB-1K
+ADE20K mIoU
+
+
+
+
+
+DeiT-III-T
+400
+75.6
+67.0
+39.1
+
+
+
+DeiT-III-T
+800
+76.2
+67.1
+39.8
+
+
+
+ViL-T
+400
+77.2
+67.8
+40.9
+
+
+
+ViL-T
+800
+78.3
+68.3
+41.2
+
+
+
+
+
+Table 7: Performance comparison of tiny models trained for 400 and 800 epochs. ADE20K mIoU uses single-scale evaluation. All settings follow the ones used in the main paper. 
+
+
+
+
+
+
+
+A.3 VTAB-1K Individual Dataset Results
+
+
+
+
+
+Table 8 presents accuracies for each individual dataset of the VTAB-1K benchmark.
+
+
+
+
+
+
+
+
+
+
+
+
+Natural
+Specialized
+Structured
+
+
+
+
+
+
+
+
+Cifar100
+
+
+
+
+
+
+
+Caltech101
+
+
+
+
+
+
+
+DTD
+
+
+
+
+
+
+
+Flower102
+
+
+
+
+
+
+
+Pets
+
+
+
+
+
+
+
+SVHN
+
+
+
+
+
+
+
+Sun397
+
+
+
+
+
+
+
+Camelyon
+
+
+
+
+
+
+
+EuroSAT
+
+
+
+
+
+
+
+Resisc45
+
+
+
+
+
+
+
+Retinopathy
+
+
+
+
+
+
+
+Clevr-Count
+
+
+
+
+
+
+
+Clevr-Dist
+
+
+
+
+
+
+
+DMLab
+
+
+
+
+
+
+
+KITTI-Dist
+
+
+
+
+
+
+
+dSpr-Loc
+
+
+
+
+
+
+
+dSpr-Ori
+
+
+
+
+
+
+
+sNORB-Azim
+
+
+
+
+
+
+
+sNORB-Ele
+
+
+
+
+
+
+DeiT-T
+47.7
+86.4
+63.7
+85.6
+87.0
+78.4
+35.3
+83.0
+93.4
+80.9
+70.7
+71.7
+60.3
+43.1
+78.5
+67.9
+41.6
+30.6
+32.7
+
+
+
+DeiT-III-T
+52.3
+90.1
+62.7
+88.8
+87.5
+83.7
+37.9
+83.2
+93.1
+81.1
+72.9
+76.6
+60.8
+44.9
+79.1
+67.5
+48.1
+31.0
+33.3
+
+
+
+Vim-T
+46.7
+86.3
+60.7
+84.0
+88.8
+76.1
+33.7
+82.2
+92.9
+75.2
+72.6
+59.8
+49.9
+39.3
+78.2
+51.2
+43.9
+26.9
+27.2
+
+
+
+ViL-T
+54.2
+90.2
+67.4
+90.7
+89.9
+81.6
+41.1
+83.4
+94.2
+82.7
+73.1
+80.7
+61.8
+49.4
+81.3
+57.8
+51.8
+31.4
+34.8
+
+
+
+DeiT-S
+57.0
+88.9
+68.2
+90.9
+90.8
+75.4
+42.1
+83.3
+94.0
+83.8
+74.0
+74.6
+58.3
+45.6
+78.2
+61.9
+47.9
+27.1
+31.9
+
+
+
+DeiT-III-S
+58.8
+88.6
+67.5
+90.9
+91.7
+84.4
+43.3
+84.4
+92.6
+82.5
+73.5
+76.5
+57.9
+46.2
+78.9
+58.3
+49.7
+23.7
+27.5
+
+
+
+Vim-S
+53.0
+87.2
+64.1
+86.8
+90.3
+65.8
+39.7
+82.4
+93.4
+78.0
+73.1
+63.1
+53.2
+42.3
+78.2
+54.1
+47.6
+27.1
+29.3
+
+
+
+ViL-S
+61.4
+89.6
+69.2
+92.8
+91.7
+78.7
+43.8
+85.5
+93.9
+84.4
+73.5
+84.0
+63.4
+51.3
+83.3
+61.0
+55.4
+32.4
+35.5
+
+
+
+DeiT-B
+61.8
+89.8
+67.5
+93.7
+92.6
+84.4
+45.6
+85.3
+95.1
+86.3
+74.2
+77.7
+59.9
+47.2
+81.7
+61.7
+51.4
+30.0
+36.2
+
+
+
+DeiT-III-B
+62.9
+89.6
+69.6
+93.7
+93.2
+87.0
+47.1
+85.8
+94.1
+85.6
+73.7
+80.5
+61.4
+48.4
+80.9
+64.4
+55.1
+30.2
+31.8
+
+
+
+ViL-B
+64.3
+90.0
+71.1
+93.4
+91.4
+79.6
+46.6
+84.7
+94.3
+85.4
+74.4
+83.7
+62.1
+52.7
+81.0
+63.1
+57.6
+32.6
+39.9
+
+
+
+
+
+
+
+Table 8: Results on all datasets of the VTAB-1K [79] benchmark.
+
+
+
+
+
+
+
+
+
+
+A.4 Robustness and Domain Generalization
+
+
+
+
+
+Table 9 presents robustness and OOD evaluations of ImageNet-1K pre-trained classifiers.
+
+
+
+
+
+
+
+
+
+Model
+IN-C (↓\downarrow)
+IN-A (↑\uparrow)
+IN-R (↑\uparrow)
+Sketch (↑\uparrow)
+Validation (↑\uparrow)
+
+
+
+
+
+DeiT-T
+69.7
+7.6
+32.7
+19.9
+72.2
+
+
+
+DeiT-III-T
+65.0
+11.7
+39.4
+27.4
+76.2
+
+
+
+Vim-T
+61.8
+9.6
+38.8
+26.9
+76.1
+
+
+
+ViL-T
+59.6
+15.2
+42.2
+30.0
+78.3
+
+
+
+DeiT-S
+54.4
+19.6
+41.9
+29.1
+79.8
+
+
+
+DeiT-III-S
+50.1
+23.2
+46.6
+35.4
+81.4
+
+
+
+Vim-S
+51.5
+19.7
+44.8
+32.5
+80.5
+
+
+
+ViL-S
+50.6
+23.8
+47.9
+35.2
+81.5
+
+
+
+DeiT-B
+48.6
+27.9
+44.6
+32.0
+81.8
+
+
+
+DeiT-III-B
+42.7
+36.5
+54.1
+41.1
+83.8
+
+
+
+ViL-B
+45.3
+30.9
+51.9
+39.0
+82.4
+
+
+
+
+
+Table 9: Robustness and OOD evaluations on ImageNet-C(orruption) [36], ImageNet-A(dversarial) [38], ImageNet-R(endition) [37] and ImageNet-Sketch [74].. For ImageNet-C, we report the mean corruption error [36] with AlexNet [46] as baseline.
+
+
+
+
+
+
+
+
+
+Appendix B Implementation Details
+
+
+
+
+
+B.1 Hardware
+
+
+
+
+
+We train models on servers with either 8xA100 or 4xA100 nodes.
+
+
+
+
+
+
+We estimate the total number of A100 GPU-hours used for this project to be 38K hours. This estimate includes initial exploration, method development, analysis and evaluations.
+
+
+
+
+
+
+
+
+B.2 FLOPS Calculation
+
+
+
+
+
+We use the fvcore††
+ 
+ https://github.com/facebookresearch/fvcore library to count FLOPS and report FLOPS of the mLSTM chunkwise form as described in Section 2.2.
+For the parallel parts, we report FLOPS for a complexity of 𝒪⁡((S2+1)​S​d)\mathcal{O}\big((\frac{S}{2}+1)Sd\big) because the upper triangular entries of the 𝐐𝐊\mathbf{QK} matrix do not need to be calculated due to the causal structure. We justify this by the fact that FlashAttention-2 [17] is approximately 1.7x faster with a causal mask than without. Therefore, an optimized hardware implementation of the mLSTM could also omit the calculation of the upper triangular part of 𝐐𝐊\mathbf{QK}.
+
+
+
+
+
+
+As Vim [82] does not report FLOPS and their model makes use of CUDA kernels (which are not counted as FLOPS by fvcore), we replace all calls to CUDA kernels with their reference PyTorch implementation and count the FLOPS with fvcore.
+
+
+
+
+
+
+For the total pre-training compute in Figure 3, we consider an efficient implementation of stochastic depth [40, 68] which omits the calculation of a dropped block instead of masking it. Therefore, we change the implementation of ViT [22]
+to use our efficient stochastic depth implementation. Vim does not use stochastic depth for training as they only train tiny and small models.
+
+
+
+
+
+
+
+
+
+
+
+B.3 ViL Hyperparameters
+
+
+
+
+
+Table 10 shows detailed hyperparameters used to train ViL models.
+
+
+
+
+
+
+
+
+
+Parameter
+Value
+
+
+
+Epochs
+800 (T), 400 (S/B) →\rightarrow 20 (T, S), 5 (B)
+
+
+
+Batch size
+2048 →\rightarrow 1024
+
+
+
+Model
+
+
+
+
+   Patch size
+16x16
+
+
+
+   Latent dimension
+192 (T), 384 (S), 768 (B)
+
+
+
+   Depth
+24
+
+
+
+   Pooling
+Bilateral Concat
+
+
+
+Stochastic depth
+
+
+
+
+   Peak rate
+0 (T), 0.05 (S), 0.2 (B)
+
+
+
+   Layer-wise Decay
+✗
+
+
+
+Optimizer
+AdamW
+
+
+
+   Base Learning rate
+1e-3 →\rightarrow 1e-5
+
+
+
+   Linear LR Scaling Divisor
+1024
+
+
+
+   Weight decay
+0.05
+
+
+
+   Momentum
+β1=0.9,β2=0.999\beta_{1}=0.9,\beta_{2}=0.999
+
+
+
+   Gradient Norm Clip
+1.0
+
+
+
+Precision
+mixed bfloat16
+
+
+
+   Backend
+torch.autocast
+
+
+
+Learning rate schedule
+cosine decay
+
+
+
+   Warmup schedule
+linear
+
+
+
+   Warmup epochs
+5 →\rightarrow 5 (T, S), 1 (B)
+
+
+
+   End LR
+1e-6
+
+
+
+Label smoothing
+✗
+
+
+
+Train Data Augmentation
+
+
+
+
+   RandomResizedCrop
+192 →\rightarrow 224
+
+
+
+    Scale
+[0.08, 1.0]
+
+
+
+    Interpolation
+bicubic
+
+
+
+   RandomHorizontalFlip
+p=0.5p=0.5
+
+
+
+   3-Augment
+
+
+
+
+    Gaussian Blur σ\sigma
+[0.1, 2.0]
+
+
+
+    ColorJitter
+[0.3, 0.3, 0.3, 0.0]
+
+
+
+   Normalize
+ImageNet-1K statistics
+
+
+
+   Mixup α\alpha
+0.8
+
+
+
+   Cutmix α\alpha
+1.0
+
+
+
+Test Data Augmentation
+
+
+
+
+   Resize
+192 →\rightarrow 224
+
+
+
+    Interpolation
+bicubic
+
+
+
+   CenterCrop
+192 →\rightarrow 224
+
+
+
+   Normalize
+ImageNet-1K statistics
+
+
+
+
+
+Table 10: Hyperparameters for training ViL on ImageNet-1K, inspired by DeiT-III [67]. We follow the best setting from DeiT-III [67] and pre-train on 192 resolution followed by a short fine-tuning on 224 resolution (indicated by →\rightarrow).
+
+
+
+
+
+
+
+
+
+
+B.4 Fine-tuning on VTAB-1K
+
+
+
+
+
+For fine-tuning models on VTAB-1K we provide the hyperparameters in Table 11.
+We search for the best learning rate for each dataset by fine-tuning the model 25 times (5 learning rates with 5 seeds each) on the 800 training samples and evaluating them on the 200 validation samples. With the best learning rate, we then train each model 5 times on concatenation of training and validation split, evaluate on the test split and report the average accuracy.
+
+
+
+
+
+
+
+
+
+Parameter
+Value
+
+
+
+
+
+Epochs
+50
+
+
+
+Batch size
+64
+
+
+
+Seeds
+5
+
+
+
+Optimizer
+AdamW
+
+
+
+   Learning rate
+[1e-3, 7.5e-4, 5.0e-4, 2.5e-4, 1.0e-4]
+
+
+
+   Layer-wise lr deca
+0.65*
+
+
+
+   Weight decay
+0.05
+
+
+
+   Momentum
+β1=0.9,β2=0.999\beta_{1}=0.9,\beta_{2}=0.999
+
+
+
+Learning rate schedule
+linear warmup →\rightarrow cosine decay
+
+
+
+   Warmup epochs
+5
+
+
+
+Precision
+mixed bfloat16
+
+
+
+   Backend
+torch.autocast
+
+
+
+Data Augmentation
+
+
+
+
+   Resize
+
+
+
+
+    interpolation
+bicubic
+
+
+
+    size
+224x224
+
+
+
+   Normalize
+ImageNet-1K statistics
+
+
+
+
+
+Table 11: Hyperparameters for fine-tuning on VTAB-1K. *For Vim and ViL we group two consecutive blocks for the layer-wise lr decay similar to how ViT considers a pair of attention and MLP block as a single “layer” for the decay. 
+
+
+
+
+
+
+
+
+
+
+B.5 ADE20K Semantic Segmentation Fine-tuning
+
+
+
+
+
+We fine-tune models on ADE20K [81] using an UperNet [75] head. We follow common practices and fine-tune on 512x512 resolution, where we interpolate the absolute positional embedding from 224x224 to 512x512. For ViTs, we add relative position biases to the attention layers (initialized to 0) [34]. Table 12 lists detailed hyperparameters.
+
+
+
+
+
+
+
+
+
+Parameter
+Value
+
+
+
+Updates
+160K
+
+
+
+Batch size
+16
+
+
+
+UperNet
+
+
+
+
+   Auxiliary
+
+
+
+
+    Weight
+0.4
+
+
+
+    Input Block
+8*
+
+
+
+    Dimension
+192 (T), 384 (S, B)
+
+
+
+   Decoder
+
+
+
+
+    Weight
+1.0
+
+
+
+    Input Blocks
+[4, 6, 8, 12]*
+
+
+
+    Dimension
+192 (T), 384 (S, B)
+
+
+
+Stochastic depth
+
+
+
+
+   Peak rate
+0 (T), 0.05 (S), 0.1 (B)
+
+
+
+   Layer-wise Decay
+✓
+
+
+
+Optimizer
+AdamW
+
+
+
+   Learning rate
+5e-4
+
+
+
+   Linear LR Scaling Divisor
+16
+
+
+
+   Layer-wise lr decay
+0.65*
+
+
+
+   Weight decay
+0.05
+
+
+
+   Momentum
+β1=0.9,β2=0.999\beta_{1}=0.9,\beta_{2}=0.999
+
+
+
+Learning rate schedule
+linear warmup →\rightarrow cosine decay
+
+
+
+   Warmup updates
+1500
+
+
+
+Precision
+mixed float16
+
+
+
+   Backend
+torch.autocast
+
+
+
+Train Data Augmentation
+
+
+
+
+   RandomResize
+
+
+
+
+    interpolation
+bicubic
+
+
+
+   RandomCrop
+
+
+
+
+    size
+512x512
+
+
+
+   RandomHorizontalFlip
+
+
+
+
+   ColorJitter
+0.5
+
+
+
+    brightness
+0.5
+
+
+
+    contrast
+0.5
+
+
+
+    saturation
+0.5
+
+
+
+    hue
+0.25
+
+
+
+   Normalize
+ImageNet-1K statistics
+
+
+
+Evaluation
+
+
+
+
+   Stride
+341
+
+
+
+   Multi-scale
+
+
+
+
+    scale factors
+[0.75, 1.0, 1.25, 1.5, 1.75]
+
+
+
+    flip
+[True, False]
+
+
+
+
+
+Table 12: Hyperparameters for fine-tuning on VTAB-1K. *For ViL we group two consecutive blocks into one similar to how a ViT block consists of a pair of attention and MLP block. 
+
+
+
+
+
+
+
+
+
+
+B.6 DeiT-III Reimplementation Hyperparameters
+
+
+
+
+
+Table 10 shows detailed hyperparameters used to train DeiT-III-T (reimpl.) from Table 1. Our reimplementation easily outperforms older baselines like DeiT-II-T (+2.7% ImageNet-1K accuracy) and is approximately even with the original on ADE20K (40.1 vs 39.8 on mIoU single-scale, 41.8 vs 42.2 mIoU multi-scale).
+
+
+
+
+
+
+
+
+
+Parameter
+Value
+
+
+
+Epochs
+800 →\rightarrow 20
+
+
+
+Batch size
+2048 →\rightarrow 1024
+
+
+
+Model
+
+
+
+
+   Patch size
+16x16
+
+
+
+   Latent dimension
+192
+
+
+
+   Depth
+12
+
+
+
+   Pooling
+[CLS]
+
+
+
+Stochastic depth
+✗
+
+
+
+Layerscale
+1e-4
+
+
+
+Optimizer
+AdamW
+
+
+
+   Base Learning rate
+1e-3 →\rightarrow 1e-5
+
+
+
+   Linear LR Scaling Divisor
+1024
+
+
+
+   Weight decay
+0.05
+
+
+
+   Momentum
+β1=0.9,β2=0.999\beta_{1}=0.9,\beta_{2}=0.999
+
+
+
+   Gradient Norm Clip
+✗
+
+
+
+Precision
+mixed bfloat16
+
+
+
+   Backend
+torch.autocast
+
+
+
+Learning rate schedule
+cosine decay
+
+
+
+   Warmup schedule
+linear
+
+
+
+   Warmup epochs
+5
+
+
+
+   End LR
+1e-6
+
+
+
+Label smoothing
+✗
+
+
+
+Train Data Augmentation
+
+
+
+
+   RandomResizedCrop
+192 →\rightarrow 224
+
+
+
+    Scale
+[0.08, 1.0]
+
+
+
+    Interpolation
+bicubic
+
+
+
+   RandomHorizontalFlip
+p=0.5p=0.5
+
+
+
+   3-Augment
+
+
+
+
+    Gaussian Blur σ\sigma
+[0.1, 2.0]
+
+
+
+    ColorJitter
+[0.3, 0.3, 0.3, 0.0]
+
+
+
+   Normalize
+ImageNet-1K statistics
+
+
+
+   Mixup α\alpha
+0.8
+
+
+
+   Cutmix α\alpha
+1.0
+
+
+
+Test Data Augmentation
+
+
+
+
+   Resize
+192 →\rightarrow 224
+
+
+
+    Interpolation
+bicubic
+
+
+
+   CenterCrop
+192 →\rightarrow 224
+
+
+
+   Normalize
+ImageNet-1K statistics
+
+
+
+
+
+Table 13: Hyperparameters for training our reimplementation of DeiT-III-T [67] on ImageNet-1K. The most significant change is that we reduce the learning rate from 3e-3 to 1e-3 as we found this to greatly improve performance. We make minor changes to the protocol such as using AdamW or no gradient clipping as models were stable without it. We follow the best setting from DeiT-III [67] and pre-train on 192 resolution followed by a short fine-tuning on 224 resolution (indicated by →\rightarrow). 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+

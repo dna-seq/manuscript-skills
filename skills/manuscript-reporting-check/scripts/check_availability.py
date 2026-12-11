@@ -536,11 +536,40 @@ def _near_version(line: str, col: int) -> Optional[str]:
     segments = [line[after_from:nxt]]
     if own is None or own is urls[0]:
         segments.append(line[start:col])
-    for segment in segments:
-        m = VERSION_NEAR.search(segment) or COMMIT_NEAR.search(segment)
-        if m:
-            return next(g for g in m.groups() if g)
+    name = _repo_name(own.group(0)) if own else None
+    for n, segment in enumerate(segments):
+        found = list(VERSION_NEAR.finditer(segment)) + list(COMMIT_NEAR.finditer(segment))
+        found.sort(key=lambda m: m.start(), reverse=n == 1)  # before the link: the nearest first
+        for m in found:
+            gap = segment[:m.start()] if n == 0 else segment[m.end():]
+            if name is None or _adjacent(gap) or _named_before(segment[:m.start()], name):
+                return next(g for g in m.groups() if g)
+            break  # the nearest version belongs to another tool named nearer it
     return None
+
+
+def _repo_name(url: str) -> Optional[str]:
+    """The repository's own name in a code link (github.com/Flomics/fl-kraken2 gives fl-kraken2), or None."""
+    m = re.search(r"(?:github\.com|gitlab\.com|bitbucket\.org|codeberg\.org)/[^/\s]+/([^/\s#?)\]]+)", url)
+    return m.group(1).removesuffix(".git").lower() if m else None
+
+
+def _adjacent(gap: str) -> bool:
+    """Only punctuation, a citation or glue words lie between the link and the version ("version 1.2 at ...",
+    "... (release v2.0)"): the version is the link's."""
+    rest = re.sub(r"\[[^\]]*\]|\^[^^]*\^|<sup>.*?</sup>", " ", gap)
+    words = re.findall(r"[A-Za-z][\w.-]*", rest)
+    return all(w.lower() in {"at", "in", "on", "from", "via", "is", "was", "available", "version", "release", "tag",
+                             "commit", "see", "the", "of", "and", "repository", "code", "source", "github", "gitlab"}
+               for w in words)
+
+
+def _named_before(text: str, name: str) -> bool:
+    """Is the tool named just before the version (its last name-like word, citations aside) the repository?"""
+    rest = re.sub(r"\[[^\]]*\]|\^[^^]*\^|<sup>.*?</sup>", " ", text)
+    words = [w for w in re.findall(r"[A-Za-z][\w.-]*", rest)
+             if w.lower() not in {"version", "release", "tag", "commit", "v"}]
+    return bool(words) and words[-1].lower().strip(".-") == name.strip(".-")
 
 
 def _code(line: str) -> list[Hit]:
@@ -986,6 +1015,12 @@ ACCESS_ROUTE = re.compile(r"apply|application|authori[sz]ed access|data access c
                           r"access (?:is|was) (?:granted|managed|controlled)|controlled[- ]access|\bdbGaP\b|\bEGA\b|"
                           r"reviewer|token", re.IGNORECASE)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(\\])")
+# A controlled-access archive and its accessions: data there are granted by the archive's access committee, which is
+# a valid data statement, not material offered on request by the authors.
+CONTROLLED_ARCHIVE = re.compile(r"\bEGA\b|European Genome[- ]?phenome Archive|\bdbGaP\b|database of Genotypes and "
+                                r"Phenotypes|\bJGA\b|Japanese Genotype[- ]?phenotype Archive|\bNBDC\b", re.IGNORECASE)
+CONTROLLED_ACCESSION = re.compile(r"\bEGA[SDC]\d{11}\b|\bphs\d{6}(?:\.v\d+(?:\.p\d+)?)?\b|\bJGA[SD]\d{6,}\b|"
+                                  r"\bhum\d{4}\b", re.IGNORECASE)
 # Where an offer of material on request is an availability claim: inside an availability statement, or in a
 # Methods-like section in a sentence that names what is shared. Appendices, tables and other prose are not.
 METHODS_TITLE = re.compile(r"\b(?:methods?|materials?|implementation|experimental|procedures?|data|datasets?|software|"
@@ -1889,6 +1924,149 @@ def _abstract_releases(lines: list[str], abstract: Optional[tuple[int, int]]) ->
     return m.group(0) if m else None
 
 
+# Data the authors say they produced themselves. A strong cue names them as the paper's own whatever the verb; a
+# plain "we generated / collected" counts only with a data noun and no sign the data came from elsewhere.
+OWN_DATA_STRONG = re.compile(
+    r"\bin[- ]house\b|\bour own\b|\bnewly (?:generated|collected|sequenced|profiled|acquired|recruited|obtained)\b"
+    r"|\b(?:generated|collected|sequenced|profiled|produced|acquired|obtained) (?:in|for|during|by) (?:this|the present|the "
+    r"current) (?:study|work|project)\b|\bwe (?:newly |also |additionally |prospectively )?(?:sequenced|profiled|"
+    r"recruited|enrolled)\b|\b(?:new|novel) (?:\w+[- ]){0,2}(?:sequencing|proteomic|transcriptomic|single[- ]cell) data\b",
+    re.IGNORECASE)
+OWN_DATA_WEAK = re.compile(r"\bwe (?:newly |also |additionally )?(?:generated|collected|produced|performed|measured|"
+                           r"acquired)\b", re.IGNORECASE)
+DATA_NOUN = re.compile(r"\b(?:data(?:sets?)?|cohorts?|samples?|sequencing|[\w-]*seq\b|proteom\w*|transcriptom\w*|"
+                       r"metabolom\w*|single[- ]cell|genomes?|exomes?|reads|libraries|specimens|biopsies|tissues?|"
+                       r"patients|participants|images|recordings|spectra|measurements)\b", re.IGNORECASE)
+NOT_OWN = re.compile(r"\b(?:simulat\w*|synthetic|public(?:ly)?|download\w*|retrieved|GEO|TCGA|ArrayExpress|"
+                     r"Gene Expression Omnibus|figures?|plots?|models?)\b", re.IGNORECASE)
+# Values or data the paper offers others to use: norms, reference values, cut-offs, a reference dataset. Offered, they
+# are the paper's product and need a place a reader can take them from, as its own data do.
+OFFERED_VALUES = (r"(?:reference (?:data(?:sets?|bases?)?|values?|ranges?|intervals?|norms?|standards?|curves?|charts?)|"
+                  r"normative (?:data(?:sets?|bases?)?|values?|scores?|samples?|reference|tables?)|norms|"
+                  r"cut-?offs?|cut-?points?|(?:per)?centile (?:charts?|curves?|tables?|norms?)|growth charts?)")
+OFFERED = re.compile(
+    r"\b(?:furnish|provid|offer|present|establish|deliver|deriv|construct|creat|publish|releas|report|giv)\w*\s+"
+    r"(?:[\w‐-]+\s+){0,4}?" + OFFERED_VALUES + r"\b|\b" + OFFERED_VALUES +
+    r"\b[^.]{0,80}?\b(?:can|could|may|might|will) (?:be used|serve|guide|help)\b", re.IGNORECASE)
+# Values given in the paper itself (a table, the supplement, an appendix) are located.
+IN_PAPER = re.compile(r"\b(?:(?:Supplementary |Extended Data )?Tables?\s+S?\d|Supplementary (?:Tables?|Files?|Data|"
+                      r"Materials?|Information)|Appendix|online supplement)\b", re.IGNORECASE)
+# Words that tie an accession or a link to the paper's own data: where they were put, or that they are this study's.
+OWN_DEPOSIT = re.compile(r"deposit|submitted to|uploaded|in[- ]house|our own|newly|generated|produced|collected|"
+                         r"sequenced", re.IGNORECASE)
+# Words that say where data went: in a sentence about the paper's own data, an accession beside them is theirs.
+DEPOSITED = re.compile(r"deposit|submitted to|uploaded|accession (?:numbers?|codes?|IDs?)\b|(?:are|is|were|have been|has "
+                       r"been) (?:made )?(?:publicly |openly |freely )?(?:available|accessible) (?:at|in|from|under|via|"
+                       r"through)", re.IGNORECASE)
+ACCESSION_LIKE = re.compile(r"\b(?:GSE|GSM|PRJ[A-Z]{2}|[SED]R[APRXS]|PXD|MSV|E-[A-Z]{4}-|EGA[SD]|phs|HRA|OMIX|CRA|"
+                            r"MTBLS|syn)\d{3,}|\b10\.\d{4,9}/\S+", re.IGNORECASE)
+
+
+def _sentences(lines: list[str], skip: list[bool], tables: list[bool]) -> list[tuple[int, str]]:
+    """Each sentence of the prose, read across line breaks within a paragraph, with the line it starts on."""
+    out: list[tuple[int, str]] = []
+    paragraph: list[int] = []
+    for i in range(len(lines) + 1):
+        if i < len(lines) and not skip[i] and not tables[i] and lines[i].strip() and not _heading(lines[i]):
+            paragraph.append(i)
+            continue
+        if paragraph:
+            text, starts = "", []
+            for j in paragraph:
+                starts.append((len(text), j))
+                text += lines[j].strip() + " "
+            pos = 0
+            for sentence in SENTENCE.split(text):
+                at = text.index(sentence, pos)
+                pos = at + len(sentence)
+                out.append((max(j for offset, j in starts if offset <= at) + 1, sentence.strip()))
+            paragraph = []
+    return out
+
+
+def own_data_sentences(sentences: list[tuple[int, str]], statements: list[Statement]) -> list[tuple[int, str, str]]:
+    """Sentences outside the availability statements that say the paper produced data of its own, each with the
+    words that say so."""
+    in_statement = {n for s in statements for n in range(s.start, s.end + 1)}
+    out = []
+    for line_no, sentence in dict.fromkeys(sentences):
+        if line_no in in_statement:
+            continue
+        offered = OFFERED.search(sentence)
+        if offered and not IN_PAPER.search(sentence) and not re.search(r"\b(?:no|lack|lacks|without|absence of)\b",
+                                                                        sentence[:offered.start()], re.IGNORECASE):
+            out.append((line_no, sentence, offered.group(0)))
+            continue
+        if not DATA_NOUN.search(sentence):
+            continue
+        cue = OWN_DATA_STRONG.search(sentence)
+        if not cue and (weak := OWN_DATA_WEAK.search(sentence)) and not NOT_OWN.search(sentence):
+            cue = weak
+        if cue:
+            out.append((line_no, sentence, cue.group(0)))
+    return out
+
+
+def _names_own_data(sentence: str, values: list[str], links: bool) -> bool:
+    """A sentence that gives a location (an accession, a DOI, in a statement also a link) for data it ties to the
+    paper itself. A link in the prose that says the data were produced is the paper's tool or website, no deposit."""
+    located = (any(v and v in sentence for v in values) or ACCESSION_LIKE.search(sentence)
+               or (links and URL.search(sentence)))
+    # In a statement, words that tie the location to the own data; in the prose, words that say the data went there
+    # (a sentence that lists public accessions beside "one in-house cohort" gives none for the in-house one).
+    tied = OWN_DEPOSIT.search(sentence) if links else DEPOSITED.search(sentence)
+    return bool(located and tied)
+
+
+def _own_data_finding(lines: list[str], skip: list[bool], statements: list[Statement], identifiers: list[Identifier],
+                      sections: list[str], tables: list[bool]) -> list[Finding]:
+    """Data the paper says it produced, with no repository or accession named for them: a statement that lists only
+    the public datasets the paper reused, or that says the new data were generated under ethics approval, leaves a
+    reader no way to the paper's own data."""
+    sentences = _sentences(lines, skip, tables)
+    own = own_data_sentences(sentences, statements)
+    if not own:
+        return []
+    values = [x.value for x in identifiers if x.role in ("data", "archive")]
+    in_statement = {n for s in statements for n in range(s.start, s.end + 1)}
+    own_lines = {n for n, _, _ in own}
+    for line_no, sentence in sentences:
+        if line_no in in_statement or line_no in own_lines:
+            if _names_own_data(sentence, values, links=line_no in in_statement):
+                return []
+            if line_no in in_statement and OWN_DEPOSIT.search(sentence) and (
+                    REQUEST.search(sentence) or CONTROLLED_ARCHIVE.search(sentence)):
+                return []  # a route to the own data that the request and controlled-access checks judge
+    line_no, sentence, cue = own[0]
+    more = [f"“{_plain(_trim(t, t.find(c), len(c)))}” ({_place(sections[n - 1], n)})" for n, t, c in own[1:4]]
+    if any(OFFERED.search(c) for _, _, c in own):
+        line_no, sentence, cue = next(o for o in own if OFFERED.search(o[2]))
+        more = [f"“{_plain(_trim(t, t.find(c), len(c)))}” ({_place(sections[n - 1], n)})" for n, t, c in own
+                if n != line_no][:3]
+        title = "Values or data the paper offers others to use have no location"
+        thing = re.search(OFFERED_VALUES, cue, re.IGNORECASE)
+        message = (f"The paper offers {thing.group(0) if thing else 'values'} for others to use (“{cue}”), but neither "
+                   "a table of the paper nor an availability statement gives them, and no repository, DOI or link is "
+                   "named for them"
+                   + (", and no statement exists" if not statements else "") + ". A reader, a clinician say, cannot "
+                   "apply norms, reference values or cut-offs that are not published.")
+        suggestion = ("Publish what is offered: a table of the values (by age, sex or group, with their n) in the paper "
+                      "or the supplement, or the dataset in a repository with its DOI; or stop offering them.")
+    else:
+        title = "Data the paper produced itself have no repository or accession"
+        message = ("The paper says it produced data of its own, but no availability statement names a repository, "
+                   "accession, DOI or link for them" + (", and no statement exists" if not statements else "")
+                   + ". Accessions given for public datasets the paper reused do not cover these.")
+        suggestion = ("Deposit the new data in a public or controlled-access archive and give each dataset's "
+                      "accession in the statement; if they cannot be shared, say why and how a reader can apply for "
+                      "access.")
+    return [Finding(check="own-data-unlocated", severity=Severity.major, stage=Stage.writing, line=line_no,
+                    excerpt=sentence[:120], section=sections[line_no - 1],
+                    quote=_plain(_trim(sentence, sentence.find(cue), len(cue))), span=_plain(cue), title=title,
+                    message=message + (" It says so also in " + "; ".join(more) + "." if more else ""),
+                    suggestion=suggestion)]
+
+
 def findings_for(lines: list[str], skip: list[bool], statements: list[Statement], identifiers: list[Identifier],
                  abstract: Optional[tuple[int, int]], venue: Optional[VenueRules], online: bool,
                  sections: Optional[list[str]] = None, tables: Optional[list[bool]] = None) -> list[Finding]:
@@ -1929,9 +2107,23 @@ def findings_for(lines: list[str], skip: list[bool], statements: list[Statement]
                            suggestion="Name where each dataset or the code is (accession, DOI or URL), or state why "
                                       "it cannot be shared and how to apply for access."))
     out += _unidentified_archives(statements, lines, identifiers, sections, tables)
+    out += _own_data_finding(lines, skip, statements, identifiers, sections, tables)
     for line_no, sentence, phrase in request_sentences(lines, skip, sections, statements, tables):
         where = {"line": line_no, "excerpt": sentence[:120], "quote": sentence, "span": phrase,
                  "section": sections[line_no - 1]}
+        archive = CONTROLLED_ARCHIVE.search(sentence)
+        if archive and CONTROLLED_ACCESSION.search(sentence):
+            continue  # data under controlled access in an archive, with its accession: a valid data statement
+        if archive:
+            out.append(Finding(check="controlled-access-accession", severity=Severity.optional, stage=Stage.final,
+                               **where, title="Data under controlled access are named without their accession",
+                               message=f"The data are in a controlled-access archive ({archive.group(0)}), whose "
+                                       "access committee grants them on application: a valid route, not material "
+                                       "offered only by the authors. The sentence gives no accession, so a reader "
+                                       "cannot find the study to apply for.",
+                               suggestion="Give the archive's study or dataset accession (EGAS/EGAD, phs, JGAS/JGAD) "
+                                          "where the data are named."))
+            continue
         out.append(_request_finding(where, sentence, venue))
     for x in identifiers:
         if not x.well_formed:

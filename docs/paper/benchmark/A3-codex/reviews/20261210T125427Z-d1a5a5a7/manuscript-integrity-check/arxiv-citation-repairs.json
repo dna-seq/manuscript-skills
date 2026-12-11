@@ -1,0 +1,67 @@
+[
+  {
+    "ref": 34,
+    "doi": "10.48550/arXiv.1811.12231",
+    "titles": [
+      {
+        "title": "ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness"
+      }
+    ],
+    "year": 2018,
+    "authors": [
+      "Geirhos, Robert",
+      "Rubisch, Patricia",
+      "Michaelis, Claudio",
+      "Bethge, Matthias",
+      "Wichmann, Felix A.",
+      "Brendel, Wieland"
+    ]
+  },
+  {
+    "ref": 35,
+    "doi": "10.48550/arXiv.2106.14881",
+    "titles": [
+      {
+        "title": "Early Convolutions Help Transformers See Better"
+      }
+    ],
+    "year": 2021,
+    "authors": [
+      "Xiao, Tete",
+      "Singh, Mannat",
+      "Mintun, Eric",
+      "Darrell, Trevor",
+      "Doll\u00e1r, Piotr",
+      "Girshick, Ross"
+    ]
+  },
+  {
+    "ref": 37,
+    "doi": "10.48550/arXiv.1502.03167",
+    "titles": [
+      {
+        "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
+      }
+    ],
+    "year": 2015,
+    "authors": [
+      "Ioffe, Sergey",
+      "Szegedy, Christian"
+    ]
+  },
+  {
+    "ref": 42,
+    "doi": "10.48550/arXiv.1710.09829",
+    "titles": [
+      {
+        "title": "Dynamic Routing Between Capsules"
+      }
+    ],
+    "year": 2017,
+    "authors": [
+      "Sabour, Sara",
+      "Frosst, Nicholas",
+      "Hinton, Geoffrey E"
+    ]
+  }
+]

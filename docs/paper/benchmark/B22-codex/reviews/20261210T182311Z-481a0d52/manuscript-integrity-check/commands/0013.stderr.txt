@@ -1,0 +1,23 @@
+Installed 19 packages in 390ms
+malformed claims file reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/fetch-claims.yaml:
+  - claims[0] (id S1): 'location' field required
+  - claims[1] (id S2): 'location' field required
+  - claims[2] (id S3): 'location' field required
+  - claims[3] (id S4): 'location' field required
+  - claims[4] (id S5): 'location' field required
+  - claims[5] (id S6): 'location' field required
+  - claims[6] (id S7): 'location' field required
+  - claims[7] (id S8): 'location' field required
+  - claims[8] (id S9): 'location' field required
+  - claims[9] (id S10): 'location' field required
+  - claims[10] (id S11): 'location' field required
+  - claims[11] (id S12): 'location' field required
+  - claims[12] (id S13): 'location' field required
+  - claims[13] (id S14): 'location' field required
+  - claims[14] (id S15): 'location' field required
+  - claims[15] (id S16): 'location' field required
+  - claims[16] (id S17): 'location' field required
+  - claims[17] (id S18): 'location' field required
+  - claims[18] (id S19): 'location' field required
+  - claims[19] (id S20): 'location' field required
+  - claims[20] (id S21): 'location' field required

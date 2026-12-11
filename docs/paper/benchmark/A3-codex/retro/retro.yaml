@@ -1,0 +1,43 @@
+summary: >-
+  The first run of the plugin by Codex with the plugin installed. Both stages completed, but no referee could run as
+  a fresh session inside Codex's sandbox, the agent wrote two wrappers of its own around the online scan, and a
+  merge read the retried seats' folder names as seats.
+defects:
+  - id: R1
+    kind: blocked
+    cost: wrong result
+    owner: skills/manuscript-other-models/scripts/models.py
+    what: >-
+      Every fresh Codex referee and defender failed on startup with a read-only file system error (Codex's runtime
+      state under ~/.codex is read-only inside Codex's own workspace sandbox), and models.py's check threw the error
+      away, saying only that Codex gave no final message; the panel ran as one agent in turn.
+    evidence: [G13, G14, G15, G16, G17, G19, G20, G21, G22, G23, G24]
+    fix: >-
+      models.py keeps the child's error output and names a read-only state directory as the cause; for a Codex child
+      it gives the session a writable state directory of its own (CODEX_HOME in the seat's folder, with the
+      sign-in copied), and the other-models SKILL.md says how a host's sandbox must allow it.
+  - id: R2
+    kind: failed
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    what: >-
+      workspaces.py merge took a referee's report seat from its retry folder's name (skeptic.2) while its findings
+      kept the seat (skeptic), so every recommendation failed the report check.
+    evidence: [G13, G14, G15]
+    fix: The merge strips an attempt suffix (.2, .3) and a model suffix (@codex) from a folder name before using it as a seat.
+  - id: R3
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: >-
+      The online scan runs serially and took about 12 minutes; the agent wrapped it to limit where it went and wrote
+      a registry cross-check of its own to recover lookups that got no answer (arXiv silent, HTTP 429).
+    evidence: [G1, G2, G3, G4, G5, G6, G7, G25, G26]
+    fix: >-
+      Resolve references concurrently with one request at a time per service; retry a 429 after the wait the service
+      gives; list the lookups that got no answer and retry only those with --retry-unanswered.
+not_defects:
+  - {signal: G8, why: "The benchmark withheld the code, supplements and live venue pages by design."}
+  - {signal: G10, why: "Corpus-frequency signals are listed for the prose stages; the dismissal is right."}
+  - {signal: G11, why: "A cheap list-only flag on a number that ages; the dismissal says why it does not here."}
+  - {signal: G12, why: "The scan states the general rule; the venue's own rule decides, as the dismissal says."}

@@ -1,0 +1,184 @@
+groups:
+  Variant classification:
+    {findings: [EV-9, SK-5, FP-8], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast experimental unit:
+    {findings: [EV-1, EV-10, SK-3, FP-5], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast rescue floor:
+    {findings: [EV-2, FP-6], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast inoculum and permissive growth:
+    {findings: [EV-3, FP-7], severity: major, triage: substance, stage: now, route: author-required, cost: unknown}
+  Yeast pixel processing:
+    {findings: [EV-13, FP-4], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Yeast result mechanism:
+    {findings: [SK-2], severity: optional, triage: misread-risk, stage: writing, route: fixable-in-text, placement: with-claim, cost: text}
+  Fibroblast assay reporting:
+    {findings: [EV-5, SK-6, FP-1], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+  Fibroblast assay recipe:
+    {findings: [EV-6, EV-7, SK-7, SK-8, FP-2, FP-3], severity: major, triage: substance, stage: now, route: fixable-in-text, placement: methods, hand_to: manuscript-integrity-check, cost: text}
+  New traits:
+    {findings: [EV-8, SK-9], severity: major, triage: substance, stage: now, route: author-required, cost: unknown}
+  Head size:
+    {findings: [FP-12], severity: major, triage: substance, stage: now, route: author-required, cost: unknown}
+  Variant reference:
+    {findings: [EV-11, SK-4], severity: optional, triage: substance, stage: now, route: fixable-in-text, placement: methods, hand_to: manuscript-integrity-check, cost: text}
+  Brittle hair specificity:
+    {findings: [EV-12, SK-12, FP-11], severity: major, triage: substance, stage: now, route: fixable-in-text, placement: with-claim, hand_to: manuscript-integrity-check, cost: text}
+  Publication rank:
+    {findings: [SK-11], severity: optional, triage: misread-risk, stage: writing, route: fixable-in-text, placement: with-claim, hand_to: manuscript-integrity-check, cost: text}
+  Domain panel:
+    {findings: [SK-13], severity: optional, triage: polish, stage: writing, route: fixable-in-text, placement: with-claim, hand_to: manuscript-integrity-check, cost: text}
+findings:
+  EV-1:
+    verdict: confirmed
+    triage: substance
+    concern: "The actual ANOVA inputs and degrees of freedom, the mapping of spots to experimental units, and the handling of shared wild-type values remain unspecified."
+    change_my_mind: "Give the independent observation entering each test and the degrees of freedom."
+  EV-2:
+    verdict: confirmed
+    triage: substance
+    concern: "Pre-subtraction spot measurements by run and the variation and detection limits at the empty-vector floor are missing, leaving the amount of residual rescue the assay could have missed unresolved."
+    change_my_mind: "Show pre-subtraction negative controls and variant values by run, or describe the result as no rescue detected."
+  EV-3:
+    verdict: confirmed
+    triage: substance
+  EV-4:
+    verdict: refuted
+    triage: misread-risk
+    route: fixable-in-text
+    placement: with-claim
+    stage: writing
+    cost: text
+    severity: optional
+  EV-5:
+    verdict: confirmed
+    triage: substance
+    concern: "The number of independent lysate preparations per line, the number of technical repeats, and the preparation-level measurements and percentage denominators remain unclear. The wording also leaves ambiguous whether 37% is remaining activity or the amount of the decrease."
+    change_my_mind: "Provide run-level values and clarify what 37% denominates."
+  EV-6:
+    verdict: confirmed
+    triage: substance
+  EV-7:
+    verdict: confirmed
+    triage: substance
+  EV-8:
+    verdict: confirmed
+    triage: substance
+    concern: "The report still claims phenotypic expansion without establishing whether the additional observations, including hypothyroidism, arise from CARS1 dysfunction in this patient."
+    change_my_mind: "Separate observed traits from those with support for CARS1 attribution."
+  EV-9:
+    verdict: confirmed
+    triage: substance
+    concern: "The clinical reasoning for classifying p.Arg370Trp and the exome candidate-selection or differential-diagnosis assessment supporting attribution to the compound-heterozygous genotype remain unspecified."
+    change_my_mind: "Document allele classification and relevant differential reasoning."
+  EV-10:
+    verdict: confirmed
+    triage: substance
+  EV-11:
+    verdict: confirmed
+    triage: substance
+  EV-12:
+    verdict: confirmed
+    triage: substance
+    concern: "The manuscript still calls brittle hair unique to CARS1 and gives no narrower comparator or hair-shaft feature that would reconcile the two statements."
+    change_my_mind: "Specify the comparison that supports uniqueness or remove it."
+  EV-13:
+    verdict: confirmed
+    triage: substance
+  SK-1:
+    verdict: refuted
+    triage: substance
+    route: dropped
+    drop_reason: "The title names no allele-specific degree of loss."
+  SK-2:
+    verdict: downgraded
+    triage: misread-risk
+    concern: "The manuscript gives no matched abundance measurements for variant and wild-type CARS1 in yeast, so the growth differences do not distinguish lower protein abundance from altered intrinsic enzyme activity."
+    change_my_mind: "Confine interpretation to yeast rescue or provide matched protein and enzyme evidence."
+  SK-3:
+    verdict: confirmed
+    triage: substance
+    concern: "The observations submitted to ANOVA, the grouping of colonies, controls and plates within transformations, and whether the p.Arg341His contrast combines two independently generated constructs remain unclear."
+    change_my_mind: "Describe run pairing, construct identities, and observations submitted to ANOVA."
+  SK-4:
+    verdict: confirmed
+    triage: substance
+  SK-5:
+    verdict: confirmed
+    triage: substance
+    concern: "The clinical classification of p.Arg370Trp, the weight assigned to each line of evidence, and which alternative or additional diagnoses the exome review assessed or could exclude remain unspecified."
+    change_my_mind: "Document allele classification and the alternative diagnoses evaluated."
+  SK-6:
+    verdict: confirmed
+    triage: substance
+    concern: "The reference line identity, confirmation of the proband genotype in the assayed fibroblasts, and matching or control of cell-line background, passage, lysate preparation and assay run remain undocumented."
+    change_my_mind: "Document cell provenance and preparation matching, or present the comparison as exploratory."
+  SK-7:
+    verdict: confirmed
+    triage: substance
+  SK-8:
+    verdict: confirmed
+    triage: substance
+  SK-9:
+    verdict: confirmed
+    triage: substance
+    concern: "The manuscript does not distinguish documented absence in earlier CARS1 cases from unknown ascertainment or establish whether the additional findings are attributable to CARS1 in this proband."
+    change_my_mind: "Give a feature-level comparison that distinguishes unreported from absent and qualify attribution."
+  SK-10:
+    verdict: refuted
+    triage: substance
+    route: dropped
+    drop_reason: "The conclusion presents a hypothesis and the Discussion explicitly leaves aminoacylation unresolved."
+  SK-11:
+    verdict: confirmed
+    triage: misread-risk
+  SK-12:
+    verdict: confirmed
+    triage: substance
+    concern: "The manuscript still calls brittle hair unique to CARS1 and gives no narrower comparator or hair-shaft feature that would reconcile the two statements."
+    change_my_mind: "Reconcile specificity wording with the cited shared hair trait."
+  SK-13:
+    verdict: confirmed
+    triage: polish
+    concern: "The in-text domain citation still points to panel D, and the supplied text gives no checkable reference and catalytic-domain boundaries for the mapping in panel E."
+    change_my_mind: "Cite panel E and give the domain coordinate reference."
+  FP-1:
+    verdict: confirmed
+    triage: substance
+    concern: "Paired CARS1 and GARS1 values and an expected GARS1 range are needed to judge the internal control. The stated percentage is ambiguous, so dividing the two percentages cannot establish paired normalization."
+    change_my_mind: "Provide paired readouts and the basis for the internal-control interpretation."
+  FP-2:
+    verdict: confirmed
+    triage: substance
+  FP-3:
+    verdict: confirmed
+    triage: substance
+  FP-4:
+    verdict: confirmed
+    triage: substance
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    concern: "The statistical unit, which colonies and constructs contribute to each ANOVA input, and how shared transformation, plate and wild-type references were handled remain unspecified."
+    change_my_mind: "Show the independent units, run structure and contributions to the tests."
+  FP-6:
+    verdict: downgraded
+    triage: substance
+    concern: The reported contrasts are against wild type, so the quantitative distance to the empty-vector floor remains unresolved.
+    change_my_mind: Report pre-subtraction values against the negative controls or qualify the endpoint as detectable rescue.
+    verdict_evidence: The Abstract already identifies yeast complementation. The Results and Figure 2 legend give Tukey comparisons against wild type and qualitative lack of growth without quantifying separation from the empty-vector group.
+  FP-7:
+    verdict: confirmed
+    triage: substance
+  FP-8:
+    verdict: confirmed
+    triage: substance
+    concern: "A versioned coding transcript and allele-by-allele clinical classifications, including the evidentiary weight of the yeast result for p.Arg370Trp, are missing."
+    change_my_mind: "Provide the reference transcript and allele-level evidentiary weights."
+  FP-11:
+    verdict: confirmed
+    triage: substance
+    concern: "The manuscript still calls brittle hair unique to CARS1 and gives no narrower comparator or hair-shaft feature that would reconcile the two statements."
+    change_my_mind: "Remove the conflicting gene-specific interpretation or define the narrower claim."
+  FP-12:
+    verdict: confirmed
+    triage: substance

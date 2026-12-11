@@ -1,0 +1,22 @@
+Group selection sets cost to 'text: say how MCM7 was chosen, or call it an illustrative query gene', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group benchmark sets cost to 'reanalysis: show the resource recovers known GIST biology; or narrow 'cross-dataset validation'', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group proliferation sets cost to 'reanalysis: adjust for mitotic count or Ki-67; or narrow the case study to proliferation', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group selective sets cost to 'text: report every cohort in each panel', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group stats_reporting sets cost to 'a table of cohorts, n per group and tests', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group cell_unit sets cost to 'reanalysis: patient-level (pseudobulk) tests', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group survival sets cost to 'reanalysis: state the cut-point rule, give HR with CI, adjust', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group resistance sets cost to 'text: name the contrast as naive versus resistant', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group auc_one sets cost to 'text: n per class and a CI, call it exploratory', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group drug sets cost to 'text: name the method and training set; qualify C6-ceramide', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group immune sets cost to 'text: qualify or drop the MEP result', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group wound sets cost to 'new data: wound assay with proliferation blocked, or transwell; or call it wound closure', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group invitro_reporting sets cost to 'text for what exists; a second siRNA or rescue if only one was used', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group cell_lines sets cost to 'text: source, STR and mycoplasma results', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group data_deposit sets cost to 'deposit the in-house data and give accessions', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group code sets cost to 'deposit the analysis code; release, licence and archive at the end', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group manifest sets cost to 'a cohort table in the main text', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group llm_spec sets cost to 'text: name the model, version, prompt, inputs', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group llm_eval sets cost to 'new data: evaluate the explanations; or narrow the usability claims', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group versions sets cost to 'text: builds, versions, parameters', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group api sets cost to 'text: endpoint list and documentation link', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.
+Group doublets sets cost to 'reanalysis: doublet scores for cycling T-cell clusters', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown.

@@ -1,0 +1,99 @@
+findings:
+- id: RF-1
+  category: Retracted reference
+  section: Discussion, discharge and psychiatric diagnoses
+  summary: The same-cohort psychiatric-diagnosis estimate relies on a retracted citation
+  quote: found that 64.5% had one or more registered psychiatric diagnoses.^30^
+  detail: The permitted Crossref check marked the separate cited work retracted and the DOI text retrieval returned its publisher's notice, without the underlying result. The stated overlap makes it important to confirm whether the chart-access and oversight facts are shared. The notice establishes the status and concerns of reference 30 only.
+  action: Remove the estimate or replace it with independently verified evidence that may be used. Confirm the scope of the study-specific decisions covering this draft's data before submission.
+  severity: blocker
+  stage: now
+  decision: true
+- id: RF-2
+  category: Source support
+  section: Discussion, continuation after puberty suppression
+  summary: The Dutch 98% measures ongoing hormone use after initiation
+  quote: This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%.
+  detail: The Dutch abstract counts 704 of 720 hormone starters still on treatment at follow-up. The Norwegian 98/101 counts documented hormone initiation after puberty suppression in an age-restricted subgroup. The event, denominator and follow-up differ.
+  action: Name the two endpoints explicitly and remove the numerical agreement claim and any extrapolation to the risk of detransition.
+  severity: major
+  stage: now
+- id: RF-3
+  category: Source support
+  section: Discussion, detransition
+  summary: The Finnish 7.9% measures a different discontinuation endpoint
+  quote: A recently published Finnish study using national health registers found a 7.9% discontinuation rate of GAHT
+  detail: The Finnish study counted 107/1359 among people with established reimbursed hormonal treatment over a mean 8.5 years. Its rule included at least one year without purchases or switching hormone category. The Norwegian chart-based percentage covers a different cohort, follow-up and event definition.
+  action: Report the Finnish definition and observation window and avoid using the contrast to infer a Norwegian underestimate.
+  severity: major
+  stage: now
+- id: RF-4
+  category: Source support
+  section: Introduction, detransition evidence
+  summary: The upper detransition estimate includes discontinuation of care or treatment
+  quote: prevalence estimates of detransition ranged from less than 1% to almost 30%, depending on definitions.
+  detail: The review reports 0–13.1% for detransition or regret and 1.9–29.8% for stopping care or medical treatment. The latter can occur without a recorded identity change.
+  action: State the outcome-specific ranges and preserve the source's distinction in the introduction.
+  severity: major
+  stage: now
+- id: RF-5
+  category: Source support
+  section: Discussion, international comparison of puberty suppression
+  summary: The Dutch puberty-suppression denominator is narrower than all Norwegian referrals
+  quote: This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018.
+  detail: The Dutch abstract reports proportions in potentially eligible attendees stratified by age at first visit. The exact pooled 63% and the detailed birth-assigned-group percentages could not be established from the abstract. The Norwegian figure counts all referrals.
+  action: Check the published table for the exact subgroup and denominator. Qualify or remove comparisons used to explain differences in national practice.
+  severity: major
+  stage: now
+- id: RF-6
+  category: Source support
+  section: Discussion, international comparison of hormone use
+  summary: The Dutch age and diagnosis frames differ from the Norwegian GAHT denominator
+  quote: reporting the prevalence of any medical gender‐affirming treatment ranging from 53% to 94% depending on treatment year
+  detail: Reference 17 reports 53.8–94.9% for puberty suppression or hormone treatment among diagnosed adolescents, organized by referral cohort. The separate 32.2% comparator in reference 18 is absent from the retrieved abstract, which covers visitors of multiple ages. Its exact source denominator remains unverified.
+  action: Report the comparator endpoints, denominator and referral-year grouping as published, or omit the figures when comparing overall GAHT receipt.
+  severity: major
+  stage: now
+- id: RF-7
+  category: Source support
+  section: Discussion, mortality
+  summary: Separate Finnish crude death proportions from adjusted mortality comparisons
+  quote: the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population, when controlled for psychiatric treatment history.
+  detail: Reference 36 gives 0.5% and 0.3% as crude proportions in referred people and matched controls. It reports person-time rates separately and examines psychiatric treatment history in adjusted models.
+  action: Name the crude proportions and describe the adjusted comparison separately. Avoid direct comparison with the Norwegian cumulative proportion.
+  severity: minor
+  stage: now
+- id: RF-8
+  category: Source support
+  section: Discussion, pretreatment identity
+  summary: The cited social-transition review does not substantiate a cohort mechanism
+  quote: Our low desistence numbers might be related to the discussion on social transition as an active intervention possibly consolidating transgender identity
+  detail: The available review abstract describes an absence of appropriate prospective longitudinal comparisons. The cohort has no measured social-transition comparison, so the cited evidence does not explain the cohort result.
+  action: Remove the cohort mechanism or describe it only as a hypothesis that this study could not test.
+  severity: major
+  stage: now
+- id: RF-9
+  category: Reference link
+  section: References, entry 26
+  summary: The Finnish recommendation link returned HTTP 404
+  quote: Medical treatment methods for dysphoria associated with variations in gender identity in minors – recommendation.
+  detail: The cited link did not resolve during the permitted reference scan. The closest Crossref candidate identifies another work.
+  action: Provide a stable source link for the exact version consulted.
+  severity: minor
+  stage: journal
+- id: RF-10
+  category: Source support
+  section: Introduction, clinical comparators
+  summary: The UK 98% describes a selected cohort and a decision to start hormones
+  quote: A study from the UK reported a similar continuation rate of 98%.
+  detail: Reference 20 reports 43 of 44 selected patients electing to start hormones at the end of the puberty suppression pathway. The source skeptic found that this does not establish directly comparable continuation across cohorts.
+  action: Give the cohort size and the source's measured outcome. Qualify the similarity claim.
+  severity: minor
+  stage: now
+not_checked:
+- check: Exact figures from references 15, 18 and 31, and the precise wording of the hypothesis attributed to reference 34
+  why: The first retrieval pass returned abstracts or lacked text. See supplementary PMID retrieval and support logs.
+  leaves_open: Exact source-table definitions, subgroup counts and scope of the statement.
+- check: Full bibliography source-text coverage
+  why: The audit selected borrowed headline numbers and clinical explanations. It did not perform a full-text verification of every citing sentence.
+  leaves_open: Other supporting claims and any citation-number audit beyond the reported coverage.

@@ -1,0 +1,472 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 5",
+      "open_part": null,
+      "looked_in": ["Abstract", "Results 2.1.2", "Results 2.1.3", "Methods 4.4", "Discussion paragraphs 5-6 (limitations)", "Conclusion", "Figure 2 legend"],
+      "note": "The quoted sentence is present verbatim in Discussion paragraph 5. No user study, usage log, task-completion measure or user feedback appears anywhere; the limitations paragraph notes only that the LLM layer 'does not modify the statistical backend and will require continued maintenance, monitoring, and literature updates', which does not bear on the usability claim."
+    },
+    {
+      "id": "D2",
+      "outcome": "partly answered",
+      "quote": "Importantly, inferential analyses in dbGIST are performed within individual datasets, and cross-cohort displays are used for comparative interpretation rather than for batch-corrected pooled inference.",
+      "location": "Methods 4.1, final paragraph",
+      "open_part": "Figure 3C and 3E legends each describe four transcriptomic cohorts while the Results text reports p-values for three; the fourth cohort in each panel is neither named nor its result given, and no multiplicity adjustment across the cohort x phenotype tests is reported anywhere.",
+      "looked_in": ["Results 2.2.1", "Figure 3 legend", "Methods 4.1", "Methods 4.5", "Discussion paragraph 2", "Discussion limitations paragraph", "figures/index.md"],
+      "note": "The premise holds: the legend says 'four independent transcriptomic cohorts' (C) and 'four transcriptomic cohorts' (E) while the text names three cohorts for each. Methods 4.1 states the within-cohort, non-pooled inferential design, which frames cross-cohort display as comparative rather than a formal meta-analysis, but no per-cohort table of all tests, nor the identity or result of the fourth cohort, is given."
+    },
+    {
+      "id": "D3",
+      "outcome": "partly answered",
+      "quote": "The in-house ZZU-GIST proteomics dataset comprised two independent cohorts with distinct sample-processing workflows: liquid nitrogen–frozen tissue specimens in ZZU-Cohort 1 and paraffin-embedded tissue section samples in ZZU-Cohort 2.",
+      "location": "Methods 4.2, In-house ZZU-GIST proteomics",
+      "open_part": "Because ZZU-Cohort1 is proteomic, the three named transcriptomic cohorts plus ZZU-Cohort1 cannot account for the 'four independent transcriptomic cohorts' in the Fig. 3C legend; the manuscript nowhere names the cohorts plotted in each panel of Figure 3 with their omics layer.",
+      "looked_in": ["Results 2.2.1", "Figure 3 legend (C and D)", "Methods 4.1", "Methods 4.2", "figures/index.md"],
+      "note": "The concern's premise is supported: Methods 4.2 places ZZU-Cohort 1 in the proteomics dataset, and the Results sentence adds it to three transcriptomic cohorts. Fig. 3D separately covers 'two proteomic cohorts', which is consistent with ZZU-Cohort 1 being proteomic, but the fourth transcriptomic cohort of panel C remains unnamed. The figure images were not supplied, so the panel could not be checked."
+    },
+    {
+      "id": "D4",
+      "outcome": "partly answered",
+      "quote": "For the in-house cohort and the two public GIST single-cell cohorts integrated into dbGIST, cells were retained after quality-control filtering based on detected gene number, total UMI count, mitochondrial transcript fraction, and doublet detection where applicable.",
+      "location": "Methods 4.3, In-house ZZU-GIST single-cell transcriptomics",
+      "open_part": "No per-cluster doublet score, no canonical T-cell marker evidence for the cycling cluster, and no ambient-RNA correction step (e.g. SoupX or CellBender) is reported, so doublets or ambient tumour RNA are not excluded as the source of the 'actively cycling T cells' assertion.",
+      "looked_in": ["Results 2.2.2", "Methods 4.3", "Figure 4 legend", "Supplementary Methods Sections 1.4.4 and 2.4 (referenced, not supplied)", "Discussion paragraph 4"],
+      "note": "Methods 4.3 does state that doublet detection was part of QC 'where applicable', and the manuscript defers detailed preprocessing to Supplementary Methods Sections 1.4.4 and 2.4, which were not supplied; no ambient-RNA correction is mentioned and no cluster-level evidence supports the T-cell identity."
+    },
+    {
+      "id": "D5",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods 4.6-4.10; Results 2.2.5; Figure 7 legend",
+      "open_part": null,
+      "looked_in": ["Methods 4.6", "Methods 4.7", "Methods 4.8", "Methods 4.9", "Methods 4.10", "Results 2.2.5", "Figure 7 legend", "Data availability", "Additional files list"],
+      "note": "Premise checks out: Methods 4.6 names the lines and media but gives no supplier, authentication or mycoplasma status; Methods 4.6-4.10 give no replicate number, no count of distinct siRNA sequences, no siRNA or primer sequences, and no statistical test. The Figure 7 legend gives only significance thresholds: 'Statistical significance: *P < 0.05; **P < 0.01; ***P < 0.001.'"
+    },
+    {
+      "id": "D6",
+      "outcome": "partly answered",
+      "quote": "(H) MCM7 expression by imatinib response and ROC analysis for distinguishing imatinib-resistant from imatinib-naive cases in GSE132542.",
+      "location": "Figure 3 legend, panel H",
+      "open_part": "The groups compared in Fig. 3H are stated only in the legend and not in the Results text, which calls the result 'discriminatory performance for resistance'; no n per group is given and the confounding of resistance with treatment exposure and stage is not discussed anywhere.",
+      "looked_in": ["Results 2.2.1", "Figure 3 legend", "Methods 4.5", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "The legend does disclose the exact contrast (resistant versus imatinib-naive), so the comparison is not hidden; but the Results wording ('elevated in resistant cases ... discriminatory performance for resistance') and the Abstract's 'imatinib-response phenotypes' are not qualified by that contrast, and group sizes are absent."
+    },
+    {
+      "id": "D7",
+      "outcome": "partly answered",
+      "quote": "The in-house ZZU-GIST proteomics dataset comprised two independent cohorts with distinct sample-processing workflows: liquid nitrogen–frozen tissue specimens in ZZU-Cohort 1 and paraffin-embedded tissue section samples in ZZU-Cohort 2.",
+      "location": "Methods 4.2",
+      "open_part": "Methods 4.2 defines ZZU-Cohort 1 and 2 as the proteomic cohorts, and Results 2.2.2 names ZZU-Cohort3 as the single-cell cohort, but the formatting of the names varies ('ZZU-Cohort1', 'ZZU-Cohort 2', 'ZZU-Cohort3', 'ZZU-GIST cohort', 'ZZU-GIST' in the Fig. 4 legend) and no n is given for any of them; the module counts 'eight core analytical modules' (Results 2.1.3) and 'six omics-focused sub-pages' (Results 2.1.2) are stated without being reconciled.",
+      "looked_in": ["Results 2.1.1", "Results 2.1.2", "Results 2.1.3", "Results 2.2.1", "Results 2.2.2", "Methods 4.1", "Methods 4.2", "Methods 4.3", "Figure 1 legend", "Figure 4 legend"],
+      "note": "The modality of each in-house cohort is in fact recoverable: Methods 4.2 assigns Cohorts 1 and 2 to proteomics and Results 2.2.2 assigns ZZU-Cohort3 to single cell ('GSE162115, GSE254762, and ZZU-Cohort3 yielded 31,870, 55,429, and 60,437 high-quality cells'). The counts of 'six omics-focused sub-pages' and 'eight core analytical modules' refer to different things (omics pages versus analytical modules) in the text, but neither is tied to a named list that resolves the ZZU naming variants."
+    },
+    {
+      "id": "D8",
+      "outcome": "partly answered",
+      "quote": "Group comparisons are visualized with boxplots or violin plots and tested with paired or non-parametric procedures according to study design and group structure. ... Full statistical settings are summarized in [Supplementary Methods](#supp2) Section 2.",
+      "location": "Methods 4.5, Module-level analyses",
+      "open_part": "The main text names no specific test for any panel of Figures 3 or 6, gives no sidedness and no n per group; the detail is deferred entirely to Supplementary Methods Section 2, which was not supplied, and no software or version is named in the main text.",
+      "looked_in": ["Results 2.2.1", "Results 2.2.4", "Methods 4.5", "Methods 4.1", "Figure 3 legend", "Figure 6 legend", "Supplementary Methods Section 2 (referenced, not supplied)"],
+      "note": "Methods 4.5 does describe the test families and explicitly points to Supplementary Methods Section 2 for 'full statistical settings', and Fig. 6B is specified as 'Pearson correlation coefficients'; but panel-level tests, sidedness and group sizes are absent from everything supplied."
+    },
+    {
+      "id": "D9",
+      "outcome": "partly answered",
+      "quote": "Dataset-level accession information, cohort manifests, clinical dictionaries, inclusion/exclusion records, and supplementary methodological details are provided in the [Supplementary Methods](#supp2) and [Supplementary Tables](#supp3).",
+      "location": "Data availability",
+      "open_part": "No repository accession for the in-house ZZU proteomic or single-cell data is given in the main text, and the Data availability statement lists repositories only as sources of the public datasets; the code is described as 'Key code components are hosted on GitHub' with no tagged release or archive.",
+      "looked_in": ["Data availability", "Methods 4.1", "Methods 4.2", "Methods 4.3", "Results 2.1.1", "Discussion paragraph 3", "Additional files list"],
+      "note": "The paper does commit to dataset-level accession information in the Supplementary materials (not supplied to this panel), and Methods 4.1 lists iProX and GSA-Human/NGDC among repositories used; whether that covers the in-house cohorts cannot be established from the main text."
+    },
+    {
+      "id": "D10",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods 4.6, Cell culture and transfection",
+      "open_part": null,
+      "looked_in": ["Methods 4.6", "Methods 4.7-4.10", "Results 2.2.5", "Figure 7 legend", "Data availability", "Methods 4.1 (pathology verification of patient cohorts, not cell lines)"],
+      "note": "Premise checks out. Methods 4.6 gives only media and serum; no supplier or donating laboratory, no STR or other authentication, no mycoplasma status and no KIT genotype confirmation for the lines appears anywhere. The pathological confirmation described in Methods 4.1 and Discussion paragraph 3 applies to the in-house patient specimens, not to GIST-T1 or GIST-882."
+    },
+    {
+      "id": "D11",
+      "outcome": "partly answered",
+      "quote": "We systematically retrieved GIST-related multi-omics datasets from public repositories, including GEO, ArrayExpress, iProX, GSA-Human/NGDC, and cBioPortal, together with in-house cohorts generated at the First Affiliated Hospital of Zhengzhou University.",
+      "location": "Methods 4.1",
+      "open_part": "No accession is given in the main text for the in-house proteomic or single-cell data, and the Data availability statement promises 'Dataset-level accession information' only within Supplementary Methods and Tables, which were not supplied; no access conditions or consent-based restriction are stated.",
+      "looked_in": ["Data availability", "Methods 4.1", "Methods 4.2", "Methods 4.3", "Results 2.1.1", "Additional files list"],
+      "note": "The premise is supported for the main text. The paper does state that dataset-level accession information is provided in the Supplementary materials, and Methods 4.1 names iProX and GSA-Human/NGDC as repositories within scope, but neither establishes a deposition for the ZZU cohorts."
+    },
+    {
+      "id": "D12",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results 2.2.5, final paragraph; Methods 4.8",
+      "open_part": null,
+      "looked_in": ["Results 2.2.5", "Methods 4.6", "Methods 4.7", "Methods 4.8", "Figure 7 legend", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "Premise checks out: Methods 4.8 describes a 48 h scratch assay with no mitomycin C, no serum reduction and no normalisation to cell number, while Fig. 7F, I report reduced proliferation in the same cells; the text calls the result 'reduced migratory potential after MCM7 depletion' without qualification, and no limitation on this point is stated."
+    },
+    {
+      "id": "D13",
+      "outcome": "partly answered",
+      "quote": "The initial wound width (0 hour) was immediately recorded by capturing images under a microscope. The wound width was measured again after 48 hours of incubation to quantify cell migration.",
+      "location": "Methods 4.8, Wound healing assay",
+      "open_part": "The Methods describe measurement at 0 and 48 h only, while the Figure 7 legend shows 'Representative wound-healing images at 0, 24, and 48 h'; the serum or proliferation-block conditions during the assay are not stated, and the manuscript nowhere reconciles the two time-point descriptions.",
+      "looked_in": ["Methods 4.6", "Methods 4.8", "Results 2.2.5", "Figure 7 legend", "figures/index.md"],
+      "note": "The two descriptions can be read as quantification at 0 and 48 h with an additional representative image at 24 h, but the manuscript does not say so; the quantified panels are described only as '(G, J) Quantification of wound-healing assays.'"
+    },
+    {
+      "id": "D14",
+      "outcome": "partly answered",
+      "quote": "drug-response associations are summarized either by ROC analysis where labeled response data exist or by pharmacogenomic prediction models where direct response labels are unavailable",
+      "location": "Methods 4.5, Module-level analyses",
+      "open_part": "Neither the prediction algorithm nor its training resource or version is named in the main text, and the number of GIST or GIST-like lines in that training panel, and any calibration check, are not reported; C6-ceramide is still put forward as 'a candidate compound for further experimental evaluation'.",
+      "looked_in": ["Results 2.2.4", "Methods 4.5", "Methods 4.4", "Figure 6 legend", "Discussion paragraph 4", "Discussion limitations paragraph", "Supplementary Methods Section 2 (referenced, not supplied)"],
+      "note": "The text does frame the output as prediction rather than measurement ('predicted drug sensitivity or resistance' in the Fig. 6 legend) and nominates the compound only 'for further experimental evaluation', and Methods 4.5 defers full settings to Supplementary Methods Section 2; the method identity and its applicability to GIST remain unstated in what was supplied."
+    },
+    {
+      "id": "D15",
+      "outcome": "partly answered",
+      "quote": "To demonstrate how dbGIST can support resource-derived hypothesis generation in gastrointestinal stromal tumor (GIST) research, we selected MCM7 (Minichromosome Maintenance Complex Component 7), a key regulator of DNA replication initiation and cell cycle progression, as a representative query gene [[28]]. ... We then used MCM7 as an illustrative candidate to explore how dbGIST connects transcriptomic expression, clinical associations, single-cell distribution, functional enrichment, immune context, drug-response prediction, and experimental follow-up.",
+      "location": "Results 2.2, paragraph 1 (section heading: 'Exploring the multi-omics functions of dbGIST using MCM7 as an illustrative example')",
+      "open_part": "The Abstract and Results 2.2.1 nevertheless describe MCM7 as a 'resource-derived candidate' and Results 2.2.5 as a 'dbGIST-derived prioritization', while no screen, ranking or threshold that derived it is described; for C6-ceramide, the number of compounds tested and any multiplicity adjustment are not reported.",
+      "looked_in": ["Abstract", "Introduction final paragraph", "Results 2.2", "Results 2.2.4", "Results 2.2.5", "Methods 4.5", "Discussion paragraph 4"],
+      "note": "The Results section itself repeatedly frames MCM7 as 'representative' and 'illustrative' (heading, first paragraph, and Discussion: 'not as an isolated single-gene endpoint, but as a representative example'), which is weaker than 'resource-derived'; the tension between the two framings is not resolved, and the drug panel size is never stated."
+    },
+    {
+      "id": "D16",
+      "outcome": "partly answered",
+      "quote": "Non-targeting siRNAs served as negative controls. All siRNAs were designed and synthesized by Sangon Biotech (China).",
+      "location": "Methods 4.6, Cell culture and transfection",
+      "open_part": "No siRNA sequences, number of independent siRNAs or transfection concentration are given; Methods 4.9 gives no primer sequences, qPCR chemistry or quantification method ('Quantitative PCR was performed to amplify the genes of interest, with β-actin serving as an internal control for data normalization'), and Methods 4.10 names no antibody supplier or catalogue number.",
+      "looked_in": ["Methods 4.6", "Methods 4.9", "Methods 4.10", "Results 2.2.5", "Figure 7 legend", "Additional files list"],
+      "note": "The paper does report a non-targeting siRNA control and the supplier of the siRNAs, and knockdown is confirmed at both protein and mRNA level (Fig. 7B-E); the reagent-level detail the concern asks for is absent."
+    },
+    {
+      "id": "D17",
+      "outcome": "partly answered",
+      "quote": "We therefore verified GIST cohort eligibility by cross-referencing repository records, primary publications, and supplementary clinical files; recorded ICD or ICD-O codes when available; excluded ambiguous mixed tumor collections; and screened TCGA-related categories without identifying a dedicated GIST cohort.",
+      "location": "Discussion, paragraph 2",
+      "open_part": "No positive-control or benchmark analysis showing that dbGIST recovers established GIST biology (e.g. KIT/PDGFRA/SDH-deficient subtype differences, DOG1/KIT expression) or that cross-cohort results agree beyond chance is reported; the only cross-dataset demonstration is the single MCM7 case study, selected without a stated procedure.",
+      "looked_in": ["Title", "Abstract", "Results 2.1.1", "Results 2.1.3", "Results 2.2 through 2.2.5", "Methods 4.1", "Discussion paragraphs 2-4", "Discussion limitations paragraph", "Conclusion"],
+      "note": "The curation side of the concern is answered in part: Discussion paragraph 2 and Methods 4.1 describe the diagnosis-verification procedure, and Discussion paragraph 3 records CD117/KIT and DOG1 immunohistochemical confirmation of the in-house cases. There is no analytic benchmark of the harmonised data against known GIST biology."
+    },
+    {
+      "id": "D18",
+      "outcome": "partly answered",
+      "quote": "we selected MCM7 (Minichromosome Maintenance Complex Component 7), a key regulator of DNA replication initiation and cell cycle progression, as a representative query gene [[28]]. The literature-oriented interface, including external retrieval resources such as OpenScholar, was used only to provide background context for this illustrative query.",
+      "location": "Results 2.2, paragraph 1",
+      "open_part": "The manuscript states that MCM7 was selected as a representative gene but never gives a screen, ranking, candidate pool or rank from which it was derived, nor whether the choice preceded the clinical associations; the Abstract's 'resource-derived candidate' and Results 2.2.5's 'dbGIST-derived prioritization' are therefore not traceable to a stated procedure.",
+      "looked_in": ["Abstract", "Introduction final paragraph", "Results 2.2", "Results 2.2.1", "Results 2.2.5", "Methods 4.5", "Figure 2 legend (GIST gene screening module)", "Discussion paragraph 4"],
+      "note": "The manuscript is explicit that the gene was 'selected' and 'representative'/'illustrative' and that the literature interface supplied background only; a 'GIST gene screening module' appears in the Fig. 2 legend but is never linked to the MCM7 choice."
+    },
+    {
+      "id": "D19",
+      "outcome": "partly answered",
+      "quote": "Platform architecture, reproducibility details, and software-version records are summarized in [Supplementary Methods](#supp2) Sections 3.1–3.3 and [Supplementary Table S6](#supp3).",
+      "location": "Methods 4.4, Online website and AI-assisted implementation",
+      "open_part": "The main text names no language model, version or snapshot, provider or hosting, no system prompts or decoding settings, and does not say what context is passed to the model; reference 26 (DeepSeek-R1) is cited in the Introduction and Discussion but never stated to be the deployed model.",
+      "looked_in": ["Methods 4.4", "Results 2.1.2", "Results 2.1.3", "Discussion paragraph 5", "Discussion limitations paragraph", "Figure 2 legend", "References 26, 27, 32", "Supplementary Methods Sections 3.1-3.3 and Table S6 (referenced, not supplied)"],
+      "note": "Methods 4.4 does describe the stack (React/TypeScript front end, Nginx, Node.js/Express, R Shiny modules) and defers software-version records to Supplementary Methods 3.1-3.3 and Table S6, which were not supplied; it also states the LLM 'does not modify the computational backend', limiting what the missing detail affects."
+    },
+    {
+      "id": "D20",
+      "outcome": "partly answered",
+      "quote": "Immune infiltration and tumor microenvironment features are estimated using complementary deconvolution frameworks, including xCell, CIBERSORT, and related tools [[29], [30]].",
+      "location": "Results 2.2.4, paragraph 1",
+      "open_part": "The MEP result is reported as a finding ('dbGIST also identified a positive correlation between MCM7 and MEP ... cell abundance estimated by deconvolution across independent cohorts') with no caveat that deconvolution scores for a progenitor type implausible in GIST tissue may reflect shared proliferation genes, no proliferation-adjusted or orthogonal check, and no module documentation of uninterpretable cell types.",
+      "looked_in": ["Results 2.2.4", "Methods 4.5", "Figure 6 legend", "Discussion paragraph 4", "Discussion limitations paragraph", "Conclusion"],
+      "note": "The text does label the quantity as 'estimated by deconvolution' rather than as measured abundance, and Methods 4.5 states that deconvolution is 'applied within cohorts rather than on a pooled matrix'; no interpretive caveat for implausible cell types appears, and the limitations paragraph does not cover this."
+    },
+    {
+      "id": "D21",
+      "outcome": "partly answered",
+      "quote": "Future versions of dbGIST will expand cohort coverage, improve API documentation, incorporate emerging modalities such as spatial transcriptomics when available, and maintain the platform as a versioned, interoperable, community-oriented resource for GIST research.",
+      "location": "Discussion, final (limitations) paragraph",
+      "open_part": "No tagged release, archive DOI, licence, database version number or release date is given for either the code or the curated data, so the version of the platform that produced Figures 3-7 cannot be identified; 'Key code components are hosted on GitHub' remains the only code statement.",
+      "looked_in": ["Data availability", "Discussion paragraphs 3, 5-6", "Methods 4.4", "Conclusion", "Additional files list"],
+      "note": "The manuscript states versioning as a future aim rather than claiming it for the present release, and offers source-data tables ('Quantitative outputs underlying key figures are provided as source-data tables where applicable') as partial traceability; the archival and licensing elements are absent."
+    },
+    {
+      "id": "D22",
+      "outcome": "partly answered",
+      "quote": "Expression matrices were normalized using the LogNormalize method, highly variable genes were selected for dimensionality reduction, and UMAP embeddings were generated from scaled principal-component inputs. Batch-effect assessment was performed by comparing analyses with and without Harmony integration. Before-QC, after-QC, and Harmony-comparison panels for all three scRNA-seq cohorts are shown in [Supplementary Figure S4A–L](#supp1), with detailed preprocessing procedures provided in [Supplementary Methods](#supp2) Sections 1.4.4 and 2.4.",
+      "location": "Methods 4.3, In-house ZZU-GIST single-cell transcriptomics",
+      "open_part": "The main text gives no threshold values (gene count, UMI, mitochondrial fraction), no doublet tool, no number of variable genes or PCs, no clustering resolution, no Seurat version and no annotation markers, and does not state whether the Figure 4 UMAPs and labels come from the Harmony-integrated or unintegrated object; all of this is deferred to Supplementary Methods 1.4.4 and 2.4, which were not supplied.",
+      "looked_in": ["Methods 4.1", "Methods 4.3", "Results 2.2.2", "Figure 4 legend", "Supplementary Methods Sections 1.4.4 and 2.4 (referenced, not supplied)", "Supplementary Figure S4A-L (referenced, not supplied)"],
+      "note": "The QC criteria are named qualitatively in Methods 4.3 and 4.1 ('processed individually with a standardized Seurat-based workflow'), with values and the integration comparison deferred to supplementary material that is cited but not available here."
+    },
+    {
+      "id": "D23",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results 2.2.1, paragraph 2; Figure 3I",
+      "open_part": null,
+      "looked_in": ["Results 2.2.1", "Figure 3 legend panel I", "Methods 4.5", "Methods 4.1", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "Premise checks out: the sentence reports 'MCM7 yielded an AUC of 1.0 in this cohort' for macrophages from GSE51697 with no group sizes, no confidence interval, and no batch or purity check anywhere; the limitations paragraph notes uneven sample size across public datasets in general but gives no figure for this cohort."
+    },
+    {
+      "id": "D24",
+      "outcome": "partly answered",
+      "quote": "To evaluate whether the resource-derived MCM7 signal reflected a testable biological phenotype, we first assessed its relationship to proliferation markers within dbGIST. Across multiple independent patient cohorts, MCM7 showed a positive correlation with the established proliferation marker MKI67 (Ki-67) ([Fig. 7A](#fig7)), supporting a link between MCM7 expression and proliferative activity.",
+      "location": "Results 2.2.5, paragraph 1",
+      "open_part": "The paper shows the MCM7-MKI67 correlation but never tests whether MCM7 adds information beyond MKI67 or mitotic count: no MKI67 or other proliferation-gene baseline is run through the same analyses, and no model adjusted for mitotic count or MKI67 is reported, while the text still nominates MCM7 as 'a clinically relevant, resource-derived candidate'.",
+      "looked_in": ["Abstract", "Results 2.2.1", "Results 2.2.3", "Results 2.2.5", "Methods 4.5", "Figure 7 legend", "Discussion paragraph 4"],
+      "note": "The manuscript is open about the proliferative nature of the signal: Results 2.2.3 reports enrichment of 'proliferation-associated pathways, including G2M checkpoint and mitotic spindle gene sets', and Results 2.2.5 presents the MKI67 correlation itself; what is missing is the comparison or adjustment that would show MCM7 carries information beyond proliferation."
+    },
+    {
+      "id": "D25",
+      "outcome": "partly answered",
+      "quote": "Survival associations are evaluated by Kaplan-Meier analysis with cutpoint-based dichotomization and log-rank testing ... Full statistical settings are summarized in [Supplementary Methods](#supp2) Section 2.",
+      "location": "Methods 4.5",
+      "open_part": "The rule for choosing the cutpoint is not stated, so whether the Fig. 3B p-values (0.011, 0.0012) are from an optimised search is unknown and no correction is reported; Fig. 3B's cohort is identified only as 'the proteomics cohort', with no n, no event count and no risk-adjusted model.",
+      "looked_in": ["Results 2.2.1", "Methods 4.5", "Methods 4.2", "Figure 3 legend panel B", "Supplementary Methods Section 2 (referenced, not supplied)"],
+      "note": "Methods 4.5 names the analysis and defers full statistical settings to Supplementary Methods Section 2, not supplied; Methods 4.2 establishes that there are two in-house proteomic cohorts, but the text does not say which one Fig. 3B uses."
+    },
+    {
+      "id": "D26",
+      "outcome": "partly answered",
+      "quote": "We therefore view MCM7 not as an isolated single-gene endpoint, but as a representative example of how dbGIST can connect cross-dataset evidence, multi-omics context, and experimental follow-up for target exploration in GIST.",
+      "location": "Discussion, paragraph 4",
+      "open_part": "The in vitro work covers only proliferation and wound closure in GIST-T1 and GIST-882; neither the imatinib-response phenotype nor C6-ceramide is tested, yet the Abstract lists 'imatinib-response phenotypes' and 'in vitro GIST-cell behavior' together in one sentence without stating that the in vitro validation covers proliferation and migration only.",
+      "looked_in": ["Abstract", "Results 2.2.4", "Results 2.2.5", "Methods 4.6-4.10", "Figure 7 legend", "Discussion paragraph 4", "Discussion limitations paragraph", "Conclusion"],
+      "note": "The Abstract's list distinguishes the cohort-level phenotypes from 'in vitro GIST-cell behavior' rather than claiming in vitro evidence for each, and C6-ceramide is nominated only 'for further experimental evaluation'; the scope of the in vitro validation is nowhere stated explicitly."
+    },
+    {
+      "id": "D27",
+      "outcome": "partly answered",
+      "quote": "These experiments provide biological support for the dbGIST-derived prioritization of MCM7 and illustrate how the resource can generate experimentally testable target hypotheses.",
+      "location": "Results 2.2.5, final paragraph",
+      "open_part": "The paper does not acknowledge that MCM7 is a core replicative-helicase component whose knockdown would be expected to slow proliferation in any dividing line, so the CCK-8 result cannot discriminate the resource's prioritisation from that prior expectation; no resource-specific prediction (imatinib response, C6-ceramide) is tested.",
+      "looked_in": ["Abstract", "Results 2.2", "Results 2.2.5", "Figure 7 legend", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "The manuscript frames the experiment as a demonstration of workflow rather than discovery ('illustrate how the resource can generate experimentally testable target hypotheses'; Results 2.2.5 opens 'To evaluate whether the resource-derived MCM7 signal reflected a testable biological phenotype'), and describes MCM7 from the outset as 'a key regulator of DNA replication initiation and cell cycle progression'; the stronger word 'prioritization' is not qualified."
+    },
+    {
+      "id": "D28",
+      "outcome": "partly answered",
+      "quote": "(H) MCM7 expression by imatinib response and ROC analysis for distinguishing imatinib-resistant from imatinib-naive cases in GSE132542.",
+      "location": "Figure 3 legend, panel H",
+      "open_part": "The confound between resistance and treatment exposure or disease stage is never discussed; the Results text and Abstract report the contrast as 'discriminatory performance for resistance' and 'imatinib-response phenotypes' without the qualification the legend implies, and no within-treated comparison or adjustment for cellularity or mitotic index is reported.",
+      "looked_in": ["Abstract", "Results 2.2.1", "Figure 3 legend", "Methods 4.1 (clinical label harmonisation)", "Methods 4.5", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "The legend states the actual groups, so the contrast is disclosed; Methods 4.1 records that 'Imatinib response, NIH risk class, mutation category, metastatic status, and other recurrent variables were recoded into standardized labels wherever the source studies allowed', but no analysis separating resistance from treatment exposure is presented."
+    },
+    {
+      "id": "D29",
+      "outcome": "partly answered",
+      "quote": "The LLM layer is designed as an optional interpretation and navigation assistant; it does not modify the statistical backend and will require continued maintenance, monitoring, and literature updates. These literature-oriented AI functions, including external retrieval resources such as OpenScholar, are intended to facilitate user navigation and background exploration, but should not be interpreted as systematic reviews or substitutes for manual literature verification [[27]].",
+      "location": "Discussion, final (limitations) paragraph",
+      "open_part": "No evaluation of the assistant's interpretations is reported: no test queries, no reference answers, no error rate with a denominator and no comparison against the model without dbGIST context, while Discussion paragraph 5 still says it 'fundamentally transforms the user experience by automating the interpretation of analytical results'.",
+      "looked_in": ["Results 2.1.2", "Results 2.1.3", "Methods 4.4", "Discussion paragraph 5", "Discussion limitations paragraph", "Figure 2 legend", "Conclusion"],
+      "note": "The manuscript does caveat the literature-retrieval functions and states repeatedly that the LLM 'does not alter preprocessing, statistical testing, or returned numerical results' (Results 2.1.2) and 'augments interpretation but does not modify the computational backend' (Methods 4.4); the caveat covers the literature functions and the statistics, not the accuracy of the interpretations themselves."
+    },
+    {
+      "id": "D30",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods 4.6",
+      "open_part": null,
+      "looked_in": ["Methods 4.6", "Methods 4.7-4.10", "Results 2.2.5", "Figure 7 legend", "Data availability"],
+      "note": "Premise checks out. Methods 4.6 states only the media and culture conditions; no source, passage range, STR authentication or mycoplasma testing appears anywhere in the manuscript. The pathological confirmation and KIT/DOG1 work described in Methods 4.1 concerns the in-house patient cohorts, not these cell lines."
+    },
+    {
+      "id": "D31",
+      "outcome": "partly answered",
+      "quote": "Following standardized processing, the GSE162115, GSE254762, and ZZU-Cohort3 yielded 31,870, 55,429, and 60,437 high-quality cells, respectively.",
+      "location": "Results 2.2.2, paragraph 2",
+      "open_part": "Cell counts are given but patient counts per clinical group in GSE162115 and GSE254762 are not, and neither the text, the Fig. 4 legend nor Methods 4.5 states whether the Fig. 4J-M comparisons treat cells or patients as the unit of analysis or reports a pseudobulk test.",
+      "looked_in": ["Results 2.2.2", "Methods 4.3", "Methods 4.5", "Figure 4 legend", "Supplementary Methods Sections 1.4.4 and 2.4 (referenced, not supplied)"],
+      "note": "The premise is supported. The manuscript reports cell numbers per cohort and describes the panels as 'MCM7 expression in tumor cells stratified by NIH risk ... and by recurrence, mitotic count, and imatinib resistance', which indicates cell-level display; the unit of statistical analysis is not stated."
+    },
+    {
+      "id": "D32",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results 2.2.1; Figure 3I",
+      "open_part": null,
+      "looked_in": ["Results 2.2.1", "Figure 3 legend panels H and I", "Methods 4.5", "Discussion limitations paragraph", "figures/index.md"],
+      "note": "Premise checks out: neither AUC (0.87 in Fig. 3H, 1.0 in Fig. 3I) is accompanied by n per class or a confidence interval in the text, the legends or the Methods. The Fig. 3 legend specifies only box-plot conventions: 'Centre line: median; box bounds: 25th and 75th percentiles.'"
+    },
+    {
+      "id": "D33",
+      "outcome": "partly answered",
+      "quote": "(H) MCM7 expression by imatinib response and ROC analysis for distinguishing imatinib-resistant from imatinib-naive cases in GSE132542.",
+      "location": "Figure 3 legend, panel H",
+      "open_part": "The manuscript does not cross-tabulate resistance with metastatic status in GSE132542, nor compare resistant with imatinib-sensitive tumours, and the Results and Abstract describe the result as discrimination of resistance without noting that the comparator is treatment-naive tissue.",
+      "looked_in": ["Abstract", "Results 2.2.1", "Figure 3 legend", "Methods 4.1", "Methods 4.5", "Discussion paragraph 4"],
+      "note": "The concern's factual premises hold: the legend gives the resistant-versus-naive contrast, the text says 'showed discriminatory performance for resistance (AUC = 0.87)', and the same dataset's metastatic/recurrent contrast is reported as 'GSE132542: p = 6e-06'. The legend's disclosure of the groups is the only text that bears on the point."
+    },
+    {
+      "id": "D34",
+      "outcome": "partly answered",
+      "quote": "Immune infiltration and tumor microenvironment features are estimated using complementary deconvolution frameworks, including xCell, CIBERSORT, and related tools [[29], [30]]. Drug-response analyses use pharmacogenomic prediction models trained on large public drug-screening resources, with derived results cached in the platform for rapid retrieval.",
+      "location": "Results 2.2.4, paragraph 1",
+      "open_part": "No drug-response prediction method or training resource and release is named, 'related tools' leaves the deconvolution set open, and the cancer-immunity-cycle scoring method is not named; versions and parameters appear nowhere in the main text.",
+      "looked_in": ["Results 2.2.4", "Methods 4.4", "Methods 4.5", "Figure 6 legend", "Supplementary Methods Section 2 and Table S6 (referenced, not supplied)"],
+      "note": "Two deconvolution tools are named with citations (xCell [29], CIBERSORT [30]) and Fig. 6B specifies Pearson correlation; Methods 4.4 and 4.5 defer 'software-version records' and 'full statistical settings' to Supplementary Methods and Table S6, which were not supplied."
+    },
+    {
+      "id": "D35",
+      "outcome": "partly answered",
+      "quote": "Importantly, inferential analyses in dbGIST are performed within individual datasets, and cross-cohort displays are used for comparative interpretation rather than for batch-corrected pooled inference.",
+      "location": "Methods 4.1, final paragraph",
+      "open_part": "The identity and result of the fourth cohort in Fig. 3C and in Fig. 3E are not given, and the manuscript does not state how many cohorts were tested for each association, so non-significant results shown in the figures are not reported in the text.",
+      "looked_in": ["Results 2.2.1", "Figure 3 legend panels C and E", "Methods 4.1", "Methods 4.5", "figures/index.md"],
+      "note": "The premise is supported by the legend-text mismatch for both panels. Methods 4.1 explains the within-cohort display philosophy, and the figures are said to show all cohorts, but the text reports only the three with p-values for each panel."
+    },
+    {
+      "id": "D36",
+      "outcome": "partly answered",
+      "quote": "dbGIST also identified a positive correlation between MCM7 and MEP (megakaryocyte-erythroid progenitor) cell abundance estimated by deconvolution across independent cohorts (GSE136755: r = 0.41, p = 0.00071; GSE15966: r = 0.37, p = 0.0065), with cohort-level scatterplots available for inspection ([Fig. 6D](#fig6)).",
+      "location": "Results 2.2.4, paragraph 2",
+      "open_part": "The result is reported without any caveat that a deconvolution score for a progenitor population implausible in GIST tissue may reflect shared cell-cycle genes, and no analysis removing cell-cycle genes or adjusting for MKI67 is presented.",
+      "looked_in": ["Results 2.2.4", "Methods 4.5", "Figure 6 legend", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "The premise is supported: the quantity is described as 'estimated by deconvolution', which flags it as inferred rather than measured, and effect sizes are reported, but the interpretive caveat the concern asks for is absent from the Results, Discussion and limitations."
+    },
+    {
+      "id": "D37",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods 4.6-4.10; Figure 7 legend",
+      "open_part": null,
+      "looked_in": ["Results 2.2.5", "Methods 4.6", "Methods 4.7", "Methods 4.8", "Methods 4.9", "Methods 4.10", "Figure 7 legend", "Methods 4.5 (covers module-level omics analyses only)"],
+      "note": "Premise checks out: the Figure 7 legend gives significance thresholds only ('Statistical significance: *P < 0.05; **P < 0.01; ***P < 0.001.'), and Methods 4.6-4.10 name no statistical test, no number of biological or technical replicates for CCK-8, wound healing or qRT-PCR. Methods 4.5 describes statistics for the platform's cohort-level modules, not the in vitro assays."
+    },
+    {
+      "id": "D38",
+      "outcome": "partly answered",
+      "quote": "Dataset inclusion required explicit study-level support for a GIST cohort, availability of quantifiable molecular measurements, and accessible clinical annotations. Cohort verification was performed by cross-referencing repository metadata, the primary publication, and supplementary clinical files where available. ... Detailed cohort manifests, inclusion or exclusion records, and diagnosis-verification notes are provided in [Supplementary Tables S1-S3](#supp3) and [Supplementary Methods](#supp2) Section 1.",
+      "location": "Methods 4.1",
+      "open_part": "No check for duplicated patients or samples across cohorts is described: neither between public series that may re-deposit the same tumours nor between the ZZU in-house cohorts and published datasets from the same institution, so the independence of the replications in Fig. 3 is not established.",
+      "looked_in": ["Results 2.1.1", "Methods 4.1", "Methods 4.2", "Methods 4.3", "Discussion paragraphs 2-3", "Data availability", "Supplementary Tables S1-S3 (referenced, not supplied)"],
+      "note": "The eligibility and verification procedure is described in detail and cohort manifests are promised in Supplementary Tables S1-S3 (not supplied); de-duplication across cohorts is not among the steps listed in the main text."
+    },
+    {
+      "id": "D39",
+      "outcome": "partly answered",
+      "quote": "Survival associations are evaluated by Kaplan-Meier analysis with cutpoint-based dichotomization and log-rank testing ... Full statistical settings are summarized in [Supplementary Methods](#supp2) Section 2.",
+      "location": "Methods 4.5",
+      "open_part": "Whether the cutpoint is pre-specified (e.g. median) or data-derived is not stated in the main text, and no corrected p-value or continuous Cox model with hazard ratio is reported for the Fig. 3B results.",
+      "looked_in": ["Results 2.2.1", "Methods 4.5", "Figure 3 legend panel B", "Supplementary Methods Section 2 (referenced, not supplied)"],
+      "note": "The premise is supported; Methods 4.5 names the approach and defers full settings to Supplementary Methods Section 2, which was not supplied, so the cutpoint rule cannot be confirmed either way from the manuscript."
+    },
+    {
+      "id": "D40",
+      "outcome": "partly answered",
+      "quote": "the resulting cohort manifests, and inclusion/exclusion records are provided in [Supplementary Tables S1-S3](#supp3). Quantitative outputs underlying key figures are provided as source-data tables where applicable.",
+      "location": "Results 2.1.1",
+      "open_part": "No group-wise n appears in the Results, in any figure legend, or in the Methods for any comparison in Figures 3, 4 or 6; the manuscript provides only the cohort-level totals of 1,991 samples and the single-cell counts per cohort.",
+      "looked_in": ["Abstract", "Results 2.1.1", "Results 2.2.1", "Results 2.2.2", "Results 2.2.4", "Figure 3 legend", "Figure 4 legend", "Figure 6 legend", "Methods 4.5", "Data availability", "Supplementary Tables S1-S3 (referenced, not supplied)"],
+      "note": "The manuscript commits to cohort manifests and source-data tables in supplementary material (not supplied), and the limitations paragraph acknowledges that 'Public GIST datasets remain uneven in sample size, platform coverage, clinical variables, and available raw data'; per-group n for the reported comparisons is absent from everything available here."
+    },
+    {
+      "id": "D41",
+      "outcome": "partly answered",
+      "quote": "Interrogation of the transcriptomic dataset GSE136755 by Hallmark GSEA revealed enrichment of proliferation-associated pathways, including G2M checkpoint and mitotic spindle gene sets in samples with high MCM7 expression (Normalized Enrichment Score [NES] > 2.0, False Discovery Rate [FDR] < 0.001; [Fig. 5B](#fig5)).",
+      "location": "Results 2.2.3",
+      "open_part": "No multivariable analysis adjusting for mitotic index, size or site, and no benchmark against MKI67, is presented, so the text's claim of convergent associations with risk, mitotic index, histologic malignancy and survival is not separated from a single underlying proliferation signal.",
+      "looked_in": ["Results 2.2.1", "Results 2.2.3", "Results 2.2.5", "Methods 4.5", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "The manuscript does state the proliferative character of the MCM7 signal in Results 2.2.3 and shows the MKI67 correlation in Results 2.2.5, so the proliferation link is not concealed; the adjustment or benchmark that would show independence is absent."
+    },
+    {
+      "id": "D42",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods 4.8; Results 2.2.5",
+      "open_part": null,
+      "looked_in": ["Methods 4.6", "Methods 4.7", "Methods 4.8", "Results 2.2.5", "Figure 7 legend", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "Premise checks out: Methods 4.8 reports a 48 h scratch assay in cells cultured with 10% FBS (Methods 4.6) with no mitomycin C, no serum starvation and no normalisation to viable cell number, while proliferation is reduced in the same cells; the migration interpretation is stated without a proliferation caveat anywhere."
+    },
+    {
+      "id": "D43",
+      "outcome": "partly answered",
+      "quote": "Public datasets were screened for GIST eligibility, diagnostic support, data type, platform, and clinical annotation availability; the resulting cohort manifests, and inclusion/exclusion records are provided in [Supplementary Tables S1-S3](#supp3).",
+      "location": "Results 2.1.1",
+      "open_part": "The main text itself lists no constituent dataset with accession, platform, access date or sample count, and gives no count of datasets screened and excluded; everything is deferred to Supplementary Tables S1-S3, which were not supplied to this panel, so the 1,991 samples and 37 centres cannot be checked against their sources.",
+      "looked_in": ["Abstract", "Results 2.1.1", "Methods 4.1", "Data availability", "Additional files list", "figures/index.md", "Supplementary Tables S1-S3 (referenced, not supplied)"],
+      "note": "The manuscript does describe the screening criteria and commits in two places (Results 2.1.1 and Data availability) to dataset-level accession information, cohort manifests and inclusion/exclusion records in the Supplementary Tables; the referee's inability to inspect them is a supply issue, but no main-text table exists."
+    },
+    {
+      "id": "D44",
+      "outcome": "partly answered",
+      "quote": "The LLM layer is designed as an optional interpretation and navigation assistant; it does not modify the statistical backend and will require continued maintenance, monitoring, and literature updates.",
+      "location": "Discussion, final (limitations) paragraph",
+      "open_part": "No accuracy or hallucination assessment, no user study, and no statement of the model, version or prompts is given, while Discussion paragraph 5 asserts that the assistant 'fundamentally transforms the user experience' and 'significantly lowers the barrier for clinicians and wet-lab researchers'.",
+      "looked_in": ["Title", "Abstract", "Results 2.1.2", "Results 2.1.3", "Methods 4.4", "Discussion paragraph 5", "Discussion limitations paragraph", "Conclusion", "Figure 2 legend"],
+      "note": "The Abstract states the feature in measured terms ('An optional LLM-assisted interface helps users navigate analyses and interpret outputs'), and the limitations paragraph calls the layer optional and in need of monitoring; the strong Discussion wording the concern quotes is not itself supported by any reported evaluation."
+    },
+    {
+      "id": "D45",
+      "outcome": "partly answered",
+      "quote": "Western blot analysis confirmed efficient reduction of MCM7 protein in si-MCM7-transfected cells relative to controls ([Fig. 7B, D](#fig7)), and quantitative real-time reverse-transcription PCR further verified reduced MCM7 mRNA expression ([Fig. 7C, E](#fig7)).",
+      "location": "Results 2.2.5, paragraph 1",
+      "open_part": "The number of independent MCM7 siRNAs, their sequences, the transfection dose, the number of biological replicates per panel and the statistical test are not reported, and no rescue experiment is shown, so a seed-mediated off-target effect is not excluded.",
+      "looked_in": ["Methods 4.6", "Methods 4.9", "Methods 4.10", "Results 2.2.5", "Figure 7 legend"],
+      "note": "Knockdown is verified at two levels (protein and mRNA) against non-targeting siRNA controls, which addresses on-target efficiency but not off-target specificity; the premise about the missing reagent and replicate detail is supported."
+    },
+    {
+      "id": "D46",
+      "outcome": "partly answered",
+      "quote": "In the drug-sensitivity module, C6-ceramide showed a consistent negative correlation with MCM7 expression across multiple datasets (GSE136755: r = -0.43, p = 0.00044; GSE15966: r = -0.54, p =3.9e-05; E-MTAB-373: r = -0.64, p = 1.1e-07; GSE225819: r = -0.72, p = 5.3e-07), nominating it as a candidate compound for further experimental evaluation in MCM7-high GIST contexts ([Fig. 6F](#fig6)).",
+      "location": "Results 2.2.4, paragraph 2",
+      "open_part": "The prediction model and the scale and direction of its output are not stated, so whether the negative correlation means greater or lesser predicted sensitivity is not resolved; no equivalent correlation for MKI67 is shown to establish that MCM7 adds anything beyond a proliferation signal.",
+      "looked_in": ["Results 2.2.4", "Methods 4.5", "Figure 6 legend", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "The Fig. 6F legend specifies the quantity as 'predicted response to C6-ceramide' and the nomination is explicitly provisional ('for further experimental evaluation'); the directional meaning and the proliferation benchmark are absent."
+    },
+    {
+      "id": "D47",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results 2.2.1, paragraph 2; Figure 3I",
+      "open_part": null,
+      "looked_in": ["Results 2.2.1", "Figure 3 legend panel I", "Methods 4.1", "Methods 4.5", "Discussion paragraph 4", "Discussion limitations paragraph"],
+      "note": "Premise checks out: the manuscript gives no n per group, no confidence interval and no purity or contamination check for the sorted tumour-associated macrophage series (GSE51697), and the text hedges only with 'in this cohort'."
+    },
+    {
+      "id": "D48",
+      "outcome": "partly answered",
+      "quote": "Future versions of dbGIST will expand cohort coverage, improve API documentation, incorporate emerging modalities such as spatial transcriptomics when available, and maintain the platform as a versioned, interoperable, community-oriented resource for GIST research.",
+      "location": "Discussion, final (limitations) paragraph",
+      "open_part": "No endpoint list, input/output schema or example call is given anywhere, and the manuscript does not say whether harmonised per-cohort expression matrices and curated clinical tables can be downloaded in bulk or in what format.",
+      "looked_in": ["Abstract", "Results 2.1.2", "Results 2.1.3", "Discussion paragraph 3", "Discussion limitations paragraph", "Data availability", "Conclusion"],
+      "note": "The scope of API access is stated consistently and narrowly throughout ('public API endpoints expose selected analysis results and visualization-ready data', Results 2.1.2; 'selected derived outputs', Results 2.1.3; 'selected derived analysis results', Conclusion), and the Discussion itself flags documentation as a target for improvement; the technical documentation and bulk-download statement are absent."
+    },
+    {
+      "id": "D49",
+      "outcome": "partly answered",
+      "quote": "As part of resource curation, we also screened TCGA soft tissue sarcoma and related disease categories for potential GIST cases, but no dedicated GIST cohort was identified; TCGA was therefore not used as a GIST sample source in dbGIST.",
+      "location": "Methods 4.1, pre-processing paragraph",
+      "open_part": "cBioPortal is listed in Methods 4.1 and Data availability as a repository from which GIST data were retrieved, and Methods 4.1 harmonises genomic cohorts 'to a common mutation-annotation framework centered on the MSK-IMPACT convention', which the Abstract's blanket statement that GIST 'is not represented as a dedicated disease project in major cancer genomics resources' does not acknowledge or qualify.",
+      "looked_in": ["Abstract", "Introduction paragraph 2", "Methods 4.1", "Data availability", "Discussion paragraph 1", "Discussion paragraph 2"],
+      "note": "The Introduction states the gap more precisely than the Abstract, naming TCGA and ICGC ('GIST remains underrepresented in broad cancer reference resources such as The Cancer Genome Atlas (TCGA) and the International Cancer Genome Consortium (ICGC)'), and Methods 4.1 documents the TCGA screen that supports it; the tension with the authors' own use of cBioPortal/MSK-IMPACT data is not addressed."
+    },
+    {
+      "id": "D50",
+      "outcome": "partly answered",
+      "quote": "Survival associations are evaluated by Kaplan-Meier analysis with cutpoint-based dichotomization and log-rank testing ... Full statistical settings are summarized in [Supplementary Methods](#supp2) Section 2.",
+      "location": "Methods 4.5",
+      "open_part": "The cutpoint rule (median, fixed quantile or optimised) is not stated in the main text, no corrected p-value or continuous model is offered, and Fig. 3B's cohort is identified only as 'the proteomics cohort' with no n and no event counts.",
+      "looked_in": ["Results 2.2.1", "Methods 4.2", "Methods 4.5", "Figure 3 legend panel B", "Supplementary Methods Section 2 (referenced, not supplied)"],
+      "note": "Same methods text as D25/D39: the approach is named and full settings deferred to Supplementary Methods Section 2, not supplied; Methods 4.2 establishes two in-house proteomic cohorts without saying which underlies Fig. 3B."
+    },
+    {
+      "id": "D51",
+      "outcome": "partly answered",
+      "quote": "Quantitative outputs underlying key figures are provided as source-data tables where applicable. ... dbGIST also provides public API access to selected analysis results and the corresponding visualization-ready data, enabling external tools and workflows to programmatically query derived resource outputs.",
+      "location": "Data availability",
+      "open_part": "Only 'Key code components' are stated to be released, with no version, archive DOI or licence, and the manuscript does not state which processed matrices or precomputed module objects are downloadable in full, so the resource cannot be rebuilt or audited from what is released.",
+      "looked_in": ["Data availability", "Discussion paragraph 3", "Methods 4.4", "Results 2.1.2", "Results 2.1.3", "Conclusion"],
+      "note": "The paper does provide figure-level source data and structured result downloads plus API access, and Results 2.1.2 notes 'downloadable visualization outputs and structured result data'; archival versioning and licensing of code and data are absent."
+    },
+    {
+      "id": "D52",
+      "outcome": "partly answered",
+      "quote": "Genomic cohorts were harmonized to a common mutation-annotation framework centered on the MSK-IMPACT convention. ... Full modality-specific workflows are summarized in [Supplementary Methods](#supp2) Section 1.",
+      "location": "Methods 4.1, pre-processing paragraph",
+      "open_part": "No genome build, variant-annotation tool or version, and no canonical transcript for KIT, PDGFRA or SDHx is given, and no release date or version is given for the gene-set, deconvolution, drug or non-coding RNA reference resources; all are deferred to Supplementary Methods Section 1 and Table S6, which were not supplied.",
+      "looked_in": ["Methods 4.1", "Methods 4.3", "Methods 4.4", "Methods 4.5", "Results 2.1.1", "Results 2.1.3", "Data availability", "Supplementary Methods Section 1 and 3.1-3.3, Table S6 (referenced, not supplied)"],
+      "note": "The manuscript names the annotation convention used and twice commits to version records in supplementary material ('software-version records are summarized in Supplementary Methods Sections 3.1-3.3 and Supplementary Table S6', Methods 4.4); the specific build, tool and transcript identifiers do not appear in the main text."
+    }
+  ]
+}

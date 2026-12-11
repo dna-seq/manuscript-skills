@@ -1,0 +1,93 @@
+findings:
+  - id: PR-6
+    summary: "DNase and capture cannot be told apart in these data, yet the paper names DNase as the cause."
+    detail: "Every exome-capture dataset is treated as DNase-treated, Toden by inference; the paper flags that inference but still states the attribution as a finding, does not estimate how far capture of only exon-overlapping gDNA would cut the gDNA fraction by itself, and gives no per-dataset FSR or antisense fraction for the three capture datasets. Raised by Referee 1 (major concern 5), Referee 2 (major concern 6) and Referee 3 (major concern 5)."
+    action: "Either confirm Toden's DNase step with its authors and show per-dataset FSR and antisense fractions for the capture datasets, or word the attribution as a reasoned expectation rather than a finding."
+    quote: "Rigorous DNase treatment, not the choice of enrichment chemistry"
+    category: Claims and evidence
+    section: Results, Genomic DNA contamination; Recommendations; Figure 1A legend
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Reword the DNase attribution as an expectation and say that DNase and capture are collinear in these data."
+      - "Confirm Toden's DNase step with its authors and add per-dataset FSR and antisense fractions for the capture datasets."
+    merges: [EV-6, SK-6, FP-7]
+  - id: PR-7
+    summary: "The double-DNase recommendation rests on the authors' own single dataset."
+    detail: "The text never names which datasets used double DNase; the only one identifiable is the Flomics set (bovine DNase I and HL-dsDNase), so the step is aliased with one laboratory, kit, cohort and centrifugation protocol. Raised by Referee 1 (major concern 6), Referee 2 (major concern 5) and Referee 3 (major concern 7). A single-versus-double DNase comparison on the same plasma would settle it; naming the datasets and saying the double-DNase observation comes from the authors' own workflow is a text fix."
+    action: "List which datasets used single or double DNase; either add a same-plasma comparison, or say the observation comes from one in-house dataset."
+    quote: "Our analysis suggests double DNase treatment as a highly effective approach"
+    category: Claims and evidence
+    section: Results, Recommendations for cfRNA-Seq studies; Methods, Flomics cfRNA-Seq library preparation
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Name the datasets per DNase scheme and say the double-DNase observation comes from the authors' one in-house dataset."
+      - "Run single and double DNase on the same plasma in one laboratory and report the comparison."
+    merges: [EV-7, SK-5, FP-12]
+  - id: PR-8
+    summary: "FSR, the gDNA measure, may also track fragment length and biotype mix."
+    detail: "The paper adds the exonic fraction and strandedness as checks, which answers part of this, but FSR is not normalised for effective fragment or read length, which differ widely between datasets, and the variance and PCA attribution to gDNA rests on FSR alone. Raised by Referee 1 (major concern 4) and Referee 3 (major concern 4)."
+    action: "Recompute FSR on multi-exon protein-coding genes at a common read length, check it against a splicing-independent readout (intergenic fraction, antisense fraction), and repeat the variance attribution with that readout; or call the variable 'FSR' rather than 'gDNA contamination' in the variance results."
+    quote: "Since only RNA-derived fragments are expected to span splice junctions, FSR is inversely correlated with the level of gDNA contamination."
+    category: Methods and reproducibility
+    section: Results, Genomic DNA contamination; Results, Determinants of cfRNA profile variation
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Validate FSR against a splicing-independent gDNA readout and repeat the variance attribution with it."
+      - "Name the variable FSR in the variance results and state its dependence on fragment length as a limitation."
+    merges: [EV-8, FP-6]
+  - id: PR-9
+    summary: "NG80 is not validated as information content, and its counts are unclear."
+    detail: "NG80 is maximal for gDNA, driven by srpRNA, computed on counts with no common depth, and defined on deduplicated reads although the Salmon counts in nf-core/rnaseq come from the transcriptome BAM; yet it is called 'a faithful proxy to a library's information content', 'the primary driver' of variation, and sets the Fig. 6 ranking. Raised by Referee 2 (major concern 2) and Referee 3 (major concern 6), with Referee 1's minor concern on deduplication."
+    action: "State which counts NG80 uses; recompute it at a common subsampled depth and show it tracks a measure a biomarker study needs (protein-coding genes detected, replicate reproducibility in the Chalasani and Toden replicates); call NG80 and FSR descriptors of the profile rather than drivers."
+    quote: "providing a faithful proxy to a library’s information content"
+    category: Methods and reproducibility
+    section: Results, Impact of protocol on cfRNA library diversity; Methods, RNA library diversity analysis
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Validate NG80 at a common depth against detected protein-coding genes and replicate reproducibility."
+      - "Describe NG80 as a composition summary, stop calling it information content or a driver, and say which counts it uses."
+    merges: [FP-8, SK-2, EV-17, FP-9]
+  - id: PR-10
+    summary: "The gDNA-free and high-quality thresholds have no source or sensitivity analysis."
+    detail: "The gDNA-free filter uses a batch median FSR above 10%, Fig. 6 a per-library FSR above 20% with NG80 above 1,000; with WRR libraries at a median NG80 near 261, the 1,000 cut-off largely decides the ranking. Raised by Referee 1 (major concern 8) and Referee 2 (major concern 8). The integrity check of this run raised the same point."
+    action: "Give the source of each cut-off and recompute Fig. 6 at neighbouring values (FSR 10/20/30%, NG80 500/1,000/2,000), or with NG80 computed without rRNA and srpRNA genes."
+    quote: "High-quality libraries are defined as those exhibiting an NG80 of more than 1,000 and an FSR greater than 20%"
+    category: Methods and reproducibility
+    section: Figure 6 legend; Results, Genomic DNA contamination
+    severity: major
+    stage: now
+    decision: false
+    merges: [EV-9, SK-8]
+  - id: PR-11
+    summary: "The microbial cross-mapping test is too coarse for the claim it carries."
+    detail: "A whole-transcriptome Pearson r on log counts stays high when a subset of genes shifts, and the drop below 100 bp (median r 0.61) is explained by misclassification without a test, which the Recommendations then generalise to 'regardless of fragment length'. Raised by Referee 1 (minor concerns) and Referee 3 (minor concerns)."
+    action: "Report per sample the number of genes changing more than two-fold after filtering (on expressed genes), break the removed reads in short-fragment samples into unclassified and microbial, and restrict the robustness claim to EFL of at least 100 bp unless that breakdown supports it."
+    quote: "we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length"
+    category: Claims and evidence
+    section: Results, Determinants of cfRNA profile variation; Recommendations
+    severity: minor
+    stage: now
+    decision: true
+    options:
+      - "Restrict the robustness claim to fragments of at least 100 bp."
+      - "Add the per-gene fold-change count and the breakdown of removed reads, and keep the claim if they support it."
+    merges: [EV-11, FP-17, EV-12]
+  - id: PR-12
+    summary: "Four smaller substance points the text can absorb."
+    detail: "Kraken2 at default confidence and with no blanks reported cannot yet give levels of microbial RNA (Referee 3); the Reggiardo erythrocyte signal may reflect oligo-dT priming rather than haemolysis (Referee 3); the paper does not say why depletion workflows such as Larson et al. 2021 (https://doi.org/10.1038/s41467-021-22444-1) are absent while recommending depletion (Referee 3); and TPM inflates short abundant RNAs in the biotype fractions, which NG80 computes from counts (Referee 3)."
+    action: "Add the Kraken2 confidence and blank limitation, name priming bias as an alternative for Reggiardo, state that depletion and affinity-capture workflows are outside the benchmark and why, and show count-based biotype fractions beside the TPM ones."
+    quote: "All Kraken2 parameters were set to default."
+    category: Methods and reproducibility
+    section: Methods; Results, The cellular origin of cfRNA; Recommendations
+    severity: minor
+    stage: now
+    decision: false
+    merges: [FP-10, FP-11, FP-13, FP-16]

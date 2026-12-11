@@ -1,0 +1,272 @@
+{
+  "run": "20261210T130038Z-74c4da2c",
+  "plugin": {
+    "version": "0.79.0",
+    "commit": "6bee9d494d37271096efb162093d46122117d458"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "run_issue",
+      "where": "manuscript-integrity-check: failed-check",
+      "evidence": "stage-report.md and findings.json are the first attempt, which failed the report smell check (three 'X, not Y' constructions under one heading); stage-report.2.md and findings.2.json replace them, with the same 21 findings.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G2",
+      "kind": "run_issue",
+      "where": "manuscript-integrity-check: contradiction",
+      "evidence": "The plugin changed while this run was going: it started on 0.79.0 (6bee9d4) and this stage finished on 0.79.0 (fc28580), at ~/sources/manuscript-skills. Stages before and after may have followed different rules or scripts; run a whole run from one installed or tagged copy, and change the ",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G3",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "18.7 minutes, status partial",
+      "skill": "manuscript-integrity-check",
+      "minutes": 18.7
+    },
+    {
+      "id": "G4",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G5",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G6",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "The scan listed 18 reference entries whose author lists are shorter than the registry's. — dismissed: Every entry in the supplied text gives at most three surnames, a year, a title and a DOI, the same shortened form throughout, so this is how the source was converted and not an error in 18 entries. All 29 DOIs resolved t",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G7",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Wild-type male lifespan differs between Figure 1 (median 18, mean 19.4 days) and Figure 4 (median 19, mean 19.2 days). — dismissed: These are separate experiments, and the text gives each with its own figure; the values do not contradict each other.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G8",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Counts of em dashes, stock phrases and words that rose after chat assistants appeared. — dismissed: The rates are low (1.4 per 1,000 words) and say nothing about how the text was written. The strong words that do matter are raised as claims above.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G9",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "The R Core Team entry has no identifier and its retraction status could not be looked up. — dismissed: It is a software manual; no registry of retractions covers it, and no claim rests on it.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G10",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Every percentage in the two lifespan paragraphs was recomputed from the two values beside it. — dismissed: All thirteen agree with their inputs to the printed precision (for example 73.5/18 = 408.3%, 69.9/19.4 = 360.3%, 22.5/14.7 = 153.1%, 16/19 = 84.2%, 17.9/18.9 = 94.7%).",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G11",
+      "kind": "failed_command",
+      "where": "manuscript-peer-review command 7 (exit 1)",
+      "evidence": "uv run --script scripts/check_findings.py ~/sources/manuscript-skills/docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/findings.merged.json ~ → ",
+      "skill": "manuscript-peer-review",
+      "exit_code": 1
+    },
+    {
+      "id": "G12",
+      "kind": "failed_command",
+      "where": "manuscript-peer-review command 9 (exit 1)",
+      "evidence": "uv run --script scripts/check_findings.py ~/sources/manuscript-skills/docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/findings.merged.json ~ → ",
+      "skill": "manuscript-peer-review",
+      "exit_code": 1
+    },
+    {
+      "id": "G13",
+      "kind": "failed_command",
+      "where": "manuscript-peer-review command 14 (exit 1)",
+      "evidence": "uv run --script scripts/check_findings.py ~/sources/manuscript-skills/docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/findings.adjudicated.json /home/ → ",
+      "skill": "manuscript-peer-review",
+      "exit_code": 1
+    },
+    {
+      "id": "G14",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: contradiction",
+      "evidence": "The plugin changed while this run was going: it started on 0.79.0 (6bee9d4) and this stage finished on 0.79.0 (fc28580), at ~/sources/manuscript-skills. Stages before and after may have followed different rules or scripts; run a whole run from one installed or tagged copy, and change the ",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G15",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: contradiction",
+      "evidence": "The panel downgraded the palmitic acid barrier concern (EV-15) to optional because both genotypes had the barrier. The reference check, finished afterwards, found that the source cited for the barrier reports an increase in worm size with palmitic acid and warns of confounding growth and metabolism ",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G16",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "28.2 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 28.2
+    },
+    {
+      "id": "G17",
+      "kind": "repeated_check",
+      "where": "manuscript-peer-review/check",
+      "evidence": "3 attempts: check.2.json, check.3.json, check.json",
+      "skill": "manuscript-peer-review",
+      "attempts": 3
+    },
+    {
+      "id": "G18",
+      "kind": "repeated_check",
+      "where": "manuscript-peer-review/check.adjudicated",
+      "evidence": "2 attempts: check.adjudicated.2.json, check.adjudicated.json",
+      "skill": "manuscript-peer-review",
+      "attempts": 2
+    },
+    {
+      "id": "G19",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G20",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G21",
+      "kind": "failed_command",
+      "where": "manuscript-reference-check command 2 (exit 1)",
+      "evidence": "uv run --script scripts/support.py ~/sources/manuscript-skills/docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/claims.yaml --online --cache-dir /h → wrote ~/sources/manuscript-skills/docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/support.md",
+      "skill": "manuscript-reference-check",
+      "exit_code": 1
+    },
+    {
+      "id": "G22",
+      "kind": "run_issue",
+      "where": "manuscript-reference-check: contradiction",
+      "evidence": "The plugin changed while this run was going: it started on 0.79.0 (6bee9d4) and this stage finished on 0.79.0 (fc28580), at ~/sources/manuscript-skills. Stages before and after may have followed different rules or scripts; run a whole run from one installed or tagged copy, and change the ",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G23",
+      "kind": "stage_time",
+      "where": "manuscript-reference-check",
+      "evidence": "25.4 minutes, status partial",
+      "skill": "manuscript-reference-check",
+      "minutes": 25.4
+    },
+    {
+      "id": "G24",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/claims.0.yaml",
+      "evidence": "built again beside claims.yaml",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G25",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: flag",
+      "evidence": "Eighteen entries list fewer authors than the registry record. — dismissed: The supplied text shortens every entry to at most three surnames; it is the conversion, not eighteen errors. All 29 DOIs resolve to the titles and first authors given.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G26",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: flag",
+      "evidence": "The mechanical gate flagged numbers missing from the passages for the Fiji and the maximum-lifespan citations, and a direction mismatch for Hsin and Kenyon. — dismissed: The numbers are the authors' own settings (a plug-in version; the 75th and 90th percentiles), not values borrowed from the sources, and the Hsin and Kenyon sentence could not be settled from the abstract in any case (lis",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G27",
+      "kind": "log_line",
+      "where": "run-log.md:22",
+      "evidence": "- The scan counted \"18 author lists differ from the registry\" as repairs \"ready to apply\". False alarm for this"
+    },
+    {
+      "id": "G28",
+      "kind": "log_line",
+      "where": "run-log.md:23",
+      "evidence": "input: the benchmark's paper.md gives every reference as three surnames, year, title, DOI. I dismissed it by hand;"
+    },
+    {
+      "id": "G29",
+      "kind": "log_line",
+      "where": "run-log.md:27",
+      "evidence": "lifespan percentages by hand (all agree). `guard.py --summary` could compare only 1 of 8 Abstract sentences with a"
+    },
+    {
+      "id": "G30",
+      "kind": "log_line",
+      "where": "run-log.md:28",
+      "evidence": "body sentence (the Abstract shares almost no words with the Results); the seven others were read by hand."
+    },
+    {
+      "id": "G31",
+      "kind": "log_line",
+      "where": "run-log.md:41",
+      "evidence": "repeat each quote inside `detail` by hand."
+    },
+    {
+      "id": "G32",
+      "kind": "log_line",
+      "where": "run-log.md:80",
+      "evidence": "- Prior work: `scan.py --references-only --online` on a 6-entry `prior-work.bib` I wrote by hand (1 min). All six"
+    },
+    {
+      "id": "G33",
+      "kind": "log_line",
+      "where": "run-log.md:90",
+      "evidence": "- Adjudication: `decisions.yaml` by hand (17 groups, 48 per-finding verdicts, 14 narrowed concerns), then"
+    },
+    {
+      "id": "G34",
+      "kind": "log_line",
+      "where": "run-log.md:97",
+      "evidence": "- Report: Part 1 written by hand (`part1.md`), Part 2 from `items-1.yaml` + `items-2.yaml` through"
+    },
+    {
+      "id": "G35",
+      "kind": "log_line",
+      "where": "run-log.md:127",
+      "evidence": "instructions in claim-support.md by hand, and ran it with `models.py run claude --model claude-fable-5-2`"
+    },
+    {
+      "id": "G36",
+      "kind": "log_line",
+      "where": "run-log.md:142",
+      "evidence": "## Where the plugin made me struggle, worst first"
+    },
+    {
+      "id": "G37",
+      "kind": "log_line",
+      "where": "run-log.md:149",
+      "evidence": "citations to a referee concern on the same sentence. I had to write a second report attempt by hand and leave"
+    },
+    {
+      "id": "G38",
+      "kind": "log_line",
+      "where": "run-log.md:154",
+      "evidence": "4. Smaller: two severity scales in the peer-review stage (`minor` refused by `check_findings.py`); `\"none given\"`"
+    }
+  ]
+}

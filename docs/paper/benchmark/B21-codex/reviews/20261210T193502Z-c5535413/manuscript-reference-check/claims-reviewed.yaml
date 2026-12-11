@@ -1,0 +1,114 @@
+manuscript: paper.md
+claims:
+- id: C1
+  location: Introduction or Discussion (line 43)
+  claim: In a recent literature review, prevalence estimates of detransition ranged from less than 1% to almost
+    30%, depending on definitions.^11^
+  reference: '11'
+  source: pmcid:PMC10803846
+  priority: borrowed-number
+  outcome: partial
+  quote: Prevalence estimates differ according to the criteria used, being lower for detransition/regret (0-13.1%)
+    than for discontinuation of care/medical treatment (1.9%-29.8%)
+- id: C2
+  location: Introduction or Discussion (line 204)
+  claim: Ristori et al. reported persistence rates from 2% to 39% among children with GD in studies conducted up
+    until 2012, before the worldwide increase in referrals to gender clinics.^31^
+  reference: '31'
+  source: doi:10.1080/09540261.2015.1115754
+  priority: borrowed-number
+  outcome: blocked
+- id: C3
+  location: Introduction or Discussion (line 202)
+  claim: A recently published article assessing mental health in the same sample of children and adolescents referred
+    to the NCGI, found that 64.5% had one or more registered psychiatric diagnoses.^30^
+  reference: '30'
+  source: doi:10.1007/s00787-024-02508-5
+  priority: borrowed-number
+  outcome: blocked
+- id: C4
+  location: Introduction or Discussion (line 206)
+  claim: This is much lower than the 63% reported in a Dutch study assessing young people visiting the national
+    gender clinic before the age of 18 years between 1997 and 2018.^15^
+  reference: '15'
+  source: doi:10.1093/jsxmed/qdac029
+  priority: borrowed-number
+  outcome: partial
+  quote: Of possibly eligible adolescents who had their first visit before age 10 years, nearly half started GnRHa
+    vs around two-thirds who had their first visit at or after age 10 years.
+- id: C5
+  location: Introduction or Discussion (line 208)
+  claim: This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription
+    registry with a continuation rate of 98%.^19^
+  reference: '19'
+  source: doi:10.1016/s2352-4642(22)00254-1
+  priority: borrowed-number
+  outcome: partial
+  quote: 704 (98%) people who had started gender-affirming medical treatment in adolescence continued to use gender-affirming
+    hormones at follow-up.
+- id: C6
+  location: Introduction or Discussion (line 45)
+  claim: A study from the UK reported a similar continuation rate of 98%.^20^
+  reference: '20'
+  source: pmcid:PMC7853497
+  priority: borrowed-number
+  outcome: confirmed
+  quote: The remaining 43 (98%) elected to start cross-sex hormones.
+  skeptic_outcome: partial
+- id: C7
+  location: Introduction or Discussion (line 210)
+  claim: Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without
+    prior GnRHa treatment.^18^
+  reference: '18'
+  source: doi:10.1016/j.jsxm.2017.11.016
+  priority: borrowed-number
+  outcome: blocked
+- id: C8
+  location: Introduction or Discussion (line 210)
+  claim: Another Dutch study combined GnRHa treatment and GAHT in a probably partly overlapping sample of adolescents,
+    reporting the prevalence of any medical gender‐affirming treatment ranging from 53% to 94% depending on treatment
+    year.^17^
+  reference: '17'
+  source: pmcid:PMC7305255
+  priority: borrowed-number
+  outcome: partial
+  quote: started just as often with medical treatment including puberty suppression and/or gender affirming hormone
+    treatment (mean 77.7%; range 53.8–94.9%)
+- id: C9
+  location: Introduction or Discussion (line 214)
+  claim: A recently published Finnish study using national health registers found a 7.9% discontinuation rate of
+    GAHT, underscoring the possibility of our detransition numbers being an underestimate.^35^
+  reference: '35'
+  source: pmcid:PMC11334601
+  priority: borrowed-number
+  outcome: partial
+  quote: 7.9% discontinued their established hormonal treatment during an average follow-up of 8.5 years.
+- id: C10
+  location: Introduction or Discussion (line 216)
+  claim: In a register‐based study from Finland, the mortality rate (0.5%) was not significantly different among
+    persons attending gender identity clinics compared to the general population, when controlled for psychiatric
+    treatment history.^36^
+  reference: '36'
+  source: pmcid:PMC10875569
+  priority: borrowed-number
+  outcome: partial
+  quote: In bivariate analyses, all-cause mortality did not statistically significantly differ between gender-referred
+    adolescents and controls (0.5% vs 0.3%)
+- id: C11
+  location: Introduction or Discussion (line 204)
+  claim: Our low desistence numbers might be related to the discussion on social transition as an active intervention
+    possibly consolidating transgender identity,^33^
+  reference: '33'
+  source: doi:10.1136/archdischild-2023-326112
+  priority: load-bearing
+  outcome: partial
+  quote: there are no prospective longitudinal studies with appropriate comparator groups assessing the impact of
+    social transition on mental health or gender-related outcomes for children/adolescents.
+- id: C12
+  location: Introduction or Discussion (line 208)
+  claim: However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead
+    of contributing to open exploration during the critical developmental period of adolescence.^34^
+  reference: '34'
+  source: doi:10.1007/s00787-024-02440-8
+  priority: load-bearing
+  outcome: blocked

@@ -1,0 +1,20 @@
+{
+  "adjudicated": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261210T172338Z-7ade4276/manuscript-peer-review/defender/defence.json",
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [
+    "SK-15"
+  ],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 2,
+    "answered": 1,
+    "partly answered": 15,
+    "not answered": 32
+  }
+}

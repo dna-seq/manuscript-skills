@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "docs/paper/benchmark/B22-fable/paper.md"
+  ],
+  "files": {
+    "markdown": 1
+  },
+  "findings": [],
+  "not_assessed": [],
+  "sha256": {
+    "docs/paper/benchmark/B22-fable/paper.md": "eb7bab3c46a68b2cf8cdedaff7f7fe781625e5e4accbdb26697ea76515e7bc9e"
+  }
+}

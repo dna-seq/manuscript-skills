@@ -1,0 +1,6 @@
+claims:
+  - id: R30
+    location: "Results, Identification of potential therapeutic agents (53)"
+    claim: "Recently, a phase II trial demonstrated the safety and effectiveness of dasatinib in the neoadjuvant therapy of muscle-invasive BC (MIBC)^[30]^."
+    reference: "30"
+    source: "doi:10.1016/j.urolonc.2015.08.005"

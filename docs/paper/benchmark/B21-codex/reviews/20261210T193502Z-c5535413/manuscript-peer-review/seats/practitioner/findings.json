@@ -1,0 +1,300 @@
+{
+  "findings": [
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Results, Gender‐affirming hormonal treatment, and Table 1",
+      "quote": "Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "concern": "The reported 783 NCGI initiations include 103 people whose treatment started elsewhere and was taken over at OUS. The text also documents another 40 outside starts, so 62.2% cannot be read as the proportion with any documented GAHT initiation.",
+      "claim": "Abstract and Results: 783/1258 (62.2%) initiated GAHT.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Reconcile the 783 and 143 in mutually exclusive patient counts for NCGI starts, outside starts taken over at OUS and outside starts without OUS prescribing. Use the same definition in the abstract, text and tables, and qualify any-site counts as documented.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Transfer of prescribing and treatment initiation are different clinical events that must be distinguishable to interpret treatment uptake.",
+      "criterion": "C3"
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "location": "Abstract, Results, and Results, Continuation to GAHT among those treated with GnRHa",
+      "quote": "The continuation rate from GnRHa to GAHT was 97%.",
+      "concern": "The abstract presents the 97% as applying to everyone treated with GnRHa, although 98/101 describes documented GAHT starts among those aged at least 16 at the cutoff and excludes 34 of 135 GnRHa recipients. Turning 16 only establishes age-based potential eligibility, and those who did so shortly before the cutoff had less time to start GAHT.",
+      "claim": "Abstract and Conclusion: 97% continued from GnRHa to GAHT.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Give 98/101 and the age-at-cutoff restriction in the abstract, call it documented progression by the cutoff, and show the observed treatment status of the 34 younger recipients if available. A fixed-window or time-to-initiation analysis would be needed to make a common-horizon progression claim. A clearly scoped descriptive result suffices.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: The headline estimate needs to identify who had the opportunity to progress and when that opportunity was measured.",
+      "criterion": "C4"
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph on continuation from GnRHa to GAHT",
+      "quote": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%.",
+      "concern": "The Dutch 98% cited in reference 19 is presented as continuation of GAHT in a study of people who started puberty suppression in adolescence. The Norwegian 98/101 counts documented starts of GAHT after GnRHa, so the numerical similarity does not establish agreement about remaining on GAHT or the risk of detransition.",
+      "claim": "Discussion: The 95%–97% Norwegian GnRHa-to-GAHT finding agrees with the Dutch 98% continuation result.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "State the Dutch denominator, event and follow-up relative to first GAHT, and compare only equivalent endpoints. If a Dutch GnRHa-to-GAHT estimate is unavailable, discuss the 98% as context for a separate question and omit the inference of agreement. The Norwegian progression estimate can stand on its own.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: Published percentages can serve as clinical benchmarks only if their denominators and events are aligned.",
+      "criterion": "C1",
+      "prior_work": [
+        {
+          "citation": "van der Loos et al., Lancet Child & Adolescent Health 2022, manuscript reference 19",
+          "identifier": "10.1016/s2352-4642(22)00254-1",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ]
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph comparing Norwegian and Dutch GnRHa use",
+      "quote": "The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.",
+      "concern": "The 10.7% Norwegian estimate uses all referrals, including those never seen and those outside the pubertal window for suppression, while the Discussion describes the 63% Dutch benchmark as a cohort of clinic visitors. With no common assessment and pubertal eligibility denominator, the magnitude of the gap and the opposite AFAB/AMAB pattern cannot be interpreted as evidence that Norwegian clinicians were more cautious or placed greater weight on blocking masculine puberty.",
+      "claim": "Discussion: Lower Norwegian GnRHa uptake and the opposite sex pattern may reflect differing Norwegian clinical practice.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Give the exact eligibility and visit denominators behind the published 63% and sex-specific estimates, and, where chart data permit, compare like referral ages, pubertal stages and assessment status. Otherwise retain the crude values as descriptions of the two services and remove the practice attribution.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: Pubertal stage and entry into specialist assessment determine the opportunity to receive GnRHa.",
+      "criterion": "C1",
+      "prior_work": [
+        {
+          "citation": "van der Loos et al., Journal of Sexual Medicine 2023, manuscript reference 15",
+          "identifier": "10.1093/jsxmed/qdac029",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ]
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph on calendar changes in treatment, and Table 3",
+      "quote": "We found a reduction in the use of GnRHa in recent years.",
+      "concern": "Table 3 compares recorded starts by referral year, using all referrals as the denominator, through one common calendar cutoff. Changes in time to assessment, referral age or the proportion arriving during the pubertal window could lower the observed proportion from 22.5% in 2015 to 3.1% in 2020 even with no change in prescribing among eligible patients.",
+      "claim": "Discussion: Reduced GnRHa use in recent years could reflect more restrained clinical practice.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "For a practice-trend claim, compare referral cohorts over a shared post-referral interval and describe eligibility at first assessment, including pubertal stage when available. If eligibility or waiting times are unavailable, describe the by-cutoff proportions and remove the proposed clinical explanation.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A referral-year comparison can only bear on prescribing practice if the opportunity to receive GnRHa is comparable.",
+      "criterion": "C2"
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "location": "Results, Gender‐affirming hormonal treatment; Table 1; Discussion, paragraph on GAHT",
+      "quote": "The use of GAHT was significantly more prevalent among AFAB, χ^2^ (1) = 18.2, *p* ≤ 0.001.",
+      "concern": "The crude comparison uses all referrals, although Table 1 shows that 827/861 AFAB and 344/397 AMAB met the reported age threshold at cutoff. The gap in Table 1 falls from 12.5 to 7.0 percentage points when these age denominators are used, so the two groups’ opportunity to reach treatment age already matters before considering time spent eligible.",
+      "claim": "Results and Discussion: AFAB referrals more often received GAHT, possibly because of earlier puberty and an earlier desire to access treatment.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Clarify the age threshold and who contributed events to the age-restricted numerators. To interpret a difference in uptake, compare groups at common attained ages or times since referral and account for referral age and calendar era. The raw comparison can remain as a descriptive result if its unequal opportunity is explicit and the clinical explanation is removed.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: When treatment access depends on age, an opportunity-adjusted comparison is needed to interpret a difference between referral groups.",
+      "criterion": "C4"
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Methods, Detransition, and Results, Detransition",
+      "looked_in": [
+        "Methods, Study design and sample",
+        "Methods, Setting",
+        "Methods, Outcomes, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph and Strengths and limitations"
+      ],
+      "quote": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were registered with a discontinuation of GAHT in GIRCA.",
+      "concern": "How a chart establishes a GAHT stop is unspecified, including whether fertility-related pauses, later restarts and patients with unknown treatment status were distinguishable. The adult team supplementation and acknowledged loss to follow-up leave the 2.3% interpretable as a proportion with a recorded stop under the available follow-up, with uncertain completeness and persistence.",
+      "claim": "Abstract and Results: Eighteen people discontinued GAHT or detransitioned, corresponding to 2.3% of the GAHT group.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Define the chart evidence and date used for a stop, how documented pauses and restarts were classified, and report how many GAHT recipients had documented status at their last contact if available. If continuing use cannot be ascertained, present the 18 as documented stops and distinguish these from the 11 with chart documentation of identity change.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A prescription pause, an identity change and lack of an observed stop have different clinical interpretations.",
+      "criterion": "C3"
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "location": "Discussion, detransition paragraph",
+      "quote": "A recently published Finnish study using national health registers found a 7.9% discontinuation rate of GAHT, underscoring the possibility of our detransition numbers being an underestimate.",
+      "concern": "Kaltiala et al. report 7.9% among 1,359 people with established hormonal treatment over a mean 8.5 years (10.1186/s12888-024-06005-6). The Norwegian study counts clinician-recorded stops among GAHT recipients referred as minors with varying follow-up, so the gap cannot tell how much the Norwegian approach under-ascertained discontinuation.",
+      "claim": "Discussion: The Finnish 7.9% supports interpreting the Norwegian 2.3% as an underestimate.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Compare the treatment-entry rules, duration and event definitions explicitly. Discuss the Danish purchase-gap endpoint (10.1111/andr.13181) as another illustration of what prescription records measure, and base the under-ascertainment caveat on the local chart coverage. A direct quantitative comparison can be omitted.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A discrepancy between register and chart estimates cannot identify under-ascertainment without considering differences in populations, follow-up and events.",
+      "criterion": "C5",
+      "prior_work": [
+        {
+          "citation": "Kaltiala et al., BMC Psychiatry 2024",
+          "identifier": "10.1186/s12888-024-06005-6",
+          "status": "verified",
+          "checked_by": "Supplied Europe PMC record in literature.md"
+        },
+        {
+          "citation": "Glintborg et al., Andrology 2022",
+          "identifier": "10.1111/andr.13181",
+          "status": "verified",
+          "checked_by": "Supplied Europe PMC record in literature.md"
+        }
+      ]
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "kind": "absence",
+      "location": "Discussion, paragraph on pretreatment desistance, citing Figure 1 (panel unspecified)",
+      "looked_in": [
+        "Methods, Outcomes",
+        "Methods, Outcomes, Detransition",
+        "Results, Participants and treatment trajectories",
+        "Discussion, paragraph on pretreatment desistance",
+        "Figure 1 legend and figures/index.md (image unavailable)",
+        "Supporting information (Data S1 listed, file unavailable)"
+      ],
+      "quote": "Desisting of transgender identity before initiating any gender‐affirming medical treatment was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI, as illustrated in Figure 1.",
+      "concern": "The manuscript does not specify what chart documentation qualified as a pretreatment identity change or how the identity status of patients discharged or no longer seen was classified. The recorded 5.2% therefore cannot establish a high persistence rate or distinguish the proposed contribution of social transition from selection and incomplete follow-up.",
+      "claim": "Discussion: A low desistance proportion and a high persistence rate may be related to social transition or referral screening.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Define the source and criteria for the 62 recorded events, distinguish documented identity change from unknown status after loss of contact or discharge, and frame 5.2% as a chart-documented trajectory. Remove the proposed social-transition explanation unless an analysis can support it.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: The last documented clinical disposition and subsequent gender identity are different measures.",
+      "criterion": "C3"
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "location": "Discussion, detransition paragraph, and Results, Detransition",
+      "quote": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.",
+      "concern": "The 2018 peak of 6/59 pools all recorded stops, including any without a change in gender identity, and calendar cohorts have unequal opportunity to register an event that can take up to six years. This peak cannot support the proposed increase in changing identity after GAHT.",
+      "claim": "Discussion: The 2018 initiation cohort’s proportion may signal a rise in patients returning to their birth-assigned gender.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Remove the trend inference and identify 6/59 as a by-cutoff count for all recorded stops. If retaining a trend claim, show identity-change events separately and compare a common duration from GAHT start, with uncertainty. The descriptive result does not require more cases.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A trend in a specific event requires consistently defined events observed over comparable time at risk.",
+      "criterion": [
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "location": "Results, Mortality, and Discussion, mortality paragraph",
+      "quote": "In a register‐based study from Finland, the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population, when controlled for psychiatric treatment history.",
+      "concern": "The Norwegian 11/1258 (0.9%) is a crude cumulative death proportion over differing follow-up lengths. Placing it beside the Finnish 0.5% and that study’s adjusted population comparison can suggest an excess or reassurance that the Norwegian data cannot establish without comparable follow-up, age and psychiatric history.",
+      "claim": "Results and Discussion: The observed 0.9% mortality can be clinically interpreted alongside the Finnish mortality finding.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Call the Norwegian result a cumulative proportion through 2023, describe the Finnish population and time basis if keeping that benchmark, and state that no relative mortality estimate was obtained in Norway. Reporting person-time from existing records would make the local description easier to compare.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A crude death proportion with no common time horizon cannot be interpreted as a comparative rate.",
+      "criterion": "C1",
+      "prior_work": [
+        {
+          "citation": "Ruuska et al., BMJ Mental Health 2024, manuscript reference 36",
+          "identifier": "10.1136/bmjment-2023-300940",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ]
+    },
+    {
+      "id": "FP-12",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph comparing GAHT uptake with Dutch cohorts",
+      "quote": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.",
+      "concern": "As described, the 32.2% benchmark concerns GAHT without prior GnRHa, whereas the Norwegian GAHT numerator includes both treatment sequences and adult starts. Describing overall Norwegian uptake as high on this basis gives the two pathways different opportunities to count toward the benchmark.",
+      "claim": "Discussion: The high Norwegian GAHT prevalence relative to Dutch reports could be due to the inclusion of adult starts.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Give the exact denominator for the published 32.2% and distinguish age at referral, age at initiation and prior GnRHa treatment. Compare only a harmonised subgroup or present the Norwegian estimate without implying an uptake difference.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A treatment sequence and the union of several treatment sequences answer different uptake questions.",
+      "criterion": "C1",
+      "prior_work": [
+        {
+          "citation": "Wiepjes et al., Journal of Sexual Medicine 2018, manuscript reference 18",
+          "identifier": "10.1016/j.jsxm.2018.01.016",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ]
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "practitioner",
+      "location": "Methods, Participants",
+      "quote": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not.",
+      "note": "The inception cohort supports a referral-based description and includes patients who never entered specialist assessment."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Methods, Study design and sample",
+      "quote": "Owing to a combined electronic system of medical charts for both children and adults, information that emerged after the age of 18 years were also included.",
+      "note": "The linked paediatric and adult record captures treatment after transfer, which matters because 469 of 783 GAHT recipients started at age 18 or older."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Methods, Outcomes",
+      "quote": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered.",
+      "note": "Vital status is ascertained from a population register independently of continued clinic contact."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Detransition",
+      "quote": "Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns.",
+      "note": "Reporting the documented reasons separately preserves clinically distinct treatment decisions that would otherwise be combined under one label."
+    }
+  ],
+  "report": {
+    "seat": "practitioner",
+    "summary": "This retrospective cohort uses paediatric and adult hospital records to document care through 2023 for 1,258 young people referred to Norway’s national gender service. Including referrals that never reached assessment and capturing treatment after transfer to adult care give the study value as a description of a specialist service. The headline treatment proportions need clearer denominators and follow-up windows, and the chart data support counts of documented treatment stops and identity changes with uncertain ascertainment after discharge. Several international comparisons also need revision because the published estimates refer to different clinical populations or outcomes.",
+    "recommendations": [
+      {
+        "venue": "Acta Paediatrica",
+        "recommendation": "major-revision",
+        "reason": "The treatment trajectories are relevant original paediatric clinical research. The central estimates need revised definitions and denominators, and the clinical interpretations need to reflect differences in treatment opportunity, chart ascertainment and benchmark endpoints.",
+        "rests_on": [
+          "FP-1",
+          "FP-2",
+          "FP-3",
+          "FP-4",
+          "FP-5",
+          "FP-6",
+          "FP-7",
+          "FP-8",
+          "FP-9",
+          "FP-10"
+        ],
+        "fit": "Regular Article reporting original clinical research on referrals to a paediatric specialty service with follow-up into adulthood."
+      }
+    ]
+  }
+}

@@ -1,0 +1,807 @@
+[
+  {
+    "value": "19",
+    "line": 26,
+    "section": "Introduction",
+    "sentence": "reviews and retraction reasons are public. The plugin runs in Claude Code and Codex as 19 skills, from a draft's",
+    "from": "F22"
+  },
+  {
+    "value": "19",
+    "line": 36,
+    "section": "Results",
+    "sentence": "The plugin covers the path from draft to submission in 19 skills, tested deterministically (Figure 1). One skill runs",
+    "from": "F22"
+  },
+  {
+    "value": "49",
+    "line": 38,
+    "section": "Results",
+    "sentence": "policy, simulate referees and readers, edit the language, answer real referees and work with co-authors. They hold 49",
+    "from": "F20"
+  },
+  {
+    "value": "45,677",
+    "line": 39,
+    "section": "Results",
+    "sentence": "scripts of 45,677 lines and 57 reference documents, and 2,699 tests in 64 files exercise the scripts without calling a",
+    "from": "F62"
+  },
+  {
+    "value": "57",
+    "line": 39,
+    "section": "Results",
+    "sentence": "scripts of 45,677 lines and 57 reference documents, and 2,699 tests in 64 files exercise the scripts without calling a",
+    "from": "F62"
+  },
+  {
+    "value": "2,699",
+    "line": 39,
+    "section": "Results",
+    "sentence": "scripts of 45,677 lines and 57 reference documents, and 2,699 tests in 64 files exercise the scripts without calling a",
+    "from": "F62"
+  },
+  {
+    "value": "64",
+    "line": 39,
+    "section": "Results",
+    "sentence": "scripts of 45,677 lines and 57 reference documents, and 2,699 tests in 64 files exercise the scripts without calling a",
+    "from": "F62"
+  },
+  {
+    "value": "241",
+    "line": 40,
+    "section": "Results",
+    "sentence": "model. The plugin was built in 241 commits, 103 of them releases, between 2026-10-15 and 2026-12-04. The tests check",
+    "from": "F63"
+  },
+  {
+    "value": "103",
+    "line": 40,
+    "section": "Results",
+    "sentence": "model. The plugin was built in 241 commits, 103 of them releases, between 2026-10-15 and 2026-12-04. The tests check",
+    "from": "F63"
+  },
+  {
+    "value": "1,188",
+    "line": 42,
+    "section": "Results",
+    "sentence": "passed 1,188 tests, which established that files were delivered and coverage was consistent, not that any judgement",
+    "from": "F4"
+  },
+  {
+    "value": "13",
+    "line": 43,
+    "section": "Results",
+    "sentence": "was right. Structural checks also catch what an agent host would refuse: the package validator once failed five of 13",
+    "from": "F1"
+  },
+  {
+    "value": "13",
+    "line": 44,
+    "section": "Results",
+    "sentence": "skills on their descriptions, and all 13 passed after the descriptions were shortened.",
+    "from": "F1"
+  },
+  {
+    "value": "1",
+    "line": 49,
+    "section": "Results",
+    "sentence": "not true at first. The first full run on Paper 1 finished only because the coordinating agent wrote five scripts of its",
+    "from": "F2"
+  },
+  {
+    "value": "1,100",
+    "line": 50,
+    "section": "Results",
+    "sentence": "own and the editing stages wrote about 1,100 lines of ad hoc edit scripts, one of which crashed mid-stage. Stage",
+    "from": "F46"
+  },
+  {
+    "value": "50",
+    "line": 52,
+    "section": "Results",
+    "sentence": "gone, and the assembly script counted 50 of the 129 applied main-text edits as proposals. After three releases, the",
+    "from": "F48"
+  },
+  {
+    "value": "129",
+    "line": 52,
+    "section": "Results",
+    "sentence": "gone, and the assembly script counted 50 of the 129 applied main-text edits as proposals. After three releases, the",
+    "from": "F48"
+  },
+  {
+    "value": "144",
+    "line": 53,
+    "section": "Results",
+    "sentence": "plugin's own scripts reproduced that run without wrappers: all 144 recorded edits applied to the marked manuscript,",
+    "from": "F49"
+  },
+  {
+    "value": "395",
+    "line": 56,
+    "section": "Results",
+    "sentence": "and a deleted manuscript passing final validation; each was reproduced as fixed on retest, with 395 relevant tests",
+    "from": "F2"
+  },
+  {
+    "value": "2",
+    "line": 62,
+    "section": "Results",
+    "sentence": "detail (Table 1). On Paper 2, a tool paper, a fresh run of the paper's own scorer did not reproduce its evaluation",
+    "from": "F12"
+  },
+  {
+    "value": "0.67",
+    "line": 63,
+    "section": "Results",
+    "sentence": "table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer 0.3333, 1.00 and 0.3333. Reading the journals' live",
+    "from": "F10"
+  },
+  {
+    "value": "1.00",
+    "line": 63,
+    "section": "Results",
+    "sentence": "table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer 0.3333, 1.00 and 0.3333. Reading the journals' live",
+    "from": "F2"
+  },
+  {
+    "value": "1.00",
+    "line": 63,
+    "section": "Results",
+    "sentence": "table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer 0.3333, 1.00 and 0.3333. Reading the journals' live",
+    "from": "F2"
+  },
+  {
+    "value": "0.3333",
+    "line": 63,
+    "section": "Results",
+    "sentence": "table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer 0.3333, 1.00 and 0.3333. Reading the journals' live",
+    "from": "F10"
+  },
+  {
+    "value": "1.00",
+    "line": 63,
+    "section": "Results",
+    "sentence": "table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer 0.3333, 1.00 and 0.3333. Reading the journals' live",
+    "from": "F2"
+  },
+  {
+    "value": "0.3333",
+    "line": 63,
+    "section": "Results",
+    "sentence": "table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer 0.3333, 1.00 and 0.3333. Reading the journals' live",
+    "from": "F10"
+  },
+  {
+    "value": "3.6",
+    "line": 64,
+    "section": "Results",
+    "sentence": "pages corrected the authors' submission strategy, which gave Database an impact factor of 3.6 where the current figure",
+    "from": "F13"
+  },
+  {
+    "value": "2.7",
+    "line": 65,
+    "section": "Results",
+    "sentence": "was 2.7. The section-roles check, which looks for detail placed in the wrong section, found 12 candidates in Paper 1",
+    "from": "F13"
+  },
+  {
+    "value": "12",
+    "line": 65,
+    "section": "Results",
+    "sentence": "was 2.7. The section-roles check, which looks for detail placed in the wrong section, found 12 candidates in Paper 1",
+    "from": "F22"
+  },
+  {
+    "value": "1",
+    "line": 65,
+    "section": "Results",
+    "sentence": "was 2.7. The section-roles check, which looks for detail placed in the wrong section, found 12 candidates in Paper 1",
+    "from": "F2"
+  },
+  {
+    "value": "8",
+    "line": 66,
+    "section": "Results",
+    "sentence": "before the authors moved them by hand and none after. On a seeded case it passed 8 of 8 rubric items where the earlier",
+    "from": "F22"
+  },
+  {
+    "value": "8",
+    "line": 66,
+    "section": "Results",
+    "sentence": "before the authors moved them by hand and none after. On a seeded case it passed 8 of 8 rubric items where the earlier",
+    "from": "F22"
+  },
+  {
+    "value": "3",
+    "line": 67,
+    "section": "Results",
+    "sentence": "skill and no skill each passed 3, and its clean control, which first raised false alarms, passed 2 of 2 once the",
+    "from": "F13"
+  },
+  {
+    "value": "2",
+    "line": 67,
+    "section": "Results",
+    "sentence": "skill and no skill each passed 3, and its clean control, which first raised false alarms, passed 2 of 2 once the",
+    "from": "F12"
+  },
+  {
+    "value": "2",
+    "line": 67,
+    "section": "Results",
+    "sentence": "skill and no skill each passed 3, and its clean control, which first raised false alarms, passed 2 of 2 once the",
+    "from": "F12"
+  },
+  {
+    "value": "29",
+    "line": 73,
+    "section": "Results",
+    "sentence": "run on both Claude and Codex, the 29 distinct problems split as 27 raised by Claude referees and 12 by Codex referees,",
+    "from": "F26"
+  },
+  {
+    "value": "27",
+    "line": 73,
+    "section": "Results",
+    "sentence": "run on both Claude and Codex, the 29 distinct problems split as 27 raised by Claude referees and 12 by Codex referees,",
+    "from": "F26"
+  },
+  {
+    "value": "12",
+    "line": 73,
+    "section": "Results",
+    "sentence": "run on both Claude and Codex, the 29 distinct problems split as 27 raised by Claude referees and 12 by Codex referees,",
+    "from": "F22"
+  },
+  {
+    "value": "10",
+    "line": 74,
+    "section": "Results",
+    "sentence": "with 10 shared, and each family alone found a major problem the other missed. Codex referees called 15 of their 18",
+    "from": "F25"
+  },
+  {
+    "value": "15",
+    "line": 74,
+    "section": "Results",
+    "sentence": "with 10 shared, and each family alone found a major problem the other missed. Codex referees called 15 of their 18",
+    "from": "F7"
+  },
+  {
+    "value": "18",
+    "line": 74,
+    "section": "Results",
+    "sentence": "with 10 shared, and each family alone found a major problem the other missed. Codex referees called 15 of their 18",
+    "from": "F22"
+  },
+  {
+    "value": "8",
+    "line": 75,
+    "section": "Results",
+    "sentence": "concerns major and adjudication kept 8; Claude referees called 17 of 44 major and 12 were kept. A defender, shown the",
+    "from": "F22"
+  },
+  {
+    "value": "17",
+    "line": 75,
+    "section": "Results",
+    "sentence": "concerns major and adjudication kept 8; Claude referees called 17 of 44 major and 12 were kept. A defender, shown the",
+    "from": "F7"
+  },
+  {
+    "value": "44",
+    "line": 75,
+    "section": "Results",
+    "sentence": "concerns major and adjudication kept 8; Claude referees called 17 of 44 major and 12 were kept. A defender, shown the",
+    "from": "F27"
+  },
+  {
+    "value": "12",
+    "line": 75,
+    "section": "Results",
+    "sentence": "concerns major and adjudication kept 8; Claude referees called 17 of 44 major and 12 were kept. A defender, shown the",
+    "from": "F22"
+  },
+  {
+    "value": "62",
+    "line": 76,
+    "section": "Results",
+    "sentence": "concerns shuffled and stripped of seat, model and severity, found none of 62 fully answered, 26 partly and 36 not.",
+    "from": "F28"
+  },
+  {
+    "value": "26",
+    "line": 76,
+    "section": "Results",
+    "sentence": "concerns shuffled and stripped of seat, model and severity, found none of 62 fully answered, 26 partly and 36 not.",
+    "from": "F22"
+  },
+  {
+    "value": "36",
+    "line": 76,
+    "section": "Results",
+    "sentence": "concerns shuffled and stripped of seat, model and severity, found none of 62 fully answered, 26 partly and 36 not.",
+    "from": "F28"
+  },
+  {
+    "value": "2",
+    "line": 80,
+    "section": "Results",
+    "sentence": "early results show why. The Paper 2 report first called the evaluation table a contradiction; a later look at the",
+    "from": "F12"
+  },
+  {
+    "value": "0.14",
+    "line": 82,
+    "section": "Results",
+    "sentence": "withdrawn. An automatic evaluation scored every arm between 0.14 and 0.29 for $1.45 and tested nothing, because nested",
+    "from": "F38"
+  },
+  {
+    "value": "0.29",
+    "line": 82,
+    "section": "Results",
+    "sentence": "withdrawn. An automatic evaluation scored every arm between 0.14 and 0.29 for $1.45 and tested nothing, because nested",
+    "from": "F38"
+  },
+  {
+    "value": "1.45",
+    "line": 82,
+    "section": "Results",
+    "sentence": "withdrawn. An automatic evaluation scored every arm between 0.14 and 0.29 for $1.45 and tested nothing, because nested",
+    "from": "F38"
+  },
+  {
+    "value": "125",
+    "line": 90,
+    "section": "Results",
+    "sentence": "(Figure 3). Against 125 problems people later raised on Paper 1's early draft, a full run that had not seen them",
+    "from": "F20"
+  },
+  {
+    "value": "1",
+    "line": 90,
+    "section": "Results",
+    "sentence": "(Figure 3). Against 125 problems people later raised on Paper 1's early draft, a full run that had not seen them",
+    "from": "F2"
+  },
+  {
+    "value": "52",
+    "line": 91,
+    "section": "Results",
+    "sentence": "matched 52 in full and 24 in part, and missed 49. It was weakest on the human reviewer's own comments, matching 8 of",
+    "from": "F20"
+  },
+  {
+    "value": "24",
+    "line": 91,
+    "section": "Results",
+    "sentence": "matched 52 in full and 24 in part, and missed 49. It was weakest on the human reviewer's own comments, matching 8 of",
+    "from": "F7"
+  },
+  {
+    "value": "49",
+    "line": 91,
+    "section": "Results",
+    "sentence": "matched 52 in full and 24 in part, and missed 49. It was weakest on the human reviewer's own comments, matching 8 of",
+    "from": "F20"
+  },
+  {
+    "value": "8",
+    "line": 91,
+    "section": "Results",
+    "sentence": "matched 52 in full and 24 in part, and missed 49. It was weakest on the human reviewer's own comments, matching 8 of",
+    "from": "F22"
+  },
+  {
+    "value": "38",
+    "line": 92,
+    "section": "Results",
+    "sentence": "38. All twelve items from the authors' own later AI-assisted revision were matched; without them the run matched 40",
+    "from": "F22"
+  },
+  {
+    "value": "40",
+    "line": 92,
+    "section": "Results",
+    "sentence": "38. All twelve items from the authors' own later AI-assisted revision were matched; without them the run matched 40",
+    "from": "F23"
+  },
+  {
+    "value": "113",
+    "line": 93,
+    "section": "Results",
+    "sentence": "of 113 in full, so part of the agreement is one model agreeing with another. On a later version, which a full run had",
+    "from": "F23"
+  },
+  {
+    "value": "104",
+    "line": 94,
+    "section": "Results",
+    "sentence": "just reviewed and corrected, the co-authors left 104 comments that could be judged: the run had caught 12 in full and",
+    "from": "F40"
+  },
+  {
+    "value": "12",
+    "line": 94,
+    "section": "Results",
+    "sentence": "just reviewed and corrected, the co-authors left 104 comments that could be judged: the run had caught 12 in full and",
+    "from": "F22"
+  },
+  {
+    "value": "14",
+    "line": 95,
+    "section": "Results",
+    "sentence": "14 in part, and missed 75. Of those 75, 48 fell in a skill's remit and were never looked at, and the misses pointed",
+    "from": "F7"
+  },
+  {
+    "value": "75",
+    "line": 95,
+    "section": "Results",
+    "sentence": "14 in part, and missed 75. Of those 75, 48 fell in a skill's remit and were never looked at, and the misses pointed",
+    "from": "F40"
+  },
+  {
+    "value": "75",
+    "line": 95,
+    "section": "Results",
+    "sentence": "14 in part, and missed 75. Of those 75, 48 fell in a skill's remit and were never looked at, and the misses pointed",
+    "from": "F40"
+  },
+  {
+    "value": "48",
+    "line": 95,
+    "section": "Results",
+    "sentence": "14 in part, and missed 75. Of those 75, 48 fell in a skill's remit and were never looked at, and the misses pointed",
+    "from": "F41"
+  },
+  {
+    "value": "26",
+    "line": 96,
+    "section": "Results",
+    "sentence": "most often at the story stage (26) and the prose stage (15), least at the stage for machine-writing patterns (1).",
+    "from": "F22"
+  },
+  {
+    "value": "15",
+    "line": 96,
+    "section": "Results",
+    "sentence": "most often at the story stage (26) and the prose stage (15), least at the stage for machine-writing patterns (1).",
+    "from": "F7"
+  },
+  {
+    "value": "1",
+    "line": 96,
+    "section": "Results",
+    "sentence": "most often at the story stage (26) and the prose stage (15), least at the stage for machine-writing patterns (1).",
+    "from": "F2"
+  },
+  {
+    "value": "5.5",
+    "line": 104,
+    "section": "Results",
+    "sentence": "workflows, a Claude Opus 5.5 run matched 11 of 14 items in full, 2 in part and missed 1. On A5, a tumour database, it",
+    "from": "F66"
+  },
+  {
+    "value": "11",
+    "line": 104,
+    "section": "Results",
+    "sentence": "workflows, a Claude Opus 5.5 run matched 11 of 14 items in full, 2 in part and missed 1. On A5, a tumour database, it",
+    "from": "F52"
+  },
+  {
+    "value": "14",
+    "line": 104,
+    "section": "Results",
+    "sentence": "workflows, a Claude Opus 5.5 run matched 11 of 14 items in full, 2 in part and missed 1. On A5, a tumour database, it",
+    "from": "F7"
+  },
+  {
+    "value": "2",
+    "line": 104,
+    "section": "Results",
+    "sentence": "workflows, a Claude Opus 5.5 run matched 11 of 14 items in full, 2 in part and missed 1. On A5, a tumour database, it",
+    "from": "F12"
+  },
+  {
+    "value": "1",
+    "line": 104,
+    "section": "Results",
+    "sentence": "workflows, a Claude Opus 5.5 run matched 11 of 14 items in full, 2 in part and missed 1. On A5, a tumour database, it",
+    "from": "F2"
+  },
+  {
+    "value": "14",
+    "line": 105,
+    "section": "Results",
+    "sentence": "matched 14 of 19 in full and 5 in part, and missed none. On A1, on long-lived worm males, the raw referee seats of an",
+    "from": "F7"
+  },
+  {
+    "value": "19",
+    "line": 105,
+    "section": "Results",
+    "sentence": "matched 14 of 19 in full and 5 in part, and missed none. On A1, on long-lived worm males, the raw referee seats of an",
+    "from": "F22"
+  },
+  {
+    "value": "5",
+    "line": 105,
+    "section": "Results",
+    "sentence": "matched 14 of 19 in full and 5 in part, and missed none. On A1, on long-lived worm males, the raw referee seats of an",
+    "from": "F12"
+  },
+  {
+    "value": "12",
+    "line": 106,
+    "section": "Results",
+    "sentence": "Opus run stopped by the host's safety classifier matched 12 of 20 in full, 5 in part and missed 3; a finished run on",
+    "from": "F22"
+  },
+  {
+    "value": "20",
+    "line": 106,
+    "section": "Results",
+    "sentence": "Opus run stopped by the host's safety classifier matched 12 of 20 in full, 5 in part and missed 3; a finished run on",
+    "from": "F31"
+  },
+  {
+    "value": "5",
+    "line": 106,
+    "section": "Results",
+    "sentence": "Opus run stopped by the host's safety classifier matched 12 of 20 in full, 5 in part and missed 3; a finished run on",
+    "from": "F12"
+  },
+  {
+    "value": "3",
+    "line": 106,
+    "section": "Results",
+    "sentence": "Opus run stopped by the host's safety classifier matched 12 of 20 in full, 5 in part and missed 3; a finished run on",
+    "from": "F13"
+  },
+  {
+    "value": "5.2",
+    "line": 107,
+    "section": "Results",
+    "sentence": "Fable 5.2, with the reference check reading the cited sources, matched 18 in full, 1 in part and missed 1. A3, a 3D",
+    "from": "F25"
+  },
+  {
+    "value": "18",
+    "line": 107,
+    "section": "Results",
+    "sentence": "Fable 5.2, with the reference check reading the cited sources, matched 18 in full, 1 in part and missed 1. A3, a 3D",
+    "from": "F22"
+  },
+  {
+    "value": "1",
+    "line": 107,
+    "section": "Results",
+    "sentence": "Fable 5.2, with the reference check reading the cited sources, matched 18 in full, 1 in part and missed 1. A3, a 3D",
+    "from": "F2"
+  },
+  {
+    "value": "1",
+    "line": 107,
+    "section": "Results",
+    "sentence": "Fable 5.2, with the reference check reading the cited sources, matched 18 in full, 1 in part and missed 1. A3, a 3D",
+    "from": "F2"
+  },
+  {
+    "value": "8",
+    "line": 108,
+    "section": "Results",
+    "sentence": "segmentation tool, was hardest: the Claude run matched 8 of 21 in full, 4 in part and missed 9, and two Codex runs",
+    "from": "F22"
+  },
+  {
+    "value": "21",
+    "line": 108,
+    "section": "Results",
+    "sentence": "segmentation tool, was hardest: the Claude run matched 8 of 21 in full, 4 in part and missed 9, and two Codex runs",
+    "from": "F39"
+  },
+  {
+    "value": "4",
+    "line": 108,
+    "section": "Results",
+    "sentence": "segmentation tool, was hardest: the Claude run matched 8 of 21 in full, 4 in part and missed 9, and two Codex runs",
+    "from": "F13"
+  },
+  {
+    "value": "9",
+    "line": 108,
+    "section": "Results",
+    "sentence": "segmentation tool, was hardest: the Claude run matched 8 of 21 in full, 4 in part and missed 9, and two Codex runs",
+    "from": "F33"
+  },
+  {
+    "value": "9",
+    "line": 109,
+    "section": "Results",
+    "sentence": "gave 9, 6 and 6 (one agent reading as each referee in turn) and 6, 9 and 6 (independent referees). On every paper",
+    "from": "F33"
+  },
+  {
+    "value": "6",
+    "line": 109,
+    "section": "Results",
+    "sentence": "gave 9, 6 and 6 (one agent reading as each referee in turn) and 6, 9 and 6 (independent referees). On every paper",
+    "from": "F12"
+  },
+  {
+    "value": "6",
+    "line": 109,
+    "section": "Results",
+    "sentence": "gave 9, 6 and 6 (one agent reading as each referee in turn) and 6, 9 and 6 (independent referees). On every paper",
+    "from": "F12"
+  },
+  {
+    "value": "6",
+    "line": 109,
+    "section": "Results",
+    "sentence": "gave 9, 6 and 6 (one agent reading as each referee in turn) and 6, 9 and 6 (independent referees). On every paper",
+    "from": "F12"
+  },
+  {
+    "value": "9",
+    "line": 109,
+    "section": "Results",
+    "sentence": "gave 9, 6 and 6 (one agent reading as each referee in turn) and 6, 9 and 6 (independent referees). On every paper",
+    "from": "F33"
+  },
+  {
+    "value": "6",
+    "line": 109,
+    "section": "Results",
+    "sentence": "gave 9, 6 and 6 (one agent reading as each referee in turn) and 6, 9 and 6 (independent referees). On every paper",
+    "from": "F12"
+  },
+  {
+    "value": "6",
+    "line": 121,
+    "section": "Results",
+    "sentence": "all 6 reasons in full from the paper's own numbers; all three referees found the inflated degrees of freedom",
+    "from": "F12"
+  },
+  {
+    "value": "5.2",
+    "line": 124,
+    "section": "Results",
+    "sentence": "written consent, it raised both reasons in full on Codex and again on Fable 5.2, where the first attempt on Claude",
+    "from": "F25"
+  },
+  {
+    "value": "25",
+    "line": 162,
+    "section": "Discussion",
+    "sentence": "carries edits made in the Doc back into the master text. Compared on 25 capabilities with Claude Science and six",
+    "from": "F61"
+  },
+  {
+    "value": "1",
+    "line": 167,
+    "section": "Discussion",
+    "sentence": "Later rounds cost less because the sources repeat, while verdicts are never reused. Between two versions of Paper 1,",
+    "from": "F2"
+  },
+  {
+    "value": "42",
+    "line": 168,
+    "section": "Discussion",
+    "sentence": "42 of the 47 works the reference check read for the later version had already been fetched for the earlier one, and",
+    "from": "F33"
+  },
+  {
+    "value": "47",
+    "line": 168,
+    "section": "Discussion",
+    "sentence": "42 of the 47 works the reference check read for the later version had already been fetched for the earlier one, and",
+    "from": "F53"
+  },
+  {
+    "value": "34",
+    "line": 169,
+    "section": "Discussion",
+    "sentence": "all 34 shared links gave the same online result. The plugin therefore caches what it reads. It does not cache what it",
+    "from": "F53"
+  },
+  {
+    "value": "2",
+    "line": 170,
+    "section": "Discussion",
+    "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
+    "from": "F12"
+  },
+  {
+    "value": "17",
+    "line": 170,
+    "section": "Discussion",
+    "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
+    "from": "F7"
+  },
+  {
+    "value": "1",
+    "line": 170,
+    "section": "Discussion",
+    "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
+    "from": "F2"
+  },
+  {
+    "value": "9",
+    "line": 170,
+    "section": "Discussion",
+    "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
+    "from": "F33"
+  },
+  {
+    "value": "9",
+    "line": 175,
+    "section": "Discussion",
+    "sentence": "On the open-review papers, the judge sorted each miss by what catching it would take: of the 9 misses on A3, 3 were",
+    "from": "F33"
+  },
+  {
+    "value": "3",
+    "line": 175,
+    "section": "Discussion",
+    "sentence": "On the open-review papers, the judge sorted each miss by what catching it would take: of the 9 misses on A3, 3 were",
+    "from": "F13"
+  },
+  {
+    "value": "4",
+    "line": 176,
+    "section": "Discussion",
+    "sentence": "the referee's taste, 4 needed knowledge of the field's current tools and 2 were general checks the skills lacked; on",
+    "from": "F13"
+  },
+  {
+    "value": "2",
+    "line": 176,
+    "section": "Discussion",
+    "sentence": "the referee's taste, 4 needed knowledge of the field's current tools and 2 were general checks the skills lacked; on",
+    "from": "F12"
+  },
+  {
+    "value": "4",
+    "line": 177,
+    "section": "Discussion",
+    "sentence": "A1, 4 of 9 missed or partial items needed field knowledge, and on A4 all 3 missed or partial items were missing",
+    "from": "F13"
+  },
+  {
+    "value": "9",
+    "line": 177,
+    "section": "Discussion",
+    "sentence": "A1, 4 of 9 missed or partial items needed field knowledge, and on A4 all 3 missed or partial items were missing",
+    "from": "F33"
+  },
+  {
+    "value": "3",
+    "line": 177,
+    "section": "Discussion",
+    "sentence": "A1, 4 of 9 missed or partial items needed field knowledge, and on A4 all 3 missed or partial items were missing",
+    "from": "F13"
+  },
+  {
+    "value": "5.5",
+    "line": 205,
+    "section": "Methods",
+    "sentence": "allowed it), with the reference, reporting and policy checks on some papers, on Claude Opus 5.5, Fable 5.2 or Codex.",
+    "from": "F66"
+  },
+  {
+    "value": "5.2",
+    "line": 205,
+    "section": "Methods",
+    "sentence": "allowed it), with the reference, reporting and policy checks on some papers, on Claude Opus 5.5, Fable 5.2 or Codex.",
+    "from": "F25"
+  }
+]

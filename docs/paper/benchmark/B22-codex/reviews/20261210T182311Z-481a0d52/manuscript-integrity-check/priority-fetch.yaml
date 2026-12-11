@@ -1,0 +1,5 @@
+claims:
+  - {id: P1, location: "Background and Discussion", claim: "Original CARS1 report and yeast result", reference: "Kuo 2019", source: "pmcid:PMC6407526"}
+  - {id: P2, location: "Background", claim: "Disease associations for human synthetases", reference: "Kuo 2020", source: "pmcid:PMC6980692"}
+  - {id: P3, location: "Methods", claim: "Yeast growth quantification method", reference: "Petropavlovskiy 2020", source: "pmcid:PMC7757406"}
+  - {id: P4, location: "Background", claim: "Recessive synthetase disease mechanism", reference: "Meyer-Schuman 2017", source: "pmcid:PMC5886470"}

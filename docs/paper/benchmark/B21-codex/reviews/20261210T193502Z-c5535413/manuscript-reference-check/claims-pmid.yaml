@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {
+      "id": "C2",
+      "location": "Introduction or Discussion (line 204)",
+      "claim": "Ristori et al. reported persistence rates from 2% to 39% among children with GD in studies conducted up until 2012, before the worldwide increase in referrals to gender clinics.^31^ Importantly, Ristori et al. report persistence rates in childhood GD.",
+      "reference": "31",
+      "source": "pmid:26754056",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C7",
+      "location": "Introduction or Discussion (line 210)",
+      "claim": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.^18^ Another Dutch study combined GnRHa treatment and GAHT in a probably partly overlapping sample of adolescents, reporting the prevalence of any medical gender‐affirming treatment ranging from 53% to 94% depending on treatment year.^17^ The high prevalence of GAHT in our Norwegian sample could be due to the inclusion of all registered GAHT regardless of age at initiation.",
+      "reference": "18",
+      "source": "pmid:29463477",
+      "priority": "borrowed-number"
+    },
+    {
+      "id": "C12",
+      "location": "Introduction or Discussion (line 208)",
+      "claim": "However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead of contributing to open exploration during the critical developmental period of adolescence.^34^",
+      "reference": "34",
+      "source": "pmid:38678135",
+      "priority": "load-bearing"
+    }
+  ]
+}

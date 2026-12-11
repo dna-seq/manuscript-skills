@@ -1,0 +1,3 @@
+## Policy sources
+
+The installed policy notes dated 2026-10-15 distinguish permission to participate, permission to publish information that might identify a person, and an institutional ethics determination. CARE item 13 is reporting guidance. Article-specific requirements and any local institutional rules remain unverified under the benchmark's source limits. The publisher's ethics guidance is an entry point for the authors when preparing the submission. [Wiley publication ethics](https://authorservices.wiley.com/ethics-guidelines/index.html) · [CARE guideline](https://www.equator-network.org/reporting-guidelines/care/)

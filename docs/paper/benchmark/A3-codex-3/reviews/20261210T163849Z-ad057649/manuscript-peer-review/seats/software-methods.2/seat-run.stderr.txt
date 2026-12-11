@@ -1,0 +1,3 @@
+2026-12-10T16:43:58.503136Z ERROR codex_core::tools::router: error=patch rejected: empty patch
+2026-12-10T16:44:06.509942Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find context 'No such section' in /tmp/manuscript-seat-3u_tcvo_/workspace/venue.md
+2026-12-10T16:44:06.510404Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data

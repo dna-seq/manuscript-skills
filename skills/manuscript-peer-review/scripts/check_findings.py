@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["typer>=0.12"]
+# dependencies = ["typer>=0.12", "httpx>=0.27"]  # httpx only for --resolve-prior
 # ///
 """Check simulated-referee findings against the finding contract and the manuscript text.
 
@@ -34,6 +34,16 @@ them. The JSON keeps every field, code and line number for other tools.
     uv run --script check_findings.py findings.json PAPER.md --adjudicated      # also require verdict fields
     uv run --script check_findings.py merged.json PAPER.md --criteria skeptic=skeptic/criteria.md  # per seat
     uv run --script check_findings.py merged.json PAPER.md --venue venue.md     # check norm_source quotes
+    uv run --script check_findings.py merged.json PAPER.md --resolve-prior      # resolve the named prior works
+
+--resolve-prior looks up every prior work a finding names by its identifier (a DOI in Crossref, then DataCite; a
+PubMed ID in NCBI's E-utilities; an arXiv id in arXiv's API) and writes the outcome onto the entry in the findings
+file itself, before the check: `status: verified` when the identifier resolved to a work whose first author or title
+the citation names, else `status: unverified` with `resolution` saying why (not found, resolved to another work, no
+answer, no identifier, an ISBN or URL this lookup does not resolve), and `checked_by`, `resolved_title`,
+`resolved_on`. A status another skill's lookup set (checked_by manuscript-reference-check or
+manuscript-integrity-check) is kept; one a seat, the referee or anyone else wrote is resolved again. Only the identifiers leave the
+machine.
 
 A finding that asks for what the field or the journal expects (replication, more samples, an external cohort, a
 standard analysis) says where that is written in `norm_source` (venue:, guideline:, module: or own:); without it
@@ -67,6 +77,9 @@ import typer
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 
+RESOLVER = "check_findings.py --resolve-prior"
+USER_AGENT = "manuscript-skills/1.0 (prior-work lookup for a simulated review; https://github.com/dna-seq/manuscript-skills)"
+
 
 SEATS = ("claims-novelty", "evidence-statistics", "reproducibility", "champion", "skeptic", "practitioner",
          "desk-editor", "software-methods", "genomics", "human-data-clinical", "ai-systems", "figures")
@@ -87,6 +100,11 @@ HAND_TO = ("manuscript-prose-edit", "manuscript-reference-check", "manuscript-re
 # paper already answers from these words, so they are kept exactly as written here.
 DEFENCE_OUTCOMES = ("premise not supported", "answered", "partly answered", "not answered")
 PRIOR_STATUS = ("verified", "unverified")
+# The fields with a closed set of values, and those values: the check refuses any other, and workspaces.py adjudicate
+# refuses them before it writes, from this same table.
+ENUM_FIELDS = (("severity", SEVERITIES), ("consequence", CONSEQUENCES), ("route", ROUTES), ("triage", TRIAGE),
+               ("verdict", VERDICTS), ("kind", KINDS), ("cost", COSTS), ("hand_to", HAND_TO), ("stage", STAGE_KEYS),
+               ("defence_outcome", DEFENCE_OUTCOMES))
 RECOMMENDATIONS = ("accept", "minor-revision", "major-revision", "reject")
 RECOMMENDATION_WORDS = {"accept": "accept", "minor-revision": "minor revision", "major-revision": "major revision",
                         "reject": "reject"}
@@ -390,9 +408,61 @@ _PRIOR_WORK_CUE = re.compile(
     r"predictors?|scores?|resources?|databases?)|has been (?:done|shown|published|reported)|"
     r"(?:is|are|was|were) not the first|first (?:tool|method|study|resource|database|score|to)\b|"
     r"missing (?:citations?|references?|comparisons?) (?:to|with))", re.IGNORECASE)
+# "Prior studies" that are the paper's own cited studies make no claim about other work: "these prior studies", "the
+# paper's prior work", or the phrase followed by the paper's citations ("prior studies (Kidd et al., Blything et al.)",
+# "prior work [12, 14]").
+_OWN_CITED_BEFORE = re.compile(r"\b(?:these|those|the cited|the paper's|the manuscript's|the authors'|its|their|our|"
+                               r"cited)\s+(?:own\s+)?$", re.IGNORECASE)
+_OWN_CITED_AFTER = re.compile(r"^\s*(?:\((?:[^()]*\bet al\.?|[^()]*\b(?:19|20)\d{2}\b|\s*\d+(?:\s*[-–,]\s*\d+)*\s*)"
+                              r"[^()]*\)|\[\s*[\d@][^\]]*\])")
+
+
+# The paper's own words, quoted in the concern ('similar to levels previously shown'): the authors citing earlier
+# work, not the referee saying the work was done before. A single quote opens only where no letter stands before it,
+# so an apostrophe (the paper's) opens none.
+_QUOTED = re.compile(r"\"[^\"]+\"|“[^”]+”|‘[^’]+’|(?<![\w’])'[^'\n]+?'(?![\w])")
+# The paper's words reported, not quoted: "The text says liver dysfunction was already described", "the authors
+# state that it has been shown". A turn after the report ("..., but it has been shown") is the referee's own.
+_REPORTED = re.compile(r"\b(?:the|this) (?:text|paper|manuscript|article|study|authors?|abstract|introduction|"
+                       r"discussion|results?|sentence|passage|legend|caption)\s+(?:(?:also|then|here|itself)\s+)?"
+                       r"(?:says?|states?|writes?|wrote|claims?|reports?|notes?|asserts?|argues?|suggests?|"
+                       r"describes?|presents?)\b|\baccording to the (?:authors|text|paper|manuscript)\b",
+                       re.IGNORECASE)
+_TURN = re.compile(r"\b(?:but|however|yet|although|though|whereas|while|in fact|actually)\b|;", re.IGNORECASE)
+
+
+def _papers_own_words(concern: str, m: re.Match[str]) -> bool:
+    """The cue at `m` stands inside a quotation of the paper, or inside a sentence that reports what the paper says."""
+    if any(q.start() <= m.start() and m.end() <= q.end() for q in _QUOTED.finditer(concern)):
+        return True
+    start = max(concern.rfind(". ", 0, m.start()), concern.rfind("? ", 0, m.start()), -1) + 1
+    before = concern[start:m.start()]
+    report = None
+    for report in _REPORTED.finditer(before):
+        pass
+    return report is not None and not _TURN.search(before[report.end():])
+
+
+def _prior_work_cue(concern: str) -> Optional[re.Match[str]]:
+    """The first words of the concern that claim something about other work; a mention of the paper's own cited
+    prior studies is none, and neither are the paper's own words quoted or reported ("previously shown")."""
+    for m in _PRIOR_WORK_CUE.finditer(concern):
+        if m.group(0).lower().startswith("prior ") and (_OWN_CITED_BEFORE.search(concern[:m.start()])
+                                                        or _OWN_CITED_AFTER.match(concern[m.end():])):
+            continue
+        if _papers_own_words(concern, m):
+            continue
+        return m
+    return None
+
+
 _IDENTIFIER = re.compile(
     r"^(?:(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?10\.\d{4,9}/\S+|PMID:?\s*\d{1,9}|\d{6,9}|"
     r"(?:arXiv:\s*)?\d{4}\.\d{4,5}(?:v\d+)?|https?://\S+|(?:ISBN:?\s*)?[\d-]{10,17}[\dX])$", re.IGNORECASE)
+# What a referee writes for an identifier it does not know; null (or no identifier) with status unverified says it.
+_PLACEHOLDER_ID = re.compile(r"^\s*(?:none(?: given| found| known)?|unknown|not (?:given|known|available|found)|n/?a|na|"
+                             r"tbd|todo|unavailable|null|nil|missing|-+|\?+|no (?:identifier|doi|id))\s*\.?\s*$",
+                             re.IGNORECASE)
 _LINTS = {
     "state-of-the-art": (re.compile(r"\bstate[- ]of[- ]the[- ]art\b|\bSOTA\b", re.IGNORECASE),
                          "The concern rests on the paper not being state of the art, which matters only if the "
@@ -596,9 +666,7 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
     if _nonempty_str(seat) and not _known_seat(seat):
         problems.append(f"The referee '{seat}' (seat) is not one of {_words_list(SEATS)}, or custom:<name>, "
                         "optionally followed by @<cli> for a seat on another model (skeptic@codex).")
-    for key, allowed in (("severity", SEVERITIES), ("consequence", CONSEQUENCES), ("route", ROUTES),
-                         ("triage", TRIAGE), ("verdict", VERDICTS), ("kind", KINDS), ("cost", COSTS),
-                         ("hand_to", HAND_TO), ("stage", STAGE_KEYS), ("defence_outcome", DEFENCE_OUTCOMES)):
+    for key, allowed in ENUM_FIELDS:
         _enum(f, key, allowed, problems)
 
     kind = f.get("kind", "present")
@@ -629,7 +697,7 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
 
     concern = f.get("concern") if isinstance(f.get("concern"), str) else ""
     prior = f.get("prior_work")
-    cue = _PRIOR_WORK_CUE.search(concern)
+    cue = _prior_work_cue(concern)
     needs_prior = bool(cue) or f.get("external_claim") is True
     # Say which words read as a claim about prior work, so the seat can reword them or set external_claim.
     read_as = f" (read from \"{cue.group(0)}\")" if cue else " (external_claim is true)"
@@ -644,7 +712,10 @@ def _check_finding(raw: Any, position: int, sources: Sources, adjudicated: bool)
             status, ident = entry.get("status"), entry.get("identifier")
             if status not in PRIOR_STATUS:
                 problems.append(f"Prior work {i} needs the status verified or unverified.")
-            if ident is not None and not (_nonempty_str(ident) and _IDENTIFIER.match(ident.strip())):
+            if isinstance(ident, str) and _PLACEHOLDER_ID.match(ident):
+                problems.append(f"Prior work {i} gives '{ident}' as its identifier. When the referee does not know "
+                                "the identifier, write identifier: null (or leave it out) with status: unverified.")
+            elif ident is not None and not (_nonempty_str(ident) and _IDENTIFIER.match(ident.strip())):
                 problems.append(f"Prior work {i} has the identifier '{ident}', which is not a DOI, PubMed ID, "
                                 f"arXiv id, ISBN or URL.")
             if status == "verified" and not _nonempty_str(ident):
@@ -1455,6 +1526,8 @@ def to_markdown(report: dict[str, Any]) -> str:
             if e.get("status") == "verified":
                 state = "Its identifier resolved to this work" + (
                     f" (checked by {e['checked_by']})." if _nonempty_str(e.get("checked_by")) else ".")
+            elif e.get("status") == "unverified" and _nonempty_str(e.get("resolution")):
+                state = f"Its identity is not confirmed: {e['resolution']}."
             elif e.get("status") == "unverified":
                 state = ("Its identity is not confirmed, because the identifier could not be resolved."
                          if _nonempty_str(ident) else "Its identity is not confirmed, because it has no identifier.")
@@ -1463,6 +1536,158 @@ def to_markdown(report: dict[str, Any]) -> str:
             lines.append(f"- **{fid}** names {named}. {state}")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
+
+
+# --- resolving the prior works the referees name (--resolve-prior) ---------------------------------------------
+
+_DOI = re.compile(r"^(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?(10\.\d{4,9}/\S+)$", re.IGNORECASE)
+_PMID = re.compile(r"^(?:PMID:?\s*)?(\d{1,9})$", re.IGNORECASE)
+_ARXIV = re.compile(r"^(?:arXiv:\s*|https?://arxiv\.org/abs/)?(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
+
+
+def identifier_kind(identifier: str) -> Optional[tuple[str, str]]:
+    """(doi | pmid | arxiv, value) for an identifier this lookup resolves; None for an ISBN, a URL or anything else."""
+    ident = identifier.strip().rstrip(".,;")
+    for kind, rx in (("doi", _DOI), ("arxiv", _ARXIV), ("pmid", _PMID)):
+        m = rx.match(ident)
+        if m:
+            return kind, m.group(1)
+    return None
+
+
+def _get(client: Any, url: str, **params: str) -> Any:
+    """One GET with two retries on a 429, a 5xx or a dropped connection; None when the service gives no answer."""
+    import time
+    import httpx
+    for attempt in range(3):
+        try:
+            r = client.get(url, params=params or None)
+        except httpx.HTTPError:
+            r = None
+        if r is not None and r.status_code != 429 and r.status_code < 500:
+            return r
+        time.sleep(2 ** attempt)
+    return None
+
+
+def lookup_work(kind: str, value: str, client: Any) -> dict[str, Any]:
+    """What a registry says about an identifier: {found: True, title, authors (family names), year, via},
+    {found: False, via} when it has no such record, or {found: None, via} when it did not answer."""
+    if kind == "doi":
+        r = _get(client, f"https://api.crossref.org/works/{value}")
+        if r is not None and r.status_code == 200:
+            m = r.json().get("message", {})
+            year = ((m.get("issued") or {}).get("date-parts") or [[None]])[0][0]
+            return {"found": True, "title": " ".join(m.get("title") or []), "year": year, "via": "Crossref",
+                    "authors": [a.get("family") or a.get("name") or "" for a in m.get("author") or []]}
+        d = _get(client, f"https://api.datacite.org/dois/{value}")
+        if d is not None and d.status_code == 200:
+            a = (d.json().get("data") or {}).get("attributes") or {}
+            return {"found": True, "title": " ".join(t.get("title", "") for t in a.get("titles") or []),
+                    "year": a.get("publicationYear"), "via": "DataCite",
+                    "authors": [c.get("familyName") or c.get("name") or "" for c in a.get("creators") or []]}
+        answered = r is not None and r.status_code == 404 and d is not None and d.status_code == 404
+        return {"found": False if answered else None, "via": "Crossref and DataCite"}
+    if kind == "pmid":
+        r = _get(client, "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi", db="pubmed", id=value,
+                 retmode="json")
+        if r is None or r.status_code != 200:
+            return {"found": None, "via": "PubMed"}
+        doc = (r.json().get("result") or {}).get(value) or {}
+        if not doc or doc.get("error"):
+            return {"found": False, "via": "PubMed"}
+        return {"found": True, "title": doc.get("title", ""), "year": (doc.get("pubdate") or "")[:4], "via": "PubMed",
+                "authors": [a.get("name", "").split(" ")[0] for a in doc.get("authors") or []]}
+    r = _get(client, "https://export.arxiv.org/api/query", id_list=value)
+    if r is None or r.status_code != 200:
+        return {"found": None, "via": "arXiv"}
+    entry = re.search(r"<entry>(.*?)</entry>", r.text, re.DOTALL)
+    title = re.search(r"<title>(.*?)</title>", entry.group(1), re.DOTALL) if entry else None
+    if not title or title.group(1).strip().lower() == "error":
+        return {"found": False, "via": "arXiv"}
+    published = re.search(r"<published>(\d{4})", entry.group(1))
+    return {"found": True, "title": " ".join(title.group(1).split()), "year": published.group(1) if published else None,
+            "via": "arXiv", "authors": [n.split()[-1] for n in re.findall(r"<name>(.*?)</name>", entry.group(1))]}
+
+
+def _fold(text: str) -> set[str]:
+    text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().casefold()
+    return set(re.findall(r"[a-z0-9]+", text))
+
+
+def names_the_work(citation: str, record: dict[str, Any]) -> bool:
+    """Does the citation name the work the identifier resolved to: one of its first three authors' family names, or
+    three of its title's longer words?"""
+    words = _fold(citation)
+    authors = [_fold(a) for a in (record.get("authors") or [])[:3] if a]
+    if any(a and a <= words for a in authors):
+        return True
+    title = {w for w in _fold(record.get("title") or "") if len(w) > 3}
+    return len(title & words) >= min(3, len(title)) and bool(title)
+
+
+# The skills whose own lookups resolve an identifier (manuscript-reference-check's checks, the integrity scan's
+# --online). A status they set is kept; any other checked_by (a seat, the referee, the coordinator, a note such as
+# "Manuscript reference only") records no lookup this check can rely on, and the identifier is resolved.
+LOOKUP_SKILLS = ("manuscript-reference-check", "manuscript-integrity-check")
+
+
+def looked_up_elsewhere(entry: dict[str, Any]) -> bool:
+    """A prior-work entry whose status another skill's lookup set: checked_by names that skill."""
+    by = entry.get("checked_by")
+    if not _nonempty_str(by) or by == RESOLVER or entry.get("status") not in PRIOR_STATUS:
+        return False
+    return bool(re.match(rf"^\s*(?:{'|'.join(map(re.escape, LOOKUP_SKILLS))})\b", by, re.IGNORECASE))
+
+
+def resolve_prior(data: Any, client: Any, today: Optional[str] = None) -> list[dict[str, Any]]:
+    """Resolve every prior work the findings name and write the outcome onto its entry (see the module's text).
+    Returns one line per entry: finding, citation, identifier, status, resolution."""
+    import datetime
+    today = today or datetime.date.today().isoformat()
+    raw = data.get("findings", []) if isinstance(data, dict) else data
+    seen: dict[tuple[str, str], dict[str, Any]] = {}
+    out: list[dict[str, Any]] = []
+    for f in raw if isinstance(raw, list) else []:
+        if not isinstance(f, dict) or not isinstance(f.get("prior_work"), list):
+            continue
+        for entry in f["prior_work"]:
+            if not isinstance(entry, dict):
+                continue
+            if looked_up_elsewhere(entry):
+                out.append({"finding": f.get("id"), "citation": entry.get("citation"), "identifier": entry.get("identifier"),
+                            "status": entry["status"], "resolution": f"kept: checked by {entry['checked_by']}"})
+                continue
+            ident = entry.get("identifier")
+            kind = identifier_kind(ident) if _nonempty_str(ident) else None
+            if kind is None:
+                status = "unverified"
+                resolution = ("no identifier" if not _nonempty_str(ident) else
+                              "an identifier this lookup does not resolve (an ISBN or a URL): check it by hand")
+                record: dict[str, Any] = {}
+            else:
+                if kind not in seen:
+                    seen[kind] = lookup_work(*kind, client)
+                record = seen[kind]
+                if record["found"] is None:
+                    status, resolution = "unverified", f"no answer from {record['via']}; run it again"
+                elif not record["found"]:
+                    status, resolution = "unverified", f"not found in {record['via']}"
+                elif names_the_work(str(entry.get("citation") or ""), record):
+                    status, resolution = "verified", f"resolved in {record['via']}"
+                else:
+                    status = "unverified"
+                    resolution = (f"resolved in {record['via']} to another work than the citation names: "
+                                  f"\"{record.get('title') or 'no title'}\"")
+            entry["status"], entry["resolution"] = status, resolution
+            entry["checked_by"], entry["resolved_on"] = RESOLVER, today
+            if record.get("found"):
+                entry["resolved_title"] = record.get("title")
+            else:
+                entry.pop("resolved_title", None)
+            out.append({"finding": f.get("id"), "citation": entry.get("citation"), "identifier": ident,
+                        "status": status, "resolution": resolution})
+    return out
 
 
 def _criteria_files(given: list[str], data: Any) -> dict[str, str]:
@@ -1499,6 +1724,9 @@ def main(
                         "(repeatable); a bare PATH when the file has one seat's findings")] = None,
     venue: Annotated[Optional[Path], typer.Option("--venue", exists=True, dir_okay=False,
                      help="The referees' venue.md: a norm_source starting venue: must quote it")] = None,
+    resolve_prior_works: Annotated[bool, typer.Option("--resolve-prior", help="Online: resolve each named prior "
+                                   "work's identifier (Crossref/DataCite, PubMed, arXiv) and write its status into "
+                                   "the findings file before checking")] = False,
 ) -> None:
     """Check findings against the contract and the manuscript; list failures as not yet findings."""
     try:
@@ -1506,6 +1734,15 @@ def main(
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         typer.echo(f"{findings.name}: malformed JSON: {exc}", err=True)
         raise typer.Exit(code=2)
+    if resolve_prior_works:
+        import httpx
+        with httpx.Client(timeout=httpx.Timeout(20, read=60), follow_redirects=True,
+                          headers={"User-Agent": USER_AGENT}) as client:
+            resolved = resolve_prior(data, client)
+        findings.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        for line in resolved:
+            typer.echo(f"{line['finding']}: {line['citation']} ({line['identifier'] or 'no identifier'}): "
+                       f"{line['status']}, {line['resolution']}", err=True)
     try:
         written = _criteria_files(criteria or [], data)
         report = check(data, manuscript, supplement, adjudicated, written or None, venue)

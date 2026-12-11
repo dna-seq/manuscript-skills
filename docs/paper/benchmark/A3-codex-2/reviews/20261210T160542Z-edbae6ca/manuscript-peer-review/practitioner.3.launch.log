@@ -1,0 +1,5 @@
+Codex CLI (codex/gpt-6.2-sol): answered in 22.3 s
+Isolation: writes limited to the copy by the CLI; reads only by the brief's instruction; the authors' own instructions, memory and plugins left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state).
+Answer: reviews/20261210T160542Z-edbae6ca/manuscript-peer-review/seats/practitioner.3/seat-answer.md
+Record: reviews/20261210T160542Z-edbae6ca/manuscript-peer-review/seats/practitioner.3/seat-run.json
+Seat finished: answered (practitioner.3)

@@ -1,0 +1,75 @@
+findings:
+- id: RP-1
+  category: Methods and reproducibility
+  section: Training and Inference (131), Evaluation (45)
+  quote: Each algorithm is run 3 times on different folds for each dataset.
+  summary: Fold membership and the independent acquisition unit are missing
+  detail: The text reports shared validation and test folds but does not name specimen or volume IDs, fold sizes, overlap between fields from the same specimen, or split seeds. Independence of the held-out volumes cannot be assessed from crop counts or the 1,543 cell count.
+  action: Publish train, validation and test manifests by biological specimen and stack for each run, together with the grouping rule, selection procedure and seeds.
+  severity: major
+  stage: now
+- id: RP-2
+  category: Numbers and statistics
+  section: Evaluation (45), Figure 2 caption (37), Table 2 caption (51)
+  quote: MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.
+  summary: Object matching and score aggregation are under-specified
+  detail: This formula defines a detection Jaccard score after matching predicted and reference objects at a fixed voxel-overlap threshold. It does not specify one-to-one assignment, ties, handling of ignored or empty fields, pooling across volumes or the order of folding and threshold averages. Per-image SD is not uncertainty on the paired method difference.
+  action: Define masks, matching and aggregation, publish paired scores by volume and fold, and label the fixed-threshold and threshold-averaged metrics clearly.
+  severity: major
+  stage: now
+- id: RP-3
+  category: Methods and reproducibility
+  section: Results (49–55), Training and Inference (131–133)
+  quote: The baseline methods were trained with their recommended settings (supplementary Material).
+  summary: Exact baseline modes and tuning budgets are unavailable in the supplied materials
+  detail: Platy-CBG uses zero-shot Cellpose-SAM after fine-tuning failed. Penumbria reports a 300-iteration validation search. The supplied manuscript does not give per-dataset baseline versions, weights, validation budgets, resampling, StarDist ray and scale settings or Cellpose 3D assembly parameters.
+  action: Include a per-arm configuration table and identify the script or manifest behind each reported score.
+  severity: major
+  stage: now
+- id: RP-4
+  category: Reporting and availability
+  section: Data availability (141), Evaluation (41)
+  quote: 6 annotated images of confocal h2bgcamp neurons in zebrafish.
+  summary: The new dataset has no retrievable identifier and existing datasets lack release identifiers
+  detail: The availability section names the zebrafish contents but provides no locator or terms. The evaluation cites studies associated with the other datasets, without listing the exact image and mask versions, derived labels or split manifests.
+  action: Provide stable links with versions, image/label IDs, train and test splits and reuse terms for each dataset. Reconcile the six-image release statement with the seven-volume benchmark description.
+  severity: major
+  stage: now
+- id: RP-5
+  category: Methods and reproducibility
+  section: Data preprocessing (95), Abstract (5)
+  quote: our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy
+  summary: New image annotations lack a provenance and reference-quality description
+  detail: The text names confocal microscopy, count and density but gives no specimen count, acquisition and voxel metadata, annotation protocol, borderline rules or quality-control procedure. Those details determine whether the reference represents nuclei or whole cells, and which errors the reported overlap can distinguish.
+  action: Report the biological and imaging units, exact annotation target, voxel dimensions, labeling and quality-control protocol, and inclusion and exclusion rules.
+  severity: major
+  stage: now
+- id: RP-6
+  category: Reporting and availability
+  section: Code availability (151)
+  quote: under a non-commercial license.
+  summary: The benchmark code and configuration lack an immutable release pointer
+  detail: The paper identifies a repository and describes its license in general terms, but gives no exact release, dependency record, trained weights or archived benchmark commands, and no separate code, data and weights terms.
+  action: Cite the benchmark commit or tag and archive the environment, configuration, trained weights and reproduction instructions with their reuse terms.
+  severity: minor
+  stage: final
+not_checked:
+- check: Availability and contents of code, data and supplement
+  why: The blind benchmark permits local files and cited-reference registry checks. The code, dataset and supplement were not supplied locally.
+  leaves_open: Whether named links resolve, whether more detail appears in the supplement and whether the code reproduces figures.
+- check: Live eLife checklist
+  why: The blind protocol excluded eLife sites.
+  leaves_open: The current reporting form and which submission requirements apply.
+answers:
+- id: PR-10
+  from: manuscript-peer-review
+  answer: proposed
+  records: [RP-1]
+- id: PR-11
+  from: manuscript-peer-review
+  answer: proposed
+  records: [RP-2]
+- id: PR-12
+  from: manuscript-peer-review
+  answer: proposed
+  records: [RP-4]

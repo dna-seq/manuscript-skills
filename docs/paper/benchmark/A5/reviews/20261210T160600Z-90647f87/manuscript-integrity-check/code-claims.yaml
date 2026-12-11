@@ -1,0 +1,53 @@
+# Claims paper.md makes about its own software, each checked against the public repository
+# https://github.com/FuLab-ZhaoSun/dbGIST (shallow clone of its default branch, commit ba7ad3cc, read 2026-12-10;
+# snapshot without .git and public/ in code/dbGIST). The live site https://www.dbgist.com answered HTTP 530 on
+# 2026-12-10, so nothing could be checked against the running service.
+claims:
+  - id: CC1
+    claim: "Key code components are hosted on GitHub ([https://github.com/FuLab-ZhaoSun/dbGIST](https://github.com/FuLab-ZhaoSun/dbGIST))."
+    where: "Data availability: the code behind the platform and its analyses"
+    kind: availability
+    verdict: differs
+    evidence:
+      - path: package.json
+        line: 16
+        quote: '"react": "18.3.0",'
+    why: "The repository's only manifest is the React front end's package.json (React, Vite, axios); there is no R, Node.js/Express, preprocessing, Seurat, survival, enrichment, deconvolution or drug-prediction code, and no API server. None of the code behind any number or figure in the paper is public."
+  - id: CC2
+    claim: "dbGIST is implemented as a modular web resource in which a React and TypeScript front end communicates through a Nginx reverse proxy with a Node.js and Express service layer and multiple independent R Shiny analysis modules."
+    where: "Section 4.4: the platform's architecture"
+    kind: behaviour
+    verdict: not-settled
+    why: "Only the React/TypeScript front end is in the repository. It opens the analysis modules as R Shiny apps at a fixed address (Home.tsx line 260: http://117.72.75.45:4964/ with AI, :4966 without), so the Shiny part is consistent, but the Express layer, the Nginx configuration and the Shiny apps themselves are not public."
+  - id: CC3
+    claim: "(d) AI interpretation switch that enables automatic explanation of bioinformatics results on the current page."
+    where: "Figure 2A legend (d): the AI interpretation switch on the home page"
+    kind: behaviour
+    verdict: matches
+    evidence:
+      - path: src/pages/Home.tsx
+        line: 260
+        quote: "const url = aiEnabled ? 'http://117.72.75.45:4964/' : 'http://117.72.75.45:4966/';"
+    why: "The switch exists: it chooses between two separate Shiny apps, one with AI and one without. What the AI app sends to the model, and how it explains a result, is inside the Shiny app, which is not public."
+  - id: CC4
+    claim: "The platform also includes an optional AI-assisted interpretation layer that provides narrative explanation and guided query support without altering the underlying statistical results."
+    where: "Section 4.4: the LLM interpretation layer and its inputs"
+    kind: behaviour
+    verdict: not-settled
+    why: "The front end's chat on the analysis page sends a screenshot of the chart to the chat service with a fixed prompt that also asks for 'possible clinical applications' (FloatingChat.tsx line 225); the model, its version, the system prompt and the server are not in the repository, and the paper names none of them. That the layer cannot alter results is plausible from this design (it receives an image), but the AI Shiny apps are separate builds (CC3) and could not be read."
+  - id: CC5
+    claim: "In parallel, the platform provides downloadable visualization outputs and structured result data, and public API endpoints expose selected analysis results and visualization-ready data for external workflow integration."
+    where: "Section 2.1.2: the public API"
+    kind: availability
+    verdict: not-settled
+    why: "The repository's README documents an HTTP API at https://www.dbgist.com/api/v1 (README line 27) with health, features/check and summary endpoints, but no API code is public and the endpoint answered HTTP 530 on 2026-12-10, so neither the endpoints nor what they return could be checked. The paper itself gives no endpoint, schema or documentation link."
+  - id: CC6
+    claim: "More importantly, it provides real-time, dialogue-based troubleshooting, effectively guiding users with limited computational expertise through the analytical workflow."
+    where: "Discussion: the chat assistant on the analysis pages"
+    kind: behaviour
+    verdict: differs
+    evidence:
+      - path: src/components/FloatingChat.tsx
+        line: 229
+        quote: "const response = await fetch('http://localhost:8000/api/chat', {"
+    why: "The floating chat shown beside the analysis modules (GistDatabase.tsx line 40) sends every request to http://localhost:8000/api/chat, that is to the user's own computer, in the published code; the home-page chat (MiniChat.tsx line 49) uses the relative /api/chat. As published, the chat on the analysis page cannot reach the service from a user's browser unless the deployed build differs from the repository."

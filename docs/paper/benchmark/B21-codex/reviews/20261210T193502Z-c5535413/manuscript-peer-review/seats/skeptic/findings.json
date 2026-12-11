@@ -1,0 +1,307 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "criterion": "C1",
+      "location": "Abstract, Results",
+      "quote": "The continuation rate from GnRHa to GAHT was 97%.",
+      "concern": "The headline percentage is 98 of 101 patients who had reached age 16 by study close, with two starts documented outside OUS. The full GnRHa group was 135, and reaching 16 by the cutoff says little about how long each patient had an opportunity to start GAHT.",
+      "claim": "The abstract’s 97% progression from GnRHa to GAHT.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Give 98/101, the age and cutoff restriction, and the inclusion of two known outside starts in the abstract. A claim about eventual progression in the entire GnRHa group needs follow-up or a time-to-initiation analysis with age eligibility and censoring made explicit. The Results distinguish OUS starts and two documented outside starts. They report no independent verification of the 98 unique starts or of treatment status among the remaining eligible patients. For an estimate of actual uptake, reconcile these records against dispensing or treatment records where available and show any unresolved statuses.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "group": "GnRHa-to-GAHT interpretation"
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Discussion, paragraph on continuation from GnRHa to GAHT",
+      "quote": "However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead of contributing to open exploration during the critical developmental period of adolescence.",
+      "concern": "Even with complete outcome capture, the high continuation fraction could reflect selection into GnRHa of young people with persistent incongruence or an existing intention to pursue GAHT. GAHT initiation also measures a treatment decision, which cannot distinguish persistence of identity from consolidation of identity by GnRHa.",
+      "claim": "The Discussion’s interpretation of high progression as potentially reflecting an effect of GnRHa on identity.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Limit the interpretation to recorded treatment progression. To test consolidation, the first comparison would be similarly eligible patients with comparable baseline persistence and treatment intentions who did and did not receive GnRHa, with identity measured over time.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "module: Causal language from associations — Are confounding, selection into the cohort, reverse causation and survival bias considered for the headline association?",
+      "group": "GnRHa-to-GAHT interpretation"
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT), final two sentences",
+      "quote": "Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "concern": "The preceding sentence uses 783 as the denominator for 143 outside initiations, while this sentence specifies inclusion of the 103 subsequently treated at OUS. As written, it is unclear whether the other 40 were counted and whether 783 describes OUS initiations, OUS-managed treatment, or all known starts.",
+      "claim": "The headline estimate that 783/1258 (62.2%) initiated GAHT and the source population for the discontinuation analysis.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Reconcile the 783 from unique patients grouped by initiation location and subsequent OUS care, explicitly state the disposition of the 40, and use the reconciled population and label in the abstract, treatment tables, and discontinuation analysis.",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "criterion": [
+        "C1",
+        "C7"
+      ],
+      "location": "Discussion, paragraph on GAHT eligibility, and Tables 1–3",
+      "quote": "Among those who were 16 years or older at the end of data collection and therefore potentially eligible for gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI.",
+      "concern": "This uses the entire GAHT numerator with an age-restricted denominator. Table 2 shows 64 starts before age 16, so the numerator needs explicit verification against age at study close, and Table 1 labels the denominator >16 while the prose says 16 years or older.",
+      "claim": "The 66.9% GAHT proportion among age-eligible referrals and the analogous eligibility-restricted per-referral-year proportions.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Use one stated age-at-cutoff rule and verify that each tabulated numerator contains only patients meeting that rule. Correct the counts or the age labels as necessary and keep early starts visible.",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Abstract, Results, and Results, Detransition",
+      "quote": "Eighteen AFAB detransitioned after initiated GAHT, eleven due to a cessation of transgender identity.",
+      "concern": "Differential contact after GAHT can create an all-AFAB pattern even if discontinuation occurs in both groups. The paper describes adult-team supplementation and acknowledges loss to follow-up, but reports no comparison of ascertainment by group or independent check for stops after discharge.",
+      "claim": "The abstract’s all-AFAB pattern and the 18/783 discontinuation figure as estimates of what happened among GAHT recipients.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "First compare observable follow-up after GAHT and the proportion with verifiable status by AFAB/AMAB, alongside group-specific counts and time since initiation. Independent prescribing records could check ascertainment of stopping if available, although identity would still require documentation. A chart-documented count with unknown status beyond observed care is a viable narrower claim.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "kind": "absence",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting and Outcomes (Detransition)",
+        "Results, Detransition",
+        "Discussion, detransition paragraph and Strengths and limitations"
+      ],
+      "norm_source": "own: The all-AFAB pattern could arise from a difference in the chance of recording a stop. Follow-up by group is the direct check within the existing cohort."
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Discussion, paragraph on detransition",
+      "quote": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.",
+      "concern": "This is the sentence I would quote in a rejection letter. The adjoining one-in-ten figure pools all documented GAHT stops, including people who continued to identify as transgender, and a single peak in small treatment-year groups with unequal observation windows does not establish an increase in reidentification.",
+      "claim": "A possible emerging increase in reidentification with birth-assigned sex, inferred from the 2018 cohort peak.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Remove the inference of an increase and identify the 2018 figure explicitly as six recorded GAHT discontinuations of either category among 59 AFAB starters. To retain a trend claim, show verified identity outcomes separately at comparable time since initiation by treatment year and report their uncertainty. Give reasons for stopping, identity outcomes, and calendar patterns their own paragraphs, with each interpretation next to its supporting result.",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Participants and Methods, Outcomes, Detransition",
+      "quote": "All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition",
+      "concern": "Entry to the analysis was a recorded GAHT stop. The two-category assignment can turn a pause or the absence of a documented identity into a positive classification, and the paper reports no detransition-specific check for restart, ambiguous identity, or concordance of the coding of the eleven core cases.",
+      "claim": "The claim that eleven patients stopped in connection with cessation of transgender identity and seven had a different form of detransition.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "For all 18 cases, verify the recorded stop, whether it was temporary or followed by restart, and whether the chart explicitly supports the stated identity category and reason. Describe how disagreements and unknown identity were handled. With incomplete records, report only the substantiated chart categories and leave indeterminate cases visible.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "kind": "absence",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Outcomes and Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph"
+      ],
+      "norm_source": "own: The distinction between a medication stop and a change of identity bears directly on a headline count."
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Discussion, paragraph on the Norwegian and Dutch GnRHa proportions",
+      "quote": "The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.",
+      "concern": "The Norwegian percentage includes all referrals, whereas the Dutch comparator is described as young people visiting a clinic. Nonattendance alone is too small to account for the difference, but differences in age, pubertal stage and eligibility at entry could generate large differences even under similar prescribing practices.",
+      "claim": "The interpretation of 10.7% in Norway versus 63% in the Dutch study as evidence of different clinical approaches.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "First compare clinic attendees eligible for GnRHa under comparable definitions, entry ages or stages and observation periods. If the necessary information is unavailable, show the study-specific proportions with their denominators and remove the inference about relative clinical caution.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A difference in prescribing practice requires reasonably comparable opportunities to receive a prescription."
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Abstract, Results, and Table 1",
+      "quote": "Puberty suppression with gonadotropin‐releasing hormone agonists (GnRHa) was initiated among 135/1258 (10.7%), significantly more persons assigned male gender at birth (AMAB) than AFAB",
+      "concern": "The birth-assigned-group contrasts are crude referral-cohort comparisons. Different age, pubertal stage and calendar-year mixes can generate the observed differences in GnRHa and GAHT receipt through unequal opportunity to receive either treatment, without the clinical or developmental mechanisms proposed in the Discussion.",
+      "claim": "Higher GnRHa use among AMAB and higher GAHT use among AFAB, particularly the Discussion’s explanations of these contrasts.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Show the two group contrasts on a comparable age, eligibility and referral-period basis with a common observation horizon, using pubertal stage where recorded. Alternatively, keep the crude fractions explicitly descriptive and remove explanations that require comparable eligibility or measurements of preference.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "module: Causal language from associations — Are confounding, selection into the cohort, reverse causation and survival bias considered for the headline association?"
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "criterion": "C1",
+      "location": "Discussion, paragraph on treatment by referral year, and Table 3",
+      "quote": "We found a reduction in the use of GnRHa in recent years.",
+      "concern": "Table 3 compares referral cohorts under a common closing date, so patients in different rows have different time to start GnRHa and may have different age or pubertal-stage distributions. The prose acknowledges the follow-up issue for GAHT, but interprets GnRHa differences as a practice change without the corresponding check.",
+      "claim": "The decline in recent GnRHa use and its attribution to more restrained practice.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "First compare GnRHa initiation within a common interval after referral across the selected cohorts and within comparable age or pubertal-stage groups. With the published analysis, describe the differences as observed proportions by cohort through 2023 and remove the practice-change attribution.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A common observation window is needed to distinguish a change in treatment uptake from a change in time available for treatment."
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Abstract, Results, and Discussion, opening paragraph",
+      "quote": "Discharge rate from NCGI without gender‐affirming medical treatment among those who attended at least one appointment, was 264/1198 (22.0%).",
+      "concern": "The Results define a clinic discharge category based on treatment at the NCGI. The abstract drops that treatment-location qualification, so the 22% can be read as a count of patients who never received treatment, even though care elsewhere was captured only when documented at OUS.",
+      "claim": "The abstract’s proportion discharged without gender-affirming medical treatment.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Use the Results’ clinic-specific discharge definition consistently and retain the denominator of attendees. For a claim of no treatment anywhere, confirm external treatment status for the discharged group, including those no longer in OUS care.",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Figure 1, no panel designation, and Discussion, paragraph on pretreatment desistance",
+      "quote": "Desisting of transgender identity before initiating any gender‐affirming medical treatment was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI, as illustrated in Figure 1.",
+      "concern": "The whole attendee group includes people whose identity after discharge may be unknown, and the Methods retain only the last recorded trajectory after re-referral. A low rate of documented desistance can therefore reflect incomplete observation or the final-state coding rule, while the Discussion treats the result as high persistence and speculates about social transition.",
+      "claim": "The 5.2% pretreatment desistance figure as evidence of high persistence in this cohort.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Define the record evidence required to code pretreatment desistance and show how unknown status and re-referrals contributed to the count. If complete identity follow-up is unavailable, retain the explicitly chart-documented fraction and remove the persistence inference and the implied comparison by social transition.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "kind": "absence",
+      "looked_in": [
+        "Participants and Methods, Outcomes",
+        "Figure 1 legend and the Discussion sentence citing it (image not supplied)",
+        "Results, Participants and treatment trajectories",
+        "Discussion, pretreatment desistance paragraph"
+      ],
+      "norm_source": "own: Estimating persistence requires knowing which patients actually had subsequent identity status observed."
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Abstract, Aim and Results, and Results, Mortality",
+      "quote": "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%).",
+      "concern": "The registry linkage supports a death count, but dividing by all referrals over a common study closing date yields a crude proportion over varying observation times. Calling it a rate makes it easy to read the juxtaposed Finnish percentage as a directly comparable mortality benchmark.",
+      "claim": "The headline 0.9% mortality rate and its interpretation alongside the Finnish mortality estimate.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Label 11/1258 as the observed proportion deceased by the cutoff across the referral cohort. For comparison, give person-time or cumulative mortality at a specified follow-up horizon and use a comparable time origin and population.",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Conclusion",
+      "quote": "Our findings highlight the necessity for long‐term follow‐up and support of people referred to gender clinics.",
+      "concern": "The trajectories show that recorded care can extend into adulthood, but the study did not compare outcomes under different follow-up or support strategies. Necessity of follow-up and support across referrals therefore goes beyond what the service data establish.",
+      "claim": "The concluding claim that the observed trajectories demonstrate the necessity of long-term follow-up and support.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "State that some recorded treatment starts and care transitions occurred in adulthood, and connect follow-up to the ability to describe those longer trajectories. Retaining a claim about the benefit or necessary duration of a follow-up programme would require comparative patient outcomes.",
+      "route": "fixable-in-text",
+      "cost": "text"
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Abstract, Results, and Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+      "quote": "Twenty‐five persons started GnRHa treatment at locations other than OUS before a referral to the NCGI, and nine of them had the treatment continued by an endocrinologist at OUS and are included in the total number of persons treated, *N* = 135.",
+      "concern": "The abstract describes 135 initiations, but the Results count some patients who initiated elsewhere and were subsequently managed at OUS while excluding other known outside starts. The 10.7% therefore represents a service-defined measure whose label matters for interpreting treatment uptake.",
+      "claim": "The abstract’s 135/1258 (10.7%) GnRHa initiation estimate.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Define the 135 as NCGI-managed treatment if that is the inclusion rule, and show how many began at OUS and how many began elsewhere. Use that definition when describing the overall fraction, and identify any separately reported measure of known treatment outside the service.",
+      "route": "fixable-in-text",
+      "cost": "text"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Introduction, final paragraph",
+      "quote": "Professional discussions on the treatment approach for children and adolescents with GI would benefit from reports on trajectories across different gender clinics.",
+      "note": "The clinical debate and scarcity of clinic-level trajectory reports motivate a clearly stated Norwegian descriptive contribution. The final paragraph gives concrete outcomes and the referral and observation periods."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Participants and Methods, Participants",
+      "quote": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not.",
+      "note": "Registry coverage starts with referral, which supports the service-level descriptive question and makes it possible to give a separate denominator for clinic attendance."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Participants and Methods, Outcomes",
+      "quote": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered.",
+      "note": "Mortality ascertainment uses a population register and its limitation is explicit."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT)",
+      "quote": "Among 469/783 (60.0%) using GAHT, treatment was initiated at the age of 18 years or older when attending the adult gender team, even though they were originally referred before the age of 18.",
+      "note": "By quantifying adult starts, the Results make the childhood-referral design and the age at treatment distinguishable."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+      "quote": "Of those eligible for GAHT per referral year, there are fluctuations in the proportions, but due to shorter follow‐up time among those referred in recent years, one cannot interpret these numbers.",
+      "note": "The Results explicitly identify the follow-up limitation for GAHT comparisons across referral years."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Detransition",
+      "quote": "Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns.",
+      "note": "The breakdown lets readers distinguish the recorded reasons for stopping and see that the aggregate includes different outcomes."
+    }
+  ],
+  "report": {
+    "seat": "skeptic",
+    "summary": "This retrospective chart-based cohort describes recorded treatment, discontinuation and deaths among 1,258 people referred to Norway’s National Center for Gender Incongruence before age 18, with records reviewed through 2023. It answers a clear service-level question and shows that recorded treatment often began in adulthood, but the headline hormone-treatment and continuation figures need explicit, reconciled denominators. The records support a count of documented stops and reasons where known, while claims about identity persistence or an emerging increase in reidentification depend on follow-up and classification that the paper does not establish. The paper could make a credible descriptive contribution with those counts verified and its conclusions kept within the observed care pathways.",
+    "recommendations": [
+      {
+        "venue": "Acta Paediatrica",
+        "recommendation": "major-revision",
+        "reason": "The Regular Article needs a reconciled accounting of who received treatment and who contributed to the continuation and discontinuation denominators. A descriptive revision could retain the verified counts and qualify the chart-based ascertainment, time comparisons and implications for follow-up.",
+        "rests_on": [
+          "SK-1",
+          "SK-3",
+          "SK-4",
+          "SK-5",
+          "SK-6",
+          "SK-7",
+          "SK-10",
+          "SK-14",
+          "SK-15"
+        ]
+      }
+    ]
+  }
+}

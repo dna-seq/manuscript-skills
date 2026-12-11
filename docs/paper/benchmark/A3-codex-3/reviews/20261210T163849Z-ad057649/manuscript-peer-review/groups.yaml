@@ -1,0 +1,94 @@
+comparison setup:
+  findings: [SW-1, FP-3, SK-6]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: reanalysis
+fold independence:
+  findings: [SK-2]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: reanalysis
+score interpretation:
+  findings: [SW-2]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: text
+routing attribution:
+  findings: [SW-3, SK-4]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: reanalysis
+optical mechanism:
+  findings: [SK-3]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: new-data
+comparative scope:
+  findings: [SK-1, FP-6]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: new-data
+native comparator:
+  findings: [FP-2]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: reanalysis
+reference annotation:
+  findings: [FP-4]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: text
+practical cost:
+  findings: [SW-4, FP-1]
+  severity: major
+  triage: substance
+  stage: now
+  route: author-required
+  cost: reanalysis
+operating point:
+  findings: [FP-5]
+  severity: optional
+  triage: substance
+  stage: now
+  route: author-required
+  cost: reanalysis
+GPU path:
+  findings: [SW-5]
+  severity: major
+  triage: misread-risk
+  stage: writing
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+boundary uses:
+  findings: [SK-5]
+  severity: major
+  triage: substance
+  stage: writing
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+benchmark release:
+  findings: [SW-6]
+  severity: optional
+  triage: substance
+  stage: final
+  route: author-required
+  hand_to: manuscript-reporting-check
+  cost: text

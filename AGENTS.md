@@ -403,6 +403,58 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   reads each source into the cache and says which file holds its text, before any passage is copied (R14). guard.py's
   `--summary` shows a raised claim beside a body sentence only when one is about the same thing, else says none
   does (`body_sentence: null`; the dashboard's ladder tooltip too) (R6). Tests: `tests/test_rm7.py`.
+- **What the benchmark runs taught (0.80.0, RM8).** Blind runs on eLife reviewed preprints, scored against the
+  real referees (`docs/paper/benchmark/*/score.md`, misses sorted into taste, field knowledge and gaps in
+  `misses.md`, each run's `retro/`). The default panel is now the main seat, the skeptic and the **practitioner**, a
+  scientist of the paper's own field (prefix FP); the champion moved to the five-seat panel (D10). Seats have no
+  network, so `workspaces.py literature` searches Europe PMC on the paper's topic first (leaving out the paper and any
+  text about it) and `seats --literature practitioner=FILE` puts it in that seat's workspace only. The seats ask
+  general questions drawn from the misses (the setup of each compared method, an untested difference between groups,
+  an unreplicated follow-up, an explanation tested on every case of its cause, confounding in every analysis, what a
+  new metric adds, a material of the experiment as a confound, one name for two things). Scripts: `stage_findings.py`
+  checks before writing and `add` appends one finding at a time (several items files allowed); `support.py` falls
+  back to NCBI's PMC service, fetches concurrently within a per-source budget and unescapes entities;
+  `sample_claims.py --all`; `workspaces.py adjudicate` refuses bad values, `--draft-decisions`, `--reference`
+  (reference-check findings on a concern's sentence); `check_findings.py --resolve-prior`; `scan.py --online`
+  concurrent with `--retry-unanswered`, uniform reference styles said once, DataCite records out of the retraction
+  check; `models.py` shows a child CLI's error and gives a Codex seat its own `CODEX_HOME`, so seats start inside
+  Codex's sandbox; `merge` strips `.2`/`@codex`; smaller false alarms in `number_check.py`, `section_roles.py`,
+  `check_availability.py`, `style_profile.py`, `guard.py --summary`. Skill texts carry no history (D8); retro fixes
+  cover the class of mistake (D9). Tests: `tests/test_benchmark_runs.py` and the scripts' own test files.
+- **Independent referees in Codex, and the A5 run's fixes (0.81.0, RM8).** `models.py run --expect FILE` fails a
+  seat that answers but writes none of its files; inside a Codex session (`CODEX_THREAD_ID`) a Codex seat starts
+  with no sandbox of its own (Codex cannot nest its bubblewrap sandbox; the outer one confines writes, and
+  `seat-run.json` says so in `write_isolation`); a usage or rate limit is status `limited` (exit 4) with the CLI's
+  reset time. `runs.py exec` records its PID namespace and counts a command from another namespace as running.
+  `workspaces.py`: a finding dropped before the defence stays dropped; refusals list allowed values (cost: text,
+  reanalysis, new-data, unknown). `manuscript-reference-check/scripts/skeptic.py build|apply` (the reference
+  skeptic's workspace and brief), outcome counts in `support.py`, value lists no citations in `sample_claims.py`.
+  `check_availability.py` `own-data-unlocated`; `scan.py` lists uncited reference entries and citations the list
+  lacks; `guard.py --summary` `no_result` (a summary claim only descriptions support). Seats ask whether a
+  resource's own product is archived apart from its web service and what every score means and which way is better.
+  Codex install: `codex plugin marketplace add <repo>` then `codex plugin add manuscript-skills@manuscript-skills`.
+- **The first retraction case's fixes (0.82.0, RM8).** From B1, a paper retracted for statistical errors whose six
+  reasons the run caught blind (`docs/paper/benchmark/B1/`). `number_check.py` reads F with df split by a space or
+  semicolon, recomputes r's p from the n of its sentence, paragraph or table, and lists a named sample given two sizes
+  (`named-sample`). `scan.py --md` opens with "What needs action" and moves per-entry lists to `STEM.references.md`.
+  `support.py`'s per-source budget counts only its own requests. `workspaces.py defender` replaces other findings' ids
+  in the defender's copy (`replaced_ids`). `stage_findings.py answer` answers a hand-off to a finished stage.
+  `guard.py --summary` `missed_threshold`. `check_availability.py` own-data-unlocated covers norms and reference
+  datasets offered for use. `check_findings.py` reads "these prior studies" as no novelty claim. The evidence seat asks
+  about claims resting on tests that missed their threshold and repeated measures counted as independent. The
+  benchmark's `pmc_to_md.py` reads PubMed Central with every mark of a retraction left out.
+- **Codex runs read-only, and the retraction cases' last defects (0.83.0, RM9).** A cross-skill script path is written
+  from the skill's own folder (`../manuscript-X/scripts/...`); one joined to `scripts/` names no file, and uv then
+  falls back to the plugin's pyproject and tries to change its read-only `.venv`. `runs.py exec` refuses a `--script`
+  file that does not exist (`missing_script`) and names the path meant; a test checks every documented `uv run` in
+  skills/**/*.md. `scan.py` counts a structured Abstract's every part; `guard.py --summary` leaves out lines that
+  only spell out abbreviations; `check_findings.py --resolve-prior` keeps a status only when a lookup skill set it.
+- **The B22 runs' defects (0.84.0, RM10).** `workspaces.py literature --until` (default: the latest date the paper
+  states near its top, else its newest cited year), so the practitioner gets no work the paper could not cite.
+  `scan.py --online` reads initials of non-inverted later authors right ("Fuchs, S. A., I. F. Schene, G. Kok") and never
+  offers a registry's full list for a shortened entry. `support.py` counts a JATS answer as full text only with a body
+  over 200 words. `check_findings.py` reads the paper's own "previously shown", quoted or reported, as no prior-work
+  claim of the referee's.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

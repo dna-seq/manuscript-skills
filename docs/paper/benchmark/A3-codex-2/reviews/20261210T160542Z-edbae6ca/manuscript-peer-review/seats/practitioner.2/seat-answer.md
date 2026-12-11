@@ -1,0 +1,1 @@
+The workspace shell failed before it could open `venue.md` because its socket directory failed a permissions check. I stopped before opening the manuscript to preserve the required review order. I did not create `criteria.md` or `findings.json`. The review can resume once workspace file access is restored.

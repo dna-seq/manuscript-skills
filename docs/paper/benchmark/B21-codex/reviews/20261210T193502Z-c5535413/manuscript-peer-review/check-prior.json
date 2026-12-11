@@ -1,0 +1,3672 @@
+{
+  "manuscript": "paper.md",
+  "supplements": [],
+  "unreadable": {},
+  "stage": "seat findings",
+  "summary": {
+    "findings": 44,
+    "pass": 44,
+    "fail": 0,
+    "not_assessed": 0,
+    "groups": 24,
+    "seats": 3,
+    "strengths": 15,
+    "strengths_not_anchored": 0,
+    "reports": 3,
+    "reports_failed": 0
+  },
+  "panel": [
+    "evidence-statistics",
+    "practitioner",
+    "skeptic"
+  ],
+  "findings": [
+    {
+      "id": "EV-1",
+      "seat": "evidence-statistics",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT), and Table 1",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The headline count labelled as NCGI initiation includes 103 people who started elsewhere. The 143/783 calculation also leaves it unclear whether the other 40 outside initiators belong to the 783, so readers cannot tell which endpoint the headline proportion measures.",
+      "group_label": "Treatment initiation and continuation at the centre",
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 156,
+        "end_line": 156,
+        "start": 16052,
+        "end": 16271,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Initiation of GAHT at other locations than the NCGI was registered in 143/783 [...] endocrinologist at OUS and were included in the total treatment sample N = 783."
+      },
+      "defence": null,
+      "quote_text": "Initiation of GAHT at other locations than the NCGI was registered in 143/783 (18.3%). Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-2",
+      "seat": "evidence-statistics",
+      "location": "Results, Gonadotropin‐releasing hormone agonists (GnRHa), and Table 2",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The numerator called NCGI initiation includes treatment that began elsewhere. Without a consistent first-dose rule, the treatment frequencies and ages at initiation cannot be interpreted as describing prescribing at the centre.",
+      "group_label": "Treatment initiation and continuation at the centre",
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 99,
+        "end_line": 99,
+        "start": 12586,
+        "end": 12830,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Twenty‐five persons started GnRHa treatment at locations other than OUS before [...] at OUS and are included in the total number of persons treated, N = 135."
+      },
+      "defence": null,
+      "quote_text": "Twenty‐five persons started GnRHa treatment at locations other than OUS before a referral to the NCGI, and nine of them had the treatment continued by an endocrinologist at OUS and are included in the total number of persons treated, *N* = 135.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-3",
+      "seat": "evidence-statistics",
+      "location": "Results, Continuation to GAHT among those treated with GnRHa, and Abstract, Results",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The abstract presents an unconditional continuation rate although the result is 98 documented GAHT starts among 101 of the 135 GnRHa recipients who had reached age 16 by the cutoff. The age restriction gives no common interval after reaching treatment eligibility, so the percentage is a cutoff snapshot of a selected subgroup.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 15,
+        "end_line": 15,
+        "start": 885,
+        "end": 934,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The continuation rate from GnRHa to GAHT was 97%."
+      },
+      "defence": null,
+      "quote_text": "The continuation rate from GnRHa to GAHT was 97%.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: The headline percentage needs the denominator and time window that define it.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-4",
+      "seat": "evidence-statistics",
+      "location": "Table 1, age-restricted rows, and Discussion, GAHT paragraph",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The text uses age 16 or older, while Table 1 labels its analysis as over 16. The reported numerators for the age-restricted GAHT and external genital surgery rows match the unrestricted event totals, with no cross-tabulation showing whether every recipient qualified for the relevant age denominator at cutoff. GAHT before age 16 is documented, making numerator eligibility a question that cannot be settled from the initiation age alone.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 210,
+        "end_line": 210,
+        "start": 23777,
+        "end": 23963,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Among those who were 16 years or older at the end of data collection and [...] gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI."
+      },
+      "defence": null,
+      "quote_text": "Among those who were 16 years or older at the end of data collection and therefore potentially eligible for gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI.",
+      "looked_in": [
+        "Participants and Methods, Setting, Outcomes and Statistical analyses",
+        "Results, GAHT and surgery",
+        "Tables 1–3",
+        "Discussion, GAHT paragraph"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-5",
+      "seat": "evidence-statistics",
+      "location": "Discussion, paragraph on change by referral year, and Results, Table 3",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Table 3 compares referral cohorts with different observation windows and unknown distributions of age and pubertal stage at referral. A smaller share of the 2020 cohort with documented initiation could reflect fewer candidates or less opportunity to start by the cutoff, even under the same prescribing practice.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 212,
+        "end_line": 212,
+        "start": 25357,
+        "end": 25599,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We found a reduction in the use of GnRHa in recent years. Reduction in [...] concern regarding the risk/benefit within part of the medical community."
+      },
+      "defence": null,
+      "quote_text": "We found a reduction in the use of GnRHa in recent years. Reduction in treatment could be the result of a more restrained clinical practice in Norway following increased concern regarding the risk/benefit within part of the medical community.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A temporal comparison of practice needs comparable eligibility and opportunity to start treatment.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1",
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-6",
+      "seat": "evidence-statistics",
+      "location": "Figure 1, whole flow chart (image unavailable), and Results, Participants and treatment trajectories",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The supplied text does not show how the final trajectory categories reconcile across attendees, including ongoing assessment, discharge reasons and re-referrals. The referenced flow chart and appendix are unavailable in the review files, so the discharge breakdown and the stated leading reason cannot be checked.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 93,
+        "end_line": 93,
+        "start": 11655,
+        "end": 11905,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Among those who attended at least one appointment at the NCGI, 264/1198 (22.0%) [...] decision or a multidisciplinary decision (See Figure 1 and Appendix S1)."
+      },
+      "defence": null,
+      "quote_text": "Among those who attended at least one appointment at the NCGI, 264/1198 (22.0%) were discharged without any gender‐affirming medical treatment at the NCGI, due to either patient decision or a multidisciplinary decision (See Figure 1 and Appendix S1).",
+      "looked_in": [
+        "Figure 1 legend in Participants and Methods, Outcomes",
+        "figures/index.md and contents of figures/",
+        "Results, Participants and treatment trajectories",
+        "Supporting information entry for Data S1 (file unavailable)",
+        "Cited Appendix S1 (file unavailable)"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-7",
+      "seat": "evidence-statistics",
+      "location": "Discussion, opening paragraph",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The cited fraction describes discharge among the 1,198 attendees. The discussion switches to all 1,258 referrals and describes absence of treatment, a category that also can include people still awaiting an outcome or who never attended.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 200,
+        "end_line": 200,
+        "start": 19674,
+        "end": 19783,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Approximately one in five of the referred did not receive any gender‐affirming medical treatment at the NCGI."
+      },
+      "defence": null,
+      "quote_text": "Approximately one in five of the referred did not receive any gender‐affirming medical treatment at the NCGI.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-8",
+      "seat": "evidence-statistics",
+      "location": "Discussion, paragraph on desisting identity, and Figure 1, desistance branch (panel designation unavailable)",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The discussion interprets the small recorded fraction as high persistence and suggests an effect of social transition, but the outcome comes from final chart dispositions with incomplete follow-up after discharge. That denominator can include unknown identity outcomes and people whose untreated observation ended at treatment initiation.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 204,
+        "end_line": 204,
+        "start": 20580,
+        "end": 20788,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Desisting of transgender identity before initiating any gender‐affirming [...] attending at least one appointment at the NCGI, as illustrated in Figure 1."
+      },
+      "defence": null,
+      "quote_text": "Desisting of transgender identity before initiating any gender‐affirming medical treatment was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI, as illustrated in Figure 1.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "module: Human data and clinical claims, Causal language from associations, asks whether confounding and selection are considered for the headline association.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2",
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-9",
+      "seat": "evidence-statistics",
+      "location": "Participants and Methods, Detransition, and Results, Detransition",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The manuscript defines the two identity categories but gives no operational rule for identifying discontinuation in the chart, including temporary pauses or restarts and the evidence required to assign a reason or current identity. The two fertility-related cases illustrate why the classification rule matters for the abstract's count.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 83,
+        "end_line": 83,
+        "start": 10419,
+        "end": 10542,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "**All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition**^9^: (1) core detransition with a [...]"
+      },
+      "defence": null,
+      "quote_text": "All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition",
+      "looked_in": [
+        "Participants and Methods, Study design and sample, Setting and Outcomes, including Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-10",
+      "seat": "evidence-statistics",
+      "location": "Discussion, detransition paragraph, and Results, Detransition",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The adjacent 2018 figure combines identity-related stops with other reasons, so it cannot demonstrate an increase in return to birth-assigned gender. The yearly percentages also give treatment cohorts unequal time to record a stop, which took up to six years.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 214,
+        "end_line": 214,
+        "start": 26789,
+        "end": 26928,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender."
+      },
+      "defence": null,
+      "quote_text": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: The endpoint and time at risk need to match across treatment cohorts to interpret a temporal trend.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1",
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-11",
+      "seat": "evidence-statistics",
+      "location": "Results, Detransition, and Discussion, detransition paragraph",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The manuscript acknowledges possible loss to follow-up, but it does not show how much post-treatment observation was available, including by birth-assigned group. Without that information, the 2.3% measures recorded stops and the absence of AMAB cases could reflect shorter or less complete observation.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 192,
+        "end_line": 192,
+        "start": 18591,
+        "end": 18774,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were [...] of GAHT in GIRCA. All were AFAB and had started GAHT between 2015 and 2021."
+      },
+      "defence": null,
+      "quote_text": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were registered with a discontinuation of GAHT in GIRCA. All were AFAB and had started GAHT between 2015 and 2021.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample, Setting and Outcomes",
+        "Results, GAHT and Detransition",
+        "Discussion, detransition paragraph",
+        "Strengths and limitations"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A risk comparison requires information about the opportunity to observe a stop in both groups.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-12",
+      "seat": "evidence-statistics",
+      "location": "Participants and Methods, Statistical analyses, and Discussion, GnRHa and GAHT paragraphs",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The unadjusted referral-cohort contrasts are interpretable descriptively, but they conflate differences in treatment opportunity with differences in treatment receipt among comparable candidates. For example, Table 1 shows that 827/861 AFAB and 344/397 AMAB met its age restriction for GAHT, while GnRHa eligibility is tied to puberty and surgery has a later age window.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 87,
+        "end_line": 87,
+        "start": 11045,
+        "end": 11182,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Gender differences in GnRHa, GAHT, and genital surgery were analysed using Pearson's chi‐square test, comparing the AFAB and AMAB groups."
+      },
+      "defence": null,
+      "quote_text": "Gender differences in GnRHa, GAHT, and genital surgery were analysed using Pearson's chi‐square test, comparing the AFAB and AMAB groups.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "module: Human data and clinical claims, Causal language from associations, asks about confounding, selection and adjusted and unadjusted estimates.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-13",
+      "seat": "evidence-statistics",
+      "location": "Discussion, paragraph comparing Norwegian and Dutch GnRHa use",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The cited Dutch denominator is described as clinic visitors, while the Norwegian denominator is all referrals, including those who never attended. A comparison restricted to attendees would address the first difference, but age or pubertal eligibility, calendar period and observation time may still differ, so the numbers cannot isolate a difference in treatment practice.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 206,
+        "end_line": 206,
+        "start": 22311,
+        "end": 22477,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "This is much lower than the 63% reported in a Dutch study assessing young [...] the national gender clinic before the age of 18 years between 1997 and 2018."
+      },
+      "defence": null,
+      "quote_text": "This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A comparison used to explain practice differences requires comparable opportunities to qualify for and receive treatment.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-14",
+      "seat": "evidence-statistics",
+      "location": "Discussion, paragraph comparing Norwegian and Dutch continuation, and reference 19",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Norwegian endpoint is ever starting GAHT after GnRHa by cutoff. The reference title describes continuation of GAHT, and the manuscript does not establish that its 98% uses the same event, denominator or follow-up. Similar percentages do not establish agreement or provide evidence about later discontinuation.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 208,
+        "end_line": 208,
+        "start": 23325,
+        "end": 23475,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%."
+      },
+      "defence": null,
+      "quote_text": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Numerical agreement is meaningful only when the outcomes and denominators match.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-15",
+      "seat": "evidence-statistics",
+      "location": "Abstract, Results, and Results, Mortality",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The registry count divided by all referrals is a crude proportion over variable observation time. Labelling it a rate obscures what was measured, especially when the Discussion places it beside the Finnish proportion without establishing a common observation period or age distribution.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 196,
+        "end_line": 196,
+        "start": 19390,
+        "end": 19461,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%)."
+      },
+      "defence": null,
+      "quote_text": "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Readers need the time denominator to interpret a mortality rate and comparable follow-up to compare mortality.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2",
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-16",
+      "seat": "evidence-statistics",
+      "location": "Discussion, Strengths and limitations, and Conclusion",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Service use and recorded dispositions describe which pathways patients took, while the study does not measure changes in patient outcomes across the pathways. The data therefore support describing the pathways and motivating follow-up, with no basis for judging which clinical approach is preferable or what follow-up achieves.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 220,
+        "end_line": 220,
+        "start": 28205,
+        "end": 28417,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "It provides information on both medical and no medical treatment within [...] basis for discussing the most evident approach to gender‐affirming care."
+      },
+      "defence": null,
+      "quote_text": "It provides information on both medical and no medical treatment within Norway's public healthcare system up to 2023, offering a scientific basis for discussing the most evident approach to gender‐affirming care.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "module: Human data and clinical claims, Diagnostic, prognostic and clinical-utility claims, distinguishes evidence of patient benefit from other metrics.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-17",
+      "seat": "evidence-statistics",
+      "location": "Discussion, paragraph comparing Norwegian and Dutch GAHT use",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Norwegian 66.9% counts GAHT with or without prior GnRHa and includes treatment begun in adulthood. The discussion recognises the latter age difference, but the figures also apply different prior-treatment rules, so they cannot show how high the Norwegian proportion is relative to the Dutch cohort.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 210,
+        "end_line": 210,
+        "start": 24232,
+        "end": 24359,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment."
+      },
+      "defence": null,
+      "quote_text": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Comparisons of uptake require the same treatment history and age rules.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "location": "Abstract, Results",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The headline percentage is 98 of 101 patients who had reached age 16 by study close, with two starts documented outside OUS. The full GnRHa group was 135, and reaching 16 by the cutoff says little about how long each patient had an opportunity to start GAHT.",
+      "group_label": "GnRHa-to-GAHT interpretation",
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 15,
+        "end_line": 15,
+        "start": 885,
+        "end": 934,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The continuation rate from GnRHa to GAHT was 97%."
+      },
+      "defence": null,
+      "quote_text": "The continuation rate from GnRHa to GAHT was 97%.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph on continuation from GnRHa to GAHT",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Even with complete outcome capture, the high continuation fraction could reflect selection into GnRHa of young people with persistent incongruence or an existing intention to pursue GAHT. GAHT initiation also measures a treatment decision, which cannot distinguish persistence of identity from consolidation of identity by GnRHa.",
+      "group_label": "GnRHa-to-GAHT interpretation",
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 208,
+        "end_line": 208,
+        "start": 23575,
+        "end": 23771,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "However, GnRHa treatment is also hypothesised to be a possible consolidator of [...] to open exploration during the critical developmental period of adolescence."
+      },
+      "defence": null,
+      "quote_text": "However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead of contributing to open exploration during the critical developmental period of adolescence.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "module: Causal language from associations — Are confounding, selection into the cohort, reverse causation and survival bias considered for the headline association?",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT), final two sentences",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The preceding sentence uses 783 as the denominator for 143 outside initiations, while this sentence specifies inclusion of the 103 subsequently treated at OUS. As written, it is unclear whether the other 40 were counted and whether 783 describes OUS initiations, OUS-managed treatment, or all known starts.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 156,
+        "end_line": 156,
+        "start": 16139,
+        "end": 16271,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample N = 783."
+      },
+      "defence": null,
+      "quote_text": "Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C7"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph on GAHT eligibility, and Tables 1–3",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "This uses the entire GAHT numerator with an age-restricted denominator. Table 2 shows 64 starts before age 16, so the numerator needs explicit verification against age at study close, and Table 1 labels the denominator >16 while the prose says 16 years or older.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 210,
+        "end_line": 210,
+        "start": 23777,
+        "end": 23963,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Among those who were 16 years or older at the end of data collection and [...] gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI."
+      },
+      "defence": null,
+      "quote_text": "Among those who were 16 years or older at the end of data collection and therefore potentially eligible for gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1",
+        "C7"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "location": "Abstract, Results, and Results, Detransition",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Differential contact after GAHT can create an all-AFAB pattern even if discontinuation occurs in both groups. The paper describes adult-team supplementation and acknowledges loss to follow-up, but reports no comparison of ascertainment by group or independent check for stops after discharge.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 15,
+        "end_line": 15,
+        "start": 1076,
+        "end": 1177,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Eighteen AFAB detransitioned after initiated GAHT, eleven due to a cessation of transgender identity."
+      },
+      "defence": null,
+      "quote_text": "Eighteen AFAB detransitioned after initiated GAHT, eleven due to a cessation of transgender identity.",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Setting and Outcomes (Detransition)",
+        "Results, Detransition",
+        "Discussion, detransition paragraph and Strengths and limitations"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The all-AFAB pattern could arise from a difference in the chance of recording a stop. Follow-up by group is the direct check within the existing cohort.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph on detransition",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "This is the sentence I would quote in a rejection letter. The adjoining one-in-ten figure pools all documented GAHT stops, including people who continued to identify as transgender, and a single peak in small treatment-year groups with unequal observation windows does not establish an increase in reidentification.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 214,
+        "end_line": 214,
+        "start": 26789,
+        "end": 26928,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender."
+      },
+      "defence": null,
+      "quote_text": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "location": "Participants and Methods, Outcomes, Detransition",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Entry to the analysis was a recorded GAHT stop. The two-category assignment can turn a pause or the absence of a documented identity into a positive classification, and the paper reports no detransition-specific check for restart, ambiguous identity, or concordance of the coding of the eleven core cases.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 83,
+        "end_line": 83,
+        "start": 10419,
+        "end": 10542,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "**All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition**^9^: (1) core detransition with a [...]"
+      },
+      "defence": null,
+      "quote_text": "All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition",
+      "looked_in": [
+        "Participants and Methods, Study design and sample",
+        "Participants and Methods, Outcomes and Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The distinction between a medication stop and a change of identity bears directly on a headline count.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph on the Norwegian and Dutch GnRHa proportions",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Norwegian percentage includes all referrals, whereas the Dutch comparator is described as young people visiting a clinic. Nonattendance alone is too small to account for the difference, but differences in age, pubertal stage and eligibility at entry could generate large differences even under similar prescribing practices.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 206,
+        "end_line": 206,
+        "start": 22482,
+        "end": 22592,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] the age of 18 years between 1997 and 2018.^15^ **The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.**"
+      },
+      "defence": null,
+      "quote_text": "The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A difference in prescribing practice requires reasonably comparable opportunities to receive a prescription.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "location": "Abstract, Results, and Table 1",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The birth-assigned-group contrasts are crude referral-cohort comparisons. Different age, pubertal stage and calendar-year mixes can generate the observed differences in GnRHa and GAHT receipt through unequal opportunity to receive either treatment, without the clinical or developmental mechanisms proposed in the Discussion.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 15,
+        "end_line": 15,
+        "start": 607,
+        "end": 791,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Puberty suppression with gonadotropin‐releasing hormone agonists (GnRHa) was [...] significantly more persons assigned male gender at birth (AMAB) than AFAB"
+      },
+      "defence": null,
+      "quote_text": "Puberty suppression with gonadotropin‐releasing hormone agonists (GnRHa) was initiated among 135/1258 (10.7%), significantly more persons assigned male gender at birth (AMAB) than AFAB",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "module: Causal language from associations — Are confounding, selection into the cohort, reverse causation and survival bias considered for the headline association?",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph on treatment by referral year, and Table 3",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Table 3 compares referral cohorts under a common closing date, so patients in different rows have different time to start GnRHa and may have different age or pubertal-stage distributions. The prose acknowledges the follow-up issue for GAHT, but interprets GnRHa differences as a practice change without the corresponding check.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 212,
+        "end_line": 212,
+        "start": 25357,
+        "end": 25414,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We found a reduction in the use of GnRHa in recent years."
+      },
+      "defence": null,
+      "quote_text": "We found a reduction in the use of GnRHa in recent years.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A common observation window is needed to distinguish a change in treatment uptake from a change in time available for treatment.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "location": "Abstract, Results, and Discussion, opening paragraph",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Results define a clinic discharge category based on treatment at the NCGI. The abstract drops that treatment-location qualification, so the 22% can be read as a count of patients who never received treatment, even though care elsewhere was captured only when documented at OUS.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 15,
+        "end_line": 15,
+        "start": 935,
+        "end": 1075,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Discharge rate from NCGI without gender‐affirming medical treatment among those who attended at least one appointment, was 264/1198 (22.0%)."
+      },
+      "defence": null,
+      "quote_text": "Discharge rate from NCGI without gender‐affirming medical treatment among those who attended at least one appointment, was 264/1198 (22.0%).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "location": "Figure 1, no panel designation, and Discussion, paragraph on pretreatment desistance",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The whole attendee group includes people whose identity after discharge may be unknown, and the Methods retain only the last recorded trajectory after re-referral. A low rate of documented desistance can therefore reflect incomplete observation or the final-state coding rule, while the Discussion treats the result as high persistence and speculates about social transition.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 204,
+        "end_line": 204,
+        "start": 20580,
+        "end": 20788,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Desisting of transgender identity before initiating any gender‐affirming [...] attending at least one appointment at the NCGI, as illustrated in Figure 1."
+      },
+      "defence": null,
+      "quote_text": "Desisting of transgender identity before initiating any gender‐affirming medical treatment was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI, as illustrated in Figure 1.",
+      "looked_in": [
+        "Participants and Methods, Outcomes",
+        "Figure 1 legend and the Discussion sentence citing it (image not supplied)",
+        "Results, Participants and treatment trajectories",
+        "Discussion, pretreatment desistance paragraph"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Estimating persistence requires knowing which patients actually had subsequent identity status observed.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "location": "Abstract, Aim and Results, and Results, Mortality",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The registry linkage supports a death count, but dividing by all referrals over a common study closing date yields a crude proportion over varying observation times. Calling it a rate makes it easy to read the juxtaposed Finnish percentage as a directly comparable mortality benchmark.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 196,
+        "end_line": 196,
+        "start": 19390,
+        "end": 19461,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%)."
+      },
+      "defence": null,
+      "quote_text": "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "location": "Conclusion",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The trajectories show that recorded care can extend into adulthood, but the study did not compare outcomes under different follow-up or support strategies. Necessity of follow-up and support across referrals therefore goes beyond what the service data establish.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 226,
+        "end_line": 226,
+        "start": 29367,
+        "end": 29477,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our findings highlight the necessity for long‐term follow‐up and support of people referred to gender clinics."
+      },
+      "defence": null,
+      "quote_text": "Our findings highlight the necessity for long‐term follow‐up and support of people referred to gender clinics.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "location": "Abstract, Results, and Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The abstract describes 135 initiations, but the Results count some patients who initiated elsewhere and were subsequently managed at OUS while excluding other known outside starts. The 10.7% therefore represents a service-defined measure whose label matters for interpreting treatment uptake.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 99,
+        "end_line": 99,
+        "start": 12586,
+        "end": 12830,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Twenty‐five persons started GnRHa treatment at locations other than OUS before [...] at OUS and are included in the total number of persons treated, N = 135."
+      },
+      "defence": null,
+      "quote_text": "Twenty‐five persons started GnRHa treatment at locations other than OUS before a referral to the NCGI, and nine of them had the treatment continued by an endocrinologist at OUS and are included in the total number of persons treated, *N* = 135.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": null,
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Results, Gender‐affirming hormonal treatment, and Table 1",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The reported 783 NCGI initiations include 103 people whose treatment started elsewhere and was taken over at OUS. The text also documents another 40 outside starts, so 62.2% cannot be read as the proportion with any documented GAHT initiation.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 156,
+        "end_line": 156,
+        "start": 16139,
+        "end": 16271,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample N = 783."
+      },
+      "defence": null,
+      "quote_text": "Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Transfer of prescribing and treatment initiation are different clinical events that must be distinguishable to interpret treatment uptake.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "location": "Abstract, Results, and Results, Continuation to GAHT among those treated with GnRHa",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The abstract presents the 97% as applying to everyone treated with GnRHa, although 98/101 describes documented GAHT starts among those aged at least 16 at the cutoff and excludes 34 of 135 GnRHa recipients. Turning 16 only establishes age-based potential eligibility, and those who did so shortly before the cutoff had less time to start GAHT.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 15,
+        "end_line": 15,
+        "start": 885,
+        "end": 934,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The continuation rate from GnRHa to GAHT was 97%."
+      },
+      "defence": null,
+      "quote_text": "The continuation rate from GnRHa to GAHT was 97%.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: The headline estimate needs to identify who had the opportunity to progress and when that opportunity was measured.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph on continuation from GnRHa to GAHT",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Dutch 98% cited in reference 19 is presented as continuation of GAHT in a study of people who started puberty suppression in adolescence. The Norwegian 98/101 counts documented starts of GAHT after GnRHa, so the numerical similarity does not establish agreement about remaining on GAHT or the risk of detransition.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "van der Loos et al., Lancet Child & Adolescent Health 2022, manuscript reference 19",
+          "identifier": "10.1016/s2352-4642(22)00254-1",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 208,
+        "end_line": 208,
+        "start": 23325,
+        "end": 23475,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%."
+      },
+      "defence": null,
+      "quote_text": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Published percentages can serve as clinical benchmarks only if their denominators and events are aligned.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph comparing Norwegian and Dutch GnRHa use",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The 10.7% Norwegian estimate uses all referrals, including those never seen and those outside the pubertal window for suppression, while the Discussion describes the 63% Dutch benchmark as a cohort of clinic visitors. With no common assessment and pubertal eligibility denominator, the magnitude of the gap and the opposite AFAB/AMAB pattern cannot be interpreted as evidence that Norwegian clinicians were more cautious or placed greater weight on blocking masculine puberty.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "van der Loos et al., Journal of Sexual Medicine 2023, manuscript reference 15",
+          "identifier": "10.1093/jsxmed/qdac029",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 206,
+        "end_line": 206,
+        "start": 22482,
+        "end": 22592,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] the age of 18 years between 1997 and 2018.^15^ **The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.**"
+      },
+      "defence": null,
+      "quote_text": "The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Pubertal stage and entry into specialist assessment determine the opportunity to receive GnRHa.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph on calendar changes in treatment, and Table 3",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Table 3 compares recorded starts by referral year, using all referrals as the denominator, through one common calendar cutoff. Changes in time to assessment, referral age or the proportion arriving during the pubertal window could lower the observed proportion from 22.5% in 2015 to 3.1% in 2020 even with no change in prescribing among eligible patients.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 212,
+        "end_line": 212,
+        "start": 25357,
+        "end": 25414,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We found a reduction in the use of GnRHa in recent years."
+      },
+      "defence": null,
+      "quote_text": "We found a reduction in the use of GnRHa in recent years.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A referral-year comparison can only bear on prescribing practice if the opportunity to receive GnRHa is comparable.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "location": "Results, Gender‐affirming hormonal treatment; Table 1; Discussion, paragraph on GAHT",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The crude comparison uses all referrals, although Table 1 shows that 827/861 AFAB and 344/397 AMAB met the reported age threshold at cutoff. The gap in Table 1 falls from 12.5 to 7.0 percentage points when these age denominators are used, so the two groups’ opportunity to reach treatment age already matters before considering time spent eligible.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 156,
+        "end_line": 156,
+        "start": 15373,
+        "end": 15463,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The use of GAHT was significantly more prevalent among AFAB, χ^2^ (1) = 18.2, p ≤ 0.001."
+      },
+      "defence": null,
+      "quote_text": "The use of GAHT was significantly more prevalent among AFAB, χ^2^ (1) = 18.2, *p* ≤ 0.001.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: When treatment access depends on age, an opportunity-adjusted comparison is needed to interpret a difference between referral groups.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "location": "Methods, Detransition, and Results, Detransition",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "How a chart establishes a GAHT stop is unspecified, including whether fertility-related pauses, later restarts and patients with unknown treatment status were distinguishable. The adult team supplementation and acknowledged loss to follow-up leave the 2.3% interpretable as a proportion with a recorded stop under the available follow-up, with uncertain completeness and persistence.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 192,
+        "end_line": 192,
+        "start": 18591,
+        "end": 18716,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were registered with a discontinuation of GAHT in GIRCA."
+      },
+      "defence": null,
+      "quote_text": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were registered with a discontinuation of GAHT in GIRCA.",
+      "looked_in": [
+        "Methods, Study design and sample",
+        "Methods, Setting",
+        "Methods, Outcomes, Detransition",
+        "Results, Detransition",
+        "Discussion, detransition paragraph and Strengths and limitations"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A prescription pause, an identity change and lack of an observed stop have different clinical interpretations.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "location": "Discussion, detransition paragraph",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Kaltiala et al. report 7.9% among 1,359 people with established hormonal treatment over a mean 8.5 years (10.1186/s12888-024-06005-6). The Norwegian study counts clinician-recorded stops among GAHT recipients referred as minors with varying follow-up, so the gap cannot tell how much the Norwegian approach under-ascertained discontinuation.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "Kaltiala et al., BMC Psychiatry 2024",
+          "identifier": "10.1186/s12888-024-06005-6",
+          "status": "verified",
+          "checked_by": "Supplied Europe PMC record in literature.md"
+        },
+        {
+          "citation": "Glintborg et al., Andrology 2022",
+          "identifier": "10.1111/andr.13181",
+          "status": "verified",
+          "checked_by": "Supplied Europe PMC record in literature.md"
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 214,
+        "end_line": 214,
+        "start": 27336,
+        "end": 27526,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "A recently published Finnish study using national health registers found a 7.9% [...] the possibility of our detransition numbers being an underestimate."
+      },
+      "defence": null,
+      "quote_text": "A recently published Finnish study using national health registers found a 7.9% discontinuation rate of GAHT, underscoring the possibility of our detransition numbers being an underestimate.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A discrepancy between register and chart estimates cannot identify under-ascertainment without considering differences in populations, follow-up and events.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph on pretreatment desistance, citing Figure 1 (panel unspecified)",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The manuscript does not specify what chart documentation qualified as a pretreatment identity change or how the identity status of patients discharged or no longer seen was classified. The recorded 5.2% therefore cannot establish a high persistence rate or distinguish the proposed contribution of social transition from selection and incomplete follow-up.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 204,
+        "end_line": 204,
+        "start": 20580,
+        "end": 20788,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Desisting of transgender identity before initiating any gender‐affirming [...] attending at least one appointment at the NCGI, as illustrated in Figure 1."
+      },
+      "defence": null,
+      "quote_text": "Desisting of transgender identity before initiating any gender‐affirming medical treatment was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI, as illustrated in Figure 1.",
+      "looked_in": [
+        "Methods, Outcomes",
+        "Methods, Outcomes, Detransition",
+        "Results, Participants and treatment trajectories",
+        "Discussion, paragraph on pretreatment desistance",
+        "Figure 1 legend and figures/index.md (image unavailable)",
+        "Supporting information (Data S1 listed, file unavailable)"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: The last documented clinical disposition and subsequent gender identity are different measures.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "location": "Discussion, detransition paragraph, and Results, Detransition",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The 2018 peak of 6/59 pools all recorded stops, including any without a change in gender identity, and calendar cohorts have unequal opportunity to register an event that can take up to six years. This peak cannot support the proposed increase in changing identity after GAHT.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 214,
+        "end_line": 214,
+        "start": 26789,
+        "end": 26928,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender."
+      },
+      "defence": null,
+      "quote_text": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A trend in a specific event requires consistently defined events observed over comparable time at risk.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3",
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "location": "Results, Mortality, and Discussion, mortality paragraph",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Norwegian 11/1258 (0.9%) is a crude cumulative death proportion over differing follow-up lengths. Placing it beside the Finnish 0.5% and that study’s adjusted population comparison can suggest an excess or reassurance that the Norwegian data cannot establish without comparable follow-up, age and psychiatric history.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "Ruuska et al., BMJ Mental Health 2024, manuscript reference 36",
+          "identifier": "10.1136/bmjment-2023-300940",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 216,
+        "end_line": 216,
+        "start": 27595,
+        "end": 27827,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "In a register‐based study from Finland, the mortality rate (0.5%) was not [...] to the general population, when controlled for psychiatric treatment history."
+      },
+      "defence": null,
+      "quote_text": "In a register‐based study from Finland, the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population, when controlled for psychiatric treatment history.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A crude death proportion with no common time horizon cannot be interpreted as a comparative rate.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-12",
+      "seat": "practitioner",
+      "location": "Discussion, paragraph comparing GAHT uptake with Dutch cohorts",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "As described, the 32.2% benchmark concerns GAHT without prior GnRHa, whereas the Norwegian GAHT numerator includes both treatment sequences and adult starts. Describing overall Norwegian uptake as high on this basis gives the two pathways different opportunities to count toward the benchmark.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "Wiepjes et al., Journal of Sexual Medicine 2018, manuscript reference 18",
+          "identifier": "10.1016/j.jsxm.2018.01.016",
+          "status": "unverified",
+          "checked_by": "Manuscript reference and Discussion only. This record is absent from literature.md."
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 210,
+        "end_line": 210,
+        "start": 24232,
+        "end": 24359,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment."
+      },
+      "defence": null,
+      "quote_text": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A treatment sequence and the union of several treatment sequences answer different uptake questions.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    }
+  ],
+  "groups": [
+    {
+      "findings": [
+        "SK-9"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:15"
+      ],
+      "locations": [
+        "Abstract, Results, and Table 1"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The birth-assigned-group contrasts are crude referral-cohort comparisons. Different age, pubertal stage and calendar-year mixes can generate the observed differences in GnRHa and GAHT receipt through unequal opportunity to receive either treatment, without the clinical or developmental mechanisms proposed in the Discussion.",
+      "concern_from": "SK-9",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-9",
+          "location": "Abstract, Results, and Table 1",
+          "file": "paper.md",
+          "line": 15,
+          "excerpt": "Puberty suppression with gonadotropin‐releasing hormone agonists (GnRHa) was [...] significantly more persons assigned male gender at birth (AMAB) than AFAB"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G1"
+    },
+    {
+      "findings": [
+        "EV-3",
+        "SK-1",
+        "SK-2",
+        "FP-2"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:15",
+        "paper.md:208"
+      ],
+      "locations": [
+        "Abstract, Results",
+        "Abstract, Results, and Results, Continuation to GAHT among those treated with GnRHa",
+        "Discussion, paragraph on continuation from GnRHa to GAHT",
+        "Results, Continuation to GAHT among those treated with GnRHa, and Abstract, Results"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The abstract presents an unconditional continuation rate although the result is 98 documented GAHT starts among 101 of the 135 GnRHa recipients who had reached age 16 by the cutoff. The age restriction gives no common interval after reaching treatment eligibility, so the percentage is a cutoff snapshot of a selected subgroup.",
+      "concern_from": "EV-3",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-3",
+          "location": "Results, Continuation to GAHT among those treated with GnRHa, and Abstract, Results",
+          "file": "paper.md",
+          "line": 15,
+          "excerpt": "The continuation rate from GnRHa to GAHT was 97%."
+        },
+        {
+          "finding": "SK-2",
+          "location": "Discussion, paragraph on continuation from GnRHa to GAHT",
+          "file": "paper.md",
+          "line": 208,
+          "excerpt": "However, GnRHa treatment is also hypothesised to be a possible consolidator of [...] to open exploration during the critical developmental period of adolescence."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G2"
+    },
+    {
+      "findings": [
+        "SK-11"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:15"
+      ],
+      "locations": [
+        "Abstract, Results, and Discussion, opening paragraph"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The Results define a clinic discharge category based on treatment at the NCGI. The abstract drops that treatment-location qualification, so the 22% can be read as a count of patients who never received treatment, even though care elsewhere was captured only when documented at OUS.",
+      "concern_from": "SK-11",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-11",
+          "location": "Abstract, Results, and Discussion, opening paragraph",
+          "file": "paper.md",
+          "line": 15,
+          "excerpt": "Discharge rate from NCGI without gender‐affirming medical treatment among those who attended at least one appointment, was 264/1198 (22.0%)."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G3"
+    },
+    {
+      "findings": [
+        "SK-5"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:15"
+      ],
+      "locations": [
+        "Abstract, Results, and Results, Detransition"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Differential contact after GAHT can create an all-AFAB pattern even if discontinuation occurs in both groups. The paper describes adult-team supplementation and acknowledges loss to follow-up, but reports no comparison of ascertainment by group or independent check for stops after discharge.",
+      "concern_from": "SK-5",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-5",
+          "location": "Abstract, Results, and Results, Detransition",
+          "file": "paper.md",
+          "line": 15,
+          "excerpt": "Eighteen AFAB detransitioned after initiated GAHT, eleven due to a cessation of transgender identity."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "SK-5",
+          "location": "Abstract, Results, and Results, Detransition",
+          "looked_in": [
+            "Participants and Methods, Study design and sample",
+            "Participants and Methods, Setting and Outcomes (Detransition)",
+            "Results, Detransition",
+            "Discussion, detransition paragraph and Strengths and limitations"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G4"
+    },
+    {
+      "findings": [
+        "EV-9",
+        "SK-7"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:83"
+      ],
+      "locations": [
+        "Participants and Methods, Detransition, and Results, Detransition",
+        "Participants and Methods, Outcomes, Detransition"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The manuscript defines the two identity categories but gives no operational rule for identifying discontinuation in the chart, including temporary pauses or restarts and the evidence required to assign a reason or current identity. The two fertility-related cases illustrate why the classification rule matters for the abstract's count.",
+      "concern_from": "EV-9",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-9",
+          "location": "Participants and Methods, Detransition, and Results, Detransition",
+          "file": "paper.md",
+          "line": 83,
+          "excerpt": "**All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition**^9^: (1) core detransition with a [...]"
+        }
+      ],
+      "absences": [
+        {
+          "finding": "EV-9",
+          "location": "Participants and Methods, Detransition, and Results, Detransition",
+          "looked_in": [
+            "Participants and Methods, Study design and sample, Setting and Outcomes, including Detransition",
+            "Results, Detransition",
+            "Discussion, detransition paragraph"
+          ]
+        },
+        {
+          "finding": "SK-7",
+          "location": "Participants and Methods, Outcomes, Detransition",
+          "looked_in": [
+            "Participants and Methods, Study design and sample",
+            "Participants and Methods, Outcomes and Detransition",
+            "Results, Detransition",
+            "Discussion, detransition paragraph"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G5"
+    },
+    {
+      "findings": [
+        "EV-12"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:87"
+      ],
+      "locations": [
+        "Participants and Methods, Statistical analyses, and Discussion, GnRHa and GAHT paragraphs"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The unadjusted referral-cohort contrasts are interpretable descriptively, but they conflate differences in treatment opportunity with differences in treatment receipt among comparable candidates. For example, Table 1 shows that 827/861 AFAB and 344/397 AMAB met its age restriction for GAHT, while GnRHa eligibility is tied to puberty and surgery has a later age window.",
+      "concern_from": "EV-12",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-12",
+          "location": "Participants and Methods, Statistical analyses, and Discussion, GnRHa and GAHT paragraphs",
+          "file": "paper.md",
+          "line": 87,
+          "excerpt": "Gender differences in GnRHa, GAHT, and genital surgery were analysed using Pearson's chi‐square test, comparing the AFAB and AMAB groups."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G6"
+    },
+    {
+      "findings": [
+        "EV-6"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:93"
+      ],
+      "locations": [
+        "Figure 1, whole flow chart (image unavailable), and Results, Participants and treatment trajectories"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The supplied text does not show how the final trajectory categories reconcile across attendees, including ongoing assessment, discharge reasons and re-referrals. The referenced flow chart and appendix are unavailable in the review files, so the discharge breakdown and the stated leading reason cannot be checked.",
+      "concern_from": "EV-6",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-6",
+          "location": "Figure 1, whole flow chart (image unavailable), and Results, Participants and treatment trajectories",
+          "file": "paper.md",
+          "line": 93,
+          "excerpt": "Among those who attended at least one appointment at the NCGI, 264/1198 (22.0%) [...] decision or a multidisciplinary decision (See Figure 1 and Appendix S1)."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "EV-6",
+          "location": "Figure 1, whole flow chart (image unavailable), and Results, Participants and treatment trajectories",
+          "looked_in": [
+            "Figure 1 legend in Participants and Methods, Outcomes",
+            "figures/index.md and contents of figures/",
+            "Results, Participants and treatment trajectories",
+            "Supporting information entry for Data S1 (file unavailable)",
+            "Cited Appendix S1 (file unavailable)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G7"
+    },
+    {
+      "findings": [
+        "EV-1",
+        "EV-2",
+        "SK-3",
+        "SK-15",
+        "FP-1"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:156",
+        "paper.md:99"
+      ],
+      "locations": [
+        "Abstract, Results, and Results, Gonadotropin‐releasing hormone agonists (GnRHa)",
+        "Results, Gender‐affirming hormonal treatment (GAHT), and Table 1",
+        "Results, Gender‐affirming hormonal treatment (GAHT), final two sentences",
+        "Results, Gender‐affirming hormonal treatment, and Table 1",
+        "Results, Gonadotropin‐releasing hormone agonists (GnRHa), and Table 2"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required",
+        "fixable-in-text"
+      ],
+      "concern": "The headline count labelled as NCGI initiation includes 103 people who started elsewhere. The 143/783 calculation also leaves it unclear whether the other 40 outside initiators belong to the 783, so readers cannot tell which endpoint the headline proportion measures.",
+      "concern_from": "EV-1",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-2",
+          "location": "Results, Gonadotropin‐releasing hormone agonists (GnRHa), and Table 2",
+          "file": "paper.md",
+          "line": 99,
+          "excerpt": "Twenty‐five persons started GnRHa treatment at locations other than OUS before [...] at OUS and are included in the total number of persons treated, N = 135."
+        },
+        {
+          "finding": "EV-1",
+          "location": "Results, Gender‐affirming hormonal treatment (GAHT), and Table 1",
+          "file": "paper.md",
+          "line": 156,
+          "excerpt": "Initiation of GAHT at other locations than the NCGI was registered in 143/783 [...] endocrinologist at OUS and were included in the total treatment sample N = 783."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G8"
+    },
+    {
+      "findings": [
+        "FP-6"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:156"
+      ],
+      "locations": [
+        "Results, Gender‐affirming hormonal treatment; Table 1; Discussion, paragraph on GAHT"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The crude comparison uses all referrals, although Table 1 shows that 827/861 AFAB and 344/397 AMAB met the reported age threshold at cutoff. The gap in Table 1 falls from 12.5 to 7.0 percentage points when these age denominators are used, so the two groups’ opportunity to reach treatment age already matters before considering time spent eligible.",
+      "concern_from": "FP-6",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-6",
+          "location": "Results, Gender‐affirming hormonal treatment; Table 1; Discussion, paragraph on GAHT",
+          "file": "paper.md",
+          "line": 156,
+          "excerpt": "The use of GAHT was significantly more prevalent among AFAB, χ^2^ (1) = 18.2, p ≤ 0.001."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G9"
+    },
+    {
+      "findings": [
+        "EV-11",
+        "FP-7"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:192"
+      ],
+      "locations": [
+        "Methods, Detransition, and Results, Detransition",
+        "Results, Detransition, and Discussion, detransition paragraph"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The manuscript acknowledges possible loss to follow-up, but it does not show how much post-treatment observation was available, including by birth-assigned group. Without that information, the 2.3% measures recorded stops and the absence of AMAB cases could reflect shorter or less complete observation.",
+      "concern_from": "EV-11",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-11",
+          "location": "Results, Detransition, and Discussion, detransition paragraph",
+          "file": "paper.md",
+          "line": 192,
+          "excerpt": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were [...] of GAHT in GIRCA. All were AFAB and had started GAHT between 2015 and 2021."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "EV-11",
+          "location": "Results, Detransition, and Discussion, detransition paragraph",
+          "looked_in": [
+            "Participants and Methods, Study design and sample, Setting and Outcomes",
+            "Results, GAHT and Detransition",
+            "Discussion, detransition paragraph",
+            "Strengths and limitations"
+          ]
+        },
+        {
+          "finding": "FP-7",
+          "location": "Methods, Detransition, and Results, Detransition",
+          "looked_in": [
+            "Methods, Study design and sample",
+            "Methods, Setting",
+            "Methods, Outcomes, Detransition",
+            "Results, Detransition",
+            "Discussion, detransition paragraph and Strengths and limitations"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G10"
+    },
+    {
+      "findings": [
+        "EV-15",
+        "SK-13"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:196"
+      ],
+      "locations": [
+        "Abstract, Aim and Results, and Results, Mortality",
+        "Abstract, Results, and Results, Mortality"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The registry count divided by all referrals is a crude proportion over variable observation time. Labelling it a rate obscures what was measured, especially when the Discussion places it beside the Finnish proportion without establishing a common observation period or age distribution.",
+      "concern_from": "EV-15",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-15",
+          "location": "Abstract, Results, and Results, Mortality",
+          "file": "paper.md",
+          "line": 196,
+          "excerpt": "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%)."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G11"
+    },
+    {
+      "findings": [
+        "EV-7"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:200"
+      ],
+      "locations": [
+        "Discussion, opening paragraph"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The cited fraction describes discharge among the 1,198 attendees. The discussion switches to all 1,258 referrals and describes absence of treatment, a category that also can include people still awaiting an outcome or who never attended.",
+      "concern_from": "EV-7",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-7",
+          "location": "Discussion, opening paragraph",
+          "file": "paper.md",
+          "line": 200,
+          "excerpt": "Approximately one in five of the referred did not receive any gender‐affirming medical treatment at the NCGI."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G12"
+    },
+    {
+      "findings": [
+        "EV-8",
+        "SK-12",
+        "FP-9"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:204"
+      ],
+      "locations": [
+        "Discussion, paragraph on desisting identity, and Figure 1, desistance branch (panel designation unavailable)",
+        "Discussion, paragraph on pretreatment desistance, citing Figure 1 (panel unspecified)",
+        "Figure 1, no panel designation, and Discussion, paragraph on pretreatment desistance"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required",
+        "fixable-in-text"
+      ],
+      "concern": "The discussion interprets the small recorded fraction as high persistence and suggests an effect of social transition, but the outcome comes from final chart dispositions with incomplete follow-up after discharge. That denominator can include unknown identity outcomes and people whose untreated observation ended at treatment initiation.",
+      "concern_from": "EV-8",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-8",
+          "location": "Discussion, paragraph on desisting identity, and Figure 1, desistance branch (panel designation unavailable)",
+          "file": "paper.md",
+          "line": 204,
+          "excerpt": "Desisting of transgender identity before initiating any gender‐affirming [...] attending at least one appointment at the NCGI, as illustrated in Figure 1."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "SK-12",
+          "location": "Figure 1, no panel designation, and Discussion, paragraph on pretreatment desistance",
+          "looked_in": [
+            "Participants and Methods, Outcomes",
+            "Figure 1 legend and the Discussion sentence citing it (image not supplied)",
+            "Results, Participants and treatment trajectories",
+            "Discussion, pretreatment desistance paragraph"
+          ]
+        },
+        {
+          "finding": "FP-9",
+          "location": "Discussion, paragraph on pretreatment desistance, citing Figure 1 (panel unspecified)",
+          "looked_in": [
+            "Methods, Outcomes",
+            "Methods, Outcomes, Detransition",
+            "Results, Participants and treatment trajectories",
+            "Discussion, paragraph on pretreatment desistance",
+            "Figure 1 legend and figures/index.md (image unavailable)",
+            "Supporting information (Data S1 listed, file unavailable)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G13"
+    },
+    {
+      "findings": [
+        "EV-13"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:206"
+      ],
+      "locations": [
+        "Discussion, paragraph comparing Norwegian and Dutch GnRHa use"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The cited Dutch denominator is described as clinic visitors, while the Norwegian denominator is all referrals, including those who never attended. A comparison restricted to attendees would address the first difference, but age or pubertal eligibility, calendar period and observation time may still differ, so the numbers cannot isolate a difference in treatment practice.",
+      "concern_from": "EV-13",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-13",
+          "location": "Discussion, paragraph comparing Norwegian and Dutch GnRHa use",
+          "file": "paper.md",
+          "line": 206,
+          "excerpt": "This is much lower than the 63% reported in a Dutch study assessing young [...] the national gender clinic before the age of 18 years between 1997 and 2018."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G14"
+    },
+    {
+      "findings": [
+        "SK-8",
+        "FP-4"
+      ],
+      "seats": [
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:206"
+      ],
+      "locations": [
+        "Discussion, paragraph comparing Norwegian and Dutch GnRHa use",
+        "Discussion, paragraph on the Norwegian and Dutch GnRHa proportions"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The Norwegian percentage includes all referrals, whereas the Dutch comparator is described as young people visiting a clinic. Nonattendance alone is too small to account for the difference, but differences in age, pubertal stage and eligibility at entry could generate large differences even under similar prescribing practices.",
+      "concern_from": "SK-8",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-8",
+          "location": "Discussion, paragraph on the Norwegian and Dutch GnRHa proportions",
+          "file": "paper.md",
+          "line": 206,
+          "excerpt": "[...] the age of 18 years between 1997 and 2018.^15^ **The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.**"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G15"
+    },
+    {
+      "findings": [
+        "EV-14",
+        "FP-3"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:208"
+      ],
+      "locations": [
+        "Discussion, paragraph comparing Norwegian and Dutch continuation, and reference 19",
+        "Discussion, paragraph on continuation from GnRHa to GAHT"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The Norwegian endpoint is ever starting GAHT after GnRHa by cutoff. The reference title describes continuation of GAHT, and the manuscript does not establish that its 98% uses the same event, denominator or follow-up. Similar percentages do not establish agreement or provide evidence about later discontinuation.",
+      "concern_from": "EV-14",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-14",
+          "location": "Discussion, paragraph comparing Norwegian and Dutch continuation, and reference 19",
+          "file": "paper.md",
+          "line": 208,
+          "excerpt": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G16"
+    },
+    {
+      "findings": [
+        "EV-4",
+        "SK-4"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:210"
+      ],
+      "locations": [
+        "Discussion, paragraph on GAHT eligibility, and Tables 1–3",
+        "Table 1, age-restricted rows, and Discussion, GAHT paragraph"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The text uses age 16 or older, while Table 1 labels its analysis as over 16. The reported numerators for the age-restricted GAHT and external genital surgery rows match the unrestricted event totals, with no cross-tabulation showing whether every recipient qualified for the relevant age denominator at cutoff. GAHT before age 16 is documented, making numerator eligibility a question that cannot be settled from the initiation age alone.",
+      "concern_from": "EV-4",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-4",
+          "location": "Table 1, age-restricted rows, and Discussion, GAHT paragraph",
+          "file": "paper.md",
+          "line": 210,
+          "excerpt": "Among those who were 16 years or older at the end of data collection and [...] gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "EV-4",
+          "location": "Table 1, age-restricted rows, and Discussion, GAHT paragraph",
+          "looked_in": [
+            "Participants and Methods, Setting, Outcomes and Statistical analyses",
+            "Results, GAHT and surgery",
+            "Tables 1–3",
+            "Discussion, GAHT paragraph"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G17"
+    },
+    {
+      "findings": [
+        "EV-5",
+        "SK-10",
+        "FP-5"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:212"
+      ],
+      "locations": [
+        "Discussion, paragraph on calendar changes in treatment, and Table 3",
+        "Discussion, paragraph on change by referral year, and Results, Table 3",
+        "Discussion, paragraph on treatment by referral year, and Table 3"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required",
+        "fixable-in-text"
+      ],
+      "concern": "Table 3 compares referral cohorts with different observation windows and unknown distributions of age and pubertal stage at referral. A smaller share of the 2020 cohort with documented initiation could reflect fewer candidates or less opportunity to start by the cutoff, even under the same prescribing practice.",
+      "concern_from": "EV-5",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-5",
+          "location": "Discussion, paragraph on change by referral year, and Results, Table 3",
+          "file": "paper.md",
+          "line": 212,
+          "excerpt": "We found a reduction in the use of GnRHa in recent years. Reduction in [...] concern regarding the risk/benefit within part of the medical community."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G18"
+    },
+    {
+      "findings": [
+        "EV-10",
+        "SK-6",
+        "FP-10"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:214"
+      ],
+      "locations": [
+        "Discussion, detransition paragraph, and Results, Detransition",
+        "Discussion, paragraph on detransition"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The adjacent 2018 figure combines identity-related stops with other reasons, so it cannot demonstrate an increase in return to birth-assigned gender. The yearly percentages also give treatment cohorts unequal time to record a stop, which took up to six years.",
+      "concern_from": "EV-10",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-10",
+          "location": "Discussion, detransition paragraph, and Results, Detransition",
+          "file": "paper.md",
+          "line": 214,
+          "excerpt": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G19"
+    },
+    {
+      "findings": [
+        "FP-8"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:214"
+      ],
+      "locations": [
+        "Discussion, detransition paragraph"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Kaltiala et al. report 7.9% among 1,359 people with established hormonal treatment over a mean 8.5 years (10.1186/s12888-024-06005-6). The Norwegian study counts clinician-recorded stops among GAHT recipients referred as minors with varying follow-up, so the gap cannot tell how much the Norwegian approach under-ascertained discontinuation.",
+      "concern_from": "FP-8",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-8",
+          "location": "Discussion, detransition paragraph",
+          "file": "paper.md",
+          "line": 214,
+          "excerpt": "A recently published Finnish study using national health registers found a 7.9% [...] the possibility of our detransition numbers being an underestimate."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G20"
+    },
+    {
+      "findings": [
+        "EV-16"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:220"
+      ],
+      "locations": [
+        "Discussion, Strengths and limitations, and Conclusion"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Service use and recorded dispositions describe which pathways patients took, while the study does not measure changes in patient outcomes across the pathways. The data therefore support describing the pathways and motivating follow-up, with no basis for judging which clinical approach is preferable or what follow-up achieves.",
+      "concern_from": "EV-16",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-16",
+          "location": "Discussion, Strengths and limitations, and Conclusion",
+          "file": "paper.md",
+          "line": 220,
+          "excerpt": "It provides information on both medical and no medical treatment within [...] basis for discussing the most evident approach to gender‐affirming care."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G21"
+    },
+    {
+      "findings": [
+        "SK-14"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:226"
+      ],
+      "locations": [
+        "Conclusion"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The trajectories show that recorded care can extend into adulthood, but the study did not compare outcomes under different follow-up or support strategies. Necessity of follow-up and support across referrals therefore goes beyond what the service data establish.",
+      "concern_from": "SK-14",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-14",
+          "location": "Conclusion",
+          "file": "paper.md",
+          "line": 226,
+          "excerpt": "Our findings highlight the necessity for long‐term follow‐up and support of people referred to gender clinics."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G22"
+    },
+    {
+      "findings": [
+        "EV-17",
+        "FP-12"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner"
+      ],
+      "n_seats": 2,
+      "severity": "optional",
+      "where": [
+        "paper.md:210"
+      ],
+      "locations": [
+        "Discussion, paragraph comparing GAHT uptake with Dutch cohorts",
+        "Discussion, paragraph comparing Norwegian and Dutch GAHT use"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The Norwegian 66.9% counts GAHT with or without prior GnRHa and includes treatment begun in adulthood. The discussion recognises the latter age difference, but the figures also apply different prior-treatment rules, so they cannot show how high the Norwegian proportion is relative to the Dutch cohort.",
+      "concern_from": "EV-17",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-17",
+          "location": "Discussion, paragraph comparing Norwegian and Dutch GAHT use",
+          "file": "paper.md",
+          "line": 210,
+          "excerpt": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G23"
+    },
+    {
+      "findings": [
+        "FP-11"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "optional",
+      "where": [
+        "paper.md:216"
+      ],
+      "locations": [
+        "Results, Mortality, and Discussion, mortality paragraph"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The Norwegian 11/1258 (0.9%) is a crude cumulative death proportion over differing follow-up lengths. Placing it beside the Finnish 0.5% and that study’s adjusted population comparison can suggest an excess or reassurance that the Norwegian data cannot establish without comparable follow-up, age and psychiatric history.",
+      "concern_from": "FP-11",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-11",
+          "location": "Results, Mortality, and Discussion, mortality paragraph",
+          "file": "paper.md",
+          "line": 216,
+          "excerpt": "In a register‐based study from Finland, the mortality rate (0.5%) was not [...] to the general population, when controlled for psychiatric treatment history."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G24"
+    }
+  ],
+  "strengths": [
+    {
+      "index": 1,
+      "seat": "evidence-statistics",
+      "location": "Participants and Methods, Participants",
+      "note": "The referral-based design captures entry to the service before attendance and makes an attendee-specific discharge denominator possible.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 61,
+        "end_line": 61,
+        "start": 7310,
+        "end": 7426,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not."
+      },
+      "quote_text": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not."
+    },
+    {
+      "index": 2,
+      "seat": "evidence-statistics",
+      "location": "Participants and Methods, Study design and sample",
+      "note": "Linked paediatric and adult charts capture an important part of the treatment course after transfer to adult care.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 55,
+        "end_line": 55,
+        "start": 5932,
+        "end": 6088,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Owing to a combined electronic system of medical charts for both children and adults, information that emerged after the age of 18 years were also included."
+      },
+      "quote_text": "Owing to a combined electronic system of medical charts for both children and adults, information that emerged after the age of 18 years were also included."
+    },
+    {
+      "index": 3,
+      "seat": "evidence-statistics",
+      "location": "Participants and Methods, Outcomes",
+      "note": "Registry updating provides a mortality source independent of ongoing clinic attendance and the authors identify the limit on cause of death.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 71,
+        "end_line": 71,
+        "start": 8562,
+        "end": 8693,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered."
+      },
+      "quote_text": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered."
+    },
+    {
+      "index": 4,
+      "seat": "evidence-statistics",
+      "location": "Results, Detransition",
+      "note": "Separating recorded reasons for stopping makes clinically distinct outcomes visible.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 192,
+        "end_line": 192,
+        "start": 18962,
+        "end": 19193,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Core detransitioning with a cessation of transgender identity was registered [...] five were satisfied with the changes achieved and two had fertility concerns."
+      },
+      "quote_text": "Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns."
+    },
+    {
+      "index": 5,
+      "seat": "evidence-statistics",
+      "location": "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+      "note": "The authors acknowledge the unequal observation periods when presenting the referral-year GAHT proportions.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 164,
+        "end_line": 164,
+        "start": 17401,
+        "end": 17597,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Of those eligible for GAHT per referral year, there are fluctuations in the [...] time among those referred in recent years, one cannot interpret these numbers."
+      },
+      "quote_text": "Of those eligible for GAHT per referral year, there are fluctuations in the proportions, but due to shorter follow‐up time among those referred in recent years, one cannot interpret these numbers."
+    },
+    {
+      "index": 6,
+      "seat": "skeptic",
+      "location": "Introduction, final paragraph",
+      "note": "The clinical debate and scarcity of clinic-level trajectory reports motivate a clearly stated Norwegian descriptive contribution. The final paragraph gives concrete outcomes and the referral and observation periods.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 47,
+        "end_line": 47,
+        "start": 4660,
+        "end": 4823,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Professional discussions on the treatment approach for children and adolescents [...] GI would benefit from reports on trajectories across different gender clinics."
+      },
+      "quote_text": "Professional discussions on the treatment approach for children and adolescents with GI would benefit from reports on trajectories across different gender clinics."
+    },
+    {
+      "index": 7,
+      "seat": "skeptic",
+      "location": "Participants and Methods, Participants",
+      "note": "Registry coverage starts with referral, which supports the service-level descriptive question and makes it possible to give a separate denominator for clinic attendance.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 61,
+        "end_line": 61,
+        "start": 7310,
+        "end": 7426,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not."
+      },
+      "quote_text": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not."
+    },
+    {
+      "index": 8,
+      "seat": "skeptic",
+      "location": "Participants and Methods, Outcomes",
+      "note": "Mortality ascertainment uses a population register and its limitation is explicit.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 71,
+        "end_line": 71,
+        "start": 8562,
+        "end": 8693,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered."
+      },
+      "quote_text": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered."
+    },
+    {
+      "index": 9,
+      "seat": "skeptic",
+      "location": "Results, Gender‐affirming hormonal treatment (GAHT)",
+      "note": "By quantifying adult starts, the Results make the childhood-referral design and the age at treatment distinguishable.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 156,
+        "end_line": 156,
+        "start": 15860,
+        "end": 16051,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Among 469/783 (60.0%) using GAHT, treatment was initiated at the age of 18 [...] gender team, even though they were originally referred before the age of 18."
+      },
+      "quote_text": "Among 469/783 (60.0%) using GAHT, treatment was initiated at the age of 18 years or older when attending the adult gender team, even though they were originally referred before the age of 18."
+    },
+    {
+      "index": 10,
+      "seat": "skeptic",
+      "location": "Results, Proportion of gender‐affirming medical treatment per referral year 2000–2020",
+      "note": "The Results explicitly identify the follow-up limitation for GAHT comparisons across referral years.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 164,
+        "end_line": 164,
+        "start": 17401,
+        "end": 17597,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Of those eligible for GAHT per referral year, there are fluctuations in the [...] time among those referred in recent years, one cannot interpret these numbers."
+      },
+      "quote_text": "Of those eligible for GAHT per referral year, there are fluctuations in the proportions, but due to shorter follow‐up time among those referred in recent years, one cannot interpret these numbers."
+    },
+    {
+      "index": 11,
+      "seat": "skeptic",
+      "location": "Results, Detransition",
+      "note": "The breakdown lets readers distinguish the recorded reasons for stopping and see that the aggregate includes different outcomes.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 192,
+        "end_line": 192,
+        "start": 18962,
+        "end": 19193,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Core detransitioning with a cessation of transgender identity was registered [...] five were satisfied with the changes achieved and two had fertility concerns."
+      },
+      "quote_text": "Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns."
+    },
+    {
+      "index": 12,
+      "seat": "practitioner",
+      "location": "Methods, Participants",
+      "note": "The inception cohort supports a referral-based description and includes patients who never entered specialist assessment.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 61,
+        "end_line": 61,
+        "start": 7310,
+        "end": 7426,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not."
+      },
+      "quote_text": "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not."
+    },
+    {
+      "index": 13,
+      "seat": "practitioner",
+      "location": "Methods, Study design and sample",
+      "note": "The linked paediatric and adult record captures treatment after transfer, which matters because 469 of 783 GAHT recipients started at age 18 or older.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 55,
+        "end_line": 55,
+        "start": 5932,
+        "end": 6088,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Owing to a combined electronic system of medical charts for both children and adults, information that emerged after the age of 18 years were also included."
+      },
+      "quote_text": "Owing to a combined electronic system of medical charts for both children and adults, information that emerged after the age of 18 years were also included."
+    },
+    {
+      "index": 14,
+      "seat": "practitioner",
+      "location": "Methods, Outcomes",
+      "note": "Vital status is ascertained from a population register independently of continued clinic contact.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 71,
+        "end_line": 71,
+        "start": 8562,
+        "end": 8693,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered."
+      },
+      "quote_text": "Mortality data in GIRCA are automatically updated from the National Population Register; however, cause of death is not registered."
+    },
+    {
+      "index": 15,
+      "seat": "practitioner",
+      "location": "Results, Detransition",
+      "note": "Reporting the documented reasons separately preserves clinically distinct treatment decisions that would otherwise be combined under one label.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 192,
+        "end_line": 192,
+        "start": 18962,
+        "end": 19193,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Core detransitioning with a cessation of transgender identity was registered [...] five were satisfied with the changes achieved and two had fertility concerns."
+      },
+      "quote_text": "Core detransitioning with a cessation of transgender identity was registered among eleven, and seven were defined with a non‐core detransition; of those, five were satisfied with the changes achieved and two had fertility concerns."
+    }
+  ],
+  "reports": [
+    {
+      "index": 1,
+      "seat": "evidence-statistics",
+      "summary": "This retrospective cohort describes recorded treatment pathways, discontinuation of gender‐affirming hormonal treatment and deaths through 2023 among 1,258 young people referred to Norway’s National Center for Gender Incongruence before age 18. The referral-based cohort and access to adult charts allow the study to describe both discharge from the service and treatment begun in adulthood. The headline counts need consistent definitions of treatment initiation and eligibility, and the trajectory breakdown cannot be checked from the supplied materials. Once those issues are addressed, the data can support a descriptive clinical report, with narrower interpretations of differences across groups and referral years.",
+      "recommendations": [
+        {
+          "venue": "Acta Paediatrica",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The Regular Article addresses a paediatric clinical question, but its main estimates require reconciliation of treatment definitions and denominators, and its trajectory results need a verifiable flow breakdown. The authors can address the remaining inferential concerns by analysing comparable observation periods where possible and narrowing claims to documented outcomes.",
+          "fit": null,
+          "rests_on": [
+            "EV-1",
+            "EV-2",
+            "EV-3",
+            "EV-4",
+            "EV-5",
+            "EV-6",
+            "EV-8",
+            "EV-9",
+            "EV-10",
+            "EV-11",
+            "EV-12",
+            "EV-15"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    },
+    {
+      "index": 2,
+      "seat": "skeptic",
+      "summary": "This retrospective chart-based cohort describes recorded treatment, discontinuation and deaths among 1,258 people referred to Norway’s National Center for Gender Incongruence before age 18, with records reviewed through 2023. It answers a clear service-level question and shows that recorded treatment often began in adulthood, but the headline hormone-treatment and continuation figures need explicit, reconciled denominators. The records support a count of documented stops and reasons where known, while claims about identity persistence or an emerging increase in reidentification depend on follow-up and classification that the paper does not establish. The paper could make a credible descriptive contribution with those counts verified and its conclusions kept within the observed care pathways.",
+      "recommendations": [
+        {
+          "venue": "Acta Paediatrica",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The Regular Article needs a reconciled accounting of who received treatment and who contributed to the continuation and discontinuation denominators. A descriptive revision could retain the verified counts and qualify the chart-based ascertainment, time comparisons and implications for follow-up.",
+          "fit": null,
+          "rests_on": [
+            "SK-1",
+            "SK-3",
+            "SK-4",
+            "SK-5",
+            "SK-6",
+            "SK-7",
+            "SK-10",
+            "SK-14",
+            "SK-15"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    },
+    {
+      "index": 3,
+      "seat": "practitioner",
+      "summary": "This retrospective cohort uses paediatric and adult hospital records to document care through 2023 for 1,258 young people referred to Norway’s national gender service. Including referrals that never reached assessment and capturing treatment after transfer to adult care give the study value as a description of a specialist service. The headline treatment proportions need clearer denominators and follow-up windows, and the chart data support counts of documented treatment stops and identity changes with uncertain ascertainment after discharge. Several international comparisons also need revision because the published estimates refer to different clinical populations or outcomes.",
+      "recommendations": [
+        {
+          "venue": "Acta Paediatrica",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The treatment trajectories are relevant original paediatric clinical research. The central estimates need revised definitions and denominators, and the clinical interpretations need to reflect differences in treatment opportunity, chart ascertainment and benchmark endpoints.",
+          "fit": "Regular Article reporting original clinical research on referrals to a paediatric specialty service with follow-up into adulthood.",
+          "rests_on": [
+            "FP-1",
+            "FP-2",
+            "FP-3",
+            "FP-4",
+            "FP-5",
+            "FP-6",
+            "FP-7",
+            "FP-8",
+            "FP-9",
+            "FP-10"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    }
+  ],
+  "venues": [
+    "Acta Paediatrica"
+  ],
+  "reports_missing": [],
+  "venues_missing": {},
+  "by_referee": null,
+  "criteria": {
+    "evidence-statistics": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "Cohort selection, eligibility, or differential follow-up materially changes who the findings can describe.",
+          "findings": [
+            "EV-5",
+            "EV-10",
+            "EV-11"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "The outcome definition, denominator, or ascertainment does not support a central outcome claim.",
+          "findings": [
+            "EV-1",
+            "EV-2",
+            "EV-3",
+            "EV-7",
+            "EV-8",
+            "EV-15"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "A comparison or causal interpretation lacks the controls or confounding assessment needed to support it.",
+          "findings": [
+            "EV-5",
+            "EV-8",
+            "EV-12",
+            "EV-13",
+            "EV-14",
+            "EV-17"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "The statistical analysis or uncertainty does not support a central claim about the size, reliability, or difference of an effect.",
+          "findings": [
+            "EV-10",
+            "EV-15"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "An essential cohort construction, measurement, or analysis rule is unclear enough to prevent independent reproduction of a main result.",
+          "findings": [
+            "EV-4",
+            "EV-6",
+            "EV-9"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C6",
+          "text": "Conclusions about care or prognosis materially exceed what the observed clinical course can establish.",
+          "findings": [
+            "EV-16"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    },
+    "skeptic": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "A headline estimate depends on who entered the cohort, who could be followed, or which observations counted in ways that materially change the population it describes.",
+          "findings": [
+            "SK-1",
+            "SK-4",
+            "SK-10"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "A headline result depends on an outcome or exposure definition that can misclassify the underlying clinical state, or on an unusually strong pattern without a relevant check for ascertainment or coding artefact.",
+          "findings": [
+            "SK-5",
+            "SK-7",
+            "SK-12",
+            "SK-15"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "A central comparison lacks a credible control for plausible competing explanations, or the authors attribute a difference to a cause this retrospective cohort cannot isolate.",
+          "findings": [
+            "SK-2",
+            "SK-8",
+            "SK-9"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "The title, abstract, or conclusion moves from the observed outcome to a different clinical outcome, a broader population, or a recommendation the data cannot support.",
+          "findings": [
+            "SK-6",
+            "SK-11",
+            "SK-13",
+            "SK-14"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "The introduction leaves the question, clinical stakes, or original contribution unclear enough that the reader cannot tell what the study answers or why the answer matters.",
+          "findings": [],
+          "covered": true,
+          "checked": "nothing to raise; checked the title, Abstract Aim, and Introduction paragraphs 2–4 for the clinical context, the gap in comparable trajectory descriptions, and the specific Norwegian cohort question.",
+          "copied": null
+        },
+        {
+          "id": "C6",
+          "text": "A priority or superiority claim is central to the contribution but has no defensible grounding, or the claimed advance depends on a comparison whose setup cannot support it.",
+          "findings": [],
+          "covered": true,
+          "checked": "nothing to raise; checked the title, Abstract, Key notes, Introduction, and Conclusion for priority language or a claim of superiority, and the Introduction attributes the numerical comparisons to earlier cohorts. The Discussion’s interpretation of comparability is addressed under C3.",
+          "copied": null
+        },
+        {
+          "id": "C7",
+          "text": "The main text, tables, or figures disagree materially about a headline result or leave the magnitude or uncertainty of the result uninterpretable.",
+          "findings": [
+            "SK-3",
+            "SK-4"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    },
+    "practitioner": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "A clinical or registry benchmark is incompatible with the cohort’s age, risk profile, outcome definition or follow-up, and the comparison drives the interpretation.",
+          "findings": [
+            "FP-3",
+            "FP-4",
+            "FP-11",
+            "FP-12"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "The specialist referral pathway, previous care or selection into follow-up distorts the population or treatment comparison in a way that could change the main result.",
+          "findings": [
+            "FP-5"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "Clinical, prescribing or register measures do not adequately capture the exposure or outcome named in a central claim, given how these measures behave in practice.",
+          "findings": [
+            "FP-1",
+            "FP-7",
+            "FP-9",
+            "FP-10"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "The timing or analysis of follow-up leaves material opportunity for ascertainment, confounding or other bias in a claim about differences between groups.",
+          "findings": [
+            "FP-2",
+            "FP-6",
+            "FP-10"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "A consequential discrepancy with closely related published cohorts or current clinical and measurement practice is overlooked and could change the interpretation.",
+          "findings": [
+            "FP-8"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    }
+  },
+  "ids": {
+    "unlinked": [],
+    "stage_prefix": []
+  }
+}

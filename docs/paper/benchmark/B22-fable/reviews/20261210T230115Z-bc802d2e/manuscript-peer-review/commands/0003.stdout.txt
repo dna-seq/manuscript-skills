@@ -1,0 +1,21 @@
+{
+  "merged": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/findings.merged.json",
+  "seats": {
+    "evidence-statistics": {
+      "findings": 16,
+      "strengths": 5,
+      "report": true
+    },
+    "skeptic": {
+      "findings": 14,
+      "strengths": 4,
+      "report": true
+    },
+    "practitioner": {
+      "findings": 13,
+      "strengths": 4,
+      "report": true
+    }
+  },
+  "ids_without_prefix": []
+}

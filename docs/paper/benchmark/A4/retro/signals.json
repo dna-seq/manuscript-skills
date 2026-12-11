@@ -1,0 +1,334 @@
+{
+  "run": "20261210T122826Z-adaddcee",
+  "plugin": {
+    "version": "0.79.0",
+    "commit": "149b400e45bd289a30909f8ae2c8ea54265514dd"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "run_issue",
+      "where": "manuscript-integrity-check: contradiction",
+      "evidence": "The plugin changed while this run was going: it started on 0.79.0 (149b400) and this stage finished on 0.79.0 (8b944bd), at ~/sources/manuscript-skills. Stages before and after may have followed different rules or scripts; run a whole run from one installed or tagged copy, and change the ",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G2",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "11.6 minutes, status completed",
+      "skill": "manuscript-integrity-check",
+      "minutes": 11.6
+    },
+    {
+      "id": "G3",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G4",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/findings.3.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G5",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G6",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/stage-report.3.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G7",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "number_check: 'samples' stated with fifteen different values. — dismissed: The values are different populations (exclusion counts per dataset, the phenotype-missing subset, the gDNA-free subset); the real inconsistency is the sample flow, raised as its own finding.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G8",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "check_availability: 'Version 2.1.2 of Flomics/fl-kraken2 does not exist'. — dismissed: 2.1.2 is the version of Kraken2, not of the fl-kraken2 pipeline; the sentence names both.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G9",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "check_availability: the Decruyenaere data offered only on request. — dismissed: These are another group's data in the European Genome-phenome Archive under controlled access; access by request is the archive's route, not the authors' choice.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G10",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "section_roles: the 0.999 canonical-correlation sentence as a result in Methods. — dismissed: It states the rule; it reports no outcome.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G11",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "scan: stock phrases and hype words ('serves as a', 'novel', 'diagnostic'). — dismissed: Style only; the two 'first' claims are taken up by the reference check as priority claims.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G12",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "scan: retraction status of the nf-core/rnaseq Zenodo record not checked. — dismissed: A software archive record; retraction registries do not cover DataCite and nothing argues from it.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G13",
+      "kind": "failed_command",
+      "where": "manuscript-peer-review command 5 (exit 1)",
+      "evidence": "uv run --script scripts/check_findings.py ~/sources/manuscript-skills/docs/paper/benchmark/A4/reviews/20261210T122826Z-adaddcee/manuscript-peer-review/findings.adjudicated.json ~ → ",
+      "skill": "manuscript-peer-review",
+      "exit_code": 1
+    },
+    {
+      "id": "G14",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: contradiction",
+      "evidence": "The plugin changed while this run was going: it started on 0.79.0 (149b400) and this stage finished on 0.79.0 (6bee9d4), at ~/sources/manuscript-skills. Stages before and after may have followed different rules or scripts; run a whole run from one installed or tagged copy, and change the ",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G15",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "17.3 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 17.3
+    },
+    {
+      "id": "G16",
+      "kind": "repeated_check",
+      "where": "manuscript-peer-review/check.adjudicated",
+      "evidence": "3 attempts: check.adjudicated.2.json, check.adjudicated.3.json, check.adjudicated.json",
+      "skill": "manuscript-peer-review",
+      "attempts": 3
+    },
+    {
+      "id": "G17",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G18",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G19",
+      "kind": "dismissed",
+      "where": "manuscript-peer-review: flag",
+      "evidence": "Kraken2-unclassified reads stay in the filtered quantification (Referee 2). — dismissed: The Methods say fl-KrakenBAM extracts human-classified reads, so unclassified reads are removed; the point survives only as the wording problem in PR-14.",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G20",
+      "kind": "interrupted",
+      "where": "manuscript-reference-check command 1",
+      "evidence": "uv run --script scripts/support.py ~/sources/manuscript-skills/docs/paper/benchmark/A4/reviews/20261210T122826Z-adaddcee/manuscript-reference-check/claims-fetch.yaml --online --cache-dir /h",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G21",
+      "kind": "failed_command",
+      "where": "manuscript-reference-check command 2 (exit 1)",
+      "evidence": "uv run --script scripts/support.py ~/sources/manuscript-skills/docs/paper/benchmark/A4/reviews/20261210T122826Z-adaddcee/manuscript-reference-check/claims.yaml --cache-dir ~/sour → wrote ~/sources/manuscript-skills/docs/paper/benchmark/A4/reviews/20261210T122826Z-adaddcee/manuscript-reference-check/support.md",
+      "skill": "manuscript-reference-check",
+      "exit_code": 1
+    },
+    {
+      "id": "G22",
+      "kind": "run_issue",
+      "where": "manuscript-reference-check: interrupted_attempt",
+      "evidence": "Prior command attempt 1 has no completion record; its original exit status is unknown.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G23",
+      "kind": "run_issue",
+      "where": "manuscript-reference-check: interrupted_attempt",
+      "evidence": "Recovered an unregistered command log: manuscript-reference-check/commands/0001.stderr.txt; original exit status is unknown.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G24",
+      "kind": "run_issue",
+      "where": "manuscript-reference-check: interrupted_attempt",
+      "evidence": "Recovered an unregistered command log: manuscript-reference-check/commands/0001.stdout.txt; original exit status is unknown.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G25",
+      "kind": "run_issue",
+      "where": "manuscript-reference-check: contradiction",
+      "evidence": "The plugin changed while this run was going: it started on 0.79.0 (149b400) and this stage finished on 0.79.0 (6bee9d4), at ~/sources/manuscript-skills. Stages before and after may have followed different rules or scripts; run a whole run from one installed or tagged copy, and change the ",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G26",
+      "kind": "stage_time",
+      "where": "manuscript-reference-check",
+      "evidence": "22.7 minutes, status completed",
+      "skill": "manuscript-reference-check",
+      "minutes": 22.7
+    },
+    {
+      "id": "G27",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G28",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G29",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: flag",
+      "evidence": "support.py: polarity mismatch on the Ngo et al. gestational-age sentence. — dismissed: Read in context, the passage says cfRNA predicted gestational age as the sentence does; the lexicon flagged 'preterm'.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G30",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: flag",
+      "evidence": "support.py: numbers missing for the curation, Roskams-Hieter and Tabula Sapiens sentences. — dismissed: The numbers are the paper's own counts (15 studies, 31% and 87%) or a version label (1.0), not borrowed from the source.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G31",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: flag",
+      "evidence": "support.py: quote not found for RARE-seq in Nesselbush et al. — dismissed: The saved text writes '&amp;' for '&'; the passage is there.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G32",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/code/fl-cfRNAmeta/src/correlation_analysis.R",
+      "evidence": "411 lines in the run folder"
+    },
+    {
+      "id": "G33",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/code/fl-cfRNAmeta/src/ng80.R",
+      "evidence": "37 lines in the run folder"
+    },
+    {
+      "id": "G34",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/code/fl-cfRNAmeta/src/variance_partition.R",
+      "evidence": "456 lines in the run folder"
+    },
+    {
+      "id": "G35",
+      "kind": "log_line",
+      "where": "run-log.md:29",
+      "evidence": "NG80>1000/FSR>20%, MCT 10%-in-10%, EFL 100 bp, RMS 0.999). The constant detector missed all of them: they sit in"
+    },
+    {
+      "id": "G36",
+      "kind": "log_line",
+      "where": "run-log.md:69",
+      "evidence": "- venue.md written by hand from the catalogue. eLife has no `reviewer_form` in the catalogue and the skill says to"
+    },
+    {
+      "id": "G37",
+      "kind": "log_line",
+      "where": "run-log.md:89",
+      "evidence": "WORKAROUND / MISTAKE: I edited the items with a one-off `python3 -` string replace, i.e. the system Python 3.9"
+    },
+    {
+      "id": "G38",
+      "kind": "log_line",
+      "where": "run-log.md:91",
+      "evidence": "passed, stage_check refused IC-17 (\"quote has fewer than three words\": \"–outFilterType BySJout\" counts as two)."
+    },
+    {
+      "id": "G39",
+      "kind": "log_line",
+      "where": "run-log.md:116",
+      "evidence": "sentence is to be checked. The skill's tooling has no \"list all cited sentences\" mode; WORKAROUND: ran"
+    },
+    {
+      "id": "G40",
+      "kind": "log_line",
+      "where": "run-log.md:125",
+      "evidence": "it by hand too). WORKAROUND: fetched the PMC XML from NCBI efetch (db=pmc, id=13215214) with curl, stripped tags"
+    },
+    {
+      "id": "G41",
+      "kind": "log_line",
+      "where": "run-log.md:131",
+      "evidence": "- Adjudication: WORKAROUND, wrote a helper (scratchpad/mkdecisions.py) that builds decisions.yaml from 23 hand-made"
+    },
+    {
+      "id": "G42",
+      "kind": "log_line",
+      "where": "run-log.md:133",
+      "evidence": "concerns by hand in YAML would have been long; the helper copies the defender's open part verbatim as the"
+    },
+    {
+      "id": "G43",
+      "kind": "log_line",
+      "where": "run-log.md:138",
+      "evidence": "\"minor\" without complaint, only check_findings refused it. Fixed to \"optional\", reran."
+    },
+    {
+      "id": "G44",
+      "kind": "log_line",
+      "where": "run-log.md:142",
+      "evidence": "Crossref by hand; set status verified through the decisions file (sed over checked_by lines). Third check passed:"
+    },
+    {
+      "id": "G45",
+      "kind": "log_line",
+      "where": "run-log.md:144",
+      "evidence": "- Part 1 written by hand in head.md (three reports), Part 2 as items-1..3.yaml (19 PR records), tail.md."
+    },
+    {
+      "id": "G46",
+      "kind": "log_line",
+      "where": "run-log.md:151",
+      "evidence": "- 13:53 stopped the support.py --fetch-only job (TaskStop) after 18 min with 12 of 27 texts fetched. WORKAROUND:"
+    },
+    {
+      "id": "G47",
+      "kind": "log_line",
+      "where": "run-log.md:156",
+      "evidence": "- Claims file written by hand: 40 claim-source pairs (35 cited sentences + 2 priority sentences, some split by"
+    },
+    {
+      "id": "G48",
+      "kind": "log_line",
+      "where": "run-log.md:162",
+      "evidence": "- stage_findings attempt 1: stage_check refused because peer review had handed PR-17 (priority claims) to this"
+    }
+  ]
+}

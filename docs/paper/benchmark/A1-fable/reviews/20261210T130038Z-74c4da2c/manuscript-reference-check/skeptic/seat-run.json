@@ -1,0 +1,61 @@
+{
+  "cli": "claude",
+  "name": "Claude Code",
+  "family": "Anthropic",
+  "version": "2.1.341 (Claude Code)",
+  "host": "claude",
+  "command": [
+    "~/.local/bin/claude",
+    "-p",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Glob,Grep,Write,Edit",
+    "--permission-mode",
+    "acceptEdits",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--setting-sources",
+    "project,local",
+    "--model",
+    "claude-fable-5-2"
+  ],
+  "started_at": "2026-12-10T13:29:48+00:00",
+  "finished_at": "2026-12-10T13:30:29+00:00",
+  "seconds": 40.2,
+  "exit_code": 0,
+  "status": "answered",
+  "error": "",
+  "session_id": "ccf1720e-d9e3-4cf7-843d-c4bbed5dd71e",
+  "model_requested": "claude-fable-5-2",
+  "models_reported": [
+    "claude-fable-5-2"
+  ],
+  "usage": {
+    "total_cost_usd": 0.29437139999999995,
+    "num_turns": 3,
+    "duration_ms": 38906
+  },
+  "model": "claude/claude-fable-5-2",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "read_isolation": "enforced",
+  "write_isolation": "enforced",
+  "standing_instructions": "left out: no project folder above the copy (no CLAUDE.md, no memory of the project), and no user settings (not the user's CLAUDE.md, hooks or plugins)",
+  "workspace": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/skeptic",
+  "brief": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-reference-check/briefs/skeptic.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [
+    "skeptic-answer.json"
+  ],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

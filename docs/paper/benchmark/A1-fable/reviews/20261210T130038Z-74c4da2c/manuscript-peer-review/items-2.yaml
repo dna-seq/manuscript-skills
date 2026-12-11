@@ -1,0 +1,165 @@
+findings:
+  - id: PR-10
+    summary: "Worms assayed together are counted as independent, and repeats are not stated."
+    detail: >-
+      Raised by Referee 1 (major concern 8) and Referee 3 (major concern 12). Thrashing was scored on "Approximately
+      five worms" per drop (N=15-21 per group) and peroxide survival on 9 to 16 worms per well (N=27-46), with each
+      worm as one data point in the ANOVA and the Fisher test. Worms in one drop or well share its conditions. Only
+      the Figure 1 lifespans are said to be repeated; the legends of Figures 2 to 4 give no number of independent
+      experiments, and the Methods do not say how many tubes were stained per group. The motility and
+      stress-resistance results behind the health claims therefore rest on what may be one experiment each.
+    action: >-
+      State the number of independent experiments behind each panel and analyse at that level (or with drop, well
+      and staining batch in the model). If each assay was run once, say so and present it as a single experiment.
+    quote: "Approximately five worms were placed in 20uL of M9 buffer"
+    category: Numbers and statistics
+    section: Methods, Thrashing assay and Hydrogen Peroxide Stress Assay; Figure 2 to 4 legends
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "State how many independent experiments each panel of Figures 2 to 4 has and reanalyse with drop, well and batch in the model."
+      - "If each assay was run once, say so in the legends, describe the results as a single experiment, and repeat the thrashing and peroxide assays on separate days."
+    merges: [EV-10, EV-7, FP-13]
+  - id: PR-11
+    summary: "The lipid measure uses a threshold that may move with each image."
+    detail: >-
+      Raised by Referee 3 (major concern 6) and Referee 1 (major concern 11). Otsu's method sets the threshold
+      from each image's own histogram, so the "percentage of the worm body stained" is measured against a cut-off
+      that changes with the staining and illumination of that image. The Figure 2 legend says intensity was averaged
+      within the worm body; the text does not say whether the threshold was set per image or once, and reports no
+      fixed-threshold analysis, staining-batch control or blinding of the hand-drawn regions. The Abstract's
+      "massively accumulating neutral lipids" rests on this measure.
+    action: >-
+      Say how the threshold was set, and requantify with one threshold for all images (a reanalysis); a second
+      lipid measure would settle it. Otherwise soften "massive".
+    quote: "The resulting red channels were inverted and subjected to Otsu thresholding without manual adjustment."
+    category: Methods and reproducibility
+    section: Methods, Oil Red O staining; Figure 2
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "State how the threshold was set, requantify the existing images with one fixed threshold, and report both results."
+      - "Keep the current analysis, state its threshold rule as a limitation, and replace 'massive' and 'massively' with the measured difference."
+    merges: [FP-7, EV-11]
+  - id: PR-12
+    summary: "The priority claims are contradicted by work the paper itself cites."
+    detail: >-
+      Raised by Referee 2 (major concern 3) and Referee 3 (major concern 11). The paper answers part of this: the
+      Discussion credits Gems and Riddle with noting that daf-2 males "possess a significant survival advantage".
+      Still open: no values from that work are set beside the present ones; the Discussion says germline-ablated
+      daf-2 hermaphrodites reach "a level comparable to our mutant males" and still ends on "previously unobserved
+      in metazoans"; and the Abstract says "unprecedented extreme". A preprint posted in November 2025 reports a
+      more than 440% increase in male median lifespan from DAF-2 depletion
+      (https://doi.org/10.1101/2025.11.04.686639; journal version https://doi.org/10.18632/aging.206411). The panel
+      does not know whether the authors could have seen it when they wrote, so its absence is not held against the
+      draft, but a revision should compare with it. The referees also recalled larger extensions in hermaphrodites
+      (https://doi.org/10.1111/j.1474-9726.2007.00348.x and https://doi.org/10.1016/j.celrep.2013.11.018); both
+      identifiers resolve to the works named, and neither text was read for this review. The integrity check of
+      this run raised the same contradiction.
+    action: >-
+      Set the present values beside those of Gems and Riddle 2000, Hsin and Kenyon 1999 and the 2025 preprint, say
+      what is new here, and remove "unprecedented", "vastly surpassing the established benchmarks" and "previously
+      unobserved in metazoans". This is text.
+    quote: "unlocking a survival potential previously unobserved in metazoans"
+    category: Claims and evidence
+    section: Discussion, last paragraph; Abstract
+    severity: major
+    stage: now
+    merges: [SK-3, FP-12]
+  - id: PR-13
+    summary: "The 110-day ceiling is absent from the Results and is not a ceiling."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 10; Referee 2, major concern 12; Referee 3, major
+      concern 13). The figure appears three times in the Discussion (two referees wrote four) and in no Results,
+      Methods or legend sentence. The last survivor of a group of 44 to 118 animals is an extreme that grows with
+      the size of the group, and one allele under one condition cannot identify "the maximal plastic limits of
+      healthy lifespan extension". The integrity check of this run raised the same point.
+    action: >-
+      Report the maximum lifespan in the Results with what it is, and remove "ceiling" and "maximal plastic limits"
+      from the Discussion. This is text.
+    quote: "By identifying a 110-day “longevity ceiling,” we demonstrate"
+    category: Claims and evidence
+    section: Discussion, paragraphs 1, 2, 4 and 5
+    severity: major
+    stage: now
+    merges: [EV-13, FP-14, SK-13]
+  - id: PR-14
+    summary: "An oocyte signal and a chromatin mechanism are stated without any experiment on either."
+    detail: >-
+      Raised by all three referees (Referee 1, minor concern 1; Referee 2, major concern 10; Referee 3, major
+      concern 10). The Discussion says the data "implicate oocytes as the origin for these signals" and that "This
+      permissive chromatin landscape allows male DAF-16 to unlock latent survival pathways". The paper has no
+      germline manipulation and no chromatin, DAF-16 binding or expression data in either sex, and the closing
+      conclusion (a hidden "multiplier") is built on these sentences. Referee 3 adds that the recent depletion study
+      reports shorter male life when DAF-2 is degraded in the male germline (https://doi.org/10.18632/aging.206411,
+      abstract), which does not fit a simple oocyte account. The integrity check of this run raised the same two
+      sentences.
+    action: >-
+      Mark both as hypotheses or remove them, and rest the closing paragraph on what was measured. This is text.
+    quote: "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals."
+    category: Claims and evidence
+    section: Discussion, paragraphs 2 and 5
+    severity: major
+    stage: now
+    merges: [SK-11, FP-11, EV-14, SK-16]
+  - id: PR-15
+    summary: "Two of the four peroxide concentrations are not reported."
+    detail: >-
+      Raised by Referee 1 (minor concern 2) and Referee 2 (minor concern 2). The Methods list four concentrations,
+      "(0mM, 5mM, 10mM, and 15mM)", and the Results report the comparison at 5 and 10 mM only, so a reader cannot
+      tell whether the resistance holds across the range tested or whether unexposed animals survived. The
+      integrity check of this run found the same.
+    action: "Report the 0 mM and 15 mM results in the text. This is a sentence."
+    quote: "(0mM, 5mM, 10mM, and 15mM)"
+    category: Methods and reproducibility
+    section: Methods, Hydrogen Peroxide Stress Assay; Results, Figure 3B
+    severity: info
+    stage: now
+    merges: [EV-18, SK-15]
+  - id: PR-16
+    summary: "A fatty-acid barrier ringed every plate in a study that measures lipid."
+    detail: >-
+      Raised by Referee 1 (minor concern 3), who marked it uncertain. The paper answers the main part: the
+      palmitic acid barrier was used "for all assays", so both genotypes had it. What is left is whether animals
+      contact or eat it, and whether the genotypes do so equally over 20 days. The panel kept it as optional.
+    action: "Add a sentence to the Methods on whether animals contact the barrier."
+    quote: "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays"
+    category: Methods and reproducibility
+    section: Methods, Worm maintenance and Survival Analysis
+    severity: info
+    stage: writing
+    merges: [EV-15]
+  - id: PR-17
+    summary: "Per-animal data and code are not public."
+    detail: >-
+      Raised by Referee 1 (minor concern 4). The data are "available from the corresponding author upon reasonable
+      request", no code is released, and the R version and packages are not named. This is an availability point,
+      which the reporting check handles (manuscript-reporting-check); the integrity check of this run found the
+      same and lists it for the end. It is not a problem with the current draft, though every reanalysis asked for
+      above would be easier to accept with the per-animal records public.
+    action: "Deposit the per-animal lifespan records, the image measurements and the R scripts, and cite the deposit."
+    quote: "are available from the corresponding author upon reasonable request"
+    category: Reporting and availability
+    section: Data availability
+    severity: major
+    stage: final
+    merges: [EV-16]
+dismissed: []
+not_checked:
+  - check: "The four figures and Tables 1 and 2"
+    why: "No figure image was supplied, and both tables are images in the source; the referees judged them from the legends and the text."
+    leaves_open: "Whether the panels and tables answer some concerns (per-replicate results, group sizes, the 110 days, the 15 mM peroxide result)."
+  - check: "Figure S1 and any supplementary file"
+    why: "None was supplied."
+    leaves_open: "Whether the supplement holds methods or data the referees asked for."
+  - check: "eLife's guidelines for reviewers and its assessment form"
+    why: "The journal's pages were out of bounds for this run (a blind benchmark), and the venue catalogue records no reviewer form."
+    leaves_open: "The recommendations are on the panel's own scale; the assessment words the referees added use a vocabulary given from general knowledge."
+  - check: "The texts of four prior works the referees recalled"
+    why: "Their identifiers resolved to the works named, but their texts were not read: https://doi.org/10.1111/j.1474-9726.2007.00348.x, https://doi.org/10.1016/j.celrep.2013.11.018, https://doi.org/10.1038/s41467-019-13062-z and https://doi.org/10.1126/science.1065768."
+    leaves_open: "Whether each says what the referee recalled (a tenfold extension, a larger extension in a double mutant, lifespan differences between wild-type lines, germline stem cells as the source of the signal)."
+  - check: "A second model family, and reviewer questions for worm ageing"
+    why: "All four readers ran on one model, Claude Fable 5.2, and the plugin has no question bank for animal experiments."
+    leaves_open: "Blind spots the readers share; agreement among them is not evidence."

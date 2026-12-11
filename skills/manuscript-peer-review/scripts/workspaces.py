@@ -13,9 +13,10 @@
     uv run --script workspaces.py defender WORK --paper PAPER.md --supplement SUPPLEMENT.md \\
         --files SUPPLEMENTARY_DIR --findings WORK/findings.merged.json [--drop "CH-8=why it went no further"]
     uv run --script workspaces.py merge WORK evidence-statistics skeptic champion
+    uv run --script workspaces.py adjudicate WORK --draft-decisions DECISIONS.yaml   # a decisions file to edit
     uv run --script workspaces.py adjudicate WORK --decisions DECISIONS.yaml [--replace]
     uv run --script workspaces.py literature WORK/literature.md --paper PAPER.md --query "QUERY" [--query ...] \\
-        [--since YEAR] [--per-query 15]
+        [--since YEAR] [--until YEAR|DATE] [--per-query 15]
 
 WORK is this skill's folder in the run (RUN/manuscript-peer-review). Both commands put in a workspace only what
 SKILL.md (step 3) and adjudication.md (the defence pass) allow:
@@ -30,8 +31,9 @@ SKILL.md (step 3) and adjudication.md (the defence pass) allow:
   the paper, each supplement and each supplementary text file, merged into one index (a figure found twice
   keeps its first rendering with an image).
 
-`literature` searches Europe PMC (journal articles and preprints) for each --query, most relevant first, from --since, and
-writes the hits once each (title, first author, year, venue, DOI, the abstract's opening) to a Markdown file for the
+`literature` searches Europe PMC (journal articles and preprints) for each --query, most relevant first, from --since
+up to --until (a year or a date; by default the latest date the paper states near its top, else the newest year among
+its own references), so the seat never reads work published after the manuscript, and writes the hits once each (title, first author, year, venue, DOI, the abstract's opening) to a Markdown file for the
 practitioner seat, which has no network. A hit whose title is the paper's own, or that reviews or comments on it, is
 left out, so no seat reads this paper's reviews. Offline or with no answer it writes the file saying so.
 
@@ -53,12 +55,29 @@ defence (`route: dropped`, or --drop), in an order shuffled with a seed (--seed;
 file's contents), renumbered D1, D2 ..., with only what the defender may see: location, kind, quote,
 looked_in, source (renamed to the workspace's file name), concern, claim, consequence, change_my_mind and each
 prior work's citation and identifier. No seat, severity, group, criterion, route, cost or norm_source, and no
-`venue.md`. WORK/defence-ids.json maps each D id to the original id and lists what was dropped. A text that
-still names a seat or an original id is listed under warnings for the coordinator to look at.
+`venue.md`. WORK/defence-ids.json maps each D id to the original id and lists what was dropped. An original id
+named inside a finding's text (outside its quote of the paper) is replaced with "another concern" ("this concern"
+for its own), each replacement listed under `replaced_ids`; a text that still names a seat is listed under warnings
+for the coordinator to look at.
 
 A workspace that exists is never written over: the next attempt goes to SEAT.2 (with briefs/SEAT.2.md),
 defender.2 and defence-ids.2.json. For the same seats on another model (manuscript-other-models), --suffix @codex
 names the folders and briefs SEAT@codex; the brief still names the seat without its model. Each command prints a JSON summary; capture it with `runs.py exec`.
+
+`adjudicate --reference RUN/manuscript-reference-check/findings.json --paper PAPER.md`, when the reference check ran
+in the same run, attaches to each referee concern every reference-check finding whose quote (or an evidence quote
+found in the paper) lies in the same sentence of the manuscript as the concern's quote, as `reference_evidence`
+[{id, summary, quote}], and lists those concerns as `reread_with_reference`, so their verdicts are read again with
+what the cited source says. Sentences are the claim guard's (manuscript-prose-edit's guard.py), whitespace normalised.
+
+`adjudicate` puts the defence on the merged findings and applies the coordinator's decisions (groups, and per finding
+verdict, verdict_evidence, triage, a narrowed concern ...), writing WORK/findings.adjudicated.json. Before it writes, it
+refuses any value check_findings.py would refuse for a field with a closed set (severity, route, verdict, triage,
+stage, cost, hand_to, consequence: check_findings' ENUM_FIELDS), naming the finding or group, the field and the values
+allowed. A field left blank in the decisions file is not decided yet and changes nothing. `--draft-decisions FILE`
+writes, instead, a decisions file to edit: each finding still to judge with the defence's outcome and note as a
+comment, `verdict` and `triage` to fill (`verdict_evidence` drafted from the defence unless replaced), and, for a
+partly answered finding, the defender's open part offered as the narrowed `concern`; it never writes over a file.
 
 Exit codes: 0 built; 1 refused (an unknown seat or module, a seat without a remit or prefix, a journal without
 its article type, a template placeholder this script cannot fill, an unknown --drop id); 2 usage error.
@@ -414,8 +433,43 @@ def domain_questions(modules: list[str]) -> str:
 
 # ------------------------------------------------------------------------------------------- the defender's findings
 
+UNSPOKEN_FIELDS = ("quote", "source")  # the paper's words and a file name: never rewritten
+
+
+def unname_ids(answer: dict[str, Any], ids: set[str], own: str) -> list[str]:
+    """Replace each original finding id named in the answer's own words with "another concern" ("this concern" for
+    its own id), so the defender cannot tell whose finding it is; the ids replaced, in order."""
+    replaced: list[str] = []
+
+    def swap(text: str) -> str:
+        def one(m: re.Match[str]) -> str:
+            if m.group() not in ids:
+                return m.group()
+            replaced.append(m.group())
+            return "this concern" if m.group() == own else "another concern"
+        text = ORIGINAL_ID.sub(one, text)
+        return re.sub(r"another concern(?:(?:,\s*|\s+and\s+|\s*/\s*)another concern)+", "other concerns", text)
+
+    def walk(value: Any) -> Any:
+        if isinstance(value, str):
+            return swap(value)
+        if isinstance(value, list):
+            return [walk(v) for v in value]
+        if isinstance(value, dict):
+            return {k: walk(v) for k, v in value.items()}
+        return value
+
+    for key in list(answer):
+        if key not in UNSPOKEN_FIELDS and key != "id":
+            answer[key] = walk(answer[key])
+    return list(dict.fromkeys(replaced))
+
+
 def defence_packet(merged: dict[str, Any], drops: dict[str, str], seed: int,
-                   names: dict[str, str]) -> tuple[list[dict[str, Any]], dict[str, str], dict[str, str], list[str]]:
+                   names: dict[str, str], replaced: Optional[list[dict[str, Any]]] = None
+                   ) -> tuple[list[dict[str, Any]], dict[str, str], dict[str, str], list[str]]:
+    """The defender's findings, shuffled and renumbered; `replaced`, when given, collects each original id
+    replaced inside a finding's text ({id, original, named})."""
     findings = [f for f in merged.get("findings", []) if isinstance(f, dict)]
     ids = {str(f.get("id")) for f in findings}
     if unknown := sorted(set(drops) - ids):
@@ -441,7 +495,10 @@ def defence_packet(merged: dict[str, Any], drops: dict[str, str], seed: int,
             answer["prior_work"] = [{k: w[k] for k in ("citation", "identifier") if isinstance(w, dict) and w.get(k)}
                                     for w in works]
         mapping[f"D{n}"] = str(finding.get("id"))
-        text = json.dumps(answer, ensure_ascii=False)
+        named_ids = unname_ids(answer, ids, mapping[f"D{n}"])
+        if named_ids and replaced is not None:
+            replaced.append({"id": f"D{n}", "original": mapping[f"D{n}"], "named": named_ids})
+        text = json.dumps({k: v for k, v in answer.items() if k not in UNSPOKEN_FIELDS}, ensure_ascii=False)
         named = sorted({m for m in ORIGINAL_ID.findall(text) if m in ids} | set(WHOSE.findall(text)))
         if named:
             warnings.append(f"D{n} ({mapping[f'D{n}']}) names {', '.join(named)}: the defender should not learn "
@@ -464,6 +521,15 @@ def pairs(values: Optional[list[str]], option: str) -> dict[str, str]:
 
 def folder_name(seat: str) -> str:
     return seat.replace(":", "-")
+
+
+ATTEMPT_OR_MODEL = re.compile(r"(?:\.\d+|@[a-z][\w-]*)+$", re.IGNORECASE)
+
+
+def seat_of(name: str) -> str:
+    """The seat a workspace folder (or a name a seat wrote) stands for: a retry's attempt suffix (skeptic.2) and a
+    model suffix (skeptic@codex, skeptic@codex.2) taken off, so a retried seat's report and findings name one seat."""
+    return ATTEMPT_OR_MODEL.sub("", name.strip()) or name.strip()
 
 
 def refuse(message: str) -> None:
@@ -596,10 +662,83 @@ def literature_hits(results: list[dict], title: str) -> list[dict]:
     return out  # each query's most relevant first, as Europe PMC ranked them
 
 
-def literature_markdown(hits: list[dict], queries: list[str], since: Optional[int], failed: list[str]) -> str:
+MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
+                                       "september", "october", "november", "december"), start=1)}
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+# A date the paper states for itself, near its top: "Received: 3 May 2024", "Accepted June 12, 2024", "date: 2024-05-03".
+_DATE_LABEL = re.compile(r"\b(?:received|revised|accepted|submitted|posted|published(?: online)?|first published|"
+                         r"version|dated?)\b[^0-9a-z\n]{0,12}(?=[0-9a-z])", re.IGNORECASE)
+_REFERENCES_HEADING = re.compile(r"^(?:#{1,6}\s*|\\section\*?\{|\*\*)\s*(?:references|bibliography|literature cited|"
+                                 r"works cited|reference list|cited literature)\s*(?:\}|\*\*)?\s*:?\s*$",
+                                 re.IGNORECASE | re.MULTILINE)
+# A year in a reference entry, never part of a longer number, a page range or a DOI's numbering.
+_ENTRY_YEAR = re.compile(r"(?<![\d./:–-])((?:19|20)\d{2})(?![\d])(?!\s*[–-]\s*\d)")
+
+
+def _parse_date(text: str) -> Optional[str]:
+    """A date at the start of `text` ('3 May 2024', 'May 3, 2024', 'May 2024', '2024-05-03') as YYYY-MM-DD, the
+    first of the month for a month alone; else None."""
+    text = text.strip().lower()
+    if m := re.match(r"\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b", text):
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    if m := re.match(rf"\b(\d{{1,2}})\s+({_MONTH}),?\s+((?:19|20)\d{{2}})\b", text):
+        day, month, year = m.group(1), m.group(2), m.group(3)
+    elif m := re.match(rf"\b({_MONTH})\s+(?:(\d{{1,2}}),?\s+)?((?:19|20)\d{{2}})\b", text):
+        month, day, year = m.group(1), m.group(2) or "1", m.group(3)
+    else:
+        return None
+    number = next((n for name, n in MONTHS.items() if name.startswith(month.rstrip(".")[:3])), None)
+    return f"{year}-{number:02d}-{int(day):02d}" if number and 1 <= int(day) <= 31 else None
+
+
+def stated_date(text: str) -> Optional[str]:
+    """The latest date the paper states for itself (received, revised, accepted, posted, a front-matter date) in its
+    first 80 lines, as YYYY-MM-DD; None when it states none."""
+    head = "\n".join(text.splitlines()[:80])
+    dates = [d for m in _DATE_LABEL.finditer(head) if (d := _parse_date(head[m.end():m.end() + 40]))]
+    return max(dates) if dates else None
+
+
+def newest_cited_year(text: str) -> Optional[int]:
+    """The newest year among the paper's own reference entries (its references section), or None without one."""
+    heading = None
+    for heading in _REFERENCES_HEADING.finditer(text):
+        pass  # the last such heading: a "References" earlier in the text is rarely the list
+    if heading is None:
+        return None
+    entries = re.split(r"\n#{1,6}\s|\\section", text[heading.end():], maxsplit=1)[0]
+    years = [int(y) for y in _ENTRY_YEAR.findall(entries)]
+    return max(years) if years else None
+
+
+def upper_date(text: str) -> tuple[Optional[str], str]:
+    """The newest work the paper could have cited: a date it states, else the newest year it cites; with how."""
+    if date := stated_date(text):
+        return date, "the date the paper states"
+    if year := newest_cited_year(text):
+        return str(year), "the newest year among the paper's references"
+    return None, ""
+
+
+def _until(value: str) -> str:
+    """--until as given: a year or a date (YYYY-MM-DD, '3 May 2024')."""
+    if re.fullmatch(r"(?:19|20)\d{2}", value.strip()):
+        return value.strip()
+    date = _parse_date(value)
+    if date is None:
+        raise Refused(f"--until takes a year (2023) or a date (2023-05-31), not {value!r}.")
+    return date
+
+
+def literature_markdown(hits: list[dict], queries: list[str], since: Optional[int], failed: list[str],
+                        until: Optional[str] = None, until_how: str = "") -> str:
+    span = (f", from {since} to {until}" if since and until else f", from {since} on" if since else
+            f", up to {until}" if until else "")
+    bound = (f" Nothing published after {until} ({until_how}) is listed, since the authors could not have cited it."
+             if until else "")
     lines = ["# Recent literature on this paper's topic", "",
              "Found by searching Europe PMC (journal articles and preprints) for: "
-             + "; ".join(f"\"{q}\"" for q in queries) + (f", from {since} on" if since else "") + ". "
+             + "; ".join(f"\"{q}\"" for q in queries) + span + "." + bound + " "
              "These are leads, not a review of the field: read a record before you rely on it, cite it by its DOI, "
              "and say when the work you have in mind is not among them.", ""]
     if failed:
@@ -613,19 +752,34 @@ def literature_markdown(hits: list[dict], queries: list[str], since: Optional[in
     return "\n".join(lines).rstrip() + "\n"
 
 
-def europe_pmc(query: str, since: Optional[int], size: int) -> list[dict]:
+def pub_year_query(query: str, since: Optional[int], until: Optional[str]) -> str:
+    """The Europe PMC query with its PUB_YEAR range: from `since`, up to the year of `until`."""
+    if not since and not until:
+        return f"({query})"
+    return f"({query}) AND PUB_YEAR:[{since or 1800} TO {until[:4] if until else 3000}]"
+
+
+def after_until(record: dict, until: Optional[str]) -> bool:
+    """A record first published after `until` (a full date; a year is the query's own bound)."""
+    if not until or len(until) < 10:
+        return False
+    first = record.get("firstPublicationDate") or record.get("electronicPublicationDate") or ""
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", first)) and first > until
+
+
+def europe_pmc(query: str, since: Optional[int], size: int, until: Optional[str] = None) -> list[dict]:
     import urllib.parse
     import urllib.request
-    q = f"({query})" + (f" AND PUB_YEAR:[{since} TO 3000]" if since else "")
+    q = pub_year_query(query, since, until)
     url = EUROPE_PMC + "?" + urllib.parse.urlencode({"query": q, "format": "json", "resultType": "core",
                                                      "pageSize": str(size)})  # Europe PMC's relevance order
     req = urllib.request.Request(url, headers={"User-Agent": "manuscript-skills (referee literature search)"})
-    for attempt in range(3):
+    for attempt in range(2):  # a search answers in seconds or not at all: two short tries, never minutes per query
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return json.load(r).get("resultList", {}).get("result", [])
         except (OSError, ValueError):
-            if attempt == 2:
+            if attempt == 1:
                 raise
     return []
 
@@ -636,21 +790,36 @@ def literature(
     paper: Paper,
     query: Annotated[list[str], typer.Option("--query", help="A search on the paper's topic; repeat for each")],
     since: Annotated[Optional[int], typer.Option(help="The first publication year to search")] = None,
+    until: Annotated[Optional[str], typer.Option(help="The last year (2023) or date (2023-05-31) to search; by "
+                                                      "default the date the paper states, else the newest year "
+                                                      "among its references")] = None,
     per_query: Annotated[int, typer.Option("--per-query", help="Records per query")] = 15,
 ) -> None:
-    """Recent literature on the paper's topic for the practitioner seat, never the paper itself or texts about it."""
-    title = next((line.lstrip("# ").strip() for line in paper.read_text(encoding="utf-8").splitlines()
-                  if line.startswith("# ")), "")
+    """Recent literature on the paper's topic for the practitioner seat, never the paper itself, texts about it, or
+    work published after the manuscript."""
+    text = paper.read_text(encoding="utf-8")
+    title = next((line.lstrip("# ").strip() for line in text.splitlines() if line.startswith("# ")), "")
+    try:
+        bound, how = (_until(until), "given with --until") if until else upper_date(text)
+    except Refused as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(2)
     results, failed = [], []
     for q in query:
         try:
-            results += europe_pmc(q, since, per_query)
+            results += europe_pmc(q, since, per_query, bound)
         except (OSError, ValueError):
             failed.append(q)
-    hits = literature_hits(results, title)
+    later = [r for r in results if after_until(r, bound)]
+    hits = literature_hits([r for r in results if not after_until(r, bound)], title)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(literature_markdown(hits, query, since, failed), encoding="utf-8")
-    typer.echo(json.dumps({"out": str(out), "records": len(hits), "not_searched": failed}, indent=2))
+    out.write_text(literature_markdown(hits, query, since, failed, bound, how), encoding="utf-8")
+    typer.echo(json.dumps({"out": str(out), "records": len(hits), "not_searched": failed, "until": bound,
+                           "until_from": how or None, "left_out_as_later": len(later)}, indent=2))
+    if bound is None:
+        typer.echo("The paper states no date and its references give no year, so the search has no upper date: "
+                   "give --until with the manuscript's date, so no seat reads work the authors could not cite.",
+                   err=True)
 
 
 def defender_brief(workspace: Path, files: list[str]) -> str:
@@ -697,7 +866,9 @@ def defender(
         work.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="defender-workspace-") as scratch:
             prepared = prepare(paper, supplement or [], files, file or [], all_files, width, Path(scratch))
-            packet, mapping, dropped, warnings = defence_packet(merged, pairs(drop, "--drop"), seed, prepared.names)
+            replaced: list[dict[str, Any]] = []
+            packet, mapping, dropped, warnings = defence_packet(merged, pairs(drop, "--drop"), seed, prepared.names,
+                                                                replaced)
             workspace = next_free(work / "defender")
             prepared.install(workspace)
             (workspace / "findings-to-answer.json").write_text(
@@ -708,7 +879,8 @@ def defender(
             brief.write_text(defender_brief(workspace, [*prepared.listing(), "findings-to-answer.json"]), encoding="utf-8")
             ids = work / f"defence-ids{attempt}.json"
             ids.write_text(json.dumps({"seed": seed, "findings": findings.name, "map": mapping,
-                                       "dropped_before_defence": dropped}, indent=2, ensure_ascii=False) + "\n",
+                                       "dropped_before_defence": dropped, "replaced_ids": replaced},
+                                      indent=2, ensure_ascii=False) + "\n",
                            encoding="utf-8")
     except Refused as exc:
         refuse(str(exc))
@@ -716,6 +888,8 @@ def defender(
     typer.echo(json.dumps({"workspace": str(workspace.resolve()), "brief": str(brief.resolve()), "findings_to_answer": len(packet),
                            "ids": str(ids.resolve()), "dropped_before_defence": dropped,
                            "files": [*prepared.listing(), "findings-to-answer.json"], "left_out": prepared.left_out,
+                           "replaced_ids": [f"{r['id']} ({r['original']}): {', '.join(r['named'])} → another concern"
+                                            for r in replaced],
                            "warnings": prepared.warnings + warnings}, indent=2, ensure_ascii=False))
 
 
@@ -726,7 +900,8 @@ def merge(
     replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.merged.json")] = False,
 ) -> None:
     """The seats' findings.json files as one, WORK/findings.merged.json: each finding and strength with its `seat`,
-    each seat's `report` in `reports`. Ids are kept as written; one without its seat's prefix is listed, to renumber."""
+    each seat's `report` in `reports`, the seat named without a retry's attempt suffix or a model suffix (the folder
+    skeptic.2 or skeptic@codex is the seat skeptic). Ids are kept as written; one without its seat's prefix is listed, to renumber."""
     out = work / "findings.merged.json"
     if out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")
@@ -744,18 +919,18 @@ def merge(
             refuse(f"{path} is not JSON: {exc}")
             return
         data = {"findings": data} if isinstance(data, list) else data
-        seat = name.split("@")[0]
+        seat = seat_of(name)
         for f in data.get("findings") or []:
-            f.setdefault("seat", seat)
+            f["seat"] = seat_of(str(f.get("seat") or seat))
             if not re.match(r"[A-Z]{2}[A-Z]?-\d+$", str(f.get("id") or "")):
                 unprefixed.append(f"{name}: {f.get('id')}")
             merged["findings"].append(f)
         for st in data.get("strengths") or []:
-            st.setdefault("seat", seat)
+            st["seat"] = seat_of(str(st.get("seat") or seat))
             merged["strengths"].append(st)
         report = data.get("report")
         if report:
-            merged["reports"].append({**report, "seat": report.get("seat") or seat})
+            merged["reports"].append({**report, "seat": seat_of(str(report.get("seat") or seat))})
         summary[name] = {"findings": len(data.get("findings") or []), "strengths": len(data.get("strengths") or []),
                          "report": bool(report)}
     if missing:
@@ -766,7 +941,85 @@ def merge(
                           indent=2, ensure_ascii=False))
 
 
-DEFENCE_OUTCOMES = ("premise not supported", "answered", "partly answered", "not answered")
+CHECK_FINDINGS_PY = Path(__file__).resolve().parent / "check_findings.py"
+GUARD_PY = SKILL.parent / "manuscript-prose-edit" / "scripts" / "guard.py"
+
+
+@functools.cache
+def guard() -> ModuleType:
+    """The claim guard beside this skill: its sentence segmentation is the one the skills share."""
+    spec = importlib.util.spec_from_file_location("workspaces_guard", GUARD_PY)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["workspaces_guard"] = module  # dataclasses resolve their module through sys.modules
+    spec.loader.exec_module(module)
+    return module
+
+
+def _flat(text: str) -> str:
+    """Whitespace collapsed and emphasis marks set aside, so a quote copied from the paper meets its sentence."""
+    return " ".join(re.sub(r"[*_`]+", "", str(text)).split())
+
+
+class Sentences:
+    """The paper's sentences, to say which ones a quote lies in."""
+
+    def __init__(self, paper_text: str) -> None:
+        self.texts = [_flat(s.text) for s in guard().segment(paper_text)]
+        self.joined, self.starts, at = "", [], 0
+        for text in self.texts:
+            self.starts.append(at)
+            self.joined += text + " "
+            at += len(text) + 1
+
+    def of(self, quote: Any) -> set[int]:
+        """The sentences a quote lies in (all it spans), or none when the paper does not hold it."""
+        flat = _flat(quote or "")
+        if len(flat) < 3:
+            return set()
+        found: set[int] = set()
+        start = self.joined.find(flat)
+        while start != -1:
+            end = start + len(flat)
+            found |= {i for i, s0 in enumerate(self.starts) if s0 < end and start < s0 + len(self.texts[i])}
+            start = self.joined.find(flat, start + 1)
+        return found
+
+
+def reference_links(findings: list[dict[str, Any]], reference: list[dict[str, Any]], sentences: Sentences
+                    ) -> dict[str, list[dict[str, Any]]]:
+    """For each referee concern, the reference-check findings whose quote shares a sentence of the paper with it."""
+    placed = []
+    for r in reference:
+        if not isinstance(r, dict):
+            continue
+        quotes = [r.get("quote")] + [e.get("quote") for e in r.get("evidence") or [] if isinstance(e, dict)]
+        where = set().union(*(sentences.of(q) for q in quotes if q)) if quotes else set()
+        quote = next((q for q in quotes if q and sentences.of(q)), r.get("quote"))
+        if where:
+            placed.append((where, {"id": r.get("id"), "summary": r.get("summary"), "quote": quote}))
+    out: dict[str, list[dict[str, Any]]] = {}
+    for f in findings:
+        if not isinstance(f, dict) or f.get("route") == "dropped":
+            continue
+        mine = sentences.of(f.get("quote"))
+        linked = [item for where, item in placed if where & mine]
+        if linked:
+            out[str(f.get("id"))] = linked
+    return out
+
+
+@functools.cache
+def check_findings() -> ModuleType:
+    """check_findings.py beside this script: its tables of allowed values are the ones adjudicate checks against."""
+    spec = importlib.util.spec_from_file_location("workspaces_check_findings", CHECK_FINDINGS_PY)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["workspaces_check_findings"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
 GROUP_FIELDS = ("severity", "triage", "stage", "route", "hand_to", "placement", "cost")
 
 
@@ -784,12 +1037,29 @@ def drafted_evidence(answer: dict[str, Any]) -> str:
     return (note + cited).strip()
 
 
+def value_problems(where: str, fields: dict[str, Any]) -> list[str]:
+    """Each value of a closed field check_findings.py would refuse, said where it was set."""
+    out = []
+    checks = check_findings()
+    meanings = {"cost": {**checks.COST_WORDS, "unknown": "not known yet"}}
+    for key, allowed in checks.ENUM_FIELDS:
+        value = fields.get(key)
+        if value is not None and value not in allowed:
+            words = meanings.get(key, {})
+            listed = ", ".join(f"{v} ({words[v]})" if v in words else str(v) for v in allowed)
+            out.append(f"{where} sets {key} to '{value}', which check_findings.py refuses: {key} is one of "
+                       f"{listed}." + (" Say the cost in plain words in the report; the field takes one of these."
+                                       if key == "cost" else ""))
+    return out
+
+
 def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[str, str], answers: list[dict[str, Any]],
                 decisions: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     """The merged findings with the defence on each, through the id map, and the coordinator's decisions applied:
     `groups` (NAME: {findings: [ids], severity, triage, stage, route, hand_to, placement, cost}) and `findings` (ID:
     any fields, `verdict` and `verdict_evidence` among them; a new `concern` on a partly answered finding keeps the
     referee's words as `original_concern` and sets `narrowed`). Returns the file and what is left to judge."""
+    DEFENCE_OUTCOMES = check_findings().DEFENCE_OUTCOMES
     out = json.loads(json.dumps(merged))
     findings = {str(f.get("id")): f for f in out.get("findings", []) if isinstance(f, dict)}
     problems: list[str] = []
@@ -806,9 +1076,10 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
         by_original[mapping[did]] = a
     unanswered = sorted(d for d, fid in mapping.items() if fid not in by_original)
     for fid, f in findings.items():
-        if fid in dropped:
-            f.setdefault("route", "dropped")
-            f.setdefault("drop_reason", dropped[fid])
+        if fid in dropped:  # dropped before the defence: final, whatever route the seat proposed
+            if f.get("route") not in (None, "dropped"):
+                f.setdefault("route_proposed_by_seat", f["route"])
+            f["route"], f["drop_reason"] = "dropped", dropped[fid] or f.get("drop_reason") or "dropped before the defence"
             continue
         a = by_original.get(fid)
         if a is None:
@@ -819,6 +1090,7 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
         f.setdefault("verdict_evidence", drafted_evidence(a))
     groups = decisions.get("groups") or {}
     for name, spec in groups.items():
+        problems += value_problems(f"Group {name}", spec or {})
         for fid in spec.get("findings") or []:
             if str(fid) not in findings:
                 problems.append(f"Group {name} names {fid}, which the findings file does not have.")
@@ -833,19 +1105,87 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
         if f is None:
             problems.append(f"The decisions name {fid}, which the findings file does not have.")
             continue
+        fields = {k: v for k, v in (fields or {}).items() if v is not None and v != ""}  # blank: not decided yet
+        problems += value_problems(f"The decision on {fid}", fields)
         if "concern" in fields and fields["concern"] != f.get("concern"):
             f.setdefault("original_concern", f.get("concern"))
             if f.get("defence_outcome") == "partly answered":
                 f["narrowed"] = True
         f.update(fields)
+    kept_dropped = []
+    for fid in dropped:  # no group or decision brings a finding dropped before the defence back
+        if fid in findings and findings[fid].get("route") != "dropped":
+            kept_dropped.append(f"{fid} was dropped before the defence ({dropped[fid]}); the route "
+                                f"'{findings[fid].get('route')}' a group or decision gave it is not taken.")
+            findings[fid]["route"] = "dropped"
     live = [f for fid, f in findings.items() if f.get("route") != "dropped"]
     left = {"to_judge": [fid for fid, f in findings.items() if f.get("route") != "dropped" and not f.get("verdict")],
             "to_narrow": [str(f.get("id")) for f in live if f.get("defence_outcome") == "partly answered"
                           and f.get("verdict") == "confirmed" and not f.get("narrowed")],
             "ungrouped": [str(f.get("id")) for f in live if not f.get("group")],
-            "unanswered": unanswered, "problems": problems,
+            "unanswered": unanswered, "problems": problems, "dropped_before_defence": sorted(dropped),
+            "kept_dropped": kept_dropped,
             "defence": {o: sum(f.get("defence_outcome") == o for f in live) for o in DEFENCE_OUTCOMES}}
     return out, left
+
+
+def draft_decisions(result: dict[str, Any], left: dict[str, Any], given: dict[str, Any]) -> str:
+    """A decisions file to edit, in the form --decisions reads: the groups given so far, then each finding still to
+    judge with the defence's outcome and note, the fields to fill, and a partly answered finding's open part offered
+    as its narrowed concern."""
+    import yaml  # only the decisions file needs it
+
+    def scalar(value: Any) -> str:
+        return yaml.safe_dump(value, default_flow_style=True, allow_unicode=True, width=10_000).strip().removesuffix("...").strip()
+
+    findings = {str(f.get("id")): f for f in result.get("findings", []) if isinstance(f, dict)}
+    checks = check_findings()
+    lines = ["# Decisions for workspaces.py adjudicate --decisions. Fill each blank field; a blank field is not decided",
+             "# yet. verdict: " + " | ".join(checks.VERDICTS) + "; triage: " + " | ".join(checks.TRIAGE) + ".",
+             "# verdict_evidence is drafted from the defence when left out; write your own to replace it.",
+             "# A partly answered finding is confirmed only narrowed: keep the offered concern (the defender's open",
+             "# part, edited as you see fit) or downgrade it.",
+             "# groups: NAME: {findings: [ids], severity: " + " | ".join(checks.SEVERITIES) + ", triage, stage: "
+             + " | ".join(checks.STAGE_KEYS) + ", route: " + " | ".join(checks.ROUTES) + ", hand_to, placement, cost: "
+             + " | ".join(checks.COSTS) + "}"]
+    lines.append("groups:" + ("" if given.get("groups") else " {}"))
+    for name, spec in (given.get("groups") or {}).items():
+        lines.append(f"  {scalar(name)}: {scalar(spec)}")
+    lines.append("findings:")
+    todo = left["to_judge"] + [fid for fid in left["to_narrow"] if fid not in left["to_judge"]]
+    decided = {str(k): v or {} for k, v in (given.get("findings") or {}).items()}
+    for fid, fields in decided.items():
+        if fid not in todo:
+            lines.append(f"  {scalar(fid)}: {scalar(fields)}")
+    for fid in todo:
+        f = findings.get(fid, {})
+        outcome = f.get("defence_outcome") or "no answer from the defence"
+        lines.append(f"  {scalar(fid)}:")
+        lines.append(f"    # {f.get('seat') or 'referee'}, {f.get('severity') or f.get('severity_proposed') or 'no severity'}: "
+                     + " ".join(str(f.get("concern") or "").split()))
+        lines.append(f"    # defence: {outcome}. Drafted evidence: " + " ".join(str(f.get("verdict_evidence") or "").split()))
+        for r in f.get("reference_evidence") or []:
+            lines.append(f"    # reference check {r.get('id')}: " + " ".join(str(r.get("summary") or "").split()))
+        lines.append(f"    verdict: {scalar(f['verdict']) if f.get('verdict') else ''}".rstrip())
+        lines.append(f"    triage: {scalar(f['triage']) if f.get('triage') else ''}".rstrip())
+        for key, value in decided.get(fid, {}).items():
+            if key not in ("verdict", "triage", "concern") and value not in (None, ""):
+                lines.append(f"    {scalar(key)}: {scalar(value)}")
+        open_part = _open_part(f)
+        if "concern" in decided.get(fid, {}):
+            lines.append(f"    concern: {scalar(f.get('concern'))}")
+        elif f.get("defence_outcome") == "partly answered" and open_part and not f.get("narrowed"):
+            lines.append(f"    concern: {scalar(open_part)}  # the open part, offered as the narrowed concern")
+    return "\n".join(lines) + "\n"
+
+
+def _open_part(f: dict[str, Any]) -> Optional[str]:
+    evidence = str(f.get("verdict_evidence") or "")
+    marker = "Open part: "
+    if marker in evidence:
+        part = evidence.split(marker, 1)[1].strip()
+        return part if part and part != "(not stated)" else None
+    return None
 
 
 @app.command()
@@ -856,6 +1196,12 @@ def adjudicate(
     defence: Annotated[Optional[Path], typer.Option(help="The defender's answers (default: defence.json in the "
                                                          "defender workspace the id map belongs to)")] = None,
     replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.adjudicated.json")] = False,
+    reference: Annotated[Optional[Path], typer.Option(help="The reference check's findings.json from the same run: "
+                                                      "attach its findings on a concern's sentence (needs --paper)")] = None,
+    paper: Annotated[Optional[Path], typer.Option(help="The manuscript the quotes come from (with --reference)")] = None,
+    draft: Annotated[Optional[Path], typer.Option("--draft-decisions", help="Write a decisions file to edit (every "
+                                                  "finding to judge, its defence outcome, the fields to fill) "
+                                                  "and nothing else")] = None,
 ) -> None:
     """WORK/findings.merged.json with the defence and the decisions on it, as WORK/findings.adjudicated.json: each
     answer's outcome as `defence_outcome` through the id map, its answering text as `defence_quote`, a drafted
@@ -863,7 +1209,10 @@ def adjudicate(
     verdict), to narrow (partly answered, confirmed, not narrowed) and to group. Run it again with --replace as the
     decisions file grows."""
     out = work / "findings.adjudicated.json"
-    if out.exists() and not replace:
+    if draft is not None and draft.exists():
+        refuse(f"{draft} exists; edit it, or draft the next one under a new name.")
+        return
+    if draft is None and out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")
         return
     if ids is None:
@@ -891,8 +1240,30 @@ def adjudicate(
         return
     answers = answers.get("answers", []) if isinstance(answers, dict) else answers
     result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given)
+    if reference is not None:
+        if paper is None:
+            refuse("--reference needs --paper, the manuscript both checks quote.")
+            return
+        try:
+            ref_doc = json.loads(reference.read_text(encoding="utf-8"))
+            paper_text = paper.read_text(encoding="utf-8")
+        except (OSError, ValueError) as exc:
+            refuse(str(exc))
+            return
+        ref_findings = ref_doc.get("findings", []) if isinstance(ref_doc, dict) else ref_doc
+        links = reference_links(result.get("findings", []), ref_findings or [], Sentences(paper_text))
+        for f in result.get("findings", []):
+            if str(f.get("id")) in links:
+                f["reference_evidence"] = links[str(f.get("id"))]
+        left["reread_with_reference"] = sorted(links)
     if left["problems"]:
         refuse("\n".join(left["problems"]))
+        return
+    if draft is not None:
+        draft.parent.mkdir(parents=True, exist_ok=True)
+        draft.write_text(draft_decisions(result, left, given), encoding="utf-8")
+        typer.echo(json.dumps({"draft": str(draft.resolve()), "to_judge": left["to_judge"], "to_narrow": left["to_narrow"]},
+                              indent=2, ensure_ascii=False))
         return
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     typer.echo(json.dumps({"adjudicated": str(out.resolve()), "ids": str(ids), "defence_file": str(defence), **left},

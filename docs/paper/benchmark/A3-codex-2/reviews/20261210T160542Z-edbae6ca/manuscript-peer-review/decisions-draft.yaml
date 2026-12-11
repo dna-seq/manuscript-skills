@@ -1,0 +1,85 @@
+# Decisions for workspaces.py adjudicate --decisions. Fill each blank field; a blank field is not decided
+# yet. verdict: confirmed | refuted | downgraded; triage: substance | misread-risk | polish.
+# verdict_evidence is drafted from the defence when left out; write your own to replace it.
+# A partly answered finding is confirmed only narrowed: keep the offered concern (the defender's open
+# part, edited as you see fit) or downgrade it.
+# groups: NAME: {findings: [ids], severity: blocker | major | optional | uncertain, triage, stage: now | writing | journal | final, route: fixable-in-text | author-required | venue | policy | dropped, hand_to, placement, cost}
+groups: {}
+findings:
+  SW-1:
+    # software-methods, major: Recommended baseline settings are compared with dataset-specific search over five watershed settings for 300 iterations. The available text does not show comparable validation-based tuning for the baselines, including StarDist scale, anisotropy and memory settings and Cellpose-SAM adaptation and 3D assembly.
+    # defence: partly answered. Drafted evidence: Partly answered: Do not infer that the baselines were left entirely untuned or that the supplement omits their settings. Answering text: “The baseline methods were trained with their recommended settings (supplementary Material).” (Results, Consistent performance gains). Open part: The main text gives shared folds and a source for the baseline settings but no evidence that tuning, resampling and compute constraints were comparable. The supplement was unavailable here.
+    verdict:
+    triage:
+    concern: The main text gives shared folds and a source for the baseline settings but no evidence that tuning, resampling and compute constraints were comparable. The supplement was unavailable here.  # the open part, offered as the narrowed concern
+  SW-2:
+    # software-methods, major: The auxiliary shape hints and SGG routing move together, so this improvement cannot be attributed to spatial routing. A matched backbone and postprocessing baseline, and tests that isolate routing and hints on the same folds, would show which added complexity is warranted.
+    # defence: partly answered. Drafted evidence: Partly answered: The gain is not described as an SGG-only improvement at the point where it is quantified. Answering text: “the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset” (Methods, Scaled Grid GeoCaps Layer). Open part: The text explicitly describes a combined gain. The claim that routing lowers splits in large objects still needs an isolated variant and an error breakdown by size.
+    verdict:
+    triage:
+    concern: The text explicitly describes a combined gain. The claim that routing lowers splits in large objects still needs an isolated variant and an error breakdown by size.  # the open part, offered as the narrowed concern
+  SW-3:
+    # software-methods, major: I cannot reconstruct which acquisition, animal, volume or patches belonged to each fold, or tell whether all choices of features and postprocessing were made without using test volumes. The headline ranking requires identifiable test units.
+    # defence: partly answered. Drafted evidence: Partly answered: The protocol does not show actual leakage. The missing manifest and model-selection timeline leave it unassessable. Answering text: “we perform tiled inference on validation images and optimize five watershed postprocessing hyperparameters using Optuna” (Materials and Methods). Open part: The text states validation-only postprocessing optimization. It does not identify which specimens and volumes were held out or how architecture choices were selected relative to test scores.
+    verdict:
+    triage:
+    concern: The text states validation-only postprocessing optimization. It does not identify which specimens and volumes were held out or how architecture choices were selected relative to test scores.  # the open part, offered as the narrowed concern
+  SW-4:
+    # software-methods, major: The primary morphological reconstruction route and auxiliary fully GPU threshold route are distinct. I cannot infer the runtime or memory cost of obtaining the reported headline performance from the description of the GPU alternative.
+    # defence: partly answered. Drafted evidence: Partly answered: An end-to-end GPU path is genuinely described. Answering text: “we treat this GPU-optimized pipeline as an auxiliary result” (Materials and Methods). Open part: The default and auxiliary paths are distinguishable in Methods. The abstract and benchmark outputs still need to identify the relevant path and provide runtime and memory if speed or practicality is claimed.
+    verdict:
+    triage:
+    concern: The default and auxiliary paths are distinguishable in Methods. The abstract and benchmark outputs still need to identify the relevant path and provide runtime and memory if speed or practicality is claimed.  # the open part, offered as the narrowed concern
+  SK-1:
+    # skeptic, major: One of the four comparisons uses zero-shot Cellpose-SAM after fine-tuning produced many false positives. Selecting the displayed operating mode after observing failures makes the pooled claim hard to interpret and the abstract hides the change in conditions.
+    # defence: partly answered. Drafted evidence: Partly answered: The contrast is disclosed in the body and zero-shot is not inherently a weaker baseline. Answering text: “We therefore report Cellpose-SAM zero-shot performance.” (Results, Platy-CBG). Open part: The Results disclose the mode change and why it was made. The abstract leaves the evaluated modes implicit and the text does not show both modes’ Platy-CBG scores or whether selection used validation data.
+    verdict:
+    triage:
+    concern: The Results disclose the mode change and why it was made. The abstract leaves the evaluated modes implicit and the text does not show both modes’ Platy-CBG scores or whether selection used validation data.  # the open part, offered as the narrowed concern
+  SK-2:
+    # skeptic, major: This is a fixed-threshold detection score and the name alone does not identify a confidence-ranked precision–recall integration. Different one-to-one matching and image/fold weighting rules can change the ranking and relative lead.
+    # defence: partly answered. Drafted evidence: Partly answered: The manuscript states exactly what the per-threshold denominator is. There is no indication that it actually computed confidence-ranked average precision. Answering text: “MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.” (Results, Evaluation). Open part: The formula identifies the single-threshold score. The assignment rule, handling of empty volumes and order of averaging across thresholds, images and folds remain unspecified.
+    verdict:
+    triage:
+    concern: The formula identifies the single-threshold score. The assignment rule, handling of empty volumes and order of averaging across thresholds, images and folds remain unspecified.  # the open part, offered as the narrowed concern
+  SK-3:
+    # skeptic, major: An improvement on the segmentation objective need not recover the microscope aberration. The text does not compare inferred phase with known shifts or PSFs, and phase-only operations cannot by themselves reverse arbitrary contrast loss.
+    # defence: not answered. Drafted evidence: A synthetic example of individual and summed coefficients illustrates behavior but is not a recovery validation against measured or known aberrations. The defender looked in: Adaptive Optical Preprocessing; Figure 4 caption; Discussion.
+    verdict:
+    triage:
+  SK-4:
+    # skeptic, major: A thresholded IoU match can preserve object detection while shifting small structures or specific membrane segments. No result validates boundary displacement or localization in physical units or on membrane-labeled targets.
+    # defence: not answered. Drafted evidence: The available evidence is object overlap and labeled examples. There is no downstream study with a reference target. The defender looked in: Abstract; Results, Consistent performance gains; Figure 3 caption; Discussion.
+    verdict:
+    triage:
+  SK-5:
+    # skeptic, major: Dispersion across images does not show the uncertainty in a difference between two methods on the same images, and thresholds reuse the same masks. The 9.5% and small ablation gains could be driven by a few volumes or splits.
+    # defence: not answered. Drafted evidence: The stated SD is across images. There are no paired differences or sample-level margins in the supplied text. The defender looked in: Figure 2 caption; Table 2 caption; Evaluation; Adaptive Optical Preprocessing.
+    verdict:
+    triage:
+  FP-1:
+    # practitioner, major: I cannot tell how volumes were sampled, what constitutes the edge of a neuron in the nuclear signal, or how dim, touching and truncated cells were annotated and adjudicated. These choices matter most at the stricter overlaps and determine what I can learn from the new reference data.
+    # defence: not answered. Drafted evidence: The draft gives image counts, modality and a marker shorthand, but has no sampling or annotation quality protocol. The defender looked in: Abstract; Data preprocessing; Data availability; Table 1 caption.
+    verdict:
+    triage:
+  FP-2:
+    # practitioner, major: Both selected baselines differ materially from unconstrained native 3D segmentation. EmbedSeg, already cited as the source for two datasets, uses a native 3D embedding approach without a star-convex representation. A matched comparison would show whether this benefit is specific to the proposed pipeline or shared by an existing 3D alternative.
+    # defence: not answered. Drafted evidence: EmbedSeg is introduced and cited as a dataset source. The draft does not report it or another flexible native 3D comparator as part of the matched benchmark. The defender looked in: Introduction; Results, Evaluation; Results, Consistent performance gains; Discussion.
+    verdict:
+    triage:
+  FP-3:
+    # practitioner, major: The transfer from annotation to routine use depends on distinguishing nuclei from whole-cell boundaries and on what happens without labels for the next microscopy setup. Dataset-specific training and tuning show fit to these data, while leaving portability to new labeled volumes or other stains uncertain.
+    # defence: partly answered. Drafted evidence: Partly answered: The paper shows separate training on varied inputs. It does not claim zero-shot transfer. Answering text: “Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.” (Discussion). Open part: The discussion already acknowledges the training-data requirement. The headline scope still needs explicit labeling of nuclei or cells by dataset and clarification that cross-domain transfer was not tested.
+    verdict:
+    triage:
+    concern: The discussion already acknowledges the training-data requirement. The headline scope still needs explicit labeling of nuclei or cells by dataset and clarification that cross-domain transfer was not tested.  # the open part, offered as the narrowed concern
+  FP-4:
+    # practitioner, major: The Methods name the two GPUs but give no elapsed time or peak memory for training, validation search, or inference on a specified volume. A lab cannot tell whether the training and deployment burden is feasible on its own workstation.
+    # defence: not answered. Drafted evidence: Hardware models and training iterations are stated. Elapsed time and peak memory are not reported. The defender looked in: Training and Inference; Abstract; Discussion.
+    verdict:
+    triage:
+  FP-5:
+    # practitioner, major: The release statement gives no data locator and describes six images against seven volumes in the main text. This prevents a prospective user from identifying the exact training or benchmark package.
+    # defence: not answered. Drafted evidence: The two different counts are stated and no local data locator explains them. The defender looked in: Data availability; Abstract; Data preprocessing.
+    verdict:
+    triage:

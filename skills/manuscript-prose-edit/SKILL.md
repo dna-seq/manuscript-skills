@@ -102,7 +102,12 @@ After an edit to the Abstract, the title or the Conclusions, or any edit that ch
 against the body with `uv run --script scripts/guard.py PAPER.md --summary`: it fails on a summary sentence that
 claims more than the body sentences about the same thing, or leaves out a scope, limit, null result or evidence
 status the closest one states (deslop's I6). Bring the summary down to what the body shows, or give it the
-qualifier; a summary sentence no body sentence is close to is listed for a reading, never failed.
+qualifier; a summary sentence no body sentence is close to is listed for a reading, never failed, and so is one
+that rests on no result: every close body sentence lies outside the Results or only describes, restates or
+interprets (a resource's feature list, the Discussion). Read each against the Results: show the result it claims, or
+word it as a description or an aim. A summary sentence whose closest body sentence gives a p above 0.05 or re-reads a
+result at a looser level ("a trend", "at the 90% level") is listed under `missed_threshold`: say that the result
+missed the threshold, or leave the claim out of the summary.
 
 When something asked for a claim change or a declaration (the authors' request, a confirmed finding, a referee's
 comment), list each one in a small file and pass `--authorised FILE`. Each entry gives `passage`, at least three

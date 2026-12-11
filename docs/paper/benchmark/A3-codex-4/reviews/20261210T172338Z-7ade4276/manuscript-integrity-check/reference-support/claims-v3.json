@@ -1,0 +1,60 @@
+{
+  "manuscript": "paper.md",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "paper.md:13",
+      "claim": "StarDist-3D represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to the data, with final shapes obtained via non-maximum suppression [[21], [22]].",
+      "reference": "22",
+      "priority": "load-bearing",
+      "source": "arxiv:1908.03657"
+    },
+    {
+      "id": "C2",
+      "location": "paper.md:41",
+      "claim": "Among these datasets, two were provided by [[12]]: Platynereis-Nuclei-CBG and Mouse-Skull-Nuclei-CBG.",
+      "reference": "12",
+      "priority": "load-bearing",
+      "source": "doi:10.1016/j.media.2022.102523"
+    },
+    {
+      "id": "C3",
+      "location": "paper.md:41",
+      "claim": "Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset [[44]] and our own dataset of confocal Zebrafish neurons.",
+      "reference": "44",
+      "priority": "load-bearing",
+      "source": "doi:10.7554/eLife.19766"
+    },
+    {
+      "id": "C4",
+      "location": "paper.md:59",
+      "claim": "The U-vixLSTM architecture is central to this approach; placing xLSTM blocks at the bottleneck enables the model to capture the global context needed to filter out false positives effectively [[28]].",
+      "reference": "28",
+      "priority": "load-bearing",
+      "source": "doi:10.48550/arxiv.2406.16993"
+    },
+    {
+      "id": "C5",
+      "location": "paper.md:99",
+      "claim": "To adapt these traditionally 2D series for volumetric data, we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components [[41]].",
+      "priority": "load-bearing",
+      "reference": "41"
+    },
+    {
+      "id": "C6",
+      "location": "paper.md:119",
+      "claim": "Instead of traditional feature aggregation, we adopt the routing mechanism from Capsule Networks [[42]].",
+      "reference": "42",
+      "priority": "load-bearing",
+      "source": "arxiv:1710.09829"
+    },
+    {
+      "id": "C7",
+      "location": "paper.md:127",
+      "claim": "The implementation of VisionLSTM for segmentation by [[28]] has so far received modest attention; however, both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]].",
+      "reference": "28",
+      "priority": "load-bearing",
+      "source": "doi:10.48550/arxiv.2406.16993"
+    }
+  ]
+}

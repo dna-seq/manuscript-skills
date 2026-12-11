@@ -1,0 +1,179 @@
+manuscript: paper.md
+sources_dir: sources
+claims:
+  - id: A1
+    location: "1. Introduction (paper.md, line 9)"
+    claim: "Gastrointestinal stromal tumors (GISTs) are the most common mesenchymal neoplasms of the gastrointestinal tract and are characterized by substantial clinical and molecular heterogeneity [[1]]."
+    reference: "1"
+    quote: "Around 80% of GIST have varying molecular changes, predominantly mutually exclusive activating KIT or PDGFRA mutations, but other, rare subtypes also exist."
+    source: doi_10.1038_s41572-021-00254-5.txt
+    priority: other
+    outcome: partial
+  - id: A2
+    location: "1. Introduction (paper.md, line 9)"
+    claim: "Activating alterations in KIT and PDGFRA have established GIST as a paradigmatic disease for targeted therapy [[2], [3]]."
+    reference: "2"
+    quote: "Clinically, about 80-90% of treatment-naive GIST patients harbor primary KIT mutations, and special KIT-targeted TKI, imatinib (IM) showing dramatic efficacy but resistance invariably occur"
+    source: doi_10.1186_s12964-023-01411-x.txt
+    priority: other
+    outcome: confirmed
+  - id: A3
+    location: "1. Introduction (paper.md, line 9)"
+    claim: "Nevertheless, primary and secondary resistance to imatinib, metastatic progression, and biologically distinct non-canonical subgroups continue to complicate disease management and therapeutic target identification [[4]–[10]]."
+    reference: "6"
+    quote: "Secondary resistance to imatinib (IM) represents a major challenge for therapy of gastrointestinal stromal tumors (GISTs)."
+    source: doi_10.1038_s41418-022-01107-8.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A3b
+    location: "1. Introduction (paper.md, line 9)"
+    claim: "Nevertheless, primary and secondary resistance to imatinib, metastatic progression, and biologically distinct non-canonical subgroups continue to complicate disease management and therapeutic target identification [[4]–[10]]."
+    reference: "5"
+    quote: "We evaluated the role of defective cellular respiration in sporadic GIST lacking mutations in KIT or PDGFRA (WT)."
+    source: doi_10.1073_pnas.1009199108.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A3c
+    location: "1. Introduction (paper.md, line 9)"
+    claim: "Nevertheless, primary and secondary resistance to imatinib, metastatic progression, and biologically distinct non-canonical subgroups continue to complicate disease management and therapeutic target identification [[4]–[10]]."
+    reference: "8"
+    quote: "We found that PD-1 inhibition has limited activity in selected STS and GIST."
+    source: doi_10.1001_jamaoncol.2017.1617.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A4
+    location: "1. Introduction (paper.md, line 11)"
+    claim: "Multi-omics profiling has transformed target discovery in cancer [[11]]."
+    reference: "11"
+    quote: "The coincident development of multi-omics technologies and artificial intelligence algorithms has fuelled the development of cancer precision medicine."
+    source: doi_10.1016_j.semcancer.2022.12.009.txt
+    priority: other
+    outcome: partial
+  - id: A5
+    location: "1. Introduction (paper.md, line 11)"
+    claim: "However, GIST remains underrepresented in broad cancer reference resources such as The Cancer Genome Atlas (TCGA) and the International Cancer Genome Consortium (ICGC) [[12], [13]]."
+    reference: "12"
+    quote: "So far, TCGA researchers have analysed large cohorts of over 30 human tumours through large-scale genome sequencing and integrated multi-dimensional analyses."
+    source: doi_10.5114_wo.2014.47136.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A6
+    location: "1. Introduction (paper.md, line 11)"
+    claim: "Consequently, widely used downstream platforms built on these compendia, including GEPIA2 and TIMER2.0, cannot directly support GIST-specific interrogation [[14], [15]]."
+    reference: "14"
+    quote: "provides customized analysis where users can upload their own RNA-seq data and compare them with TCGA and GTEx samples"
+    source: doi_10.1093_nar_gkz430.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A6b
+    location: "1. Introduction (paper.md, line 11)"
+    claim: "Consequently, widely used downstream platforms built on these compendia, including GEPIA2 and TIMER2.0, cannot directly support GIST-specific interrogation [[14], [15]]."
+    reference: "15"
+    quote: "TIMER2.0 (http://timer.cistrome.org/) provides more robust estimation of immune infiltration levels for The Cancer Genome Atlas (TCGA) or user-provided tumor profiles using six state-of-the-art algorithms."
+    source: doi_10.1093_nar_gkaa407.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A7
+    location: "1. Introduction (paper.md, line 11)"
+    claim: "Meanwhile, independent studies have generated valuable GIST datasets spanning genomics, transcriptomics, proteomics, phosphoproteomics, and single-cell transcriptomics, but these resources remain dispersed across repositories, generated by different platforms, and accompanied by uneven clinical annotation [[16]–[18]]."
+    reference: "16"
+    quote: "Quantitative proteomics and phosphoproteomics analyses were performed on 193 patients with GIST to reveal the biological characteristics of GIST."
+    source: doi_10.1053_j.gastro.2023.11.284.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A8
+    location: "1. Introduction (paper.md, line 13)"
+    claim: "Beyond data fragmentation, practical barriers further limit reuse of existing GIST omics data: cross-modal comparison requires substantial manual harmonization, disease-relevant clinical variables are inconsistently organized, and many analytical workflows remain difficult to access for bench scientists and clinicians [[19]–[21]]."
+    reference: "20"
+    quote: "Most wet-lab scientists reported working with bioinformaticians, but 35% said they had no bioinformatician/statistician from whom to get support."
+    source: doi_10.1093_bib_bbx100.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A8b
+    location: "1. Introduction (paper.md, line 13)"
+    claim: "Beyond data fragmentation, practical barriers further limit reuse of existing GIST omics data: cross-modal comparison requires substantial manual harmonization, disease-relevant clinical variables are inconsistently organized, and many analytical workflows remain difficult to access for bench scientists and clinicians [[19]–[21]]."
+    reference: "21"
+    quote: "In the dynamic and complex field of bioinformatics, the development of machine learning models capable of accurately predicting and interpreting genomic data underpins many critical applications, from disease diagnosis to drug discovery."
+    source: doi_10.1093_bib_bbaf294.txt
+    priority: load-bearing
+    outcome: rejected
+  - id: A9
+    location: "1. Introduction (paper.md, line 13)"
+    claim: "At the same time, recent advances in large language models (LLMs) create an opportunity to make such resources more interactive and accessible [[22], [23]]."
+    reference: "22"
+    quote: "LLMs enable conversational interfaces, simplify medical reports, and assist clinicians with decision making."
+    source: doi_10.1016_j.cell.2025.05.018.txt
+    priority: other
+    outcome: confirmed
+  - id: A10
+    location: "1. Introduction (paper.md, line 13)"
+    claim: "For non-bioinformatic users, an LLM-powered conversational layer can provide guided platform navigation, user-oriented question answering, module-specific instructions, and interpretation of analytical outputs generated by the platform, thereby substantially improving usability [[24], [25]]."
+    reference: "25"
+    quote: "Our aim is to assist scientists in selecting appropriate FMs in bioinformatics, according to four model types: language FMs, vision FMs, graph FMs and multimodal FMs."
+    source: doi_10.1093_nsr_nwaf028.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A11
+    location: "1. Introduction (paper.md, line 15)"
+    claim: "In addition, dbGIST includes an LLM-powered interactive interface that helps users understand how to use the platform, navigate different analytical modules, and interpret the resulting multi-omics outputs [[26], [27]]."
+    reference: "27"
+    quote: "Here we introduce OpenScholar, a specialized retrieval-augmented language model (LM) 1  that answers scientific queries by identifying relevant passages from 45 million open-access papers and synthesizing citation-backed responses."
+    source: doi_10.1038_s41586-025-10072-4.txt
+    priority: other
+    outcome: partial
+  - id: A12
+    location: "2.2 (paper.md, line 43)"
+    claim: "To demonstrate how dbGIST can support resource-derived hypothesis generation in gastrointestinal stromal tumor (GIST) research, we selected MCM7 (Minichromosome Maintenance Complex Component 7), a key regulator of DNA replication initiation and cell cycle progression, as a representative query gene [[28]]."
+    reference: "28"
+    quote: "we discuss and contextualize recent findings identifying the mechanisms of origin recognition and pre-RC assembly mediated by the origin recognition complex (ORC), Cdc6 and the Mcm2-Mcm7 (Mcm2-7) hexamer bound to Cdt1."
+    source: doi_10.1038_s41594-025-01587-5.txt
+    priority: other
+    outcome: confirmed
+  - id: A13
+    location: "2.2.4 (paper.md, line 71)"
+    claim: "Immune infiltration and tumor microenvironment features are estimated using complementary deconvolution frameworks, including xCell, CIBERSORT, and related tools [[29], [30]]."
+    reference: "29"
+    quote: "Here we present xCell, a novel gene signature-based method, and use it to infer 64 immune and stromal cell types."
+    source: doi_10.1186_s13059-017-1349-1.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: A13b
+    location: "2.2.4 (paper.md, line 71)"
+    claim: "Immune infiltration and tumor microenvironment features are estimated using complementary deconvolution frameworks, including xCell, CIBERSORT, and related tools [[29], [30]]."
+    reference: "30"
+    quote: "We recently described CIBERSORT, a versatile computational method for quantifying cell fractions from bulk tissue gene expression profiles (GEPs)."
+    source: doi_10.1007_978-1-4939-7493-1_12.txt
+    priority: load-bearing
+    outcome: confirmed
+  - id: A14
+    location: "3. Discussion (paper.md, line 93)"
+    claim: "Across transcriptomic, proteomic, clinical, and single-cell contexts, MCM7 was associated with high-risk features, imatinib response-related phenotypes, adverse survival, and proliferative cell states [[28], [31]]."
+    reference: "31"
+    quote: "The management of GIST was revolutionized by the introduction of imatinib, a KIT inhibitor, which has become the standard first line treatment for metastatic GIST."
+    source: doi_10.1186_s13045-020-01026-6.txt
+    priority: load-bearing
+    outcome: rejected
+  - id: A15
+    location: "3. Discussion (paper.md, line 95)"
+    claim: "A cornerstone of dbGIST’s utility lies in its LLM-powered framework, which we have successfully implemented to fundamentally transforms the user experience by automating the interpretation of analytical results [[26]]."
+    reference: "26"
+    quote: "Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labelled reasoning trajectories."
+    source: doi_10.1038_s41586-025-09422-z.txt
+    priority: load-bearing
+    outcome: rejected
+  - id: A16
+    location: "3. Discussion (paper.md, line 95)"
+    claim: "The conversational AI assistant fundamentally transforms the user experience by automating the interpretation of analytical results, for instance, explaining the clinical implications of a survival curve or the biological context of a pathway enrichment analysis in plain language[[32]]."
+    reference: "32"
+    quote: "DrBioRight enables researchers to explore protein-centric cancer omics data, perform advanced analyses, visualize results, and engage in interactive discussions using natural language."
+    source: doi_10.1038_s41467-025-57430-4.txt
+    priority: load-bearing
+    outcome: partial
+  - id: A17
+    location: "3. Discussion (paper.md, line 97)"
+    claim: "These literature-oriented AI functions, including external retrieval resources such as OpenScholar, are intended to facilitate user navigation and background exploration, but should not be interpreted as systematic reviews or substitutes for manual literature verification [[27]]."
+    reference: "27"
+    quote: "Can large language models (LLMs) assist scientists in this task? Here we introduce OpenScholar"
+    source: doi_10.1038_s41586-025-10072-4.txt
+    priority: other
+    outcome: partial

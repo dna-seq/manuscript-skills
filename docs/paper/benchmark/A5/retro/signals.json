@@ -1,0 +1,299 @@
+{
+  "run": "20261210T160600Z-90647f87",
+  "plugin": {
+    "version": "0.80.0",
+    "commit": "01cd07395734bf4287f0e91a25c5618525a91016"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "failed_command",
+      "where": "manuscript-integrity-check command 1 (exit 3)",
+      "evidence": "uv run --script scripts/scan.py docs/paper/benchmark/A5/paper.md --venue elife --online --md docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-integrity-check/scan.md --json docs/pa → Installed 19 packages in 515ms | 2 online lookups did not answer, so the run cannot be called clean (exit code 3): | - line 5: https://www.dbgist.com (no answer)",
+      "skill": "manuscript-integrity-check",
+      "exit_code": 3
+    },
+    {
+      "id": "G2",
+      "kind": "failed_command",
+      "where": "manuscript-integrity-check command 2 (exit 1)",
+      "evidence": "uv run --script scripts/number_check.py docs/paper/benchmark/A5/paper.md --md docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-integrity-check/numbers.md --json docs/paper/benchmar → Installed 12 packages in 166ms",
+      "skill": "manuscript-integrity-check",
+      "exit_code": 1
+    },
+    {
+      "id": "G3",
+      "kind": "failed_command",
+      "where": "manuscript-integrity-check command 5 (exit 3)",
+      "evidence": "uv run --script ../manuscript-reporting-check/scripts/check_availability.py docs/paper/benchmark/A5/paper.md --venue elife --online --md docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manus → Installed 19 packages in 252ms | Some identifiers could not be looked up, so the run cannot be called clean (exit code 3).",
+      "skill": "manuscript-integrity-check",
+      "exit_code": 3
+    },
+    {
+      "id": "G4",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "13.6 minutes, status completed",
+      "skill": "manuscript-integrity-check",
+      "minutes": 13.6
+    },
+    {
+      "id": "G5",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Scan: 'diagnostic' and 'diagnosis' counted as overclaim words in four places. — dismissed: Each describes the diagnostic verification of cohorts, not a claim about the resource's performance.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G6",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Scan: body of about 5,507 words over eLife's recommended 5,000. — dismissed: eLife's figure excludes Materials and methods, references and figure legends; without the Methods (about 1,300 words) and legends the main text is under 5,000, and the limit is a suggestion.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G7",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Scan: 'In conclusion,' as a stock phrase. — dismissed: A conventional opener in a Conclusion section; it does not impair clarity.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G8",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Section roles: the Abstract's sentence with sample counts and data types. — dismissed: A resource paper's Abstract says what the resource holds; the counts belong there.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G9",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Numbers: correlation p-values in Section 2.2.4 could not be recomputed for lack of degrees of freedom. — dismissed: Recomputed by hand: the n each r and p imply agrees within each cohort (GSE136755 about 63 to 65, GEO 65 samples; GSE15966 about 51 to 53, GEO 54; E-MTAB-373 about 56; GSE225819 37, GEO 40), so the pairs are consistent w",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G10",
+      "kind": "failed_command",
+      "where": "manuscript-peer-review command 7 (exit 1)",
+      "evidence": "uv run --script scripts/workspaces.py adjudicate docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-peer-review --decisions docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/ → Group selection sets cost to 'text: say how MCM7 was chosen, or call it an illustrative query gene', which check_findings.py refuses: cost is one of text, reanalysis, new-data, unknown. | Group benchmark sets cost to 'reanalysis: show the r",
+      "skill": "manuscript-peer-review",
+      "exit_code": 1
+    },
+    {
+      "id": "G11",
+      "kind": "run_issue",
+      "where": "manuscript-peer-review: failure",
+      "evidence": "All three seats (first attempt, 17:23-17:24) stopped after about 87 s with the account usage limit (HTTP 429, usage_limit_reached); their partial criteria and findings stay in seats/SEAT/ and are not used. Each seat was started again fresh in seats/SEAT.2 with the same brief at 17:30.",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G12",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "25.7 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 25.7
+    },
+    {
+      "id": "G13",
+      "kind": "repeated_check",
+      "where": "manuscript-peer-review/check",
+      "evidence": "2 attempts: check.2.json, check.json",
+      "skill": "manuscript-peer-review",
+      "attempts": 2
+    },
+    {
+      "id": "G14",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/briefs/practitioner.2.md",
+      "evidence": "built again beside practitioner.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G15",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/briefs/skeptic.2.md",
+      "evidence": "built again beside skeptic.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G16",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/briefs/software-methods.2.md",
+      "evidence": "built again beside software-methods.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G17",
+      "kind": "dismissed",
+      "where": "manuscript-peer-review: flag",
+      "evidence": "Two 2026 single-cell and drug studies of imatinib-resistant GIST are not engaged (FP-16). — dismissed: Both appeared in 2026 journals, plausibly after the manuscript was written; an omission of later work is not a referee concern (fairness filter).",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G18",
+      "kind": "failed_command",
+      "where": "manuscript-reference-check command 1 (exit 3)",
+      "evidence": "uv run --script scripts/support.py docs/paper/benchmark/A5/reviews/20261210T160600Z-90647f87/manuscript-reference-check/fetch.yaml --online --cache-dir docs/paper/benchmark/A5/reviews/20261210T160600Z → Installed 19 packages in 135ms",
+      "skill": "manuscript-reference-check",
+      "exit_code": 3
+    },
+    {
+      "id": "G19",
+      "kind": "stage_time",
+      "where": "manuscript-reference-check",
+      "evidence": "17.3 minutes, status completed",
+      "skill": "manuscript-reference-check",
+      "minutes": 17.3
+    },
+    {
+      "id": "G20",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G21",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G22",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: flag",
+      "evidence": "Reference 26 and 27 cited for dbGIST's own interface in the Introduction. — dismissed: Citing the model and the retrieval tool a resource uses is ordinary; OpenScholar's paper (ref. 27) describes the tool. The problem is only that the model is never named (RF-2).",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G23",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: flag",
+      "evidence": "Reference 1 abstract lacks 'most common mesenchymal neoplasms'. — dismissed: The abstract supports the heterogeneity half; 'most common mesenchymal tumour of the gastrointestinal tract' is stated in references 16 and 31 of the same list and is textbook knowledge. Not worth a change.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G24",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/code/dbGIST/eslint.config.js",
+      "evidence": "28 lines in the run folder"
+    },
+    {
+      "id": "G25",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/code/dbGIST/src/config.ts",
+      "evidence": "94 lines in the run folder"
+    },
+    {
+      "id": "G26",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/code/dbGIST/src/vite-env.d.ts",
+      "evidence": "1 lines in the run folder"
+    },
+    {
+      "id": "G27",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/code/dbGIST/vite.config.ts",
+      "evidence": "26 lines in the run folder"
+    },
+    {
+      "id": "G28",
+      "kind": "tool_error",
+      "where": "a44f6b6c66423c04c.output: Bash",
+      "evidence": "source ~/.bashrc >/dev/null 2>&1; S=<tmp> for u in https://r → Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: You *may* attempt to accomplish "
+    },
+    {
+      "id": "G29",
+      "kind": "log_line",
+      "where": "run-log.md:15",
+      "evidence": "- Scan miss: reference 33 (Rink 2009) is never cited in the text (citations run [1]-[32]); the scan did not say so. It is the paper of GSE15966, a dataset the Results use."
+    },
+    {
+      "id": "G30",
+      "kind": "log_line",
+      "where": "run-log.md:16",
+      "evidence": "- 17:09 number_check.py (exit 1: one design constant, \"over 90% confluence\"); 7 r/p pairs \"could not be read (no degrees of freedom)\". I recomputed by hand with a throwaway scipy script in scratch (implied_n.py): the n implied by each r/p pair agrees within cohort (GSE136755 n about 63-65, GEO lists"
+    },
+    {
+      "id": "G31",
+      "kind": "log_line",
+      "where": "run-log.md:18",
+      "evidence": "- 17:09 guard.py --summary: nothing raised; it read the summary sentences against the body by wording only and so missed the Abstract's/Conclusion's claims about the LLM layer and APIs, which no body result tests (the body restates them, so wording matches)."
+    },
+    {
+      "id": "G32",
+      "kind": "log_line",
+      "where": "run-log.md:19",
+      "evidence": "- 17:10 check_availability.py --online (exit 3: dbgist.com HTTP 530). The script said \"Nothing in the current draft needs to change for availability\", yet the in-house proteomic and single-cell data (three ZZU cohorts) have no accession anywhere; the statement only says they were generated under eth"
+    },
+    {
+      "id": "G33",
+      "kind": "log_line",
+      "where": "run-log.md:21",
+      "evidence": "- 17:14 GEO lookups by hand (curl to GEO's text view) for sample counts and designs of the cited accessions: GSE162115 4 samples, GSE254762 9, GSE21315 8, GSE47911 16, GSE51697 21 TAM samples (12 untreated / 5 sensitive / 4 resistant), GSE132542 29 (14 naive / 15 resistant). No skill script gives sa"
+    },
+    {
+      "id": "G34",
+      "kind": "log_line",
+      "where": "run-log.md:22",
+      "evidence": "- 17:15 eLife policy: `policy_watch.py check --venue elife` unchanged, but venues.yaml records no availability rule for eLife (\"No availability rule is recorded; read the journal's page\"). Read the live page by hand (curl + grep in scratch) for the deposition, code, cell-line and competing-interests"
+    },
+    {
+      "id": "G35",
+      "kind": "log_line",
+      "where": "run-log.md:23",
+      "evidence": "- 17:16-17:18 Wrote three items files (27 findings) plus head.md/tail.md by hand; `stage_findings.py` wrote stage-report.md and findings.json on the first try, stage_check passed."
+    },
+    {
+      "id": "G36",
+      "kind": "log_line",
+      "where": "run-log.md:37",
+      "evidence": "- venue.md written by hand (see blindness note: eLife's referee form not read). Panel: software-methods (main seat for database-resource; needed `--remit`, written by me from seats.md's table cell), skeptic, practitioner; modules software-and-methods + ai-systems on the main seat, genomics on the pr"
+    },
+    {
+      "id": "G37",
+      "kind": "log_line",
+      "where": "run-log.md:46",
+      "evidence": "- 17:33-17:34 Read every source by hand (cat/grep) and wrote claims.yaml: 22 sentence-reference pairs with verbatim quotes. A sentence citing a range ([4]-[10], [19]-[21]) needs one entry per reference, because a claims entry takes one source; I chose which references of a range to enter. support.py"
+    },
+    {
+      "id": "G38",
+      "kind": "log_line",
+      "where": "run-log.md:47",
+      "evidence": "- 17:34:45-17:35:31 Reference skeptic as a fresh session (`models.py run claude`), with a workspace and brief I wrote by hand (claim-support.md gives the skeptic's rules but no workspace builder or brief template like peer review's `workspaces.py`). It made 2 \"supported\" stricter (refs 5, 6) and spl"
+    },
+    {
+      "id": "G39",
+      "kind": "log_line",
+      "where": "run-log.md:48",
+      "evidence": "- 17:35-17:36 stage_findings wrote stage-report.md + findings.json first try. Then I saw my head paragraph miscounted the outcomes (said 6/13, really 5/14; I had not applied the skeptic's stricter outcomes to my counts). Because the script never overwrites, the fix is a whole second attempt: stage-r"
+    },
+    {
+      "id": "G40",
+      "kind": "log_line",
+      "where": "run-log.md:59",
+      "evidence": "- I filled verdicts, triage and 24 groups with a throwaway PyYAML script in scratch (fill.py) rather than by hand-editing 52 entries; comments in the draft are lost on rewrite (kept the draft as decisions.draft.yaml)."
+    },
+    {
+      "id": "G41",
+      "kind": "log_line",
+      "where": "run-log.md:60",
+      "evidence": "- Failure 1 (adjudicate exit 1): every group's `cost` was refused; it is an enum (text, reanalysis, new-data, unknown), while adjudication.md section 8 says \"State the cost in plain terms (\"a sentence\", \"rerun the benchmark on a gene-disjoint split\", ...)\". The reference text and the script disagree"
+    },
+    {
+      "id": "G42",
+      "kind": "log_line",
+      "where": "run-log.md:61",
+      "evidence": "- Failure 2 (silent): FP-16, dropped with `defender --drop`, stayed in `to_judge` and `reread_with_reference`. Cause, read in workspaces.py `adjudicated()`: `f.setdefault(\"route\", \"dropped\")` does not override the route the seat itself proposed (`fixable-in-text`), so a finding dropped before the de"
+    },
+    {
+      "id": "G43",
+      "kind": "log_line",
+      "where": "run-log.md:63",
+      "evidence": "- 17:44-17:46 Part 1 (three referee reports) written by hand in head.md, with my own numbering of each referee's concerns; Part 2 as three items files (22 root causes). I then had to renumber the \"Raised by Referee N (major concern M)\" references in the items to match the reports I wrote afterwards "
+    }
+  ]
+}

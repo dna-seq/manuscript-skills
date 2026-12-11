@@ -1,0 +1,12 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+No sentence of the title, the Abstract or the Conclusions claims more than the body sentences closest to it, or leaves out a limit the closest one states. The check compares wording, so still read the summary against the Results.
+
+It compared ten summary sentences with 229 body sentences (the Introduction and the back matter are neither). One summary sentence has no close body sentence and is listed at the end.
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “Gastrointestinal stromal tumors (GISTs) are the most common mesenchymal neoplasms of the gastrointestinal tract, yet GIST-specific omics evidence remains…”
+

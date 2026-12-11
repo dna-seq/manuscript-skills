@@ -1,0 +1,396 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "Numbers and statistics",
+      "section": "Method, Data Analysis; Results, Children's Overall Understanding of Complex Sentences",
+      "quote": "A full factorial ANOVA was conducted to examine the effect of type of construction, age, sex and socioeconomic status on children's understanding of complex sentences as well as any potential interaction between these variables.",
+      "summary": "The main ANOVA treats each child's three construction scores as independent children.",
+      "detail": "Every F test is reported with 1728 error degrees of freedom. A 3 (construction) x 6 (age) x 2 (sex) x 2 (SES) design has 72 cells, and 1800 - 72 = 1728, where 1800 = 600 children x 3 construction scores; with one row per child the error df would be 576. So construction type, which every child contributes three times, entered as a between-subjects factor, and the age, sex and SES tests use a sample three times too large and the wrong error term. The same holds for the 11-sentence-type analysis. Every p-value in the Results, and every significance claim in the Abstract and Conclusion, rests on this model.",
+      "action": "Refit with child as the unit: a mixed (repeated-measures) model with construction or sentence type within children and age, sex and SES between them (ideally with school as a random effect), report the new F tests and df, and revise the claims that depend on them.",
+      "severity": "blocker",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The main ANOVA treats each child's three construction scores as independent children."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Numbers and statistics",
+      "section": "Results, External Reliability",
+      "quote": "The estimated paired‐sample Pearson's correlation (for all items) was high at",
+      "summary": "The p-values printed for both correlations cannot follow from their r and n.",
+      "detail": "With n = 129, r = 0.88 gives t(127) = 20.9 and p of about 7e-43, not p = 0.15; r = 0.48 gives t(127) = 6.2 and p of about 9e-9, not p = 0.17. The printed 95% intervals (0.83 to 0.91; 0.33 to 0.60) match the Fisher z interval for these r and n, so the r values look right and the p-values wrong. The per-bin comparison is printed as \"F(1 6556), p = 0.15\", which has no F value and a df that matches no sample in the paper. A reader cannot trust any reliability statistic while three of them are impossible as printed.",
+      "action": "Recompute and print the correct p-values (or drop them: a test-retest correlation needs its interval, not a test against zero), and give the per-bin comparison as F(df1, df2) = value, p = value.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The p-values printed for both correlations cannot follow from their r and n."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Numbers and statistics",
+      "section": "Abstract, Method; Results, External Reliability",
+      "quote": "a sample for whom we could ascertain test‐retest reliability (*n* = 122)",
+      "summary": "Test-retest n is 122 in Abstract and Table 1 but 129 in Results.",
+      "detail": "The Results list the test-retest bins as 13 + 14 + 14 + 15 + 48 + 25 = 129 and say \"total n = 129\", while the Abstract and Table 1 give 122 (61 + 61; 65 + 37 + 20 + 0). The TROG-2 sample is 131 in the Abstract and Table 1 (70 + 61) but n = 129 in the Results. Readers cannot tell which children the reliability and validity statistics describe.",
+      "action": "Give one count per sample, with how many children were tested, how many were excluded and why, and the n each statistic was computed on.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Test-retest n is 122 in Abstract and Table 1 but 129 in Results."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Numbers and statistics",
+      "section": "Discussion, Reliability of TECS‐E; Results, External Reliability",
+      "quote": "a non‐significant mean difference of ‐1.7 between the first and second test administration",
+      "summary": "The test-retest bias of -1.7 points is statistically significant, not non-significant.",
+      "detail": "The limits of agreement (-11.5 to 8.2) imply an SD of the differences of (8.2 + 11.5) / 3.92 = 5.0. With n = 129 the mean difference of -1.7 has a standard error of 0.44, so t(128) = -3.8 and p of about 0.0002 (with n = 122, p of about 0.0003). Children scored about 1.7 points higher at retest one week later, a practice effect the paper reports as absent; no test of the mean difference is reported in the Results.",
+      "action": "Report the paired test (or the 95% CI of the bias, -2.6 to -0.8 by these figures) and describe the practice effect; drop \"non-significant\".",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The test-retest bias of -1.7 points is statistically significant, not non-significant."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Claims and evidence",
+      "section": "Abstract, Results; Conclusion",
+      "quote": "Those from disadvantaged backgrounds scored significantly lower than those who were more affluent, until 7 years",
+      "summary": "The SES gap closing at 7 years rests on a non-significant interaction.",
+      "detail": "The age x SES interaction is F(5, 1728) = 2.07, p = 0.066, which the Results call significant \"at a 90% confidence level\", a threshold chosen after the fact against the 95% the Data Analysis set; it is also tested with the inflated error term of IC-1, and only 10 and 8 disadvantaged children sit in the 7;0-7;11 and 8;0-8;11 bins (Table 1). The Abstract, Discussion (\"by 7 years the effect of SES was no longer evident\") and Conclusion state the closing as a finding and build clinical advice on it.",
+      "action": "Test SES within each age bin in the refitted model of IC-1 and state the result as it comes out; unless it holds, say the study could not tell whether the gap narrows after 7, and remove the clinical guidance on \"an approximate age at which children living in social disadvantage perform comparably\".",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The SES gap closing at 7 years rests on a non-significant interaction."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Claims and evidence",
+      "section": "Abstract, Results; Results, Children's Overall Understanding of Complex Sentences",
+      "quote": "and this was more marked in boys than in girls",
+      "summary": "Sex x SES and age x sex claims rest on uncorrected, inflated interaction tests.",
+      "detail": "A four-factor full factorial model has eleven interaction terms; two reached p < 0.05, one at p = 0.043, both with the inflated df of IC-1. The sex x SES contrast rests on 81 disadvantaged children split by sex, and the localisation of the sex effect to 6-7 years (\"particularly between 6 and 7 years\") is read from Figure 1a with no simple-effects tests. The Abstract states both as findings.",
+      "action": "After refitting (IC-1), report all interaction terms with a correction or a pre-stated plan, give simple effects of sex per age bin with intervals, and word the Abstract to what survives.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Sex x SES and age x sex claims rest on uncorrected, inflated interaction tests."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Numbers and statistics",
+      "section": "Method, Data Analysis",
+      "quote": "the significant difference values derived from Fisher LSD are notably smaller number than those provided by the other two commonly used post‐hoc tests",
+      "summary": "Fisher LSD was chosen because it yields more significant differences.",
+      "detail": "Fisher's LSD protects the family-wise error rate only with three groups; here it compares 11 sentence types in 6 age bins, the source of the within-family hierarchies (Figure 2) and their age-by-age differences. Choosing a test because it declares more differences significant reads to a referee as tuning the analysis to the result. The threshold \"larger than 0.358\" has no unit (items, proportion or percentage points).",
+      "action": "Use a correction suited to the number of comparisons (Holm, Tukey within age bin, or model-based contrasts with a stated family), say the unit of the critical difference, and report the hierarchy that survives.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Fisher LSD was chosen because it yields more significant differences."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Methods and reproducibility",
+      "section": "Method, Participants; Table 1",
+      "quote": "using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location",
+      "summary": "306 tested children were dropped by an undescribed procedure, and targets are missed.",
+      "detail": "The reduction from 906 to 600 gives no strata, quotas, random seed or count excluded per cell, and no result is shown for all 906. Table 1 gives 81 of 600 (13.5%) disadvantaged against the 11.6% census target the Methods name, and the share of disadvantaged children per bin falls from 19 (5;0-5;5) to 7 (6;6-6;11) and 8 (8;0-8;11), so age bins differ in SES mix and age effects are partly SES effects.",
+      "action": "Describe the exclusion rule and seed, give the cell counts before and after, explain the 13.5% versus 11.6%, and show that the main results hold in all 906 children (or use sampling weights instead of exclusion).",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "306 tested children were dropped by an undescribed procedure, and targets are missed."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Methods and reproducibility",
+      "section": "Method, Participants; Results",
+      "quote": "The participants’ socio‐economic background was determined at the school level using the POBAL1 (Pobal [2016]) map to identify schools in disadvantaged areas.",
+      "summary": "SES is a school-area label, collapsed from four categories to two without a stated rule.",
+      "detail": "Table 1 shows four Pobal categories, but SES enters the ANOVA with 1 degree of freedom and the Results speak of \"low SES\" versus \"high or average\"; the cut and its reason are not given. Because the label belongs to the school (17 schools, 4 preschools), the SES effect is confounded with every other difference between those schools and is carried by few clusters; school is not in the model.",
+      "action": "State which categories count as low SES and why, add school as a clustering term, and describe SES as an area-level index of the school in the Abstract and Discussion.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "SES is a school-area label, collapsed from four categories to two without a stated rule."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Claims and evidence",
+      "section": "Abstract, Results; Conclusion",
+      "quote": "suggesting that 7 years is an important milestone in children's understanding of complex syntax",
+      "summary": "The 7-year milestone coincides with a change of bin width and with ceiling.",
+      "detail": "The four younger bins are six months wide and the two older bins twelve months wide (Table 1), so growth per bin after 7 is not comparable with growth per bin before it; the paper also attributes the low omega at 8 years (0.6) to near-ceiling scores, and a ceiling flattens curves and shrinks group gaps by itself. The data are cross-sectional. The Conclusion's support for the milestone (\"further supported by the fact that the lower performance of boys ... was no longer observed after 7 years\") inherits IC-5 and IC-6.",
+      "action": "Model age as continuous (or in equal-width bins) with a ceiling-aware model, show score distributions per bin, and word the milestone as what the data show (growth slows after about 7 on this test) rather than a developmental milestone; say why the bins change width at 7.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The 7-year milestone coincides with a change of bin width and with ceiling."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Claims and evidence",
+      "section": "Abstract, Introduction",
+      "quote": "with strong test‐retest reliability, concurrent validity and internal consistency",
+      "summary": "Abstract calls concurrent validity strong; the paper predicted and found only r = 0.48.",
+      "detail": "The Results call the TECS-E/TROG-2 correlation \"moderate\", and the Introduction predicted no strong association because the two tests share few constructions; a correlation the authors expected to be weak cannot then be evidence of strong validity. The test-retest sample also had no disadvantaged children (Table 1: 0 of 122), so reliability is shown only for the more affluent group, yet the SES findings rest on the disadvantaged children.",
+      "action": "Say what the r = 0.48 shows (moderate association with a test of mostly simple grammar) and drop \"strong ... concurrent validity\"; say that test-retest reliability was not measured in disadvantaged children.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Abstract calls concurrent validity strong; the paper predicted and found only r = 0.48."
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Claims and evidence",
+      "section": "Discussion, Overall Impact of Sex and Socioeconomic Status",
+      "quote": "children from socially disadvantaged backgrounds performed significantly lower on all clause types than their more advantaged peers",
+      "summary": "No test supports an SES difference on every clause type.",
+      "detail": "The Results report a main effect of SES and its interactions with sex and age, but no SES x construction or SES x sentence-type test, nor SES effects per clause type. \"On all clause types\" is not shown.",
+      "action": "Report the SES x construction (and sentence type) terms from the refitted model, or say \"overall\" instead of \"on all clause types\".",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "No test supports an SES difference on every clause type."
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Claims and evidence",
+      "section": "Discussion, Complement Clauses",
+      "quote": "Consequently, children have not achieved full mastery of think clauses until 9 years and beyond.",
+      "summary": "A claim about 9 years and beyond, from children no older than 8;11.",
+      "detail": "The oldest children tested were 8;11, so the data cannot place mastery at 9 years or later, and \"Consequently\" presents an input-frequency explanation the study did not test as the cause.",
+      "action": "Say that think items were not mastered by 8;11, the oldest age tested, and offer the input account as a possible explanation.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim about 9 years and beyond, from children no older than 8;11."
+        }
+      ]
+    },
+    {
+      "id": "IC-14",
+      "category": "References",
+      "section": "Method, Data Analysis; References",
+      "quote": "a Bland–Altman analysis was also completed (Bland and Altman, [1995])",
+      "summary": "The cited 1995 BMJ note is about correlation, not Bland-Altman agreement.",
+      "detail": "Reference 8, Bland and Altman 1995, BMJ 310:633, is \"Calculating correlation coefficients with repeated observations: Part 2—correlation between subjects\" (Crossref record for https://doi.org/10.1136/bmj.310.6980.633), which does not describe the limits-of-agreement method the sentence cites it for. That method's source is Bland and Altman's 1986 Lancet paper, \"Statistical methods for assessing agreement between two methods of clinical measurement\".",
+      "action": "Cite the paper that describes the limits-of-agreement method, after checking its record (https://doi.org/10.1016/S0140-6736(86)90837-8), in both places that cite Bland and Altman.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited 1995 BMJ note is about correlation, not Bland-Altman agreement."
+        }
+      ]
+    },
+    {
+      "id": "IC-15",
+      "category": "References",
+      "section": "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage",
+      "quote": "Jiang and colleagues found that children's grammar continued to improve incrementally",
+      "summary": "Jiang et al. report decelerating grammar growth, not incremental improvement.",
+      "detail": "The abstract of Jiang et al. 2018 (https://doi.org/10.1044/2018_JSLHR-L-17-0090) says \"both grammar and vocabulary exhibited decelerating growth from preschool to Grade 2. In Grade 3, grammar growth further flattened\". The 3.08 SD figure could not be checked: the full text is not open access.",
+      "action": "Describe the trajectory as the source does (decelerating growth that flattens by Grade 3) and check the 3.08 SD figure against the paper's results.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Jiang et al. report decelerating grammar growth, not incremental improvement."
+        }
+      ]
+    },
+    {
+      "id": "IC-16",
+      "category": "References",
+      "section": "References",
+      "quote": "Frizelle, P., P. A. Thompson, M. Duta, and D. V. M. Bishop 2019a.",
+      "summary": "Reference list errors: a duplicate entry, wrong pages, wrong year, truncated DOI.",
+      "detail": "Frizelle et al. 2019a appears twice (entries 39 and 42), and the text also cites an undated-suffix \"Frizelle et al. (2019)\" that could be 2019a or 2019b; Clark 1971 gives pages \"266–227\"; Manson is given as 1995 in Philosophical Psychology 15, whose record (https://doi.org/10.1080/0951508021000006076) is volume 15 of 2002; Etchell et al.'s DOI ends \"2018.04.01\" where the record is https://doi.org/10.1016/j.neuropsychologia.2018.04.011.",
+      "action": "Delete the duplicate entry, make each 2019 citation say a or b, and correct Clark's page range, Manson's year and Etchell's DOI from their records.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reference list errors: a duplicate entry, wrong pages, wrong year, truncated DOI."
+        }
+      ]
+    },
+    {
+      "id": "IC-17",
+      "category": "Writing and clarity",
+      "section": "Abstract, Introduction",
+      "quote": "an online interactive assessment. with strong test‐retest reliability",
+      "summary": "The Abstract's first sentence is broken mid-phrase.",
+      "detail": "A full stop splits the sentence, so the reliability phrase attaches to nothing.",
+      "action": "Join the two parts (\"an online interactive assessment with ...\"), after rewording the validity claim as IC-11 asks.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The Abstract's first sentence is broken mid-phrase."
+        }
+      ]
+    },
+    {
+      "id": "IC-18",
+      "category": "Claims and evidence",
+      "section": "Abstract, What this paper adds; Conclusion",
+      "quote": "This is the first study to report on a large sample of English‐speaking children's understanding",
+      "summary": "The priority claim names no search and rests on qualifiers.",
+      "detail": "\"First\" holds only for the qualifiers \"large\", \"specifically\" and \"between 5 and 9 years\"; standardised receptive grammar tests with large normative samples, such as the TROG-2 the paper uses, include relative and other complex clauses. No search is described that would support an absence claim.",
+      "action": "Say what is new without the priority word (for example, \"a large normative sample on a test built only from complex sentences\"), or describe the search that supports \"first\".",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The priority claim names no search and rests on qualifiers."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Section roles: census percentages in the Participants paragraph read as a result in Methods.",
+      "why": "They are the sampling targets the stratification aimed at, which belong in Methods."
+    },
+    {
+      "summary": "Mechanical scan: about 36 DOIs 'do not resolve'.",
+      "why": "In this copy each DOI is followed by its PubMed ID and PMCID with no separator (\"10.3325/cmj.2019.60.141.31044585 PMC6509633\"); the DOIs themselves resolve. Only Etchell et al.'s DOI is wrong (IC-16)."
+    },
+    {
+      "summary": "Mechanical scan: citations [1951] ... [2024] missing from the list, and references 1-84 never cited.",
+      "why": "The paper cites by author and year with the year in brackets; the scan read the years as reference numbers."
+    },
+    {
+      "summary": "Mechanical scan: 'novel' and 'paradigm' as words that claim too much; stock phrases.",
+      "why": "'Truth value judgement paradigm' is the field's term; 'novel' describes a new test and is left to the authors. The priority claim is IC-18."
+    },
+    {
+      "summary": "Numbers check: the one-week retest interval as a design constant with no reason.",
+      "why": "A retest interval is a design choice that needs no citation; whether one week allows practice effects is part of IC-4."
+    },
+    {
+      "summary": "Table 3: family means against their sentence-type means, and variance against SD squared.",
+      "why": "Recomputed and consistent: (90.4 + 87.7 + 82.4) / 3 = 86.8, (83.9 + 83.0 + 81.5 + 67.5) / 4 = 79.0, (82.6 + 78.2 + 71.8 + 70.6) / 4 = 75.8, all 11 types 80.0; every variance equals its SD squared within rounding. Table 1's rows and column totals also add up."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Every reference's identity and retraction status",
+      "why": "Crossref looked up every DOI; 27 entries (books, chapters, a poster, a test manual) have no identifier and their retraction status could not be checked, and the Pobal map link did not answer.",
+      "leaves_open": "Whether those 27 entries are cited correctly."
+    },
+    {
+      "check": "Support for the cited claims",
+      "why": "Seven claims were checked (borrowed numbers and the method citations); the other cited sentences were not sampled, and Kovačević et al. 2007 (boys as more than 70% of late talkers) is a book chapter with no open text.",
+      "leaves_open": "Whether the remaining cited sentences say what their sources say."
+    },
+    {
+      "check": "The journal's own rules (length, abstract headings, What this paper adds, data policy)",
+      "why": "The International Journal of Language & Communication Disorders author page refused automated reading (HTTP 403) on 2026-12-10 and no archived copy was read.",
+      "leaves_open": "Whether the draft meets the journal's length and format rules."
+    },
+    {
+      "check": "Recomputing the ANOVA, d-prime and reliability statistics from the data",
+      "why": "No data or analysis files were supplied; checks used only the printed values.",
+      "leaves_open": "Whether results hold once the analysis is refitted."
+    }
+  ],
+  "changes": []
+}

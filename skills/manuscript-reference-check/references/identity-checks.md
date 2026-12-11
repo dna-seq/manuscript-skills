@@ -31,7 +31,14 @@ read its findings without accusing anyone, and how to merge an independent paper
    version's title or abstract. A comment saying a withdrawal was a mistake is not a withdrawal.
 5. **Authors beyond the first.** Where the record lists authors, the citation's author list (the text
    before its title) is compared with it: names on the record missing from the middle of the citation's
-   list, names in the citation not on the record, a list shortened without "et al.", and differing initials.
+   list, names in the citation not on the record, a list shortened without "et al.", and differing initials. When
+   three or more entries, and at least half of those whose record has more authors, cut the list the same way (the
+   first N authors, with or without "et al."), that is the list's style: said once, and those entries get no
+   author repair each.
+   An entry that lists some authors and stops (with "et al." or without) is compared on the names it gives, in
+   order, each with its own initials, whichever side of the surname they stand ("Fuchs, S. A., I. F. Schene").
+   The record's full list is never a correction for it: a list stopped without "et al." is a style note, and a
+   correction to a name it gives leaves the list as short as it was.
    When Crossref (or DataCite) gave the record, the list is compared with Europe PMC's record of the same work
    too, which the retraction check reads anyway: the two agreeing settle the repair; Europe PMC listing the
    authors as the entry does means the registries disagree. A PubMed record has no second source here, since
@@ -73,7 +80,9 @@ Offline, these checks still run: a BibTeX entry that does not parse is a major f
 and the entries after it may be missing), or a minor one when its key was read and only a later field
 failed (the entry is kept with the fields before the problem, as BibTeX keeps it); in-text citations against
 the reference list (an author-year citation with no entry of that surname and year, an entry never cited, a
-`\cite` key missing from the `.bib`); an entry with no DOI, PubMed ID or arXiv id (minor, for when the journal is
+`\cite` key missing from the `.bib`; in a numbered list, each entry no citation names, a range such as "[4]-[10]" or
+"[[4]–[10]]" counting every number it spans, and each cited number the list lacks; a bracketed list of values such as
+"[128, 128]", "[0, 1]" or "the range [1, 10]" is no citation); an entry with no DOI, PubMed ID or arXiv id (minor, for when the journal is
 chosen); a paragraph that holds several references, and a further reference list read with the main one (notes);
 and a sentence with a number and a live cue but no year, flagged `undated`. The cues are "currently", "as of",
 "to date", "so far", "now", "at present" and "at the time of writing".
@@ -100,7 +109,7 @@ Every reference carries these fields; the list keeps the names of earlier releas
 | `title_similarity` | the share of the record's title found in the entry (0 to 1); under 0.6 the identifier leads to a different work |
 | `first_author_found` | `true` or `false` when the record's first author was looked for in the entry; `null` when it was not compared (no record, or the entry names no author) |
 | `status` | `resolved`, `mismatch`, `unresolved` (the registry answered that the identifier does not exist), `retracted`, `concern`, `no_identifier`, `lookup_failed` (no registry answered), `not_checked` (offline) |
-| `retraction` | `retracted`, `concern`, `none_found` (the registries asked hold no notice), `not_checked` (offline, arXiv, DataCite, no identifier, or no registry answered). `not_checked` is never clean. |
+| `retraction` | `retracted`, `concern`, `none_found` (the registries asked hold no notice), `not_checked` (offline, arXiv, a DataCite paper, no identifier, or no registry answered), `not_covered` (a DataCite software or data record, a Zenodo, figshare or Dryad DOI: left out of the check, said once in one note). `not_checked` is never clean. |
 | `retraction_source`, `retraction_notice` | which registry answered (`crossref (retraction-watch)`, `crossref+europepmc`, `pubmed`, `europepmc`) and the notice's DOI or citation |
 | `is_preprint`, `published_version` | the published version's DOI, venue, year, how it was found, `title_similarity`, `shared_authors`, its `retraction`, and whether its record was read (`metadata_checked`) |
 | `withdrawn`, `withdrawn_source` | `true`/`false` where arXiv or bioRxiv/medRxiv was asked; `null` = not checked |
@@ -225,6 +234,6 @@ and near-duplicate entries (CIT002, CIT004); and `bib fix`, which proposes `.bib
 - Reference-list entries, including data and software citations there (a citation that gives only a link is
   checked by the link's status), belong here, and so does every identifier or link written in the prose outside
   the availability statements. Accessions, DOIs and links inside availability statements belong to
-  manuscript-reporting-check (`../../manuscript-reporting-check/scripts/check_availability.py`), and `scan.py`
+  manuscript-reporting-check (`../manuscript-reporting-check/scripts/check_availability.py`), and `scan.py`
   skips those lines. Both read an HTTP 405 answer (the server refuses the method) as not checked, never as dead.
 - Journal reference style (punctuation, abbreviations, ordering) belongs to manuscript-journal-adapt.

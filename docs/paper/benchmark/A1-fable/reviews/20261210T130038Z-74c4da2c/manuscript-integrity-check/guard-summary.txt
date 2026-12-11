@@ -1,0 +1,1 @@
+Exit 0; outputs: docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-integrity-check/commands

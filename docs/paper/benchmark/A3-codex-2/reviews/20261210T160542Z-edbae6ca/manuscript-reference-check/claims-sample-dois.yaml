@@ -1,0 +1,153 @@
+claims:
+- id: S1-R1
+  location: paper.md:9 (Introduction)
+  claim: Neural networks have helped to address some of these challenges through learned
+    feature extraction and tailor-made training objectives [[1], [2]].
+  reference: '1'
+  priority: sample
+  source: doi:10.1038/s41592-020-01018-x
+- id: S1-R2
+  location: paper.md:9 (Introduction)
+  claim: Neural networks have helped to address some of these challenges through learned
+    feature extraction and tailor-made training objectives [[1], [2]].
+  reference: '2'
+  priority: sample
+  source: doi:10.12913/22998624/172771
+- id: S2-R10
+  location: paper.md:11 (Introduction)
+  claim: This chicken-and-egg problem, combined with the sequential evaluation of
+    bounding boxes, limits both parallelization and training efficiency [[10], [11]].
+  reference: '10'
+  priority: sample
+  source: doi:10.1007/978-3-030-58523-5_38
+- id: S2-R11
+  location: paper.md:11 (Introduction)
+  claim: This chicken-and-egg problem, combined with the sequential evaluation of
+    bounding boxes, limits both parallelization and training efficiency [[10], [11]].
+  reference: '11'
+  priority: sample
+  source: doi:10.1109/cvpr42600.2020.01221
+- id: S3-R32
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is part of a broader pattern currently emerging in computer vision,
+    as we see models based on hybrid architectures, such as Segmamba or Segformer,
+    increasingly outperform single-paradigm methods [[32], [33]].
+  reference: '32'
+  priority: sample
+  source: doi:10.1007/978-3-031-72111-3_54
+- id: S3-R33
+  location: paper.md:25 (Results, Design choices for Penumbria)
+  claim: This is part of a broader pattern currently emerging in computer vision,
+    as we see models based on hybrid architectures, such as Segmamba or Segformer,
+    increasingly outperform single-paradigm methods [[32], [33]].
+  reference: '33'
+  priority: sample
+  source: doi:10.1109/cvprw63382.2024.00503
+- id: S4-R12
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: We generally follow the preprocessing strategy described in [[12]].
+  reference: '12'
+  priority: sample
+  source: doi:10.1016/j.media.2022.102523
+- id: S5-R1
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: 'We use the following bicubic upsampling factors and image crop sizes for
+    the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively:
+    [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1],
+    [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].'
+  reference: '1'
+  priority: sample
+  source: doi:10.1038/s41592-020-01018-x
+- id: S5-R5
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: 'We use the following bicubic upsampling factors and image crop sizes for
+    the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively:
+    [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1],
+    [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].'
+  reference: '5'
+  priority: sample
+  source: doi:10.1148/ryai.220080
+- id: S5-R7
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: 'We use the following bicubic upsampling factors and image crop sizes for
+    the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively:
+    [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1],
+    [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].'
+  reference: '7'
+  priority: sample
+  source: doi:10.1109/iccv.2015.169
+- id: S5-R64
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: 'We use the following bicubic upsampling factors and image crop sizes for
+    the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively:
+    [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1],
+    [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].'
+  reference: '64'
+  priority: sample
+- id: S5-R128
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: 'We use the following bicubic upsampling factors and image crop sizes for
+    the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively:
+    [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1],
+    [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].'
+  reference: '128'
+  priority: sample
+- id: S6-R41
+  location: paper.md:99 (Materials and Methods, Adaptive Optical Preprocessing)
+  claim: To adapt these traditionally 2D series for volumetric data, we apply Fischer
+    decomposition to factorize polynomials on the unit ball into their radial and
+    harmonic components [[41]].
+  reference: '41'
+  priority: sample
+- id: S7-R42
+  location: paper.md:119 (Materials and Methods, Scaled Grid GeoCaps Layer)
+  claim: Instead of traditional feature aggregation, we adopt the routing mechanism
+    from Capsule Networks [[42]].
+  reference: '42'
+  priority: sample
+- id: S8-R28
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: Penumbria uses U-VixLSTM [[28]] as its core architecture, which features
+    a multi-stage Unet design with VisionLSTM at the bottleneck, combining the strengths
+    of both more local feature extractors (CNNs) and global view modelers (xLSTM).
+  reference: '28'
+  priority: sample
+  source: doi:10.48550/arxiv.2406.16993
+- id: S9-R28
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: The implementation of VisionLSTM for segmentation by [[28]] has so far received
+    modest attention; however, both the results reported in their paper and our own
+    experiments confirm that it consistently yields a measurable improvement across
+    datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d
+    [[33]].
+  reference: '28'
+  priority: sample
+  source: doi:10.48550/arxiv.2406.16993
+- id: S9-R33
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: The implementation of VisionLSTM for segmentation by [[28]] has so far received
+    modest attention; however, both the results reported in their paper and our own
+    experiments confirm that it consistently yields a measurable improvement across
+    datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d
+    [[33]].
+  reference: '33'
+  priority: sample
+  source: doi:10.1109/cvprw63382.2024.00503
+- id: S10-R48
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: It represents the optimal normalization choice because it preserves absolute
+    values (unlike InstanceNorm), does not become unstable at smaller batch sizes
+    (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory
+    requirements than GroupNorm [[48], [49]].
+  reference: '48'
+  priority: sample
+  source: doi:10.1007/978-3-030-01261-8_1
+- id: S10-R49
+  location: paper.md:127 (Materials and Methods, Core Architecture)
+  claim: It represents the optimal normalization choice because it preserves absolute
+    values (unlike InstanceNorm), does not become unstable at smaller batch sizes
+    (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory
+    requirements than GroupNorm [[48], [49]].
+  reference: '49'
+  priority: sample
+  source: doi:10.48550/arxiv.1607.08022

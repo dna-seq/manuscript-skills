@@ -1,0 +1,49 @@
+{
+  "seats": [
+    {
+      "seat": "evidence-statistics",
+      "workspace": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/seats/evidence-statistics",
+      "brief": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/briefs/evidence-statistics.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md"
+      ]
+    },
+    {
+      "seat": "skeptic",
+      "workspace": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/seats/skeptic",
+      "brief": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/briefs/skeptic.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md"
+      ]
+    },
+    {
+      "seat": "practitioner",
+      "workspace": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/seats/practitioner",
+      "brief": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/briefs/practitioner.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "literature.md"
+      ]
+    }
+  ],
+  "figures": 4,
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

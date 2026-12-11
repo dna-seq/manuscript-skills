@@ -1,0 +1,635 @@
+{
+  "findings": [
+    {
+      "id": "D1",
+      "location": "Discussion, paragraph 5",
+      "quote": "This significantly lowers the barrier for clinicians and wet-lab researchers, empowering them to directly mine the integrated dataset for insights without relying on specialized bioinformatics support.",
+      "concern": "This is a claim about users, but the paper reports no user study, usage log, task-completion measure or feedback that would support it.",
+      "claim": "Discussion: the LLM layer 'significantly lowers the barrier' for non-computational users.",
+      "consequence": "support",
+      "change_my_mind": "A small usability study (tasks completed with and without the assistant, time, errors), or rewording the claim as an aim rather than a result."
+    },
+    {
+      "id": "D2",
+      "location": "Results 2.2.1, paragraph 2; Fig. 3C and 3E",
+      "quote": "Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts (GSE136755: p = 0.017; E-MTAB-373: p = 0.0081; GSE47911: p = 0.038)",
+      "concern": "The legend of Fig. 3C says MCM7 is shown 'across NIH risk groups in four independent transcriptomic cohorts' and Fig. 3E shows 'four transcriptomic cohorts', but the text reports p-values for only three in each. The fourth cohort, which was presumably non-significant, goes unreported. Reporting only the significant cohorts, with no correction across the many cohort × phenotype tests, overstates how consistent the evidence is.",
+      "claim": "Results 2.2.1: MCM7 associations 'observed in three independent transcriptomic cohorts' and 'across three transcriptomic datasets'; Discussion: 'Across transcriptomic, proteomic, clinical, and single-cell contexts, MCM7 was associated with high-risk features'.",
+      "consequence": "support",
+      "change_my_mind": "A table listing every cohort × phenotype test run for MCM7 (n per group, effect size, p, and adjusted p), including null results, and text that reports all cohorts shown in the figure."
+    },
+    {
+      "id": "D3",
+      "location": "Figure 3 legend, panel C; Results 2.2.1",
+      "quote": "(C) MCM7 expression across NIH risk groups in four independent transcriptomic cohorts.",
+      "concern": "The text names three transcriptomic cohorts for this panel and adds ZZU-Cohort1, which the Methods describe as a proteomic cohort, so the number of transcriptomic cohorts supporting the NIH-risk association is ambiguous and may be overstated by one. The figure images were not supplied with the manuscript, so the panel could not be checked.",
+      "claim": "Results 2.2.1: the NIH-risk association is replicated across independent transcriptomic cohorts.",
+      "consequence": "support",
+      "change_my_mind": "Name every cohort plotted in each panel of Figure 3, with its omics layer, so the legend and the text agree."
+    },
+    {
+      "id": "D4",
+      "location": "Results 2.2.2",
+      "quote": "These proliferative clusters included malignant cells and actively cycling T cells, both characterized by elevated proliferation markers such as MKI67.",
+      "concern": "Clusters of 'cycling T cells' in solid tumour scRNA-seq are a common artefact of doublets between proliferating tumour cells and lymphocytes, and of ambient RNA from high-expressing tumour cells; no per-cluster doublet score or ambient-RNA correction is reported to exclude this.",
+      "claim": "Results 2.2.2: 'MCM7 was consistently enriched in proliferative cell clusters across all three cohorts', including cycling T cells.",
+      "consequence": "interpretation",
+      "change_my_mind": "Doublet scores and canonical T-cell marker expression (CD3D/CD3E, TRBC) for the cycling cluster, and an ambient-RNA correction step (for example SoupX or CellBender) in the single-cell pipeline, or removal of the cycling-T-cell assertion."
+    },
+    {
+      "id": "D5",
+      "location": "Methods 4.6-4.10; Fig. 7 legend",
+      "kind": "absence",
+      "quote": "The human gastrointestinal stromal tumor (GIST) cell lines GIST-T1 and GIST-882 were cultured in their respective recommended media",
+      "looked_in": [
+        "Methods 4.6 Cell culture and transfection",
+        "Methods 4.7-4.10",
+        "Fig. 7 legend",
+        "Results 2.2.5",
+        "Data availability"
+      ],
+      "concern": "The paper does not give the source of the cell lines, does not say their identity was authenticated, and does not report mycoplasma testing. It also gives no number of independent biological replicates, no number of distinct siRNA sequences, no siRNA or primer sequences and no statistical test for Fig. 7. Off-target effects of a single siRNA, or a single unreplicated experiment, could account for the phenotype.",
+      "claim": "Results 2.2.5: 'MCM7 knockdown impaired the proliferative capacity of both GIST-T1 and GIST-882 cells'.",
+      "consequence": "validity",
+      "change_my_mind": "The cell-line source, the authentication method (e.g., STR profiling) and mycoplasma status; the number of biological replicates; at least two independent siRNAs, with their sequences; and the statistical test used for each panel."
+    },
+    {
+      "id": "D6",
+      "location": "Figure 3 legend, panel H; Results 2.2.1",
+      "quote": "ROC analysis for distinguishing imatinib-resistant from imatinib-naive cases in GSE132542",
+      "concern": "The legend describes the comparison as resistant versus treatment-naive. The text calls it 'imatinib-response analyses' and 'discriminatory performance for resistance'. Resistant versus naive confounds resistance with treatment exposure and disease stage, so it is a different contrast from resistant versus sensitive.",
+      "claim": "Results 2.2.1: 'MCM7 expression was elevated in resistant cases (p = 0.00034) and showed discriminatory performance for resistance (AUC = 0.87)'.",
+      "consequence": "interpretation",
+      "change_my_mind": "State the exact groups and n compared in Fig. 3H. If the comparator is naive tumours, reword the claim to treatment exposure rather than resistance, or show resistant versus sensitive."
+    },
+    {
+      "id": "D7",
+      "location": "Results 2.1.1; Results 2.1.3; Results 2.2.2",
+      "quote": "The three in-house ZZU-GIST cohorts add pathologically confirmed proteomic and single-cell transcriptomic data",
+      "concern": "The text names the in-house cohorts inconsistently: 'ZZU-GIST cohort', 'ZZU-Cohort1', 'ZZU-Cohort 2' and 'ZZU-Cohort3' in the text, and 'ZZU-GIST' in the Figure 4 legend. Module counts also disagree ('eight core analytical modules' and 'six omics-focused sub-pages'). A reader cannot map each result to its cohort or module with certainty.",
+      "claim": "Results 2.2.1-2.2.2: results attributed to specific in-house cohorts.",
+      "consequence": "reproducibility",
+      "change_my_mind": "One naming scheme for the in-house cohorts, used in text, legends and the website, with modality and n for each, and one consistent list of modules."
+    },
+    {
+      "id": "D8",
+      "location": "Results 2.2.1-2.2.4; Methods 4.5; Figures 3, 6",
+      "kind": "absence",
+      "quote": "tested with paired or non-parametric procedures according to study design and group structure",
+      "looked_in": [
+        "Results 2.2.1",
+        "Results 2.2.4",
+        "Methods 4.5",
+        "Figure 3 legend",
+        "Figure 6 legend"
+      ],
+      "concern": "None of the reported p-values comes with the test used or the number of samples per group. 'Paired or non-parametric procedures' does not name a test, so a reader cannot regenerate the Figure 3 and Figure 6 statistics from the stated inputs.",
+      "claim": "Results 2.2.1 and 2.2.4: the reported p-values linking MCM7 to risk, metastasis, mitotic index, MEP abundance and C6-ceramide response.",
+      "consequence": "reproducibility",
+      "change_my_mind": "For each panel: the test (for example Wilcoxon rank-sum, Kruskal-Wallis, Spearman or Pearson), whether the test was one- or two-sided, n per group, and the software and version."
+    },
+    {
+      "id": "D9",
+      "location": "Data availability",
+      "kind": "absence",
+      "quote": "In-house proteomic and single-cell transcriptomic data were generated under institutional ethics approval 2024-KY-1592-001 and 2024-KY-2222-02 and with written informed consent.",
+      "looked_in": [
+        "Data availability",
+        "Methods 4.2",
+        "Methods 4.3",
+        "Results 2.1.1",
+        "workspace (Supplementary Methods and Tables not supplied)"
+      ],
+      "concern": "No repository accession (e.g., PRIDE/iProX for the ZZU proteomics, GEO/GSA for the ZZU scRNA-seq) is given for the three in-house cohorts. Code is described only as 'Key code components' on GitHub, with no archived release. Users cannot therefore reproduce the in-house results or the preprocessing that produced the precomputed objects.",
+      "claim": "Conclusion: dbGIST makes 'GIST multi-omics evidence more traceable, reusable, and interoperable'; the use of ZZU cohorts as 'an independent context for cross-dataset validation'.",
+      "consequence": "reproducibility",
+      "change_my_mind": "Accession numbers for the raw in-house proteomics and scRNA-seq data (controlled access if consent requires), the full preprocessing and module code in a public repository, and an archived, versioned release."
+    },
+    {
+      "id": "D10",
+      "location": "Methods 4.6, Cell culture and transfection",
+      "kind": "absence",
+      "quote": "The human gastrointestinal stromal tumor (GIST) cell lines GIST-T1 and GIST-882 were cultured in their respective recommended media supplemented with 10% fetal bovine serum (FBS).",
+      "looked_in": [
+        "Methods 4.6",
+        "Methods 4.7-4.10",
+        "Results 2.2.5",
+        "Figure 7 legend",
+        "Data availability"
+      ],
+      "concern": "The source of GIST-T1 and GIST-882, the authentication method and the mycoplasma testing status are not reported. GIST lines are distributed laboratory-to-laboratory rather than through major repositories and are known to drift or be misidentified, so identity and KIT genotype need confirming before a GIST-specific phenotype is claimed.",
+      "claim": "Results 2.2.5: the knockdown experiments 'provide biological support for the dbGIST-derived prioritization of MCM7'.",
+      "consequence": "validity",
+      "change_my_mind": "Supplier or donating laboratory for each line, STR profiling date and match, mycoplasma test result and date, and confirmation of the expected KIT mutation in the stocks used."
+    },
+    {
+      "id": "D11",
+      "location": "Data availability; Methods 4.2-4.3",
+      "kind": "absence",
+      "quote": "In-house proteomic and single-cell transcriptomic data were generated under institutional ethics approval",
+      "looked_in": [
+        "Data availability",
+        "Methods 4.2",
+        "Methods 4.3",
+        "Results 2.1.1"
+      ],
+      "concern": "The paper gives no repository accession (for example PRIDE/iProX for the mass spectrometry, GEO/GSA-Human for the single-cell data) for the three in-house ZZU-GIST cohorts. These are the new primary data in the resource and the 'independent context for cross-dataset validation'. The paper states no restriction that would justify withholding them.",
+      "claim": "Results 2.1.1: the in-house cohorts provide 'an independent context for cross-dataset validation'; Results 2.2.1 ZZU-Cohort1 corroboration (p = 0.024).",
+      "consequence": "reproducibility",
+      "change_my_mind": "Accessions for the raw and processed in-house proteomics and scRNA-seq data (controlled access if consent requires it), with the access conditions stated."
+    },
+    {
+      "id": "D12",
+      "location": "Results 2.2.5, final paragraph; Methods 4.8; Fig. 7G, H, J, K",
+      "quote": "Wound-healing assays further indicated reduced migratory potential after MCM7 depletion",
+      "concern": "The wound was scored over 48 h, and the Methods give no proliferation block (e.g., mitomycin C) or serum reduction. Because the same knockdown reduces proliferation (Fig. 7F, I), slower wound closure is most simply explained by fewer cells, not by less migration.",
+      "claim": "Results 2.2.5: 'reduced migratory potential after MCM7 depletion'.",
+      "consequence": "interpretation",
+      "change_my_mind": "Wound closure under a proliferation inhibitor, or a transwell migration assay normalised to cell number. Otherwise, rewording to 'reduced wound closure'."
+    },
+    {
+      "id": "D13",
+      "location": "Methods 4.8; Figure 7 legend, panels H and K",
+      "quote": "The wound width was measured again after 48 hours of incubation to quantify cell migration.",
+      "concern": "Methods describe measurements at 0 and 48 h, whereas the Figure 7 legend shows images 'at 0, 24, and 48 h'. The Methods also do not say whether serum was reduced or proliferation inhibited during the assay. Because knockdown also lowers proliferation (Fig. 7F, I), wound closure in 10% FBS cannot separate migration from growth.",
+      "claim": "Results 2.2.5: 'Wound-healing assays further indicated reduced migratory potential after MCM7 depletion'.",
+      "consequence": "interpretation",
+      "change_my_mind": "Methods matching the figure's time points and the serum conditions. Either a serum-starved or mitomycin-C-treated assay (or a transwell assay), or wording the result as reduced wound closure."
+    },
+    {
+      "id": "D14",
+      "location": "Results 2.2.4; Methods 4.5",
+      "quote": "Drug-response analyses use pharmacogenomic prediction models trained on large public drug-screening resources, with derived results cached in the platform for rapid retrieval.",
+      "concern": "The prediction method, the training resource and its version are never named, and GIST is essentially absent from the cell-line panels such models are trained on, so predicted sensitivity in GIST tumours is an extrapolation of unknown accuracy; users of the drug module cannot judge or reproduce what it returns.",
+      "claim": "Results 2.2.4: C6-ceramide is nominated 'as a candidate compound for further experimental evaluation in MCM7-high GIST contexts'.",
+      "consequence": "validity",
+      "change_my_mind": "Name the algorithm, training dataset and version, state how many GIST-like lines it contains, and either show a calibration check or restate the module's output as an exploratory ranking; a direct C6-ceramide dose-response in GIST-T1/GIST-882 after MCM7 knockdown would make the nomination concrete."
+    },
+    {
+      "id": "D15",
+      "location": "Results 2.2; Results 2.2.4",
+      "quote": "we selected MCM7 (Minichromosome Maintenance Complex Component 7), a key regulator of DNA replication initiation and cell cycle progression, as a representative query gene",
+      "concern": "The abstract calls MCM7 a 'resource-derived candidate', but the text says it was selected, without a rule (a screen, a ranking, a threshold) that derived it from dbGIST. The same issue applies to C6-ceramide, which is highlighted from a drug panel of unstated size without correction for the number of compounds tested.",
+      "claim": "Abstract: 'dbGIST linked a resource-derived candidate to survival, risk features ...'; Results 2.2.4: C6-ceramide nominated 'as a candidate compound'.",
+      "consequence": "interpretation",
+      "change_my_mind": "The screening procedure that put MCM7 forward (genes tested, criteria, MCM7's rank), and the number of drugs tested with multiplicity-adjusted results. Otherwise, call MCM7 a chosen illustrative gene rather than a resource-derived candidate."
+    },
+    {
+      "id": "D16",
+      "location": "Methods 4.6, 4.9, 4.10",
+      "kind": "absence",
+      "quote": "cells were transfected with specific small interfering RNAs (siRNAs) using Lipofectamine 2000 reagent",
+      "looked_in": [
+        "Methods 4.6",
+        "Methods 4.9",
+        "Methods 4.10",
+        "Figure 7 legend"
+      ],
+      "concern": "The paper gives no siRNA sequences, does not say how many independent siRNAs were used, and gives no siRNA concentration. It also omits qPCR primer sequences, qPCR chemistry and the quantification method, and antibody suppliers and catalogue numbers. With a single siRNA, off-target effects cannot be ruled out as the cause of the phenotype.",
+      "claim": "Results 2.2.5: the proliferation and migration phenotypes are attributed to MCM7 depletion.",
+      "consequence": "validity",
+      "change_my_mind": "siRNA sequences and concentration, evidence that at least two independent siRNAs give the same phenotype (or a rescue), primer sequences with the ΔΔCt method, and antibody sources with catalogue numbers."
+    },
+    {
+      "id": "D17",
+      "location": "Results 2.1-2.2; Discussion, paragraphs 2-4",
+      "kind": "absence",
+      "quote": "We therefore designed dbGIST not only as a repository, but as an LLM-enhanced practical resource for target exploration and cross-dataset validation in GIST.",
+      "looked_in": [
+        "Title",
+        "Abstract",
+        "Results 2.1.1",
+        "Results 2.2",
+        "Discussion",
+        "Conclusion"
+      ],
+      "concern": "The title and introduction promise 'cross-dataset validation', but the only demonstration is one gene chosen without a stated procedure. The paper does not show that the curated resource recovers established GIST biology (e.g., KIT versus PDGFRA versus SDH-deficient expression differences, known DOG1/KIT expression) or that cross-cohort results agree beyond chance. Without such a benchmark, the reader cannot tell whether the harmonisation and clinical-label curation are correct.",
+      "claim": "Title: 'Target Exploration and Cross-Dataset Validation'; Conclusion: dbGIST 'establishes a GIST-focused multi-omics resource that integrates public and in-house cohorts with diagnostic verification'.",
+      "consequence": "support",
+      "change_my_mind": "A positive-control analysis showing that dbGIST reproduces published GIST findings (subtype markers, known risk-associated genes) across its cohorts, with concordance summarised. Alternatively, dropping 'validation' from the title and presenting the resource as an exploration tool."
+    },
+    {
+      "id": "D18",
+      "location": "Results 2.2, paragraph 1; Abstract",
+      "kind": "absence",
+      "quote": "we selected MCM7 (Minichromosome Maintenance Complex Component 7), a key regulator of DNA replication initiation and cell cycle progression, as a representative query gene",
+      "looked_in": [
+        "Abstract",
+        "Introduction, final paragraph",
+        "Results 2.2",
+        "Methods 4.5",
+        "Discussion, paragraph 4"
+      ],
+      "concern": "The paper never says how MCM7 was chosen: from which dbGIST screen, ranking or module, among how many candidates, and whether it was chosen before or after the clinical associations were seen. Without that, calling it 'resource-derived' and 'representative' cannot be checked, and the case study may show a gene picked because it already gave clean results.",
+      "claim": "Abstract: 'Using MCM7 as a case study, dbGIST linked a resource-derived candidate'; Results 2.2.5: 'the dbGIST-derived prioritization of MCM7'.",
+      "consequence": "support",
+      "change_my_mind": "A description of the selection procedure (e.g., output of the 'GIST gene screening module', its criteria and the rank of MCM7), or rewording that drops 'resource-derived' and 'prioritization' if the gene was chosen from prior knowledge."
+    },
+    {
+      "id": "D19",
+      "location": "Methods 4.4; Results 2.1.2",
+      "kind": "absence",
+      "quote": "The platform also includes an optional AI-assisted interpretation layer that provides narrative explanation and guided query support without altering the underlying statistical results.",
+      "looked_in": [
+        "Methods 4.4",
+        "Results 2.1.2",
+        "Discussion paragraph 5",
+        "Figure 2 legend",
+        "References 26-27, 32"
+      ],
+      "concern": "The paper does not name the language model behind the chatbot and interpretation panel. It also gives no version or snapshot, provider or hosting, system prompts, decoding settings, or what context (figure, result table) the model receives. Reference 26 (DeepSeek-R1) is cited but never stated to be the deployed model.",
+      "claim": "Introduction and Discussion: dbGIST is an 'LLM-enhanced practical resource' whose LLM framework is 'a cornerstone of dbGIST's utility'.",
+      "consequence": "reproducibility",
+      "change_my_mind": "A Methods subsection naming the model, version, provider, temperature and other settings, the prompts (in the repository), what inputs are passed to the model for interpretation, and how retrieval through OpenScholar is wired in."
+    },
+    {
+      "id": "D20",
+      "location": "Results 2.2.4; Figure 6D",
+      "quote": "dbGIST also identified a positive correlation between MCM7 and MEP (megakaryocyte-erythroid progenitor) cell abundance estimated by deconvolution across independent cohorts",
+      "concern": "Megakaryocyte-erythroid progenitors are not a plausible population in resected gastrointestinal stromal tumour tissue; xCell scores for such types are known to be driven by shared proliferation and lineage genes rather than real abundance, and the tool's authors advise comparing scores between samples rather than reading a single cell-type score as presence. Highlighting this as a resource finding in its own figure panel risks the immune module returning artefacts to users as biology.",
+      "claim": "Results 2.2.4 and Figure 6D: MCM7 correlates with MEP abundance 'across independent cohorts'.",
+      "consequence": "interpretation",
+      "change_my_mind": "Show that the MEP signal survives a proliferation-adjusted analysis or is corroborated by an orthogonal method (marker-gene or single-cell reference deconvolution), or remove the panel and state in the module documentation which xCell cell types are not interpretable in mesenchymal tumour tissue."
+    },
+    {
+      "id": "D21",
+      "location": "Data availability; Discussion, paragraphs 5-6",
+      "kind": "absence",
+      "quote": "Key code components are hosted on GitHub",
+      "looked_in": [
+        "Data availability",
+        "Discussion",
+        "Methods 4.4",
+        "Conclusion"
+      ],
+      "concern": "Only 'key code components' are released, to a moving GitHub repository. The paper names no tagged release, archive DOI or licence for the code or the curated data, and no database version number or release date. A reader cannot tell which version of the platform produced Figures 3-7, or whether a query run later will return the same result.",
+      "claim": "Conclusion: dbGIST makes evidence 'traceable, reusable, and interoperable'; Discussion: the platform will be 'a versioned, interoperable, community-oriented resource'.",
+      "consequence": "reproducibility",
+      "change_my_mind": "The full pipeline code (preprocessing, module back ends, front end) archived at the version used for the figures, for example on Zenodo or Software Heritage, with a DOI and an open licence. Also a stated database version and release date, and a licence for the harmonised data."
+    },
+    {
+      "id": "D22",
+      "location": "Methods 4.3; Results 2.2.2; Figure 4",
+      "kind": "absence",
+      "quote": "Batch-effect assessment was performed by comparing analyses with and without Harmony integration.",
+      "looked_in": [
+        "Methods 4.3",
+        "Results 2.2.2",
+        "Figure 4 legend",
+        "Supplementary Methods 1.4.4 and 2.4 (not supplied)"
+      ],
+      "concern": "The main text gives no single-cell QC thresholds (gene count, UMI, mitochondrial fraction), doublet tool, number of variable genes, PCs, clustering resolution, Seurat version or annotation markers. It also does not say whether the UMAPs and cell-type labels in Figure 4 come from the Harmony-integrated or the unintegrated object. These choices determine the 'proliferative clusters' in which MCM7 is reported.",
+      "claim": "Results 2.2.2: 'MCM7 was consistently enriched in proliferative cell clusters across all three cohorts'.",
+      "consequence": "reproducibility",
+      "change_my_mind": "The parameter values and versions in Methods (or a supplied Supplementary Methods), with the integration choice used for Figure 4 stated."
+    },
+    {
+      "id": "D23",
+      "location": "Results 2.2.1, paragraph 2; Fig. 3I",
+      "quote": "In a transcriptomic dataset derived from tumor-associated macrophages isolated from GIST tissues, MCM7 yielded an AUC of 1.0 in this cohort",
+      "concern": "Perfect separation by one gene, in macrophages (a cell type not expected to express the tumour's proliferation programme), is the kind of result that comes from very small groups, from a label confounded with batch or patient, or from a mislabelled sample. The paper gives no group sizes, no confidence interval and no check that rules out any of these.",
+      "claim": "Results 2.2.1 and Fig. 3I: MCM7 discriminates imatinib response in tumour-associated macrophages (AUC = 1.0).",
+      "consequence": "validity",
+      "change_my_mind": "The number of samples and patients per response group, a confidence interval for the AUC, and a statement of the processing batches and how they map onto the response labels. If n is very small, remove the AUC or report it as descriptive only."
+    },
+    {
+      "id": "D24",
+      "location": "Results 2.2.1, paragraph 2; Fig. 3B-F; Results 2.2.5, Fig. 7A",
+      "quote": "Together, these cohort-level findings nominate MCM7 as a clinically relevant, resource-derived candidate associated with risk, survival, metastatic status, and treatment-response phenotypes.",
+      "concern": "MCM7 is a DNA-replication licensing factor whose expression tracks proliferation, and NIH risk is itself defined partly by mitotic count, so every association in Fig. 3 (risk, mitotic index, histologic malignancy, metastasis, survival) is the expected behaviour of any proliferation marker and does not show anything specific to MCM7. The paper itself shows the MCM7–MKI67 correlation (Fig. 7A) but never asks whether MCM7 carries information beyond MKI67 or mitotic count.",
+      "claim": "Abstract: dbGIST 'linked a resource-derived candidate to survival, risk features, metastatic or recurrent disease, imatinib-response phenotypes'; Results 2.2.1 nomination of MCM7 as clinically relevant candidate.",
+      "consequence": "interpretation",
+      "change_my_mind": "The same analyses run for MKI67 and for a random set of proliferation genes (e.g., other MCM family members) as a baseline, plus a within-cohort model of MCM7 adjusted for mitotic count or MKI67 (e.g., Cox model for survival). Alternatively, narrow the text to say MCM7 behaves as a proliferation marker in GIST."
+    },
+    {
+      "id": "D25",
+      "location": "Methods 4.5; Results 2.2.1, Fig. 3B",
+      "quote": "Survival associations are evaluated by Kaplan-Meier analysis with cutpoint-based dichotomization and log-rank testing",
+      "concern": "If the cutpoint is chosen to minimise the log-rank p-value, as 'cutpoint-based dichotomization' suggests, the reported OS and PFS p-values (0.011, 0.0012) are biased downwards. The text also does not say which proteomic cohort Fig. 3B uses, how many patients and events it has, or whether the survival result holds after adjusting for risk class.",
+      "claim": "Results 2.2.1: 'high MCM7 expression was significantly associated with poorer overall survival (OS) and progression-free survival (PFS) (p = 0.011 and p = 0.0012, respectively)'.",
+      "consequence": "validity",
+      "change_my_mind": "The cutpoint rule (pre-specified median, or an optimised cutpoint with corrected p-value), the cohort identity, n and number of events, and a Cox model with MCM7 as a continuous variable, adjusted for NIH risk or mitotic count."
+    },
+    {
+      "id": "D26",
+      "location": "Results 2.2.5; Methods 4.6-4.10",
+      "kind": "absence",
+      "quote": "We then established MCM7-knockdown models in two GIST cell lines, GIST-T1 and GIST-882, using specific siRNAs.",
+      "looked_in": [
+        "Results 2.2.5",
+        "Methods 4.6",
+        "Methods 4.7",
+        "Methods 4.8",
+        "Methods 4.9",
+        "Methods 4.10",
+        "Figure 7 legend"
+      ],
+      "concern": "The in vitro work tests only proliferation and scratch closure in two imatinib-sensitive KIT-mutant lines; neither the imatinib-resistance phenotype nor the nominated compound C6-ceramide is tested, although both are presented as resource-derived findings in the Abstract.",
+      "claim": "Abstract: dbGIST 'linked a resource-derived candidate to ... imatinib-response phenotypes, proliferative cell states, and in vitro GIST-cell behavior'.",
+      "consequence": "scope",
+      "change_my_mind": "Either an experiment addressing imatinib response (MCM7 knockdown with imatinib dose-response, or an imatinib-resistant GIST line) and a C6-ceramide test, or an Abstract and Discussion that state the in vitro validation covers proliferation and migration only."
+    },
+    {
+      "id": "D27",
+      "location": "Results 2.2.5, final paragraph; Fig. 7F, I",
+      "quote": "These experiments provide biological support for the dbGIST-derived prioritization of MCM7 and illustrate how the resource can generate experimentally testable target hypotheses.",
+      "concern": "MCM7 is a core part of the replicative helicase, so knocking it down slows proliferation in essentially any dividing cell line. A reduced CCK-8 signal in GIST-T1 and GIST-882 was therefore expected before any resource was built, and it cannot show that dbGIST prioritised a GIST-relevant target. A hostile referee would quote this sentence because the experiment tests an easier claim (MCM7 is needed for replication) than the one stated (the resource's prioritisation is validated).",
+      "claim": "Abstract: dbGIST linked the candidate to 'in vitro GIST-cell behavior'; Results 2.2.5 'biological support for the dbGIST-derived prioritization'; Discussion: 'Functional perturbation in GIST cell models further supported a role for MCM7 in tumor cell proliferation'.",
+      "consequence": "interpretation",
+      "change_my_mind": "Rewording that presents the knockdown as a plausibility check of a known essential gene and not as validation of the prioritisation. A test of something the resource predicted that was not known before (e.g., the imatinib-response link: imatinib sensitivity after MCM7 knockdown, or the C6-ceramide prediction) would support the stronger claim."
+    },
+    {
+      "id": "D28",
+      "location": "Results 2.2.1; Figure 3H",
+      "quote": "MCM7 expression by imatinib response and ROC analysis for distinguishing imatinib-resistant from imatinib-naive cases in GSE132542",
+      "concern": "Resistant tumours have been exposed to imatinib and naive tumours have not, so the contrast confounds resistance with treatment: imatinib-responding GIST becomes hypocellular, myxoid and mitotically quiescent, and any proliferation-associated transcript will separate progressing from untreated tissue regardless of a role in resistance. The comparison does not identify a resistance marker.",
+      "claim": "Abstract: dbGIST 'linked a resource-derived candidate to survival, risk features, metastatic or recurrent disease, imatinib-response phenotypes'.",
+      "consequence": "interpretation",
+      "change_my_mind": "A comparison within imatinib-treated patients only (responders versus progressors on treatment), or adjustment for tumour cellularity and mitotic index; otherwise restate the finding as 'higher in progressing disease' rather than as discrimination of resistance."
+    },
+    {
+      "id": "D29",
+      "location": "Discussion, paragraph 5; Results 2.1.2",
+      "kind": "absence",
+      "quote": "The conversational AI assistant fundamentally transforms the user experience by automating the interpretation of analytical results, for instance, explaining the clinical implications of a survival curve",
+      "looked_in": [
+        "Results 2.1.2",
+        "Results 2.1.3",
+        "Methods 4.4",
+        "Discussion",
+        "Figure 2 legend"
+      ],
+      "concern": "The paper does not evaluate the LLM's interpretations at all. It reports no set of test queries, no reference answers, no rate of wrong or unsupported statements with a denominator, and no comparison with the model used without dbGIST context. Plain-language explanations of the 'clinical implications' of results are exactly where an unchecked model can mislead the non-expert users it targets.",
+      "claim": "Discussion: the LLM framework 'fundamentally transforms the user experience by automating the interpretation of analytical results'.",
+      "consequence": "support",
+      "change_my_mind": "An evaluation on a stated set of module outputs (for example 50-100 results across modules), with answers scored blind by at least two domain curators against the actual numbers. Error classes (wrong value or direction, overstated clinical claim, fabricated citation) should be counted with denominators. Alternatively, narrow the Discussion to describe the layer as an unevaluated convenience feature and warn users in the interface."
+    },
+    {
+      "id": "D30",
+      "location": "Methods 4.6",
+      "kind": "absence",
+      "quote": "The human gastrointestinal stromal tumor (GIST) cell lines GIST-T1 and GIST-882 were cultured in their respective recommended media",
+      "looked_in": [
+        "Methods 4.6",
+        "Methods 4.7-4.10",
+        "Results 2.2.5",
+        "Figure 7 legend"
+      ],
+      "concern": "The paper does not state the source of GIST-T1 and GIST-882, whether their identity was authenticated (and by what method), or their mycoplasma testing status.",
+      "claim": "Results 2.2.5: knockdown phenotypes in GIST-T1 and GIST-882 provide 'biological support for the dbGIST-derived prioritization of MCM7'.",
+      "consequence": "validity",
+      "change_my_mind": "Supplier or origin, passage range, STR authentication date and result, and mycoplasma test method and date."
+    },
+    {
+      "id": "D31",
+      "location": "Results 2.2.2, paragraph 2; Fig. 4J-M",
+      "quote": "dbGIST further linked MCM7 expression in tumor cells to clinically relevant traits, including NIH risk grade, recurrence status, mitotic index, and imatinib resistance",
+      "concern": "The paper does not say how many patients fall in each clinical group in GSE162115 and GSE254762, or whether the tests in Fig. 4J-M treat cells or patients as the unit. If cells are the unit, thousands of cells from a few patients give very small p-values that reflect differences between patients, not between clinical groups.",
+      "claim": "Results 2.2.2: single-cell module links MCM7 in tumour cells to NIH risk, recurrence, mitotic index and imatinib resistance.",
+      "consequence": "validity",
+      "change_my_mind": "Patient counts per group and a patient-level (pseudobulk) test for each panel in Fig. 4J-M."
+    },
+    {
+      "id": "D32",
+      "location": "Results 2.2.1; Figure 3I",
+      "quote": "MCM7 yielded an AUC of 1.0 in this cohort",
+      "concern": "An AUC of 1.0 is reported without the number of samples per class. Perfect separation is expected by chance in very small groups, so this value cannot be read as evidence of discrimination unless n and a confidence interval are given.",
+      "claim": "Results 2.2.1: MCM7 nominated as associated with 'treatment-response phenotypes'.",
+      "consequence": "interpretation",
+      "change_my_mind": "n per class and a confidence interval for each AUC (Fig. 3H, 3I), or removal of Fig. 3I if n is very small."
+    },
+    {
+      "id": "D33",
+      "location": "Results 2.2.1, paragraph 2; Fig. 3H legend",
+      "quote": "ROC analysis for distinguishing imatinib-resistant from imatinib-naive cases in GSE132542",
+      "concern": "The text reports this as 'discriminatory performance for resistance (AUC = 0.87)', but the comparison is resistant versus treatment-naive tumours, not resistant versus imatinib-sensitive ones. In the same dataset, GSE132542, the metastatic/recurrent contrast gives p = 6e-06, so the resistant group is probably the advanced, progressing disease. The AUC therefore separates progressing from untreated tumours, which is an easier question than predicting resistance.",
+      "claim": "Results 2.2.1: 'MCM7 expression was elevated in resistant cases (p = 0.00034) and showed discriminatory performance for resistance (AUC = 0.87)'; Abstract: link to 'imatinib-response phenotypes'.",
+      "consequence": "interpretation",
+      "change_my_mind": "A comparison of resistant with sensitive tumours matched for disease stage, or a cross-tabulation showing that resistance and metastatic status are not collinear in GSE132542. Otherwise, rewording that limits the claim to 'resistant versus untreated'."
+    },
+    {
+      "id": "D34",
+      "location": "Results 2.2.4; Methods 4.5; Figure 6",
+      "kind": "absence",
+      "quote": "Drug-response analyses use pharmacogenomic prediction models trained on large public drug-screening resources",
+      "looked_in": [
+        "Results 2.2.4",
+        "Methods 4.5",
+        "Figure 6 legend"
+      ],
+      "concern": "The paper names neither the drug-response prediction method (for example oncoPredict or pRRophetic) nor its training resource and version (GDSC or CTRP release). The deconvolution tools are given only as 'xCell, CIBERSORT, and related tools', and the cancer-immunity-cycle scoring method is not named.",
+      "claim": "Results 2.2.4: MEP correlation and C6-ceramide predicted response across cohorts.",
+      "consequence": "reproducibility",
+      "change_my_mind": "The method, software version, training dataset and release, and parameters for drug prediction, each deconvolution tool and the immunity-cycle scores."
+    },
+    {
+      "id": "D35",
+      "location": "Results 2.2.1; Figure 3 legend, panels C and E",
+      "quote": "MCM7 expression across NIH risk groups in four independent transcriptomic cohorts",
+      "concern": "The legend says panel C shows four transcriptomic cohorts (and panel E four), but the text reports three significant cohorts for each without naming the fourth or giving its result. Results that did not reach significance appear to be left out of the text.",
+      "claim": "Results 2.2.1: 'Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts' and higher MCM7 in metastatic tumours 'across three transcriptomic datasets'.",
+      "consequence": "support",
+      "change_my_mind": "For every cohort in which the variable is available, report the result (effect, n, p), including non-significant ones, and state how many cohorts were tested for each association."
+    },
+    {
+      "id": "D36",
+      "location": "Results 2.2.4, paragraph 2; Fig. 6D",
+      "quote": "dbGIST also identified a positive correlation between MCM7 and MEP (megakaryocyte-erythroid progenitor) cell abundance estimated by deconvolution across independent cohorts",
+      "concern": "Megakaryocyte-erythroid progenitors are not expected in GIST tissue in meaningful numbers. A deconvolution score for MEP that rises with MCM7 more plausibly reflects shared cell-cycle genes in the MEP signature than real progenitor abundance. Presenting it as a finding without that caveat shows that the resource returns signature artefacts to users without warning them.",
+      "claim": "Results 2.2.4: MCM7–MEP association reported as a dbGIST finding; Discussion claim that the LLM layer explains 'the biological context' of outputs.",
+      "consequence": "interpretation",
+      "change_my_mind": "Rewording that flags proliferation-driven deconvolution scores as likely artefacts, or showing that the MEP association survives removal of cell-cycle genes from the signature or adjustment for MKI67."
+    },
+    {
+      "id": "D37",
+      "location": "Methods 4.6-4.10; Figure 7 legend",
+      "kind": "absence",
+      "quote": "Statistical significance: *P < 0.05; **P < 0.01; ***P < 0.001.",
+      "looked_in": [
+        "Methods 4.6-4.10",
+        "Results 2.2.5",
+        "Figure 7 legend"
+      ],
+      "concern": "Figure 7 shows significance stars, but the paper gives no number of replicates, does not say whether they were biological or technical repeats, and names no statistical test anywhere for the CCK-8, wound-healing or qRT-PCR data. A reader cannot judge whether the knockdown phenotypes were reproduced.",
+      "claim": "Results 2.2.5: 'MCM7 knockdown impaired the proliferative capacity of both GIST-T1 and GIST-882 cells' and reduced migration.",
+      "consequence": "support",
+      "change_my_mind": "For each panel: n of independent biological experiments, technical replicates within each, the test used and exact p-values. Individual data points should be shown and the source data provided."
+    },
+    {
+      "id": "D38",
+      "location": "Results 2.1.1; Methods 4.1",
+      "kind": "absence",
+      "quote": "providing both a resource-building component and an independent context for cross-dataset validation",
+      "looked_in": [
+        "Results 2.1.1",
+        "Methods 4.1",
+        "Methods 4.2",
+        "Discussion, paragraph 3",
+        "workspace (Supplementary Tables S1-S3 not supplied)"
+      ],
+      "concern": "The paper does not report checking for patients or samples shared across cohorts: between public GEO/ArrayExpress series that re-deposit the same tumours, or between the ZZU in-house cohorts and published proteomic studies from the same hospital. If samples overlap, the 'independent' replications in Fig. 3 count the same patients more than once.",
+      "claim": "Results 2.2.1: findings 'corroborated in the in-house ZZU-Cohort1' and replicated across 'independent' cohorts.",
+      "consequence": "validity",
+      "change_my_mind": "A statement of the de-duplication check (e.g., sample-ID cross-referencing or expression-correlation screen for duplicates), and confirmation of whether any ZZU cohort overlaps a published dataset."
+    },
+    {
+      "id": "D39",
+      "location": "Methods 4.5; Results 2.2.1; Figure 3B",
+      "quote": "Survival associations are evaluated by Kaplan-Meier analysis with cutpoint-based dichotomization and log-rank testing",
+      "concern": "If the cutpoint is chosen to optimise separation, the log-rank p-values reported for the proteomic cohort (p = 0.011 and p = 0.0012) are anti-conservative and are not corrected for the search over cutpoints; the method of choosing the cutpoint, and whether it is data-derived, is not stated.",
+      "claim": "Results 2.2.1: 'high MCM7 expression was significantly associated with poorer overall survival (OS) and progression-free survival (PFS)'.",
+      "consequence": "validity",
+      "change_my_mind": "State how the cutpoint is chosen; if it is optimised, report a corrected p-value (for example permutation-based) or a continuous Cox model with the hazard ratio and confidence interval, and make the same choice explicit in the module for users."
+    },
+    {
+      "id": "D40",
+      "location": "Results 2.2.1 and 2.2.4; Figure 3 and Figure 6 legends",
+      "kind": "absence",
+      "quote": "Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts (GSE136755: p = 0.017; E-MTAB-373: p = 0.0081; GSE47911: p = 0.038)",
+      "looked_in": [
+        "Results 2.2.1",
+        "Results 2.2.4",
+        "Figure 3 legend",
+        "Figure 4 legend",
+        "Figure 6 legend",
+        "Methods 4.5",
+        "Data availability"
+      ],
+      "concern": "No sample size is given for any cohort or group in the Results, the figure legends or the Methods. Several of the datasets named (GSE21315, GSE47911, GSE15966, GSE51697) are small legacy microarray series, and a p-value without an n cannot be weighed, especially for subgroup comparisons such as NIH risk class or imatinib response.",
+      "claim": "Results 2.2.1: these cohort-level results 'nominate MCM7 as a clinically relevant, resource-derived candidate'.",
+      "consequence": "support",
+      "change_my_mind": "Group-wise n for every comparison shown in Figures 3, 4 and 6, in the legends or a source-data table."
+    },
+    {
+      "id": "D41",
+      "location": "Results 2.2.1, final sentence",
+      "quote": "Together, these cohort-level findings nominate MCM7 as a clinically relevant, resource-derived candidate associated with risk, survival, metastatic status, and treatment-response phenotypes.",
+      "concern": "NIH risk class is defined by mitotic count and tumour size, and the malignant/benign histologic categories are likewise mitosis-based, so the associations with NIH risk, mitotic index, malignant histology and survival are largely restatements of one proliferation signal rather than independent cross-dataset corroboration of MCM7.",
+      "claim": "Results 2.2.1 and Discussion: MCM7 is supported as a clinically relevant candidate by convergent, independent clinical associations.",
+      "consequence": "interpretation",
+      "change_my_mind": "Multivariable analysis showing MCM7 is associated with outcome after adjustment for mitotic index (and size/site), or a comparison against MKI67 as a benchmark proliferation marker; failing that, narrow the claim to say the associations track proliferation, which NIH risk already encodes."
+    },
+    {
+      "id": "D42",
+      "location": "Methods 4.8, Wound healing assay; Results 2.2.5",
+      "quote": "The wound width was measured again after 48 hours of incubation to quantify cell migration.",
+      "concern": "MCM7 is a replication-licensing factor and its knockdown reduces proliferation in the same cells (Fig. 7F, I), so a 48 h scratch-closure deficit is expected from fewer cells alone; no proliferation-blocking control (mitomycin C or serum starvation) or normalisation to cell number is reported, which is the standard guard for this assay.",
+      "claim": "Results 2.2.5: 'Wound-healing assays further indicated reduced migratory potential after MCM7 depletion'.",
+      "consequence": "interpretation",
+      "change_my_mind": "Scratch assays run under mitomycin C or low serum, or a transwell migration assay normalised to viable cell number, showing the migration deficit independent of proliferation; alternatively drop the migration claim and report the assay as a combined growth/closure readout."
+    },
+    {
+      "id": "D43",
+      "location": "Results 2.1.1; Methods 4.1; Data availability",
+      "kind": "absence",
+      "quote": "the resulting cohort manifests, and inclusion/exclusion records are provided in Supplementary Tables S1-S3",
+      "looked_in": [
+        "Results 2.1.1",
+        "Methods 4.1",
+        "Data availability",
+        "Additional files (Supplementary Methods, Supplementary Tables: listed but not supplied to this referee)",
+        "figures/index.md"
+      ],
+      "concern": "The main text never lists the datasets that make up the 1,991 samples. It gives no accessions with release or download dates, no per-dataset sample counts and no count of datasets screened and excluded. Everything is deferred to Supplementary Tables S1-S3, which I could not inspect, so I cannot check what the database holds against its stated sources.",
+      "claim": "Abstract: dbGIST 'harmonizes data from 37 centers and 1,991 samples' and is a 'traceable' resource.",
+      "consequence": "reproducibility",
+      "change_my_mind": "A main-text table (or a confirmed, supplied S1) listing each dataset: accession, modality, platform, date accessed, samples included and excluded with reasons, and processing route (raw reprocessed or published matrix), summing to 1,991 samples and 37 centres. Also a PRISMA-style count of datasets found, screened and included."
+    },
+    {
+      "id": "D44",
+      "location": "Discussion, paragraph 5",
+      "quote": "The conversational AI assistant fundamentally transforms the user experience by automating the interpretation of analytical results",
+      "concern": "The LLM layer is a headline feature (title, abstract, Discussion 'cornerstone'), yet the paper reports no evaluation of it: no accuracy or hallucination assessment of its interpretations, no user study, and no statement of which model, prompts or version are used. 'Fundamentally transforms' and 'significantly lowers the barrier' are therefore assertions. Interpreting 'the clinical implications of a survival curve' is also a place where an unchecked LLM can mislead users.",
+      "claim": "Title 'LLM-Assisted'; Discussion: 'This significantly lowers the barrier for clinicians and wet-lab researchers'.",
+      "consequence": "support",
+      "change_my_mind": "A small structured evaluation (e.g., a set of benchmark queries on module outputs scored for factual correctness by experts, or a usability study), plus the model identity, version and prompting. Alternatively, removal of the 'transforms' and 'significantly lowers' claims, leaving the layer described as an optional, unevaluated convenience."
+    },
+    {
+      "id": "D45",
+      "location": "Methods 4.6; Figure 7 legend",
+      "quote": "Non-targeting siRNAs served as negative controls. All siRNAs were designed and synthesized by Sangon Biotech (China).",
+      "concern": "The number of independent MCM7 siRNAs, their sequences, the transfection dose and the number of biological replicates per panel are not given, and no rescue is shown. A proliferation phenotype from a single siRNA cannot be separated from a seed-mediated off-target effect, which is the field's standard concern for RNAi phenotypes.",
+      "claim": "Results 2.2.5: 'MCM7 knockdown impaired the proliferative capacity of both GIST-T1 and GIST-882 cells'.",
+      "consequence": "validity",
+      "change_my_mind": "Concordant knockdown and phenotype from at least two independent siRNAs with sequences listed, the n of independent experiments per panel and the test used, or an siRNA-resistant MCM7 rescue."
+    },
+    {
+      "id": "D46",
+      "location": "Results 2.2.4, paragraph 2; Fig. 6D-F",
+      "quote": "C6-ceramide showed a consistent negative correlation with MCM7 expression across multiple datasets",
+      "concern": "The drug sensitivities are predicted from the same expression matrices by models trained on cell-line screens, in which proliferation-rate signatures dominate. A correlation between MCM7 and predicted C6-ceramide response is therefore largely MCM7 correlating with a proliferation-weighted function of the same data. The text does not say in which direction 'negative correlation with predicted response' points (more or less sensitive).",
+      "claim": "Results 2.2.4: C6-ceramide nominated 'as a candidate compound for further experimental evaluation in MCM7-high GIST contexts'.",
+      "consequence": "interpretation",
+      "change_my_mind": "The prediction model and its outcome scale, the direction of the effect stated plainly, and the same correlation computed for MKI67 to show whether MCM7 adds anything. Alternatively, rewording that presents this as a module demonstration, not a nomination."
+    },
+    {
+      "id": "D47",
+      "location": "Results 2.2.1; Figure 3I",
+      "quote": "In a transcriptomic dataset derived from tumor-associated macrophages isolated from GIST tissues, MCM7 yielded an AUC of 1.0 in this cohort",
+      "concern": "A perfect AUC in a small sorted-macrophage series is far more likely to reflect complete separation in very few samples, or tumour-cell carryover during sorting, than true discrimination; no sample size, confidence interval or purity check is reported.",
+      "claim": "Results 2.2.1: MCM7 shows 'treatment-response phenotypes' discriminatory performance across cohorts.",
+      "consequence": "support",
+      "change_my_mind": "The n per group, a confidence interval for the AUC, and evidence that the sorted macrophage fraction is free of tumour-cell contamination; or removal of the panel as uninformative."
+    },
+    {
+      "id": "D48",
+      "location": "Discussion, paragraph 6; Data availability",
+      "quote": "Future versions of dbGIST will expand cohort coverage, improve API documentation",
+      "concern": "The API is a headline access route, but the paper gives no endpoint list, input and output schema or example call. It exposes only 'selected' derived results, and the Discussion admits the documentation needs improving. It is unclear whether the harmonised per-cohort expression matrices and curated clinical tables can be downloaded in bulk.",
+      "claim": "Abstract and Conclusion: 'public APIs for programmatic access' and 'programmatic reuse'.",
+      "consequence": "scope",
+      "change_my_mind": "API documentation with endpoints and a worked example (in the paper or a versioned repository). A statement of which harmonised matrices and clinical tables are available for bulk download, and in what format."
+    },
+    {
+      "id": "D49",
+      "location": "Abstract",
+      "quote": "is not represented as a dedicated disease project in major cancer genomics resources",
+      "concern": "The motivating gap is stated more strongly than the authors' own Methods support: cBioPortal is listed among the repositories from which they retrieved GIST data, and the genomics module is built on the MSK-IMPACT convention, so GIST cohorts are in fact available as dedicated studies in at least one major resource. Readers need the gap stated as what those resources do not provide (harmonised multi-omics with curated GIST clinical annotation).",
+      "claim": "Abstract and Introduction: the absence of GIST from major cancer genomics resources is the gap dbGIST fills.",
+      "consequence": "scope",
+      "change_my_mind": "Rewording that names the existing GIST collections (including the cBioPortal/MSK cohorts the authors used) and says precisely what dbGIST adds beyond them.",
+      "prior_work": [
+        {
+          "citation": "cBioPortal for Cancer Genomics (Cerami et al., Cancer Discovery 2012), cited in this manuscript's Methods as a data source",
+          "identifier": "10.1158/2159-8290.CD-12-0095"
+        }
+      ]
+    },
+    {
+      "id": "D50",
+      "location": "Methods 4.5; Results 2.2.1; Figure 3B",
+      "quote": "Survival associations are evaluated by Kaplan-Meier analysis with cutpoint-based dichotomization and log-rank testing",
+      "concern": "The paper does not say how the cutpoint is chosen: median, fixed quantile, or an optimised cutpoint such as maximally selected rank statistics. If it is optimised, the log-rank p-values in Fig. 3B (p = 0.011 OS, p = 0.0012 PFS) are anticonservative and need correction. The cohort, sample size and number of events behind Fig. 3B are also not stated.",
+      "claim": "Results 2.2.1: 'high MCM7 expression was significantly associated with poorer overall survival (OS) and progression-free survival (PFS)'.",
+      "consequence": "validity",
+      "change_my_mind": "The cutpoint rule, the cohort named, n and events per group, and, if the cutpoint is optimised, a corrected p-value or a result from a median split or continuous Cox model."
+    },
+    {
+      "id": "D51",
+      "location": "Data availability",
+      "quote": "Key code components are hosted on GitHub",
+      "concern": "Only 'key code components' are said to be deposited, with no release version, archive DOI or licence, and the precomputed data objects behind the modules are not stated to be downloadable in full; a prospective user cannot rebuild or audit the resource from what is released.",
+      "claim": "Data availability and Discussion: dbGIST is 'designed for reuse beyond the web interface' and reproducible.",
+      "consequence": "reproducibility",
+      "change_my_mind": "A versioned, licensed release of the analysis code and the module configuration archived with a DOI, and a statement of which processed matrices and precomputed objects are downloadable."
+    },
+    {
+      "id": "D52",
+      "location": "Methods 4.1, Pre-processing",
+      "kind": "absence",
+      "quote": "Genomic cohorts were harmonized to a common mutation-annotation framework centered on the MSK-IMPACT convention.",
+      "looked_in": [
+        "Methods 4.1",
+        "Methods 4.3",
+        "Methods 4.4",
+        "Methods 4.5",
+        "Data availability",
+        "Results 2.1.1"
+      ],
+      "concern": "No genome build, variant-annotation tool or transcript set (VEP/ANNOVAR version, GENCODE/RefSeq release) is given for the genomics module, and no reference-database versions or dates are given for the gene-set, deconvolution, drug and non-coding RNA resources. KIT and PDGFRA exon numbering depends on the transcript chosen, so GIST mutation annotations cannot be compared across cohorts without it.",
+      "claim": "Methods 4.1 and Discussion: genomic cohorts were harmonised so that users can compare mutation status across datasets.",
+      "consequence": "reproducibility",
+      "change_my_mind": "A table of genome build, annotation tool and version, canonical transcripts for KIT/PDGFRA/SDHx, and release dates for every external reference resource used by the modules."
+    }
+  ]
+}

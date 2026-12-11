@@ -1,0 +1,7 @@
+SK-11: Kuo ME et al., American Journal of Human Genetics, 2019, 104:520–529 (10.1016/j.ajhg.2019.01.006): verified, resolved in Crossref
+SK-12: Botta E et al., Human Molecular Genetics, 2021, 30:1711–1720 (10.1093/hmg/ddab123): verified, resolved in Crossref
+FP-1: Kuo ME et al., American Journal of Human Genetics (2019), manuscript reference 12, outside the supplied literature search (10.1016/j.ajhg.2019.01.006): unverified, kept: checked by Manuscript reference and narrative only
+FP-9: Sanders VR et al., Expanding the phenotype of CARS1 variants to include congenital hyperinsulinism (2025) (10.1186/s12920-025-02237-x): verified, kept: checked by Supplied Europe PMC record in literature.md
+FP-10: Sanders VR et al., Expanding the phenotype of CARS1 variants to include congenital hyperinsulinism (2025) (10.1186/s12920-025-02237-x): verified, kept: checked by Supplied Europe PMC record in literature.md
+FP-11: Botta E et al., Protein instability associated with AARS1 and MARS1 mutations causes trichothiodystrophy (2021) (10.1093/hmg/ddab123): verified, kept: checked by Supplied Europe PMC record in literature.md
+FP-11: Meyer-Schuman R et al., A model organism pipeline provides insight into the clinical heterogeneity of TARS1 loss-of-function variants (2024) (10.1016/j.xhgg.2024.100324): verified, kept: checked by Supplied Europe PMC record in literature.md

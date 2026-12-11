@@ -1,0 +1,264 @@
+# A seeded random sample of the cited sentences the priority classes did not take. For each one,
+# locate the passage, fill quote and source, run support.py, then record outcome.
+sample:
+  manuscript: paper.md
+  manuscript_sha256: 209d6f2b62c3cf431b9102e70bafb2577408b3316643e6f15e894b4825bec60b
+  seed: 547188523
+  cited_sentences: 35
+  by_priority: 0
+  population: 35
+  drawn: 35
+claims:
+- id: S1
+  location: paper.md:9 (Introduction)
+  claim: Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte
+    of considerable promise, offering a dynamic and systemic view into human physiological
+    and pathological states^[1]–[6]^.
+  reference: '[1]; [6]'
+  priority: sample
+- id: S2
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '[10]; [2]; [4]; [7]; [8]; [9]'
+  priority: sample
+- id: S3
+  location: paper.md:13 (Introduction)
+  claim: A primary hurdle is the biochemical instability of RNA in solution, which
+    leads to exceedingly low concentrations of cfRNA in plasma, combined with high
+    levels of molecular fragmentation^[11]^. cfRNA is susceptible to degradation by
+    ubiquitous ribonucleases (RNases) present in blood and surfaces, necessitating
+    meticulous sample handling and processing.
+  reference: '[11]'
+  priority: sample
+- id: S4
+  location: paper.md:13 (Introduction)
+  claim: Each step of the cfRNA-Seq workflow (from blood extraction to bioinformatics
+    analysis) represents a critical control point where variability, bias and error
+    can be introduced, potentially compromising the integrity and interpretation of
+    the final results^[11]–[13]^.
+  reference: '[11]; [13]'
+  priority: sample
+- id: S5
+  location: paper.md:15 (Introduction)
+  claim: Most studies examining the influence of pre-analytical variables have either
+    been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based
+    methods on a small number of genes^[14]–[17]^.
+  reference: '[14]; [17]'
+  priority: sample
+- id: S6
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '[18]; [26]; [27]; [28]; [2]; [4]; [7]; [9]'
+  priority: sample
+- id: S7
+  location: paper.md:27 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: Furthermore, these critical parameters were often insufficiently reported,
+    as described previously^[29]^, hindering reproducibility.
+  reference: '[29]'
+  priority: sample
+- id: S8
+  location: paper.md:29 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: In contrast to the random priming used by most protocols, the Reggiardo dataset
+    employed an oligo-dT-based strategy^[30]^.
+  reference: '[30]'
+  priority: sample
+- id: S9
+  location: paper.md:39 (Results, A best-practice, uniform data processing pipeline)
+  claim: To ensure a standardized analysis of all datasets, we processed all samples
+    with a single, uniform bioinformatics pipeline, nf-core/rnaseq^[31]^ ([Fig. 1D](#fig1)).
+  reference: '[31]'
+  priority: sample
+- id: S10
+  location: paper.md:39 (Results, A best-practice, uniform data processing pipeline)
+  claim: Implemented in the Nextflow^[32]^ language, the pipeline encapsulates best-practice
+    methodologies for NGS analysis of long RNAs, including extensive data quality
+    assessment, mapping of reads with STAR^[33]^, and subsequent gene quantification
+    using Salmon^[34]^.
+  reference: '[32]; [33]; [34]'
+  priority: sample
+- id: S11
+  location: paper.md:43 (Results, Cell-free RNA libraries are enriched in microbial
+    sequences)
+  claim: Notably, a stark divergence was observed even within the same protocol, with
+    the Roskams-Hieter “pilot” and “validation” cohorts showing markedly different
+    median mapping rates of 31% and 87%, respectively, despite an identical processing
+    workflow^[3]^.
+  reference: '[3]'
+  priority: sample
+- id: S12
+  location: paper.md:47 (Results, Cell-free RNA libraries are enriched in microbial
+    sequences)
+  claim: To test this, we performed taxonomic classification of raw sequencing data
+    for all samples using the Kraken2 software^[35]^.
+  reference: '[35]'
+  priority: sample
+- id: S13
+  location: paper.md:47 (Results, Cell-free RNA libraries are enriched in microbial
+    sequences)
+  claim: This is possibly attributable to the shorter effective fragment length (EFL,
+    which depends on both cDNA fragment size and sequencing fragment length) of these
+    libraries ([Supplementary fig. 1B](#supp4)), a factor known to impair the software’s
+    classification accuracy^[35]^.
+  reference: '[35]'
+  priority: sample
+- id: S14
+  location: paper.md:49 (Results, Cell-free RNA libraries are enriched in microbial
+    sequences)
+  claim: 'The observed differences in microbial sequence enrichment could stem from
+    several sources: the experimental protocol, laboratory contaminations, or genuine
+    biological differences in the cell-free sequence composition of the donors, as
+    reported elsewhere^[2],[24],[36]^.'
+  reference: '[24]; [2]; [36]'
+  priority: sample
+- id: S15
+  location: 'paper.md:53 (Results, Genomic DNA contamination: a major pitfall in cell-free
+    RNA profiling)'
+  claim: Prior studies have highlighted genomic DNA (gDNA) contamination as a significant
+    challenge in cfRNA analysis^[12]^.
+  reference: '[12]'
+  priority: sample
+- id: S16
+  location: 'paper.md:53 (Results, Genomic DNA contamination: a major pitfall in cell-free
+    RNA profiling)'
+  claim: As gDNA fragments lack distinctive features to differentiate them from most
+    RNA-derived reads, they can skew transcriptome profiles and gene quantification^[37],[38]^.
+  reference: '[37]; [38]'
+  priority: sample
+- id: S17
+  location: paper.md:77 (Results, The cellular origin of cfRNA is mainly hematopoietic
+    and shaped by pre-analytical variables)
+  claim: While plasma cfRNA reflects contributions from all blood-irrigated tissues
+    and thus holds great diagnostic potential, its composition can be biased by experimental
+    factors leading to cellular RNA contamination, as reported previously^[1],[11]^.
+  reference: '[11]; [1]'
+  priority: sample
+- id: S18
+  location: paper.md:77 (Results, The cellular origin of cfRNA is mainly hematopoietic
+    and shaped by pre-analytical variables)
+  claim: Across all studies, the cfRNA landscape was dominated by only six major cell
+    types (MCTs, see Methods) (platelets, monocytes, erythrocytes, B cells, macrophages
+    and neutrophils), all of them hematopoietic, consistent with previous findings^[5],[39]^.
+  reference: '[39]; [5]'
+  priority: sample
+- id: S19
+  location: paper.md:81 (Results, The cellular origin of cfRNA is mainly hematopoietic
+    and shaped by pre-analytical variables)
+  claim: This finding is consistent with recent studies linking platelet RNA contamination
+    with centrifugation settings in cfRNA-Seq data^[1]^.
+  reference: '[1]'
+  priority: sample
+- id: S20
+  location: paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly
+    technical)
+  claim: A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.
+  reference: '[1]; [6]'
+  priority: sample
+- id: S21
+  location: paper.md:99 (Results, Determinants of cfRNA profile variation are predominantly
+    technical)
+  claim: To provide a more quantitative assessment of these drivers, we performed
+    a variance partition analysis (VPA)^[40]^ across the entire cohort ([Fig. 5G](#fig5)).
+  reference: '[40]'
+  priority: sample
+- id: S22
+  location: paper.md:105 (Results, Recommendations for cfRNA-Seq studies)
+  claim: We do not cover topics that have already been extensively evaluated by the
+    exRNAQC consortium^[11]^, such as blood collection tubes,RNA extraction kits,
+    or small RNA profiling.
+  reference: '[11]'
+  priority: sample
+- id: S23
+  location: paper.md:107 (Results, Recommendations for cfRNA-Seq studies)
+  claim: To foster maximum interpretability and reproducibility, we strongly advise
+    that all experimental variables be exhaustively reported according to available
+    standards, as proposed previously^[11],[29]^.
+  reference: '[11]; [29]'
+  priority: sample
+- id: S24
+  location: paper.md:109 (Results, Recommendations for cfRNA-Seq studies)
+  claim: To correct for typical low library diversity of WRR methods, affinity-based
+    depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs,
+    as employed in other studies^[1],[5],[41]^, is required.
+  reference: '[1]; [41]; [5]'
+  priority: sample
+- id: S25
+  location: paper.md:109 (Results, Recommendations for cfRNA-Seq studies)
+  claim: The *in-silico* removal of unspliced reads, a strategy previously proposed
+    to mitigate gDNA contamination^[2],[5],[24]^, is often impractical.
+  reference: '[24]; [2]; [5]'
+  priority: sample
+- id: S26
+  location: paper.md:119 (Discussion)
+  claim: While other studies have highlighted the importance of technical factors^[1],[11],[12]^,
+    ours is the first to systematically investigate this issue at such a comprehensive
+    scale using a controlled, uniform bioinformatics pipeline, leading to several
+    novel findings.
+  reference: '[11]; [12]; [1]'
+  priority: sample
+- id: S27
+  location: paper.md:139 (Methods, Initial processing of external sequencing data,
+    Collection and curation of clinical and experimental metadata)
+  claim: The collection center information for the Toden dataset was provided by the
+    authors via the GitHub repository associated with the Vorperian *et al.* study^[39]^.
+  reference: '[39]'
+  priority: sample
+- id: S28
+  location: paper.md:182 (Methods, Primary and secondary bioinformatics analysis)
+  claim: All RNA-Seq datasets were processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^
+    pipeline (version 3.8.1, [Fig. 1D](#fig1)) from raw data (FASTQ files), using
+    STAR^[33]^ as the read mapping software and Salmon^[34]^ to quantify annotated
+    genes.
+  reference: '[31]; [32]; [33]; [34]'
+  priority: sample
+- id: S29
+  location: paper.md:182 (Methods, Primary and secondary bioinformatics analysis)
+  claim: We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation^[42]^.
+  reference: '[42]'
+  priority: sample
+- id: S30
+  location: paper.md:184 (Methods, Primary and secondary bioinformatics analysis)
+  claim: The sequencing data strandedness (namely, the fraction of fragments mapping
+    to the correct gene orientation) was calculated using the “inferExperiment” module
+    from the “RSeQC” package^[43]^.
+  reference: '[43]'
+  priority: sample
+- id: S31
+  location: paper.md:186 (Methods, Primary and secondary bioinformatics analysis)
+  claim: Kraken2^[35]^ (version 2.1.2) was run separately from the nf-core/rnaseq
+    pipeline to infer the taxonomic composition of samples using fl-kraken2, a Nextflow
+    pipeline developed in house ([https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2)).
+  reference: '[35]'
+  priority: sample
+- id: S32
+  location: paper.md:190 (Methods, Biotype representation)
+  claim: Based on Ensembl/GENCODE gene-biotype annotation^[42]^, a custom biotype
+    classification was created to highlight relevant categories in the context of
+    cfRNA.
+  reference: '[42]'
+  priority: sample
+- id: S33
+  location: paper.md:192 (Methods, Biotype representation)
+  claim: Gene TPM (transcripts per million) counts were produced by nf-core/rnaseq
+    using Salmon^[34]^ (see above).
+  reference: '[34]'
+  priority: sample
+- id: S34
+  location: paper.md:212 (Methods, Cell type of origin deconvolution)
+  claim: The nu-SVR deconvolution method, as developed by Vorperian *et al.*^[39]^,
+    was employed to predict the relative cell type contribution in cfRNA.
+  reference: '[39]'
+  priority: sample
+- id: S35
+  location: paper.md:212 (Methods, Cell type of origin deconvolution)
+  claim: We used Tabula Sapiens^[44]^ 1.0, as provided in the Vorperian *et al.* paper,
+    as the cell type basis matrix for nu-SVR.
+  reference: '[44]'
+  priority: sample

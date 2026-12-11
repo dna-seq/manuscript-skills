@@ -1,0 +1,51 @@
+findings:
+- id: RP-1
+  category: STROBE, variables and measurement
+  section: Methods, Outcomes and Detransition
+  summary: Specify chart ascertainment and classification of identity and discontinuation outcomes
+  quote: All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition
+  detail: The definition does not specify the duration of a stop, treatment restart, the source of identity information or how unclear reasons were coded. The Methods likewise lack an operational definition for desistance. This prevents a reader from reproducing either classification.
+  action: Provide the abstraction rules, evidence required for each category, handling of ambiguous or missing reasons, and how the two reviewers and adult team contributed.
+  severity: major
+  stage: now
+- id: RP-2
+  category: STROBE, participants and descriptive data
+  section: Methods, Outcomes
+  summary: Quantify observable follow-up and missingness for chart-derived outcomes
+  quote: There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI or if clinicians at OUS were not informed.
+  detail: Administrative cutoff and mean age at follow-up do not establish the duration of ascertainment for each person. The study also uses a more complete mortality source than its source for outside treatment and stops.
+  action: Report follow-up from referral and relevant treatment starts, number with unknown subsequent status by outcome, and cohort flow through discharge, ongoing assessment and adult follow-up.
+  severity: major
+  stage: now
+- id: RP-3
+  category: Statistical reporting
+  section: Statistical analyses
+  summary: Provide effect estimates, uncertainty and analysis denominators
+  quote: Gender differences in GnRHa, GAHT, and genital surgery were analysed using Pearson's chi‐square test
+  detail: The comparisons emphasize p values. The manuscript omits risk differences or ratios and confidence intervals, gives little information on missingness by analysis, and does not specify sidedness or which comparisons are exploratory.
+  action: Report comparison-specific n, absolute differences or ratios with intervals, and the sidedness and multiplicity approach. Report intervals for the key small-event descriptive estimates with their ascertainment limits.
+  severity: major
+  stage: now
+- id: RP-4
+  category: STROBE, main results and other analyses
+  section: Results, Detransition and Mortality
+  summary: Give subgroup at-risk denominators and follow-up for rare outcomes
+  quote: Five of the deceased had initiated GAHT, and three had undergone gender‐affirming surgery.
+  detail: Treatment and surgery counts among deaths lack comparable person-time and time ordering. The rare-event sections also do not show complete strata or uncertainty for the stop and identity-change outcomes.
+  action: Report the actual observed denominators and distributions if known, explain what comparisons can be interpreted, and frame any subgroup observations as descriptive.
+  severity: major
+  stage: now
+- id: RP-5
+  category: Availability
+  section: End matter and Methods
+  summary: Add the conditions governing access to cohort data and analysis material
+  quote: null
+  looked_in: [Methods, Supporting information, Ethics statement, end matter]
+  detail: No data or code availability statement accompanies the sensitive registry analysis. The draft names SPSS and Medinsight without an accessible analytic specification.
+  action: Identify the authorized data access route or restrictions and describe availability of the analysis syntax, variable dictionary or aggregate outputs.
+  severity: major
+  stage: final
+not_checked:
+- check: Full STROBE compliance across flow diagram and supplement
+  why: Figure 1 and Appendix S1 were not supplied.
+  leaves_open: Whether their design definitions, patient flow and missingness address some checklist gaps.

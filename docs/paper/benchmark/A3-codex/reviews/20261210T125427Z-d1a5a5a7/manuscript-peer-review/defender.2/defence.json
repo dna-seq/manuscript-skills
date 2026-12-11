@@ -1,0 +1,225 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "partly answered",
+      "quote": "The behavior appears connected to the SAM-based release rather than the Cellpose approach generally.",
+      "location": "Results, Consistent performance gains (55)",
+      "open_part": "Switching to zero-shot leaves the cause of the fine-tuned failure undetermined.",
+      "note": "The text presents the release link as a hypothesis and reports testing multiple machines.",
+      "looked_in": [
+        "Results, Consistent performance gains (55)"
+      ]
+    },
+    {
+      "id": "D2",
+      "outcome": "not answered",
+      "quote": null,
+      "location": null,
+      "open_part": null,
+      "note": "Figure 4 describes a synthetic illustration and Methods reports segmentation scores. Neither identifies a measured physical aberration or validates its reversal.",
+      "looked_in": [
+        "Results, Design choices",
+        "Methods, Adaptive Optical Preprocessing",
+        "Figure 4",
+        "Discussion"
+      ]
+    },
+    {
+      "id": "D3",
+      "outcome": "partly answered",
+      "quote": "during 20% of training",
+      "location": "Methods, Scaled Grid GeoCaps Layer (123)",
+      "open_part": "Specify the hint branch's inference input or bypass and how it is disabled during validation and testing.",
+      "note": "The text confines supplying true masks to training. There is no basis to allege test label leakage.",
+      "looked_in": [
+        "Methods, Scaled Grid GeoCaps Layer (123)"
+      ]
+    },
+    {
+      "id": "D4",
+      "outcome": "not answered",
+      "quote": null,
+      "location": null,
+      "open_part": null,
+      "note": "The paper reports overlap, with no boundary-distance or biological validation for the stated examples.",
+      "looked_in": [
+        "Results, Evaluation",
+        "Figure 3 caption",
+        "Discussion"
+      ]
+    },
+    {
+      "id": "D5",
+      "outcome": "partly answered",
+      "quote": "GPU memory requirements depend on configuration and dataset",
+      "location": "Methods, Training and Inference (133)",
+      "open_part": "Give elapsed time and peak memory for stated configurations and full-volume inference.",
+      "note": "The text identifies two deployment configurations and qualifies its hardware demands.",
+      "looked_in": [
+        "Methods, Training and Inference (133)"
+      ]
+    },
+    {
+      "id": "D6",
+      "outcome": "partly answered",
+      "quote": "the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer.",
+      "location": "Methods, Adaptive Optical Preprocessing (113)",
+      "open_part": "A matched simpler backbone with the same inference and postprocessing is not shown.",
+      "note": "Separate module comparisons exist but the text does not isolate backbone complexity from the full pipeline.",
+      "looked_in": [
+        "Methods, Adaptive Optical Preprocessing (113)"
+      ]
+    },
+    {
+      "id": "D7",
+      "outcome": "not answered",
+      "quote": null,
+      "location": null,
+      "open_part": null,
+      "note": "The captions promise qualitative comparisons and axial views. The text gives no error decomposition against the morphology claim.",
+      "looked_in": [
+        "Results, Evaluation",
+        "Results, Consistent performance gains",
+        "Figure 3 caption"
+      ]
+    },
+    {
+      "id": "D8",
+      "outcome": "partly answered",
+      "quote": "During inference, we use a sliding-window approach with overlapping tiles to mitigate boundary effects.",
+      "location": "Methods, Training and Inference (133)",
+      "open_part": "Show whether overlapping tiles and stitched heatmaps preserve object identity beyond a crop.",
+      "note": "The pipeline blends heatmap predictions and applies watershed after resampling. The concern is about evidence for identity across tiles.",
+      "looked_in": [
+        "Methods, Training and Inference (133)"
+      ]
+    },
+    {
+      "id": "D9",
+      "outcome": "partly answered",
+      "quote": "Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.",
+      "location": "Discussion (69)",
+      "open_part": "Quantify annotation, elapsed setup and tuning effort under a representative new-dataset workflow.",
+      "note": "The authors acknowledge the tuning requirement.",
+      "looked_in": [
+        "Discussion (69)"
+      ]
+    },
+    {
+      "id": "D10",
+      "outcome": "not answered",
+      "quote": null,
+      "location": null,
+      "open_part": null,
+      "note": "The text asserts false-positive reductions and memory benefits without giving matched quantitative normalization results.",
+      "looked_in": [
+        "Discussion",
+        "Methods, Core Architecture"
+      ]
+    },
+    {
+      "id": "D11",
+      "outcome": "not answered",
+      "quote": null,
+      "location": null,
+      "open_part": null,
+      "note": "The study contextualizes EmbedSeg and two lineages of prior work, but the reported comparisons cover Cellpose-SAM and StarDist-3D only.",
+      "looked_in": [
+        "Introduction",
+        "Results, Consistent performance gains",
+        "Methods"
+      ]
+    },
+    {
+      "id": "D12",
+      "outcome": "partly answered",
+      "quote": "Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.",
+      "location": "Discussion (69)",
+      "open_part": "Qualify the scope of general-purpose accuracy near the headline and identify the tested label targets.",
+      "note": "The paper explicitly qualifies training dependence, and the comparative scope can be narrowed without requiring transfer.",
+      "looked_in": [
+        "Discussion (69)"
+      ]
+    },
+    {
+      "id": "D13",
+      "outcome": "partly answered",
+      "quote": "the standard deviation was calculated for each threshold across all images.",
+      "location": "Results, Evaluation (45)",
+      "open_part": "Define matching, score aggregation and which fold-level paired variation informs the ranking.",
+      "note": "The text defines what contributes to the plotted standard deviation but it omits the matching and aggregation details.",
+      "looked_in": [
+        "Results, Evaluation (45)"
+      ]
+    },
+    {
+      "id": "D14",
+      "outcome": "partly answered",
+      "quote": "Our method is most similar to the work carried out by Scherr et al [[20]] and Lux and Matula [[14]].",
+      "location": "Materials and Methods (79)",
+      "open_part": "Bring the well-developed close-method comparison next to the Introduction's contribution statement.",
+      "note": "Methods describes both approaches and what the authors combine.",
+      "looked_in": [
+        "Materials and Methods (79)"
+      ]
+    },
+    {
+      "id": "D15",
+      "outcome": "not answered",
+      "quote": null,
+      "location": null,
+      "open_part": null,
+      "note": "No controlled resolution comparison appears in the supplied text. The discussion gives a proposed resource constraint and explanation, without making the tested configuration auditable.",
+      "looked_in": [
+        "Results, Consistent performance gains",
+        "Methods, Data preprocessing",
+        "Discussion"
+      ]
+    },
+    {
+      "id": "D16",
+      "outcome": "partly answered",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "location": "Methods, Scaled Grid GeoCaps Layer (123)",
+      "open_part": "Separate routing from the hints and show the claimed effect on split errors for large objects.",
+      "note": "The text explicitly describes a combined gain, with the separate routing interpretation left open.",
+      "looked_in": [
+        "Methods, Scaled Grid GeoCaps Layer (123)"
+      ]
+    },
+    {
+      "id": "D17",
+      "outcome": "partly answered",
+      "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "location": "Results, Consistent performance gains (49)",
+      "open_part": "Show comparable validation tuning, inputs and compute choices for the headline comparisons.",
+      "note": "The stated comparator strategy and shared folds address some protocol comparability. The supplied text cannot determine the fairness of the configurations.",
+      "looked_in": [
+        "Results, Consistent performance gains (49)"
+      ]
+    },
+    {
+      "id": "D18",
+      "outcome": "partly answered",
+      "quote": "our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy",
+      "location": "Methods, Data preprocessing (95)",
+      "open_part": "Specify exactly what was labeled and report physical spacing, sample counts and specimen or acquisition units.",
+      "note": "The text names the nuclear datasets and describes upsampling, but the zebrafish label target and physical specimen information are underdescribed.",
+      "looked_in": [
+        "Methods, Data preprocessing (95)"
+      ]
+    },
+    {
+      "id": "D19",
+      "outcome": "partly answered",
+      "quote": "postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.",
+      "location": "Methods, Training and Inference (131)",
+      "open_part": "Provide train, validation and test membership by independent unit for each run.",
+      "note": "The authors identify validation as the tuning data and say fold assignments are shared. They do not give enough membership information to establish disjointness.",
+      "looked_in": [
+        "Methods, Training and Inference (131)"
+      ]
+    }
+  ]
+}

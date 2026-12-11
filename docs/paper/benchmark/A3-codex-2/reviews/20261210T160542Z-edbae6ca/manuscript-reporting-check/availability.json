@@ -1,0 +1,127 @@
+{
+  "path": "paper.md",
+  "online": false,
+  "final": false,
+  "venue": {
+    "key": "elife",
+    "name": "eLife",
+    "publisher": "eLife",
+    "url": "https://reviewer.elifesciences.org/author-guide/journal-policies",
+    "checked": "2026-10-15",
+    "rules": [],
+    "wants_archive": false,
+    "wants_licence": false,
+    "request_refused": false,
+    "availability_years": null,
+    "in_abstract": false,
+    "reporting_checklist": false
+  },
+  "statements": [
+    {
+      "label": "Data availability",
+      "covers": [
+        "data"
+      ],
+      "start": 139,
+      "end": 142,
+      "names": [],
+      "links": [],
+      "in_article": false,
+      "request_route": false,
+      "not_applicable": false
+    },
+    {
+      "label": "Code availability",
+      "covers": [
+        "code"
+      ],
+      "start": 149,
+      "end": 152,
+      "names": [
+        "postnubilaphoebus/Penumbria"
+      ],
+      "links": [
+        "https://github.com/postnubilaphoebus/Penumbria"
+      ],
+      "in_article": false,
+      "request_route": false,
+      "not_applicable": false
+    }
+  ],
+  "identifiers": [
+    {
+      "kind": "github",
+      "family": "GitHub",
+      "role": "code",
+      "value": "postnubilaphoebus/Penumbria",
+      "url": "https://github.com/postnubilaphoebus/Penumbria",
+      "line": 151,
+      "lines": [
+        151
+      ],
+      "excerpt": "\u2026yTorch. Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://gith\u2026",
+      "section": "Code availability",
+      "quote": "Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria) under a non-commercial license.",
+      "span": "https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    }
+  ],
+  "findings": [
+    {
+      "check": "empty-statement",
+      "severity": "major",
+      "line": 139,
+      "excerpt": "## Data availability",
+      "message": "It gives no accession, DOI, link or other location, so a reader cannot find the data or code it describes. The Abstract already presents it as released (\u201chand-labeled confocal dataset\u201d), so this is missing now, not at the end.",
+      "suggestion": "Name where each dataset or the code is (accession, DOI or URL), or state why it cannot be shared and how to apply for access.",
+      "rule": "",
+      "title": "The \u201cData availability\u201d statement names nothing a reader could find",
+      "stage": "now",
+      "section": "Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "span": ""
+    },
+    {
+      "check": "code-unversioned",
+      "severity": "optional",
+      "line": 151,
+      "excerpt": "\u2026yTorch. Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://gith\u2026",
+      "message": "The GitHub repository https://github.com/postnubilaphoebus/Penumbria is cited without a release, tag or commit and without an archived copy, so the code behind the results can change after publication.",
+      "suggestion": "Once the code is final, tag a release for the version used, archive it (Zenodo or Software Heritage) and cite the tag and the DOI.",
+      "rule": "",
+      "title": "The repository postnubilaphoebus/Penumbria is cited without a release, tag or commit",
+      "stage": "final",
+      "section": "Code availability",
+      "quote": "Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria) under a non-commercial license.",
+      "span": "https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria"
+    },
+    {
+      "check": "not-assessed",
+      "severity": "uncertain",
+      "line": null,
+      "excerpt": "",
+      "message": "This was an offline run, so no identifier was looked up: whether each one exists, and the licences and releases of the authors' code, are not assessed.",
+      "suggestion": "Run the check again with the online lookups, which need network access.",
+      "rule": "",
+      "title": "Nothing was looked up",
+      "stage": null,
+      "section": "",
+      "quote": "",
+      "span": ""
+    }
+  ]
+}

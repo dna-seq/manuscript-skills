@@ -40,7 +40,9 @@ label used two ways, a build or version left unstated where it changes a result.
 Resolving prior-work identifiers is the one check this skill runs. Resolve every work a finding names,
 including works the manuscript itself cites with an identifier: reuse a current
 manuscript-reference-check result for that reference, or put just those works in a standalone `.bib`
-and run `../manuscript-integrity-check/scripts/scan.py --references-only --online`. A work's identity is `verified`
+and run `../manuscript-integrity-check/scripts/scan.py --references-only --online`. For the works the referees
+name, `check_findings.py FINDINGS PAPER --resolve-prior` resolves each identifier (Crossref or DataCite for a DOI,
+PubMed, arXiv) and records the status on the entry in the findings file. A work's identity is `verified`
 when its identifier resolved to the named work, and `unverified` only when the identifier could not be
 resolved or the work has none. Never fill an identifier from memory. An `unverified` prior-work concern
 can still be confirmed on other grounds, but the report says the work was not resolved. Whether a
@@ -238,7 +240,10 @@ describes:
 stage. Within a stage, rank confirmed concerns by consequence first: a threat to a headline claim before
 a secondary one, validity and support before scope and interpretation. Then by cost: `text` before
 `reanalysis` before `new-data`, and an item that depends on another after it. State the cost in plain
-terms ("a sentence", "rerun the benchmark on a gene-disjoint split", "a replication cohort").
+terms in the report ("a sentence", "rerun the benchmark on a gene-disjoint split", "a replication cohort"),
+and give the `cost` field of a group or finding one of four values: `text` (a change of wording),
+`reanalysis` (a reanalysis of data the authors have), `new-data` (new data or experiments) or `unknown`.
+`workspaces.py adjudicate` refuses any other value and lists these.
 
 The field names and values in this file (verdicts, routes, triage classes, stages, `verified` and
 `unverified`) are the panel's working vocabulary. The report says what they mean in words

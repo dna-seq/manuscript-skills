@@ -1,0 +1,150 @@
+{
+  "findings": [
+    {
+      "id": "D1",
+      "location": "Results, Evaluation",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "concern": "This is a fixed-threshold detection score and the name alone does not identify a confidence-ranked precision–recall integration. Different one-to-one matching and image/fold weighting rules can change the ranking and relative lead.",
+      "claim": "The benchmark gives up to 38% gain in mean average precision.",
+      "consequence": "reproducibility",
+      "change_my_mind": "State the assignment rule and order of averaging, use a name tied to the actual formula, and show that the printed headline follows from those calculations."
+    },
+    {
+      "id": "D2",
+      "location": "Abstract; Results, Platy-CBG",
+      "quote": "Penumbria outperforms Cellpose-SAM on all four",
+      "concern": "One of the four comparisons uses zero-shot Cellpose-SAM after fine-tuning produced many false positives. Selecting the displayed operating mode after observing failures makes the pooled claim hard to interpret and the abstract hides the change in conditions.",
+      "claim": "The method consistently improves on Cellpose-SAM across four datasets.",
+      "consequence": "interpretation",
+      "change_my_mind": "Show both modes for Platy-CBG with paired outputs, describe how the comparison configuration was selected, and state the actual modes in the claim."
+    },
+    {
+      "id": "D3",
+      "location": "Results, Consistent performance gains",
+      "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "concern": "Recommended baseline settings are compared with dataset-specific search over five watershed settings for 300 iterations. The available text does not show comparable validation-based tuning for the baselines, including StarDist scale, anisotropy and memory settings and Cellpose-SAM adaptation and 3D assembly.",
+      "claim": "The head-to-head ranking reflects an advantage of the segmentation pipeline.",
+      "consequence": "validity",
+      "change_my_mind": "Give exact configurations and equivalent validation-selected baselines, or scope the ranking to the tested configurations."
+    },
+    {
+      "id": "D4",
+      "location": "Results, Evaluation; Discussion",
+      "quote": "The datasets cover multiple imaging modalities, cell types, and densities",
+      "concern": "The transfer from annotation to routine use depends on distinguishing nuclei from whole-cell boundaries and on what happens without labels for the next microscopy setup. Dataset-specific training and tuning show fit to these data, while leaving portability to new labeled volumes or other stains uncertain.",
+      "claim": "The tool is general-purpose across complex microscopy volumes.",
+      "consequence": "scope",
+      "change_my_mind": "Identify the actual labeled compartment for each dataset, specify the cases that need retraining or tuning, and give a held-out domain assessment if claiming transfer."
+    },
+    {
+      "id": "D5",
+      "location": "Methods, Scaled Grid GeoCaps Layer",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "concern": "The auxiliary shape hints and SGG routing move together, so this improvement cannot be attributed to spatial routing. A matched backbone and postprocessing baseline, and tests that isolate routing and hints on the same folds, would show which added complexity is warranted.",
+      "claim": "SGG improves coherence for large cells.",
+      "consequence": "support",
+      "change_my_mind": "Give paired base, routing and label-hint variants with split-error evidence, or restrict the claim to the combined change."
+    },
+    {
+      "id": "D6",
+      "location": "Materials and Methods, Data preprocessing",
+      "kind": "absence",
+      "quote": "our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy",
+      "looked_in": [
+        "Abstract",
+        "Data preprocessing",
+        "Evaluation on challenging 3D microscopy datasets",
+        "Data availability"
+      ],
+      "concern": "I cannot tell how volumes were sampled, what constitutes the edge of a neuron in the nuclear signal, or how dim, touching and truncated cells were annotated and adjudicated. These choices matter most at the stricter overlaps and determine what I can learn from the new reference data.",
+      "claim": "The zebrafish resource is a hand-labeled benchmark for difficult neuron segmentation.",
+      "consequence": "interpretation",
+      "change_my_mind": "Describe the tissue, life stage, marker and resolution, acquisition and sampling unit, labeling protocol and boundary rules, quality control and how ambiguous examples were handled."
+    },
+    {
+      "id": "D7",
+      "location": "Materials and Methods, Training and Inference",
+      "kind": "absence",
+      "quote": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "looked_in": [
+        "Evaluation on challenging 3D microscopy datasets",
+        "Data preprocessing",
+        "Training and Inference",
+        "Code availability"
+      ],
+      "concern": "I cannot reconstruct which acquisition, animal, volume or patches belonged to each fold, or tell whether all choices of features and postprocessing were made without using test volumes. The headline ranking requires identifiable test units.",
+      "claim": "Three matched held-out runs estimate comparative performance.",
+      "consequence": "reproducibility",
+      "change_my_mind": "Supply split manifests and say when model components, preprocessing and postprocessing settings were fixed relative to test scoring."
+    },
+    {
+      "id": "D8",
+      "location": "Abstract and Methods",
+      "quote": "permitting end-to-end GPU inference",
+      "concern": "The primary morphological reconstruction route and auxiliary fully GPU threshold route are distinct. I cannot infer the runtime or memory cost of obtaining the reported headline performance from the description of the GPU alternative.",
+      "claim": "The reported tool is practical to train and run end to end on a GPU.",
+      "consequence": "interpretation",
+      "change_my_mind": "Identify the route behind each reported score and give representative total runtime and peak memory per volume for each route, or restrict claims about speed."
+    },
+    {
+      "id": "D9",
+      "location": "Abstract",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "concern": "A thresholded IoU match can preserve object detection while shifting small structures or specific membrane segments. No result validates boundary displacement or localization in physical units or on membrane-labeled targets.",
+      "claim": "The tool supports quantitative membrane dynamics and localization work.",
+      "consequence": "scope",
+      "change_my_mind": "Give boundary and downstream task validation on suitable labels or frame the examples as possible applications."
+    },
+    {
+      "id": "D10",
+      "location": "Figure 2 caption; Results, Evaluation",
+      "quote": "Shaded regions indicate one standard deviation across images.",
+      "concern": "Dispersion across images does not show the uncertainty in a difference between two methods on the same images, and thresholds reuse the same masks. The 9.5% and small ablation gains could be driven by a few volumes or splits.",
+      "claim": "The comparative margin and ablation improvements are stable.",
+      "consequence": "support",
+      "change_my_mind": "Show paired per-volume and per-fold differences, accounting for shared specimen origin where applicable, or qualify rank and consistency as descriptive of the supplied runs."
+    },
+    {
+      "id": "D11",
+      "location": "Results, Consistent performance gains",
+      "quote": "we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]].",
+      "concern": "Both selected baselines differ materially from unconstrained native 3D segmentation. EmbedSeg, already cited as the source for two datasets, uses a native 3D embedding approach without a star-convex representation. A matched comparison would show whether this benefit is specific to the proposed pipeline or shared by an existing 3D alternative.",
+      "claim": "The approach gives state-of-the-art segmentation across differing geometries and microscopy conditions.",
+      "consequence": "support",
+      "change_my_mind": "Use the same folds to compare an existing unconstrained native 3D method such as EmbedSeg, or bound the claim to the two tested baselines.",
+      "prior_work": [
+        {
+          "citation": "Lalit, Tomancak and Jug, EmbedSeg: Embedding-based instance segmentation for biomedical microscopy data",
+          "identifier": "10.1016/j.media.2022.102523"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "location": "Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "concern": "The release statement gives no data locator and describes six images against seven volumes in the main text. This prevents a prospective user from identifying the exact training or benchmark package.",
+      "claim": "The hand-labeled confocal benchmark is released for use.",
+      "consequence": "reproducibility",
+      "change_my_mind": "Reconcile the counts and give a versioned archive with image and label identifiers, splits and terms of reuse."
+    },
+    {
+      "id": "D13",
+      "location": "Discussion, Global Zernike Layer",
+      "quote": "provides a learnable correction for optical aberrations",
+      "concern": "An improvement on the segmentation objective need not recover the microscope aberration. The text does not compare inferred phase with known shifts or PSFs, and phase-only operations cannot by themselves reverse arbitrary contrast loss.",
+      "claim": "The input layer corrects optical aberrations across imaging conditions.",
+      "consequence": "support",
+      "change_my_mind": "Demonstrate recovery under controlled perturbations or label the module a learned phase filter and limit the evidence to segmentation scores."
+    },
+    {
+      "id": "D14",
+      "location": "Abstract; Methods, Training and Inference",
+      "quote": "on which Penumbria can be easily and quickly trained.",
+      "concern": "The Methods name the two GPUs but give no elapsed time or peak memory for training, validation search, or inference on a specified volume. A lab cannot tell whether the training and deployment burden is feasible on its own workstation.",
+      "claim": "The zebrafish data make training straightforward and quick.",
+      "consequence": "support",
+      "change_my_mind": "Report wall time and peak memory for one end-to-end rerun with volume dimensions and hardware, or remove the speed and ease claims."
+    }
+  ]
+}

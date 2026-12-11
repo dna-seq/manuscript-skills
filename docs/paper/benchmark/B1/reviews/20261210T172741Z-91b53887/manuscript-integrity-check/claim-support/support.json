@@ -1,0 +1,282 @@
+{
+  "claims_file": "docs/paper/benchmark/B1/reviews/20261210T172741Z-91b53887/manuscript-integrity-check/claim-support/claims.yaml",
+  "online": false,
+  "cache_dir": "docs/paper/benchmark/B1/reviews/20261210T172741Z-91b53887/manuscript-integrity-check/claim-support/sources",
+  "summary": {
+    "source_unavailable": 1,
+    "quote_not_found": 0,
+    "polarity_mismatch": 0,
+    "numbers_missing": 2,
+    "quote_located": 3,
+    "claims": 6,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 4
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 3,
+      "partly supported": 1,
+      "not supported": 1,
+      "could not be checked": 1
+    },
+    "unrated": [],
+    "skeptic_stricter": [],
+    "sentence": "Of the 6 claims read, 3 supported, 1 partly supported, 1 not supported, 1 could not be checked."
+  },
+  "results": [
+    {
+      "id": "R1",
+      "location": "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 71)",
+      "reference": "1",
+      "claim": "as noted by Adani and Cepanec ([2019], 143), ‘the greatest differences between sexes are noticed at the points of development when children master new communication and language skills’.",
+      "priority": "borrowed-number",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "greatest differences between sexes are noticed at the points of development when children master new communication and language skills",
+      "match": "exact",
+      "source": {
+        "given": "PMC6509633.xml",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 22785,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "143"
+        ],
+        "found": [],
+        "missing": [
+          "143"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the greatest differences between sexes are noticed at the points of development when children master new communication and language skills.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R2",
+      "location": "Method, Data Analysis (paper.md, line 168)",
+      "reference": "8",
+      "claim": "However, because the correlation measures only the strength of the relationship between the two variables, but not the agreement, a Bland–Altman analysis was also completed (Bland and Altman, [1995]).",
+      "priority": "load-bearing",
+      "outcome": "rejected",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Calculating correlation coefficients with repeated observations: Part 2",
+      "match": "exact",
+      "source": {
+        "given": "bland1995-crossref.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 110,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "calculating correlation coefficients with repeated observations: part 2-correlation between subjects bmj 1995",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R3",
+      "location": "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 71)",
+      "reference": "68",
+      "claim": "have been shown to produce word combinations on average 3 months later than girls (Ozçalişkan and Goldin‐Meadow [2010])",
+      "priority": "borrowed-number",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "boys not only produced speech + speech (S+S) combinations ('drink juice') 3 months later than girls",
+      "match": "exact",
+      "source": {
+        "given": "ozcaliskan2010-abstract.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 928,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "3"
+        ],
+        "found": [
+          "3"
+        ],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we found that boys not only produced speech + speech (s+s) combinations ('drink juice') 3 months later than girls, but they also produced gesture + speech (g+s) combinations expressing the same types of semantic relations ('eat' + point at cookie) 3 months later than girls.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R4",
+      "location": "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 69)",
+      "reference": "51",
+      "claim": "Jiang and colleagues found that children's grammar continued to improve incrementally, with a metric of 3.08 SD units (Cohen's d) over the 5‐year period.",
+      "priority": "borrowed-number",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "both grammar and vocabulary exhibited decelerating growth from preschool to Grade 2. In Grade 3, grammar growth further flattened",
+      "match": "exact",
+      "source": {
+        "given": "jiang2018-abstract.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1519,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "3.08",
+          "5"
+        ],
+        "found": [],
+        "missing": [
+          "3.08",
+          "5"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "multivariate latent growth curve modeling was used to examine the developmental trajectories of grammar and vocabulary, to test the correlation between the 2 domains, and to investigate the effects of demographic predictors on language growth.<h4>results</h4>results showed that both grammar and vocabulary exhibited decelerating growth from preschool to grade 2. in grade 3, grammar growth further flattened, whereas vocabulary continued to grow stably.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R5",
+      "location": "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 71)",
+      "reference": "55",
+      "claim": "Boys represent more than 70% of late talkers (Kovačević et al. [2007])",
+      "priority": "borrowed-number",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": null,
+        "kind": "none",
+        "scope": "none",
+        "via": null,
+        "cache_file": null,
+        "reason": "No source was given for this claim.",
+        "free_urls": [],
+        "characters": 0,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "R7",
+      "location": "Introduction, Complex Syntax With Respect to Age, Sex and Social Disadvantage (paper.md, line 73)",
+      "reference": "51",
+      "claim": "maternal education predicted children's performance at baseline, but not their developmental trajectory.",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Demographic characteristics, such as child gender and family socioeconomic status, were found to predict the intercept but not the slope of the growth trajectories.",
+      "match": "exact",
+      "source": {
+        "given": "jiang2018-abstract.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1519,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "demographic characteristics, such as child gender and family socioeconomic status, were found to predict the intercept but not the slope of the growth trajectories.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

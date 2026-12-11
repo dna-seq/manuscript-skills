@@ -160,12 +160,15 @@ the whole paper).
   quotable either.
 - The practitioner seat has no network, so search the literature for it first: two to four queries on the paper's
   topic in the field's words (its organism or material, its assay or data type, its method), never its title or
-  authors, from three years before the paper on (`--since`). The search leaves out the paper itself and any text
-  about it:
+  authors, from three years before the paper on (`--since`) up to the manuscript's own date (`--until YEAR` or
+  `--until YYYY-MM-DD`). Without `--until` the search stops at the latest date the paper states near its top
+  (received, accepted, posted), else at the newest year among its own references, so the seat never reads work the
+  authors could not have cited; give `--until` when you know the manuscript's date, and when the output's `until` is
+  null (no date and no reference year found). The search leaves out the paper itself and any text about it:
 
   ```bash
   uv run --script scripts/workspaces.py literature "$WORK/literature.md" --paper PAPER.md \
-      --query "QUERY 1" --query "QUERY 2" --since YEAR
+      --query "QUERY 1" --query "QUERY 2" --since YEAR [--until YEAR]
   ```
 
   Offline, it writes the file saying nothing was searched; the seat then works from what it knows and says so.
@@ -197,12 +200,15 @@ the whole paper).
   `--isolation` recorded for every seat and the defender.
 - Start each seat as a fresh session with the seat brief from
   [seats.md](references/seats.md#the-seat-brief): `models.py run` on the host's own CLI
-  ([manuscript-other-models](../manuscript-other-models/SKILL.md), with `--model` the host's model id), so the
+  ([manuscript-other-models](../manuscript-other-models/SKILL.md), with `--model` the host's model id and
+  `--expect criteria.md --expect findings.json`, the defender `--expect defence.json`), so the
   authors' standing instructions and memory stay out of it; a host subagent only when that cannot run, said
   in the report. Never a fork of this conversation. Launch all seats at once, so that they run in parallel
   (each `run` in the background), and receive every result before merging: as blocking calls, or in the
   background where the host reports each one's completion (a coordinator running other stages meanwhile). Never merge, adjudicate or end the workflow while a seat is still running. Retry a seat that fails to start (for example at a concurrency
-  limit). Before merging, check that each seat's `findings.json` exists, parses and ends with its
+  limit). A seat that ends `limited` (exit 4) stopped on the account's usage or rate limit,
+  not on anything in its brief: wait until the reset time `models.py` prints, then run that seat again in a
+  fresh workspace (`SEAT.2`); never read it as the seat's failure, and never retry before the reset. Before merging, check that each seat's `findings.json` exists, parses and ends with its
   `report`; ask a seat that left the report out again (below), and never write one for it.
 - **Other models, when chosen, start now.** When the authors asked for more than one model, or the
   project saves `other_models`, start every seat on each chosen model as well, in the same message as
@@ -264,11 +270,16 @@ Then resolve every prior work the findings name, including works the manuscript 
 identifier. This is the one check this skill runs
 ([adjudication.md](references/adjudication.md#3-prior-work-claims)): `verified` means the identifier
 resolved to the named work; only an identifier that could not be resolved, or a work without one, stays
-`unverified`.
+`unverified`. Run the step's command once more with `--resolve-prior`: it looks up each named work's DOI
+(Crossref, then DataCite), PubMed ID or arXiv id and writes `status`, `resolution` (not found, resolved to
+another work, no answer) and `checked_by` onto the entry in the findings file itself, so no status is edited
+by hand; a status that manuscript-reference-check's or the integrity scan's lookup set (its `checked_by` names
+that skill) is kept, any other is looked up again, and an ISBN or URL is left for you to check.
 
 ## Step 5: adjudicate
 
-Follow [adjudication.md](references/adjudication.md):
+Follow [adjudication.md](references/adjudication.md). When the reference check runs in the same run, adjudication
+waits for its `findings.json`: a cited source's own words can settle a referee concern on the sentence that cites it.
 
 1. Apply the claim-consequence gate and, with the prior work resolved in step 4, the fairness filter
    (no "not novel" without a named, resolved prior work; no "run experiment X" unless the claim needs it;
@@ -293,12 +304,21 @@ Follow [adjudication.md](references/adjudication.md):
    ([adjudication.md](references/adjudication.md#9-the-referees-recommendations)): when the defence
    refuted or narrowed what it rests on, its report says so in one sentence; the recommendation stays as
    the referee gave it.
-6. Write the adjudicated findings, with the `reports`, to `$WORK/findings.adjudicated.json`: `uv run --script
-   scripts/workspaces.py adjudicate "$WORK" --decisions DECISIONS.yaml` puts each defence answer on its
+6. Write the adjudicated findings, with the `reports`, to `$WORK/findings.adjudicated.json`. Start the decisions
+   file with `uv run --script scripts/workspaces.py adjudicate "$WORK" --draft-decisions $WORK/decisions.yaml`:
+   every finding still to judge, with the defence's outcome and note, `verdict` and `triage` to fill, and a partly
+   answered finding's open part offered as its narrowed `concern` (a blank field decides nothing). With the reference
+   check in the run, add `--reference RUN/manuscript-reference-check/findings.json --paper PAPER.md` to both
+   commands: each concern whose quoted sentence also carries a reference-check finding gets it as
+   `reference_evidence`, and the output lists them as `reread_with_reference`; read each of their verdicts again
+   with what the source says. Then `uv run
+   --script scripts/workspaces.py adjudicate "$WORK" --decisions $WORK/decisions.yaml` puts each defence answer on its
    original finding through the id map (`defence_outcome`, `defence_quote`, a drafted `verdict_evidence` to keep,
    shorten or replace) and applies your decisions: `groups` (name: findings, severity, triage, stage, route,
    hand_to, placement, cost) and `findings` (id: verdict, and a narrowed `concern` and `change_my_mind`; the
-   referee's words are kept as `original_concern`). It lists what is still to judge, to narrow and to group;
+   referee's words are kept as `original_concern`). Before it writes, it refuses a severity, route, verdict,
+   triage, stage, cost or hand-off that `check_findings.py` would refuse, naming each. It lists what is still
+   to judge, to narrow and to group;
    run it again with `--replace` as the decisions grow. Then rerun
    the step 4 command on it, with the same supplementary files, criteria and `venue.md`, plus
    `--adjudicated`; every reported finding and report must pass.

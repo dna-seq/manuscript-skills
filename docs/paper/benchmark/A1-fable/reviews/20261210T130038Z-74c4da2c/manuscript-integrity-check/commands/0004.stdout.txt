@@ -1,0 +1,18 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+Only 1 of the eight summary sentences shares enough words with a body sentence to be compared, and none of those claims more than the body. The rest, listed at the end, say it in other words than the body does: read each against the Results by hand, starting with the strong words it carries.
+
+It compared eight summary sentences with 155 body sentences (the Introduction and the back matter are neither). Seven summary sentences have no close body sentence and are listed at the end.
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “Aging is a universal biological process driven by conserved genetic networks that balance somatic maintenance with growth and reproduction.” Strong words: universal.
+- In the Abstract (line 5): “The insulin/insulin-like growth factor I signaling pathway is a central architect of this balance, and inhibiting its activity has long been established as a…” Strong words: established, primary.
+- In the Abstract (line 5): “However, our understanding of this pathway’s limits has been constrained by a historical focus on hermaphroditic models, which inherently link longevity…”
+- In the Abstract (line 5): “Here we show that the latent potential of this canonical aging pathway is profoundly amplified by male-specific biology.” Strong words: profoundly.
+- In the Abstract (line 5): “We demonstrate that a classic insulin receptor mutation extends male survival to an unprecedented extreme, vastly surpassing the established benchmarks of the field.” Strong words: demonstrate, unprecedented, extreme, vastly, surpassing, established.
+- In the Abstract (line 5): “We reveal that this extraordinary lifespan expansion remains strictly dependent on the canonical FOXO transcription factor, yet it fuels a male-specific…” Strong words: reveal, extraordinary, strictly, fuels, massively.
+- In the Abstract (line 5): “These findings establish biological sex as a primary determinant of longevity potential and provide a new framework for identifying hidden, sex-specific…” Strong words: establish, primary, determinant, extreme.
+

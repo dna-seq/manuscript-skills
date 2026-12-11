@@ -1,0 +1,17 @@
+{
+  "workspace": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/defender",
+  "brief": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/briefs/defender.md",
+  "findings_to_answer": 69,
+  "ids": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/defence-ids.json",
+  "dropped_before_defence": {
+    "FP-9": "The supplied 2024 record cannot establish a pre-submission omission and assay conditions are not matched. The independent null-result wording issue is covered by EV-28."
+  },
+  "files": [
+    "manuscript.md",
+    "figures/index.md",
+    "findings-to-answer.json"
+  ],
+  "left_out": {},
+  "replaced_ids": [],
+  "warnings": []
+}

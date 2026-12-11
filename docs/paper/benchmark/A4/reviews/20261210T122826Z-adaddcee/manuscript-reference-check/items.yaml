@@ -1,0 +1,104 @@
+intro: "Each finding quotes the sentence, the cited work and what the source says. Report only: nothing in paper.md was changed."
+findings:
+  - id: RF-1
+    summary: "Kraken2's paper does not show that short fragments impair its classification."
+    detail: "The Results explain the unclassified reads in custom-protocol libraries, and later the 100 bp requirement for microbial profiling, by fragment length 'known to impair the software's classification accuracy [35]'. Wood, Lu and Langmead 2019 (https://doi.org/10.1186/s13059-019-1891-0) evaluate Kraken 2 only on fixed-length reads; the passage nearest the claim is 'We used Mason 2 [ 35 ] to simulate 100-bp paired-end Illumina sequence data from our strains of origin'. Two independent readings of the whole paper (this check's and a second reader's) found no result on read or fragment length and accuracy, so the sentence is not supported by this source. The 100 bp recommendation rests on it together with the paper's own Supplementary fig. 8."
+    action: "Cite a study that measured Kraken2 accuracy against read length, or say that the paper's own correlation analysis (Supplementary fig. 8) is the evidence and drop 'known to'."
+    quote: "a factor known to impair the software’s classification accuracy^[35]^"
+    category: References
+    section: Results, Cell-free RNA libraries are enriched in microbial sequences
+    severity: major
+    stage: now
+    confidence: confirmed
+  - id: RF-2
+    summary: "The cited studies give more than haematopoietic cell types as cfRNA's origin."
+    detail: "The Results say the cfRNA landscape was dominated by six cell types, 'all of them hematopoietic, consistent with previous findings [5],[39]'. Vorperian et al. 2022 (https://doi.org/10.1038/s41587-021-01188-9) support that blood cells give most of the signal ('erythrocyte/erythroid progenitors and leukocytes comprised the majority of observed signal') but report contributions from liver, brain, kidney and intestinal cell types too, and Larson et al. 2021 (https://doi.org/10.1038/s41467-021-22444-1) report liver and spleen contributions. Only partly supported: the sources back 'mostly haematopoietic', not 'only' haematopoietic types."
+    action: "Write 'dominated by haematopoietic cell types, consistent with previous findings that blood cells contribute most of plasma cfRNA', and keep 'only six' as this study's own result."
+    quote: "all of them hematopoietic, consistent with previous findings^[5],[39]^"
+    category: References
+    section: Results, The cellular origin of cfRNA
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: RF-3
+    summary: "The sources show microbial cfRNA differs between disease groups, not between donors in general."
+    detail: "The sentence attributes part of the microbial variation to 'genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere [2],[24],[36]'. Chen et al. 2022 (https://doi.org/10.7554/eLife.75181), Tao et al. 2023 (https://doi.org/10.1016/j.xcrm.2023.101281) and Ju et al. 2025 (https://doi.org/10.1038/s41587-025-02731-8) each report differences between cancer types or between cancer and controls (Chen: 'human and microbial cfRNAs both have cancer type specificity'). Only partly supported, by group-level disease differences."
+    action: "Write 'or disease-associated differences in microbial cfRNA, as reported elsewhere'."
+    quote: "genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^"
+    category: References
+    section: Results, Cell-free RNA libraries are enriched in microbial sequences
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: RF-4
+    summary: "Of the three works cited for 'affinity-based depletion', only one depletes."
+    detail: "The Recommendations say affinity-based depletion of rRNA and srpRNAs, 'as employed in other studies [1],[5],[41]', is required. Larson et al. 2021 (https://doi.org/10.1038/s41467-021-22444-1) deplete with a probe-directed kit supplemented with probes for RN7SL ('Libraries were depleted of abundant sequences using the AnyDeplete kit'); Everaert et al. 2023 (https://doi.org/10.1186/s12575-023-00193-3) block reverse transcription with oligonucleotides rather than deplete; Nesselbush et al. 2025 (https://doi.org/10.1038/s41586-025-08834-1) describe RARE-seq, 'random priming and affinity capture of cfRNA fragments', an enrichment. Only partly supported; and no dataset in the paper used such a step, so 'is required' is a recommendation from the literature."
+    action: "Write 'depletion or blocking of abundant transcripts such as rRNA and srpRNA (probe-directed depletion [5], blocking oligonucleotides [41]), or affinity capture of informative fragments [1]', and 'is advisable' unless the authors' data show it."
+    quote: "affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs"
+    category: References
+    section: Results, Recommendations for cfRNA-Seq studies
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: RF-5
+    summary: "The cited earlier work is all small RNA, and the paper's own reference 11 covers mRNA."
+    detail: "The Introduction says earlier studies of pre-analytical variables were 'limited to miRNAs, or confined to targeted mRNA analysis using PCR-based methods [14]–[17]'. All four cited works study miRNA or small RNA (Srinivasan et al. 2019, https://doi.org/10.1016/j.cell.2019.03.024, read as abstract only: 'miRNA signatures in each profile'); none is a targeted mRNA PCR study. The exRNAQC consortium (reference 11, https://doi.org/10.1038/s41467-025-58607-7), which the paper cites elsewhere, evaluated tubes and purification methods with mRNA capture sequencing as well as small RNA sequencing. The motivation is only partly supported and leaves out the closest prior work."
+    action: "Cite a targeted mRNA study for the second half or drop it, and name exRNAQC as the large mRNA-level evaluation this work extends to library protocols."
+    quote: "Most studies examining the influence of pre-analytical variables have either been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based methods on a small number of genes"
+    category: References
+    section: Introduction
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: RF-6
+    summary: "Two 'first' claims rest on no reported literature search."
+    detail: "The Discussion says 'ours is the first to systematically investigate this issue at such a comprehensive scale' and 'We show for the first time on a large scale that human gDNA contamination of cfRNA creates strong biases'. The paper reports no search that would support a priority claim, and Verwilt et al. 2020 (https://doi.org/10.1073/pnas.2001675117), its own reference 12, already warned of DNA contamination in extracellular RNA-seq (its full text could not be retrieved; the title says as much). A priority claim with no reported search is only partly supported."
+    action: "Drop 'first' and say what this study adds: 15 studies reprocessed with one pipeline, and FSR as a reportable proxy."
+    quote: "We show for the first time on a large scale that human gDNA contamination of cfRNA creates strong biases"
+    category: References
+    section: Discussion
+    severity: minor
+    stage: writing
+    confidence: confirmed
+  - id: RF-7
+    summary: "Roskams-Hieter et al. do not state an identical workflow for the two cohorts."
+    detail: "The Results say the pilot and validation cohorts differ 'despite an identical processing workflow [3]'. Roskams-Hieter et al. 2022 (https://doi.org/10.1038/s41698-022-00270-y) give one Methods section ('Samples were randomly shuffled for RNA extraction, library preparation, and sequencing in Illumina flow cells') and describe the validation samples as collected afterwards; they do not say the two sets were processed together or identically. Only partly supported."
+    action: "Write 'despite the same published protocol' or confirm with the authors that both cohorts were processed identically."
+    quote: "despite an identical processing workflow^[3]^"
+    category: References
+    section: Results, Cell-free RNA libraries are enriched in microbial sequences
+    severity: minor
+    stage: now
+    confidence: confirmed
+  - id: RF-8
+    summary: "Three citations point to a method or release rather than the fact cited."
+    detail: "Ramsköld et al. 2012 (https://doi.org/10.1038/nbt.2282) describe oligo-dT priming in Smart-Seq but say nothing of the Reggiardo dataset, which is reference 22; the GENCODE 2025 paper (https://doi.org/10.1093/nar/gkae1078) describes releases later than the v39 annotation used; and reference 31 is the nf-core/rnaseq v3.18.0 record while the Methods say 3.8.1 (also in the integrity check)."
+    action: "Cite Reggiardo et al. beside Ramsköld et al. for the dataset's priming, cite the GENCODE paper of the v39 era or keep this one as the consortium reference, and cite the nf-core release actually run."
+    quote: "the Reggiardo dataset employed an oligo-dT-based strategy^[30]^"
+    category: References
+    section: Results; Methods
+    severity: info
+    stage: writing
+    confidence: confirmed
+dismissed:
+  - summary: "support.py: polarity mismatch on the Ngo et al. gestational-age sentence."
+    why: "Read in context, the passage says cfRNA predicted gestational age as the sentence does; the lexicon flagged 'preterm'."
+  - summary: "support.py: numbers missing for the curation, Roskams-Hieter and Tabula Sapiens sentences."
+    why: "The numbers are the paper's own counts (15 studies, 31% and 87%) or a version label (1.0), not borrowed from the source."
+  - summary: "support.py: quote not found for RARE-seq in Nesselbush et al."
+    why: "The saved text writes '&amp;' for '&'; the passage is there."
+not_checked:
+  - check: "Verwilt et al. 2020 full text"
+    why: "Only the article's front matter could be retrieved from PubMed Central; the PNAS page was not read."
+    leaves_open: "Exactly what the letter showed, against the two priority claims and the gDNA sentence it is cited for (the title supports the latter)."
+  - check: "The nf-core/rnaseq Zenodo record, the STAR paper, and the Toden collection-centre data in the Vorperian et al. repository"
+    why: "No text was read for the first two beyond the registry title; the third is a statement about a GitHub repository, not the paper."
+    leaves_open: "Nothing that changes a claim: these are tool and data citations whose identity the scan confirmed."
+  - check: "Srinivasan et al. 2019 and the other miRNA studies (references 14 to 17) in full text"
+    why: "Srinivasan was read as abstract only; references 15 to 17 were not read."
+    leaves_open: "Whether any of them covers mRNA; the sentence's absence claim is judged from the abstract and titles."
+answers:
+  - id: PR-17
+    from: manuscript-peer-review
+    answer: done
+    records: [RF-6]

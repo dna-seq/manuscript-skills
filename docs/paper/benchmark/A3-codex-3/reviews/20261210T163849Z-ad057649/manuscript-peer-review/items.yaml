@@ -1,0 +1,169 @@
+findings:
+- id: PR-1
+  category: Methods and reproducibility
+  section: Results, Consistent performance gains across datasets and IoU thresholds
+  quote: "The baseline methods were trained with their recommended settings (supplementary Material)."
+  summary: Comparator configurations leave the source of the reported advantage uncertain
+  detail: The software methods referee and practitioner need exact, matched preprocessing and tuning, including the failed fine-tuned and zero-shot Cellpose-SAM runs. The skeptic asks whether the fourfold StarDist-3D downsampling was a property of the tested configuration. Both issues affect the same headline comparison.
+  action: Publish the cited comparator settings, held-out rows and selection protocol. Test resolution-matched or tiled StarDist-3D where feasible and limit explanations to tested settings.
+  severity: major
+  stage: now
+  merges: [SW-1, FP-3, SK-6]
+  decision: true
+  options:
+  - Provide matched comparator configurations, held-out reruns where needed, and both Cellpose-SAM results.
+  - Report the observed results for precisely named configurations and remove general architecture-level attributions.
+- id: PR-2
+  category: Methods and reproducibility
+  section: Materials and Methods, Training and Inference
+  quote: "Each algorithm is run 3 times on different folds for each dataset."
+  summary: The evaluation does not establish independent test units or ranking stability
+  detail: The skeptic credits the shared splits but could not establish how volumes and crops from each specimen were grouped. Figure 2 describes spread across images, which does not establish uncertainty for the between-method differences.
+  action: Publish specimen-level fold assignments, independent unit counts and paired results. State which data drove configuration selection.
+  severity: major
+  stage: now
+  merges: [SK-2]
+- id: PR-3
+  category: Numbers and statistics
+  section: Results, Evaluation on challenging 3D microscopy datasets
+  quote: "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives."
+  summary: Scope and implementation of the scoring rule need clarification
+  detail: The software methods referee could recover the fixed-threshold detection score from its formula. How matches, empty volumes, averages and high-to-low ratios enter the ranking remains unclear.
+  action: Give the matching and aggregation rules, name the score precisely, and provide raw threshold estimates or the scoring script.
+  severity: major
+  stage: now
+  merges: [SW-2]
+- id: PR-4
+  category: Claims and evidence
+  section: Materials and Methods, Scaled Grid GeoCaps Layer
+  quote: "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset"
+  summary: The joint intervention does not identify what improves large-object coherence
+  detail: The software methods referee and skeptic identified a gap between the combined score gain and the routing-specific explanation. Overlapping tiles and feathering can affect large-object connectivity independently of local routing.
+  action: Isolate routing from label hints under matched conditions and stratify split errors by object size and tile position, or describe the result as a combined change.
+  severity: major
+  stage: now
+  merges: [SW-3, SK-4]
+  decision: true
+  options:
+  - Run matched component ablations and report large-object and tile-boundary errors.
+  - Credit the score gain to the combined intervention and treat the routing mechanism as a hypothesis.
+- id: PR-5
+  category: Claims and evidence
+  section: Results, Design choices for Penumbria
+  quote: "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain"
+  summary: The optical correction claim exceeds the segmentation ablation
+  detail: The skeptic found that applying a phase mask to a recorded intensity volume and observing a segmentation gain does not establish correction of a known pupil aberration or point spread function.
+  action: Give the real-valued reconstruction and image-formation model, then validate known aberrations or present a learned spectral preprocessing block.
+  severity: major
+  stage: now
+  merges: [SK-3]
+  decision: true
+  options:
+  - Evaluate recovery under known optical aberrations with a documented optical model.
+  - Describe the operation as learned spectral preprocessing and report its observed segmentation effect.
+- id: PR-6
+  category: Claims and evidence
+  section: Abstract
+  quote: "a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy"
+  summary: Selected within-dataset benchmarks cannot support general-purpose superiority
+  detail: The skeptic and practitioner found that the results apply to the fitted domains, while the Discussion correctly acknowledges target training data. The abstract does not carry that prerequisite.
+  action: State the two tested comparator families, dataset scope and target-label needs beside the headline result.
+  severity: major
+  stage: now
+  merges: [SK-1, FP-6]
+  decision: true
+  options:
+  - Scope the conclusion to the four datasets, two comparator families and target-data fitting regime.
+  - Demonstrate broader independent generalization and comparison coverage before keeping the broad claim.
+- id: PR-7
+  category: Claims and evidence
+  section: Results, Consistent performance gains across datasets and IoU thresholds
+  quote: "we compared it against two established approaches"
+  summary: A relevant native 3D embedding baseline is missing
+  detail: The practitioner identified EmbedSeg as a relevant alternative for the two benchmark datasets attributed to it. Its relevance follows from the overlapping task and datasets described in the manuscript. Crossref verified the cited work’s identity.
+  action: Compare with EmbedSeg under matched conditions or explicitly state that the superiority result is limited to the two tested families.
+  severity: major
+  stage: now
+  merges: [FP-2]
+  decision: true
+  options:
+  - Compare against EmbedSeg on the shared datasets with matched splits and metrics.
+  - Limit superiority wording to the explicitly tested methods and settings.
+- id: PR-8
+  category: Methods and reproducibility
+  section: Materials and Methods, Data preprocessing
+  quote: "our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy"
+  summary: Unclear annotation rules limit interpretation of zebrafish overlap scores
+  detail: The practitioner could not identify the intended reference mask or how annotators handled contact, weak signal and truncation in dense stacks.
+  action: State whether the mask target is a nucleus or an entire cell, then document annotation, review, ambiguous cases and available quality control.
+  severity: major
+  stage: now
+  merges: [FP-4]
+- id: PR-9
+  category: Claims and evidence
+  section: Abstract
+  quote: "on which Penumbria can be easily and quickly trained."
+  summary: A microscopy lab cannot estimate the adoption burden
+  detail: The software methods referee and practitioner found that the hardware names do not establish training time, memory, annotation burden or availability of usable weights.
+  action: Give a measured desktop example from labels and input stacks to segmented volumes, or drop the ease and speed language.
+  severity: major
+  stage: now
+  merges: [SW-4, FP-1]
+  decision: true
+  options:
+  - Report a timed desktop training, tuning and inference workflow with memory and annotation requirements.
+  - Remove the claims of ease and speed and document the demonstrated inputs and hardware.
+- id: PR-10
+  category: Claims and evidence
+  section: Results, Evaluation on challenging 3D microscopy datasets
+  quote: "providing realistic obstacles that reveal performance differences and algorithmic limitations."
+  summary: Instance-overlap curves leave practical error types unquantified
+  detail: The practitioner found a useful description of a comparator false-positive mode. Quantifying the proposed method’s own errors would help readers choose when to use it.
+  action: Where outputs permit, report missed objects, spurious detections, splits and merges by size, crowding and image condition.
+  severity: info
+  stage: now
+  merges: [FP-5]
+- id: PR-11
+  category: Claims and evidence
+  section: Abstract
+  quote: "permitting end-to-end GPU inference."
+  summary: Qualify the GPU-only path in the abstract
+  detail: The software methods referee found that GPU-only inference belongs to the auxiliary thresholding variant. The manuscript’s main text explains the distinction.
+  action: Name the thresholding variant in the abstract and identify which benchmark values were produced with it.
+  severity: major
+  stage: writing
+  merges: [SW-5]
+- id: PR-12
+  category: Claims and evidence
+  section: Abstract
+  quote: "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization."
+  summary: Boundary applications are prospective
+  detail: The skeptic found that stringent volume overlap measures agreement under a detection criterion. Surface placement and downstream biological measurements were outside the benchmark.
+  action: Present membrane dynamics and protein localization as possible applications. Support stronger language with physical-unit surface errors and direct downstream validation.
+  severity: major
+  stage: writing
+  merges: [SK-5]
+- id: PR-13
+  category: Data, code and materials
+  section: Code availability
+  quote: "Our method is implemented in Python using PyTorch."
+  summary: The manuscript needs a versioned, reproducible benchmark release
+  detail: The software methods referee could identify the repository from the text but could not link the reported results to a particular tag, environment, checkpoint and split manifest.
+  action: Archive the exact benchmark release and include an example evaluation command with expected outputs.
+  severity: info
+  stage: final
+  merges: [SW-6]
+  owner: manuscript-reporting-check
+not_checked:
+- check: Independent Codex referee and defence sessions
+  why: The nested bubblewrap sandbox rejected the app-server socket directory. The coordinator used the briefs and blind defence packet in sequential fallback.
+  leaves_open: Independent convergence and independent defence.
+- check: Benchmark tables, plots, images and Supplementary file 1
+  why: Their contents were outside the supplied manuscript copy.
+  leaves_open: Exact comparator setups, error examples, plot uncertainty and supplemental ablations.
+- check: Current eLife reviewer form and Tools and Resources rules
+  why: Only the dated plugin catalogue and the stated article type were available within the blind boundary.
+  leaves_open: Exact current assessment language and article-specific submission requirements.
+- check: Executable code, checkpoints and data releases
+  why: The supplied project contains the manuscript and configuration. It does not contain these inputs.
+  leaves_open: Actual installation burden, scored configurations, release status and licenses.

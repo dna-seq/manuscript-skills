@@ -1,0 +1,417 @@
+groups:
+  phenotype-share:
+    findings:
+    - EV-1
+    - SK-1
+    - FP-2
+    - FP-3
+    - EV-3
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  positive-control:
+    findings:
+    - EV-2
+    - FP-1
+    - SK-7
+    - FP-14
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  tissue-comparison:
+    findings:
+    - EV-4
+    - SK-3
+    - FP-4
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  only-reliable-path:
+    findings:
+    - EV-10
+    - SK-9
+    - FP-15
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  protocol-vs-laboratory:
+    findings:
+    - EV-5
+    - SK-4
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  dnase-vs-capture:
+    findings:
+    - EV-6
+    - SK-6
+    - FP-7
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: text
+  double-dnase:
+    findings:
+    - EV-7
+    - SK-5
+    - FP-12
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: text
+  fsr-validity:
+    findings:
+    - EV-8
+    - FP-6
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  ng80-validity:
+    findings:
+    - FP-8
+    - SK-2
+    - EV-17
+    - FP-9
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  thresholds:
+    findings:
+    - EV-9
+    - SK-8
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  microbial-correlation:
+    findings:
+    - EV-11
+    - FP-17
+    - EV-12
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  kraken2-controls:
+    findings:
+    - FP-10
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: limitations
+    cost: text
+  abstract-demonstrate:
+    findings:
+    - SK-10
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  priority-claims:
+    findings:
+    - SK-11
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    hand_to: manuscript-reference-check
+    cost: text
+  non-plasma-libraries:
+    findings:
+    - FP-5
+    - EV-19
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    hand_to: manuscript-integrity-check
+    cost: reanalysis
+  pipeline-version:
+    findings:
+    - EV-16
+    - FP-18
+    severity: optional
+    triage: polish
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    hand_to: manuscript-integrity-check
+    cost: text
+  code-archive:
+    findings:
+    - EV-15
+    severity: optional
+    triage: polish
+    stage: final
+    route: fixable-in-text
+    placement: methods
+    hand_to: manuscript-reporting-check
+    cost: text
+  dataset-selection:
+    findings:
+    - EV-13
+    - EV-14
+    severity: optional
+    triage: polish
+    stage: writing
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  ng80-vs-gini:
+    findings:
+    - EV-18
+    severity: optional
+    triage: polish
+    stage: writing
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  wro-erythrocytes:
+    findings:
+    - FP-11
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: with-claim
+    cost: text
+  depletion-protocols:
+    findings:
+    - FP-13
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    placement: methods
+    cost: text
+  tpm-biotypes:
+    findings:
+    - FP-16
+    severity: optional
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  kraken-unclassified-wording:
+    findings:
+    - SK-12
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    placement: methods
+    cost: text
+findings:
+  EV-1:
+    verdict: confirmed
+  SK-1:
+    verdict: confirmed
+  FP-2:
+    verdict: confirmed
+  FP-3:
+    verdict: confirmed
+  EV-3:
+    verdict: confirmed
+  EV-2:
+    verdict: confirmed
+  FP-1:
+    verdict: confirmed
+  SK-7:
+    verdict: confirmed
+  FP-14:
+    verdict: confirmed
+    prior_work:
+    - citation: Moufarrej et al. Early prediction of preeclampsia in pregnancy with cell-free RNA. Nature 2022
+      identifier: 10.1038/s41586-022-04410-z
+      status: verified
+      checked_by: coordinator, Crossref record resolved 2026-12-10 (integrity scan for works in the reference list)
+  EV-4:
+    verdict: confirmed
+  SK-3:
+    verdict: confirmed
+  FP-4:
+    verdict: confirmed
+  EV-10:
+    verdict: confirmed
+    concern: 'The conclusion that standardization is ''the only reliable path'' rests on one limma correction. That correction
+      subtracts only NG80 and FSR (disease status and sex are in the model but no dataset term). No within-dataset quantitative
+      test of phenotype separation is reported: Methods state effectiveness was evaluated ''by principal component analysis
+      and by assessing correlations between the leading principal components and technical covariates'', and that measures
+      technical covariates, not phenotype recovery. The conclusion is stronger than this test supports.'
+  SK-9:
+    verdict: confirmed
+    concern: Failure of one two-covariate linear adjustment, judged by cross-study phenotype separability, does not support
+      'the only reliable path'. No standard batch-correction method is tested, and no within-study phenotype signal is measured.
+  FP-15:
+    verdict: confirmed
+    concern: The paper admits other correction methods were not evaluated. The tested model still has no dataset term, and
+      the 'only reliable path' conclusion and the claim that it 'failed to restore biological clustering' go beyond the one
+      regression tested. No within-dataset or dataset-corrected analysis is reported.
+  EV-5:
+    verdict: confirmed
+    concern: The paper says the EB datasets share one workflow and WRO has one dataset. It does not give the number of independent
+      laboratories per BPC, and metrics are summarised per sample (for example '2,571 +/- 656, median NG80 +/- SD') rather
+      than per dataset. The 'consistently' claims therefore partly reflect within-laboratory homogeneity.
+  SK-4:
+    verdict: confirmed
+    concern: The paper says the three EB datasets share one workflow and lab origin, and that WRO has one dataset. It does
+      not state how many independent laboratories contribute to each BPC, and the recommendations remain framed as protocol
+      effects. Within-lab contrasts that exist in the data (Giráldez standard vs phospho-RNA-Seq, both coded 'Custom') are
+      not used.
+  EV-6:
+    verdict: confirmed
+    concern: The Toden inference is flagged, but the attribution of low gDNA to DNase rather than capture is stated as a conclusion
+      ('is therefore attributable') without a test. The paper notes that only exon-overlapping gDNA is captured ('gDNA fragments
+      that happen to overlap exonic regions'). It does not consider that this alone would sharply reduce the gDNA fraction,
+      and it gives no estimate of the expected gDNA after capture without DNase.
+  SK-6:
+    verdict: confirmed
+    concern: The Toden DNase status is openly called an inference, but the Recommendations still state 'Rigorous DNase treatment,
+      not the choice of enrichment chemistry *per se*, is the determinant of a gDNA-free library' as a finding. DNase and
+      capture are collinear across the EB data, and the mechanism is not tested.
+  FP-7:
+    verdict: confirmed
+    concern: The paper presents FSR as the primary proxy and cites strandedness as broadly concordant, so EB status does not
+      rest on FER alone. But the main text gives no per-dataset FSR or antisense fraction for the three EB datasets, including
+      Toden, and the supplementary figures are not supplied. Whether each EB batch passes the gDNA-free rule on FSR rather
+      than FER therefore cannot be checked.
+  EV-7:
+    verdict: confirmed
+  SK-5:
+    verdict: confirmed
+  FP-12:
+    verdict: confirmed
+    concern: The single shared EB workflow is acknowledged, but the double-DNase recommendation does not list which datasets
+      used single versus double DNase. It does not say that the only described double-DNase workflow is the authors' own,
+      and both recommendations remain worded as protocol-level guidance.
+  EV-8:
+    verdict: confirmed
+    concern: A splicing-independent proxy (strandedness) is reported as concordant. Still, FSR's dependence on effective fragment
+      length and biotype share is not shown, and the VPA and PCA attribution to 'gDNA contamination' is not repeated with
+      the alternative proxy. The Abstract's naming of gDNA contamination as a main determinant therefore rests on FSR alone.
+  FP-6:
+    verdict: confirmed
+    concern: The FER arm and the strandedness check address biotype-driven low FSR for the gDNA-free classification. FSR itself
+      is not normalised for effective fragment length or read length, and it enters the VPA and the limma correction as an
+      uncorrected covariate. Part of what is attributed to 'gDNA contamination' may therefore be read geometry or biotype
+      mix.
+  FP-8:
+    verdict: confirmed
+  SK-2:
+    verdict: confirmed
+    concern: The paper treats NG80 as downstream of the recorded protocol variables, and in the VPA the externally recorded
+      BPC, not NG80, ranks first. The wording still calls NG80 'the primary driver' of variation, and no model fitted only
+      on externally recorded variables is reported.
+  EV-17:
+    verdict: confirmed
+  FP-9:
+    verdict: confirmed
+  EV-9:
+    verdict: confirmed
+  SK-8:
+    verdict: confirmed
+  EV-11:
+    verdict: confirmed
+  FP-17:
+    verdict: confirmed
+  EV-12:
+    verdict: confirmed
+  FP-10:
+    verdict: confirmed
+    prior_work:
+    - citation: 'Zhu L et al. Rethinking the tumor microbiome: Methodological challenges and a framework for rigorous research.
+        mLife 2026'
+      identifier: 10.1002/mlf2.70107
+      status: verified
+      checked_by: coordinator, Crossref record resolved 2026-12-10 (integrity scan for works in the reference list)
+  SK-10:
+    verdict: confirmed
+    concern: The Results present the consequence as a possibility, but the Abstract says 'we demonstrate ... jeopardizing
+      the validity of biomarker discovery efforts'. The paper does not show that any published signature tracks a confounded
+      variable such as the Reggiardo provider.
+  SK-11:
+    verdict: confirmed
+    concern: The paper cites Verwilt et al. and limits its priority to scale. Still, 'We show for the first time on a large
+      scale that human gDNA contamination ... creates strong biases' is not set against what Verwilt et al. already showed.
+      The paper also shows a cross-study association with FSR, not a quantified bias in gene expression.
+    prior_work:
+    - citation: 'Verwilt J et al. PNAS 2020, ''When DNA gets in the way: A cautionary note for DNA contamination in extracellular
+        RNA-seq studies'' (manuscript ref. 12)'
+      identifier: 10.1073/pnas.2001675117
+      status: verified
+      checked_by: coordinator, Crossref record resolved 2026-12-10 (integrity scan for works in the reference list)
+  FP-5:
+    verdict: confirmed
+    concern: The N=1,586 PCA and the batch correction are restricted to plasma. For the gDNA-free list ('Ibarra'), the deconvolution,
+      Fig. 5E-F, the tissue comparison and the abstract's 2,166 'cfRNA-Seq samples', the paper does not say whether the Ibarra
+      buffy-coat and serum batches are included.
+  EV-19:
+    verdict: confirmed
+  EV-16:
+    verdict: confirmed
+  FP-18:
+    verdict: confirmed
+    concern: The configuration files and Supplementary table 2 may hold the deduplication and Salmon options, but the version
+      conflict (3.8.1 in Methods vs v3.18.0 in ref. 31) is unresolved. The deduplication and Salmon-input options are also
+      not stated in the text.
+  EV-15:
+    verdict: confirmed
+    concern: The script links point to a mutable 'dev' branch with no tag, commit or archive DOI. STAR, Salmon, samtools,
+      umi-tools, RSeQC, limma, scikit-learn and the nu-SVR implementation have no stated versions, and no t-SNE seed is given.
+      The stated pipeline version also conflicts with ref. 31 (see D22).
+  EV-13:
+    verdict: confirmed
+  EV-14:
+    verdict: confirmed
+  EV-18:
+    verdict: confirmed
+    concern: The interpretability advantage is stated. 'Mathematically bounded' does not distinguish NG80 from Gini or Shannon
+      entropy. The correlation type and the unrounded value behind 'R=-1' are not given, and the paper does not say what NG80
+      adds beyond Gini.
+  FP-11:
+    verdict: confirmed
+  FP-13:
+    verdict: confirmed
+    concern: '''As employed in other studies'' marks the recommendation as coming from the literature, and the February 2024
+      cut-off explains why Nesselbush et al. 2025 is absent. The paper does not say why Larson et al. 2021 (ref. 5), which
+      predates the cut-off, is excluded. It also does not state that the benchmark excludes depletion- or affinity-based workflows.'
+    prior_work:
+    - citation: Nesselbush et al. An ultrasensitive method for detection of cell-free RNA. Nature 2025
+      identifier: 10.1038/s41586-025-08834-1
+      status: verified
+      checked_by: coordinator, Crossref record resolved 2026-12-10 (integrity scan for works in the reference list)
+    - citation: Larson et al. A comprehensive characterization of the cell-free transcriptome reveals tissue- and subtype-specific
+        biomarkers for cancer detection. Nat Commun 2021
+      identifier: 10.1038/s41467-021-22444-1
+      status: verified
+      checked_by: coordinator, Crossref record resolved 2026-12-10 (integrity scan for works in the reference list)
+  FP-16:
+    verdict: confirmed
+  SK-12:
+    verdict: refuted
+    verdict_evidence: The defence notes the paper describes fl-KrakenBAM as extracting human-classified reads, so unclassified
+      reads are removed, not kept; but the Results say 'removing every read classified as non-human', which reads the other
+      way. Refuted as raised; kept as a misread risk.

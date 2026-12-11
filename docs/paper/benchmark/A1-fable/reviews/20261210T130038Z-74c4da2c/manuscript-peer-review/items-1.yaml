@@ -1,0 +1,212 @@
+intro: >-
+  The 48 concerns of the three referees come down to 17 items. The fourth reader found no concern that the paper
+  already answers in full; it found 14 that the paper answers in part, and those are given in their narrower form.
+  Items 3, 12, 13, 14 and 15 are fixes in the text. The others need facts from the authors' records, a reanalysis
+  or a new experiment, each with the cheaper alternative of a narrower claim.
+findings:
+  - id: PR-1
+    summary: "The housing of the males is not reported, and it can explain part of the effect."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 2; Referee 2, major concern 2; Referee 3, major
+      concern 2). The Methods say only "The males were transferred every three days as well." Animals per plate
+      and whether males were alone, with males or with hermaphrodites appear nowhere. The paper's own reference
+      for male lifespan, Gems and Riddle 2000 (https://doi.org/10.1093/genetics/154.4.1597), says in its abstract
+      that males in single-sex groups are shorter lived and "solitary males live longer", and the allele used
+      reduces adult movement, so daf-2 males may simply escape the cost of male-male contact. The fourfold figure
+      and its reading as a gain in somatic maintenance both depend on this.
+    action: >-
+      State the housing for every group. If males were grouped, either run wild-type and daf-2 males singly (one
+      lifespan experiment of about four months for the daf-2 group) or limit the claim to grouped males and drop
+      the somatic-maintenance reading.
+    quote: "The males were transferred every three days as well."
+    category: Methods and reproducibility
+    section: Methods, Worm maintenance and Survival Analysis
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "State the housing of every group in the Methods and, if males were grouped, limit the fourfold claim to grouped males and remove the somatic-maintenance interpretation."
+      - "State the housing and add a lifespan experiment with wild-type and daf-2 males housed singly, reporting whether the fold difference holds."
+    merges: [EV-2, SK-2, FP-2]
+  - id: PR-2
+    summary: "The hermaphrodite daf-2 group, the comparator for sex, did not show the published extension."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 1; Referee 2, major concern 1; Referee 3, major
+      concern 1). The Results give "median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs
+      (14 days)" with a mean 153.1% of wild type, against the Introduction's "canonical twofold" and Kenyon et al.
+      1993 (https://doi.org/10.1038/366461a0), whose abstract reports "more than twice as long as wild type". An
+      unchanged median with a longer mean means many early deaths, which in daf-2 hermaphrodites are often progeny
+      hatching inside the mother. The male-to-hermaphrodite ratios (507% and 311%) would then measure a reproductive
+      cause of death in hermaphrodites. The integrity check of this run found the same mismatch between the
+      Introduction and the Results (its second item).
+    action: >-
+      Report the causes of death and the censored animals in the hermaphrodite groups and recompute the sex
+      comparison with reproductive deaths censored; or limit the paper to the comparison of daf-2 and wild-type
+      males and drop the ratios between the sexes.
+    quote: "median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days)"
+    category: Claims and evidence
+    section: Results, first subsection; Introduction, last paragraph
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Limit the paper's claims to daf-2 males against wild-type males, and correct the Introduction's 'canonical twofold' to the measured hermaphrodite values."
+      - "Report hermaphrodite causes of death and censoring from the existing records, recompute the comparison between the sexes with reproductive deaths censored, and keep the comparison only if it holds."
+    merges: [EV-1, SK-1, FP-1, SK-14]
+  - id: PR-3
+    summary: "Death scoring, censoring and per-replicate results are not reported."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 3; Referee 2, major concern 9; Referee 3, major
+      concern 4). The paper answers part of this: a barrier "to prevent animals from leaving the plate" was used
+      for every group, a survival-assay protocol is cited, and Figure 1 plots the three replicates separately.
+      Still open are the death criterion, how often animals were scored and whether blind, what was censored and
+      how many per group, per-replicate medians, a test with replicate in the model, and a check of proportional
+      hazards behind hazard ratios such as 0.0185. Males leave plates more than hermaphrodites, and slow daf-2 males
+      less than wild type, so the handling of lost animals can change the male curves.
+    action: >-
+      Add the scoring and censoring rules to the Methods and the censored counts and per-replicate medians to
+      Table 1 and Table 2, and report the tests with replicate in the model. This is text and a reanalysis of
+      existing records.
+    quote: "Results for statistical analyses of the pooled survival analyses are presented in"
+    category: Methods and reproducibility
+    section: Methods, Worm maintenance and Survival Analysis; Methods, Statistical analysis; Results, first subsection
+    severity: major
+    stage: now
+    merges: [EV-3, SK-10, FP-5, EV-5]
+  - id: PR-4
+    summary: "The difference between the sexes in daf-2's effect is never tested."
+    detail: >-
+      Raised by Referee 1 (major concern 4). The paper claims that sex changes the size of the daf-2 effect
+      ("establishing sex as a primary determinant of longevity potential"), and supports it with separate pairwise
+      tests and ratios of medians. An effect that is significant in each sex, or larger in one, does not show that
+      the effects differ; that needs a model with a genotype-by-sex term.
+    action: >-
+      Fit a survival model to the Figure 1 data with genotype, sex, their interaction and replicate, and report
+      the interaction with its interval; or reword the claim as two separate effects without the comparison.
+    quote: "establishing sex as a primary determinant of longevity potential"
+    category: Numbers and statistics
+    section: Introduction, last paragraph; Results, first subsection; Methods, Statistical analysis
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Reword the claim as two effects reported side by side, without stating that sex amplifies the effect."
+      - "Fit a survival model with a genotype-by-sex interaction and replicate to the Figure 1 data and report the interaction with its confidence interval."
+    merges: [EV-4]
+  - id: PR-5
+    summary: "The DAF-16 experiment has no daf-2 males of its own."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 5; Referee 2, major concern 4 and minor concern 1;
+      Referee 3, major concern 3). The paper answers part of this: the legend says openly that the daf-2 curve was
+      "appended from [figure 1](#fig1) for visual reference", and the double mutant is compared with wild-type and
+      daf-16 males of the same experiment, whose wild-type median (19 days) matches Figure 1's (18 days). Still
+      open: no daf-2 male group ran alongside, no test of daf-2 against the double mutant is reported, Figure 4 has
+      no animal numbers or repeats, and the males were produced differently (heat shock for the daf-16 lines,
+      mating for daf-2). "Strictly dependent" in the Abstract rests on a comparison across experiments. The
+      integrity check of this run raised the same point.
+    action: >-
+      Give the animals and repeats for Figure 4. Then either repeat the experiment with all four male genotypes
+      together, or say in the Results that the daf-2 group is from earlier experiments and soften "strictly" and
+      "entirely dependent".
+    quote: "appended from [figure 1](#fig1) for visual reference"
+    category: Methods and reproducibility
+    section: Figure 4 legend; Results, fourth subsection
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Keep the data, give the animals and repeats for Figure 4, state that the daf-2 group comes from earlier experiments, and soften 'strictly dependent' and 'entirely dependent'."
+      - "Repeat the lifespan with wild-type, daf-2, daf-16 and double-mutant males run together, produced the same way, and test the double mutant against daf-2 directly."
+    merges: [EV-6, SK-4, FP-4, SK-5]
+  - id: PR-6
+    summary: "Male-specific metabolism and growth are claimed, but no hermaphrodite was measured."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 6; Referee 2, major concern 5; Referee 3, major
+      concern 8). Lipid staining, body length, thrashing and peroxide survival were measured in wild-type and daf-2
+      males only, and the daf-16 experiment was done in males only. More fat and more resistance to oxidative stress
+      are known features of daf-2 hermaphrodites, as the paper's own citations say, so the data cannot show that any
+      of this is specific to males. The requirement that the other sex be measured is the referees' own
+      expectation; the journal brief they were given states no rule on it. The integrity check of this run raised
+      the same point.
+    action: >-
+      Replace "male-specific" with "in males" in the Abstract and Discussion, or add hermaphrodite groups to the
+      four assays.
+    quote: "it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth"
+    category: Claims and evidence
+    section: Abstract; Results, Figures 2 and 3; Discussion
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Replace 'male-specific' with 'in males' in the Abstract and Discussion and remove the statement that males escape a growth penalty hermaphrodites pay."
+      - "Add wild-type and daf-2 hermaphrodites to the staining, length, thrashing and peroxide assays, run with the males, and keep 'male-specific' where the sexes differ."
+    merges: [EV-8, SK-6, FP-9]
+  - id: PR-7
+    summary: "The healthspan claim rests on the first seventh of the daf-2 males' lives."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 7; Referee 2, major concern 7; Referee 3, major
+      concern 9). Thrashing was measured at days 1 and 10 and peroxide survival at day 1, in animals with a median
+      lifespan of 73.5 days. The paper the authors cite for the concept, Bansal et al. 2015
+      (https://doi.org/10.1073/pnas.1412192112), reports in its abstract that "all long-lived mutants increased the
+      proportion of time spent in a frail state", which is the outcome this design cannot see. The integrity check
+      of this run raised the same point.
+    action: >-
+      Narrow "a similar extension of healthspan" and "extreme healthy longevity" to what was measured, or follow
+      motility in daf-2 males to their median lifespan and report the share of life spent mobile.
+    quote: "These data indicate that the male *daf-2* longevity is not simply a state of protracted frailty."
+    category: Claims and evidence
+    section: Results, third subsection; Introduction, last paragraph; Abstract
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Narrow the healthspan statements in the Abstract, Introduction and Results to motility at day 10 and peroxide resistance at day 1."
+      - "Measure motility in daf-2 males at intervals up to their median lifespan and report the share of life spent mobile, beside wild type."
+    merges: [EV-9, SK-8, FP-10]
+  - id: PR-8
+    summary: "Lipid and length are compared at ages when wild-type males are dying."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 9; Referee 2, major concerns 6 and 11; Referee 3,
+      major concern 7). The differences appear at day 14 and day 20; wild-type males have a median lifespan of 18
+      to 19 days, so by then they are near death or a surviving minority, while daf-2 males are in the first
+      quarter of life. Old wild-type worms lose fat and shrink, so the same differences would appear with no gain in
+      daf-2 males at all. The text gives no comparison of daf-2 males with their own day-1 values, and the growth
+      claim ("continuous late-life somatic enlargement") rests on one age at P=0.0450 for the interaction.
+    action: >-
+      Report the change within each genotype from day 1 (a reanalysis of the existing images), compare at matched
+      fractions of lifespan where data exist, and reword "massive neutral lipid accumulation" and "continuous
+      late-life somatic enlargement" to what those comparisons show.
+    quote: "had significantly greater percentages of their body staining for ORO"
+    category: Claims and evidence
+    section: Results, second subsection; Discussion, paragraphs 3 and 4
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Reanalyse the existing images within each genotype across age, and reword the accumulation and growth claims to what the within-genotype change shows."
+      - "Add later ages for daf-2 males (for example days 30, 45 and 60) to the staining and length measurements, to support claims about accumulation and late-life growth."
+    merges: [SK-7, FP-8, EV-12, SK-12]
+  - id: PR-9
+    summary: "One reduced-function allele, on an unmatched background, carries a claim about the pathway."
+    detail: >-
+      Raised by all three referees (Referee 1, major concern 12; Referee 2, major concern 8; Referee 3, major
+      concern 5 and minor concern 1). The paper answers part of this: it names daf-2(e1370) wherever experiments
+      are described, states the temperature regime, cites this allele's effect on movement, and shows the extension
+      is lost with daf-16. Still open: the wild type came from another laboratory and the mutants from the stock
+      centre with no outcrossing reported, no second allele or daf-2 knock-down is shown, and the title, the
+      Abstract, the Figure 1 title ("Loss of *daf-2*") and "without functional DAF-2" speak of the gene and the
+      pathway. A variant in the background, or a property of this one allele that acts in males, would give the
+      same result.
+    action: >-
+      Give the outcrossing history, and either limit the title, Abstract and Discussion to daf-2(e1370) with
+      "reduced" function, or add a second allele or daf-2 RNA interference in males.
+    quote: "without functional DAF-2 requires functional DAF-16"
+    category: Claims and evidence
+    section: Results, fourth subsection; Methods, Strains; title; Abstract
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Report the outcrossing history and limit the title, Abstract and Discussion to daf-2(e1370), described as reduced DAF-2 function."
+      - "Add male lifespans for a second daf-2 allele or for daf-2 RNA interference, after outcrossing the mutants to the wild type used."
+    merges: [SK-9, FP-6, EV-17, FP-3]

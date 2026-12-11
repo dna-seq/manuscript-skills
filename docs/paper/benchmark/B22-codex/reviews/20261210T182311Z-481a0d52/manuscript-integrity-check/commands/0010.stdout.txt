@@ -1,0 +1,20 @@
+# Reporting guidelines for this study
+
+Study designs considered: report of one or a few individuals (case-report); cell, tissue or biochemical laboratory experiments (in-vitro-experiment).
+
+No journal is chosen yet, so missing items are optional advice until a journal's rule makes a guideline required.
+
+A missing item belongs under "Once you have chosen the journal" in the report, unless its absence shows missing science (an analysis, comparison, correction or method the conclusions need), which belongs under "Fix now".
+
+## Apply
+
+- **CARE 2013** (care) is a reporting guideline. It applies because of the design: report of one or a few individuals (case-report). The official text is at https://www.equator-network.org/reporting-guidelines/care/, https://doi.org/10.1136/bcr-2013-201554 and https://www.care-statement.org/checklist; its licence is recorded as “CC BY-NC-ND 3.0 (journal versions of the statement); the care-statement.org checklist page shows a CC BY-NC 4.0 badge; non-commercial use only”, checked on 2026-10-15.
+
+## Confirm the condition first
+
+- **MDAR 2021** (mdar) is a reporting guideline. It is a candidate because of the design: cell, tissue or biochemical laboratory experiments (in-vitro-experiment). It applies only if a laboratory life-science study; most useful when the venue uses MDAR or a checklist built on it. The official text is at https://doi.org/10.1073/pnas.2103238118 and https://osf.io/bj3mu/; its licence is recorded as “CC BY 4.0”, checked on 2026-10-15.
+
+## Designs without a guideline of their own
+
+- cell, tissue or biochemical laboratory experiments (in-vitro-experiment). MDAR is the cross-cutting framework for laboratory studies. Venues often ask for their own form built on it (EMBO Press, eLife); use the venue's form when it is the target.
+

@@ -1,0 +1,2 @@
+Group Service pathways can motivate follow-up without establishing its clinical effect sets severity to 'minor', which check_findings.py refuses: severity is one of blocker, major, optional, uncertain.
+Group The additional Dutch GAHT benchmark concerns a different pathway sets severity to 'minor', which check_findings.py refuses: severity is one of blocker, major, optional, uncertain.

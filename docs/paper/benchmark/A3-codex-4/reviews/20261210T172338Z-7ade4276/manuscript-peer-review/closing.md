@@ -1,0 +1,7 @@
+## What this review did not have
+
+The supplied manuscript contained captions without figure images, table bodies, supplementary files or raw scores. This prevented visual assessment, arithmetic from Table 2 and confirmation of settings said to be in the supplement. No code checkout, model weights or dataset archive could be inspected within the blind benchmark. The journal's live guidelines and reviewer form were out of scope. The three referee recommendations use the simulation scale. The fresh sessions shared one model and the CLI did not enforce the limit on reading outside each copy. Their briefs imposed that limit.
+
+The literature search returned 16 records and one query got no response. All identifiers actually cited in the panel's concerns resolved. Resolution establishes identity, and citation relevance is assessed separately. The integrity audit confirmed the routing attribution, found partial evidence for four selected source-dependent claims, and lacked primary text for two. The 2026 comparator survey was used for context, without assuming it could have been considered by the authors at posting.
+
+The defender fully answered one concern about where the 38.1% maximum came from. Its context remains worth moving closer to the abstract. Two premises needed correction, and one overlapping introductory framing objection was set aside. The retained concerns about comparator scope and StarDist's operating resolution were narrowed accordingly.

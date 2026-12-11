@@ -1,0 +1,6 @@
+{
+  "out": "reviews/20261210T182311Z-481a0d52/manuscript-integrity-check/claims-all.yaml",
+  "cited_sentences": 25,
+  "by_priority": 0,
+  "listed": 25
+}

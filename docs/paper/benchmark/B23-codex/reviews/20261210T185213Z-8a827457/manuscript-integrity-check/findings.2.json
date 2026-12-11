@@ -1,0 +1,476 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "References",
+      "section": "References",
+      "looked_in": [
+        "References, entries 1–66 (150–216)"
+      ],
+      "summary": "Restore the entire numbered bibliography.",
+      "detail": "All 66 numbered entries are empty in the supplied export. In-text numbers point to no bibliographic metadata, so readers cannot trace methods or clinical claims and registry identity and status checks cannot run across the list.",
+      "action": "Restore the authoritative bibliography and reconcile every number against the citations, then run the identity and source-support checks on that copy.",
+      "severity": "blocker",
+      "stage": "now",
+      "quote": null,
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Restore the entire numbered bibliography."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Numbers and statistics",
+      "section": "Methods, Data acquisition and processing and Construction of SRPI (77, 93, 95)",
+      "quote": "In the BLCA dataset, we randomly selected 268 samples at a ratio of 3:2 to serve as the training set.",
+      "summary": "Reconcile the training and test denominators.",
+      "detail": "The reported three-cohort total is 661 and the two external cohorts contribute 165 and 93, implying 403 BLCA cases if those populations match. The reported training count is 268 of 403 (66.5%), while a 3:2 allocation implies about 242 of 403 (60%).",
+      "action": "Report the actual counts at inclusion, feature discovery, split and endpoint evaluation and explain any change of denominator or allocation rule.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reconcile the training and test denominators."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Methods and reproducibility",
+      "section": "Results, Identification of stemness subtypes and Development and validation of the SRPI, and Methods, Unsupervised consensus clustering (23, 35, 89)",
+      "quote": "We then performed consensus clustering based on the 189 mRNAsi-related genes",
+      "summary": "Reconcile the clustering inputs and the choice of cluster count.",
+      "detail": "Methods describes clustering on 29 immune signatures and 218 differentially expressed genes, while Results names 189 stemness-index genes and later calls the 218 genes products of comparing the two clusters. Results also uses survival curves to choose two clusters, whereas Methods places survival analysis after choosing the number of clusters.",
+      "action": "Give the exact input matrix and chronological steps, document whether survival informed the choice, and label the cluster survival analysis exploratory if it helped select the clustering.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reconcile the clustering inputs and the choice of cluster count."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Methods and reproducibility",
+      "section": "Results, Development and validation of the SRPI and Methods, Construction of SRPI (35, 93)",
+      "quote": "the status of stemness subtypes was chosen as the outcome",
+      "summary": "Identify which model predicted subtype and which predicted survival.",
+      "detail": "Results describes prognostic screening with Cox and LASSO followed by a random-forest Gini screen. Methods names subtype status as the outcome after reducing to 22 genes and leaves the final LASSO endpoint unclear. The endpoint and model family determine how to interpret the nine coefficients.",
+      "action": "Map each model to its inputs, endpoint, family and retained features, and supply the nine coefficients, exact expression scale and executable scoring rule.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Identify which model predicted subtype and which predicted survival."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Methods and reproducibility",
+      "section": "Results, Development and validation of the SRPI and Methods, Data acquisition and processing (35–37, 77)",
+      "quote": "Subsequently, 268 samples from the BLCA dataset were randomly selected",
+      "summary": "Establish when evaluation data entered feature selection and preprocessing.",
+      "detail": "Results orders subtype discovery, gene filtering and collinearity filtering before the BLCA split. The manuscript also leaves unclear whether cross-platform normalization and the optimized threshold used validation expression or outcomes. The reported internal and external results are difficult to interpret as tests of a locked score without that information.",
+      "action": "Trace the samples used at each step and document the threshold objective, seed, tuning resamples and prospective application of a locked score. Re-evaluate the internal holdout if its information influenced the pipeline.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Establish when evaluation data entered feature selection and preprocessing."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Claims and evidence",
+      "section": "Results, Correlation between the SRPI and immune profiles (45)",
+      "quote": "could help select the right patients for immunotherapy.",
+      "summary": "Separate outcomes on immunotherapy from benefit attributable to immunotherapy.",
+      "detail": "TIDE and related transcriptome scores are estimates. Observed response and survival among patients given checkpoint inhibitors add evidence of association during therapy. Differential benefit requires a treatment comparison and an assessment of whether treatment effect varies with the score.",
+      "action": "Describe the two treated-cohort associations at their observed scope or support a treatment-selection claim with a suitable comparator and treatment-by-score analysis.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Separate outcomes on immunotherapy from benefit attributable to immunotherapy."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Claims and evidence",
+      "section": "Abstract and Figure 5 legend (5, 45)",
+      "quote": "were less sensitive to commonly used chemotherapeutic agents, FGFR inhibitors, and EGFR inhibitors.",
+      "summary": "Identify modeled drug sensitivity as an estimate.",
+      "detail": "Figure 5 describes estimated half-maximal inhibitory concentrations. The abstract reads as a measured response difference in patients and could affect how readers interpret the role of the drug classes.",
+      "action": "Label these differences as model-derived estimates wherever the result appears and reserve patient response claims for clinical observations.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Identify modeled drug sensitivity as an estimate."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Claims and evidence",
+      "section": "Abstract and Results, Identification of potential therapeutic agents (5, 51, 53)",
+      "quote": "dasatinib was the most promising therapeutic agent for this subgroup of patients.",
+      "summary": "Limit dasatinib evidence to screening and the models tested.",
+      "detail": "The experiments compare two different cell lines and their xenografts. Line identity and score group coincide, so different responses cannot isolate an effect of score. Figure 7's title moves from activity in models to efficacy in patients, and the draft does not establish a clinical benefit in high-score patients.",
+      "action": "Present dasatinib as a candidate nominated by the screen with activity in the tested models. Keep any score-specific or clinical treatment claim conditional on evidence designed to test it.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Limit dasatinib evidence to screening and the models tested."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Claims and evidence",
+      "section": "Results, Identification of potential therapeutic agents (53)",
+      "quote": "indicating a higher likelihood of benefitting from dasatinib for BC patients in Asia.",
+      "summary": "Remove the population-specific treatment inference from SRC expression.",
+      "detail": "The stated evidence is a comparison of expression by race labels. An expression difference alone cannot establish response, and the text moves from a cohort race category to patients in a geographic region.",
+      "action": "Report the measured expression comparison with group definitions, sample sizes and uncertainty and keep any population claim within those observations.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Remove the population-specific treatment inference from SRC expression."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Methods and reproducibility",
+      "section": "Results, Identification of potential therapeutic agents and Methods, Drug sensitivity analysis (49, 115)",
+      "quote": "higher AUC values indicate lower sensitivity to treatment.",
+      "summary": "Specify the drug-response scale and screen direction.",
+      "detail": "Methods names both IC50 and dose–response area under the curve as inputs and outcomes without a resource-by-resource mapping. Results selects lower estimated area in high-score cases using a positive log fold change without defining its numerator. A reversed contrast or response convention changes which drugs pass.",
+      "action": "Give each resource's source response metric, transformation, model output and direction. Define the log fold-change contrast and justify the resource-specific thresholds, then show candidate inclusion under reasonable alternatives.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Specify the drug-response scale and screen direction."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Numbers and statistics",
+      "section": "Figure 7 legend and Methods, Statistical analysis (53, 123–139)",
+      "quote": "Tumor volume was measured every week",
+      "summary": "Report the experimental units and effect estimates for Figure 7.",
+      "detail": "The experiments do not specify independent repeats, mice per arm, exclusions or tumor-volume analysis over time. The reported generic comparison tests do not tell readers whether repeated measurements within a mouse or wells within a run were handled at the correct level.",
+      "action": "Supply replicate counts and individual measurements by model and treatment. Report effect estimates and intervals and specify the test and experimental unit for each panel, including the longitudinal model or prespecified mouse-level endpoint for tumor volume.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Report the experimental units and effect estimates for Figure 7."
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Numbers and statistics",
+      "section": "Methods, Statistical analysis and Results, genomic and immune profiles (29, 45, 139)",
+      "quote": "A two-tailed *p* value of <0.05 was considered statistically significant.",
+      "summary": "Identify comparison families and control multiplicity.",
+      "detail": "The draft gives a false discovery rate criterion for differential expression but no clear adjustment for the many mutation, pathway, immune gene and drug comparisons. A nominal TP53 p value of 0.045 is sensitive to the definition of its comparison family.",
+      "action": "Identify prespecified and exploratory comparisons, give denominators and adjusted values by family where appropriate, and report effect sizes with uncertainty.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Identify comparison families and control multiplicity."
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Reporting and availability",
+      "section": "Results, Development and validation of the SRPI and Methods, Statistical analysis (37, 139)",
+      "quote": "the SRPI was well-performed and stable in predicting survival",
+      "summary": "Report absolute prognostic performance and incremental value.",
+      "detail": "Training areas under the curve are reported without intervals. External hazard ratios provide evidence of risk separation, while the text omits validation discrimination estimates, calibration and age-plus-stage comparison on the same cohorts. The adjusted hazard ratio tests an association and cannot establish the added predictive performance.",
+      "action": "Report analysis counts, events, follow-up, time-dependent discrimination with intervals, calibration at the claimed horizons and performance relative to a locked clinical baseline.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Report absolute prognostic performance and incremental value."
+        }
+      ]
+    },
+    {
+      "id": "IC-14",
+      "category": "Figures and tables",
+      "section": "Figure 5 legend (45)",
+      "quote": "Kaplan–Meier curve for overall survival (**h**) and progression-free survival (**i**) of the low-risk group and high-risk group in IMvigor210 cohort",
+      "summary": "Confirm the survival cohort labels in Figure 5.",
+      "detail": "Panel f already names IMvigor210 overall survival, and panels g–i follow a GSE176307 response comparison. With no figures or source data available, the repeated cohort attribution could be correct or a caption error.",
+      "action": "Match each cohort, endpoint and sample count against its plotting source and caption.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Confirm the survival cohort labels in Figure 5."
+        }
+      ]
+    },
+    {
+      "id": "IC-15",
+      "category": "Methods and reproducibility",
+      "section": "Results, Correlation between the SRPI and immune profiles and Methods, Analysis of TIME and immune infiltration (45, 101)",
+      "quote": "CIBERSORT, TIMER, quanTIseq, xCELL, mMCP, TIP",
+      "summary": "Reconcile the immune deconvolution methods and the purity metric.",
+      "detail": "Results lists TIP while Methods lists EPIC and does not mention TIP. Methods also describes the combined ESTIMATE score as tumor purity, whereas Results lists lower ESTIMATE score and higher purity separately.",
+      "action": "Identify the algorithms and versions used in each panel and distinguish the combined score from the transformation used to estimate purity.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Reconcile the immune deconvolution methods and the purity metric."
+        }
+      ]
+    },
+    {
+      "id": "IC-16",
+      "category": "Writing and clarity",
+      "section": "Discussion, limitations (69)",
+      "quote": "the SRPI should be further validated in a cohort contains more African Americans and Asians.",
+      "summary": "State the consequences of the acknowledged validation limits.",
+      "detail": "The limitations list larger and more representative cohorts, further immunotherapy studies and additional preclinical models without specifying what stays uncertain for readers. These limits affect the precision and transferability of risk estimates, the ability to infer treatment benefit and the range of models to which drug responses generalize.",
+      "action": "Give each limitation a consequence and distinguish mechanistic follow-up on the nine genes from evidence needed for use of the score.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "State the consequences of the acknowledged validation limits."
+        }
+      ]
+    },
+    {
+      "id": "IC-17",
+      "category": "Reporting and availability",
+      "section": "Reporting summary, Supplementary information and declarations (141–149)",
+      "looked_in": [
+        "Methods",
+        "Reporting summary",
+        "Supplementary information",
+        "end matter"
+      ],
+      "summary": "Assemble the source data, code and final declarations.",
+      "detail": "The manuscript points to supporting materials without supplying them, and dataset mentions do not provide a complete analysis archive. The supplied copy has no dedicated data or code availability, competing interests, funding or contribution statements.",
+      "action": "Attach figures, source data, supplements and the reporting summary, and supply the data and code statements and relevant declarations after checking current journal instructions.",
+      "severity": "major",
+      "stage": "final",
+      "quote": null,
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Assemble the source data, code and final declarations."
+        }
+      ]
+    },
+    {
+      "id": "IC-18",
+      "category": "Misplaced detail",
+      "section": "Discussion, candidate biomarkers (65)",
+      "quote": "patients with lower expression of CXCL13 or CXCL9 have a higher risk score of SRPI and a worse prognosis in IMvigor210 cohort.",
+      "summary": "Move the outcome analysis of two score genes from Discussion to Results.",
+      "detail": "The cohort-specific gene and prognosis observation first appears amid literature interpretation. The association of a component gene with the score partly follows from construction and its outcome association needs its own analysis and uncertainty.",
+      "action": "Place the cohort result and its figure or supporting table in Results and keep its interpretation in Discussion.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Move the outcome analysis of two score genes from Discussion to Results."
+        }
+      ]
+    },
+    {
+      "id": "IC-19",
+      "category": "Claims and evidence",
+      "section": "Discussion, candidate biomarkers (65)",
+      "quote": "which are easily detected clinically and therefore ideal biomarkers.",
+      "summary": "Distinguish tissue RNA scoring from a clinical protein assay.",
+      "detail": "The score uses transcript expression. Protein secretion or detectability does not establish that a protein assay reproduces the score or is ready for clinical use.",
+      "action": "Describe clinical assay feasibility as a question for validation and identify the analyte and specimen used for this study.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Distinguish tissue RNA scoring from a clinical protein assay."
+        }
+      ]
+    },
+    {
+      "id": "IC-20",
+      "category": "Claims and evidence",
+      "section": "Discussion, interpretation of subtypes (59)",
+      "quote": "resulting in different survival outcomes.",
+      "summary": "Report subtype associations without assigning a cause for survival.",
+      "detail": "Retrospective differences in inferred immunity and genomic alterations accompany survival differences. Stage, grade and composition differ between subtypes and the analysis does not identify a causal pathway to survival.",
+      "action": "Describe co-occurring molecular and survival patterns and make the proposed mechanism a hypothesis.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Report subtype associations without assigning a cause for survival."
+        }
+      ]
+    },
+    {
+      "id": "IC-21",
+      "category": "Claims and evidence",
+      "section": "Results, Identification of potential therapeutic agents (53)",
+      "quote": "a phase II trial demonstrated the safety and effectiveness of dasatinib",
+      "summary": "Substantiate the pivotal claim about phase II efficacy.",
+      "detail": "Reference 30 is blank. The phase II study identified from the description set feasibility as its primary endpoint, which 15 of 23 evaluable patients met. Its authors report target engagement and conclude that clinical benefit from single-agent inhibition in unselected patients is unlikely.",
+      "action": "Confirm that Hahn and colleagues is the intended reference and describe the feasibility and biological findings at their measured scope. [Phase II study](https://doi.org/10.1016/j.urolonc.2015.08.005)",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Substantiate the pivotal claim about phase II efficacy."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Abstract study-design sentences flagged as unsupported results.",
+      "why": "The cluster derivation and score procedures are described in the body. The separate input inconsistency and treatment extrapolation are substantive."
+    },
+    {
+      "summary": "Generic stock-phrase counts and word-level novelty signals.",
+      "why": "Frequency alone does not affect validity. Calibrate concrete claims where the evidence falls short."
+    },
+    {
+      "summary": "Draft hygiene found no urgent hidden prompt or secret.",
+      "why": "The supplied source was scanned. Final rendered upload files were unavailable."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Full reference identity, status and support.",
+      "why": "The 66 numbered entries contain no metadata and no separate bibliography was supplied.",
+      "leaves_open": "Most cited claims and the cited works' exact identities."
+    },
+    {
+      "check": "Data and code access and computational recurrence.",
+      "why": "The availability script ran offline under the source constraints and no local pipeline or data files were supplied.",
+      "leaves_open": "Whether inputs can be obtained, scoring reproduced and the candidate data identifiers confirmed."
+    },
+    {
+      "check": "Journal-specific requirements and final upload hygiene.",
+      "why": "The catalogue has no entry for the journal and live pages were excluded. The submission package was absent.",
+      "leaves_open": "Current limits, required statements and reporting files, and final figure and document metadata."
+    },
+    {
+      "check": "Numerical agreement with figures, tables and results files.",
+      "why": "Figures, their underlying values, and supplements were absent. The numeric scanner found no testable numeric statements in its supported patterns.",
+      "leaves_open": "Panel-level counts, effect sizes and test replication."
+    }
+  ],
+  "changes": [],
+  "answers": [
+    {
+      "id": "PR-18",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "IC-2"
+      ]
+    },
+    {
+      "id": "PR-19",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "IC-14"
+      ]
+    },
+    {
+      "id": "PR-22",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "IC-21"
+      ]
+    }
+  ]
+}

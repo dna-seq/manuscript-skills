@@ -1073,3 +1073,150 @@ findings:
   strength: git history, counted by docs/paper/measure.py
   about: development pace
   was: measure
+- id: F64
+  statement: On the open-review paper A3 (a 3D segmentation tool), the Claude run matched 8 of the 21 referee items in full,
+    4 in part and missed 9 (of the 12 major items 6 full, 3 partly, 3 missed); two Codex runs gave 9, 6, 6 (one agent reading
+    as each seat) and 6, 9, 6 (independent seats).
+  numbers:
+  - value: '21'
+    file: docs/paper/benchmark/A3/score.md
+    key: referee items (21 items)
+  - value: '8'
+    file: docs/paper/benchmark/A3/score.md
+    key: full (8 full, 4 partly, 9 missed)
+  - value: '4'
+    file: docs/paper/benchmark/A3/score.md
+    key: partly (8 full, 4 partly, 9 missed)
+  - value: '9'
+    file: docs/paper/benchmark/A3/score.md
+    key: missed (8 full, 4 partly, 9 missed)
+  - value: '12'
+    file: docs/paper/benchmark/A3/score.md
+    key: major items (Of the 12 major items, 6 full, 3 partly, 3 missed)
+  - value: '6'
+    file: docs/paper/benchmark/A3-codex/score.md
+    key: Codex one agent in turn (9 full, 6 partly, 6 missed)
+  - value: '9'
+    file: docs/paper/benchmark/A3-codex-4/score.md
+    key: Codex independent seats (6 full, 9 partly, 6 missed)
+  strength: One paper; scored by the lead (Claude), who chose the paper and is not blind to the run; items split by that
+    judge; no second judge; the three runs differ in plugin version and panel as well as model.
+  about: benchmark, open review
+  was: benchmark A3
+- id: F65
+  statement: On the open-review paper A1 (daf-2 males), the unfinished Opus run's raw referee seats matched 12 of 20 referee
+    items in full, 5 in part and missed 3; a finished Fable 5.2 run with the reference check matched 18 in full, 1 in part
+    and missed 1.
+  numbers:
+  - value: '20'
+    file: docs/paper/benchmark/A1/score.md
+    key: referee items (20 items)
+  - value: '12'
+    file: docs/paper/benchmark/A1/score.md
+    key: full (12 full, 5 partly, 3 missed)
+  - value: '5'
+    file: docs/paper/benchmark/A1/score.md
+    key: partly (12 full, 5 partly, 3 missed)
+  - value: '3'
+    file: docs/paper/benchmark/A1/score.md
+    key: missed (12 full, 5 partly, 3 missed)
+  - value: '18'
+    file: docs/paper/benchmark/A1-fable/score.md
+    key: Fable full (18 full, 1 partly, 1 missed)
+  - value: '5.2'
+    file: docs/paper/benchmark/A1-fable/score.md
+    key: model (Fable 5.2)
+  strength: One paper, one judge (the lead) not blind to the run; the Opus run was stopped by the host's safety classifier
+    and is scored from raw seat findings; the two runs differ in model, panel and stages.
+  about: benchmark, open review
+  was: benchmark A1
+- id: F66
+  statement: On two more open-review papers the Claude Opus 5.5 run matched 11 of 14 referee items in full, 2 in part and
+    missed 1 (A4, plasma cfRNA-Seq workflows), and 14 of 19 in full, 5 in part and missed none (A5, a tumour database).
+  numbers:
+  - value: '14'
+    file: docs/paper/benchmark/A4/score.md
+    key: referee items (14 items)
+  - value: '11'
+    file: docs/paper/benchmark/A4/score.md
+    key: full (11 full, 2 partly, 1 missed)
+  - value: '2'
+    file: docs/paper/benchmark/A4/score.md
+    key: partly (11 full, 2 partly, 1 missed)
+  - value: '1'
+    file: docs/paper/benchmark/A4/score.md
+    key: missed (11 full, 2 partly, 1 missed)
+  - value: '5.5'
+    file: docs/paper/benchmark/A4/score.md
+    key: model (Claude Opus 5.5)
+  - value: '19'
+    file: docs/paper/benchmark/A5/score.md
+    key: 'referee items (19 items, 14 full, 5 partly, 0 missed)'
+  - value: '0'
+    file: docs/paper/benchmark/A5/score.md
+    key: 'missed (19 items, 14 full, 5 partly, 0 missed)'
+  strength: Two papers, one judge (the lead) not blind to the runs; the A5 run lost three seats to a usage limit and ran
+    them again.
+  about: benchmark, open review
+  was: benchmark A4, A5
+- id: F67
+  statement: Sorted by what catching them would take, the A3 run's 9 misses were 3 taste, 4 field knowledge and 2 gaps in
+    the checks; A1's 9 missed or partial items were 2 taste, 4 field knowledge and 3 gaps; A4's 3 were all gaps; A5's 5
+    partial items were 1 taste, 1 field knowledge and 2 gaps covering 3 items.
+  numbers:
+  - value: '3'
+    file: docs/paper/benchmark/A3/misses.md
+    key: A3 taste (9 misses, 3 taste, 4 field knowledge, 2 gaps)
+  - value: '4'
+    file: docs/paper/benchmark/A3/misses.md
+    key: A3 field knowledge
+  - value: '2'
+    file: docs/paper/benchmark/A3/misses.md
+    key: A3 gaps
+  - value: '9'
+    file: docs/paper/benchmark/A1/misses.md
+    key: A1 items (9 items, 2 taste, 4 field knowledge, 3 gaps)
+  - value: '3'
+    file: docs/paper/benchmark/A4/misses.md
+    key: A4 items, all gaps
+  - value: '5'
+    file: docs/paper/benchmark/A5/misses.md
+    key: A5 partial items (1 taste, 1 field knowledge, 2 gaps (3 items))
+  strength: The judge's own sorting of each miss against the referee's words; one judge, not blind; the gaps found were
+    written into the referee seats afterwards, so later runs are not on the same plugin.
+  about: benchmark, misses
+  was: benchmark misses
+- id: F68
+  statement: On four retracted papers read as published with every mark of the retraction removed, the run raised all 6
+    of B1's retraction reasons in full, both of B21's, both of B22's on Codex and on Fable 5.2, and B23's one reason (no
+    documentary evidence of ethical approval) in part.
+  numbers:
+  - value: '6'
+    file: docs/paper/benchmark/B1/score.md
+    key: B1 reasons (6 of 6 reasons, all full)
+  - value: '2'
+    file: docs/paper/benchmark/B21-codex/score.md
+    key: B21 reasons (2 of 2 reasons, full)
+  - value: '2'
+    file: docs/paper/benchmark/B22-codex/score.md
+    key: B22 Codex (2 of 2 reasons, full)
+  - value: '2'
+    file: docs/paper/benchmark/B22-fable/score.md
+    key: B22 Fable (2 of 2 reasons on both models)
+  - value: '1'
+    file: docs/paper/benchmark/B23-codex/score.md
+    key: B23 (1 reason, partly)
+  strength: Four papers, one judge (the lead) not blind; B1 on Claude Opus, the others on Codex (B22 also on Fable); three
+    of the four retractions are for ethics or consent, read from statements in the text; none for image or data
+    manipulation.
+  about: benchmark, retractions
+  was: benchmark B1, B21, B22, B23
+- id: F69
+  statement: Every run's agent wrote what it knew of the paper before reading it; none recalled the paper's reviews,
+    assessment or retraction, two knew only the field's background and one (B1) had a vague, unreliable sense that some
+    paper of the first author was later corrected or retracted; no paper the model surely knows was run as a control.
+  numbers: []
+  strength: Self-report by the model under test, written before the run; a model may not know what it knows; the
+    resisted-but-useful candidates, all surely known, were not run.
+  about: benchmark, contamination
+  was: benchmark contamination notes

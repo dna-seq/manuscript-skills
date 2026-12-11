@@ -1,0 +1,12 @@
+{
+  "workspace": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/skeptic",
+  "brief": "reviews/20261210T193502Z-c5535413/manuscript-reference-check/briefs/skeptic.md",
+  "claims": [
+    "C6"
+  ],
+  "confirm": 1,
+  "search_again": 0,
+  "skipped": [],
+  "start": "uv run --script ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.82.0/skills/manuscript-other-models/scripts/models.py run HOST_CLI --workspace reviews/20261210T193502Z-c5535413/manuscript-reference-check/skeptic --brief reviews/20261210T193502Z-c5535413/manuscript-reference-check/briefs/skeptic.md --model MODEL --expect skeptic.json",
+  "register": "runs.py add RUN --skill manuscript-reference-check --role brief --file reviews/20261210T193502Z-c5535413/manuscript-reference-check/briefs/skeptic.md; after the seat: runs.py add RUN --skill manuscript-reference-check --role seat --seat skeptic --isolation fresh-agent --file reviews/20261210T193502Z-c5535413/manuscript-reference-check/skeptic/skeptic.json"
+}

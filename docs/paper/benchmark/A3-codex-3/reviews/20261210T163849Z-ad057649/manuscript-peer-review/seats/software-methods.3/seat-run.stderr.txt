@@ -1,0 +1,2 @@
+2026-12-10T16:44:23.199111Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/manuscript-seat-6wwopx3w/workspace/venue.md:
+Impossible line for read check

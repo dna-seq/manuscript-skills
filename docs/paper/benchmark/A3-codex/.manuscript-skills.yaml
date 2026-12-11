@@ -1,0 +1,6 @@
+# Manuscript Skills: choices for this manuscript project.
+schema_version: 1
+manuscripts:
+- paper.md
+code_roots: null
+output_dir: reviews

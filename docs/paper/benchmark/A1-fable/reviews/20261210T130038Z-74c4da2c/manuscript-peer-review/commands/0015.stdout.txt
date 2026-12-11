@@ -1,0 +1,16 @@
+{
+  "adjudicated": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/defence-ids.json",
+  "defence_file": "docs/paper/benchmark/A1-fable/reviews/20261210T130038Z-74c4da2c/manuscript-peer-review/defender/defence.json",
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 14,
+    "not answered": 34
+  }
+}

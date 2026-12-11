@@ -1,0 +1,9 @@
+Table 3 (GnRHa and GAHT, sum numerators and denominators): [(135, 1258), (783, 1171)]
+Table 2 totals: 135 783 GnRHa weighted mean: 12.555555555555555 GAHT under 16: 64 GAHT 18+: 469
+Pearson chi square 22.866281020791966 p 1.7367195479948359e-06
+Pearson chi square 18.208973042910653 p 1.979440599061623e-05
+Pearson chi square 84.30138984727395 p 4.248164376476544e-20
+Age-eligible continuation 0.9504950495049505 0.9702970297029703 all initial recipients observed continuation 0.725925925925926
+Known outside-only starts if mutually exclusive 16 40
+Cumulative deaths 0.008744038155802861 recorded stops among all GAHT, and among AFAB GAHT 0.022988505747126436 0.031578947368421054
+Mastectomy outside 0.32840236686390534 sum of reported location percentages 33.0

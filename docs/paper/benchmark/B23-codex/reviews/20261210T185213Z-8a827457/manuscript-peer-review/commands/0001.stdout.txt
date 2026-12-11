@@ -1,0 +1,51 @@
+{
+  "seats": [
+    {
+      "seat": "evidence-statistics",
+      "workspace": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/seats/evidence-statistics",
+      "brief": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/briefs/evidence-statistics.md",
+      "modules": [
+        "human-data-and-clinical",
+        "genomics"
+      ],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "domain-questions.md"
+      ]
+    },
+    {
+      "seat": "skeptic",
+      "workspace": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/seats/skeptic",
+      "brief": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/briefs/skeptic.md",
+      "modules": [
+        "human-data-and-clinical"
+      ],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "domain-questions.md"
+      ]
+    },
+    {
+      "seat": "practitioner",
+      "workspace": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/seats/practitioner",
+      "brief": "reviews/20261210T185213Z-8a827457/manuscript-peer-review/briefs/practitioner.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "literature.md"
+      ]
+    }
+  ],
+  "figures": 0,
+  "left_out": {},
+  "warnings": []
+}

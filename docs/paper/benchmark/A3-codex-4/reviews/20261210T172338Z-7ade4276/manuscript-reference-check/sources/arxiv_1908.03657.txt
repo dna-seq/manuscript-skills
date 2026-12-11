@@ -1,0 +1,2432 @@
+
+
+
+Cosmological perturbations and dynamical analysis for interacting quintessence
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+
+arXiv:1908.03657v3 [gr-qc] 21 Oct 2019
+
+
+
+
+
+
+
+
+∎
+
+
+11
+ 1
+ 
+ 
+ 
+ ricardo.landim@tum.de
+
+Cosmological perturbations and dynamical analysis for interacting quintessence
+
+Journal: Eur. Phys. J. C
+
+
+
+Ricardo G. Landime1,addr1
+
+Affiliation: Physik Department T70, James-Franck-Strasse,
+Technische Universität München, 85748 Garching, Germany
+
+
+
+Received: date / Accepted: date
+
+
+
+
+Abstract
+
+ 
+
+We present the dynamical analysis for interacting quintessence, considering linear cosmological perturbations. Matter perturbations improve the background analysis and viable critical points describing the transition of the three cosmological eras are found. The stability of those fixed points are similar to previous studies in the literature, for both coupled and uncoupled cases, leading to a late-time attractor.
+
+ 
+
+
+
+
+
+1 Introduction
+
+
+
+
+
+Observations of Type IA Supernova indicate that the Universe undergoes an accelerated expansion [1, 2], which is dominant today (∼\sim 68%) [3]. Ordinary matter represents only 5%5\% of the energy content of the Universe, and the remaining 27%27\% is the still unknown dark matter (DM). The nature of the dark sector is one of the biggest challenges in the modern cosmology, whose plethora of dark energy (DE) candidates include scalar fields
+[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+vector fields
+[15, 16, 17, 18, 19, 20, 21],
+holographic dark energy
+[22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
+models of false vacuum decay
+[39, 40, 41, 42, 43, 44, 45],
+modifications of gravity and different kinds of cosmological fluids
+[46, 47, 48]. In addition, the two
+components of the dark sector may interact with each other
+[49, 50, 51, 52, 53, 54, 55, 48, 25, 26, 27, 28, 56, 57, 58, 59, 60, 61, 62, 63, 43, 64, 65, 66, 67, 68, 69],
+since their densities are comparable and the interaction can eventually
+alleviate the coincidence problem [70, 71].
+
+
+
+
+
+
+When a scalar field is in the presence of a barotropic fluid the relevant evolution equations can be converted into an autonomous system and the asymptotic states of the cosmological models can be analysed. Such approach is well-known, at the background level,
+for uncoupled dark energy (quintessence, tachyon field and phantom field for instance [72, 73, 74, 75, 76]) and coupled dark energy [50, 55, 77, 78, 79, 80, 81, 82, 21, 61]. On the other hand, cosmological perturbations were only studied using dynamical analysis for Λ\LambdaCDM [83, 84] and quintessence [84]. The role of cosmological perturbations in uncoupled and coupled quintessence (with diverse forms of interactions between the dark sector) has been investigated in several works [85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96], whose aim is to constrain the free parameters of the model using sets of observations. Results from dynamical analysis are also usually employed in such works, as in [97], for instance. Therefore, it is interesting to improve the background analysis in order to understand whether the fixed points are viable to describe each one of the cosmological eras of the Universe or not. This can be done if one takes cosmological perturbations into account. In this paper we go in this direction, analysing interacting quintessence with cosmological perturbations, in the light of dynamical systems theory. Our findings mostly agree with previous results in the literature, where it was used only background equations, for coupled (and uncoupled) quintessence, including the stability of the fixed points. One of those critical points, however, no longer can describe a DE-dominated Universe, when one uses cosmological perturbations.
+
+
+
+
+
+
+The rest of the paper is organized as follows. In Sect. 2 we present the basics of the interacting DE and the dynamical analysis theory. In Sect. 3 we present the dynamics of the canonical scalar field, with the correspondent equations for the background and for linear perturbations. We use the dynamical system theory in Sect. 4 to study interacting quintessence at cosmological perturbation level, analysing the critical points and their stabilities. Section 5 is reserved for conclusions. We use Planck units (ℏ=c=Mp​l=1\hbar=c=M_{pl}=1) throughout the text.
+
+
+
+
+
+
+
+
+2 Interacting dark energy and dynamical analysis
+
+
+
+
+
+We will consider that DE is described by single real scalar field (quintessence) with energy density ρϕ\rho_{\phi} and pressure pϕp_{\phi}, whose equation of state is wϕ=pϕ/ρϕw_{\phi}=p_{\phi}/\rho_{\phi}. DE is interacting with DM through a transfer of energy-momentum between them, such that that total energy-momentum is conserved. In the flat Friedmann–Lamaître–Robertson–Walker (FLRW) background with a scale factor aa, the continuity equations for both components and for radiation are
+
+
+
+
+
+
+
+ρ˙ϕ+3​H​(ρϕ+pϕ)\displaystyle\dot{\rho}_{\phi}+3H(\rho_{\phi}+p_{\phi})
+=−𝒬,\displaystyle=-\mathcal{Q}\,,
+
+
+
+
+
+
+ρ˙m+3​H​ρm\displaystyle\dot{\rho}_{m}+3H\rho_{m}
+=𝒬,\displaystyle=\mathcal{Q}\,,
+
+
+
+
+
+
+ρ˙r+4​H​ρr\displaystyle\dot{\rho}_{r}+4H\rho_{r}
+=0,\displaystyle=0\,,
+
+
+(1)
+
+
+
+
+respectively, where H=a˙/aH=\dot{a}/a is the Hubble rate, 𝒬\mathcal{Q} is the coupling between DM and DE and the dot is a derivative with respect to the cosmic time. A positive 𝒬\mathcal{Q} corresponds to DE being transformed into DM, while negative 𝒬\mathcal{Q} means the transformation in the opposite direction. In principle, the coupling can depend upon several variables 𝒬=𝒬⁡(ρm,ρϕCLOSE,\mathcal{Q}=\mathcal{Q}(\rho_{m},\rho_{\phi}, OPENϕ˙,H,t,…)\dot{\phi},H,t,\dots), thus we assume here the first form used in the literature 𝒬=Q​ρm​ϕ˙\mathcal{Q}=Q\rho_{m}\dot{\phi} [49, 50], where QQ is a positive constant (a negative constant would give similar results). A coupling of the form Q​ρϕ​ϕ˙Q\rho_{\phi}\dot{\phi} would have no cosmological perturbations, because as we will point out later, DE is expected not to cluster at sub-horizon scales [98]. On the other hand, a coupling Q⁡(ρϕ+ρm)​ϕ˙Q(\rho_{\phi}+\rho_{m})\dot{\phi} was shown not to be viable to describe all three cosmological eras [61].
+
+
+
+
+
+
+To deal with the dynamics of the system, we will define dimensionless variables. The new variables are going to characterize a system of differential equations in the form
+
+
+
+
+
+
+
+X′=f⁡[X],X^{\prime}=f[X]\,,
+
+(2)
+
+
+
+
+where XX is a column vector of dimensionless variables and the prime is the derivative with respect to log⁡a\log a, where we set the present scale factor a0a_{0} to be one. The critical points XcX_{c} are those ones that satisfy X′=0X^{\prime}=0. In order to study stability of the fixed points, we consider linear perturbations YY around them, thus X=Xc+YX=X_{c}+Y. At the critical point the perturbations YY satisfy the following equation
+
+
+
+
+
+
+
+Y′=𝒥​Y,Y^{\prime}=\mathcal{J}Y\,,
+
+(3)
+
+
+
+
+where 𝒥\mathcal{J} is the Jacobian matrix. The eigenvalues of 𝒥\mathcal{J} determine if the critical points are stable (if all eigenvalues are negative), unstable (if all eigenvalues are positive) or saddle points (if at least one eigenvalue is positive and the others are negative, or vice-versa).
+
+
+
+
+
+
+
+
+3 Quintessence field dynamics
+
+
+
+
+
+The real canonical scalar field ϕ\phi is described by the Lagrangian
+
+
+
+
+
+
+
+ℒ=−−g​(12​∂μϕ​∂μϕ+V⁡(ϕ)),\mathcal{L}=-\sqrt{-g}\left(\frac{1}{2}\partial^{\mu}\phi\partial_{\mu}\phi+V(\phi)\right)\,,
+
+(4)
+
+
+
+
+
+
+
+
+where V⁡(ϕ)=V0​e−λ​ϕV(\phi)=V_{0}e^{-\lambda\phi} is the potential and V0V_{0} and λ>0\lambda>0 are constants. A negative λ\lambda is obtained if the field is replaced by ϕ→−ϕ\phi\rightarrow-\phi, thus we may restrict our attention to a positive λ\lambda. For a homogeneous field ϕ≡ϕ⁡(t)\phi\equiv\phi(t) in an expanding Universe with FLRW metric and scale factor a≡a⁡(t)a\equiv a(t), the equation of motion becomes
+
+
+
+
+
+
+
+ϕ¨+3​H​ϕ˙+V′​(ϕ)=−Q​ρm.\ddot{\phi}+3H\dot{\phi}+V^{\prime}(\phi)=-Q\rho_{m}\,.
+
+(5)
+
+
+
+
+In the presence of matter and radiation, the Friedmann equations are
+
+
+
+
+
+
+
+H2=13​(ϕ˙22+V⁡(ϕ)+ρm+ρr),H^{2}=\frac{1}{3}\left(\frac{\dot{\phi}^{2}}{2}+V(\phi)+\rho_{m}+\rho_{r}\right)\,,
+
+(6)
+
+
+
+
+
+
+
+
+
+
+
+
+
+H˙=−12​(ϕ˙2+ρm+43​ρr),\dot{H}=-\frac{1}{2}\left(\dot{\phi}^{2}+\rho_{m}+\frac{4}{3}\rho_{r}\right)\,,
+
+(7)
+
+
+
+
+
+
+
+
+and the equation of state becomes
+
+
+
+
+
+
+
+wϕ=pϕρϕ=ϕ˙2−2​V​(ϕ)ϕ˙2+2​V​(ϕ).w_{\phi}=\frac{p_{\phi}}{\rho_{\phi}}=\frac{\dot{\phi}^{2}-2V(\phi)}{\dot{\phi}^{2}+2V(\phi)}\,.
+
+(8)
+
+
+
+
+Cosmological perturbations are the roots of structure formation, and they are reached perturbing the energy-momentum tensor and the metric. It is convenient to work in the conformal (Newtonian) gauge, where the density perturbation δ≡δ​ρ/ρ\delta\equiv\delta\rho/\rho and the
+divergence of the velocity perturbation in Fourier space θ≡a−1​i​kj​δ​uj\theta\equiv a^{-1}ik^{j}\delta u_{j} obey the following equations for a general interacting DE model [60]
+
+
+
+
+
+
+
+δ˙+[3​H​(cs2−w)−𝒬ρ]​δ+(1+w)​(θ−3​ϕ˙)=−δ​𝒬ρ,\displaystyle\dot{\delta}+\Big[3H(c^{2}_{s}-w)-\frac{\mathcal{Q}}{\rho}\Big]\delta+(1+w)(\theta-3\dot{\phi})=-\frac{\delta\mathcal{Q}}{\rho}\,,
+
+
+
+
+
+θ˙+[H⁡(1−3​w)−𝒬ρ+w˙1+w]​θ−k2​ϕ−cs21+w​k2​δ=0,\displaystyle\dot{\theta}+\Big[H(1-3w)-\frac{\mathcal{Q}}{\rho}+\frac{\dot{w}}{1+w}\Big]\theta-k^{2}\phi-\frac{c_{s}^{2}}{1+w}k^{2}\delta=0\,,
+
+(9)
+
+
+
+
+where ϕ\phi is the metric perturbation in Newtonian gauge, cs≡δ​p/δ​ρc_{s}\equiv\delta p/\delta\rho is the sound speed and kik^{i} are the components of the wave-vector in Fourier space. For radiation the density fluctuations do not cluster, and for quintessence cs=1c_{s}=1 and DE perturbations are expected to be negligible at sub-horizon scales [98], thus they can be neglected. It is interesting, therefore, to analyse only DM perturbations, and to do so it is more convenient to merge Eq. (9) into a second-order differential equation. This is done using the Poisson equation
+
+
+
+
+
+
+
+k2​ϕ=−32​H2​Ωm​δm,k^{2}\phi=-\frac{3}{2}H^{2}\Omega_{m}\delta_{m}\,,
+
+(10)
+
+
+
+
+whose result gives
+
+
+
+
+
+
+
+δ¨m+(2​H−Q​ϕ˙)​δ˙m−32​H2​Ωm​δm=0.\ddot{\delta}_{m}+(2H-Q\dot{\phi})\dot{\delta}_{m}-\frac{3}{2}H^{2}\Omega_{m}\delta_{m}=0\,.
+
+(11)
+
+
+
+
+Now we may proceed to the dynamical analysis of the system.
+
+
+
+
+
+
+
+
+4 Autonomous system
+
+
+
+
+
+The new dimensionless variables are defined as
+
+
+
+
+
+
+
+
+
+
+
+x≡\displaystyle x\equiv
+ϕ˙6​H,y≡V⁡(ϕ)3​H,z≡ρr3​H,λ≡−V′V,\displaystyle\frac{\dot{\phi}}{\sqrt{6}H},\quad y\equiv\frac{\sqrt{V(\phi)}}{\sqrt{3}H},\quad z\equiv\frac{\sqrt{\rho_{r}}}{\sqrt{3}H},\quad\lambda\equiv-\frac{V^{\prime}}{V},
+
+
+(12)
+
+
+
+
+
+Γ≡V​V′′V′2,Um≡δm′δm,\displaystyle\quad\Gamma\equiv\frac{VV^{\prime\prime}}{V^{\prime 2}},\quad U_{m}\equiv\frac{\delta^{\prime}_{m}}{\delta_{m}}\,,
+
+
+
+
+
+
+where the prime is the derivative with respect to N≡ln⁡aN\equiv\ln a.
+
+
+
+
+
+
+The DE density parameter is written in terms of these new variables as
+
+
+
+
+
+
+
+Ωϕ≡ρϕ3​H2=x2+y2,\Omega_{\phi}\equiv\frac{\rho_{\phi}}{3H^{2}}=x^{2}+y^{2}\,,
+
+(13)
+
+
+
+
+thus the first Friedmann equation (6) becomes
+
+
+
+
+
+
+
+Ωϕ+Ωm+Ωr=1,\Omega_{\phi}+\Omega_{m}+\Omega_{r}=1\,,
+
+(14)
+
+
+
+
+where the matter and radiation density parameter are defined by Ωi=ρi/(3​H2)\Omega_{i}=\rho_{i}/(3H^{2}), with i=m,ri=m,r. From Eqs. (13) and (14) xx and yy are restricted in the phase plane x2+y2≤1x^{2}+y^{2}\leq 1.
+
+
+
+
+
+
+The equation of state wϕw_{\phi} is written in terms of the dimensionless variables as
+
+
+
+
+
+
+
+wϕ=ϵ​x2+−y2ϵ​x2+y2,w_{\phi}=\frac{\epsilon x^{2}+-y^{2}}{\epsilon x^{2}+y^{2}}\,,
+
+(15)
+
+
+
+
+and the total effective equation of state is
+
+
+
+
+
+
+
+we​f​f=pϕ+prρϕ+ρm+ρr=x2−y2+z23,w_{eff}=\frac{p_{\phi}+p_{r}}{\rho_{\phi}+\rho_{m}+\rho_{r}}=x^{2}-y^{2}+\frac{z^{2}}{3}\,,
+
+(16)
+
+
+
+
+with an accelerated expansion for we​f​f<−1/3w_{eff}<-1/3. The dynamical system for the variables xx, yy, zz, λ\lambda and UmU_{m} are
+
+
+
+
+
+
+
+d​xd​N\displaystyle\frac{dx}{dN}
+=−3​x+62​y2​λ−62​Q​(1−x2−y2−z2)\displaystyle=-3x+\frac{\sqrt{6}}{2}y^{2}\lambda-\frac{\sqrt{6}}{2}Q(1-x^{2}-y^{2}-z^{2})
+
+
+(17)
+
+
+
+
+
+−x​H−1​d​Hd​N,\displaystyle-xH^{-1}\frac{dH}{dN}\,,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+d​yd​N=−62​x​y​λ−y​H−1​d​Hd​N,\frac{dy}{dN}=-\frac{\sqrt{6}}{2}xy\lambda-yH^{-1}\frac{dH}{dN}\,,
+
+(18)
+
+
+
+
+
+
+
+
+
+
+
+
+
+d​zd​N=−2​z−z​H−1​d​Hd​N,\frac{dz}{dN}=-2z-zH^{-1}\frac{dH}{dN}\,,
+
+(19)
+
+
+
+
+
+
+
+
+
+
+
+
+
+d​λd​N=−6​λ2​x​(Γ−1),\frac{d\lambda}{dN}=-\sqrt{6}\lambda^{2}x\left(\Gamma-1\right)\,,
+
+(20)
+
+
+
+
+
+
+
+
+
+d​Umd​N\displaystyle\frac{dU_{m}}{dN}
+=−Um​(Um+2)+32​(1−x2−y2−z2)\displaystyle=-U_{m}(U_{m}+2)+\frac{3}{2}(1-x^{2}-y^{2}-z^{2})
+
+
+(21)
+
+
+
+
+
++6​Q​x​Um−Um​H−1​d​Hd​N,\displaystyle+\sqrt{6}QxU_{m}-U_{m}H^{-1}\frac{dH}{dN}\,,
+
+
+
+
+
+
+where
+
+
+
+
+
+
+
+H−1​d​Hd​N=−32​(1+x2−y2)−z22.H^{-1}\frac{dH}{dN}=-\frac{3}{2}(1+x^{2}-y^{2})-\frac{z^{2}}{2}\,.
+
+(22)
+
+
+
+
+
+
+
+
+4.1 Critical points
+
+
+
+
+
+The fixed points of the system are obtained by setting d​x/d​N=0dx/dN=0, d​y/d​N=0dy/dN=0, d​z/d​Ndz/dN, d​λ/d​N=0d\lambda/dN=0 and d​Um/d​N=0dU_{m}/dN=0 in Eqs. (17)–(21). When Γ=1\Gamma=1, λ\lambda is constant the potential is V⁡(ϕ)=V0​e−λ​ϕV(\phi)=V_{0}e^{-\lambda\phi} [72, 73]. The fixed points for coupled [50] or uncoupled quintessence [72] are well-known in the literature, and only the critical points that may satisfactorily represent one of the three cosmological eras (radiation-dominated, matter-dominated or DE-dominated) are shown in Table 1 (see [99] for a review). For those points, the additional critical point UmU_{m} was found.
+
+
+
+
+
+
+
+
+
+Point
+xx
+yy
+zz
+UmU_{m}
+wϕw_{\phi}
+Ωϕ\Omega_{\phi}
+we​f​fw_{eff}
+
+
+
+
+
+(a1)
+−6​Q3-\frac{\sqrt{6}Q}{3}
+0
+0
+−14​(1+2​Q2+4​Q4−12​Q2+25)-\frac{1}{4}\left(1+2Q^{2}+\sqrt{4Q^{4}-12Q^{2}+25}\right)
+1
+2​Q23\frac{2Q^{2}}{3}
+2​Q23\frac{2Q^{2}}{3}
+
+
+
+(a2)
+−6​Q3-\frac{\sqrt{6}Q}{3}
+0
+0
+−14​(1+2​Q2−4​Q4−12​Q2+25)-\frac{1}{4}\left(1+2Q^{2}-\sqrt{4Q^{4}-12Q^{2}+25}\right)
+1
+2​Q23\frac{2Q^{2}}{3}
+2​Q23\frac{2Q^{2}}{3}
+
+
+
+(b)
+00
+00
+1
+0
+–
+0
+13\frac{1}{3}
+
+
+
+(c1)
+62​(λ+Q)\frac{\sqrt{6}}{2(\lambda+Q)}
+2​Q​(Q+λ)+32​(λ+Q)2\sqrt{\frac{2Q(Q+\lambda)+3}{2(\lambda+Q)^{2}}}
+00
+Q⁡(2−25​λ2+4​Q2+20​λ​Q−72(λ+Q)2)−λ⁡(1+25​λ2+4​Q2+20​λ​Q−72(λ+Q)2)4​(λ+Q)\frac{Q\left(2-\sqrt{\frac{25\lambda^{2}+4Q^{2}+20\lambda Q-72}{(\lambda+Q)^{2}}}\right)-\lambda\left(1+\sqrt{\frac{25\lambda^{2}+4Q^{2}+20\lambda Q-72}{(\lambda+Q)^{2}}}\right)}{4(\lambda+Q)}
+−Q⁡(Q+λ)Q⁡(Q+λ)+3-\frac{Q(Q+\lambda)}{Q(Q+\lambda)+3}
+Q⁡(Q+λ)+3(λ+Q)2\frac{Q(Q+\lambda)+3}{(\lambda+Q)^{2}}
+−Qλ+Q-\frac{Q}{\lambda+Q}
+
+
+
+(c2)
+62​(λ+Q)\frac{\sqrt{6}}{2(\lambda+Q)}
+2​Q​(Q+λ)+32​(λ+Q)2\sqrt{\frac{2Q(Q+\lambda)+3}{2(\lambda+Q)^{2}}}
+00
+Q⁡(2+25​λ2+4​Q2+20​λ​Q−72(λ+Q)2)−λ⁡(1−25​λ2+4​Q2+20​λ​Q−72(λ+Q)2)4​(λ+Q)\frac{Q\left(2+\sqrt{\frac{25\lambda^{2}+4Q^{2}+20\lambda Q-72}{(\lambda+Q)^{2}}}\right)-\lambda\left(1-\sqrt{\frac{25\lambda^{2}+4Q^{2}+20\lambda Q-72}{(\lambda+Q)^{2}}}\right)}{4(\lambda+Q)}
+−Q⁡(Q+λ)Q⁡(Q+λ)+3-\frac{Q(Q+\lambda)}{Q(Q+\lambda)+3}
+Q⁡(Q+λ)+3(λ+Q)2\frac{Q(Q+\lambda)+3}{(\lambda+Q)^{2}}
+−Qλ+Q-\frac{Q}{\lambda+Q}
+
+
+
+(d1)
+λ6\frac{\lambda}{\sqrt{6}}
+1−λ26\sqrt{1-\frac{\lambda^{2}}{6}}
+0
+0
+−1+λ23-1+\frac{\lambda^{2}}{3}
+1
+−1+λ23-1+\frac{\lambda^{2}}{3}
+
+
+
+(d2)
+λ6\frac{\lambda}{\sqrt{6}}
+1−λ26\sqrt{1-\frac{\lambda^{2}}{6}}
+0
+14​(2​λ2+4​λ​Q−8)\frac{1}{4}\left(2\lambda^{2}+4\lambda Q-8\right)
+−1+λ23-1+\frac{\lambda^{2}}{3}
+1
+−1+λ23-1+\frac{\lambda^{2}}{3}
+
+
+
+
+
+Table 1: Critical points (xx, yy zz, UmU_{m}) for quintessence field. UmU_{m} was found only for the viable points that may describe one of the three cosmological eras. The table shows the correspondent equation of state for DE (15), the effective equation of state (16) and the density parameter for DE (13).
+
+
+
+
+
+The eigenvalues of the Jacobian matrix were found for each fixed point in Table 1 and the results are shown in Table 2. The eigenvalues μ3​c\mu_{3c} and μ4​c\mu_{4c} are
+
+
+
+
+
+
+
+μ3​c,4​c\displaystyle\mu_{3c,4c}
+=−3​λ2+9​λ​Q+6​Q24​(λ+Q)2±34​(λ+Q)[72−21λ2−16λQ3\displaystyle=-\frac{3\lambda^{2}+9\lambda Q+6Q^{2}}{4(\lambda+Q)^{2}}\pm\frac{\sqrt{3}}{4(\lambda+Q)}\Big[72-21\lambda^{2}-16\lambda Q^{3}
+
+
+(23)
+
+
+
+
+
+−4Q2(8λ2−15)−4λ(4λ2−9)Q]1/2.\displaystyle-4Q^{2}\left(8\lambda^{2}-15\right)-4\lambda\left(4\lambda^{2}-9\right)Q\Big]^{1/2}\,.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Point
+μ1\mu_{1}
+μ2\mu_{2}
+μ3\mu_{3}
+μ4\mu_{4}
+Stability
+
+
+
+
+
+(a1)
+12​(2​Q2−3)\frac{1}{2}\left(2Q^{2}-3\right)
+12​(2​Q2−1)\frac{1}{2}\left(2Q^{2}-1\right)
+12​4​Q4−12​Q2+25\frac{1}{2}\sqrt{4Q^{4}-12Q^{2}+25}
+12​(2​Q2+2​λ​Q+3)\frac{1}{2}\left(2Q^{2}+2\lambda Q+3\right)
+saddle
+
+
+
+(a2)
+12​(2​Q2−3)\frac{1}{2}\left(2Q^{2}-3\right)
+12​(2​Q2−1)\frac{1}{2}\left(2Q^{2}-1\right)
+−12​4​Q4−12​Q2+25-\frac{1}{2}\sqrt{4Q^{4}-12Q^{2}+25}
+12​(2​Q2+2​λ​Q+3)\frac{1}{2}\left(2Q^{2}+2\lambda Q+3\right)
+saddle
+
+
+
+(b)
+22
+−1-1
+11
+0
+unstable
+
+
+
+(c1)
+−λ+4​Q2​(λ+Q)-\frac{\lambda+4Q}{2(\lambda+Q)}
+12​25​λ2+4​Q2+20​λ​Q−72(λ+Q)2\frac{1}{2}\sqrt{\frac{25\lambda^{2}+4Q^{2}+20\lambda Q-72}{(\lambda+Q)^{2}}}
+μ3​c\mu_{3c}
+μ4​c\mu_{4c}
+saddle
+
+
+
+(c2)
+−λ+4​Q2​(λ+Q)-\frac{\lambda+4Q}{2(\lambda+Q)}
+−12​25​λ2+4​Q2+20​λ​Q−72(λ+Q)2-\frac{1}{2}\sqrt{\frac{25\lambda^{2}+4Q^{2}+20\lambda Q-72}{(\lambda+Q)^{2}}}
+μ3​c\mu_{3c}
+μ4​c\mu_{4c}
+saddle
+
+
+
+(d1)
+12​(λ2−6)\frac{1}{2}\left(\lambda^{2}-6\right)
+12​(λ2−4)\frac{1}{2}\left(\lambda^{2}-4\right)
+λ2+λ​Q−3\lambda^{2}+\lambda Q-3
+λ22+λ​Q−2\frac{\lambda^{2}}{2}+\lambda Q-2
+saddle or stable
+
+
+
+(d2)
+12​(λ2−6)\frac{1}{2}\left(\lambda^{2}-6\right)
+12​(λ2−4)\frac{1}{2}\left(\lambda^{2}-4\right)
+λ2+λ​Q−3\lambda^{2}+\lambda Q-3
+−λ22−λ​Q+2-\frac{\lambda^{2}}{2}-\lambda Q+2
+saddle or stable
+
+
+
+
+
+Table 2: Eigenvalues and stability of the fixed points.
+
+
+
+
+
+The points (a1) and (a2) are the so-called “ϕ\phi-matter-dominated epoch” (ϕ\phiMDE) [50] and they may describe a matter-dominated universe if Ωϕ=2​Q2/3≪1\Omega_{\phi}=2Q^{2}/3\ll 1. Thus μ1\mu_{1} and μ2\mu_{2} are negative, while μ3\mu_{3} and μ4\mu_{4} are always positive. Therefore (a1) and (a2) are saddle points. In the small QQ limit, described above, we have Um=1−4​Q25U_{m}=1-\frac{4Q^{2}}{5} for (a1) and Um=−32−Q25U_{m}=-\frac{3}{2}-\frac{Q^{2}}{5} for (a2). The point (a1) correctly describes the growth of the perturbation δm∼a\delta_{m}\sim a, with a small correction due to the coupling with DE. On the other hand, the point (a2) does not describe the expected growth of structures.
+
+
+
+
+
+
+The radiation-dominated Universe is described by the critical point (b) and matter perturbations do not increase during this epoch (OPENUm=0)U_{m}=0). For this case, the fixed point is unstable, because it has one positive, one negative and one zero eigenvalue [100]. At the background level (without the variable UmU_{m}) (b) is a saddle point, which indicates that the presence of linear cosmological perturbations drives the point away from the unstable equilibrium (i.e. saddle).
+
+
+
+
+
+
+At first glance one might think that the points (c1) and (c2) could describe a matter-dominated universe, when Q≪λQ\ll\lambda. In this situation, we would have Um=−14​(1±25−72λ2)U_{m}=-\frac{1}{4}\left(1\pm\sqrt{25-\frac{72}{\lambda^{2}}}\right), which is real for λ>6​25\lambda>\frac{6\sqrt{2}}{5}. This value for the parameter λ\lambda was excluded by cosmological observations more than one decade ago [101, 97], being λ>1\lambda>1 ruled out by at least the 3σ\sigma level [102]. Without cosmological perturbations the fixed points (c) might represent a DE-dominated Universe, although the match between the coupling constant in this case and the points (a) is difficult. In our case, both points cannot describe the late accelerated expansion of the Universe. The reason is that (c1) is a saddle point, because μ2\mu_{2} is always positive while the other eigenvalues can be negative. On the other hand, (c2) could be a stable point if μ4\mu_{4} were negative. This condition would be satisfied for the set of values QQ and λ\lambda shown in Fig. 1, but as we said before, these values of λ\lambda are already excluded by current observations. Therefore (c2) is also a saddle point.
+
+
+
+
+
+Figure 1: Allowed parameter space for QQ and λ\lambda in order for (c2) to be a stable point. These possible values of λ\lambda are ruled out by current cosmological observations [102].
+
+
+
+
+
+Points (d1) and (d2) exist for λ2<6\lambda^{2}<6, they can describe the accelerated expansion of the Universe if λ2<2\lambda^{2}<2 (because we​f​f<−1/3w_{eff}<-1/3) and they are either saddle or stable, depending on the values of QQ and λ\lambda. The point (d1) is an attractor if Q<4−λ22​λQ<\frac{4-\lambda^{2}}{2\lambda}, while (d2) is attractor for 4−λ22​λ<Q<3−λ2λ\frac{4-\lambda^{2}}{2\lambda}<Q<\frac{3-\lambda^{2}}{\lambda}. The matter perturbation is constant (Um=0U_{m}=0) for (d1) or decrease for (d2), indicating that the formation of structures does not happen in the DE-dominated Universe.
+
+
+
+
+
+
+
+
+
+
+5 Conclusions
+
+
+
+
+
+In this paper we have used dynamical system theory to analyse the evolution of cosmological (matter) perturbations for interacting quintessence. Previous results in the literature [50], regarding the possible fixed points that represent one of each cosmological eras, are maintained (with the exception of point (c), which no longer can describe a DE-dominated Universe) and the viable cosmological transition radiation →\rightarrow matter →\rightarrow DE is achieved considering the sequence of critical points (a1) →\rightarrow (b) →\rightarrow (d1) or (d2). The stability of these points remain similar to previous studies, i.e., to those ones considering only background evolution, for both coupled and uncoupled cases. Future constraints on the parameter λ\lambda will elucidate whether quintessence can still be a DE candidate with a exponential potential or not.
+
+
+
+
+
+
+Acknowledgements.
+
+This work was supported by CAPES under the process 88881.162206/2017-01 and Alexander von Humboldt Foundation. 
+
+
+
+
+
+
+
+References
+
+
+
+ 
+
+[1]
+
+A. G. Riess et al.
+
+
+Observational evidence from supernovae for an accelerating universe
+and a cosmological constant.
+
+
+Astron. J., 116:1009–1038, 1998.
+
+
+
+ 
+
+[2]
+
+S. Perlmutter et al.
+
+
+Measurements of Omega and Lambda from 42 high redshift supernovae.
+
+
+Astrophys. J., 517:565–586, 1999.
+
+
+
+ 
+
+[3]
+
+N. Aghanim et al.
+
+
+Planck 2018 results. VI. Cosmological parameters.
+
+
+2018.
+
+
+
+ 
+
+[4]
+
+P. J. E. Peebles and B. Ratra.
+
+
+Cosmology with a Time Variable Cosmological Constant.
+
+
+Astrophys. J., 325:L17, 1988.
+
+
+
+ 
+
+[5]
+
+B. Ratra and P. J. E. Peebles.
+
+
+Cosmological Consequences of a Rolling Homogeneous Scalar Field.
+
+
+Phys. Rev., D37:3406, 1988.
+
+
+
+ 
+
+[6]
+
+J. A. Frieman, C. T. Hill, and R. Watkins.
+
+
+Late time cosmological phase transitions. 1. Particle physics models
+and cosmic evolution.
+
+
+Phys. Rev., D46:1226–1238, 1992.
+
+
+
+ 
+
+[7]
+
+J. A. Frieman, C. T. Hill, A. Stebbins, and I. Waga.
+
+
+Cosmology with ultralight pseudo Nambu-Goldstone bosons.
+
+
+Phys. Rev. Lett., 75:2077, 1995.
+
+
+
+ 
+
+[8]
+
+R. R. Caldwell, R. Dave, and P. J. Steinhardt.
+
+
+Cosmological imprint of an energy component with general equation of
+state.
+
+
+Phys. Rev. Lett., 80:1582, 1998.
+
+
+
+ 
+
+[9]
+
+T. Padmanabhan.
+
+
+Accelerated expansion of the universe driven by tachyonic matter.
+
+
+Phys. Rev., D66:021301, 2002.
+
+
+
+ 
+
+[10]
+
+J. S. Bagla, H. K. Jassal, and T. Padmanabhan.
+
+
+Cosmology with tachyon field as dark energy.
+
+
+Phys. Rev., D67:063504, 2003.
+
+
+
+ 
+
+[11]
+
+C. Armendariz-Picon, V. F. Mukhanov, and P. J. Steinhardt.
+
+
+A Dynamical solution to the problem of a small cosmological constant
+and late time cosmic acceleration.
+
+
+Phys. Rev. Lett., 85:4438–4441, 2000.
+
+
+
+ 
+
+[12]
+
+P. Brax and J. Martin.
+
+
+Quintessence and supergravity.
+
+
+Phys. Lett., B468:40–45, 1999.
+
+
+
+ 
+
+[13]
+
+E. J. Copeland, N. J. Nunes, and F. Rosati.
+
+
+Quintessence models in supergravity.
+
+
+Phys. Rev., D62:123503, 2000.
+
+
+
+ 
+
+[14]
+
+S. Vagnozzi, S. Dhawan, M. Gerbino, K. Freese, A. Goobar, and O. Mena.
+
+
+Constraints on the sum of the neutrino masses in dynamical dark
+energy models with w⁡(z)≥−1w(z)\geq-1 are tighter than those obtained in
+Λ\LambdaCDM.
+
+
+Phys. Rev., D98(8):083501, 2018.
+
+
+
+ 
+
+[15]
+
+T. Koivisto and D. F. Mota.
+
+
+Vector Field Models of Inflation and Dark Energy.
+
+
+JCAP, 0808:021, 2008.
+
+
+
+ 
+
+[16]
+
+K. Bamba and S. D. Odintsov.
+
+
+Inflation and late-time cosmic acceleration in non-minimal
+Maxwell-F⁡(R)F(R) gravity and the generation of large-scale magnetic fields.
+
+
+JCAP, 0804:024, 2008.
+
+
+
+ 
+
+[17]
+
+V. Emelyanov and F. R. Klinkhamer.
+
+
+Possible solution to the main cosmological constant problem.
+
+
+Phys. Rev., D85:103508, 2012.
+
+
+
+ 
+
+[18]
+
+V. Emelyanov and F. R. Klinkhamer.
+
+
+Reconsidering a higher-spin-field solution to the main cosmological
+constant problem.
+
+
+Phys. Rev., D85:063522, 2012.
+
+
+
+ 
+
+[19]
+
+V. Emelyanov and F. R. Klinkhamer.
+
+
+Vector-field model with compensated cosmological constant and
+radiation-dominated FRW phase.
+
+
+Int. J. Mod. Phys., D21:1250025, 2012.
+
+
+
+ 
+
+[20]
+
+S. Kouwn, P. Oh, and C.-G. Park.
+
+
+Massive Photon and Dark Energy.
+
+
+Phys. Rev., D93(8):083012, 2016.
+
+
+
+ 
+
+[21]
+
+R. C. G. Landim.
+
+
+Dynamical analysis for a vector-like dark energy.
+
+
+Eur. Phys. J., C76:480, 2016.
+
+
+
+ 
+
+[22]
+
+S. D. H. Hsu.
+
+
+Entropy bounds and dark energy.
+
+
+Phys. Lett., B594:13–16, 2004.
+
+
+
+ 
+
+[23]
+
+M. Li.
+
+
+A model of holographic dark energy.
+
+
+Phys. Lett., B603:1, 2004.
+
+
+
+ 
+
+[24]
+
+D. Pavon and W. Zimdahl.
+
+
+Holographic dark energy and cosmic coincidence.
+
+
+Phys. Lett., B628:206–210, 2005.
+
+
+
+ 
+
+[25]
+
+B. Wang, Y.-G. Gong, and E. Abdalla.
+
+
+Transition of the dark energy equation of state in an interacting
+holographic dark energy model.
+
+
+Phys. Lett., B624:141–146, 2005.
+
+
+
+ 
+
+[26]
+
+B. Wang, Y. Gong, and E. Abdalla.
+
+
+Thermodynamics of an accelerated expanding universe.
+
+
+Phys. Rev., D74:083520, 2006.
+
+
+
+ 
+
+[27]
+
+B. Wang, C.-Y. Lin, and E. Abdalla.
+
+
+Constraints on the interacting holographic dark energy model.
+
+
+Phys. Lett., B637:357–361, 2006.
+
+
+
+ 
+
+[28]
+
+B. Wang, C.-Y. Lin, D. Pavon, and E. Abdalla.
+
+
+Thermodynamical description of the interaction between dark energy
+and dark matter.
+
+
+Phys. Lett., B662:1–6, 2008.
+
+
+
+ 
+
+[29]
+
+R. C. G. Landim.
+
+
+Holographic dark energy from minimal supergravity.
+
+
+Int. J. Mod. Phys., D25(4):1650050, 2016.
+
+
+
+ 
+
+[30]
+
+M. Li, X.-D. Li, S. Wang, and X. Zhang.
+
+
+Holographic dark energy models: A comparison from the latest
+observational data.
+
+
+JCAP, 0906:036, 2009.
+
+
+
+ 
+
+[31]
+
+M. Li, X.-D. Li, S. Wang, Y. Wang, and X. Zhang.
+
+
+Probing interaction and spatial curvature in the holographic dark
+energy model.
+
+
+JCAP, 0912:014, 2009.
+
+
+
+ 
+
+[32]
+
+M. Li, X.-D. Li, S. Wang, and Y. Wang.
+
+
+Dark Energy.
+
+
+Commun. Theor. Phys., 56:525–604, 2011.
+
+
+
+ 
+
+[33]
+
+Emmanuel N. Saridakis.
+
+
+Ricci-Gauss-Bonnet holographic dark energy.
+
+
+Phys. Rev., D97(6):064035, 2018.
+
+
+
+ 
+
+[34]
+
+A. Al Mamon.
+
+
+Reconstruction of interaction rate in holographic dark energy model
+with Hubble horizon as the infrared cut-off.
+
+
+Int. J. Mod. Phys., D26(11):1750136, 2017.
+
+
+
+ 
+
+[35]
+
+A. Mukherjee.
+
+
+Reconstruction of interaction rate in Holographic dark energy.
+
+
+JCAP, 1611:055, 2016.
+
+
+
+ 
+
+[36]
+
+L. Feng and X. Zhang.
+
+
+Revisit of the interacting holographic dark energy model after
+Planck 2015.
+
+
+JCAP, 1608(08):072, 2016.
+
+
+
+ 
+
+[37]
+
+R. Herrera, W. S. Hipolito-Ricaldi, and N. Videla.
+
+
+Instability in interacting dark sector: An appropriate Holographic
+Ricci dark energy model.
+
+
+JCAP, 1608:065, 2016.
+
+
+
+ 
+
+[38]
+
+M. Forte.
+
+
+Holographik, the k-essential approach to interactive models with
+modified holographic Ricci dark energy.
+
+
+Eur. Phys. J., C76(12):707, 2016.
+
+
+
+ 
+
+[39]
+
+M.k Szydlowski, A. Stachowski, and K. Urbanowski.
+
+
+Quantum mechanical look at the radioactive-like decay of metastable
+dark energy.
+
+
+Eur. Phys. J., C77(12):902, 2017.
+
+
+
+ 
+
+[40]
+
+A. Stachowski, M. Szydlowski, and . Urbanowski.
+
+
+Cosmological implications of the transition from the false vacuum to
+the true vacuum state.
+
+
+Eur. Phys. J., C77(6):357, 2017.
+
+
+
+ 
+
+[41]
+
+D. Stojkovic, G. D. Starkman, and R. Matsuo.
+
+
+Dark energy, the colored anti-de Sitter vacuum, and LHC
+phenomenology.
+
+
+Phys. Rev., D77:063006, 2008.
+
+
+
+ 
+
+[42]
+
+E. Greenwood, E. Halstead, R. Poltis, and D. Stojkovic.
+
+
+Dark energy, the electroweak vacua and collider phenomenology.
+
+
+Phys. Rev., D79:103003, 2009.
+
+
+
+ 
+
+[43]
+
+E. Abdalla, L. L. Graef, and B. Wang.
+
+
+A Model for Dark Energy decay.
+
+
+Phys. Lett., B726:786–790, 2013.
+
+
+
+ 
+
+[44]
+
+A. Shafieloo, D. K. Hazra, V. Sahni, and A. A. Starobinsky.
+
+
+Metastable Dark Energy with Radioactive-like Decay.
+
+
+Mon. Not. Roy. Astron. Soc., 473:2760–2770, 2018.
+
+
+
+ 
+
+[45]
+
+R. G. Landim and E. Abdalla.
+
+
+Metastable dark energy.
+
+
+Phys. Lett. B., 764:271, 2017.
+
+
+
+ 
+
+[46]
+
+E. J. Copeland, M. Sami, and S. Tsujikawa.
+
+
+Dynamics of dark energy.
+
+
+Int. J. Mod. Phys., D15:1753–1936, 2006.
+
+
+
+ 
+
+[47]
+
+G. Dvali, G. Gabadadze, and M. Porrati.
+
+
+4D Gravity on a Brane in 5D Minkowski Space.
+
+
+Phys. Lett. B, 485:208, 2000.
+
+
+
+ 
+
+[48]
+
+S. Yin, B. Wang, E. Abdalla, and C. Lin.
+
+
+Transition of equation of state of effective dark energy in the
+Dvali-Gabadadze-Porrati model with bulk contents.
+
+
+Phys. Rev., D76:124026, 2007.
+
+
+
+ 
+
+[49]
+
+C. Wetterich.
+
+
+The Cosmon model for an asymptotically vanishing time dependent
+cosmological ’constant’.
+
+
+Astron. Astrophys., 301:321–328, 1995.
+
+
+
+ 
+
+[50]
+
+L. Amendola.
+
+
+Coupled quintessence.
+
+
+Phys. Rev., D62:043511, 2000.
+
+
+
+ 
+
+[51]
+
+Z.-K. Guo and Y.-Z. Zhang.
+
+
+Interacting phantom energy.
+
+
+Phys. Rev. D., 71:023501, 2005.
+
+
+
+ 
+
+[52]
+
+R.-G. Cai and A. Wang.
+
+
+Cosmology with interaction between phantom dark energy and dark
+matter and the coincidence problem.
+
+
+JCAP, 0503:002, 2005.
+
+
+
+ 
+
+[53]
+
+Z.-K. Guo, R.-G. Cai, and Y.-Z. Zhang.
+
+
+Cosmological evolution of interacting phantom energy with dark
+matter.
+
+
+JCAP, 0505:002, 2005.
+
+
+
+ 
+
+[54]
+
+X.-J. Bi, B. Feng, H. Li, and X. Zhang.
+
+
+Cosmological evolution of interacting dark energy models with mass
+varying neutrinos.
+
+
+Phys. Rev. D., 72:123523, 2005.
+
+
+
+ 
+
+[55]
+
+B. Gumjudpai, T. Naskar, M. Sami, and S. Tsujikawa.
+
+
+Coupled dark energy: Towards a general description of the dynamics.
+
+
+JCAP, 0506:007, 2005.
+
+
+
+ 
+
+[56]
+
+A. A. Costa, X.-D. Xu, B. Wang, E. G. M. Ferreira, and E. Abdalla.
+
+
+Testing the Interaction between Dark Energy and Dark Matter with
+Planck Data.
+
+
+Phys. Rev., D89(10):103531, 2014.
+
+
+
+ 
+
+[57]
+
+E. G. M. Ferreira, J. Quintin, A. A. Costa, E. Abdalla, and B. Wang.
+
+
+Evidence for interacting dark energy from BOSS.
+
+
+Phys. Rev., D95(4):043520, 2017.
+
+
+
+ 
+
+[58]
+
+A. A. Costa, L. C. Olivari, and E. Abdalla.
+
+
+Quintessence with Yukawa Interaction.
+
+
+Phys. Rev., D92(10):103501, 2015.
+
+
+
+ 
+
+[59]
+
+A. A. Costa, X.-D. Xu, B. Wang, and E. Abdalla.
+
+
+Constraints on interacting dark energy models from Planck 2015 and
+redshift-space distortion data.
+
+
+JCAP, 1701(01):028, 2017.
+
+
+
+ 
+
+[60]
+
+R. J. F. Marcondes, R. C. G. Landim, A. A. Costa, B. Wang, and E. Abdalla.
+
+
+Analytic study of the effect of dark energy-dark matter interaction
+on the growth of structures.
+
+
+JCAP, 1612(12):009, 2016.
+
+
+
+ 
+
+[61]
+
+F. F. Bernardi and R. G. Landim.
+
+
+Coupled quintessence and the impossibility of an interaction: a
+dynamical analysis study.
+
+
+Eur. Phys. J., C77(5):290, 2017.
+
+
+
+ 
+
+[62]
+
+B. Wang, E. Abdalla, F. Atrio-Barandela, and D. Pavon.
+
+
+Dark Matter and Dark Energy Interactions: Theoretical Challenges,
+Cosmological Implications and Observational Signatures.
+
+
+Rep. Prog. Phys., 79(9):096901, 2016.
+
+
+
+ 
+
+[63]
+
+G. R. Farrar and P. J. E. Peebles.
+
+
+Interacting dark matter and dark energy.
+
+
+Astrophys. J., 604:1–11, 2004.
+
+
+
+ 
+
+[64]
+
+S. Micheletti, E. Abdalla, and B. Wang.
+
+
+A Field Theory Model for Dark Matter and Dark Energy in
+Interaction.
+
+
+Phys. Rev., D79:123506, 2009.
+
+
+
+ 
+
+[65]
+
+W. Yang and S. Banerjee, N.and Pan.
+
+
+Constraining a dark matter and dark energy interaction scenario with
+a dynamical equation of state.
+
+
+Phys. Rev., D95(12):123527, 2017.
+
+
+
+ 
+
+[66]
+
+R. F. vom Marttens, L. Casarini, W. S. Hipólito-Ricaldi, and W. Zimdahl.
+
+
+CMB and matter power spectra with non-linear dark-sector
+interactions.
+
+
+JCAP, 1701(01):050, 2017.
+
+
+
+ 
+
+[67]
+
+Weiqiang Yang, Supriya Pan, and John D. Barrow.
+
+
+Large-scale Stability and Astronomical Constraints for Coupled
+Dark-Energy Models.
+
+
+Phys. Rev., D97(4):043529, 2018.
+
+
+
+ 
+
+[68]
+
+A. A. Costa, R. C. G. Landim, B. Wang, and E. Abdalla.
+
+
+Interacting Dark Energy: Possible Explanation for 21-cm Absorption
+at Cosmic Dawn.
+
+
+Eur. Phys. J., C78(9):746, 2018.
+
+
+
+ 
+
+[69]
+
+W. Yang, S. Pan, E. Di Valentino, R. C. Nunes, S. Vagnozzi, and D. F. Mota.
+
+
+Tale of stable interacting dark energy, observational signatures,
+and the H0H_{0} tension.
+
+
+JCAP, 1809(09):019, 2018.
+
+
+
+ 
+
+[70]
+
+W. Zimdahl, D. Pavon, and L. P. Chimento.
+
+
+Interacting quintessence.
+
+
+Phys.Lett., B521:133–138, 2001.
+
+
+
+ 
+
+[71]
+
+L. P. Chimento, A. S. Jakubi, D. Pavon, and W. Zimdahl.
+
+
+Interacting quintessence solution to the coincidence problem.
+
+
+Phys. Rev., D67:083513, 2003.
+
+
+
+ 
+
+[72]
+
+E. J. Copeland, A. R. Liddle, and D. Wands.
+
+
+Exponential potentials and cosmological scaling solutions.
+
+
+Phys. Rev., D57:4686–4690, 1998.
+
+
+
+ 
+
+[73]
+
+S. C. C. Ng, N. J. Nunes, and F. Rosati.
+
+
+Applications of scalar attractor solutions to cosmology.
+
+
+Phys. Rev., D64:083510, 2001.
+
+
+
+ 
+
+[74]
+
+E. J. Copeland, M. R. Garousi, M. Sami, and S. Tsujikawa.
+
+
+What is needed of a tachyon if it is to be the dark energy?
+
+
+Phys. Rev., D71:043003, 2005.
+
+
+
+ 
+
+[75]
+
+X.-H. Zhai and Y.-B. Zhao.
+
+
+A cosmological model with complex scalar field.
+
+
+Nuovo Cim., B120:1007–1016, 2005.
+
+
+
+ 
+
+[76]
+
+J. De-Santiago, J. L. Cervantes-Cota, and D. Wands.
+
+
+Cosmological phase space analysis of the F(X) - V(ϕ\phi) scalar
+field and bouncing solutions.
+
+
+Phys. Rev., D87(2):023502, 2013.
+
+
+
+ 
+
+[77]
+
+S. Tsujikawa.
+
+
+General analytic formulae for attractor solutions of scalar-field
+dark energy models and their multi-field generalizations.
+
+
+Phys. Rev., D73:103504, 2006.
+
+
+
+ 
+
+[78]
+
+L. Amendola, M. Quartin, S. Tsujikawa, and I. Waga.
+
+
+Challenges for scaling cosmologies.
+
+
+Phys. Rev., D74:023525, 2006.
+
+
+
+ 
+
+[79]
+
+X.-M. Chen, Y.-G. Gong, and E. N. Saridakis.
+
+
+Phase-space analysis of interacting phantom cosmology.
+
+
+JCAP, 0904:001, 2009.
+
+
+
+ 
+
+[80]
+
+N. Mahata and S. Chakraborty.
+
+
+Dynamical system analysis for DBI dark energy interacting with dark
+matter.
+
+
+Mod. Phys. Lett .A, 30(02):1550009, 2015.
+
+
+
+ 
+
+[81]
+
+R. C. G. Landim.
+
+
+Coupled tachyonic dark energy: a dynamical analysis.
+
+
+Int. J. Mod. Phys., D24:1550085, 2015.
+
+
+
+ 
+
+[82]
+
+R. C. G. Landim.
+
+
+Coupled dark energy: a dynamical analysis with complex scalar
+field.
+
+
+Eur. Phys. J., C76(1):31, 2016.
+
+
+
+ 
+
+[83]
+
+Artur Alho, Claes Uggla, and John Wainwright.
+
+
+Perturbations of the Lambda-CDM model in a dynamical systems
+perspective.
+
+
+JCAP, 1909(09):045, 2019.
+
+
+
+ 
+
+[84]
+
+Spyros Basilakos, Genly Leon, G. Papagiannopoulos, and Emmanuel N. Saridakis.
+
+
+Dynamical system analysis at background and perturbation levels:
+Quintessence in severe disadvantage comparing to Λ\LambdaCDM.
+
+
+Phys. Rev., D100(4):043524, 2019.
+
+
+
+ 
+
+[85]
+
+O. Bertolami and P. J. Martins.
+
+
+Nonminimal coupling and quintessence.
+
+
+Phys. Rev., D61:064007, 2000.
+
+
+
+ 
+
+[86]
+
+Carlo Baccigalupi, Amedeo Balbi, Sabino Matarrese, Francesca Perrotta, and
+Nicola Vittorio.
+
+
+Constraints on flat cosmologies with tracking quintessence from
+cosmic microwave background observations.
+
+
+Phys. Rev., D65:063520, 2002.
+
+
+
+ 
+
+[87]
+
+Rahul Dave, R. R. Caldwell, and Paul J. Steinhardt.
+
+
+Sensitivity of the cosmic microwave background anisotropy to initial
+conditions in quintessence cosmology.
+
+
+Phys. Rev., D66:023516, 2002.
+
+
+
+ 
+
+[88]
+
+Valeria Pettorino, Carlo Baccigalupi, and Gianpiero Mangano.
+
+
+Extended quintessence with an exponential coupling.
+
+
+JCAP, 0501:014, 2005.
+
+
+
+ 
+
+[89]
+
+Anthony W. Brookfield, C. van de Bruck, D. F. Mota, and D. Tocchini-Valentini.
+
+
+Cosmology of mass-varying neutrinos driven by quintessence: theory
+and observations.
+
+
+Phys. Rev., D73:083515, 2006.
+
+
+[Erratum: Phys. Rev.D76,049901(2007)].
+
+
+
+ 
+
+[90]
+
+Tomi Koivisto.
+
+
+Growth of perturbations in dark matter coupled with quintessence.
+
+
+Phys. Rev., D72:043516, 2005.
+
+
+
+ 
+
+[91]
+
+Seokcheon Lee, Guo-Chin Liu, and Kin-Wang Ng.
+
+
+Constraints on the coupled quintessence from cosmic microwave
+background anisotropy and matter power spectrum.
+
+
+Phys. Rev., D73:083516, 2006.
+
+
+
+ 
+
+[92]
+
+German Olivares, F. Atrio-Barandela, and D. Pavon.
+
+
+Matter density perturbations in interacting quintessence models.
+
+
+Phys. Rev., D74:043521, 2006.
+
+
+
+ 
+
+[93]
+
+Valeria Pettorino and Carlo Baccigalupi.
+
+
+Coupled and Extended Quintessence: theoretical differences and
+structure formation.
+
+
+Phys. Rev., D77:103003, 2008.
+
+
+
+ 
+
+[94]
+
+Ewan R. M. Tarrant, Carsten van de Bruck, Edmund J. Copeland, and Anne M.
+Green.
+
+
+Coupled Quintessence and the Halo Mass Function.
+
+
+Phys. Rev., D85:023503, 2012.
+
+
+
+ 
+
+[95]
+
+Emiliano Sefusatti and Filippo Vernizzi.
+
+
+Cosmological structure formation with clustering quintessence.
+
+
+JCAP, 1103:047, 2011.
+
+
+
+ 
+
+[96]
+
+Xue-Wen Liu, Caroline Heneka, and Luca Amendola.
+
+
+Constraining coupled quintessence with the 21cm signal.
+
+
+2019.
+
+
+
+ 
+
+[97]
+
+U. França and R. Rosenfeld.
+
+
+Fine tuning in quintessence models with exponential potentials.
+
+
+JHEP, 10:015, 2002.
+
+
+
+ 
+
+[98]
+
+D. Duniya, D. Bertacca, and R. Maartens.
+
+
+Clustering of quintessence on horizon scales and its imprint on HI
+intensity mapping.
+
+
+JCAP, 1310:015, 2013.
+
+
+
+ 
+
+[99]
+
+S. Bahamonde, C. G. Bohmer, S. Carloni, E. J. Copeland, W. Fang, and
+N. Tamanini.
+
+
+Dynamical systems applied to cosmology: dark energy and modified
+gravity.
+
+
+Phys. Rept., 775-777:1–122, 2018.
+
+
+
+ 
+
+[100]
+
+C. G. Boehmer, N. Chan, and R. Lazkoz.
+
+
+Dynamics of dark energy models and centre manifolds.
+
+
+Phys. Lett., B714:11–17, 2012.
+
+
+
+ 
+
+[101]
+
+Renata Kallosh, Andrei D. Linde, Sergey Prokushkin, and Marina Shmakova.
+
+
+Supergravity, dark energy and the fate of the universe.
+
+
+Phys. Rev., D66:123503, 2002.
+
+
+
+ 
+
+[102]
+
+Yashar Akrami, Renata Kallosh, Andrei Linde, and Valeri Vardanyan.
+
+
+The Landscape, the Swampland and the Era of Precision Cosmology.
+
+
+Fortsch. Phys., 67(1-2):1800075, 2019.
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+

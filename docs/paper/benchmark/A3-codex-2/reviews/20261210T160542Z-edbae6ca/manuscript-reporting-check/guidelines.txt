@@ -1,0 +1,23 @@
+# Reporting guidelines for this study
+
+Study designs considered: A tool, pipeline, library or web service and its evaluation (software-tool); A new method compared with existing ones on shared data (method-benchmark).
+
+The rules recorded for eLife on 2026-10-15 name no reporting checklist. Read the journal's page (https://reviewer.elifesciences.org/author-guide/journal-policies) before treating any guideline as required; until then, missing items are optional advice.
+
+A missing item belongs under "Once you have chosen the journal" in the report, unless its absence shows missing science (an analysis, comparison, correction or method the conclusions need), which belongs under "Fix now".
+
+## Confirm the condition first
+
+- **STARD 2015** (stard) is a reporting guideline. It is a candidate because of the design: A new method compared with existing ones on shared data (method-benchmark). It applies only if the study estimates how accurately a test, marker or classifier identifies a condition against a reference standard. The official text is at https://www.equator-network.org/reporting-guidelines/stard/, https://doi.org/10.1136/bmj.h5527 and https://www.equator-network.org/wp-content/uploads/2015/03/STARD-2015-checklist.pdf; its licence is recorded as “CC BY 4.0 (BMJ version)”, checked on 2026-10-15.
+- **STARD-AI 2025** (stard-ai) is an extension of STARD 2015. It is a candidate because of the design: A new method compared with existing ones on shared data (method-benchmark). It applies only if STARD applies and the index test is an AI system. The official text is at https://www.equator-network.org/reporting-guidelines/the-stard-ai-reporting-guideline-for-diagnostic-accuracy-studies-using-artificial-intelligence/, https://doi.org/10.1038/s41591-025-03953-8 and https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41591-025-03953-8/MediaObjects/41591_2025_3953_MOESM3_ESM.pdf; its licence is recorded as “no open licence found (summaries only)”, checked on 2026-10-15.
+- **DOME 2021** (dome) is a reporting guideline. It is a candidate because of the design: A tool, pipeline, library or web service and its evaluation (software-tool); A new method compared with existing ones on shared data (method-benchmark). It applies only if a supervised machine-learning model is trained, tuned or evaluated. The official text is at https://doi.org/10.1038/s41592-021-01205-4 and https://dome-ml.org/guidelines; its licence is recorded as “no open licence found for the defining paper (summaries only)”, checked on 2026-10-15.
+
+## The journal's own checklists
+
+- **eLife MDAR checklist** (elife-mdar-checklist) is the journal's own checklist. The official text is at https://elife-cdn.s3.amazonaws.com/xpub/guides/eLife_MDAR_checklist.pdf; its licence is recorded as “not established”, checked on 2026-10-15.
+
+## Designs without a guideline of their own
+
+- A tool, pipeline, library or web service and its evaluation (software-tool). No EQUATOR reporting guideline covers a software or web-service paper. The availability and reproducibility checks carry the weight, with the journal's software rules: source location, archived version, licence, install and run documentation, test data, how each figure is reproduced. If the tool contains a trained model, DOME covers its validation.
+- A new method compared with existing ones on shared data (method-benchmark). No EQUATOR reporting guideline covers a computational method comparison. Report the availability of every dataset, the code and versions of every method compared, parameter choices and how they were tuned, and the evaluation split. DOME applies when supervised models are trained or tuned; STARD when the benchmark estimates diagnostic accuracy against a reference standard.
+

@@ -1,0 +1,315 @@
+{
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Clinical evidence and interpretation",
+      "section": "Results, Gender‐affirming hormonal treatment (GAHT), and Table 1",
+      "quote": "Initiation of GAHT at other locations than the NCGI was registered in 143/783 (18.3%). Of these, 103/143 (72.0%) had GAHT continued by an endocrinologist at OUS and were included in the total treatment sample *N* = 783.",
+      "summary": "Separate centre initiation, centre continuation and known outside-only treatment",
+      "detail": "The 135 and 783 treatment totals include people who started elsewhere. The 143 known GAHT starts elsewhere and 103 documented transfers leave the remaining 40 outside starts unreconciled with the headline estimate. Raised by Referee 1, Referee 2, Referee 3.",
+      "action": "Reconcile treatment cells against the source records and use the exact event definition throughout.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-1",
+        "EV-2",
+        "SK-3",
+        "FP-1"
+      ],
+      "decision": true
+    },
+    {
+      "id": "PR-2",
+      "category": "Clinical evidence and interpretation",
+      "section": "Abstract, Results",
+      "quote": "The continuation rate from GnRHa to GAHT was 97%.",
+      "summary": "Show the age-restricted risk set behind 97% continuation",
+      "detail": "The abstract omits that 98 documented hormone starts were among 101 of 135 puberty-suppression recipients aged at least 16 by cutoff. The age criterion leaves unequal time to initiate GAHT. Raised by Referee 2.",
+      "action": "Put 98/101, the cutoff age and the two outside starts next to 97%. Give follow-up from the relevant time origin if the estimate is intended to describe progression by a common horizon.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "SK-1"
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Clinical evidence and interpretation",
+      "section": "Table 1, age-restricted rows, and Discussion, GAHT paragraph",
+      "quote": "Among those who were 16 years or older at the end of data collection and therefore potentially eligible for gender‐affirming medical treatment, 783/1171 (66.9%) started GAHT at the NCGI.",
+      "summary": "Reconcile age thresholds and numerators in the age-restricted tables",
+      "detail": "Table 1 labels cutoffs as over 16 or over 18, while the Discussion describes an inclusive age threshold. The event totals look identical to the unrestricted counts. Raised by Referee 1, Referee 2.",
+      "action": "Confirm membership of each age-restricted numerator and give the inclusive or exclusive threshold used.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-4",
+        "SK-4"
+      ],
+      "decision": true
+    },
+    {
+      "id": "PR-4",
+      "category": "Clinical evidence and interpretation",
+      "section": "Results, Detransition, and Discussion, detransition paragraph",
+      "quote": "Of the 783 persons who were initiated on GAHT at the NCGI, 18 (2.3%) were registered with a discontinuation of GAHT in GIRCA. All were AFAB and had started GAHT between 2015 and 2021.",
+      "summary": "Account for differential follow-up when comparing discontinuation by birth-assigned group",
+      "detail": "Adult-team supplementation and chart follow-up may capture events differently after discharge. All 18 recorded stops were among people assigned female at birth, and completeness by group is unknown. Raised by Referee 1, Referee 2.",
+      "action": "Report follow-up and unknown status by group or restrict the result to the observed cases without a group-risk inference.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-11",
+        "SK-5"
+      ],
+      "decision": true,
+      "options": [
+        "Report follow-up and unknown status by group.",
+        "Report only observed discontinuation by birth-assigned group with ascertainment limitations."
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Clinical evidence and interpretation",
+      "section": "Participants and Methods, Detransition, and Results, Detransition",
+      "quote": "All persons registered with a discontinuation of GAHT in GIRCA were further categorised into two main types of detransition",
+      "summary": "Define chart-recorded discontinuation and identity change as separate outcomes",
+      "detail": "Discontinuation led to identity-based classification. The rules for temporary pauses, restarts or unclear identity documentation are missing. Raised by Referee 1, Referee 2, Referee 3.",
+      "action": "Specify the abstraction and adjudication rules, and report how the 18 cases divide by documented medication status and identity reason.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-9",
+        "SK-7",
+        "FP-7"
+      ],
+      "decision": true
+    },
+    {
+      "id": "PR-6",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, detransition paragraph, and Results, Detransition",
+      "quote": "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth‐assigned gender.",
+      "summary": "The 2018 peak cannot establish an emerging rise in reidentification",
+      "detail": "The 6/59 peak combines identity-related and other recorded stops. The later initiation cohorts also had less time to experience a recorded event. Raised by Referee 1, Referee 2, Referee 3.",
+      "action": "Remove the trend suggestion or provide separately defined, time-comparable estimates of reidentification.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-10",
+        "SK-6",
+        "FP-10"
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, paragraph on change by referral year, and Results, Table 3",
+      "quote": "We found a reduction in the use of GnRHa in recent years. Reduction in treatment could be the result of a more restrained clinical practice in Norway following increased concern regarding the risk/benefit within part of the medical community.",
+      "summary": "Referral-year treatment fractions have unequal opportunity to accrue",
+      "detail": "Table 3 reflects a common cutoff and potentially different age and puberty distributions. The GAHT caveat about follow-up also matters when interpreting fewer GnRHa starts as a practice change. Raised by Referee 1, Referee 2, Referee 3.",
+      "action": "Describe the estimates as proportions recorded by cutoff, or compare comparable eligibility groups at a common follow-up horizon.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-5",
+        "SK-10",
+        "FP-5"
+      ],
+      "decision": true,
+      "options": [
+        "Describe the estimates as proportions recorded by cutoff,.",
+        "Keep referral-year estimates descriptive at the administrative cutoff."
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, paragraph on desisting identity, and Figure 1, desistance branch (panel designation unavailable)",
+      "quote": "Desisting of transgender identity before initiating any gender‐affirming medical treatment was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI, as illustrated in Figure 1.",
+      "summary": "The charted pretreatment outcome does not establish identity persistence",
+      "detail": "The 62/1198 estimate comes from recorded final trajectories. Discharge, missing identity information and treatment initiation can limit ongoing observation, and social transition was not compared. Raised by Referee 1, Referee 2, Referee 3.",
+      "action": "Document the definition, ascertainment and denominators and keep interpretation to recorded pretreatment events.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-8",
+        "SK-12",
+        "FP-9"
+      ],
+      "decision": true
+    },
+    {
+      "id": "PR-9",
+      "category": "Clinical evidence and interpretation",
+      "section": "Participants and Methods, Statistical analyses, and Discussion, GnRHa and GAHT paragraphs",
+      "quote": "Gender differences in GnRHa, GAHT, and genital surgery were analysed using Pearson's chi‐square test, comparing the AFAB and AMAB groups.",
+      "summary": "Birth-assigned-group treatment contrasts mix receipt with opportunity",
+      "detail": "The crude contrasts are referral-cohort descriptions. Age, pubertal stage and calendar-time distributions can change opportunity for treatment, and age-restricted GAHT proportions already differ from the crude comparison. Raised by Referee 1, Referee 2, Referee 3.",
+      "action": "Label the contrasts as crude. Analyze comparable eligible groups if retaining an explanation about patient or clinical mechanisms.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-12",
+        "SK-9",
+        "FP-6"
+      ],
+      "decision": true,
+      "options": [
+        "Analyze comparable eligibility groups with appropriate time and age adjustment.",
+        "Keep the treatment comparisons descriptive and drop explanations about clinical or developmental mechanisms."
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, paragraph comparing Norwegian and Dutch GnRHa use",
+      "quote": "This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018.",
+      "summary": "International puberty-suppression percentages use different referral and eligibility populations",
+      "detail": "The Dutch comparator refers to potentially eligible clinic visitors, while the Norwegian denominator includes all referrals. Calendar period, pubertal and age mix and observation may differ. Raised by Referee 1, Referee 2, Referee 3. The citation audit checked the same comparator.",
+      "action": "Describe both denominators and remove explanations about practice differences unless the comparison is aligned.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-13",
+        "SK-8",
+        "FP-4"
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, paragraph comparing Norwegian and Dutch continuation, and reference 19",
+      "quote": "This is in line with a Dutch study linking patient data from “The Dutch Cohort” to a nationwide prescription registry with a continuation rate of 98%.",
+      "summary": "Dutch 98% and Finnish 7.9% measure different hormone outcomes",
+      "detail": "Ongoing hormones in the Dutch prescription study and a register-defined stop in the Finnish study use different risk sets, follow-up and outcomes from the Norwegian snapshots. Raised by Referee 1, Referee 3. The citation audit checked the same comparator.",
+      "action": "Describe each study on its own terms. Avoid interpreting agreement as evidence of future persistence or disagreement as a measure of undercounting.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-14",
+        "FP-3",
+        "FP-8"
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, paragraph on continuation from GnRHa to GAHT",
+      "quote": "However, GnRHa treatment is also hypothesised to be a possible consolidator of gender identity, instead of contributing to open exploration during the critical developmental period of adolescence.",
+      "summary": "Do not infer puberty suppression effects on identity from treatment sequence",
+      "detail": "The GnRHa-to-GAHT sequence can reflect clinical selection and preferences, and the cohort does not measure identity trajectories in comparison groups. Raised by Referee 2.",
+      "action": "Drop the implication that the observed sequence supports identity consolidation.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "SK-2"
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, opening paragraph",
+      "quote": "Approximately one in five of the referred did not receive any gender‐affirming medical treatment at the NCGI.",
+      "summary": "The 22% is a centre-discharge category for attendees",
+      "detail": "The Results identify a specific service disposition. The abstract and Discussion can read as if they count everyone who remained untreated, including across providers. Raised by Referee 1.",
+      "action": "Give the treatment setting, denominator and discharge event each time the fraction is used.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-7"
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "Clinical evidence and interpretation",
+      "section": "Figure 1, whole flow chart (image unavailable), and Results, Participants and treatment trajectories",
+      "quote": "Among those who attended at least one appointment at the NCGI, 264/1198 (22.0%) were discharged without any gender‐affirming medical treatment at the NCGI, due to either patient decision or a multidisciplinary decision (See Figure 1 and Appendix S1).",
+      "summary": "The flow diagram and supplement are needed to verify discharge trajectories",
+      "detail": "The file contains the Figure 1 caption and names Appendix S1. It does not show the flow counts or leading discharge reason needed to verify the pathway breakdown. Raised by Referee 1.",
+      "action": "Supply and reconcile the pathway counts, ongoing status, discharge reasons and handling of re-referrals.",
+      "severity": "major",
+      "stage": "final",
+      "merges": [
+        "EV-6"
+      ],
+      "decision": true
+    },
+    {
+      "id": "PR-15",
+      "category": "Clinical evidence and interpretation",
+      "section": "Abstract, Results, and Results, Mortality",
+      "quote": "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%).",
+      "summary": "Report deaths as a crude cumulative proportion",
+      "detail": "Deaths have register ascertainment, but 11/1258 by the cutoff combines unequal observation periods. The Finnish study differs in design and reports person-time rates separately. Raised by Referee 1, Referee 2, Referee 3. The citation audit checked the same comparator.",
+      "action": "Name the observed death proportion and give person-time only if estimating a rate. Qualify the international comparison.",
+      "severity": "major",
+      "stage": "now",
+      "merges": [
+        "EV-15",
+        "SK-13",
+        "FP-11"
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, Strengths and limitations, and Conclusion",
+      "quote": "It provides information on both medical and no medical treatment within Norway's public healthcare system up to 2023, offering a scientific basis for discussing the most evident approach to gender‐affirming care.",
+      "summary": "Service pathways can motivate follow-up without establishing its clinical effect",
+      "detail": "The study documents care into adulthood. It did not estimate the outcomes of different follow-up strategies or determine optimal care. Raised by Referee 1, Referee 2.",
+      "action": "Tie the conclusion to the observed handover into adult services and frame evaluating follow-up as future work.",
+      "severity": "info",
+      "stage": "writing",
+      "merges": [
+        "EV-16",
+        "SK-14"
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Clinical evidence and interpretation",
+      "section": "Discussion, paragraph comparing Norwegian and Dutch GAHT use",
+      "quote": "Wiepjes and colleagues reported a 32.2% GAHT prevalence among Dutch adolescents who started GAHT without prior GnRHa treatment.",
+      "summary": "The additional Dutch GAHT benchmark concerns a different pathway",
+      "detail": "The reported 32.2% comparator, as characterized by the manuscript, excludes prior puberty suppression. The Norwegian numerator includes both pathways and adults. Raised by Referee 1, Referee 3. The citation audit checked the same comparator.",
+      "action": "Qualify the comparison by prior treatment and age or omit it, and verify the exact denominator from the cited publication.",
+      "severity": "info",
+      "stage": "now",
+      "merges": [
+        "EV-17",
+        "FP-12"
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "EV-3 The abstract presents an unconditional continuation rate although the result is 98 documented GAHT starts among 101 of the 135 GnRHa recipients who had reached age 16 by the cutoff. The age restriction gives no common interval after reaching treatment eligibility, so the percentage is a cutoff snapshot of a selected subgroup.",
+      "why": "The defender showed that the exact 97% appears in Abstract Results only. Use SK-1 for the omitted age restriction and unequal opportunity, which remain valid."
+    },
+    {
+      "summary": "SK-11 The Results define a clinic discharge category based on treatment at the NCGI. The abstract drops that treatment-location qualification, so the 22% can be read as a count of patients who never received treatment, even though care elsewhere was captured only when documented at OUS.",
+      "why": "The detailed Results explicitly define NCGI discharge and restrict it to attendees. EV-7 captures the broader Discussion wording and the report retains the abstract wording as a misread risk."
+    },
+    {
+      "summary": "SK-15 The abstract describes 135 initiations, but the Results count some patients who initiated elsewhere and were subsequently managed at OUS while excluding other known outside starts. The 10.7% therefore represents a service-defined measure whose label matters for interpreting treatment uptake.",
+      "why": "Detailed Results disclose nine outside starters with onsite continuation. EV-2 retains the first-dose date and the inconsistency of using centre initiation as the label."
+    },
+    {
+      "summary": "FP-2 The abstract presents the 97% as applying to everyone treated with GnRHa, although 98/101 describes documented GAHT starts among those aged at least 16 at the cutoff and excludes 34 of 135 GnRHa recipients. Turning 16 only establishes age-based potential eligibility, and those who did so shortly before the cutoff had less time to start GAHT.",
+      "why": "The defender showed that the Conclusion is qualitative. The exact percentage and missing risk set are in Abstract Results, already retained under SK-1."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Current journal rules and reviewer form",
+      "why": "The journal was absent from the installed catalogue and the benchmark restricted reading live journal pages.",
+      "leaves_open": "Formal editorial submission checks and the exact referee form."
+    },
+    {
+      "check": "Pathway counts, classification reliability and sensitivity analyses",
+      "why": "The figure, appendix, source charts and analysis output were unavailable.",
+      "leaves_open": "Independent verification of chart-derived outcomes and the extent to which supplied summaries can be reproduced."
+    }
+  ]
+}

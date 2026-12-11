@@ -1,0 +1,48 @@
+nice -n 15 uv run --script "$p/manuscript-prose-edit/scripts/guard.py" "$PWD/paper.md" --summary
+# Do the title, Abstract and Conclusions claim more than the body?
+
+One sentence of the summary claims more than the body or leaves out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared 13 summary sentences with 253 body sentences (the Introduction and the back matter are neither). One summary sentence has no close body sentence and is listed at the end. Eight summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Claims stronger than the body
+
+- In the Abstract (line 5): The relation it states is a plain statement of effect, and no body sentence about the same thing states it.
+  - The summary: “Recent evidence suggests that cancer progression involves the acquisition of stem-like signatures, and assessing stemness indices help uncover patterns of intra-tumor molecular heterogeneity.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+- In the Abstract (line 5): The relation it states is a plain statement of effect, and no body sentence about the same thing states it.
+  - The summary: “Afterwards, we examined the molecular and immune characterized of SRPI.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+- In the Abstract (line 5): Its certainty is proof, and no body sentence about the same thing states it.
+  - The summary: “Finally, we conducted multiply drug screening and experimental approaches to identify and **confirm** the most proper agents for patients with high SRPI.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the Abstract (line 5): “Recent evidence suggests that cancer progression involves the acquisition of stem-like signatures, and assessing stemness indices help uncover patterns of intra-tumor molecular heterogeneity.”
+  - The closest body sentence, in the Discussion (line 57): “Cancer progression involves the gradual acquisition of stem-like characteristics that are associated with particular oncogenic pathways, leading to tumor growth, metastasis, and drug resistance.”
+- In the Abstract (line 5): “We used the one-class logistic regression algorithm to compute the mRNAsi for each sample in BLCA cohort.”
+  - The closest body sentence, in the Methods, Computation of stemness indices (line 81): “The stemness signature was identified using the one-class logistic regression (OCLR) machine-learning algorithm^[34]^.”
+- In the Abstract (line 5): “We subsequently classified BC patients into two subtypes based on 189 mRNAsi-related genes, using the unsupervised consensus clustering.”
+  - The closest body sentence, in the Discussion (line 59): “We subsequently classified the BC patients into two subtypes based on mRNAsi-related genes.”
+- In the Abstract (line 5): “Afterwards, we examined the molecular and immune characterized of SRPI.”
+  - The closest body sentence, in the Methods, Prediction of molecular subtypes of BC (line 105): “Afterward, the correlation between SRPI risk groups and different molecular subtypes were further analyzed.”
+- In the Abstract (line 5): “Finally, we conducted multiply drug screening and experimental approaches to identify and confirm the most proper agents for patients with high SRPI.”
+  - The closest body sentence, in the Discussion (line 67): “In this study, we identified a subgroup of BC patients with high SRPI, who had a poor response to immunotherapy, and were less sensitive to commonly used…”
+- In the Abstract (line 5): “Based on the mRNAsi-related genes, BC patients were classified into two stemness subtypes with distinct prognosis, functional annotations, genomic variations and immune profiles.”
+  - The closest body sentence, in the Discussion (line 59): “We subsequently classified the BC patients into two subtypes based on mRNAsi-related genes.”
+- In the Abstract (line 5): “We further identified that dasatinib was the most promising therapeutic agent for this subgroup of patients.”
+  - The closest body sentence, in the Discussion (line 67): “We further identified dasatinib, a SRC-family kinase (SFK) inhibitor, was the most promising therapeutic agent for the high-risk patients.”
+- In the Abstract (line 5): “This study provides further insights into the stemness classification of BC, and demonstrates that SRPI is a promising tool for predicting prognosis and therapeutic opportunities for BC patients.” Strong words: demonstrates.
+  - The closest body sentence, in the Discussion (line 71): “In summary, SRPI is a promising biomarker for predicting prognosis and therapeutic opportunities in BC.”
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “Bladder cancer (BC) is a heterogeneous disease with varying clinical outcomes.”
+
+
+Exit 1 at 2026-12-10T19:52:38+01:00

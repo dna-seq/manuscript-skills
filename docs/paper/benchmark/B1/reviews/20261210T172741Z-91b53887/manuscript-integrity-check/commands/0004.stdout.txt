@@ -1,0 +1,11 @@
+# Detail in the wrong section? paper.md
+
+Each passage below has detail that usually belongs in another section (references/section-roles.md). These are candidates to read, not findings: a paper's own layout or its venue can make one right where it is.
+
+
+## A result in Methods
+
+- Participants (line 93): "This sample was subsequently reduced to 600 (i.e., 100 children per age bin), using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location, based on the most recent figures available from the Central Statistics Office 2016 census (i.e., 49.66% male, 50.34% female, 31.4% rural, 11.6% low SES)."  
+  Signals: decimal percentage. Belongs in: Results; Methods keeps the rule and points to the result.
+
+Sections read as: The Understanding of Complex Syntax in Children From 5 to 9 Years, Using a Novel Assessment Approach – The Test of Complex Syntax‐ Electronic (TECS‐E) (front); Abstract (abstract); Introduction (introduction); Method (methods); Results (results); Conclusion (conclusion); WHAT THIS PAPER ADDS (abstract); Introduction (introduction); Syntactic Constructions (introduction); Adverbial Clauses in Typically Developing Children (introduction); Complement Clauses in Typically Developing Children (introduction); Relative Clauses in Typically Developing Children (introduction); Complex Syntax With Respect to Age, Sex and Social Disadvantage (introduction); The Current Study (introduction); Method (methods); Participants (methods); Measures (other); The TECS‐E Complex Syntax Comprehension Task (other); TROG‐2 (other); Procedure (other); Data Analysis (other); Results (results); Reliability of TECS‐E (results); Internal Consistency of TECS‐E (results); External Reliability (results); Children's Overall Understanding of Complex Sentences (results); Understanding of Different Clause Types (results); Discussion (discussion); Reliability of TECS‐E (discussion); Overall Impact of Type of Construction, Clause Type and Age (discussion); Relative Clauses (discussion); Complement Clauses (discussion); Adverbial Clauses (discussion); Overall Impact of Sex and Socioeconomic Status (discussion); Conclusion (conclusion); Ethics Statement (back); Conflicts of Interest (back); Supporting information (other); References (back).

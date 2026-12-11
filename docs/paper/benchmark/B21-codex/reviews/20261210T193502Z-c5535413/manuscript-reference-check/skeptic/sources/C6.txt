@@ -1,0 +1,45 @@
+GrowthBaseline12 months24 months36 months
+nMean (95% CI)nMean (95% CI)nMean (95% CI)nMean (95% CI)
+Heightz-score440.4 (0.1, 0.7)440.2 (-0.1, 0.4)240.0 (-0.4, 0.4)140.0 (-0.5, 0.5)
+Weightz-score440.8 (0.4, 1.3)440.8 (0.3, 1.3)240.6 (-0.1 1.3)141.0 (0.1, 1.9)
+BMIz-score440.7 (0.2, 1.1)440.7 (0.2, 1.2)240.6 (-0.1, 1.3)141.1 (0.3, 1.9)
+Gonadotropins
+LHIU/L42*4.2 (2.8, 5.6)440.60 (0.42, 0.68)170.40 (0.22, 0.60)70.30 (0.14, 0.46)
+FSHIU/L42*3.9 (3.2, 4.5)441.3 (1.0, 1.7)171.0 (0.6, 1.5)71.4 (0.7, 2.2)
+*In two participants data recorded as normal at baseline were not available.
+
+Three participants had brief periods off GnRHa prior to their 16th birthday. In one, treatment was withdrawn by clinicians due to non-attendance at clinics and restarted 4 months later. Another requested a period off GnRHa to think further about treatment in view of other things happening in their life; they restarted 4 months later. A third, birth-registered male, stopped GnRHa for 9 months to attempt to store sperm, contrary to their earlier decision not to, and restarted afterwards.
+Median age at the end of the GnRHa pathway was 16.1 years (Table 1). A quarter of participants made their decision more than six months later, either because they wished to delay due to school exams or other events or because clinicians felt they were not yet ready to make the decision. One young person decided to stop GnRHa and not start cross-sex hormones, due to continued uncertainty and some concerns about side-effects of cross-sex hormones. The remaining 43 (98%) elected to start cross-sex hormones.
+Bone mineral density
+BMD was available on 44 participants at baseline, 43 at 12 months, 24 at 24 months and 12 at 36 months (Table 3). Numbers were lower for hip than for spine as some hip scans were not done for technical reasons. The table shows mean values at baseline and 12, 24 and 36 months, along with mean baseline values corresponding to the paired samples at each time point. There was no change from baseline in spine or hip at 12 months nor in hip at 24 and 36 months, but at 24 months lumbar spine BMC and BMD were higher than at baseline, as was lumbar BMC at 36 months. Lumbar and hip BMD age-adjusted z-scores were in the normal range at baseline but point-estimates fell at 12 and 24 months but not at 36 months. Point-estimates for height-adjusted z-scores for lumbar and hip BMD also fell at 12 and 24 months but not at 36 months.
+Table 3
+Bone mineral density outcomes at baseline, 12, 24 and 36 months.
+
+12 months24 months
+BaselineBaseline for those followed upFollow-upChangepBaseline for those followed upFollow-upChangep
+nMean (95% CI)nMean (95% CI)Mean (95% CI)Mean (95% CI)nMean (95% CI)Mean (95% CI)Mean (95% CI)
+LumbarBMC4439.5 (35.9, 43.1)4239.6 (35.8, 43.4)41.2 (38.2, 44.2)1.6 (0.2, 3.1)0.032434.1 (30.3, 37.9)40.1 (36.7, 43.5)6.0 (4.0, 7.9)<0.0001
+BMD440.76 (0.71, 0.80)430.76 (0.71, 0.80)0.77 (0.72, 0.81)0.01 (-0.00, 0.03)0.17240.68 (0.63, 0.74)0.73 (0.68, 0.78)0.05 (0.03, 0.07)0.0001
+HipBMC4325.2 (23.2, 27.1)3925.5 (23.4, 27.6)26.1 (24.4, 27.9)0.7 (-0.2, 1.5)0.132223.9 (21.2, 26.6)26.3 (24.1, 28.6)2.4 (0.7, 4.1)0.008
+BMD430.80 (0.75, 0.86)390.81 (0.75, 0.87)0.82 (0.78, 0.86)0.01 (-0.02, 0.05)0.6220.76 (0.68, 0.85)0.79 (0.74, 0.84)0.03 (-0.04, 0.10)0.4
+BMD z-scoresSpine44-0.3 (-0.7, 0.0)43-0.3 (-0.7, 0.1)-1.0 (-1.3, -0.7)24-0.5 (-1.1, 0.0)-1.5 (-2.1, -0.8)
+HAZ spine44-0.5(-0.8, -0.1)43-0.4 (-0.8, -0.1)-1.0 (-1.3, -0.6)24-0.7 (-1.2, -0.1)-1.3 (-1.9, -0.7)
+Hip43-0.5 (-0.9, -0.1)39-0.5 (-0.9, -0.1)-1.0 (-1.3, -0.6)21-0.5 (-1.1, 0.1)-1.4 (-2.0, -0.9)
+HAZ hip43-0.7 (-1.0, -0.3)39-0.6 (-1.0, -0.2)-0.9 (-1.3, -0.5)21-0.5 (-1.1, 0.1)-1.2 (-1.7, -0.6)
+36 months
+Baseline for those followed upFollow-upChangep
+nMean (95% CI)Mean (95% CI)Mean (95% CI)
+LumbarBMC1237.05 (31.0, 43.1)42.4 (37.4, 47.4)5.3 (2.8, 7.8)0.0007
+BMD120.72 (0.65, 0.80)0.76 (0.70, 0.82)0.03 (.00, 0.07)0.05
+HipBMC1226.1 (22.1, 30.0)26.8 (21.2, 32.3)0.7 (-3.8, 5.2)0.7
+BMD12(0.82, 0.73, 0.91)0.81 (0.74, 0.88)-0.009 (-0.05, 0.03)0.6
+BMD z-scoresSpine12-0.2 (-1.0, 0.6)-1.5 (-2.2, -0.8)
+HAZ spine12-0.4 (-1.2, 0.3)-1.3 (-2.2, -0.5)
+Hip12-0.3 (-1.3, 0.6)-1.1 (-1.8, -0.5)
+HAZ hip12-0.5 (-1.5, 0.5)-1.0 (-1.8, -0.2)
+BMD: bone mineral density; BMC bone mineral content; HAZ height adjusted z-score.
+BMD z-scores were not formally tested–see Methods.
+
+
+Psychological outcomes
+For the standardised questionnaires, baseline assessments were conducted at a median of 0.5 (IQR 0.4, 0.8) years before starting treatment, and were available for all 44 participants by self-report and 43 by parental report.

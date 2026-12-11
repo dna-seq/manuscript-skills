@@ -1,0 +1,2221 @@
+
+
+
+Are Vision xLSTM Embedded 𝑈-Nets More Reliable in Medical 3D Image Segmentation?
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+
+arXiv:2406.16993v3 [eess.IV] 08 Jul 2025
+
+
+
+
+
+
+Are Vision xLSTM Embedded UU-Nets More Reliable in Medical 3D Image Segmentation?
+
+
+
+
+Pallabi Dutta
+
+Affiliation: Machine Intelligence Unit
+
+Affiliation: Indian Statistical Institute, Kolkata 700108, India
+
+Email: duttapallabi_r@isical.ac.in
+
+  
+Soham Bose
+
+Affiliation: Department of Computer Science and Engineering
+
+Affiliation: Jadavpur University,
+Kolkata 700032, India
+
+Email: sohamb.cse.ug@jadavpuruniversity.in
+
+  
+Swalpa Kumar Roy
+
+Affiliation: Department of Computer Science and Engineering
+
+Affiliation: Alipurduar Government Engineering
+
+Affiliation: and Management College, West Bengal 736206, India
+
+Email: swalpa@agemc.ac.in
+
+  
+Sushmita Mitra
+
+Affiliation: Machine Intelligence Unit
+
+Affiliation: Indian Statistical Institute, Kolkata 700108, India
+
+Email: sushmita@isical.ac.in
+
+
+
+
+
+Abstract
+
+ 
+
+The development of efficient segmentation strategies for medical images has evolved from its initial dependence on Convolutional Neural Networks (CNNs) to the current investigation of hybrid models that combine CNNs with Vision Transformers (ViTs). There is an increasing focus on creating architectures that are both high-performing and computationally efficient, capable of being deployed on remote systems with limited resources. Although transformers can capture global dependencies in the input space, they face challenges from the corresponding high computational and storage expenses involved. This research investigates the integration of CNNs with Vision Extended Long Short-Term Memory (Vision-xLSTM)s by introducing the novel U-VixLSTM.
+
+ 
+
+The Vision-xLSTM blocks capture the temporal and global relationships within the patches extracted from the CNN feature maps. The convolutional feature reconstruction path upsamples the output volume from the Vision-xLSTM blocks to produce the segmentation output. Our primary objective is to propose that Vision-xLSTM forms an appropriate backbone for medical image segmentation, offering excellent performance with reduced computational costs. The U-VixLSTM exhibits superior performance compared to the state-of-the-art networks in the publicly available Synapse, ISIC and ACDC datasets. Code provided: https://github.com/duttapallabi2907/U-VixLSTM
+
+ 
+
+
+
+
+  
+  
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+1 Introduction
+
+
+
+
+
+Artificial intelligence-driven segmentation of medical images helps in the diagnosis, treatment planning, and monitoring of patients in different imaging modalities. There are several challenges in accurately defining target regions from medical image data due to their complex characteristics and variations in anatomical structures. Some common issues include ambiguous boundaries of target organs and pathologies, low contrast, overlapping structures, and inter- and intra-patient variability. Analyzing volumetric medical image data requires a substantial amount of computational resources [1]. These factors lead to the need to develop segmentation algorithms with a high degree of precision and accuracy in the output. Deep learning is widely used in automated medical image segmentation, mainly due to its ability to extract underlying characteristics from input images with minimal human involvement and generalization to unseen samples [2]. CNNs and ViTs are two significant deep learning frameworks used in the design of algorithms for medical image segmentation.
+
+
+
+
+
+
+The U−U-Net architecture [3], consisting of symmetric encoder-decoder structures with CNNs, revolutionized the extensive use of CNNs in medical image segmentation. Hierarchical modeling of complex high-level patterns from low-level features and the integration of fine-grained spatial information with coarser abstract features are the factors that are attributed to the success of the U−U-Net. Various well-known architectures have been developed to expand on their accomplishments. These include U−U-Net++ [4], V−V-Net [5], Attention U−U-Net [6], U−U-Net 3+ [7] and LB-UNet [8]. Each introduces distinct modifications to improve performance and address specific difficulties inherent in medical image segmentation.
+
+
+
+
+
+
+However, despite the numerous advantages of CNNs, they have inherent limitations. CNNs are incapable of capturing the global context of target anatomical structures with varying sizes due to their limited receptive field. In this context, ViTs became increasingly popular for their ability to capture long-range dependencies between different parts of the input image. This led to exploring combinations of CNNs and Transformers to utilize their generic benefits in creating a robust representation of target structures. ViTs can efficiently learn the overall structural details. In contrast, CNNs focus mainly on local patterns because of their limited field of view [9].
+
+
+
+
+
+
+TransUNet [10] pioneered the study of the impact of such a hybrid structure on medical image segmentation. It modeled the global structural dependencies in the intermediate feature volumes, produced from CNN layers, using the self-attention mechanism [11] of ViT blocks. This framework was also adopted into multiple segmentation tasks in the medical domain with the necessary modifications [12], [13], [14] and [15]. UNETR [16], TransAttUNet [17] and UCTransNet [18] are some of the other well-known hybrid CNN-Transformer architectures that integrate CNNs with standard ViT blocks.
+
+
+
+
+
+
+The self-attention mechanism, the driving force behind Transformers, suffers from the curse of quadratic complexity. This leads to a huge computational burden and memory requirement. Additionally, the fixed-scale patch processing by ViT blocks across multiple levels lacked multi-scale feature learning capability. This is crucial for efficiently segmenting anatomical structures exhibiting variations in shape and size. Swin Transformers [19] addresses these drawbacks by initially computing self-attention among the patches within non-overlapping windows rather than the entire input. Patch merging layers at every level led to the hierarchical processing of feature maps.
+
+
+
+
+
+
+Swin Transformer blocks were leveraged in multiple medical image segmentation models, viz. Swin UNETR [20] and DS-TransUNet [21]. The idea of computing self-attention among patches within a local window was also adopted in [22]. A global token representative of each window was derived and fed to a Gaussian-weighted axial attention module to compute cross-dependencies between these representative tokens. The overall computational complexity got reduced to 𝒪⁡(n​n)\mathcal{O}(n\sqrt{n}), where nn is the total patches. Several other models were developed to reduce the quadratic computational complexity of the self-attention mechanism. The efficient attention mechanism [23] was adopted in [24] to reduce the computational complexity of the self-attention mechanism to 𝒪⁡(d2​n)\mathcal{O}(d^{2}n), where dd is the embedding dimension.
+
+
+
+
+
+
+The Transformers still need huge memory requirements despite these advancements in designing the self-attention mechanism while computing the long-range dependencies. This restricts their deployment in resource-constrained environments. Recently, state-space models like Mamba [25] have been leveraged in developing models for medical image segmentation to address these shortcomings, viz. U-Mamba [26], Swin-UMamba [27] and Swin-UMamba†\dagger [28]. Mamba uses state space models to filter relevant information and organize it in a structured memory instead of tracking all tokens, as seen in Transformers. This leads to a linear computational and memory complexity, making it faster than Transformers.
+
+
+
+
+
+
+Mamba-based models lack retaining fine-grained details despite efficient computational and memory complexities while updating the structured memory [29]. This results from the selective structured memory update mechanism that might lead to information loss. Consequently, it leads to inefficient segmentation performance of small and localized anatomical structures. Additionally, Mamba faces difficulties in refining distant past information, which leads to inefficient long-range context correction.
+
+
+
+
+
+
+Extended Long-Short Term Memory (xLSTM) [30] has recently emerged as a strong contender to Transformers and Mamba in sequence modeling. It addresses the key limitations of Transformers with its inherent linear computational complexity [𝒪⁡(n)\mathcal{O}(n)] and constant memory complexity [𝒪⁡(1)\mathcal{O}(1)] with respect to the length of input sequences. xLSTM extends standard LSTM by incorporating memory structures with higher capacity, in contrast to the scalar memory state of LSTM and compressed state in Mamba. The exponential gating mechanism enhances the ability of the model to revise past information. Vision-xLSTM (ViL) [31] pioneers the application of xLSTMs to computer vision tasks.
+
+
+
+
+
+
+Clinical scenarios with limited computing resources require models that can accurately delineate target structures from medical data while constraining computational power and memory requirements. This is essential to guarantee sustainable and cost-effective healthcare solutions. The necessity for computationally efficient and highly accurate segmentation algorithms, coupled with the benefits of xLSTM, motivated us to develop the new U-VixLSTM model for medical image segmentation. Our approach integrates CNNs with ViL for the first time (to our knowledge) for segmentation. The architecture is based on the popular U−U- shaped framework reported in the literature [32], [33], [34], [35]. Our model is developed in two different versions: one for handling volumetric inputs and the other for handling 2D medical images. Our research contribution is summarized below.
+
+
+
+• 
+
+
+
+CNNs in the feature extraction path initially capture fine-grained textural information and local patterns corresponding to the target anatomical structures from the input image. The ViL block encodes the global context within the intermediate output volumes, as obtained from the CNN layers.
+
+
+
+
+
+• 
+
+
+
+The feature reconstruction path upsamples the output from the ViL block to produce the final segmentation output. Skip connections concatenate the feature volume from each level of the feature extraction path to the feature volume of the corresponding level of the feature reconstruction path, to build a robust representation of the target structures.
+
+
+
+
+
+• 
+
+
+
+Experimental results on two publicly available datasets, viz. Synapse [36], ISIC [37] and ACDC [38], illustrate the effectiveness of our model in terms of performance and utilization of computing resources.
+
+
+
+
+
+
+The remaining sections of the paper are structured in the following manner. Section 2 presents the detailed description of the proposed architecture U-VixLSTM. The experimental results are illustrated in Section 3, along with a comparative study with state-of-the-art networks on publicly accessible datasets to validate the efficacy of U-VixLSTM. Finally, the article is concluded in Section 4.
+
+
+
+
+
+
+
+
+2 The Architecture
+
+
+
+
+
+The structural framework of our proposed U-VixLSTM model is depicted in Fig. 1. It follows the classic UU-shaped framework, characterized by feature extraction and reconstruction pathways. Although the approach is outlined within the framework of 3D volumetric image processing, it can easily be modified for 2D images by reducing spatial dimensions.
+
+
+
+
+
+
+The feature extraction arm has multiple layers of CNNs with ViL blocks in the bottleneck. Each ViL block contains the mLSTM layer [30] to capture long-range dependencies along with temporal awareness. The mLSTM layer employs an exponential gating mechanism to strike a balance between retaining past information and integrating new inputs. The ViL block processes the feature volumes from CNNs to generate an abstract high-level representation of the image. The reconstruction path gradually builds the high-dimensional segmentation output using the contextual representation from the ViL block. The output of each convolution block in the feature extraction path is directed to its corresponding counterpart at the same level of the feature reconstruction path through skip connections. This facilitates the integration of feature maps that originate at various levels of abstraction with the activation maps at the corresponding level of the decoder. It ensures a judicious combination of the finer textural details from earlier convolution levels with the coarser semantic information of the deeper levels, thereby resulting in enhanced context-sensitive predictions.
+
+
+
+
+
+Figure 1: Architectural framework of U-VixLSTM depicting the input being processed by stacked layers of CNNs and ViL block. The feature representation from the ViL block is upsampled through the feature reconstruction path to obtain the final segmentation output. 
+
+
+
+
+
+2.1 Feature extraction path
+
+
+
+
+
+This path consists of key components, viz. CNNs for high-level feature learning and ViL for capturing global dependencies.
+
+
+
+
+
+
+2.1.1 High-level features
+
+
+
+
+
+The volumetric input image I∈ℝH×W×D×1I\in\mathbb{R}^{H\times W\times D\times 1} is passed through a series of convolution layers to hierarchically construct an intermediate abstract and high-level representation of the image denoted by r∈ℝH8×W8×D8×8​Cr\in\mathbb{R}^{\frac{H}{8}\times\frac{W}{8}\times\frac{D}{8}\times 8C}. Here, HH, WW and DD represent the height, width, and depth of the intermediate feature volume, respectively, with CC corresponding to the number of channels.
+
+
+
+
+
+
+Next, rr is divided into P×P×PP\times P\times P non-overlapping patches. This is followed by the flattening of these patches into 1D vectors to yield a tokenized representation 𝐭∈ℝN×(P3​C4)\mathbf{t}\in\mathbb{R}^{N\times(P^{3}\frac{C}{4})}. Here, N=(H4×W4×D4)/P3N=(\frac{H}{4}\times\frac{W}{4}\times\frac{D}{4})/P^{3} denotes the number of flattened patches with dimension P3​C4P^{3}\,\frac{C}{4}. The flattened patches (t1,t2,…,tNt^{1},t^{2},\ldots,t^{N}) are then projected into a ZZ-dimensional embedding space, with learnable positional embeddings being added to preserve spatial location information. Mathematically, this is expressed as
+
+
+
+
+
+
+
+𝐩=[t1​𝐊;t2​𝐊;…;tN​𝐊]+𝐊𝐩𝐨𝐬,\mathbf{p}=[t^{1}\mathbf{K};t^{2}\mathbf{K};\ldots;t^{N}\mathbf{K}]+\mathbf{K_{pos}},
+
+(1)
+
+
+
+
+where 𝐊∈ℝ(P3​C4×Z)\mathbf{K}\in\mathbb{R}^{(P^{3}\frac{C}{4}\times Z)} is the projection matrix and 𝐊𝐩𝐨𝐬∈ℝN×Z\mathbf{K_{pos}}\in\mathbb{R}^{N\times Z} is the position embedding matrix. 𝐩∈ℝN×Z\mathbf{p}\in\mathbb{R}^{N\times Z} represents the matrix of flattened patches.
+
+
+
+
+
+Figure 2: Architectural framework of the mLSTM layer to compute inter-patch dependencies.
+
+
+
+
+
+
+
+2.1.2 Global dependencies
+
+
+
+
+
+The projected patches are processed by the ViL blocks, with the even-numbered blocks handling patch tokens from the top left to the bottom right, and the odd-numbered ones from the bottom right to the top left. Such bidirectional processing enables ViL to capture robust global dependencies in the input. Inspired by the feed-forward network in [11], the flattened patches, after normalization, are projected onto an embedding space to increase their dimension by a factor of 2. This step enhances the capability of the model to learn complex and non-linear relationships. These expanded embeddings are divided into two paths, xm​l​s​t​m∈ℝN×2​Zx_{mlstm}\in\mathbb{R}^{N\times 2Z} and y∈ℝN×2​Zy\in\mathbb{R}^{N\times 2Z}, as shown in Fig. 2. xm​l​s​t​mx_{mlstm} is further processed by the mLSTM layer of the ViL block.
+
+
+
+
+
+
+The mLSTM layer depicted in Fig. 2 is responsible for modeling the inter-patch dependencies. It is an enhanced variant of LSTM that features a matrix memory cell state 𝐂𝐭\mathbf{C_{t}} rather than a scalar value. At a given time step tt, xm​l​s​t​mx_{mlstm} undergoes a 1D causal convolution with SiLU activation [39]. This step enriches the patch representation by incorporating information from immediate neighbours. The intermediate result (𝐗𝐭∈ℝN×2​Z\mathbf{X_{t}}\in\mathbb{R}^{N\times 2Z}), which is the current input, is then mapped onto query (qtq_{t}), key (ktk_{t}) and value (vtv_{t}) vectors. The generation of query, value and keys is mathematically represented as
+
+
+
+
+
+
+
+𝐐𝐭=𝐗𝐭​𝐖𝐐𝐭T,𝐊𝐭=𝐗𝐭​𝐖𝐊𝐭T,𝐕𝐭=𝐗𝐭​𝐖𝐕𝐭T,\mathbf{Q_{t}}=\mathbf{X_{t}}\mathbf{W_{Q_{t}}}^{T},\quad\mathbf{K_{t}}=\mathbf{X_{t}}\mathbf{W_{K_{t}}}^{T},\quad\mathbf{V_{t}}=\mathbf{X_{t}}\mathbf{W_{V_{t}}}^{T},
+
+(2)
+
+
+
+
+where 𝐐𝐭∈ℝN×2​Z\mathbf{Q_{t}}\in\mathbb{R}^{N\times 2Z}, 𝐊𝐭∈ℝN×2​Z\mathbf{K_{t}}\in\mathbb{R}^{N\times 2Z},𝐕𝐭∈ℝN×2​Z\mathbf{V_{t}}\in\mathbb{R}^{N\times 2Z} are the query, key and value matrices, respectively. Here, 𝐖𝐐𝐭∈ℝ2​Z×2​Z\mathbf{W_{Q_{t}}}\in\mathbb{R}^{2Z\times 2Z}, 𝐖𝐊𝐭∈ℝ2​Z×2​Z\mathbf{W_{K_{t}}}\in\mathbb{R}^{2Z\times 2Z}, 𝐖𝐕𝐭∈ℝ2​Z×2​Z\mathbf{W_{V_{t}}}\in\mathbb{R}^{2Z\times 2Z} are learnable weight matrices to generate the query, key, and value vectors.
+
+
+
+
+
+
+The input and forget gate pre-activations, 𝐢𝐭∈ℝN×2​Z\mathbf{i_{t}}\in\mathbb{R}^{N\times 2Z} and 𝐟𝐭∈ℝN×2​Z\mathbf{f_{t}}\in\mathbb{R}^{N\times 2Z} are simultaneously calculated from 𝐗𝐭\mathbf{X_{t}} as
+
+
+
+
+
+
+
+𝐢𝐭=exp⁡((𝐖𝐈)T​𝐗𝐭+𝐁),\mathbf{i_{t}}=\exp((\mathbf{W^{I}})^{T}\mathbf{X_{t}}+\mathbf{B}),
+
+(3)
+
+
+
+
+
+
+
+
+
+𝐟𝐭=exp⁡((𝐖𝐅)T​𝐗𝐭+𝐁).\mathbf{f_{t}}=\exp((\mathbf{W^{F}})^{T}\mathbf{X_{t}}+\mathbf{B}).
+
+(4)
+
+
+
+
+Here, 𝐁∈ℝN×2​Z\mathbf{B}\in\mathbb{R}^{N\times 2Z} is the bias matrix. 𝐖𝐈,𝐖𝐅∈ℝ2​Z×2​Z\mathbf{W^{I}},\mathbf{W^{F}}\in\mathbb{R}^{2Z\times 2Z} are the projection matrices for 𝐢𝐭\mathbf{i_{t}} and 𝐟𝐭\mathbf{f_{t}} respectively. exp\exp represents the exponentiation operation introduced in xLSTM to overcome the vanishing gradient issue. This enables the model to learn complex relationships among long patch sequences without losing relevant context. The input gate decides which information to store in the current matrix memory cell state 𝐂𝐭\mathbf{C_{t}}. The forget gate is responsible for discarding information from the previous cell state at timestamp t−1t-1. The cell state 𝐂𝐭\mathbf{C_{t}} is updated as follows:
+
+
+
+
+
+
+
+
+
+𝐂𝐭=𝐢𝐭.𝐕𝐭​𝐊𝐭T+𝐟𝐭.𝐂𝐭−𝟏\mathbf{C_{t}}=\mathbf{i_{t}}.\mathbf{V_{t}}\mathbf{K_{t}}^{T}+\mathbf{f_{t}}.\mathbf{C_{t-1}}
+
+(5)
+
+
+
+
+𝐕𝐭​𝐊𝐭T\mathbf{V_{t}}\mathbf{K_{t}}^{T} is the key-value pair representing the matrix of current input information to be stored at time-step tt.
+An additional normalizer state ηt\eta_{t} is introduced to tackle the exploding cell state values due to the exponentiation operation. The normalizer state pre-activation is computed as follows:
+
+
+
+
+
+
+
+ηt=𝐟𝐭.ηt−1+𝐢𝐭.𝐊𝐭\eta_{t}=\mathbf{f_{t}}.\eta_{t-1}+\mathbf{i_{t}}.\mathbf{K_{t}}
+
+(6)
+
+
+
+
+The normalizer states, until time-step t−1t-1, are scaled by 𝐟𝐭\mathbf{f_{t}}. This determines the influence of the previous normalizer states on the current normalizer state. The contribution of the current state input 𝐊𝐭\mathbf{K_{t}} is controlled by 𝐢𝐭\mathbf{i_{t}}.
+
+
+
+
+
+
+Subsequently, the hidden state hth_{t} representing the output of the current time-step tt is calculated as follows:
+
+
+
+
+
+
+
+ht=ot​[𝐂𝐭/η𝐭]h_{t}=o_{t}[\mathbf{C_{t}/\eta_{t}}]
+
+(7)
+
+
+
+
+The memory cell state 𝐂𝐭\mathbf{C_{t}} is normalized by ηt\eta_{t} to prevent the exponential growth of cell state values, thereby ensuring numerical stability. ot=σ⁡(𝐖𝐨​𝐗𝐭𝐓+𝐁)o_{t}=\sigma(\mathbf{W^{o}{{}^{T}}X_{t}}+\mathbf{B}) represents the output gate activation, which selectively filters the information from normalized 𝐂𝐭\mathbf{C_{t}} to be written to hth_{t}. The sigmoid activation function, denoted by σ\sigma, squashes oto_{t} in the range [0,1][0,1]. Multiplication (⊙\odot) of hth_{t} with yy, as shown in Fig. 2, enhances the patch embedding matrix yy with the overall contextual information encoded by hth_{t}.
+
+
+
+
+
+
+ViL processes one patch at a time due to the recurrent structure instead of attending to all the previous patches like ViTs. Thereby, the number of computations remains constant for each patch, which leads to an overall computational complexity of 𝒪⁡(n)\mathcal{O}(n), where nn is the total number of patches. ViL retains a constant-size internal memory throughout, regardless of the total number of patches present, instead of storing the entire set of key-value pairs corresponding to different patches.
+
+
+
+
+
+
+
+
+
+
+2.2 Feature reconstruction path
+
+
+
+
+
+A trilinear upsampling operation τ\tau is employed, at every level ll, to increase the spatial dimension of the feature maps obtained from the previous level l+1l+1. This helps align the spatial dimensions of the feature maps with those received from the corresponding level ll of the feature extraction path. The upsampled feature map at level ll is expressed as
+
+
+
+
+
+
+
+𝐔l=τ⁡(𝐅l+1),\mathbf{U}_{l}=\tau(\mathbf{F}_{l+1}),
+
+(8)
+
+
+
+
+where 𝐅l+1\mathbf{F}_{l+1} is the output volume from level l+1l+1.
+
+
+
+
+
+
+The upsampled feature map 𝐔l\mathbf{U}_{l} is then concatenated with the feature volume from the corresponding level ll of the feature extraction path, denoted as 𝐄l\mathbf{E}_{l}. The concatenated feature volume at level ll is given by
+
+
+
+
+
+
+
+𝐂l=Concat​(𝐔l,𝐄l).\mathbf{C}_{l}=\text{Concat}(\mathbf{U}_{l},\mathbf{E}_{l}).
+
+(9)
+
+
+
+
+It is then convolved to yield the output volume 𝐑l\mathbf{R}_{l} at level ll of the feature reconstruction path, as
+
+
+
+
+
+
+
+𝐑l=Conv3×3×3​(𝐂l).\mathbf{R}_{l}=\text{Conv}_{3\times 3\times 3}(\mathbf{C}_{l}).
+
+(10)
+
+
+
+
+
+
+
+
+The training procedure for U-VixLSTM is described in Algorithm 1.
+
+
+
+
+
+Algorithm 1 Training Process for U-VixLSTM
+
+
+Input: Training dataset Δ={(Ij,Oj)}j=1m\Delta=\{(I_{j},O_{j})\}_{j=1}^{m}, Patch size PP, Embedding dimension ZZ, Number of ViL blocks LL, Projection matrix KK, Positional embedding Kp​o​sK_{pos}, learning rate ϵ\epsilon and number of iterations ι\iota 
+
+Output: Segmentation output {Oj^}i=1m\{\hat{O_{j}}\}_{i=1}^{m}
+
+
+
+
+
+
+
+ 1:
+ 
+ 
+ Initialize weights Ω\Omega
+
+
+
+
+
+ 2:
+ 
+ 
+ while iterations ≤\leq ι\iota do
+
+
+
+
+
+ 3:
+ 
+ 
+   /* Feature Extraction Path */
+
+
+
+
+
+ 4:
+ 
+ 
+   for l=1l=1 to xx do /* Iterating through different levels of feature extraction path */
+
+
+
+
+
+ 5:
+ 
+ 
+    El=C​o​n​v​(El−1)E_{l}=Conv(E_{l-1}) /* Apply convolution */
+
+
+
+
+
+ 6:
+ 
+ 
+    El=R​e​L​U​(El)E_{l}=ReLU(E_{l})
+
+
+
+
+
+ 7:
+ 
+ 
+    El=D​o​w​n​s​a​m​p​l​e​(El)E_{l}=Downsample(E_{l})
+
+
+
+
+
+ 8:
+ 
+ 
+   end for
+
+
+
+
+ 9:
+ 
+ 
+   r←Exr\leftarrow E_{x} /* Intermediate feature representation rr from a series of convolution blocks at level xx */ 
+
+
+
+
+ 10:
+ 
+ 
+ /* Divide rr into N=H​W​DP3N=\frac{HWD}{P^{3}} patches of size P3P^{3} */
+
+
+
+
+
+ 11:
+ 
+ 
+   c​o​n​v←conv\leftarrow Conv3D (filters = H​W​DP3\frac{HWD}{P^{3}}, kernel size = OPEN(P,P,P))(P,P,P))
+
+
+
+
+
+ 12:
+ 
+ 
+   p​a​t​c​h​e​s=c​o​n​v​(r)patches=conv(r)
+
+
+
+
+
+ 13:
+ 
+ 
+   Flatten patches into tokens tt
+
+
+
+
+
+ 14:
+ 
+ 
+   /* Project tokens to embedding space ZZ */
+
+
+
+
+
+ 15:
+ 
+ 
+   p←[]p\leftarrow[]
+
+
+
+
+
+ 16:
+ 
+ 
+   for i=1i=1 to NN do
+
+
+
+
+
+ 17:
+ 
+ 
+    p.append(ti∗Kt_{i}*K)
+
+
+
+
+
+ 18:
+ 
+ 
+   end for
+
+
+
+
+ 19:
+ 
+ 
+   p←p+Kp​o​sp\leftarrow p+K_{pos}
+
+
+
+
+
+ 20:
+ 
+ 
+   for i=1i=1 to LL do /* Apply ViL block */
+
+
+
+
+
+ 21:
+ 
+ 
+    Compute memory cell state 𝐂𝐭\mathbf{C_{t}} and gate activations with normalizer state
+
+
+
+
+
+ 22:
+ 
+ 
+    Update hidden state hth_{t}
+
+
+
+
+
+ 23:
+ 
+ 
+   end for
+
+
+
+
+ 24:
+ 
+ 
+   /* Feature Reconstruction Path */
+
+
+
+
+
+ 25:
+ 
+ 
+   for l=x−1l=x-1 to 11 do
+
+
+
+
+
+ 26:
+ 
+ 
+    Ul←τ⁡(Fl+1)U_{l}\leftarrow\tau(F_{l+1})
+
+
+
+
+
+ 27:
+ 
+ 
+    Cl←C​o​n​c​a​t​(Ul,El)C_{l}\leftarrow Concat(U_{l},E_{l})
+
+
+
+
+
+ 28:
+ 
+ 
+    Rl←C​o​n​v​(Cl)R_{l}\leftarrow Conv(C_{l})
+
+
+
+
+
+ 29:
+ 
+ 
+   end for
+
+
+
+
+ 30:
+ 
+ 
+   O^←Conv1×1×(R1)\hat{O}\leftarrow Conv_{1\times 1\times}(R_{1})
+
+
+
+
+
+ 31:
+ 
+ 
+   Compute loss 𝐋⁡({O,O^})\mathbf{L}(\{O,\hat{O}\})
+
+
+
+
+
+ 32:
+ 
+ 
+   Ω′←Ω−ϵ​∂𝐋∂Ω\Omega^{\prime}\leftarrow\Omega-\epsilon\frac{\partial\mathbf{L}}{\partial\Omega} /*Weight updation*/
+
+
+
+
+
+ 33:
+ 
+ 
+ end while
+
+
+
+
+
+
+
+
+
+
+
+
+3 Experimental Details
+
+
+
+
+
+This section describes the loss functions and performance metrics used for the evaluation, details of the datasets used and the experimental results. The PyTorch and MONAI frameworks were used to implement and train U-VixLSTM in Python 3.9 on an NVIDIA RTX A6000 GPU with 48GB of RAM. AdamW Optimizer was used, with a learning rate of 1e-4 and a weight decay of 1e-5.
+
+
+
+
+
+
+3.1 Loss function and metrics
+
+
+
+
+
+A combination of Dice ℒd​i​c​e=γ−∑γ=1c(2​∑i=1Tz^γ,i​zγ,i+μ∑i=1Tz^γ,i+zγ,i+μ)\mathcal{L}_{dice}=\gamma-\sum_{\gamma=1}^{c}\left(\frac{2\sum_{i=1}^{T}\hat{z}_{\gamma,i}z_{\gamma,i}+\mu}{\sum_{i=1}^{T}\hat{z}_{\gamma,i}+z_{\gamma,i}+\mu}\right) [5] and Categorical Cross Entropy [40] ℒc​c​e=−1T∑i=1T∑γ=1czγ,ilog(z^γ,i)\mathcal{L}_{cce}=-\frac{1}{T}\sum_{i=1}^{T}\sum_{\gamma=1}^{c}z_{\gamma,i}\log{(\hat{z}_{\gamma,i})} was employed to train the model. Here, cc represents the total number of classes to be predicted, z^γ,i\hat{z}_{\gamma,i} and zγ,iz_{\gamma,i} correspond to the predicted and ground truth values (respectively) for the it​hi^{th} voxel for class γ\gamma. TT denotes the total number of voxels in the input and μ\mu is the additive smoothing parameter used to overcome division-by-zero errors.
+The composite loss function ℒ\mathcal{L} is expressed as
+
+
+
+
+
+
+
+ℒ⁡({ρ^,ρ},Γ)=ℒd​i​c​e​({ρ^,ρ},Γ)+ℒc​c​e​({ρ^,ρ},Γ),\mathcal{L}(\{\hat{\rho},\rho\};\Gamma)=\mathcal{L}_{dice}(\{\hat{\rho},\rho\},\Gamma)+\mathcal{L}_{cce}(\{\hat{\rho},\rho\},\Gamma),
+
+(11)
+
+
+
+
+with Γ\Gamma denoting the model parameters, ρ^\hat{\rho} and ρ\rho symbolizing predicted segmentation map and ground truth, respectively.
+
+
+
+
+
+
+The Dice Score Coefficient (D​S​CDSC), Intersection-over-Union (I​o​UIoU), and 95% Hausdorff Distance (H​D​95HD95) were the performance metrics used to evaluate the segmentation output.
+
+
+
+
+
+Figure 3: Distribution of (a) various abdominal organs, (b) cardiac anatomical structures, and (c) skin lesion surface area, among different patients in the Synapse, ACDC and ISIC datasets, respectively.
+
+
+
+
+
+
+
+3.2 Datasets
+
+
+
+
+
+The data set Synapse comprises 30 CT volumes with sizes ranging from 512 ×\times 512 ×\times 85 to 512 ×\times 512 ×\times 198. CT volumes are manually annotated by experts in the field to highlight the different abdominal organs. A model is trained to segment nine distinct organs of the abdominal cavity, viz. spleen, left kidney, right kidney, liver, gall bladder, pancreas, stomach, right adrenal gland and left adrenal gland. The spleen, liver, and stomach are classified as larger organs, while the kidneys, gall bladder, pancreas, and adrenal glands are smaller in size.
+The CT volumes were divided into training and test sets, with 80% used for training and the remaining 20% used for testing to evaluate the generalization performance of the model. The voxel intensities were restricted between -170 HU and 250 HU, followed by normalization of the intensity to the range of [0,1]. Data augmentation was used to expand the size of the training dataset.
+
+
+
+
+
+
+The ISIC dataset contains dermoscopic images with pixel values ∈[0,255]\in[0,255]. These images have been curated by the International Skin Imaging Collaboration (ISIC) for the study of skin cancer. The training dataset consists of 2000 images with corresponding ground truth masks prepared by domain experts. The test set consists of 600 images. The value of pixel 0 in the ground truth mask corresponds to the background region, whereas the value of pixel 255 corresponds to the lesion region. The input images and their corresponding masks were normalized to the pixel values ∈[0,1]\in[0,1]. The training data was augmented by rotation and random cropping transformation.
+
+
+
+
+
+
+The dataset ACDC consists of 150 volumes of chest magnetic resonance images for automated cardiac diagnosis. Magnetic resonance volumes were obtained from the University Hospital of Dijon, France. The experts prepared the corresponding ground truth volumes, which have segmentations for the Right Ventricle (RV), Left Ventricle (LV), and Myocardium. Volumes were pre-processed analogously to that of the Synapse dataset.
+
+
+
+
+
+
+Fig. 3 illustrates the distribution of abdominal and cardiac organ volumes, as well as the surface area of skin lesions, between patients in the three datasets. The plots demonstrate substantial evidence of inter-patient variability across the datasets, indicating significant differences in the sizes of various organs or lesion areas among patients. Quite a substantial difference in morphology is evident in the spleen, liver, and stomach, as shown in Fig. 3(a), in the cardiac organs of Fig. 3(b), and in the total surface area of the lesion illustrated in Fig. 3(c), as attributed to long tails and broader distributions. The median values indicate significant heterogeneity in the average volumes of the various abdominal organs. The liver exhibits the largest average volume, followed by the stomach and spleen. The adrenal gland exhibits the lowest average volume among the glands. The diverse sizes of target structures hinder the ability of the model to generalize across datasets. Fig. 3(c) illustrates a right-skewed distribution of the surface area of the lesions. This suggests that patients generally have smaller lesion areas compared to larger ones. This may indicate a class imbalance within the dataset.
+
+
+
+
+
+
+The volumetric samples of Synapse and ACDC are processed by the 3D version of U-VixLSTM while the 2D version is trained using the samples from ISIC dataset.
+
+
+
+
+
+
+
+
+3.3 Results and Discussion
+
+
+
+
+Table 1: Comparison of different variants of U-VixLSTM with increasing number of ViL blocks (×L\times L) and convolution layers, on Synapse data. Best results and the selected model configuration are highlighted in bold.
+
+
+
+
+
+
+
+
+Ablations
+
+
+
+
+
+Model
+
+
+
+Variants
+
+
+
+mDSC
+mIoU
+mHD95
+
+
+
+
+
+
+# ViL
+
+blocks
+
+x 3
+0.8118
+0.7156
+5.56
+
+
+
+x 6
+0.8318
+0.7323
+4.80
+
+
+
+x 12
+0.8289
+0.7286
+8.57
+
+
+
+x 18
+0.8201
+0.7189
+4.34
+
+
+
+x 24
+0.8299
+0.7280
+19.05
+
+
+
+
+
+
+# Convolution
+
+Layers
+
+3
+0.8143
+0.7114
+5.48
+
+
+
+4
+0.8318
+0.7323
+4.80
+
+
+
+5
+0.8314
+0.7315
+4.85
+
+
+
+
+
+
+
+
+
+
+Table 1 presents an ablation study on Synapse data, demonstrating the impact of different numbers (LL) of ViL blocks and a varying number of convolution layers along the feature extraction path. The average scores of D​S​CDSC, H​D​95HD95, and I​o​UIoU are reported for the different organs. The ablation study reflects the trade-off between the complexity of the model and its performance. The best D​S​CDSC and I​o​UIoU values were observed for 6 ViL blocks. The performance degrades when increasing the number of ViL blocks beyond 6, which indicates overfitting. The model appears to memorize the training data instead of learning generalizable features, which occurs as the number of parameters increases due to the addition of more ViL blocks. The 6-block configuration appears to be sufficient on this dataset to capture the global context without the risk of overfitting. Similarly, increasing the number of convolution layers from 3 to 4 shows a significant gain in metric scores. This indicates the importance of hierarchical depth in extracting rich representations. However, the performance saturates with a further increase in the number of layers, which indicates minimal benefits with an increase in the computational load. The two-part ablation study empirically justifies the design choice of U-VixLSTM to extract robust spatial features hierarchically, followed by modeling global context. This approach efficiently mitigates the risk of overfitting while ensuring computational feasibility.
+
+
+
+
+
+Table 2: Comparison with state-of-the-art models on multi-organ segmentation (Synapse) dataset, with best results marked in bold.
+
+
+
+
+
+
+
+
+
+DSC
+IoU
+HD95
+
+
+
+Model
+Spleen
+Right kidney
+Left kidney
+Gall Bladder
+Liver
+Pancreas
+Stomach
+Right Adrenal
+Left Adrenal
+Mean
+Mean
+Mean
+
+
+
+
+
+UU-Net
+0.9112
+0.9007
+0.9181
+0.5645
+0.9572
+0.6967
+0.7800
+0.6160
+0.5872
+0.7702
+0.6667
+38.83
+
+
+
+VV-Net
+0.8874
+0.9251
+0.9244
+0.5858
+0.9487
+0.7511
+0.7953
+0.6004
+0.4497
+0.7631
+0.6537
+25.29
+
+
+
+UU-Net++
+0.9118
+0.9196
+0.8905
+0.6921
+0.9524
+0.7536
+0.7869
+0.5245
+0.1032
+0.7261
+0.6254
+55.27
+
+
+
+Attention UU-Net
+0.9109
+0.8770
+0.8720
+0.5835
+0.9585
+0.5566
+0.7846
+0.5991
+0.5398
+0.7424
+0.6262
+51.61
+
+
+
+UU-Net + EfficientNet-b0
+0.8541
+0.8919
+0.8804
+0.6370
+0.9077
+0.5018
+0.7097
+0.6048
+0.5195
+0.7230
+0.6056
+67.47
+
+
+
+UU-Net + EfficientNet-b1
+0.7414
+0.8059
+0.8256
+0.5500
+0.9019
+0.5416
+0.6160
+0.5250
+0.5035
+0.6679
+0.5539
+75.85
+
+
+
+UU-Net 3+
+0.8736
+0.9229
+0.8584
+0.6659
+0.9383
+0.6823
+0.7259
+0.5657
+0.4764
+0.7455
+0.6254
+54.43
+
+
+
+Swin UNETR
+0.9482
+0.9300
+0.9245
+0.7617
+0.9622
+0.8046
+0.8059
+0.6890
+0.6159
+0.8269
+0.7261
+13.99
+
+
+
+UNETR
+0.8951
+0.9055
+0.8950
+0.5274
+0.9461
+0.6668
+0.7847
+0.5268
+0.4978
+0.7384
+0.6284
+26.94
+
+
+
+TransUNet
+0.8520
+0.8828
+0.7850
+0.7608
+0.5870
+0.7218
+0.8773
+0.5876
+0.4672
+0.7246
+0.6679
+36.81
+
+
+
+TransAttUNet
+0.9045
+0.8761
+0.9160
+0.4958
+0.9408
+0.5997
+0.6682
+0.6559
+0.5948
+0.7391
+0.6580
+15.82
+
+
+
+Swin-UMamba
+0.8778
+0.9037
+0.9112
+0.4206
+0.9161
+0.6238
+0.6527
+0.5890
+0.5617
+0.7174
+0.6334
+20.10
+
+
+
+UNETR++
+0.8061
+0.8050
+0.8201
+0.5208
+0.8868
+0.5249
+0.5576
+0.5890
+0.4577
+0.6631
+0.5340
+8.61
+
+
+
+DS-TransUNet
+0.4965
+0.6113
+0.5252
+0.5397
+0.6790
+0.5295
+0.5857
+0.5745
+0.5266
+0.5631
+0.4644
+14.79
+
+
+
+U-VixLSTM
+0.9500
+0.9371
+0.9366
+0.8104
+0.9635
+0.7878
+0.8304
+0.6709
+0.6458
+0.8318
+0.7286
+4.80
+
+
+
+
+
+
+
+
+
+
+The performance of our U-VixLSTM was next compared with that of the state-of-the-art (SOTA) algorithms in the literature in terms of metrics D​S​CDSC, I​o​UIoU, H​D​95HD95 on Synapse, ISIC and ACDC datasets. Table 2 presents a comprehensive breakdown of performance for different organs (in Synapse data) in the context of DSC. The average results for H​D​95HD95 and IoU are provided for the nine abdominal organs. U-VixLSTM is found to outperform other SOTA, with respect to the mean DSC, IoU and H​D​95HD95, with scores of 83.18%, 72.86%, and 4.8, respectively. Our proposed U-VixLSTM demonstrated superior performance in generating the highest D​S​CDSC values for the segmentation of larger organs (such as the spleen, liver) and smaller organs (such as the kidneys, pancreas, gall bladder and left adrenal gland). Performance remained stable, despite the reduction in organ size, as indicated by the consistently high D​S​CDSC scores observed in smaller and larger organs. This illustrates the robustness of our model in utilizing acquired knowledge on anatomical structures with varying shapes and sizes. It is found to precisely identify and define the target areas possessing unique structures.
+
+
+
+
+
+Figure 4: Dot plot of (a) DSC, (b) IoU, and (c) H​D​95HD95 metrics for evaluating the performance of U-VixLSTM against other baselines on Synapse dataset. The radius of the circles indicates the metric values, while the color intensity signifies the standard deviation.
+
+
+
+
+Figure 5: Comparative performance of U-VixLSTM with other baseline architectures, on the Synapse dataset, through sample segmentation maps. The first row in each block represents a sample CT slice. The second row in each block provides zoomed-in boxes to provide a magnified view of specific regions. (a) Input CT image, (b) corresponding ground truth, with the respective output from (c) U-VixLSTM, (d) Swin UNETR, (e) UNETR, (f) V-Net, and (g) TransAttUNet.
+
+
+
+
+
+Fig. 4 visualizes performance consistency across different metrics for U-VixLSTM and baselines concerning different abdominal organs. The visualization represents the metric values (denoted by the dot radius) and consistency (represented by the color intensity of the dots). U-VixLSTM exhibits consistent superiority across various organs, as evidenced by the larger radii and uniformly pale color intensities of the dots in Fig. 4(a) and (b). This signifies higher accuracy with low standard deviation. Therefore, the high accuracy of the proposed model is both consistent and reliable. Conversely, Swin-UMamba, DS-TransUNet, TransAttUNet and TransUNet, having darker and smaller dots, signifies high variability and lesser accuracy than U-VixLSTM. Fig. 4(c) represents the H​D​95HD95 metric values across all the organs for different models. A smaller dot radius means higher accuracy in delineating the boundaries for this metric. U-VixLSTM consistently demonstrates smallest dot radii with pale color intensities for nearly all the organs. This indicates the superior boundary delineating capabilities compared to baselines, like U-Net 3+, U-Net with EfficientNet backbone, Attention U-Net and TransUNet, having significantly larger and darker dots. While TransUNet attains the highest mean DSC value for the stomach, it exhibits a considerably greater standard deviation and higher H​D​95HD95 values in comparison to U-VixLSTM. This indicates that while TransUNet effectively segments the majority of the stomach region, it encounters difficulties in accurately delineating the organ boundary and sustaining consistent performance.
+
+
+
+
+
+
+Fig. 5 shows the sample segmentation output of U-VixLSTM and other architectures, such as Swin UNETR, UNETR, VV-Net, and TransAttUNet, on the Synapse dataset. It is evident that the U-VixLSTM model demonstrates a significantly higher level of similarity to the ground truth, compared to the maps produced by these other baseline models. The results of the Swin UNETR and UNETR models show F​PFP regions corresponding to the stomach, in the second row of Figs. 5(d)-(e). The results of VV-Net demonstrate a lack of precision in identifying the anatomical regions associated with the adrenal gland, kidneys, pancreas and stomach. The segmentation maps obtained from TransAttUNet exhibit their limited capacity to learn complex representations corresponding to multiple organs, with varying shapes and sizes.
+
+
+
+
+
+
+The hybrid architecture of U-VixLSTM shows effectiveness in segmenting abdominal organs with diverse shapes and sizes. The CNN layers effectively capture intricate details in high-resolution maps, which is essential for accurately delineating small-sized organs. The ViL block strongly models the global context, making it well-suited for the segmentation of larger organs.
+
+
+
+
+
+Figure 6: Comparative performance of U-VixLSTM and other baseline architectures, on the ISIC dataset, through sample segmentation maps. (a) Input dermoscopic image, (b) corresponding ground truth, with the respective output from (c) U-VixLSTM, (d) Swin UNETR, (e) UNETR, (f) U-Net 3+, (g) TransAttUNet, and (h) DS-TransUNet.
+
+
+
+
+Table 3: Comparison with state-of-the-art models on the ISIC dataset, with best results marked in bold. 
+
+
+
+
+
+
+
+
+Model
+DSC
+IOU
+HD95
+
+
+
+
+
+U−U-Net
+0.8065
+0.7197
+74.72
+
+
+
+Attention U−U-Net
+0.7798
+0.6845
+87.13
+
+
+
+U−U-Net +
+
+
+
+
+
+
+EfficientNet-b0
+0.8222
+0.7315
+12.32
+
+
+
+U−U-Net +
+
+
+
+
+
+
+EfficientNet-b1
+0.8120
+0.7176
+13.44
+
+
+
+U−U-Net ++
+0.8074
+0.7057
+13.37
+
+
+
+LB-UNet
+0.8092
+0.7164
+57.05
+
+
+
+U−U-Net 3+
+0.7732
+0.6772
+14.77
+
+
+
+Swin UNETR
+0.8187
+0.7289
+61.06
+
+
+
+TransUNet
+0.7012
+0.6086
+90.32
+
+
+
+UNETR
+0.7601
+0.6495
+19.04
+
+
+
+TransAttUNet
+0.7580
+0.6610
+82.22
+
+
+
+DS-TransUNet
+0.8212
+0.7304
+12.50
+
+
+
+Swin-UMamba
+0.8237
+0.7330
+56.41
+
+
+
+Swin-UMamba†\text{Swin-UMamba}^{\dagger}
+0.8264
+0.7334
+55.05
+
+
+
+U-VixLSTM
+0.8500
+0.7611
+11.31
+
+
+
+
+
+
+
+
+
+
+Fig. 6 represents the sample segmentation output, as predicted by U-VixLSTM and other baseline models on the ISIC dataset. The prediction made by our U-VixLSTM exhibits higher accuracy and precision in relation to the ground truth masks, compared to the maps generated by the other baseline models. The sample outputs from the other state-of-the-art architectures mostly contain undersegmented or oversegmented regions. For example, along rows 2 and 3, the baseline models exhibit a significant amount of F​NFN and F​PFP regions; our U-VixLSTM, on the other hand, has a visually higher proportion of T​PTP regions and fewer F​PFP and F​NFN pixels. This indicates that these other models had difficulty accurately identifying the boundaries of the target region(s). The quantitative results, presented in Table 3, demonstrate the highest values of D​S​CDSC and I​o​UIoU along with the lowest H​D​95HD95 metric score for our U-VixLSTM. This corroborates the qualitative observation of the enhanced segmentation accuracy of our proposed model.
+
+
+
+
+
+Figure 7: Dot plot of (a) DSC, (b) IoU, and (c) H​D​95HD95 metrics for evaluating the performance of U-VixLSTM against other baselines on ISIC data. The radius of the circles indicates the metric values, while the color intensity signifies the standard deviation.
+
+
+
+
+
+Fig. 7 provides a detailed analysis of U-VixLSTM against the baselines across all the metrics. The pale blue hue of the dot corresponding to U-VixLSTM across all the subplots signifies a minimal standard deviation. This demonstrates the superior performance of the model across the diverse dermoscopic images. Precisely delineating the boundaries of the affected region is a significant challenge in skin lesion analysis. Fig. 7(c) demonstrates the efficacy of U-VixLSTM in addressing this challenge, as indicated by the smallest dot representing the minimum H​D​95HD95 value of 11.31. On the contrary, Transformer or Mamba-based models exhibit a larger radius (suboptimal boundary delineation), with darker blue hues signifying discrepancies in boundary prediction.
+
+
+
+
+
+Table 4: Comparison with state-of-the-art models on the ACDC dataset, with best results marked in bold. 
+
+
+
+
+
+
+
+
+
+DSC
+
+
+
+
+
+Model
+LVentricle
+RVentricle
+Myocardium
+Mean
+mIOU
+mHD95
+
+
+
+
+
+UU-Net
+0.7869
+0.7956
+0.8910
+0.8245
+0.7130
+7.29
+
+
+
+VV-Net
+0.7273
+0.6969
+0.8108
+0.7450
+0.6145
+6.34
+
+
+
+UU-Net++
+0.6155
+0.6828
+0.8302
+0.7095
+0.5693
+54.35
+
+
+
+Attention UU-Net
+0.7087
+0.7637
+0.8689
+0.7804
+0.6568
+8.32
+
+
+
+UU-Net + EfficientNet-b0 backbone
+0.6236
+0.5314
+0.7069
+0.6206
+0.5219
+104.65
+
+
+
+UU-Net + EfficientNet-b1 backbone
+0.6543
+0.5217
+0.7299
+0.6353
+0.5026
+98.27
+
+
+
+UU-Net 3+
+0.6903
+0.6412
+0.7355
+0.6890
+0.5463
+149.64
+
+
+
+Swin UNETR
+0.8059
+0.7741
+0.8838
+0.8213
+0.7076
+6.02
+
+
+
+UNETR
+0.7052
+0.6845
+0.8316
+0.7404
+0.6049
+9.84
+
+
+
+TransUNet
+0.6398
+0.7692
+0.8714
+0.7601
+0.6581
+6.93
+
+
+
+TransAttUNet
+0.6338
+0.7420
+0.8819
+0.7526
+0.6432
+95.35
+
+
+
+Swin-UMamba
+0.6640
+0.7907
+0.8699
+0.7749
+0.6720
+5.45
+
+
+
+DS-TransUNet
+0.6396
+0.7688
+0.8654
+0.7579
+0.6540
+5.32
+
+
+
+UNETR++
+0.7026
+0.6977
+0.8264
+0.7422
+0.6121
+6.59
+
+
+
+U-VixLSTM
+0.8680
+0.8345
+0.9104
+0.8710
+0.7770
+5.07
+
+
+
+
+
+
+
+
+
+Figure 8: Dot plot of (a) DSC, (b) IoU, and (c) H​D​95HD95 metrics for evaluating the performance of UVixLSTM against other baselines on ACDC data. The radius of the circles indicates the metric values, while the color intensity signifies the standard deviation.
+
+
+
+
+Figure 9: Comparative performance of U-VixLSTM and other baseline architectures, on the ACDC dataset, through sample segmentation maps. The first row in each block
+represents a sample CT slice. The second row in each block provides zoomed-in boxes to provide a magnified view of specific regions. The (a) input CT image, (b) corresponding ground truth, with the respective output from (c) U-VixLSTM, (d) Swin UNETR, (e) UNETR, (f) V-Net, and (g) TransAttUNet
+
+
+
+
+
+Table 4 presents a comprehensive analysis of performance in different organs in the dataset ACDC concerning the DSC value. The average results for HD95 and IoU are tabulated for various cardiac organs. U-VixLSTM has outperformed baselines, attaining a DSC value of 86.8%, 83.45% and 91.04% for the three distinct cardiac organs, respectively. The mean IoU is 77.7%, exceeding the best baseline by approximately 6%. The dotplot in Fig. 8 provides a detailed analysis of the quantitative results. U-VixLSTM consistently displays dots with larger radii and pale color intensities across all the cardiac components in Fig. 8(a) and (b). This illustrates a balanced and high accuracy across the multiple interconnected cardiac structures. Other approaches, such as DS-TransUNet, Swin U-Mamba, TransUNet and Swin UNETR demonstrate either comparable or lower H​D​95HD95 value, as evidenced from Fig. 8(c). However, their performance in terms of DSC and IoU is either significantly lower, as shown in Table 4 and Fig. 8(a) and (b) or have a higher standard deviation concerning H​D​95HD95 (Fig. 8(c)) compared to U-VixLSTM. This suggests U-VixLSTM achieves improved and consistent performance in both overlap-based and boundary-based metrics. The ViL block at the bottleneck of U-VixLSTM efficiently captures the global view of the cardiac anatomy. This intermediate output guides the feature reconstruction path to generate output that is accurate regarding boundary delineation and region overlap.
+
+
+
+
+
+
+Fig. 9 shows sample segmentation maps generated by U-VixLSTM along with various baseline methods. The visual representation illustrates the higher-quality outputs generated by our proposed methods relative to established baselines. Instances of mis-segmentations and false positive pixels are evident in the sample maps from Swin UNETR, UNETR, and VV-Net, as illustrated in Fig. 9(d)-(g).
+
+
+
+
+
+Figure 10: Visualization of (a) input image, (b) ground truth, and feature maps from (c) CNN and (d) ViL blocks of the feature extraction path.
+
+
+
+
+
+Fig. 10 illustrates sample feature maps obtained from the convolution and ViL modules within the feature extraction pathway. The maps visualize the representations acquired by the two modules of the proposed network in relation to the target structures, as specified in the ground truth. The shades of red represent the regions of strongest activation where the model allocates the majority of its attention, whereas the shades of dark blue signify the lowest activation levels. This visualization helps us observe the areas in the input image that are the most important to the model to define the target structure.
+
+
+
+
+
+
+The enhanced performance of U-VixLSTM in various modalities is due to its effective capture of local and contextual information. The CNN blocks initially hierarchically extract fine-grained details, such as edges and local patterns. The ViL blocks in the bottleneck connect distant sections of intermediate feature maps, effectively capturing the general relationships and dependencies between various parts of target structures that have different shapes and sizes. This effectively constructs global contextual information. Incorporating skip connections that merge feature maps from the extraction path with the corresponding levels of the reconstruction path facilitates the localization of anatomical structures. Consequently, ViL enhance the feature extraction process by acquiring superior feature representations while maintaining lower computational costs relative to baseline methods. The gating mechanism of ViL selectively updates the memory matrix to store sharp transitions corresponding to the organ boundaries. This explains the superiority of U-VixLSTM in efficiently modelling the boundaries of diverse anatomical structures in comparison to Transformer-based models. Transformer computes the contextual embedding of each patch using a weighted average of all the image patches. Although being able to effectively capture the global context, the averaging step smoothens the fine-grained details necessary for capturing the boundaries.
+
+
+
+
+
+Figure 11: Comparison between state-of-the-art models with respect to number of parameters (in millions), TFLOPs, and model size on disk (in MB). Bubble size is indicative of model size.
+
+
+
+
+
+Fig. 11 provides a graphical analysis of the parameter count, Tera FLoating point OPerations (TFLOPs), and model size on disk, of our U-VixLSTM compared to that of other baseline architectures under consideration. The analysis shows that U-VixLSTM has the lowest number of parameters and TFLOPs (floating point operations per second) compared to the other SOTA. This reiterates our claim about the superior computational efficiency of the proposed model. Hence, it demonstrates potential for deployment in resource-constrained environments.
+
+
+
+
+
+
+
+
+
+
+4 Conclusions
+
+
+
+
+
+This research introduced the first integration of CNNs with ViL for image segmentation (specifically medical image segmentation), using the widely used UU-shaped framework. CNNs acquired intricate spatial and textural information from the input image. The ViL captured both global and temporal relationships inside the patches, derived from the feature volume produced by CNNs; thus learning a robust representation for the target structures.
+
+
+
+
+
+
+The superiority of U-VixLSTM can be attributed to various factors. Incorporation of CNNs with ViL allowed the model to effectively capture both local and global contextual information, which was essential to achieve precise segmentation. The exponential gating mechanism enables the model to efficiently retain longer contextual information necessary to precisely delineate target structures of variable sizes. Furthermore, the utilization of ViL improved the efficiency of the model in terms of the total number of parameters and FLOPs, compared to other hybrid CNN transformer methods. This has substantial implications for clinical practice by increasing the accessibility of our model in a scenario with limited resources. This can potentially lead to an expedited and effective identification of medical conditions, decision-making for treatment, and providing guidance during surgical procedures. Furthermore, the remarkable performance highlights the potential of ViL for effective medical image segmentation. This study lays the groundwork for further research and exploration in the application of ViL to this field.
+
+
+
+
+
+
+
+
+Acknowledgement
+
+
+
+
+
+This research was supported by J. C. Bose National Fellowship grant JCB/2020/000033 of S. Mitra.
+
+
+
+
+
+
+
+
+References
+
+
+
+ 
+
+[1]
+
+G. H. Choi, J. Yun, and et al., “Development of machine learning-based clinical decision support system for hepatocellular carcinoma,” Scientific Reports, vol. 10, p. 14855, 2020.
+
+
+
+ 
+
+[2]
+
+X. Chen, X. Wang, and et al., “Recent advances and clinical applications of deep learning in medical image analysis,” Medical Image Analysis, vol. 79, p. 102444, 2022.
+
+
+
+ 
+
+[3]
+
+O. Ronneberger, P. Fischer, and et al., “U-Net: Convolutional networks for biomedical image segmentation,” in Proccedings of the International Conference on Medical Image Computing and Computer Assisted Intervention, (MICCAI), pp. 234-241, Springer, 2015.
+
+
+
+ 
+
+[4]
+
+Z. Zhou, R. Siddiquee, and et al., “A nested UU-Net architecture for medical image segmentation,” in Deep Learning in Medical Image Analysis and Multimodal Learning for Clinical Decision Support, pp. 3-11, Springer, 2018.
+
+
+
+ 
+
+[5]
+
+F. Milletari, N. Navab, and et al., “V-Net: Fully convolutional neural networks for volumetric medical image segmentation,” in Proceedings of Fourth International Conference on 3D vision (3DV), pp. 565-571, IEEE, 2016.
+
+
+
+ 
+
+[6]
+
+O. Oktay, J. Schlemper, and et al., “Attention UU-Net: Learning where to look for the pancreas,” in Proceedings of the Medical Imaging with Deep Learning, pp. 1–10, 2018.
+
+
+
+ 
+
+[7]
+
+H. Huang, L. Lin, and et al., “UU-Net 3+: A full-scale connected UU-Net for medical image segmentation,” in Proceedings of IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pp. 1055–1059, IEEE, 2020.
+
+
+
+ 
+
+[8]
+
+J. Xu and L. Tong, “LB-UNet: A lightweight boundary-assisted U-Net for skin lesion segmentation,” in Proceedings of Medical Image Computing and Computer Assisted Intervention (MICCAI), Springer Nature Switzerland, 2024.
+
+
+
+ 
+
+[9]
+
+N. Park and S. Kim, “How do Vision Transformers work?,” in Proceedings of International Conference on Learning Representations, 2021.
+
+
+
+ 
+
+[10]
+
+J. Chen, Y. Lu, and et al., “TransUNet: Transformers make strong encoders for medical image segmentation,” arXiv preprint arXiv:2102.04306, 2021.
+
+
+
+ 
+
+[11]
+
+A. Vaswani, N. Shazeer, and et al., “Attention is all you need,” in Advances in Neural Information Processing Systems, vol. 30, 2017.
+
+
+
+ 
+
+[12]
+
+J. Cheng, J. Liu, and et al., “A fully automated multimodal MRI-based multi-task learning for glioma segmentation and IDH genotyping,” IEEE Transactions on Medical Imaging, vol. 41, pp. 1520–1532, 2022.
+
+
+
+ 
+
+[13]
+
+R. Pemmaraju, D. Y. Song, and et al., “Cascaded neural network segmentation pipeline for automated delineation of prostate and organs at risk in male pelvic CT,” in Proceedings of Medical Imaging 2023: Image Processing, vol. 12464, pp. 311–318, SPIE, 2023.
+
+
+
+ 
+
+[14]
+
+B. Wang, F. Wang, and et al., “Multiscale TransUNet++: Dense hybrid UU-Net with transformer for medical image segmentation,” Signal, Image and Video Processing, vol. 16, pp. 1607–1614, 2022.
+
+
+
+ 
+
+[15]
+
+Z. Zhou, Z. Zhou, and et al., “BSA-Seg: A bi-level sparse attention network combining narrow band loss for multi-target medical image segmentation,” Neural Networks, p. 107431, 2025.
+
+
+
+ 
+
+[16]
+
+A. Hatamizadeh, Y. Tang, and et al., “UNETR: Transformers for 3D medical image segmentation,” in Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pp. 574–584, 2022.
+
+
+
+ 
+
+[17]
+
+B. Chen, Y. Liu, and et al., “TransAttUNet: Multi-level attention-guided U-Net with transformer for medical image segmentation,” IEEE Transactions on Emerging Topics in Computational Intelligence, 2023.
+
+
+
+ 
+
+[18]
+
+H. Wang, P. Cao, and et al., “UCTransNet: Rethinking the skip connections in U-Net from a channel-wise perspective with transformer,” in Proceedings of the AAAI Conference on Artificial intelligence, vol. 36, pp. 2441–2449, 2022.
+
+
+
+ 
+
+[19]
+
+Z. Liu, Y. Lin, and et al., “Swin Transformer: Hierarchical vision transformer using shifted windows,” in Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pp. 10012–10022, 2021.
+
+
+
+ 
+
+[20]
+
+A. Hatamizadeh, V. Nath, and et al., “Swin UNETR: Swin transformers for semantic segmentation of brain tumors in MRI images,” in Proceeding of International MICCAI Brainlesion Workshop, pp. 272–284, Springer, 2021.
+
+
+
+ 
+
+[21]
+
+A. Lin, B. Chen, and et al., “DS-TransUNet: Dual swin transformer U-Net for medical image segmentation,” IEEE Transactions on Instrumentation and Measurement, vol. 71, pp. 1–15, 2022.
+
+
+
+ 
+
+[22]
+
+H. Wang, S. Xie, and et al., “Mixed transformer U-Net for medical image segmentation,” in Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pp. 2390–2394, IEEE, 2022.
+
+
+
+ 
+
+[23]
+
+Z. Shen, M. Zhang, and et al., “Efficient attention: Attention with linear complexities,” in Proceedings of the IEEE/CVF Winter conference on Applications of Computer Vision (WACV), pp. 3531–3539, 2021.
+
+
+
+ 
+
+[24]
+
+R. Azad, A. Kazerouni, and et al., “Laplacian-former: Overcoming the limitations of vision transformers in local texture detection,” in Proceedings of the International Conference on Medical Image Computing and Computer-Assisted Intervention (MICCAI), pp. 736–746, Springer, 2023.
+
+
+
+ 
+
+[25]
+
+A. Gu and T. Dao, “Mamba: Linear-time sequence modeling with selective state spaces,” in Proceedings of the Conference On Language Modeling (COLM), 2024.
+
+
+
+ 
+
+[26]
+
+J. Ma, F. Li, and et al., “U-Mamba: Enhancing long-range dependency for biomedical image segmentation,” arXiv preprint arXiv:2401.04722, 2024.
+
+
+
+ 
+
+[27]
+
+J. Liu, H. Yang, and et al., “Swin-UMamba: Mamba-based U-Net with ImageNet-based pretraining,” in Proceedings of the Medical Image Computing and Computer Assisted Intervention – (MICCAI), Springer Nature Switzerland, 2024.
+
+
+
+ 
+
+[28]
+
+J. Liu, H. Yang, and et al., “Swin-UMamba†: Adapting Mamba-based vision foundation models for medical image segmentation,” IEEE Transactions on Medical Imaging, 2024.
+
+
+
+ 
+
+[29]
+
+W. Merrill, J. Petty, and et al., “The illusion of state in State-Space Models,” in Proceedings of the 41st International Conference on Machine Learning (ICML), Proceedings of Machine Learning Research, pp. 35492–35506, PMLR, 2024.
+
+
+
+ 
+
+[30]
+
+M. Beck, K. Pöppel, and et al., “xLSTM: Extended Long Short-Term Memory,” arXiv preprint arXiv:2405.04517, 2024.
+
+
+
+ 
+
+[31]
+
+B. Alkin, M. Beck, and et al., “Vision-LSTM: xLSTM as generic vision backbone,” arXiv preprint arXiv:2406.04303, 2024.
+
+
+
+ 
+
+[32]
+
+M. M. Rahman, S. Shokouhmand, and et al., “MIST: Medical Image Segmentation Transformer with Convolutional Attention Mixing (CAM) decoder,” in Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pp. 404–413, 2024.
+
+
+
+ 
+
+[33]
+
+X. Yan, H. Tang, and et al., “After-UNet: Axial fusion transformer U-Net for medical image segmentation,” in Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pp. 3971–3981, 2022.
+
+
+
+ 
+
+[34]
+
+P. Dutta and S. Mitra, “Efficient global-context driven volumetric segmentation of abdominal images,” in 2023 IEEE International Conference on Bioinformatics and Biomedicine (BIBM), pp. 1880–1885, 2023.
+
+
+
+ 
+
+[35]
+
+P. Dutta and S. Mitra, “Full-scale deeply supervised attention network for segmenting COVID-19 lesions,” in Proceedings of 20th International Symposium on Biomedical Imaging (ISBI), pp. 1–4, IEEE, 2023.
+
+
+
+ 
+
+[36]
+
+B. Landman, Z. Xu, J. Igelsias, M. Styner, T. Langerak, and A. Klein, “MICCAI multi-atlas labeling beyond the cranial vault–workshop and challenge,” in Proceeedings of the MICCAI Multi-Atlas Labeling Beyond Cranial Vault—Workshop challenge, vol. 5, p. 12, 2015.
+
+
+
+ 
+
+[37]
+
+N. C. Codella, D. Gutman, and et al., “Skin lesion analysis toward melanoma detection: A challenge at the 2017 International Symposium on Biomedical Imaging (ISBI), hosted by the International Skin Imaging Collaboration (ISIC),” in Proceedings of the IEEE 15th International Symposium on Biomedical Imaging (ISBI), pp. 168–172, IEEE, 2018.
+
+
+
+ 
+
+[38]
+
+O. Bernard, A. Lalande, and et al., “Deep learning techniques for automatic MRI cardiac multi-structures segmentation and diagnosis: Is the problem solved?,” IEEE Transactions on Medical Imaging, vol. 37, pp. 2514–2525, 2018.
+
+
+
+ 
+
+[39]
+
+S. Elfwing, E. Uchibe, and et al., “Sigmoid-weighted linear units for neural network function approximation in reinforcement learning,” Neural Networks, vol. 107, pp. 3–11, 2018.
+
+
+
+ 
+
+[40]
+
+S. A. Taghanaki, Y. Zheng, and et al., “Combo loss: Handling input and output imbalance in multi-organ segmentation,” Computerized Medical Imaging and Graphics, vol. 75, pp. 24–33, 2019.
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+

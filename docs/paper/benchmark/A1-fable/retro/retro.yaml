@@ -1,0 +1,85 @@
+summary: >-
+  A complete blind run on Fable 5.2 of three stages on an ageing preprint, 34 minutes. What hurt most: the source
+  fetch (16 minutes, abstracts for 21 of 29 works), a reference-check result that reached the panel only after its
+  adjudication, and reports written twice for checks that ran after writing.
+defects:
+  - id: R1
+    kind: slow
+    cost: wrong result
+    owner: skills/manuscript-reference-check/scripts/support.py
+    what: The fetch took 16 minutes and returned abstracts for 21 of 29 works, several with full text in PubMed Central.
+    evidence: [G21, G36]
+    fix: Built on fixes-a4 (NCBI efetch fallback, concurrent fetch within a time budget), from the A4 retro.
+  - id: R2
+    kind: unclear-instruction
+    cost: wrong result
+    owner: manuscript-peer-review
+    what: >-
+      The panel downgraded the plate-barrier concern before the reference check read the barrier's cited source,
+      which warns of exactly that; nothing brings a reference-check finding on one of the paper's own citations to
+      a referee concern on the same sentence, and the adjudicated file was left disagreeing with the report.
+    evidence: [G15, G37]
+    fix: >-
+      When the reference check runs in the same run, adjudication waits for it and reads its findings: workspaces.py
+      adjudicate --reference FINDINGS attaches each reference-check finding whose quote shares a sentence with a
+      concern, as evidence for the verdict.
+  - id: R3
+    kind: failed
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    what: >-
+      check_findings refused 'minor' (the stage scale's word) and an identifier written "none given", three checks in
+      all.
+    evidence: [G11, G12, G13, G17, G18, G38]
+    fix: >-
+      The severity refusal is built on fixes-a4 (adjudicate refuses it before writing); an identifier the referee does
+      not know is written null with status unverified, and the refusal says so.
+  - id: R4
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-dashboard/scripts/stage_findings.py
+    what: >-
+      The report line printed summary, detail and action but not the finding's quote, so the agent typed every quote
+      twice; and a failed first attempt it may not overwrite stays beside the second.
+    evidence: [G4, G5, G19, G20, G31, G34]
+    fix: >-
+      Print the quote (or where it looked) in each report line; checks now run before writing (fixes-a4), so a
+      failed attempt is no longer written.
+  - id: R5
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-deslop/scripts/style_profile.py
+    what: >-
+      The smell check read a numbered list of 15 findings as one paragraph, so three uses of one construction across
+      15 findings counted as a run, and the report was rewritten.
+    evidence: [G1]
+    fix: Count each item of a list as its own paragraph.
+  - id: R6
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    what: >-
+      The scan offered 18 author-list repairs for a reference list that shortens every entry the same way (three
+      surnames), as "ready to apply".
+    evidence: [G6, G25, G27, G28]
+    fix: When most entries are shortened the same way, say so once as the list's style and offer no per-entry repairs.
+  - id: R7
+    kind: missed
+    cost: confusion
+    owner: skills/manuscript-prose-edit/scripts/guard.py
+    what: The summary check compared one of eight Abstract sentences; the others were read by hand.
+    evidence: [G29, G30]
+    fix: Built on main (the summary says when most sentences go uncompared and lists their strong words).
+not_defects:
+  - {signal: G2, why: "The lead committed benchmark results to main while the run read the checkout; no skill changed. Runs belong in a worktree of their own."}
+  - {signal: G14, why: "As G2."}
+  - {signal: G22, why: "As G2."}
+  - {signal: G7, why: "Two cohorts in two figures; the dismissal is right, and the referees' point on the appended curve was raised elsewhere."}
+  - {signal: G8, why: "Low rates of style signals; list-only, rightly left."}
+  - {signal: G9, why: "A software manual; the dismissal is right (DataCite and manuals are left out on fixes-a4)."}
+  - {signal: G10, why: "The recomputation agreed; a check that passed, not a flag."}
+  - {signal: G26, why: "Mechanical-gate flags the reading resolved, as designed."}
+  - {signal: G32, why: "Prior works resolved through the scan; the online resolver on fixes-a4 replaces this."}
+  - {signal: G33, why: "Decisions drafted by hand; adjudicate --draft-decisions on fixes-a4 replaces this."}
+  - {signal: G35, why: "The reference skeptic run as the skill describes, through models.py."}
+  - {signal: G24, why: "A claims file kept as an earlier draft by the agent; no script asked for it."}

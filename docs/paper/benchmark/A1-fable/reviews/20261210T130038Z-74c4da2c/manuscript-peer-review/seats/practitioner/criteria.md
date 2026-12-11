@@ -1,0 +1,10 @@
+# Practitioner criteria (written before reading the manuscript)
+
+C1. A control, wild-type or baseline group behaves differently from what the field's published values lead one to expect (lifespan, body weight, baseline phenotype, vehicle response), and the headline comparison is built on that control.
+C2. Animal-model confounds known to the field are not controlled or reported: genetic background and backcrossing, littermate versus separately bred controls, sex, age, housing, diet, microbiome/facility, time of day, or cage effects, so that the effect cannot be attributed to the manipulation.
+C3. The manipulation itself is not validated the way the field requires (knockout/knockdown efficiency, drug dose and exposure, on-target engagement, antibody or reagent specificity, off-target or compensatory effects), so the stated mechanism is not tied to the intervention.
+C4. The assay or readout is used outside the conditions under which the field trusts it, or a known artefact of the instrument, protocol or software is neither guarded against nor reported (e.g. non-blinded scoring of subjective endpoints, batch or tissue-composition effects, normalisation choices).
+C5. The experimental unit is the animal (or cage, or litter), but the analysis treats cells, sections, fields or repeated measurements as independent, or group sizes, exclusions and attrition are not given, so the reported effects are not supported at the level claimed.
+C6. Mechanistic or causal claims rest on correlation or on a single line of evidence where the field would expect a necessity/sufficiency test (rescue, epistasis, an independent allele or reagent, a dose-response), and the claim is not narrowed accordingly.
+C7. The closest recent work (agreeing or conflicting) is not engaged, or a discrepancy with published results on the same model, intervention or pathway is left unexplained.
+C8. Conclusions are generalised beyond what the model supports (one sex, one strain, one age, one dose, one tissue; mouse to human) without saying so.

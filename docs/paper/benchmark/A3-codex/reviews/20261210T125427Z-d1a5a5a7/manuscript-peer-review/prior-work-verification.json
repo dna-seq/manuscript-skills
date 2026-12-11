@@ -1,0 +1,27 @@
+[
+  {
+    "doi": "10.1101/2021.06.26.450019",
+    "repository": "api.crossref.org",
+    "titles": [
+      "On Improving an Already Competitive Segmentation Algorithm for the Cell Tracking Challenge - Lessons Learned"
+    ]
+  },
+  {
+    "doi": "10.48550/arXiv.2004.01607",
+    "repository": "api.datacite.org",
+    "titles": [
+      "Cell Segmentation by Combining Marker-Controlled Watershed and Deep Learning"
+    ]
+  },
+  {
+    "doi": "10.1016/j.media.2022.102523",
+    "repository": "api.crossref.org",
+    "titles": [
+      "EmbedSeg: Embedding-based Instance Segmentation for Biomedical Microscopy Data"
+    ]
+  },
+  {
+    "doi": "10.7554/elife.99848",
+    "error": "No registry returned a title"
+  }
+]

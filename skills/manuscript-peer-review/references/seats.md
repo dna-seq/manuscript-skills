@@ -100,6 +100,22 @@ pass.
   experiment adds or holds fixed (a medium or diet, a solvent or vehicle, a label or stain, a container or barrier,
   an instrument setting, a questionnaire's wording) itself produce the outcome measured, or act differently on the
   groups compared?
+- When the paper explains a pattern by a cause (contamination, a batch, a protocol step, a mutation), does the cause
+  predict the pattern in every case the paper shows that has it, and not in those without? Look for the cases that
+  share the cause and do not show the pattern.
+- Is each check of confounding made for every analysis that carries a claim (a subgroup, a deconvolution, a
+  sensitivity analysis, a secondary cohort), not only the headline one? The paper's own tables of association between
+  factors are where to look.
+- For every score the paper reports or correlates with (a predicted sensitivity, a risk score, an index, a model's
+  output), does the text say what it is, its scale, and which direction is better? Without that, a correlation's
+  sign cannot be read.
+- When the paper proposes a new metric, score or criterion, does it show what that adds over the measures it is
+  built from or correlates with, that it is stable across the groups it is applied to, and how its cut-offs were
+  chosen?
+- Does any claim of the Abstract or the conclusions rest on a test that missed the paper's own threshold, or one
+  re-read at a looser level after the fact ("a trend", "at the 90 % level")? And does each analysis treat repeated
+  measures on one subject as one subject's (check the error degrees of freedom against the number of subjects and
+  conditions)?
 - When the paper claims an effect differs between groups (a sex, a strain, a dose, a patient subgroup, a dataset), is the difference
   itself tested (an interaction term, a test of the difference), or only an effect significant in one group and not
   in the other? The second does not show a difference.
@@ -135,6 +151,9 @@ Judges whether another group could repeat the work from what is written and rele
   outermost 1 %, a penalty of 0.9. Is the reason given (a source, a pilot, a sensitivity analysis, "chosen by hand"
   said plainly), and would another value change the result? A value stated so the work can be repeated, with no
   reason, still leaves a reader unable to judge it.
+- When the work's product is curated or derived data (a database, an atlas, harmonised matrices, trained models, a
+  benchmark set), is that product itself archived with a persistent identifier, apart from any web site or API that
+  serves it? Raw inputs with accessions and a live service are not the product's archive.
 - How complete is each curated resource the work builds or ships (a module, a panel, a gene or variant list, a
   subset of a database), against the source it was drawn from, and does the text say how items were chosen and
   what was left out? A module of 27 variants for a disease whose catalogue holds thousands needs its selection
@@ -274,7 +293,8 @@ step 3) builds the workspace and fills in this brief from the text below, so kee
 >    as a referee looks at the page: does it show what its legend and the sentences citing it say? For a
 >    concern about a figure, quote its legend or the sentence that cites it, and give the figure and panel
 >    as the location.
-> 3. Write `findings.json` following `finding-schema.md`, one problem per finding, numbered <prefix>-1,
+> 3. Write `findings.json` following `finding-schema.md` (with many findings, write the first few and add the
+>    rest in further edits: one very long write can be cut off), one problem per finding, numbered <prefix>-1,
 >    <prefix>-2 and so on. Quote the manuscript exactly; for something missing, list where you looked.
 >    Raise a concern only if resolving it could change the validity, support, scope, reproducibility or
 >    interpretation of a claim, and name that claim. Say what would

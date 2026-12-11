@@ -1,0 +1,46 @@
+findings:
+- id: IC-18
+  summary: Cite microscopy evidence for the stated modality-shift motivation
+  category: References
+  section: Introduction (9)
+  quote: due to substantial shifts in data domains across microscopy modalities
+  detail: "The manuscript says “due to substantial shifts in data domains across microscopy modalities” (Introduction (9)). Reference 5 measures generalization of liver segmentation across CT and MRI. That supports the broader idea of imaging domain shift, while the statement here is specific to microscopy. See https://doi.org/10.1148/ryai.220080."
+  action: Cite an appropriate microscopy study for that claim or phrase the existing citation as an example from biomedical imaging more broadly.
+  severity: minor
+- id: IC-19
+  summary: Distinguish the prior xLSTM evaluation from this microscopy benchmark
+  category: References
+  section: Materials and Methods, Core Architecture (127)
+  quote: both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets
+  detail: "The manuscript says “both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets” (Materials and Methods, Core Architecture (127)). Reference 28 compares methods on Synapse, ISIC and ACDC using metrics such as Dice, intersection over union and Hausdorff distance. Its result has different data and tasks from the microscopy instance benchmark. The supplied manuscript gives no quantitative matched comparison to SegFormer3D for its datasets. See https://doi.org/10.48550/arXiv.2406.16993."
+  action: Give the previous result with its dataset scope and distinguish it from any in-house U-Net and SegFormer3D comparisons, with evidence for those comparisons or a narrower statement.
+  severity: major
+- id: IC-20
+  summary: Trace the Parhyale benchmark subset and annotation to a reusable source
+  category: Reporting and availability
+  section: Results, Evaluation (41)
+  quote: we benchmarked our model on the Parhyale-Nuclei-IGFL dataset [[44]]
+  detail: "The manuscript says “we benchmarked our model on the Parhyale-Nuclei-IGFL dataset [[44]]” (Results, Evaluation (41)). The cited article describes live imaging of limb regeneration. That establishes the biological imaging provenance, while the specific benchmark volumes and derived segmentation masks need their own mapping. See https://doi.org/10.7554/eLife.19766."
+  action: Identify the original recording or image IDs, annotation producer, derivative dataset locator and split used for the benchmark.
+  severity: minor
+- id: IC-21
+  summary: Describe the StarDist-3D constraint as star-convexity
+  category: Writing and clarity
+  section: Introduction and Discussion (13, 15, 73)
+  quote: StarDist-3D imposes a convex prototypical shape prior
+  detail: "The manuscript says “StarDist-3D imposes a convex prototypical shape prior” (Introduction and Discussion (13, 15, 73)). Reference 22 and the Introduction’s ray description identify the model’s actual constraint as star-convexity. Some non-convex shapes are star-convex, so treating all non-convex or eccentric shapes as outside the model class overstates the contrast. See https://doi.org/10.1109/WACV45572.2020.9093435."
+  action: Use star-convex consistently and distinguish the shape constraint from the chosen ray density and input resolution.
+  severity: minor
+  stage: writing
+- id: IC-22
+  summary: Give traceable references for the three-dimensional Zernike construction
+  category: References
+  section: Methods, Adaptive Optical Preprocessing and References 40–41 (99, 212–213)
+  quote: we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components
+  detail: The manuscript says “we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components” (Methods, Adaptive Optical Preprocessing, 99). References 40 and 41 omit a venue or stable locator. The Crossref results retrieved for those entries are different titles and do not verify the exact sources. This makes the normalization and index convention hard to reproduce.
+  action: Give complete locator information for the exact sources used, and specify the polynomial convention, frequency coordinates and indexing in Methods.
+  severity: minor
+not_checked:
+- check: Exhaustive citation identity, retraction and source support
+  why: The registry cross-check returned records for part of the list. Some records failed or returned unrelated candidates. Abstract-only or unavailable sources limited claim checks.
+  leaves_open: Outstanding identity, full-text corroboration, dataset-specific texture failure in reference 12, platform support in reference 32, and any updated publication records or notices.

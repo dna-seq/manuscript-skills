@@ -1,0 +1,9 @@
+malformed claims file reviews/20261210T185213Z-8a827457/manuscript-reference-check/source-requests.yaml:
+  - claims[0] (id R34): 'location' field required
+  - claims[0] (id R34): 'reference' field required
+  - claims[1] (id R21): 'location' field required
+  - claims[1] (id R21): 'reference' field required
+  - claims[2] (id R23): 'location' field required
+  - claims[2] (id R23): 'reference' field required
+  - claims[3] (id R24): 'location' field required
+  - claims[3] (id R24): 'reference' field required

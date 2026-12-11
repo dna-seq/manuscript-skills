@@ -79,8 +79,9 @@ class Registry:
     """A MockTransport handler serving the recordings; `down` hosts answer 503, `patch` edits a recording."""
 
     def __init__(self, down: tuple[str, ...] = (), patch: Optional[dict[str, Callable[[dict], None]]] = None,
-                 fail_all: bool = False) -> None:
+                 fail_all: bool = False, no_epmc_fulltext: bool = False) -> None:
         self.down, self.patch, self.fail_all = down, patch or {}, fail_all
+        self.no_epmc_fulltext = no_epmc_fulltext  # Europe PMC errs for every full text; NCBI's efetch still serves it
         self.calls: list[str] = []
 
     def _json(self, name: str) -> httpx.Response:
@@ -106,7 +107,7 @@ class Registry:
             name = EUROPEPMC.get(doi)
             return self._json(name) if name else httpx.Response(200, json={"hitCount": 0, "resultList": {"result": []}})
         if url.host == "www.ebi.ac.uk" and path.endswith("/fullTextXML"):
-            if "PMC6658471" in path:
+            if "PMC6658471" in path and not self.no_epmc_fulltext:
                 return httpx.Response(200, text=(REC / "epmc_fulltext_PMC6658471.xml").read_text(encoding="utf-8"))
             return httpx.Response(500)  # what Europe PMC answers for an author manuscript it does not serve
         if url.host == "api.biorxiv.org":
@@ -128,6 +129,13 @@ class Registry:
         if url.host == "doi.org":
             known = path[1:].lower() in CROSSREF or path[1:].lower() in DATACITE
             return httpx.Response(302 if known else 404)
+        if url.host == "eutils.ncbi.nlm.nih.gov" and path.endswith("/efetch.fcgi"):
+            if url.params.get("db") == "pmc" and url.params.get("id") == "6658471":
+                article = (REC / "epmc_fulltext_PMC6658471.xml").read_text(encoding="utf-8")
+                return httpx.Response(200, text=article)
+            return httpx.Response(200, text="<pmc-articleset><article><front><article-meta><title-group><article-title>"
+                                            "Stub</article-title></title-group></article-meta></front></article>"
+                                            "</pmc-articleset>")  # a record whose full text NCBI may not give
         if url.host == "eutils.ncbi.nlm.nih.gov":
             return self._json("pubmed_sift.json") if url.params.get("id") == "12824425" else httpx.Response(
                 200, json={"result": {url.params.get("id", ""): {"error": "cannot get document summary"}}})
@@ -530,6 +538,79 @@ def test_online_sources_come_from_open_routes_and_the_cache(tmp_path: Path, regi
     assert offline.calls == ["GET www.ebi.ac.uk/europepmc/webservices/rest/search"]
 
 
+def test_a_pmc_text_europe_pmc_will_not_give_comes_from_ncbi(tmp_path: Path, registry: Callable[..., Registry]) -> None:
+    """Europe PMC's fullTextXML errs for some PMC articles; NCBI's PMC service (efetch, db=pmc) serves the same JATS."""
+    claims = tmp_path / "claims.yaml"
+    claims.write_text("""claims:
+  - id: OA
+    location: L1
+    reference: "1"
+    claim: "67% of studies included only European ancestry participants [1]."
+    quote: "67% of studies included exclusively European ancestry participants"
+    source: "PMC6658471"
+  - id: STUB
+    location: L2
+    reference: "2"
+    claim: "Something [2]."
+    quote: "Something"
+    source: "PMC1234567"
+""", encoding="utf-8")
+    calls = registry(no_epmc_fulltext=True)
+    report = {r.id: r for r in support.run(claims, online=True, cache_dir=tmp_path / "cache", shared=False).results}
+    assert (report["OA"].status, report["OA"].source.scope, report["OA"].source.via) == (
+        "quote_located", "full_text", "ncbi:pmc efetch")
+    assert report["STUB"].status == "source_unavailable" and "NCBI" in (report["STUB"].source.reason or "")
+    assert any("efetch.fcgi" in c for c in calls.calls)
+
+
+def test_one_host_gets_one_request_at_a_time_and_a_slow_source_runs_out_of_time(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import threading
+    import time as _time
+    busy: dict[str, int] = {}
+    most: dict[str, int] = {}
+    lock = threading.Lock()
+    original = httpx.Client
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        with lock:
+            busy[host] = busy.get(host, 0) + 1
+            most[host] = max(most.get(host, 0), busy[host])
+        _time.sleep(0.05)
+        with lock:
+            busy[host] -= 1
+        return httpx.Response(500)
+
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(support.Fetcher, "PAUSE", {}, raising=False)
+    fetch = support.Fetcher()
+    monkeypatch.setattr(fetch, "PAUSE", {"www.ebi.ac.uk": 0.0, "eutils.ncbi.nlm.nih.gov": 0.0})
+    started = _time.monotonic()
+    texts = support.read_sources([f"PMC{n}" for n in range(1, 7)], tmp_path, fetch, tmp_path / "cache", False,
+                                 budget=0.5, workers=4)
+    fetch.close()
+    assert _time.monotonic() - started < 5, "the budget bounds each source, retries and waits included"
+    assert set(most.values()) == {1}, "no host ever had two requests at once"
+    assert all(text is None for text, _ in texts.values())
+    assert any("seconds" in (info.reason or "") for _, info in texts.values())
+
+
+def test_html_entities_in_a_saved_text_are_unescaped_before_matching(tmp_path: Path) -> None:
+    source = tmp_path / "source.txt"
+    source.write_text("Reads were trimmed with fastp &amp; aligned with STAR (version 2.7&#46;10a).", encoding="utf-8")
+    claims = tmp_path / "claims.yaml"
+    claims.write_text(f"""claims:
+  - id: E
+    location: L1
+    reference: "1"
+    claim: "Reads were trimmed and aligned [1]."
+    quote: "trimmed with fastp & aligned with STAR (version 2.7.10a)"
+    source: "{source}"
+""", encoding="utf-8")
+    assert support.run(claims, online=False, cache_dir=tmp_path / "cache").results[0].status == "quote_located"
+
+
 # --------------------------------------------------------------------------------------------------
 # scan.py: retractions, preprints, withdrawals, authors
 # --------------------------------------------------------------------------------------------------
@@ -693,7 +774,74 @@ def test_author_lists_beyond_the_first_author(tmp_path: Path, registry: Callable
     else:
         assert any(note in n for n in ref.author_notes), ref.author_notes
         assert [f.severity.value for f in found] == [severity]
-        assert "not evidence of fabrication" in found[0].suggestion
+        if "does not say 'et al.'" in note:  # a list cut short is the style's choice, never a list to replace
+            assert "Add 'et al.'" in found[0].suggestion and not found[0].repair
+        else:
+            assert "not evidence of fabrication" in found[0].suggestion
+
+
+def test_a_429_is_asked_again_after_the_wait_the_service_gives(monkeypatch: pytest.MonkeyPatch) -> None:
+    waits: list[float] = []
+    monkeypatch.setattr(scan.time, "sleep", waits.append)
+    answers = iter([httpx.Response(429, headers={"Retry-After": "7"}), httpx.Response(200, json={"ok": True})])
+    scan._ASKED.clear()
+    with httpx.Client(transport=httpx.MockTransport(lambda request: next(answers))) as client:
+        r = scan._get(client, "https://api.crossref.org/works/10.1/x")
+    assert r is not None and r.status_code == 200 and 7.0 in waits
+    late = httpx.Response(429, headers={"Retry-After": "3600"})
+    assert scan.retry_after(late, 0) == scan.MAX_RETRY_AFTER and scan.retry_after(httpx.Response(429), 2) == 4.0
+
+
+def test_each_service_gets_one_request_at_a_time_while_services_run_together() -> None:
+    import threading
+    import time as _time
+    busy: dict[str, int] = {}
+    most: dict[str, int] = {}
+    together = [0, 0]
+    lock = threading.Lock()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        with lock:
+            busy[host] = busy.get(host, 0) + 1
+            most[host] = max(most.get(host, 0), busy[host])
+            together[0] += 1
+            together[1] = max(together[1], together[0])
+        _time.sleep(0.05)
+        with lock:
+            busy[host] -= 1
+            together[0] -= 1
+        return httpx.Response(200, json={})
+
+    scan._ASKED.clear()
+    urls = [f"https://{host}/works/{n}" for n in range(4) for host in ("api.crossref.org", "api.datacite.org")]
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        threads = [threading.Thread(target=scan._get, args=(client, url)) for url in urls]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    assert set(most.values()) == {1} and together[1] == 2
+
+
+def test_lookups_with_no_answer_are_listed_and_only_they_are_asked_again(tmp_path: Path,
+                                                                        registry: Callable[..., Registry]) -> None:
+    paper = _manuscript(tmp_path, "Sebastiani P, Solovieff N, Puca A, et al. Genetic signatures of exceptional "
+                                  "longevity in humans. Science. 2010;329(5987). doi:10.1126/science.1190532",
+                        "Thomas A, Ouangraoua A, Varre JS. Tandem halving problems by DCJ. arXiv:1206.6899")
+    registry(down=("export.arxiv.org",))
+    first = scan.check_references(paper, online=True, search_unidentified=False)
+    assert len(first.unanswered) == 1 and "arXiv:1206.6899" in first.unanswered[0]
+    earlier = json.loads(first.model_dump_json())
+    again = registry()
+    second = scan.check_references(paper, online=True, search_unidentified=False, earlier=earlier)
+    assert second.unanswered == []
+    assert not any("crossref" in c or "ebi.ac.uk" in c for c in again.calls), again.calls
+    assert any("export.arxiv.org" in c for c in again.calls)
+    refs = {r.doi or r.arxiv: r for r in second.references}
+    assert refs["1206.6899"].status == "resolved" and refs["10.1126/science.1190532"].status == "retracted"
+    result = CliRunner().invoke(scan.app, [str(paper), "--references-only", "--retry-unanswered", str(paper)])
+    assert result.exit_code == 2  # it asks again online only
 
 
 def test_a_data_citation_resolves_through_datacite(tmp_path: Path, registry: Callable[..., Registry]) -> None:
@@ -703,8 +851,11 @@ def test_a_data_citation_resolves_through_datacite(tmp_path: Path, registry: Cal
                   "Detection Tools. Zenodo. 2026. doi:10.5281/zenodo.21457492"), online=True, search_unidentified=True)
     ref = report.references[0]
     assert (ref.status, ref.retraction, ref.author_check, ref.first_author_found) == (
-        "resolved", "not_checked", "consistent", True)
-    assert any(str(ref.line) in f.message for f in report.findings if "not known to be clean" in f.message)
+        "resolved", "not_covered", "consistent", True)
+    # A data record is left out of the retraction check, said once, and never listed as not known to be clean.
+    assert not any("not known to be clean" in f.message for f in report.findings)
+    said = [f.message for f in report.findings if "left out of the retraction check" in f.message]
+    assert len(said) == 1 and "10.5281/zenodo.21457492" in said[0]
 
 
 def test_an_unknown_identifier_is_unresolved_and_a_wrong_one_is_a_mismatch(tmp_path: Path,

@@ -1,0 +1,4 @@
+Installed 19 packages in 154ms
+1 online lookup did not answer, so the run cannot be called clean (exit code 3):
+  - line 392: https://data.pobal.ie/portal/apps/experiencebuilder/experience/?id=3b0acba7eb694ffa85340a60f81d516c (unknown: no answer)
+Ask again for these only: add --retry-unanswered docs/paper/benchmark/B1/reviews/20261210T172741Z-91b53887/manuscript-integrity-check/scan.json (and a new --json).

@@ -1,0 +1,436 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2",
+      "open_part": null,
+      "looked_in": ["Results (all four sections)", "Discussion, paragraphs 2 and 5", "Methods (all sections)", "Figure legends 1-4"],
+      "note": "The quote is exact and the preceding sentence is hedged ('This discrepancy suggests ... potentially binding'), but the quoted sentence and the final 'multiplier' sentence are declarative, and the manuscript reports no chromatin, DAF-16 binding or expression data and states no limitation."
+    },
+    {
+      "id": "D2",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Figure 4 legend; Results, fourth section",
+      "open_part": null,
+      "looked_in": ["Figure 4 legend", "Results, fourth section", "Figure 2 and Figure 3 legends", "Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Methods, Oil Red O, Thrashing and Hydrogen Peroxide sections", "Table 2 (image only, contents not in the text)"],
+      "note": "The three-replicate statement and 'N=44-118 per group' apply to Figure 1 only; the Figure 4 legend gives neither N nor number of runs, and the Figure 2 and 3 legends give N without the number of independent experiments. Table 2 might hold N for Figure 4 but its contents are not available."
+    },
+    {
+      "id": "D3",
+      "outcome": "partly answered",
+      "quote": "Together, these data indicate that the extreme lifespan of male *C. elegans* without functional DAF-2 requires functional DAF-16.",
+      "location": "Results, 'Functional DAF-16 is Required for the Extreme Male daf-2 Mutant Longevity', last sentence",
+      "open_part": "No outcrossing history against the N2 control is reported and no second daf-2 allele, RNAi or rescue is shown; the Title and Abstract do not limit the conclusion to daf-2(e1370), and the daf-16 suppression itself lacks a concurrent daf-2 arm.",
+      "looked_in": ["Methods, Strains", "Methods, Worm maintenance and Survival Analysis", "Results, first and fourth sections", "Title and Abstract", "Discussion"],
+      "note": "The manuscript does name the allele throughout Results and Methods and shows that the extension is lost in a daf-16(mu86) background, which bears on whether the effect runs through the pathway. It does not exclude a linked variant or allele-specific pleiotropy."
+    },
+    {
+      "id": "D4",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, first section",
+      "open_part": null,
+      "looked_in": ["Results, first section", "Figure 1 legend", "Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Discussion", "Table 1 (image only, contents not in the text)"],
+      "note": "The quote and figures are as stated. The manuscript calls the hermaphrodite result 'consistent with previous reports' but gives no cause-of-death, censoring or internal-hatching information; absence of FUdR is not stated, only implied by the transfer schedule for egg-laying hermaphrodites."
+    },
+    {
+      "id": "D5",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Introduction, last paragraph; Results, first section",
+      "open_part": null,
+      "looked_in": ["Introduction, last paragraph", "Results, first section and its heading", "Discussion, paragraph 2", "Figure 1 legend"],
+      "note": "The Introduction does state the twofold hermaphrodite extension as a finding of this work, while the Results give a median of 14.5 vs 14 days and a mean of 153.1%. The Discussion's 'approximately twofold' is attributed to cited literature, not to the present data, so it does not reconcile the two."
+    },
+    {
+      "id": "D6",
+      "outcome": "partly answered",
+      "quote": "Quantification of the average ORO stain intensity within the worm body (C).",
+      "location": "Figure 2 legend",
+      "open_part": "Whether the Otsu threshold was computed per image or once for all images is not stated, no fixed-threshold analysis is reported, and blinding of the manual region drawing is not stated (blinding is stated only for the thrashing counts).",
+      "looked_in": ["Methods, Oil Red O staining", "Figure 2 legend", "Results, second section", "Methods, Thrashing assay", "Methods, Statistical analysis"],
+      "note": "The legend indicates intensity was taken within the worm-body region, which goes some way to one of the three questions, though it does not say whether thresholded pixels only were averaged. The thresholding rule and blinding remain open."
+    },
+    {
+      "id": "D7",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, third section; Figure 3 legend",
+      "open_part": null,
+      "looked_in": ["Results, third section", "Figure 3 legend", "Methods, Hydrogen Peroxide Stress Assay", "figures/index.md (no image for Figure 3)"],
+      "note": "The text reports only 5 mM and 10 mM. The Figure 3 legend says panel B shows survival 'at the indicated hydrogen peroxide concentrations', so the panel may show 0 and 15 mM, but no image is supplied and no values are given in text or legend."
+    },
+    {
+      "id": "D8",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, second section; Figure 2 legend; Discussion, paragraphs 3 and 4",
+      "open_part": null,
+      "looked_in": ["Results, second section", "Figure 2 legend", "Discussion, paragraphs 3 and 4", "Methods, Oil Red O staining", "Methods, Statistical analysis"],
+      "note": "Two details of the concern are imprecise: lipid also differed at day 1 (daf-2 lower), and the length difference is reported at day 14 only, not day 20. The substance stands: only between-genotype post-hoc comparisons are reported, with no within-genotype trajectory or lifespan-matched comparison; the Figure 2 title says 'accumulate and retain' but the text does not separate the two."
+    },
+    {
+      "id": "D9",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2",
+      "open_part": null,
+      "looked_in": ["Results (all four sections)", "Methods (all sections)", "Discussion, paragraph 2", "Figure legends 1-4"],
+      "note": "The quote is exact and declarative. No experiment in the manuscript measures or manipulates oocytes or the germline, and the sentence is not framed as a hypothesis."
+    },
+    {
+      "id": "D10",
+      "outcome": "partly answered",
+      "quote": "The lifespan of male WTs, male *daf-16*, and male *daf-2/daf-16* mutants were generally comparable with each other and notably shorter than the male *daf-2* mutants ([Fig. 4](#fig4)).",
+      "location": "Results, fourth section (and Figure 4 legend, which discloses the daf-2 curve as 'aggregated ... appended from [figure 1](#fig1) for visual reference')",
+      "open_part": "There is no concurrent daf-2 male arm and no test of daf-2 against daf-2;daf-16 in the text; male production differed (heat shock for the daf-16 lines, mating for daf-2); and the Abstract and Discussion wording ('strictly dependent', 'entirely dependent') is not qualified as resting on a historical control.",
+      "looked_in": ["Results, fourth section", "Figure 4 legend", "Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Table 2 (image only, contents not in the text)"],
+      "note": "The legend states plainly that the daf-2 curve is carried over from Figure 1, and the experiment does contain a within-run comparison: the double mutant against concurrent wild-type and daf-16 males (16 vs 19 vs 18 days median). That supports 'the double mutant is not long-lived' but not a direct daf-2 versus double-mutant contrast."
+    },
+    {
+      "id": "D11",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, second section; Discussion, paragraph 4",
+      "open_part": null,
+      "looked_in": ["Results, second section", "Figure 2 legend", "Discussion, paragraph 4", "Methods, Oil Red O staining", "Abstract"],
+      "note": "The quote is exact. Results also report a main effect of genotype on length (P=0.0006), which the concern omits, but the only post-hoc difference is at day 14, no within-genotype growth is tested, nothing is measured past day 20, and no hermaphrodite size data from these animals are shown."
+    },
+    {
+      "id": "D12",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract; Results, second to fourth sections",
+      "open_part": null,
+      "looked_in": ["Abstract", "Results, second, third and fourth sections", "Figure 2, 3 and 4 legends", "Methods (assay sections)", "Discussion"],
+      "note": "All of these assays are described for males only, and the manuscript itself cites the lipid and oxidative-stress phenotypes as known in daf-2 hermaphrodites. No hermaphrodite arm, sex-by-genotype test or limiting statement is present."
+    },
+    {
+      "id": "D13",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, third section; Figure 3 legend",
+      "open_part": null,
+      "looked_in": ["Results, second and third sections", "Figure 2 and Figure 3 legends", "Methods, Thrashing assay and Hydrogen Peroxide Stress Assay", "Introduction, last paragraph", "Discussion"],
+      "note": "Thrashing is reported at day 1 and day 10 and peroxide survival in day 1 males; no functional measure later than day 20 is reported and no limitation on the healthspan claim is stated."
+    },
+    {
+      "id": "D14",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Statistical analysis; Results, first section",
+      "open_part": null,
+      "looked_in": ["Methods, Statistical analysis", "Results, first section", "Figure 1 legend", "Table 1 (image only, contents not in the text)"],
+      "note": "The Methods describe logrank tests, Cox hazard ratios and percentile comparisons between groups; no model with a genotype-by-sex term is described. Table 1 cannot be checked."
+    },
+    {
+      "id": "D15",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Worm maintenance and Survival Analysis",
+      "open_part": null,
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Strains", "Results, first and fourth sections", "Figure 1 and Figure 4 legends", "Discussion, paragraph 1"],
+      "note": "Animals per plate and single versus grouped housing are not stated anywhere. The Discussion mentions that earlier work concerned 'the high energetic costs of mating and density-dependent stress' but does not say how density was handled here."
+    },
+    {
+      "id": "D16",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract; Results, second to fourth sections",
+      "open_part": null,
+      "looked_in": ["Abstract", "Results, second, third and fourth sections", "Figure 2, 3 and 4 legends", "Methods (assay sections)", "Discussion"],
+      "note": "Same finding as D12: length, Oil Red O, thrashing, peroxide and daf-16 epistasis are reported in males only, with no hermaphrodite comparison and no narrowing of 'male-specific'."
+    },
+    {
+      "id": "D17",
+      "outcome": "partly answered",
+      "quote": "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate ([Beydoun et al., 2024]) and desiccating on the plate walls.",
+      "location": "Methods, Worm maintenance and Survival Analysis (see also Figure 1 legend)",
+      "open_part": "The death criterion, who scored and whether blind, what was censored and how many per group, per-replicate medians and means, and a replicate-stratified test are not reported.",
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Results, first section", "Figure 1 and Figure 4 legends", "Table 1 and Table 2 (images only, contents not in the text)"],
+      "note": "A barrier against animals leaving the plate was used in every group, which addresses the mechanism of differential loss, and the Figure 1 legend says the three replicates are plotted separately ('Kaplan-Meier survival curves for first (A), second (B) and third (C) independent replicates. N=44-118 per group in all panels.'). Scoring, censoring and per-replicate statistics are still missing."
+    },
+    {
+      "id": "D18",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Introduction, last paragraph; Results, third section",
+      "open_part": null,
+      "looked_in": ["Introduction, last paragraph", "Results, third section", "Figure 3 legend", "Methods, Thrashing assay and Hydrogen Peroxide Stress Assay", "Discussion"],
+      "note": "The manuscript cites Bansal et al. only for impaired motility in early hermaphrodite adulthood. Function is not followed beyond day 10 (thrashing) and no statement limits the healthspan claim."
+    },
+    {
+      "id": "D19",
+      "outcome": "partly answered",
+      "quote": "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate ([Beydoun et al., 2024]) and desiccating on the plate walls.",
+      "location": "Methods, Worm maintenance and Survival Analysis",
+      "open_part": "Nothing shows or cites that a palmitic acid barrier leaves Oil Red O staining or lifespan unchanged, or that the two genotypes contact or ingest it equally over 20 days.",
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Oil Red O staining", "Results, second section", "Discussion, paragraph 3", "References"],
+      "note": "The barrier was applied 'for all assays', so both genotypes were exposed to the same condition and the method is referenced. Whether exposure differs in effect by genotype is not addressed."
+    },
+    {
+      "id": "D20",
+      "outcome": "partly answered",
+      "quote": "This work builds upon the seminal findings of Gems and Riddle, who first identified the sex-dependent lifespan effects of IIS and noted that *daf-2* mutant males possess a significant survival advantage over their wild-type counterparts ([Gems & Riddle, 2000]).",
+      "location": "Discussion, paragraph 1",
+      "open_part": "The manuscript gives no quantitative comparison with Gems and Riddle (alleles, temperature, housing, fold extension), does not reconcile 'previously unobserved in metazoans' with its own statement that germline-ablated daf-2(e1370) hermaphrodites reach 'a level comparable to our mutant males', and does not discuss larger reported extensions.",
+      "looked_in": ["Abstract", "Introduction, paragraph 2", "Discussion, paragraphs 1, 2 and 5", "References"],
+      "note": "The authors do acknowledge the prior male daf-2 finding and say how they see their work differing ('These earlier reports focused primarily on the behavioral and environmental modulators of male lifespan'). The priority wording itself is not supported by a comparison."
+    },
+    {
+      "id": "D21",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, second section; Methods, Oil Red O staining",
+      "open_part": null,
+      "looked_in": ["Results, second section", "Figure 2 legend", "Methods, Oil Red O staining", "Methods, Statistical analysis", "Discussion, paragraph 4"],
+      "note": "The Methods describe manually drawn regions for area fraction and grey value but not how body length was measured, and no per-age within-genotype comparison is reported. Results do also give a main effect of genotype on length (P=0.0006), which the concern does not mention."
+    },
+    {
+      "id": "D22",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, second and third sections",
+      "open_part": null,
+      "looked_in": ["Results, second and third sections", "Figure 2 and Figure 3 legends", "Methods, Oil Red O staining", "Methods, Statistical analysis", "Discussion, paragraph 3"],
+      "note": "Comparisons are at matched chronological age and the post-hoc results reported are between genotypes at each age. The day-1 reversal (daf-2 lower than wild type) is reported, but no test of daf-2 day 14 or 20 against daf-2 day 1 and no lifespan-matched comparison appears."
+    },
+    {
+      "id": "D23",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, third section; Figure 3 legend",
+      "open_part": null,
+      "looked_in": ["Results, third section", "Figure 3 legend", "Methods, Hydrogen Peroxide Stress Assay", "figures/index.md (no image for Figure 3)"],
+      "note": "Same finding as D7. The legend refers to 'the indicated hydrogen peroxide concentrations', so panel B may show all four, but the image is not supplied and neither text nor legend gives the 0 mM or 15 mM outcome."
+    },
+    {
+      "id": "D24",
+      "outcome": "partly answered",
+      "quote": "Hermaphrodites were transferred to new plates every other day until egg-laying ceased and then every three days after that ([Park et al., 2017]).",
+      "location": "Methods, Worm maintenance and Survival Analysis",
+      "open_part": "The death criterion, blinding of scoring, an explicit statement on FUdR, the definition of a censored event and the numbers lost or censored per group and trial are not reported.",
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Results, first and fourth sections", "Figure 1 and Figure 4 legends", "Table 1 and Table 2 (images only, contents not in the text)"],
+      "note": "The Methods cite a survival-assay protocol, give the transfer schedule (which implies, without stating, that progeny were separated by transfer and not by FUdR) and the timing of the shift ('Animals were grown at 15°C until L4 stage, then shifted to 20°C for survival studies'). The concern's 'sluggish' daf-2 males is not what this paper measured: thrashing was comparable at day 1 and higher at day 10."
+    },
+    {
+      "id": "D25",
+      "outcome": "partly answered",
+      "quote": "This work builds upon the seminal findings of Gems and Riddle, who first identified the sex-dependent lifespan effects of IIS and noted that *daf-2* mutant males possess a significant survival advantage over their wild-type counterparts ([Gems & Riddle, 2000]).",
+      "location": "Discussion, paragraph 1",
+      "open_part": "Al-Saadi et al. is neither cited nor compared, no fold values from Gems and Riddle are set beside the present ones, larger extensions in other mutants are not discussed, and 'unprecedented' and 'previously unobserved in metazoans' stand unqualified.",
+      "looked_in": ["Abstract", "Introduction, paragraph 2", "Discussion, paragraphs 1, 2 and 5", "References (30 entries)"],
+      "note": "The concern's statement that the claims 'do not engage the closest work' is only partly right: Gems and Riddle 2000 is credited in the Discussion with the male daf-2 advantage. The other works named are absent from the reference list."
+    },
+    {
+      "id": "D26",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Thrashing assay, Hydrogen Peroxide Stress Assay, Oil Red O staining",
+      "open_part": null,
+      "looked_in": ["Methods, Thrashing assay", "Methods, Hydrogen Peroxide Stress Assay", "Methods, Oil Red O staining", "Methods, Statistical analysis", "Figure 2 and Figure 3 legends"],
+      "note": "The number of independent experiments, drops, wells or staining batches is not given, and analysis is per animal ('points representing individual animals'). 'One tube per group' is the referee's inference; the Methods say only that animals were 'transferred to 1.5ml microcentrifuge tubes'."
+    },
+    {
+      "id": "D27",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Worm maintenance and Survival Analysis",
+      "open_part": null,
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Strains", "Results, first and fourth sections", "Figure 1 and Figure 4 legends", "Discussion, paragraph 1"],
+      "note": "Same finding as D15: number and sex of animals per plate, and density matching between genotypes, are not stated."
+    },
+    {
+      "id": "D28",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Oil Red O staining",
+      "open_part": null,
+      "looked_in": ["Methods, Oil Red O staining", "Figure 2 legend", "Results, second section", "Methods, Statistical analysis", "Discussion, paragraph 3"],
+      "note": "The Methods do not say whether the Otsu threshold was per image or common, and report no fixed threshold, batch structure, reference strain or orthogonal lipid measure. The only independent indication is the qualitative remark that daf-2 males 'were observed to be more optically opaque'."
+    },
+    {
+      "id": "D29",
+      "outcome": "partly answered",
+      "quote": "Median lifespan of male *daf-2/daf-16* mutants was 84.2% of the male WTs (16 days vs 19 days) and mean lifespan was 93.2% of the male WTs (17.9 days vs 19.2 days).",
+      "location": "Results, fourth section",
+      "open_part": "No concurrent daf-2 single-mutant male arm was run, and neither the number of animals nor the number of replicates is given for Figure 4, so that daf-2 males would have been long-lived in that run is assumed, not shown.",
+      "looked_in": ["Results, fourth section", "Figure 4 legend", "Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Table 2 (image only, contents not in the text)"],
+      "note": "The experiment includes concurrent wild-type males whose median (19 days) matches Figure 1 (18 days), so the run was not one in which all males were unusually short-lived, and the double mutant is compared with that concurrent control. The historical-control status of the daf-2 curve is disclosed in the legend but not removed."
+    },
+    {
+      "id": "D30",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Strains",
+      "open_part": null,
+      "looked_in": ["Methods, Strains", "Methods, Worm maintenance and Survival Analysis", "Results (all sections)", "Figure legends 1-4"],
+      "note": "No outcrossing of CB1370 or CF1038 to the N2 line used is reported, and no statement of shared background is made. The double mutant was built by crossing the two stock-centre strains, which does not involve the control N2."
+    },
+    {
+      "id": "D31",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract; Results, second and third sections",
+      "open_part": null,
+      "looked_in": ["Abstract", "Results, second and third sections", "Figure 2 and Figure 3 legends", "Methods (assay sections)", "Discussion, paragraphs 3 and 4"],
+      "note": "Same finding as D12 and D16: the assays are in males only, and the manuscript itself cites the lipid and stress-resistance phenotypes from earlier daf-2 work. The length result does also carry a genotype main effect (P=0.0006) besides the interaction."
+    },
+    {
+      "id": "D32",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraphs 1, 2 and 4",
+      "open_part": null,
+      "looked_in": ["Results, first section", "Figure 1 legend", "Methods, Statistical analysis", "Discussion (all paragraphs)", "Table 1 (image only, contents not in the text)"],
+      "note": "'110-day' occurs three times in the Discussion, not four (paragraphs 1, 2 and 4), but it does not appear in the Results, Methods or legends, which give medians, means and 75th/90th percentile tests only. What the figure refers to is not stated; Table 1 and the Figure 1 curves cannot be checked."
+    },
+    {
+      "id": "D33",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Worm maintenance and Survival Analysis",
+      "open_part": null,
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Strains", "Results, fourth section", "Figure 4 legend"],
+      "note": "The Methods confirm the two production routes and say nothing about how wild-type males were obtained or how many generations separated heat shock from the assayed males."
+    },
+    {
+      "id": "D34",
+      "outcome": "partly answered",
+      "quote": "Animals were maintained on standard NGM plates with palmitic acid barriers for all assays to prevent animals from leaving the plate ([Beydoun et al., 2024]) and desiccating on the plate walls.",
+      "location": "Methods, Worm maintenance and Survival Analysis",
+      "open_part": "How death was scored, how often animals were scored, the rule for lost, bagged or ruptured animals, censoring counts per arm and replicate, and blinding of scoring are not reported.",
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Results, first and fourth sections", "Figure 1 and Figure 4 legends", "Table 1 and Table 2 (images only, contents not in the text)"],
+      "note": "The Methods address loss and desiccation by a barrier applied to all groups, give the transfer schedule and cite a survival-assay protocol (Park et al., 2017). They do not give the scoring or censoring rule itself."
+    },
+    {
+      "id": "D35",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, first section",
+      "open_part": null,
+      "looked_in": ["Results, first section", "Figure 1 legend", "Methods, Worm maintenance and Survival Analysis", "Methods, Statistical analysis", "Discussion", "Table 1 (image only, contents not in the text)"],
+      "note": "Same finding as D4: the median and mean are reported openly, but the gap between them is not explained and no cause-of-death or censoring information is given for the hermaphrodite arms."
+    },
+    {
+      "id": "D36",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Worm maintenance and Survival Analysis",
+      "open_part": null,
+      "looked_in": ["Methods, Worm maintenance and Survival Analysis", "Methods, Strains", "Results, first section", "Figure 1 legend", "Discussion, paragraph 1"],
+      "note": "Same finding as D15 and D27: housing density and composition are not reported, and the Discussion names mating cost and density as modulators without saying how they were controlled here."
+    },
+    {
+      "id": "D37",
+      "outcome": "partly answered",
+      "quote": "The lifespan of male WTs, male *daf-16*, and male *daf-2/daf-16* mutants were generally comparable with each other and notably shorter than the male *daf-2* mutants ([Fig. 4](#fig4)).",
+      "location": "Results, fourth section (with the Figure 4 legend's disclosure that the daf-2 curve is 'appended from [figure 1](#fig1) for visual reference')",
+      "open_part": "No daf-2 male group was run in the Figure 4 experiment, and the legend gives neither group sizes nor the number of trials; the dependence claim rests on a cross-experiment contrast.",
+      "looked_in": ["Figure 4 legend", "Results, fourth section", "Methods, Worm maintenance and Survival Analysis", "Table 2 (image only, contents not in the text)"],
+      "note": "The legend is open about the daf-2 curve being carried over, and the double mutant is tested against concurrent wild-type and daf-16 males in the same run. That is a within-run result but not the side-by-side trial asked for."
+    },
+    {
+      "id": "D38",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2",
+      "open_part": null,
+      "looked_in": ["Results (all four sections)", "Methods (all sections)", "Discussion, paragraph 2", "Figure legends 1-4"],
+      "note": "Same finding as D9: no germline or oocyte experiment exists in the manuscript and the sentence is stated as an implication of the data, not as a hypothesis."
+    },
+    {
+      "id": "D39",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraphs 1 and 5",
+      "open_part": null,
+      "looked_in": ["Results, first section", "Figure 1 legend", "Methods, Statistical analysis", "Discussion, paragraphs 1 and 5", "Table 1 (image only, contents not in the text)"],
+      "note": "The Results give no maximum lifespan, only tests at the 75th and 90th percentiles, and the work uses one allele under one temperature regime. Nothing in the text justifies 'ceiling' or 'maximal plastic limits'."
+    },
+    {
+      "id": "D40",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, third section; Introduction, last paragraph",
+      "open_part": null,
+      "looked_in": ["Results, third section", "Figure 3 legend", "Methods, Thrashing assay and Hydrogen Peroxide Stress Assay", "Introduction, last paragraph", "Abstract", "Discussion"],
+      "note": "Same finding as D13 and D18: function is measured at day 1 and day 10 only, and the healthspan wording is not limited to that window."
+    },
+    {
+      "id": "D41",
+      "outcome": "partly answered",
+      "quote": "Past work has demonstrated that the motility of *daf-2(e1370)* mutants is impaired, at least in in early hermaphrodite adulthood ([Bansal et al., 2015]; [Gems et al., 1998]; [Mulcahy et al., 2013]; [Roy et al., 2022]).",
+      "location": "Results, third section",
+      "open_part": "No second allele, RNAi or depletion experiment is reported, and the Abstract, the Figure 1 title ('Loss of *daf-2*') and the Discussion generalise to the pathway without restricting the claim to daf-2(e1370) under the stated temperature regime.",
+      "looked_in": ["Results, first, third and fourth sections", "Methods, Strains", "Methods, Worm maintenance and Survival Analysis", "Abstract", "Figure 1 legend", "Discussion", "References"],
+      "note": "The manuscript names the allele in Results and Methods, states the regime ('Animals were grown at 15°C until L4 stage, then shifted to 20°C for survival studies'), acknowledges this allele's behavioural pleiotropy with the Gems et al. 1998 citation, and tests motility in its own males. Generality beyond e1370 is not shown."
+    },
+    {
+      "id": "D42",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Data availability; Methods",
+      "open_part": null,
+      "looked_in": ["Data availability", "Methods, Statistical analysis", "Methods, Worm maintenance and Survival Analysis", "Methods, Strains", "Additional information"],
+      "note": "Data are offered on request only; R is cited without version or packages; bacterial food, FUdR, animals per plate and the source of wild-type males are not stated ('standard NGM plates' is the only description)."
+    },
+    {
+      "id": "D43",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2",
+      "open_part": null,
+      "looked_in": ["Results (all four sections)", "Methods (all sections)", "Discussion, paragraph 2", "References"],
+      "note": "No germline manipulation is reported, and the oocyte sentence is declarative. The chromatin statement is introduced with 'suggests' and 'potentially' but the following sentence states it as fact; the two works the referee cites are not in the reference list."
+    },
+    {
+      "id": "D44",
+      "outcome": "partly answered",
+      "quote": "To determine if the *daf-2(e1370)* mutation’s effect on lifespan was dependent on sex, we carried out three independently replicated lifespan analyses.",
+      "location": "Results, first section",
+      "open_part": "No outcrossing history against the N2 used is given, no second allele or knock-down is shown, and the Title does not name the allele.",
+      "looked_in": ["Title", "Methods, Strains", "Results, first and fourth sections", "Figure 4 legend", "Discussion"],
+      "note": "The body of the paper names the allele wherever the experiments are described, and the daf-16 result is offered as evidence that the effect runs through the pathway. The phrase 'without functional DAF-2' is in the last Results sentence, not the Discussion as the concern's claim field has it."
+    },
+    {
+      "id": "D45",
+      "outcome": "partly answered",
+      "quote": "Kaplan-Meier survival curves for first (A), second (B) and third (C) independent replicates. N=44-118 per group in all panels.",
+      "location": "Figure 1 legend",
+      "open_part": "Per-replicate medians, means and tests are not given in the text, no replicate-stratified analysis is described, and no proportional-hazards check or alternative summary accompanies the Cox hazard ratios.",
+      "looked_in": ["Results, first section", "Figure 1 legend", "Table 1 caption", "Methods, Statistical analysis", "Table 1 and Figure 1 (contents or image not supplied)"],
+      "note": "The three replicates are plotted separately in Figure 1 with a per-group N range, so a reader of the figure can see whether the pattern repeats; the statistics themselves are pooled. Table 1 and the 'Figure S1' its caption mentions are not available to check."
+    },
+    {
+      "id": "D46",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Figure 2, 3 and 4 legends; Methods",
+      "open_part": null,
+      "looked_in": ["Figure 2, Figure 3 and Figure 4 legends", "Methods, Oil Red O staining", "Methods, Thrashing assay", "Methods, Hydrogen Peroxide Stress Assay", "Methods, Statistical analysis", "Results, second to fourth sections"],
+      "note": "Independent replication is stated for the Figure 1 lifespans only. The number of trials behind Figures 2-4 and the per-well peroxide counts, including 0 mM and 15 mM, are not given."
+    },
+    {
+      "id": "D47",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraphs 1, 2 and 4",
+      "open_part": null,
+      "looked_in": ["Results, first section", "Figure 1 legend", "Methods, Statistical analysis", "Discussion (all paragraphs)", "Table 1 (image only, contents not in the text)"],
+      "note": "Same finding as D32. '110-day' appears three times in the Discussion and the phrase 'longevity ceiling' once, not four times, but no maximum lifespan is reported in the Results or legends and the term 'ceiling' is not defined."
+    },
+    {
+      "id": "D48",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, first section; Introduction, last paragraph",
+      "open_part": null,
+      "looked_in": ["Results, first section and its heading", "Introduction, last paragraph", "Figure 1 legend", "Methods, Worm maintenance and Survival Analysis", "Discussion, paragraph 2", "Table 1 (image only, contents not in the text)"],
+      "note": "Same finding as D4, D5 and D35: the unchanged median and 153.1% mean are reported, the Introduction nonetheless states a twofold hermaphrodite extension, and no cause-of-death or censoring data explain the hermaphrodite daf-2 distribution."
+    }
+  ]
+}

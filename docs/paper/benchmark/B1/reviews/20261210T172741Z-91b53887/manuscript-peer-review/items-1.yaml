@@ -1,0 +1,111 @@
+intro: "One item per root cause, ranked by what it does to the paper's claims and then by cost. The ids in parentheses at the end of each item are the referees' concerns it joins (EV: the statistics referee, SK: the hard expert reader, FP: the speech and language practitioner)."
+findings:
+  - id: PR-1
+    category: Numbers and statistics
+    section: Results, Children's Overall Understanding of Complex Sentences; Method, Data Analysis
+    quote: "Results from the full factorial ANOVA indicated that the type of construction had a significant main effect on how children performed"
+    summary: "The ANOVA counts each child several times, so every significance test is too optimistic."
+    detail: "The error df of 1728 equals 600 children x 3 construction scores minus the 72 cells of the 3 x 6 x 2 x 2 design: construction type, which every child contributes, was entered as a between-subjects factor, and the sentence-type analysis pooled 11 scores per child the same way. Every F test, p-value and post hoc threshold in the Results rests on this model. All three referees raised it."
+    action: "Narrower claim: present the results descriptively (means with 95% CIs per bin) and drop the significance claims until refitted. Or new analysis: refit a mixed model with construction or sentence type within children, age, sex and SES between them, and school as a random effect, and report what survives."
+    severity: blocker
+    stage: now
+    decision: true
+    options:
+      - "Refit the data with child as the unit (mixed model with school as a random effect) and rewrite the Results from the new tests."
+      - "Report the results descriptively with confidence intervals and remove every significance claim that rests on the current ANOVA."
+    merges: [EV-1, EV-2, SK-1]
+  - id: PR-2
+    category: Numbers and statistics
+    section: Method, Data Analysis
+    quote: "Fisher LSD was chosen because (i) it is commonly used"
+    summary: "The post hoc test was chosen for leniency and is uncorrected across about 90 comparisons."
+    detail: "The paper says Fisher LSD was chosen because its critical differences are smaller than Tukey's or Bonferroni's. With 11 sentence types in 6 age bins it makes about 90 uncorrected comparisons, the basis of every within-family hierarchy and its age-by-age changes (after versus if at 5;06 and 7;11, the object-relative gap re-emerging at 8). Referees will quote the stated reason back."
+    action: "Narrower claim: present the within-family orders as descriptive and drop the age-specific significance statements. Or new analysis: use contrasts with a stated correction (Holm, or Tukey within bin) in the refitted model of PR-1 and report the hierarchy that survives."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Rerun the pairwise comparisons with a stated correction in the refitted model and report only the differences that survive."
+      - "Describe the within-family orders without significance claims and delete the reason given for choosing Fisher LSD."
+    merges: [EV-3, SK-6, FP-14]
+  - id: PR-3
+    category: Claims and evidence
+    section: Results; Abstract; Discussion; Conclusion
+    quote: "the interaction was significant at a 90% confidence level"
+    summary: "The SES gap 'closing at 7' rests on p = 0.066 and on 8-10 disadvantaged children per bin."
+    detail: "The age x SES interaction failed the 95% level the paper set, was re-read at 90% after the fact, used the inflated error term of PR-1, and rests on 10 and 8 disadvantaged children in the two oldest bins; no SES test within age bins is reported. The paper's own source, Jiang et al. 2018, found SES predicted the starting level but not the slope, which fits a gap that persists. The Abstract, Discussion and Conclusion state the closing as a finding and as clinical guidance."
+    action: "Narrower claim: say the study could not tell whether the SES gap narrows after 7 and remove the clinical guidance built on it. Or new analysis: test SES within each age bin in the refitted model, with intervals, and report the result as it comes out."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Reword the Abstract, Discussion and Conclusion to say the study could not tell whether the SES gap narrows after 7, and remove the clinical guidance on it."
+      - "Test the SES difference within each age bin in the refitted model and state the result with its confidence intervals."
+    merges: [EV-4, SK-3, FP-1, FP-10]
+  - id: PR-4
+    category: Claims and evidence
+    section: Discussion, Reliability of TECS‐E; Abstract; Conclusion
+    quote: "This is likely driven by the fact that older children performed near ceiling on many of the items."
+    summary: "Ceiling and a change of bin width at 7 can explain the milestone and closing gaps."
+    detail: "The authors attribute the low omega at 8 years to near-ceiling scores, yet a ceiling compresses group differences and flattens growth curves by itself; the bins also widen from six to twelve months at exactly 7;0, and the data are cross-sectional. Teacher input and literacy, offered as the explanation, were not measured. The 7-year milestone and the sex and SES convergence all sit where ceiling and bin width change."
+    action: "Narrower claim: describe growth as slowing after about 7 on this test and give ceiling as an explanation alongside input. Or new analysis: model age as continuous with a ceiling-aware model (beta-binomial or item response), show score distributions and the share at ceiling per bin."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Word the 7-year result as slowing growth on this test, name ceiling as an alternative explanation, and say why the bins widen at 7."
+      - "Refit with continuous age and a ceiling-aware model, and report score distributions and the share of children at ceiling per bin."
+    merges: [EV-5, SK-4, SK-5, FP-2, FP-3, EV-21]
+  - id: PR-5
+    category: Claims and evidence
+    section: Results, Children's Overall Understanding of Complex Sentences; Discussion
+    quote: "Figure 1a shows how the significant difference in sex is driven by the higher performance of females compared to males between 6 and 7 years of age."
+    summary: "Sex x age and sex x SES claims come from uncorrected interactions and visual reading."
+    detail: "Eleven interaction terms were tested and two passed 0.05 (one at p = 0.043), with the inflated error term of PR-1 and no correction; the sex x SES contrast rests on 81 disadvantaged children split by sex, and the 6-7-year localisation is read off Figure 1a with no simple-effects tests. A faster rate of development in girls cannot be read from cross-sectional bins, which compare different children."
+    action: "Narrower claim: report the sex difference overall and describe its pattern by age as exploratory. Or new analysis: report every interaction term from the refitted model with a correction and give per-bin sex differences with intervals."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Keep only the overall sex difference in the Abstract and describe the age and SES patterns as exploratory."
+      - "Report all interaction terms from the refitted model with a correction, and per-bin sex differences with confidence intervals."
+    merges: [EV-6, EV-7, SK-18, SK-20]
+  - id: PR-6
+    category: Methods and reproducibility
+    section: Method, Participants; Results
+    quote: "children from low SES backgrounds achieved lower scores compared to children from high or average SES backgrounds"
+    summary: "SES is a school-area label, unmodelled clustering, collapsed to two levels by an unstated rule."
+    detail: "SES is assigned by school (17 schools, 4 preschools), so its effect is confounded with every other school difference and carried by few clusters; children in a school are not independent and school is not in the model. Table 1 has four Pobal categories but SES enters with 1 df, and the cut is not stated."
+    action: "State the low-SES cut and why, add school as a random effect, report the number of schools per SES level, and describe SES as an area-level index of the school throughout."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Describe SES as an area-level index of the school, state the cut, and present SES results as school-level associations."
+      - "Refit with school as a random effect and report the SES effect with the number of schools behind each level."
+    merges: [EV-8, EV-9, SK-2]
+  - id: PR-7
+    category: Methods and reproducibility
+    section: Method, Participants; Table 1
+    quote: "This sample was subsequently reduced to 600"
+    summary: "306 tested children were dropped by an undescribed procedure that leaves bins unbalanced."
+    detail: "No strata, quotas, seed or per-cell counts are given for the reduction from 906 to 600, no result is shown for all 906, and the bins still differ (disadvantaged 19 at 5;0-5;5 against 7 at 6;6-6;11; rural 19 to 45), so age effects are partly composition effects."
+    action: "Describe the exclusion procedure and seed, and show the main results in all 906 children or with census weights."
+    severity: major
+    stage: now
+    decision: true
+    options:
+      - "Describe the exclusion procedure and seed and add an analysis of all 906 children (or with census weights) as a sensitivity check."
+      - "Describe the exclusion procedure and seed and add the uneven composition of the age bins to the limitations."
+    merges: [EV-17, SK-16, FP-11]
+  - id: PR-8
+    category: Numbers and statistics
+    section: Results, External Reliability
+    quote: "a one way ANOVA indicated that the difference was not significant"
+    summary: "Reliability statistics and sample sizes disagree or are impossible as printed."
+    detail: "r = 0.88 and r = 0.48 cannot have p = 0.15 and p = 0.17 at n = 129; the per-bin test is printed as \"F(1 6556)\"; the test-retest sample is 122 in the Abstract and Table 1 but 129 in the Results, and the TROG-2 sample 131 against 129. The integrity check confirmed each by recomputation (its IC-2 and IC-3)."
+    action: "Correct the p-values and the per-bin test, and give one count per sample with the exclusions between them."
+    severity: major
+    stage: now
+    owner: manuscript-integrity-check
+    merges: [EV-10, EV-11, SK-11]

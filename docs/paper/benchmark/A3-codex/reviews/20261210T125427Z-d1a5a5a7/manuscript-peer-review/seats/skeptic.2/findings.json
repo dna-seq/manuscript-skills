@@ -1,0 +1,137 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "location": "Abstract (5)",
+      "quote": "a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy",
+      "concern": "The tested examples mostly include nuclear benchmarks and rely on training within each dataset. The benchmark cannot separate broad usefulness after retraining from transfer across microscopes, labels or specimen types.",
+      "claim": "General-purpose state-of-the-art accuracy.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Narrow the claim to the tested tasks and configurations. If transfer is claimed, show a previously unseen imaging setting with the fit and tuning frozen.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C1"
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "location": "Discussion (61)",
+      "quote": "provides a learnable correction for optical aberrations",
+      "concern": "Training against a segmentation objective can select a useful phase perturbation even if it recovers no actual aberration. The physical interpretation requires knowing how a unit-modulus frequency mask can reverse the relevant measured degradation for these images.",
+      "claim": "Physical correction for microscope aberrations.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Use a measured or controlled aberration with a correction reference, describe the real-valued inverse transform and show phase-only versus dropout-only controls, or call the layer learned Fourier preprocessing.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2"
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "location": "Methods, Scaled Grid GeoCaps Layer (123)",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "concern": "A gain for GeoCaps plus label hints does not isolate routing or demonstrate that it prevents splits of large objects. A conventional multi-scale fusion branch of matched capacity with the same crops would test whether routing is the relevant intervention.",
+      "claim": "GeoCaps routing preserves coherent shapes beyond the receptive field.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Report paired results for the branch and hints separately, including split errors stratified by object size, or restrict the claim to the observed combined ablation.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3"
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "location": "Discussion (67)",
+      "quote": "replacing BatchNorm with Filter Response Normalization (FRN) was a practical necessity for 3D work.",
+      "concern": "A single selected training regime cannot establish necessity. The supplied paper does not quantify the comparison with GroupNorm or show whether lower false-positive rates reflect brightness retention.",
+      "claim": "FRN is necessary and optimal for this 3D pipeline.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Report matched normalization controls at the same batch size and memory budget, or describe FRN as the chosen implementation.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C3"
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "location": "Discussion (73)",
+      "quote": "Regressing 97 parameters per voxel requires downsampling the image by a factor of 4 to fit the model into GPU memory.",
+      "concern": "The paper presents four-fold downsampling as inherent to StarDist-3D, without showing the ray-count, hardware, crop or tiled-inference alternatives. A different resolution on the largest gain dataset can change strict overlap scores independently of the shape prior.",
+      "claim": "The higher high-threshold performance reflects native 3D architecture and shape flexibility.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "State the configuration and run a practical matched-resolution or tiled StarDist-3D control, or limit attribution to the tested resource and preprocessing settings.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "criterion": "C2"
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "location": "Discussion (69)",
+      "quote": "more demanding work, such as membrane dynamics and protein localization, where the exact shape of the cell boundary is the primary focus.",
+      "concern": "High mask overlap does not establish a membrane-local distance error or a reliable protein-localization measurement. The provided labels often represent nuclei.",
+      "claim": "Utility for boundary-sensitive biology.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Present these as possible applications or demonstrate a boundary-distance metric and an exemplar downstream measurement on appropriate membrane labels.",
+      "route": "author-required",
+      "cost": "new-data",
+      "criterion": "C5"
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "location": "Materials and Methods (79)",
+      "quote": "Our method is most similar to the work carried out by Scherr et al [[20]] and Lux and Matula [[14]].",
+      "concern": "The introduction does not clearly distinguish the contribution of the combination from the two nearest cited regress-and-watershed methods. It is difficult to know which advance the authors intend readers to generalize.",
+      "claim": "What is new in the pipeline design.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Move the concrete comparison of target, seed extraction and architecture to the contribution statement and say which differences are independently tested.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "criterion": "C4",
+      "prior_work": [
+        {
+          "citation": "Scherr et al., On improving an already competitive segmentation algorithm for the cell tracking challenge",
+          "identifier": "10.1101/2021.06.26.450019",
+          "status": "unverified"
+        },
+        {
+          "citation": "Lux and Matula, Cell segmentation by combining marker-controlled watershed and deep learning",
+          "identifier": "10.48550/arXiv.2004.01607",
+          "status": "unverified"
+        }
+      ]
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Results, Consistent performance gains (53)",
+      "quote": "Penumbria ties StarDist-3D at a mean mAP of 0.443, with complementary profiles",
+      "note": "Reporting a tie and the crossover in overlap cutoffs helps explain where the method may matter."
+    }
+  ],
+  "report": {
+    "summary": "The study proposes a flexible three-dimensional instance segmentation pipeline and reports useful comparative results at multiple overlap cutoffs. The result is most persuasive as an evaluation of the configured pipeline across four datasets. The optical and architectural explanations are stronger than the supplied controls, especially when preprocessing or regularization differs between conditions.",
+    "recommendations": [
+      {
+        "venue": "elife",
+        "recommendation": "major-revision",
+        "reason": "The empirical result is worth retaining, but the physical interpretation, component attribution and comparator-resolution explanation require either targeted controls or substantially narrower conclusions.",
+        "rests_on": [
+          "SK-2",
+          "SK-3",
+          "SK-5"
+        ]
+      }
+    ]
+  }
+}

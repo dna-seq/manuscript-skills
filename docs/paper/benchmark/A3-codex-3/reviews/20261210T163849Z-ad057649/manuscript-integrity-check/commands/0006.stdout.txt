@@ -1,0 +1,21 @@
+strobe                               STROBE 2007                              reporting-guideline  observational-human, genetic-association
+strobe-mr                            STROBE-MR 2021                           extension            mendelian-randomization
+strega                               STREGA 2009                              extension            genetic-association
+stard                                STARD 2015                               reporting-guideline  observational-human, prediction-model, method-benchmark
+stard-ai                             STARD-AI 2025                            extension            observational-human, prediction-model, method-benchmark
+care                                 CARE 2013                                reporting-guideline  case-report
+prs-rs                               PRS-RS 2021                              reporting-guideline  polygenic-score
+tripod-ai                            TRIPOD+AI 2024                           reporting-guideline  prediction-model, polygenic-score
+prisma                               PRISMA 2020                              reporting-guideline  systematic-review
+consort                              CONSORT 2025                             reporting-guideline  randomized-trial
+arrive                               ARRIVE 2.0                               reporting-guideline  animal-experiment
+mdar                                 MDAR 2021                                reporting-guideline  in-vitro-experiment, animal-experiment, omics-profiling, microbiome-metagenomics
+dome                                 DOME 2021                                reporting-guideline  prediction-model, method-benchmark, software-tool
+minseqe                              MINSEQE 1.0                              minimum-information  omics-profiling
+miame                                MIAME 2001                               minimum-information  omics-profiling
+mixs                                 MIxS 7.0.1                               minimum-information  microbiome-metagenomics
+nature-reporting-summary             Nature Portfolio Reporting Summary       venue-checklist      (by venue)
+nature-editorial-policy-checklist    Nature Portfolio Editorial Policy Checklist venue-checklist      (by venue)  [withdrawn]
+cell-star-methods                    STAR Methods                             venue-checklist      (by venue)
+embo-author-checklist                EMBO Press Author Checklist              venue-checklist      (by venue)
+elife-mdar-checklist                 eLife MDAR checklist                     venue-checklist      (by venue)

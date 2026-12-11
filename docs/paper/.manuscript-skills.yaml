@@ -1,0 +1,14 @@
+# Manuscript Skills: choices for this manuscript project.
+schema_version: 1
+manuscripts:
+- draft.md
+code_roots:
+- ../..
+output_dir: reviews
+coauthors:
+  drive: connector
+  folder_id: 1nps6Q-oqRkeXn7WSXwJWFY7PAy-kfBpC
+  release:
+    docs:
+    - draft.md=manuscript-skills paper (v{round})
+  round_folder: v{round}

@@ -1,0 +1,5 @@
+Codex CLI (codex/gpt-6.2-sol): failed in 21.8 s. The session answered but wrote none of what it must (criteria.md, findings.json). The CLI's own sandbox could not start inside the host's sandbox ({"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"/usr/bin/bash -lc 'cat venue.md'","aggregated_output":"error building bubbl). A Codex session started from inside Codex's sandbox cannot sandbox itself; run the coordinating session with its sandbox off for this step, or run the seats on another CLI.
+Isolation: writes limited to the copy by the CLI; reads only by the brief's instruction; the authors' own instructions, memory and plugins left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state).
+Answer: reviews/20261210T163849Z-ad057649/manuscript-peer-review/seats/skeptic.2/seat-answer.md
+Record: reviews/20261210T163849Z-ad057649/manuscript-peer-review/seats/skeptic.2/seat-run.json
+Seat finished: failed (skeptic.2)

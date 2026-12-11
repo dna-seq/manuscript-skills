@@ -1,0 +1,23 @@
+{
+  "workspace": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/defender",
+  "brief": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/briefs/defender.md",
+  "findings_to_answer": 42,
+  "ids": "docs/paper/benchmark/B22-fable/reviews/20261210T230115Z-bc802d2e/manuscript-peer-review/defence-ids.json",
+  "dropped_before_defence": {
+    "FP-2": "fairness filter: it rests on a report published in 2025, after this manuscript was written (its last clinical date is March 2024); a later paper is not an omission"
+  },
+  "files": [
+    "manuscript.md",
+    "figures/index.md",
+    "findings-to-answer.json"
+  ],
+  "left_out": {},
+  "replaced_ids": [
+    "D38 (EV-11): EV-1, EV-4 → another concern"
+  ],
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure S1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}
