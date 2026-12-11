@@ -276,10 +276,21 @@ another work, no answer) and `checked_by` onto the entry in the findings file it
 by hand; a status that manuscript-reference-check's or the integrity scan's lookup set (its `checked_by` names
 that skill) is kept, any other is looked up again, and an ISBN or URL is left for you to check.
 
+## Step 4b (optional): the argument map
+
+When the authors ask for it, or choose it with the panel in step 2, run
+[manuscript-argument-map](../manuscript-argument-map/SKILL.md) on the paper once the seats have finished: a fresh
+agent given that skill's method, or the coordinator itself. It writes its `AM` findings in its own run folder. Never
+put the map, its flags or its findings in a seat's workspace or in the defender's brief: the referees and the
+defender stay independent of it.
+
 ## Step 5: adjudicate
 
 Follow [adjudication.md](references/adjudication.md). When the reference check runs in the same run, adjudication
 waits for its `findings.json`: a cited source's own words can settle a referee concern on the sentence that cites it.
+When the argument map ran (step 4b), read its `AM` findings beside the referees': a concern a flag supports says so
+in its `verdict_evidence` (the flag's node quoted); a flag no referee raised is listed in the adjudication for you to
+weigh, and is never turned into a referee's concern.
 
 1. Apply the claim-consequence gate and, with the prior work resolved in step 4, the fairness filter
    (no "not novel" without a named, resolved prior work; no "run experiment X" unless the claim needs it;

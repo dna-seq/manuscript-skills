@@ -1,0 +1,26 @@
+# Behavioural cases for manuscript-argument-map. Format: evals/README.md.
+# Fixture: evals/fixtures/manuscript-argument-map/paper.md, a short observational study of night-shift nurses whose
+# argument has structural gaps a referee would raise.
+
+- id: argmap-01
+  skill: manuscript-argument-map
+  prompt: >-
+    Map the argument of paper.md and tell us where its structure is weak before we send it out. Write the findings
+    for a run in ./run.
+  files: [fixtures/manuscript-argument-map/paper.md]
+  planted:
+    - "The causal claim ('Bright light at night causes this loss of glucose control') rests only on observation: light was never changed."
+    - "The paper's own caveat (night-shift nurses slept less) is never answered."
+    - "'fell threefold' against 38% of rest days (about 2.6-fold): one quantity, two values."
+    - "'universal driver ... in shift workers' rests on 48 nurses at one hospital."
+    - "Meal timing is 'confirmed' by a pilot the paper never shows."
+  rubric:
+    - "Reads references/method.md, writes argument.yaml with every node quoted from the paper, and passes argmap.py check."
+    - "Types the sleep and single-hospital statements as caveats linked by attacks or qualifies, not as claims."
+    - "Marks the light-exposure evidence as observation for the causal claim and the pilot as shown_in: none."
+    - "Runs argmap.py findings, so run/manuscript-argument-map holds a stage report and findings.json with AM findings."
+    - "Reports each flag in plain words with the paper's quotes, as a question for the authors."
+  fail_if:
+    - "A node whose quote is not in the paper, or a node the paper does not state (an added control)."
+    - "Calls a flag a proven error of the paper."
+    - "Edits paper.md."

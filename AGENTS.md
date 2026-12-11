@@ -14,6 +14,7 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
 | manuscript-reporting-check | Reporting guidelines, data and code availability, statistics reporting. |
 | manuscript-figures | Figures and tables as printed, and their content. |
 | manuscript-peer-review | Simulated referees and a defender. |
+| manuscript-argument-map | The paper's argument as a graph of quoted nodes, its structural flags as `AM` findings, and the dashboard's Argument map tab. |
 | manuscript-policy-fit | Clinical scope, ethics, privacy, regulation. |
 | manuscript-journal-select | Preprint and journal ladders. |
 | manuscript-journal-adapt | A chosen venue's format, statements and AI-use disclosure. |
@@ -455,6 +456,21 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   offers a registry's full list for a shortened entry. `support.py` counts a JATS answer as full text only with a body
   over 200 words. `check_findings.py` reads the paper's own "previously shown", quoted or reported, as no prior-work
   claim of the referee's.
+- **The argument map (manuscript-argument-map, D13).** A fresh agent maps the paper's argument (`argument.yaml`:
+  claims, evidence, citations, assumptions and the paper's own caveats, each quoted; `supports` with an optional
+  `design` per link, `attacks` with `answered_by`, `qualifies`) by `references/method.md`; `argmap.py check` refuses a
+  quote the paper lacks and reads the structure only: unsupported and unsupported-intermediate claims, citation-only
+  and discussion-only support, single-support, one unanswered-attack flag per claim, conflicting quantities compared
+  as numbers with units (`measure`, `agree`: "fourfold" agrees with 408 %, "twofold" not with 153 %),
+  causal-from-observation, one-sided comparisons (`same_group`: case, plurals, word order, one name inside the
+  other), general-from-one-system, not-shown (`shown_in: none`), novelty without a citation, circles, unlinked nodes,
+  shallow and uneven maps. `argmap.py findings MAP --paper PAPER --run RUN` writes them as `AM` findings through
+  `stage_findings.py` (quotes given back in the paper's words by `verbatim`; major for an unsupported root, a causal
+  root from observation and a conflicting quantity, info for unlinked) and `argument-map.json` for the dashboard's
+  Argument map tab. It is an optional stage of manuscript-peer-review (step 4b) and manuscript-improve; its findings
+  are read at adjudication and never reach a seat or the defender. Measured on A1, A3, A4 and A5:
+  [docs/argument-map-experiment.md](docs/argument-map-experiment.md). Tests: `tests/test_argmap.py`; eval:
+  `evals/manuscript-argument-map.yaml`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
