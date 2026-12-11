@@ -70,6 +70,15 @@ abstract, introduction and conclusions against the results.
   Quote it; adjudication judges it as manuscript-reference-check's
   [claim-support.md](../../manuscript-reference-check/references/claim-support.md#priority-and-absence-claims)
   says. A concern that the work is not new names the prior work and its identifier.
+- For each headline contribution, with priority words or without, say which kind of novelty it claims and how
+  known each part already is. Kinds: a new effect or phenomenon; a new explanation or mechanism; a unification of
+  separate findings; a wider scope or generalisation; a new limit or constraint; a reframing; a synthesis of many
+  results into one regularity. How known: established (a result of earlier work), stated only in passing (in a
+  footnote, a lemma, an aside, never treated as a result), derivable but never stated (it follows from earlier
+  work), or new. A contribution is new in its kind only if no earlier work states it; read the evidence against
+  novelty first, and judge the statement itself, not the framing around it. Write the outcome into the narrowed
+  wording ("new as an explanation; the effect itself is in X"), naming the prior work for every part that is not
+  new. No scores.
 - Do the abstract and conclusions claim more than the results show (the claim ceiling)? Do they quietly
   switch to a different outcome than the one measured?
 - Does the paper answer the question it poses, or a nearby easier one?

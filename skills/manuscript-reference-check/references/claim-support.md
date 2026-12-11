@@ -237,7 +237,8 @@ claims-novelty seat and adjudication) point here.
   same thing. Record the date of the re-run: the claim holds up to it.
 - `partial` when no search is reported, or when "first" covers a combination of known parts. Give the
   narrowed wording ("we found no study in PubMed and Europe PMC up to 2026-10 that ...", "the first to
-  combine X and Y").
+  combine X and Y"), naming which kind of novelty remains (an effect, an explanation, a unification, a scope, a
+  limit, a reframing, a synthesis) when only part of the claim is new.
 - `rejected` when an earlier work does the same thing: name it, with an identifier resolved by the identity
   check.
 - A concern that the work is "not novel" or "already done" names the prior work with a resolved identifier;
