@@ -46,7 +46,8 @@ import yaml
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 PLUGIN = Path(__file__).resolve().parents[3]
 SKILLS = sorted(p.name for p in (PLUGIN / "skills").iterdir() if (p / "SKILL.md").is_file())
-KINDS = ("blocked", "failed", "false-alarm", "missed", "manual-work", "unclear-instruction", "slow", "other")
+KINDS = ("blocked", "failed", "false-alarm", "missed", "manual-work", "unclear-instruction",
+         "misleading-instruction", "slow", "other")
 COSTS = ("blocks the run", "wrong result", "time", "confusion")
 SCRIPT_SUFFIXES = {".py", ".sh", ".ps1", ".js", ".ts", ".r", ".R"}
 STRUGGLE = re.compile(r"\b(?:STRUGGLE|MISS(?:ED)?|work-?around|false positive|false alarm|fudge|by hand|"
@@ -276,6 +277,7 @@ def problems_of(retro: dict, signals: list[dict], root: Path) -> list[str]:
                     problems.append(f"{where}: the quote is not in {e['file']}: {str(e['quote'])[:80]}")
             else:
                 problems.append(f"{where}: each evidence entry is a signal id or {{quote, file}}")
+        problems += _instruction_problems(d, where)
     for nd in retro.get("not_defects") or []:
         sid = str(nd.get("signal") if isinstance(nd, dict) else nd)
         if sid not in ids:
@@ -288,6 +290,24 @@ def problems_of(retro: dict, signals: list[dict], root: Path) -> list[str]:
             problems.append(f"{s['id']} ({s['kind']}, {s['where']}) is accounted for nowhere: cite it in a defect or "
                             "list it in not_defects with why")
     return problems
+
+
+def _instruction_problems(d: dict, where: str) -> list[str]:
+    """`instruction`: the plugin's written text the agent was following when the defect happened ({file, quote}, the
+    file under skills/). Required on a misleading-instruction defect, whose fix then changes that text."""
+    ins = d.get("instruction")
+    if ins is None:
+        return [f"{where}: a misleading-instruction defect needs `instruction: {{file, quote}}`, the plugin text the "
+                "agent followed"] if d.get("kind") == "misleading-instruction" else []
+    if not isinstance(ins, dict) or not ins.get("file") or not ins.get("quote"):
+        return [f"{where}: `instruction` is {{file, quote}}"]
+    rel = str(ins["file"]).replace("\\", "/")
+    f = PLUGIN / rel
+    if not rel.startswith("skills/") or not f.is_file():
+        return [f"{where}: instruction file {rel} is no file under skills/"]
+    if " ".join(str(ins["quote"]).split()) not in " ".join(f.read_text(encoding="utf-8", errors="replace").split()):
+        return [f"{where}: the instruction quote is not in {rel}: {str(ins['quote'])[:80]}"]
+    return []
 
 
 def _load(retro: Path, signals: Path) -> tuple[dict, list[dict], dict]:
@@ -332,6 +352,9 @@ def issue(retro: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
         for d in ds:
             lines.append(f"- **{d['id']} ({d['kind']}, {d['cost']}).** {private(d['what']).strip()} Fix: "
                          f"{private(d['fix']).strip()}")
+            ins = d.get("instruction")
+            if isinstance(ins, dict) and ins.get("quote"):
+                lines.append(f"  - The instruction it followed, {ins.get('file')}: \"{str(ins['quote']).strip()}\"")
             for e in d.get("evidence") or []:
                 if isinstance(e, str) and e in by_id:
                     lines.append(f"  - {by_id[e]['where']}: {by_id[e]['evidence']}")

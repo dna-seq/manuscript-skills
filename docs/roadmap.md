@@ -36,3 +36,10 @@ all`, `check_findings.py --adjudicated` exiting 0 on a failure, quotes clipped b
 reader Codex gpt-6.3-astra proposed ([maps-085/astra-review.md](paper/benchmark/maps-085/astra-review.md)): a flag
 becomes a finding only when a fresh reader names the claim, quotes what undermines it and finds no answer elsewhere;
 measured on all eleven maps by the noise it removes and the catches it keeps.
+
+Added on the maintainer's word (2026-12-12): the two costliest defects were instructions followed as written
+(`method.md` "leave out nothing the paper offers"; output-format's "one item per root cause"), so both texts change
+first ([rerun-086.md](paper/benchmark/rerun-086.md), "Instructions that read as logical"); manuscript-retro reads
+Codex's `exec --json` events as it reads a Claude transcript; and every referee point in the benchmark's scores is
+judged sound, opinion or mistaken against the paper, with catches and misses counted on sound points only (a referee
+can be too opinionated or wrong, and a run that echoes that earns nothing).

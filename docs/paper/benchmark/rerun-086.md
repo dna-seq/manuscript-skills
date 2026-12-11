@@ -121,3 +121,39 @@ docs/roadmap.md names none of them.
 Worst first: 6 (points lost from the report), 10 and 11 (the claim-support check could not run on two of three papers
 without hand work), 7 (a failing contract check that says it passed), then the map's noise (1, 2), which the
 adjudication absorbs at the cost of the agent's time.
+
+## Instructions that read as logical and misled (the maintainer's question, 2026-12-12)
+
+Each of the sixteen defects read again with one question: was the agent doing what a skill's text says when it went
+wrong? Two were, and they are the two that cost the most.
+
+- **Defect 1, procedure mapped as claims.** The mapper's only guide is `references/method.md`, which says the map
+  must "leave out nothing the paper offers" and names no section to leave out. The text did not change between the
+  maps-085 run and this one (its last change is the skill's first commit), yet A3's map went from 75 nodes to 251 and
+  A4's from 142 to 320, the Codex mapper taking it literally and mapping the Methods sentence by sentence. Kind
+  `misleading-instruction`; fix: the method says what an argument map leaves out (how the work was done, unless the
+  paper offers the procedure itself as support for a claim) and the check stops reading Methods-only chains as
+  unsupported steps.
+- **Defect 6, seats' asks lost in grouping.** `references/output-format.md` says "One item per root cause, merging the
+  referees", each item ending "with what to do", and step 4 of the skill says "Merge by root cause". Both agents
+  followed it and gave every member of a group the group's action, so the practitioner's "Cellpose 3D mode" became
+  "clarify the benchmark settings". Kind `misleading-instruction`; fix: an item keeps each member's own ask under the
+  group's action (the general item, then the specific asks it covers), and `workspaces.py adjudicate` applies group
+  fields without overwriting a member's `change_my_mind`.
+- The other fourteen are scripts that did the wrong thing or did nothing; no text the agent followed led there.
+
+## The retro skill's own retro
+
+How manuscript-retro served the three retros above (the maintainer: "the retro skill also deserves its retro"):
+
+- **It never asked about instructions.** All sixteen defects were written as script faults or manual work; the two
+  above surfaced only when the question was put by hand. Fixed with this audit: a `misleading-instruction` kind whose
+  `instruction: {file, quote}` the check finds in the skill's text, and a step asking of every defect which written
+  instruction the agent was following.
+- **It cannot read a Codex session.** `retro.py collect --transcript` reads a Claude Code transcript only; these runs
+  were in Codex, so failed commands, tool errors and scripts the agent wrote came only from the agent's own log, which
+  is what the agent chose to say. Open: read Codex's `exec --json` events too.
+- **A false alarm of its own:** `collect` counts a `findings.2.json` written by `stage_findings.py answer` as a
+  workspace built again (defect 16 above).
+- **One judge, no second look.** The same agent collected, wrote and checked each retro, as it scored the runs. Open:
+  the class of question above is what a second reader of the retro should ask.

@@ -106,3 +106,18 @@ def test_a_transcript_gives_busy_refusals_tool_errors_and_scripts_the_agent_wrot
     assert len(busy) == 1 and "/home/someone" not in busy[0]["evidence"]
     assert len(errors) == 1 and "EV-14 not yet a finding" in errors[0]["evidence"]
     assert len(wrote) == 1 and wrote[0]["file"] == "~/scratch/merge.py"
+
+
+def test_a_misleading_instruction_quotes_the_text_the_agent_followed():
+    signals = [{"id": "G1", "kind": "dismissed", "where": "x", "evidence": "y"}]
+    base = {"id": "R1", "kind": "misleading-instruction", "cost": "wrong result", "owner": "manuscript-argument-map",
+            "what": "w", "fix": "f", "evidence": ["G1"]}
+    assert any("needs `instruction" in p for p in retro.problems_of({"defects": [base]}, signals, ROOT))
+    wrong = {**base, "instruction": {"file": "skills/manuscript-argument-map/references/method.md",
+                                     "quote": "map every sentence of the Methods"}}
+    assert any("instruction quote is not in" in p for p in retro.problems_of({"defects": [wrong]}, signals, ROOT))
+    outside = {**base, "instruction": {"file": "README.md", "quote": "manuscript"}}
+    assert any("no file under skills/" in p for p in retro.problems_of({"defects": [outside]}, signals, ROOT))
+    right = {**base, "instruction": {"file": "skills/manuscript-argument-map/references/method.md",
+                                     "quote": "leave out nothing the paper offers"}}
+    assert retro.problems_of({"defects": [right]}, signals, ROOT) == []

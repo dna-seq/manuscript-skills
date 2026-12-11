@@ -59,7 +59,8 @@ Read `signals.md`, and the files each signal points to where its one line is not
 summary: One or two sentences on the run and what hurt most.
 defects:
   - id: R1
-    kind: blocked            # blocked, failed, false-alarm, missed, manual-work, unclear-instruction, slow, other
+    kind: blocked            # blocked, failed, false-alarm, missed, manual-work, unclear-instruction,
+                             # misleading-instruction, slow, other
     cost: blocks the run     # blocks the run, wrong result, time, confusion
     owner: manuscript-integrity-check   # a skill, or a script: skills/manuscript-integrity-check/scripts/runs.py
     what: runs.py exec held the run's lock for the whole of a nine-minute online scan; three other commands gave up.
@@ -72,6 +73,12 @@ not_defects:
 - **One defect per cause**, not per signal: three refusals from one lock are one defect citing three signals.
 - **The owner is where the fix goes**: the script whose code is wrong, or the skill whose instructions misled the
   agent. A fault in the host (a tool the host refused, a network that hung) is `not_defects`, said so.
+- **Ask of every defect which written instruction the agent was following.** Instructions that read as logical
+  mislead too: a rule to leave nothing out fills a map with procedure; a rule to state one action per merged item
+  drops each member's own ask. When the agent did what a skill's text says and the result was worse, the kind is
+  `misleading-instruction`, the owner is that skill, `instruction: {file, quote}` quotes the text (the check finds
+  it in the file), and the fix changes the text so that following it gives the right result. Then read the
+  instructions the run leaned on most (the steps of each stage it ran) and ask the same of each, defect or not.
 - **What the agent did wrong is not the plugin's defect** unless the plugin's text led it there or a check could
   have stopped it; then the owner is that text or that check.
 - **A dismissed flag is a false alarm** of the script that raised it, unless the dismissal itself was wrong; read
