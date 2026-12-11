@@ -697,6 +697,73 @@ class Coauthors(Record):
     items: list[CoauthorComment] = Field(default_factory=list)
 
 
+class MapNode(Record):
+    """One statement of the paper in its argument map (manuscript-argument-map's method.md), quoted word for word."""
+    id: Identity
+    kind: Literal["claim", "evidence", "citation", "assumption", "caveat"]
+    root: bool = False
+    type: str = ""  # a claim's: causal, comparative, general, novel, descriptive
+    strength: str = ""  # a claim's: strong, plain, hedged
+    section: str = ""
+    quote: Text
+    text: str = ""  # the map builder's plain paraphrase
+    shown_in: str = ""  # evidence: its figure or table, or "none" when the paper never shows it
+    design: str = ""  # evidence: intervention or observation
+    system: str = ""  # evidence: the model, strain, dataset or cohort
+
+
+class MapLink(Record):
+    """A link of the map: `source` supports, attacks or qualifies `target`."""
+    source: Identity
+    target: Identity
+    type: Literal["supports", "attacks", "qualifies"]
+    warrant: str = ""
+    answered_by: list[Identity] = Field(default_factory=list)
+
+
+class MapFlag(Record):
+    """A structural flag of argmap.py check, with the node its finding quotes and the finding it became."""
+    kind: Text
+    nodes: Annotated[list[Identity], Field(min_length=1)]
+    node: Identity
+    why: Text
+    severity: Literal["blocker", "major", "minor", "info", "unknown"] = "minor"
+    finding_ids: list[Identity] = Field(default_factory=list)
+
+
+class MapRoot(Record):
+    id: Identity
+    depth: Annotated[int, Field(ge=0)]
+    evidence: Annotated[int, Field(ge=0)]
+
+
+class MapShape(Record):
+    roots: list[MapRoot] = Field(default_factory=list)
+    median_depth: Annotated[int, Field(ge=0)] = 0
+    max_depth: Annotated[int, Field(ge=0)] = 0
+
+
+class ArgumentMap(Record):
+    """The paper's argument as manuscript-argument-map drew it (argument-map.json beside its findings)."""
+    paper: str = ""
+    nodes: Annotated[list[MapNode], Field(min_length=1)]
+    links: list[MapLink] = Field(default_factory=list)
+    flags: list[MapFlag] = Field(default_factory=list)
+    shape: MapShape = Field(default_factory=MapShape)
+
+    @model_validator(mode="after")
+    def known_nodes(self) -> ArgumentMap:
+        ids = [n.id for n in self.nodes]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Argument map: two nodes share an id.")
+        known = set(ids)
+        named = [x for link in self.links for x in (link.source, link.target, *link.answered_by)]
+        named += [x for flag in self.flags for x in (*flag.nodes, flag.node)]
+        if unknown := sorted(set(named) - known):
+            raise ValueError(f"Argument map: links or flags name unknown nodes: {unknown}")
+        return self
+
+
 TODO_KINDS = ("decision", "question", "proposal", "problem")
 CHANGE_KINDS = {"question", "proposal"}  # a to-do item that is an edit: an applied one that asks, or a proposal
 NEEDS_AUTHORS = {"blocker", "major"}  # the open problems the Word review and the To-do tab put before the authors
@@ -769,6 +836,7 @@ class Inventory(Record):
     figures: Figures | None = None
     reference_list: list[ListedReference] = Field(default_factory=list)
     coauthors: Coauthors | None = None
+    argument_map: ArgumentMap | None = None
     todo: Todo | None = None
 
     @model_validator(mode="after")
@@ -796,6 +864,9 @@ class Inventory(Record):
                 raise ValueError(f"Finding {finding.id} names a skill absent from coverage.")
             if finding.resolution == "addressed" and (finding.assessment != "confirmed" or finding.id not in applied):
                 raise ValueError(f"Addressed finding {finding.id} needs confirmation and a linked applied edit.")
+        for flag in self.argument_map.flags if self.argument_map else []:
+            if unknown := set(flag.finding_ids) - known:
+                raise ValueError(f"Argument map flag on {flag.node} links unknown findings: {sorted(unknown)}")
         if self.figures:
             ids = [item.id for item in self.figures.items]
             if len(ids) != len(set(ids)):

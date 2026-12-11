@@ -34,6 +34,7 @@ adjudicator's responsibility ([SKILL.md](../SKILL.md#2-adjudicate-one-record-per
 | `figures` | optional, from `manuscript-figures`; [below](#figures). |
 | `story` | optional, from `manuscript-story`: the direction, the story tests and the options only the authors can choose; [below](#story). |
 | `coauthors` | optional, from `manuscript-coauthors`: the co-authors' comments on the previous release and how the next one answers each; [below](#co-authors-comments). |
+| `argument_map` | optional, from `manuscript-argument-map`: the paper's argument as a graph, with its flags; [below](#argument-map). |
 | `todo` | optional, from collect: the authors' to-do marks file beside the manuscript (`STEM.todo.json`) and every mark in it; [below](#to-do). |
 | `reference_list` | optional, the manuscript's reference list as the reference check left it (scan.py's JSON in the reference-check folder, else the integrity-check one): one record per entry with `n` (its place in the list), `line`, `text`, `state` (its worst: `fine`, `corrected`, `unverified`, `not-checked`, `wrong` or `retracted`), `link` (doi.org, PubMed or arXiv) and `notes` (what the scanner found, in its words). The Overview shows it as one cell per entry. |
 | `venues` | the journal and preprint ladders from manuscript-journal-select, one record per rung: `ladder`, `rung`, `name`, `key`, `chosen`, fit, impact factor, first-decision days, fee, preprint rule, AI-policy points and `ai_policy` (`aspects`: `drafting`, `prompts`, `records`, `detection`, `declaration`, `counted` and `extra`, each with `level` `good`, `warning`, `red` or `unknown` and `text`; `reasons`, `url`, `source`), and for a journal the selection measured the manuscript against, `adaptation` (from `adaptation.json`, written by manuscript-journal-select's `effort.py`): `size` (`no change`, `light`, `moderate` or `major`), `words_to_cut`, `summary`, `measured` (one sentence on what was measured) and `items` (`aspect`, `what`, `have`, `limit`, `change`, `size` `none`, `small`, `medium`, `large` or `unknown`, `source`, `checked`, and for a length or a count `numbers`, the manuscript's figure against the limit and what to do, "211 / 150 · cut 61" or "7,963 / 8,000 · can add 37", with `note` for what qualifies the limit, "advised"). The Journals tab shows the numbers as coloured pills on each chosen journal's card, the other changes as a list, and a table with a row per change and a column per chosen journal. |
@@ -215,6 +216,21 @@ out wording preferences, later decisions and what needed the authors' knowledge)
 same for each co-author (`by_author`: `judged`, a count per verdict and `by_owner`). The tab opens with "Did the
 run that produced vX.Y catch them?", with a bar and a row per co-author, marks each comment with its verdict and
 filters by it; the changes workbook adds a column "Did the run catch it".
+
+## Argument map
+
+`argument_map` is optional and comes from `argument-map.json`, which manuscript-argument-map's `argmap.py findings`
+writes beside its `findings.json`: `paper` (the file's name), `nodes` (`id`, `kind` of `claim`, `evidence`,
+`citation`, `assumption` or `caveat`, `root`, `quote` word for word from the paper, and where the map gives them
+`type`, `strength`, `section`, `text`, `shown_in`, `design`, `system`), `links` (`source`, `target`, `type` of
+`supports`, `attacks` or `qualifies`, `warrant`, `answered_by`), `flags` (`kind`, `nodes`, `node` the one its finding
+quotes, `why`, `severity`, `finding_ids`) and `shape` (`roots` with each root's `id`, `depth` and `evidence`,
+`median_depth`, `max_depth`). Every link and flag names a node of the map. `collect.py` follows each flag's finding to
+the record kept after merging and drops one that was dismissed. The Argument map tab, shown only when a run has a
+map, draws it with the page's own code (no network): root claims at the top, the claims that carry them below,
+evidence at the bottom, shapes and colours by kind, attacks red, qualifiers dashed, flagged nodes ringed; a level of
+more than twelve nodes folds the evidence under each claim behind a count the reader unfolds. A node opens its quote,
+links and flags, each flag links to its finding, and a finding's detail links back to its node (`#argmap/C3`).
 
 ## Story
 

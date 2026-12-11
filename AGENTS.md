@@ -466,11 +466,15 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   other), general-from-one-system, not-shown (`shown_in: none`), novelty without a citation, circles, unlinked nodes,
   shallow and uneven maps. `argmap.py findings MAP --paper PAPER --run RUN` writes them as `AM` findings through
   `stage_findings.py` (quotes given back in the paper's words by `verbatim`; major for an unsupported root, a causal
-  root from observation and a conflicting quantity, info for unlinked) and `argument-map.json` for the dashboard's
-  Argument map tab. It is an optional stage of manuscript-peer-review (step 4b) and manuscript-improve; its findings
+  root from observation and a conflicting quantity, info for unlinked) and `argument-map.json`, which `collect.py
+  argument_map` reads into the inventory's `argument_map` (`dashboard.ArgumentMap`; flags relinked to merged findings)
+  and the dashboard's Argument map tab draws as an SVG laid out by levels with the page's own code (shapes by kind,
+  roots thick, flagged nodes ringed, attacks red, qualifiers dashed; a level over twelve nodes folds evidence under its
+  claim; a node opens its quote, links and flags, each flag links to its finding and back, `#argmap/ID`). It is an optional stage of manuscript-peer-review (step 4b) and manuscript-improve; its findings
   are read at adjudication and never reach a seat or the defender. Measured on A1, A3, A4 and A5:
   [docs/argument-map-experiment.md](docs/argument-map-experiment.md). Tests: `tests/test_argmap.py`; eval:
-  `evals/manuscript-argument-map.yaml`.
+  `evals/manuscript-argument-map.yaml`; the tab's script is compiled and run against a stand-in page with
+  `uv run --with quickjs pytest tests/test_argmap.py` (skipped without quickjs).
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
@@ -491,7 +495,7 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   dashboard's `SKILL` icon map. `tests/test_panels_0_19.py` checks them.
 - **Skills that write no findings** are listed in `runs.py` `NO_FINDINGS`, `hooks/progress/register.tsx`
   and `stage-findings.md`.
-- **The dashboard** reads stage objects beside the findings (`story`, `figures`, `coauthors`): a new section
+- **The dashboard** reads stage objects beside the findings (`story`, `figures`, `coauthors`, `argument_map`): a new section
   is a pydantic model on `Inventory` (`dashboard.py`), a reader in `collect.py`, a tab in
   `assets/dashboard.html`, and a section in `references/data-contract.md`.
 

@@ -61,6 +61,7 @@ def test_each_structural_flag_fires_on_its_case():
     assert set(kinds["shallow"][0]["nodes"]) == {"C2", "C3"}
     assert [f["nodes"] for f in kinds["unlinked"]] == [["E3"]]  # K4 answers an attack, so it is tied
     assert kinds["unlinked"][0]["severity"] == "info"
+    assert [f["nodes"] for f in kinds["single-support"]] == [["C1", "C4"]]  # never a root on one piece of evidence
 
 
 def test_the_design_on_the_link_decides_a_causal_claim():
@@ -149,3 +150,143 @@ def test_the_graph_draws_every_node_and_marks_attacks():
     diagram = argmap.mermaid(doc, {"C2"})
     assert diagram.startswith("flowchart BT") and "K2 --> C1" in diagram and "linkStyle 7 stroke:#c0392b" in diagram
     assert "class C2 flagged" in diagram and 'K1>"' in diagram
+
+
+# --- the dashboard's Argument map tab ------------------------------------------------------------------------
+
+DASH = ROOT / "skills/manuscript-dashboard"
+
+
+def _run_with_map(tmp_path: Path) -> tuple[Path, Path]:
+    paper = tmp_path / "paper.md"
+    shutil.copy(FIX / "paper.md", paper)
+    run = tmp_path / "RUN"
+    assert argmap.main(["findings", str(FIX / "map.yaml"), "--paper", str(paper), "--run", str(run)]) == 0
+    return run, paper
+
+
+def _inventory(run: Path, collect) -> dict:
+    """An inventory as collect writes one, from the stage's findings.json and its argument-map.json."""
+    stage = json.loads((run / "manuscript-argument-map" / "findings.json").read_text(encoding="utf-8"))
+    findings = [{**{k: f[k] for k in ("id", "category", "section", "summary", "severity", "stage", "quote", "detail",
+                                       "action", "decision") if f.get(k) is not None},
+                 "assessment": "candidate", "resolution": "open", "skills": ["manuscript-argument-map"],
+                 "sources": [{"skill": "manuscript-argument-map", "id": f["id"]}],
+                 "evidence": [{"path": f"manuscript-argument-map/{e['path']}", "quote": e["quote"]} for e in f["evidence"]]}
+                for f in stage["findings"]]
+    inventory = {"schema_version": 2, "title": "Worms live long", "run_id": "argmap-test", "scope": "The argument map.",
+                 "coverage": [{"skill": "manuscript-argument-map", "status": "completed", "note": "The whole paper.",
+                               "evidence": findings[0]["evidence"]}],
+                 "findings": findings, "changes": [], "argument_map": collect.argument_map(run)}
+    collect.link_argument_map(inventory)
+    return inventory
+
+
+def test_collect_reads_the_map_and_the_inventory_validates_it(tmp_path: Path):
+    run, _ = _run_with_map(tmp_path)
+    collect = _load("collect_argmap", DASH / "scripts/collect.py")
+    viz = sys.modules["dashboard"]
+    inventory = _inventory(run, collect)
+    data = viz.Inventory.model_validate(inventory)
+    assert data.argument_map and len(data.argument_map.nodes) == 13
+    assert all(flag.finding_ids for flag in data.argument_map.flags)
+    inventory["findings"] = inventory["findings"][1:]  # a flag whose finding was merged away keeps no link
+    collect.link_argument_map(inventory)
+    assert viz.Inventory.model_validate(inventory).argument_map.flags[0].finding_ids == []
+    bad = json.loads((run / "manuscript-argument-map" / "argument-map.json").read_text(encoding="utf-8"))
+    bad["links"].append({"source": "C1", "target": "NOPE", "type": "supports"})
+    (run / "manuscript-argument-map" / "argument-map.json").write_text(json.dumps(bad), encoding="utf-8")
+    assert collect.argument_map(run) is None
+    assert collect.argument_map(tmp_path / "nowhere") is None
+
+
+def test_the_dashboard_draws_the_map_offline(tmp_path: Path):
+    run, _ = _run_with_map(tmp_path)
+    collect = _load("collect_argmap_render", DASH / "scripts/collect.py")
+    viz = sys.modules["dashboard"]
+    source = run / "inventory.json"
+    source.write_text(json.dumps(_inventory(run, collect)), encoding="utf-8")
+    viz.render(source, tmp_path / "out")
+    page = next((tmp_path / "out").glob("*.html")).read_text(encoding="utf-8")
+    assert "['argmap', 'Argument map'" in page and '"argument_map"' in page
+    assert "cdn." not in page.split('<script type="application/json"')[1].split("</script>", 2)[1]  # no network
+
+
+def test_the_tab_script_compiles():
+    quickjs = pytest.importorskip("quickjs")  # uv run --with quickjs pytest tests/test_argmap.py
+    html = (DASH / "assets/dashboard.html").read_text(encoding="utf-8")
+    script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+    assert "function argmapTab()" in script
+    quickjs.Context().eval("(function () {" + script + "\n})")  # compiled, not run: there is no document here
+
+
+SHIM = r"""
+function El(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.listeners = {}; this.style = {}; this.text = ''; }
+El.prototype.append = function (...kids) { this.children.push(...kids); };
+El.prototype.replaceChildren = function (...kids) { this.children = kids; };
+El.prototype.setAttribute = function (k, v) { this.attrs[k] = String(v); };
+El.prototype.addEventListener = function (t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); };
+El.prototype.scrollIntoView = function () {};
+El.prototype.focus = function () {};
+El.prototype.fire = function (t) { for (const f of this.listeners[t] || []) f({key: 'Enter', preventDefault() {}}); };
+var Node = El;
+function walk(e, f) { f(e); for (const k of e.children || []) walk(k, f); }
+const root = new El('section');
+var document = {createElement: t => new El(t), createElementNS: (ns, t) => new El(t),
+  createTextNode: t => { const e = new El('#text'); e.text = t; return e; },
+  getElementById: id => { let hit = null; walk(root, e => { if (e.attrs && e.attrs.id === id) hit = e; }); return hit; }};
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const kid of kids.flat(Infinity)) { if (kid == null || kid === false) continue; e.append(kid instanceof Node ? kid : document.createTextNode(String(kid))); }
+  return e;
+}
+const plural = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
+const link = (text, onclick) => h('button', {onclick}, text);
+const sevBadge = s => h('span', null, s);
+const motion = () => 'auto';
+let tab = null, opened = null;
+const selectTab = k => { tab = k; };
+const openFinding = id => { opened = id; };
+let openMapNode = null;
+const panels = {argmap: root};
+const inv = {argument_map: MAP};
+"""
+
+
+def test_the_tab_draws_folds_and_opens_nodes():
+    """The tab's own code run with a small stand-in for the page: every node or its fold drawn, a fold unfolds, a
+    node opens with its flags and their findings."""
+    quickjs = pytest.importorskip("quickjs")
+    html = (DASH / "assets/dashboard.html").read_text(encoding="utf-8")
+    tab = html.split("  // ---------- argument map ----------", 1)[1].split("  // ---------- coverage ----------", 1)[0]
+    nodes = [{"id": "R1", "kind": "claim", "root": True, "quote": "the headline", "section": "Abstract"},
+             {"id": "C1", "kind": "claim", "quote": "a finding", "section": "Results"},
+             {"id": "K1", "kind": "caveat", "quote": "a caveat"}, {"id": "U1", "kind": "evidence", "quote": "loose"}]
+    nodes += [{"id": f"E{i}", "kind": "evidence", "quote": f"measure {i}", "shown_in": "none" if i == 3 else "Figure 1"}
+              for i in range(150)]
+    links = [{"source": "C1", "target": "R1", "type": "supports", "answered_by": []},
+             {"source": "K1", "target": "C1", "type": "attacks", "answered_by": []}]
+    links += [{"source": f"E{i}", "target": "C1", "type": "supports", "answered_by": []} for i in range(150)]
+    flags = [{"kind": "not-shown", "nodes": ["E3"], "node": "E3", "why": "never shown", "severity": "minor",
+              "finding_ids": ["AM-1"]}]
+    data = {"paper": "p.md", "nodes": nodes, "links": links, "flags": flags,
+            "shape": {"roots": [{"id": "R1", "depth": 2, "evidence": 150}], "median_depth": 2, "max_depth": 2}}
+    ctx = quickjs.Context()
+    ctx.eval(SHIM.replace("MAP", json.dumps(data)) + tab + r"""
+      var ids = () => { const out = []; walk(root, e => { if (e.attrs && e.attrs.id && e.attrs.id.startsWith('am-node-')) out.push(e.attrs.id.slice(8)); }); return out; };
+      var before = ids();
+      var fold = before.find(i => i.startsWith('+'));
+      document.getElementById('am-node-' + fold).fire('click');
+      var after = ids();
+      openMapNode('E3');
+      var text = []; walk(root, e => { if (e.tag === '#text') text.push(e.text); });
+      var found = null; walk(root, e => { if (e.tag === 'button' && e.children.some(k => k.text === 'AM-1')) found = e; });
+      found.fire('click');
+    """)
+    before, after = ctx.eval("JSON.stringify(before)"), ctx.eval("JSON.stringify(after)")
+    assert ctx.eval("fold") == "+C1@2" and "E5" not in json.loads(before) and "U1" in json.loads(before)
+    assert "E5" in json.loads(after) and len(json.loads(after)) == 154
+    assert ctx.eval("tab") == "argmap" and ctx.eval("opened") == "AM-1"
+    assert "never shown" in ctx.eval("text.join(' ')")

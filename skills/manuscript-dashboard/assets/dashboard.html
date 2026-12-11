@@ -368,6 +368,47 @@ article.paper mark.said-here.lit { background: color-mix(in srgb, var(--focus) 1
 .save-bar .note { margin: 0; }
 .progress { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); margin: 14px 0 0; }
 .progress span { display: block; height: 100%; }
+/* The argument map: shapes by kind, roots thick, flagged nodes ringed, attacks red, qualifiers dashed. */
+.am-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; margin-top: 12px; }
+.am-side { display: grid; gap: 12px; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; }
+.am-graph { overflow: auto; max-height: 78vh; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.am-svg { display: block; font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.am-node { cursor: pointer; }
+.am-node:focus { outline: none; }
+.am-node:focus-visible .am-shape, .am-selected .am-shape { stroke: var(--focus); stroke-width: 3; }
+.am-shape { fill: var(--page); stroke: var(--accent); stroke-width: 1.4; }
+.am-inner { fill: none; stroke: var(--b-declined); stroke-width: 1; }
+.am-evidence .am-shape { stroke: var(--good); }
+.am-citation .am-shape { stroke: var(--b-declined); }
+.am-assumption .am-shape { stroke: var(--warning); }
+.am-caveat .am-shape { stroke: var(--sev-minor); fill: var(--surface-2); }
+.am-cluster .am-shape { stroke: var(--muted); stroke-dasharray: 4 3; fill: var(--surface-2); }
+.am-root .am-shape { stroke-width: 3.2; }
+.am-ring { fill: none; stroke: var(--sev-major); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.am-label { fill: var(--ink); }
+.am-id { font-weight: 700; }
+.am-row-label { fill: var(--ink-2); font-size: 11px; }
+.am-link { fill: none; stroke: var(--axis); stroke-width: 1.3; }
+.am-attacks { stroke: var(--critical); stroke-width: 1.8; }
+.am-qualifies { stroke: var(--muted); stroke-dasharray: 5 4; }
+.am-head { fill: var(--axis); }
+.am-head-attacks { fill: var(--critical); }
+.am-head-qualifies { fill: var(--muted); }
+.am-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
+.am-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.am-key { display: inline-block; width: 18px; height: 11px; border: 1.6px solid var(--accent); border-radius: 2px; background: var(--page); }
+.am-key-evidence { border-color: var(--good); border-radius: 6px; }
+.am-key-citation { border-color: var(--b-declined); border-style: double; border-width: 3px; }
+.am-key-assumption { border-color: var(--warning); }
+.am-key-caveat { border-color: var(--sev-minor); background: var(--surface-2); }
+.am-key-root { border-width: 3px; }
+.am-key-flagged { border: 1.6px dashed var(--sev-major); }
+.am-line { display: inline-block; width: 22px; border-top: 2px solid var(--axis); }
+.am-line-attacks { border-top-color: var(--critical); }
+.am-line-qualifies { border-top: 2px dashed var(--muted); }
+.am-flags { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; }
+.am-kind summary { cursor: pointer; padding: 3px 0; }
+@media (max-width: 1100px) { .am-layout { grid-template-columns: 1fr; } .am-side { position: static; max-height: none; } }
 @media (max-width: 1100px) { .paper-layout, .rev-layout { grid-template-columns: 1fr; } aside.rail .comment, aside.rail .history { position: static; margin-bottom: 8px; } .rev-list { position: static; max-height: none; } }
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
@@ -642,6 +683,9 @@ __REVISION_HTML__
   if (inv.changes.length) tabs.push(['edits', 'Edits', inv.changes.length]);
   if (inv.panel && (inv.panel.recommendations.length || (inv.panel.reviewers || []).length))
     tabs.push(['reviewers', 'Reviewers', (inv.panel.reviewers || []).reduce((n, r) => n + r.concerns.length, 0) || null]);
+  // Argument map: the paper's argument as a graph, with the map's flags; a finding's detail links back to its node.
+  if (inv.argument_map) tabs.push(['argmap', 'Argument map', inv.argument_map.flags.length || null]);
+  const AM_NODE = new Map((inv.argument_map ? inv.argument_map.flags : []).flatMap(fl => fl.finding_ids.map(fid => [fid, fl.node])));
   // Figures: each figure as rendered, its verdict, problems and recommendations, and the figures to add.
   const FIG = inv.figures || {limit: null, items: [], new: []};
   const figureFindings = findings.filter(f => f.assessment !== 'dismissed' && (f.category === 'Figures and tables' || f.skills.includes('manuscript-figures')));
@@ -669,7 +713,7 @@ __REVISION_HTML__
     if (key === 'manuscript') requestAnimationFrame(layoutRail);
     if (location.hash.slice(1).split('/')[0] !== key) try { history.replaceState(null, '', `#${key}`); } catch (err) { /* a sandboxed frame */ }
   }
-  let openFigure = null, openComment = null, openTodo = null;
+  let openFigure = null, openComment = null, openTodo = null, openMapNode = null;
   const OLD = {panel: panels.reviewers ? 'reviewers' : 'readers'};  // the tab that held both before 0.9.1
   // An address names a tab, and optionally one item in it: #manuscript/IC-1 opens the paper at that problem,
   // #findings/IC-1 its row, #revised/PE-C3 that change in the corrected version, #coauthors/C40 that co-author comment,
@@ -687,6 +731,7 @@ __REVISION_HTML__
     else if (item && key === 'figures' && openFigure) openFigure(item);
     else if (item && key === 'coauthors' && openComment) openComment(item);
     else if (item && key === 'todo' && openTodo) openTodo(item);
+    else if (item && key === 'argmap' && openMapNode) openMapNode(item);
     else if (key !== current) selectTab(key);
     return true;
   }
@@ -1419,6 +1464,7 @@ __REVISION_HTML__
     add('Options', (f.options || []).length ? optionList(f.options) : null);
     add('In the skills\' own words', said(f.evidence));
     add('Kind, section and stage', `${f.category} · ${f.section} · ${STAGE_LABEL[f.stage]} · ${SEV_LABEL[f.severity]}`);
+    add('In the argument map', AM_NODE.has(f.id) && openMapNode ? link(`Node ${AM_NODE.get(f.id)} and its flags`, () => openMapNode(AM_NODE.get(f.id))) : null);
     add('Merged from', f.sources.map(s => h('span', {class: 'tag'}, `${skillName(s.skill)}: ${s.id}`)));
     add('Edits for it', editsFor(f.id).map(c => h('div', null, h('strong', null, c.id), ` (${c.status}) ${c.summary}`)));
     if (inv.reference) add('In the reference review', (refLinks.get(f.id) || []).map(r => {
@@ -2581,6 +2627,185 @@ __REVISION_HTML__
       drawReaders(best);
     }
 
+  })();
+
+  // ---------- argument map ----------
+  // The paper's argument as manuscript-argument-map drew it, laid out by levels with the page's own code (no
+  // library, no network): root claims at the top, the claims that carry them below, evidence at the bottom.
+  // A wide level folds the evidence under each claim behind a count, which a click unfolds.
+  if (panels.argmap) (function argmapTab() {
+    const p = panels.argmap, A = inv.argument_map;
+    const NS = 'http://www.w3.org/2000/svg';
+    const sv = (tag, attrs, ...kids) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+      for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) e.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+      return e;
+    };
+    const KIND = {claim: 'Claim', evidence: 'Evidence', citation: 'Citation', assumption: 'Assumption', caveat: 'The paper\'s caveat'};
+    const FLAG = {'unsupported': 'Headline claim with no evidence beneath', 'unsupported-intermediate': 'A step with nothing beneath',
+      'citation-only': 'Only cited support', 'discussion-only': 'Evidence first given in the Discussion',
+      'single-support': 'All evidence through one result', 'unanswered-attack': 'Own caveat left unanswered',
+      'conflicting-quantity': 'One quantity, two values', 'causal-from-observation': 'Causal claim from observation',
+      'comparison-one-sided': 'Comparison measured on one side', 'general-from-one-system': 'General claim from one system',
+      'stronger-than-support': 'Stronger than its support', 'novel-without-search': 'Novelty with no prior work cited',
+      'not-shown': 'Reported but never shown', 'circular': 'Circular support', 'unlinked': 'Tied to no claim',
+      'shallow': 'Shallow argument', 'uneven': 'Uneven support'};
+    const node = new Map(A.nodes.map(n => [n.id, n]));
+    const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(v)) m.get(k).push(v); };
+    const flagsOf = new Map();
+    for (const f of A.flags) for (const id of f.nodes) push(flagsOf, id, f);
+    const up = new Map(), down = new Map();  // a node's targets, and the nodes that link to it
+    for (const l of A.links) { push(up, l.source, l.target); push(down, l.target, l.source); }
+    // Levels: the shortest way down from a root; leaves of evidence at the bottom; nodes under no root in a row below.
+    const level = new Map(), queue = A.nodes.filter(n => n.root).map(n => n.id);
+    for (const id of queue) level.set(id, 0);
+    for (let i = 0; i < queue.length; i++) for (const src of down.get(queue[i]) || []) if (!level.has(src)) { level.set(src, level.get(queue[i]) + 1); queue.push(src); }
+    const deepest = Math.max(0, ...level.values());
+    const LEAF = new Set(['evidence', 'citation', 'assumption']);
+    for (const n of A.nodes) if (level.has(n.id) && LEAF.has(n.kind) && !(down.get(n.id) || []).length) level.set(n.id, Math.max(deepest, 1));
+    const bottom = Math.max(0, ...level.values());
+    const loose = A.nodes.filter(n => !level.has(n.id));
+    for (const n of loose) level.set(n.id, bottom + 1);
+    const WIDE = 12, W = 156, H = 48, GAP = 16, ROW = 92, PAD = 20;
+    const expanded = new Set();
+    let selected = null;
+    const parentOf = id => (up.get(id) || [])[0] || null;
+    const clusterOf = new Map();  // a folded node -> its cluster's id
+    function visibleRows() {
+      clusterOf.clear();
+      const rows = [];
+      for (const n of A.nodes) (rows[level.get(n.id)] = rows[level.get(n.id)] || []).push(n.id);
+      return Array.from({length: rows.length}, (_, L) => rows[L] || []).map((ids, L) => {
+        if (ids.length <= WIDE) return ids;
+        const groups = new Map();
+        for (const id of ids) if (LEAF.has(node.get(id).kind) && parentOf(id) && !expanded.has(parentOf(id))) push(groups, parentOf(id), id);
+        const out = [];
+        for (const id of ids) {
+          const parent = parentOf(id), group = parent && groups.get(parent);
+          if (!group || group.length < 2) { out.push(id); continue; }
+          const cid = `+${parent}@${L}`;
+          clusterOf.set(id, cid);
+          if (!out.includes(cid)) out.push(cid);
+        }
+        return out;
+      });
+    }
+    const shown = id => clusterOf.get(id) || id;
+    function wrap(text, width, lines) {
+      const words = String(text).split(/\s+/), out = [''];
+      for (const w of words) {
+        if ((out[out.length - 1] + ' ' + w).trim().length > width) { if (out.length === lines) { out[out.length - 1] += '…'; break; } out.push(w); }
+        else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim();
+      }
+      return out;
+    }
+    function shape(kind) {
+      if (kind === 'evidence') return sv('rect', {class: 'am-shape', width: W, height: H, rx: 18});
+      if (kind === 'citation') return [sv('rect', {class: 'am-shape', width: W, height: H, rx: 3}), sv('rect', {class: 'am-inner', x: 3, y: 3, width: W - 6, height: H - 6, rx: 2})];
+      if (kind === 'assumption') return sv('polygon', {class: 'am-shape', points: `12,0 ${W - 12},0 ${W},${H / 2} ${W - 12},${H} 12,${H} 0,${H / 2}`});
+      if (kind === 'caveat') return sv('polygon', {class: 'am-shape', points: `0,0 ${W},0 ${W - 12},${H / 2} ${W},${H} 0,${H}`});
+      if (kind === 'cluster') return sv('rect', {class: 'am-shape', width: W, height: H, rx: 8});
+      return sv('rect', {class: 'am-shape', width: W, height: H, rx: 3});
+    }
+    const graph = h('div', {class: 'am-graph', role: 'group', 'aria-label': 'The argument map'});
+    const detail = h('div', {class: 'card am-detail'}, h('p', {class: 'empty'}, 'Select a node to read its quote, its links and its flags.'));
+    function draw() {
+      const rows = visibleRows(), pos = new Map();
+      const width = Math.max(...rows.map(r => r.length), 1) * (W + GAP) - GAP + 2 * PAD;
+      rows.forEach((ids, L) => {
+        const mean = id => {
+          const real = id.startsWith('+') ? [shown(id.slice(1).split('@')[0])] : (up.get(id) || []).map(shown);
+          const xs = real.map(t => pos.get(t)).filter(v => v != null);
+          return xs.length ? xs.reduce((a, b) => a + b.x, 0) / xs.length : Infinity;
+        };
+        if (L > 0) ids.sort((a, b) => mean(a) - mean(b));
+        const left = PAD + (width - 2 * PAD - (ids.length * (W + GAP) - GAP)) / 2;  // each row centred
+        ids.forEach((id, i) => pos.set(id, {x: left + i * (W + GAP), y: PAD + L * ROW}));
+      });
+      const height = PAD * 2 + rows.length * ROW - (ROW - H);
+      const svg = sv('svg', {width, height, viewBox: `0 0 ${width} ${height}`, class: 'am-svg'},
+        sv('defs', null, ['supports', 'attacks', 'qualifies'].map(t => sv('marker', {id: `am-arrow-${t}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'},
+          sv('path', {d: 'M0,0 L10,5 L0,10 z', class: `am-head am-head-${t}`})))));
+      if (loose.length) svg.append(sv('text', {x: 6, y: PAD + (bottom + 1) * ROW - 8, class: 'am-row-label'}, 'Under no root claim'));
+      const seen = new Set();
+      for (const l of A.links) {
+        const s = shown(l.source), t = shown(l.target), key = `${s}>${t}>${l.type}`;
+        if (s === t || seen.has(key) || !pos.has(s) || !pos.has(t)) continue;
+        seen.add(key);
+        const a = pos.get(s), b = pos.get(t), downward = a.y >= b.y;
+        const x1 = a.x + W / 2, y1 = downward ? a.y : a.y + H, x2 = b.x + W / 2, y2 = downward ? b.y + H : b.y, mid = (y1 + y2) / 2;
+        svg.append(sv('path', {class: `am-link am-${l.type}`, d: `M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`, 'marker-end': `url(#am-arrow-${l.type})`},
+          sv('title', null, `${l.source} ${l.type} ${l.target}${l.warrant ? ': ' + l.warrant : ''}`)));
+      }
+      for (const [id, v] of pos) {
+        const cluster = id.startsWith('+'), n = cluster ? null : node.get(id);
+        const members = cluster ? [...clusterOf].filter(([, c]) => c === id).map(([m]) => m) : [];
+        const flagged = cluster ? members.some(m => flagsOf.has(m)) : flagsOf.has(id);
+        const label = cluster ? [`${members.length} folded`, `under ${id.slice(1).split('@')[0]}: unfold`] : wrap(n.text || n.quote, 26, 2);
+        const g = sv('g', {class: `am-node am-${cluster ? 'cluster' : n.kind}${n && n.root ? ' am-root' : ''}${flagged ? ' am-flagged' : ''}${selected === id ? ' am-selected' : ''}`,
+          transform: `translate(${v.x},${v.y})`, tabindex: 0, role: 'button', id: `am-node-${id}`,
+          'aria-label': cluster ? `${members.length} nodes folded under ${id.slice(1).split('@')[0]}; unfold` : `${KIND[n.kind]} ${id}${n.root ? ', root claim' : ''}${flagged ? `, ${plural(flagsOf.get(id).length, 'flag')}` : ''}: ${n.quote}`},
+          flagged ? sv('rect', {class: 'am-ring', x: -4, y: -4, width: W + 8, height: H + 8, rx: 8}) : null, shape(cluster ? 'cluster' : n.kind),
+          sv('text', {x: 8, y: 17, class: 'am-label'}, sv('tspan', {class: 'am-id'}, cluster ? '+' : id), ` ${label[0]}`),
+          sv('text', {x: 8, y: 33, class: 'am-label'}, label[1] || ''),
+          sv('title', null, cluster ? members.join(', ') : `${id} (${n.section || KIND[n.kind]}): ${n.quote}`));
+        const act = () => { if (cluster) { expanded.add(id.slice(1).split('@')[0]); draw(); } else select(id); };
+        g.addEventListener('click', act);
+        g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+        svg.append(g);
+      }
+      graph.replaceChildren(svg);
+    }
+    const nodeLink = id => link(id, () => openMapNode(id), `Show ${id} in the map`);
+    function flagLine(f) {
+      return h('li', null, h('strong', null, FLAG[f.kind] || f.kind), ' · ', sevBadge(f.severity), ' ', f.why, ' ',
+        h('span', {class: 'note'}, 'Nodes: ', f.nodes.map(id => [nodeLink(id), ' '])),
+        f.finding_ids.length ? h('span', null, ' Finding: ', f.finding_ids.map(fid => [link(fid, () => openFinding(fid), `Open problem ${fid}`), ' '])) : null);
+    }
+    function select(id) {
+      selected = id;
+      const n = node.get(id);
+      const dl = h('dl', {class: 'detail-grid'});
+      const add = (label, ...value) => { if (value.some(v => v != null && v !== '' && !(Array.isArray(v) && !v.length))) dl.append(h('dt', null, label), h('dd', null, ...value)); };
+      add('The paper says', h('blockquote', null, n.quote));
+      add('In plain words', n.text);
+      add('Kind and section', [KIND[n.kind], n.root ? ' · root claim' : '', n.type ? ` · ${n.type}` : '', n.strength ? ` · ${n.strength}` : '', n.section ? ` · ${n.section}` : ''].join(''));
+      add('Measured', [n.design, n.system, n.shown_in ? (n.shown_in.toLowerCase() === 'none' ? 'never shown' : `shown in ${n.shown_in}`) : ''].filter(Boolean).join(' · '));
+      add('Rests on', A.links.filter(l => l.target === id).map(l => h('div', null, nodeLink(l.source), ` ${l.type} it`, l.warrant ? h('span', {class: 'note'}, ` · ${l.warrant}`) : null,
+        l.type === 'attacks' ? h('span', {class: 'note'}, l.answered_by.length ? [' · answered by ', l.answered_by.map(x => [nodeLink(x), ' '])] : ' · not answered') : null)));
+      add('Carries', A.links.filter(l => l.source === id).map(l => h('div', null, `${l.type} `, nodeLink(l.target))));
+      add('Flags', (flagsOf.get(id) || []).length ? h('ul', {class: 'am-flags'}, flagsOf.get(id).map(flagLine)) : null);
+      detail.replaceChildren(h('h3', null, `${id}: ${KIND[n.kind]}`), dl);
+      draw();
+    }
+    openMapNode = id => {
+      if (!node.has(id)) return;
+      if (clusterOf.has(id) || (LEAF.has(node.get(id).kind) && parentOf(id))) expanded.add(parentOf(id));
+      selectTab('argmap');
+      select(id);
+      const el = document.getElementById(`am-node-${id}`);
+      if (el) { el.scrollIntoView({block: 'center', inline: 'center', behavior: motion()}); el.focus({preventScroll: true}); }
+    };
+    const sh = A.shape;
+    p.append(h('h2', {class: 'sec', style: 'margin-top: 16px'}, 'The paper\'s argument'),
+      h('p', {class: 'scope', style: 'margin-top: 0'}, `${plural(A.nodes.length, 'node')}, ${plural(A.links.length, 'link')}, ${plural(A.flags.length, 'flag')}. `,
+        `Root claims: ${sh.roots.length}; median depth ${sh.median_depth}, deepest ${sh.max_depth}. `,
+        'Every node quotes the paper. A flag reads the map\'s structure only: it is a question for the authors, never a verdict.'),
+      h('div', {class: 'leg am-legend'}, Object.entries(KIND).map(([k, label]) => h('span', null, h('span', {class: `am-key am-key-${k}`}), label)),
+        h('span', null, h('span', {class: 'am-key am-key-root'}), 'Root claim'), h('span', null, h('span', {class: 'am-key am-key-flagged'}), 'Carries a flag'),
+        h('span', null, h('span', {class: 'am-line am-line-supports'}), 'supports'), h('span', null, h('span', {class: 'am-line am-line-attacks'}), 'attacks'),
+        h('span', null, h('span', {class: 'am-line am-line-qualifies'}), 'qualifies')));
+    const byKind = new Map();
+    for (const f of A.flags) push(byKind, f.kind, f);
+    const flagsCard = h('div', {class: 'card'}, h('h3', null, 'Flags by kind'),
+      byKind.size ? [...byKind].map(([kind, list]) => h('details', {class: 'am-kind'}, h('summary', null, `${FLAG[kind] || kind} (${list.length})`), h('ul', {class: 'am-flags'}, list.map(flagLine))))
+        : h('p', {class: 'empty'}, 'The map raised no flag.'));
+    const rootsCard = h('div', {class: 'card'}, h('h3', null, 'Root claims'), h('div', {class: 'table-wrap'}, h('table', null,
+      h('thead', null, h('tr', null, ['Root', 'Depth', 'Evidence'].map(t => h('th', null, t)))),
+      h('tbody', null, sh.roots.map(r => h('tr', null, h('td', null, nodeLink(r.id)), h('td', {class: 'num'}, String(r.depth)), h('td', {class: 'num'}, String(r.evidence))))))));
+    p.append(h('div', {class: 'am-layout'}, graph, h('div', {class: 'am-side'}, detail, flagsCard, rootsCard)));
+    draw();
   })();
 
   // ---------- coverage ----------

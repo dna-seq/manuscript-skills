@@ -16,7 +16,7 @@ It reads run.json for coverage, the manuscript snapshot for its title and sectio
 findings.json (../references/stage-findings.md; the newest attempt, findings.2.json, when a stage reran),
 the check outputs as raw signal counts, the reader reports, the reviewers' recommendations, concerns,
 suggestions and strengths, journal selection's ladders, the co-authors' comments with how this release answers
-each (manuscript-coauthors), the authors' to-do marks (STEM.todo.json beside the manuscript, which the dashboard's
+each (manuscript-coauthors), the paper's argument map (manuscript-argument-map's argument-map.json), the authors' to-do marks (STEM.todo.json beside the manuscript, which the dashboard's
 To-do tab saves; --todo names another), and the recorded before/after changes.
 
 The marks carry over: every mark, from every run, goes into the inventory's `todo`, and the output lists, for each
@@ -349,6 +349,29 @@ def coauthors(run: Path) -> dict | None:
     if isinstance(doc.get("source"), str):
         doc["source"] = re.split(r"[\\/]", doc["source"])[-1]
     return fit(viz.Coauthors, doc)
+
+
+def argument_map(run: Path) -> dict | None:
+    """The paper's argument map as manuscript-argument-map's `argmap.py findings` wrote it beside its findings
+    (argument-map.json), when it wrote one; a file that does not parse or validate is left out."""
+    path = run / "manuscript-argument-map" / "argument-map.json"
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return None
+    if not isinstance(doc, dict) or not doc.get("nodes"):
+        return None
+    doc = fit(viz.ArgumentMap, doc)
+    try:
+        viz.ArgumentMap.model_validate(doc)
+    except ValueError:
+        return None
+    return doc
+
+
+def link_argument_map(inventory: dict) -> None:
+    """A flag's finding follows a merged record to the one kept; a dismissed one is dropped."""
+    relink(inventory, "manuscript-argument-map", (inventory.get("argument_map") or {}).get("flags", []))
 
 
 def relink(inventory: dict, skill: str, records: list[dict]) -> None:
@@ -1069,7 +1092,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         "not_checked": records["not_checked"] + ladder_gaps(run, data),
         "decisions": [], "panel": panel(run, data), "reference": None, "venues": venues(run, data), "letters": letters(run),
         "story": story(run), "figures": figures(run, out_dir), "reference_list": reference_list(run, data.get("inputs")),
-        "coauthors": coauthors(run),
+        "coauthors": coauthors(run), "argument_map": argument_map(run),
         "todo": carried_marks,
     }
     mentions = concern_mentions(inventory["findings"])
@@ -1082,6 +1105,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
     link_concerns(inventory, mentions)
     link_figures(inventory)
     link_coauthors(inventory)
+    link_argument_map(inventory)
     if reference:
         ref = json.loads(reference.read_text(encoding="utf-8"))
         source = ref["source"]
