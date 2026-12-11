@@ -802,12 +802,30 @@ def tree_markdown(doc: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+KIND_COLOURS = {"claim": ("#eef4fb", "#2c6db5"), "evidence": ("#eef8ef", "#2e8540"), "citation": ("#f4f0fa", "#6b4fa3"),
+                "assumption": ("#fdf6e3", "#b7791f"), "caveat": ("#fbefe9", "#c0622d")}
 SHAPES = {"claim": ('["', '"]'), "evidence": ('("', '")'), "citation": ('[["', '"]]'), "assumption": ('{{"', '"}}'),
           "caveat": ('>"', '"]')}
 
 
-def mermaid(doc: dict, flagged: set[str]) -> str:
-    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+def part_of(doc: dict, root: str) -> set[str]:
+    """A root claim and every node that reaches it by any link: the part of the map that argues for it."""
+    down: dict[str, list[str]] = defaultdict(list)
+    for link in doc.get("links") or []:
+        down[link["to"]].append(link["from"])
+    seen, stack = {root}, [root]
+    while stack:
+        for x in down.get(stack.pop(), []):
+            if x not in seen:
+                seen.add(x)
+                stack.append(x)
+    return seen
+
+
+def mermaid(doc: dict, flagged: set[str], only: set[str] | None = None) -> str:
+    """The map, or the part of it `only` names, as a Mermaid flowchart: shapes and colours by kind, roots thick,
+    flagged nodes dashed, attacks red."""
+    nodes = {n["id"]: n for n in doc.get("nodes") or [] if only is None or n["id"] in only}
     out = ["flowchart BT"]
     for nid, n in nodes.items():
         label = f"{nid}: {n.get('text') or n['quote']}"
@@ -815,14 +833,20 @@ def mermaid(doc: dict, flagged: set[str]) -> str:
         left, right = SHAPES[n["kind"]]
         out.append(f"  {nid}{left}{label}{right}")
     styles = []
-    for i, link in enumerate(doc.get("links") or []):
+    shown = [link for link in doc.get("links") or [] if link["from"] in nodes and link["to"] in nodes]
+    for i, link in enumerate(shown):
         arrow = {"supports": "-->", "attacks": "-->", "qualifies": "-.->"}[link["type"]]
         out.append(f"  {link['from']} {arrow} {link['to']}")
         if link["type"] == "attacks":
             styles.append(f"  linkStyle {i} stroke:#c0392b,stroke-width:2px")
     out += styles
-    out.append("  classDef root stroke-width:3px")
-    out.append("  classDef flagged stroke:#d35400,stroke-dasharray:4 2")
+    for kind, (fill, stroke) in KIND_COLOURS.items():
+        out.append(f"  classDef {kind} fill:{fill},stroke:{stroke}")
+        members = [nid for nid, n in nodes.items() if n["kind"] == kind]
+        if members:
+            out.append(f"  class {','.join(members)} {kind}")
+    out.append("  classDef root stroke-width:4px")
+    out.append("  classDef flagged stroke:#c0392b,stroke-width:2px,stroke-dasharray:5 3")
     roots = [nid for nid, n in nodes.items() if n.get("root")]
     if roots:
         out.append(f"  class {','.join(roots)} root")
@@ -831,13 +855,19 @@ def mermaid(doc: dict, flagged: set[str]) -> str:
     return "\n".join(out) + "\n"
 
 
-def graph_html(diagram: str, title: str) -> str:
+def graph_html(diagrams: list[tuple[str, str]], title: str) -> str:
+    """The map as one Mermaid diagram per root claim (a whole map of 60 to 150 nodes drew 9,000 to 21,000 pixels wide,
+    unreadable at any zoom), each under its heading; nodes under no root last."""
+    import html as _html
+    parts = "".join(f"<h2>{_html.escape(re.sub(r'[*_`]', '', head))}</h2><pre class='mermaid'>{diagram}</pre>" for head, diagram in diagrams)
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>{title}</title>"
-            "<style>body{font-family:sans-serif;margin:16px;background:#fff}</style></head><body>"
-            f"<h1>{title}</h1><p>Boxes are claims, rounded boxes evidence, double boxes citations, diamonds "
-            "assumptions, flags caveats; arrows point to what they support, red ones attack, dashed ones qualify; "
-            "thick borders are root claims, dashed orange ones carry a flag.</p>"
-            f"<pre class='mermaid'>{diagram}</pre>"
+            "<style>body{font-family:sans-serif;margin:16px;background:#fff}h2{font-size:16px;margin:28px 0 6px}"
+            "pre.mermaid{overflow:auto}</style></head><body>"
+            f"<h1>{title}</h1><p>Blue boxes are claims, green rounded boxes evidence, purple double boxes citations, "
+            "yellow diamonds assumptions, orange flags the paper's own caveats; arrows point to what they support, red "
+            "ones attack, dashed ones qualify; thick borders are root claims, dashed red ones carry a flag. One diagram "
+            "per root claim: a node that carries two roots is drawn under each.</p>"
+            f"{parts}"
             "<script type='module'>import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';"
             "mermaid.initialize({startOnLoad:true,flowchart:{useMaxWidth:false}});</script></body></html>\n")
 
@@ -870,7 +900,13 @@ def main(argv: list[str] | None = None) -> int:
         flagged = {x for f in check(doc) for x in f["nodes"]}
         diagram = mermaid(doc, flagged)
         if args.html:
-            args.html.write_text(graph_html(diagram, f"Argument map: {doc.get('paper', '')}"), encoding="utf-8")
+            nodes = {n["id"]: n for n in doc.get("nodes") or []}
+            roots = [nid for nid, n in nodes.items() if n.get("root")]
+            covered = set().union(*(part_of(doc, r) for r in roots)) if roots else set()
+            diagrams = [(f"{r}: {str(nodes[r]['quote'])[:110]}", mermaid(doc, flagged, part_of(doc, r))) for r in roots]
+            if rest := set(nodes) - covered:
+                diagrams.append(("Under no root claim", mermaid(doc, flagged, rest)))
+            args.html.write_text(graph_html(diagrams, f"Argument map: {doc.get('paper', '')}"), encoding="utf-8")
         md = "```mermaid\n" + diagram + "```\n"
         (args.md.write_text(md, encoding="utf-8") if args.md else print(md if not args.html else ""))
         return 0

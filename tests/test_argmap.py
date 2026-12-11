@@ -461,3 +461,51 @@ def test_an_am_finding_on_another_stages_passage_folds_into_it(tmp_path: Path):
     assert collect.same_passage("a b c d e f g h i", "x a b c d e f g h i y") == 9
     assert collect.same_passage("could help select the right patients for immunotherapy",
                                 "may help select the right patients for dasatinib treatment") == 0
+
+
+def test_a_large_map_opens_on_one_headline_claim_and_shows_the_whole_on_request():
+    """A map over 40 nodes with several roots opens on the root with the largest part (read one headline at a time);
+    "Whole map" shows every node; opening a node of another part moves there. Evidence sits one row under its claim."""
+    quickjs = pytest.importorskip("quickjs")
+    html = (DASH / "assets/dashboard.html").read_text(encoding="utf-8")
+    tab = html.split("  // ---------- argument map ----------", 1)[1].split("  // ---------- coverage ----------", 1)[0]
+    nodes = [{"id": "R1", "kind": "claim", "root": True, "quote": "the first headline"},
+             {"id": "R2", "kind": "claim", "root": True, "quote": "the second headline"},
+             {"id": "C1", "kind": "claim", "quote": "a finding"}, {"id": "C2", "kind": "claim", "quote": "another"},
+             {"id": "C3", "kind": "claim", "quote": "a deeper step"}]
+    nodes += [{"id": f"E{i}", "kind": "evidence", "quote": f"measure {i}"} for i in range(40)]
+    links = [{"source": "C1", "target": "R1", "type": "supports"}, {"source": "C2", "target": "R2", "type": "supports"},
+             {"source": "C3", "target": "C2", "type": "supports"}, {"source": "E39", "target": "R2", "type": "supports"}]
+    links += [{"source": f"E{i}", "target": "C1" if i < 30 else "C3", "type": "supports"} for i in range(39)]
+    data = {"paper": "p.md", "nodes": nodes, "links": [{**l, "answered_by": []} for l in links], "flags": [],
+            "shape": {"roots": [{"id": "R1", "depth": 2, "evidence": 30}, {"id": "R2", "depth": 3, "evidence": 10}],
+                      "median_depth": 2, "max_depth": 3}}
+    ctx = quickjs.Context()
+    ctx.eval(SHIM.replace("MAP", json.dumps(data)) + tab + r"""
+      var ids = () => { const out = []; walk(root, e => { if (e.attrs && e.attrs.id && e.attrs.id.startsWith('am-node-')) out.push(e.attrs.id.slice(8)); }); return out; };
+      var ys = () => { const out = {}; walk(root, e => { if (e.attrs && e.attrs.id && e.attrs.id.startsWith('am-node-')) out[e.attrs.id.slice(8)] = +e.attrs.transform.split(',')[1].replace(')', ''); }); return out; };
+      var first = ids();
+      var whole = null; walk(root, e => { if (e.tag === 'button' && e.children.some(k => k.text === 'Whole map')) whole = e; });
+      whole.fire('click');
+      var all = ids(), rows = ys();
+      var r1 = null; walk(root, e => { if (e.tag === 'button' && e.amScope === 'R1') r1 = e; });
+      r1.fire('click');
+      openMapNode('C3');
+      var moved = ids();
+    """)
+    first, all_, moved = (json.loads(ctx.eval(f"JSON.stringify({v})")) for v in ("first", "all", "moved"))
+    assert "R1" in first and "R2" not in first and "C3" not in first  # R1 holds the larger part
+    assert {"R1", "R2", "C1", "C2", "C3", "E39"} <= set(all_)
+    rows = json.loads(ctx.eval("JSON.stringify(rows)"))
+    assert rows["E39"] == rows["C2"] and rows["E39"] > rows["R2"]  # one row under the root it carries, not the bottom
+    assert "C3" in moved and "R2" in moved and "R1" not in moved  # opening C3 moved to R2's part
+
+
+def test_the_graph_page_draws_one_diagram_per_root_claim(tmp_path: Path):
+    out = tmp_path / "graph.html"
+    assert argmap.main(["graph", str(FIX / "map.yaml"), "--html", str(out)]) == 0
+    page = out.read_text(encoding="utf-8")
+    assert page.count("<pre class='mermaid'>") == 4  # C1, C2, C3, and the nodes under no root
+    assert "<h2>C1: Mutant males live fourfold longer</h2>" in page and "Under no root claim" in page
+    part = argmap.mermaid(_map(), set(), argmap.part_of(_map(), "C2"))
+    assert "E2" in part and "E1" not in part and "class C2 claim" in part

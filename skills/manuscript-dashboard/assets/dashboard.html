@@ -408,6 +408,9 @@ article.paper mark.said-here.lit { background: color-mix(in srgb, var(--focus) 1
 .am-line-qualifies { border-top: 2px dashed var(--muted); }
 .am-flags { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; }
 .am-kind summary { cursor: pointer; padding: 3px 0; }
+.am-bars { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-bottom: 8px; font-size: 12px; color: var(--ink-2); }
+.am-scope { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.am-scope button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 @media (max-width: 1100px) { .am-layout { grid-template-columns: 1fr; } .am-side { position: static; max-height: none; } }
 @media (max-width: 1100px) { .paper-layout, .rev-layout { grid-template-columns: 1fr; } aside.rail .comment, aside.rail .history { position: static; margin-bottom: 8px; } .rev-list { position: static; max-height: none; } }
 @media (max-width: 900px) {
@@ -2650,7 +2653,8 @@ __REVISION_HTML__
       'comparison-one-sided': 'Comparison measured on one side', 'general-from-one-system': 'General claim from one system',
       'stronger-than-support': 'Stronger than its support', 'novel-without-search': 'Novelty with no prior work cited',
       'not-shown': 'Reported but never shown', 'circular': 'Circular support', 'unlinked': 'Tied to no claim',
-      'shallow': 'Shallow argument', 'uneven': 'Uneven support'};
+      'shallow': 'Shallow argument', 'uneven': 'Uneven support', 'absent-from-results': 'Headline item the Results never report',
+      'arithmetic': 'Parts do not add up to the total'};
     const node = new Map(A.nodes.map(n => [n.id, n]));
     const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(v)) m.get(k).push(v); };
     const flagsOf = new Map();
@@ -2663,20 +2667,32 @@ __REVISION_HTML__
     for (let i = 0; i < queue.length; i++) for (const src of down.get(queue[i]) || []) if (!level.has(src)) { level.set(src, level.get(queue[i]) + 1); queue.push(src); }
     const deepest = Math.max(0, ...level.values());
     const LEAF = new Set(['evidence', 'citation', 'assumption']);
-    for (const n of A.nodes) if (level.has(n.id) && LEAF.has(n.kind) && !(down.get(n.id) || []).length) level.set(n.id, Math.max(deepest, 1));
+    // Evidence sits one level under the claim it carries, so its link is short (all of it on the bottom row drew links
+    // across the whole map: 131 crossing other boxes on a 142-node map).
     const bottom = Math.max(0, ...level.values());
     const loose = A.nodes.filter(n => !level.has(n.id));
     for (const n of loose) level.set(n.id, bottom + 1);
     const WIDE = 12, W = 156, H = 48, GAP = 16, ROW = 92, PAD = 20;
     const expanded = new Set();
     let selected = null;
+    // A large map is read one headline claim at a time: the part under one root (its claims, evidence, caveats).
+    const roots = A.nodes.filter(n => n.root).map(n => n.id);
+    const partOf = rid => {
+      const seen = new Set([rid]), stack = [rid];
+      while (stack.length) for (const src of down.get(stack.pop()) || []) if (!seen.has(src)) { seen.add(src); stack.push(src); }
+      return seen;
+    };
+    const parts = new Map(roots.map(r => [r, partOf(r)]));
+    const biggest = roots.slice().sort((a, b) => parts.get(b).size - parts.get(a).size)[0] || null;
+    let scope = A.nodes.length > 40 && roots.length > 1 ? biggest : null;  // null: the whole map
+
     const parentOf = id => (up.get(id) || [])[0] || null;
     const clusterOf = new Map();  // a folded node -> its cluster's id
     function visibleRows() {
       clusterOf.clear();
-      const rows = [];
-      for (const n of A.nodes) (rows[level.get(n.id)] = rows[level.get(n.id)] || []).push(n.id);
-      return Array.from({length: rows.length}, (_, L) => rows[L] || []).map((ids, L) => {
+      const rows = [], within = scope ? parts.get(scope) : null;
+      for (const n of A.nodes) if (!within || within.has(n.id)) (rows[level.get(n.id)] = rows[level.get(n.id)] || []).push(n.id);
+      return Array.from({length: rows.length}, (_, L) => rows[L] || []).filter(ids => ids.length).map((ids, L) => {
         if (ids.length <= WIDE) return ids;
         const groups = new Map();
         for (const id of ids) if (LEAF.has(node.get(id).kind) && parentOf(id) && !expanded.has(parentOf(id))) push(groups, parentOf(id), id);
@@ -2692,13 +2708,52 @@ __REVISION_HTML__
       });
     }
     const shown = id => clusterOf.get(id) || id;
-    function wrap(text, width, lines) {
+    // Two lines inside the box: the first shares its width with the node's id (about 22 characters of 11px text fit).
+    function wrap(text, widths) {
       const words = String(text).split(/\s+/), out = [''];
       for (const w of words) {
-        if ((out[out.length - 1] + ' ' + w).trim().length > width) { if (out.length === lines) { out[out.length - 1] += '…'; break; } out.push(w); }
-        else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim();
+        const width = widths[out.length - 1];
+        if ((out[out.length - 1] + ' ' + w).trim().length > width) {
+          if (out.length === widths.length) { out[out.length - 1] = out[out.length - 1].slice(0, width - 1) + '…'; break; }
+          out.push(w.length > widths[out.length] ? w.slice(0, widths[out.length] - 1) + '…' : w);
+        } else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim();
       }
       return out;
+    }
+    // Order each row to cut crossings: the mean place of a node's neighbours in the row above, then below, a few sweeps.
+    function order(rows) {
+      const next = new Map(), prev = new Map();  // visible links between rows, both ways
+      for (const l of A.links) { const s = shown(l.source), t = shown(l.target); if (s !== t) { push(next, t, s); push(prev, s, t); } }
+      for (const [id] of clusterOf) push(prev, clusterOf.get(id), shown(parentOf(id)));
+      const at = new Map();
+      const place = () => rows.forEach(r => r.forEach((id, i) => at.set(id, (i + 0.5) / r.length)));
+      const sortBy = (r, nb) => {
+        const score = id => { const xs = (nb.get(id) || []).map(x => at.get(x)).filter(v => v != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : at.get(id); };
+        const keyed = r.map(id => [score(id), id]); keyed.sort((a, b) => a[0] - b[0]); keyed.forEach(([, id], i) => { r[i] = id; });
+      };
+      const rowOf = new Map(); rows.forEach((r, L) => r.forEach(id => rowOf.set(id, L)));
+      const segs = [...prev].flatMap(([s, ts]) => ts.filter(t => rowOf.has(s) && rowOf.has(t)).map(t => [s, t]));
+      const crossings = () => {  // links drawn straight between rows, counted pair by pair
+        let n = 0;
+        const xy = id => [at.get(id), rowOf.get(id)];
+        for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) {
+          const [a, b] = segs[i].map(xy), [c, d] = segs[j].map(xy);
+          if (segs[i].some(x => segs[j].includes(x))) continue;
+          const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+          if (o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0) n++;
+        }
+        return n;
+      };
+      place();
+      for (let L = 1; L < rows.length; L++) { sortBy(rows[L], prev); place(); }
+      let best = crossings(), kept = rows.map(r => r.slice());
+      for (let sweep = 0; sweep < 6 && best > 0; sweep++) {
+        for (let L = rows.length - 2; L >= 0; L--) { sortBy(rows[L], next); place(); }
+        for (let L = 1; L < rows.length; L++) { sortBy(rows[L], prev); place(); }
+        const now = crossings();
+        if (now < best) { best = now; kept = rows.map(r => r.slice()); }
+      }
+      kept.forEach((r, L) => { rows[L].splice(0, rows[L].length, ...r); });
     }
     function shape(kind) {
       if (kind === 'evidence') return sv('rect', {class: 'am-shape', width: W, height: H, rx: 18});
@@ -2709,17 +2764,19 @@ __REVISION_HTML__
       return sv('rect', {class: 'am-shape', width: W, height: H, rx: 3});
     }
     const graph = h('div', {class: 'am-graph', role: 'group', 'aria-label': 'The argument map'});
+    let aim = null;
+    const centre = () => { if (!aim) return; graph.scrollLeft = Math.max(0, aim[0] - graph.clientWidth / 2); graph.scrollTop = Math.max(0, aim[1] - graph.clientHeight / 2); aim = null; };
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { if (graph.clientWidth) centre(); }).observe(graph);
+    const scopeButton = (key, text, title) => { const b = h('button', {class: 'chip', title, onclick: () => { scope = key; draw(); }}, text); b.amScope = key; return b; };
+    const scopeBar = h('div', {class: 'am-scope', role: 'group', 'aria-label': 'Show one headline claim or the whole map'},
+      scopeButton(null, 'Whole map', `All ${A.nodes.length} nodes`), roots.map(r => scopeButton(r, r, `${node.get(r).quote} (${parts.get(r).size} nodes)`)));
+
     const detail = h('div', {class: 'card am-detail'}, h('p', {class: 'empty'}, 'Select a node to read its quote, its links and its flags.'));
     function draw() {
       const rows = visibleRows(), pos = new Map();
+      order(rows);
       const width = Math.max(...rows.map(r => r.length), 1) * (W + GAP) - GAP + 2 * PAD;
       rows.forEach((ids, L) => {
-        const mean = id => {
-          const real = id.startsWith('+') ? [shown(id.slice(1).split('@')[0])] : (up.get(id) || []).map(shown);
-          const xs = real.map(t => pos.get(t)).filter(v => v != null);
-          return xs.length ? xs.reduce((a, b) => a + b.x, 0) / xs.length : Infinity;
-        };
-        if (L > 0) ids.sort((a, b) => mean(a) - mean(b));
         const left = PAD + (width - 2 * PAD - (ids.length * (W + GAP) - GAP)) / 2;  // each row centred
         ids.forEach((id, i) => pos.set(id, {x: left + i * (W + GAP), y: PAD + L * ROW}));
       });
@@ -2727,7 +2784,7 @@ __REVISION_HTML__
       const svg = sv('svg', {width, height, viewBox: `0 0 ${width} ${height}`, class: 'am-svg'},
         sv('defs', null, ['supports', 'attacks', 'qualifies'].map(t => sv('marker', {id: `am-arrow-${t}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'},
           sv('path', {d: 'M0,0 L10,5 L0,10 z', class: `am-head am-head-${t}`})))));
-      if (loose.length) svg.append(sv('text', {x: 6, y: PAD + (bottom + 1) * ROW - 8, class: 'am-row-label'}, 'Under no root claim'));
+      if (loose.length && !scope) svg.append(sv('text', {x: 6, y: PAD + (rows.length - 1) * ROW - 8, class: 'am-row-label'}, 'Under no root claim'));
       const seen = new Set();
       for (const l of A.links) {
         const s = shown(l.source), t = shown(l.target), key = `${s}>${t}>${l.type}`;
@@ -2742,7 +2799,7 @@ __REVISION_HTML__
         const cluster = id.startsWith('+'), n = cluster ? null : node.get(id);
         const members = cluster ? [...clusterOf].filter(([, c]) => c === id).map(([m]) => m) : [];
         const flagged = cluster ? members.some(m => flagsOf.has(m)) : flagsOf.has(id);
-        const label = cluster ? [`${members.length} folded`, `under ${id.slice(1).split('@')[0]}: unfold`] : wrap(n.text || n.quote, 26, 2);
+        const label = cluster ? [`${members.length} folded`, `under ${id.slice(1).split('@')[0]}: unfold`] : wrap(n.text || n.quote, [21 - id.length, 23]);
         const g = sv('g', {class: `am-node am-${cluster ? 'cluster' : n.kind}${n && n.root ? ' am-root' : ''}${flagged ? ' am-flagged' : ''}${selected === id ? ' am-selected' : ''}`,
           transform: `translate(${v.x},${v.y})`, tabindex: 0, role: 'button', id: `am-node-${id}`,
           'aria-label': cluster ? `${members.length} nodes folded under ${id.slice(1).split('@')[0]}; unfold` : `${KIND[n.kind]} ${id}${n.root ? ', root claim' : ''}${flagged ? `, ${plural(flagsOf.get(id).length, 'flag')}` : ''}: ${n.quote}`},
@@ -2756,6 +2813,12 @@ __REVISION_HTML__
         svg.append(g);
       }
       graph.replaceChildren(svg);
+      // Open on the selected node, else on the headline claims; a hidden tab takes its place when it is first shown.
+      const top = [...pos].filter(([, v]) => v.y === PAD).map(([, v]) => v.x);
+      const at = selected && pos.get(shown(selected));
+      aim = at ? [at.x + W / 2, at.y + H / 2] : top.length ? [(Math.min(...top) + Math.max(...top) + W) / 2, 0] : null;
+      if (graph.clientWidth) centre();
+      for (const b of scopeBar.children) b.setAttribute('aria-pressed', String(b.amScope === scope));
     }
     const nodeLink = id => link(id, () => openMapNode(id), `Show ${id} in the map`);
     function flagLine(f) {
@@ -2781,6 +2844,7 @@ __REVISION_HTML__
     }
     openMapNode = id => {
       if (!node.has(id)) return;
+      if (scope && !parts.get(scope).has(id)) { scope = roots.find(r => parts.get(r).has(id)) || null; }
       if (clusterOf.has(id) || (LEAF.has(node.get(id).kind) && parentOf(id))) expanded.add(parentOf(id));
       selectTab('argmap');
       select(id);
@@ -2804,7 +2868,7 @@ __REVISION_HTML__
     const rootsCard = h('div', {class: 'card'}, h('h3', null, 'Root claims'), h('div', {class: 'table-wrap'}, h('table', null,
       h('thead', null, h('tr', null, ['Root', 'Depth', 'Evidence'].map(t => h('th', null, t)))),
       h('tbody', null, sh.roots.map(r => h('tr', null, h('td', null, nodeLink(r.id)), h('td', {class: 'num'}, String(r.depth)), h('td', {class: 'num'}, String(r.evidence))))))));
-    p.append(h('div', {class: 'am-layout'}, graph, h('div', {class: 'am-side'}, detail, flagsCard, rootsCard)));
+    p.append(h('div', {class: 'am-layout'}, h('div', null, h('div', {class: 'am-bars'}, 'Headline claim: ', scopeBar), graph), h('div', {class: 'am-side'}, detail, flagsCard, rootsCard)));
     draw();
   })();
 
