@@ -31,4 +31,8 @@ with the released skill on A1, A3, A4, A5, B1, B21, B22, B23 (fresh agents, a fr
 time; a safeguard stop reruns on Fable or Codex). Score each map's AM findings against the paper's referee items or
 retraction reasons, counting only what its panel run missed or caught partly, and the noise; compare with the same
 paper's other stages for repeats and disagreements, and fix overlaps with a merge rule so authors never see one point
-twice; a retro of the map runs with general fixes; a report of extra catches, noise and overlap per paper.
+twice; a retro of the map runs with general fixes; a report of extra catches, noise and overlap per paper. Anton:
+"also use figure analysis skill to actually see if the graph it produces as visualization is usable at all": render
+the dashboard's Argument map tab and argmap.py's graph for real maps of different sizes to images (a headless browser
+through uv), and review them with manuscript-figures as a reader would see them (legible labels, overlaps, crossings,
+whether the flags stand out, how 150 nodes read), then fix what it finds.
