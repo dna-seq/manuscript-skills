@@ -1,0 +1,368 @@
+{
+  "path": "paper.md",
+  "sha256": "209d6f2b62c3cf431b9102e70bafb2577408b3316643e6f15e894b4825bec60b",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 61,
+      "excerpt": "…rics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”. The studies meeting these criteri…",
+      "message": "A design constant with no stated reason: “FSR > 10%”, “FER > 75%”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Results, Genomic DNA contamination: a major pitfall in cell-free RNA profiling",
+      "quote": "[...] Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”. The studies meeting these criteria (at both the [...]",
+      "quote_span": [
+        74,
+        96
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 95,
+      "excerpt": "…the filtering process, whereas longer fragments (EFL ≥ 100 bp) provide the necessary specificity to ensure robu…",
+      "message": "A design constant with no stated reason: “EFL ≥ 100 bp”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Results, Determinants of cfRNA profile variation are predominantly technical",
+      "quote": "[...] removed during the filtering process, whereas longer fragments (EFL ≥ 100 bp) provide the necessary specificity to ensure robust and accurate [...]",
+      "quote_span": [
+        70,
+        82
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 111,
+      "excerpt": "…quality libraries are defined as those exhibiting an NG80 of more than 1,000 and an FSR greater than 20% or an FER of more than 75%. A more detailed sample survival analysis is avai…",
+      "message": "A design constant with no stated reason: “an NG80 of more than 1,000”, “and an FSR greater than 20%”, “an FER of more than 75%”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Results, Recommendations for cfRNA-Seq studies",
+      "quote": "[...] are defined as those exhibiting an NG80 of more than 1,000 and an FSR greater than 20% or an FER of more than 75%. A more detailed sample survival [...]",
+      "quote_span": [
+        38,
+        119
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 212,
+      "excerpt": "…(MCT) on a per-dataset basis as cell types with a relative abundance of at least 10% in at least 10% of the samples. Subsequently, a g…",
+      "message": "A design constant with no stated reason: “relative abundance of at least 10%”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Methods, Cell type of origin deconvolution",
+      "quote": "[...] cell types” (MCT) on a per-dataset basis as cell types with a relative abundance of at least 10% in at least 10% of the samples. Subsequently, a global list [...]",
+      "quote_span": [
+        68,
+        102
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 224,
+      "excerpt": "…ined from the pre-computed TPM matrix. Genes with TPM > 1 in fewer than 10% of samples were excluded prior…",
+      "message": "A design constant with no stated reason: “TPM > 1”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Methods, Variance partition analysis",
+      "quote": "[...] expression data was obtained from the pre-computed TPM matrix. Genes with TPM > 1 in fewer than 10% of samples were excluded prior to modelling, retaining [...]",
+      "quote_span": [
+        80,
+        87
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 226,
+      "excerpt": "…ing the “canConPairs” function. Variables with an RMS canonical correlation higher than 0.999 with either BPC or Dataset, as detected by the fu…",
+      "message": "A design constant with no stated reason: “RMS canonical correlation higher than 0.999”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Methods, Variance partition analysis",
+      "quote": "[...] using the “canConPairs” function. Variables with an RMS canonical correlation higher than 0.999 with either BPC or Dataset, as detected by the function, [...]",
+      "quote_span": [
+        58,
+        101
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "ledger",
+      "severity": "info",
+      "line": 139,
+      "excerpt": "…information could not be inferred for a total of 66 samples from the Chalasani, Ibarra and Toden data…",
+      "message": "'samples' is stated with 13 values whose surrounding words name different populations; listed only, to check the flow from one count to the next.",
+      "arithmetic": "'samples' is stated as 17 in Results, Lack of standardization in pre-analytical and library preparation protocols (line 25), 2,356 in Results, Determinants of cfRNA profile variation are predominantly technical (line 87) and Methods, Variance partition analysis (line 224), 1,586 in Results, Determinants of cfRNA profile variation are predominantly technical (line 101), 66 in Methods, Initial processing of external sequencing data, Collection and curation of clinical and experimental metadata (line 139), 2,747 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 143), 3 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 146), 6 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 152), 2 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 156), 30 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 156), 4 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 158), 11 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 158), 69 in Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria (line 160) and 44 in Methods, Flomics cfRNA-Seq library preparation (line 176).",
+      "suggestion": "Check each value against the data. If both are right (a subset, an exclusion, another dataset), say which population or analysis each describes where it is stated.",
+      "section": "Methods, Initial processing of external sequencing data, Collection and curation of clinical and experimental metadata",
+      "quote": "[...] al. study^[39]^. Phenotype information could not be inferred for a total of 66 samples from the Chalasani, Ibarra and Toden datasets. Both Giráldez batches [...]",
+      "quote_span": [
+        82,
+        84
+      ],
+      "stage": "now"
+    }
+  ],
+  "checks": {
+    "ledger": {
+      "assessed": 3,
+      "consistent": 2,
+      "candidates": 1,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "1 statement was skipped because it reports cited prior work",
+          "section": null
+        },
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "3 statements were skipped because they report background in the Introduction",
+          "section": null
+        }
+      ]
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": 95,
+          "excerpt": "r=0.96; p < 2.2e-16",
+          "reason": "no degrees of freedom stated",
+          "section": "Results, Determinants of cfRNA profile variation are predominantly technical"
+        },
+        {
+          "line": 95,
+          "excerpt": "…plementary fig. 1B](#supp4)) below 100 bp (median r=0.61), compared to longer fragments (median r=0.96;…",
+          "reason": "test statistic and p-value could not be parsed together",
+          "section": "Results, Determinants of cfRNA profile variation are predominantly technical"
+        },
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "7 p-values stand without a test statistic beside them, so they cannot be recomputed",
+          "section": null
+        }
+      ]
+    },
+    "constant": {
+      "assessed": 6,
+      "consistent": 0,
+      "candidates": 6,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "named-sample": {
+      "assessed": 1,
+      "consistent": 1,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [],
+  "ledger": {
+    "controls": [
+      {
+        "key": "controls",
+        "value": "979",
+        "line": 33,
+        "section": "Results, Confounding pre-analytical factors in cfRNA-Seq studies",
+        "excerpt": "…including healthy controls (N=979), various cancers (N=739), an…"
+      },
+      {
+        "key": "controls",
+        "value": "979",
+        "line": 87,
+        "section": "Results, Determinants of cfRNA profile variation are predominantly technical",
+        "excerpt": "…ricted to healthy controls (N=979) demonstrated that samples cl…"
+      },
+      {
+        "key": "controls",
+        "value": "979",
+        "line": 101,
+        "section": "Results, Determinants of cfRNA profile variation are predominantly technical",
+        "excerpt": "…g only on healthy controls (N=979) confirmed that protocol-driv…"
+      }
+    ],
+    "individuals": [
+      {
+        "key": "individuals",
+        "value": "4",
+        "line": 97,
+        "section": "Results, Determinants of cfRNA profile variation are predominantly technical",
+        "excerpt": "…ifferent tissues sampled from 4 individuals in ENCODE samples…"
+      }
+    ],
+    "samples": [
+      {
+        "key": "samples",
+        "value": "17",
+        "line": 25,
+        "section": "Results, Lack of standardization in pre-analytical and library preparation protocols",
+        "excerpt": "…d to allow the calculation. **17 samples with missing phenotyp…"
+      },
+      {
+        "key": "samples",
+        "value": "2,356",
+        "line": 87,
+        "section": "Results, Determinants of cfRNA profile variation are predominantly technical",
+        "excerpt": "…pression variation across all 2,356 samples in our study using di…"
+      },
+      {
+        "key": "samples",
+        "value": "1,586",
+        "line": 101,
+        "section": "Results, Determinants of cfRNA profile variation are predominantly technical",
+        "excerpt": "…o gDNA-free plasma samples (N=1,586). Even in this filtered subse…"
+      },
+      {
+        "key": "samples",
+        "value": "66",
+        "line": 139,
+        "section": "Methods, Initial processing of external sequencing data, Collection and curation of clinical and experimental metadata",
+        "excerpt": "…ot be inferred for a total of 66 samples from the Chalasani, I…"
+      },
+      {
+        "key": "samples",
+        "value": "2,747",
+        "line": 143,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…studies comprised a total of 2,747 samples after replicate mergi…"
+      },
+      {
+        "key": "samples",
+        "value": "3",
+        "line": 146,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…. coli and brain samples (n = 3)"
+      },
+      {
+        "key": "samples",
+        "value": "6",
+        "line": 152,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…i et al.: Tissue samples (n = 6)."
+      },
+      {
+        "key": "samples",
+        "value": "2",
+        "line": 156,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…t al.: Synthetic samples (n = 2), protocol optimization sampl…"
+      },
+      {
+        "key": "samples",
+        "value": "30",
+        "line": 156,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…col optimization samples (n = 30)."
+      },
+      {
+        "key": "samples",
+        "value": "4",
+        "line": 158,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…un et al.: cfDNA samples (n = 4), protocol optimization sampl…"
+      },
+      {
+        "key": "samples",
+        "value": "11",
+        "line": 158,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…col optimization samples (n = 11)."
+      },
+      {
+        "key": "samples",
+        "value": "69",
+        "line": 160,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…ere et al.: FFPE samples (n = 69)."
+      },
+      {
+        "key": "samples",
+        "value": "44",
+        "line": 176,
+        "section": "Methods, Flomics cfRNA-Seq library preparation",
+        "excerpt": "…obanks and Biomodels), Spain. 44 samples were provided by the…"
+      },
+      {
+        "key": "samples",
+        "value": "2,356",
+        "line": 224,
+        "section": "Methods, Variance partition analysis",
+        "excerpt": "…as done on the full cohort of 2,356 samples."
+      }
+    ],
+    "studies": [
+      {
+        "key": "studies",
+        "value": "15",
+        "line": 5,
+        "section": "Abstract",
+        "excerpt": "…2,166 cfRNA-Seq samples from 15 published studies and an in-h…"
+      },
+      {
+        "key": "studies",
+        "value": "15",
+        "line": 143,
+        "section": "Methods, Initial processing of external sequencing data, Dataset and sample inclusion criteria",
+        "excerpt": "…cessible raw FASTQ files. The 15 selected studies comprised a…"
+      }
+    ]
+  }
+}

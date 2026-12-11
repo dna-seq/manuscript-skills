@@ -1,0 +1,4976 @@
+{
+  "paper": "paper.md",
+  "nodes": [
+    {
+      "id": "title",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Title",
+      "quote": "Penumbria: Advanced 3D cell segmentation for biomedical imaging",
+      "text": "Penumbria advances biomedical cell segmentation in 3D."
+    },
+    {
+      "id": "importance",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.",
+      "text": "Quantifying 3D cell structure matters for tissue biology and disease."
+    },
+    {
+      "id": "gap",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "There are effective approaches for 2D segmentation, yet 3D cell segmentation remains a critical bottleneck due to diverse cell morphologies, low signal-to-noise ratios, and data scarcity.",
+      "text": "Noise, limited labels and variable shapes complicate 3D segmentation despite progress in 2D."
+    },
+    {
+      "id": "leading",
+      "kind": "claim",
+      "root": true,
+      "type": "general",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "We introduce Penumbria, a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions in volumetric microscopy.",
+      "text": "Penumbria achieves leading accuracy across cell shapes and imaging conditions."
+    },
+    {
+      "id": "distance",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Penumbria formulates segmentation as a regression problem on distances to cell boundaries",
+      "text": "Penumbria predicts distances to cell boundaries."
+    },
+    {
+      "id": "free",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "supporting instance reconstruction without shape priors",
+      "text": "Distance regression supports instance recovery without a shape prior."
+    },
+    {
+      "id": "gpu",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "permitting end-to-end GPU inference.",
+      "text": "The approach permits fully GPU-based inference."
+    },
+    {
+      "id": "arch",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "A U-Net-based architecture with xLSTM bottleneck blocks and patch embeddings enables multi-scale feature extraction, long-range modeling of spatial context, and convolutional feature-volume tokenization.",
+      "text": "The U-Net, xLSTM blocks and patch embeddings enable multiscale extraction, long-range modeling and convolutional tokenization."
+    },
+    {
+      "id": "optics",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "a Global Zernike Phase Layer, which learns Zernike-parameterized phase corrections in the frequency domain to deal with optical aberrations such as defocus and tilt",
+      "text": "The Global Zernike Phase Layer learns frequency-domain corrections for aberrations including defocus and tilt."
+    },
+    {
+      "id": "grid",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence between them such that a detection is only confident where concordance holds across scales simultaneously.",
+      "text": "Scaled Geocaps routes fixed-grid samples across scales and requires agreement for confidence."
+    },
+    {
+      "id": "wins",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Across four diverse 3D datasets selected to probe the limits of existing methods, Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with comparable accuracy on the fourth",
+      "text": "Penumbria beats Cellpose-SAM on four datasets and beats StarDist-3D on three with one tie."
+    },
+    {
+      "id": "peak",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "achieving up to a 38% improvement in mean average precision over the second-best method.",
+      "text": "The largest mean precision gain over the runner-up is 38%."
+    },
+    {
+      "id": "boundary",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Penumbria’s strong boundary accuracy",
+      "text": "Penumbria locates boundaries accurately."
+    },
+    {
+      "id": "uses",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "text": "Boundary accuracy supports studies of membrane dynamics or protein localization."
+    },
+    {
+      "id": "release",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons",
+      "text": "The authors release manual confocal labels for 1,543 zebrafish neurons."
+    },
+    {
+      "id": "easy",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "on which Penumbria can be easily and quickly trained.",
+      "text": "Penumbria trains easily and quickly on the new dataset."
+    },
+    {
+      "id": "advantage",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "Penumbria demonstrates that a natively 3D approach with minimal shape priors and morphologically adaptive postprocessing offers a clear advantage in handling complex microscopy volumes",
+      "text": "Native 3D processing, few shape assumptions and adaptive postprocessing confer an advantage in complex volumes."
+    },
+    {
+      "id": "dense",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "providing researchers with a versatile tool for effective 3D segmentation in dense samples.",
+      "text": "Penumbria is a versatile segmentation tool for crowded samples."
+    },
+    {
+      "id": "relevant",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "It is thus particularly relevant in areas of biomedicine where training data are available, and high morphological fidelity is critical.",
+      "text": "The method suits biomedical settings with training data and a need for accurate shapes."
+    },
+    {
+      "id": "manual",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Object detection and segmentation can accelerate data throughput and reduce the error-prone, laborious task of manual image labeling, particularly for instance segmentation of cells from microscopy volumes.",
+      "text": "Automating instance labeling can save labor and reduce mistakes."
+    },
+    {
+      "id": "challenges",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "However, developing algorithms for 3D cell microscopy data is challenging due to factors such as low signal-to-noise ratio (SNR), scarcity of annotated data, high variability in cell shapes, axial anisotropy, algorithmic memory constraints, and the curse of dimensionality.",
+      "text": "Axial sampling, memory and dimensionality add to the difficulties of microscopy segmentation."
+    },
+    {
+      "id": "learn",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "Neural networks have helped to address some of these challenges through learned feature extraction and tailor-made training objectives [[1], [2]].",
+      "text": "Prior networks address some difficulties with learned features and objectives."
+    },
+    {
+      "id": "transfer",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "In conventional real-world image tasks, a popular approach is to pre-train on large image datasets to learn relevant, reusable features [[3], [4]].",
+      "text": "Large image collections commonly supply reusable pretrained features."
+    },
+    {
+      "id": "shift",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "However, this strategy is less feasible in biomedical imaging due to substantial shifts in data domains across microscopy modalities [[5]].",
+      "text": "Domain shifts limit transfer between microscopy modalities."
+    },
+    {
+      "id": "custom",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Therefore, researchers often need to train custom models from scratch on their own datasets, which has led to the development of many specialized architectures that tackle cell segmentation from different structural viewpoints.",
+      "text": "Researchers often train specialized models from scratch."
+    },
+    {
+      "id": "proposal",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "In proposal-based pipelines, candidate regions are identified first, and masks are refined from those proposals, as in R-CNN and Fast R-CNN [[6], [7]].",
+      "text": "R-CNN pipelines refine candidate regions into masks."
+    },
+    {
+      "id": "focal",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "Focal loss [[8]] later addressed the persistent class imbalance between background and foreground pixels, helping drive the development of single-pass detectors such as YOLO [[9]].",
+      "text": "Focal loss helped single-pass detectors handle class imbalance."
+    },
+    {
+      "id": "depend",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Yet accurate segmentation depends on accurate proposals, and errors introduced at the proposal stage cannot be corrected downstream.",
+      "text": "Proposal errors persist through mask refinement."
+    },
+    {
+      "id": "efficiency",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "This chicken-and-egg problem, combined with the sequential evaluation of bounding boxes, limits both parallelization and training efficiency [[10], [11]].",
+      "text": "Sequential proposals restrict parallelism and training efficiency."
+    },
+    {
+      "id": "proposalFree",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Proposal-free methods sidestep these issues and now dominate the field.",
+      "text": "Proposal-free methods are now widespread."
+    },
+    {
+      "id": "flow",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "CellPose, for example, predicts flow fields from a heat-diffusion simulation and integrates them to recover cell shapes [[1]].",
+      "text": "CellPose recovers shapes by integrating diffusion-derived flows."
+    },
+    {
+      "id": "embed",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "EmbedSeg instead learns pixel embeddings that cluster by object identity, with offset vectors and anisotropic bandwidths to handle differences in cell size [[12], [13]].",
+      "text": "EmbedSeg clusters embeddings with size-sensitive bandwidths."
+    },
+    {
+      "id": "watershed",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "Watershed-based methods remain a practical choice for crowded scenes and are routinely applied as post-processing after heatmap regression [[14], [15], [16], [17], [18], [19], [20]].",
+      "text": "Earlier work uses watershed after heatmap regression in crowded scenes."
+    },
+    {
+      "id": "radial",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "StarDist-3D represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to the data, with final shapes obtained via non-maximum suppression [[21], [22]].",
+      "text": "StarDist-3D predicts distances along rays to build star-convex polyhedra."
+    },
+    {
+      "id": "prior",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "CellPose adapts to varied morphologies but expands predictions locally from a single point, whereas StarDist-3D imposes a convex prototypical shape prior beneficial for analyzing low-contrast imaging that simultaneously limits shape flexibility.",
+      "text": "CellPose grows locally from one point and StarDist trades shape flexibility for low-contrast performance."
+    },
+    {
+      "id": "sam",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "Recently, CellPose has integrated SAM [[23], [24], [25]] to leverage large-scale pretraining.",
+      "text": "CellPose now uses SAM pretraining."
+    },
+    {
+      "id": "native",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Even so, aggregating 2D features for volumetric data remains no substitute for natively 3D expressive power.",
+      "text": "Combining planar features falls short of native volumetric modeling."
+    },
+    {
+      "id": "intro",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "we consistently outperform Cellpose-SAM and match or exceed StarDist-3D, achieving up to a 38% gain in mean average precision while training entirely from scratch.",
+      "text": "From scratch, Penumbria matches or beats the baselines with gains up to 38%."
+    },
+    {
+      "id": "scope",
+      "kind": "claim",
+      "type": "general",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Here, we present Penumbria, a cell segmentation pipeline optimized for three-dimensional microscopy that achieves high morphological fidelity spanning varied shapes without compromising robustness under challenging imaging conditions.",
+      "text": "Penumbria preserves varied shapes under difficult imaging conditions."
+    },
+    {
+      "id": "diverse",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "The datasets cover multiple imaging modalities, cell types, and densities, and include cells with eccentric shapes, anisotropic resolution, and intracellular features such as nuclei, chromatin, and invaginations that can resemble cell boundaries.",
+      "text": "The tests span modalities, densities, cell types, anisotropy and misleading internal structures."
+    },
+    {
+      "id": "sets",
+      "kind": "evidence",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "We conducted baseline comparisons on four 3D datasets selected to capture the diversity of challenges in 3D segmentation.",
+      "text": "Four volumetric benchmarks were selected.",
+      "shown_in": "Table 1",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "sources",
+      "kind": "citation",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "Among these datasets, two were provided by [[12]]: Platynereis-Nuclei-CBG and Mouse-Skull-Nuclei-CBG.",
+      "text": "Two nuclear datasets came from the EmbedSeg work."
+    },
+    {
+      "id": "parSource",
+      "kind": "citation",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset [[44]] and our own dataset of confocal Zebrafish neurons.",
+      "text": "The benchmarks include published Parhyale data and the authors’ confocal data."
+    },
+    {
+      "id": "mimic",
+      "kind": "caveat",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "In addition, background textures and imaging artifacts may mimic foreground structures, providing realistic obstacles that reveal performance differences and algorithmic limitations.",
+      "text": "Artifacts and background texture can resemble cells."
+    },
+    {
+      "id": "runs",
+      "kind": "evidence",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "We evaluated each algorithm on the same data folds across runs, and performed three runs per algorithm-dataset pair.",
+      "text": "Each algorithm used the same folds with three runs per dataset.",
+      "shown_in": "three runs",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "folds",
+      "kind": "evidence",
+      "section": "Training and Inference",
+      "quote": "Each algorithm is run 3 times on different folds for each dataset.",
+      "text": "The three runs use different folds.",
+      "shown_in": "3 times",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "recommended",
+      "kind": "caveat",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "text": "Baselines used the recommended training settings."
+    },
+    {
+      "id": "metrics",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds between 0.1 and 0.9, and the standard deviation was calculated for each threshold across all images.",
+      "text": "The paper measures MaP and image variability over IoU thresholds 0.1 to 0.9."
+    },
+    {
+      "id": "metricDef",
+      "kind": "assumption",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "text": "MaP counts true positives relative to all true positives, false positives and misses."
+    },
+    {
+      "id": "curve",
+      "kind": "evidence",
+      "section": "Design choices for Penumbria",
+      "quote": "Mean average precision as a function of IoU threshold for Penumbria, StarDist-3D, Cellpose-SAM, and zero-shot Cellpose-SAM across all four benchmark datasets.",
+      "text": "Figure 2 plots scores for all four methods or settings on the four datasets.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "variation",
+      "kind": "evidence",
+      "section": "Design choices for Penumbria",
+      "quote": "Shaded regions indicate one standard deviation across images.",
+      "text": "Shading gives one standard deviation over images.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "leadDef",
+      "kind": "assumption",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "The percentage lead denotes the average percentage difference between the best and second-best methods, computed by averaging MaPs across all IoU thresholds.",
+      "text": "The reported lead compares the top two threshold-averaged scores."
+    },
+    {
+      "id": "ratioDef",
+      "kind": "assumption",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "Finally, we computed the high-to-low (H/L) ratio, a measure of performance consistency obtained by summing the MaPs in the higher range (0.6-0.9) and dividing them by the sum of the MaPs in the lower range (0.1-0.4).",
+      "text": "H/L divides the sum at 0.6–0.9 by that at 0.1–0.4."
+    },
+    {
+      "id": "ratio",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "H/L indicates consistency over all IoU-thresholds (higher -> better).",
+      "text": "Table 2 reports H/L as a consistency measure.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "consistent",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Furthermore, it demonstrates a superior H/L ratio, indicating higher performance consistency across IoU thresholds.",
+      "text": "Penumbria has the best H/L ratio."
+    },
+    {
+      "id": "most",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Penumbria achieves higher performance metrics than both Cellpose-SAM and StarDist-3D across most datasets (see [Table 2](#tbl2)).",
+      "text": "Penumbria exceeds both baselines on most datasets."
+    },
+    {
+      "id": "summary",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Reflecting these design choices, our benchmarks showed that Penumbria consistently surpassed Cellpose-SAM and either matched or outperformed StarDist-3D, with MaP gains of 9%-38% across most datasets.",
+      "text": "Penumbria surpasses Cellpose-SAM and matches or surpasses StarDist-3D with gains of 9% to 38% on most datasets."
+    },
+    {
+      "id": "mouse",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "For Mouse Skull, Penumbria achieves an average MaP of 0.732, a 38.1% improvement over Cellpose-SAM, with minimal decline across the 0.1-0.6 IoU range.",
+      "text": "On Mouse Skull Penumbria leads Cellpose-SAM by 38.1% with little early decline."
+    },
+    {
+      "id": "mouseP",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Penumbria achieves an average MaP of 0.732",
+      "text": "Penumbria averages 0.732 on Mouse Skull.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Mouse Skull"
+    },
+    {
+      "id": "mouseGap",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "a 38.1% improvement over Cellpose-SAM",
+      "text": "The Mouse Skull difference from Cellpose-SAM is 38.1%.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Mouse Skull"
+    },
+    {
+      "id": "mouseS",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "StarDist-3D records a lower average mAP of 0.256 in comparison.",
+      "text": "StarDist-3D averages 0.256 on Mouse Skull.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Mouse Skull"
+    },
+    {
+      "id": "tie",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "On Parhyale, Penumbria ties StarDist-3D at a mean mAP of 0.443",
+      "text": "Penumbria and StarDist-3D tie on Parhyale."
+    },
+    {
+      "id": "parMean",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Penumbria ties StarDist-3D at a mean mAP of 0.443",
+      "text": "Both methods average 0.443 on Parhyale.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Parhyale"
+    },
+    {
+      "id": "parLow",
+      "kind": "caveat",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "StarDist-3D leads at lower IoU thresholds",
+      "text": "StarDist-3D leads at loose Parhyale thresholds."
+    },
+    {
+      "id": "parHigh",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Penumbria maintains performance at stricter overlap requirements",
+      "text": "Penumbria retains Parhyale detections at strict overlap.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "Parhyale"
+    },
+    {
+      "id": "parFirst",
+      "kind": "claim",
+      "type": "novel",
+      "strength": "hedged",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "To our knowledge, this is the first method to match StarDist-3D on Parhyale",
+      "text": "The authors know of no earlier match to StarDist-3D on Parhyale."
+    },
+    {
+      "id": "parC",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Cellpose records lower results here with an average MaP of 0.324.",
+      "text": "Cellpose averages 0.324 on Parhyale.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Parhyale"
+    },
+    {
+      "id": "parWin",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Cellpose records lower results here with an average MaP of 0.324.",
+      "text": "Cellpose trails on Parhyale."
+    },
+    {
+      "id": "platy",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Still, Penumbria maintains higher scores at stringent overlap requirements, resulting in an average mAP gain of 9.5%.",
+      "text": "Penumbria gains 9.5% over StarDist-3D on Platy-CBG through stricter overlaps."
+    },
+    {
+      "id": "platyLow",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "For the Platy-CBG dataset, Penumbria and StarDist-3D show similar trends across lower IoU thresholds.",
+      "text": "Both methods follow similar curves at loose Platy thresholds.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "Platy-CBG"
+    },
+    {
+      "id": "platyHigh",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Still, Penumbria maintains higher scores at stringent overlap requirements, resulting in an average mAP gain of 9.5%.",
+      "text": "Penumbria scores higher at strict Platy overlaps with a 9.5% average gain.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Platy-CBG"
+    },
+    {
+      "id": "tuning",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations.",
+      "text": "Fine-tuned Cellpose-SAM scores poorly on Platy-CBG."
+    },
+    {
+      "id": "texture",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "with the model latching onto background texture and generating many false positives across multiple configurations.",
+      "text": "Fine-tuning repeatedly produced false detections on background textures.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "Platy-CBG"
+    },
+    {
+      "id": "replicate",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "We replicated this failure on multiple machines.",
+      "text": "The authors reproduced the failure on several machines.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "Platy-CBG"
+    },
+    {
+      "id": "older",
+      "kind": "citation",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure.",
+      "text": "Earlier Cellpose was benchmarked without this failure."
+    },
+    {
+      "id": "version",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "The behavior appears connected to the SAM-based release rather than the Cellpose approach generally.",
+      "text": "The authors tentatively attribute texture errors to the SAM release."
+    },
+    {
+      "id": "zero",
+      "kind": "caveat",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "We therefore report Cellpose-SAM zero-shot performance.",
+      "text": "The reported Platy Cellpose-SAM result uses zero-shot inference."
+    },
+    {
+      "id": "failure",
+      "kind": "caveat",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned",
+      "text": "Fine-tuning the baseline failed across configurations."
+    },
+    {
+      "id": "fish",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Finally, for the Zebrafish neuron confocal dataset, Penumbria maintains an average lead of 22% over CellPose.",
+      "text": "Penumbria leads CellPose by 22% on zebrafish."
+    },
+    {
+      "id": "fishMean",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Finally, for the Zebrafish neuron confocal dataset, Penumbria maintains an average lead of 22% over CellPose.",
+      "text": "The reported zebrafish lead over CellPose is 22%.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Zebrafish confocal"
+    },
+    {
+      "id": "cross",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Between CellPose and StarDist-3D, the former exhibits higher scores at lower IoU thresholds, while the latter shows higher values at higher IoU thresholds.",
+      "text": "CellPose leads StarDist at loose zebrafish overlaps and trails at strict ones."
+    },
+    {
+      "id": "fishCurve",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Between CellPose and StarDist-3D, the former exhibits higher scores at lower IoU thresholds, while the latter shows higher values at higher IoU thresholds.",
+      "text": "The zebrafish baseline curves reverse order as IoU increases.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "Zebrafish confocal"
+    },
+    {
+      "id": "detect",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "First, Penumbria handles initial cell detection well, as seen in the high scores at lower IoU thresholds.",
+      "text": "High loose-overlap scores indicate good initial detection."
+    },
+    {
+      "id": "strict",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Second, it maintains a higher accuracy even as overlap requirements become more stringent (IoU ≥ 0.6).",
+      "text": "Penumbria retains greater accuracy at IoU of at least 0.6."
+    },
+    {
+      "id": "pixel",
+      "kind": "assumption",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "which require pixel-accurate boundaries to retain detections.",
+      "text": "Strict overlap requires pixel-level boundary accuracy."
+    },
+    {
+      "id": "visual",
+      "kind": "evidence",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Visual comparison of the segmentation output of each method (Cellpose-SAM, Stardist-3D, and Penumbria) vs the ground truth on different datasets.",
+      "text": "Figure 3 compares each method’s instance labels against ground truth.",
+      "shown_in": "Figure 3",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "planes",
+      "kind": "caveat",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Please note that cells or labels occasionally emerge in the next plane.",
+      "text": "A label or cell may appear in an adjacent plane."
+    },
+    {
+      "id": "versatile",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape of the cell boundary is the primary focus.",
+      "text": "The method suits counting and applications that depend on exact contours."
+    },
+    {
+      "id": "training",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.",
+      "text": "Effectiveness depends on training data for tuning morphological parameters."
+    },
+    {
+      "id": "explain",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "We observe that these performance differences are tied to the underlying architectures of each method.",
+      "text": "The authors attribute the performance differences to the methods’ architectures."
+    },
+    {
+      "id": "axial",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "While this allows the model to leverage extensive 2D pre-training on diverse datasets, the subsequent integration of these 2D predictions into a 3D volume is fundamentally limited by a lack of axial coherence.",
+      "text": "Combining planar Cellpose predictions limits coherence along the depth axis."
+    },
+    {
+      "id": "vit",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Additionally, while 2D Cellpose can use Vision Transformers (ViT), the cubic scaling of sequence length in 3D makes a natively higher-dimensional extension computationally infeasible for now.",
+      "text": "Cubic sequence growth currently prevents a native 3D transformer extension."
+    },
+    {
+      "id": "cost",
+      "kind": "assumption",
+      "section": "Discussion",
+      "quote": "Regressing 97 parameters per voxel requires downsampling the image by a factor of 4 to fit the model into GPU memory.",
+      "text": "Predictions of 97 parameters per voxel require fourfold downsampling for GPU memory."
+    },
+    {
+      "id": "resolution",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key.",
+      "text": "Lost resolution explains declining StarDist scores at strict overlaps."
+    },
+    {
+      "id": "eccentric",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "This effect becomes even more pronounced when cells have eccentric or non-convex shapes, as the star-convex assumption no longer holds.",
+      "text": "Non-convex and eccentric cells aggravate the decline when the shape prior fails."
+    },
+    {
+      "id": "principles",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Penumbria is built around two design principles: shape flexibility and adaptation to different imaging conditions.",
+      "text": "Shape flexibility and adaptation to imaging conditions guide the design."
+    },
+    {
+      "id": "heat",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "For shape flexibility, we employ a classic combination of heatmap regression followed by seeded watershed flooding [[14]].",
+      "text": "The pipeline combines heatmap regression with seeded watershed."
+    },
+    {
+      "id": "smooth",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Continuous image regression represents a smooth optimization target for neural networks while allowing greyscale morphological operations to facilitate iterative region growing under local connectivity constraints.",
+      "text": "Continuous regression supplies a smooth target and supports locally constrained growth."
+    },
+    {
+      "id": "topology",
+      "kind": "assumption",
+      "section": "Design choices for Penumbria",
+      "quote": "Conceptually, this can be imagined as framing the task as a topological problem, where local extrema signify the centers of individual objects that are flooded in a controlled manner to establish boundaries.",
+      "text": "Local peaks represent object centers and flooding establishes boundaries."
+    },
+    {
+      "id": "vincent",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "We draw on methods developed by Luc Vincent, using the h-maxima transform for seed detection prior to watershed segmentation [[26], [27]].",
+      "text": "The seed step uses h-maxima before watershed following prior morphology work."
+    },
+    {
+      "id": "maxima",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "In particular, the h-maxima transform highlights local extrema that are not only significant but also well-connected, conferring robustness to internal brightness variabilities within cells and guarding against erroneous splitting.",
+      "text": "Connected prominent extrema resist internal brightness variation and false splits."
+    },
+    {
+      "id": "scherr",
+      "kind": "citation",
+      "section": "Materials and Methods",
+      "quote": "They use a UNet with two decoders, where each decoder learns a specialized heatmap: one for object shapes generated by a cell-wise Euclidean distance transform, and another for Euclidean distance to neighboring cells.",
+      "text": "Scherr uses two maps for object shape and distance to neighbors."
+    },
+    {
+      "id": "scherrFlood",
+      "kind": "citation",
+      "section": "Materials and Methods",
+      "quote": "Once these targets are learned, instance labels are obtained by seeding the image with a thresholded version of itself and then applying watershed flooding.",
+      "text": "Scherr thresholds predictions before watershed flooding."
+    },
+    {
+      "id": "scherrRange",
+      "kind": "citation",
+      "section": "Materials and Methods",
+      "quote": "Scherr and colleagues developed a general-purpose segmentation method for 2D and 3D that is highly performant in the competitive cell tracking challenge, lending credence to its versatility.",
+      "text": "Scherr’s method performed well in the cell tracking challenge."
+    },
+    {
+      "id": "neighbor",
+      "kind": "caveat",
+      "section": "Materials and Methods",
+      "quote": "However, the contribution of the neighbor distance map to segmentation performance has been evaluated only partially, and evidence that it improves results across different cell types and imaging conditions is lacking.",
+      "text": "Broad benefits of the extra neighbor-distance target remain uncertain."
+    },
+    {
+      "id": "lux",
+      "kind": "citation",
+      "section": "Materials and Methods",
+      "quote": "To obtain the seeds for watershed flooding, however, they use a classical operation called the morphological reconstruction/h-dome transform.",
+      "text": "Lux and Matula extract watershed markers with morphological reconstruction."
+    },
+    {
+      "id": "luxLimit",
+      "kind": "caveat",
+      "section": "Materials and Methods",
+      "quote": "Lux and Matula, by comparison, exclusively work on 2D images and employ a simpler target learned by two CNNs: one learning to distinguish foreground from background, and the other to predict watershed markers, which can be conceptualized as the foreground minus a uniformly thick boundary.",
+      "text": "Lux and Matula worked only in two dimensions."
+    },
+    {
+      "id": "connected",
+      "kind": "citation",
+      "section": "Materials and Methods",
+      "quote": "This has the advantage over simple thresholding that local extrema are more reliably detected, as they are then not only a function of absolute value, but also of local connectivity.",
+      "text": "Local connectivity improves extremum detection over absolute thresholds."
+    },
+    {
+      "id": "combine",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "Our approach combines the strengths of these two works, as we found that combining Euclidean-distance-based heatmap regression with morphological reconstruction for seed extraction and subsequent watershed flooding to be very powerful.",
+      "text": "The authors find distance regression, reconstruction and flooding effective together."
+    },
+    {
+      "id": "target",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "During training, we predict heatmaps generated by the Euclidean distance transform, with foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0.",
+      "text": "Each cell’s distance map spans −2 to 20 with background at −5."
+    },
+    {
+      "id": "loss",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "We use mean-squared error loss between predictions and targets.",
+      "text": "Training minimizes squared error on heatmaps."
+    },
+    {
+      "id": "discrete",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "By framing the segmentation task as a regression of re-scaled Euclidean distance transforms (EDT), we avoided many of the discretization issues found in standard segmentation methods.",
+      "text": "Rescaling and regressing EDT avoids discretization problems."
+    },
+    {
+      "id": "padding",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "Furthermore, we apply reflective padding to both the training images and their corresponding heatmap labels.",
+      "text": "Image and heatmap borders use reflection padding."
+    },
+    {
+      "id": "mask",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "During training, the loss is computed only for pixels within this region, excluding padded areas.",
+      "text": "The loss excludes padded pixels."
+    },
+    {
+      "id": "edge",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "This strategy improves segmentation performance near image boundaries.",
+      "text": "The padding strategy improves segmentation near edges."
+    },
+    {
+      "id": "bias",
+      "kind": "evidence",
+      "section": "Materials and Methods",
+      "quote": "We also employ a specific sampling strategy, as we observe that random sampling without regard to cell density or illumination variability biases the training distribution towards unrepresentative samples, a common shortcoming of many existing segmentation pipelines.",
+      "text": "Unrestricted random sampling favored unrepresentative crops.",
+      "shown_in": "none",
+      "design": "observation",
+      "system": "training crops"
+    },
+    {
+      "id": "sampling",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "To address this, we designed a dynamic crop sampling scheme that alternates between object-centered crops, random image locations, unusually bright background patches, and unusually dark foreground patches, enhancing generalizability and improving foreground-background separation.",
+      "text": "Alternating cell-centered, random and unusual brightness crops improves generalization and foreground separation."
+    },
+    {
+      "id": "extreme",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "Unusually bright background patches are identified before training by locating local maxima in the background within a neighborhood of an image crop size, and vice versa for the idiosyncratic foreground patches.",
+      "text": "Local extrema identify bright background and dark foreground regions."
+    },
+    {
+      "id": "validation",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "For validation, however, we retain object-centered crops to compute the loss, as this approach is efficient and performs reliably in practice, without requiring full-image inference.",
+      "text": "Cell-centered validation crops provide efficient, reliable loss estimates without full inference."
+    },
+    {
+      "id": "tune",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "After training is complete, we perform tiled inference on validation images and optimize five watershed postprocessing hyperparameters using Optuna [[45]]: cell prominence (h-value for hdome transform [[26]]), minimum cell confidence, background threshold, preliminary Gaussian smoothing, and simple thresholding.",
+      "text": "Optuna tunes five watershed parameters on validation volumes."
+    },
+    {
+      "id": "optuna",
+      "kind": "citation",
+      "section": "Training and Inference",
+      "quote": "postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.",
+      "text": "The authors use Optuna for validation-based postprocessing selection."
+    },
+    {
+      "id": "adaptive",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "Then, watershed flooding [[27]] is applied to the inverted heatmap using h-dome-derived seeds and the background threshold to control label propagation.",
+      "text": "Seeds and a background threshold control flooding of the inverted map."
+    },
+    {
+      "id": "dilation",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "Cell prominence defines the minimum value required for a cell to survive morphological reconstruction, which involves repeatedly dilating a marker image (created by subtracting the prominence value from the original image) while constrained by the original image as a mask.",
+      "text": "Prominence sets the offset for constrained marker dilation."
+    },
+    {
+      "id": "suppress",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "This pixel-connectivity-based process eliminates background variations smaller than the prominence threshold while preserving image peaks, since we threshold the output of morphological reconstruction with the cell prominence.",
+      "text": "Reconstruction suppresses small background differences and preserves peaks."
+    },
+    {
+      "id": "blur",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Materials and Methods",
+      "quote": "Optional Gaussian smoothing may be applied before this step to improve heatmap cohesion.",
+      "text": "Optional Gaussian smoothing can improve cohesion."
+    },
+    {
+      "id": "confidence",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "Finally, we threshold each cell obtained via this pipeline against a confidence threshold c.",
+      "text": "The final step thresholds each cell by confidence."
+    },
+    {
+      "id": "leak",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "This eliminates background noise and can prevent cells from “leaking” into other parts of the image.",
+      "text": "Confidence filtering removes noise and can limit leakage."
+    },
+    {
+      "id": "primary",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "morphological reconstruction is our primary choice due to its superior performance consistency across datasets",
+      "text": "Reconstruction gives more consistent performance than simple thresholds."
+    },
+    {
+      "id": "ablateSeed",
+      "kind": "evidence",
+      "section": "Materials and Methods",
+      "quote": "a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in the Supplementary Material.",
+      "text": "The authors report a supplementary comparison with and without reconstruction.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "alternative",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "the h-dome transform can be substituted by simple thresholding for seed detection.",
+      "text": "Thresholding can replace the h-dome seed detector."
+    },
+    {
+      "id": "parallel",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Materials and Methods",
+      "quote": "This substitution enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation.",
+      "text": "Substituting simple seeds enables parallel GPU inference with rainfall watershed."
+    },
+    {
+      "id": "fluctuate",
+      "kind": "caveat",
+      "section": "Materials and Methods",
+      "quote": "because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result",
+      "text": "The GPU variant fluctuates across datasets and is auxiliary."
+    },
+    {
+      "id": "base",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "Complementing this algorithmic choice is a neural network that remains highly competitive under various signal perturbations: U-vixLSTM [[28]].",
+      "text": "U-vixLSTM was competitive under signal perturbations."
+    },
+    {
+      "id": "multi",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "It represents the product of focused research into expressive sequence modeling using recurrent networks and a well-established multi-scale feature extraction via a Unet architecture [[29], [30], [31]].",
+      "text": "Prior work combines recurrent sequence modeling with multiscale U-Net features."
+    },
+    {
+      "id": "hybrid",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "This is part of a broader pattern currently emerging in computer vision, as we see models based on hybrid architectures, such as Segmamba or Segformer, increasingly outperform single-paradigm methods [[32], [33]].",
+      "text": "Hybrid architectures have increasingly surpassed single approaches."
+    },
+    {
+      "id": "textureGlobal",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "This is no coincidence, as CNNs and sequential networks tackle different aspects of visual feature extraction, such as texture identification or global coherence, respectively [[34], [35], [36]].",
+      "text": "CNNs capture texture and sequential networks model global coherence."
+    },
+    {
+      "id": "backbone",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "Penumbria uses U-VixLSTM [[28]] as its core architecture, which features a multi-stage Unet design with VisionLSTM at the bottleneck, combining the strengths of both more local feature extractors (CNNs) and global view modelers (xLSTM).",
+      "text": "U-VixLSTM puts a VisionLSTM bottleneck inside a multistage U-Net."
+    },
+    {
+      "id": "patch",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "the network generates patch embeddings with various convolutional kernel sizes",
+      "text": "Convolutional kernels of different sizes embed patches before VisionLSTM."
+    },
+    {
+      "id": "seq",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "At the bottleneck, the xLSTM processes the heavily compressed feature volume sequentially and bidirectionally, before passing it to the decoder.",
+      "text": "The bottleneck scans the compressed volume bidirectionally."
+    },
+    {
+      "id": "skip",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "This is combined with lateral UNet-style connections that concatenate the tensors from the previous decoder layer with appropriately shaped features from the encoder.",
+      "text": "Lateral connections concatenate encoder features with decoder tensors."
+    },
+    {
+      "id": "context",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "The U-vixLSTM architecture is central to this approach; placing xLSTM blocks at the bottleneck enables the model to capture the global context needed to filter out false positives effectively [[28]].",
+      "text": "Bottleneck xLSTM captures global context to filter false detections."
+    },
+    {
+      "id": "original",
+      "kind": "citation",
+      "section": "Core Architecture",
+      "quote": "The implementation of VisionLSTM for segmentation by [[28]] has so far received modest attention; however, both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]].",
+      "text": "The prior study reports better performance than plain U-Net or Segformer3d."
+    },
+    {
+      "id": "internal",
+      "kind": "evidence",
+      "section": "Core Architecture",
+      "quote": "our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]].",
+      "text": "The authors also report improvements over U-Net or Segformer3d in their experiments.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "better",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]].",
+      "text": "VisionLSTM improves segmentation across datasets over plain U-Net or Segformer3d."
+    },
+    {
+      "id": "platform",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "Furthermore, it is not confined to Linux-based environments such as Segmamba [[32]], an important consideration given that biologists often work with Windows machines.",
+      "text": "Unlike Segmamba the chosen implementation also works outside Linux."
+    },
+    {
+      "id": "linux",
+      "kind": "citation",
+      "section": "Core Architecture",
+      "quote": "Linux-based environments such as Segmamba [[32]]",
+      "text": "The cited Segmamba implementation is Linux-specific."
+    },
+    {
+      "id": "shapeLimit",
+      "kind": "caveat",
+      "section": "Core Architecture",
+      "quote": "it only allows isotropically shaped image volumes that are divisible by 32",
+      "text": "Inputs must be isotropic with sides divisible by 32."
+    },
+    {
+      "id": "rescale",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Data preprocessing",
+      "quote": "We selected our crop sizes and upscaling factors to balance two practical needs: meeting the U-vixLSTM’s 32-pixel divisibility rule and ensuring the accuracy of the distance transform (EDT) labels through integer scaling.",
+      "text": "Integer scaling accommodates the network and protects distance-label accuracy."
+    },
+    {
+      "id": "factors",
+      "kind": "evidence",
+      "section": "Data preprocessing",
+      "quote": "Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.",
+      "text": "Axial upsampling uses factors seven for Parhyale and five for Platy-CBG.",
+      "shown_in": "7 and 5",
+      "design": "observation",
+      "system": "preprocessed volumes"
+    },
+    {
+      "id": "prep",
+      "kind": "citation",
+      "section": "Data preprocessing",
+      "quote": "We generally follow the preprocessing strategy described in [[12]].",
+      "text": "The preprocessing follows the EmbedSeg strategy."
+    },
+    {
+      "id": "innovations",
+      "kind": "claim",
+      "type": "novel",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "we introduce two novel architectural contributions alongside a key modification.",
+      "text": "The authors introduce two new architectural modules and modify normalization."
+    },
+    {
+      "id": "replace",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "First, we replace BatchNorm with Filter Response Normalization (FRN) [[37], [38]].",
+      "text": "Filter Response Normalization replaces BatchNorm."
+    },
+    {
+      "id": "batch",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "The former needs larger batch sizes to yield stable estimates of mean and variance across features, which is infeasible for true three-dimensional processing.",
+      "text": "BatchNorm needs larger batches for stable feature statistics."
+    },
+    {
+      "id": "small",
+      "kind": "evidence",
+      "section": "Training and Inference",
+      "quote": "We use a batch size of one to ensure consistency across datasets and mitigate out-of-memory errors.",
+      "text": "Training uses one sample per batch to limit memory consumption.",
+      "shown_in": "batch size of one",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "threshold",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "FRN, by contrast, can normalize feature scales while keeping brightness cues intact and avoiding bias drift via threshold linear units.",
+      "text": "FRN retains intensity information and uses threshold linear units to avoid drift."
+    },
+    {
+      "id": "frnRef",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods [[38]].",
+      "text": "Prior FRN work supports stable small-batch normalization and brightness retention."
+    },
+    {
+      "id": "frnBenefit",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods [[38]].",
+      "text": "FRN stays stable and preserves EDT brightness information better than alternatives."
+    },
+    {
+      "id": "frnOthers",
+      "kind": "citation",
+      "section": "Core Architecture",
+      "quote": "it preserves absolute values (unlike InstanceNorm), does not become unstable at smaller batch sizes (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory requirements than GroupNorm [[48], [49]].",
+      "text": "The paper cites GroupNorm and InstanceNorm when comparing memory use and absolute values."
+    },
+    {
+      "id": "optimal",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "It represents the optimal normalization choice because it preserves absolute values (unlike InstanceNorm), does not become unstable at smaller batch sizes (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory requirements than GroupNorm [[48], [49]].",
+      "text": "FRN combines absolute intensity retention, small-batch stability and lower memory needs."
+    },
+    {
+      "id": "frnObs",
+      "kind": "evidence",
+      "section": "Core Architecture",
+      "quote": "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence.",
+      "text": "The authors observed fewer false positives especially when brightness signals cell presence.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "brightness-dependent datasets"
+    },
+    {
+      "id": "frnEffect",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence.",
+      "text": "FRN significantly reduces false detections on brightness-dependent data."
+    },
+    {
+      "id": "necessary",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Finally, we also found that replacing BatchNorm with Filter Response Normalization (FRN) was a practical necessity for 3D work.",
+      "text": "The authors found FRN necessary for practical 3D training."
+    },
+    {
+      "id": "zBasis",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "Its mathematical basis lies in the Zernike polynomials, which form an orthogonal basis on the unit disc (i.e., the microscope lens) [[39], [40]].",
+      "text": "Zernike polynomials form an orthogonal basis on the lens disc."
+    },
+    {
+      "id": "ball",
+      "kind": "citation",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "To adapt these traditionally 2D series for volumetric data, we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components [[41]].",
+      "text": "Fischer decomposition extends the polynomial representation to the unit ball."
+    },
+    {
+      "id": "phase",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Before the signal reaches the main network, the layer learns to apply a phase correction on the unit ball, built from a weighted combination of Zernike polynomials.",
+      "text": "The layer learns a weighted Zernike phase correction on the unit ball."
+    },
+    {
+      "id": "fourier",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Operating in the frequency domain, the layer applies a learned phase mask Φ to the Fourier-transformed input volume:",
+      "text": "The learned mask acts on the Fourier transform of the input."
+    },
+    {
+      "id": "synthetic",
+      "kind": "evidence",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "In this example, we demonstrate the effect of individual and summed Zernike coefficients on a synthetic cell.",
+      "text": "Figure 4 illustrates separate and combined coefficients on a synthetic cell.",
+      "shown_in": "Figure 4",
+      "design": "intervention",
+      "system": "synthetic cell"
+    },
+    {
+      "id": "flat",
+      "kind": "caveat",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "For clarity, we limit our illustration to two dimensions.",
+      "text": "The illustration uses two dimensions for clarity."
+    },
+    {
+      "id": "drop",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "During training, we randomly mask individual frequency components with probability p.",
+      "text": "Training randomly masks frequency components."
+    },
+    {
+      "id": "dc",
+      "kind": "citation",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "The DC component is always preserved to maintain stable global intensity scales, following established regularization techniques [[46], [47]].",
+      "text": "The DC component remains intact to stabilize overall intensity."
+    },
+    {
+      "id": "firstZ",
+      "kind": "claim",
+      "type": "novel",
+      "strength": "hedged",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "To our knowledge, this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline ([Figure 4](#fig4)).",
+      "text": "The authors know of no earlier learnable modular Zernike mask in a deep imaging pipeline."
+    },
+    {
+      "id": "modes",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "These low-order, primarily rotationally symmetric modes represent consistent distortions, such as defocus and spherical aberration.",
+      "text": "Low-order modes model persistent defocus and spherical aberration."
+    },
+    {
+      "id": "choice",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy.",
+      "text": "Optimizing only modes 3, 4 and 12 gave the most consistent improvements."
+    },
+    {
+      "id": "noise",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "higher-order polynomials tend to pick up on stochastic noise",
+      "text": "Higher orders tend to fit random noise."
+    },
+    {
+      "id": "ring",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "including j=24 can introduce artificial ringing artifacts in the background.",
+      "text": "Including mode 24 can create background ringing."
+    },
+    {
+      "id": "fixed",
+      "kind": "caveat",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "These results were achieved by focusing on the fundamental optical properties defined by the j∈{3,4,12} Zernike moments.",
+      "text": "The reported gains use only indices 3, 4 and 12."
+    },
+    {
+      "id": "zLow",
+      "kind": "evidence",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons",
+      "text": "Adding the Zernike layer yields a 0.11% gain for zebrafish.",
+      "shown_in": "Table 3",
+      "design": "intervention",
+      "system": "Zebrafish confocal"
+    },
+    {
+      "id": "zHigh",
+      "kind": "evidence",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "to +1.45% in Parhyale.",
+      "text": "The Parhyale gain reaches 1.45%.",
+      "shown_in": "Table 3",
+      "design": "intervention",
+      "system": "Parhyale"
+    },
+    {
+      "id": "zTable",
+      "kind": "evidence",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Evaluation of stability and performance of the Zernike phase layer with moments j∈{3,4,12} compared to the baseline architecture.",
+      "text": "Table 3 compares stability and performance with the baseline for the selected modes.",
+      "shown_in": "Table 3",
+      "design": "intervention",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "gain",
+      "kind": "claim",
+      "type": "general",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "an ablation analysis demonstrated small but consistent performance gains across different imaging conditions",
+      "text": "Ablation shows small consistent improvements across imaging conditions."
+    },
+    {
+      "id": "stable",
+      "kind": "claim",
+      "type": "general",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "The layer also generally stabilizes performance across data folds",
+      "text": "The layer generally improves stability across folds."
+    },
+    {
+      "id": "except",
+      "kind": "caveat",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "except for the Mouse Skull dataset.",
+      "text": "Mouse Skull is the exception to improved stability."
+    },
+    {
+      "id": "sequential",
+      "kind": "caveat",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Note that the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer.",
+      "text": "The optical ablation uses vanilla U-vixLSTM while the SGG ablation includes the optical layer."
+    },
+    {
+      "id": "correct",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "the inclusion of a Global Zernike Layer at the input stage provides a learnable correction for optical aberrations",
+      "text": "The authors say the input layer corrects optical aberrations."
+    },
+    {
+      "id": "caps",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "This borrows the routing mechanism from Hinton’s Capsule Networks [[42]], but transfers it from a semantic context, where capsules establish agreement between object-part relationships, to a geometric one, where agreement is sought between the same spatial location observed at different scales.",
+      "text": "Capsule routing originally sought agreement between parts and wholes."
+    },
+    {
+      "id": "geometric",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "While the original formulation focuses on semantic relationships between object parts, we repurpose it for geometric concordance by seeking agreement between identical spatial locations across different frequencies.",
+      "text": "SGG checks agreement at the same location across sampling frequencies."
+    },
+    {
+      "id": "bank",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "To provide the diverse perspectives required for this concordance, we use a bank of parallel convolutions to sample features at fixed grid locations.",
+      "text": "Parallel convolutions sample fixed grid positions."
+    },
+    {
+      "id": "stride",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "These scales use increasing strides for coarser grid sampling and increasing dilation rates to expand the effective receptive field.",
+      "text": "Increasing stride coarsens the grid and dilation expands the receptive field."
+    },
+    {
+      "id": "route",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Routers iteratively weave small-scale information into coarser visual features.",
+      "text": "Routers iteratively integrate fine information into coarser features."
+    },
+    {
+      "id": "fusion",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Subsequently, feature maps are projected to the lowest resolution and fused in a linear layer.",
+      "text": "The maps are projected to the coarsest scale and linearly fused."
+    },
+    {
+      "id": "agreement",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "A detection is only confident if evidence remains consistent across multiple scales simultaneously.",
+      "text": "Confidence requires simultaneous support at several scales."
+    },
+    {
+      "id": "direct",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Crucially, this layer is directly fed to the xLSTM bottleneck alongside the longer Unet encoder path, exploiting the module’s high spatial expressivity.",
+      "text": "The xLSTM receives SGG features alongside the long encoder path."
+    },
+    {
+      "id": "spatial",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "The Scaled Grid Geocaps (SGG) layer provides the xLSTM bottleneck with high-fidelity spatial information that standard encoder paths often lose.",
+      "text": "SGG supplies spatial information often lost along the encoder path."
+    },
+    {
+      "id": "distill",
+      "kind": "citation",
+      "section": "Design choices for Penumbria",
+      "quote": "To stabilize the induced latent representation, we regularize the xLSTM input via localized feature distillation, which is loosely similar to teacher-student feature map distillation proposed by [[43]], except it provides individual shape hints.",
+      "text": "The authors relate local regularization to teacher-student feature distillation."
+    },
+    {
+      "id": "imprint",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Concretely, this entails occasionally choosing a random cell during a training pass and relaying an “imprint” of its heatmap label directly to the xLSTM.",
+      "text": "A random cell’s target heatmap sometimes enters the xLSTM directly."
+    },
+    {
+      "id": "hintRate",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "By providing sparse shape hints via a shallow MLP to random cells during 20% of training, we leverage the spatially anchored nature of the SGG layer to enforce bottleneck consistency.",
+      "text": "A shallow MLP provides sparse shape hints during 20% of training."
+    },
+    {
+      "id": "hints",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Analogically, this can be thought of as a visual “afterimage” one sees after staring at an object for a long time and closing one’s eyes, driving the xLSTM to organize its representations in a spatially meaningful and coherent way, since the injected label is itself spatially coherent.",
+      "text": "The coherent label encourages spatial organization of the latent representation."
+    },
+    {
+      "id": "risk",
+      "kind": "caveat",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "To stabilize these representations and prevent performance drops on specific morphologies such as the Parhyale dataset, we also apply localized feature distillation.",
+      "text": "Unregularized representations risk performance losses on morphologies such as Parhyale."
+    },
+    {
+      "id": "coherent",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Secondly, we could extend the concept of capsule networks [[42]] from Gestalt-like perceptual hierarchy concordance to a geometric context, where recursively aligning coarse-to-fine grid structures on regularly sampled frequencies improves spatial coherence when regularized by local feature distillation in the form of occasionally injected label hints.",
+      "text": "Aligning scales with occasional local hints improves spatial coherence."
+    },
+    {
+      "id": "split",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "This forced agreement promotes global coherence in the final heatmap output, effectively reducing split errors in large or elongated structures.",
+      "text": "Agreement reduces splitting of large or elongated objects."
+    },
+    {
+      "id": "broad",
+      "kind": "assumption",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "This design specifically addresses cases where cells are larger than the image crops fed into the network, such as in the Mouse Skull dataset, where the model requires a broad spatial context to maintain structural integrity.",
+      "text": "Mouse Skull includes cells larger than the crops and requires broad context."
+    },
+    {
+      "id": "mouseBoost",
+      "kind": "evidence",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "text": "SGG plus regularization raises Mouse Skull performance by 15%.",
+      "shown_in": "15%",
+      "design": "intervention",
+      "system": "Mouse Skull"
+    },
+    {
+      "id": "others",
+      "kind": "evidence",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "results for all other datasets remained within a noise margin of 0.5%.",
+      "text": "Results elsewhere stay within a 0.5% noise margin.",
+      "shown_in": "0.5%",
+      "design": "intervention",
+      "system": "Parhyale, Platy-CBG and Zebrafish"
+    },
+    {
+      "id": "noTable",
+      "kind": "caveat",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "While we do not provide a formal improvement table for this tuning",
+      "text": "The authors give no formal table for this tuning."
+    },
+    {
+      "id": "joint",
+      "kind": "caveat",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "text": "The reported gain concerns SGG together with its regularization."
+    },
+    {
+      "id": "large",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s effective receptive field (Online Methods).",
+      "text": "The authors say the ablation demonstrates SGG preserves coherent shapes beyond the receptive field."
+    },
+    {
+      "id": "remedy",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier.",
+      "text": "The authors say SGG addresses the Mouse Skull exception."
+    },
+    {
+      "id": "data",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Data preprocessing",
+      "quote": "our own dataset of seven labeled image cubes",
+      "text": "The authors incorporate seven labeled confocal cubes of zebrafish neurons."
+    },
+    {
+      "id": "neurons",
+      "kind": "evidence",
+      "section": "Data preprocessing",
+      "quote": "zebrafish neurons (N = 1,543)",
+      "text": "The authors count 1,543 zebrafish neurons.",
+      "shown_in": "1,543",
+      "design": "observation",
+      "system": "Zebrafish confocal"
+    },
+    {
+      "id": "volumes",
+      "kind": "evidence",
+      "section": "Data preprocessing",
+      "quote": "seven labeled image cubes from zebrafish neurons",
+      "text": "The confocal dataset contains seven labeled cubes.",
+      "shown_in": "seven labeled image cubes",
+      "design": "observation",
+      "system": "Zebrafish confocal"
+    },
+    {
+      "id": "available",
+      "kind": "evidence",
+      "section": "Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "text": "Data availability lists six annotated zebrafish images.",
+      "shown_in": "6 annotated images",
+      "design": "observation",
+      "system": "Zebrafish confocal"
+    },
+    {
+      "id": "utility",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Data availability",
+      "quote": "Good for benchmarking and training models.",
+      "text": "The images are presented as suitable for benchmarking and training."
+    },
+    {
+      "id": "tested",
+      "kind": "evidence",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset [[44]] and our own dataset of confocal Zebrafish neurons.",
+      "text": "The authors benchmarked their model on their own confocal data.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "Zebrafish confocal"
+    },
+    {
+      "id": "fit",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "We train the network using the SGD optimizer with a learning rate of 1e-4 and a momentum of 0.9.",
+      "text": "A stochastic gradient optimizer uses a learning rate of 0.0001 and momentum of 0.9."
+    },
+    {
+      "id": "stop",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.",
+      "text": "Training allows 120,000 iterations with early stopping and 300 tuning iterations."
+    },
+    {
+      "id": "tiles",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "During inference, we use a sliding-window approach with overlapping tiles to mitigate boundary effects.",
+      "text": "Overlapping inference windows reduce edge effects."
+    },
+    {
+      "id": "feather",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "Furthermore, we employ Euclidean-distance-weighted feathering to prevent intensity jumps and ensure a seamless transition between tiles.",
+      "text": "Distance-weighted blending prevents abrupt intensity changes between tiles."
+    },
+    {
+      "id": "step",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "A sliding-window step size of half the predicted cube works best.",
+      "text": "A half-cube sliding step works best."
+    },
+    {
+      "id": "reflect",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "Images are padded to a shape that is divisible by this tiling, using reflective padding to enhance realism.",
+      "text": "Reflection extends images to multiples of the tiling size."
+    },
+    {
+      "id": "augment",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "We use eight-fold test-time augmentation (TTA) in 3D by rotating the image crop axially and radially and averaging predictions.",
+      "text": "Inference averages eight rotated predictions."
+    },
+    {
+      "id": "dark",
+      "kind": "caveat",
+      "section": "Training and Inference",
+      "quote": "To save time, TTA is forgone on clear background patches (i.e., when all voxels belong to the darkest percentile of the neural output range).",
+      "text": "Very dark background patches skip augmentation to save time."
+    },
+    {
+      "id": "resize",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "Before performing Optuna tuning on morphological postprocessing parameters for watershed seeding, the predicted heatmaps are resampled to their original resolution using bicubic interpolation.",
+      "text": "Heatmaps return to native resolution before watershed tuning."
+    },
+    {
+      "id": "hardware",
+      "kind": "evidence",
+      "section": "Training and Inference",
+      "quote": "We trained Penumbria with mixed precision on both the MPCDF Raven cluster (A100s) and a local RTX 4090",
+      "text": "Mixed-precision training ran on Raven A100s and a desktop RTX 4090.",
+      "shown_in": "none",
+      "design": "observation",
+      "system": "MPCDF Raven and local workstation"
+    },
+    {
+      "id": "memory",
+      "kind": "caveat",
+      "section": "Training and Inference",
+      "quote": "GPU memory requirements depend on configuration and dataset",
+      "text": "GPU memory needs vary with configuration and dataset."
+    },
+    {
+      "id": "releaseCount",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes",
+      "text": "The released dataset spans seven volumes."
+    },
+    {
+      "id": "metricRange",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Mean average precision (TP / (TP+FP+FN)) over IoU-thresholds 0.1 - 0.9 for Penumbria, StarDist-3D, and Cellpose-SAM.",
+      "text": "Table 2 averages MaP from IoU 0.1 to 0.9.",
+      "shown_in": "Table 2",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "baseline",
+      "kind": "citation",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "To evaluate Penumbria, we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]].",
+      "text": "CellPose-SAM and StarDist-3D are the established comparison methods."
+    },
+    {
+      "id": "equal",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Training and Inference",
+      "quote": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "text": "Penumbria and the baselines share validation and test folds."
+    },
+    {
+      "id": "platyZero",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "We therefore report Cellpose-SAM zero-shot performance.",
+      "text": "The authors report zero-shot Cellpose-SAM scores on Platy-CBG.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "Platy-CBG"
+    },
+    {
+      "id": "contextShape",
+      "kind": "caveat",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "a dataset whose relatively regular nuclear shapes align well with StarDist-3D’s star-convex shape prior.",
+      "text": "The relatively regular Parhyale nuclei favor the StarDist prior."
+    },
+    {
+      "id": "match",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "with complementary profiles: StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements",
+      "text": "The low and high overlap rankings compensate on Parhyale."
+    },
+    {
+      "id": "lowPar",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "StarDist-3D leads at lower IoU thresholds",
+      "text": "StarDist-3D scores higher at lower Parhyale thresholds.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "Parhyale"
+    },
+    {
+      "id": "mouseFlat",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "with minimal decline across the 0.1-0.6 IoU range.",
+      "text": "The Mouse Skull scores decline little up to IoU 0.6.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "Mouse Skull"
+    },
+    {
+      "id": "lowStats",
+      "kind": "evidence",
+      "section": "Discussion",
+      "quote": "high scores at lower IoU thresholds.",
+      "text": "The authors report high scores at loose overlap thresholds.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "largeView",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Parhyale and Mouse Skull include an axial view for better inspection.",
+      "text": "Figure 3 also shows axial views for Mouse Skull and Parhyale."
+    },
+    {
+      "id": "noiseTest",
+      "kind": "evidence",
+      "section": "Discussion",
+      "quote": "including j=24 can introduce artificial ringing artifacts in the background.",
+      "text": "The paper reports possible artificial background ringing with mode 24.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "Zernike phase layer"
+    },
+    {
+      "id": "optimalTest",
+      "kind": "evidence",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy.",
+      "text": "The authors found the restricted mode set gave the most consistent gains.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "four 3D benchmark datasets"
+    },
+    {
+      "id": "regular",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Here, the SGG layer also introduces recursively aligned multi-scale features sampled at fixed frequencies, which are regularized by a local feature distillation block that occasionally provides local hints for cells, making the representations entering the xLSTM more spatially coherent.",
+      "text": "Figure 1 places regularized multiscale SGG features at the bottleneck."
+    },
+    {
+      "id": "input",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "The input, an image cube with a sidelength of 128 and 1 color channel in this example, is first passed to the Zernike phase layer that includes spectral dropout, followed by successive downsampling and Filter Response Normalization with threshold linear units as activation functions.",
+      "text": "Figure 1 shows phase preprocessing, spectral dropout, downsampling and FRN."
+    },
+    {
+      "id": "diagram",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Illustration of the modified U-vixLSTM architecture with Zernike phase layer and Scaled Grid Geocaps (SGG).",
+      "text": "Figure 1 shows the two added modules on the modified backbone."
+    },
+    {
+      "id": "volumeRule",
+      "kind": "caveat",
+      "section": "Data preprocessing",
+      "quote": "meeting the U-vixLSTM’s 32-pixel divisibility rule and ensuring the accuracy of the distance transform (EDT) labels through integer scaling.",
+      "text": "Crop sizes must respect 32-pixel divisibility and integer distance scaling."
+    },
+    {
+      "id": "crop",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Data preprocessing",
+      "quote": "We use the following bicubic upsampling factors and image crop sizes for the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively: [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1], [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].",
+      "text": "The first three datasets use 128-cube crops and zebrafish uses 64-cube crops."
+    },
+    {
+      "id": "clip",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Data preprocessing",
+      "quote": "All large images from which object crops are sampled are clipped between the 1st and 99.9th percentiles, then normalized to the [0, 1] range.",
+      "text": "Large images are percentile clipped and scaled to the unit interval."
+    },
+    {
+      "id": "config",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Core Architecture",
+      "quote": "We largely retain this architecture but augment it by replacing BatchNorm with Filter Response Normalization (FRN), and adding the Zernike phase layer on top of a Scaled GeoCaps (SGG) layer.",
+      "text": "The retained backbone gains FRN, Zernike preprocessing and SGG."
+    },
+    {
+      "id": "oneChange",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "we introduced one key modification and two architectural innovations.",
+      "text": "The authors distinguish a single modification from the two innovations."
+    },
+    {
+      "id": "trial",
+      "kind": "caveat",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "We conducted baseline comparisons on four 3D datasets selected to capture the diversity of challenges in 3D segmentation.",
+      "text": "The benchmarks cover four selected 3D datasets."
+    },
+    {
+      "id": "conditions",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "where training data are available, and high morphological fidelity is critical.",
+      "text": "The conclusion targets applications with available training data and high shape-fidelity needs."
+    },
+    {
+      "id": "regularShape",
+      "kind": "assumption",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "a dataset whose relatively regular nuclear shapes align well with StarDist-3D’s star-convex shape prior.",
+      "text": "The relatively regular nuclei on Parhyale fit the star-convex assumption."
+    },
+    {
+      "id": "coarse",
+      "kind": "evidence",
+      "section": "Consistent performance gains across datasets and IoU thresholds",
+      "quote": "Penumbria maintains higher scores at stringent overlap requirements",
+      "text": "The Platy-CBG curves separate at strict overlap.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "Platy-CBG"
+    },
+    {
+      "id": "distortion",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain, acting as a physical pre-processor that standardizes volumes before they enter the main segmentation backbone.",
+      "text": "The phase layer serves as a physical correction before the segmentation backbone."
+    },
+    {
+      "id": "standardize",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Design choices for Penumbria",
+      "quote": "Secondly, we develop a Global Zernike Layer situated at the input stage to account for optical variability across different microscopes.",
+      "text": "The layer operates at the input to address variation between microscopes."
+    }
+  ],
+  "links": [
+    {
+      "source": "leading",
+      "target": "title",
+      "type": "supports",
+      "warrant": "The advance claimed for biomedical volumes is accuracy under varied conditions."
+    },
+    {
+      "source": "distance",
+      "target": "title",
+      "type": "supports",
+      "warrant": "The regression output defines the segmentation framework."
+    },
+    {
+      "source": "distance",
+      "target": "free",
+      "type": "supports",
+      "warrant": "The distance map allows instances to grow from local extrema."
+    },
+    {
+      "source": "distance",
+      "target": "gpu",
+      "type": "supports",
+      "warrant": "The regressed heatmap can feed the GPU watershed variant."
+    },
+    {
+      "source": "free",
+      "target": "leading",
+      "type": "supports",
+      "warrant": "Flexible reconstruction accommodates the varied morphologies in the benchmarks."
+    },
+    {
+      "source": "arch",
+      "target": "title",
+      "type": "supports",
+      "warrant": "These operations provide the framework with local and global 3D information."
+    },
+    {
+      "source": "optics",
+      "target": "title",
+      "type": "supports",
+      "warrant": "Optical correction addresses variability in microscope images."
+    },
+    {
+      "source": "grid",
+      "target": "title",
+      "type": "supports",
+      "warrant": "The extra module checks spatial consistency at different scales."
+    },
+    {
+      "source": "wins",
+      "target": "leading",
+      "type": "supports",
+      "warrant": "The two established methods provide the accuracy comparisons across the four datasets."
+    },
+    {
+      "source": "peak",
+      "target": "leading",
+      "type": "supports",
+      "warrant": "The maximum margin measures the size of the advantage."
+    },
+    {
+      "source": "boundary",
+      "target": "versatile",
+      "type": "supports",
+      "warrant": "Precise contours support the more demanding uses identified in the discussion."
+    },
+    {
+      "source": "dense",
+      "target": "title",
+      "type": "supports",
+      "warrant": "The conclusion identifies a practical application in dense tissue."
+    },
+    {
+      "source": "challenges",
+      "target": "gap",
+      "type": "supports",
+      "warrant": "These constraints compound noise and variation in cell shape."
+    },
+    {
+      "source": "learn",
+      "target": "gap",
+      "type": "supports",
+      "warrant": "Neural networks have partly addressed the segmentation problem."
+    },
+    {
+      "source": "transfer",
+      "target": "custom",
+      "type": "supports",
+      "warrant": "Pretraining is the usual starting point in conventional imaging."
+    },
+    {
+      "source": "shift",
+      "target": "custom",
+      "type": "supports",
+      "warrant": "Microscopy features may transfer poorly between instruments and modalities."
+    },
+    {
+      "source": "custom",
+      "target": "gap",
+      "type": "supports",
+      "warrant": "Custom training increases reliance on scarce annotations."
+    },
+    {
+      "source": "proposal",
+      "target": "depend",
+      "type": "supports",
+      "warrant": "Proposal refinement starts from predicted regions."
+    },
+    {
+      "source": "depend",
+      "target": "proposalFree",
+      "type": "supports",
+      "warrant": "Irrecoverable errors motivate avoiding the proposal step."
+    },
+    {
+      "source": "efficiency",
+      "target": "proposalFree",
+      "type": "supports",
+      "warrant": "Removing proposals also avoids sequential box evaluation."
+    },
+    {
+      "source": "flow",
+      "target": "proposalFree",
+      "type": "supports",
+      "warrant": "Flow integration exemplifies proposal-free reconstruction."
+    },
+    {
+      "source": "flow",
+      "target": "axial",
+      "type": "supports",
+      "warrant": "Cellpose forms shapes from flows originally designed for 2D."
+    },
+    {
+      "source": "embed",
+      "target": "proposalFree",
+      "type": "supports",
+      "warrant": "Clustering provides another way to recover objects."
+    },
+    {
+      "source": "watershed",
+      "target": "proposalFree",
+      "type": "supports",
+      "warrant": "Flooding separates instances without region proposals."
+    },
+    {
+      "source": "watershed",
+      "target": "combine",
+      "type": "supports",
+      "warrant": "This combination has precedent for crowded samples."
+    },
+    {
+      "source": "radial",
+      "target": "prior",
+      "type": "supports",
+      "warrant": "The ray representation constrains possible shapes."
+    },
+    {
+      "source": "radial",
+      "target": "resolution",
+      "type": "supports",
+      "warrant": "Multiple ray distances must be predicted at each voxel."
+    },
+    {
+      "source": "prior",
+      "target": "eccentric",
+      "type": "supports",
+      "warrant": "Star-convex shapes constrain how well irregular objects can be fitted."
+    },
+    {
+      "source": "sam",
+      "target": "axial",
+      "type": "supports",
+      "warrant": "The authors acknowledge the benefit of extensive 2D pretraining."
+    },
+    {
+      "source": "native",
+      "target": "axial",
+      "type": "supports",
+      "warrant": "The authors identify the missing volumetric context as a limitation."
+    },
+    {
+      "source": "intro",
+      "target": "peak",
+      "type": "supports",
+      "warrant": "The reported maximum applies to the model trained from scratch."
+    },
+    {
+      "source": "scope",
+      "target": "leading",
+      "type": "supports",
+      "warrant": "Fidelity under different conditions is the stated general-purpose capability."
+    },
+    {
+      "source": "scope",
+      "target": "dense",
+      "type": "supports",
+      "warrant": "The authors describe robustness to difficult microscopy samples."
+    },
+    {
+      "source": "diverse",
+      "target": "scope",
+      "type": "supports",
+      "warrant": "These challenges define the range over which fidelity was evaluated."
+    },
+    {
+      "source": "diverse",
+      "target": "wins",
+      "type": "supports",
+      "warrant": "The four comparisons span distinct segmentation challenges."
+    },
+    {
+      "source": "diverse",
+      "target": "dense",
+      "type": "supports",
+      "warrant": "The authors include densely packed cells among the challenges."
+    },
+    {
+      "source": "sets",
+      "target": "diverse",
+      "type": "supports",
+      "warrant": "Table 1 groups imaging modalities and specimen challenges."
+    },
+    {
+      "source": "sources",
+      "target": "diverse",
+      "type": "supports",
+      "warrant": "Platynereis and Mouse Skull supply two of the test settings."
+    },
+    {
+      "source": "parSource",
+      "target": "diverse",
+      "type": "supports",
+      "warrant": "The two other samples extend the mix of cell types."
+    },
+    {
+      "source": "mimic",
+      "target": "diverse",
+      "type": "qualifies"
+    },
+    {
+      "source": "runs",
+      "target": "most",
+      "type": "supports",
+      "warrant": "Common folds and repeated runs form the basis of the comparisons."
+    },
+    {
+      "source": "folds",
+      "target": "most",
+      "type": "supports",
+      "warrant": "Repetition varies the held-out data."
+    },
+    {
+      "source": "recommended",
+      "target": "most",
+      "type": "qualifies"
+    },
+    {
+      "source": "metrics",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The comparison uses a common range of overlap requirements."
+    },
+    {
+      "source": "metricDef",
+      "target": "metrics",
+      "type": "supports",
+      "warrant": "This score penalizes both missed and spurious detections."
+    },
+    {
+      "source": "curve",
+      "target": "metrics",
+      "type": "supports",
+      "warrant": "The curves show how scores depend on overlap."
+    },
+    {
+      "source": "curve",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The curves include the zero-shot comparison on Platy-CBG."
+    },
+    {
+      "source": "curve",
+      "target": "detect",
+      "type": "supports",
+      "warrant": "The low-threshold end measures initial detection."
+    },
+    {
+      "source": "curve",
+      "target": "strict",
+      "type": "supports",
+      "warrant": "The high-threshold end tests how accurately masks overlap."
+    },
+    {
+      "source": "variation",
+      "target": "metrics",
+      "type": "supports",
+      "warrant": "The bands describe image-to-image variability at each threshold."
+    },
+    {
+      "source": "leadDef",
+      "target": "peak",
+      "type": "supports",
+      "warrant": "The runner-up is identified by averaging over thresholds."
+    },
+    {
+      "source": "ratioDef",
+      "target": "consistent",
+      "type": "supports",
+      "warrant": "The ratio measures how much performance survives stricter overlap criteria."
+    },
+    {
+      "source": "ratio",
+      "target": "consistent",
+      "type": "supports",
+      "warrant": "The table compares relative score retention for the three methods."
+    },
+    {
+      "source": "consistent",
+      "target": "strict",
+      "type": "supports",
+      "warrant": "Retaining more of the low-threshold score indicates better performance under strict overlap."
+    },
+    {
+      "source": "consistent",
+      "target": "scope",
+      "type": "supports",
+      "warrant": "The authors use retention as a measure of consistency."
+    },
+    {
+      "source": "most",
+      "target": "summary",
+      "type": "supports",
+      "warrant": "These comparisons yield the overall ranking."
+    },
+    {
+      "source": "most",
+      "target": "intro",
+      "type": "supports",
+      "warrant": "The individual benchmarks supply the comparison summarized in the introduction."
+    },
+    {
+      "source": "summary",
+      "target": "wins",
+      "type": "supports",
+      "warrant": "The discussion summarizes the ranking across datasets."
+    },
+    {
+      "source": "summary",
+      "target": "advantage",
+      "type": "supports",
+      "warrant": "The benchmarks compare the native volumetric approach with both alternatives."
+    },
+    {
+      "source": "summary",
+      "target": "scope",
+      "type": "supports",
+      "warrant": "The gains span several difficult imaging settings."
+    },
+    {
+      "source": "mouse",
+      "target": "most",
+      "type": "supports",
+      "warrant": "Mouse Skull gives the largest margin."
+    },
+    {
+      "source": "mouse",
+      "target": "intro",
+      "type": "supports",
+      "warrant": "The Mouse Skull margin rounds to the reported maximum."
+    },
+    {
+      "source": "mouse",
+      "target": "detect",
+      "type": "supports",
+      "warrant": "Scores remain high from IoU 0.1 through 0.6."
+    },
+    {
+      "source": "mouseP",
+      "target": "mouse",
+      "type": "supports",
+      "warrant": "The leading mean and reported margin come from the Mouse Skull comparison."
+    },
+    {
+      "source": "mouseGap",
+      "target": "mouse",
+      "type": "supports",
+      "warrant": "The reported difference measures the advantage over Cellpose-SAM."
+    },
+    {
+      "source": "mouseS",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The StarDist mean falls below Penumbria’s Mouse Skull mean."
+    },
+    {
+      "source": "mouseS",
+      "target": "mouse",
+      "type": "supports",
+      "warrant": "The smaller StarDist score places Cellpose-SAM second."
+    },
+    {
+      "source": "tie",
+      "target": "summary",
+      "type": "supports",
+      "warrant": "The equal means account for the one matched dataset."
+    },
+    {
+      "source": "tie",
+      "target": "parFirst",
+      "type": "supports",
+      "warrant": "Equal mean scores establish the reported match."
+    },
+    {
+      "source": "parMean",
+      "target": "tie",
+      "type": "supports",
+      "warrant": "The two leading threshold averages coincide."
+    },
+    {
+      "source": "parMean",
+      "target": "parWin",
+      "type": "supports",
+      "warrant": "Both leading methods average 0.443 against Cellpose’s 0.324."
+    },
+    {
+      "source": "parLow",
+      "target": "tie",
+      "type": "qualifies"
+    },
+    {
+      "source": "parHigh",
+      "target": "strict",
+      "type": "supports",
+      "warrant": "The high-overlap part of the curve shows retention at stricter thresholds."
+    },
+    {
+      "source": "parHigh",
+      "target": "match",
+      "type": "supports",
+      "warrant": "The stricter thresholds offset StarDist’s early lead."
+    },
+    {
+      "source": "parC",
+      "target": "parWin",
+      "type": "supports",
+      "warrant": "The Cellpose mean is below the tied leaders."
+    },
+    {
+      "source": "parWin",
+      "target": "summary",
+      "type": "supports",
+      "warrant": "Penumbria still beats Cellpose on the tied dataset."
+    },
+    {
+      "source": "platy",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The Platy mean favors Penumbria."
+    },
+    {
+      "source": "platy",
+      "target": "strict",
+      "type": "supports",
+      "warrant": "The gap opens at high overlap."
+    },
+    {
+      "source": "platyLow",
+      "target": "platy",
+      "type": "supports",
+      "warrant": "The lower end contributes little to the difference."
+    },
+    {
+      "source": "platyHigh",
+      "target": "platy",
+      "type": "supports",
+      "warrant": "The strict-overlap separation accounts for the mean lead."
+    },
+    {
+      "source": "tuning",
+      "target": "most",
+      "type": "supports",
+      "warrant": "Cellpose also performed poorly in the fine-tuning runs."
+    },
+    {
+      "source": "texture",
+      "target": "tuning",
+      "type": "supports",
+      "warrant": "Background detections increase the false-positive count."
+    },
+    {
+      "source": "texture",
+      "target": "version",
+      "type": "supports",
+      "warrant": "The fine-tuning failure occurred with the SAM release."
+    },
+    {
+      "source": "replicate",
+      "target": "version",
+      "type": "supports",
+      "warrant": "Replication shows that the behavior persisted across machines."
+    },
+    {
+      "source": "replicate",
+      "target": "tuning",
+      "type": "supports",
+      "warrant": "Several machines yielded the same failure."
+    },
+    {
+      "source": "older",
+      "target": "version",
+      "type": "supports",
+      "warrant": "The earlier release avoided the observed texture problem."
+    },
+    {
+      "source": "zero",
+      "target": "most",
+      "type": "qualifies"
+    },
+    {
+      "source": "zero",
+      "target": "wins",
+      "type": "qualifies"
+    },
+    {
+      "source": "failure",
+      "target": "most",
+      "type": "attacks",
+      "answered_by": [
+        "replicate",
+        "older",
+        "version",
+        "zero"
+      ]
+    },
+    {
+      "source": "fish",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The confocal comparison also favors Penumbria."
+    },
+    {
+      "source": "fish",
+      "target": "dense",
+      "type": "supports",
+      "warrant": "The method performs well on tightly packed neurons."
+    },
+    {
+      "source": "fishMean",
+      "target": "fish",
+      "type": "supports",
+      "warrant": "The threshold-averaged margin gives the size of the lead."
+    },
+    {
+      "source": "cross",
+      "target": "explain",
+      "type": "supports",
+      "warrant": "The baseline rankings change with required precision."
+    },
+    {
+      "source": "fishCurve",
+      "target": "cross",
+      "type": "supports",
+      "warrant": "The two ranges favor different baselines."
+    },
+    {
+      "source": "detect",
+      "target": "versatile",
+      "type": "supports",
+      "warrant": "Initial detection supports counting."
+    },
+    {
+      "source": "strict",
+      "target": "boundary",
+      "type": "supports",
+      "warrant": "Retaining detections at high IoU requires close agreement with cell contours."
+    },
+    {
+      "source": "strict",
+      "target": "scope",
+      "type": "supports",
+      "warrant": "Stringent overlaps test shape fidelity."
+    },
+    {
+      "source": "pixel",
+      "target": "boundary",
+      "type": "supports",
+      "warrant": "The paper interprets high-overlap scores as a test of contours."
+    },
+    {
+      "source": "visual",
+      "target": "boundary",
+      "type": "supports",
+      "warrant": "The visual comparison places predicted shapes alongside reference masks."
+    },
+    {
+      "source": "planes",
+      "target": "boundary",
+      "type": "qualifies"
+    },
+    {
+      "source": "versatile",
+      "target": "uses",
+      "type": "supports",
+      "warrant": "The authors extend shape fidelity to analyses that need precise cell outlines."
+    },
+    {
+      "source": "versatile",
+      "target": "dense",
+      "type": "supports",
+      "warrant": "The two kinds of analysis motivate using one tool for dense samples."
+    },
+    {
+      "source": "versatile",
+      "target": "relevant",
+      "type": "supports",
+      "warrant": "The authors identify biomedical applications that demand precise contours."
+    },
+    {
+      "source": "training",
+      "target": "relevant",
+      "type": "qualifies"
+    },
+    {
+      "source": "training",
+      "target": "leading",
+      "type": "qualifies"
+    },
+    {
+      "source": "training",
+      "target": "easy",
+      "type": "qualifies"
+    },
+    {
+      "source": "explain",
+      "target": "advantage",
+      "type": "supports",
+      "warrant": "They interpret the ranking in terms of native 3D context and shape flexibility."
+    },
+    {
+      "source": "axial",
+      "target": "explain",
+      "type": "supports",
+      "warrant": "The authors identify loss of axial coherence as a disadvantage of integrating 2D results."
+    },
+    {
+      "source": "vit",
+      "target": "axial",
+      "type": "supports",
+      "warrant": "Computational demands constrain the use of volumetric transformers."
+    },
+    {
+      "source": "cost",
+      "target": "resolution",
+      "type": "supports",
+      "warrant": "The authors say the radial output forces a coarser image."
+    },
+    {
+      "source": "resolution",
+      "target": "explain",
+      "type": "supports",
+      "warrant": "A coarser prediction limits precision under tight overlap requirements."
+    },
+    {
+      "source": "eccentric",
+      "target": "explain",
+      "type": "supports",
+      "warrant": "The shape constraint adds a second source of errors."
+    },
+    {
+      "source": "principles",
+      "target": "advantage",
+      "type": "supports",
+      "warrant": "Both design goals underpin the authors’ interpretation of the gains."
+    },
+    {
+      "source": "heat",
+      "target": "principles",
+      "type": "supports",
+      "warrant": "Local region growth implements the shape-flexibility goal."
+    },
+    {
+      "source": "heat",
+      "target": "free",
+      "type": "supports",
+      "warrant": "The seeds grow within the predicted heatmap without a fixed geometric template."
+    },
+    {
+      "source": "smooth",
+      "target": "heat",
+      "type": "supports",
+      "warrant": "Greyscale operations support iterative region growth."
+    },
+    {
+      "source": "smooth",
+      "target": "discrete",
+      "type": "supports",
+      "warrant": "Continuous targets avoid hard segmentation decisions during regression."
+    },
+    {
+      "source": "topology",
+      "target": "heat",
+      "type": "supports",
+      "warrant": "The peaks supply starting points for separate instances."
+    },
+    {
+      "source": "vincent",
+      "target": "maxima",
+      "type": "supports",
+      "warrant": "The cited transform detects connected peaks."
+    },
+    {
+      "source": "maxima",
+      "target": "heat",
+      "type": "supports",
+      "warrant": "Reliable markers keep brightness fluctuations from splitting one object."
+    },
+    {
+      "source": "scherr",
+      "target": "combine",
+      "type": "supports",
+      "warrant": "The cell-wise distance target comes from the earlier regression approach."
+    },
+    {
+      "source": "scherrFlood",
+      "target": "combine",
+      "type": "supports",
+      "warrant": "This pipeline provides a precedent for flooding distance maps."
+    },
+    {
+      "source": "scherrRange",
+      "target": "combine",
+      "type": "supports",
+      "warrant": "The authors cite broad performance as a reason to build on this method."
+    },
+    {
+      "source": "neighbor",
+      "target": "combine",
+      "type": "qualifies"
+    },
+    {
+      "source": "lux",
+      "target": "combine",
+      "type": "supports",
+      "warrant": "The other precedent supplies the seed extraction stage."
+    },
+    {
+      "source": "luxLimit",
+      "target": "combine",
+      "type": "qualifies"
+    },
+    {
+      "source": "connected",
+      "target": "maxima",
+      "type": "supports",
+      "warrant": "Connectivity distinguishes meaningful peaks from fluctuations."
+    },
+    {
+      "source": "connected",
+      "target": "primary",
+      "type": "supports",
+      "warrant": "The method can detect local extrema more reliably."
+    },
+    {
+      "source": "combine",
+      "target": "heat",
+      "type": "supports",
+      "warrant": "The combined pipeline implements seeded heatmap segmentation."
+    },
+    {
+      "source": "target",
+      "target": "distance",
+      "type": "supports",
+      "warrant": "The network learns a rescaled Euclidean distance map."
+    },
+    {
+      "source": "target",
+      "target": "smooth",
+      "type": "supports",
+      "warrant": "The rescaled foreground values form a continuous target."
+    },
+    {
+      "source": "loss",
+      "target": "distance",
+      "type": "supports",
+      "warrant": "Squared error trains the network to regress the target values."
+    },
+    {
+      "source": "discrete",
+      "target": "free",
+      "type": "supports",
+      "warrant": "The predicted map leaves instance formation to morphological processing."
+    },
+    {
+      "source": "padding",
+      "target": "edge",
+      "type": "supports",
+      "warrant": "Reflected context is supplied around the image."
+    },
+    {
+      "source": "mask",
+      "target": "edge",
+      "type": "supports",
+      "warrant": "Only real image pixels contribute to the objective."
+    },
+    {
+      "source": "bias",
+      "target": "sampling",
+      "type": "supports",
+      "warrant": "The authors describe a sampling bias that their crop mixture addresses."
+    },
+    {
+      "source": "sampling",
+      "target": "principles",
+      "type": "supports",
+      "warrant": "Sampling difficult intensity patterns addresses variation in imaging."
+    },
+    {
+      "source": "extreme",
+      "target": "sampling",
+      "type": "supports",
+      "warrant": "The sampler deliberately includes patches that challenge intensity-based separation."
+    },
+    {
+      "source": "tune",
+      "target": "adaptive",
+      "type": "supports",
+      "warrant": "Validation selects prominence, confidence, background, smoothing and threshold settings."
+    },
+    {
+      "source": "optuna",
+      "target": "tune",
+      "type": "supports",
+      "warrant": "The cited optimizer searches the postprocessing settings."
+    },
+    {
+      "source": "adaptive",
+      "target": "combine",
+      "type": "supports",
+      "warrant": "Controlled propagation produces individual labels from the regressed heatmap."
+    },
+    {
+      "source": "adaptive",
+      "target": "advantage",
+      "type": "supports",
+      "warrant": "Tuned flooding is the adaptive morphological component of the method."
+    },
+    {
+      "source": "dilation",
+      "target": "suppress",
+      "type": "supports",
+      "warrant": "Constrained dilation determines which local peaks survive."
+    },
+    {
+      "source": "suppress",
+      "target": "maxima",
+      "type": "supports",
+      "warrant": "Suppressing shallow variations removes spurious markers."
+    },
+    {
+      "source": "blur",
+      "target": "adaptive",
+      "type": "supports",
+      "warrant": "Smoothing can join heatmap regions before seeding."
+    },
+    {
+      "source": "confidence",
+      "target": "leak",
+      "type": "supports",
+      "warrant": "The filter discards weakly supported labels."
+    },
+    {
+      "source": "leak",
+      "target": "adaptive",
+      "type": "supports",
+      "warrant": "The final threshold limits unwanted extensions of the flooded regions."
+    },
+    {
+      "source": "primary",
+      "target": "combine",
+      "type": "supports",
+      "warrant": "Cross-dataset stability motivates the default seed detector."
+    },
+    {
+      "source": "ablateSeed",
+      "target": "primary",
+      "type": "supports",
+      "warrant": "They report minor fluctuations with simple thresholds."
+    },
+    {
+      "source": "alternative",
+      "target": "parallel",
+      "type": "supports",
+      "warrant": "The simpler seed step permits GPU processing throughout."
+    },
+    {
+      "source": "parallel",
+      "target": "gpu",
+      "type": "supports",
+      "warrant": "Parallel flooding and threshold seeding can run together on the GPU."
+    },
+    {
+      "source": "fluctuate",
+      "target": "gpu",
+      "type": "qualifies"
+    },
+    {
+      "source": "fluctuate",
+      "target": "parallel",
+      "type": "qualifies"
+    },
+    {
+      "source": "base",
+      "target": "principles",
+      "type": "supports",
+      "warrant": "The authors chose a backbone suited to varying signals."
+    },
+    {
+      "source": "multi",
+      "target": "backbone",
+      "type": "supports",
+      "warrant": "The inherited network supplies both feature extraction mechanisms."
+    },
+    {
+      "source": "hybrid",
+      "target": "backbone",
+      "type": "supports",
+      "warrant": "The authors place their architecture in this trend."
+    },
+    {
+      "source": "textureGlobal",
+      "target": "backbone",
+      "type": "supports",
+      "warrant": "These feature extractors serve complementary purposes."
+    },
+    {
+      "source": "backbone",
+      "target": "arch",
+      "type": "supports",
+      "warrant": "This arrangement combines local and global feature processing."
+    },
+    {
+      "source": "patch",
+      "target": "arch",
+      "type": "supports",
+      "warrant": "Patch embeddings turn the feature volume into inputs for sequential modeling."
+    },
+    {
+      "source": "patch",
+      "target": "context",
+      "type": "supports",
+      "warrant": "The sequence blocks process the embedded spatial features."
+    },
+    {
+      "source": "seq",
+      "target": "context",
+      "type": "supports",
+      "warrant": "A two-way scan supplies context from both directions."
+    },
+    {
+      "source": "seq",
+      "target": "arch",
+      "type": "supports",
+      "warrant": "Figure 1 locates sequential processing at the compressed scale."
+    },
+    {
+      "source": "skip",
+      "target": "backbone",
+      "type": "supports",
+      "warrant": "Encoder information reenters the decoder at matching scales."
+    },
+    {
+      "source": "context",
+      "target": "arch",
+      "type": "supports",
+      "warrant": "Global context is the intended benefit of recurrent processing."
+    },
+    {
+      "source": "context",
+      "target": "explain",
+      "type": "supports",
+      "warrant": "The authors credit contextual filtering for part of Penumbria’s performance."
+    },
+    {
+      "source": "original",
+      "target": "better",
+      "type": "supports",
+      "warrant": "The cited comparisons provide the published evidence for the backbone choice."
+    },
+    {
+      "source": "internal",
+      "target": "better",
+      "type": "supports",
+      "warrant": "The authors say their own tests confirm the comparative improvement."
+    },
+    {
+      "source": "better",
+      "target": "backbone",
+      "type": "supports",
+      "warrant": "The authors cite comparative performance to justify retaining this network."
+    },
+    {
+      "source": "linux",
+      "target": "platform",
+      "type": "supports",
+      "warrant": "This restriction matters for biologists using Windows."
+    },
+    {
+      "source": "shapeLimit",
+      "target": "backbone",
+      "type": "attacks",
+      "answered_by": [
+        "rescale",
+        "factors"
+      ]
+    },
+    {
+      "source": "shapeLimit",
+      "target": "easy",
+      "type": "qualifies"
+    },
+    {
+      "source": "rescale",
+      "target": "target",
+      "type": "supports",
+      "warrant": "Integer scaling is intended to keep distance labels accurate."
+    },
+    {
+      "source": "factors",
+      "target": "rescale",
+      "type": "supports",
+      "warrant": "The factors approximate the measured anisotropy with integers."
+    },
+    {
+      "source": "prep",
+      "target": "rescale",
+      "type": "supports",
+      "warrant": "The authors adapt the earlier preprocessing approach to their input sizes."
+    },
+    {
+      "source": "innovations",
+      "target": "title",
+      "type": "supports",
+      "warrant": "These are the changes to the existing U-vixLSTM design."
+    },
+    {
+      "source": "replace",
+      "target": "innovations",
+      "type": "supports",
+      "warrant": "The normalization substitution is the modification to the backbone."
+    },
+    {
+      "source": "batch",
+      "target": "necessary",
+      "type": "supports",
+      "warrant": "The batch sizes needed for stable estimates are impractical in 3D."
+    },
+    {
+      "source": "small",
+      "target": "necessary",
+      "type": "supports",
+      "warrant": "The actual training regime has very small batches."
+    },
+    {
+      "source": "threshold",
+      "target": "optimal",
+      "type": "supports",
+      "warrant": "Preserving brightness matters for distance-map prediction."
+    },
+    {
+      "source": "frnRef",
+      "target": "frnBenefit",
+      "type": "supports",
+      "warrant": "These are the normalization properties needed for memory-intensive training."
+    },
+    {
+      "source": "frnBenefit",
+      "target": "necessary",
+      "type": "supports",
+      "warrant": "These properties meet the authors’ small-batch and intensity requirements."
+    },
+    {
+      "source": "frnOthers",
+      "target": "optimal",
+      "type": "supports",
+      "warrant": "These methods supply the memory and intensity comparisons."
+    },
+    {
+      "source": "optimal",
+      "target": "frnBenefit",
+      "type": "supports",
+      "warrant": "The authors compare FRN with instance, batch and group normalization."
+    },
+    {
+      "source": "frnObs",
+      "target": "frnEffect",
+      "type": "supports",
+      "warrant": "This is the reported detection change after normalization replacement."
+    },
+    {
+      "source": "frnEffect",
+      "target": "necessary",
+      "type": "supports",
+      "warrant": "Reducing spurious detections is another benefit of replacing BatchNorm."
+    },
+    {
+      "source": "necessary",
+      "target": "replace",
+      "type": "supports",
+      "warrant": "The small-batch requirement motivates the substitution."
+    },
+    {
+      "source": "zBasis",
+      "target": "phase",
+      "type": "supports",
+      "warrant": "The basis supplies the functions used to build the mask."
+    },
+    {
+      "source": "ball",
+      "target": "phase",
+      "type": "supports",
+      "warrant": "The radial and harmonic components allow volumetric correction."
+    },
+    {
+      "source": "phase",
+      "target": "correct",
+      "type": "supports",
+      "warrant": "The mask models microscope distortions before segmentation."
+    },
+    {
+      "source": "phase",
+      "target": "firstZ",
+      "type": "supports",
+      "warrant": "The authors implement the phase correction inside the network."
+    },
+    {
+      "source": "fourier",
+      "target": "phase",
+      "type": "supports",
+      "warrant": "The frequency domain is where the polynomial correction is applied."
+    },
+    {
+      "source": "synthetic",
+      "target": "phase",
+      "type": "supports",
+      "warrant": "The example illustrates how the polynomial terms modify the signal."
+    },
+    {
+      "source": "flat",
+      "target": "phase",
+      "type": "qualifies"
+    },
+    {
+      "source": "drop",
+      "target": "phase",
+      "type": "supports",
+      "warrant": "Spectral dropout regularizes the learned frequency response."
+    },
+    {
+      "source": "dc",
+      "target": "drop",
+      "type": "supports",
+      "warrant": "The cited regularization strategy protects global intensity during dropout."
+    },
+    {
+      "source": "firstZ",
+      "target": "innovations",
+      "type": "supports",
+      "warrant": "The phase block is one of the proposed innovations."
+    },
+    {
+      "source": "modes",
+      "target": "choice",
+      "type": "supports",
+      "warrant": "These modes represent recurring optical distortions."
+    },
+    {
+      "source": "choice",
+      "target": "correct",
+      "type": "supports",
+      "warrant": "The chosen modes represent longitudinal shift, defocus and spherical aberration."
+    },
+    {
+      "source": "noise",
+      "target": "choice",
+      "type": "supports",
+      "warrant": "Noise sensitivity motivates restricting the set of moments."
+    },
+    {
+      "source": "ring",
+      "target": "choice",
+      "type": "qualifies"
+    },
+    {
+      "source": "ring",
+      "target": "optics",
+      "type": "qualifies"
+    },
+    {
+      "source": "fixed",
+      "target": "gain",
+      "type": "qualifies"
+    },
+    {
+      "source": "zLow",
+      "target": "gain",
+      "type": "supports",
+      "warrant": "This is the lower endpoint of the reported ablation gains."
+    },
+    {
+      "source": "zHigh",
+      "target": "gain",
+      "type": "supports",
+      "warrant": "This is the upper endpoint of the reported gains."
+    },
+    {
+      "source": "zTable",
+      "target": "choice",
+      "type": "supports",
+      "warrant": "The table evaluates the selected three-mode configuration."
+    },
+    {
+      "source": "zTable",
+      "target": "gain",
+      "type": "supports",
+      "warrant": "The baseline comparison averages MaP across the overlap range."
+    },
+    {
+      "source": "zTable",
+      "target": "stable",
+      "type": "supports",
+      "warrant": "The table also assesses stability over folds."
+    },
+    {
+      "source": "gain",
+      "target": "correct",
+      "type": "supports",
+      "warrant": "The authors interpret gains from the input layer as evidence for learnable correction."
+    },
+    {
+      "source": "stable",
+      "target": "correct",
+      "type": "supports",
+      "warrant": "Stability across folds is a second reported benefit."
+    },
+    {
+      "source": "except",
+      "target": "stable",
+      "type": "attacks",
+      "answered_by": [
+        "remedy"
+      ]
+    },
+    {
+      "source": "sequential",
+      "target": "gain",
+      "type": "qualifies"
+    },
+    {
+      "source": "sequential",
+      "target": "large",
+      "type": "qualifies"
+    },
+    {
+      "source": "correct",
+      "target": "optics",
+      "type": "supports",
+      "warrant": "The layer learns a phase adjustment before the main segmentation network."
+    },
+    {
+      "source": "correct",
+      "target": "principles",
+      "type": "supports",
+      "warrant": "The correction is intended to standardize images across microscopes."
+    },
+    {
+      "source": "caps",
+      "target": "geometric",
+      "type": "supports",
+      "warrant": "The original routing mechanism supplies the model for cross-scale agreement."
+    },
+    {
+      "source": "geometric",
+      "target": "grid",
+      "type": "supports",
+      "warrant": "The geometric version of routing compares one location across resolutions."
+    },
+    {
+      "source": "geometric",
+      "target": "innovations",
+      "type": "supports",
+      "warrant": "The second contribution adapts capsule routing to spatial scale."
+    },
+    {
+      "source": "bank",
+      "target": "geometric",
+      "type": "supports",
+      "warrant": "The bank provides multiple views of the same locations."
+    },
+    {
+      "source": "stride",
+      "target": "bank",
+      "type": "supports",
+      "warrant": "Different strides and dilations generate the range of sampling scales."
+    },
+    {
+      "source": "stride",
+      "target": "large",
+      "type": "supports",
+      "warrant": "Wider spatial sampling is designed for objects spanning a large region."
+    },
+    {
+      "source": "route",
+      "target": "geometric",
+      "type": "supports",
+      "warrant": "Iteration aligns the different scales before fusion."
+    },
+    {
+      "source": "fusion",
+      "target": "route",
+      "type": "supports",
+      "warrant": "The final projection combines routed features at a common resolution."
+    },
+    {
+      "source": "agreement",
+      "target": "grid",
+      "type": "supports",
+      "warrant": "Agreement across sampling scales controls confidence."
+    },
+    {
+      "source": "agreement",
+      "target": "coherent",
+      "type": "supports",
+      "warrant": "Cross-scale agreement is intended to keep one object spatially connected."
+    },
+    {
+      "source": "direct",
+      "target": "spatial",
+      "type": "supports",
+      "warrant": "The direct connection supplies a second source of spatial detail."
+    },
+    {
+      "source": "spatial",
+      "target": "coherent",
+      "type": "supports",
+      "warrant": "Retained spatial detail helps the bottleneck represent intact shapes."
+    },
+    {
+      "source": "distill",
+      "target": "hints",
+      "type": "supports",
+      "warrant": "The cited method provides a precedent for transferring intermediate hints."
+    },
+    {
+      "source": "imprint",
+      "target": "hints",
+      "type": "supports",
+      "warrant": "The target gives a spatially coherent example for a single cell."
+    },
+    {
+      "source": "hintRate",
+      "target": "hints",
+      "type": "supports",
+      "warrant": "The intermittent hints regularize spatially anchored features."
+    },
+    {
+      "source": "hints",
+      "target": "coherent",
+      "type": "supports",
+      "warrant": "Local distillation regularizes the aligned features."
+    },
+    {
+      "source": "risk",
+      "target": "coherent",
+      "type": "attacks",
+      "answered_by": [
+        "hintRate",
+        "others"
+      ]
+    },
+    {
+      "source": "coherent",
+      "target": "split",
+      "type": "supports",
+      "warrant": "Coherent heatmaps should keep elongated shapes connected."
+    },
+    {
+      "source": "coherent",
+      "target": "grid",
+      "type": "supports",
+      "warrant": "Regularized routing is intended to enforce coherent detections."
+    },
+    {
+      "source": "split",
+      "target": "principles",
+      "type": "supports",
+      "warrant": "Avoiding splits helps preserve varied object shapes."
+    },
+    {
+      "source": "broad",
+      "target": "large",
+      "type": "supports",
+      "warrant": "The authors use Mouse Skull as a test of spatial context."
+    },
+    {
+      "source": "mouseBoost",
+      "target": "large",
+      "type": "supports",
+      "warrant": "The largest response occurs where objects exceed the available context."
+    },
+    {
+      "source": "mouseBoost",
+      "target": "remedy",
+      "type": "supports",
+      "warrant": "The combined module improves the dataset singled out in the phase ablation."
+    },
+    {
+      "source": "others",
+      "target": "large",
+      "type": "supports",
+      "warrant": "The small changes elsewhere contrast with the Mouse Skull gain."
+    },
+    {
+      "source": "noTable",
+      "target": "large",
+      "type": "attacks"
+    },
+    {
+      "source": "noTable",
+      "target": "remedy",
+      "type": "attacks"
+    },
+    {
+      "source": "joint",
+      "target": "large",
+      "type": "qualifies"
+    },
+    {
+      "source": "joint",
+      "target": "remedy",
+      "type": "qualifies"
+    },
+    {
+      "source": "large",
+      "target": "coherent",
+      "type": "supports",
+      "warrant": "The authors interpret the large-object improvement as evidence for spatial coherence."
+    },
+    {
+      "source": "large",
+      "target": "remedy",
+      "type": "supports",
+      "warrant": "The module targets the need for wider context in Mouse Skull."
+    },
+    {
+      "source": "data",
+      "target": "release",
+      "type": "supports",
+      "warrant": "The preprocessing description identifies the labeled volumes."
+    },
+    {
+      "source": "data",
+      "target": "releaseCount",
+      "type": "supports",
+      "warrant": "The authors describe the volume count for their own data."
+    },
+    {
+      "source": "data",
+      "target": "diverse",
+      "type": "supports",
+      "warrant": "Low signal and tight packing add a difficult neuronal dataset."
+    },
+    {
+      "source": "neurons",
+      "target": "data",
+      "type": "supports",
+      "warrant": "The count describes the annotated sample."
+    },
+    {
+      "source": "volumes",
+      "target": "data",
+      "type": "supports",
+      "warrant": "The cube count describes the training material."
+    },
+    {
+      "source": "available",
+      "target": "release",
+      "type": "supports",
+      "warrant": "The availability statement identifies the annotated confocal images."
+    },
+    {
+      "source": "available",
+      "target": "releaseCount",
+      "type": "supports",
+      "warrant": "The availability section enumerates the released images."
+    },
+    {
+      "source": "tested",
+      "target": "utility",
+      "type": "supports",
+      "warrant": "The dataset was used for the reported evaluation."
+    },
+    {
+      "source": "fit",
+      "target": "intro",
+      "type": "supports",
+      "warrant": "The paper describes how Penumbria was trained from scratch."
+    },
+    {
+      "source": "stop",
+      "target": "fit",
+      "type": "supports",
+      "warrant": "The schedule specifies the training and validation budgets."
+    },
+    {
+      "source": "feather",
+      "target": "tiles",
+      "type": "supports",
+      "warrant": "Weighting joins overlapping predictions smoothly."
+    },
+    {
+      "source": "step",
+      "target": "tiles",
+      "type": "supports",
+      "warrant": "The chosen step provides overlap between predictions."
+    },
+    {
+      "source": "reflect",
+      "target": "tiles",
+      "type": "supports",
+      "warrant": "Padding lets windows cover the whole volume."
+    },
+    {
+      "source": "dark",
+      "target": "augment",
+      "type": "qualifies"
+    },
+    {
+      "source": "resize",
+      "target": "tune",
+      "type": "supports",
+      "warrant": "The validation search uses maps at the original scale."
+    },
+    {
+      "source": "hardware",
+      "target": "fit",
+      "type": "supports",
+      "warrant": "The authors report using both cluster and desktop GPUs for training."
+    },
+    {
+      "source": "memory",
+      "target": "easy",
+      "type": "qualifies"
+    },
+    {
+      "source": "metricRange",
+      "target": "metrics",
+      "type": "supports",
+      "warrant": "The table reports the range used for the method comparisons."
+    },
+    {
+      "source": "baseline",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The paper uses these two published approaches as its baselines."
+    },
+    {
+      "source": "equal",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The held-out images are matched across methods."
+    },
+    {
+      "source": "platyZero",
+      "target": "most",
+      "type": "supports",
+      "warrant": "The zero-shot curve supplies the reported Cellpose comparison for this dataset."
+    },
+    {
+      "source": "contextShape",
+      "target": "tie",
+      "type": "qualifies"
+    },
+    {
+      "source": "contextShape",
+      "target": "parFirst",
+      "type": "qualifies"
+    },
+    {
+      "source": "match",
+      "target": "tie",
+      "type": "supports",
+      "warrant": "The authors explain the equal means by complementary score profiles."
+    },
+    {
+      "source": "lowPar",
+      "target": "match",
+      "type": "supports",
+      "warrant": "The loose thresholds favor StarDist."
+    },
+    {
+      "source": "mouseFlat",
+      "target": "mouse",
+      "type": "supports",
+      "warrant": "The curve shows retention through moderate overlap."
+    },
+    {
+      "source": "lowStats",
+      "target": "detect",
+      "type": "supports",
+      "warrant": "Initial matches require only loose overlap."
+    },
+    {
+      "source": "largeView",
+      "target": "boundary",
+      "type": "supports",
+      "warrant": "These views allow visual inspection along the depth axis."
+    },
+    {
+      "source": "noiseTest",
+      "target": "noise",
+      "type": "supports",
+      "warrant": "The authors give ringing as an example of noise picked up at higher orders."
+    },
+    {
+      "source": "optimalTest",
+      "target": "choice",
+      "type": "supports",
+      "warrant": "They report selecting these coefficients on the basis of segmentation accuracy."
+    },
+    {
+      "source": "regular",
+      "target": "direct",
+      "type": "supports",
+      "warrant": "The architecture diagram shows the shortcut to xLSTM."
+    },
+    {
+      "source": "regular",
+      "target": "hints",
+      "type": "supports",
+      "warrant": "The diagram identifies the local hint block on this path."
+    },
+    {
+      "source": "input",
+      "target": "replace",
+      "type": "supports",
+      "warrant": "The encoder stages use FRN with threshold linear units."
+    },
+    {
+      "source": "input",
+      "target": "fourier",
+      "type": "supports",
+      "warrant": "The phase layer precedes encoder downsampling."
+    },
+    {
+      "source": "diagram",
+      "target": "innovations",
+      "type": "supports",
+      "warrant": "The figure identifies both changes to the architecture."
+    },
+    {
+      "source": "volumeRule",
+      "target": "rescale",
+      "type": "qualifies"
+    },
+    {
+      "source": "crop",
+      "target": "rescale",
+      "type": "supports",
+      "warrant": "The chosen crop sizes meet the network divisibility rule."
+    },
+    {
+      "source": "config",
+      "target": "innovations",
+      "type": "supports",
+      "warrant": "These changes comprise the modification and the two proposed modules."
+    },
+    {
+      "source": "oneChange",
+      "target": "innovations",
+      "type": "supports",
+      "warrant": "The discussion counts the normalization change separately from the new layers."
+    },
+    {
+      "source": "trial",
+      "target": "leading",
+      "type": "qualifies"
+    },
+    {
+      "source": "trial",
+      "target": "advantage",
+      "type": "qualifies"
+    },
+    {
+      "source": "conditions",
+      "target": "dense",
+      "type": "qualifies"
+    },
+    {
+      "source": "regularShape",
+      "target": "parFirst",
+      "type": "supports",
+      "warrant": "The authors highlight the match because Parhyale favors the established method."
+    },
+    {
+      "source": "coarse",
+      "target": "resolution",
+      "type": "supports",
+      "warrant": "The authors interpret StarDist’s relative loss at high overlap as a consequence of downsampling."
+    },
+    {
+      "source": "distortion",
+      "target": "optics",
+      "type": "supports",
+      "warrant": "The input transformation applies the learned correction in frequency space."
+    },
+    {
+      "source": "standardize",
+      "target": "distortion",
+      "type": "supports",
+      "warrant": "Input placement allows adjustment before any segmentation features are extracted."
+    }
+  ],
+  "flags": [
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "gpu",
+        "factors"
+      ],
+      "node": "gpu",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-1"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "optics",
+        "correct"
+      ],
+      "node": "optics",
+      "why": "Every line of evidence for this root claim passes through correct; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-2"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "grid",
+        "coherent"
+      ],
+      "node": "grid",
+      "why": "Every line of evidence for this root claim passes through coherent; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-3"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "peak",
+        "intro"
+      ],
+      "node": "peak",
+      "why": "Every line of evidence for this root claim passes through intro; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-4"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "uses",
+        "versatile"
+      ],
+      "node": "uses",
+      "why": "Every line of evidence for this root claim passes through versatile; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-5"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "uses",
+        "curve",
+        "lowStats",
+        "mouseFlat",
+        "mouseGap",
+        "mouseP",
+        "mouseS",
+        "parHigh",
+        "platyHigh",
+        "platyLow",
+        "ratio",
+        "visual"
+      ],
+      "node": "uses",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-6"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "easy"
+      ],
+      "node": "easy",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "relevant",
+        "versatile"
+      ],
+      "node": "relevant",
+      "why": "Every line of evidence for this root claim passes through versatile; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-8"
+      ]
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "parFirst"
+      ],
+      "node": "parFirst",
+      "why": "A novelty claim with no citation of the closest prior work under it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-9"
+      ]
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "tuning",
+        "replicate",
+        "texture"
+      ],
+      "node": "tuning",
+      "why": "The claim compares finetuned Cellpose-SAM, Penumbria, but no evidence under it measured Penumbria.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-10"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "explain",
+        "coarse",
+        "fishCurve"
+      ],
+      "node": "explain",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-11"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "vit",
+        "axial"
+      ],
+      "node": "vit",
+      "why": "This claim carries axial, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "resolution",
+        "coarse"
+      ],
+      "node": "resolution",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-11"
+      ]
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "eccentric",
+        "radial"
+      ],
+      "node": "eccentric",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-13"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "smooth",
+        "factors"
+      ],
+      "node": "smooth",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-14"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "loss",
+        "distance"
+      ],
+      "node": "loss",
+      "why": "This claim carries distance, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-15"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "discrete",
+        "factors"
+      ],
+      "node": "discrete",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-16"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "padding",
+        "edge"
+      ],
+      "node": "padding",
+      "why": "This claim carries edge, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-17"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "mask",
+        "edge"
+      ],
+      "node": "mask",
+      "why": "This claim carries edge, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-18"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "sampling",
+        "bias"
+      ],
+      "node": "sampling",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-11"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "extreme",
+        "sampling"
+      ],
+      "node": "extreme",
+      "why": "This claim carries sampling, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "dilation",
+        "suppress"
+      ],
+      "node": "dilation",
+      "why": "This claim carries suppress, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-19"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "blur",
+        "adaptive"
+      ],
+      "node": "blur",
+      "why": "This claim carries adaptive, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "confidence",
+        "leak"
+      ],
+      "node": "confidence",
+      "why": "This claim carries leak, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "alternative",
+        "parallel"
+      ],
+      "node": "alternative",
+      "why": "This claim carries parallel, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-20"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "patch",
+        "arch",
+        "context"
+      ],
+      "node": "patch",
+      "why": "This claim carries arch, context, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-21"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "seq",
+        "arch",
+        "context"
+      ],
+      "node": "seq",
+      "why": "This claim carries arch, context, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-21"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "skip",
+        "backbone"
+      ],
+      "node": "skip",
+      "why": "This claim carries backbone, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-21"
+      ]
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "platform",
+        "linux"
+      ],
+      "node": "platform",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-22"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "threshold",
+        "optimal"
+      ],
+      "node": "threshold",
+      "why": "This claim carries optimal, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-23"
+      ]
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "drop",
+        "dc"
+      ],
+      "node": "drop",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-24"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "modes",
+        "choice"
+      ],
+      "node": "modes",
+      "why": "This claim carries choice, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-25"
+      ]
+    },
+    {
+      "kind": "discussion-only",
+      "nodes": [
+        "noise",
+        "noiseTest"
+      ],
+      "node": "noise",
+      "why": "The only evidence for this claim is first stated in the Discussion.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-26"
+      ]
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "stable",
+        "zTable"
+      ],
+      "node": "stable",
+      "why": "A general claim whose evidence comes from one system (four 3d benchmark datasets).",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-27"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "stride",
+        "bank",
+        "large"
+      ],
+      "node": "stride",
+      "why": "This claim carries bank, large, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-28"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "fusion",
+        "route"
+      ],
+      "node": "fusion",
+      "why": "This claim carries route, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-28"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "agreement",
+        "coherent",
+        "grid"
+      ],
+      "node": "agreement",
+      "why": "This claim carries coherent, grid, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-28"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "imprint",
+        "hints"
+      ],
+      "node": "imprint",
+      "why": "This claim carries hints, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-28"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "hintRate",
+        "hints"
+      ],
+      "node": "hintRate",
+      "why": "This claim carries hints, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-28"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "coherent",
+        "mouseBoost",
+        "others"
+      ],
+      "node": "coherent",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-29"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "split",
+        "mouseBoost",
+        "others"
+      ],
+      "node": "split",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-11"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "remedy",
+        "mouseBoost",
+        "others"
+      ],
+      "node": "remedy",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-30"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "stop",
+        "fit"
+      ],
+      "node": "stop",
+      "why": "This claim carries fit, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-31"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "feather",
+        "tiles"
+      ],
+      "node": "feather",
+      "why": "This claim carries tiles, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-32"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "step",
+        "tiles"
+      ],
+      "node": "step",
+      "why": "This claim carries tiles, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-33"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "reflect",
+        "tiles"
+      ],
+      "node": "reflect",
+      "why": "This claim carries tiles, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-34"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "resize",
+        "tune"
+      ],
+      "node": "resize",
+      "why": "This claim carries tune, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "equal",
+        "most"
+      ],
+      "node": "equal",
+      "why": "This claim carries most, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-35"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "largeView",
+        "boundary"
+      ],
+      "node": "largeView",
+      "why": "This claim carries boundary, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-36"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "regular",
+        "direct",
+        "hints"
+      ],
+      "node": "regular",
+      "why": "This claim carries direct, hints, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-28"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "input",
+        "fourier",
+        "replace"
+      ],
+      "node": "input",
+      "why": "This claim carries fourier, replace, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-23"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "diagram",
+        "innovations"
+      ],
+      "node": "diagram",
+      "why": "This claim carries innovations, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-23"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "crop",
+        "rescale"
+      ],
+      "node": "crop",
+      "why": "This claim carries rescale, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-37"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "config",
+        "innovations"
+      ],
+      "node": "config",
+      "why": "This claim carries innovations, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-23"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "oneChange",
+        "innovations"
+      ],
+      "node": "oneChange",
+      "why": "This claim carries innovations, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-23"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "standardize",
+        "distortion"
+      ],
+      "node": "standardize",
+      "why": "This claim carries distortion, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-38"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "texture"
+      ],
+      "node": "texture",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-39"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "replicate"
+      ],
+      "node": "replicate",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-39"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "bias"
+      ],
+      "node": "bias",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-40"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "ablateSeed"
+      ],
+      "node": "ablateSeed",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-41"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "internal"
+      ],
+      "node": "internal",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-42"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "frnObs"
+      ],
+      "node": "frnObs",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-43"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "hardware"
+      ],
+      "node": "hardware",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-39"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "noiseTest"
+      ],
+      "node": "noiseTest",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-44"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "optimalTest"
+      ],
+      "node": "optimalTest",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-45"
+      ]
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "large",
+        "noTable"
+      ],
+      "node": "large",
+      "why": "The paper states this against the claim and does not answer it: noTable (Scaled Grid GeoCaps Layer): \"While we do not provide a formal improvement table for this tuning\".",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-46"
+      ]
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "remedy",
+        "noTable"
+      ],
+      "node": "remedy",
+      "why": "The paper states this against the claim and does not answer it: noTable (Scaled Grid GeoCaps Layer): \"While we do not provide a formal improvement table for this tuning\".",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-47"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "metricRange",
+        "metrics"
+      ],
+      "node": "metricRange",
+      "why": "'evaluated iou range' is given as 0.1 and 0.9 IoU (metrics) and as 0.1 - 0.9 IoU (metricRange), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-48"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "available",
+        "data",
+        "releaseCount",
+        "volumes"
+      ],
+      "node": "available",
+      "why": "'annotated zebrafish volumes' is given as seven volumes (data, volumes, releaseCount) and as 6 volumes (available), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-49"
+      ]
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "importance"
+      ],
+      "node": "importance",
+      "why": "The paper states this but the map ties it to no claim.",
+      "severity": "info",
+      "finding_ids": [
+        "AM-50"
+      ]
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "manual"
+      ],
+      "node": "manual",
+      "why": "The paper states this but the map ties it to no claim.",
+      "severity": "info",
+      "finding_ids": [
+        "AM-51"
+      ]
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "focal"
+      ],
+      "node": "focal",
+      "why": "The paper states this but the map ties it to no claim.",
+      "severity": "info",
+      "finding_ids": [
+        "AM-52"
+      ]
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "validation"
+      ],
+      "node": "validation",
+      "why": "The paper states this but the map ties it to no claim.",
+      "severity": "info",
+      "finding_ids": [
+        "AM-53"
+      ]
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "clip"
+      ],
+      "node": "clip",
+      "why": "The paper states this but the map ties it to no claim.",
+      "severity": "info",
+      "finding_ids": [
+        "AM-54"
+      ]
+    }
+  ],
+  "shape": {
+    "roots": [
+      {
+        "id": "title",
+        "depth": 7,
+        "evidence": 39
+      },
+      {
+        "id": "leading",
+        "depth": 6,
+        "evidence": 26
+      },
+      {
+        "id": "distance",
+        "depth": 3,
+        "evidence": 1
+      },
+      {
+        "id": "free",
+        "depth": 5,
+        "evidence": 2
+      },
+      {
+        "id": "gpu",
+        "depth": 4,
+        "evidence": 1
+      },
+      {
+        "id": "arch",
+        "depth": 3,
+        "evidence": 1
+      },
+      {
+        "id": "optics",
+        "depth": 4,
+        "evidence": 6
+      },
+      {
+        "id": "grid",
+        "depth": 4,
+        "evidence": 2
+      },
+      {
+        "id": "wins",
+        "depth": 4,
+        "evidence": 22
+      },
+      {
+        "id": "peak",
+        "depth": 4,
+        "evidence": 16
+      },
+      {
+        "id": "boundary",
+        "depth": 3,
+        "evidence": 6
+      },
+      {
+        "id": "uses",
+        "depth": 5,
+        "evidence": 11
+      },
+      {
+        "id": "release",
+        "depth": 2,
+        "evidence": 3
+      },
+      {
+        "id": "easy",
+        "depth": 0,
+        "evidence": 0
+      },
+      {
+        "id": "advantage",
+        "depth": 6,
+        "evidence": 32
+      },
+      {
+        "id": "dense",
+        "depth": 5,
+        "evidence": 25
+      },
+      {
+        "id": "relevant",
+        "depth": 5,
+        "evidence": 11
+      },
+      {
+        "id": "releaseCount",
+        "depth": 2,
+        "evidence": 3
+      }
+    ],
+    "median_depth": 4,
+    "max_depth": 7
+  }
+}

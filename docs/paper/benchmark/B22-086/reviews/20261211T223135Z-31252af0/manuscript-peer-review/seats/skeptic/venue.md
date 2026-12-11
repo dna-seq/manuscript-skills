@@ -1,0 +1,2 @@
+# Molecular Genetics & Genomic Medicine
+Clinical Report. The request names this venue and article type (11 December 2026). No entry for this journal appears in the bundled venue catalogue. Blind review excludes external venue pages. Scope restrictions, length limits, required headings, editorial rules, validation requirements and the reviewer form are unverified. Use the panel's four-way recommendations.

@@ -1,0 +1,114 @@
+{
+  "run": "20261211T215944Z-e562b76d",
+  "plugin": {
+    "version": "0.86.0",
+    "commit": "dbd164b592605a60a2440cb3f2a1fec5ae0fc226"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "stage_time",
+      "where": "manuscript-argument-map",
+      "evidence": "7.3 minutes, status completed",
+      "skill": "manuscript-argument-map",
+      "minutes": 7.3
+    },
+    {
+      "id": "G2",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "7.2 minutes, status partial",
+      "skill": "manuscript-integrity-check",
+      "minutes": 7.2
+    },
+    {
+      "id": "G3",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G4",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "The peak gain rounds consistently — dismissed: 38.1% rounds to 38%. The Abstract and Results agree at that precision.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G5",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Possible missing AI disclosure — dismissed: Use of AI tools describes both language and implementation assistance.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G6",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "12.8 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 12.8
+    },
+    {
+      "id": "G7",
+      "kind": "stage_time",
+      "where": "manuscript-reference-check",
+      "evidence": "3.1 minutes, status partial",
+      "skill": "manuscript-reference-check",
+      "minutes": 3.1
+    },
+    {
+      "id": "G8",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G9",
+      "kind": "stage_time",
+      "where": "manuscript-reporting-check",
+      "evidence": "4.0 minutes, status partial",
+      "skill": "manuscript-reporting-check",
+      "minutes": 4.0
+    },
+    {
+      "id": "G10",
+      "kind": "retried_workspace",
+      "where": "manuscript-reporting-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-reporting-check"
+    },
+    {
+      "id": "G11",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/decide.py",
+      "evidence": "34 lines in the run folder"
+    },
+    {
+      "id": "G12",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/filter/sitecustomize.py",
+      "evidence": "12 lines in the run folder"
+    },
+    {
+      "id": "G13",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/filter/sitecustomize.py",
+      "evidence": "7 lines in the run folder"
+    },
+    {
+      "id": "G14",
+      "kind": "log_line",
+      "where": "run-log.md:27",
+      "evidence": "2026-12-11T23:00:58+01:00 models check gpt-6 failed: generic family name unsupported on ChatGPT. Use configured CLI default for the actual host model. Guard and numbers exit 1 for superlative and constants, availability 1 missing dataset route. sample_claims saw only [0, 1] intensity range, missed d"
+    },
+    {
+      "id": "G15",
+      "kind": "log_line",
+      "where": "run-log.md:97",
+      "evidence": "2026-12-11T23:12:33+01:00 Map session 385.4 s. argmap check 251 nodes, 290 links, 18 roots, 74 flags. findings 54, stage_check pass. Style flags are node name versatile. Preserve generated record and prepend explicit reading guide. AM-48 parser false alarm, AM-49 unit equivalence unknown."
+    }
+  ]
+}

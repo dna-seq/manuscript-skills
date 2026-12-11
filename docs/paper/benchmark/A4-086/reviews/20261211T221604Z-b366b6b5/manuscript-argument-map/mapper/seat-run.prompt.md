@@ -1,0 +1,1 @@
+Work only from the files in /tmp/manuscript-seat-bdm6w4t3/workspace. Open or run nothing outside it. Do not search online, for the paper or for reviews. Read method.md whole first, then paper.md in full. Follow the method exactly to write the complete argument.yaml in this workspace. The coordinator will run the checks.

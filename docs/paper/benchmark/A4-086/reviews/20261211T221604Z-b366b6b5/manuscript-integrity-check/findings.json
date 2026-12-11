@@ -1,0 +1,356 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "Numbers and statistics",
+      "section": "Methods, Variance partition analysis",
+      "quote": "The analysis was done on the full cohort of 2,356 samples.",
+      "summary": "The stated model needs measurements unavailable for part of its cohort.",
+      "detail": "Methods restrict platelet estimates to selected plasma datasets, yet include platelet contribution as a fixed effect and phenotype as a random effect for all libraries. Phenotype was unknown for 66 samples. Exclusions, imputation or a missing category could change which technical factors appear dominant.",
+      "action": "Report the actual design matrix, missing-value rules and fitted sample counts by dataset. Show variance shares with and without the restricted covariate on the same eligible libraries.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The stated model needs measurements unavailable for part of its cohort."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "the donor phenotype typically explains a negligible fraction of the transcriptomic variation",
+      "summary": "The pooled comparison cannot establish typical within-study phenotype effects.",
+      "detail": "Results describe a pooled distribution over genes without numeric shares. Methods fit dataset and protocol together despite shared laboratories, remove only near-perfect correlations above 0.999 and include diversity derived from the same expression data. Intermingled samples in two dimensions can still carry disease information.",
+      "action": "Limit the conclusion to pooled variation under this model or report variance shares and uncertainty in comparable plasma cohorts, checking overlap, repeated donors, study influence and sensitivity to expression-derived covariates.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The pooled comparison cannot establish typical within-study phenotype effects."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Numbers and statistics",
+      "section": "Results, Determinants of variation",
+      "quote": "captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2",
+      "summary": "The first two principal components add to a different total.",
+      "detail": "In Results, 42.89% + 22.46% = 65.35%, three percentage points below the stated sum. Rounding cannot explain this.",
+      "action": "Check all three values against the same fitted object and Figure 5A before correcting the text.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The first two principal components add to a different total."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Numbers and statistics",
+      "section": "Methods, Dataset and sample inclusion criteria",
+      "quote": "The 15 selected studies comprised a total of 2,747 samples after replicate merging, plus 52 internal Flomics samples, bringing the total to 2,799.",
+      "summary": "The exclusion list needs separate starting counts for the reference datasets.",
+      "detail": "In Methods, exclusions outside Wei and ENCODE sum to 3 + 12 + 277 + 27 + 32 + 15 + 69 + 2 = 437. Subtracting these from 2,799 leaves 2,362, exceeding 2,166 by 196. Subtracting Wei’s six gives exactly 2,356, suggesting the starting pool may already include some controls. Subtracting all exclusions including ENCODE leaves 862.",
+      "action": "Give a study-by-study flow from runs to donors and libraries, showing when reference, serum and buffy coat samples enter and leave. Reconcile the two healthy subsets both labelled 979.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The exclusion list needs separate starting counts for the reference datasets."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "variation within plasma cfRNA samples exceeds that found across a wide range of human tissues",
+      "summary": "The paper gives no comparable measure of dispersion for plasma and tissues.",
+      "detail": "Results compare selected plasma libraries with 100 tissue libraries from four donors across 29 tissues using Figure 5A. A projection fitted to all libraries weights groups unequally and cannot establish total spread or its technical origin.",
+      "action": "Describe the visible spread on those axes alone or quantify dispersion in a common space with balanced sampling and donor-aware uncertainty.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper gives no comparable measure of dispersion for plasma and tissues."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Claims and evidence",
+      "section": "Results, Genomic DNA contamination",
+      "quote": "suggesting these samples consisted almost entirely of gDNA",
+      "summary": "A low splice fraction does not quantify the DNA fraction.",
+      "detail": "The Results show that DNA controls have few splice junctions. Genuine short or unspliced RNA can also yield few, as the Decruyenaere exception illustrates. Exon capture can enrich exonic DNA, and batch medians cannot certify individual libraries.",
+      "action": "Call these groups proxy-defined throughout. Report how the selected sample set changes with the splice and exon thresholds and reserve purity estimates for calibrated measurements.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A low splice fraction does not quantify the DNA fraction."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Claims and evidence",
+      "section": "Results, Recommendations",
+      "quote": "the DNase digestion step used upstream in the specific workflow shared by all three EB datasets",
+      "summary": "The recommendations turn an inferred processing step into a documented one.",
+      "detail": "Results say “Toden *et al.* do not explicitly mention this step”. Shared laboratory origin cannot confirm treatment or separate its effect from the other steps. The double-treatment comparison also changes study and laboratory.",
+      "action": "Keep Toden unknown in the primary comparison, show the effect of reclassification and limit recommendations to associations with complete workflows.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The recommendations turn an inferred processing step into a documented one."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Numbers and statistics",
+      "section": "Figure 6 legend",
+      "quote": "an NG80 of more than 1,000 and an FSR greater than 20% or an FER of more than 75%",
+      "summary": "Two readings of the quality rule can change the protocol ranking.",
+      "detail": "In Figure 6 a library with low diversity and high exonic fraction could pass if the last condition suffices alone. The 20% splice rule also differs from the 10% batch screen, which serves another purpose.",
+      "action": "Parenthesize the implemented rule, identify its unit and denominator, explain each cutoff and give pass counts and ranking sensitivity by study.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Two readings of the quality rule can change the protocol ranking."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "To assess the actual biomarker information content of cfRNA samples",
+      "summary": "Concentration of reads among genes measures diversity, not biomarker performance.",
+      "detail": "The Discussion interprets NG80 as information about disease. Results report high values even for DNA controls. Restricting to coding genes changes the denominator and cannot establish the value of removing other transcripts.",
+      "action": "Describe diversity and coding representation directly. Drop claims of required depletion or improved biomarker detection unless tested against a biological endpoint.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Concentration of reads among genes measures diversity, not biomarker performance."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Claims and evidence",
+      "section": "Results, Recommendations",
+      "quote": "human gene quantification is generally robust against microbial sequence interference regardless of fragment length",
+      "summary": "The filtering comparison cannot determine which reads were assigned correctly.",
+      "detail": "Results report median correlations of 0.61 below 100 bases and 0.96 above or at that length. Whole-profile agreement can hide gene-specific shifts, and disagreement can reflect removal of human reads. The split does not establish a minimum for correct taxonomic calls.",
+      "action": "Report length-dependent agreement, specify how unclassified reads were handled and qualify the 100-base threshold. Reserve accuracy claims for independent truth data.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The filtering comparison cannot determine which reads were assigned correctly."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Claims and evidence",
+      "section": "Results, Cellular origin",
+      "quote": "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites led to a significant disparity",
+      "summary": "Site and processing differences can explain the same platelet contrast.",
+      "detail": "The Results compare sites using different procedures. Predicted fractions can also reflect biology or capture bias, as the Zhu example acknowledges. The six types were selected using a 10% prevalence and abundance rule.",
+      "action": "Describe a site-associated difference in predicted fractions and give the test, group sizes and sensitivity to cell selection. Reserve causal attribution for separable contrasts.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Site and processing differences can explain the same platelet contrast."
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Numbers and statistics",
+      "section": "Results, Microbial sequences",
+      "quote": "50.2 +/- 26.6% mean +/- SD, excluding Kraken2-unclassified reads",
+      "summary": "The microbial percentages need explicit denominators.",
+      "detail": "Results give 77.4% human and 50.2% microbial for random-primed libraries. These means would sum to 127.6% on one common base. The latter appears conditional on classified nonhuman reads, whereas other protocols may use total reads.",
+      "action": "Define the denominator and weighting for each group and show comparable fractions. Treat contamination as one possible explanation for site differences unless controls identify the source.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The microbial percentages need explicit denominators."
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Numbers and statistics",
+      "section": "Results, Microbial sequences",
+      "quote": "PKUFH vs. SMMU (EHBH) p = 2.4e-02",
+      "summary": "The uncertainty behind the batch comparisons is unclear.",
+      "detail": "Results give several pairwise tests without group sizes, confidence intervals, donor independence or a multiplicity plan. A nominal 0.024 could depend on which comparisons were selected. Methods describe merging technical runs for two studies but leave repeated biological sampling unclear.",
+      "action": "Provide independent counts, effect intervals, tests and sidedness by contrast, with the testing family and adjustment or an exploratory label. Report how donor and study clustering affected inference.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The uncertainty behind the batch comparisons is unclear."
+        }
+      ]
+    },
+    {
+      "id": "IC-14",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "ours is the first to systematically investigate this issue at such a comprehensive scale",
+      "summary": "The search does not establish priority or comprehensive coverage.",
+      "detail": "The Discussion makes two priority claims. Methods give a February 2024 cutoff yet describe neither the search nor how protected data qualified as publicly accessible. Readers cannot assess coverage or selection bias.",
+      "action": "Describe the scale and synthesis directly. Give search sources, dates, terms and screening rules, including how restricted studies were found.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The search does not establish priority or comprehensive coverage."
+        }
+      ]
+    },
+    {
+      "id": "IC-15",
+      "category": "Numbers and statistics",
+      "section": "Results, Library diversity",
+      "quote": "Gini index (*R*=-1, [Supplementary fig. 4B](#supp4))",
+      "summary": "The reported perfect inverse correlation needs a definition and precision.",
+      "detail": "The library diversity Results give a rounded correlation without naming the estimator, input subset or precision. Concentration in the most abundant genes does not determine inequality in the remaining genes.",
+      "action": "Report the method, number of libraries and unrounded result alongside the scatterplot. Specify which summaries use counts versus percentages of transcripts per million.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The reported perfect inverse correlation needs a definition and precision."
+        }
+      ]
+    },
+    {
+      "id": "IC-16",
+      "category": "Reporting and availability",
+      "section": "Methods, Primary and secondary bioinformatics analysis",
+      "quote": "pipeline (version 3.8.1",
+      "summary": "The cited workflow release differs from the version in Methods.",
+      "detail": "Methods give 3.8.1 while reference 31 names v3.18.0 (https://doi.org/10.5281/zenodo.14537300). The analysis scripts point to a development branch. The printed STAR option “–outFilterType” also differs typographically from adjacent flags.",
+      "action": "Check the execution log, cite the matching release and pin all three repositories and configurations. Include exact duplicate handling commands, software versions and the random seed for the stochastic embedding.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited workflow release differs from the version in Methods."
+        }
+      ]
+    },
+    {
+      "id": "IC-17",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "All external sequencing datasets used in this paper are available from public repositories",
+      "summary": "The access statement needs a separate route for protected data.",
+      "detail": "Data availability directs readers to original studies, while Methods identify a protected archive for Decruyenaere. The supplied text gives no location for the processed matrices and cannot establish whether the metadata supplement links every run to a sample.",
+      "action": "Point to the accession manifest, controlled application route, processed data and reuse terms. Confirm that the supplied archive subset is identifiable from the stated alias.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The access statement needs a separate route for protected data."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The headline count differs from the total library count",
+      "why": "The Introduction distinguishes 2,166 study samples plus 90 DNA and 100 tissue controls, which sum to 2,356. The unresolved issue is the earlier exclusion flow."
+    },
+    {
+      "summary": "Material available only on request",
+      "why": "Methods explicitly name the European Genome-phenome Archive. Controlled access can be appropriate."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Full-text support for 35 cited sentences",
+      "why": "The blind review permitted identifier resolution alone for cited papers. No full source texts were supplied.",
+      "leaves_open": "Source passages, including the reported experimental details of the original studies, remain unverified."
+    },
+    {
+      "check": "Code, deposited data, figures and supplements",
+      "why": "Only the manuscript and captions were supplied and external project access was excluded.",
+      "leaves_open": "The analysis inputs, fitted models, software behavior and plotted values could not be reproduced."
+    },
+    {
+      "check": "Current eLife rules and final upload files",
+      "why": "The review used the installed catalogue and the Markdown source alone.",
+      "leaves_open": "Current requirements, declarations, media metadata and the final upload package need a separate check."
+    }
+  ],
+  "changes": []
+}

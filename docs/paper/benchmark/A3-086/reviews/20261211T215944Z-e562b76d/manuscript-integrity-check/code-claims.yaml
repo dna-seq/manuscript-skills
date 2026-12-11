@@ -1,0 +1,1332 @@
+{
+  "claims": [
+    {
+      "id": "CC1",
+      "claim": "Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization, disease progression, and drug response.",
+      "where": "Abstract (5)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC2",
+      "claim": "There are effective approaches for 2D segmentation, yet 3D cell segmentation remains a critical bottleneck due to diverse cell morphologies, low signal-to-noise ratios, and data scarcity.",
+      "where": "Abstract (5)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC3",
+      "claim": "We introduce Penumbria, a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions in volumetric microscopy.",
+      "where": "Abstract (5)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC4",
+      "claim": "Penumbria formulates segmentation as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and permitting end-to-end GPU inference.",
+      "where": "Abstract (5)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC5",
+      "claim": "A U-Net-based architecture with xLSTM bottleneck blocks and patch embeddings enables multi-scale feature extraction, long-range modeling of spatial context, and convolutional feature-volume tokenization.",
+      "where": "Abstract (5)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC6",
+      "claim": "The model is extended with two modules: a Global Zernike Phase Layer, which learns Zernike-parameterized phase corrections in the frequency domain to deal with optical aberrations such as defocus and tilt, and a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence between them such that a detection is only confident where concordance holds across scales simultaneously.",
+      "where": "Abstract (5)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC7",
+      "claim": "Across four diverse 3D datasets selected to probe the limits of existing methods, Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with comparable accuracy on the fourth, achieving up to a 38% improvement in mean average precision over the second-best method.",
+      "where": "Abstract (5)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC8",
+      "claim": "Penumbria\u2019s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "where": "Abstract (5)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC9",
+      "claim": "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes, on which Penumbria can be easily and quickly trained.",
+      "where": "Abstract (5)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC10",
+      "claim": "Here, we present Penumbria, a cell segmentation pipeline optimized for three-dimensional microscopy that achieves high morphological fidelity spanning varied shapes without compromising robustness under challenging imaging conditions.",
+      "where": "Introduction (17)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC11",
+      "claim": "Across four diverse 3D datasets, each difficult enough to avoid saturation yet capable of exposing specific contextual weaknesses, we consistently outperform Cellpose-SAM and match or exceed StarDist-3D, achieving up to a 38% gain in mean average precision while training entirely from scratch.",
+      "where": "Introduction (17)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC12",
+      "claim": "Penumbria is built around two design principles: shape flexibility and adaptation to different imaging conditions.",
+      "where": "Design choices for Penumbria (23)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC13",
+      "claim": "For shape flexibility, we employ a classic combination of heatmap regression followed by seeded watershed flooding [[14]].",
+      "where": "Design choices for Penumbria (23)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC14",
+      "claim": "Continuous image regression represents a smooth optimization target for neural networks while allowing greyscale morphological operations to facilitate iterative region growing under local connectivity constraints.",
+      "where": "Design choices for Penumbria (23)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC15",
+      "claim": "Conceptually, this can be imagined as framing the task as a topological problem, where local extrema signify the centers of individual objects that are flooded in a controlled manner to establish boundaries.",
+      "where": "Design choices for Penumbria (23)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC16",
+      "claim": "We draw on methods developed by Luc Vincent, using the h-maxima transform for seed detection prior to watershed segmentation [[26], [27]].",
+      "where": "Design choices for Penumbria (23)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC17",
+      "claim": "In particular, the h-maxima transform highlights local extrema that are not only significant but also well-connected, conferring robustness to internal brightness variabilities within cells and guarding against erroneous splitting.",
+      "where": "Design choices for Penumbria (23)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC18",
+      "claim": "Building on U-vixLSTM, we introduce two novel architectural contributions alongside a key modification.",
+      "where": "Design choices for Penumbria (27)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC19",
+      "claim": "First, we replace BatchNorm with Filter Response Normalization (FRN) [[37], [38]].",
+      "where": "Design choices for Penumbria (27)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC20",
+      "claim": "The former needs larger batch sizes to yield stable estimates of mean and variance across features, which is infeasible for true three-dimensional processing.",
+      "where": "Design choices for Penumbria (27)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC21",
+      "claim": "FRN, by contrast, can normalize feature scales while keeping brightness cues intact and avoiding bias drift via threshold linear units.",
+      "where": "Design choices for Penumbria (27)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC22",
+      "claim": "Secondly, we develop a Global Zernike Layer situated at the input stage to account for optical variability across different microscopes.",
+      "where": "Design choices for Penumbria (29)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC23",
+      "claim": "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain, acting as a physical pre-processor that standardizes volumes before they enter the main segmentation backbone.",
+      "where": "Design choices for Penumbria (29)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC24",
+      "claim": "Its mathematical basis lies in the Zernike polynomials, which form an orthogonal basis on the unit disc (i.e., the microscope lens) [[39], [40]].",
+      "where": "Design choices for Penumbria (29)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC25",
+      "claim": "Traditionally defined in 2D, these polynomials can be extended to 3D [[41]].",
+      "where": "Design choices for Penumbria (29)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC26",
+      "claim": "Finally, we propose a Scaled Grid Geocaps layer which samples features at fixed grid locations across multiple spatial scales, routing evidence between them such that a detection is only confident where concordance holds across scales simultaneously.",
+      "where": "Design choices for Penumbria (31)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC27",
+      "claim": "This borrows the routing mechanism from Hinton\u2019s Capsule Networks [[42]], but transfers it from a semantic context, where capsules establish agreement between object-part relationships, to a geometric one, where agreement is sought between the same spatial location observed at different scales.",
+      "where": "Design choices for Penumbria (31)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC28",
+      "claim": "Crucially, this layer is directly fed to the xLSTM bottleneck alongside the longer Unet encoder path, exploiting the module\u2019s high spatial expressivity.",
+      "where": "Design choices for Penumbria (33)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC29",
+      "claim": "To stabilize the induced latent representation, we regularize the xLSTM input via localized feature distillation, which is loosely similar to teacher-student feature map distillation proposed by [[43]], except it provides individual shape hints.",
+      "where": "Design choices for Penumbria (33)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC30",
+      "claim": "Concretely, this entails occasionally choosing a random cell during a training pass and relaying an \u201cimprint\u201d of its heatmap label directly to the xLSTM.",
+      "where": "Design choices for Penumbria (33)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC31",
+      "claim": "Analogically, this can be thought of as a visual \u201cafterimage\u201d one sees after staring at an object for a long time and closing one\u2019s eyes, driving the xLSTM to organize its representations in a spatially meaningful and coherent way, since the injected label is itself spatially coherent.",
+      "where": "Design choices for Penumbria (33)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC32",
+      "claim": "An overview of the complete architecture is shown in [Figure 1](#fig1).",
+      "where": "Design choices for Penumbria (33)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC33",
+      "claim": "**Figure 1:** ## Illustration of the modified U-vixLSTM architecture with Zernike phase layer and Scaled Grid Geocaps (SGG).",
+      "where": "Design choices for Penumbria (35)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC34",
+      "claim": "The input, an image cube with a sidelength of 128 and 1 color channel in this example, is first passed to the Zernike phase layer that includes spectral dropout, followed by successive downsampling and Filter Response Normalization with threshold linear units as activation functions.",
+      "where": "Design choices for Penumbria (35)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC35",
+      "claim": "At the bottleneck, the xLSTM processes the heavily compressed feature volume sequentially and bidirectionally, before passing it to the decoder.",
+      "where": "Design choices for Penumbria (35)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC36",
+      "claim": "Here, the SGG layer also introduces recursively aligned multi-scale features sampled at fixed frequencies, which are regularized by a local feature distillation block that occasionally provides local hints for cells, making the representations entering the xLSTM more spatially coherent.",
+      "where": "Design choices for Penumbria (35)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC37",
+      "claim": "Skip connections maintain information flow between the encoder and decoder.",
+      "where": "Design choices for Penumbria (35)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC38",
+      "claim": "We evaluated each algorithm on the same data folds across runs, and performed three runs per algorithm-dataset pair.",
+      "where": "Evaluation on challenging 3D microscopy datasets (45)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC39",
+      "claim": "Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds between 0.1 and 0.9, and the standard deviation was calculated for each threshold across all images.",
+      "where": "Evaluation on challenging 3D microscopy datasets (45)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC40",
+      "claim": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "where": "Evaluation on challenging 3D microscopy datasets (45)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC41",
+      "claim": "Moreover, we calculated the percentage-wise lead of the best-performing method on each dataset by averaging MaP values across all IoU thresholds.",
+      "where": "Evaluation on challenging 3D microscopy datasets (45)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC42",
+      "claim": "Finally, we computed the high-to-low (H/L) ratio, a measure of performance consistency obtained by summing the MaPs in the higher range (0.6-0.9) and dividing them by the sum of the MaPs in the lower range (0.1-0.4).",
+      "where": "Evaluation on challenging 3D microscopy datasets (45)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC43",
+      "claim": "To evaluate Penumbria, we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]].",
+      "where": "Consistent performance gains across datasets and IoU thresholds (49)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC44",
+      "claim": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "where": "Consistent performance gains across datasets and IoU thresholds (49)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC45",
+      "claim": "Penumbria achieves higher performance metrics than both Cellpose-SAM and StarDist-3D across most datasets (see [Table 2](#tbl2)).",
+      "where": "Consistent performance gains across datasets and IoU thresholds (49)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC46",
+      "claim": "Furthermore, it demonstrates a superior H/L ratio, indicating higher performance consistency across IoU thresholds.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (49)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC47",
+      "claim": "For Mouse Skull, Penumbria achieves an average MaP of 0.732, a 38.1% improvement over Cellpose-SAM, with minimal decline across the 0.1-0.6 IoU range.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (49)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC48",
+      "claim": "StarDist-3D records a lower average mAP of 0.256 in comparison.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (49)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC49",
+      "claim": "On Parhyale, Penumbria ties StarDist-3D at a mean mAP of 0.443, with complementary profiles: StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements, which require pixel-accurate boundaries to retain detections.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (53)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC50",
+      "claim": "To our knowledge, this is the first method to match StarDist-3D on Parhyale, a dataset whose relatively regular nuclear shapes align well with StarDist-3D\u2019s star-convex shape prior.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (53)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC51",
+      "claim": "Cellpose records lower results here with an average MaP of 0.324.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (53)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC52",
+      "claim": "For the Platy-CBG dataset, Penumbria and StarDist-3D show similar trends across lower IoU thresholds.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC53",
+      "claim": "Still, Penumbria maintains higher scores at stringent overlap requirements, resulting in an average mAP gain of 9.5%.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC54",
+      "claim": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC55",
+      "claim": "We replicated this failure on multiple machines.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC56",
+      "claim": "The behavior appears connected to the SAM-based release rather than the Cellpose approach generally.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC57",
+      "claim": "For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC58",
+      "claim": "We therefore report Cellpose-SAM zero-shot performance.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC59",
+      "claim": "Finally, for the Zebrafish neuron confocal dataset, Penumbria maintains an average lead of 22% over CellPose.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC60",
+      "claim": "Between CellPose and StarDist-3D, the former exhibits higher scores at lower IoU thresholds, while the latter shows higher values at higher IoU thresholds.",
+      "where": "Consistent performance gains across datasets and IoU thresholds (55)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC61",
+      "claim": "This study aimed to develop and evaluate Penumbria, a 3D segmentation pipeline designed to address challenges arising from varying SNR and irregular cell shapes.",
+      "where": "Discussion (59)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC62",
+      "claim": "By framing the segmentation task as a regression of re-scaled Euclidean distance transforms (EDT), we avoided many of the discretization issues found in standard segmentation methods.",
+      "where": "Discussion (59)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC63",
+      "claim": "The U-vixLSTM architecture is central to this approach; placing xLSTM blocks at the bottleneck enables the model to capture the global context needed to filter out false positives effectively [[28]].",
+      "where": "Discussion (59)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC64",
+      "claim": "Moreover, we introduced one key modification and two architectural innovations.",
+      "where": "Discussion (59)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC65",
+      "claim": "First, we showed that the inclusion of a Global Zernike Layer at the input stage provides a learnable correction for optical aberrations, as an ablation analysis demonstrated small but consistent performance gains across different imaging conditions (Online Methods).",
+      "where": "Discussion (61)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC66",
+      "claim": "Interestingly, this happens for a fixed set of Zernike moments with j\u2208{3,4,12}.",
+      "where": "Discussion (63)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC67",
+      "claim": "These low-order, primarily rotationally symmetric modes represent consistent distortions, such as defocus and spherical aberration.",
+      "where": "Discussion (63)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC68",
+      "claim": "In contrast, higher-order polynomials tend to pick up on stochastic noise; for example, including j=24 can introduce artificial ringing artifacts in the background.",
+      "where": "Discussion (63)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC69",
+      "claim": "Secondly, we could extend the concept of capsule networks [[42]] from Gestalt-like perceptual hierarchy concordance to a geometric context, where recursively aligning coarse-to-fine grid structures on regularly sampled frequencies improves spatial coherence when regularized by local feature distillation in the form of occasionally injected label hints.",
+      "where": "Discussion (65)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC70",
+      "claim": "Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network\u2019s effective receptive field (Online Methods).",
+      "where": "Discussion (65)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC71",
+      "claim": "Finally, we also found that replacing BatchNorm with Filter Response Normalization (FRN) was a practical necessity for 3D work.",
+      "where": "Discussion (67)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC72",
+      "claim": "FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods [[38]].",
+      "where": "Discussion (67)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC73",
+      "claim": "Reflecting these design choices, our benchmarks showed that Penumbria consistently surpassed Cellpose-SAM and either matched or outperformed StarDist-3D, with MaP gains of 9%-38% across most datasets.",
+      "where": "Discussion (69)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC74",
+      "claim": "The data reveals two specific strengths.",
+      "where": "Discussion (69)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC75",
+      "claim": "First, Penumbria handles initial cell detection well, as seen in the high scores at lower IoU thresholds.",
+      "where": "Discussion (69)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC76",
+      "claim": "Second, it maintains a higher accuracy even as overlap requirements become more stringent (IoU \u2265 0.6).",
+      "where": "Discussion (69)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC77",
+      "claim": "This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape of the cell boundary is the primary focus.",
+      "where": "Discussion (69)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC78",
+      "claim": "Finally, it is worth noting that Penumbria\u2019s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.",
+      "where": "Discussion (69)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC79",
+      "claim": "By contrast, Penumbria demonstrates that a natively 3D approach with minimal shape priors and morphologically adaptive postprocessing offers a clear advantage in handling complex microscopy volumes, providing researchers with a versatile tool for effective 3D segmentation in dense samples.",
+      "where": "Discussion (75)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC80",
+      "claim": "It is thus particularly relevant in areas of biomedicine where training data are available, and high morphological fidelity is critical.",
+      "where": "Discussion (75)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC81",
+      "claim": "During training, we predict heatmaps generated by the Euclidean distance transform, with foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0.",
+      "where": "Materials and Methods (85)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC82",
+      "claim": "We use mean-squared error loss between predictions and targets.",
+      "where": "Materials and Methods (85)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC83",
+      "claim": "Furthermore, we apply reflective padding to both the training images and their corresponding heatmap labels.",
+      "where": "Materials and Methods (85)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC84",
+      "claim": "During training, the loss is computed only for pixels within this region, excluding padded areas.",
+      "where": "Materials and Methods (85)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC85",
+      "claim": "This strategy improves segmentation performance near image boundaries.",
+      "where": "Materials and Methods (85)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC86",
+      "claim": "We also employ a specific sampling strategy, as we observe that random sampling without regard to cell density or illumination variability biases the training distribution towards unrepresentative samples, a common shortcoming of many existing segmentation pipelines.",
+      "where": "Materials and Methods (87)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC87",
+      "claim": "To address this, we designed a dynamic crop sampling scheme that alternates between object-centered crops, random image locations, unusually bright background patches, and unusually dark foreground patches, enhancing generalizability and improving foreground-background separation.",
+      "where": "Materials and Methods (87)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC88",
+      "claim": "Unusually bright background patches are identified before training by locating local maxima in the background within a neighborhood of an image crop size, and vice versa for the idiosyncratic foreground patches.",
+      "where": "Materials and Methods (87)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC89",
+      "claim": "For validation, however, we retain object-centered crops to compute the loss, as this approach is efficient and performs reliably in practice, without requiring full-image inference.",
+      "where": "Materials and Methods (87)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC90",
+      "claim": "After training is complete, we perform tiled inference on validation images and optimize five watershed postprocessing hyperparameters using Optuna [[45]]: cell prominence (h-value for hdome transform [[26]]), minimum cell confidence, background threshold, preliminary Gaussian smoothing, and simple thresholding.",
+      "where": "Materials and Methods (89)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC91",
+      "claim": "Cell prominence defines the minimum value required for a cell to survive morphological reconstruction, which involves repeatedly dilating a marker image (created by subtracting the prominence value from the original image) while constrained by the original image as a mask.",
+      "where": "Materials and Methods (89)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC92",
+      "claim": "This pixel-connectivity-based process eliminates background variations smaller than the prominence threshold while preserving image peaks, since we threshold the output of morphological reconstruction with the cell prominence.",
+      "where": "Materials and Methods (89)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC93",
+      "claim": "Optional Gaussian smoothing may be applied before this step to improve heatmap cohesion.",
+      "where": "Materials and Methods (89)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC94",
+      "claim": "Then, watershed flooding [[27]] is applied to the inverted heatmap using h-dome-derived seeds and the background threshold to control label propagation.",
+      "where": "Materials and Methods (89)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC95",
+      "claim": "Finally, we threshold each cell obtained via this pipeline against a confidence threshold c.",
+      "where": "Materials and Methods (89)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC96",
+      "claim": "This eliminates background noise and can prevent cells from \u201cleaking\u201d into other parts of the image.",
+      "where": "Materials and Methods (89)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC97",
+      "claim": "While morphological reconstruction is our primary choice due to its superior performance consistency across datasets, the h-dome transform can be substituted by simple thresholding for seed detection.",
+      "where": "Materials and Methods (91)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC98",
+      "claim": "This substitution enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation.",
+      "where": "Materials and Methods (91)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC99",
+      "claim": "However, because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result; a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in the Supplementary Material.",
+      "where": "Materials and Methods (91)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC100",
+      "claim": "We generally follow the preprocessing strategy described in [[12]].",
+      "where": "Data preprocessing (95)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC101",
+      "claim": "In addition, we incorporate our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy, which pose particular challenges due to their low SNR and dense cell packing.",
+      "where": "Data preprocessing (95)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC102",
+      "claim": "All large images from which object crops are sampled are clipped between the 1st and 99.9th percentiles, then normalized to the [0, 1] range.",
+      "where": "Data preprocessing (95)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC103",
+      "claim": "We use the following bicubic upsampling factors and image crop sizes for the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively: [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1], [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64].",
+      "where": "Data preprocessing (95)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC104",
+      "claim": "We selected our crop sizes and upscaling factors to balance two practical needs: meeting the U-vixLSTM\u2019s 32-pixel divisibility rule and ensuring the accuracy of the distance transform (EDT) labels through integer scaling.",
+      "where": "Data preprocessing (95)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC105",
+      "claim": "Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.",
+      "where": "Data preprocessing (95)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC106",
+      "claim": "We prepend a Global Zernike Layer to the architecture to handle the varied image physics and point spread functions (PSFs) inherent in different microscopy setups.",
+      "where": "Adaptive Optical Preprocessing (99)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC107",
+      "claim": "This layer models optical aberrations using Zernike polynomials [[39], [40]].",
+      "where": "Adaptive Optical Preprocessing (99)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC108",
+      "claim": "To adapt these traditionally 2D series for volumetric data, we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components [[41]].",
+      "where": "Adaptive Optical Preprocessing (99)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC109",
+      "claim": "Operating in the frequency domain, the layer applies a learned phase mask \u03a6 to the Fourier-transformed input volume:",
+      "where": "Adaptive Optical Preprocessing (99)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC110",
+      "claim": "The mask \u03a6 is a weighted sum of Zernike polynomials Zj.",
+      "where": "Adaptive Optical Preprocessing (103)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC111",
+      "claim": "We found that optimizing only the coefficients for indices j\u2208{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy.",
+      "where": "Adaptive Optical Preprocessing (103)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC112",
+      "claim": "To our knowledge, this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline ([Figure 4](#fig4)).",
+      "where": "Adaptive Optical Preprocessing (103)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC113",
+      "claim": "**Figure 4:** ## An illustration of the 3D Zernike phase layer that corrects optical aberrations caused by the microscope lens.",
+      "where": "Adaptive Optical Preprocessing (107)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC114",
+      "claim": "For clarity, we limit our illustration to two dimensions.",
+      "where": "Adaptive Optical Preprocessing (107)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC115",
+      "claim": "Before the signal reaches the main network, the layer learns to apply a phase correction on the unit ball, built from a weighted combination of Zernike polynomials.",
+      "where": "Adaptive Optical Preprocessing (107)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC116",
+      "claim": "In this example, we demonstrate the effect of individual and summed Zernike coefficients on a synthetic cell.",
+      "where": "Adaptive Optical Preprocessing (107)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC117",
+      "claim": "**Figure 5:** ## Illustration of the Scaled GeoCaps Layer.",
+      "where": "Adaptive Optical Preprocessing (109)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC118",
+      "claim": "Taking inspiration from Capsule Networks, this layer seeks to find agreements not between part-whole relationships within an object, but different spatial scales represented by different sampling frequencies, here illustrated with the point density per module.",
+      "where": "Adaptive Optical Preprocessing (109)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC119",
+      "claim": "Routers iteratively weave small-scale information into coarser visual features.",
+      "where": "Adaptive Optical Preprocessing (109)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC120",
+      "claim": "Subsequently, feature maps are projected to the lowest resolution and fused in a linear layer.",
+      "where": "Adaptive Optical Preprocessing (109)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC121",
+      "claim": "We regularize the frequency response via Uniform Spectral Dropout.",
+      "where": "Adaptive Optical Preprocessing (111)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC122",
+      "claim": "During training, we randomly mask individual frequency components with probability p.",
+      "where": "Adaptive Optical Preprocessing (111)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC123",
+      "claim": "The DC component is always preserved to maintain stable global intensity scales, following established regularization techniques [[46], [47]].",
+      "where": "Adaptive Optical Preprocessing (111)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC124",
+      "claim": "Ablation results against the baseline network ([Table 3](#tbl3)) confirm the utility of the Zernike phase layer.",
+      "where": "Adaptive Optical Preprocessing (113)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC125",
+      "claim": "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.",
+      "where": "Adaptive Optical Preprocessing (113)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC126",
+      "claim": "The layer also generally stabilizes performance across data folds, except for the Mouse Skull dataset.",
+      "where": "Adaptive Optical Preprocessing (113)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC127",
+      "claim": "As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier.",
+      "where": "Adaptive Optical Preprocessing (113)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC128",
+      "claim": "These results were achieved by focusing on the fundamental optical properties defined by the j\u2208{3,4,12} Zernike moments.",
+      "where": "Adaptive Optical Preprocessing (113)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC129",
+      "claim": "Note that the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer.",
+      "where": "Adaptive Optical Preprocessing (113)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC130",
+      "claim": "This reflects how we developed these modifications in turn.",
+      "where": "Adaptive Optical Preprocessing (113)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC131",
+      "claim": "The Scaled Grid Geocaps (SGG) layer provides the xLSTM bottleneck with high-fidelity spatial information that standard encoder paths often lose.",
+      "where": "Scaled Grid GeoCaps Layer (119)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC132",
+      "claim": "Instead of traditional feature aggregation, we adopt the routing mechanism from Capsule Networks [[42]].",
+      "where": "Scaled Grid GeoCaps Layer (119)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC133",
+      "claim": "While the original formulation focuses on semantic relationships between object parts, we repurpose it for geometric concordance by seeking agreement between identical spatial locations across different frequencies.",
+      "where": "Scaled Grid GeoCaps Layer (119)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC134",
+      "claim": "A detection is only confident if evidence remains consistent across multiple scales simultaneously.",
+      "where": "Scaled Grid GeoCaps Layer (119)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC135",
+      "claim": "This forced agreement promotes global coherence in the final heatmap output, effectively reducing split errors in large or elongated structures.",
+      "where": "Scaled Grid GeoCaps Layer (119)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC136",
+      "claim": "To provide the diverse perspectives required for this concordance, we use a bank of parallel convolutions to sample features at fixed grid locations.",
+      "where": "Scaled Grid GeoCaps Layer (121)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC137",
+      "claim": "These scales use increasing strides for coarser grid sampling and increasing dilation rates to expand the effective receptive field.",
+      "where": "Scaled Grid GeoCaps Layer (121)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC138",
+      "claim": "This design specifically addresses cases where cells are larger than the image crops fed into the network, such as in the Mouse Skull dataset, where the model requires a broad spatial context to maintain structural integrity.",
+      "where": "Scaled Grid GeoCaps Layer (121)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC139",
+      "claim": "To stabilize these representations and prevent performance drops on specific morphologies such as the Parhyale dataset, we also apply localized feature distillation.",
+      "where": "Scaled Grid GeoCaps Layer (123)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC140",
+      "claim": "By providing sparse shape hints via a shallow MLP to random cells during 20% of training, we leverage the spatially anchored nature of the SGG layer to enforce bottleneck consistency.",
+      "where": "Scaled Grid GeoCaps Layer (123)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC141",
+      "claim": "While we do not provide a formal improvement table for this tuning, we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%.",
+      "where": "Scaled Grid GeoCaps Layer (123)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC142",
+      "claim": "Penumbria uses U-VixLSTM [[28]] as its core architecture, which features a multi-stage Unet design with VisionLSTM at the bottleneck, combining the strengths of both more local feature extractors (CNNs) and global view modelers (xLSTM).",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC143",
+      "claim": "In particular, the network generates patch embeddings with various convolutional kernel sizes, followed by visionLSTM blocks to enhance the architecture\u2019s global perception, thereby reducing false positives.",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC144",
+      "claim": "This is combined with lateral UNet-style connections that concatenate the tensors from the previous decoder layer with appropriately shaped features from the encoder.",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC145",
+      "claim": "The implementation of VisionLSTM for segmentation by [[28]] has so far received modest attention; however, both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]].",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC146",
+      "claim": "Furthermore, it is not confined to Linux-based environments such as Segmamba [[32]], an important consideration given that biologists often work with Windows machines.",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC147",
+      "claim": "Its only limitation is that it only allows isotropically shaped image volumes that are divisible by 32, but this can easily be mitigated by appropriate image resampling strategies, usually along the z dimension.",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC148",
+      "claim": "We largely retain this architecture but augment it by replacing BatchNorm with Filter Response Normalization (FRN), and adding the Zernike phase layer on top of a Scaled GeoCaps (SGG) layer.",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC149",
+      "claim": "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence.",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC150",
+      "claim": "It represents the optimal normalization choice because it preserves absolute values (unlike InstanceNorm), does not become unstable at smaller batch sizes (unlike BatchNorm, which is crucial for 3D segmentation), and has smaller memory requirements than GroupNorm [[48], [49]].",
+      "where": "Core Architecture (127)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC151",
+      "claim": "The Zernike phase layer yields modest yet stable improvements under different imaging conditions, and the SGG layer is particularly crucial for contexts where cells are too large to fit within the network\u2019s effective receptive field.",
+      "where": "Core Architecture (127)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC152",
+      "claim": "We train the network using the SGD optimizer with a learning rate of 1e-4 and a momentum of 0.9.",
+      "where": "Training and Inference (131)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC153",
+      "claim": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "where": "Training and Inference (131)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC154",
+      "claim": "Each algorithm is run 3 times on different folds for each dataset.",
+      "where": "Training and Inference (131)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC155",
+      "claim": "We use a batch size of one to ensure consistency across datasets and mitigate out-of-memory errors.",
+      "where": "Training and Inference (131)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC156",
+      "claim": "Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.",
+      "where": "Training and Inference (131)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC157",
+      "claim": "During inference, we use a sliding-window approach with overlapping tiles to mitigate boundary effects.",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC158",
+      "claim": "Furthermore, we employ Euclidean-distance-weighted feathering to prevent intensity jumps and ensure a seamless transition between tiles.",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC159",
+      "claim": "A sliding-window step size of half the predicted cube works best.",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC160",
+      "claim": "Images are padded to a shape that is divisible by this tiling, using reflective padding to enhance realism.",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC161",
+      "claim": "We use eight-fold test-time augmentation (TTA) in 3D by rotating the image crop axially and radially and averaging predictions.",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC162",
+      "claim": "To save time, TTA is forgone on clear background patches (i.e., when all voxels belong to the darkest percentile of the neural output range).",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC163",
+      "claim": "Before performing Optuna tuning on morphological postprocessing parameters for watershed seeding, the predicted heatmaps are resampled to their original resolution using bicubic interpolation.",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC164",
+      "claim": "We trained Penumbria with mixed precision on both the MPCDF Raven cluster (A100s) and a local RTX 4090 (GPU memory requirements depend on configuration and dataset) to ensure it performs as well on a lab desktop as on an HPC.",
+      "where": "Training and Inference (133)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC165",
+      "claim": "Our method is implemented in Python using PyTorch.",
+      "where": "Code availability (151)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    },
+    {
+      "id": "CC166",
+      "claim": "Code is available at [https://github.com/postnubilaphoebus/Penumbria](https://github.com/postnubilaphoebus/Penumbria) under a non-commercial license.",
+      "where": "Code availability (151)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No local implementation or runs. External repository excluded by blind protocol."
+    }
+  ]
+}

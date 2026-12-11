@@ -1,0 +1,13 @@
+rescue: {findings: [EV-1, SK-3, FP-1], severity: major, triage: substance, stage: now, cost: text, route: fixable-in-text, placement: with-claim}
+phenotype: {findings: [EV-5, SK-2, FP-9], severity: major, triage: substance, stage: now, cost: text, route: fixable-in-text, placement: with-claim}
+inference: {findings: [EV-2, SK-4, FP-6], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}
+cells: {findings: [EV-3, SK-7, FP-4], severity: major, triage: substance, stage: now, cost: reanalysis, route: author-required}
+extension: {findings: [EV-6, SK-1], severity: major, triage: substance, stage: now, cost: text, route: fixable-in-text, placement: with-claim}
+specificity: {findings: [EV-7, SK-5, FP-8], severity: major, triage: substance, stage: now, cost: text, route: fixable-in-text, placement: with-claim}
+classification: {findings: [EV-8], severity: major, triage: substance, stage: now, route: fixable-in-text, cost: text, placement: with-claim}
+frequency: {findings: [EV-9, FP-10], severity: optional, triage: substance, stage: now, route: fixable-in-text, placement: methods, hand_to: manuscript-integrity-check, cost: text}
+priority: {findings: [SK-6], severity: optional, triage: misread-risk, stage: writing, route: fixable-in-text, placement: with-claim, cost: text}
+buffer: {findings: [EV-4, SK-8, FP-3], severity: major, triage: substance, stage: now, route: fixable-in-text, placement: methods, hand_to: manuscript-integrity-check, cost: text}
+identity: {findings: [FP-2], severity: major, triage: substance, stage: now, route: fixable-in-text, placement: methods, hand_to: manuscript-integrity-check, cost: text}
+inputs: {findings: [FP-5], severity: major, triage: substance, stage: now, route: fixable-in-text, placement: limitations, cost: text}
+normalization: {findings: [FP-7], severity: major, triage: substance, stage: now, route: author-required, cost: reanalysis}

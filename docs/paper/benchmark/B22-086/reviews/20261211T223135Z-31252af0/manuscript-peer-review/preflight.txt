@@ -1,0 +1,8 @@
+Codex CLI: failed, model codex/gpt-6. The 'gpt-6' model is not supported when using Codex with a ChatGPT account. Its error output ended: - To review requests yourself, run this turn from the TUI. | - To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`. | - To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+Codex refused this model. Before choosing an older one, update Codex CLI (this one is codex-cli 0.177.1; codex update, or the package manager it came from): a CLI too old for a model is refused with the words "not supported when using Codex with a ChatGPT account" even on a work workspace. Then check the sign-in below. A weaker model is the authors' choice, never a silent fallback.
+Its error output:
+  WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+  - To review requests yourself, run this turn from the TUI.
+  - To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+  - To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+Codex sign-in: ChatGPT, a work workspace (plan self_serve_business_prolite).

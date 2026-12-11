@@ -1,0 +1,258 @@
+{
+  "path": "paper.md",
+  "online": false,
+  "final": true,
+  "venue": {
+    "key": "elife",
+    "name": "eLife",
+    "publisher": "eLife",
+    "url": "https://reviewer.elifesciences.org/author-guide/journal-policies",
+    "checked": "2026-10-15",
+    "rules": [],
+    "wants_archive": false,
+    "wants_licence": false,
+    "request_refused": false,
+    "availability_years": null,
+    "in_abstract": false,
+    "reporting_checklist": false
+  },
+  "statements": [
+    {
+      "label": "Data availability",
+      "covers": [
+        "data"
+      ],
+      "start": 234,
+      "end": 237,
+      "names": [
+        "PRJEB90290"
+      ],
+      "links": [],
+      "in_article": false,
+      "request_route": false,
+      "not_applicable": false
+    },
+    {
+      "label": "Code availability",
+      "covers": [
+        "code"
+      ],
+      "start": 244,
+      "end": 247,
+      "names": [
+        "Flomics/fl-KrakenBAM",
+        "Flomics/fl-cfRNAmeta",
+        "Flomics/fl-kraken2"
+      ],
+      "links": [
+        "https://github.com/Flomics/fl-cfRNAmeta",
+        "https://github.com/Flomics/fl-kraken2",
+        "https://github.com/Flomics/fl-KrakenBAM"
+      ],
+      "in_article": false,
+      "request_route": false,
+      "not_applicable": false
+    }
+  ],
+  "identifiers": [
+    {
+      "kind": "github",
+      "family": "GitHub",
+      "role": "code",
+      "value": "Flomics/fl-cfRNAmeta",
+      "url": "https://github.com/Flomics/fl-cfRNAmeta",
+      "line": 182,
+      "lines": [
+        182,
+        202,
+        206,
+        246
+      ],
+      "excerpt": "\u2026project\u2019s GitHub repository ([https://github.com/Flomics/fl-cfRNAmeta](https://github.com/\u2026",
+      "section": "Primary and secondary bioinformatics analysis",
+      "quote": "[...] in the project\u2019s GitHub repository ([https://github.com/Flomics/fl-cfRNAmeta](https://github.com/Flomics/fl-cfRNAmeta)), under the nextflow/ subdirectory.",
+      "span": "https://github.com/Flomics/fl-cfRNAmeta](https://github.com/Flomics/fl-cfRNAmeta",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    },
+    {
+      "kind": "github",
+      "family": "GitHub",
+      "role": "code",
+      "value": "Flomics/fl-KrakenBAM",
+      "url": "https://github.com/Flomics/fl-KrakenBAM",
+      "line": 186,
+      "lines": [
+        186,
+        200,
+        246
+      ],
+      "excerpt": "\u2026files, we used fl-KrakenBAM ([https://github.com/Flomics/fl-KrakenBAM](https://github.com/\u2026",
+      "section": "Primary and secondary bioinformatics analysis",
+      "quote": "[...] profiles, we used fl-KrakenBAM ([https://github.com/Flomics/fl-KrakenBAM](https://github.com/Flomics/fl-KrakenBAM)), a Nextflow pipeline developed in [...]",
+      "span": "https://github.com/Flomics/fl-KrakenBAM](https://github.com/Flomics/fl-KrakenBAM",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    },
+    {
+      "kind": "github",
+      "family": "GitHub",
+      "role": "code",
+      "value": "Flomics/fl-kraken2",
+      "url": "https://github.com/Flomics/fl-kraken2",
+      "line": 186,
+      "lines": [
+        186,
+        200,
+        246
+      ],
+      "excerpt": "\u2026pipeline developed in house ([https://github.com/Flomics/fl-kraken2](https://github.com/Fl\u2026",
+      "section": "Primary and secondary bioinformatics analysis",
+      "quote": "[...] a Nextflow pipeline developed in house ([https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2)).",
+      "span": "https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    },
+    {
+      "kind": "insdc",
+      "family": "SRA/ENA/DDBJ",
+      "role": "data",
+      "value": "PRJEB90290",
+      "url": "https://www.ebi.ac.uk/ena/browser/view/PRJEB90290",
+      "line": 236,
+      "lines": [
+        236
+      ],
+      "excerpt": "\u2026Archive (ENA) under accession PRJEB90290. Only the samples identified as \u201cflomics_2\u201d in th\u2026",
+      "section": "Data availability",
+      "quote": "Sequencing data for the Flomics dataset were deposited in the European Nucleotide Archive (ENA) under accession PRJEB90290.",
+      "span": "PRJEB90290",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    }
+  ],
+  "findings": [
+    {
+      "check": "request-only",
+      "severity": "major",
+      "line": 135,
+      "excerpt": "Access to protected datasets (Decruyenaere) was granted upon request by corresponding authors; the corresponding FASTQ f",
+      "message": "Readers cannot obtain material that is only available from the authors, and the text does not say why it cannot be deposited.",
+      "suggestion": "Deposit it and give the accession or DOI; if it cannot be public, say why and route requests through a controlled-access archive or a data access committee.",
+      "rule": "",
+      "title": "Material is offered only on request, with no reason given",
+      "stage": "final",
+      "section": "Initial processing of external sequencing data",
+      "quote": "Access to protected datasets (Decruyenaere) was granted upon request by corresponding authors; the corresponding FASTQ files were downloaded from the European [...]",
+      "span": "upon request"
+    },
+    {
+      "check": "code-unversioned",
+      "severity": "optional",
+      "line": 182,
+      "excerpt": "\u2026project\u2019s GitHub repository ([https://github.com/Flomics/fl-cfRNAmeta](https://github.com/\u2026",
+      "message": "The GitHub repository https://github.com/Flomics/fl-cfRNAmeta is cited without a release, tag or commit and without an archived copy, so the code behind the results can change after publication.",
+      "suggestion": "Once the code is final, tag a release for the version used, archive it (Zenodo or Software Heritage) and cite the tag and the DOI.",
+      "rule": "",
+      "title": "The repository Flomics/fl-cfRNAmeta is cited without a release, tag or commit",
+      "stage": "final",
+      "section": "Primary and secondary bioinformatics analysis",
+      "quote": "[...] in the project\u2019s GitHub repository ([https://github.com/Flomics/fl-cfRNAmeta](https://github.com/Flomics/fl-cfRNAmeta)), under the nextflow/ subdirectory.",
+      "span": "https://github.com/Flomics/fl-cfRNAmeta](https://github.com/Flomics/fl-cfRNAmeta"
+    },
+    {
+      "check": "code-unversioned",
+      "severity": "optional",
+      "line": 186,
+      "excerpt": "\u2026files, we used fl-KrakenBAM ([https://github.com/Flomics/fl-KrakenBAM](https://github.com/\u2026",
+      "message": "The GitHub repository https://github.com/Flomics/fl-KrakenBAM is cited without a release, tag or commit and without an archived copy, so the code behind the results can change after publication.",
+      "suggestion": "Once the code is final, tag a release for the version used, archive it (Zenodo or Software Heritage) and cite the tag and the DOI.",
+      "rule": "",
+      "title": "The repository Flomics/fl-KrakenBAM is cited without a release, tag or commit",
+      "stage": "final",
+      "section": "Primary and secondary bioinformatics analysis",
+      "quote": "[...] profiles, we used fl-KrakenBAM ([https://github.com/Flomics/fl-KrakenBAM](https://github.com/Flomics/fl-KrakenBAM)), a Nextflow pipeline developed in [...]",
+      "span": "https://github.com/Flomics/fl-KrakenBAM](https://github.com/Flomics/fl-KrakenBAM"
+    },
+    {
+      "check": "code-unversioned",
+      "severity": "optional",
+      "line": 186,
+      "excerpt": "\u2026pipeline developed in house ([https://github.com/Flomics/fl-kraken2](https://github.com/Fl\u2026",
+      "message": "The GitHub repository https://github.com/Flomics/fl-kraken2 is cited without a release, tag or commit and without an archived copy, so the code behind the results can change after publication.",
+      "suggestion": "Once the code is final, tag a release for the version used, archive it (Zenodo or Software Heritage) and cite the tag and the DOI.",
+      "rule": "",
+      "title": "The repository Flomics/fl-kraken2 is cited without a release, tag or commit",
+      "stage": "final",
+      "section": "Primary and secondary bioinformatics analysis",
+      "quote": "[...] a Nextflow pipeline developed in house ([https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2)).",
+      "span": "https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2"
+    },
+    {
+      "check": "not-assessed",
+      "severity": "uncertain",
+      "line": null,
+      "excerpt": "",
+      "message": "This was an offline run, so no identifier was looked up: whether each one exists, and the licences and releases of the authors' code, are not assessed.",
+      "suggestion": "Run the check again with the online lookups, which need network access.",
+      "rule": "",
+      "title": "Nothing was looked up",
+      "stage": null,
+      "section": "",
+      "quote": "",
+      "span": ""
+    }
+  ]
+}

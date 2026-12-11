@@ -1,0 +1,1 @@
+Work only from the files in <data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-argument-map/mapper. Open or run nothing outside it. Do not search online, for the paper or for reviews. Read method.md whole first, then paper.md in full. Follow the method exactly to write the complete argument.yaml in this workspace. The coordinator will run the checks.

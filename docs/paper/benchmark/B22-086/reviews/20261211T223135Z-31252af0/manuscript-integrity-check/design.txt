@@ -1,0 +1,12 @@
+# Reporting guidelines for this study
+
+Study designs considered: report of one or a few individuals (case-report).
+
+No journal is chosen yet, so missing items are optional advice until a journal's rule makes a guideline required.
+
+A missing item belongs under "Once you have chosen the journal" in the report, unless its absence shows missing science (an analysis, comparison, correction or method the conclusions need), which belongs under "Fix now".
+
+## Apply
+
+- **CARE 2013** (care) is a reporting guideline. It applies because of the design: report of one or a few individuals (case-report). The official text is at https://www.equator-network.org/reporting-guidelines/care/, https://doi.org/10.1136/bcr-2013-201554 and https://www.care-statement.org/checklist; its licence is recorded as “CC BY-NC-ND 3.0 (journal versions of the statement); the care-statement.org checklist page shows a CC BY-NC 4.0 badge; non-commercial use only”, checked on 2026-10-15.
+

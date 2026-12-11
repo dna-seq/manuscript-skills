@@ -1,0 +1,1 @@
+Work only from the files in <data>/manuscript-bench/B22-086/reviews/20261211T223135Z-31252af0/manuscript-argument-map/mapper. No outside files, network or searches. Read method.md whole first, then paper.md. Follow that method exactly to map the manuscript's own argument and write argument.yaml in your workspace. Do not review or edit the paper. Use nice -n 15 for CPU work.

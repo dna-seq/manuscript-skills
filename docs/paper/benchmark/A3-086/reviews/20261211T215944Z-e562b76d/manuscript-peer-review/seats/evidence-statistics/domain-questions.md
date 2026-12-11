@@ -1,0 +1,48 @@
+# Your domain questions
+
+Reviewer questions for your remit. They are prompts, not a checklist: skip a question that does not apply to this paper, and raise a concern only when resolving it could change a claim. Where a question suggests opening a link or looking up an identifier, work from the files in your workspace instead and say what you could not check.
+
+# Domain module: software and methods
+
+Questions for the `software-methods` seat, and for the reproducibility seat when the paper presents or
+benchmarks software. They are reviewer questions, not a checklist: a thin README is a concern only when
+a claim (usability, reproducibility, availability) depends on it.
+
+## What the seat checks from the paper and its links
+
+Work from the manuscript, its supplementary files and what its links show without installing anything.
+Opening a public repository page or package index entry the paper links to, to read its README, licence
+and release list, is fine in either mode.
+
+- **Documentation.** Is there enough to use the tool for the paper's stated purpose: installation,
+  inputs and outputs, parameters with defaults, a worked example?
+- **Installability.** Through which route (PyPI, Bioconda, CRAN or Bioconductor, a container image, a
+  web service)? Are dependencies pinned or bounded? Which operating systems are claimed, and is that
+  claim tested? A platform list in an availability statement is optional (polish) unless a headline
+  claim depends on it.
+- **Tests.** Is there a test suite and test data with expected outputs? Is it run automatically?
+- **Licence.** Is a licence stated in the paper and in the repository, and do they agree? Is it an
+  open licence if the paper says "open source"? Data and model weights may carry separate terms.
+- **Versioned archive.** Is the exact version described in the paper archived (a Zenodo or Software
+  Heritage record, a tagged release) and named in the paper? A moving branch cannot reproduce a table.
+- **Comparison with existing tools.** Which tools were compared and why those? Is the obvious comparator
+  present? Same inputs, versions stated, defaults or tuning applied equally (the authors' own tool tuned
+  while others run on defaults is an unfair comparison), runtime and memory measured on the same
+  hardware with the hardware stated? Is the simplest approach that could do the job among them? When it
+  comes close, the method's added complexity needs a reason.
+- **Ablations.** Does each ablation answer its own question (which component matters, where the method
+  breaks), or do many conditions repeat one comparison against one competitor? A long table of the second
+  kind does not replace a missing simple baseline.
+- **Test data.** Are the benchmark data public, versioned and of a realistic size and type? Synthetic
+  data alone cannot support claims about real data.
+- **Claims about use.** "Scalable", "fast", "user-friendly", "easy to install": each needs a
+  measurement, a comparison or a user study, or should be stated more narrowly.
+- **Maintenance.** Who maintains it and how users report problems, when the paper invites adoption.
+
+## What the seat does not demand
+
+- A graphical interface, a particular language or framework, or support for every platform, unless the
+  paper claims it.
+- Comparison with every tool in the field. The comparators a referee will expect are the widely used
+  ones for the same task and any the paper claims to beat.
+- Superiority, when the contribution is something else (speed, transparency, a new data type).

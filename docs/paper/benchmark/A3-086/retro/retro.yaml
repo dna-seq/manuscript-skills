@@ -1,0 +1,140 @@
+summary: >-
+  The 0.86.0 rerun of A3 in Codex: integrity check (with its reference and reporting substages), the default panel,
+  the defender and the argument mapper all ran as fresh Codex sessions, and `runs.py validate --final` passed in 16
+  minutes. What hurt: the agent again wrote its own script to carry the grouped report items into decisions.yaml, and
+  that script replaced every seat's own ask with its group's action, so a referee's request for the comparator's 3D
+  mode never reached the report; the claim sampler found one cited sentence in a paper with about forty; and the
+  argument map flagged procedure sentences as claims, 17 of its 54 findings dismissed at adjudication.
+defects:
+  - id: R1
+    kind: manual-work
+    cost: wrong result
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    known: "known class (A3 R9, A1-fable G33: adjudication by hand), recurs; the lost asks are new"
+    what: >-
+      The agent wrote decide.py (34 lines) to copy the verdict, triage and evidence of each Part 2 item (items.yaml)
+      onto its member findings in decisions.yaml, because `workspaces.py adjudicate` takes decisions per finding and
+      the grouping lives only in the items file. The script set each member's change_my_mind to the group's action,
+      so the practitioner's own ask ("Cellpose 3D mode", in findings.merged.json) is in neither decisions.yaml nor
+      the report.
+    evidence:
+      - G11
+      - {quote: "dec['change_my_mind']=item['action']", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/decide.py}
+      - {quote: "Cellpose 3D mode", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/findings.merged.json}
+    fix: >-
+      `adjudicate --items ITEMS.yaml` applies each item's group-level fields (triage, route, stage, severity, cost,
+      placement, hand_to) to every finding it merges and never replaces a member's own concern or change_my_mind;
+      check_findings --adjudicated lists each named thing (a method, setting, dataset, cohort, mode) that a member's
+      concern or change_my_mind carries and the report item it merged into does not, for the adjudicator to keep or
+      dismiss with a reason.
+  - id: R2
+    kind: failed
+    cost: wrong result
+    owner: skills/manuscript-reference-check/scripts/sample_claims.py
+    known: "known class (0.81.0 value lists; A3 R3 for scan.py), recurs; the nested citation form is new"
+    what: >-
+      `sample_claims.py --all` listed one cited sentence: it did not read citations written as nested brackets
+      ("[[6], [7]]", about forty sentences) and read the value range "[0, 1]" as two citations. scan.py reads the same
+      citations, so the two scripts parse citations differently; the agent rebuilt the list by hand.
+    evidence:
+      - G14
+      - {quote: "\"cited_sentences\": 1", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-reference-check/sample.out}
+      - {quote: "reference: '[0]; [1]'", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-reference-check/claims-all.yaml}
+    fix: >-
+      One citation reader for scan.py, sample_claims.py and guard.py (nested and plain brackets, ranges,
+      superscripts, author-year), with scan.py's value-list rule (a bracket after "range", "to the", "=", or holding
+      a decimal or a zero is values); a test feeds the same fixtures to all three and asks for the same citations.
+  - id: R3
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: new
+    what: >-
+      Methods sentences that say what was done (the loss, the padding, the masking, the tiling, the crop sizes, a
+      figure legend) were mapped as claims and flagged unsupported-intermediate, and design rationale ("permitting
+      end-to-end GPU inference", "we avoided many of the discretization issues") was flagged causal-from-observation
+      on an unrelated preprocessing sentence; the adjudication dismissed 14 for this reason, and the map's 251 nodes
+      gave 54 findings.
+    evidence:
+      - G15
+      - {quote: "Describing a procedure or caption requires no independent causal contrast", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/merges.json}
+    fix: >-
+      method.md: a sentence that reports what was done is evidence of the method or is left out, never a claim;
+      argmap check raises no unsupported-intermediate on a Methods node that carries only other Methods nodes, and a
+      causal claim supported only by Methods procedure is one minor "design choice not tested" flag per root, not a
+      causal-from-observation finding each.
+  - id: R4
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: "known class (maps-085 R3: ranges), fix incomplete"
+    what: >-
+      "between 0.1 and 0.9" and "0.1 - 0.9" were read as two values of one quantity (AM-48, major); RANGE reads "-",
+      "to" and dashes, not "X and Y".
+    evidence:
+      - G15
+      - {quote: "Both expressions specify the same overlap range from 0.1 to 0.9.", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/merges.json}
+    fix: >-
+      RANGE also reads "between X and Y", "from X to Y" and "X and Y"; two ranges with the same ends agree, and a
+      range agrees with a value inside it only when the quantity says so.
+  - id: R5
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: "known (maps-085 R1, R12, R13), fix incomplete"
+    what: >-
+      The 0.85.0 noise classes are still raised: a headline resting on its own Introduction restatement flagged
+      single-support (AM-4), a future-work sentence ("Secondly, we could extend the concept of capsule networks")
+      used as support and typed causal (AM-3, AM-29), and Introduction background left unlinked flagged (AM-50 to
+      AM-52, dismissed as background).
+    evidence:
+      - {quote: "Background need not provide direct evidence for the headline ranking.", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/merges.json}
+      - {quote: "Secondly, we could extend the concept of capsule networks", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-argument-map/findings.json}
+    fix: >-
+      single-support also stays silent when the one node restates the root in another section (same quantity or most
+      content words); check refuses a future-work sentence ("could", "will", "future work") as a supports source;
+      unlinked flags skip Abstract and Introduction sentences.
+  - id: R6
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    known: new
+    what: >-
+      The scan asked whether the journal wants a statement about the authors' use of an AI tool, quoting the sentence
+      under the heading "Use of AI tools" that is that statement.
+    evidence:
+      - G5
+      - {quote: "If the sentence describes the authors' own use of the tool, check whether the chosen journal asks for a statement about that use.", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-integrity-check/scan.md}
+    fix: >-
+      A sentence under a declaration heading about AI use (AI tools, use of generative AI, LLM statement) is the
+      disclosure: the scan names it as found and checks only what the venue asks it to contain.
+  - id: R7
+    kind: unclear-instruction
+    cost: time
+    owner: skills/manuscript-other-models/scripts/models.py
+    known: new
+    what: >-
+      `models.py check codex --model gpt-6` (a model family, not an id) answered that the CLI may be too old and
+      should be updated; `check` without --model then reported the CLI ready with its default, gpt-6.3-astra.
+    evidence:
+      - G14
+      - {quote: "Before choosing an older one, update Codex CLI", file: docs/paper/benchmark/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-integrity-check/modelcheck.out}
+    fix: >-
+      When a model is refused, say first that the name may not be a model id, run the default check and name the
+      CLI's default model; advise an update only when the default also fails or the name is a known id.
+  - id: R8
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-retro/scripts/retro.py
+    known: new
+    what: >-
+      `retro.py collect` reported three findings.2.json files as workspaces built again; each is the attempt
+      `stage_findings.py answer` writes by design (the findings unchanged, an `answers` list added).
+    evidence: [G3, G8, G10]
+    fix: >-
+      collect reads a new attempt's content: one that only adds `answers` (or `changes`) to the previous attempt is
+      a hand-off answer and no signal.
+not_defects:
+  - {signal: G4, why: "The agent's own number check, set aside with its reason; no script raised it."}
+  - {signal: G12, why: "An httpx filter the agent wrote to keep the benchmark blind (only Crossref and doi.org, only cited identifiers); a rule of the benchmark, not an author's need."}
+  - {signal: G13, why: "The same blindness filter, for the reference substage."}

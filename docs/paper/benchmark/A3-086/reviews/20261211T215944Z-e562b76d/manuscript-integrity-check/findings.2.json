@@ -1,0 +1,295 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "section": "Abstract",
+      "quote": "We introduce Penumbria, a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions in volumetric microscopy.",
+      "summary": "The benchmark supports a narrower ranking.",
+      "detail": "The Abstract extends beyond Results, which says “We therefore report Cellpose-SAM zero-shot performance.” On Platy-CBG this replaces a failed fine-tune, and the supplement holds the baseline settings. Although Penumbria had 300 validation trials, readers cannot judge equivalent tuning opportunities or identify the comparison behind each margin.",
+      "action": "Show both Cellpose modes, failure diagnostics, inputs, versions, budgets and selected settings. Limit the ranking to named configurations and datasets.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The benchmark supports a narrower ranking."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "section": "Evaluation",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "summary": "The score and percentage lead cannot be reconstructed.",
+      "detail": "Evaluation defines a matched-object ratio at one overlap cutoff. A precision–recall integral would be different. The text leaves one-to-one matching, empty cases, threshold spacing, image weighting and fold aggregation open. Averaging percentage leads can differ from dividing the difference of averages by the runner-up average.",
+      "action": "Give matching pseudocode, the exact score grid and aggregation order, the runner-up values and a worked example including the high-to-low ratio.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The score and percentage lead cannot be reconstructed."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "section": "Training and Inference",
+      "quote": "Each algorithm is run 3 times on different folds for each dataset.",
+      "summary": "Shared folds do not establish an independent test.",
+      "detail": "Training and Inference describes validation tuning but leaves the relationship to the test volumes unclear. Figure 2 reports image spread, which cannot quantify uncertainty in paired differences. The reported “noise margin of 0.5%” in Scaled Grid GeoCaps has no stated derivation.",
+      "action": "Provide the partition and tuning history and paired results requested in the reporting audit. If test data guided selection, label the estimates exploratory or evaluate locked settings on untouched data.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Shared folds do not establish an independent test."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "section": "Abstract",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "summary": "Object overlap does not validate downstream measurements.",
+      "detail": "The Abstract infers performance on biological measurements from instance matches. Even high overlap can hide a local displacement, and nuclear masks need not follow cell membranes.",
+      "action": "Treat these uses as prospective or validate boundary distances in physical units and the relevant biological readout against annotations.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Object overlap does not validate downstream measurements."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "section": "Design choices",
+      "quote": "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain, acting as a physical pre-processor that standardizes volumes before they enter the main segmentation backbone.",
+      "summary": "Segmentation gains alone cannot establish optical correction.",
+      "detail": "Design choices attributes physical correction to a learned mask. Adaptive Optical Preprocessing reports a score change of +0.11% to +1.45%. This could reflect feature filtering. The equation leaves the inverse transform and treatment of complex outputs unspecified.",
+      "action": "Define indexing, coordinates, symmetry and reconstruction. Describe a learned transform unless known aberrations or calibrated images show recovery.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Segmentation gains alone cannot establish optical correction."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "section": "Scaled Grid GeoCaps",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "summary": "Several changes share one performance estimate.",
+      "detail": "Scaled Grid GeoCaps adds routing and label hints together after the phase layer. This cannot identify the contribution of either or establish reduced splitting. Core Architecture also calls normalization optimal without giving comparative memory or false-positive counts.",
+      "action": "Show absolute scores for each tested configuration and define percent versus points. Report the combined effect unless separate controls exist. Specify how hints are disabled during evaluation.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Several changes share one performance estimate."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "section": "Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "summary": "The zebrafish inventory needs reconciliation.",
+      "detail": "Data availability gives six images without a location. The Abstract reports “1,543 zebrafish neurons across seven volumes” and Data preprocessing repeats seven cubes. If images correspond one-to-one to volumes, 7 − 6 = 1 is unaccounted for. The units could differ.",
+      "action": "Link the data and map each released image to benchmark cubes, cell counts and folds. Identify any withheld volume and reconcile the release claim.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The zebrafish inventory needs reconciliation."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "section": "Discussion",
+      "quote": "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key.",
+      "summary": "The explanation for baseline errors goes beyond the comparison.",
+      "detail": "Discussion assigns the pattern to fourfold downsampling and Cellpose errors to axial coherence. The pipelines also differ in training, preprocessing and postprocessing. No matched resolution or axial error analysis appears here.",
+      "action": "Identify the actual ray count, grid and memory settings, distinguish star-convex from convex shapes and present causal explanations as hypotheses.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The explanation for baseline errors goes beyond the comparison."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "section": "Training and Inference",
+      "quote": "postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations",
+      "summary": "The training recipe leaves consequential settings open.",
+      "detail": "Training and Inference gives the search length without its objective, ranges, selected values or definition of cell confidence. Optical preprocessing leaves dropout probability p unspecified. These affect detection and transfer to new data.",
+      "action": "Publish the fold configurations and objective, including seed choice, dropout, hint schedule, stopping rule and handling of unlabeled inference.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The training recipe leaves consequential settings open."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "section": "Abstract",
+      "quote": "supporting instance reconstruction without shape priors and permitting end-to-end GPU inference",
+      "summary": "The GPU shortcut and training cost need qualification.",
+      "detail": "The Abstract omits the condition given in Methods, “we treat this GPU-optimized pipeline as an auxiliary result”. Thresholding replaces reconstruction and can change scores. The Abstract also says “easily and quickly trained” without a time or annotation budget.",
+      "action": "Identify the path used for each score, distinguish the auxiliary variant in the Abstract, and give training and tuning times and hardware or omit the speed judgment.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The GPU shortcut and training cost need qualification."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "section": "Adaptive Optical Preprocessing",
+      "quote": "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.",
+      "summary": "Two ablation results are buried in Methods.",
+      "detail": "Adaptive Optical Preprocessing and Scaled Grid GeoCaps contain the measured phase and routing gains. Readers must reconstruct the sequence and the Mouse Skull exception outside Results.",
+      "action": "Move the estimates and exceptions together into Results, keeping the design and a pointer in Methods.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Two ablation results are buried in Methods."
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "section": "Core Architecture",
+      "quote": "it only allows isotropically shaped image volumes that are divisible by 32",
+      "summary": "The practical limits need consequences for a new user.",
+      "detail": "Core Architecture describes resampling, and Discussion acknowledges that “the morphological postprocessing parameters require tuning”. Neither quantifies extra memory or the validation labels a new deployment needed.",
+      "action": "Give one worked example of size and memory after resampling and the number of labelled volumes used to tune it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The practical limits need consequences for a new user."
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "section": "Abstract",
+      "quote": "A U-Net-based architecture with xLSTM bottleneck blocks and patch embeddings enables multi-scale feature extraction",
+      "summary": "The abstract exceeds the recorded usual length.",
+      "detail": "The Abstract has about 261 words, 61 above the usual 200 in the plugin record for https://reviewer.elifesciences.org/author-guide/journal-policies consulted 11 December 2026. This is advisory and applicability to Tools and Resources remains unverified.",
+      "action": "Shorten the architecture list first and retain the comparator conditions and tie.",
+      "severity": "info",
+      "stage": "journal",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The abstract exceeds the recorded usual length."
+        }
+      ]
+    },
+    {
+      "id": "IC-14",
+      "section": "Code availability",
+      "quote": "under a non-commercial license",
+      "summary": "The benchmark release remains unpinned.",
+      "detail": "Code availability gives a repository and reuse restriction without identifying the evaluated revision.",
+      "action": "Cite the exact release and licence with its environment, weights and evaluation settings as in the reporting audit.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The benchmark release remains unpinned."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The peak gain rounds consistently",
+      "why": "38.1% rounds to 38%. The Abstract and Results agree at that precision."
+    },
+    {
+      "summary": "Possible missing AI disclosure",
+      "why": "Use of AI tools describes both language and implementation assistance."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Recalculation",
+      "why": "Tables and fold results were unavailable.",
+      "leaves_open": "The 9.5%, 22%, 38.1% and ablation percentages and high-to-low ratios cannot be independently recomputed."
+    },
+    {
+      "check": "Implementation and package",
+      "why": "No code, image files, supplementary PDF or final upload package was supplied.",
+      "leaves_open": "Recheck behaviour and run hygiene on final files."
+    },
+    {
+      "check": "Journal and citation checks",
+      "why": "The blind protocol restricted external access.",
+      "leaves_open": "Live policies, reference support and registry gaps remain open. See the citation report."
+    }
+  ],
+  "changes": [],
+  "answers": [
+    {
+      "id": "PR-18",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "IC-7"
+      ]
+    }
+  ]
+}

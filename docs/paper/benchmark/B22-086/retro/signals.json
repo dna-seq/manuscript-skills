@@ -1,0 +1,55 @@
+{
+  "run": "20261211T223135Z-31252af0",
+  "plugin": {
+    "version": "0.86.0",
+    "commit": "dbd164b592605a60a2440cb3f2a1fec5ae0fc226"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "stage_time",
+      "where": "manuscript-argument-map",
+      "evidence": "4.2 minutes, status completed",
+      "skill": "manuscript-argument-map",
+      "minutes": 4.2
+    },
+    {
+      "id": "G2",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "3.8 minutes, status partial",
+      "skill": "manuscript-integrity-check",
+      "minutes": 3.8
+    },
+    {
+      "id": "G3",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "The Abstract identifies the model — dismissed: “Yeast complementation assays showed” already introduces the result that Figure 2 describes as “in yeast complementation assays.” The remaining concern is the meaning of complete loss.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G4",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Generic software and style warnings — dismissed: No new software release is claimed. Punctuation and abbreviated author lists do not establish an error.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G5",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "10.0 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 10.0
+    },
+    {
+      "id": "G6",
+      "kind": "stage_time",
+      "where": "manuscript-policy-fit",
+      "evidence": "0.6 minutes, status partial",
+      "skill": "manuscript-policy-fit",
+      "minutes": 0.6
+    }
+  ]
+}

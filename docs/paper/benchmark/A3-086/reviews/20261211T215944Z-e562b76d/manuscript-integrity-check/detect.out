@@ -1,0 +1,6 @@
+Installed 12 packages in 548ms
+Host: Codex CLI (OpenAI)
+- claude: Claude Code 2.1.345 (Claude Code), Anthropic; another model family; models: an alias (fable, opus, sonnet, haiku) or a full model id
+- codex: Codex CLI codex-cli 0.177.1, OpenAI; the host; models: gpt-6.3-astra, gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra, gpt-6.1-sol, gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-5.6-luna
+  note: Codex sign-in: ChatGPT, a work workspace (plan self_serve_business_prolite).
+- gemini: not installed

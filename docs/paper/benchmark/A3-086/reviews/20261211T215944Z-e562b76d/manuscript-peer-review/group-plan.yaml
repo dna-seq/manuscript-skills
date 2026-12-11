@@ -1,0 +1,20 @@
+partition: {findings: [EV-4, SK-2, FP-6], severity: major, triage: substance, route: fixable-in-text, placement: methods, cost: text, stage: now}
+fairness: {findings: [EV-1, EV-2, SK-1, FP-5], severity: major, triage: substance, route: fixable-in-text, placement: with-claim, cost: text, stage: now}
+metric: {findings: [EV-5, SK-3, FP-10], severity: major, triage: substance, route: fixable-in-text, placement: methods, cost: text, stage: now}
+tuning: {findings: [EV-16], severity: major, triage: substance, route: fixable-in-text, placement: methods, cost: text, stage: now}
+precision: {findings: [EV-6, EV-11], severity: major, triage: substance, route: author-required, cost: reanalysis, stage: now}
+scope: {findings: [EV-20, SK-4, FP-8], severity: major, triage: substance, route: author-required, cost: reanalysis, stage: now}
+optics: {findings: [EV-10, SK-6, FP-2], severity: major, triage: substance, route: author-required, cost: new-data, stage: now}
+phase: {findings: [EV-17, SK-7], severity: major, triage: substance, route: fixable-in-text, placement: methods, cost: text, stage: now}
+routing: {findings: [EV-12, SK-8, FP-9], severity: major, triage: substance, route: author-required, cost: reanalysis, stage: now}
+endpoints: {findings: [EV-7, SK-9, FP-1], severity: major, triage: substance, route: author-required, cost: new-data, stage: now}
+backbone: {findings: [EV-9], severity: optional, triage: substance, route: fixable-in-text, placement: with-claim, cost: text, stage: now}
+normalization: {findings: [EV-15, SK-11], severity: optional, triage: substance, route: fixable-in-text, placement: with-claim, cost: text, stage: now}
+resolution: {findings: [EV-13, SK-10, FP-3], severity: optional, triage: misread-risk, route: fixable-in-text, placement: with-claim, cost: text, stage: writing}
+release: {findings: [EV-14, FP-4], severity: optional, triage: misread-risk, route: fixable-in-text, placement: with-claim, cost: text, stage: writing}
+ratio: {findings: [EV-8], severity: optional, triage: misread-risk, route: fixable-in-text, placement: with-claim, cost: text, stage: writing}
+gpu: {findings: [SK-14], severity: optional, triage: misread-risk, route: fixable-in-text, placement: with-claim, cost: text, stage: writing}
+time: {findings: [EV-19, SK-15], severity: optional, triage: misread-risk, route: fixable-in-text, placement: with-claim, cost: text, stage: writing}
+inventory: {findings: [EV-3, SK-5, FP-7], severity: major, triage: substance, route: fixable-in-text, placement: with-claim, cost: text, stage: now, hand_to: manuscript-integrity-check}
+priority: {findings: [SK-12, SK-13], severity: optional, triage: misread-risk, route: fixable-in-text, placement: with-claim, cost: text, stage: writing, hand_to: manuscript-reference-check}
+archive: {findings: [EV-18], severity: optional, triage: polish, route: fixable-in-text, placement: supplement, cost: text, stage: final, hand_to: manuscript-reporting-check}

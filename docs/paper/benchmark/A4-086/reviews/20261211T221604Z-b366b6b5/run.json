@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "run_id": "20261211T221604Z-b366b6b5",
+  "started_at": "2026-12-11T22:16:04.908699+00:00",
+  "plan": [
+    "manuscript-integrity-check",
+    "manuscript-peer-review",
+    "manuscript-argument-map"
+  ],
+  "plugin": {
+    "version": "0.86.0",
+    "path": "~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.86.0",
+    "commit": "dbd164b592605a60a2440cb3f2a1fec5ae0fc226",
+    "dirty": null
+  },
+  "context": {
+    "status": "ready",
+    "project_file": "<data>/manuscript-bench/A4-086/.manuscript-skills.yaml",
+    "project_root": "<data>/manuscript-bench/A4-086",
+    "project": {
+      "schema_version": 1,
+      "manuscripts": [
+        "paper.md"
+      ],
+      "code_roots": null,
+      "output_dir": "reviews"
+    },
+    "effective": {
+      "reports": "file",
+      "edits": "none",
+      "versions": "in-place",
+      "keep": "everything",
+      "peer_review": "auto"
+    },
+    "sources": {
+      "reports": "default",
+      "edits": "conversation",
+      "versions": "default",
+      "keep": "default",
+      "peer_review": "default"
+    },
+    "output_dir": "<data>/manuscript-bench/A4-086/reviews",
+    "questions": [],
+    "preferences": [
+      {
+        "key": "reports",
+        "question": "Where should the manuscript skills put their reports (reviews, audits, check results)?",
+        "current": null,
+        "default": "file",
+        "recommended": "file",
+        "why": "The chat stays short enough to follow, and the full reports are kept where you and your co-authors can open them: every report in the run folder, a single skill's report also beside the manuscript, and an improvement run's dashboard linking them all. Consequential before/after changes are shown in the chat whatever you choose.",
+        "options": [
+          {
+            "value": "file",
+            "meaning": "Keep each report in the run folder, with a copy beside the manuscript when one skill ran on its own, and give the headline and the most urgent points in the chat."
+          },
+          {
+            "value": "chat",
+            "meaning": "Show each report in full in the chat; the run folder still keeps it, but no copy goes beside the manuscript."
+          },
+          {
+            "value": "both",
+            "meaning": "Keep the files as with file, and also show each report in full in the chat."
+          }
+        ]
+      },
+      {
+        "key": "edits",
+        "question": "Which manuscript changes may the skills make without asking you first? Checks and permitted fixes never wait for your answers.",
+        "current": null,
+        "default": "apply",
+        "recommended": "apply",
+        "why": "The run makes the changes that need no decision of yours instead of handing you a queue of obvious approvals, and lists every one in a workbook you can filter and check. A change of the paper's direction, which figures it has, new analyses and facts only you have stay yours, asked once at the end. Choose conservative or propose for more caution.",
+        "options": [
+          {
+            "value": "apply",
+            "meaning": "Every change that needs no decision of yours: routine corrections, the corrections the evidence for a confirmed problem settles (a claim narrowed by rewording, never deleted) and the improvements within your direction (restructuring, new emphasis, additions) are applied and listed in a changes workbook beside the manuscript; the Word review carries only your questions and the decisions only you can make. Never invented facts."
+          },
+          {
+            "value": "conservative",
+            "meaning": "More caution: routine corrections and the corrections that the evidence for a confirmed problem settles are applied; changes no confirmed problem requires are proposals in the corrected version, each a comment in the Word review; nothing is decided for you that only you can decide."
+          },
+          {
+            "value": "propose",
+            "meaning": "Most caution: every change is a proposal you approve one by one; nothing in your documents changes until you do, and the Word review shows every edit and every problem. Checks, proposed text and reports still go ahead."
+          },
+          {
+            "value": "none",
+            "meaning": "Report only: nothing in your documents changes and no corrected version is written. Each problem is reported with its passage, what is wrong and the kind of change that would fix it; a mechanical fix (a DOI, a reference entry) may be written out in full in the report."
+          }
+        ]
+      },
+      {
+        "key": "versions",
+        "question": "When a run changes your manuscript, may it write into the file you gave it?",
+        "current": null,
+        "default": "in-place",
+        "recommended": "in-place",
+        "why": "One file stays the manuscript and the version before the run is still there, in git or as the backup copy beside it. Choose immutable if you keep each version as a file of its own and want none of them changed.",
+        "options": [
+          {
+            "value": "in-place",
+            "meaning": "Yes: the edits go into the manuscript file itself. The version before them is your last git commit or, without git, a copy saved beside it (paper.pre-edit.md)."
+          },
+          {
+            "value": "immutable",
+            "meaning": "No, a file once written is never changed: the edits go into a new version beside it (paper_v2.docx becomes paper_v3.docx, paper.md becomes paper_v2.md), which the rest of the run and the next run work from, and nothing already handed over beside the manuscript (the dashboard, the Word file, the corrected version) is replaced."
+          }
+        ]
+      },
+      {
+        "key": "keep",
+        "question": "When a run ends, which of its files should stay in the run folder?",
+        "current": null,
+        "default": "everything",
+        "recommended": "everything",
+        "why": "The intermediate files are how the work holds together: a resumed run and the dashboard read what earlier steps kept instead of repeating them, and every finding can be traced to the check, referee or reader behind it. Choose results if you only want to see the outcome.",
+        "options": [
+          {
+            "value": "everything",
+            "meaning": "Keep every file the run produced: each referee's and reader's report, every check and its output, the commands that ran and the before/after of each edit."
+          },
+          {
+            "value": "results",
+            "meaning": "Keep the run index, each skill's report, the dashboard and the corrected version, and pack everything else into one verified archive, evidence.zip, in the same folder: the content is kept in the archive, the loose copies are removed, and unpacking restores them (a run that continues unpacks it first)."
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "settings_error": null,
+    "decisions": []
+  },
+  "inputs": [
+    {
+      "original": "<data>/manuscript-bench/A4-086/paper.md",
+      "snapshot": "inputs/01-paper.md",
+      "sha256": "209d6f2b62c3cf431b9102e70bafb2577408b3316643e6f15e894b4825bec60b",
+      "words": 9588
+    }
+  ],
+  "skills": {
+    "manuscript-integrity-check": {
+      "status": "partial",
+      "started_at": "2026-12-11T22:16:04.908699+00:00",
+      "artifacts": [
+        {
+          "path": "manuscript-integrity-check/stage-report.md",
+          "role": "report",
+          "seat": null,
+          "sha256": "c25febebed04fb526b4814e52933215ae2c4e72a2e54de7225c0e45a25d94579",
+          "recorded_at": "2026-12-11T22:23:04.855684+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/findings.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "e009b29881729f890dc14dae89758d231be2c824d7ac9d4595c093e1b8a787d4",
+          "recorded_at": "2026-12-11T22:23:05.318878+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/scan.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "6f669ee348811e80fa4fade2c95a1dc865abebcbbb6ee5185039921c6c96bde4",
+          "recorded_at": "2026-12-11T22:23:05.752413+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/scan.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "0afc2b89e76877fe101d6e478e262e54daf6e2cbb45634aa5964710a6a9ab6c7",
+          "recorded_at": "2026-12-11T22:23:06.205429+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/scan.references.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "11d65664bc4037f3338dd2af60b26caf12aed76e01e7a8b364a7585649fbd409",
+          "recorded_at": "2026-12-11T22:23:06.635611+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/numbers.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "da5d76dddd4d9efc0ba1f644e1306293f19efda586598e95323b839034e183e3",
+          "recorded_at": "2026-12-11T22:23:07.025337+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/guard.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "80b97a58f1dd52a74245bcc158937e142e1dba1031eb17607131e8505ff1adb1",
+          "recorded_at": "2026-12-11T22:23:07.482402+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/hygiene.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "c95f5d51340e29ae70c5c7749c37428db0ddf833d0ce0ebd8fd9beba192615a6",
+          "recorded_at": "2026-12-11T22:23:07.936492+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/availability.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "73d03a22e42cda4ab66133c4d3c10d4bad667d9899547e7fc4e858740e7875eb",
+          "recorded_at": "2026-12-11T22:23:08.575624+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/section-roles.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "78e6740102403a07a868f1f075f9f04723509c9767990cb36dc48dd5ed9c9601",
+          "recorded_at": "2026-12-11T22:23:09.240358+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/code-claims.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "7dbe83b8f3fa49b40ad7ef299d9375aee43416711b20da39de8640f8cda77298",
+          "recorded_at": "2026-12-11T22:23:10.126060+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/ledger-check.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "0df57d2667e70f24b360db8398133d737787c28d0a0d89a5ba12dc8201fae8b4",
+          "recorded_at": "2026-12-11T22:23:11.025767+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/audit.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "80ea1d1ae5f0f75b9f9e91608d0f894dd28be3dce091449e71a0300935af4e68",
+          "recorded_at": "2026-12-11T22:23:11.832882+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/claims-all.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "713920c0d62c81a29794f94872937071cf14e10698da797583c02be52a8c0a33",
+          "recorded_at": "2026-12-11T22:23:12.491400+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/style.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "79aa98b28f3be6532d252d73f399d6cfd04845066cd2b7957f19158126cf9f4f",
+          "recorded_at": "2026-12-11T22:23:12.898466+00:00"
+        },
+        {
+          "path": "manuscript-integrity-check/items.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "06239970abf910fb58f3dc0283e9e0b10175857abebe6314e0243f624da1f41d",
+          "recorded_at": "2026-12-11T22:23:13.412729+00:00"
+        }
+      ],
+      "issues": [],
+      "changes": [],
+      "commands": [],
+      "reason": "Blind review excluded full-text support, live policy and project access. No figure images, supplements or analysis files were supplied.",
+      "routine_only_reason": "",
+      "finished_at": "2026-12-11T22:23:14.216984+00:00",
+      "counts": {
+        "findings": 17,
+        "proposals": 0,
+        "decisions": 0
+      }
+    },
+    "manuscript-peer-review": {
+      "status": "completed",
+      "started_at": "2026-12-11T22:18:00.878582+00:00",
+      "artifacts": [
+        {
+          "path": "manuscript-peer-review/commands/0001.stdout.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "8df9a555699967fab37fe135382fb8ecf5e6df874687ea72c95a6db91efa6675",
+          "recorded_at": "2026-12-11T22:18:26.972104+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/commands/0001.stderr.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_at": "2026-12-11T22:18:26.973202+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/evidence-statistics.md",
+          "role": "brief",
+          "seat": null,
+          "sha256": "74c86dddbf5a60ceb3173997af493fef344bb1218d07d47b3e4c17a44df98af2",
+          "recorded_at": "2026-12-11T22:19:54.190174+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/evidence-statistics/manuscript.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "1fb19f38426220bd2f31f870598b39c31ecd575106f677fd727daea0e4684eed",
+          "recorded_at": "2026-12-11T22:19:54.621270+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/skeptic.md",
+          "role": "brief",
+          "seat": null,
+          "sha256": "0f25be5bf609452b2bb60e8da11b7690c7f18fa2e1271ed335045a9ca95d7ec0",
+          "recorded_at": "2026-12-11T22:19:55.105632+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/skeptic/manuscript.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "1fb19f38426220bd2f31f870598b39c31ecd575106f677fd727daea0e4684eed",
+          "recorded_at": "2026-12-11T22:19:55.517869+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/practitioner.md",
+          "role": "brief",
+          "seat": null,
+          "sha256": "70f3150d38620ec55c97991ab9720b9dd3ec0b711a70545bebf82c23bed8fa9a",
+          "recorded_at": "2026-12-11T22:19:55.955778+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/practitioner/manuscript.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "1fb19f38426220bd2f31f870598b39c31ecd575106f677fd727daea0e4684eed",
+          "recorded_at": "2026-12-11T22:19:56.404598+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/venue.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "57cca1b2c66608114554fe6a3cd2ca6d4e6fb21a900d2785efa5714b17e52e19",
+          "recorded_at": "2026-12-11T22:19:56.885872+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/literature.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "470a58442ce48c267f754712307c0d60ba55f443f7ae5918e0d0d662d354383f",
+          "recorded_at": "2026-12-11T22:19:57.324240+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/claims.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "4d18d5938d6f9ba5154afd55497377a4f0f849a4963ef8af27bcd1aac58bbbd6",
+          "recorded_at": "2026-12-11T22:19:57.748004+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/evidence-statistics/findings.json",
+          "role": "referee",
+          "seat": "evidence-statistics",
+          "sha256": "296e05c39a252c180a05aaadb8c7dc45eed3c525e9e6cb7c45aeb3904a3736b2",
+          "recorded_at": "2026-12-11T22:22:10.664453+00:00",
+          "model": "codex/gpt-6.3-astra",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/seats/evidence-statistics/criteria.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "751185dc7a68364b09a0bbfa8c702e47af594b748a982eccb63f78e6e2f6c664",
+          "recorded_at": "2026-12-11T22:22:11.177660+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/evidence-statistics/seat-run.json",
+          "role": "other",
+          "seat": null,
+          "sha256": "613e580aa9a7148b342e6ed5c95a848b4a72bfbb167afb00a80c562115fed978",
+          "recorded_at": "2026-12-11T22:22:11.647278+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/skeptic/findings.json",
+          "role": "referee",
+          "seat": "skeptic",
+          "sha256": "fbf31302289a281b3a59770e9d2c3ad7bc4030f43101b5763a86cdb144c9196d",
+          "recorded_at": "2026-12-11T22:22:12.164536+00:00",
+          "model": "codex/gpt-6.3-astra",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/seats/skeptic/criteria.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "6beeff030990e1233241bb6b97c67d98c59c285dd532662815ccd2091e0c92da",
+          "recorded_at": "2026-12-11T22:22:12.593887+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/skeptic/seat-run.json",
+          "role": "other",
+          "seat": null,
+          "sha256": "79f51fc4b7ad365e3b277c03ab0c939da079a2605e15fd4f368f4100b8cf37fa",
+          "recorded_at": "2026-12-11T22:22:13.067847+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/practitioner/findings.json",
+          "role": "referee",
+          "seat": "practitioner",
+          "sha256": "b3ab3cbf87519dfadceb5eafb762280e8caba4a63d4332bf5939f99669b7455f",
+          "recorded_at": "2026-12-11T22:22:13.601469+00:00",
+          "model": "codex/gpt-6.3-astra",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/seats/practitioner/criteria.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "906eb9b4a9fbd2e266e4ab36873737fedacc5cde9bced17c1d30d645192161f2",
+          "recorded_at": "2026-12-11T22:22:14.308038+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/seats/practitioner/seat-run.json",
+          "role": "other",
+          "seat": null,
+          "sha256": "3570b2aedce93ed925a3dfadebcba5a88c79cfdc67316544dabbc891e2fbe4a8",
+          "recorded_at": "2026-12-11T22:22:15.086877+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/briefs/defender.md",
+          "role": "brief",
+          "seat": null,
+          "sha256": "cc59d49de4006382a0d3e128558feffb79a15070f2fa7a372ea55885f06e254b",
+          "recorded_at": "2026-12-11T22:22:15.597642+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/findings.merged.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "39a9992042cd3cd6bfd86f00d051e7d90c0f3b613d846ccdc6cc8b95eb2e516d",
+          "recorded_at": "2026-12-11T22:22:18.334122+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/check.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "9710995aa898ee25d331430bc6c8ebb9a09b4dbe979c40d2677e4b40c22f6e95",
+          "recorded_at": "2026-12-11T22:22:18.769551+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/resolved.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "b60c98718719f87696f269eb5318a0900112f46acd70483203e82d5718503d8d",
+          "recorded_at": "2026-12-11T22:22:19.210668+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/defence-ids.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "6a0df36d74928896d4f5e043f08872fea787ec4745bad143171a8e8dc4d59547",
+          "recorded_at": "2026-12-11T22:22:19.668854+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/defender/findings-to-answer.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "67a483e8f28eb4503d18cdf86c9387d1080d14909b29015c85d96fd0749a9fe9",
+          "recorded_at": "2026-12-11T22:22:20.104957+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/defender/defence.json",
+          "role": "defence",
+          "seat": "defender",
+          "sha256": "c63f7c99e360219be6a52084a61e10dd5a9504a5b632f16cd69f0cb05edd616c",
+          "recorded_at": "2026-12-11T22:26:18.840068+00:00",
+          "model": "codex/gpt-6.3-astra",
+          "isolation": "fresh-agent"
+        },
+        {
+          "path": "manuscript-peer-review/defender/seat-run.json",
+          "role": "other",
+          "seat": null,
+          "sha256": "0837c75b15f0275cf90d7e5f5f9e63b817d37d52aa6e32b0076499ede263f555",
+          "recorded_at": "2026-12-11T22:26:19.566156+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/draft.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "44426e34e736bb3195c742a6902b155cc5f41ff60f30d7291064a713bb9e339e",
+          "recorded_at": "2026-12-11T22:26:20.171723+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/findings.adjudicated.json",
+          "role": "adjudication",
+          "seat": null,
+          "sha256": "f166928863ed8277d97fa53434b02aefc9631101f924c481dffda935172806e9",
+          "recorded_at": "2026-12-11T22:29:50.513222+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/stage-report.md",
+          "role": "report",
+          "seat": null,
+          "sha256": "60bbf6896a3a1f530a2b7a96d84be281750171fde4920fde7119bd36cf486244",
+          "recorded_at": "2026-12-11T22:29:50.895808+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/findings.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "9631f5a0859410f062afb760fbb48fbba2d1d90600f346b32136023f8089530c",
+          "recorded_at": "2026-12-11T22:29:51.276682+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/final-check.2.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "7fa3306e0df006d2681dd42d4860d49446fe6f5d36417ac9a54de7da1888d929",
+          "recorded_at": "2026-12-11T22:29:51.670103+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/final-check.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "67f184e73669cdf580409fb1ab15514cf7c2bed6ebd9eddfb2ea3a18bc74dec1",
+          "recorded_at": "2026-12-11T22:29:53.054972+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/decisions.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "0dc7691f8a39b9ca84a74a7710bd727d6d043fd9ce1c8116906805cf1caaa64d",
+          "recorded_at": "2026-12-11T22:29:53.451580+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/items.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "e248d9ba0683f9187137ba637a6061675737ab8625d562fb5a97fd3df9c66179",
+          "recorded_at": "2026-12-11T22:29:53.848578+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/style.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "36b74c820244c1d1348853ecdf6f06ad7ca5d274677e685dee273fe0bbb53058",
+          "recorded_at": "2026-12-11T22:29:54.440480+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/map-only.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "1323d505ee49555d1d8e8ec14878965d4b1cb2c887d74c352b96254cd7d67698",
+          "recorded_at": "2026-12-11T22:29:55.254672+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/map-review.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "5fc0dfd6cd15e97f14db0b9a075b6cc1c9bdaae3a773fb816e91f8d3a3ae336b",
+          "recorded_at": "2026-12-11T22:29:55.725381+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/adjudication.2.log",
+          "role": "check",
+          "seat": null,
+          "sha256": "7717d64fef19f968448609b621e97e880d079f35b3e57b61a630d666ffbf76e9",
+          "recorded_at": "2026-12-11T22:29:56.224775+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/merges.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "8d274355e5587e3cd216c55edb867dc49e616ccad90183b579b92eaba702fa9c",
+          "recorded_at": "2026-12-11T22:30:22.570669+00:00"
+        },
+        {
+          "path": "manuscript-peer-review/inventory.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "47253efc4f549bf3c5d50427688da739da5eaf28a193eadd5ab7bfe8fcec85f2",
+          "recorded_at": "2026-12-11T22:30:23.023094+00:00"
+        }
+      ],
+      "issues": [],
+      "changes": [],
+      "commands": [
+        {
+          "attempt": 1,
+          "argv": [
+            "uv",
+            "run",
+            "--script",
+            "~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.86.0/skills/manuscript-peer-review/scripts/workspaces.py",
+            "seats",
+            "reviews/20261211T221604Z-b366b6b5/manuscript-peer-review",
+            "--paper",
+            "paper.md",
+            "--venue",
+            "reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/venue.md",
+            "--journal",
+            "eLife=Research Article",
+            "--design",
+            "method-benchmark omics-profiling public-data-reanalysis",
+            "--seat",
+            "evidence-statistics",
+            "--seat",
+            "skeptic",
+            "--seat",
+            "practitioner",
+            "--literature",
+            "practitioner=reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/literature.md",
+            "--module",
+            "evidence-statistics=genomics,software-and-methods,human-data-and-clinical"
+          ],
+          "cwd": "<data>/manuscript-bench/A4-086",
+          "state": "finished",
+          "exit_code": 0,
+          "pid": 23,
+          "host": "<redacted>1",
+          "pid_namespace": "pid:[4026532943]",
+          "outputs": [
+            "manuscript-peer-review/commands/0001.stdout.txt",
+            "manuscript-peer-review/commands/0001.stderr.txt"
+          ],
+          "recorded_at": "2026-12-11T22:18:24.606317+00:00",
+          "finished_at": "2026-12-11T22:18:26.973214+00:00"
+        }
+      ],
+      "reason": "",
+      "routine_only_reason": "",
+      "finished_at": "2026-12-11T22:29:56.700807+00:00",
+      "counts": {
+        "findings": 20,
+        "proposals": 0,
+        "decisions": 8
+      }
+    },
+    "manuscript-argument-map": {
+      "status": "completed",
+      "started_at": "2026-12-11T22:21:43.124476+00:00",
+      "artifacts": [
+        {
+          "path": "manuscript-argument-map/mapper.md",
+          "role": "brief",
+          "seat": null,
+          "sha256": "016f1b67f6702e57880e8c5773a5925d86705d0b38fc4004ad51ba912cb30171",
+          "recorded_at": "2026-12-11T22:26:21.039087+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/mapper/method.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "1b56d0509a02a618e663d403a34f1ba77eec47b1a34f645a0ef7f7f75a28581a",
+          "recorded_at": "2026-12-11T22:26:21.626041+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/mapper/paper.md",
+          "role": "input",
+          "seat": null,
+          "sha256": "209d6f2b62c3cf431b9102e70bafb2577408b3316643e6f15e894b4825bec60b",
+          "recorded_at": "2026-12-11T22:26:22.421882+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/stage-report.md",
+          "role": "report",
+          "seat": null,
+          "sha256": "a690ee7bc420b58aed61d1f955ccd58626bf10235502a770dee2ac32ea54f629",
+          "recorded_at": "2026-12-11T22:28:28.677522+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/mapper/seat-run.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "53418ae72e0a95ecfd81dca484e084a73433a7affc652f24c70c68b6fd727307",
+          "recorded_at": "2026-12-11T22:28:29.064171+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/argument.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "2bb1096343c1b0be1e79293a1e15fc225d1f5bb3153089a65c89c86d8c1c1a43",
+          "recorded_at": "2026-12-11T22:28:29.711815+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/flags.md",
+          "role": "check",
+          "seat": null,
+          "sha256": "d778a7b1be9d49075215cbb5737e3b5f6747c66dc6ca49c9a6cbeeca93af5a24",
+          "recorded_at": "2026-12-11T22:28:30.121255+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/findings.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "7f12393eaaa1580e90472e76ef7e39c4a932454aea7e12a0547d287b169f3ff6",
+          "recorded_at": "2026-12-11T22:28:30.523953+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/argument-map.json",
+          "role": "check",
+          "seat": null,
+          "sha256": "76aed8e00f4f9749b33a295cef178977207c707fa9a1ff4b2b8c638ed0daf634",
+          "recorded_at": "2026-12-11T22:28:30.928269+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/style.txt",
+          "role": "check",
+          "seat": null,
+          "sha256": "1543af0c92a7072f6e17a2f8621230624d70966275b104f4222d2a874b78cdd1",
+          "recorded_at": "2026-12-11T22:28:31.362572+00:00"
+        },
+        {
+          "path": "manuscript-argument-map/argument-map.items.yaml",
+          "role": "check",
+          "seat": null,
+          "sha256": "54b68165c932dd591acd1f812c774c90a10c8ca06d4438d0cd4c332888f49e85",
+          "recorded_at": "2026-12-11T22:28:31.800463+00:00"
+        }
+      ],
+      "issues": [],
+      "changes": [],
+      "commands": [],
+      "reason": "",
+      "routine_only_reason": "",
+      "finished_at": "2026-12-11T22:28:32.275192+00:00",
+      "counts": {
+        "findings": 23,
+        "proposals": 0,
+        "decisions": 0
+      }
+    }
+  }
+}

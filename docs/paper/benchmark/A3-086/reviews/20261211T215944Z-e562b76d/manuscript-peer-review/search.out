@@ -1,0 +1,9 @@
+Installed 15 packages in 322ms
+{
+  "out": "<data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/literature.md",
+  "records": 42,
+  "not_searched": [],
+  "until": "2025",
+  "until_from": "given with --until",
+  "left_out_as_later": 0
+}

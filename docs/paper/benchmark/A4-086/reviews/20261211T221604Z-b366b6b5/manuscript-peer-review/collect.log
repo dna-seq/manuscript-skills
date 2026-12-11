@@ -1,0 +1,20 @@
+{
+  "output": "<data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/inventory.json",
+  "counts": {
+    "confirmed_findings": 24,
+    "addressed_findings": 0,
+    "open_findings": 24,
+    "resolution_unknown": 0,
+    "candidate_findings": 5,
+    "dismissed_flags": 6,
+    "applied_edits": 0,
+    "proposed_edits": 0
+  },
+  "signals": 77,
+  "benchmark": null,
+  "todo": {
+    "file": "paper.todo.json",
+    "marks": 0,
+    "restated": []
+  }
+}

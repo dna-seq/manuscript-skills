@@ -1,0 +1,242 @@
+{
+  "findings": [
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "criterion": "C1",
+      "location": "Results, Genomic DNA contamination, Figure 3A",
+      "quote": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”.",
+      "claim": "The selected batches are free of genomic DNA and very low FSR indicates almost pure DNA.",
+      "concern": "Wei's 0.08% median FSR is a useful DNA endpoint, but it gives no RNA endpoint for each chemistry. Short fragments and unspliced RNA reduce junction opportunities, as the Decruyenaere exception illustrates, while exonic capture can give even DNA high FER under the one-base overlap rule. A batch median can also admit individual outliers.",
+      "change_my_mind": "Call these proxy-selected batches, avoid purity estimates and show whether the main comparisons survive sample-level filtering stratified by fragment length and capture. For literal purity claims, calibrate against known DNA fractions in comparable libraries.",
+      "consequence": "validity",
+      "severity": "major",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The same screen determines which libraries enter the cellular and microbial analyses."
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "location": "Recommendations for cfRNA-Seq studies, Figure 6",
+      "quote": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols.",
+      "claim": "Double digestion gives the most consistent high-quality non-capture libraries.",
+      "concern": "The Flomics double digest comes with a specific extraction kit, plasma preparation, library kit and 2×150 sequencing. No comparison isolating the second digestion is described, and the cited exRNAQC study found interactions among tubes, processing times and purification methods across 456 transcriptomes (10.1038/s41467-025-58607-7), including variation in complexity.",
+      "change_my_mind": "Report the observed pass fractions for named workflows and limit the recommendation to those combinations. To attribute the advantage to a second digestion, show a comparison holding the other steps constant, using matched aliquots if no such contrast exists.",
+      "consequence": "support",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: The endpoint includes diversity, which can change independently of DNA removal.",
+      "kind": "absence",
+      "looked_in": [
+        "Results, Genomic DNA contamination",
+        "Recommendations and Figure 6 legend",
+        "Methods, Flomics cfRNA-Seq library preparation",
+        "Supplementary Figure 9 (not supplied)"
+      ],
+      "prior_work": [
+        {
+          "citation": "exRNAQC Consortium (2025), Blood collection tube and RNA purification method recommendations for extracellular RNA transcriptome profiling",
+          "identifier": "10.1038/s41467-025-58607-7",
+          "status": "verified",
+          "checked_by": "literature.md, Europe PMC record and manuscript reference 11"
+        }
+      ],
+      "placement": "with-claim"
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "criterion": "C4",
+      "location": "Discussion, NG80 paragraph and Recommendations, Figure 6",
+      "quote": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity.",
+      "claim": "NG80 above 1,000 identifies high-quality libraries for biomarker discovery and supports the coding-gene recommendation.",
+      "concern": "NG80 measures concentration of assigned counts. A library can pass by excluding abundant noncoding molecules even if it recovers fewer distinct coding genes at usable depth, and the reported NP80/NG80 ratios do not give absolute coding breadth. Wei's median NG80 of 16,680 illustrates how far evenness can diverge from RNA information.",
+      "change_my_mind": "For the coding recommendation compare absolute NP80 and coding genes reproducibly detected at matched sequencing effort in comparable plasma samples, and show sensitivity to the 1,000 cutoff. Alternatively describe the cutoff as an illustrative evenness filter and restrict conclusions to observed composition.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A protocol ranking for coding discovery depends on the number of measurable coding targets."
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "criterion": "C6",
+      "location": "Methods, Variance partition analysis and Cell type of origin deconvolution, Figure 5G",
+      "quote": "The analysis was done on the full cohort of 2,356 samples.",
+      "claim": "The reported variance partition describes all 2,356 samples.",
+      "concern": "Platelet contribution is a fixed effect but deconvolution was restricted to gDNA-free cfRNA datasets, and 66 samples lack phenotype. Dropping incomplete rows would remove whole reference or protocol groups, whereas coding unmeasured platelet fractions as zero would embed sample class in that predictor.",
+      "change_my_mind": "Give the effective sample counts by dataset, missing-value handling and fitted design. Show the full model without structurally unavailable predictors and the platelet model on its eligible subset if these populations differ.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The population actually fitted determines which protocol and phenotype effects can be estimated."
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "criterion": "C3",
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5G",
+      "quote": "This analysis confirmed that the Broad Protocol Category (BPC) is the primary determinant of transcriptomic variation, explaining the largest fraction of variance across genes.",
+      "claim": "Abstract, protocol dominates and phenotype typically explains negligible variation in plasma cfRNA.",
+      "concern": "The intended full comparison includes a cfDNA category and tissue RNA, while all three capture studies share a laboratory and WRO has one study. Between-material and between-laboratory differences can therefore enter the protocol component, and a pooled phenotype effect can miss disease-specific changes of opposite sign.",
+      "change_my_mind": "Report a plasma-only partition, identify protocols with independent laboratory contrasts and estimate phenotype contributions within studies with overlapping case and control processing strata. Where effects cannot be separated, describe pooled study and workflow associations and limit the phenotype conclusion to the fitted cohort and labels.",
+      "consequence": "validity",
+      "severity": "major",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The stated biological target is plasma RNA and the claim concerns typical phenotype effects."
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "criterion": "C5",
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5A",
+      "quote": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues sampled from 4 individuals in ENCODE samples ([Fig. 5A](#fig5)).",
+      "claim": "Abstract, technical noise exceeds variation across human tissues.",
+      "concern": "The cited display projects all materials onto two pooled axes that can emphasize protocol differences while omitting tissue contrasts on other axes. Dispersion across many donors and workflows versus four donors in one resource also cannot isolate how much excess is technical.",
+      "change_my_mind": "Compare dispersion in the full transformed space on common measurable genes with balanced sampling across tissues and studies, and distinguish observed spread from its cause. Otherwise limit the statement to the appearance on the displayed axes and remove the quantitative technical-noise comparison.",
+      "consequence": "support",
+      "severity": "major",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The tissue reference is the scale for a headline comparison."
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "criterion": "C3",
+      "location": "Results, Impact of protocol on cfRNA library diversity, Figure 3C",
+      "quote": "The high srpRNA fraction observed in the ENCODE bulk tissue data (mean: 48.32 +/- 22.99%) is explained by its reliance on random priming, the same method used by the WRR cfRNA protocols.",
+      "claim": "Abundant srpRNA consumes much of the sequencing library and explains low count-based diversity.",
+      "concern": "Figure 3C aggregates length-normalized TPM for three RN7SL genes, whereas NG80 uses raw estimated counts. A short RNA can contribute a large TPM share with a much smaller fragment share, so the 48.32% tissue reference cannot establish sequencing burden or attribute it to priming.",
+      "change_my_mind": "Report RN7SL shares of assigned fragments alongside TPM and recompute NG80 after excluding those genes alone. Otherwise label the percentages as TPM shares throughout and qualify the specific explanation for low diversity.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Depletion guidance depends on the sequencing capacity these molecules consume."
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "criterion": "C4",
+      "location": "Recommendations for cfRNA-Seq studies, final paragraph",
+      "quote": "we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.",
+      "claim": "100 bp ensures reliable microbial assignments.",
+      "concern": "The measured endpoint is agreement of human gene counts before and after Kraken2 filtering, with median correlations of 0.61 and 0.96 in groups split at a chosen library mean. A microbial read assigned to the wrong microbial taxon could be removed in both cases without affecting that endpoint, and the split cannot locate an accuracy threshold.",
+      "change_my_mind": "Report 100 bp as the grouping used for the observed sensitivity analysis. To retain an accuracy requirement, measure taxonomic errors on known human and microbial sequences across lengths around 100 bp under the same classifier settings.",
+      "consequence": "support",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A minimum length for phylogenetic use requires an endpoint sensitive to taxon identity.",
+      "placement": "with-claim"
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "criterion": "C3",
+      "location": "Discussion, contamination paragraph and Results, Figure 2B",
+      "quote": "We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to contamination from both human and microbial gDNA.",
+      "claim": "Microbial genomic DNA contamination is demonstrated in plasma RNA libraries.",
+      "concern": "Kraken2 identifies taxonomic sequence matches shared by microbial DNA and reverse-transcribed microbial RNA. A 52.0% versus 6.4% batch difference can also arise through loss of human material and gives no molecular identification of the foreign template.",
+      "change_my_mind": "Use microbial sequence assignments and leave template and source unresolved. A specific DNA attribution would need evidence such as differential nuclease sensitivity in matched material.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: DNA removal and microbial RNA profiling address different sources of signal.",
+      "placement": "with-claim"
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "criterion": "C6",
+      "location": "Methods, Primary and secondary bioinformatics analysis and RNA library diversity analysis",
+      "quote": "The NG80 metric (number of genes accounting for 80% of a sequencing library’s mapped and deduplicated reads) was calculated using the Salmon raw counts matrix as input, as produced by the standard nf-core/rnaseq pipeline.",
+      "claim": "NG80 compares deduplicated fragments across UMI and non-UMI chemistries.",
+      "concern": "The described genomic deduplication does not establish which records entered Salmon's transcriptome BAM or whether marked duplicates were excluded. Coordinate collapsing can also merge independent short fragments from abundant RNAs, changing the very concentration being compared.",
+      "change_my_mind": "Trace the input to Salmon for each deduplication branch, including duplicate exclusion and the denominator of assigned fragments. If counts include duplicates, correct the definition and check whether the protocol ranking persists under comparable handling.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Amplification and coordinate collisions can move libraries across the NG80 cutoff.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Primary and secondary bioinformatics analysis",
+        "Methods, RNA library diversity analysis",
+        "Supplementary Table 2 (not supplied)"
+      ]
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "location": "Recommendations for cfRNA-Seq studies, custom protocols",
+      "quote": "We cannot recommend custom protocols at this time, as they often produced low-quality libraries or required idiosyncratic bioinformatics pipeline settings, which hinders cross-study comparison.",
+      "claim": "Custom protocols are poor choices for cfRNA studies.",
+      "concern": "Both Giráldez arms were grouped as custom for convenience, including phospho-RNA-Seq, described in reference 19 as a modified small RNA method. Short genuine RNA fragments have fewer opportunities to span junctions under the specified STAR overhang rules, so a long-RNA quality screen can penalize recovery of the intended analyte.",
+      "change_my_mind": "Restrict this advice to compatibility with the shared long-RNA analysis and distinguish the two Giráldez arms. Retain broader advice only with evidence of poor recovery on the intended fragment class.",
+      "consequence": "scope",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: A comparison of workflow compatibility cannot establish assay failure for other analytes.",
+      "placement": "with-claim"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "practitioner",
+      "location": "Results, Confounding pre-analytical factors in cfRNA-Seq studies",
+      "quote": "and was completely confounded in the Reggiardo study (score = 1.0), where pancreatic cancer and healthy samples originated from two different providers.",
+      "note": "The explicit provider example and the balanced Moufarrej comparison show readers where disease effects can and cannot be separated from collection site."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Genomic DNA contamination",
+      "quote": "As expected, cfDNA samples from the Wei study consistently exhibited near-zero FSR (0.08 +/- 0.01%, median +/- SD), confirming the metric’s validity.",
+      "note": "The DNA control provides an empirical estimate of background junction calls under the study's mapping procedure."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, The cellular origin of cfRNA",
+      "quote": "we cannot conclusively rule out a genuine biological signal without orthogonal validation.",
+      "note": "The Zhu example appropriately preserves a biological interpretation of a striking platelet difference despite plausible handling effects."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Determinants of cfRNA profile variation",
+      "quote": "We then compared these ‘human-only’ gene abundances against the original ‘unfiltered’ abundances to determine if the presence of foreign reads skewed the results.",
+      "note": "Paired re-quantification directly tests sensitivity to read filtering on the same libraries and exposes the short-fragment exception."
+    }
+  ],
+  "report": {
+    "seat": "practitioner",
+    "summary": "The authors reprocess 2,166 cfRNA libraries alongside DNA and tissue references to ask which workflow differences matter for plasma long-RNA profiling. The collection-site comparisons and paired read-filtering analysis give concrete reasons to balance sample processing and report library quality. The strongest evidence concerns differences among complete workflows. The pooled analysis cannot yet separate protocol from material and laboratory effects, and the proposed quality thresholds measure different outcomes from the purity, biomarker recovery and taxonomic accuracy readers are asked to infer.",
+    "recommendations": [
+      {
+        "venue": "eLife",
+        "recommendation": "major-revision",
+        "reason": "This genomics benchmark fits eLife’s scope and could inform experimental design. The central comparisons need a documented plasma-only analysis and recommendations tied to the measured endpoints, which the authors can address with existing data and narrower claims.",
+        "rests_on": [
+          "FP-1",
+          "FP-2",
+          "FP-3",
+          "FP-4",
+          "FP-5",
+          "FP-6",
+          "FP-7",
+          "FP-8",
+          "FP-9"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,800 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "partly answered",
+      "quote": "While we do not provide a formal improvement table for this tuning, we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%.",
+      "location": "Scaled Grid GeoCaps Layer (manuscript.md line 123)",
+      "open_part": "The percentage basis, paired scores and noise estimate are missing. No fixed-hint control, size-specific split counts or confidence rule establishes the proposed effect of agreement.",
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Design choices for Penumbria (manuscript.md line 31)",
+        "Discussion (manuscript.md line 65)",
+        "Figure 5 legend (manuscript.md line 109)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 119)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 121)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 123)"
+      ],
+      "note": "The authors explicitly credit the combination. The preceding ablation description places it on top of the phase layer."
+    },
+    {
+      "id": "D2",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (manuscript.md line 73)",
+      "open_part": null,
+      "looked_in": [
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Discussion (manuscript.md line 73)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The zebrafish crossover describes relative rankings. No comparison changes resolution within StarDist-3D to test the proposed cause of its decline."
+    },
+    {
+      "id": "D3",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+      "open_part": null,
+      "looked_in": [
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Discussion (manuscript.md line 71)",
+        "Discussion (manuscript.md line 73)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The 7× and 5× factors are upsampling choices tied to U-vixLSTM and rounded anisotropy. The recommended-settings reference leaves baseline grids, Cellpose axes and anisotropy handling, StarDist thresholds, augmentation and validation procedures unspecified."
+    },
+    {
+      "id": "D4",
+      "outcome": "partly answered",
+      "quote": "Moreover, we calculated the percentage-wise lead of the best-performing method on each dataset by averaging MaP values across all IoU thresholds.",
+      "location": "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+      "open_part": "The exact arithmetic, threshold steps, instance assignment, empty cases, image and fold weights and underlying counts are missing, preventing independent reconstruction of the lead and tie.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Training and Inference (manuscript.md line 131)"
+      ],
+      "note": "The text puts MaP averaging into the lead calculation and names Cellpose-SAM as the Mouse Skull comparator. A runner-up near 0.530 follows only if the gain is relative to that score."
+    },
+    {
+      "id": "D5",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (manuscript.md line 73)",
+      "open_part": null,
+      "looked_in": [
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Discussion (manuscript.md line 71)",
+        "Discussion (manuscript.md line 73)",
+        "Figure 3 legend (manuscript.md line 105)",
+        "Training and Inference (manuscript.md line 133)"
+      ],
+      "note": "Figure 3 mentions axial views for two datasets. Neither directional errors for Cellpose nor a controlled StarDist grid comparison separates these architectural explanations from other pipeline differences."
+    },
+    {
+      "id": "D6",
+      "outcome": "partly answered",
+      "quote": "After training is complete, we perform tiled inference on validation images and optimize five watershed postprocessing hyperparameters using Optuna [[45]]: cell prominence (h-value for hdome transform [[26]]), minimum cell confidence, background threshold, preliminary Gaussian smoothing, and simple thresholding.",
+      "location": "Materials and Methods (manuscript.md line 89)",
+      "open_part": "Which seed choices were eligible and selected for each reported run? The cell confidence calculation, optimization objective, ranges and fold settings are also unspecified.",
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 23)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Materials and Methods (manuscript.md line 91)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The optimization list includes simple thresholding, while the next paragraph calls the GPU variant auxiliary."
+    },
+    {
+      "id": "D7",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (manuscript.md line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Discussion (manuscript.md line 69)",
+        "Materials and Methods (manuscript.md line 87)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Code availability (manuscript.md line 151)"
+      ],
+      "note": "The iteration limit and hardware list give no elapsed zebrafish training or tuning time. The paper does not describe the user effort for that run."
+    },
+    {
+      "id": "D8",
+      "outcome": "partly answered",
+      "quote": "Finally, we computed the high-to-low (H/L) ratio, a measure of performance consistency obtained by summing the MaPs in the higher range (0.6-0.9) and dividing them by the sum of the MaPs in the lower range (0.1-0.4).",
+      "location": "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+      "open_part": "The all-threshold interpretation lacks support without absolute band scores and a rationale or sensitivity analysis for the chosen cutoffs.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)"
+      ],
+      "note": "The definition measures relative retention between two bands and excludes 0.5. Equal low scores can yield a ratio of one."
+    },
+    {
+      "id": "D9",
+      "outcome": "partly answered",
+      "quote": "We train the network using the SGD optimizer with a learning rate of 1e-4 and a momentum of 0.9. We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against. Each algorithm is run 3 times on different folds for each dataset. We use a batch size of one to ensure consistency across datasets and mitigate out-of-memory errors. Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.",
+      "location": "Training and Inference (manuscript.md line 131)",
+      "open_part": "The exact environment, seeds, stopping criterion, routing iterations, numerical strides and run configurations linking the code to each table remain unspecified.",
+      "looked_in": [
+        "Data preprocessing (manuscript.md line 95)",
+        "Adaptive Optical Preprocessing (manuscript.md line 103)",
+        "Adaptive Optical Preprocessing (manuscript.md line 111)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 121)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 123)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Code availability (manuscript.md line 151)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The paper fixes several training parameters and gives hardware and inference details in the next paragraph. The repository link identifies no revision."
+    },
+    {
+      "id": "D10",
+      "outcome": "partly answered",
+      "quote": "On Parhyale, Penumbria ties StarDist-3D at a mean mAP of 0.443, with complementary profiles: StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements, which require pixel-accurate boundaries to retain detections.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+      "open_part": "The full scores, paired fold results, assignment rule, pooling weights and precise percentage calculation are unavailable, so the margins cannot be reproduced.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Training and Inference (manuscript.md line 131)"
+      ],
+      "note": "The paper reports a tie to three decimal places and describes differing profiles. It makes no formal equivalence finding."
+    },
+    {
+      "id": "D11",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Design choices for Penumbria (manuscript.md line 29)",
+      "open_part": null,
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 29)",
+        "Discussion (manuscript.md line 61)",
+        "Discussion (manuscript.md line 63)",
+        "Adaptive Optical Preprocessing (manuscript.md line 99)",
+        "Adaptive Optical Preprocessing (manuscript.md line 101)",
+        "Adaptive Optical Preprocessing (manuscript.md line 103)",
+        "Figure 4 legend (manuscript.md line 107)",
+        "Adaptive Optical Preprocessing (manuscript.md line 111)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Table 3 legend (manuscript.md line 115)"
+      ],
+      "note": "The equation specifies a spectral phase operation and Figure 4 illustrates coefficient effects. Neither the real-output conversion nor restoration against a known reference is reported, so the MaP gains cannot identify physical correction."
+    },
+    {
+      "id": "D12",
+      "outcome": "partly answered",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+      "open_part": "The failed fit lacks a paired numerical score, and the historical account does not control training, preprocessing or assembly across releases.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Training and Inference (manuscript.md line 131)",
+        "Acknowledgements (manuscript.md line 145)",
+        "References (manuscript.md line 184)"
+      ],
+      "note": "The paper identifies the reported mode and qualifies the release explanation with “appears”."
+    },
+    {
+      "id": "D13",
+      "outcome": "partly answered",
+      "quote": "Across four diverse 3D datasets selected to probe the limits of existing methods, Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with comparable accuracy on the fourth, achieving up to a 38% improvement in mean average precision over the second-best method.",
+      "location": "Abstract (manuscript.md line 5)",
+      "open_part": "The benchmark omits EmbedSeg and other reconstruction strategies, leaving field-wide leadership and the general inferiority of 2D aggregation untested.",
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Introduction (manuscript.md line 13)",
+        "Introduction (manuscript.md line 15)",
+        "Introduction (manuscript.md line 17)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Discussion (manuscript.md line 71)",
+        "Discussion (manuscript.md line 75)",
+        "References (manuscript.md line 184)"
+      ],
+      "note": "The Abstract gives a bounded comparison alongside the broader claim. The Introduction discusses EmbedSeg and makes a categorical statement about 2D features."
+    },
+    {
+      "id": "D14",
+      "outcome": "partly answered",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+      "open_part": "Without paired Platy-CBG scores, the selection procedure and comparable tuning, resampling and augmentation details, the Mouse Skull margin cannot be separated from configuration effects.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The switch and its motivation are explicit. The common folds provide some control over data differences."
+    },
+    {
+      "id": "D15",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Training and Inference (manuscript.md line 131)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Table 1 legend (manuscript.md line 43)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Data availability (manuscript.md line 141)"
+      ],
+      "note": "The 22% lead is reported for the dataset without an explicit claim about new fish. Seven cubes and common folds do not identify their parent fish, acquisitions, spatial overlap or partition membership."
+    },
+    {
+      "id": "D16",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (manuscript.md line 73)",
+      "open_part": null,
+      "looked_in": [
+        "Introduction (manuscript.md line 13)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Discussion (manuscript.md line 73)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 133)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The factor of four is described as image downsampling. No run-specific input spacing, prediction grid, ray configuration, patch size or resolution experiment establishes necessity or causation, and eccentricity alone does not establish a violation of star-convexity."
+    },
+    {
+      "id": "D17",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (manuscript.md line 69)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Discussion (manuscript.md line 69)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Figure 3 legend (manuscript.md line 105)",
+        "Data availability (manuscript.md line 141)"
+      ],
+      "note": "Both sections name these applications. The three nuclei datasets and the confocal neuron description supply no membrane reference, motion measurement or protein assignment error."
+    },
+    {
+      "id": "D18",
+      "outcome": "partly answered",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+      "open_part": "Paired scores, the mode behind each summary and whether validation or test observations guided the switch remain unspecified.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Training and Inference (manuscript.md line 131)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The Results explicitly choose zero-shot performance for Platy-CBG after the texture failure. Figure 2 names both modes."
+    },
+    {
+      "id": "D19",
+      "outcome": "partly answered",
+      "quote": "To stabilize these representations and prevent performance drops on specific morphologies such as the Parhyale dataset, we also apply localized feature distillation. By providing sparse shape hints via a shallow MLP to random cells during 20% of training, we leverage the spatially anchored nature of the SGG layer to enforce bottleneck consistency.",
+      "location": "Scaled Grid GeoCaps Layer (manuscript.md line 123)",
+      "open_part": "The split units, parent acquisitions and data used for design decisions remain unidentified, and the inference description does not explicitly exclude label hints.",
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 33)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Materials and Methods (manuscript.md line 87)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 123)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)"
+      ],
+      "note": "The authors describe hints during training to prevent performance drops. They do not report that a Parhyale drop preceded the change or that test results prompted it."
+    },
+    {
+      "id": "D20",
+      "outcome": "premise not supported",
+      "quote": "Here, we present Penumbria, a cell segmentation pipeline optimized for three-dimensional microscopy that achieves high morphological fidelity spanning varied shapes without compromising robustness under challenging imaging conditions. Across four diverse 3D datasets, each difficult enough to avoid saturation yet capable of exposing specific contextual weaknesses, we consistently outperform Cellpose-SAM and match or exceed StarDist-3D, achieving up to a 38% gain in mean average precision while training entirely from scratch.",
+      "location": "Introduction (manuscript.md line 17)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Introduction (manuscript.md line 17)",
+        "Design choices for Penumbria (manuscript.md line 23)",
+        "Design choices for Penumbria (manuscript.md line 29)",
+        "Design choices for Penumbria (manuscript.md line 31)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)"
+      ],
+      "note": "The Introduction gives a rounded 38% and specifies training from scratch in the same sentence, while the Abstract already outlines the design. The broad accuracy claim is present, and the Mouse Skull attribution and averaging details appear in Results."
+    },
+    {
+      "id": "D21",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Adaptive Optical Preprocessing (manuscript.md line 101)",
+      "open_part": null,
+      "looked_in": [
+        "Figure 1 legend (manuscript.md line 35)",
+        "Adaptive Optical Preprocessing (manuscript.md line 99)",
+        "Adaptive Optical Preprocessing (manuscript.md line 101)",
+        "Adaptive Optical Preprocessing (manuscript.md line 103)",
+        "Figure 4 legend (manuscript.md line 107)",
+        "Adaptive Optical Preprocessing (manuscript.md line 111)",
+        "Core Architecture (manuscript.md line 127)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "Fischer decomposition, a unit ball and named modes are specified. The frequency coordinates, indexed basis functions, conjugate-pair handling and conversion of the inverse transform to network input are absent."
+    },
+    {
+      "id": "D22",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (manuscript.md line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Discussion (manuscript.md line 69)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Code availability (manuscript.md line 151)"
+      ],
+      "note": "The hardware paragraph says memory requirements depend on the configuration and dataset. No representative zebrafish run gives elapsed times, memory use or manual decisions."
+    },
+    {
+      "id": "D23",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Data availability (manuscript.md line 141)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Data availability (manuscript.md line 141)",
+        "Code availability (manuscript.md line 151)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "Preprocessing confirms seven cubes and 1,543 neurons, while availability lists six images. No versioned inventory relates released files, labels and exclusions to the benchmark."
+    },
+    {
+      "id": "D24",
+      "outcome": "partly answered",
+      "quote": "First, we replace BatchNorm with Filter Response Normalization (FRN) [[37], [38]]. The former needs larger batch sizes to yield stable estimates of mean and variance across features, which is infeasible for true three-dimensional processing. FRN, by contrast, can normalize feature scales while keeping brightness cues intact and avoiding bias drift via threshold linear units.",
+      "location": "Design choices for Penumbria (manuscript.md line 27)",
+      "open_part": "No matched normalization experiment at comparable recall separates the false-positive effect of FRN from sampling and confidence filtering or establishes optimality.",
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 27)",
+        "Discussion (manuscript.md line 67)",
+        "Materials and Methods (manuscript.md line 87)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Table 3 legend (manuscript.md line 115)",
+        "Core Architecture (manuscript.md line 127)",
+        "Training and Inference (manuscript.md line 131)"
+      ],
+      "note": "The manuscript explains why the authors chose FRN for small batches, and Training and Inference specifies batch size one."
+    },
+    {
+      "id": "D25",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (manuscript.md line 61)",
+      "open_part": null,
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 29)",
+        "Discussion (manuscript.md line 61)",
+        "Adaptive Optical Preprocessing (manuscript.md line 99)",
+        "Adaptive Optical Preprocessing (manuscript.md line 101)",
+        "Adaptive Optical Preprocessing (manuscript.md line 103)",
+        "Figure 4 legend (manuscript.md line 107)",
+        "Adaptive Optical Preprocessing (manuscript.md line 111)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Table 3 legend (manuscript.md line 115)"
+      ],
+      "note": "The synthetic example illustrates the effects of coefficients. The vanilla network comparison gives no residual distortion measurement or phase-only control with identical spectral dropout."
+    },
+    {
+      "id": "D26",
+      "outcome": "partly answered",
+      "quote": "The average MaP boost is calculated over all IoU thresholds (0.1 - 0.9).",
+      "location": "Table 3 legend (manuscript.md line 115)",
+      "open_part": "Ablation-specific fit counts, matched fold scores, percentage units and the measure of dispersion are missing, leaving the robustness of the smallest gain unclear.",
+      "looked_in": [
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Discussion (manuscript.md line 61)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Table 3 legend (manuscript.md line 115)",
+        "Training and Inference (manuscript.md line 131)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The caption identifies the endpoint and threshold range. The authors explicitly except Mouse Skull from the stabilization claim and give a general three-run protocol."
+    },
+    {
+      "id": "D27",
+      "outcome": "premise not supported",
+      "quote": "Penumbria formulates segmentation as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and permitting end-to-end GPU inference.",
+      "location": "Abstract (manuscript.md line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Design choices for Penumbria (manuscript.md line 23)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Materials and Methods (manuscript.md line 91)",
+        "Training and Inference (manuscript.md line 131)"
+      ],
+      "note": "The Abstract claims GPU capability without assigning the accuracy figures to that variant. Methods (line 91) explicitly calls the simple-threshold GPU pipeline auxiliary, though the search list leaves individual seed choices unclear."
+    },
+    {
+      "id": "D28",
+      "outcome": "partly answered",
+      "quote": "Finally, we also found that replacing BatchNorm with Filter Response Normalization (FRN) was a practical necessity for 3D work. FRN remains stable during high-memory 3D training with small batch sizes and preserves the brightness cues that EDT regression relies on more effectively than other normalization methods [[38]].",
+      "location": "Discussion (manuscript.md line 67)",
+      "open_part": "The claim of a brightness-dependent reduction in false positives lacks counts under matched normalization alternatives and brightness conditions.",
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 27)",
+        "Discussion (manuscript.md line 67)",
+        "Materials and Methods (manuscript.md line 87)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Table 3 legend (manuscript.md line 115)",
+        "Core Architecture (manuscript.md line 127)",
+        "Training and Inference (manuscript.md line 131)"
+      ],
+      "note": "The architecture identifies the replacement, and the small-batch rationale is explicit in Design choices and Discussion."
+    },
+    {
+      "id": "D29",
+      "outcome": "partly answered",
+      "quote": "Finally, it is worth noting that Penumbria’s effectiveness depends on the availability of training data, as the morphological postprocessing parameters require tuning.",
+      "location": "Discussion (manuscript.md line 69)",
+      "open_part": "The selected comparisons do not establish superiority over closely related alternatives or transfer to unseen imaging conditions.",
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Introduction (manuscript.md line 13)",
+        "Introduction (manuscript.md line 17)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Discussion (manuscript.md line 69)",
+        "Discussion (manuscript.md line 75)",
+        "Materials and Methods (manuscript.md line 79)",
+        "Training and Inference (manuscript.md line 131)",
+        "References (manuscript.md line 184)",
+        "References (manuscript.md line 192)"
+      ],
+      "note": "The Discussion acknowledges dependence on training data and tuning. The manuscript describes Scherr and EmbedSeg but reports comparisons with two other methods."
+    },
+    {
+      "id": "D30",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Adaptive Optical Preprocessing (manuscript.md line 103)",
+      "open_part": null,
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 29)",
+        "Discussion (manuscript.md line 63)",
+        "Adaptive Optical Preprocessing (manuscript.md line 99)",
+        "Adaptive Optical Preprocessing (manuscript.md line 103)",
+        "Figure 4 legend (manuscript.md line 107)",
+        "References (manuscript.md line 211)",
+        "References (manuscript.md line 212)",
+        "References (manuscript.md line 213)"
+      ],
+      "note": "The authors qualify priority with “To our knowledge” and identify three optimized modes. The cited mathematical background provides no comparison with prior trainable phase masks across deep imaging."
+    },
+    {
+      "id": "D31",
+      "outcome": "partly answered",
+      "quote": "Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.",
+      "location": "Training and Inference (manuscript.md line 131)",
+      "open_part": "The membership and independence of source specimens, acquisitions and crops remain unclear, as does which partitions guided module and Cellpose mode selection.",
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 33)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Table 1 legend (manuscript.md line 43)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Materials and Methods (manuscript.md line 87)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 123)",
+        "Training and Inference (manuscript.md line 131)",
+        "Data availability (manuscript.md line 141)"
+      ],
+      "note": "The authors assign postprocessing tuning to validation images and describe shared validation and test folds."
+    },
+    {
+      "id": "D32",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion (manuscript.md line 61)",
+      "open_part": null,
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 29)",
+        "Figure 1 legend (manuscript.md line 35)",
+        "Discussion (manuscript.md line 61)",
+        "Adaptive Optical Preprocessing (manuscript.md line 99)",
+        "Adaptive Optical Preprocessing (manuscript.md line 101)",
+        "Adaptive Optical Preprocessing (manuscript.md line 103)",
+        "Figure 4 legend (manuscript.md line 107)",
+        "Adaptive Optical Preprocessing (manuscript.md line 111)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Table 3 legend (manuscript.md line 115)"
+      ],
+      "note": "The baseline is vanilla U-vixLSTM. The comparison does not specify matched dropout or quantify recovery of an aberrated image against its undistorted counterpart."
+    },
+    {
+      "id": "D33",
+      "outcome": "partly answered",
+      "quote": "Note that the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer. This reflects how we developed these modifications in turn.",
+      "location": "Adaptive Optical Preprocessing (manuscript.md line 113)",
+      "open_part": "The 15% Mouse Skull gain lacks a defined metric, paired fold values and a basis for the 0.5% noise margin. No fixed-hint control or size-stratified split analysis isolates routing.",
+      "looked_in": [
+        "Discussion (manuscript.md line 65)",
+        "Figure 5 legend (manuscript.md line 109)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 119)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 121)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 123)"
+      ],
+      "note": "This places the joint SGG and hint result after the Zernike addition. The authors explicitly acknowledge the absence of a formal improvement table."
+    },
+    {
+      "id": "D34",
+      "outcome": "partly answered",
+      "quote": "On Parhyale, Penumbria ties StarDist-3D at a mean mAP of 0.443, with complementary profiles: StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements, which require pixel-accurate boundaries to retain detections.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+      "open_part": "Independent unit counts and paired results by volume and fold are missing, leaving uncertainty in the differences and any effect of test reuse unresolved.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Training and Inference (manuscript.md line 131)"
+      ],
+      "note": "The Results describe the observed tie and threshold trade-off. The shaded spread concerns images, and the text does not claim statistical equivalence."
+    },
+    {
+      "id": "D35",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (manuscript.md line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Discussion (manuscript.md line 69)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Figure 3 legend (manuscript.md line 105)",
+        "Data availability (manuscript.md line 141)"
+      ],
+      "note": "Stricter IoU measures retention of instance matches. Neither the nuclear benchmarks nor the neuron description provides membrane motion or protein localization errors."
+    },
+    {
+      "id": "D36",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+      "open_part": null,
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Table 2 legend (manuscript.md line 51)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Materials and Methods (manuscript.md line 89)",
+        "Training and Inference (manuscript.md line 131)",
+        "Code availability (manuscript.md line 151)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The denominator specifies how counts enter MaP. No matching algorithm or named evaluation routine resolves competing overlaps, thresholding order or unmatched instances."
+    },
+    {
+      "id": "D37",
+      "outcome": "partly answered",
+      "quote": "The mask Φ is a weighted sum of Zernike polynomials Zj. We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy.",
+      "location": "Adaptive Optical Preprocessing (manuscript.md line 103)",
+      "open_part": "The explicit 3D basis and coordinate convention, dropout rate, conjugate symmetry handling and real-output transformation remain unspecified.",
+      "looked_in": [
+        "Figure 1 legend (manuscript.md line 35)",
+        "Adaptive Optical Preprocessing (manuscript.md line 99)",
+        "Adaptive Optical Preprocessing (manuscript.md line 101)",
+        "Adaptive Optical Preprocessing (manuscript.md line 103)",
+        "Figure 4 legend (manuscript.md line 107)",
+        "Adaptive Optical Preprocessing (manuscript.md line 111)",
+        "Table 3 legend (manuscript.md line 115)",
+        "Code availability (manuscript.md line 151)"
+      ],
+      "note": "The authors identify the intended aberrations and specify that dropout preserves DC. The code link gives no Table 3 revision."
+    },
+    {
+      "id": "D38",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Data availability (manuscript.md line 141)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Data availability (manuscript.md line 141)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The Abstract and preprocessing agree on seven volumes or cubes. No file list explains whether the six annotated images cover all evaluated labels and folds."
+    },
+    {
+      "id": "D39",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Data availability (manuscript.md line 141)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Data availability (manuscript.md line 141)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "The two counts use different units. No manifest links images to scored cubes and per-cube label counts or identifies any withheld volume."
+    },
+    {
+      "id": "D40",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract (manuscript.md line 5)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract (manuscript.md line 5)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 45)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Discussion (manuscript.md line 69)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Figure 3 legend (manuscript.md line 105)",
+        "Data availability (manuscript.md line 141)"
+      ],
+      "note": "The manuscript names three nuclear datasets and a neuron dataset. No membrane annotations, surface distances in physical units or effects on downstream readouts validate the proposed applications."
+    },
+    {
+      "id": "D41",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Core Architecture (manuscript.md line 127)",
+      "open_part": null,
+      "looked_in": [
+        "Design choices for Penumbria (manuscript.md line 25)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Discussion (manuscript.md line 59)",
+        "Materials and Methods (manuscript.md line 79)",
+        "Materials and Methods (manuscript.md line 83)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Table 3 legend (manuscript.md line 115)",
+        "Core Architecture (manuscript.md line 127)",
+        "Training and Inference (manuscript.md line 131)",
+        "Additional files (manuscript.md line 169)",
+        "References (manuscript.md line 200)"
+      ],
+      "note": "Core Architecture invokes earlier work and the authors’ experiments. The reported ablation starts with U-vixLSTM and supplies no paired plain U-Net results with common targets, sampling and watershed tuning."
+    },
+    {
+      "id": "D42",
+      "outcome": "partly answered",
+      "quote": "While we do not provide a formal improvement table for this tuning, we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%.",
+      "location": "Scaled Grid GeoCaps Layer (manuscript.md line 123)",
+      "open_part": "No matched routing comparison measures splits by object extent relative to the crop while controlling hints and tiling, so the source of the gain remains unclear.",
+      "looked_in": [
+        "Discussion (manuscript.md line 65)",
+        "Figure 5 legend (manuscript.md line 109)",
+        "Adaptive Optical Preprocessing (manuscript.md line 113)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 119)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 121)",
+        "Scaled Grid GeoCaps Layer (manuscript.md line 123)",
+        "Training and Inference (manuscript.md line 133)"
+      ],
+      "note": "The result is explicitly dataset-level and joint. The paper describes dilation within crops and overlap with feathering during inference."
+    },
+    {
+      "id": "D43",
+      "outcome": "partly answered",
+      "quote": "On Parhyale, Penumbria ties StarDist-3D at a mean mAP of 0.443, with complementary profiles: StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements, which require pixel-accurate boundaries to retain detections.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+      "open_part": "No historical comparison establishes that this was the first match on common Parhyale labels, folds and scoring criteria.",
+      "looked_in": [
+        "Introduction (manuscript.md line 13)",
+        "Evaluation on challenging 3D microscopy datasets (manuscript.md line 41)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 53)",
+        "Discussion (manuscript.md line 69)",
+        "References (manuscript.md line 194)",
+        "References (manuscript.md line 216)"
+      ],
+      "note": "The observed tie and differing threshold profiles are already reported. The following priority sentence is expressly qualified."
+    },
+    {
+      "id": "D44",
+      "outcome": "partly answered",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+      "open_part": "The Cellpose configurations and machines remain unidentified, and no matched release comparison isolates a version effect.",
+      "looked_in": [
+        "Figure 2 legend (manuscript.md line 37)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Acknowledgements (manuscript.md line 145)",
+        "References (manuscript.md line 184)"
+      ],
+      "note": "The release explanation is tentative, and the authors report repetition across configurations and machines. The named GPUs in Methods refer to Penumbria."
+    },
+    {
+      "id": "D45",
+      "outcome": "partly answered",
+      "quote": "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.",
+      "location": "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+      "open_part": "Per-dataset versions, initialization, volume assembly, input and prediction grids, rays, thresholds, augmentation and validation budgets remain unclear, as does the need for fourfold downsampling.",
+      "looked_in": [
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 49)",
+        "Consistent performance gains across datasets and IoU thresholds (manuscript.md line 55)",
+        "Discussion (manuscript.md line 71)",
+        "Discussion (manuscript.md line 73)",
+        "Data preprocessing (manuscript.md line 95)",
+        "Training and Inference (manuscript.md line 131)",
+        "Training and Inference (manuscript.md line 133)",
+        "Additional files (manuscript.md line 169)"
+      ],
+      "note": "Platy-CBG has an explicit mode exception, and Discussion describes 97 outputs and a fourfold reduction for StarDist. Neither passage documents the full benchmark settings."
+    }
+  ]
+}

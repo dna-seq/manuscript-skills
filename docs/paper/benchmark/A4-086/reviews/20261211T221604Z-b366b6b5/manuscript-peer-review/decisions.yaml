@@ -1,0 +1,750 @@
+groups:
+  Identify the libraries that entered the variance model.:
+    findings:
+    - EV-1
+    - SK-2
+    - FP-4
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: methods
+  The pooled variance ranking does not establish typical effects within studies.:
+    findings:
+    - EV-2
+    - EV-3
+    - SK-1
+    - FP-5
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Expression-derived predictors can absorb biology.:
+    findings:
+    - EV-4
+    - SK-3
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  The comparison of plasma and tissue spread depends on the projection.:
+    findings:
+    - EV-5
+    - SK-4
+    - FP-6
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  A batch passing either proxy cannot certify each library’s purity.:
+    findings:
+    - EV-7
+    - SK-5
+    - FP-1
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  The comparison cannot isolate the added value of a second digestion.:
+    findings:
+    - EV-8
+    - SK-6
+    - FP-2
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  A more even library need not recover more informative markers.:
+    findings:
+    - EV-9
+    - SK-7
+    - FP-3
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  Global agreement can conceal changes in individual genes.:
+    findings:
+    - EV-11
+    - SK-8
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: reanalysis
+  The length split does not measure taxonomic accuracy.:
+    findings:
+    - EV-12
+    - SK-9
+    - FP-8
+    severity: major
+    triage: substance
+    stage: now
+    route: author-required
+    cost: new-data
+  Taxonomic matches do not identify the microbial template or its source.:
+    findings:
+    - EV-16
+    - FP-9
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+  Site and centrifugation vary together.:
+    findings:
+    - EV-10
+    - SK-11
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+  One correction analysis cannot establish that all alternatives fail.:
+    findings:
+    - SK-10
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+  The abundance fraction and the share of reads have different denominators.:
+    findings:
+    - FP-7
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+  Trace duplicate handling through to the matrix used for diversity.:
+    findings:
+    - FP-10
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: methods
+  Restate the long RNA scope where readers choose protocols.:
+    findings:
+    - FP-11
+    severity: optional
+    triage: misread-risk
+    stage: writing
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+  The specimen counts need a common accounting.:
+    findings:
+    - EV-13
+    - SK-12
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: methods
+    hand_to: manuscript-integrity-check
+  The two displayed components sum to 65.35%.:
+    findings:
+    - EV-6
+    - SK-13
+    severity: major
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    hand_to: manuscript-integrity-check
+  Give the base for every microbial percentage.:
+    findings:
+    - EV-15
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    hand_to: manuscript-reporting-check
+  Specify what the synthesis adds.:
+    findings:
+    - SK-14
+    severity: optional
+    triage: substance
+    stage: now
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    hand_to: manuscript-reference-check
+  Pin the release that produced the results.:
+    findings:
+    - EV-14
+    severity: optional
+    triage: substance
+    stage: final
+    route: fixable-in-text
+    cost: text
+    placement: methods
+    hand_to: manuscript-reporting-check
+findings:
+  EV-1:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Publish the fitted sample list, missing-value handling and per-group counts. Reconcile the fitted model with Figure 5G before
+      interpreting it.
+    verdict_evidence: 'The stated full cohort and fixed platelet effect are explicit, but the only deconvolution described covers selected cfRNA
+      datasets. No source of other platelet values, treatment of missing phenotypes, fitted study counts or comparison omitting platelet fraction
+      is reported. The defender looked in: Figure 1C legend and metadata, lines 25 and 139; Results and Figure 5G, lines 89 and 99; Deconvolution,
+      lines 77 and 211; Variance partition analysis, lines 221–227; Supplementary Table 1 listing, line 327. Referees 1 (1), 2 (1) and 3 (4) could
+      not reconcile the Methods with missing phenotype and restricted platelet estimates. The resulting exclusions could remove entire protocol
+      groups.'
+  EV-2:
+    verdict: confirmed
+    triage: substance
+    concern: Can the BPC association be separated from specimen and laboratory in a plasma-only partition with independent laboratory contrasts
+      and leave-one-laboratory-out checks?
+    change_my_mind: Limit the ranking to this pooled model or estimate effects in plasma cohorts with overlapping processing.
+    verdict_evidence: 'Partly answered: The authors describe clustering by laboratory and protocol even in controls, acknowledge the shared EB
+      laboratory at line 57 and identify a single WRO dataset at line 113. The healthy analysis is a clustering check. Answering text: “Of note,
+      datasets from the same laboratory (Chen, Tao, Zhu) clustered together. A targeted sub-analysis restricted to healthy controls (N=979) demonstrated
+      that samples clustered consistently by laboratory and protocol, confirming that technical batch effects remain the dominant source of variation
+      even within a biologically more homogeneous cohort ([Supplementary fig 7B](#supp4)).” (manuscript.md, Determinants of cfRNA profile variation
+      are predominantly technical, line 87). Open part: Can the BPC association be separated from specimen and laboratory in a plasma-only partition
+      with independent laboratory contrasts and leave-one-laboratory-out checks? Referees 1 (2), 2 (1) and 3 (4) recognize the healthy-control
+      analysis. The Abstract still generalizes across studies where specimen, laboratory and protocol can coincide, and separate diseases can
+      have opposing effects.'
+  EV-3:
+    verdict: confirmed
+    triage: substance
+    concern: Which phenotype levels entered the model, and what distribution of within-study effects with uncertainty supports “typically” where
+      case and control processing overlaps?
+    change_my_mind: Limit the ranking to this pooled model or estimate effects in plasma cohorts with overlapping processing.
+    verdict_evidence: 'Partly answered: Results explicitly identify the cohort underlying the estimate. The three simplified labels at line 171
+      apply to Cramér’s V, and line 227 only specifies a phenotype random effect. Answering text: “To provide a more quantitative assessment of
+      these drivers, we performed a variance partition analysis (VPA)^[40]^ across the entire cohort ([Fig. 5G](#fig5)). This analysis confirmed
+      that the Broad Protocol Category (BPC) is the primary determinant of transcriptomic variation, explaining the largest fraction of variance
+      across genes. Significant contributions were also attributed to library diversity (NG80), gDNA contamination levels (FSR) and dataset-specific
+      batch effects, while the donor phenotype accounted for only a negligible fraction of the total variance.” (manuscript.md, Determinants of
+      cfRNA profile variation are predominantly technical, line 99). Open part: Which phenotype levels entered the model, and what distribution
+      of within-study effects with uncertainty supports “typically” where case and control processing overlaps? Referees 1 (2), 2 (1) and 3 (4)
+      recognize the healthy-control analysis. The Abstract still generalizes across studies where specimen, laboratory and protocol can coincide,
+      and separate diseases can have opposing effects.'
+  EV-4:
+    verdict: confirmed
+    triage: substance
+    concern: How do protocol and phenotype components change without expression-derived covariates? Preserving fitted disease coefficients does
+      not establish that all biological variation survives removal of NG80-associated expression.
+    change_my_mind: Call these associations or compare successive models.
+    verdict_evidence: 'Partly answered: The plasma correction deliberately retains the fitted disease term. Platelet estimates enter the variance
+      partition, while the correction targets NG80 and FSR. Answering text: “For each gene, a linear model was fitted with limma, modeling log2-TMM
+      expression as a function of disease status, which was retained as the biological variable of interest, and the technical covariates selected
+      for correction. In the final correction model, the main unwanted sources of variation were NG80 and FSR. Sex was also included when variable
+      across samples. Coefficients corresponding to the unwanted covariates were extracted while excluding the intercept and disease-status terms,
+      and the expression component explained by NG80 and FSR was estimated for each gene and sample from the corresponding design matrix.” (manuscript.md,
+      Batch effect correction by linear modeling, line 231). Open part: How do protocol and phenotype components change without expression-derived
+      covariates? Preserving fitted disease coefficients does not establish that all biological variation survives removal of NG80-associated
+      expression. Referees 1 (3) and 2 (2) note that the correction preserves fitted disease coefficients. In Results the same expression data
+      supply both diversity and the outcome, so association alone cannot identify noise. AM-10 flags “library diversity is itself mainly driven
+      by technical variables” as an assumption of direction that association cannot settle.'
+  EV-5:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Describe the visible plot or estimate group dispersion directly.
+    verdict_evidence: 'The abstract makes the comparison, and Results identify the four donors and describe technical causation as a hypothesis.
+      No full-space centroid distances, balanced sampling or donor- and study-aware uncertainty are supplied to support the comparison beyond
+      the projection. The defender looked in: Abstract, line 5; Results and Figure 5A legend, lines 87–101; Discussion, line 119; Methods, lines
+      181 and 215–227; figures/index.md, Figure 5; Supplementary Figures listing, line 333. Referees 1 (4), 2 (2) and 3 (5) find the Results compare
+      unequal collections on two pooled axes. Repeated tissue donors and the larger plasma sample complicate visual ranges. AM-2 and AM-12 flag
+      “this technical noise is so profound” and “can create more variation”. A projection does not isolate a cause.'
+  EV-6:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Verify the components and total together against Figure 5A and its fitted output.
+    verdict_evidence: 'The reported components sum to 65.35%, three percentage points below 68.35%. Neither the legend nor the PCA method provides
+      eigenvalues or independent axis labels to resolve the discrepancy. The defender looked in: Abstract, line 5; Results and Figure 5A legend,
+      lines 87–101; Discussion, line 119; Methods, lines 181 and 215–227; figures/index.md, Figure 5; Supplementary Figures listing, line 333.
+      Referees 1 and 2 (minor concerns) and the integrity audit found that 42.89% + 22.46% differs from the stated total by three percentage points.
+      AM-23 identifies the same “68.35% of the total variation” and the two components at 42.89% and 22.46%.'
+  EV-7:
+    verdict: confirmed
+    triage: substance
+    concern: What justifies the two numerical cutoffs, and how do per-library and alternative cutoffs affect membership and PCA? Purity of the
+      1,586 samples lacks independent calibration.
+    change_my_mind: Name the selection by its measured criteria or validate the purity interpretation.
+    verdict_evidence: 'Partly answered: The reported pilot value of 18.8% exceeds the batch FSR threshold despite its reported relative contamination
+      (line 59). The authors offer an explanation for discordant proxies and list the eligible studies. Answering text: “A notable exception was
+      the Decruyenaere dataset, which showed high FER but low FSR. This specific discrepancy may be attributable to an enrichment of genuine,
+      small unspliced transcripts in these libraries, as reported in the following section. Based on these metrics, we classified dataset batches
+      with a median FSR > 10% or FER > 75% as “gDNA-free”. The studies meeting these criteria (at both the dataset and batch level) were Chalasani,
+      Chen, Decruyenaere, Flomics, Ibarra, Moufarrej, Reggiardo, Roskams-Hieter, Tao, Toden, and Zhu.” (manuscript.md, Genomic DNA contamination:
+      a major pitfall in cell-free RNA profiling, line 61). Open part: What justifies the two numerical cutoffs, and how do per-library and alternative
+      cutoffs affect membership and PCA? Purity of the 1,586 samples lacks independent calibration. Referees 1 (5), 2 (3) and 3 (1) credit the
+      DNA control and the acknowledged unspliced RNA exception. Results still treat selected libraries as clean even though fragment length and
+      capture change both measurements. AM-7 flags “excluding gDNA at the priming step”. This comparison has no direct purity measurement.'
+  EV-8:
+    external_claim: false
+    verdict: confirmed
+    triage: substance
+    concern: No matched single-versus-double comparison estimates the incremental benefit or its uncertainty among non-EB workflows. Toden treatment
+      cannot be taken as confirmed.
+    change_my_mind: Report the performance of each complete workflow or isolate the incremental effect.
+    verdict_evidence: 'Partly answered: The authors distinguish reported from inferred Toden treatment and identify a shared capture workflow.
+      The Flomics enzyme combination is documented at line 177. Answering text: “Toden *et al.* do not explicitly mention this step, but given
+      the shared lab origin (namely, Molecular Stethoscope Inc.) and near-identical extraction protocol across all three studies, we consider
+      it likely that this study used the same DNAse-based experimental workflow.” (manuscript.md, Genomic DNA contamination: a major pitfall in
+      cell-free RNA profiling, line 57). Open part: No matched single-versus-double comparison estimates the incremental benefit or its uncertainty
+      among non-EB workflows. Toden treatment cannot be taken as confirmed. Referees 1 (6), 2 (3) and 3 (2) note that Figure 1 labels the Toden
+      assumption as speculation. Recommendations treat it as known, and the in-house procedure also differs in several other steps. AM-8 flags
+      “attributable to the DNAse treatment step”. The component effect lacks a matched contrast.'
+  EV-9:
+    verdict: confirmed
+    triage: substance
+    concern: Does FER replace FSR alone or the combined rule, and how stable is the ranking to the NG80 and FSR cutoffs? Matched-depth coding
+      breadth and independent biomarker performance remain untested.
+    change_my_mind: Keep the interpretation descriptive or evaluate the proposed ranking against its intended outcome.
+    verdict_evidence: 'Partly answered: The authors relate NG80 to existing evenness metrics and describe the coding-only recalculation at line
+      205. Figure 6 gives the thresholds without grouping the logical alternatives explicitly. Answering text: “Across the analyzed datasets,
+      NG80 exhibited a strong relationship with established metrics of diversity and inequality such as Shannon entropy (*R*=0.73, [Supplementary
+      fig. 4A](#supp4)) and Gini index (*R*=-1, [Supplementary fig. 4B](#supp4)).” (manuscript.md, Impact of protocol on cfRNA library diversity,
+      line 67). Open part: Does FER replace FSR alone or the combined rule, and how stable is the ranking to the NG80 and FSR cutoffs? Matched-depth
+      coding breadth and independent biomarker performance remain untested. Referees 1 (6), 2 (4) and 3 (3) welcome the coding-only ratio. The
+      Discussion still infers marker utility from relative diversity, which can rise after depletion alone. AM-8 flags the advice that “affinity-based
+      depletion” is required. AM-9 flags “important advantages over these measures”. Neither establishes marker utility.'
+  EV-10:
+    verdict: confirmed
+    triage: substance
+    concern: Do within-phenotype center and within-center phenotype contrasts with uncertainty support the proposed ranking? Moufarrej site and
+      centrifugation remain inseparable in the comparison described.
+    change_my_mind: Report predicted relative differences by site and reserve attribution for comparisons with within-site overlap.
+    verdict_evidence: 'Partly answered: The authors measure Chen center imbalance and document Moufarrej phenotype balance across sites and protocols.
+      They explicitly leave a biological explanation open for Zhu at line 83. Answering text: “In particular, the collection center was partially
+      confounded with the phenotype in the Chen (Crámer’s V score = 0.6) and Toden (score = 0.8) studies, and was completely confounded in the
+      Reggiardo study (score = 1.0), where pancreatic cancer and healthy samples originated from two different providers. This raises the concern
+      that the observed differences in cfRNA-Seq profile could stem from variations in sample processing between providers rather than the disease
+      state itself. Other confounding factors included read length (Block and Roskams-Hieter, score = 0.4) and centrifugation protocol (Ibarra
+      (plasma), score = 1.0), which were partially and fully confounded with the phenotype, respectively. In contrast, the Moufarrej dataset demonstrated
+      appropriate experimental design by evenly distributing control and disease samples across its two collection sites and centrifugation protocols
+      (score=0.0), thereby minimizing the risk of confounding the results.” (manuscript.md, Confounding pre-analytical factors in cfRNA-Seq studies,
+      line 35). Open part: Do within-phenotype center and within-center phenotype contrasts with uncertainty support the proposed ranking? Moufarrej
+      site and centrifugation remain inseparable in the comparison described. Referees 1 (7) and 2 (6) recognize the balanced phenotype allocation.
+      It cannot separate handling differences between sites or convert relative platelet signatures into absolute contamination. AM-7 flags “differences
+      in centrifugation protocols” and AM-18 flags “leading to cellular RNA contamination”. Neither separates sites from handling.'
+  EV-11:
+    verdict: confirmed
+    triage: substance
+    concern: Do gene-level changes vary with abundance, microbial fraction and length relative to random removal? Handling of unclassified reads
+      and the true origin of removed reads remain unclear.
+    change_my_mind: Report agreement by length or quantify gene-specific deviations.
+    verdict_evidence: 'Partly answered: Results explicitly report the short-fragment exception and compare global concordance with non-human fraction.
+      The recommendation still generalizes across lengths. Answering text: “However, this stability is lost in samples with an average effective
+      fragment length (EFL, defined in [Supplementary fig. 1B](#supp4)) below 100 bp (median r=0.61), compared to longer fragments (median r=0.96;
+      p < 2.2e-16, Wilcoxon rank sum test, [Supplementary fig. 8A](#supp4)).” (manuscript.md, Determinants of cfRNA profile variation are predominantly
+      technical, line 95). Open part: Do gene-level changes vary with abundance, microbial fraction and length relative to random removal? Handling
+      of unclassified reads and the true origin of removed reads remain unclear. Referees 1 (8) and 2 (5) credit the paired analysis. The Recommendations
+      overlook the short-fragment median correlation of 0.61 and uncertainty about which reads filtering removed. AM-13 flags “confirming that
+      microbial sequences do not skew human gene quantification”. AM-8 also flags “genuine human fragments are mistakenly removed”. Both explanations
+      need evidence beyond agreement.'
+  EV-12:
+    verdict: confirmed
+    triage: substance
+    concern: How was mean EFL calculated and why was 100 bp chosen? The comparison does not locate a taxonomic accuracy threshold within workflows
+      using known origins.
+    change_my_mind: Describe the split as analytical or supply direct accuracy evidence.
+    verdict_evidence: 'Partly answered: The paper describes EFL as depending on cDNA and sequencing fragment lengths (line 47) and points to Supplementary
+      Figure 1B for its definition. The available method establishes the split and endpoint. Answering text: “For each biological sample, we calculated
+      the Pearson correlation coefficient (r) between “human-only” and “unfiltered” reads-based quantifications. To statistically quantify the
+      impact of effective fragment length (EFL) on quantification consistency, samples were dichotomized using a 100bp average EFL threshold,
+      and differences in the distribution of r values between groups were evaluated using a Wilcoxon rank sum test.” (manuscript.md, Microbial
+      reads cross-mapping analysis, line 201). Open part: How was mean EFL calculated and why was 100 bp chosen? The comparison does not locate
+      a taxonomic accuracy threshold within workflows using known origins. Referees 1 (8), 2 (5) and 3 (7) point out that the Recommendations
+      infer a boundary from a test of human count agreement. Mislabeling one microbe as another could leave that outcome unchanged. AM-8 flags
+      “at least 100 bp as a requirement”. No independent taxonomic endpoint is shown.'
+  EV-13:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Give the flow by specimen and analysis and identify the controls behind each occurrence of 979.
+    verdict_evidence: 'The Introduction separates 2,166 libraries from 90 DNA and 100 tissue references, but the exclusions through line 161 already
+      total 443, leaving 2,356 before the ENCODE entry. The text does not reconcile the starting pools, Ibarra specimens or sample membership
+      in the 1,586 plasma subset. The defender looked in: Abstract and Introduction, lines 5 and 17; Figures 1 and 5 and Results, lines 23–35
+      and 87–101; Metadata, inclusion and merging, lines 139–171; Methods, lines 223 and 231; Data availability and Additional files, lines 235
+      and 327–333. Referees 1 and 2 (minor concerns) found that 979 + 739 + 572 = 2,290, matching all materials less 66 unknowns. Methods separately
+      exclude serum and buffy coat for correction. The integrity audit also found that the starting pool needs clarification.'
+  EV-14:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Reconcile 3.8.1 with 3.18.0 using execution records and archive the matching configurations and code.
+    verdict_evidence: 'Methods names 3.8.1 and reference 31 names v3.18.0. The supplied text gives repository paths, dev links, Kraken2 version
+      and index date but no run record resolving the release or immutable revisions linking the workflows and configurations. The defender looked
+      in: Results, line 39; Methods, lines 181–185 and 199–205; Code availability, line 245; Supplementary Table 2 listing, line 329; Reference
+      31, line 367. Referee 1 (minor concerns) and the integrity audit found that Methods and [reference 31](https://doi.org/10.5281/zenodo.14537300)
+      name different releases.'
+  EV-15:
+    verdict: downgraded
+    triage: substance
+    concern: What exact denominators were used for WRR, EB and WRO, and what fraction of all reads was both classified as microbial and unmapped
+      to human?
+    change_my_mind: Give the precise read set for each percentage and show the joint microbial and unmapped fraction if using it to explain mapping
+      loss.
+    verdict_evidence: 'Partly answered: The 50.2% is expressly discussed within the non-human fraction, with unclassified reads excluded. It need
+      not complement 77.4% human, and line 195 identifies the excluded synthetic category. Answering text: “In these libraries, the non-human
+      fraction was primarily composed of microbial (*i.e.*, fungal or bacterial) sequences (50.2 +/- 26.6% mean +/- SD, excluding Kraken2-unclassified
+      reads, [Fig. 2B](#fig2), [Supplementary fig. 2](#supp4)).” (manuscript.md, Cell-free RNA libraries are enriched in microbial sequences,
+      line 47). Open part: What exact denominators were used for WRR, EB and WRO, and what fraction of all reads was both classified as microbial
+      and unmapped to human? Referee 1 (minor concerns) reads 50.2% as conditional on nonhuman reads. The reporting check cannot compare that
+      share with 77.4% human or the capture group without a common base.'
+  EV-16:
+    verdict: confirmed
+    triage: substance
+    concern: The attribution to experimental contamination remains unresolved without phenotype-stratified comparisons and evidence separating
+      microbial input from loss of endogenous RNA.
+    change_my_mind: Describe sequences classified as microbial and retain alternative biological, handling and compositional explanations.
+    verdict_evidence: 'Partly answered: The authors list biological and laboratory sources at line 49 and directly describe a mechanism that could
+      raise the pilot fraction without added microbial material. Answering text: “We hypothesize that the “pilot” cohort consists mainly of significantly
+      degraded RNA. The loss of endogenous RNA fragments would introduce a compositional bias, artificially inflating the relative abundance of
+      more stable contaminants like human gDNA and microbial sequences.” (manuscript.md, Genomic DNA contamination: a major pitfall in cell-free
+      RNA profiling, line 59). Open part: The attribution to experimental contamination remains unresolved without phenotype-stratified comparisons
+      and evidence separating microbial input from loss of endogenous RNA. Referee 1 (minor concerns) and Referee 3 (7) note the Results already
+      discuss loss of endogenous RNA. That loss can inflate microbial proportions without introducing contamination. The Discussion also assigns
+      the template to DNA without independent evidence. AM-21 contrasts “varying contamination levels” with “artificially inflating the relative
+      abundance”. The latter can follow endogenous RNA loss.'
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    concern: Does the ranking persist in plasma-only and leave-one-study-out models, and within studies with processing overlap? Phenotype coding,
+      uncertainty and inseparable laboratory, specimen and protocol effects remain unresolved.
+    change_my_mind: Limit the ranking to this pooled model or estimate effects in plasma cohorts with overlapping processing.
+    verdict_evidence: 'Partly answered: The authors document severe confounding, including a comparison with complete separation by provider.
+      Their healthy-only analysis and collinearity screen address related questions without providing within-study variance estimates. Answering
+      text: “In particular, the collection center was partially confounded with the phenotype in the Chen (Crámer’s V score = 0.6) and Toden (score
+      = 0.8) studies, and was completely confounded in the Reggiardo study (score = 1.0), where pancreatic cancer and healthy samples originated
+      from two different providers.” (manuscript.md, Confounding pre-analytical factors in cfRNA-Seq studies, line 35). Open part: Does the ranking
+      persist in plasma-only and leave-one-study-out models, and within studies with processing overlap? Phenotype coding, uncertainty and inseparable
+      laboratory, specimen and protocol effects remain unresolved. Referees 1 (2), 2 (1) and 3 (4) recognize the healthy-control analysis. The
+      Abstract still generalizes across studies where specimen, laboratory and protocol can coincide, and separate diseases can have opposing
+      effects.'
+  SK-2:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Publish the fitted sample list, missing-value handling and per-group counts. Reconcile the fitted model with Figure 5G before
+      interpreting it.
+    verdict_evidence: 'The model specifies platelet contribution and phenotype despite restricted deconvolution and 66 unknown phenotypes. The
+      Figure 1C omissions apply to the association analysis and do not establish fitted rows, missing-value coding or a common-subset comparison
+      for Figure 5G. The defender looked in: Figure 1C legend and metadata, lines 25 and 139; Results and Figure 5G, lines 89 and 99; Deconvolution,
+      lines 77 and 211; Variance partition analysis, lines 221–227; Supplementary Table 1 listing, line 327. Referees 1 (1), 2 (1) and 3 (4) could
+      not reconcile the Methods with missing phenotype and restricted platelet estimates. The resulting exclusions could remove entire protocol
+      groups.'
+  SK-3:
+    verdict: confirmed
+    triage: substance
+    concern: How does the ranking change when independently recorded variables and phenotype are fitted first and expression-derived summaries
+      added separately? Correlation cannot identify the source of compositional differences.
+    change_my_mind: Call these associations or compare successive models.
+    verdict_evidence: 'Partly answered: Results explicitly describe the PC1 correlation and make the inference conditional on the presumed technical
+      origin of library diversity. The Zhu discussion at line 83 separately allows a biological platelet signal. Answering text: “Consistent with
+      this protocol-driven separation, the primary driver of cell-free transcriptome variation was library diversity (measured by NG80, [Fig.
+      5C](#fig5)), which was strongly correlated with PC1. The second major driver was the gDNA contamination level (measured by FSR, [Fig. 5D](#fig5)),
+      which was strongly correlated with PC2 and thus has a strong influence on the cfRNA profile. Given that library diversity is itself mainly
+      driven by technical variables such as gDNA contamination levels and the library preparation strategy, these findings confirm the dominance
+      of technical factors.” (manuscript.md, Determinants of cfRNA profile variation are predominantly technical, line 91). Open part: How does
+      the ranking change when independently recorded variables and phenotype are fitted first and expression-derived summaries added separately?
+      Correlation cannot identify the source of compositional differences. Referees 1 (3) and 2 (2) note that the correction preserves fitted
+      disease coefficients. In Results the same expression data supply both diversity and the outcome, so association alone cannot identify noise.
+      AM-10 flags “library diversity is itself mainly driven by technical variables” as an assumption of direction that association cannot settle.'
+  SK-4:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Describe the visible plot or estimate group dispersion directly.
+    verdict_evidence: 'The Methods describe log-transformed TPM and a pooled visualization, and line 181 specifies the common reference. Neither
+      the reported PCA nor the gene-wise partition gives a balanced full-space dispersion estimate with donor and study uncertainty or separates
+      within-workflow from between-workflow spread. The defender looked in: Abstract, line 5; Results and Figure 5A legend, lines 87–101; Discussion,
+      line 119; Methods, lines 181 and 215–227; figures/index.md, Figure 5; Supplementary Figures listing, line 333. Referees 1 (4), 2 (2) and
+      3 (5) find the Results compare unequal collections on two pooled axes. Repeated tissue donors and the larger plasma sample complicate visual
+      ranges. AM-2 and AM-12 flag “this technical noise is so profound” and “can create more variation”. A projection does not isolate a cause.'
+  SK-5:
+    verdict: confirmed
+    triage: substance
+    concern: Batch medians do not establish individual DNA burden. How stable are comparisons under per-library filters by capture and fragment
+      length, and what calibration supports purity estimates?
+    change_my_mind: Name the selection by its measured criteria or validate the purity interpretation.
+    verdict_evidence: 'Partly answered: The authors call FSR a proxy and explicitly recognize an RNA explanation for low splicing. They also acknowledge
+      that exonic DNA can be captured (line 57). Answering text: “Finally, alternative proxies for gDNA contamination, such as the fraction of
+      exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness ([Supplementary fig. 1D](#supp4)), yielded results largely consistent
+      with the FSR analysis. A notable exception was the Decruyenaere dataset, which showed high FER but low FSR. This specific discrepancy may
+      be attributable to an enrichment of genuine, small unspliced transcripts in these libraries, as reported in the following section. Based
+      on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”.” (manuscript.md, Genomic DNA contamination:
+      a major pitfall in cell-free RNA profiling, line 61). Open part: Batch medians do not establish individual DNA burden. How stable are comparisons
+      under per-library filters by capture and fragment length, and what calibration supports purity estimates? Referees 1 (5), 2 (3) and 3 (1)
+      credit the DNA control and the acknowledged unspliced RNA exception. Results still treat selected libraries as clean even though fragment
+      length and capture change both measurements. AM-7 flags “excluding gDNA at the priming step”. This comparison has no direct purity measurement.'
+  SK-6:
+    verdict: confirmed
+    triage: substance
+    concern: Which named non-EB workflows passed, with what denominators? No comparison isolates the second digestion, and Toden treatment remains
+      unverified despite the attribution at line 109.
+    change_my_mind: Report the performance of each complete workflow or isolate the incremental effect.
+    verdict_evidence: 'Partly answered: The Figure 1A legend keeps Toden annotated according to the published methods and identifies the inference
+      as speculation. Flomics specifies both enzymes within a complete workflow at line 177. Answering text: “Note that the Toden dataset is annotated
+      per their published Methods, which do not mention DNase treatment. As discussed later in the main text, we speculate that this likely reflects
+      an unintentional omission from the authors, rather than a genuine absence of treatment.” (manuscript.md, Lack of standardization in pre-analytical
+      and library preparation protocols, line 25). Open part: Which named non-EB workflows passed, with what denominators? No comparison isolates
+      the second digestion, and Toden treatment remains unverified despite the attribution at line 109. Referees 1 (6), 2 (3) and 3 (2) note that
+      Figure 1 labels the Toden assumption as speculation. Recommendations treat it as known, and the in-house procedure also differs in several
+      other steps. AM-8 flags “attributable to the DNAse treatment step”. The component effect lacks a matched contrast.'
+  SK-7:
+    verdict: confirmed
+    triage: substance
+    concern: Do absolute NP80 and coding-gene recovery favor EB at matched usable depth across selected libraries and alternative Figure 6 thresholds?
+      The ratio alone does not establish marker recovery.
+    change_my_mind: Keep the interpretation descriptive or evaluate the proposed ranking against its intended outcome.
+    verdict_evidence: 'Partly answered: The authors calculate coding-only diversity and show that noncoding composition matters. They also flag
+      inflated NG80 in DNA-rich libraries at line 67. Answering text: “As predicted, capture-based datasets exhibited a ratio close to one (1.03
+      +/- 3.17, median NP80/NG80 +/- SD). WRR datasets, in contrast, displayed a substantially higher ratio (2.68 +/- 40.90), with the most pronounced
+      increases in datasets dominated by non-coding RNAs (Decruyenaere, Flomics, Moufarrej).” (manuscript.md, Impact of protocol on cfRNA library
+      diversity, line 73). Open part: Do absolute NP80 and coding-gene recovery favor EB at matched usable depth across selected libraries and
+      alternative Figure 6 thresholds? The ratio alone does not establish marker recovery. Referees 1 (6), 2 (4) and 3 (3) welcome the coding-only
+      ratio. The Discussion still infers marker utility from relative diversity, which can rise after depletion alone. AM-8 flags the advice that
+      “affinity-based depletion” is required. AM-9 flags “important advantages over these measures”. Neither establishes marker utility.'
+  SK-8:
+    verdict: confirmed
+    triage: substance
+    concern: The global comparison leaves individual gene changes by abundance and EFL, handling of unclassified reads and the cause of short-fragment
+      discordance unresolved.
+    change_my_mind: Report agreement by length or quantify gene-specific deviations.
+    verdict_evidence: 'Partly answered: The paper reports the loss of agreement and offers misclassification as a likely explanation. Its claim
+      that genuine human fragments were removed goes beyond the paired comparison. Answering text: “However, this stability is lost in samples
+      with an average effective fragment length (EFL, defined in [Supplementary fig. 1B](#supp4)) below 100 bp (median r=0.61), compared to longer
+      fragments (median r=0.96; p < 2.2e-16, Wilcoxon rank sum test, [Supplementary fig. 8A](#supp4)). This instability is likely a technical
+      artifact caused by taxonomic mis-assignment: as noted above, shorter fragment lengths significantly impair Kraken2’s classification accuracy,
+      often leading to high fractions of unclassified or misclassified sequences ([Supplementary fig. 2](#supp4)).” (manuscript.md, Determinants
+      of cfRNA profile variation are predominantly technical, line 95). Open part: The global comparison leaves individual gene changes by abundance
+      and EFL, handling of unclassified reads and the cause of short-fragment discordance unresolved. Referees 1 (8) and 2 (5) credit the paired
+      analysis. The Recommendations overlook the short-fragment median correlation of 0.61 and uncertainty about which reads filtering removed.
+      AM-13 flags “confirming that microbial sequences do not skew human gene quantification”. AM-8 also flags “genuine human fragments are mistakenly
+      removed”. Both explanations need evidence beyond agreement.'
+  SK-9:
+    verdict: confirmed
+    triage: substance
+    concern: What known-origin, within-protocol error rates support a necessary 100 bp limit? Human-count concordance cannot establish taxon accuracy
+      or the DNA origin of microbial assignments.
+    change_my_mind: Describe the split as analytical or supply direct accuracy evidence.
+    verdict_evidence: 'Partly answered: The paper identifies the library-level split and acknowledges a possible link between short custom libraries
+      and unclassified reads at line 47. Answering text: “However, this stability is lost in samples with an average effective fragment length
+      (EFL, defined in [Supplementary fig. 1B](#supp4)) below 100 bp (median r=0.61), compared to longer fragments (median r=0.96; p < 2.2e-16,
+      Wilcoxon rank sum test, [Supplementary fig. 8A](#supp4)).” (manuscript.md, Determinants of cfRNA profile variation are predominantly technical,
+      line 95). Open part: What known-origin, within-protocol error rates support a necessary 100 bp limit? Human-count concordance cannot establish
+      taxon accuracy or the DNA origin of microbial assignments. Referees 1 (8), 2 (5) and 3 (7) point out that the Recommendations infer a boundary
+      from a test of human count agreement. Mislabeling one microbe as another could leave that outcome unchanged. AM-8 flags “at least 100 bp
+      as a requirement”. No independent taxonomic endpoint is shown.'
+  SK-10:
+    verdict: confirmed
+    triage: substance
+    concern: Failure to recover PCA clusters does not establish that only standardization supports reproducible biomarkers. Is recovery of disease
+      signatures across independent batches evaluated for competing strategies?
+    change_my_mind: Keep the advice on balancing samples and state exactly which adjustment failed on which outcome.
+    verdict_evidence: 'Partly answered: The paper recommends randomization when uniform processing is infeasible and leaves advanced correction
+      methods for future work. It specifies how correction was assessed. Answering text: “The effectiveness of the correction was evaluated by
+      principal component analysis and by assessing correlations between the leading principal components and technical covariates before and
+      after correction.” (manuscript.md, Batch effect correction by linear modeling, line 231). Open part: Failure to recover PCA clusters does
+      not establish that only standardization supports reproducible biomarkers. Is recovery of disease signatures across independent batches evaluated
+      for competing strategies? Referee 2 (6) notes that the Discussion leaves advanced correction for future work. Failure to restore visible
+      clusters does not measure reproducibility of sparse disease signatures. AM-16, AM-17 and AM-19 flag “optimal, consistent experimental conditions”,
+      “computational data quality filters” and “the only reliable path”. Neither strategy was tested for marker reproducibility.'
+  SK-11:
+    verdict: confirmed
+    triage: substance
+    concern: The Moufarrej comparison cannot isolate centrifugation from other site differences or distinguish absolute platelet changes from
+      changes in other components. Is there a within-site protocol contrast?
+    change_my_mind: Report predicted relative differences by site and reserve attribution for comparisons with within-site overlap.
+    verdict_evidence: 'Partly answered: The method defines a predicted relative contribution, and line 35 documents phenotype balance. The explicit
+      uncertainty about Zhu at line 83 concerns a different comparison. Answering text: “The nu-SVR deconvolution method, as developed by Vorperian
+      *et al.*^[39]^, was employed to predict the relative cell type contribution in cfRNA.” (manuscript.md, Cell type of origin deconvolution,
+      line 211). Open part: The Moufarrej comparison cannot isolate centrifugation from other site differences or distinguish absolute platelet
+      changes from changes in other components. Is there a within-site protocol contrast? Referees 1 (7) and 2 (6) recognize the balanced phenotype
+      allocation. It cannot separate handling differences between sites or convert relative platelet signatures into absolute contamination. AM-7
+      flags “differences in centrifugation protocols” and AM-18 flags “leading to cellular RNA contamination”. Neither separates sites from handling.'
+  SK-12:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Give the flow by specimen and analysis and identify the controls behind each occurrence of 979.
+    verdict_evidence: 'The three counts total 2,290, matching the entire cohort less 66 unknowns. Lines 87 and 101 both cite 979 controls, but
+      the specimen breakdown and the identities of controls in each analysis are absent, so inclusion of non-plasma controls cannot be determined.
+      The defender looked in: Abstract and Introduction, lines 5 and 17; Figures 1 and 5 and Results, lines 23–35 and 87–101; Metadata, inclusion
+      and merging, lines 139–171; Methods, lines 223 and 231; Data availability and Additional files, lines 235 and 327–333. Referees 1 and 2
+      (minor concerns) found that 979 + 739 + 572 = 2,290, matching all materials less 66 unknowns. Methods separately exclude serum and buffy
+      coat for correction. The integrity audit also found that the starting pool needs clarification.'
+  SK-13:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Verify the components and total together against Figure 5A and its fitted output.
+    verdict_evidence: 'The sum is 65.35% versus the stated 68.35%. The 60.49% at line 101 is PC1 in a different subset, and no fitted output resolves
+      the pooled percentages. The defender looked in: Abstract, line 5; Results and Figure 5A legend, lines 87–101; Discussion, line 119; Methods,
+      lines 181 and 215–227; figures/index.md, Figure 5; Supplementary Figures listing, line 333. Referees 1 and 2 (minor concerns) and the integrity
+      audit found that 42.89% + 22.46% differs from the stated total by three percentage points. AM-23 identifies the same “68.35% of the total
+      variation” and the two components at 42.89% and 22.46%.'
+  SK-14:
+    verdict: downgraded
+    triage: substance
+    concern: What defined comparison substantiates either first-at-scale statement? The scope of the joint analysis is described, but priority
+      for its individual contributions remains unverified.
+    change_my_mind: Describe the combination of harmonized processing and metadata analysis without claiming priority.
+    verdict_evidence: 'Partly answered: The manuscript credits earlier reports of DNA bias and other technical effects and limits its analysis
+      primarily to long RNA. The priority statements concern scale and joint processing, and the supplied references alone cannot establish priority.
+      Answering text: “Prior studies have highlighted genomic DNA (gDNA) contamination as a significant challenge in cfRNA analysis^[12]^. As
+      gDNA fragments lack distinctive features to differentiate them from most RNA-derived reads, they can skew transcriptome profiles and gene
+      quantification^[37],[38]^.” (manuscript.md, Genomic DNA contamination: a major pitfall in cell-free RNA profiling, line 53). Open part:
+      What defined comparison substantiates either first-at-scale statement? The scope of the joint analysis is described, but priority for its
+      individual contributions remains unverified. Referee 2 (minor concerns) notes the Discussion acknowledges earlier technical studies. The
+      reference audit found no reproducible priority search.'
+  FP-1:
+    verdict: confirmed
+    triage: substance
+    concern: Neither near-pure DNA at low FSR nor individual purity in passing batches is calibrated across chemistries. Do sample-level checks
+      stratified by length and capture preserve the findings?
+    change_my_mind: Name the selection by its measured criteria or validate the purity interpretation.
+    verdict_evidence: 'Partly answered: Wei supplies the DNA endpoint, and the authors explicitly acknowledge the limitation of exonic capture.
+      The one-base FER rule and possible unspliced RNA exception appear at lines 183 and 61. Answering text: “For EB, this is not due to the capture
+      selection of transcribed sequences, since it selects fragments by complementarity to exonic bait sequences, a criterion met equally by cDNA
+      and gDNA fragments that happen to overlap exonic regions.” (manuscript.md, Genomic DNA contamination: a major pitfall in cell-free RNA profiling,
+      line 57). Open part: Neither near-pure DNA at low FSR nor individual purity in passing batches is calibrated across chemistries. Do sample-level
+      checks stratified by length and capture preserve the findings? Referees 1 (5), 2 (3) and 3 (1) credit the DNA control and the acknowledged
+      unspliced RNA exception. Results still treat selected libraries as clean even though fragment length and capture change both measurements.
+      AM-7 flags “excluding gDNA at the priming step”. This comparison has no direct purity measurement.'
+  FP-2:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Report the performance of each complete workflow or isolate the incremental effect.
+    verdict_evidence: 'The Flomics protocol specifies the combined extraction, two enzymes, library kit and sequencing settings. The Figure 6
+      legend defines a pass but supplies no named workflow pass fractions or comparison holding the other steps constant, and reference 11 alone
+      cannot verify the stated external results. The defender looked in: Figure 1A legend, line 25; Genomic DNA contamination, lines 53–61; Recommendations
+      and Figure 6, lines 105–113; Flomics preparation, lines 175–177; Additional files, lines 327–333; Reference 11, line 347. Referees 1 (6),
+      2 (3) and 3 (2) note that Figure 1 labels the Toden assumption as speculation. Recommendations treat it as known, and the in-house procedure
+      also differs in several other steps. AM-8 flags “attributable to the DNAse treatment step”. The component effect lacks a matched contrast.'
+  FP-3:
+    verdict: confirmed
+    triage: substance
+    concern: Does the 1,000-gene screen predict reproducible coding-gene detection or absolute NP80 at matched effort, and how sensitive is the
+      ranking to that cutoff?
+    change_my_mind: Keep the interpretation descriptive or evaluate the proposed ranking against its intended outcome.
+    verdict_evidence: 'Partly answered: The authors identify evenness as the quantity measured and explicitly recognize the cfDNA artifact. Figure
+      6 also uses FSR or FER in its quality definition. Answering text: “In contrast, gDNA-contaminated datasets (Block, Sun) displayed high NG80
+      values (11,545 +/- 5,497 and 4,429 +/- 2,766, respectively). This is likely an artifact of uniform genomic sampling from contaminating gDNA,
+      which mimics the high LD observed in pure cfDNA libraries (Wei, 16,680 +/- 423).” (manuscript.md, Impact of protocol on cfRNA library diversity,
+      line 67). Open part: Does the 1,000-gene screen predict reproducible coding-gene detection or absolute NP80 at matched effort, and how sensitive
+      is the ranking to that cutoff? Referees 1 (6), 2 (4) and 3 (3) welcome the coding-only ratio. The Discussion still infers marker utility
+      from relative diversity, which can rise after depletion alone. AM-8 flags the advice that “affinity-based depletion” is required. AM-9 flags
+      “important advantages over these measures”. Neither establishes marker utility.'
+  FP-4:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Publish the fitted sample list, missing-value handling and per-group counts. Reconcile the fitted model with Figure 5G before
+      interpreting it.
+    verdict_evidence: 'The paper reports fixed and random terms and filtering of genes, but no effective row counts, missing-value rules or separate
+      fits with and without platelet estimates. Neither dropping reference groups nor substituting zeros is documented. The defender looked in:
+      Figure 1C legend and metadata, lines 25 and 139; Results and Figure 5G, lines 89 and 99; Deconvolution, lines 77 and 211; Variance partition
+      analysis, lines 221–227; Supplementary Table 1 listing, line 327. Referees 1 (1), 2 (1) and 3 (4) could not reconcile the Methods with missing
+      phenotype and restricted platelet estimates. The resulting exclusions could remove entire protocol groups.'
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    concern: What ranking holds in plasma alone with laboratory overlap, and how much phenotype variation is seen within studies where processing
+      overlaps across clinical groups?
+    change_my_mind: Limit the ranking to this pooled model or estimate effects in plasma cohorts with overlapping processing.
+    verdict_evidence: 'Partly answered: The paper specifies the pooled model and screens collinearity against BPC and Dataset (line 225). Neither
+      procedure creates independent contrasts for workflows confined to one laboratory. Answering text: “The remaining variables were modelled
+      as follows: continuous variables (NG80, FER, FSR, platelet contribution, and mapped reads) were included as fixed effects. Categorical variables
+      (Dataset, Phenotype, and BPC) were modelled as random effects.” (manuscript.md, Variance partition analysis, line 227). Open part: What
+      ranking holds in plasma alone with laboratory overlap, and how much phenotype variation is seen within studies where processing overlaps
+      across clinical groups? Referees 1 (2), 2 (1) and 3 (4) recognize the healthy-control analysis. The Abstract still generalizes across studies
+      where specimen, laboratory and protocol can coincide, and separate diseases can have opposing effects.'
+  FP-6:
+    verdict: confirmed
+    triage: substance
+    change_my_mind: Describe the visible plot or estimate group dispersion directly.
+    verdict_evidence: 'The Abstract attributes the greater plasma spread to technical noise, while Results call technical causation a hypothesis.
+      The two-axis visualization supplies neither a balanced full-space comparison on common genes nor an estimate of the technical component
+      of excess dispersion. The defender looked in: Abstract, line 5; Results and Figure 5A legend, lines 87–101; Discussion, line 119; Methods,
+      lines 181 and 215–227; figures/index.md, Figure 5; Supplementary Figures listing, line 333. Referees 1 (4), 2 (2) and 3 (5) find the Results
+      compare unequal collections on two pooled axes. Repeated tissue donors and the larger plasma sample complicate visual ranges. AM-2 and AM-12
+      flag “this technical noise is so profound” and “can create more variation”. A projection does not isolate a cause.'
+  FP-7:
+    verdict: confirmed
+    triage: substance
+    concern: What fraction of assigned fragments comes from the three RN7SL genes, and how does removing only them change NG80? The TPM share
+      cannot isolate sequencing burden or a priming effect.
+    change_my_mind: Label the 48.32% as a share of transcripts per million and qualify the priming explanation. Show fragment shares to quantify
+      sequencing burden.
+    verdict_evidence: 'Partly answered: Methods defines the Figure 3C denominator explicitly and identifies RN7SL1, RN7SL2 and RN7SL3 at line
+      189. Coding-only NP80 removes other noncoding genes as well. Answering text: “The total aggregated expression per biotype was calculated
+      for each sample by summing the TPM values of all genes belonging to each biotype category. For visualization and comparative analysis, aggregated
+      gene expression values per biotype were converted to percentages, representing the proportion of total TPM per sample attributed to each
+      biotype.” (manuscript.md, Biotype representation, line 191). Open part: What fraction of assigned fragments comes from the three RN7SL genes,
+      and how does removing only them change NG80? The TPM share cannot isolate sequencing burden or a priming effect. Referee 3 (6) notes that
+      Methods define length-normalized abundance, but Results link it to priming and count-based diversity. The three short RNAs could represent
+      a much smaller fraction of fragments. AM-8 flags “is explained by its reliance on random priming”. Normalization and priming contributions
+      remain distinct.'
+  FP-8:
+    verdict: confirmed
+    triage: substance
+    concern: Do known human and microbial reads show a transition in taxonomic errors near 100 bp under the same settings? The paired endpoint
+      cannot detect swaps between microbial taxa.
+    change_my_mind: Describe the split as analytical or supply direct accuracy evidence.
+    verdict_evidence: 'Partly answered: The method explicitly identifies 100 bp as the dichotomization of sample averages for a human-expression
+      comparison. Results nevertheless claim specificity for phylogenetic assignment. Answering text: “For each biological sample, we calculated
+      the Pearson correlation coefficient (r) between “human-only” and “unfiltered” reads-based quantifications. To statistically quantify the
+      impact of effective fragment length (EFL) on quantification consistency, samples were dichotomized using a 100bp average EFL threshold,
+      and differences in the distribution of r values between groups were evaluated using a Wilcoxon rank sum test.” (manuscript.md, Microbial
+      reads cross-mapping analysis, line 201). Open part: Do known human and microbial reads show a transition in taxonomic errors near 100 bp
+      under the same settings? The paired endpoint cannot detect swaps between microbial taxa. Referees 1 (8), 2 (5) and 3 (7) point out that
+      the Recommendations infer a boundary from a test of human count agreement. Mislabeling one microbe as another could leave that outcome unchanged.
+      AM-8 flags “at least 100 bp as a requirement”. No independent taxonomic endpoint is shown.'
+  FP-9:
+    verdict: confirmed
+    triage: substance
+    concern: What evidence distinguishes microbial DNA from reverse-transcribed microbial RNA and identifies its source? Taxonomic assignments
+      and relative batch differences do not resolve template identity.
+    change_my_mind: Describe sequences classified as microbial and retain alternative biological, handling and compositional explanations.
+    verdict_evidence: 'Partly answered: Results acknowledge multiple sources and explicitly describe inflation of relative abundance through loss
+      of endogenous RNA at line 59. The Discussion nonetheless specifies microbial gDNA. Answering text: “The observed differences in microbial
+      sequence enrichment could stem from several sources: the experimental protocol, laboratory contaminations, or genuine biological differences
+      in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^.” (manuscript.md, Cell-free RNA libraries are
+      enriched in microbial sequences, line 49). Open part: What evidence distinguishes microbial DNA from reverse-transcribed microbial RNA and
+      identifies its source? Taxonomic assignments and relative batch differences do not resolve template identity. Referee 1 (minor concerns)
+      and Referee 3 (7) note the Results already discuss loss of endogenous RNA. That loss can inflate microbial proportions without introducing
+      contamination. The Discussion also assigns the template to DNA without independent evidence. AM-21 contrasts “varying contamination levels”
+      with “artificially inflating the relative abundance”. The latter can follow endogenous RNA loss.'
+  FP-10:
+    verdict: confirmed
+    triage: substance
+    concern: Which transcriptome records reached Salmon in each branch, were marked duplicates excluded, and what assigned-fragment denominator
+      entered NG80? The sensitivity of protocol rankings to comparable duplicate handling remains unknown.
+    change_my_mind: Document each input file, exclusion of marked records and assigned count denominator from the execution logs.
+    verdict_evidence: 'Partly answered: Methods identifies the two deduplication branches, STAR transcriptome output and the Salmon count matrix.
+      The filtered transcriptome BAM description at line 185 concerns taxonomy. Answering text: “Mapped fragments were deduplicated using samtools
+      “markDuplicates” or umiTools “UMI-dedup”, depending on the presence of UMIs in the library construction methods.” (manuscript.md, Primary
+      and secondary bioinformatics analysis, line 183). Open part: Which transcriptome records reached Salmon in each branch, were marked duplicates
+      excluded, and what assigned-fragment denominator entered NG80? The sensitivity of protocol rankings to comparable duplicate handling remains
+      unknown. Referee 3 (minor concerns) found two deduplication branches in Methods. Neither description establishes whether Salmon received
+      the filtered transcriptome records. This can change the central diversity comparison.'
+  FP-11:
+    verdict: downgraded
+    triage: misread-risk
+    concern: How do the two Giráldez arms perform separately on their intended fragments? The shared pipeline cannot by itself establish poor
+      recovery of short RNA.
+    change_my_mind: Repeat that scope in the recommendation and distinguish the intended targets of the two arms.
+    verdict_evidence: 'Partly answered: The Discussion already limits the recommendation to long RNA. Methods names the standard and phospho-RNA-Seq
+      arms but groups them for convenience. Answering text: “Because this uniform analytical approach is optimized for mRNA and lncRNA quantification,
+      our findings and recommendations apply primarily to the long RNA fraction of the cell-free transcriptome.” (manuscript.md, Discussion, line
+      119). Open part: How do the two Giráldez arms perform separately on their intended fragments? The shared pipeline cannot by itself establish
+      poor recovery of short RNA. Referee 3 (minor concerns) notes that the Discussion already limits the analysis to long RNA. The standalone
+      Recommendations can still be read as judging recovery of short fragments by both Giráldez methods.'

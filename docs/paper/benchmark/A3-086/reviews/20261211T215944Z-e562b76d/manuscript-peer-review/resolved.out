@@ -1,0 +1,4 @@
+FP-2: Guo et al. Deep learning-based aberration compensation improves contrast and resolution in fluorescence microscopy (10.1038/s41467-024-55267-x): unverified, no answer from Crossref and DataCite; run it again
+FP-5: Liu et al. Cellstitch: 3D cellular anisotropic image segmentation via optimal transport (10.1186/s12859-023-05608-2): unverified, no answer from Crossref and DataCite; run it again
+FP-8: Lalit et al. EmbedSeg, manuscript reference 12, absent from literature.md (10.1016/j.media.2022.102523): verified, resolved in Crossref
+FP-8: Zhou et al. Universal consensus 3D segmentation of cells from 2D segmented stacks (10.1038/s41592-025-02887-w): unverified, no answer from Crossref and DataCite; run it again

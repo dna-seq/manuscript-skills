@@ -1,0 +1,95 @@
+{
+  "skill": "manuscript-reporting-check",
+  "findings": [
+    {
+      "id": "RP-1",
+      "section": "Training and Inference",
+      "quote": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "summary": "Readers cannot reconstruct the test sets.",
+      "detail": "Training and Inference establishes comparability across tools but leaves the independence of training, tuning and test volumes unclear. Crops or time points from one specimen could be related.",
+      "action": "Give specimen identifiers, annotation procedures, counts, exclusions and fold assignments for each dataset, including which images informed the 300 tuning trials.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Readers cannot reconstruct the test sets."
+        }
+      ]
+    },
+    {
+      "id": "RP-2",
+      "section": "Figure 2",
+      "quote": "Shaded regions indicate one standard deviation across images.",
+      "summary": "The reported spread cannot establish the precision of the gains.",
+      "detail": "Figure 2 describes heterogeneity across images. Three runs on different folds mix training and sample variation, and the number of independent specimens is unclear.",
+      "action": "Show paired scores by volume and fold with seeds and sample counts. Give uncertainty at the independent unit where feasible or describe differences as observed.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The reported spread cannot establish the precision of the gains."
+        }
+      ]
+    },
+    {
+      "id": "RP-3",
+      "section": "Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "summary": "The release statement gives no way to retrieve the annotations.",
+      "detail": "Data availability describes images without a location. Readers also need to identify the exact subsets from references 12 and 44.",
+      "action": "Give stable links or an access procedure for each stack, labels and split manifest, with reuse terms.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The release statement gives no way to retrieve the annotations."
+        }
+      ]
+    },
+    {
+      "id": "RP-4",
+      "section": "Code availability",
+      "quote": "Our method is implemented in Python using PyTorch.",
+      "summary": "The repository link does not identify the evaluated version.",
+      "detail": "Code availability links https://github.com/postnubilaphoebus/Penumbria under non-commercial terms. Readers cannot identify the original configuration from that link alone.",
+      "action": "Pin the release and provide dependencies, settings, seeds, weights, evaluation scripts and example outputs with their licences.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The repository link does not identify the evaluated version."
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Repository contents and eLife MDAR form",
+      "why": "External access excluded and no local copies supplied.",
+      "leaves_open": "Release, licence, installability and applicable form fields remain unverified."
+    }
+  ],
+  "changes": [],
+  "answers": [
+    {
+      "id": "PR-20",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "RP-4"
+      ]
+    }
+  ]
+}

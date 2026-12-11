@@ -1,0 +1,125 @@
+findings:
+- id: PR-1
+  severity: major
+  section: Clinical Data
+  summary: The headline phenotype needs clinical documentation.
+  quote: "developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia."
+  detail: All three referees found no supporting head measurement in Clinical Data. Referee 2 also found no tone examination. The description of ataxic gait does support ataxia.
+  merges: [EV-5, SK-2, FP-9]
+  action: Cite the dated head circumference with an age and sex reference and the examination documenting tone. Narrow the title and feature list if the records cannot support them.
+- id: PR-2
+  severity: major
+  section: Discussion
+  summary: Failure to rescue cannot establish zero human enzyme activity.
+  quote: "a complete loss‐of‐function effect for p.Arg370Trp *CARS1*."
+  detail: All three referees distinguish the Discussion claim from the Results qualification “in this model”. Very low activity or poor expression could also yield undetectable growth. The inconclusive patient assay measures both alleles.
+  merges: [EV-1, SK-3, FP-1]
+  action: Limit the Abstract and Discussion to detectable rescue under the reported conditions. Include the inconclusive cell comparison and keep the disease mechanism explicitly hypothetical.
+- id: PR-3
+  severity: major
+  section: Abstract
+  summary: Readers cannot reconstruct the pathogenicity assessment.
+  quote: "second report of pathogenic *CARS1* variants"
+  detail: Referee 1 credits rarity and segregation but the Abstract assigns pathogenicity without explaining the weight given to model evidence for each allele.
+  merges: [EV-8]
+  action: Summarize the variant-specific evidence and classification basis in Variant Data or qualify the conclusion.
+- id: PR-4
+  severity: major
+  section: Yeast Complementation Assays
+  summary: Starting viability could affect the rescue comparison.
+  quote: "Individual colonies were grown to saturation"
+  detail: Referee 3 found preparation details in Methods but no evidence demonstrating comparable viable inputs. An input difference remains a possible explanation for apparent growth differences.
+  merges: [FP-5]
+  action: State what existing checks establish or acknowledge this limitation beside the growth result.
+- id: PR-5
+  severity: major
+  section: Yeast Spot Quantification
+  summary: The background correction may affect weak growth signals.
+  quote: "Both the background and the empty vector control measures were subtracted"
+  detail: Referee 3 found no formula in Yeast Spot Quantification showing whether the control still contained background. Double subtraction is possible and unproven.
+  merges: [FP-7]
+  decision: true
+  options: [Retain only the visual comparison., Audit the calculation against the original values and recompute affected estimates.]
+  action: Describe growth qualitatively or verify the calculation before relying on its magnitude.
+- id: PR-6
+  severity: major
+  section: Figure 2
+  summary: The evidence for statistical significance depends on the independent unit.
+  quote: "Replicates were averaged to get final values."
+  detail: All three referees found that Methods and Figure 2 do not reconcile constructs, colonies, transformations and shared denominators. Treating related observations independently could overstate precision.
+  merges: [EV-2, SK-4, FP-6]
+  decision: true
+  options: [Report the replicated pattern without inferential claims., Reconstruct the independent contrasts and check the analysis using the original measurements.]
+  action: Withdraw unsupported significance claims or document the grouping and report estimates with uncertainty after checking the normalization.
+- id: PR-7
+  severity: major
+  section: Functional Data
+  summary: The magnitude of the fibroblast difference remains ambiguous.
+  quote: "decreased in the patient cells compared to controls (37%)"
+  detail: All three referees found no clear denominator or spread in Functional Data. The second enzyme result and the Discussion’s acknowledgment of variability leave the explanation for nonsignificance open.
+  merges: [EV-3, SK-7, FP-4]
+  decision: true
+  options: [Describe the comparison as inconclusive without an unsupported quantitative estimate., Verify the assay record and reconstruct the paired measurements and their uncertainty.]
+  action: Limit the claim to an inconclusive comparison or establish what remained relative to control, the role of GARS1 and the number of independent preparations.
+- id: PR-8
+  severity: major
+  section: Discussion
+  summary: The added clinical features may have other explanations.
+  quote: "Other phenotypes observed in this case, while not previously observed in *CARS1* patients"
+  detail: Referees 1 and 2 found that Table 2 compares other genes. Discussion already identifies liver dysfunction as shared. Nutrition, illness and thyroid status could influence the laboratory findings.
+  merges: [EV-6, SK-1]
+  action: Present candidate associations with their timing and distinguish previously absent from unreported findings in the earlier series (https://doi.org/10.1016/j.ajhg.2019.01.006).
+- id: PR-9
+  severity: major
+  section: Discussion
+  summary: Brittle hair is presented as both shared and unique.
+  quote: "the brittle hair phenotype currently remains unique to *CARS1* patients."
+  detail: All three referees identified counterexamples in the same Discussion paragraph. The cited syndrome comparison also appears in the Botta abstract (https://doi.org/10.1093/hmg/ddab123).
+  merges: [EV-7, SK-5, FP-8]
+  action: Describe brittle hair as a shared clue and remove the unsupported diagnostic distinction.
+- id: PR-10
+  severity: info
+  stage: writing
+  section: Abstract
+  summary: Exact publication order distracts from the clinical contribution.
+  quote: "This study is the second report"
+  detail: Referee 2 found one antecedent in Background. That citation cannot establish priority in the Abstract.
+  merges: [SK-6]
+  action: Specify the added observation and comparison in one sentence without claiming exact order.
+- id: PR-11
+  severity: major
+  section: Enzyme Analysis
+  owner: manuscript-integrity-check
+  summary: The isotope label conflicts with the named analyte.
+  quote: "and 0.3 mM [^13^C4, ^15^N] cysteine"
+  detail: Referee 3 and the integrity review flagged the four-carbon annotation in Enzyme Analysis. The text alone cannot establish what the laboratory measured.
+  merges: [FP-2]
+  action: Check the recorded analyte and label before retaining the estimate. Avoid guessing a replacement.
+- id: PR-12
+  severity: major
+  section: Enzyme Analysis
+  owner: manuscript-integrity-check
+  summary: The stated buffer composition needs verification.
+  quote: "12 mmol/L MgCl, 25 mol/L KCl"
+  detail: All three referees and the integrity review identified suspect units and a questionable salt formula in Enzyme Analysis.
+  merges: [EV-4, SK-8, FP-3]
+  action: Reconcile the text with the original assay documentation.
+- id: PR-13
+  severity: info
+  section: Table 1
+  owner: manuscript-integrity-check
+  summary: The database counts lack release information.
+  quote: "The p.Arg341His variant is present in gnomAD at a low frequency (26/599,544), as is the p.Arg370Trp variant (5/1,526,966)."
+  detail: Referees 1 and 3 and the integrity review agree that Table 1 rounds correctly. The resource citation alone cannot explain the two denominators.
+  merges: [EV-9, FP-10]
+  action: Restore the table notes and identify the transcript, genome build, release and data subset for each count.
+not_checked:
+- check: Figures, supplements and original measurements
+  why: The reading copy contained captions alone and no analysis files.
+  leaves_open: visual controls, supplemental clinical details and numerical replication.
+- check: Reviewer form and current submission rules
+  why: The venue catalogue lacked this entry and external pages fell outside blind review.
+  leaves_open: formal desk screening and the journal’s own recommendation options.
+- check: Exhaustive priority and full citation support
+  why: The topic search ended in 2023 and the source review had limited abstracts.
+  leaves_open: priority and exact overlap with prior cases.

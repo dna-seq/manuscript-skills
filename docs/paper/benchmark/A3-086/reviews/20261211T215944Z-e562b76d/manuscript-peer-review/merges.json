@@ -1,0 +1,201 @@
+{
+  "merge": [
+    {
+      "keep": "PR-1",
+      "ids": [
+        "RP-1"
+      ]
+    },
+    {
+      "keep": "PR-2",
+      "ids": [
+        "IC-1",
+        "AM-10",
+        "AM-39"
+      ]
+    },
+    {
+      "keep": "PR-3",
+      "ids": [
+        "IC-2",
+        "AM-4"
+      ]
+    },
+    {
+      "keep": "PR-4",
+      "ids": [
+        "IC-9"
+      ]
+    },
+    {
+      "keep": "PR-5",
+      "ids": [
+        "IC-3",
+        "RP-2",
+        "AM-27"
+      ]
+    },
+    {
+      "keep": "PR-7",
+      "ids": [
+        "AM-24"
+      ]
+    },
+    {
+      "keep": "PR-8",
+      "ids": [
+        "IC-5",
+        "AM-2",
+        "AM-25",
+        "AM-45"
+      ]
+    },
+    {
+      "keep": "PR-9",
+      "ids": [
+        "IC-6",
+        "AM-3",
+        "AM-28",
+        "AM-29",
+        "AM-30",
+        "AM-46",
+        "AM-47"
+      ]
+    },
+    {
+      "keep": "PR-10",
+      "ids": [
+        "IC-4",
+        "AM-5",
+        "AM-6",
+        "AM-8"
+      ]
+    },
+    {
+      "keep": "PR-11",
+      "ids": [
+        "AM-42"
+      ]
+    },
+    {
+      "keep": "PR-12",
+      "ids": [
+        "AM-23",
+        "AM-43"
+      ]
+    },
+    {
+      "keep": "PR-13",
+      "ids": [
+        "IC-8",
+        "AM-11",
+        "AM-13"
+      ]
+    },
+    {
+      "keep": "PR-16",
+      "ids": [
+        "IC-10",
+        "AM-41"
+      ]
+    },
+    {
+      "keep": "PR-17",
+      "ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "keep": "PR-18",
+      "ids": [
+        "IC-7",
+        "RP-3",
+        "AM-49"
+      ]
+    },
+    {
+      "keep": "PR-19",
+      "ids": [
+        "RF-1",
+        "AM-9"
+      ]
+    },
+    {
+      "keep": "PR-20",
+      "ids": [
+        "RP-4",
+        "IC-14"
+      ]
+    }
+  ],
+  "dismiss": [
+    {
+      "id": "AM-48",
+      "why": "Both expressions specify the same overlap range from 0.1 to 0.9."
+    },
+    {
+      "id": "AM-1",
+      "why": "Methods explicitly offers the threshold variant. The remaining risk of confusion is recorded in PR-16."
+    },
+    {
+      "id": "AM-15",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-17",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-18",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-19",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-20",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-31",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-34",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-35",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-36",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-37",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-38",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-54",
+      "why": "Describing a procedure or caption requires no independent causal contrast. Implementation checks remain unavailable."
+    },
+    {
+      "id": "AM-50",
+      "why": "Background need not provide direct evidence for the headline ranking."
+    },
+    {
+      "id": "AM-51",
+      "why": "Background need not provide direct evidence for the headline ranking."
+    },
+    {
+      "id": "AM-52",
+      "why": "Background need not provide direct evidence for the headline ranking."
+    }
+  ]
+}

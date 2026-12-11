@@ -1,0 +1,3 @@
+SK-5: Botta et al. 2021, Protein Instability Associated With AARS1 and MARS1 Mutations Causes Trichothiodystrophy (10.1093/hmg/ddab123): verified, resolved in Crossref
+SK-6: Kuo et al. 2019, Cysteinyl‐tRNA Synthetase Mutations Cause a Multi‐System, Recessive Disease That Includes Microcephaly, Developmental Delay, and Brittle Hair and Nails (10.1016/j.ajhg.2019.01.006): verified, resolved in Crossref
+FP-8: Botta E et al. Protein instability associated with AARS1 and MARS1 mutations causes trichothiodystrophy (2021) (10.1093/hmg/ddab123): verified, resolved in Crossref

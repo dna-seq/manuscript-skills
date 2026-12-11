@@ -1,0 +1,742 @@
+intro: 'The paper''s argument mapped as a graph and read for its structure only. 251 nodes, 290 links. Root claims: 18; median
+  depth 4, deepest 7. Each point is a question for the authors, never a verdict: the paper may answer it in words the map
+  did not catch.'
+findings:
+- id: AM-1
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node gpu: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: factors (Data preprocessing): "Upsampling factors in z were matched to the nearest integer
+    of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: permitting end-to-end GPU inference
+  category: Claims and evidence
+  section: Abstract
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-2
+  summary: Every line of evidence for a headline claim passes through one result
+  detail: 'Argument map, single-support, node optics: Every line of evidence for this root claim passes through correct; if
+    it falls, the claim has none. It rests on: correct (Discussion): "the inclusion of a Global Zernike Layer at the input
+    stage provides a learnable correction for optical aberrations".'
+  action: Add an independent line of evidence, or say that the claim rests on that one result.
+  quote: a Global Zernike Phase Layer, which learns Zernike-parameterized phase corrections in the frequency domain to deal
+    with optical aberrations such as defocus and tilt
+  category: Claims and evidence
+  section: Abstract
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-3
+  summary: Every line of evidence for a headline claim passes through one result
+  detail: 'Argument map, single-support, node grid: Every line of evidence for this root claim passes through coherent; if
+    it falls, the claim has none. It rests on: coherent (Discussion): "Secondly, we could extend the concept of capsule networks
+    [[42]] from Gestalt-like perceptual hierarchy concordance to a geometric context, where recursively al".'
+  action: Add an independent line of evidence, or say that the claim rests on that one result.
+  quote: a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence
+    between them such that a detection is only confident where concordance holds across scales simultaneously
+  category: Claims and evidence
+  section: Abstract
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-4
+  summary: Every line of evidence for a headline claim passes through one result
+  detail: 'Argument map, single-support, node peak: Every line of evidence for this root claim passes through intro; if it
+    falls, the claim has none. It rests on: intro (Introduction): "we consistently outperform Cellpose-SAM and match or exceed
+    StarDist-3D, achieving up to a 38% gain in mean average precision while training entirely from scrat".'
+  action: Add an independent line of evidence, or say that the claim rests on that one result.
+  quote: achieving up to a 38% improvement in mean average precision over the second-best method
+  category: Claims and evidence
+  section: Abstract
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-5
+  summary: Every line of evidence for a headline claim passes through one result
+  detail: 'Argument map, single-support, node uses: Every line of evidence for this root claim passes through versatile; if
+    it falls, the claim has none. It rests on: versatile (Discussion): "This makes the tool versatile for both simple counting
+    tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape ".'
+  action: Add an independent line of evidence, or say that the claim rests on that one result.
+  quote: Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or
+    protein localization
+  category: Claims and evidence
+  section: Abstract
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-6
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node uses: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: curve (Design choices for Penumbria): "Mean average precision as a function of IoU threshold
+    for Penumbria, StarDist-3D, Cellpose-SAM, and zero-shot Cellpose-SAM across all four benchmark datasets."; lowStats (Discussion):
+    "high scores at lower IoU thresholds."; mouseFlat (Consistent performance gains across datasets and IoU thresholds): "with
+    minimal decline across the 0.1-0.6 IoU range."; and 8 more.'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or
+    protein localization
+  category: Claims and evidence
+  section: Abstract
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-7
+  summary: A headline claim has no evidence of the paper's own beneath it
+  detail: 'Argument map, unsupported, node easy: No path of support leads from this root claim to the paper''s own evidence.'
+  action: Point the claim to the result that shows it, or narrow it to what the paper shows.
+  quote: on which Penumbria can be easily and quickly trained
+  category: Claims and evidence
+  section: Abstract
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-8
+  summary: Every line of evidence for a headline claim passes through one result
+  detail: 'Argument map, single-support, node relevant: Every line of evidence for this root claim passes through versatile;
+    if it falls, the claim has none. It rests on: versatile (Discussion): "This makes the tool versatile for both simple counting
+    tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape ".'
+  action: Add an independent line of evidence, or say that the claim rests on that one result.
+  quote: It is thus particularly relevant in areas of biomedicine where training data are available, and high morphological
+    fidelity is critical
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-9
+  summary: A novelty claim cites no closest prior work
+  detail: 'Argument map, novel-without-search, node parFirst: A novelty claim with no citation of the closest prior work under
+    it.'
+  action: Cite the closest prior work and say what differs from it.
+  quote: To our knowledge, this is the first method to match StarDist-3D on Parhyale
+  category: Claims and evidence
+  section: Consistent performance gains across datasets and IoU thresholds
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-10
+  summary: A comparison whose evidence measured only one side
+  detail: 'Argument map, comparison-one-sided, node tuning: The claim compares finetuned Cellpose-SAM, Penumbria, but no evidence
+    under it measured Penumbria. It rests on: replicate (Consistent performance gains across datasets and IoU thresholds):
+    "We replicated this failure on multiple machines."; texture (Consistent performance gains across datasets and IoU thresholds):
+    "with the model latching onto background texture and generating many false positives across multiple configurations.".'
+  action: Show the measurement of the missing group, or narrow the comparison.
+  quote: Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and
+    generating many false positives across multiple configurations
+  category: Claims and evidence
+  section: Consistent performance gains across datasets and IoU thresholds
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-11
+  summary: 4 causal claims under one headline claim rest on observation only
+  detail: 'Argument map, causal-from-observation, nodes explain, resolution, sampling, split under advantage ("Penumbria demonstrates
+    that a natively 3D approach with minimal shape priors and morphologically adaptive postprocessing"): A causal claim whose
+    evidence all observes, and none manipulates, the factor it names. The claims: explain (Discussion): "We observe that these
+    performance differences are tied to the underlying architectures of each method."; resolution (Discussion): "This loss
+    of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is ke"; sampling
+    (Materials and Methods): "To address this, we designed a dynamic crop sampling scheme that alternates between object-centered
+    crops, random image "; split (Scaled Grid GeoCaps Layer): "This forced agreement promotes global coherence in the final
+    heatmap output, effectively reducing split errors in large ".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: We observe that these performance differences are tied to the underlying architectures of each method
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-12
+  summary: 5 steps under one headline claim carry others with nothing beneath
+  detail: 'Argument map, unsupported-intermediate, nodes vit, extreme, blur, confidence, resize under advantage ("Penumbria
+    demonstrates that a natively 3D approach with minimal shape priors and morphologically adaptive postprocessing"): This
+    claim carries axial, but nothing in the paper supports it in turn. The claims: vit (Discussion): "Additionally, while
+    2D Cellpose can use Vision Transformers (ViT), the cubic scaling of sequence length in 3D makes a na"; extreme (Materials
+    and Methods): "Unusually bright background patches are identified before training by locating local maxima in the background
+    within a n"; blur (Materials and Methods): "Optional Gaussian smoothing may be applied before this step to improve heatmap
+    cohesion."; confidence (Materials and Methods): "Finally, we threshold each cell obtained via this pipeline against a
+    confidence threshold c."; resize (Training and Inference): "Before performing Optuna tuning on morphological postprocessing
+    parameters for watershed seeding, the predicted heatmaps".'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Additionally, while 2D Cellpose can use Vision Transformers (ViT), the cubic scaling of sequence length in 3D makes
+    a natively higher-dimensional extension computationally infeasible for now
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-13
+  summary: A claim rests only on cited work or stated assumptions
+  detail: 'Argument map, citation-only, node eccentric: Everything under this claim is other work or a stated assumption;
+    the paper shows none of it. It rests on: radial (Introduction): "StarDist-3D represents cells as star-convex polyhedra,
+    densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to ".'
+  action: Add the paper's own result for it, or word it as resting on the cited work.
+  quote: This effect becomes even more pronounced when cells have eccentric or non-convex shapes, as the star-convex assumption
+    no longer holds
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-14
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node smooth: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: factors (Data preprocessing): "Upsampling factors in z were matched to the nearest integer
+    of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: Continuous image regression represents a smooth optimization target for neural networks while allowing greyscale
+    morphological operations to facilitate iterative region growing under local connectivity constraints
+  category: Claims and evidence
+  section: Design choices for Penumbria
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-15
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node loss: This claim carries distance, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: We use mean-squared error loss between predictions and targets
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-16
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node discrete: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: factors (Data preprocessing): "Upsampling factors in z were matched to the nearest integer
+    of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: By framing the segmentation task as a regression of re-scaled Euclidean distance transforms (EDT), we avoided many
+    of the discretization issues found in standard segmentation methods
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-17
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node padding: This claim carries edge, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Furthermore, we apply reflective padding to both the training images and their corresponding heatmap labels
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-18
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node mask: This claim carries edge, but nothing in the paper supports it
+    in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: During training, the loss is computed only for pixels within this region, excluding padded areas
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-19
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node dilation: This claim carries suppress, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Cell prominence defines the minimum value required for a cell to survive morphological reconstruction, which involves
+    repeatedly dilating a marker image (created by subtracting the prominence value from the original image) while constrained
+    by the original image as a mask
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-20
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node alternative: This claim carries parallel, but nothing in the paper
+    supports it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: the h-dome transform can be substituted by simple thresholding for seed detection
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-21
+  summary: 3 steps under one headline claim carry others with nothing beneath
+  detail: 'Argument map, unsupported-intermediate, nodes patch, seq, skip under arch ("A U-Net-based architecture with xLSTM
+    bottleneck blocks and patch embeddings enables multi-scale feature extraction, lon"): This claim carries arch, context,
+    but nothing in the paper supports it in turn. The claims: patch (Core Architecture): "the network generates patch embeddings
+    with various convolutional kernel sizes"; seq (Design choices for Penumbria): "At the bottleneck, the xLSTM processes
+    the heavily compressed feature volume sequentially and bidirectionally, before pa"; skip (Core Architecture): "This is
+    combined with lateral UNet-style connections that concatenate the tensors from the previous decoder layer with a".'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: the network generates patch embeddings with various convolutional kernel sizes
+  category: Claims and evidence
+  section: Core Architecture
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-22
+  summary: A claim rests only on cited work or stated assumptions
+  detail: 'Argument map, citation-only, node platform: Everything under this claim is other work or a stated assumption; the
+    paper shows none of it. It rests on: linux (Core Architecture): "Linux-based environments such as Segmamba [[32]]".'
+  action: Add the paper's own result for it, or word it as resting on the cited work.
+  quote: Furthermore, it is not confined to Linux-based environments such as Segmamba [[32]], an important consideration given
+    that biologists often work with Windows machines
+  category: Claims and evidence
+  section: Core Architecture
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-23
+  summary: 5 steps under one headline claim carry others with nothing beneath
+  detail: 'Argument map, unsupported-intermediate, nodes threshold, input, diagram, config, oneChange under title ("Penumbria:
+    Advanced 3D cell segmentation for biomedical imaging"): This claim carries optimal, but nothing in the paper supports
+    it in turn. The claims: threshold (Design choices for Penumbria): "FRN, by contrast, can normalize feature scales while
+    keeping brightness cues intact and avoiding bias drift via threshol"; input (Design choices for Penumbria): "The input,
+    an image cube with a sidelength of 128 and 1 color channel in this example, is first passed to the Zernike ph"; diagram
+    (Design choices for Penumbria): "Illustration of the modified U-vixLSTM architecture with Zernike phase layer and Scaled
+    Grid Geocaps (SGG)."; config (Core Architecture): "We largely retain this architecture but augment it by replacing BatchNorm
+    with Filter Response Normalization (FRN), and "; oneChange (Discussion): "we introduced one key modification and two architectural
+    innovations.".'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: FRN, by contrast, can normalize feature scales while keeping brightness cues intact and avoiding bias drift via threshold
+    linear units
+  category: Claims and evidence
+  section: Design choices for Penumbria
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-24
+  summary: A claim rests only on cited work or stated assumptions
+  detail: 'Argument map, citation-only, node drop: Everything under this claim is other work or a stated assumption; the paper
+    shows none of it. It rests on: dc (Adaptive Optical Preprocessing): "The DC component is always preserved to maintain
+    stable global intensity scales, following established regularization techniques [[46], [47]].".'
+  action: Add the paper's own result for it, or word it as resting on the cited work.
+  quote: During training, we randomly mask individual frequency components with probability p
+  category: Claims and evidence
+  section: Adaptive Optical Preprocessing
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-25
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node modes: This claim carries choice, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: These low-order, primarily rotationally symmetric modes represent consistent distortions, such as defocus and spherical
+    aberration
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-26
+  summary: A claim's only evidence is first given in the Discussion
+  detail: 'Argument map, discussion-only, node noise: The only evidence for this claim is first stated in the Discussion.
+    It rests on: noiseTest (Discussion): "including j=24 can introduce artificial ringing artifacts in the background.".'
+  action: Report the evidence in the Results, or word the claim as an interpretation.
+  quote: higher-order polynomials tend to pick up on stochastic noise
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-27
+  summary: A general claim rests on evidence from one system
+  detail: 'Argument map, general-from-one-system, node stable: A general claim whose evidence comes from one system (four
+    3d benchmark datasets). It rests on: zTable (Adaptive Optical Preprocessing): "Evaluation of stability and performance
+    of the Zernike phase layer with moments j∈{3,4,12} compared to the baseline architecture.".'
+  action: Narrow the claim to the system tested, or add a second system.
+  quote: The layer also generally stabilizes performance across data folds
+  category: Claims and evidence
+  section: Adaptive Optical Preprocessing
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-28
+  summary: 6 steps under one headline claim carry others with nothing beneath
+  detail: 'Argument map, unsupported-intermediate, nodes stride, fusion, agreement, imprint, hintRate, regular under grid
+    ("a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence
+    "): This claim carries bank, large, but nothing in the paper supports it in turn. The claims: stride (Scaled Grid GeoCaps
+    Layer): "These scales use increasing strides for coarser grid sampling and increasing dilation rates to expand the effective
+    rece"; fusion (Adaptive Optical Preprocessing): "Subsequently, feature maps are projected to the lowest resolution and
+    fused in a linear layer."; agreement (Scaled Grid GeoCaps Layer): "A detection is only confident if evidence remains consistent
+    across multiple scales simultaneously."; imprint (Design choices for Penumbria): "Concretely, this entails occasionally
+    choosing a random cell during a training pass and relaying an “imprint” of its hea"; hintRate (Scaled Grid GeoCaps Layer):
+    "By providing sparse shape hints via a shallow MLP to random cells during 20% of training, we leverage the spatially anch";
+    regular (Design choices for Penumbria): "Here, the SGG layer also introduces recursively aligned multi-scale features
+    sampled at fixed frequencies, which are reg".'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: These scales use increasing strides for coarser grid sampling and increasing dilation rates to expand the effective
+    receptive field
+  category: Claims and evidence
+  section: Scaled Grid GeoCaps Layer
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-29
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node coherent: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: mouseBoost (Scaled Grid GeoCaps Layer): "we found that the SGG layer, in combination
+    with this regularization, led to a 15% performance increase on the Mouse Skull dataset"; others (Scaled Grid GeoCaps Layer):
+    "results for all other datasets remained within a noise margin of 0.5%.".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: Secondly, we could extend the concept of capsule networks [[42]] from Gestalt-like perceptual hierarchy concordance
+    to a geometric context, where recursively aligning coarse-to-fine grid structures on regularly sampled frequencies improves
+    spatial coherence when regularized by local feature distillation in the form of occasionally injected label hints
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-30
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node remedy: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: mouseBoost (Scaled Grid GeoCaps Layer): "we found that the SGG layer, in combination
+    with this regularization, led to a 15% performance increase on the Mouse Skull dataset"; others (Scaled Grid GeoCaps Layer):
+    "results for all other datasets remained within a noise margin of 0.5%.".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier
+  category: Claims and evidence
+  section: Adaptive Optical Preprocessing
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-31
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node stop: This claim carries fit, but nothing in the paper supports it
+    in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using
+    Optuna [[45]] on the validation images for 300 iterations
+  category: Claims and evidence
+  section: Training and Inference
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-32
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node feather: This claim carries tiles, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Furthermore, we employ Euclidean-distance-weighted feathering to prevent intensity jumps and ensure a seamless transition
+    between tiles
+  category: Claims and evidence
+  section: Training and Inference
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-33
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node step: This claim carries tiles, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: A sliding-window step size of half the predicted cube works best
+  category: Claims and evidence
+  section: Training and Inference
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-34
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node reflect: This claim carries tiles, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Images are padded to a shape that is divisible by this tiling, using reflective padding to enhance realism
+  category: Claims and evidence
+  section: Training and Inference
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-35
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node equal: This claim carries most, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against
+  category: Claims and evidence
+  section: Training and Inference
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-36
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node largeView: This claim carries boundary, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Parhyale and Mouse Skull include an axial view for better inspection
+  category: Claims and evidence
+  section: Adaptive Optical Preprocessing
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-37
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node crop: This claim carries rescale, but nothing in the paper supports
+    it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: 'We use the following bicubic upsampling factors and image crop sizes for the datasets Parhyale, Platy-CBG, Mouse
+    Skull, and Zebrafish confocal, respectively: [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1],
+    [1], [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64'
+  category: Claims and evidence
+  section: Data preprocessing
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-38
+  summary: A step of the argument carries other claims with nothing beneath it
+  detail: 'Argument map, unsupported-intermediate, node standardize: This claim carries distortion, but nothing in the paper
+    supports it in turn.'
+  action: Give the evidence for this step, or state it as an assumption.
+  quote: Secondly, we develop a Global Zernike Layer situated at the input stage to account for optical variability across
+    different microscopes
+  category: Claims and evidence
+  section: Design choices for Penumbria
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-39
+  summary: 3 measurements under one headline claim are reported but never shown
+  detail: 'Argument map, not-shown, nodes texture, replicate, hardware under peak ("achieving up to a 38% improvement in mean
+    average precision over the second-best method."): The paper reports this measurement but shows no figure, table or number
+    for it. The claims: texture (Consistent performance gains across datasets and IoU thresholds): "with the model latching
+    onto background texture and generating many false positives across multiple configurations."; replicate (Consistent performance
+    gains across datasets and IoU thresholds): "We replicated this failure on multiple machines."; hardware (Training and
+    Inference): "We trained Penumbria with mixed precision on both the MPCDF Raven cluster (A100s) and a local RTX 4090".'
+  action: Show the measurement (a figure, table or number), or say where it is.
+  quote: with the model latching onto background texture and generating many false positives across multiple configurations
+  category: Claims and evidence
+  section: Consistent performance gains across datasets and IoU thresholds
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-40
+  summary: Evidence the paper reports but never shows
+  detail: 'Argument map, not-shown, node bias: The paper reports this measurement but shows no figure, table or number for
+    it.'
+  action: Show the measurement (a figure, table or number), or say where it is.
+  quote: We also employ a specific sampling strategy, as we observe that random sampling without regard to cell density or
+    illumination variability biases the training distribution towards unrepresentative samples, a common shortcoming of many
+    existing segmentation pipelines
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-41
+  summary: Evidence the paper reports but never shows
+  detail: 'Argument map, not-shown, node ablateSeed: The paper reports this measurement but shows no figure, table or number
+    for it.'
+  action: Show the measurement (a figure, table or number), or say where it is.
+  quote: a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in
+    the Supplementary Material
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-42
+  summary: Evidence the paper reports but never shows
+  detail: 'Argument map, not-shown, node internal: The paper reports this measurement but shows no figure, table or number
+    for it.'
+  action: Show the measurement (a figure, table or number), or say where it is.
+  quote: our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for
+    instance, vanilla Unet-based approaches or even Segformer3d [[33
+  category: Claims and evidence
+  section: Core Architecture
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-43
+  summary: Evidence the paper reports but never shows
+  detail: 'Argument map, not-shown, node frnObs: The paper reports this measurement but shows no figure, table or number for
+    it.'
+  action: Show the measurement (a figure, table or number), or say where it is.
+  quote: We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary
+    indicator of cell presence
+  category: Claims and evidence
+  section: Core Architecture
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-44
+  summary: Evidence the paper reports but never shows
+  detail: 'Argument map, not-shown, node noiseTest: The paper reports this measurement but shows no figure, table or number
+    for it.'
+  action: Show the measurement (a figure, table or number), or say where it is.
+  quote: including j=24 can introduce artificial ringing artifacts in the background
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-45
+  summary: Evidence the paper reports but never shows
+  detail: 'Argument map, not-shown, node optimalTest: The paper reports this measurement but shows no figure, table or number
+    for it.'
+  action: Show the measurement (a figure, table or number), or say where it is.
+  quote: We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus,
+    and primary spherical aberration, produced the most consistent improvements in segmentation accuracy
+  category: Claims and evidence
+  section: Adaptive Optical Preprocessing
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-46
+  summary: The paper raises a point against its own claim and leaves it unanswered
+  detail: 'Argument map, unanswered-attack, node large: The paper states this against the claim and does not answer it: noTable
+    (Scaled Grid GeoCaps Layer): "While we do not provide a formal improvement table for this tuning".'
+  action: Answer the point where the paper raises it, or narrow the claim it weighs against.
+  quote: Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes
+    of large objects beyond the network’s effective receptive field (Online Methods
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-47
+  summary: The paper raises a point against its own claim and leaves it unanswered
+  detail: 'Argument map, unanswered-attack, node remedy: The paper states this against the claim and does not answer it: noTable
+    (Scaled Grid GeoCaps Layer): "While we do not provide a formal improvement table for this tuning".'
+  action: Answer the point where the paper raises it, or narrow the claim it weighs against.
+  quote: As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier
+  category: Claims and evidence
+  section: Adaptive Optical Preprocessing
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-48
+  summary: One quantity is given two different values
+  detail: 'Argument map, conflicting-quantity, node metricRange: ''evaluated iou range'' is given as 0.1 and 0.9 IoU (metrics)
+    and as 0.1 - 0.9 IoU (metricRange), which differ by more than rounding. It rests on: metrics (Evaluation on challenging
+    3D microscopy datasets): "Performance was measured using mean average precision (MaP) at intersection-over-union (IoU)
+    thresholds between 0.1 and 0.9, and the standard deviation was calc".'
+  action: Give one value, or say why the values differ (cohort, measure, rounding).
+  quote: Mean average precision (TP / (TP+FP+FN)) over IoU-thresholds 0.1 - 0.9 for Penumbria, StarDist-3D, and Cellpose-SAM
+  category: Claims and evidence
+  section: Consistent performance gains across datasets and IoU thresholds
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-49
+  summary: One quantity is given two different values
+  detail: 'Argument map, conflicting-quantity, node available: ''annotated zebrafish volumes'' is given as seven volumes (data,
+    volumes, releaseCount) and as 6 volumes (available), which differ by more than rounding. It rests on: data (Data preprocessing):
+    "our own dataset of seven labeled image cubes"; releaseCount (Abstract): "a hand-labeled confocal dataset of 1,543 zebrafish
+    neurons across seven volumes"; volumes (Data preprocessing): "seven labeled image cubes from zebrafish neurons".'
+  action: Give one value, or say why the values differ (cohort, measure, rounding).
+  quote: 6 annotated images of confocal h2bgcamp neurons in zebrafish
+  category: Claims and evidence
+  section: Data availability
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-50
+  summary: A statement the paper ties to no claim
+  detail: 'Argument map, unlinked, node importance: The paper states this but the map ties it to no claim.'
+  action: Tie it to the claim it serves, or cut it.
+  quote: Quantitative analysis of three-dimensional cellular architecture is fundamental to understanding tissue organization,
+    disease progression, and drug response
+  category: Claims and evidence
+  section: Abstract
+  severity: info
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-51
+  summary: A statement the paper ties to no claim
+  detail: 'Argument map, unlinked, node manual: The paper states this but the map ties it to no claim.'
+  action: Tie it to the claim it serves, or cut it.
+  quote: Object detection and segmentation can accelerate data throughput and reduce the error-prone, laborious task of manual
+    image labeling, particularly for instance segmentation of cells from microscopy volumes
+  category: Claims and evidence
+  section: Introduction
+  severity: info
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-52
+  summary: A statement the paper ties to no claim
+  detail: 'Argument map, unlinked, node focal: The paper states this but the map ties it to no claim.'
+  action: Tie it to the claim it serves, or cut it.
+  quote: Focal loss [[8]] later addressed the persistent class imbalance between background and foreground pixels, helping
+    drive the development of single-pass detectors such as YOLO [[9
+  category: Claims and evidence
+  section: Introduction
+  severity: info
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-53
+  summary: A statement the paper ties to no claim
+  detail: 'Argument map, unlinked, node validation: The paper states this but the map ties it to no claim.'
+  action: Tie it to the claim it serves, or cut it.
+  quote: For validation, however, we retain object-centered crops to compute the loss, as this approach is efficient and performs
+    reliably in practice, without requiring full-image inference
+  category: Claims and evidence
+  section: Materials and Methods
+  severity: info
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-54
+  summary: A statement the paper ties to no claim
+  detail: 'Argument map, unlinked, node clip: The paper states this but the map ties it to no claim.'
+  action: Tie it to the claim it serves, or cut it.
+  quote: All large images from which object crops are sampled are clipped between the 1st and 99.9th percentiles, then normalized
+    to the [0, 1] range
+  category: Claims and evidence
+  section: Data preprocessing
+  severity: info
+  stage: writing
+  confidence: candidate
+  decision: false

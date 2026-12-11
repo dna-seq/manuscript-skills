@@ -1,0 +1,3482 @@
+{
+  "manuscript": "paper.md",
+  "supplements": [],
+  "unreadable": {},
+  "stage": "seat findings",
+  "summary": {
+    "findings": 41,
+    "pass": 41,
+    "fail": 0,
+    "not_assessed": 0,
+    "groups": 24,
+    "seats": 3,
+    "strengths": 14,
+    "strengths_not_anchored": 0,
+    "reports": 3,
+    "reports_failed": 0
+  },
+  "panel": [
+    "evidence-statistics",
+    "practitioner",
+    "skeptic"
+  ],
+  "findings": [
+    {
+      "id": "EV-1",
+      "seat": "evidence-statistics",
+      "location": "Methods, Variance partition analysis and Cell type of origin deconvolution, Figure 5G",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Platelet contribution enters as a fixed effect, yet deconvolution explicitly covered only gDNA-free cfRNA datasets. Phenotype was unavailable for 66 samples as well, so complete cases, imputation and an explicit unknown category would each yield different comparisons.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 224,
+        "end_line": 224,
+        "start": 61366,
+        "end": 61424,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The analysis was done on the full cohort of 2,356 samples."
+      },
+      "defence": null,
+      "quote_text": "The analysis was done on the full cohort of 2,356 samples.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The model requires a value for each included covariate on each fitted row.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-2",
+      "seat": "evidence-statistics",
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5G",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The full model includes cfDNA as its own protocol class and tissue RNA, while all three capture studies share a lab and WRO has one study. A dataset random effect and a collinearity screen cannot separate chemistry from specimen type or laboratory where these coincide, even among healthy controls.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 99,
+        "end_line": 99,
+        "start": 36044,
+        "end": 36220,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "This analysis confirmed that the Broad Protocol Category (BPC) is the primary [...] variation, explaining the largest fraction of variance across genes."
+      },
+      "defence": null,
+      "quote_text": "This analysis confirmed that the Broad Protocol Category (BPC) is the primary determinant of transcriptomic variation, explaining the largest fraction of variance across genes.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "module: genomics, Batch effects and data generation, is batch separable from condition in the design?",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-3",
+      "seat": "evidence-statistics",
+      "location": "Abstract and Results, Figure 5G",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "A pooled phenotype random effect across unrelated diseases cannot establish typical within-study effects. Disease-specific shifts can cancel or be absorbed by dataset, and intermingling on the first two PCs gives no bound on their size.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 5,
+        "end_line": 5,
+        "start": 778,
+        "end": 1022,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our analysis reveals that the donor phenotype typically explains a negligible [...] protocol choice, genomic DNA contamination levels and library diversity."
+      },
+      "defence": null,
+      "quote_text": "Our analysis reveals that the donor phenotype typically explains a negligible fraction of the transcriptomic variation, whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library diversity.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The word typically requires information about the distribution across studies.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-4",
+      "seat": "evidence-statistics",
+      "location": "Results, Figure 5C and G, Methods, Batch effect correction by linear modeling",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "NG80 summarizes the same gene counts that generate the expression profiles, and platelet estimates also derive from expression. A real increase in a few transcripts can reduce NG80 and move PC1 together, so variance assigned to these summaries need not be technical.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 91,
+        "end_line": 91,
+        "start": 32176,
+        "end": 32253,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Consistent with this protocol-driven separation, **the primary driver of cell-free transcriptome variation was library diversity** (measured by NG80, [Fig."
+      },
+      "defence": null,
+      "quote_text": "the primary driver of cell-free transcriptome variation was library diversity",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Shared inputs create a mathematical association even without technical perturbation.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-5",
+      "seat": "evidence-statistics",
+      "location": "Results, Figure 5A, Determinants of cfRNA profile variation",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "A visual comparison on axes learned from the pooled libraries gives no estimate of total within-group dispersion. The larger plasma collection can occupy a wider range by sample size alone, and tissues from four donors are repeated observations.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 97,
+        "end_line": 97,
+        "start": 35545,
+        "end": 35727,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets [...] across 29 different tissues sampled from 4 individuals in ENCODE samples"
+      },
+      "defence": null,
+      "quote_text": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues sampled from 4 individuals in ENCODE samples",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The headline comparison concerns total variation and the reference has only four independent donors.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-6",
+      "seat": "evidence-statistics",
+      "location": "Results, Figure 5A",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The two reported components sum to 65.35%, three percentage points below the reported total.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 87,
+        "end_line": 87,
+        "start": 30194,
+        "end": 30335,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2, [Fig. 5A](#fig5))."
+      },
+      "defence": null,
+      "quote_text": "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2, [Fig. 5A](#fig5)).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Explained variance fractions add across orthogonal PCs.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-7",
+      "seat": "evidence-statistics",
+      "location": "Results, Genomic DNA contamination, Figure 3A",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Near-zero splicing in cfDNA checks one endpoint only. Genuine unspliced RNA in Decruyenaere, exonic DNA captured by EB and the Roskams-Hieter pilot described as more contaminated despite passing illustrate why neither a batch median nor the alternative exon criterion establishes individual purity.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 61,
+        "end_line": 61,
+        "start": 21602,
+        "end": 21708,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”."
+      },
+      "defence": null,
+      "quote_text": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The filter defines the population used to claim robustness to contamination.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-8",
+      "seat": "evidence-statistics",
+      "location": "Recommendations for cfRNA-Seq studies, Figure 6",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Flomics combines two enzymes with its own extraction, centrifugation and library preparation. No matched single-digestion comparison is described, and the EB argument also assumes an unreported digestion in Toden.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 109,
+        "end_line": 109,
+        "start": 40353,
+        "end": 40509,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols."
+      },
+      "defence": null,
+      "quote_text": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols.",
+      "looked_in": [
+        "Results, Genomic DNA contamination",
+        "Recommendations and Figure 6 legend",
+        "Methods, Flomics cfRNA-Seq library preparation",
+        "Supplementary Figure 9 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "module: software and methods, Ablations, which component matters?",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-9",
+      "seat": "evidence-statistics",
+      "location": "Discussion and Recommendations, Figures 3B–D and 6",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "NG80 measures count concentration and has reported R=-1 with Gini. Depleting abundant noncoding molecules can increase NG80 without improving coding-gene recovery, and NP80/NG80 does not compare absolute coding diversity at a common sequencing depth.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 123,
+        "end_line": 123,
+        "start": 44016,
+        "end": 44176,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity."
+      },
+      "defence": null,
+      "quote_text": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The ranking favors workflows that exclude whole RNA classes by design.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-10",
+      "seat": "evidence-statistics",
+      "location": "Results, Cellular origin, Figure 4B and Supplementary Figure 6D",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Chen has center–phenotype V=0.6, and the Moufarrej centrifugation protocols differ by site even though phenotype is balanced. Visual clusters cannot resolve those alternatives or isolate centrifugation from other site effects.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 81,
+        "end_line": 81,
+        "start": 28314,
+        "end": 28485,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Clustering samples based on relative MCT contribution revealed that [...] was primarily driven by pre-analytical variables rather than donor phenotype"
+      },
+      "defence": null,
+      "quote_text": "Clustering samples based on relative MCT contribution revealed that inter-sample heterogeneity was primarily driven by pre-analytical variables rather than donor phenotype",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "module: genomics, Batch effects and data generation, is batch separable from condition in the design?",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-11",
+      "seat": "evidence-statistics",
+      "location": "Results, Figure 5F and Supplementary Figure 8A–B, Recommendations",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Correlation of two log-count profiles sharing most reads can remain high despite large changes in individual genes, and the short-fragment median is only 0.61. Kraken2 filtering cannot itself establish which altered reads were genuinely human.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 115,
+        "end_line": 115,
+        "start": 41545,
+        "end": 41673,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Finally, while **we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length**, we identify an [...]"
+      },
+      "defence": null,
+      "quote_text": "we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Global correlation does not bound gene-specific bias or distinguish misclassification from cross-mapping.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-12",
+      "seat": "evidence-statistics",
+      "location": "Recommendations and Methods, Microbial reads cross-mapping analysis",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The rank test compares human-count correlations across a chosen split, with short fragments concentrated in custom workflows. It estimates neither taxonomic accuracy nor a transition at 100 bp.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 115,
+        "end_line": 115,
+        "start": 41675,
+        "end": 41824,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] length, **we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.**"
+      },
+      "defence": null,
+      "quote_text": "we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A difference between two groups cannot establish the location of a threshold.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-13",
+      "seat": "evidence-statistics",
+      "location": "Methods, Dataset and sample inclusion criteria and Batch effect correction by linear modeling",
+      "kind": "absence",
+      "severity": "uncertain",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Subtracting 90 cfDNA and 100 tissue libraries from 2,356 leaves exactly 2,166, with no allowance for Ibarra buffy coat or serum if present. The stated exclusions also total 443 before the separate 1,494 ENCODE exclusions, already exhausting the difference between 2,799 and 2,356.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 232,
+        "end_line": 232,
+        "start": 62461,
+        "end": 62637,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Only plasma cfRNA-Seq datasets were taken into account in this analysis (i.e., [...] buffy coat”, “Ibarra serum” as well as “Wei” (cfDNA) and ENCODE (tissue RNA)."
+      },
+      "defence": null,
+      "quote_text": "Only plasma cfRNA-Seq datasets were taken into account in this analysis (*i.e.*, excluding “Ibarra buffy coat”, “Ibarra serum” as well as “Wei” (cfDNA) and ENCODE (tissue RNA).",
+      "looked_in": [
+        "Introduction",
+        "Methods, Dataset and sample inclusion criteria",
+        "Methods, Batch effect correction by linear modeling",
+        "Supplementary Table 1 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Inclusion of non-plasma material changes the target population and dispersion.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-14",
+      "seat": "evidence-statistics",
+      "location": "Methods, Primary and secondary bioinformatics analysis, reference 31 and Code availability",
+      "kind": "absence",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Reference 31 names nf-core/rnaseq v3.18.0 while Methods names 3.8.1, and the linked analysis scripts point to a moving dev branch. The supplied text does not pin the revisions used for the in-house workflows.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 182,
+        "end_line": 182,
+        "start": 51541,
+        "end": 51583,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^ **pipeline (version 3.8.1, [Fig. 1D](#fig1))** from raw data (FASTQ files), using STAR^[33]^ as the read [...]"
+      },
+      "defence": null,
+      "quote_text": "pipeline (version 3.8.1, [Fig. 1D](#fig1))",
+      "looked_in": [
+        "Primary and secondary bioinformatics analysis",
+        "Microbial reads cross-mapping analysis",
+        "RNA library diversity analysis",
+        "Code availability",
+        "Reference 31",
+        "Supplementary Table 2 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "module: software and methods, Versioned archive, is the exact version described in the paper archived and named?",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-15",
+      "seat": "evidence-statistics",
+      "location": "Results, Cell-free RNA libraries are enriched in microbial sequences, Figure 2B",
+      "kind": "present",
+      "severity": "optional",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The human fraction averages 77.4%, leaving 22.6% on that denominator. The 50.2% could describe the microbial share of classified non-human reads, but that conditional share cannot quantify the fraction of all reads lost to microbial sequences.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 47,
+        "end_line": 47,
+        "start": 15455,
+        "end": 15519,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] fraction was primarily composed of microbial (i.e., fungal or bacterial) sequences (**50.2 +/- 26.6% mean +/- SD, excluding Kraken2-unclassified reads**, [Fig."
+      },
+      "defence": null,
+      "quote_text": "50.2 +/- 26.6% mean +/- SD, excluding Kraken2-unclassified reads",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Composition among non-human reads and loss of total sequencing yield are different quantities.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "EV-16",
+      "seat": "evidence-statistics",
+      "location": "Results, Cell-free RNA libraries are enriched in microbial sequences, Supplementary Figure 2G",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Presence of both diagnostic categories does not balance their proportions or clinical composition, particularly given Chen’s center association. The paper itself proposes loss of endogenous RNA in the pilot, which could increase the fraction at constant microbial input.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 49,
+        "end_line": 49,
+        "start": 17038,
+        "end": 17274,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "This disparity strongly suggests varying contamination levels during [...] true biological differences in circulating microbial RNA abundance unlikely."
+      },
+      "defence": null,
+      "quote_text": "This disparity strongly suggests varying contamination levels during experimental procedures, as both cohorts included non-cancer and cancer phenotypes, making true biological differences in circulating microbial RNA abundance unlikely.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "module: human data and clinical claims, Causal language from associations, are confounding and selection considered?",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "location": "Abstract and Results, Figure 5G",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "This is the sentence most likely to draw rejection. A single phenotype term across disparate diseases can miss effects specific to each cohort, while BPC separates even cfDNA from RNA and can absorb differences between laboratories, specimen types and populations. Healthy-only clustering and the canonical-correlation screen do not establish the typical within-study ranking.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 5,
+        "end_line": 5,
+        "start": 778,
+        "end": 1022,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our analysis reveals that the donor phenotype typically explains a negligible [...] protocol choice, genomic DNA contamination levels and library diversity."
+      },
+      "defence": null,
+      "quote_text": "Our analysis reveals that the donor phenotype typically explains a negligible fraction of the transcriptomic variation, whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library diversity.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The word typically requires evidence about variation among studies.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "location": "Methods, Variance partition analysis and Cell type of origin deconvolution, Figure 5G",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Platelet contribution was estimated only for gDNA-free cfRNA datasets and 66 phenotypes were unavailable. Omitting rows, substituting zeros or assigning a missing category could each change the apparent ranking, especially for reference samples.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 224,
+        "end_line": 224,
+        "start": 61366,
+        "end": 61424,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The analysis was done on the full cohort of 2,356 samples."
+      },
+      "defence": null,
+      "quote_text": "The analysis was done on the full cohort of 2,356 samples.",
+      "looked_in": [
+        "Methods, Collection and curation of clinical and experimental metadata",
+        "Methods, Cell type of origin deconvolution",
+        "Methods, Variance partition analysis",
+        "Figure 5G legend",
+        "Supplementary Table 1 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Model terms require observations on the same rows.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "location": "Results, Figure 5C–E and G",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "NG80 summarises the same gene counts that generate the TPM profiles, and inferred platelet fractions also come from expression. Biological changes in a few abundant transcripts can move both predictor and response, so association and regression against these summaries cannot identify technical noise.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 91,
+        "end_line": 91,
+        "start": 32127,
+        "end": 32253,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "**Consistent with this protocol-driven separation, the primary driver of cell-free transcriptome variation was library diversity** (measured by NG80, [Fig."
+      },
+      "defence": null,
+      "quote_text": "Consistent with this protocol-driven separation, the primary driver of cell-free transcriptome variation was library diversity",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A derivative of the outcome cannot independently identify its cause.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "location": "Results, Figure 5A and Abstract",
+      "kind": "absence",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Visual extent on two axes fitted across all libraries can expand with sample number and between-study offsets, while tissue differences may lie along other axes. The common GRCh38/GENCODE v39 reference addresses build differences but does not make four donors in one resource comparable to many cohorts.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 97,
+        "end_line": 97,
+        "start": 35545,
+        "end": 35727,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets [...] across 29 different tissues sampled from 4 individuals in ENCODE samples"
+      },
+      "defence": null,
+      "quote_text": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues sampled from 4 individuals in ENCODE samples",
+      "looked_in": [
+        "Results, Determinants of cfRNA profile variation",
+        "Figure 5A legend",
+        "Methods, Dimensionality reduction",
+        "Supplementary Figure 7 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A quantitative inequality requires comparable measurements of spread.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "location": "Results, Figure 3A and gDNA classification",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Near-zero FSR in Wei demonstrates how DNA alone behaves, but short fragments or unspliced RNA also reduce junction detection, as the Decruyenaere exception illustrates. Exon capture can raise FER for DNA as well, and a batch median cannot certify individual libraries.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 61,
+        "end_line": 61,
+        "start": 21602,
+        "end": 21708,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”."
+      },
+      "defence": null,
+      "quote_text": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The gate determines which samples enter the downstream analyses.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "location": "Results, Recommendations for cfRNA-Seq studies, Figure 6",
+      "kind": "absence",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "A whole workflow can pass more often because of depletion, input quality or sequencing settings. The Flomics procedure bundles two enzymes with other steps, and the EB argument even infers Toden treatment from laboratory affiliation.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 109,
+        "end_line": 109,
+        "start": 40353,
+        "end": 40509,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols."
+      },
+      "defence": null,
+      "quote_text": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols.",
+      "looked_in": [
+        "Results, Genomic DNA contamination",
+        "Recommendations and Figure 6 legend",
+        "Methods, Flomics cfRNA-Seq library preparation",
+        "Supplementary Table 1 and Figure 9 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Attribution to one step requires independent variation in that step.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph 3 and Results, Figures 3B–D and 6",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "NG80 rewards removal of abundant noncoding molecules by design and even rises in DNA-rich libraries. The NP80/NG80 ratio demonstrates composition dependence but cannot establish absolute coding coverage or marker recovery, particularly across unequal depths.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 123,
+        "end_line": 123,
+        "start": 44016,
+        "end": 44176,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity."
+      },
+      "defence": null,
+      "quote_text": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A protocol can alter the denominator without recovering additional coding targets.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "location": "Results, microbial filtering benchmark, Figure 5F and Supplementary Figure 8A–B",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The paired re-quantification is informative, but a global log-count correlation can conceal large changes in a few genes and shares any errors retained by Kraken2. Below 100 bp the reported median is only 0.61, with no independent way to tell erroneous removal from correction of cross-mapping.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 115,
+        "end_line": 115,
+        "start": 41545,
+        "end": 41673,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Finally, while **we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length**, we identify an [...]"
+      },
+      "defence": null,
+      "quote_text": "we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Agreement with a filtered version of the same data measures sensitivity to filtering.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "location": "Results, Recommendations and Methods, Microbial reads cross-mapping analysis",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Wilcoxon comparison splits sample averages at 100 bp and measures human count concordance. Protocol differences can separate those groups without any accuracy boundary, and taxon labels do not establish microbial gDNA contamination.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 115,
+        "end_line": 115,
+        "start": 41675,
+        "end": 41824,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] length, **we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.**"
+      },
+      "defence": null,
+      "quote_text": "we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: An accuracy threshold requires a truth-labelled endpoint.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "location": "Discussion, paragraph 5",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Failure of one NG80/FSR adjustment to produce visible disease clusters does not test reproducibility of sparse disease signatures. The paragraph itself leaves other correction methods unevaluated.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 127,
+        "end_line": 127,
+        "start": 45288,
+        "end": 45406,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] remains a vital future perspective, **these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery.**"
+      },
+      "defence": null,
+      "quote_text": "these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Phenotype separation on leading PCs and reproducible biomarkers are different outcomes.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "location": "Results, cellular origin, Figure 4A–B and Supplementary Figure 6D",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Balanced phenotype across sites does not separate centrifugation from other site-specific handling or recruitment. The heatmap and nu-SVR estimates describe relative signatures, which can shift when other components change.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 81,
+        "end_line": 81,
+        "start": 28715,
+        "end": 28906,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "differences in centrifugation protocols (double vs single centrifugation) [...] led to a significant disparity in the contribution of platelet-derived RNA"
+      },
+      "defence": null,
+      "quote_text": "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites led to a significant disparity in the contribution of platelet-derived RNA",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: The site and processing contrasts coincide.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "location": "Results, Figure 1B and Methods, Dataset and sample inclusion criteria",
+      "kind": "present",
+      "severity": "uncertain",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "These counts sum to 2,290, exactly 2,356 minus 66 unknowns, exceeding the 2,166 cfRNA libraries. The correction methods explicitly exclude Ibarra serum and buffy coat, yet the healthy-only count stays at 979 even in the account of filtered plasma analyses.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 33,
+        "end_line": 33,
+        "start": 11169,
+        "end": 11314,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The cohorts represented a wide range of conditions, including healthy controls (N=979), various cancers (N=739), and non-cancer diseases (N=572)."
+      },
+      "defence": null,
+      "quote_text": "The cohorts represented a wide range of conditions, including healthy controls (N=979), various cancers (N=739), and non-cancer diseases (N=572).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "unknown",
+      "stage": null,
+      "norm_source": "own: The sensitivity analysis is meant to remove biological heterogeneity.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "location": "Results, Figure 5A",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The components sum to 65.35%. The difference affects how much weight readers can put on the projection used for the tissue comparison.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 87,
+        "end_line": 87,
+        "start": 30194,
+        "end": 30335,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2, [Fig. 5A](#fig5))."
+      },
+      "defence": null,
+      "quote_text": "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2, [Fig. 5A](#fig5)).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: The explained fractions must add up.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "location": "Discussion, paragraphs 1–2 and final Introduction paragraph",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Neither scale qualifier defines the priority comparison, and the introduction bundles a controlled comparison, biological masking and cellular attribution into the promise of one analysis. The manuscript itself credits earlier accounts of several effects, while its observational evidence supports a wider synthesis.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "Verwilt et al. (2020)",
+          "identifier": "10.1073/pnas.2001675117",
+          "status": "unverified",
+          "checked_by": "skeptic"
+        },
+        {
+          "citation": "Li et al. (2022)",
+          "identifier": "10.1186/s12864-022-08785-1",
+          "status": "unverified",
+          "checked_by": "skeptic"
+        },
+        {
+          "citation": "exRNAQC Consortium (2025)",
+          "identifier": "10.1038/s41467-025-58607-7",
+          "status": "unverified",
+          "checked_by": "skeptic"
+        },
+        {
+          "citation": "Vorperian et al. (2022)",
+          "identifier": "10.1038/s41587-021-01188-9",
+          "status": "unverified",
+          "checked_by": "skeptic"
+        },
+        {
+          "citation": "Nesselbush et al. (2025)",
+          "identifier": "10.1038/s41586-025-08834-1",
+          "status": "unverified",
+          "checked_by": "skeptic"
+        },
+        {
+          "citation": "Van et al. (2024)",
+          "identifier": "10.1002/1878-0261.13647",
+          "status": "unverified",
+          "checked_by": "skeptic"
+        },
+        {
+          "citation": "Wood et al. (2019)",
+          "identifier": "10.1186/s13059-019-1891-0",
+          "status": "unverified",
+          "checked_by": "skeptic"
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 119,
+        "end_line": 119,
+        "start": 42943,
+        "end": 43119,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "ours is the first to systematically investigate this issue at such a [...] controlled, uniform bioinformatics pipeline, leading to several novel findings."
+      },
+      "defence": null,
+      "quote_text": "ours is the first to systematically investigate this issue at such a comprehensive scale using a controlled, uniform bioinformatics pipeline, leading to several novel findings.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: Priority depends on distinguishing established effects from extending their study to a larger collection.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "location": "Results, Genomic DNA contamination, Figure 3A",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Wei's 0.08% median FSR is a useful DNA endpoint, but it gives no RNA endpoint for each chemistry. Short fragments and unspliced RNA reduce junction opportunities, as the Decruyenaere exception illustrates, while exonic capture can give even DNA high FER under the one-base overlap rule. A batch median can also admit individual outliers.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 61,
+        "end_line": 61,
+        "start": 21602,
+        "end": 21708,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”."
+      },
+      "defence": null,
+      "quote_text": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The same screen determines which libraries enter the cellular and microbial analyses.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C1"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "location": "Recommendations for cfRNA-Seq studies, Figure 6",
+      "kind": "absence",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The Flomics double digest comes with a specific extraction kit, plasma preparation, library kit and 2×150 sequencing. No comparison isolating the second digestion is described, and the cited exRNAQC study found interactions among tubes, processing times and purification methods across 456 transcriptomes (10.1038/s41467-025-58607-7), including variation in complexity.",
+      "group_label": null,
+      "prior_work": [
+        {
+          "citation": "exRNAQC Consortium (2025), Blood collection tube and RNA purification method recommendations for extracellular RNA transcriptome profiling",
+          "identifier": "10.1038/s41467-025-58607-7",
+          "status": "verified",
+          "checked_by": "literature.md, Europe PMC record and manuscript reference 11"
+        }
+      ],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 109,
+        "end_line": 109,
+        "start": 40353,
+        "end": 40509,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols."
+      },
+      "defence": null,
+      "quote_text": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols.",
+      "looked_in": [
+        "Results, Genomic DNA contamination",
+        "Recommendations and Figure 6 legend",
+        "Methods, Flomics cfRNA-Seq library preparation",
+        "Supplementary Figure 9 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: The endpoint includes diversity, which can change independently of DNA removal.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "location": "Discussion, NG80 paragraph and Recommendations, Figure 6",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "NG80 measures concentration of assigned counts. A library can pass by excluding abundant noncoding molecules even if it recovers fewer distinct coding genes at usable depth, and the reported NP80/NG80 ratios do not give absolute coding breadth. Wei's median NG80 of 16,680 illustrates how far evenness can diverge from RNA information.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 123,
+        "end_line": 123,
+        "start": 44016,
+        "end": 44176,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity."
+      },
+      "defence": null,
+      "quote_text": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: A protocol ranking for coding discovery depends on the number of measurable coding targets.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "location": "Methods, Variance partition analysis and Cell type of origin deconvolution, Figure 5G",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Platelet contribution is a fixed effect but deconvolution was restricted to gDNA-free cfRNA datasets, and 66 samples lack phenotype. Dropping incomplete rows would remove whole reference or protocol groups, whereas coding unmeasured platelet fractions as zero would embed sample class in that predictor.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 224,
+        "end_line": 224,
+        "start": 61366,
+        "end": 61424,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The analysis was done on the full cohort of 2,356 samples."
+      },
+      "defence": null,
+      "quote_text": "The analysis was done on the full cohort of 2,356 samples.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The population actually fitted determines which protocol and phenotype effects can be estimated.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5G",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The intended full comparison includes a cfDNA category and tissue RNA, while all three capture studies share a laboratory and WRO has one study. Between-material and between-laboratory differences can therefore enter the protocol component, and a pooled phenotype effect can miss disease-specific changes of opposite sign.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 99,
+        "end_line": 99,
+        "start": 36044,
+        "end": 36220,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "This analysis confirmed that the Broad Protocol Category (BPC) is the primary [...] variation, explaining the largest fraction of variance across genes."
+      },
+      "defence": null,
+      "quote_text": "This analysis confirmed that the Broad Protocol Category (BPC) is the primary determinant of transcriptomic variation, explaining the largest fraction of variance across genes.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The stated biological target is plasma RNA and the claim concerns typical phenotype effects.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5A",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The cited display projects all materials onto two pooled axes that can emphasize protocol differences while omitting tissue contrasts on other axes. Dispersion across many donors and workflows versus four donors in one resource also cannot isolate how much excess is technical.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 97,
+        "end_line": 97,
+        "start": 35545,
+        "end": 35747,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets [...] tissues sampled from 4 individuals in ENCODE samples ([Fig. 5A](#fig5))."
+      },
+      "defence": null,
+      "quote_text": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues sampled from 4 individuals in ENCODE samples ([Fig. 5A](#fig5)).",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: The tissue reference is the scale for a headline comparison.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C5"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "location": "Results, Impact of protocol on cfRNA library diversity, Figure 3C",
+      "kind": "present",
+      "severity": "major",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "Figure 3C aggregates length-normalized TPM for three RN7SL genes, whereas NG80 uses raw estimated counts. A short RNA can contribute a large TPM share with a much smaller fragment share, so the 48.32% tissue reference cannot establish sequencing burden or attribute it to priming.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 71,
+        "end_line": 71,
+        "start": 25321,
+        "end": 25507,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The high srpRNA fraction observed in the ENCODE bulk tissue data (mean: 48.32 [...] reliance on random priming, the same method used by the WRR cfRNA protocols."
+      },
+      "defence": null,
+      "quote_text": "The high srpRNA fraction observed in the ENCODE bulk tissue data (mean: 48.32 +/- 22.99%) is explained by its reliance on random priming, the same method used by the WRR cfRNA protocols.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Depletion guidance depends on the sequencing capacity these molecules consume.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "location": "Recommendations for cfRNA-Seq studies, final paragraph",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "The measured endpoint is agreement of human gene counts before and after Kraken2 filtering, with median correlations of 0.61 and 0.96 in groups split at a chosen library mean. A microbial read assigned to the wrong microbial taxon could be removed in both cases without affecting that endpoint, and the split cannot locate an accuracy threshold.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 115,
+        "end_line": 115,
+        "start": 41675,
+        "end": 41824,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] length, **we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.**"
+      },
+      "defence": null,
+      "quote_text": "we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A minimum length for phylogenetic use requires an endpoint sensitive to taxon identity.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C4"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "location": "Discussion, contamination paragraph and Results, Figure 2B",
+      "kind": "present",
+      "severity": "major",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Kraken2 identifies taxonomic sequence matches shared by microbial DNA and reverse-transcribed microbial RNA. A 52.0% versus 6.4% batch difference can also arise through loss of human material and gives no molecular identification of the foreign template.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 121,
+        "end_line": 121,
+        "start": 43317,
+        "end": 43481,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We demonstrate that the low concentration and highly degraded nature of cfRNA [...] particularly susceptible to contamination from both human and microbial gDNA."
+      },
+      "defence": null,
+      "quote_text": "We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to contamination from both human and microbial gDNA.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: DNA removal and microbial RNA profiling address different sources of signal.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C3"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "location": "Methods, Primary and secondary bioinformatics analysis and RNA library diversity analysis",
+      "kind": "absence",
+      "severity": "uncertain",
+      "route": "author-required",
+      "verdict": null,
+      "triage": null,
+      "concern": "The described genomic deduplication does not establish which records entered Salmon's transcriptome BAM or whether marked duplicates were excluded. Coordinate collapsing can also merge independent short fragments from abundant RNAs, changing the very concentration being compared.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 206,
+        "end_line": 206,
+        "start": 58066,
+        "end": 58287,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "The NG80 metric (number of genes accounting for 80% of a sequencing library’s [...] counts matrix as input, as produced by the standard nf-core/rnaseq pipeline."
+      },
+      "defence": null,
+      "quote_text": "The NG80 metric (number of genes accounting for 80% of a sequencing library’s mapped and deduplicated reads) was calculated using the Salmon raw counts matrix as input, as produced by the standard nf-core/rnaseq pipeline.",
+      "looked_in": [
+        "Methods, Primary and secondary bioinformatics analysis",
+        "Methods, RNA library diversity analysis",
+        "Supplementary Table 2 (not supplied)"
+      ],
+      "hand_to": null,
+      "cost": "reanalysis",
+      "stage": null,
+      "norm_source": "own: Amplification and coordinate collisions can move libraries across the NG80 cutoff.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C6"
+      ],
+      "off_criterion": null
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "location": "Recommendations for cfRNA-Seq studies, custom protocols",
+      "kind": "present",
+      "severity": "optional",
+      "route": "fixable-in-text",
+      "verdict": null,
+      "triage": null,
+      "concern": "Both Giráldez arms were grouped as custom for convenience, including phospho-RNA-Seq, described in reference 19 as a modified small RNA method. Short genuine RNA fragments have fewer opportunities to span junctions under the specified STAR overhang rules, so a long-RNA quality screen can penalize recovery of the intended analyte.",
+      "group_label": null,
+      "prior_work": [],
+      "contract": "pass",
+      "problems": [],
+      "warnings": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 113,
+        "end_line": 113,
+        "start": 41335,
+        "end": 41528,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We cannot recommend custom protocols at this time, as they often produced [...] bioinformatics pipeline settings, which hinders cross-study comparison."
+      },
+      "defence": null,
+      "quote_text": "We cannot recommend custom protocols at this time, as they often produced low-quality libraries or required idiosyncratic bioinformatics pipeline settings, which hinders cross-study comparison.",
+      "looked_in": null,
+      "hand_to": null,
+      "cost": "text",
+      "stage": null,
+      "norm_source": "own: A comparison of workflow compatibility cannot establish assay failure for other analytes.",
+      "defence_outcome": null,
+      "narrowed": false,
+      "original_concern": null,
+      "criterion": [
+        "C2"
+      ],
+      "off_criterion": null
+    }
+  ],
+  "groups": [
+    {
+      "findings": [
+        "EV-3",
+        "SK-1"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:5"
+      ],
+      "locations": [
+        "Abstract and Results, Figure 5G"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "A pooled phenotype random effect across unrelated diseases cannot establish typical within-study effects. Disease-specific shifts can cancel or be absorbed by dataset, and intermingling on the first two PCs gives no bound on their size.",
+      "concern_from": "EV-3",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-3",
+          "location": "Abstract and Results, Figure 5G",
+          "file": "paper.md",
+          "line": 5,
+          "excerpt": "Our analysis reveals that the donor phenotype typically explains a negligible [...] protocol choice, genomic DNA contamination levels and library diversity."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G1"
+    },
+    {
+      "findings": [
+        "EV-7",
+        "SK-5",
+        "FP-1"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:61"
+      ],
+      "locations": [
+        "Results, Figure 3A and gDNA classification",
+        "Results, Genomic DNA contamination, Figure 3A"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Near-zero splicing in cfDNA checks one endpoint only. Genuine unspliced RNA in Decruyenaere, exonic DNA captured by EB and the Roskams-Hieter pilot described as more contaminated despite passing illustrate why neither a batch median nor the alternative exon criterion establishes individual purity.",
+      "concern_from": "EV-7",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-7",
+          "location": "Results, Genomic DNA contamination, Figure 3A",
+          "file": "paper.md",
+          "line": 61,
+          "excerpt": "Based on these metrics, we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G2"
+    },
+    {
+      "findings": [
+        "FP-7"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:71"
+      ],
+      "locations": [
+        "Results, Impact of protocol on cfRNA library diversity, Figure 3C"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Figure 3C aggregates length-normalized TPM for three RN7SL genes, whereas NG80 uses raw estimated counts. A short RNA can contribute a large TPM share with a much smaller fragment share, so the 48.32% tissue reference cannot establish sequencing burden or attribute it to priming.",
+      "concern_from": "FP-7",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-7",
+          "location": "Results, Impact of protocol on cfRNA library diversity, Figure 3C",
+          "file": "paper.md",
+          "line": 71,
+          "excerpt": "The high srpRNA fraction observed in the ENCODE bulk tissue data (mean: 48.32 [...] reliance on random priming, the same method used by the WRR cfRNA protocols."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G3"
+    },
+    {
+      "findings": [
+        "EV-10"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:81"
+      ],
+      "locations": [
+        "Results, Cellular origin, Figure 4B and Supplementary Figure 6D"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Chen has center–phenotype V=0.6, and the Moufarrej centrifugation protocols differ by site even though phenotype is balanced. Visual clusters cannot resolve those alternatives or isolate centrifugation from other site effects.",
+      "concern_from": "EV-10",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-10",
+          "location": "Results, Cellular origin, Figure 4B and Supplementary Figure 6D",
+          "file": "paper.md",
+          "line": 81,
+          "excerpt": "Clustering samples based on relative MCT contribution revealed that [...] was primarily driven by pre-analytical variables rather than donor phenotype"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G4"
+    },
+    {
+      "findings": [
+        "SK-11"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:81"
+      ],
+      "locations": [
+        "Results, cellular origin, Figure 4A–B and Supplementary Figure 6D"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Balanced phenotype across sites does not separate centrifugation from other site-specific handling or recruitment. The heatmap and nu-SVR estimates describe relative signatures, which can shift when other components change.",
+      "concern_from": "SK-11",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-11",
+          "location": "Results, cellular origin, Figure 4A–B and Supplementary Figure 6D",
+          "file": "paper.md",
+          "line": 81,
+          "excerpt": "differences in centrifugation protocols (double vs single centrifugation) [...] led to a significant disparity in the contribution of platelet-derived RNA"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G5"
+    },
+    {
+      "findings": [
+        "EV-4",
+        "SK-3"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:91"
+      ],
+      "locations": [
+        "Results, Figure 5C and G, Methods, Batch effect correction by linear modeling",
+        "Results, Figure 5C–E and G"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required",
+        "fixable-in-text"
+      ],
+      "concern": "NG80 summarizes the same gene counts that generate the expression profiles, and platelet estimates also derive from expression. A real increase in a few transcripts can reduce NG80 and move PC1 together, so variance assigned to these summaries need not be technical.",
+      "concern_from": "EV-4",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-3",
+          "location": "Results, Figure 5C–E and G",
+          "file": "paper.md",
+          "line": 91,
+          "excerpt": "**Consistent with this protocol-driven separation, the primary driver of cell-free transcriptome variation was library diversity** (measured by NG80, [Fig."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G6"
+    },
+    {
+      "findings": [
+        "EV-5",
+        "SK-4",
+        "FP-6"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:97"
+      ],
+      "locations": [
+        "Results, Determinants of cfRNA profile variation, Figure 5A",
+        "Results, Figure 5A and Abstract",
+        "Results, Figure 5A, Determinants of cfRNA profile variation"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "A visual comparison on axes learned from the pooled libraries gives no estimate of total within-group dispersion. The larger plasma collection can occupy a wider range by sample size alone, and tissues from four donors are repeated observations.",
+      "concern_from": "EV-5",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-5",
+          "location": "Results, Figure 5A, Determinants of cfRNA profile variation",
+          "file": "paper.md",
+          "line": 97,
+          "excerpt": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets [...] across 29 different tissues sampled from 4 individuals in ENCODE samples"
+        }
+      ],
+      "absences": [
+        {
+          "finding": "SK-4",
+          "location": "Results, Figure 5A and Abstract",
+          "looked_in": [
+            "Results, Determinants of cfRNA profile variation",
+            "Figure 5A legend",
+            "Methods, Dimensionality reduction",
+            "Supplementary Figure 7 (not supplied)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G7"
+    },
+    {
+      "findings": [
+        "EV-2",
+        "FP-5"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:99"
+      ],
+      "locations": [
+        "Results, Determinants of cfRNA profile variation, Figure 5G"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The full model includes cfDNA as its own protocol class and tissue RNA, while all three capture studies share a lab and WRO has one study. A dataset random effect and a collinearity screen cannot separate chemistry from specimen type or laboratory where these coincide, even among healthy controls.",
+      "concern_from": "EV-2",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-2",
+          "location": "Results, Determinants of cfRNA profile variation, Figure 5G",
+          "file": "paper.md",
+          "line": 99,
+          "excerpt": "This analysis confirmed that the Broad Protocol Category (BPC) is the primary [...] variation, explaining the largest fraction of variance across genes."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G8"
+    },
+    {
+      "findings": [
+        "EV-8",
+        "SK-6",
+        "FP-2"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:109"
+      ],
+      "locations": [
+        "Recommendations for cfRNA-Seq studies, Figure 6",
+        "Results, Recommendations for cfRNA-Seq studies, Figure 6"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required",
+        "fixable-in-text"
+      ],
+      "concern": "Flomics combines two enzymes with its own extraction, centrifugation and library preparation. No matched single-digestion comparison is described, and the EB argument also assumes an unreported digestion in Toden.",
+      "concern_from": "EV-8",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-8",
+          "location": "Recommendations for cfRNA-Seq studies, Figure 6",
+          "file": "paper.md",
+          "line": 109,
+          "excerpt": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "EV-8",
+          "location": "Recommendations for cfRNA-Seq studies, Figure 6",
+          "looked_in": [
+            "Results, Genomic DNA contamination",
+            "Recommendations and Figure 6 legend",
+            "Methods, Flomics cfRNA-Seq library preparation",
+            "Supplementary Figure 9 (not supplied)"
+          ]
+        },
+        {
+          "finding": "SK-6",
+          "location": "Results, Recommendations for cfRNA-Seq studies, Figure 6",
+          "looked_in": [
+            "Results, Genomic DNA contamination",
+            "Recommendations and Figure 6 legend",
+            "Methods, Flomics cfRNA-Seq library preparation",
+            "Supplementary Table 1 and Figure 9 (not supplied)"
+          ]
+        },
+        {
+          "finding": "FP-2",
+          "location": "Recommendations for cfRNA-Seq studies, Figure 6",
+          "looked_in": [
+            "Results, Genomic DNA contamination",
+            "Recommendations and Figure 6 legend",
+            "Methods, Flomics cfRNA-Seq library preparation",
+            "Supplementary Figure 9 (not supplied)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G9"
+    },
+    {
+      "findings": [
+        "EV-11",
+        "SK-8"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "major",
+      "where": [
+        "paper.md:115"
+      ],
+      "locations": [
+        "Results, Figure 5F and Supplementary Figure 8A–B, Recommendations",
+        "Results, microbial filtering benchmark, Figure 5F and Supplementary Figure 8A–B"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required",
+        "fixable-in-text"
+      ],
+      "concern": "Correlation of two log-count profiles sharing most reads can remain high despite large changes in individual genes, and the short-fragment median is only 0.61. Kraken2 filtering cannot itself establish which altered reads were genuinely human.",
+      "concern_from": "EV-11",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-11",
+          "location": "Results, Figure 5F and Supplementary Figure 8A–B, Recommendations",
+          "file": "paper.md",
+          "line": 115,
+          "excerpt": "Finally, while **we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length**, we identify an [...]"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G10"
+    },
+    {
+      "findings": [
+        "EV-12",
+        "SK-9",
+        "FP-8"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:115"
+      ],
+      "locations": [
+        "Recommendations and Methods, Microbial reads cross-mapping analysis",
+        "Recommendations for cfRNA-Seq studies, final paragraph",
+        "Results, Recommendations and Methods, Microbial reads cross-mapping analysis"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required",
+        "fixable-in-text"
+      ],
+      "concern": "The rank test compares human-count correlations across a chosen split, with short fragments concentrated in custom workflows. It estimates neither taxonomic accuracy nor a transition at 100 bp.",
+      "concern_from": "EV-12",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-12",
+          "location": "Recommendations and Methods, Microbial reads cross-mapping analysis",
+          "file": "paper.md",
+          "line": 115,
+          "excerpt": "[...] length, **we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.**"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis",
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G11"
+    },
+    {
+      "findings": [
+        "FP-9"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:121"
+      ],
+      "locations": [
+        "Discussion, contamination paragraph and Results, Figure 2B"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Kraken2 identifies taxonomic sequence matches shared by microbial DNA and reverse-transcribed microbial RNA. A 52.0% versus 6.4% batch difference can also arise through loss of human material and gives no molecular identification of the foreign template.",
+      "concern_from": "FP-9",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-9",
+          "location": "Discussion, contamination paragraph and Results, Figure 2B",
+          "file": "paper.md",
+          "line": 121,
+          "excerpt": "We demonstrate that the low concentration and highly degraded nature of cfRNA [...] particularly susceptible to contamination from both human and microbial gDNA."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G12"
+    },
+    {
+      "findings": [
+        "EV-9",
+        "SK-7",
+        "FP-3"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:123"
+      ],
+      "locations": [
+        "Discussion and Recommendations, Figures 3B–D and 6",
+        "Discussion, NG80 paragraph and Recommendations, Figure 6",
+        "Discussion, paragraph 3 and Results, Figures 3B–D and 6"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "NG80 measures count concentration and has reported R=-1 with Gini. Depleting abundant noncoding molecules can increase NG80 without improving coding-gene recovery, and NP80/NG80 does not compare absolute coding diversity at a common sequencing depth.",
+      "concern_from": "EV-9",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-9",
+          "location": "Discussion and Recommendations, Figures 3B–D and 6",
+          "file": "paper.md",
+          "line": 123,
+          "excerpt": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G13"
+    },
+    {
+      "findings": [
+        "SK-10"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "major",
+      "where": [
+        "paper.md:127"
+      ],
+      "locations": [
+        "Discussion, paragraph 5"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Failure of one NG80/FSR adjustment to produce visible disease clusters does not test reproducibility of sparse disease signatures. The paragraph itself leaves other correction methods unevaluated.",
+      "concern_from": "SK-10",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-10",
+          "location": "Discussion, paragraph 5",
+          "file": "paper.md",
+          "line": 127,
+          "excerpt": "[...] remains a vital future perspective, **these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery.**"
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G14"
+    },
+    {
+      "findings": [
+        "EV-1",
+        "SK-2",
+        "FP-4"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "practitioner",
+        "skeptic"
+      ],
+      "n_seats": 3,
+      "severity": "major",
+      "where": [
+        "paper.md:224"
+      ],
+      "locations": [
+        "Methods, Variance partition analysis and Cell type of origin deconvolution, Figure 5G"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Platelet contribution enters as a fixed effect, yet deconvolution explicitly covered only gDNA-free cfRNA datasets. Phenotype was unavailable for 66 samples as well, so complete cases, imputation and an explicit unknown category would each yield different comparisons.",
+      "concern_from": "EV-1",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-1",
+          "location": "Methods, Variance partition analysis and Cell type of origin deconvolution, Figure 5G",
+          "file": "paper.md",
+          "line": 224,
+          "excerpt": "The analysis was done on the full cohort of 2,356 samples."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "SK-2",
+          "location": "Methods, Variance partition analysis and Cell type of origin deconvolution, Figure 5G",
+          "looked_in": [
+            "Methods, Collection and curation of clinical and experimental metadata",
+            "Methods, Cell type of origin deconvolution",
+            "Methods, Variance partition analysis",
+            "Figure 5G legend",
+            "Supplementary Table 1 (not supplied)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G15"
+    },
+    {
+      "findings": [
+        "EV-15"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "optional",
+      "where": [
+        "paper.md:47"
+      ],
+      "locations": [
+        "Results, Cell-free RNA libraries are enriched in microbial sequences, Figure 2B"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The human fraction averages 77.4%, leaving 22.6% on that denominator. The 50.2% could describe the microbial share of classified non-human reads, but that conditional share cannot quantify the fraction of all reads lost to microbial sequences.",
+      "concern_from": "EV-15",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-15",
+          "location": "Results, Cell-free RNA libraries are enriched in microbial sequences, Figure 2B",
+          "file": "paper.md",
+          "line": 47,
+          "excerpt": "[...] fraction was primarily composed of microbial (i.e., fungal or bacterial) sequences (**50.2 +/- 26.6% mean +/- SD, excluding Kraken2-unclassified reads**, [Fig."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G16"
+    },
+    {
+      "findings": [
+        "EV-16"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "optional",
+      "where": [
+        "paper.md:49"
+      ],
+      "locations": [
+        "Results, Cell-free RNA libraries are enriched in microbial sequences, Supplementary Figure 2G"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Presence of both diagnostic categories does not balance their proportions or clinical composition, particularly given Chen’s center association. The paper itself proposes loss of endogenous RNA in the pilot, which could increase the fraction at constant microbial input.",
+      "concern_from": "EV-16",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-16",
+          "location": "Results, Cell-free RNA libraries are enriched in microbial sequences, Supplementary Figure 2G",
+          "file": "paper.md",
+          "line": 49,
+          "excerpt": "This disparity strongly suggests varying contamination levels during [...] true biological differences in circulating microbial RNA abundance unlikely."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G17"
+    },
+    {
+      "findings": [
+        "EV-6",
+        "SK-13"
+      ],
+      "seats": [
+        "evidence-statistics",
+        "skeptic"
+      ],
+      "n_seats": 2,
+      "severity": "optional",
+      "where": [
+        "paper.md:87"
+      ],
+      "locations": [
+        "Results, Figure 5A"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "The two reported components sum to 65.35%, three percentage points below the reported total.",
+      "concern_from": "EV-6",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-6",
+          "location": "Results, Figure 5A",
+          "file": "paper.md",
+          "line": 87,
+          "excerpt": "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2, [Fig. 5A](#fig5))."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G18"
+    },
+    {
+      "findings": [
+        "FP-11"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "optional",
+      "where": [
+        "paper.md:113"
+      ],
+      "locations": [
+        "Recommendations for cfRNA-Seq studies, custom protocols"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Both Giráldez arms were grouped as custom for convenience, including phospho-RNA-Seq, described in reference 19 as a modified small RNA method. Short genuine RNA fragments have fewer opportunities to span junctions under the specified STAR overhang rules, so a long-RNA quality screen can penalize recovery of the intended analyte.",
+      "concern_from": "FP-11",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-11",
+          "location": "Recommendations for cfRNA-Seq studies, custom protocols",
+          "file": "paper.md",
+          "line": 113,
+          "excerpt": "We cannot recommend custom protocols at this time, as they often produced [...] bioinformatics pipeline settings, which hinders cross-study comparison."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G19"
+    },
+    {
+      "findings": [
+        "SK-14"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "optional",
+      "where": [
+        "paper.md:119"
+      ],
+      "locations": [
+        "Discussion, paragraphs 1–2 and final Introduction paragraph"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Neither scale qualifier defines the priority comparison, and the introduction bundles a controlled comparison, biological masking and cellular attribution into the promise of one analysis. The manuscript itself credits earlier accounts of several effects, while its observational evidence supports a wider synthesis.",
+      "concern_from": "SK-14",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-14",
+          "location": "Discussion, paragraphs 1–2 and final Introduction paragraph",
+          "file": "paper.md",
+          "line": 119,
+          "excerpt": "ours is the first to systematically investigate this issue at such a [...] controlled, uniform bioinformatics pipeline, leading to several novel findings."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G20"
+    },
+    {
+      "findings": [
+        "EV-14"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "optional",
+      "where": [
+        "paper.md:182"
+      ],
+      "locations": [
+        "Methods, Primary and secondary bioinformatics analysis, reference 31 and Code availability"
+      ],
+      "verdicts": [],
+      "routes": [
+        "fixable-in-text"
+      ],
+      "concern": "Reference 31 names nf-core/rnaseq v3.18.0 while Methods names 3.8.1, and the linked analysis scripts point to a moving dev branch. The supplied text does not pin the revisions used for the in-house workflows.",
+      "concern_from": "EV-14",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-14",
+          "location": "Methods, Primary and secondary bioinformatics analysis, reference 31 and Code availability",
+          "file": "paper.md",
+          "line": 182,
+          "excerpt": "[...] processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^ **pipeline (version 3.8.1, [Fig. 1D](#fig1))** from raw data (FASTQ files), using STAR^[33]^ as the read [...]"
+        }
+      ],
+      "absences": [
+        {
+          "finding": "EV-14",
+          "location": "Methods, Primary and secondary bioinformatics analysis, reference 31 and Code availability",
+          "looked_in": [
+            "Primary and secondary bioinformatics analysis",
+            "Microbial reads cross-mapping analysis",
+            "RNA library diversity analysis",
+            "Code availability",
+            "Reference 31",
+            "Supplementary Table 2 (not supplied)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G21"
+    },
+    {
+      "findings": [
+        "SK-12"
+      ],
+      "seats": [
+        "skeptic"
+      ],
+      "n_seats": 1,
+      "severity": "uncertain",
+      "where": [
+        "paper.md:33"
+      ],
+      "locations": [
+        "Results, Figure 1B and Methods, Dataset and sample inclusion criteria"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "These counts sum to 2,290, exactly 2,356 minus 66 unknowns, exceeding the 2,166 cfRNA libraries. The correction methods explicitly exclude Ibarra serum and buffy coat, yet the healthy-only count stays at 979 even in the account of filtered plasma analyses.",
+      "concern_from": "SK-12",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "SK-12",
+          "location": "Results, Figure 1B and Methods, Dataset and sample inclusion criteria",
+          "file": "paper.md",
+          "line": 33,
+          "excerpt": "The cohorts represented a wide range of conditions, including healthy controls (N=979), various cancers (N=739), and non-cancer diseases (N=572)."
+        }
+      ],
+      "absences": [],
+      "verdict_by_finding": {},
+      "costs": [
+        "unknown"
+      ],
+      "hand_to": [],
+      "group": "G22"
+    },
+    {
+      "findings": [
+        "FP-10"
+      ],
+      "seats": [
+        "practitioner"
+      ],
+      "n_seats": 1,
+      "severity": "uncertain",
+      "where": [
+        "paper.md:206"
+      ],
+      "locations": [
+        "Methods, Primary and secondary bioinformatics analysis and RNA library diversity analysis"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "The described genomic deduplication does not establish which records entered Salmon's transcriptome BAM or whether marked duplicates were excluded. Coordinate collapsing can also merge independent short fragments from abundant RNAs, changing the very concentration being compared.",
+      "concern_from": "FP-10",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "FP-10",
+          "location": "Methods, Primary and secondary bioinformatics analysis and RNA library diversity analysis",
+          "file": "paper.md",
+          "line": 206,
+          "excerpt": "The NG80 metric (number of genes accounting for 80% of a sequencing library’s [...] counts matrix as input, as produced by the standard nf-core/rnaseq pipeline."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "FP-10",
+          "location": "Methods, Primary and secondary bioinformatics analysis and RNA library diversity analysis",
+          "looked_in": [
+            "Methods, Primary and secondary bioinformatics analysis",
+            "Methods, RNA library diversity analysis",
+            "Supplementary Table 2 (not supplied)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "reanalysis"
+      ],
+      "hand_to": [],
+      "group": "G23"
+    },
+    {
+      "findings": [
+        "EV-13"
+      ],
+      "seats": [
+        "evidence-statistics"
+      ],
+      "n_seats": 1,
+      "severity": "uncertain",
+      "where": [
+        "paper.md:232"
+      ],
+      "locations": [
+        "Methods, Dataset and sample inclusion criteria and Batch effect correction by linear modeling"
+      ],
+      "verdicts": [],
+      "routes": [
+        "author-required"
+      ],
+      "concern": "Subtracting 90 cfDNA and 100 tissue libraries from 2,356 leaves exactly 2,166, with no allowance for Ibarra buffy coat or serum if present. The stated exclusions also total 443 before the separate 1,494 ENCODE exclusions, already exhausting the difference between 2,799 and 2,356.",
+      "concern_from": "EV-13",
+      "stage": null,
+      "passages": [
+        {
+          "finding": "EV-13",
+          "location": "Methods, Dataset and sample inclusion criteria and Batch effect correction by linear modeling",
+          "file": "paper.md",
+          "line": 232,
+          "excerpt": "Only plasma cfRNA-Seq datasets were taken into account in this analysis (i.e., [...] buffy coat”, “Ibarra serum” as well as “Wei” (cfDNA) and ENCODE (tissue RNA)."
+        }
+      ],
+      "absences": [
+        {
+          "finding": "EV-13",
+          "location": "Methods, Dataset and sample inclusion criteria and Batch effect correction by linear modeling",
+          "looked_in": [
+            "Introduction",
+            "Methods, Dataset and sample inclusion criteria",
+            "Methods, Batch effect correction by linear modeling",
+            "Supplementary Table 1 (not supplied)"
+          ]
+        }
+      ],
+      "verdict_by_finding": {},
+      "costs": [
+        "text"
+      ],
+      "hand_to": [],
+      "group": "G24"
+    }
+  ],
+  "strengths": [
+    {
+      "index": 1,
+      "seat": "evidence-statistics",
+      "location": "Methods, Primary and secondary bioinformatics analysis",
+      "note": "The common assembly and annotation reduce variation introduced by comparing published expression matrices processed differently.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 182,
+        "end_line": 182,
+        "start": 52533,
+        "end": 52611,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "**We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation**^[42]^."
+      },
+      "quote_text": "We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation"
+    },
+    {
+      "index": 2,
+      "seat": "evidence-statistics",
+      "location": "Methods, Replicate merging",
+      "note": "Explicit run merging avoids counting technical repeats as independent samples in Chalasani and Toden.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 168,
+        "end_line": 168,
+        "start": 48752,
+        "end": 48909,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "Specifically, the “Isolate” column from the provided SRA metadata was used to identify replicates and merge their FASTQs into a single sample-specific FASTQ."
+      },
+      "quote_text": "Specifically, the “Isolate” column from the provided SRA metadata was used to identify replicates and merge their FASTQs into a single sample-specific FASTQ."
+    },
+    {
+      "index": 3,
+      "seat": "evidence-statistics",
+      "location": "Results, Confounding pre-analytical factors, Figure 1C",
+      "note": "The analysis distinguishes unavailable metadata from observed balance and identifies concrete examples of complete confounding.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 35,
+        "end_line": 35,
+        "start": 12581,
+        "end": 12724,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "For example, **information about the collection center was not specified in 8 of the 14 datasets, making it impossible to assess its influence in those cases.**"
+      },
+      "quote_text": "information about the collection center was not specified in 8 of the 14 datasets, making it impossible to assess its influence in those cases."
+    },
+    {
+      "index": 4,
+      "seat": "evidence-statistics",
+      "location": "Methods, Microbial reads cross-mapping analysis",
+      "note": "Paired re-quantification directly tests sensitivity to the filtering procedure while holding the library and quantification settings fixed.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 200,
+        "end_line": 200,
+        "start": 57085,
+        "end": 57259,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "These “human-only” BAM files were subsequently used to re-quantify genes using [...] the same parameters as for the “unfiltered” BAM files obtained previously."
+      },
+      "quote_text": "These “human-only” BAM files were subsequently used to re-quantify genes using nf-core/rnaseq using the same parameters as for the “unfiltered” BAM files obtained previously."
+    },
+    {
+      "index": 5,
+      "seat": "evidence-statistics",
+      "location": "Results, Cellular origin of cfRNA",
+      "note": "The authors appropriately leave the origin of the large Zhu platelet difference open.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 83,
+        "end_line": 83,
+        "start": 29648,
+        "end": 29738,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] raises the strong possibility of a technical batch effect, **we cannot conclusively rule out a genuine biological signal without orthogonal validation.**"
+      },
+      "quote_text": "we cannot conclusively rule out a genuine biological signal without orthogonal validation."
+    },
+    {
+      "index": 6,
+      "seat": "skeptic",
+      "location": "Introduction, paragraph 4",
+      "note": "The introduction identifies the cost to laboratories validating biomarkers and ends with a clear question about sources of variability in long-RNA profiling.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 15,
+        "end_line": 15,
+        "start": 4864,
+        "end": 5005,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "This has contributed to a lack of standardization, hindering the reproducibility and comparability of findings across different laboratories."
+      },
+      "quote_text": "This has contributed to a lack of standardization, hindering the reproducibility and comparability of findings across different laboratories."
+    },
+    {
+      "index": 7,
+      "seat": "skeptic",
+      "location": "Results, Figure 1C",
+      "note": "The Reggiardo example makes a concrete design risk visible. The contrast with balanced Moufarrej recruitment and explicit accounting of missing centre data make the warning useful even without causal attribution.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 35,
+        "end_line": 35,
+        "start": 11714,
+        "end": 11798,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] and was completely confounded in the Reggiardo study (score = 1.0), **where pancreatic cancer and healthy samples originated from two different providers.**"
+      },
+      "quote_text": "where pancreatic cancer and healthy samples originated from two different providers."
+    },
+    {
+      "index": 8,
+      "seat": "skeptic",
+      "location": "Methods, Primary and secondary bioinformatics analysis",
+      "note": "The common build and annotation, explicit spike-in augmentation and shared STAR settings address an important source of cross-study mismatch. Replicate merging uses isolate metadata. I found no independent sample-swap check, and there is no predictive train/test split to audit.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 182,
+        "end_line": 182,
+        "start": 52533,
+        "end": 52611,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "**We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation**^[42]^."
+      },
+      "quote_text": "We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation"
+    },
+    {
+      "index": 9,
+      "seat": "skeptic",
+      "location": "Results, cellular origin, Zhu analysis",
+      "note": "This appropriately preserves a biological explanation for the striking platelet contrast despite the possibility of a batch effect.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 83,
+        "end_line": 83,
+        "start": 29648,
+        "end": 29738,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] raises the strong possibility of a technical batch effect, **we cannot conclusively rule out a genuine biological signal without orthogonal validation.**"
+      },
+      "quote_text": "we cannot conclusively rule out a genuine biological signal without orthogonal validation."
+    },
+    {
+      "index": 10,
+      "seat": "skeptic",
+      "location": "Methods, Microbial reads cross-mapping analysis",
+      "note": "Within-library re-quantification directly tests sensitivity to filtering while holding the source sample fixed. Reporting the low-concordance subgroup makes the limits visible.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 202,
+        "end_line": 202,
+        "start": 57373,
+        "end": 57521,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "For each biological sample, we calculated the Pearson correlation coefficient (r) between “human-only” and “unfiltered” reads-based quantifications."
+      },
+      "quote_text": "For each biological sample, we calculated the Pearson correlation coefficient (r) between “human-only” and “unfiltered” reads-based quantifications."
+    },
+    {
+      "index": 11,
+      "seat": "practitioner",
+      "location": "Results, Confounding pre-analytical factors in cfRNA-Seq studies",
+      "note": "The explicit provider example and the balanced Moufarrej comparison show readers where disease effects can and cannot be separated from collection site.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 35,
+        "end_line": 35,
+        "start": 11646,
+        "end": 11798,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] **and was completely confounded in the Reggiardo study (score = 1.0), where pancreatic cancer and healthy samples originated from two different providers.**"
+      },
+      "quote_text": "and was completely confounded in the Reggiardo study (score = 1.0), where pancreatic cancer and healthy samples originated from two different providers."
+    },
+    {
+      "index": 12,
+      "seat": "practitioner",
+      "location": "Results, Genomic DNA contamination",
+      "note": "The DNA control provides an empirical estimate of background junction calls under the study's mapping procedure.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 53,
+        "end_line": 53,
+        "start": 18326,
+        "end": 18475,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "As expected, cfDNA samples from the Wei study consistently exhibited near-zero FSR (0.08 +/- 0.01%, median +/- SD), confirming the metric’s validity."
+      },
+      "quote_text": "As expected, cfDNA samples from the Wei study consistently exhibited near-zero FSR (0.08 +/- 0.01%, median +/- SD), confirming the metric’s validity."
+    },
+    {
+      "index": 13,
+      "seat": "practitioner",
+      "location": "Results, The cellular origin of cfRNA",
+      "note": "The Zhu example appropriately preserves a biological interpretation of a striking platelet difference despite plausible handling effects.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 83,
+        "end_line": 83,
+        "start": 29648,
+        "end": 29738,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "[...] raises the strong possibility of a technical batch effect, **we cannot conclusively rule out a genuine biological signal without orthogonal validation.**"
+      },
+      "quote_text": "we cannot conclusively rule out a genuine biological signal without orthogonal validation."
+    },
+    {
+      "index": 14,
+      "seat": "practitioner",
+      "location": "Results, Determinants of cfRNA profile variation",
+      "note": "Paired re-quantification directly tests sensitivity to read filtering on the same libraries and exposes the short-fragment exception.",
+      "contract": "pass",
+      "problems": [],
+      "quote": {
+        "status": "verified",
+        "file": "paper.md",
+        "line": 95,
+        "end_line": 95,
+        "start": 34239,
+        "end": 34401,
+        "view": "light",
+        "occurrences": 1,
+        "excerpt": "We then compared these ‘human-only’ gene abundances against the original [...] abundances to determine if the presence of foreign reads skewed the results."
+      },
+      "quote_text": "We then compared these ‘human-only’ gene abundances against the original ‘unfiltered’ abundances to determine if the presence of foreign reads skewed the results."
+    }
+  ],
+  "reports": [
+    {
+      "index": 1,
+      "seat": "evidence-statistics",
+      "summary": "The authors reprocess 2,166 reported cfRNA samples alongside DNA and tissue references to assess workflow variation and guide plasma RNA profiling. Common processing and explicit checks of phenotype balance reveal important differences among studies, including cases where collection site perfectly tracks disease status. The central variance model leaves its fitted population unclear and combines specimen, laboratory and protocol differences, limiting what it can establish about technical causes or the size of disease signals within studies. The descriptive benchmark is valuable, but the tissue comparison and several quality and protocol recommendations require more direct evidence or narrower wording.",
+      "recommendations": [
+        {
+          "venue": "eLife",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The genomics benchmark fits a Research Article, but its main inference depends on reconstructing the fitted cohort and separating pooled study differences from within-study phenotype effects. Reanalysis of the existing data and more limited claims about contamination, dispersion and workflow performance could resolve the central concerns.",
+          "fit": null,
+          "rests_on": [
+            "EV-1",
+            "EV-2",
+            "EV-3",
+            "EV-4",
+            "EV-5",
+            "EV-7",
+            "EV-8",
+            "EV-9",
+            "EV-10",
+            "EV-11",
+            "EV-12"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    },
+    {
+      "index": 2,
+      "seat": "skeptic",
+      "summary": "The authors harmonise long-RNA processing across 15 published studies and an in-house series to assess plasma cfRNA workflows and guide biomarker studies. The metadata audit reveals concrete examples of phenotype imbalance, and the shared processing makes the observed differences in library composition informative. The central inference that technical factors typically overwhelm phenotype depends on a pooled analysis whose sample membership is unclear and whose predictors partly derive from the expression profiles themselves. A plasma-only analysis with within-study contrasts could establish how far the pooled pattern generalises. I assessed the main figure legends and cited text only, as the figure images and linked supplementary tables and figures were unavailable.",
+      "recommendations": [
+        {
+          "venue": "eLife",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "The cross-study resource fits eLife’s genomics and bioinformatics scope and can support a useful Research Article. The authors need to reconcile the fitted cohort, distinguish within-study from pooled variation and bring the tissue comparison, quality recommendations and microbial claims within the evidence.",
+          "fit": null,
+          "rests_on": [
+            "SK-1",
+            "SK-2",
+            "SK-3",
+            "SK-4",
+            "SK-5",
+            "SK-6",
+            "SK-7",
+            "SK-8",
+            "SK-9",
+            "SK-10",
+            "SK-11",
+            "SK-12"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    },
+    {
+      "index": 3,
+      "seat": "practitioner",
+      "summary": "The authors reprocess 2,166 cfRNA libraries alongside DNA and tissue references to ask which workflow differences matter for plasma long-RNA profiling. The collection-site comparisons and paired read-filtering analysis give concrete reasons to balance sample processing and report library quality. The strongest evidence concerns differences among complete workflows. The pooled analysis cannot yet separate protocol from material and laboratory effects, and the proposed quality thresholds measure different outcomes from the purity, biomarker recovery and taxonomic accuracy readers are asked to infer.",
+      "recommendations": [
+        {
+          "venue": "eLife",
+          "recommendation": "major-revision",
+          "form_wording": null,
+          "reason": "This genomics benchmark fits eLife’s scope and could inform experimental design. The central comparisons need a documented plasma-only analysis and recommendations tied to the measured endpoints, which the authors can address with existing data and narrower claims.",
+          "fit": null,
+          "rests_on": [
+            "FP-1",
+            "FP-2",
+            "FP-3",
+            "FP-4",
+            "FP-5",
+            "FP-6",
+            "FP-7",
+            "FP-8",
+            "FP-9"
+          ],
+          "challenged": {}
+        }
+      ],
+      "contract": "pass",
+      "problems": []
+    }
+  ],
+  "venues": [
+    "eLife"
+  ],
+  "reports_missing": [],
+  "venues_missing": {},
+  "by_referee": null,
+  "criteria": {
+    "evidence-statistics": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "Unequal inputs, tuning or poorly chosen baselines prevent attributing benchmark differences to the methods compared.",
+          "findings": [
+            "EV-8"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "Circular reference labels, selection on the evaluation outcome or leakage across evaluation units compromise validation.",
+          "findings": [
+            "EV-4"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "Study composition, batch, annotation or preprocessing can explain the biological signal attributed to the method.",
+          "findings": [
+            "EV-2",
+            "EV-10",
+            "EV-16"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "The statistical unit, dependence, multiplicity or uncertainty undermines a central comparison or null conclusion.",
+          "findings": [
+            "EV-3",
+            "EV-5",
+            "EV-6"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "A metric, threshold or proxy fails to measure the claimed outcome, or the findings are extrapolated beyond the tested settings.",
+          "findings": [
+            "EV-7",
+            "EV-9",
+            "EV-11",
+            "EV-12",
+            "EV-15"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C6",
+          "text": "Missing provenance, filtering rules, software configurations or derived inputs prevent independent reconstruction of a central result.",
+          "findings": [
+            "EV-1",
+            "EV-13",
+            "EV-14"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    },
+    "skeptic": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "The introduction leaves the biological or analytical problem, intended users or difference from identifiable prior methods too unclear to judge the contribution.",
+          "findings": [
+            "SK-14"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "The benchmark gives one method a material advantage through comparator choice, preprocessing, tuning, information access or unequal evaluation conditions.",
+          "findings": [
+            "SK-4",
+            "SK-7"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "A central performance claim depends on circular ground truth, leakage, a misleading metric or an inappropriate unit of replication.",
+          "findings": [
+            "SK-3",
+            "SK-5",
+            "SK-8"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "Sample identity, reference compatibility, batch or other confounding could plausibly account for a headline omics result and the reported checks do not distinguish these explanations.",
+          "findings": [
+            "SK-1",
+            "SK-6",
+            "SK-11"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "The abstract or conclusions generalise beyond the tested settings or substitute a biological or practical outcome for the proxy actually measured.",
+          "findings": [
+            "SK-9",
+            "SK-10"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C6",
+          "text": "Missing provenance, parameters or inconsistencies across results and displays prevent reconstruction or interpretation of a central comparison.",
+          "findings": [
+            "SK-2",
+            "SK-12",
+            "SK-13"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    },
+    "practitioner": {
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "A reference, control or truth set is unreliable for the target measurement, making apparent accuracy misleading.",
+          "findings": [
+            "FP-1"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C2",
+          "text": "Comparators or their settings and inputs give an unfair ranking or fail to support claimed superiority over current practice.",
+          "findings": [
+            "FP-2",
+            "FP-11"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C3",
+          "text": "Assay artefacts, sample composition or public dataset processing can explain a key biological or performance result.",
+          "findings": [
+            "FP-5",
+            "FP-7",
+            "FP-9"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C4",
+          "text": "The evaluation task or metric misses a failure that would change the method's usefulness for its stated application.",
+          "findings": [
+            "FP-3",
+            "FP-8"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C5",
+          "text": "A consequential discrepancy with closely related published results goes unexplained or the claimed scope exceeds the biological settings tested.",
+          "findings": [
+            "FP-6"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        },
+        {
+          "id": "C6",
+          "text": "Missing or inconsistent workflow details prevent a practitioner from reproducing a central comparison.",
+          "findings": [
+            "FP-4",
+            "FP-10"
+          ],
+          "covered": false,
+          "checked": "",
+          "copied": null
+        }
+      ],
+      "unaccounted": [],
+      "copied": []
+    }
+  },
+  "ids": {
+    "unlinked": [],
+    "stage_prefix": []
+  }
+}

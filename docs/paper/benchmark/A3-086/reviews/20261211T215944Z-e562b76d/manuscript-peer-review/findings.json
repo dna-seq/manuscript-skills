@@ -1,0 +1,386 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "quote": "Each algorithm is run 3 times on different folds for each dataset.",
+      "summary": "The split unit determines whether the test is independent.",
+      "detail": "Referees 1, 2 and 3 credit shared folds. Without volume ancestry or a record of what informed model selection, related crops or repeated development decisions could inflate test performance. (EV-4, SK-2, FP-6)",
+      "action": "Publish the assignment by specimen, acquisition and crop, including which data informed design and stopping. Describe any reused evaluation data as exploratory.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The split unit determines whether the test is independent."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "quote": "We therefore report Cellpose-SAM zero-shot performance.",
+      "summary": "The comparator protocol changes on Platy-CBG.",
+      "detail": "Referees 1, 2 and 3 could see the disclosed switch but could not trace the ranking to matched settings. The Figure 2 legend distinguishes modes without identifying each Table 2 entry. (EV-1, EV-2, SK-1, FP-5)",
+      "action": "Tabulate both modes and their paired outcomes, version, resizing, augmentation, thresholds, tuning budget and selection rule. State exactly which runs underlie the headline.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The comparator protocol changes on Platy-CBG."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "summary": "Matching and averaging choices can change the ranking.",
+      "detail": "Referees 1, 2 and 3 point out that a merged prediction may clear 0.1 overlap with several objects. A pooled score weights crowded volumes differently from an image mean. (EV-5, SK-3, FP-10)",
+      "action": "Give the assignment rule, empty case, threshold grid, averaging order and relative gain formula with a worked Mouse Skull example.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Matching and averaging choices can change the ranking."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "quote": "Finally, we threshold each cell obtained via this pipeline against a confidence threshold c.",
+      "summary": "The five postprocessing choices cannot be replayed.",
+      "detail": "Referee 1 could locate the validation search but could not tell how a cell earns its confidence or which seed rule generated the benchmark. (EV-16)",
+      "action": "Define the statistic, objective, search spaces, chosen settings by fold and how Optuna selected between seed procedures.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The five postprocessing choices cannot be replayed."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "quote": "Shaded regions indicate one standard deviation across images.",
+      "summary": "The precision of paired gains remains unknown.",
+      "detail": "For Referee 1, image spread cannot establish the precision of a phase gain as small as 0.11%, especially when thresholds reuse images. (EV-6, EV-11)",
+      "action": "Qualify the gains as descriptive or reanalyse paired predictions at the independent sampling unit.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report observed differences without a stability claim.",
+        "Estimate paired variation across independent acquisitions and show each fold."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The precision of paired gains remains unknown."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "quote": "a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy",
+      "summary": "The ranking covers two comparator families.",
+      "detail": "All three referees question field-wide superiority because separate training within four datasets leaves transfer open. The paper itself names EmbedSeg and a closely related watershed approach. (EV-20, SK-4, FP-8)",
+      "action": "Restrict the ranking to the tested settings or expand the benchmark on common splits.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the four trained comparisons and the Parhyale tie.",
+        "Benchmark a relevant additional method and test held-out modalities if claiming transfer."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The ranking covers two comparator families."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "quote": "During training, we randomly mask individual frequency components with probability p.",
+      "summary": "The phase operation stops at a complex spectrum.",
+      "detail": "Referees 1 and 2 could not reconstruct how the spectrum becomes real model input. Taking magnitude or discarding an imaginary component changes the operation. (EV-17, SK-7)",
+      "action": "Give the three-dimensional basis convention, frequency coordinates, inverse transform, real-output rule, conjugate pairing and dropout probability.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The phase operation stops at a complex spectrum."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "quote": "This layer corrects optical aberrations such as tilt or defocus",
+      "summary": "A better mask does not establish optical recovery.",
+      "detail": "All three referees point out that ordinary filtering or regularization might improve segmentation without recovering a known distortion. (EV-10, SK-6, FP-2)",
+      "action": "Describe a learned filter or test it against known aberrations.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the filter as an empirical segmentation component.",
+        "Test recovery under calibrated perturbations against a matched filter with dropout held fixed."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A better mask does not establish optical recovery."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase",
+      "summary": "Routing and training hints change together.",
+      "detail": "All three referees distinguish the combined Mouse Skull result from the specific claim about fewer splits in large objects. A crop also limits the context the layer can use. (EV-12, SK-8, FP-9)",
+      "action": "Attribute the result to the package or separate the effects using the same baseline.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report only the measured combined contrast.",
+        "Vary hints and routing separately and count splits by size relative to the tile."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Routing and training hints change together."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "summary": "Nuclear overlap cannot establish membrane accuracy.",
+      "detail": "All three referees point out that even a nearly perfect nuclear mask can leave the position of the cell surface unknown. (EV-7, SK-9, FP-1)",
+      "action": "Frame the applications as future uses or validate them directly.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Limit the finding to instance overlap.",
+        "Measure surface errors against appropriate labels and test how they affect the intended biological measurement."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Nuclear overlap cannot establish membrane accuracy."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "quote": "our own experiments confirm that it consistently yields a measurable improvement across datasets",
+      "summary": "The backbone comparison has no visible matched result.",
+      "detail": "Referee 1 found that the ablation already starts from U-vixLSTM. The contribution of that choice over a plain U-Net remains unclear. (EV-9)",
+      "action": "Cite the matched comparison with targets and postprocessing held constant or describe the backbone as a design choice.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The backbone comparison has no visible matched result."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "quote": "We observe that FRN significantly reduces false positives",
+      "summary": "The false-positive reduction cannot be attributed to normalization alone.",
+      "detail": "Referees 1 and 2 note that crop selection and confidence filtering also target bright background. (EV-15, SK-11)",
+      "action": "Describe the batch-size rationale and qualify the effect unless matched counts are available.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The false-positive reduction cannot be attributed to normalization alone."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "quote": "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds",
+      "summary": "The cause of baseline errors remains open.",
+      "detail": "All three referees distinguish a coarse prediction grid from decimating the input. Neither the effect of resolution nor the role of axial coherence was isolated. (EV-13, SK-10, FP-3)",
+      "action": "Specify the actual grid and resampling and present the explanations as hypotheses.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cause of baseline errors remains open."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "quote": "The behavior appears connected to the SAM-based release rather than the Cellpose approach generally.",
+      "summary": "The Platy failure cannot be traced to a release.",
+      "detail": "Referees 1 and 3 note that repeats across computers address hardware dependence. The historical comparison changes more than the version. (EV-14, FP-4)",
+      "action": "Keep the failure description tied to the configurations tested and qualify the version hypothesis.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The Platy failure cannot be traced to a release."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "quote": "H/L indicates consistency over all IoU-thresholds (higher -> better).",
+      "summary": "Relative retention can favor a uniformly poor method.",
+      "detail": "Referee 1 notes that constant scores of 0.2 yield a ratio of 1, above 0.8 divided by 0.9 even though both absolute scores are worse. (EV-8)",
+      "action": "Interpret retention alongside absolute scores and justify the two ranges.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Relative retention can favor a uniformly poor method."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "quote": "permitting end-to-end GPU inference",
+      "summary": "GPU inference uses an auxiliary seed rule.",
+      "detail": "Referee 2 found the threshold substitution in Methods but readers could associate the shortcut with the headline benchmark. (SK-14)",
+      "action": "Bring that condition into the Abstract and identify the measured path in Table 2.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "GPU inference uses an auxiliary seed rule."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "quote": "on which Penumbria can be easily and quickly trained",
+      "summary": "Training effort has no measured time.",
+      "detail": "Referees 1 and 2 found hardware names and an iteration ceiling but no elapsed cost with tuning. (EV-19, SK-15)",
+      "action": "Report an observed end-to-end time with the input size or omit the speed judgment.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Training effort has no measured time."
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "summary": "The release description changes units and count.",
+      "detail": "All three referees reproduce the integrity audit’s concern about seven volumes versus six images. The reporting audit also found no dataset locator. (EV-3, SK-5, FP-7)",
+      "action": "Supply a linked image-to-volume manifest and account for all 1,543 labels.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The release description changes units and count."
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "quote": "this is the first method to match StarDist-3D on Parhyale",
+      "summary": "Two priority statements exceed the documented search.",
+      "detail": "Referee 2 echoes the citation audit on both the tie and the proposed phase mask. The comparison and architecture remain reportable without the historical claims. (SK-12, SK-13)",
+      "action": "State the contributions directly or document the search and definition of equivalence.",
+      "severity": "info",
+      "stage": "writing",
+      "owner": "manuscript-reference-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Two priority statements exceed the documented search."
+        }
+      ]
+    },
+    {
+      "id": "PR-20",
+      "quote": "Our method is implemented in Python using PyTorch.",
+      "summary": "The implementation needs a fixed release.",
+      "detail": "Referee 1 and the reporting audit found a repository link without the revision and environment used. (EV-18)",
+      "action": "Archive the tested configuration and link it to the benchmark.",
+      "severity": "info",
+      "stage": "final",
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The implementation needs a fixed release."
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Tables and illustrations",
+      "why": "Only captions were supplied.",
+      "leaves_open": "Scores, masks and curves could not be inspected."
+    },
+    {
+      "check": "Supplement and software",
+      "why": "No local PDF or repository.",
+      "leaves_open": "Baseline details, additional controls and code behaviour remain uncertain."
+    },
+    {
+      "check": "Live venue rules and sources",
+      "why": "External access restricted.",
+      "leaves_open": "The reviewer form and full-text relevance of related work remain open."
+    }
+  ],
+  "changes": []
+}

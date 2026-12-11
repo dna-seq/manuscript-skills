@@ -1,0 +1,68 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.177.1",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "danger-full-access",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-oej6mb9e/last-message.txt",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=medium",
+    "-"
+  ],
+  "started_at": "2026-12-11T22:37:18+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-11T22:38:47+00:00",
+  "seconds": 88.5,
+  "exit_code": 0,
+  "status": "answered",
+  "error": "",
+  "session_id": "01a26740-f0e9-75b1-8e70-d04b20b17708",
+  "model_requested": "gpt-6.3-astra",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 210179,
+    "cached_input_tokens": 189312,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3197,
+    "reasoning_output_tokens": 25
+  },
+  "model": "codex/gpt-6.3-astra",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "read_isolation": "instruction-only",
+  "write_isolation": "by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "<data>/manuscript-bench/B22-086/reviews/20261211T223135Z-31252af0/manuscript-peer-review/seats/evidence-statistics",
+  "brief": "<data>/manuscript-bench/B22-086/reviews/20261211T223135Z-31252af0/manuscript-peer-review/briefs/evidence-statistics.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [
+    "criteria.md",
+    "findings.json"
+  ],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

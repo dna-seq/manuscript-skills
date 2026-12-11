@@ -1,0 +1,235 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "section": "Clinical Data",
+      "quote": "developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.",
+      "summary": "Two prominent clinical features lack supporting observations.",
+      "detail": "The Abstract and Discussion list both features and the title names microcephaly. Clinical Data gives height and weight but no head circumference, reference percentile or tone examination. Reflex findings alone do not describe tone.",
+      "action": "Give the measurements, ages, reference and examination findings or point to the exact supporting entries in Clinical Data S1. Omit unsupported labels throughout.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Two prominent clinical features lack supporting observations."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "section": "Discussion",
+      "quote": "a complete loss‐of‐function effect for p.Arg370Trp *CARS1*.",
+      "summary": "The conclusion loses the limits of the yeast result.",
+      "detail": "Functional Data qualifies this as “in this model.” The Abstract and Discussion risk implying zero human enzyme activity. Reduced growth against wild type cannot establish a zero effect relative to background. The patient cells carry both variants and the activity comparison was inconclusive.",
+      "action": "State the observed absence of detectable rescue in yeast, keep partial rescue in the same context and include the inconclusive fibroblast result in the Abstract.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The conclusion loses the limits of the yeast result."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "section": "Functional Data",
+      "quote": "decreased in the patient cells compared to controls (37%)",
+      "summary": "The enzyme percentage has two possible meanings.",
+      "detail": "In Functional Data, a 37% fall leaves 63% activity, whereas 37% remaining means a 63% fall. Enzyme Analysis mentions one control line. The Discussion reports no significant difference but gives no test or estimate of uncertainty.",
+      "action": "Check Figure S1 for the denominator, line and repeat counts, spread, test and result. Explain the basis for calling 80% similar. Treat repeated measurements of one donor descriptively where appropriate.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The enzyme percentage has two possible meanings."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "section": "Yeast Spot Quantification",
+      "quote": "Replicates were averaged to get final values.",
+      "summary": "The sample size behind the growth tests is unclear.",
+      "detail": "Yeast Spot Quantification leaves unclear what entered the analysis of variance. Methods reports two constructs per variant and three experiments with multiple colonies. Figure 2 distinguishes two constructs only for Arg370Trp. Shared wild-type normalization could couple measurements within runs.",
+      "action": "Reconcile the construct counts and identify the observations, pairing, normalization denominator and independent n per group. Give run-level results, effect sizes, uncertainty, test statistic, degrees of freedom and analysis software. Check the inference accounts for clustering or present descriptive contrasts.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The sample size behind the growth tests is unclear."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "section": "Discussion",
+      "quote": "Other phenotypes observed in this case, while not previously observed in *CARS1* patients, have been observed in patients with biallelic variants in other tRNA synthetases (Table 2).",
+      "summary": "The proposed clinical expansion lacks a direct comparison.",
+      "detail": "Discussion already lists liver dysfunction among shared findings. Table 2 compares other genes and cannot show which traits earlier CARS1 reports assessed or excluded. A single child cannot settle attribution.",
+      "action": "Compare each proposed addition directly with the earlier cases, separating absent from unreported findings. Describe newly observed features as candidates and drop the Abstract’s “second report” unless a dated literature check supports it.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The proposed clinical expansion lacks a direct comparison."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "section": "Variant Data",
+      "quote": "The p.Arg341His variant is present in gnomAD at a low frequency (26/599,544), as is the p.Arg370Trp variant (5/1,526,966).",
+      "summary": "The population counts need a traceable database release.",
+      "detail": "Variant Data cites a resource paper describing 125,748 exomes and 15,708 genomes (https://doi.org/10.1038/s41586-020-2308-7). Even twice their sum is 282,912, below both denominators. A later release could explain this. Table 1 lacks notes a through c here.",
+      "action": "Restore the notes with transcript version, build, database release, dataset and filters for each count. Verify the different denominators and homozygote counts against the actual queries.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The population counts need a traceable database release."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "section": "Enzyme Analysis",
+      "quote": "12 mmol/L MgCl, 25 mol/L KCl",
+      "summary": "The assay description contains suspect units and chemical labels.",
+      "detail": "Enzyme Analysis switches concentration units by a factor of 1,000. The magnesium formula and the four-carbon isotope label for cysteine also warrant source checks. A transcription problem could obscure what was measured.",
+      "action": "Verify the units, chemical identities and isotope notation against the original laboratory record before correcting the text.",
+      "severity": "major",
+      "confidence": "candidate",
+      "stage": "now",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The assay description contains suspect units and chemical labels."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "section": "Exome Sequencing",
+      "quote": "data was processed through PhenoSystems by GensearchNGS.",
+      "summary": "The route from two variants to pathogenicity is incomplete.",
+      "detail": "Exome Sequencing names a tool but gives no coverage, filtering, alternative candidates or classification rationale. Variant Data supports opposite parental inheritance, while the Abstract calls the variants pathogenic.",
+      "action": "Give the calling and prioritization criteria, relevant alternatives and evidence for each classification, including limits on functional evidence. Use qualified language where classification remains open.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The route from two variants to pathogenicity is incomplete."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "section": "Discussion",
+      "quote": "the brittle hair phenotype currently remains unique to *CARS1* patients.",
+      "summary": "The hair claim contradicts the preceding comparison.",
+      "detail": "Discussion also says brittle hair “has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy”. Botta links both genes to that syndrome (https://doi.org/10.1093/hmg/ddab123).",
+      "action": "Remove uniqueness or define a distinct, documented hair finding and its comparison group.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The hair claim contradicts the preceding comparison."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "section": "Clinical Data",
+      "quote": "neurological assessment shows no measurable residual disease.",
+      "summary": "The follow-up description obscures ongoing deficits.",
+      "detail": "Clinical Data still reports delayed speech and fine motor skills. The reader cannot tell what resolved. Clinical Methods also lists echocardiography twice, including under neuropsychological assessment.",
+      "action": "Name the specific normal findings and retain the persisting deficits. Check the test headings and report relevant developmental scores or direct readers to their location.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The follow-up description obscures ongoing deficits."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "section": "Declarations",
+      "looked_in": [
+        "Declarations",
+        "Supporting information"
+      ],
+      "summary": "Readers lack a data access statement.",
+      "detail": "The supplement list does not say which quantitative results readers can inspect or what restrictions cover individual data.",
+      "action": "Describe access to the underlying assay summaries and the actual limits on clinical and genetic data separately.",
+      "severity": "minor",
+      "stage": "final",
+      "quote": null,
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Readers lack a data access statement."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The Abstract identifies the model",
+      "why": "“Yeast complementation assays showed” already introduces the result that Figure 2 describes as “in yeast complementation assays.” The remaining concern is the meaning of complete loss."
+    },
+    {
+      "summary": "Generic software and style warnings",
+      "why": "No new software release is claimed. Punctuation and abbreviated author lists do not establish an error."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Figures, supplements and the final upload",
+      "why": "Only Markdown and captions were supplied. Repeat the file check on the submission package.",
+      "leaves_open": "image content, additional measurements, metadata and reproducibility of reported tests."
+    },
+    {
+      "check": "Current Clinical Report rules and priority",
+      "why": "The blind protocol excluded journal pages and independent searches.",
+      "leaves_open": "article limits, declarations, checklist obligations and priority."
+    },
+    {
+      "check": "Full source support",
+      "why": "Only eight of 21 Crossref records supplied abstracts. The Kuo records lacked them.",
+      "leaves_open": "the earlier case comparison, the assertion about all 37 enzymes and most Table 2 entries."
+    }
+  ],
+  "changes": []
+}

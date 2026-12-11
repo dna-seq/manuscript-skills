@@ -1,0 +1,21 @@
+{
+  "adjudicated": "<data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "<data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/defence-ids.json",
+  "defence_file": "<data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/defender/defence.json",
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 2,
+    "answered": 0,
+    "partly answered": 23,
+    "not answered": 20
+  },
+  "reread_with_reference": [
+    "SK-13"
+  ]
+}

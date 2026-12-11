@@ -1,0 +1,1 @@
+Work only in /tmp/manuscript-seat-4s5wb0cv/workspace using its files. No external files, network or searches. Read method.md whole first and then paper.md whole. Follow the method exactly to write argument.yaml for paper.md, mapping the paper’s own argument in full. Use nice -n 15 for CPU work. The coordinator will run the plugin checks.

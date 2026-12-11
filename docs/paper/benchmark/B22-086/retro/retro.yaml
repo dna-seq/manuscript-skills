@@ -1,0 +1,102 @@
+summary: >-
+  The 0.86.0 rerun of B22 in Codex: integrity check, policy fit, the default panel, the defender and the argument
+  mapper as fresh Codex sessions, validated in 15 minutes with no failed stage. The run left few signals in its
+  folder; its log names the struggles: the claim sampler's output was refused by the support check, the summary
+  guard called a scope missing that the sentence names, and the argument map called a reported sign absent and
+  clipped the quotes it printed.
+defects:
+  - id: R1
+    kind: failed
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: new
+    what: >-
+      `sample_claims.py --all` writes every claim with `priority: all`, and support.py refuses that value on every
+      row; the agent removed the field by hand and ran support.py again.
+    evidence:
+      - {quote: "'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample", file: docs/paper/benchmark/B22-086/reviews/20261211T223135Z-31252af0/manuscript-integrity-check/support.txt}
+      - {quote: "support.py rejected sample_claims --all priority all on every row", file: docs/paper/benchmark/B22-086/run-log.md}
+    fix: >-
+      One list of priorities shared by both scripts (support.py accepts `all`), and a test that pipes the output of
+      every sample_claims mode into support.py's validation.
+  - id: R2
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/sample_claims.py
+    known: "known class (0.81.0 value lists), recurs"
+    what: >-
+      The isotope label "[13C4, 15N]" of a reagent was listed twice as a citation.
+    evidence:
+      - {quote: "sample_claims --all gave 25 including two isotope false hits", file: docs/paper/benchmark/B22-086/run-log.md}
+    fix: >-
+      As A3-086 R2: one citation reader shared with scan.py; a bracket holding a token with letters and digits
+      fused (13C4, 15N, H2O) is a label, never a citation.
+  - id: R3
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-prose-edit/scripts/guard.py
+    known: new
+    what: >-
+      guard.py --summary said the Abstract's "Yeast complementation assays showed ..." leaves out the scope "in
+      yeast" that the body states; the scope word opens the same sentence.
+    evidence:
+      - G3
+      - {quote: "guard exit 1 flagged omitted yeast scope despite Abstract naming yeast", file: docs/paper/benchmark/B22-086/run-log.md}
+    fix: >-
+      A scope phrase ("in yeast", "in mice", "in vitro", "in this cohort") counts as kept when its head word appears
+      anywhere in the summary sentence, in any word form (yeast, murine/mice, cohort).
+  - id: R4
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: new
+    what: >-
+      absent-from-results said the Results never report ataxia, though they describe an "ataxic gait": `absent_from`
+      looks for a six-letter stem, which for a six-letter word is the word itself, so an adjective form never matches.
+    evidence:
+      - {quote: "Script wrongly says ataxia absent despite ataxic gait.", file: docs/paper/benchmark/B22-086/run-log.md}
+    fix: >-
+      Compare a shorter stem (five letters) or strip common endings (-ia/-ic, -osis/-otic, -emia/-emic, -ity/-e),
+      with tests from several fields (ataxia/ataxic, anemia/anemic, fibrosis/fibrotic, obesity/obese,
+      toxicity/toxic).
+  - id: R5
+    kind: failed
+    cost: confusion
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: new
+    what: >-
+      The findings the map wrote clipped their quotes: "(37%)" became "(37", "(46, XY)" became "(46, XY", and quotes
+      inside a finding's detail were cut mid-word; the agent restored them by hand in the stage report.
+    evidence:
+      - {quote: "compared to controls (37”", file: docs/paper/benchmark/B22-086/reviews/20261211T223135Z-31252af0/manuscript-argument-map/raw/stage-report.md}
+      - {quote: "Rendered quotations cut off 37% and XY).", file: docs/paper/benchmark/B22-086/run-log.md}
+    fix: >-
+      `verbatim` keeps the closing brackets and symbols (%, ), ]) that end the paper's words; a node quote shortened
+      inside a detail is cut at a word boundary and marked "[...]".
+  - id: R6
+    kind: unclear-instruction
+    cost: time
+    owner: skills/manuscript-other-models/scripts/models.py
+    known: "new (as A3-086 R7)"
+    what: >-
+      `models.py check codex --model gpt-6` failed on a model family name; the default check worked.
+    evidence:
+      - {quote: "Generic host label gpt-6 is not a CLI id", file: docs/paper/benchmark/B22-086/run-log.md}
+    fix: As A3-086 R7.
+  - id: R7
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: "known (maps-085 R11, R12, R13), fix incomplete"
+    what: >-
+      A headline resting on its own Discussion restatement was flagged single-support twice (AM-1, AM-3), a root
+      worded "supports the hypothesis that" was flagged a major causal claim from observation (AM-4), and three
+      lines of case history were flagged unlinked (AM-8 to AM-10, dismissed).
+    evidence:
+      - {quote: "Cardiac history is informative clinical context.", file: docs/paper/benchmark/B22-086/reviews/20261211T223135Z-31252af0/manuscript-dashboard/merges.json}
+      - {quote: "supports the hypothesis that a depletion in ARS function leads to the recessive disease phenotypes", file: docs/paper/benchmark/B22-086/reviews/20261211T223135Z-31252af0/manuscript-argument-map/findings.json}
+    fix: >-
+      As A3-086 R5 and A4-086 R6: a restatement in any section is no single support, "the hypothesis that" is a
+      hedge, and case-history sentences (`shown_in: text`) raise no unlinked flag.
+not_defects:
+  - {signal: G4, why: "The scan's list-only items (software releases, punctuation, shortened author lists), which it marks to look at; the dismissal is right and needs no change."}

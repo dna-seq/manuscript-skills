@@ -1,0 +1,152 @@
+# Decisions for workspaces.py adjudicate --decisions. Fill each blank field; a blank field is not decided
+# yet. verdict: confirmed | refuted | downgraded; triage: substance | misread-risk | polish.
+# verdict_evidence is drafted from the defence when left out; write your own to replace it.
+# A partly answered finding is confirmed only narrowed: keep the offered concern (the defender's open
+# part, edited as you see fit) or downgrade it.
+# groups: NAME: {findings: [ids], severity: blocker | major | optional | uncertain, triage, stage: now | writing | journal | final, route: fixable-in-text | author-required | venue | policy | dropped, hand_to, placement, cost: text | reanalysis | new-data | unknown}
+groups: {}
+findings:
+  EV-1:
+    # evidence-statistics, major: Both Tukey comparisons for p.Arg370Trp are against wild type. A growth deficit and no visible rescue at the scoring time can occur with low residual activity below the growth threshold, and the patient lysate contains products of both alleles.
+    # defence: partly answered. Drafted evidence: Partly answered: The Results restrict the inference to the yeast model, and the Discussion leaves catalytic impairment open. Figure 2B reports both p.Arg370Trp contrasts against wild type. Answering text: “Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation.” (Discussion, paragraph 1 (line 84)). Open part: The complete loss wording in the Abstract and Discussion exceeds what absent growth establishes. No comparison with empty vector across transformations at the last observation bounds residual rescue, and the combined lysate cannot establish an allele-specific catalytic null.
+    verdict:
+    triage:
+    concern: The complete loss wording in the Abstract and Discussion exceeds what absent growth establishes. No comparison with empty vector across transformations at the last observation bounds residual rescue, and the combined lysate cannot establish an allele-specific catalytic null.  # the open part, offered as the narrowed concern
+  EV-2:
+    # evidence-statistics, major: With two to four colonies per experiment, three experiments and normalization to wild type, the independent observations entering the ANOVA are unclear. Counting colonies separately or ignoring a shared wild-type denominator could understate uncertainty, and Figure 2 distinguishes two constructs only for p.Arg370Trp despite the methods describing two for each variant.
+    # defence: not answered. Drafted evidence: Day 3 undiluted spots and the Tukey contrasts are specified, but the averaging unit, grouping of p.Arg341His constructs, sample sizes and residual degrees of freedom are missing. No run-level data show how shared controls or related colonies entered the tests. The defender looked in: Methods, Yeast Complementation Assays and Yeast Spot Quantification (49–53); Results, Functional Data (78); Figure 2A–B legend (80) and figures/index.md; Supporting information (112–118).
+    verdict:
+    triage:
+  EV-3:
+    # evidence-statistics, major: Methods identify one control line, but the replicate units, dispersion and test are unspecified, and the reported 37% could mean activity remaining or reduction. The data provided cannot distinguish imprecision from a small difference or establish that variability accounts for the null result.
+    # defence: not answered. Drafted evidence: The single control line and simultaneous GARS1 measurement do not define 37% or distinguish independent lysates from technical repeats. No paired values, dispersion or test support attributing nonsignificance to variability or assessing agreement with Kuo et al. The defender looked in: Methods, Enzyme Analysis (45); Results, Functional Data (76); Discussion (84); Supporting information, Figure S1 (114) and figures/index.md.
+    verdict:
+    triage:
+  EV-4:
+    # evidence-statistics, optional: The stated 25 mol/L KCl is implausible for an aqueous assay, and MgCl leaves the magnesium reagent unclear. Guessing the salt concentrations would change the reaction conditions for both synthetases.
+    # defence: not answered. Drafted evidence: The reaction buffer is the sole source of the salt identities and concentrations. No second description resolves the KCl unit or the magnesium formula. The defender looked in: Methods, Enzyme Analysis (45); Results, Functional Data (76); Discussion (84); Supporting information, Figure S1 (114) and figures/index.md.
+    verdict:
+    triage:
+  EV-5:
+    # evidence-statistics, major: The clinical narrative gives weight and height with standard deviation scores but no head circumference or clinical basis for microcephaly. Readers cannot assess this title feature or its contribution to the match with the described syndrome in a child with marked growth restriction.
+    # defence: not answered. Drafted evidence: The title, Abstract and Discussion identify microcephaly, but the case history provides neither a head measurement referenced to age and sex nor a clinical basis for the designation. The expanded evaluation is unavailable. The defender looked in: Title and Abstract (1–19); Background (23); Clinical Methods (29); Clinical Data and Figure 1 legend (59–61); Discussion (84–98) including Table 2; Clinical Data S1 listing (118); figures/index.md.
+    verdict:
+    triage:
+  EV-6:
+    # evidence-statistics, major: Table 2 links findings to other synthetases. In this child, the timing of hypoglycemia and lipid abnormalities relative to poor nutrition, liver disease and hypothyroidism could affect whether they represent distinct additions to the CARS1 phenotype.
+    # defence: partly answered. Drafted evidence: Partly answered: Clinical Data dates hypoglycemia and tube feeding, records L‐thyroxin treatment at four years and nine months and reports normal transaminases at seven. The Discussion acknowledges unexplained differences from earlier cases. Answering text: “At 3 months, he had not gained any weight and was diagnosed with failure to thrive, hypoglycemia, hepatomegaly, and elevated transaminases, and nasogastric tube feedings were initiated from ages 1 through 3 years.” (Results, Clinical Data (line 59)). Open part: The onset and course of dyslipidemia relative to nutrition, liver disease and thyroid treatment remain unclear. The expansion claim does not distinguish candidate associations from secondary effects, including hypoglycemia during early illness.
+    verdict:
+    triage:
+    concern: The onset and course of dyslipidemia relative to nutrition, liver disease and thyroid treatment remain unclear. The expansion claim does not distinguish candidate associations from secondary effects, including hypoglycemia during early illness.  # the open part, offered as the narrowed concern
+  EV-7:
+    # evidence-statistics, optional: The same paragraph describes brittle hair in AARS1- and MARS1-associated trichothiodystrophy. The proposed uniqueness conflicts with the authors’ own comparison and could mislead readers using hair findings in differential diagnosis.
+    # defence: not answered. Drafted evidence: The authors explicitly describe brittle hair in AARS1 and MARS1 trichothiodystrophy and then call it unique to CARS1. Neither the case description nor the photograph caption defines a distinguishing hair abnormality. The defender looked in: Results, Clinical Data and Figure 1B legend (59–61); Discussion (84–86); Table 2 (88–96); References 4 and 12 (125, 133); figures/index.md.
+    verdict:
+    triage:
+  EV-8:
+    # evidence-statistics, optional: The evidence for the newly described p.Arg370Trp includes rarity, parental segregation and impaired yeast rescue, but the basis for assigning the categorical label pathogenic is unclear. The fibroblast result cannot independently establish the functional effect of that allele.
+    # defence: partly answered. Drafted evidence: Partly answered: The Abstract uses pathogenic collectively without declaring a formal classification scheme. Beyond rarity, segregation and yeast rescue, the Results give allele-specific conservation and domain evidence. Answering text: “The p.Arg341 residue is conserved among all analyzed species, and the p.Arg370 residue is conserved among human, mouse, and zebrafish (Figure 1C). Both variants fall within the catalytic domain of the CARS1 protein (Figure 1D).” (Results, Variant Data (line 65)). Open part: The manuscript does not explain how the evidence for each allele warrants the categorical wording, particularly for p.Arg370Trp. The combined fibroblast measurement cannot isolate that allele’s effect.
+    verdict:
+    triage:
+    concern: The manuscript does not explain how the evidence for each allele warrants the categorical wording, particularly for p.Arg370Trp. The combined fibroblast measurement cannot isolate that allele’s effect.  # the open part, offered as the narrowed concern
+  EV-9:
+    # evidence-statistics, optional: The frequencies agree with the counts, but the allele denominators differ more than twofold. The supplied table lacks the notes for its superscripts, leaving the coding transcript and gnomAD release and subset unresolved, so the exact rarity evidence cannot be regenerated.
+    # defence: not answered. Drafted evidence: The frequencies round correctly, but the table supplies no notes for a–c. NP_001742.1 identifies the human protein used for alignment, leaving the coding transcript, genomic identifiers, gnomAD release, subset and reason for the different denominators unresolved. The defender looked in: Methods, Exome Sequencing through Multiple‐Species Alignment (33–41); Figure 1 legend (61); Results, Variant Data and Table 1 (65–72); Supporting information (112–118); Reference 9 (130).
+    verdict:
+    triage:
+  SK-1:
+    # skeptic, major: Table 2 compares findings with other synthetase disorders without showing which features were assessed and absent in the earlier CARS1 cases, and the Discussion already counts liver dysfunction as shared. Hypoglycemia and hypoalbuminemia could accompany the severe feeding and liver illness, and hypothyroidism could be coincident even if the core genetic diagnosis is correct.
+    # defence: partly answered. Drafted evidence: Partly answered: The Discussion separates several recurrent findings from other observations and acknowledges uncertainty. Clinical Data places hypoglycemia alongside poor weight gain and liver abnormalities at three months. Answering text: “Additionally, the proband presents with other phenotypes described in *CARS1* patients, including developmental delay, failure to thrive, seizures, and liver dysfunction (Kuo et al. 2019). Other phenotypes observed in this case, while not previously observed in *CARS1* patients, have been observed in patients with biallelic variants in other tRNA synthetases (Table 2). It is currently unclear what leads to differential phenotypes between the proband and previously reported cases of *CARS1*‐associated disease.” (Discussion, paragraph 2 (line 86)). Open part: Table 2 does not distinguish absent from unreported findings in earlier CARS1 cases. The clinical expansion claim leaves unresolved whether hypoglycemia and hypoalbuminemia were secondary to illness or nutrition and whether hypothyroidism was coincidental.
+    verdict:
+    triage:
+    concern: Table 2 does not distinguish absent from unreported findings in earlier CARS1 cases. The clinical expansion claim leaves unresolved whether hypoglycemia and hypoalbuminemia were secondary to illness or nutrition and whether hypothyroidism was coincidental.  # the open part, offered as the narrowed concern
+  SK-2:
+    # skeptic, uncertain: The available clinical narrative gives severe weight and height deficits but no head circumference or age-adjusted value to substantiate microcephaly, a key point of overlap with the original syndrome. It documents gait and reflex findings but gives no dated examination documenting low tone.
+    # defence: not answered. Drafted evidence: The dated examination describes gait and Babinski responses, and the later assessment mentions reflexes without documenting muscle tone. Neither an age-referenced head circumference nor a dated finding of hypotonia appears in the supplied material. The defender looked in: Title and Abstract (1–19); Background (23); Clinical Methods (29); Clinical Data and Figure 1 legend (59–61); Discussion (84–98) including Table 2; Clinical Data S1 listing (118); figures/index.md.
+    verdict:
+    triage:
+  SK-3:
+    # skeptic, major: This is the sentence most vulnerable to rejection because it drops the Results qualification ‘in this model’. Even with two constructs and wild-type rescue, no visible growth could reflect residual activity below the rescue threshold or poor expression in yeast, and the nonsignificant fibroblast comparison measures both alleles together.
+    # defence: partly answered. Drafted evidence: Partly answered: The Results state the two rescue phenotypes in yeast. The Discussion reports the nonsignificant fibroblast comparison and explicitly leaves aminoacylation unresolved. Answering text: “The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019). The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B), indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model.” (Results, Functional Data, paragraph 2 (line 78)). Open part: The Discussion drops the model restriction and the Abstract retains complete loss wording. Neither undetectable growth nor the mixed lysate excludes residual catalysis or poor yeast expression without allele-specific activity, abundance controls and a detection limit.
+    verdict:
+    triage:
+    concern: The Discussion drops the model restriction and the Abstract retains complete loss wording. Neither undetectable growth nor the mixed lysate excludes residual catalysis or poor yeast expression without allele-specific activity, abundance controls and a detection limit.  # the open part, offered as the narrowed concern
+  SK-4:
+    # skeptic, major: With two to four colonies per experiment, three transformations and shared wild-type normalization, it is unclear which independent values entered the tests or whether plate effects were separated from genotype. Methods specify two constructs per variant but the legend distinguishes two only for p.Arg370Trp, so the reader cannot reconstruct the grouping or exclude inflated precision from counting related spots independently.
+    # defence: not answered. Drafted evidence: The Methods give colony ranges and construct counts, but the legend separates only the p.Arg370Trp constructs. No control assignments, per-transformation contrasts or independent test units establish how the analysis handled shared plates and related spots. The defender looked in: Methods, Yeast Complementation Assays and Yeast Spot Quantification (49–53); Results, Functional Data (78); Figure 2A–B legend (80) and figures/index.md; Supporting information (112–118).
+    verdict:
+    triage:
+  SK-5:
+    # skeptic, major: The same paragraph explicitly describes brittle hair in AARS1- and MARS1-associated trichothiodystrophy. The asserted uniqueness would mislead readers using hair findings to distinguish these disorders.
+    # defence: not answered. Drafted evidence: Discussion paragraph 2 explicitly calls brittle hair recurrent in CARS1 and shared with two other disorders. Its final sentence leaves that contradiction unresolved, with no comparative evidence for a narrower feature. The defender looked in: Results, Clinical Data and Figure 1B legend (59–61); Discussion (84–86); Table 2 (88–96); References 4 and 12 (125, 133); figures/index.md.
+    verdict:
+    triage:
+  SK-6:
+    # skeptic, optional: The manuscript identifies one antecedent, which does not establish an exhaustive publication order. The Background identifies the affected population and the case but leaves the clinical uncertainty and what testing the additional allele would resolve implicit.
+    # defence: partly answered. Drafted evidence: Partly answered: The Results distinguish the prior partial rescue from the finding for p.Arg370Trp. The Abstract and Methods give the functional aim, while the Background ends with the case description. Answering text: “The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019). The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B), indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model.” (Results, Functional Data, paragraph 2 (line 78)). Open part: The Background leaves the clinical question implicit. The manuscript provides no dated literature assessment establishing either exact publication order or the absence of an earlier report of p.Arg370Trp.
+    verdict:
+    triage:
+    concern: The Background leaves the clinical question implicit. The manuscript provides no dated literature assessment establishing either exact publication order or the absence of an earlier report of p.Arg370Trp.  # the open part, offered as the narrowed concern
+  SK-7:
+    # skeptic, uncertain: A decrease of 37% and activity of 37% of control imply very different residual activities. The parallel GARS1 value is explicitly relative to control, but the CARS1 denominator and spread cannot be checked from the supplied S1 caption, and the Discussion acknowledges a nonsignificant difference.
+    # defence: partly answered. Drafted evidence: Partly answered: The Discussion reports the nonsignificant comparison separately from the estimate. The Figure S1 caption gives no numbers. Answering text: “Although enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates, the average enzyme activity was decreased in patient fibroblasts compared to controls.” (Discussion, paragraph 1 (line 84)). Open part: The meaning and denominator of 37% remain ambiguous. Missing paired measurements, preparation counts, dispersion and a common scale with Kuo et al. prevent assessment of the quantitative comparison.
+    verdict:
+    triage:
+    concern: The meaning and denominator of 37% remain ambiguous. Missing paired measurements, preparation counts, dispersion and a common scale with Kuo et al. prevent assessment of the quantitative comparison.  # the open part, offered as the narrowed concern
+  SK-8:
+    # skeptic, optional: The stated 25 mol/L KCl implies about 1.86 kg KCl per litre of final reaction, an implausible aqueous buffer composition. The magnesium salt is also written as MgCl, leaving the actual reaction composition uncertain.
+    # defence: not answered. Drafted evidence: The only recipe places 25 mol/L KCl and 12 mmol/L MgCl in the reaction buffer. No alternative formulation or stock-to-final dilution resolves either entry. The defender looked in: Methods, Enzyme Analysis (45); Results, Functional Data (76); Discussion (84); Supporting information, Figure S1 (114) and figures/index.md.
+    verdict:
+    triage:
+  FP-1:
+    # practitioner, major: Failure to rescue ΔCRS1 can reflect residual activity below the growth threshold or poor expression in yeast. The Results qualify this by model, but the Discussion repeats the complete loss claim even though fibroblast lysates contain products of both alleles and the authors explicitly acknowledge unresolved aminoacylation.
+    # defence: partly answered. Drafted evidence: Partly answered: The Abstract attributes its finding to yeast complementation and the Results qualify it by model. The Discussion explicitly leaves aminoacylation unresolved. Answering text: “Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation.” (Discussion, paragraph 1 (line 84)). Open part: The complete loss claim does not distinguish undetectable rescue from absent catalytic function. Yeast protein abundance and allele-specific activity with a defined detection limit are unreported.
+    verdict:
+    triage:
+    concern: The complete loss claim does not distinguish undetectable rescue from absent catalytic function. Yeast protein abundance and allele-specific activity with a defined detection limit are unreported.  # the open part, offered as the narrowed concern
+  FP-2:
+    # practitioner, major: Cysteine has three carbons, so the four-carbon isotope label repeated for both substrate and released analyte cannot identify the stated molecule. This leaves the identity of the LC–MS/MS signal assigned to CARS1 unresolved.
+    # defence: not answered. Drafted evidence: The same four-carbon notation appears for the substrate and the released cysteine. The separate glycine standard supplies no correction, and the manuscript gives no monitored transition to verify the cysteine signal. The defender looked in: Methods, Enzyme Analysis (45); Results, Functional Data (76); Discussion (84); Supporting information, Figure S1 (114) and figures/index.md.
+    verdict:
+    triage:
+  FP-3:
+    # practitioner, major: The stated 25 mol/L KCl is physically implausible in aqueous reaction buffer, and MgCl leaves the magnesium salt unclear. Ionic conditions affect the charging reaction and the stated recipe cannot be reproduced.
+    # defence: not answered. Drafted evidence: No other passage confirms the final potassium chloride concentration or magnesium salt formula. The supplied text gives no basis for replacing mol/L with mmol/L. The defender looked in: Methods, Enzyme Analysis (45); Results, Functional Data (76); Discussion (84); Supporting information, Figure S1 (114) and figures/index.md.
+    verdict:
+    triage:
+  FP-4:
+    # practitioner, major: With one control line and acknowledged scatter, it is unclear whether 80% is within assay variation or reflects a general reduction in lysate activity. The text also leaves open whether 37% is residual activity or a decrease and whether GARS1 was used in computing it.
+    # defence: partly answered. Drafted evidence: Partly answered: The authors identify the internal control and acknowledge a nonsignificant CARS1 comparison in the Discussion. Only GARS1 is expressly given as a percentage of control. Answering text: “Aminoacylation activity of CARS1 was assayed in fibroblast lysates of the patient and a control cell line. In addition, GARS1 activity was simultaneously measured as an internal control.” (Methods, Enzyme Analysis (line 45)). Open part: Without paired rates by independent lysate, protein and time units, dispersion and the percentage calculation, it remains unclear whether 80% reflects ordinary variation, whether GARS1 entered the calculation, and whether 37% denotes residual activity or a decrease comparable to prior cases.
+    verdict:
+    triage:
+    concern: Without paired rates by independent lysate, protein and time units, dispersion and the percentage calculation, it remains unclear whether 80% reflects ordinary variation, whether GARS1 entered the calculation, and whether 37% denotes residual activity or a decrease comparable to prior cases.  # the open part, offered as the narrowed concern
+  FP-5:
+    # practitioner, major: Equal volumes of concentrated saturated cultures need not deliver equal viable inocula. Selection for both plasmids establishes initial transformant recovery, but without a matched viability check, poor input could mimic absent rescue on 5‐FOA even for two constructs.
+    # defence: not answered. Drafted evidence: Selection for both plasmids, saturation and fixed spotting volumes document preparation. The described dilutions are on selective plates, and neither viable counts nor matched permissive spots establish equivalent starting viability or resolve its effect on rescue. The defender looked in: Methods, Yeast Complementation Assays and Yeast Spot Quantification (49–53); Results, Functional Data (78); Figure 2A–B legend (80) and figures/index.md; Supporting information (112–118).
+    verdict:
+    triage:
+  FP-6:
+    # practitioner, major: The Methods describe two constructs per variant and two to four colonies per experiment, while the legend distinguishes two constructs only for Arg370Trp. It is unclear what entered the ANOVA or how spots sharing a transformation and wild-type denominator were handled, so the very small adjusted probabilities cannot be assessed.
+    # defence: not answered. Drafted evidence: The legend names three transformations and separates only the p.Arg370Trp constructs. Neither the day 3 description nor the averaging statement maps colonies and controls to independent ANOVA observations. The defender looked in: Methods, Yeast Complementation Assays and Yeast Spot Quantification (49–53); Results, Functional Data (78); Figure 2A–B legend (80) and figures/index.md; Supporting information (112–118).
+    verdict:
+    triage:
+  FP-7:
+    # practitioner, major: If the empty spot includes plate background, subtracting both raw terms counts background twice and can push weak signals below zero. The transformation of the wild-type denominator is also unclear, which affects the estimated degree of rescue.
+    # defence: not answered. Drafted evidence: The ImageJ correction and four background samples are described, but no formula or raw values show how the empty-vector term and wild-type denominator were corrected. Double subtraction remains possible and unconfirmed. The defender looked in: Methods, Yeast Complementation Assays and Yeast Spot Quantification (49–53); Results, Functional Data (78); Figure 2A–B legend (80) and figures/index.md; Supporting information (112–118).
+    verdict:
+    triage:
+  FP-8:
+    # practitioner, major: This contradicts the same paragraph's recognition of brittle hair in AARS1 and MARS1 trichothiodystrophy. Botta et al. (10.1093/hmg/ddab123) identify both disorders in a syndrome characterized by sulfur-deficient brittle hair, so brittleness alone does not distinguish CARS1.
+    # defence: not answered. Drafted evidence: The manuscript itself describes the shared finding, then asserts uniqueness without defining a distinct phenotype in this child. Reference 4 supplies a title and citation only, so the sulfur-deficiency detail cannot be checked here. The defender looked in: Results, Clinical Data and Figure 1B legend (59–61); Discussion (84–86); Table 2 (88–96); References 4 and 12 (125, 133); figures/index.md.
+    verdict:
+    triage:
+  FP-9:
+    # practitioner, uncertain: Microcephaly is a title feature linking the child to earlier cases, yet the available growth measurements give weight and length or height without head circumference. With height at −4.49 SDS, the head measurement matters for interpreting the pattern of growth restriction.
+    # defence: not answered. Drafted evidence: The birth measurements and seven-year scores cover weight and stature only. The supplied text gives no head circumference, age-specific percentile or SDS, and Clinical Data S1 is listed only. The defender looked in: Title and Abstract (1–19); Background (23); Clinical Methods (29); Clinical Data and Figure 1 legend (59–61); Discussion (84–98) including Table 2; Clinical Data S1 listing (118); figures/index.md.
+    verdict:
+    triage:
+  FP-10:
+    # practitioner, optional: The quoted allele counts give the reported rounded frequencies, but both denominators exceed the 282,912 autosomal alleles possible in the 141,456 individuals named in reference 9. The source release and reason for the large site-to-site difference in callable alleles cannot be established from the table.
+    # defence: not answered. Drafted evidence: Both denominators exceed twice the 141,456 individuals in the cited title, although the manuscript never specifies that cohort as the query dataset. Neither the release and build nor the site-specific allele numbers underlying the two searches can be verified from the citation. The defender looked in: Methods, Exome Sequencing through Multiple‐Species Alignment (33–41); Figure 1 legend (61); Results, Variant Data and Table 1 (65–72); Supporting information (112–118); Reference 9 (130).
+    verdict:
+    triage:

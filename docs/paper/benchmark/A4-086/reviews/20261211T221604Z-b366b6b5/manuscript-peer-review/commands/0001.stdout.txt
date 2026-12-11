@@ -1,0 +1,56 @@
+{
+  "seats": [
+    {
+      "seat": "evidence-statistics",
+      "workspace": "<data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/seats/evidence-statistics",
+      "brief": "<data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/briefs/evidence-statistics.md",
+      "modules": [
+        "genomics",
+        "software-and-methods",
+        "human-data-and-clinical"
+      ],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "domain-questions.md"
+      ]
+    },
+    {
+      "seat": "skeptic",
+      "workspace": "<data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/seats/skeptic",
+      "brief": "<data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/briefs/skeptic.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md"
+      ]
+    },
+    {
+      "seat": "practitioner",
+      "workspace": "<data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/seats/practitioner",
+      "brief": "<data>/manuscript-bench/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/briefs/practitioner.md",
+      "modules": [],
+      "files": [
+        "manuscript.md",
+        "figures/index.md",
+        "venue.md",
+        "finding-schema.md",
+        "literature.md"
+      ]
+    }
+  ],
+  "figures": 6,
+  "left_out": {},
+  "warnings": [
+    "Figure 1 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 2 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 3 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 4 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 5 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures.",
+    "Figure 6 of paper.md has no image: its file was not found beside paper.md; give the document at its own place, beside its figures."
+  ]
+}

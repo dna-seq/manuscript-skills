@@ -1,0 +1,352 @@
+intro: 'The paper''s argument mapped as a graph and read for its structure only. 320 nodes, 409 links. Root claims: 15; median
+  depth 5, deepest 12. Each point is a question for the authors, never a verdict: the paper may answer it in words the map
+  did not catch.'
+findings:
+- id: AM-1
+  summary: Every line of evidence for a headline claim passes through one result
+  detail: 'Argument map, single-support, node title: Every line of evidence for this root claim passes through bench; if it
+    falls, the claim has none. It rests on: bench (Abstract): "Our work serves as a comprehensive benchmark of current cfRNA-Seq
+    methodologies".'
+  action: Add an independent line of evidence, or say that the claim rests on that one result.
+  quote: Systematic cross-study assessment of RNA-Seq experimental workflows for plasma cell-free transcriptome profiling
+  category: Claims and evidence
+  section: Title
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-2
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node noise: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction
+    of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness ([Supplem"; centerCell (Results): "For instance,
+    distinct sample clusters in the Chen ([Fig. 4B](#fig4)) and Flomics ([Supplementary fig. 6A](#supp4)) datasets were strongly
+    associated with speci"; codingCalc (Methods): "NP80 (number of genes accounting for 80% of protein-coding reads) values
+    were calculated using the same procedure, after pre-filtering the raw counts matrix to "; and 36 more.'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: Remarkably, this technical noise is so profound that variation within plasma cfRNA samples exceeds that found across
+    a wide range of human tissues
+  category: Claims and evidence
+  section: Abstract
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-3
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node risk: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: both (Results): "both cohorts included non-cancer and cancer phenotypes"; more (Results):
+    "Similar observations apply to the Moufarrej study, which shows differences in microbial fractions between the Site 1
+    (8.6%) and Site 2 (2.4%) batches (p = 2.5e-"; otherV (Results): "Other confounding factors included read length (Block
+    and Roskams-Hieter, score = 0.4) and centrifugation protocol (Ibarra (plasma), score = 1.0), which were pa"; and 2 more.'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: critical pre-analytical factors are often confounded with patient phenotypes, jeopardizing the validity of biomarker
+    discovery efforts
+  category: Claims and evidence
+  section: Abstract
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-4
+  summary: A headline claim has no evidence of the paper's own beneath it
+  detail: 'Argument map, unsupported, node clinical: No path of support leads from this root claim to the paper''s own evidence.'
+  action: Point the claim to the result that shows it, or narrow it to what the paper shows.
+  quote: Implementing such standardization in clinical practice, however, remains a primary challenge
+  category: Claims and evidence
+  section: Discussion
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-5
+  summary: A headline claim has no evidence of the paper's own beneath it
+  detail: 'Argument map, unsupported, node logistics: No path of support leads from this root claim to the paper''s own evidence.'
+  action: Point the claim to the result that shows it, or narrow it to what the paper shows.
+  quote: Logistical constraints often make it difficult to homogenize procedures between healthy and disease cohorts, which
+    can perpetuate the confounding variables identified in our analysis
+  category: Claims and evidence
+  section: Discussion
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-6
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node microRisk: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: both (Results): "both cohorts included non-cancer and cancer phenotypes"; more (Results):
+    "Similar observations apply to the Moufarrej study, which shows differences in microbial fractions between the Site 1
+    (8.6%) and Site 2 (2.4%) batches (p = 2.5e-"; otherV (Results): "Other confounding factors included read length (Block
+    and Roskams-Hieter, score = 0.4) and centrifugation protocol (Ibarra (plasma), score = 1.0), which were pa"; and 2 more.'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: this susceptibility to microbial contamination can confound studies that aim to link microbial signatures to specific
+    phenotypes
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-7
+  summary: 4 causal claims under one headline claim rest on observation only
+  detail: 'Argument map, causal-from-observation, nodes oligo, suscept, spinEffect, humanbias under bench ("Our work serves
+    as a comprehensive benchmark of current cfRNA-Seq methodologies"): A causal claim whose evidence all observes, and none
+    manipulates, the factor it names. The claims: oligo (Results): "For WRO, oligo-dT priming is genuinely RNA-selective:
+    only polyadenylated molecules are reverse-transcribed, excluding g"; suscept (Discussion): "We demonstrate that the low
+    concentration and highly degraded nature of cfRNA makes it particularly susceptible to conta"; spinEffect (Results): "Similarly,
+    differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collectio"; humanbias
+    (Discussion): "human gDNA contamination of cfRNA creates strong biases in human gene expression quantification".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: 'For WRO, oligo-dT priming is genuinely RNA-selective: only polyadenylated molecules are reverse-transcribed, excluding
+    gDNA at the priming step'
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-8
+  summary: 9 causal claims under one headline claim rest on observation only
+  detail: 'Argument map, causal-from-observation, nodes digest, biotypes, random, dominance, false, require, randomize, dnase,
+    deplete under guide ("provides evidence-based guidelines to improve experimental design"): A causal claim whose evidence
+    all observes, and none manipulates, the factor it names. The claims: digest (Results): "The low gDNA content of EB samples
+    is therefore attributable to the DNAse treatment step rather than an intrinsic proper"; biotypes (Results): "This analysis
+    revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology, particularl"; random (Results):
+    "The high srpRNA fraction observed in the ENCODE bulk tissue data (mean: 48.32 +/- 22.99%) is explained by its reliance
+    o"; dominance (Results): "These results indicate that the reduced LD in whole-transcriptome datasets is a direct consequence
+    of the overwhelming a"; false (Results): "genuine human fragments are mistakenly removed during the filtering process";
+    require (Results): "we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for
+    cfRNA-Seq studies invo"; randomize (Results): "When uniform processing is not feasible, experimental design must incorporate
+    randomization of samples across variables "; dnase (Results): "Rigorous DNase treatment, not the choice of enrichment
+    chemistry *per se*, is the determinant of a gDNA-free library."; deplete (Results): "To correct for typical low library
+    diversity of WRR methods, affinity-based depletion of abundant, presumably uninformat".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic
+    property of the exome capture chemistry
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-9
+  summary: A claim rests only on cited work or stated assumptions
+  detail: 'Argument map, citation-only, node compareMetrics: Everything under this claim is other work or a stated assumption;
+    the paper shows none of it. It rests on: definition (Results): "A higher NG80 value indicates greater LD, reflecting a
+    more even capture of the cfRNA profile without domination by a few highly abundant transcripts.".'
+  action: Add the paper's own result for it, or word it as resting on the cited work.
+  quote: 'NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually
+    intuitive representation of transcriptomic complexity'
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-10
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node driver: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction
+    of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness ([Supplem"; codingCalc (Methods): "NP80 (number
+    of genes accounting for 80% of protein-coding reads) values were calculated using the same procedure, after pre-filtering
+    the raw counts matrix to "; dirty (Results): "In contrast, gDNA-contaminated datasets (Block, Sun) displayed high NG80
+    values (11,545 +/- 5,497 and 4,429 +/- 2,766, respectively)."; and 13 more.'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library
+    preparation strategy
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-11
+  summary: A general claim rests on evidence from one system
+  detail: 'Argument map, general-from-one-system, node blood: A general claim whose evidence comes from one system (gdna-free
+    cfrna). It rests on: six (Results): "These six MCTs contributed, on average, 69.28% of the cell-free transcriptome"; two
+    (Results): "erythrocytes and platelets being the two most abundant cell types across all samples (56.62 +/- 16.89%, average
+    fraction +/- SD)"; union (Methods): "This global MCT list consisted of platelets, monocytes, erythrocytes, B cells, macrophages
+    and neutrophils, and was kept for further analysis.".'
+  action: Narrow the claim to the system tested, or add a second system.
+  quote: Across all studies, the cfRNA landscape was dominated by only six major cell types (MCTs, see Methods) (platelets,
+    monocytes, erythrocytes, B cells, macrophages and neutrophils), all of them hematopoietic, consistent with previous findings^[5],[39
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-12
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node challenge: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction
+    of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness ([Supplem"; centerCell (Results): "For instance,
+    distinct sample clusters in the Chen ([Fig. 4B](#fig4)) and Flomics ([Supplementary fig. 6A](#supp4)) datasets were strongly
+    associated with speci"; codingCalc (Methods): "NP80 (number of genes accounting for 80% of protein-coding reads) values
+    were calculated using the same procedure, after pre-filtering the raw counts matrix to "; and 36 more.'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: This profound heterogeneity, which we show can create more variation than that observed across 29 distinct human
+    tissues, represents a critical challenge to the reproducibility and clinical application of cfRNA-based diagnostics
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-13
+  summary: A strongly worded claim rests on hedged findings
+  detail: 'Argument map, stronger-than-support, node stable: Strongly worded, while every claim supporting it is hedged. It
+    rests on: cross (Results): "suggesting that microbial reads do not cross-map to the human genome to skew human gene abundance
+    profiles".'
+  action: Match the claim's wording to the hedged findings beneath it.
+  quote: confirming that microbial sequences do not skew human gene quantification
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-14
+  summary: A claim rests only on cited work or stated assumptions
+  detail: 'Argument map, citation-only, node insilico: Everything under this claim is other work or a stated assumption; the
+    paper shows none of it. It rests on: discard (Results): "This approach not only leads to a considerable loss of sequence
+    data, but also systematically discards all genuine single-exon genes from downstream analyses."; previous (Results): "a
+    strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^".'
+  action: Add the paper's own result for it, or word it as resting on the cited work.
+  quote: The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^,
+    is often impractical
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-15
+  summary: A claim rests only on cited work or stated assumptions
+  detail: 'Argument map, citation-only, node tailproblem: Everything under this claim is other work or a stated assumption;
+    the paper shows none of it. It rests on: frag (Introduction): "A primary hurdle is the biochemical instability of RNA
+    in solution, which leads to exceedingly low concentrations of cfRNA in plasma, combined with high levels "; poly (Results):
+    "only polyadenylated molecules are reverse-transcribed".'
+  action: Add the paper's own result for it, or word it as resting on the cited work.
+  quote: This latter approach is generally considered unsuitable for cfRNA, as the high degree of RNA degradation means most
+    fragments lack the polyA tail required by this technique
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-16
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node future: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction
+    of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness ([Supplem"; centerCell (Results): "For instance,
+    distinct sample clusters in the Chen ([Fig. 4B](#fig4)) and Flomics ([Supplementary fig. 6A](#supp4)) datasets were strongly
+    associated with speci"; codingCalc (Methods): "NP80 (number of genes accounting for 80% of protein-coding reads) values
+    were calculated using the same procedure, after pre-filtering the raw counts matrix to "; and 40 more.'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: Their influence can be minimized both prospectively, through the use of optimal, consistent experimental conditions
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-17
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node retro: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction
+    of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness ([Supplem"; cleanlist (Results): "The studies
+    meeting these criteria (at both the dataset and batch level) were Chalasani, Chen, Decruyenaere, Flomics, Ibarra, Moufarrej,
+    Reggiardo, Roskams-Hiet"; wei (Results): "cfDNA samples from the Wei study consistently exhibited near-zero FSR (0.08
+    +/- 0.01%, median +/- SD)".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: retrospectively, by applying computational data quality filters
+  category: Claims and evidence
+  section: Discussion
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-18
+  summary: A causal claim rests on observation only; nothing manipulated the factor
+  detail: 'Argument map, causal-from-observation, node prepRisk: A causal claim whose evidence all observes, and none manipulates,
+    the factor it names. It rests on: centerCell (Results): "For instance, distinct sample clusters in the Chen ([Fig. 4B](#fig4))
+    and Flomics ([Supplementary fig. 6A](#supp4)) datasets were strongly associated with speci"; red (Results): "the two Reggiardo
+    batches exhibited high-erythrocyte signatures"; spinobs (Results): "differences in centrifugation protocols (double vs
+    single centrifugation) between the two Moufarrej collection sites led to a significant disparity in the contr".'
+  action: Word the claim as an association, or add the experiment that changes the factor.
+  quote: its composition can be biased by experimental factors leading to cellular RNA contamination
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-19
+  summary: 3 claims under one headline claim face points the paper leaves unanswered
+  detail: 'Argument map, unanswered-attack, nodes path, retro, only under path ("By highlighting the dominance of controllable
+    technical factors, we offer a path towards more robust and reproducible cf"): The paper states this against the claim
+    and does not answer it: clinical (Discussion): "Implementing such standardization in clinical practice, however, remains
+    a primary challenge.". The claims: path (Abstract): "By highlighting the dominance of controllable technical factors,
+    we offer a path towards more robust and reproducible cf"; retro (Discussion): "retrospectively, by applying computational
+    data quality filters"; only (Discussion): "these results suggest that experimental standardization is the only reliable
+    path to robust cfRNA biomarker discovery".'
+  action: Answer the point where the paper raises it, or narrow the claim it weighs against.
+  quote: By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible
+    cfRNA research
+  category: Claims and evidence
+  section: Abstract
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-20
+  summary: The paper raises a point against its own claim and leaves it unanswered
+  detail: 'Argument map, unanswered-attack, node conf: The paper states this against the claim and does not answer it: missing
+    (Results): "Importantly, assessing the full impact of these variables was hindered by the lack of metadata reporting.".'
+  action: Answer the point where the paper raises it, or narrow the claim it weighs against.
+  quote: we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes
+  category: Claims and evidence
+  section: Abstract
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-21
+  summary: The paper raises a point against its own claim and leaves it unanswered
+  detail: 'Argument map, unanswered-attack, node contam: The paper states this against the claim and does not answer it: relative
+    (Results): "artificially inflating the relative abundance of more stable contaminants like human gDNA and microbial sequences".'
+  action: Answer the point where the paper raises it, or narrow the claim it weighs against.
+  quote: This disparity strongly suggests varying contamination levels during experimental procedures
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-22
+  summary: The paper raises a point against its own claim and leaves it unanswered
+  detail: 'Argument map, unanswered-attack, node zbatch: The paper states this against the claim and does not answer it: bio
+    (Results): "we cannot conclusively rule out a genuine biological signal without orthogonal validation".'
+  action: Answer the point where the paper raises it, or narrow the claim it weighs against.
+  quote: the magnitude of this difference in platelet RNA representation raises the strong possibility of a technical batch
+    effect
+  category: Claims and evidence
+  section: Results
+  severity: minor
+  stage: writing
+  confidence: candidate
+  decision: false
+- id: AM-23
+  summary: Stated parts do not add up to their stated total
+  detail: 'Argument map, arithmetic, node pca: ''pca combined'' is given as 68.35 %, but its parts 42.89 % + 22.46 % add up
+    to 65.35. It rests on: p1 (Results): "42.89% for PC1"; p2 (Results): "and 22.46% for PC2".'
+  action: Correct the total or the parts, or say why they do not add up.
+  quote: PCA revealed that the first two components (PC) captured 68.35% of the total variation
+  category: Claims and evidence
+  section: Results
+  severity: major
+  stage: writing
+  confidence: candidate
+  decision: false

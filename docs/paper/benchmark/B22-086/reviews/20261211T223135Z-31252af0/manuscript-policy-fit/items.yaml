@@ -1,0 +1,37 @@
+findings:
+- id: PF-1
+  severity: major
+  section: Consent
+  summary: The scope of parental consent is unclear.
+  quote: "Informed consent was obtained from the proband's parents."
+  detail: Clinical Methods and Consent repeat this sentence. It leaves open whether permission covered publication of the child’s case, genetic findings, supplementary history and the photograph described in Figure 1B. Permission for testing alone would leave publication unresolved.
+  action: Check what the parents authorized, including image publication and whether assent was applicable. Describe only documented permissions and withhold material outside their scope pending clarification.
+- id: PF-2
+  severity: major
+  section: Variant Data
+  summary: The pedigree discloses information about relatives.
+  quote: "The proband's brother, who has cryptorchidism and refractory eye anomalies, has not yet undergone genetic analysis (Figure 1A)."
+  detail: Variant Data discloses the brother’s history and both parents’ genotypes. The rare variant pair, ancestry, month of follow-up and photograph may together identify a family even without names. Permission on behalf of the proband leaves relatives’ disclosures unresolved.
+  action: Confirm the scope of permission for each relative. Retain the segregation evidence where authorized, omit incidental sibling details unless clinically necessary and covered, and review the image, dates and supplement together for identifying details.
+- id: PF-3
+  severity: major
+  section: Enzyme Analysis
+  summary: The institutional basis for sample use is unstated.
+  quote: "Aminoacylation activity of CARS1 was assayed in fibroblast lysates of the patient and a control cell line."
+  detail: Enzyme Analysis adds patient cells and a control line to clinical assessment and family blood testing. Methods gives no provenance for the control or institutional determination covering the different activities. Local review may depend on whether samples were collected for research, reused from care or obtained under separate terms.
+  action: Establish sample provenance, permitted uses and the responsible institutions’ existing determinations. Report the applicable review, exemption or other basis accurately. A consent waiver would answer a different question.
+- id: PF-4
+  severity: minor
+  stage: final
+  section: Supporting information
+  summary: The scope of data sharing remains open.
+  quote: "Expanded clinical evaluation of the proband."
+  detail: Supporting information names further clinical material without explaining which data will be released. Permission to publish selected observations need not extend to distributing sequence files or records.
+  action: Align the final supplement and access statement with documented permissions. Specify any restrictions and an access route only if one exists.
+not_checked:
+- check: Molecular Genetics & Genomic Medicine Clinical Report requirements
+  why: No matching journal entry was found in the bundled catalogue on 11 December 2026. Blind review excluded live policy pages.
+  leaves_open: exact required wording, forms and exceptions.
+- check: Underlying authorizations and actual image content
+  why: The supplied file contains only manuscript statements and captions.
+  leaves_open: coverage and identifiability. No breach or missing approval can be inferred.

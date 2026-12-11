@@ -1,0 +1,94 @@
+{
+  "run": "20261211T221604Z-b366b6b5",
+  "plugin": {
+    "version": "0.86.0",
+    "commit": "dbd164b592605a60a2440cb3f2a1fec5ae0fc226"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "stage_time",
+      "where": "manuscript-argument-map",
+      "evidence": "6.8 minutes, status completed",
+      "skill": "manuscript-argument-map",
+      "minutes": 6.8
+    },
+    {
+      "id": "G2",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "7.2 minutes, status partial",
+      "skill": "manuscript-integrity-check",
+      "minutes": 7.2
+    },
+    {
+      "id": "G3",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "The headline count differs from the total library count — dismissed: The Introduction distinguishes 2,166 study samples plus 90 DNA and 100 tissue controls, which sum to 2,356. The unresolved issue is the earlier exclusion flow.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G4",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "Material available only on request — dismissed: Methods explicitly name the European Genome-phenome Archive. Controlled access can be appropriate.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G5",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "11.9 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 11.9
+    },
+    {
+      "id": "G6",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/adjudication.2.log",
+      "evidence": "built again beside adjudication.log",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G7",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/decisions.1.yaml",
+      "evidence": "built again beside decisions.yaml",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G8",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/final-check.2.json",
+      "evidence": "built again beside final-check.json",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G9",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/final-check.2.log",
+      "evidence": "built again beside final-check.log",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G10",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/final-check.2.md",
+      "evidence": "built again beside final-check.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G11",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/link-decisions.py",
+      "evidence": "25 lines in the run folder"
+    },
+    {
+      "id": "G12",
+      "kind": "log_line",
+      "where": "run-log.md:31",
+      "evidence": "number_check exit 1 for constants and counts, availability exit 1 for protected data requested through authors (false alarm, EGA specified). Early cat designs.txt raced its writer, read once complete. nl | head broken pipe and long display cutoffs, read missing passages in slices. Checked guidelines"
+    }
+  ]
+}

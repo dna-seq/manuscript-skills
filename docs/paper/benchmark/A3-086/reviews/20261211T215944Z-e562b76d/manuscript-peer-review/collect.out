@@ -1,0 +1,21 @@
+Installed 19 packages in 451ms
+{
+  "output": "<data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-peer-review/inventory/combined.json",
+  "counts": {
+    "confirmed_findings": 23,
+    "addressed_findings": 0,
+    "open_findings": 23,
+    "resolution_unknown": 0,
+    "candidate_findings": 11,
+    "dismissed_flags": 19,
+    "applied_edits": 0,
+    "proposed_edits": 0
+  },
+  "signals": 114,
+  "benchmark": null,
+  "todo": {
+    "file": "paper.todo.json",
+    "marks": 0,
+    "restated": []
+  }
+}

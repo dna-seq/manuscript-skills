@@ -1,0 +1,1 @@
+Created `argument.yaml` in the workspace with 320 nodes and 409 links, using only the supplied files. Preserved the paper’s reported numerical discrepancies and caveats. Checks are left to the coordinator.

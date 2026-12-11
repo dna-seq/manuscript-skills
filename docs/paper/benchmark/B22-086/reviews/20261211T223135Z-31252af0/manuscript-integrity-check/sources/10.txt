@@ -1,0 +1,19 @@
+10.1111/cge.13614
+Abstract
+                  
+                    Pathogenic variants in genes encoding aminoacyl‐tRNA synthetases cause numerous disorders characterized by involvement of neurons, muscles, lungs and liver. Recently, biallelic
+                    FARSB
+                    defects have been shown to cause severe growth restriction with combined brain, liver and lung involvement (Rajab interstitial lung disease [ILD] with brain calcifications). Herein, for the first time, we present a patient with similar condition associated with biallelic mutations in
+                    FARSA
+                    (NM_004461.3: c.766T&gt;C:p.Phe256Leu and c.1230C&gt;A:p.Asn410Lys). Both detected
+                    FARSA
+                    variants are ultrarare and predicted to be damaging by
+                    in silico
+                    programs. Furthermore, they are both located in the active site of phenylalanyl‐tRNA synthetase (PheRS) with Asn410Lys directly affecting a residue forming the wall of the phenylalanine‐binding pocket. Clinical features shared between our patient and the
+                    FARSB
+                    syndrome include ILD with cholesterol pneumonitis, growth delay, hypotonia, brain calcifications with cysts and liver dysfunction. Our findings indicate that a disease similar to a syndrome associated with
+                    FARSB
+                    defects can also be caused by biallelic
+                    FARSA
+                    mutations. These findings are consistent with molecular structure of PheRS which is a tetramer including both FARSA and FARSB proteins.
+                  

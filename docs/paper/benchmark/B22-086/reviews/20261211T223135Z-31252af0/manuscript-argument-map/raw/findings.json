@@ -1,0 +1,196 @@
+{
+  "skill": "manuscript-argument-map",
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "expands the allelic and phenotypic heterogeneity of *CARS1*‐associated disease",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node Expansion: Every line of evidence for this root claim passes through Broad; if it falls, the claim has none. It rests on: Broad (Discussion): \"This study expands both the clinical and genotypic heterogeneity of *CARS1*‐associated disease.\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-2",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "the brittle hair phenotype currently remains unique to *CARS1* patients",
+      "summary": "A comparison whose evidence measured only one side",
+      "detail": "Argument map, comparison-one-sided, node Unique: The claim compares CARS1 patients, other ARS patients, but no evidence under it measured other ARS patients. It rests on: Hair (Results): \"Photograph showing brittle hair phenotype of the proband.\".",
+      "action": "Show the measurement of the missing group, or narrow the comparison.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A comparison whose evidence measured only one side"
+        }
+      ]
+    },
+    {
+      "id": "AM-3",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "our data support an expansion of the allelic and phenotypic heterogeneity of *CARS1‐*associated recessive disease",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node Conclusion: Every line of evidence for this root claim passes through Broad; if it falls, the claim has none. It rests on: Broad (Discussion): \"This study expands both the clinical and genotypic heterogeneity of *CARS1*‐associated disease.\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-4",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "supports the hypothesis that a depletion in ARS function leads to the recessive disease phenotypes",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node Mechanism: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: Activity (Results): \"The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%)\"; Anova (Results): \"Quantification of all replicates (one‐way ANOVA *p* < 0.0001)\"; Birth (Results): \"He was born at slightly below average weight and height (2.45 kg, 47 cm, ≤ 5 percentile).\"; and 20 more.",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-5",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node Mean: The paper states this against the claim and does not answer it: Variation (Results): \"there was significant variability in the samples.\"; Significance (Discussion): \"enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to var\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-6",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "the brittle hair phenotype currently remains unique to *CARS1* patients",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node Unique: The paper states this against the claim and does not answer it: SharedHair (Discussion): \"brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-7",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia",
+      "summary": "A headline claim names something the Results never report",
+      "detail": "Argument map, absent-from-results, node Case: The claim names microcephaly, muscular hypotonia, ataxia; the Results section never mentions them.",
+      "action": "Report the finding in the Results, or take it out of the headline claim.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim names something the Results never report"
+        }
+      ]
+    },
+    {
+      "id": "AM-8",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "echocardiography ordered due to previous heart murmur showed membranous ventricular septal defect, which has since closed",
+      "summary": "A statement the paper ties to no claim",
+      "detail": "Argument map, unlinked, node Heart: The paper states this but the map ties it to no claim.",
+      "action": "Tie it to the claim it serves, or cut it.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A statement the paper ties to no claim"
+        }
+      ]
+    },
+    {
+      "id": "AM-9",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "At 1 year of age, he had EEG changes that prompted treatment with levetiracetam until the age of 3",
+      "summary": "A statement the paper ties to no claim",
+      "detail": "Argument map, unlinked, node EarlyEEG: The paper states this but the map ties it to no claim.",
+      "action": "Tie it to the claim it serves, or cut it.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A statement the paper ties to no claim"
+        }
+      ]
+    },
+    {
+      "id": "AM-10",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "The proband has a normal male karyotype (46, XY",
+      "summary": "A statement the paper ties to no claim",
+      "detail": "Argument map, unlinked, node Karyotype: The paper states this but the map ties it to no claim.",
+      "action": "Tie it to the claim it serves, or cut it.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A statement the paper ties to no claim"
+        }
+      ]
+    }
+  ],
+  "changes": []
+}

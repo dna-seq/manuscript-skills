@@ -1,0 +1,29 @@
+{
+ "merge":[
+ {"keep":"PR-1","ids":["IC-1"]},
+ {"keep":"PR-2","ids":["IC-2"]},
+ {"keep":"PR-3","ids":["AM-10"]},
+ {"keep":"PR-4","ids":["IC-5","AM-2","AM-12"]},
+ {"keep":"PR-5","ids":["IC-6"]},
+ {"keep":"PR-6","ids":["IC-7","AM-8"]},
+ {"keep":"PR-7","ids":["IC-9","AM-9"]},
+ {"keep":"PR-8","ids":["AM-13"]},
+ {"keep":"PR-9","ids":["IC-10"]},
+ {"keep":"PR-10","ids":["AM-21"]},
+ {"keep":"PR-11","ids":["IC-11","AM-7","AM-18"]},
+ {"keep":"PR-12","ids":["AM-16","AM-17","AM-19"]},
+ {"keep":"PR-16","ids":["IC-4"]},
+ {"keep":"PR-17","ids":["IC-3","AM-23"]},
+ {"keep":"PR-18","ids":["IC-12"]},
+ {"keep":"PR-19","ids":["IC-14"]},
+ {"keep":"PR-20","ids":["IC-16"]},
+ {"keep":"AM-4","ids":["AM-5"],"severity":"minor","summary":"Present logistical constraints as a possible barrier unless supported by implementation data."}
+ ],
+ "dismiss":[
+ {"id":"AM-1","why":"The descriptive title connects through a synthesis with multiple results."},
+ {"id":"AM-3","why":"A warning about a risk of confounding does not claim measured diagnostic harm."},
+ {"id":"AM-6","why":"The paper describes possible confounding, a legitimate caution."},
+ {"id":"AM-22","why":"The same sentence explicitly leaves the biological alternative open."}
+ ],
+ "update":[{"id":"AM-11","summary":"Specify that the six cell types describe only the datasets selected for deconvolution."}]
+}

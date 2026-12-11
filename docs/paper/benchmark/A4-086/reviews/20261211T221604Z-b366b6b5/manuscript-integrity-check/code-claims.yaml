@@ -1,0 +1,564 @@
+{
+  "claims": [
+    {
+      "id": "CC1",
+      "claim": "To ensure a standardized analysis of all datasets, we processed all samples with a single, uniform bioinformatics pipeline, nf-core/rnaseq^[31]^ ([Fig. 1D](#fig1)).",
+      "where": "A best-practice, uniform data processing pipeline (39)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC2",
+      "claim": "Implemented in the Nextflow^[32]^ language, the pipeline encapsulates best-practice methodologies for NGS analysis of long RNAs, including extensive data quality assessment, mapping of reads with STAR^[33]^, and subsequent gene quantification using Salmon^[34]^.",
+      "where": "A best-practice, uniform data processing pipeline (39)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC3",
+      "claim": "Pipeline run settings were adapted to individual datasets via configuration files according to relevant pre-analytical variables (see Methods and [Supplementary table 2](#supp2)).",
+      "where": "A best-practice, uniform data processing pipeline (39)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC4",
+      "claim": "All RNA-Seq datasets were processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^ pipeline (version 3.8.1, [Fig. 1D](#fig1)) from raw data (FASTQ files), using STAR^[33]^ as the read mapping software and Salmon^[34]^ to quantify annotated genes.",
+      "where": "Primary and secondary bioinformatics analysis (182)",
+      "kind": "version",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC5",
+      "claim": "All samples were processed using the same custom STAR parameters (“--readFilesCommand zcat --twopassMode None --outSAMprimaryFlag OneBestScore --outFilterMismatchNmax 999 --outFilterMismatchNoverReadLmax 0.04 --alignIntronMin 20 --alignIntronMax 1000000 --alignMatesGapMax 1000000 –outFilterType BySJout --alignSJDBoverhangMin 3 --alignSJoverhangMin 8 --peOverlapNbasesMin 40 --peOverlapMMp 0.8 --quantMode TranscriptomeSAM --quantTranscriptomeBan Singleend --outSAMattributes All”).",
+      "where": "Primary and secondary bioinformatics analysis (182)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC6",
+      "claim": "Pipeline parameters were adapted to the cDNA library preparation method used in each dataset where appropriate ([Supplementary table 2](#supp2)).",
+      "where": "Primary and secondary bioinformatics analysis (182)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC7",
+      "claim": "Nextflow configuration files are available in the project’s GitHub repository ([https://github.com/Flomics/fl-cfRNAmeta](https://github.com/Flomics/fl-cfRNAmeta)), under the nextflow/ subdirectory.",
+      "where": "Primary and secondary bioinformatics analysis (182)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC8",
+      "claim": "We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation^[42]^.",
+      "where": "Primary and secondary bioinformatics analysis (182)",
+      "kind": "version",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC9",
+      "claim": "We incorporated the synthetic SIRV-set 3 spike-in transcripts (including the ERCC mix) to both the reference genome and annotation.",
+      "where": "Primary and secondary bioinformatics analysis (182)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC10",
+      "claim": "Mapped fragments were deduplicated using samtools “markDuplicates” or umiTools “UMI-dedup”, depending on the presence of UMIs in the library construction methods.",
+      "where": "Primary and secondary bioinformatics analysis (184)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC11",
+      "claim": "The fraction of spliced reads (FSR) was calculated as the fraction of uniquely mapped, deduplicated reads that span introns (i.e., with an “N” in their CIGAR string).",
+      "where": "Primary and secondary bioinformatics analysis (184)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC12",
+      "claim": "The fraction of exonic reads (FER) was calculated as the fraction of STAR-mapped and deduplicated reads with at least one base of overlap with a GENCODE-annotated exon (excluding synthetic spike-in sequences).",
+      "where": "Primary and secondary bioinformatics analysis (184)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC13",
+      "claim": "The sequencing data strandedness (namely, the fraction of fragments mapping to the correct gene orientation) was calculated using the “inferExperiment” module from the “RSeQC” package^[43]^.",
+      "where": "Primary and secondary bioinformatics analysis (184)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC14",
+      "claim": "Kraken2^[35]^ (version 2.1.2) was run separately from the nf-core/rnaseq pipeline to infer the taxonomic composition of samples using fl-kraken2, a Nextflow pipeline developed in house ([https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2)).",
+      "where": "Primary and secondary bioinformatics analysis (186)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC15",
+      "claim": "FASTQs were matched against the pre-computed PlusPF sequence index (version 2023-03-14, downloaded from [https://benlangmead.github.io/aws-indexes/k2](https://benlangmead.github.io/aws-indexes/k2), k-mer size: 35).",
+      "where": "Primary and secondary bioinformatics analysis (186)",
+      "kind": "version",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC16",
+      "claim": "The PlusPF includes the following sequence databases: RefSeq archaea, bacteria, viral, plasmid, human, UniVec_Core, protozoa and fungi.",
+      "where": "Primary and secondary bioinformatics analysis (186)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC17",
+      "claim": "All Kraken2 parameters were set to default.",
+      "where": "Primary and secondary bioinformatics analysis (186)",
+      "kind": "default",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC18",
+      "claim": "To study the influence of non-human reads on gene abundance profiles, we used fl-KrakenBAM ([https://github.com/Flomics/fl-KrakenBAM](https://github.com/Flomics/fl-KrakenBAM)), a Nextflow pipeline developed in house to extract human reads from BAM files based on Kraken2 classifications. fl-KrakenBAM generates Salmon-compatible transcriptome BAM files devoid of non-human reads according to Kraken2 classification.",
+      "where": "Primary and secondary bioinformatics analysis (186)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC19",
+      "claim": "Gene TPM (transcripts per million) counts were produced by nf-core/rnaseq using Salmon^[34]^ (see above).",
+      "where": "Biotype representation (192)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC20",
+      "claim": "The total aggregated expression per biotype was calculated for each sample by summing the TPM values of all genes belonging to each biotype category.",
+      "where": "Biotype representation (192)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC21",
+      "claim": "For visualization and comparative analysis, aggregated gene expression values per biotype were converted to percentages, representing the proportion of total TPM per sample attributed to each biotype.",
+      "where": "Biotype representation (192)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC22",
+      "claim": "Mean values per biotypes across multiple samples in each experimental batch were calculated to facilitate comparisons.",
+      "where": "Biotype representation (192)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC23",
+      "claim": "The detailed reports generated by Kraken2 for each sample were collected.",
+      "where": "Taxonomic distribution analysis (196)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC24",
+      "claim": "The NCBI taxon “other sequences”, which contains spike-in and synthetic sequences (vector, plasmid, etc), was excluded from the analysis.",
+      "where": "Taxonomic distribution analysis (196)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC25",
+      "claim": "For each sample, read counts statistics were aggregated into a simplified list of mutually exclusive categories: human (Homo sapiens), fungi (Fungi), other_eukaryotes (Eukaryota except human and Fungi), bacteria (Bacteria), other (Archaea, Viruses, and unspecific taxa above the domain rank), and unclassified.",
+      "where": "Taxonomic distribution analysis (196)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC26",
+      "claim": "We used fl-kraken2, an in-house developed Nextflow pipeline for the taxonomic profiling of whole FASTQ files (URL: [https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2)). fl-KrakenBAM (URL: [https://github.com/Flomics/fl-KrakenBAM](https://github.com/Flomics/fl-KrakenBAM)) was used to filter non-human reads from transcriptome BAM files.",
+      "where": "Microbial reads cross-mapping analysis (200)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC27",
+      "claim": "These “human-only” BAM files were subsequently used to re-quantify genes using nf-core/rnaseq using the same parameters as for the “unfiltered” BAM files obtained previously.",
+      "where": "Microbial reads cross-mapping analysis (200)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC28",
+      "claim": "Gene count matrices were log-transformed (log10(raw_count + 1)) after excluding ERCC and SIRV spike-in records.",
+      "where": "Microbial reads cross-mapping analysis (202)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC29",
+      "claim": "For each biological sample, we calculated the Pearson correlation coefficient (r) between “human-only” and “unfiltered” reads-based quantifications.",
+      "where": "Microbial reads cross-mapping analysis (202)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC30",
+      "claim": "To statistically quantify the impact of effective fragment length (EFL) on quantification consistency, samples were dichotomized using a 100bp average EFL threshold, and differences in the distribution of r values between groups were evaluated using a Wilcoxon rank sum test.",
+      "where": "Microbial reads cross-mapping analysis (202)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC31",
+      "claim": "The full analysis script is available in the project’s GitHub repository ([https://github.com/Flomics/fl-cfRNAmeta/blob/dev/src/correlation_analysis.R](https://github.com/Flomics/fl-cfRNAmeta/blob/dev/src/correlation_analysis.R)).",
+      "where": "Microbial reads cross-mapping analysis (202)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC32",
+      "claim": "The NG80 metric (number of genes accounting for 80% of a sequencing library’s mapped and deduplicated reads) was calculated using the Salmon raw counts matrix as input, as produced by the standard nf-core/rnaseq pipeline.",
+      "where": "RNA library diversity analysis (206)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC33",
+      "claim": "The full script for the calculation of NG80 can be found on the code repository ([https://github.com/Flomics/fl-cfRNAmeta/blob/dev/src/ng80.R](https://github.com/Flomics/fl-cfRNAmeta/blob/dev/src/ng80.R)).",
+      "where": "RNA library diversity analysis (206)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC34",
+      "claim": "NP80 (number of genes accounting for 80% of protein-coding reads) values were calculated using the same procedure, after pre-filtering the raw counts matrix to keep only those genes that are classified as “mRNA”, according to the custom biotype classification mentioned above.",
+      "where": "RNA library diversity analysis (206)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC35",
+      "claim": "Additional diversity metrics were computed on the same count matrices as NG80, using R libraries “vegan” version 2.7-2 (Shannon entropy) and “ineq” version 0.2-13 (Gini index) (see also diversity_scatterplots.R wrapper script in the provided github repository).",
+      "where": "RNA library diversity analysis (208)",
+      "kind": "version",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC36",
+      "claim": "The nu-SVR deconvolution method, as developed by Vorperian *et al.*^[39]^, was employed to predict the relative cell type contribution in cfRNA.",
+      "where": "Cell type of origin deconvolution (212)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC37",
+      "claim": "We used Tabula Sapiens^[44]^ 1.0, as provided in the Vorperian *et al.* paper, as the cell type basis matrix for nu-SVR.",
+      "where": "Cell type of origin deconvolution (212)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC38",
+      "claim": "Only gDNA-free cfRNA-Seq datasets were analyzed.",
+      "where": "Cell type of origin deconvolution (212)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC39",
+      "claim": "We defined “major cell types” (MCT) on a per-dataset basis as cell types with a relative abundance of at least 10% in at least 10% of the samples.",
+      "where": "Cell type of origin deconvolution (212)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC40",
+      "claim": "Subsequently, a global list was generated by taking the union of all major cell types identified across the individual datasets.",
+      "where": "Cell type of origin deconvolution (212)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC41",
+      "claim": "This global MCT list consisted of platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils, and was kept for further analysis.",
+      "where": "Cell type of origin deconvolution (212)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC42",
+      "claim": "Dimensionality reduction of gene expression data was performed using Principal Component Analysis (PCA) on Salmon-based TPM values.",
+      "where": "Dimensionality reduction (216)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC43",
+      "claim": "Spike-in control sequences were explicitly excluded from this analysis to prevent additional technical variance from biasing the results.",
+      "where": "Dimensionality reduction (216)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC44",
+      "claim": "To stabilize variance and reduce the skewness of the data, TPM values were log-transformed (log(TPM +1)) prior to PCA.",
+      "where": "Dimensionality reduction (216)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC45",
+      "claim": "PCA was implemented using the scikit-learn Python library.",
+      "where": "Dimensionality reduction (216)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC46",
+      "claim": "The first two principal components were used to embed samples in a two-dimensional space, visually representing sample similarity and coloring them based on different metadata properties or QC metrics.",
+      "where": "Dimensionality reduction (216)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC47",
+      "claim": "A similar analysis was performed using t-distributed Stochastic Neighbor Embedding (tSNE) with identical data pre-processing.",
+      "where": "Dimensionality reduction (218)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC48",
+      "claim": "Various perplexity parameters were evaluated (20, 50, 100), and a value of 20 was chosen for [Supplementary fig. 7A](#supp4), given that all led to similar results.",
+      "where": "Dimensionality reduction (218)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC49",
+      "claim": "Variance partition analysis was performed using the “variancePartition” R package version 1.40.2 to quantify the contribution of technical and biological variables to gene expression variance across samples.",
+      "where": "Variance partition analysis (222)",
+      "kind": "version",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC50",
+      "claim": "The full analysis script is available in the project’s GitHub repository (src/variance_partition.R).",
+      "where": "Variance partition analysis (222)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC51",
+      "claim": "Gene expression data was obtained from the pre-computed TPM matrix.",
+      "where": "Variance partition analysis (224)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC52",
+      "claim": "Genes with TPM > 1 in fewer than 10% of samples were excluded prior to modelling, retaining 18,985 genes.",
+      "where": "Variance partition analysis (224)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC53",
+      "claim": "Expression values were log~2~(TPM + 1) transformed before fitting.",
+      "where": "Variance partition analysis (224)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC54",
+      "claim": "The analysis was done on the full cohort of 2,356 samples.",
+      "where": "Variance partition analysis (224)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC55",
+      "claim": "Candidate variables for the model were all pre-analytical variables reported in [Fig 1A](#fig1), plus analytical variables identified as relevant: NG80, FER, FSR, platelet contribution, and mapped reads (“Mapped fragments”).",
+      "where": "Variance partition analysis (226)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC56",
+      "claim": "Collinearity between these variables was assessed using the “canConPairs” function.",
+      "where": "Variance partition analysis (226)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC57",
+      "claim": "Variables with an RMS canonical correlation higher than 0.999 with either BPC or Dataset, as detected by the function, were excluded from the model.",
+      "where": "Variance partition analysis (226)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC58",
+      "claim": "The remaining variables were modelled as follows: continuous variables (NG80, FER, FSR, platelet contribution, and mapped reads) were included as fixed effects.",
+      "where": "Variance partition analysis (228)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC59",
+      "claim": "Categorical variables (Dataset, Phenotype, and BPC) were modelled as random effects.",
+      "where": "Variance partition analysis (228)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC60",
+      "claim": "The model was fitted independently for each gene using “fitExtractVarPartModel”, and the results plotted using ggplot’s “geom_violin” function.",
+      "where": "Variance partition analysis (228)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC61",
+      "claim": "Gene expression values were corrected for major sources of unwanted technical variation using a linear-model to adjust for NG80 and FSR.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC62",
+      "claim": "Only plasma cfRNA-Seq datasets were taken into account in this analysis (*i.e.*, excluding “Ibarra buffy coat”, “Ibarra serum” as well as “Wei” (cfDNA) and ENCODE (tissue RNA).",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC63",
+      "claim": "Filtered count matrices were normalized by the trimmed mean of M-values method and transformed to log2 counts per million using normalized library sizes.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC64",
+      "claim": "For each gene, a linear model was fitted with limma, modeling log2-TMM expression as a function of disease status, which was retained as the biological variable of interest, and the technical covariates selected for correction.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC65",
+      "claim": "In the final correction model, the main unwanted sources of variation were NG80 and FSR.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC66",
+      "claim": "Sex was also included when variable across samples.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC67",
+      "claim": "Coefficients corresponding to the unwanted covariates were extracted while excluding the intercept and disease-status terms, and the expression component explained by NG80 and FSR was estimated for each gene and sample from the corresponding design matrix.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC68",
+      "claim": "Corrected expression values were then obtained by subtracting this unwanted-variation component from the original log2-TMM expression matrix, yielding expression values that preserve disease-status-associated signal while reducing variation attributable to library diversity and gDNA contamination technical effects.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "behaviour",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC69",
+      "claim": "The effectiveness of the correction was evaluated by principal component analysis and by assessing correlations between the leading principal components and technical covariates before and after correction.",
+      "where": "Batch effect correction by linear modeling (232)",
+      "kind": "measurement",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    },
+    {
+      "id": "CC70",
+      "claim": "All code produced as part of this analysis is located in GitHub at the following URLs: [https://github.com/Flomics/fl-cfRNAmeta](https://github.com/Flomics/fl-cfRNAmeta) (analysis code), [https://github.com/Flomics/fl-kraken2](https://github.com/Flomics/fl-kraken2) (Kraken2-based taxonomic profiling) and [https://github.com/Flomics/fl-KrakenBAM](https://github.com/Flomics/fl-KrakenBAM) (extraction of human reads from BAM files based on Kraken2 classification).",
+      "where": "Code availability (246)",
+      "kind": "availability",
+      "verdict": "not-settled",
+      "why": "No analysis code in the project. Remote repository contents excluded by blind review."
+    }
+  ]
+}

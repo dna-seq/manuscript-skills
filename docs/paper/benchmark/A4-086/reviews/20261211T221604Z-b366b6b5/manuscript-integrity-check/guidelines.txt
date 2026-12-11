@@ -1,0 +1,27 @@
+# Reporting guidelines for this study
+
+Study designs considered: new analysis of existing public or controlled-access data (public-data-reanalysis); sequencing, expression, epigenomic, proteomic or metabolomic profiling (omics-profiling); A new method compared with existing ones on shared data (method-benchmark).
+
+The rules recorded for eLife on 2026-10-15 name no reporting checklist. Read the journal's page (https://reviewer.elifesciences.org/author-guide/journal-policies) before treating any guideline as required; until then, missing items are optional advice.
+
+A missing item belongs under "Once you have chosen the journal" in the report, unless its absence shows missing science (an analysis, comparison, correction or method the conclusions need), which belongs under "Fix now".
+
+## Confirm the condition first
+
+- **STARD 2015** (stard) is a reporting guideline. It is a candidate because of the design: A new method compared with existing ones on shared data (method-benchmark). It applies only if the study estimates how accurately a test, marker or classifier identifies a condition against a reference standard. The official text is at https://www.equator-network.org/reporting-guidelines/stard/, https://doi.org/10.1136/bmj.h5527 and https://www.equator-network.org/wp-content/uploads/2015/03/STARD-2015-checklist.pdf; its licence is recorded as “CC BY 4.0 (BMJ version)”, checked on 2026-10-15.
+- **STARD-AI 2025** (stard-ai) is an extension of STARD 2015. It is a candidate because of the design: A new method compared with existing ones on shared data (method-benchmark). It applies only if STARD applies and the index test is an AI system. The official text is at https://www.equator-network.org/reporting-guidelines/the-stard-ai-reporting-guideline-for-diagnostic-accuracy-studies-using-artificial-intelligence/, https://doi.org/10.1038/s41591-025-03953-8 and https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41591-025-03953-8/MediaObjects/41591_2025_3953_MOESM3_ESM.pdf; its licence is recorded as “no open licence found (summaries only)”, checked on 2026-10-15.
+- **MDAR 2021** (mdar) is a reporting guideline. It is a candidate because of the design: sequencing, expression, epigenomic, proteomic or metabolomic profiling (omics-profiling). It applies only if a laboratory life-science study; most useful when the venue uses MDAR or a checklist built on it. The official text is at https://doi.org/10.1073/pnas.2103238118 and https://osf.io/bj3mu/; its licence is recorded as “CC BY 4.0”, checked on 2026-10-15.
+- **DOME 2021** (dome) is a reporting guideline. It is a candidate because of the design: A new method compared with existing ones on shared data (method-benchmark). It applies only if a supervised machine-learning model is trained, tuned or evaluated. The official text is at https://doi.org/10.1038/s41592-021-01205-4 and https://dome-ml.org/guidelines; its licence is recorded as “no open licence found for the defining paper (summaries only)”, checked on 2026-10-15.
+- **MINSEQE 1.0** (minseqe) is a minimum-information standard. It is a candidate because of the design: sequencing, expression, epigenomic, proteomic or metabolomic profiling (omics-profiling). It applies only if high-throughput sequencing data (RNA-seq, ChIP-seq, ATAC-seq and similar) are reported. The official text is at https://doi.org/10.5281/zenodo.5706412 and https://zenodo.org/records/5706412; its licence is recorded as “CC BY 4.0”, checked on 2026-10-15.
+- **MIAME 2001** (miame) is a minimum-information standard. It is a candidate because of the design: sequencing, expression, epigenomic, proteomic or metabolomic profiling (omics-profiling). It applies only if microarray data are reported. The official text is at https://doi.org/10.1038/ng1201-365 and https://www.fged.org/projects/miame/; its licence is recorded as “none stated (not openly licensed)”, checked on 2026-10-15.
+
+## The journal's own checklists
+
+- **eLife MDAR checklist** (elife-mdar-checklist) is the journal's own checklist. The official text is at https://elife-cdn.s3.amazonaws.com/xpub/guides/eLife_MDAR_checklist.pdf; its licence is recorded as “not established”, checked on 2026-10-15.
+
+## Designs without a guideline of their own
+
+- new analysis of existing public or controlled-access data (public-data-reanalysis). The guideline follows the design of the reanalysis (STROBE for an observational reanalysis, STREGA for a genetic association, STROBE-MR for Mendelian randomisation). Check that every dataset is cited with its accession and version and that controlled-access data name their access route.
+- sequencing, expression, epigenomic, proteomic or metabolomic profiling (omics-profiling). The minimum-information standard follows the assay (MINSEQE for sequencing, MIAME for microarrays) and the archive's own submission requirements; the study design adds its own guideline.
+- A new method compared with existing ones on shared data (method-benchmark). No EQUATOR reporting guideline covers a computational method comparison. Report the availability of every dataset, the code and versions of every method compared, parameter choices and how they were tuned, and the evaluation split. DOME applies when supervised models are trained or tuned; STARD when the benchmark estimates diagnostic accuracy against a reference standard.
+

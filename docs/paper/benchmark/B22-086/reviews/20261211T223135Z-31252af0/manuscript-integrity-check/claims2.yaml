@@ -1,0 +1,191 @@
+claims:
+- claim: Aminoacyl‐tRNA synthetases (ARSs) are essential enzymes that charge tRNA
+    with cognate amino acids (Antonellis and Green 2008).
+  id: A1
+  location: paper.md:23 (Background)
+  outcome: confirmed
+  quote: Specifically, ARSs attach amino acids to their cognate tRNA molecules in
+    the cytoplasm and mitochondria.
+  reference: Antonellis 2008
+  source: sources/1.txt
+- claim: There are 37 human ARSs—all nuclear‐encoded—that are responsible for charging
+    tRNA in the cytoplasm and the mitochondria (Antonellis and Green 2008).
+  id: A2
+  location: paper.md:23 (Background)
+  outcome: blocked
+  reference: Antonellis 2008
+  source: sources/1.txt
+- claim: All 37 ARSs have been associated with recessive, multisystem phenotypes that
+    often affect the central nervous system (Kuo and Antonellis 2020).
+  id: A3
+  location: paper.md:23 (Background)
+  outcome: blocked
+  reference: Kuo 2020
+  source: sources/11.txt
+- claim: Variants in ARS‐associated recessive disease have loss‐of‐function effects
+    on protein function (Meyer‐Schuman and Antonellis 2017).
+  id: A4
+  location: paper.md:23 (Background)
+  outcome: blocked
+  reference: Schuman 2017
+  source: sources/14.txt
+- claim: 'Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes
+    the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously
+    implicated in a multisystem recessive disease that includes microcephaly, developmental
+    delay, and brittle hair and nail phenotypes (Kuo et al. 2019).'
+  id: A5
+  location: paper.md:23 (Background)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: Yeast complementation assays to study the functional consequences of *CARS1*
+    variants were performed as previously described (Kuo et al. 2019).
+  id: A8
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: After mutagenesis, the *CARS1* open reading frame was fully sequenced to
+    confirm the presence of only the desired variant and then recombined into the
+    pYY1 expression vector bearing the *LEU2* gene (Chien et al. 2014) using Gateway
+    cloning (Invitrogen).
+  id: A9
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  outcome: blocked
+  reference: Chien 2014
+  source: sources/6.txt
+- claim: The p.Arg341His *CARS1* pYY1 expression construct was generated in previous
+    studies (Kuo et al. 2019).
+  id: A10
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: These constructs were transformed into a haploid ∆*CRS1* yeast strain with
+    viability maintained using an exogenous copy of *CRS1* on the pRS316 maintenance
+    vector containing the *URA3* gene (Kuo et al. 2019).
+  id: A11
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10
+    or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss
+    of the maintenance vector (Boeke et al. 1984).
+  id: A12
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  outcome: blocked
+  reference: Boeke 1984
+  source: sources/3.txt
+- claim: Yeast growth was quantified using ImageJ based on the protocol described
+    in Petropavlovskiy et al. 2020 (Petropavlovskiy et al. 2020).
+  id: A13
+  location: paper.md:53 (Methods, Yeast Spot Quantification)
+  outcome: blocked
+  reference: Petropavlovskiy 2020
+  source: sources/15.txt
+- claim: The frequency of these variants in the general population was assessed using
+    the gnomAD database (Table 1) (Karczewski et al. 2020).
+  id: A14
+  location: paper.md:65 (Results, Variant Data)
+  outcome: partial
+  quote: Here we describe the aggregation of 125,748 exomes and 15,708 genomes from
+    human sequencing studies into the Genome Aggregation Database (gnomAD).
+  reference: Karczewski 2020
+  source: sources/9.txt
+- claim: The average CARS1 aminoacylation activity was decreased in the patient cells
+    compared to controls (37%), similar to levels previously shown in Kuo et al. (Kuo
+    et al. 2019); however, there was significant variability in the samples.
+  id: A15
+  location: paper.md:76 (Results, Functional Data)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: We used a haploid yeast strain with endogenous *CRS1* deleted and with viability
+    maintained via a maintenance vector harboring *CRS1* and *URA3* generated in a
+    previous study (Kuo et al. 2019).
+  id: A16
+  location: paper.md:78 (Results, Functional Data)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: The p.Arg341His *CARS1* variant supported yeast growth, but not equally to
+    wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic
+    allele in this model as previously demonstrated (Kuo et al. 2019).
+  id: A17
+  location: paper.md:78 (Results, Functional Data)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: Functional data supports a partial loss‐of‐function effect for p.Arg341His
+    *CARS1*, as previously demonstrated (Kuo et al. 2019), and a complete loss‐of‐function
+    effect for p.Arg370Trp *CARS1*.
+  id: A18
+  location: paper.md:84 (Discussion)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: As described in previous *CARS1* patients, the proband presents with brittle
+    hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated
+    trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).
+  id: A19
+  location: paper.md:86 (Discussion)
+  outcome: partial
+  quote: Here, we identify alanyl-tRNA synthetase 1 and methionyl-tRNA synthetase
+    1 variants as new gene defects that cause NPS-TTD.
+  reference: Botta 2021; Kuo 2019
+  source: sources/4.txt
+- claim: Additionally, the proband presents with other phenotypes described in *CARS1*
+    patients, including developmental delay, failure to thrive, seizures, and liver
+    dysfunction (Kuo et al. 2019).
+  id: A20
+  location: paper.md:86 (Discussion)
+  outcome: blocked
+  reference: Kuo 2019
+  source: sources/12.txt
+- claim: '| Dyslipidemia | *FARSA* (Krenke et al. 2019) |'
+  id: A21
+  location: paper.md:92 (Discussion)
+  outcome: blocked
+  reference: Krenke 2019
+  source: sources/10.txt
+- claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  id: A22
+  location: paper.md:93 (Discussion)
+  outcome: blocked
+  reference: Antonellis 2018; Fuchs 2019; Krenke 2019; Lenz 2020; Rips 2018; Williams
+    2019; Xu 2018; Zeiad 2021
+  source: sources/10.txt
+- claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  id: A23
+  location: paper.md:94 (Discussion)
+  outcome: blocked
+  reference: Antonellis 2018; Fuchs 2019; Guo 2023; Henrion 2022; Krenke 2019; Lenz
+    2020; Rips 2018; Schuch 2021; Williams 2019; Xu 2018; Zadjali 2018; Zeiad 2021
+  source: sources/17.txt
+- claim: '| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al.
+    2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |'
+  id: A24
+  location: paper.md:95 (Discussion)
+  outcome: partial
+  quote: Although hypoglycemia has been associated with pathogenic YARS mutations,
+    this report provides more conclusive data that a YARS variant can cause hyperinsulinemic
+    hypoglycemia.
+  reference: Antonellis 2018; Fuchs 2019; Williams 2019; Zeiad 2021
+  source: sources/21.txt
+- claim: '| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB*
+    (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |'
+  id: A25
+  location: paper.md:96 (Discussion)
+  outcome: partial
+  quote: Thyroid dysfunction should be considered as a phenotype with variable penetrance.
+  reference: Guo 2023; Krenke 2019; Rips 2018; Xu 2018; Zeiad 2021
+  source: sources/8.txt

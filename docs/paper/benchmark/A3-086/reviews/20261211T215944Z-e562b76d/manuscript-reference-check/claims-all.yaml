@@ -1,0 +1,9 @@
+# Every cited sentence of the manuscript the claims file did not already hold. For each one,
+# locate the passage, fill quote and source, then run support.py.
+claims:
+- id: A1
+  location: paper.md:95 (Materials and Methods, Data preprocessing)
+  claim: All large images from which object crops are sampled are clipped between
+    the 1st and 99.9th percentiles, then normalized to the [0, 1] range.
+  reference: '[0]; [1]'
+  priority: all

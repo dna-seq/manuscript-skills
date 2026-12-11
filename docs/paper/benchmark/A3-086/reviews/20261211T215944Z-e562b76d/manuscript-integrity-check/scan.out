@@ -1,0 +1,10 @@
+Installed 19 packages in 583ms
+wrote <data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-integrity-check/scan.md and, entry by entry, <data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-integrity-check/scan.references.md
+6 online lookups did not answer, so the run cannot be called clean (exit code 3):
+  - line 175: doi:10.48550/arxiv.2205.09904 (arXiv did not answer.)
+  - line 186: doi:10.48550/arxiv.2004.01607 (arXiv did not answer.)
+  - line 200: doi:10.48550/arxiv.2406.16993 (arXiv did not answer.)
+  - line 202: doi:10.48550/arxiv.2406.04303 (arXiv did not answer.)
+  - line 215: doi:10.48550/arXiv.1412.6550 (arXiv did not answer.)
+  - line 221: doi:10.48550/arxiv.1607.08022 (arXiv did not answer.)
+Ask again for these only: add --retry-unanswered <data>/manuscript-bench/A3-086/reviews/20261211T215944Z-e562b76d/manuscript-integrity-check/scan.json (and a new --json).

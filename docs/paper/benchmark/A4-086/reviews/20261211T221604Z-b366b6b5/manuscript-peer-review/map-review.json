@@ -1,0 +1,14 @@
+{
+"PR-3":"AM-10 flags “library diversity is itself mainly driven by technical variables” as an assumption of direction that association cannot settle.",
+"PR-4":"AM-2 and AM-12 flag “this technical noise is so profound” and “can create more variation”. A projection does not isolate a cause.",
+"PR-5":"AM-7 flags “excluding gDNA at the priming step”. This comparison has no direct purity measurement.",
+"PR-6":"AM-8 flags “attributable to the DNAse treatment step”. The component effect lacks a matched contrast.",
+"PR-7":"AM-8 flags the advice that “affinity-based depletion” is required. AM-9 flags “important advantages over these measures”. Neither establishes marker utility.",
+"PR-8":"AM-13 flags “confirming that microbial sequences do not skew human gene quantification”. AM-8 also flags “genuine human fragments are mistakenly removed”. Both explanations need evidence beyond agreement.",
+"PR-9":"AM-8 flags “at least 100 bp as a requirement”. No independent taxonomic endpoint is shown.",
+"PR-10":"AM-21 contrasts “varying contamination levels” with “artificially inflating the relative abundance”. The latter can follow endogenous RNA loss.",
+"PR-11":"AM-7 flags “differences in centrifugation protocols” and AM-18 flags “leading to cellular RNA contamination”. Neither separates sites from handling.",
+"PR-12":"AM-16, AM-17 and AM-19 flag “optimal, consistent experimental conditions”, “computational data quality filters” and “the only reliable path”. Neither strategy was tested for marker reproducibility.",
+"PR-13":"AM-8 flags “is explained by its reliance on random priming”. Normalization and priming contributions remain distinct.",
+"PR-17":"AM-23 identifies the same “68.35% of the total variation” and the two components at 42.89% and 22.46%."
+}

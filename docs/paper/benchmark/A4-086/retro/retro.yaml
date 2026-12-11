@@ -1,0 +1,102 @@
+summary: >-
+  The 0.86.0 rerun of A4 in Codex: integrity check, the default panel, the defender and the argument mapper as fresh
+  Codex sessions, validated in 15 minutes. What hurt: the agent again wrote a script to join the grouped report items
+  to decisions.yaml; the adjudicated contract check exited 0 while one finding failed it, on the word "incremental"
+  read as a prior-work claim, so the check ran twice more; the prior-work resolver mistook a consortium's paper for
+  another work; and the data check again flagged a controlled-access archive as an offer on request.
+defects:
+  - id: R1
+    kind: manual-work
+    cost: wrong result
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    known: "known class (A3 R9, A1-fable G33), recurs; seen in A3-086 too"
+    what: >-
+      The agent wrote link-decisions.py (25 lines) to carry each Part 2 item's severity, triage, route, cost and
+      evidence onto its member findings in decisions.yaml, and like A3-086's script it set every member's
+      change_my_mind to the group's action.
+    evidence:
+      - G7
+      - G11
+      - {quote: "f['change_my_mind']=item['action']", file: docs/paper/benchmark/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/link-decisions.py}
+    fix: >-
+      As A3-086 R1: `adjudicate --items ITEMS.yaml` applies group-level fields to the members without replacing their
+      own concern or change_my_mind, and check_findings --adjudicated lists what a member asks that its report item
+      drops.
+  - id: R2
+    kind: failed
+    cost: wrong result
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    known: new
+    what: >-
+      check_findings --adjudicated wrote "1 failed the check" and exited 0, so the failure was found only by reading
+      the report; the agent fixed it and ran the check and the adjudication again.
+    evidence:
+      - G6
+      - G8
+      - G9
+      - G10
+      - {quote: "check_findings --adjudicated exited 0 but only 40/41 passed", file: docs/paper/benchmark/A4-086/run-log.md}
+    fix: >-
+      Exit 1 whenever a finding fails the contract (as the stage checks do), with the failing ids on stderr; exit 0
+      only when every finding passed or was dropped with a reason.
+  - id: R3
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    known: "known class (A3 R10, RM7 R10, 0.84.0 'previously shown'), recurs"
+    what: >-
+      A concern about the paper's own comparison of two treatments ("the incremental benefit" of a second digestion)
+      was read as a claim about prior work and refused until the agent set external_claim false.
+    evidence:
+      - {quote: "(read from \"incremental\")", file: docs/paper/benchmark/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/final-check.md}
+    fix: >-
+      Read a novelty word as a prior-work claim only when the sentence names other work, a field, "previous" or
+      "existing" studies, or a citation; a comparison between two arms the paper itself measured is internal
+      ("incremental", "added", "additional", "marginal" benefit of one arm over another).
+  - id: R4
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    known: new
+    what: >-
+      --resolve-prior said a consortium-authored work (exRNAQC Consortium 2025) "resolved in Crossref to another work
+      than the citation names", although the title Crossref returned is the work's own.
+    evidence:
+      - {quote: "resolved in Crossref to another work than the citation names", file: docs/paper/benchmark/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/final-check.md}
+      - {quote: "Prior-work matching misidentified two abbreviated citations even though the resolved titles matched the bibliography.", file: docs/paper/benchmark/A4-086/run-log.md}
+    fix: >-
+      Match on the identifier and the title first; a group author (consortium, collaboration, network, project) or an
+      abbreviated first author matches when the title does, and only a title that differs makes "another work".
+  - id: R5
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-reporting-check/scripts/check_availability.py
+    known: "known (A4 R8, fixed in 917aef9 for an archive with its accession), fix incomplete"
+    what: >-
+      "Access to protected datasets ... was granted upon request ...; the corresponding FASTQ files were downloaded
+      from the European Genome-phenome Archive" was flagged major as material offered only on request; the archive is
+      named in words and the sentence gives no accession, which the earlier fix needed.
+    evidence: [G4, G12]
+    fix: >-
+      An archive named in the same sentence or the next (by name or abbreviation: EGA, dbGaP, JGA, a data access
+      committee) makes a request route controlled access, never an offer on request; a missing accession is a
+      separate minor item.
+  - id: R6
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: "known (maps-085 R1, R11), fix incomplete"
+    what: >-
+      Discussion background was mapped as roots and flagged major unsupported (AM-4 on "Implementing such
+      standardization in clinical practice, however, remains a primary challenge", AM-5), a hedged "can confound"
+      was flagged causal-from-observation (AM-6), and a descriptive title flagged single-support (AM-1); the
+      adjudication dismissed AM-1, AM-3, AM-6 and AM-22.
+    evidence:
+      - {quote: "The paper describes possible confounding, a legitimate caution.", file: docs/paper/benchmark/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/merges.json}
+      - {quote: "The descriptive title connects through a synthesis with multiple results.", file: docs/paper/benchmark/A4-086/reviews/20261211T221604Z-b366b6b5/manuscript-peer-review/merges.json}
+    fix: >-
+      check reads a modal in the node's own quote ("can", "could", "may", "might") as hedged whatever its strength
+      field says, at a root too; a root in the Discussion with no result under it and no number or comparison in it
+      is asked to be marked background (a warning in check), not raised as a major finding.
+not_defects:
+  - {signal: G3, why: "number_check's list-only item ('samples' stated with 13 values), which the script asks to check by hand; the agent checked it and set it aside."}

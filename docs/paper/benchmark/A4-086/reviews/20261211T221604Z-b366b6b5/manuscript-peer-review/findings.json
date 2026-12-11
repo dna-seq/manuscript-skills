@@ -1,0 +1,422 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "section": "Methods, Variance partition",
+      "quote": "The analysis was done on the full cohort of 2,356 samples.",
+      "summary": "Identify the libraries that entered the variance model.",
+      "detail": "Referees 1 (1), 2 (1) and 3 (4) could not reconcile the Methods with missing phenotype and restricted platelet estimates. The resulting exclusions could remove entire protocol groups. (EV-1, SK-2, FP-4)",
+      "action": "Publish the fitted sample list, missing-value handling and per-group counts. Reconcile the fitted model with Figure 5G before interpreting it.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Identify the libraries that entered the variance model."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "section": "Abstract",
+      "quote": "the donor phenotype typically explains a negligible fraction",
+      "summary": "The pooled variance ranking does not establish typical effects within studies.",
+      "detail": "Referees 1 (2), 2 (1) and 3 (4) recognize the healthy-control analysis. The Abstract still generalizes across studies where specimen, laboratory and protocol can coincide, and separate diseases can have opposing effects. (EV-2, EV-3, SK-1, FP-5)",
+      "action": "Limit the ranking to this pooled model or estimate effects in plasma cohorts with overlapping processing.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Describe the fitted collection and give numerical variance shares without extrapolating to individual diseases.",
+        "Report within-study contrasts and intervals, with plasma-only fits and sensitivity to leaving out laboratories."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The pooled variance ranking does not establish typical effects within studies."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "section": "Results, Determinants of variation",
+      "quote": "the primary driver of cell-free transcriptome variation was library diversity",
+      "summary": "Expression-derived predictors can absorb biology.",
+      "detail": "Referees 1 (3) and 2 (2) note that the correction preserves fitted disease coefficients. In Results the same expression data supply both diversity and the outcome, so association alone cannot identify noise. (EV-4, SK-3)",
+      "action": "Call these associations or compare successive models.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Describe correlation with expression summaries and avoid assigning all shared variation to technical causes.",
+        "Fit recorded variables first and show how adding diversity and predicted cell fractions changes the estimates."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Expression-derived predictors can absorb biology."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "section": "Results, Determinants of variation",
+      "quote": "across 29 different tissues sampled from 4 individuals",
+      "summary": "The comparison of plasma and tissue spread depends on the projection.",
+      "detail": "Referees 1 (4), 2 (2) and 3 (5) find the Results compare unequal collections on two pooled axes. Repeated tissue donors and the larger plasma sample complicate visual ranges. (EV-5, SK-4, FP-6)",
+      "action": "Describe the visible plot or estimate group dispersion directly.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Restrict the statement to the first two displayed components and remove the attribution to technical noise.",
+        "Compare distances in a common expression space with balanced sample counts and resampling by donor and study."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The comparison of plasma and tissue spread depends on the projection."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "section": "Results, Genomic DNA contamination",
+      "quote": "dataset batches with a median FSR > 10% or FER > 75%",
+      "summary": "A batch passing either proxy cannot certify each library’s purity.",
+      "detail": "Referees 1 (5), 2 (3) and 3 (1) credit the DNA control and the acknowledged unspliced RNA exception. Results still treat selected libraries as clean even though fragment length and capture change both measurements. (EV-7, SK-5, FP-1)",
+      "action": "Name the selection by its measured criteria or validate the purity interpretation.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Describe proxy-selected samples, report exclusions and distinguish batch medians from individual quality.",
+        "Calibrate the proxies separately by workflow and show how alternative filters change the conclusions."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A batch passing either proxy cannot certify each library’s purity."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "section": "Results, Recommendations",
+      "quote": "double DNase treatment as a highly effective approach",
+      "summary": "The comparison cannot isolate the added value of a second digestion.",
+      "detail": "Referees 1 (6), 2 (3) and 3 (2) note that Figure 1 labels the Toden assumption as speculation. Recommendations treat it as known, and the in-house procedure also differs in several other steps. (EV-8, SK-6, FP-2)",
+      "action": "Report the performance of each complete workflow or isolate the incremental effect.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Keep Toden unknown and present the observed pass counts for each workflow with denominators.",
+        "Provide a matched comparison that changes only the treatment contrast in question."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The comparison cannot isolate the added value of a second digestion."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "section": "Discussion",
+      "quote": "actual biomarker information content",
+      "summary": "A more even library need not recover more informative markers.",
+      "detail": "Referees 1 (6), 2 (4) and 3 (3) welcome the coding-only ratio. The Discussion still infers marker utility from relative diversity, which can rise after depletion alone. (EV-9, SK-7, FP-3)",
+      "action": "Keep the interpretation descriptive or evaluate the proposed ranking against its intended outcome.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Report composition, spell out the Figure 6 rule with parentheses and give threshold sensitivity.",
+        "Compare absolute coding breadth at matched usable depth and measure reproducible marker recovery for a biomarker claim."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A more even library need not recover more informative markers."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "section": "Results, Recommendations",
+      "quote": "regardless of fragment length",
+      "summary": "Global agreement can conceal changes in individual genes.",
+      "detail": "Referees 1 (8) and 2 (5) credit the paired analysis. The Recommendations overlook the short-fragment median correlation of 0.61 and uncertainty about which reads filtering removed. (EV-11, SK-8)",
+      "action": "Report agreement by length or quantify gene-specific deviations.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Restrict the claim to observed profile correlations and specify how unclassified reads were handled.",
+        "Compare gene-level shifts by abundance, length and microbial fraction against matched random read removal."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Global agreement can conceal changes in individual genes."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "section": "Results, Recommendations",
+      "quote": "at least 100 bp as a requirement",
+      "summary": "The length split does not measure taxonomic accuracy.",
+      "detail": "Referees 1 (8), 2 (5) and 3 (7) point out that the Recommendations infer a boundary from a test of human count agreement. Mislabeling one microbe as another could leave that outcome unchanged. (EV-12, SK-9, FP-8)",
+      "action": "Describe the split as analytical or supply direct accuracy evidence.",
+      "severity": "major",
+      "decision": true,
+      "options": [
+        "Define effective fragment length and explain the choice of split without prescribing a universal minimum.",
+        "Test reads of known origin across lengths within comparable protocols."
+      ],
+      "stage": "now",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The length split does not measure taxonomic accuracy."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "section": "Discussion",
+      "quote": "both human and microbial gDNA",
+      "summary": "Taxonomic matches do not identify the microbial template or its source.",
+      "detail": "Referee 1 (minor concerns) and Referee 3 (7) note the Results already discuss loss of endogenous RNA. That loss can inflate microbial proportions without introducing contamination. The Discussion also assigns the template to DNA without independent evidence. (EV-16, FP-9)",
+      "action": "Describe sequences classified as microbial and retain alternative biological, handling and compositional explanations.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Taxonomic matches do not identify the microbial template or its source."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "section": "Results, Cellular origin",
+      "quote": "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites",
+      "summary": "Site and centrifugation vary together.",
+      "detail": "Referees 1 (7) and 2 (6) recognize the balanced phenotype allocation. It cannot separate handling differences between sites or convert relative platelet signatures into absolute contamination. (EV-10, SK-11)",
+      "action": "Report predicted relative differences by site and reserve attribution for comparisons with within-site overlap.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Site and centrifugation vary together."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "section": "Discussion",
+      "quote": "experimental standardization is the only reliable path",
+      "summary": "One correction analysis cannot establish that all alternatives fail.",
+      "detail": "Referee 2 (6) notes that the Discussion leaves advanced correction for future work. Failure to restore visible clusters does not measure reproducibility of sparse disease signatures. (SK-10)",
+      "action": "Keep the advice on balancing samples and state exactly which adjustment failed on which outcome.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One correction analysis cannot establish that all alternatives fail."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "section": "Results, Library diversity",
+      "quote": "The high srpRNA fraction observed in the ENCODE bulk tissue data",
+      "summary": "The abundance fraction and the share of reads have different denominators.",
+      "detail": "Referee 3 (6) notes that Methods define length-normalized abundance, but Results link it to priming and count-based diversity. The three short RNAs could represent a much smaller fraction of fragments. (FP-7)",
+      "action": "Label the 48.32% as a share of transcripts per million and qualify the priming explanation. Show fragment shares to quantify sequencing burden.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The abundance fraction and the share of reads have different denominators."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "section": "Methods, RNA library diversity",
+      "quote": "mapped and deduplicated reads",
+      "summary": "Trace duplicate handling through to the matrix used for diversity.",
+      "detail": "Referee 3 (minor concerns) found two deduplication branches in Methods. Neither description establishes whether Salmon received the filtered transcriptome records. This can change the central diversity comparison. (FP-10)",
+      "action": "Document each input file, exclusion of marked records and assigned count denominator from the execution logs.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Trace duplicate handling through to the matrix used for diversity."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "section": "Results, Recommendations",
+      "quote": "We cannot recommend custom protocols at this time",
+      "summary": "Restate the long RNA scope where readers choose protocols.",
+      "detail": "Referee 3 (minor concerns) notes that the Discussion already limits the analysis to long RNA. The standalone Recommendations can still be read as judging recovery of short fragments by both Giráldez methods. (FP-11)",
+      "action": "Repeat that scope in the recommendation and distinguish the intended targets of the two arms.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Restate the long RNA scope where readers choose protocols."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Numbers and statistics",
+      "section": "Results, Confounding",
+      "quote": "including healthy controls (N=979)",
+      "summary": "The specimen counts need a common accounting.",
+      "detail": "Referees 1 and 2 (minor concerns) found that 979 + 739 + 572 = 2,290, matching all materials less 66 unknowns. Methods separately exclude serum and buffy coat for correction. The integrity audit also found that the starting pool needs clarification. (EV-13, SK-12)",
+      "action": "Give the flow by specimen and analysis and identify the controls behind each occurrence of 979.",
+      "severity": "major",
+      "owner": "manuscript-integrity-check",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The specimen counts need a common accounting."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Numbers and statistics",
+      "section": "Results, Determinants of variation",
+      "quote": "captured 68.35% of the total variation",
+      "summary": "The two displayed components sum to 65.35%.",
+      "detail": "Referees 1 and 2 (minor concerns) and the integrity audit found that 42.89% + 22.46% differs from the stated total by three percentage points. (EV-6, SK-13)",
+      "action": "Verify the components and total together against Figure 5A and its fitted output.",
+      "severity": "major",
+      "owner": "manuscript-integrity-check",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The two displayed components sum to 65.35%."
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "section": "Results, Microbial sequences",
+      "quote": "excluding Kraken2-unclassified reads",
+      "summary": "Give the base for every microbial percentage.",
+      "detail": "Referee 1 (minor concerns) reads 50.2% as conditional on nonhuman reads. The reporting check cannot compare that share with 77.4% human or the capture group without a common base. (EV-15)",
+      "action": "Give the precise read set for each percentage and show the joint microbial and unmapped fraction if using it to explain mapping loss.",
+      "severity": "info",
+      "owner": "manuscript-reporting-check",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Give the base for every microbial percentage."
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "section": "Discussion",
+      "quote": "ours is the first to systematically investigate this issue",
+      "summary": "Specify what the synthesis adds.",
+      "detail": "Referee 2 (minor concerns) notes the Discussion acknowledges earlier technical studies. The reference audit found no reproducible priority search. (SK-14)",
+      "action": "Describe the combination of harmonized processing and metadata analysis without claiming priority.",
+      "severity": "info",
+      "owner": "manuscript-reference-check",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Specify what the synthesis adds."
+        }
+      ]
+    },
+    {
+      "id": "PR-20",
+      "section": "Methods, Primary analysis",
+      "quote": "pipeline (version 3.8.1",
+      "summary": "Pin the release that produced the results.",
+      "detail": "Referee 1 (minor concerns) and the integrity audit found that Methods and [reference 31](https://doi.org/10.5281/zenodo.14537300) name different releases. (EV-14)",
+      "action": "Reconcile 3.8.1 with 3.18.0 using execution records and archive the matching configurations and code.",
+      "severity": "info",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Pin the release that produced the results."
+        }
+      ]
+    }
+  ],
+  "dismissed": [],
+  "not_checked": [
+    {
+      "check": "Figure images and supplementary records",
+      "why": "Only captions and links were supplied.",
+      "leaves_open": "Plots and sample assignments could not be inspected."
+    },
+    {
+      "check": "Independent reproduction",
+      "why": "Analysis files were outside the blind review.",
+      "leaves_open": "Model estimates and code behavior remain unverified."
+    },
+    {
+      "check": "Reviewer form and full source texts",
+      "why": "External reading was restricted.",
+      "leaves_open": "Current eLife questions and full citation support remain open."
+    }
+  ],
+  "changes": []
+}

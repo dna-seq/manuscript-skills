@@ -1,0 +1,245 @@
+{
+  "findings": [
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "criterion": "C5",
+      "location": "Abstract, Results and Discussion, paragraph 1",
+      "quote": "the p.Arg370Trp variant causes a complete loss‐of‐function effect.",
+      "concern": "Failure to rescue ΔCRS1 can reflect residual activity below the growth threshold or poor expression in yeast. The Results qualify this by model, but the Discussion repeats the complete loss claim even though fibroblast lysates contain products of both alleles and the authors explicitly acknowledge unresolved aminoacylation.",
+      "claim": "p.Arg370Trp is functionally null.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Report no detectable complementation under the tested conditions throughout. Only a stronger biochemical claim would require allele-specific activity with a defined detection limit and protein abundance controls.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: Growth measures rescue of viability and cannot distinguish zero from subthreshold activity.",
+      "placement": "with-claim"
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "criterion": "C3",
+      "location": "Methods, Enzyme Analysis",
+      "quote": "0.3 mM [^13^C4, ^15^N] cysteine",
+      "concern": "Cysteine has three carbons, so the four-carbon isotope label repeated for both substrate and released analyte cannot identify the stated molecule. This leaves the identity of the LC–MS/MS signal assigned to CARS1 unresolved.",
+      "claim": "Functional Data, patient CARS1 activity reported as 37%.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Check the reagent and acquisition records and give the actual isotopologue and monitored mass transition. A corrected transcription suffices if the measured ion matches, otherwise withdraw the estimate pending verification.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: The mass shift determines which analyte is quantified."
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "criterion": "C4",
+      "location": "Methods, Enzyme Analysis, reaction buffer",
+      "quote": "12 mmol/L MgCl, 25 mol/L KCl",
+      "concern": "The stated 25 mol/L KCl is physically implausible in aqueous reaction buffer, and MgCl leaves the magnesium salt unclear. Ionic conditions affect the charging reaction and the stated recipe cannot be reproduced.",
+      "claim": "The fibroblast aminoacylation comparison under the specified conditions.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Report the final salt concentrations and formulae from the assay record, including whether the KCl unit was mmol/L.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: The assay depends on magnesium and ionic strength."
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "location": "Functional Data, Figure S1 (no panel specified)",
+      "quote": "GARS1 activity, determined simultaneously, was similar to the control activity (80% of control) (Figure S1).",
+      "concern": "With one control line and acknowledged scatter, it is unclear whether 80% is within assay variation or reflects a general reduction in lysate activity. The text also leaves open whether 37% is residual activity or a decrease and whether GARS1 was used in computing it.",
+      "claim": "Selective reduction of patient CARS1 activity comparable to prior cases.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Give paired CARS1 and GARS1 values by independent lysate, the protein and time basis of rates, and the calculation of the percentages. If precision cannot be established, keep both descriptive and omit claims of comparable control activity or agreement with prior levels.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A simultaneous enzyme control can help distinguish shared sample effects only if the paired variability and denominator are known.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Enzyme Analysis",
+        "Functional Data",
+        "Discussion, paragraph 1",
+        "Figure S1 legend (image unavailable)"
+      ]
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "criterion": "C3",
+      "location": "Methods, Yeast Complementation Assays and Figure 2A",
+      "quote": "Yeast cells were plated on 5‐FOA and images show undiluted spots from each transformation.",
+      "concern": "Equal volumes of concentrated saturated cultures need not deliver equal viable inocula. Selection for both plasmids establishes initial transformant recovery, but without a matched viability check, poor input could mimic absent rescue on 5‐FOA even for two constructs.",
+      "claim": "Arg370Trp specifically fails to support growth after counterselection.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Show comparable inputs from recorded cell counts or corresponding dilution spots under permissive conditions retaining the maintenance plasmid. If unavailable, describe the observation as no visible growth on selective plates and acknowledge unresolved starting viability, or repeat with paired spots to retain a definitive interpretation.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: A permissive plate from the same suspension distinguishes failure before selection from failure during selection.",
+      "kind": "absence",
+      "looked_in": [
+        "Yeast Complementation Assays",
+        "Yeast Spot Quantification",
+        "Functional Data",
+        "Figure 2A legend (image unavailable)"
+      ]
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "criterion": "C4",
+      "location": "Figure 2B and Methods, Yeast Spot Quantification",
+      "quote": "Quantification of all replicates (one‐way ANOVA *p* < 0.0001) demonstrates decreased growth",
+      "concern": "The Methods describe two constructs per variant and two to four colonies per experiment, while the legend distinguishes two constructs only for Arg370Trp. It is unclear what entered the ANOVA or how spots sharing a transformation and wild-type denominator were handled, so the very small adjusted probabilities cannot be assessed.",
+      "claim": "Figure 2B, statistical support for impaired growth of each variant relative to wild type.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Map constructs and colonies to each transformation and give the values entering the test. Show effects by independent transformation, accounting for shared controls and within-run sampling if retaining inference, or report descriptive results across the three runs.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Colonies from one transformation share selection and normalization conditions, so counting each as an independent repeat could overstate precision.",
+      "kind": "absence",
+      "looked_in": [
+        "Yeast Complementation Assays",
+        "Yeast Spot Quantification",
+        "Functional Data",
+        "Figure 2A,B legend (image unavailable)"
+      ]
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "location": "Methods, Yeast Spot Quantification",
+      "quote": "Both the background and the empty vector control measures were subtracted from each wild‐type and variant measurement, and then each measurement was normalized to the wild‐type gray value.",
+      "concern": "If the empty spot includes plate background, subtracting both raw terms counts background twice and can push weak signals below zero. The transformation of the wild-type denominator is also unclear, which affects the estimated degree of rescue.",
+      "claim": "Relative growth used to infer partial versus absent rescue in Functional Data.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Give the formula and representative raw values for all controls and variants. Confirm that background was removed once, for example by using (spot − empty)/(wild type − empty) for common background, and recompute if necessary.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The empty vector sets the measurement floor and wild type sets the scale."
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "criterion": "C6",
+      "location": "Discussion, paragraph 2",
+      "quote": "the brittle hair phenotype currently remains unique to *CARS1* patients.",
+      "concern": "This contradicts the same paragraph's recognition of brittle hair in AARS1 and MARS1 trichothiodystrophy. Botta et al. (10.1093/hmg/ddab123) identify both disorders in a syndrome characterized by sulfur-deficient brittle hair, so brittleness alone does not distinguish CARS1.",
+      "claim": "Specificity of brittle hair among synthetase disorders.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Describe brittle hair as a shared diagnostic clue. If a distinct hair abnormality is intended, define the distinguishing feature and document it in this patient.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "norm_source": "own: Clinical specificity requires a feature that separates these diagnoses.",
+      "placement": "with-claim",
+      "prior_work": [
+        {
+          "citation": "Botta E et al. Protein instability associated with AARS1 and MARS1 mutations causes trichothiodystrophy (2021)",
+          "identifier": "10.1093/hmg/ddab123",
+          "status": "verified",
+          "checked_by": "literature.md, matching title, DOI and abstract excerpt"
+        }
+      ]
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "criterion": "C1",
+      "location": "Title and Results, Clinical Data",
+      "quote": "Microcephaly, Developmental Delay, and a Brittle Hair Phenotype",
+      "concern": "Microcephaly is a title feature linking the child to earlier cases, yet the available growth measurements give weight and length or height without head circumference. With height at −4.49 SDS, the head measurement matters for interpreting the pattern of growth restriction.",
+      "claim": "Microcephaly in the proband as a core feature of the reported syndrome.",
+      "consequence": "support",
+      "severity": "uncertain",
+      "change_my_mind": "Bring an age-specific head circumference and sex- and age-referenced percentile or SDS into the case description, from Clinical Data S1 if present, or qualify the diagnosis and remove it from the title if undocumented.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: Head size cannot be inferred from short stature or a normal structural MRI.",
+      "kind": "absence",
+      "looked_in": [
+        "Clinical Methods",
+        "Clinical Data",
+        "Discussion, paragraph 1",
+        "Clinical Data S1 (title only, contents unavailable)"
+      ]
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "criterion": "C1",
+      "location": "Table 1 and Variant Data",
+      "quote": "The p.Arg341His variant is present in gnomAD at a low frequency (26/599,544), as is the p.Arg370Trp variant (5/1,526,966).",
+      "concern": "The quoted allele counts give the reported rounded frequencies, but both denominators exceed the 282,912 autosomal alleles possible in the 141,456 individuals named in reference 9. The source release and reason for the large site-to-site difference in callable alleles cannot be established from the table.",
+      "claim": "Population rarity and absence of homozygotes for both variants.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "Identify the release, dataset and genomic coordinates with build, and confirm the denominators are site-specific allele numbers from the indicated searches.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: Rechecking rarity requires identifying the population data actually queried.",
+      "kind": "absence",
+      "looked_in": [
+        "Variant Data",
+        "Table 1",
+        "Reference 9"
+      ]
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "practitioner",
+      "location": "Variant Data",
+      "quote": "Sequencing of the parents revealed that the mother is heterozygous for the c.1022G>A allele and the father is heterozygous for the c.1108C>T allele.",
+      "note": "The reported segregation supports inheritance in trans and strengthens the recessive interpretation beyond the two heterozygous calls in the child."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Yeast Complementation Assays",
+      "quote": "the *CARS1* open reading frame was fully sequenced to confirm the presence of only the desired variant",
+      "note": "Full coding sequence verification and the two independently generated Arg370Trp constructs reduce the likelihood of an incidental cloning mutation explaining failed rescue."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Functional Data",
+      "quote": "Wild‐type human *CARS1* supported yeast growth, indicating that human *CARS1* is able to complement the loss of yeast *CRS1*.",
+      "note": "Wild-type rescue, no growth with empty vector and intermediate Arg341His growth give a useful qualitative series. The last agrees in direction with the manuscript’s account of Kuo et al. 2019 (10.1016/j.ajhg.2019.01.006, absent from literature.md and unverified here). The supplied search gives no independent numerical CARS1 growth or fibroblast activity benchmark."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Discussion, paragraph 1",
+      "quote": "Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation.",
+      "note": "The authors explicitly recognize the limits of the variable fibroblast measurements, an important qualification for interpreting the yeast result."
+    }
+  ],
+  "report": {
+    "seat": "practitioner",
+    "summary": "This Clinical Report describes a child with multisystem disease and two inherited CARS1 missense variants, including p.Arg370Trp. The segregation and reported yeast growth pattern support a recessive diagnosis and impaired complementation, but failed rescue does not establish zero residual enzyme activity. The fibroblast result remains inconclusive, and the reported substrate identity and buffer composition need verification. The clinical account is valuable if the authors distinguish shared features from specific diagnostic signs and calibrate their functional conclusions to the assays.",
+    "recommendations": [
+      {
+        "venue": "Molecular Genetics & Genomic Medicine",
+        "recommendation": "major-revision",
+        "reason": "The case can stand with a narrower functional conclusion, provided the authors resolve the biochemical reporting errors or withdraw the affected estimate, clarify yeast controls and quantification, and correct the hair phenotype comparison. These issues affect the evidence for the new allele and the clinical interpretation of the report.",
+        "rests_on": [
+          "FP-1",
+          "FP-2",
+          "FP-3",
+          "FP-4",
+          "FP-5",
+          "FP-6",
+          "FP-7",
+          "FP-8"
+        ]
+      }
+    ]
+  }
+}

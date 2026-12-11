@@ -1,0 +1,912 @@
+{
+  "claims_file": "reviews/20261211T223135Z-31252af0/manuscript-integrity-check/claims2.yaml",
+  "online": false,
+  "cache_dir": "reviews/20261211T223135Z-31252af0/manuscript-integrity-check/sources",
+  "summary": {
+    "source_unavailable": 0,
+    "quote_not_found": 18,
+    "polarity_mismatch": 0,
+    "numbers_missing": 0,
+    "quote_located": 5,
+    "claims": 23,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 13
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 1,
+      "partly supported": 4,
+      "not supported": 0,
+      "could not be checked": 18
+    },
+    "unrated": [],
+    "skeptic_stricter": [],
+    "sentence": "Of the 23 claims read, 1 supported, 4 partly supported, 0 not supported, 18 could not be checked."
+  },
+  "results": [
+    {
+      "id": "A1",
+      "location": "paper.md:23 (Background)",
+      "reference": "Antonellis 2008",
+      "claim": "Aminoacyl‐tRNA synthetases (ARSs) are essential enzymes that charge tRNA with cognate amino acids (Antonellis and Green 2008).",
+      "priority": null,
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Specifically, ARSs attach amino acids to their cognate tRNA molecules in the cytoplasm and mitochondria.",
+      "match": "exact",
+      "source": {
+        "given": "sources/1.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 828,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "specifically, arss attach amino acids to their cognate trna molecules in the cytoplasm and mitochondria.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A2",
+      "location": "paper.md:23 (Background)",
+      "reference": "Antonellis 2008",
+      "claim": "There are 37 human ARSs—all nuclear‐encoded—that are responsible for charging tRNA in the cytoplasm and the mitochondria (Antonellis and Green 2008).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/1.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 828,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A3",
+      "location": "paper.md:23 (Background)",
+      "reference": "Kuo 2020",
+      "claim": "All 37 ARSs have been associated with recessive, multisystem phenotypes that often affect the central nervous system (Kuo and Antonellis 2020).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/11.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 26,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A4",
+      "location": "paper.md:23 (Background)",
+      "reference": "Schuman 2017",
+      "claim": "Variants in ARS‐associated recessive disease have loss‐of‐function effects on protein function (Meyer‐Schuman and Antonellis 2017).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/14.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 19,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A5",
+      "location": "paper.md:23 (Background)",
+      "reference": "Kuo 2019",
+      "claim": "Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously implicated in a multisystem recessive disease that includes microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. 2019).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A8",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "Kuo 2019",
+      "claim": "Yeast complementation assays to study the functional consequences of *CARS1* variants were performed as previously described (Kuo et al. 2019).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A9",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "Chien 2014",
+      "claim": "After mutagenesis, the *CARS1* open reading frame was fully sequenced to confirm the presence of only the desired variant and then recombined into the pYY1 expression vector bearing the *LEU2* gene (Chien et al. 2014) using Gateway cloning (Invitrogen).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/6.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 29,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A10",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "Kuo 2019",
+      "claim": "The p.Arg341His *CARS1* pYY1 expression construct was generated in previous studies (Kuo et al. 2019).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A11",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "Kuo 2019",
+      "claim": "These constructs were transformed into a haploid ∆*CRS1* yeast strain with viability maintained using an exogenous copy of *CRS1* on the pRS316 maintenance vector containing the *URA3* gene (Kuo et al. 2019).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A12",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "Boeke 1984",
+      "claim": "A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10 or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss of the maintenance vector (Boeke et al. 1984).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/3.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 19,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A13",
+      "location": "paper.md:53 (Methods, Yeast Spot Quantification)",
+      "reference": "Petropavlovskiy 2020",
+      "claim": "Yeast growth was quantified using ImageJ based on the protocol described in Petropavlovskiy et al. 2020 (Petropavlovskiy et al. 2020).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/15.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A14",
+      "location": "paper.md:65 (Results, Variant Data)",
+      "reference": "Karczewski 2020",
+      "claim": "The frequency of these variants in the general population was assessed using the gnomAD database (Table 1) (Karczewski et al. 2020).",
+      "priority": null,
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here we describe the aggregation of 125,748 exomes and 15,708 genomes from human sequencing studies into the Genome Aggregation Database (gnomAD).",
+      "match": "exact",
+      "source": {
+        "given": "sources/9.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1318,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here we describe the aggregation of 125,748 exomes and 15,708 genomes from human sequencing studies into the genome aggregation database (gnomad).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A15",
+      "location": "paper.md:76 (Results, Functional Data)",
+      "reference": "Kuo 2019",
+      "claim": "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%), similar to levels previously shown in Kuo et al. (Kuo et al. 2019); however, there was significant variability in the samples.",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A16",
+      "location": "paper.md:78 (Results, Functional Data)",
+      "reference": "Kuo 2019",
+      "claim": "We used a haploid yeast strain with endogenous *CRS1* deleted and with viability maintained via a maintenance vector harboring *CRS1* and *URA3* generated in a previous study (Kuo et al. 2019).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A17",
+      "location": "paper.md:78 (Results, Functional Data)",
+      "reference": "Kuo 2019",
+      "claim": "The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A18",
+      "location": "paper.md:84 (Discussion)",
+      "reference": "Kuo 2019",
+      "claim": "Functional data supports a partial loss‐of‐function effect for p.Arg341His *CARS1*, as previously demonstrated (Kuo et al. 2019), and a complete loss‐of‐function effect for p.Arg370Trp *CARS1*.",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A19",
+      "location": "paper.md:86 (Discussion)",
+      "reference": "Botta 2021; Kuo 2019",
+      "claim": "As described in previous *CARS1* patients, the proband presents with brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).",
+      "priority": null,
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here, we identify alanyl-tRNA synthetase 1 and methionyl-tRNA synthetase 1 variants as new gene defects that cause NPS-TTD.",
+      "match": "exact",
+      "source": {
+        "given": "sources/4.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1425,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we identify alanyltrna synthetase 1 and methionyltrna synthetase 1 variants as new gene defects that cause npsttd.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A20",
+      "location": "paper.md:86 (Discussion)",
+      "reference": "Kuo 2019",
+      "claim": "Additionally, the proband presents with other phenotypes described in *CARS1* patients, including developmental delay, failure to thrive, seizures, and liver dysfunction (Kuo et al. 2019).",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/12.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 27,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A21",
+      "location": "paper.md:92 (Discussion)",
+      "reference": "Krenke 2019",
+      "claim": "| Dyslipidemia | *FARSA* (Krenke et al. 2019) |",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/10.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1641,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A22",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "Antonellis 2018; Fuchs 2019; Krenke 2019; Lenz 2020; Rips 2018; Williams 2019; Xu 2018; Zeiad 2021",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/10.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1641,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A23",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "Antonellis 2018; Fuchs 2019; Guo 2023; Henrion 2022; Krenke 2019; Lenz 2020; Rips 2018; Schuch 2021; Williams 2019; Xu 2018; Zadjali 2018; Zeiad 2021",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": null,
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "sources/17.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1477,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "No quote was given. Locate the passage that carries the claim and add it."
+      ]
+    },
+    {
+      "id": "A24",
+      "location": "paper.md:95 (Discussion)",
+      "reference": "Antonellis 2018; Fuchs 2019; Williams 2019; Zeiad 2021",
+      "claim": "| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": null,
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Although hypoglycemia has been associated with pathogenic YARS mutations, this report provides more conclusive data that a YARS variant can cause hyperinsulinemic hypoglycemia.",
+      "match": "exact",
+      "source": {
+        "given": "sources/21.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1896,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "although hypoglycemia has been associated with pathogenic yars mutations, this report provides more conclusive data that a yars variant can cause hyperinsulinemic hypoglycemia.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A25",
+      "location": "paper.md:96 (Discussion)",
+      "reference": "Guo 2023; Krenke 2019; Rips 2018; Xu 2018; Zeiad 2021",
+      "claim": "| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |",
+      "priority": null,
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Thyroid dysfunction should be considered as a phenotype with variable penetrance.",
+      "match": "exact",
+      "source": {
+        "given": "sources/8.txt",
+        "kind": "file",
+        "scope": "supplied",
+        "via": "file",
+        "cache_file": null,
+        "reason": null,
+        "free_urls": [],
+        "characters": 1646,
+        "url": null,
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "thyroid dysfunction should be considered as a phenotype with variable penetrance.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

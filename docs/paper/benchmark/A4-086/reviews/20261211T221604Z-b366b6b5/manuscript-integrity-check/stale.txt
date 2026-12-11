@@ -1,0 +1,7 @@
+# Venue facts to read
+
+Judged on 2026-12-11. A journal's validation requirements and a preprint server's screening rules are read when nobody has read them yet: a ladder cannot say whether the paper fits without them. An AI-policy fact is re-read after 60 days, an impact factor once Journal Citation Reports has released newer figures (each June), and every other fact after 365 days. Only these need reading: a fact found unchanged keeps its value and takes the new date; a changed one is replaced by the new value with the new date, each with the page it was read on. Write them into ~/.config/manuscript-skills/venues.yaml.
+
+## eLife (`elife`)
+
+- `validation_requirements`: never read, from https://reviewer.elifesciences.org/author-guide/journal-policies; its validation requirements were never read, so the ladder says "Could not be checked" until they are.

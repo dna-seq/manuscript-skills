@@ -1,0 +1,24 @@
+malformed claims file reviews/20261211T223135Z-31252af0/manuscript-integrity-check/claims.yaml:
+  - claims[0] (id A1): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[1] (id A2): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[2] (id A3): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[3] (id A4): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[4] (id A5): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[5] (id A8): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[6] (id A9): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[7] (id A10): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[8] (id A11): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[9] (id A12): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[10] (id A13): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[11] (id A14): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[12] (id A15): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[13] (id A16): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[14] (id A17): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[15] (id A18): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[16] (id A19): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[17] (id A20): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[18] (id A21): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[19] (id A22): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[20] (id A23): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[21] (id A24): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample
+  - claims[22] (id A25): 'priority' value error, must be one of abstract, borrowed-number, first-only, load-bearing, other, sample

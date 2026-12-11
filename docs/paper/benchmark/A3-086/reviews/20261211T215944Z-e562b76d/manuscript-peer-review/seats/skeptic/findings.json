@@ -1,0 +1,317 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Results, Consistent performance gains, Mouse Skull and Platy-CBG",
+      "quote": "The baseline methods were trained with their recommended settings (supplementary Material).",
+      "claim": "The lead of up to 38.1% reflects a better segmentation method.",
+      "concern": "Matched folds help, but Penumbria gets 300 validation trials for postprocessing and eightfold test-time augmentation. Without the corresponding baseline settings, the Mouse Skull gap could reflect operating point selection, and the Platy-CBG comparison switches to zero-shot after a reproducible fine-tuning failure.",
+      "change_my_mind": "Show the per-method validation choices, resampling, augmentation and selection budgets alongside the scores, including both Platy-CBG modes and how the reported mode was chosen. If budgets differed materially, compare validation-tuned operating points on Mouse Skull or limit the claim to the exact configurations run.",
+      "consequence": "validity",
+      "severity": "major",
+      "cost": "unknown",
+      "route": "author-required",
+      "kind": "absence",
+      "looked_in": [
+        "Results, Consistent performance gains",
+        "Training and Inference",
+        "Figure 2 legend",
+        "Supplementary file 1 (not supplied)"
+      ],
+      "norm_source": "own: The largest relative gain is sensitive to detection thresholds, and rerunning on another machine tests repeatability of a failure, not fairness of tuning."
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Training and Inference, first paragraph",
+      "quote": "Each algorithm is run 3 times on different folds for each dataset.",
+      "claim": "Performance estimates measure generalization to held-out volumes.",
+      "concern": "The authors report common validation and test folds and validation-only Optuna tuning, but do not identify the split units or which data informed choices such as adding shape hints after Parhyale performance dropped. Related cubes across partitions or reuse of test scores during development could inflate the apparent gains even with identical folds.",
+      "change_my_mind": "Give fold membership by parent acquisition and volume, identify the data used for design decisions, and confirm the test pass had no label hints. If test data informed selection, label the estimates exploratory or evaluate the fixed pipeline on untouched units.",
+      "consequence": "validity",
+      "severity": "major",
+      "cost": "unknown",
+      "route": "author-required",
+      "kind": "absence",
+      "looked_in": [
+        "Data preprocessing",
+        "Scaled Grid GeoCaps Layer",
+        "Training and Inference",
+        "Evaluation on challenging 3D microscopy datasets",
+        "Supplementary file 1 (not supplied)"
+      ],
+      "norm_source": "own: Random crops and seven zebrafish cubes make the identity of independent units consequential."
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Results, Table 2 and Figure 2, all datasets",
+      "quote": "The percentage lead denotes the average percentage difference between the best and second-best methods, computed by averaging MaPs across all IoU thresholds.",
+      "claim": "The reported margins and Parhyale tie can be reconstructed across three folds.",
+      "concern": "The formula defines a score at one threshold, but pooling counts and averaging image scores can give different rankings when cell counts differ. The supplied captions leave the matching rule below 0.5 IoU, fold weights and paired differences unresolved, and image-wise spread cannot establish a reproducible lead.",
+      "change_my_mind": "Provide the table values and per-fold paired scores or counts, the one-to-one matching rule, averaging order and relative gain formula. Identify the tie as equality at reported precision unless equivalence was tested.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "cost": "unknown",
+      "route": "author-required",
+      "kind": "absence",
+      "looked_in": [
+        "Evaluation on challenging 3D microscopy datasets",
+        "Table 2 caption (no cells supplied)",
+        "Figure 2 legend (no image supplied)",
+        "Training and Inference",
+        "Supplementary file 1 (not supplied)"
+      ]
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Abstract, third sentence and Introduction, final paragraph",
+      "quote": "We introduce Penumbria, a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions in volumetric microscopy.",
+      "claim": "State-of-the-art general-purpose accuracy.",
+      "concern": "This is the sentence most vulnerable to rejection because it converts a ranking against two selected pipelines on four separately trained tasks into a field-wide conclusion. The Introduction gives a precise maximum gain before identifying its dataset, averaging scheme or training conditions, and leaves the actual design contribution to Results.",
+      "change_my_mind": "Describe a trainable 3D pipeline combining distance regression and watershed with a phase filter and multiscale routing. State the reported three wins and one rounded tie against StarDist-3D and four higher means against the specified Cellpose-SAM configurations, keeping the rounded maximum with its Mouse Skull context and the exact comparison in Results.",
+      "consequence": "scope",
+      "severity": "major",
+      "cost": "text",
+      "route": "fixable-in-text"
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Abstract, last sentence and Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish. Good for benchmarking and training models.",
+      "claim": "The released resource comprises 1,543 hand-labeled neurons across seven volumes used for benchmarking.",
+      "concern": "Both the abstract and preprocessing count seven volumes, whereas availability counts six images. Without a mapping, readers cannot tell whether the released labels cover the evaluated set or reproduce its folds.",
+      "change_my_mind": "Identify the accessible image and mask pairs with counts, relate images to volumes and specify any withheld subset. Align the release claim to that inventory.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "cost": "unknown",
+      "route": "author-required"
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Discussion, Global Zernike Layer and Figure 4, synthetic cell illustration",
+      "quote": "First, we showed that the inclusion of a Global Zernike Layer at the input stage provides a learnable correction for optical aberrations, as an ablation analysis demonstrated small but consistent performance gains across different imaging conditions (Online Methods).",
+      "claim": "The phase layer corrects optical aberrations.",
+      "concern": "A segmentation gain of 0.11% to 1.45% against vanilla U-vixLSTM is also compatible with generic filtering or spectral regularization. The synthetic illustration describes applying coefficients, without a reported recovery test for a known distortion.",
+      "change_my_mind": "Call this a learned phase filter associated with small reported gains. To retain physical correction, show recovery against known aberrations with a zero-phase control under identical dropout, measuring residual distortion directly.",
+      "consequence": "support",
+      "severity": "major",
+      "cost": "text",
+      "route": "fixable-in-text",
+      "norm_source": "own: The segmentation objective can improve without restoring the optical signal."
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Adaptive Optical Preprocessing, phase mask equation",
+      "quote": "Xaberrated=F(x)⋅eiΦ",
+      "claim": "The specified phase operation defines a reproducible input to the segmentation network.",
+      "concern": "For real volumes, an even phase term generally breaks conjugate symmetry, so inverse transformation can yield complex values. Taking the real part, taking magnitude and keeping two channels implement different filters, and the equation stops before this choice.",
+      "change_my_mind": "Specify the indexed 3D basis and frequency coordinates, how dropout treats conjugate pairs and exactly how the inverse transform becomes the network input.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "cost": "unknown",
+      "route": "author-required",
+      "kind": "absence",
+      "looked_in": [
+        "Adaptive Optical Preprocessing",
+        "Figure 1 and Figure 4 legends",
+        "Core Architecture",
+        "Supplementary file 1 (not supplied)"
+      ]
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Scaled Grid GeoCaps Layer, final paragraph and Discussion, capsule networks",
+      "quote": "we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%.",
+      "claim": "Cross-scale agreement prevents splits of large objects and explains the Mouse Skull gain.",
+      "concern": "The sequential ablation adds routing and label hints together after the phase layer, so extra features or hint supervision alone could produce the gain. Aggregate segmentation scores neither measure size-specific splits nor establish that disagreement precludes confident detection.",
+      "change_my_mind": "Report the paired before and after scores and define the percentage and noise margin. Describe the gain as a joint observation and agreement as a design aim, or compare routed versus ordinary fusion with hints held fixed, show split rates by size and document the confidence rule.",
+      "consequence": "support",
+      "severity": "major",
+      "cost": "unknown",
+      "route": "author-required",
+      "norm_source": "own: The proposed mechanism predicts a selective reduction in splits among large objects at fixed supervision."
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Discussion, benchmark interpretation and Abstract",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "claim": "High-IoU scores establish suitability for membrane dynamics and protein localization.",
+      "concern": "Instance overlap rewards detection and volume agreement, and large objects can retain high IoU despite local surface displacement. Three datasets are explicitly nuclear and no membrane motion or localization error is reported.",
+      "change_my_mind": "Keep the measured result as retention of instance matches at stricter IoU thresholds and present the downstream uses as hypotheses in a separate paragraph. A demonstrated application would need error measurements on the relevant boundaries or downstream quantities.",
+      "consequence": "scope",
+      "severity": "major",
+      "cost": "text",
+      "route": "fixable-in-text"
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Discussion, StarDist-3D paragraph",
+      "quote": "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key.",
+      "claim": "Architectural constraints explain the comparator rankings.",
+      "concern": "The comparison changes the entire pipeline at once, so resolution, shape representation and threshold choices remain competing explanations. The parallel attribution of Cellpose performance to axial incoherence likewise lacks a directional error measurement.",
+      "change_my_mind": "Separate observations from hypotheses, one proposed explanation per paragraph. For causal wording, vary the StarDist grid at fixed settings and show axial versus lateral errors for Cellpose under matched sampling.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "cost": "text",
+      "route": "fixable-in-text"
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Core Architecture and Discussion, FRN paragraph",
+      "quote": "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence.",
+      "claim": "FRN is necessary for small-batch 3D work and optimal for this task.",
+      "concern": "Batch size one motivates FRN, but the reported comparisons do not isolate normalization or show false-positive counts. Bright-background crop sampling and confidence filtering also directly target false positives.",
+      "change_my_mind": "Describe FRN as the chosen batch-independent normalization. Retaining comparative language would require matched normalization runs at the same batch size with false-positive counts at comparable recall.",
+      "consequence": "support",
+      "severity": "optional",
+      "cost": "text",
+      "route": "fixable-in-text"
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Adaptive Optical Preprocessing, paragraph after equation",
+      "quote": "To our knowledge, this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline",
+      "claim": "Priority across deep imaging pipelines.",
+      "concern": "The paper distinguishes established 3D Zernike mathematics from a proposed trainable block, but its account does not establish priority across all deep imaging applications. I could not verify that broader history from the supplied material.",
+      "change_my_mind": "Frame the proposed generalisation precisely as a learnable three-mode input phase mask for volumetric instance segmentation. Retain priority only with a documented comparison to earlier trainable imaging filters.",
+      "consequence": "scope",
+      "severity": "optional",
+      "cost": "text",
+      "route": "fixable-in-text",
+      "external_claim": false
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "criterion": "C2",
+      "location": "Results, Parhyale",
+      "quote": "To our knowledge, this is the first method to match StarDist-3D on Parhyale, a dataset whose relatively regular nuclear shapes align well with StarDist-3D’s star-convex shape prior.",
+      "claim": "Historical priority for matching StarDist-3D on Parhyale.",
+      "concern": "Two equal reported means establish a within-study result with different threshold profiles. The history of comparable evaluations on the same labels, folds and metric is unverified.",
+      "change_my_mind": "Report the observed tie at 0.443 and the threshold trade-off. Keep priority only if the comparison history under a common protocol is documented.",
+      "consequence": "support",
+      "severity": "optional",
+      "cost": "text",
+      "route": "fixable-in-text",
+      "external_claim": false
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Abstract and Materials and Methods, auxiliary inference pipeline",
+      "quote": "Penumbria formulates segmentation as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and permitting end-to-end GPU inference.",
+      "claim": "The accuracy results describe the fully GPU-capable pipeline.",
+      "concern": "Methods makes full GPU inference conditional on replacing morphological reconstruction with simple thresholding and acknowledges performance changes. Readers could transfer the reported gains to that auxiliary configuration.",
+      "change_my_mind": "Name the seed method used for each headline score and qualify GPU inference in the abstract as the simple-threshold variant. Keep any performance claim for that variant tied to its own results.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "cost": "text",
+      "route": "fixable-in-text"
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Abstract, final sentence",
+      "quote": "on which Penumbria can be easily and quickly trained.",
+      "claim": "Rapid, easy training on the released dataset.",
+      "concern": "A maximum of 120,000 iterations plus 300 tuning trials and a list of GPUs leave the actual time and effort on zebrafish unclear.",
+      "change_my_mind": "Remove the ease and speed claim or report elapsed training and tuning time, hardware, memory and required manual choices for a representative zebrafish run.",
+      "consequence": "support",
+      "severity": "optional",
+      "cost": "text",
+      "route": "fixable-in-text"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Introduction, opening paragraph",
+      "quote": "Object detection and segmentation can accelerate data throughput and reduce the error-prone, laborious task of manual image labeling, particularly for instance segmentation of cells from microscopy volumes.",
+      "note": "The introduction identifies the practical bottleneck and explains why researchers train custom models. The aim of retaining shape fidelity under varied imaging conditions is clear by its end."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Materials and Methods, opening comparison",
+      "quote": "Our approach combines the strengths of these two works",
+      "note": "The clearest contribution is a unification. On the paper’s account, cell-wise distance regression and watershed are established in Scherr et al. [20], reconstruction-based markers in Lux and Matula [14], the backbone in Dutta et al. [28] and FRN in Singh and Krishnan [38]. The proposed synthesis extends the marker strategy to this 3D pipeline."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Design choices for Penumbria, Scaled Grid Geocaps",
+      "quote": "This borrows the routing mechanism from Hinton’s Capsule Networks [[42]], but transfers it from a semantic context, where capsules establish agreement between object-part relationships, to a geometric one, where agreement is sought between the same spatial location observed at different scales.",
+      "note": "This identifies a specific proposed reframing of Sabour et al. [42]. The sparse cell-label hint is a proposed adaptation distinct in description from the feature hints attributed to Romero et al. [43]. Likewise the phase block proposes a new application of the established volumetric basis attributed to Canterakis [41]. Priority for these combinations remains unverified."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Training and Inference",
+      "quote": "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.",
+      "note": "Common partitions address differences in case difficulty across algorithms, and the authors explicitly locate postprocessing tuning on validation images."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Platy-CBG",
+      "quote": "We replicated this failure on multiple machines.",
+      "note": "Reporting the fine-tuning failure and the switch to zero-shot makes an important exception visible. The repeat check weakens a single-machine explanation."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Parhyale",
+      "quote": "StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements",
+      "note": "The reported crossover is more informative than the equal means for readers choosing an operating threshold. This and the other dataset-specific rankings are empirical results for these runs, with no established historical priority."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Data preprocessing",
+      "quote": "our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy",
+      "note": "The claimed new annotation resource widens the evaluation to dense low-signal neuronal images. Its concrete scale makes the contribution assessable once the release inventory is reconciled."
+    }
+  ],
+  "report": {
+    "seat": "skeptic",
+    "summary": "Penumbria combines distance regression and seeded watershed with a modified U-vixLSTM, a learned phase filter and multiscale routing, and introduces a labeled zebrafish dataset. Across four separately trained tasks the authors report higher mean scores than Cellpose-SAM and three wins and one rounded tie against StarDist-3D. The shared folds and explicit threshold trade-offs make this a promising comparison, but the available text leaves the independence of the evaluation and the comparability of tuning unresolved. The supplied workspace contains captions alone for the tables and figures and omits the linked supplement, so I could not verify the numerical breakdown or inspect the masks. The evidence supports a narrower account of the combined pipeline than the claims of optical correction, enforced scale agreement and downstream biological accuracy.",
+    "recommendations": [
+      {
+        "venue": "elife",
+        "recommendation": "major-revision",
+        "reason": "My simulated advice is major revision because the headline comparison needs auditable splits, baseline settings and paired results, and the released volume count needs reconciliation. The authors can preserve the tool contribution by specifying the phase operation and narrowing the mechanistic and application claims.",
+        "rests_on": [
+          "SK-1",
+          "SK-2",
+          "SK-3",
+          "SK-4",
+          "SK-5",
+          "SK-6",
+          "SK-7",
+          "SK-8",
+          "SK-9"
+        ],
+        "fit": "The software and annotated volumes fit Tools and Resources in biology and bioinformatics. This judgment uses the panel scale because the supplied eLife guidance specifies no software validation bar."
+      }
+    ]
+  }
+}
