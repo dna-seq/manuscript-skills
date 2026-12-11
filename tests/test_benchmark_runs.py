@@ -1440,3 +1440,15 @@ def test_b22_the_literature_search_stops_at_the_manuscripts_own_date(tmp_path: P
     run = CliRunner().invoke(workspaces.app, ["literature", str(out), "--paper", str(paper), "--query", "CARS1",
                                               "--until", "soon"])
     assert run.exit_code == 2
+
+
+check_bench = _load("check_findings_bench", ROOT / "skills/manuscript-peer-review/scripts/check_findings.py")
+
+
+def test_a_result_called_known_or_derivable_needs_the_prior_work_named():
+    for concern in ("This explanation follows from known results on constraint and was never stated as a finding.",
+                    "The effect is already established in the field.",
+                    "This is a well-known property of such networks."):
+        assert check_bench._PRIOR_WORK_CUE.search(concern), concern
+    for concern in ("Report the standard deviation of each group.", "The known samples were excluded."):
+        assert not check_bench._PRIOR_WORK_CUE.search(concern), concern

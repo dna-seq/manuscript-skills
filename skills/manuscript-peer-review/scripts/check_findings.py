@@ -407,7 +407,12 @@ _PRIOR_WORK_CUE = re.compile(
     r"prior (?:work|art|tools?|methods?|studies|study)|existing (?:tools?|methods?|work|approaches|software|"
     r"predictors?|scores?|resources?|databases?)|has been (?:done|shown|published|reported)|"
     r"(?:is|are|was|were) not the first|first (?:tool|method|study|resource|database|score|to)\b|"
-    r"missing (?:citations?|references?|comparisons?) (?:to|with))", re.IGNORECASE)
+    r"missing (?:citations?|references?|comparisons?) (?:to|with)|"
+    # A result said to be known already makes the same claim about other work as "not novel".
+    r"(?:already|well|widely|long) (?:been )?(?:established|known|understood|recognised|recognized)|"
+    r"well[- ](?:established|known)|known (?:results?|findings?|in the field|from)|"
+    r"follows (?:directly |trivially )?from (?:known|prior|existing|previous|earlier|established)|"
+    r"standard (?:in the field|practice in|result))", re.IGNORECASE)
 # "Prior studies" that are the paper's own cited studies make no claim about other work: "these prior studies", "the
 # paper's prior work", or the phrase followed by the paper's citations ("prior studies (Kidd et al., Blything et al.)",
 # "prior work [12, 14]").
