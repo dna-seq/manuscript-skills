@@ -22,7 +22,7 @@ notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fab
 
 ## RM11 — the argument map on the whole benchmark
 
-**State:** after argmap-main is merged and released
+**State:** building (2026-12-11)
 **Owner:** lead
 
 Anton: "apply it to our benhcmark and see what happens, than check if we do not have conflictcs with other skills or
