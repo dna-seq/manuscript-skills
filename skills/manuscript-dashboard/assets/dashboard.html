@@ -392,6 +392,9 @@ article.paper mark.said-here.lit { background: color-mix(in srgb, var(--focus) 1
 .am-attacks { stroke: var(--critical); stroke-width: 1.8; }
 .am-qualifies { stroke: var(--muted); stroke-dasharray: 5 4; }
 .am-head { fill: var(--axis); }
+.am-hot { stroke: var(--focus); stroke-width: 2.6; }
+.am-hot.am-attacks { stroke: var(--critical); stroke-width: 3; }
+.am-faint { opacity: 0.25; }
 .am-head-attacks { fill: var(--critical); }
 .am-head-qualifies { fill: var(--muted); }
 .am-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
@@ -2659,12 +2662,26 @@ __REVISION_HTML__
     const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(v)) m.get(k).push(v); };
     const flagsOf = new Map();
     for (const f of A.flags) for (const id of f.nodes) push(flagsOf, id, f);
+    // Only the node a flag is about is ringed; the nodes it rests on list it when opened. Ringing every node a flag
+    // names ringed 17 of 26 nodes in a part of A3's map, and the ring said nothing.
+    const ringed = new Set(A.flags.map(f => f.node));
     const up = new Map(), down = new Map();  // a node's targets, and the nodes that link to it
     for (const l of A.links) { push(up, l.source, l.target); push(down, l.target, l.source); }
     // Levels: the shortest way down from a root; leaves of evidence at the bottom; nodes under no root in a row below.
     const level = new Map(), queue = A.nodes.filter(n => n.root).map(n => n.id);
     for (const id of queue) level.set(id, 0);
     for (let i = 0; i < queue.length; i++) for (const src of down.get(queue[i]) || []) if (!level.has(src)) { level.set(src, level.get(queue[i]) + 1); queue.push(src); }
+    // Then each node one level under the lowest node it links to (a few passes; a ring stops growing at the cap), so a
+    // link runs down the page, never along a row through the boxes beside it.
+    const cap = level.size + 1;
+    for (let pass = 0, moved = true; moved && pass < 12; pass++) {
+      moved = false;
+      for (const [id, L] of level) {
+        if (level.get(id) === 0 && A.nodes.find(n => n.id === id).root) continue;
+        const under = Math.max(L, ...(up.get(id) || []).filter(t => level.has(t)).map(t => level.get(t) + 1));
+        if (under > L && under < cap) { level.set(id, under); moved = true; }
+      }
+    }
     const deepest = Math.max(0, ...level.values());
     const LEAF = new Set(['evidence', 'citation', 'assumption']);
     // Evidence sits one level under the claim it carries, so its link is short (all of it on the bottom row drew links
@@ -2792,13 +2809,17 @@ __REVISION_HTML__
         seen.add(key);
         const a = pos.get(s), b = pos.get(t), downward = a.y >= b.y;
         const x1 = a.x + W / 2, y1 = downward ? a.y : a.y + H, x2 = b.x + W / 2, y2 = downward ? b.y + H : b.y, mid = (y1 + y2) / 2;
-        svg.append(sv('path', {class: `am-link am-${l.type}`, d: `M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`, 'marker-end': `url(#am-arrow-${l.type})`},
+        // A link within one row arcs over it, in the gap above, instead of running through the boxes between.
+        const d = a.y === b.y ? `M${x1},${a.y} C${x1},${a.y - 34} ${x2},${a.y - 34} ${x2},${a.y}` : `M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`;
+        // With a node open, its own links stand out and the rest fade: a big map's bundles of lines hid them.
+        const near = selected ? (shown(selected) === s || shown(selected) === t ? ' am-hot' : ' am-faint') : '';
+        svg.append(sv('path', {class: `am-link am-${l.type}${near}`, d, 'marker-end': `url(#am-arrow-${l.type})`},
           sv('title', null, `${l.source} ${l.type} ${l.target}${l.warrant ? ': ' + l.warrant : ''}`)));
       }
       for (const [id, v] of pos) {
         const cluster = id.startsWith('+'), n = cluster ? null : node.get(id);
         const members = cluster ? [...clusterOf].filter(([, c]) => c === id).map(([m]) => m) : [];
-        const flagged = cluster ? members.some(m => flagsOf.has(m)) : flagsOf.has(id);
+        const flagged = cluster ? members.some(m => ringed.has(m)) : ringed.has(id);
         const label = cluster ? [`${members.length} folded`, `under ${id.slice(1).split('@')[0]}: unfold`] : wrap(n.text || n.quote, [21 - id.length, 23]);
         const g = sv('g', {class: `am-node am-${cluster ? 'cluster' : n.kind}${n && n.root ? ' am-root' : ''}${flagged ? ' am-flagged' : ''}${selected === id ? ' am-selected' : ''}`,
           transform: `translate(${v.x},${v.y})`, tabindex: 0, role: 'button', id: `am-node-${id}`,

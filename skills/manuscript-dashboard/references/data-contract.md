@@ -236,7 +236,9 @@ more than twelve nodes folds the evidence under each claim behind a count the re
 under the claim it carries, and each level's order is the one with the fewest crossings found by sweeping the
 neighbours' mean places up and down. A map of more than 40 nodes with several roots opens on the root with the
 largest part; a bar of buttons shows another root's part or the whole map, and opening a node of another part moves
-there. The view opens on the selected node, else on the root claims. A node opens its quote,
+there. Each node sits one level under the lowest node it links to, so links run down the page. Only the node a flag is
+about is ringed. With a node open, its own links are drawn thick and the rest faint. The view opens on the selected
+node, else on the root claims. A node opens its quote,
 links and flags, each flag links to its finding, and a finding's detail links back to its node (`#argmap/C3`).
 
 ## Story
