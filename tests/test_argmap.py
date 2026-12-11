@@ -425,3 +425,39 @@ def test_many_flags_of_one_kind_under_one_root_are_one_finding():
     assert len(grouped) == 1 and "C0" in grouped[0]["detail"] and "C4" in grouped[0]["detail"]
     assert all(f["finding_ids"] == [grouped[0]["id"]] for f in flags if f["kind"] == "causal-from-observation")
     assert grouped[0]["quote"] == "factor 0 drives variation"
+
+
+def test_an_am_finding_on_another_stages_passage_folds_into_it(tmp_path: Path):
+    run, _ = _run_with_map(tmp_path)
+    collect = _load("collect_argmap_fold", DASH / "scripts/collect.py")
+    viz = sys.modules["dashboard"]
+    inventory = _inventory(run, collect)
+    causal = next(f for f in inventory["findings"] if f["quote"] == "Lipid accumulation drives this longevity")
+    ic = {**{k: causal[k] for k in ("category", "section", "stage", "evidence")}, "id": "IC-7", "severity": "minor",
+          "summary": "Lipid accumulation is written as the cause; the data show it alongside.",
+          "quote": "Lipid accumulation drives this longevity", "detail": "Only stains were compared.",
+          "action": "Word it as an association.", "decision": False, "assessment": "candidate", "resolution": "open",
+          "skills": ["manuscript-integrity-check"], "sources": [{"skill": "manuscript-integrity-check", "id": "IC-7"}]}
+    other = {**ic, "id": "IC-8", "quote": "We identify a ceiling", "summary": "Another point.",
+             "sources": [{"skill": "manuscript-integrity-check", "id": "IC-8"}]}
+    inventory["findings"] += [ic, other]
+    inventory["coverage"].append({**inventory["coverage"][0], "skill": "manuscript-integrity-check"})
+    inventory["decisions"] = [{"id": "D1", "summary": "Reword the lipid claim", "finding_ids": [causal["id"]]}]
+    before = len(inventory["findings"])
+    folded = collect.fold_argument_map(inventory)
+    assert {"finding": causal["id"], "into": "IC-7", "words": 5} in folded
+    assert {f["into"] for f in folded} == {"IC-7"}  # every AM point on that passage, none on IC-8's
+    assert len(inventory["findings"]) == before - len(folded)
+    kept = next(f for f in inventory["findings"] if f["id"] == "IC-7")
+    assert kept["skills"] == ["manuscript-argument-map", "manuscript-integrity-check"]
+    assert kept["severity"] == "minor" and kept["summary"].startswith("Lipid accumulation is written")
+    assert f"The argument map raises this passage too ({causal['id']})" in kept["detail"]
+    assert {"skill": "manuscript-argument-map", "id": causal["id"]} in kept["sources"]
+    assert inventory["decisions"][0]["finding_ids"] == ["IC-7"]
+    collect.link_argument_map(inventory)
+    flag = next(f for f in inventory["argument_map"]["flags"] if f["kind"] == "causal-from-observation")
+    assert flag["finding_ids"] == ["IC-7"]  # the map's flag now opens the finding it was folded into
+    viz.Inventory.model_validate(inventory)
+    assert collect.same_passage("a b c d e f g h i", "x a b c d e f g h i y") == 9
+    assert collect.same_passage("could help select the right patients for immunotherapy",
+                                "may help select the right patients for dasatinib treatment") == 0

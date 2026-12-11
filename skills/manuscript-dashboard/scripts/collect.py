@@ -23,6 +23,10 @@ The marks carry over: every mark, from every run, goes into the inventory's `tod
 earlier mark, this run's problems and changes that say word for word what its item said (`todo.restated`), so the
 adjudication dismisses what the authors marked redundant, with their reason, and the next run does what they approved.
 
+One point, read once: an argument-map finding (AM) whose quote is the passage another stage's finding quotes (eight
+words in a row shared, or the whole of a shorter quote) is folded into that finding as corroboration, after the
+adjudication's merges; the output lists them (`folded`).
+
 Applied or proposed: the changes recorded with runs.py change are replayed on the reviewed text, in the order
 the skills recorded them, each on the file it changed (the manuscript, or a supplement the run also read), and
 on clean copies: a manuscript that keeps revision marks is read without them, as the records were written.
@@ -367,6 +371,70 @@ def argument_map(run: Path) -> dict | None:
     except ValueError:
         return None
     return doc
+
+
+MAP_SKILL = "manuscript-argument-map"
+SAME_PASSAGE = 8  # words in a row two quotes share to be one passage (or the whole of a shorter quote of 5+)
+
+
+def _quote_words(text: str | None) -> list[str]:
+    return re.findall(r"[0-9a-z]+(?:[.,][0-9]+)?", (text or "").casefold())
+
+
+def shared_run(a: list[str], b: list[str]) -> int:
+    """The longest run of words two quotes share, in order."""
+    best, row = 0, [0] * (len(b) + 1)
+    for x in a:
+        prev, row = row, [0] * (len(b) + 1)
+        for j, y in enumerate(b, 1):
+            if x == y:
+                row[j] = prev[j - 1] + 1
+                best = max(best, row[j])
+    return best
+
+
+def same_passage(a: str | None, b: str | None) -> int:
+    """How many words in a row two findings' quotes share, when that makes them one passage, else 0."""
+    wa, wb = _quote_words(a), _quote_words(b)
+    if not wa or not wb:
+        return 0
+    run = shared_run(wa, wb)
+    return run if run >= SAME_PASSAGE or (run == min(len(wa), len(wb)) and run >= 5) else 0
+
+
+def fold_argument_map(inventory: dict) -> list[dict]:
+    """An argument-map finding on the passage another stage's finding quotes is that finding's point seen again, or
+    a second point about the same words: either way the authors read it once. It folds into the other finding (the
+    one sharing the most words; the first by ID on a tie): its skill and source join, its evidence too, and its
+    point is added to the detail as corroboration; the kept finding's severity, decision and wording stay its own.
+    Links to it (the adjudication's decisions, an edit's findings) follow it. Returns what was folded where."""
+    others = [f for f in inventory["findings"] if MAP_SKILL not in f["skills"]]
+    folded, alias = [], {}
+    for record in [f for f in inventory["findings"] if f["skills"] == [MAP_SKILL]]:
+        scored = [(same_passage(record.get("quote"), o.get("quote")), o) for o in others]
+        scored = [(n, o) for n, o in scored if n]
+        if not scored:
+            continue
+        best = max(n for n, _ in scored)
+        keep = next(o for n, o in scored if n == best)
+        keep["skills"] = sorted(set(keep["skills"]) | {MAP_SKILL})
+        keep["sources"] += [x for x in record["sources"] if x not in keep["sources"]]
+        keep["evidence"] += [e for e in record["evidence"] if e not in keep["evidence"]]
+        keep["detail"] = (keep.get("detail") or "").rstrip() + (
+            f" The argument map raises this passage too ({record['id']}): {record['summary']}.")
+        alias[record["id"]] = keep["id"]
+        folded.append({"finding": record["id"], "into": keep["id"], "words": best})
+    if alias:
+        inventory["findings"] = [f for f in inventory["findings"] if f["id"] not in alias]
+
+        def follow(ids: list[str]) -> list[str]:
+            return list(dict.fromkeys(alias.get(i, i) for i in ids))
+
+        for decision in inventory.get("decisions") or []:
+            decision["finding_ids"] = follow(decision.get("finding_ids", []))
+        for change in inventory.get("changes") or []:
+            change["finding_ids"] = follow(change.get("finding_ids", []))
+    return folded
 
 
 def link_argument_map(inventory: dict) -> None:
@@ -1102,6 +1170,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         except (KeyError, ValueError) as exc:
             typer.echo(f"The merge file could not be applied; nothing was written.\n{exc}", err=True)
             raise typer.Exit(1) from exc
+    folded = fold_argument_map(inventory)
     link_concerns(inventory, mentions)
     link_figures(inventory)
     link_coauthors(inventory)
@@ -1124,7 +1193,8 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         typer.echo(f"Warning: {warning}", err=True)
     carried = {"todo": {"file": checked.todo.file, "marks": len(checked.todo.marks), "restated": restated(checked)}} if checked.todo else {}
     typer.echo(json.dumps({"output": str(output.resolve()), "counts": summary["counts"], "signals": summary["signals"],
-                           "benchmark": summary["benchmark"], **carried, **({"warnings": warnings} if warnings else {})}, indent=2))
+                           "benchmark": summary["benchmark"], **carried, **({"folded": folded} if folded else {}),
+                           **({"warnings": warnings} if warnings else {})}, indent=2))
 
 
 if __name__ == "__main__":

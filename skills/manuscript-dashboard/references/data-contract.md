@@ -226,7 +226,10 @@ writes beside its `findings.json`: `paper` (the file's name), `nodes` (`id`, `ki
 `supports`, `attacks` or `qualifies`, `warrant`, `answered_by`), `flags` (`kind`, `nodes`, `node` the one its finding
 quotes, `why`, `severity`, `finding_ids`) and `shape` (`roots` with each root's `id`, `depth` and `evidence`,
 `median_depth`, `max_depth`). Every link and flag names a node of the map. `collect.py` follows each flag's finding to
-the record kept after merging and drops one that was dismissed. The Argument map tab, shown only when a run has a
+the record kept after merging and drops one that was dismissed. Before that, an `AM` finding whose quote is the
+passage another stage's finding quotes (eight words in a row, or the whole of a shorter quote of five or more) is
+folded into that finding: its skill and source join, its point is added to the detail, and the kept finding's
+severity and wording stay; its flag then opens the kept finding. The Argument map tab, shown only when a run has a
 map, draws it with the page's own code (no network): root claims at the top, the claims that carry them below,
 evidence at the bottom, shapes and colours by kind, attacks red, qualifiers dashed, flagged nodes ringed; a level of
 more than twelve nodes folds the evidence under each claim behind a count the reader unfolds. A node opens its quote,
