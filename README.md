@@ -52,6 +52,15 @@ submitted by mistake.
 </tr>
 </table>
 
+## How well it catches what referees catch
+
+We ran the checks and the simulated referees blind on eight published papers whose reviews or retraction
+notices appeared after the model's training data ends, and scored each run against what the real referees
+or the retraction notice said, misses included ([docs/paper/benchmark](docs/paper/benchmark/), one `score.md`
+per paper). On four eLife reviewed preprints the runs raised 44 of the referees' 74 points in full, 16 in part,
+and missed 14. On four retracted papers they raised every stated reason in full but one, caught in part. Our own
+team chose the papers and scored the runs; a second, independent judge is still to come.
+
 ## How it differs from Claude Science and other academic-writing skills
 
 [![Manuscript Skills 0.50.1 against Claude Science and the six most-starred academic-writing skill repos (humanizer, K-Dense skills, Academic Research Skills, ARIS, claude-scholar, Nature-Paper-Skills) on 25 capabilities, each named with what it means and judged included, partial, opt-in or not found, with a short note; checked 28 October 2026](docs/images/comparison.png)](docs/skill-landscape-2026-10.md#at-a-glance)
