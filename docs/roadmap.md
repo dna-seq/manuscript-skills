@@ -19,3 +19,16 @@ lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). A run Opus 5.5
 Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on Fable with Fable seats. The draft
 from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four runs), A4, A5, B1; B2 holds only its
 notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fable (both 2 of 2); B21 and B23 ran in Codex.
+
+## RM11 — the argument map on the whole benchmark
+
+**State:** after argmap-main is merged and released
+**Owner:** lead
+
+Anton: "apply it to our benhcmark and see what happens, than check if we do not have conflictcs with other skills or
+duplciations, than do retrospective and check also if we managed to catch more valid reviwer concerns". Blind maps
+with the released skill on A1, A3, A4, A5, B1, B21, B22, B23 (fresh agents, a frozen worktree, two or three at a
+time; a safeguard stop reruns on Fable or Codex). Score each map's AM findings against the paper's referee items or
+retraction reasons, counting only what its panel run missed or caught partly, and the noise; compare with the same
+paper's other stages for repeats and disagreements, and fix overlaps with a merge rule so authors never see one point
+twice; a retro of the map runs with general fixes; a report of extra catches, noise and overlap per paper.
