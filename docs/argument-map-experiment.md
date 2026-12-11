@@ -76,3 +76,23 @@ acid barrier), which no structure shows.
 - Evidence "reported but never shown" (no figure, table or number) has no field.
 - A non-root claim that carries others with nothing under it (A1's "110-day ceiling") is not flagged.
 - One attack per statistic floods the flags; one point should be one flag.
+
+## Against the current panel (D13), 2026-12-11
+
+The first result was measured against the panel of 0.79.0. With the practitioner and the reference check on the
+panel (0.80.0 on), the A1 Fable run caught all three items the A1 map had added. So two more maps were built, blind,
+on Opus 5.5, for A4 and A5, and checked only against the items those runs still miss or catch partly:
+
+- **A4** (36 flags, 142 nodes, median depth 2): R1.3b, the referee's confound in the cellular-origin analysis
+  (collection centre against phenotype, in the Chen data), which the run missed: the map flags that same analysis's
+  causal claim, "differences in centrifugation protocols ... between the two Moufarrej collection sites led to a
+  significant disparity", where site and protocol are one contrast. The same kind of point in another dataset:
+  **missed to partly**. Nothing on R1.2a (an explanation that fails in other datasets with the same cause) or R1.2b
+  (what a new ratio adds). Noise by the lead's reading: about 4 of 36 (two one-sided flags from group names, one
+  unlinked node the map held only as an answer, one quantity field used for a word).
+- **A5** (18 flags, 85 nodes, median depth 3): nothing on the items the run left partly caught (data archived apart
+  from the web service, a score's meaning and direction, the marker genes, how the layers relate); its flags repeat
+  what the panel raised.
+
+With A3's R1.1, which no panel has caught in full, the map adds at least one catch against the current panel, with
+noise well under half. By D13 it joins main as an optional stage whose flags go to adjudication, never to a seat.

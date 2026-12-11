@@ -1,0 +1,332 @@
+{
+  "flags": [
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R2",
+        "E46"
+      ],
+      "why": "Every line of evidence for this root claim passes through E46; if it falls, the claim has none."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "D3",
+        "E12",
+        "E13",
+        "E14",
+        "E16",
+        "E17",
+        "E23"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "stronger-than-support",
+      "nodes": [
+        "D3",
+        "C7",
+        "C9",
+        "C12"
+      ],
+      "why": "Strongly worded, while every claim supporting it is hedged."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "D4",
+        "C27"
+      ],
+      "why": "Every line of evidence for this root claim passes through C27; if it falls, the claim has none."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "D4",
+        "E18",
+        "E19",
+        "E20",
+        "E41"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "D5",
+        "C29"
+      ],
+      "why": "Every line of evidence for this root claim passes through C29; if it falls, the claim has none."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "D7",
+        "E36",
+        "E40",
+        "E41",
+        "E43"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "D8",
+        "C37"
+      ],
+      "why": "Every line of evidence for this root claim passes through C37; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "D10",
+        "E42"
+      ],
+      "why": "Every line of evidence for this root claim passes through E42; if it falls, the claim has none."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C4",
+        "E4"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C5",
+        "X4"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C7",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C8",
+        "E15"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C9",
+        "E16",
+        "E17"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C10",
+        "E18",
+        "E19",
+        "E20"
+      ],
+      "why": "The claim compares no DNase, DNase, but no evidence under it measured DNase."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C11",
+        "E20",
+        "E21"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C12",
+        "E16",
+        "E23"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C16",
+        "E27"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C18",
+        "E29",
+        "E30",
+        "E32"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "stronger-than-support",
+      "nodes": [
+        "C18",
+        "C19"
+      ],
+      "why": "Strongly worded, while every claim supporting it is hedged."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C20",
+        "E29",
+        "E30",
+        "E32",
+        "E33"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C23",
+        "E36"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C26",
+        "E25",
+        "E26",
+        "E40"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C27",
+        "E18",
+        "E19",
+        "E20",
+        "E41"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C31",
+        "E46"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C36",
+        "E20",
+        "E25",
+        "E51"
+      ],
+      "why": "The claim compares EB, WRR, WRO, Custom, but no evidence under it measured WRR, Custom."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C37",
+        "E18",
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C39",
+        "E25",
+        "E26",
+        "E29",
+        "E30",
+        "E32",
+        "E33"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C40",
+        "E51",
+        "E52"
+      ],
+      "why": "The claim compares double DNase, other non-EB protocols, but no evidence under it measured other non-EB protocols."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C41",
+        "A7"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C42",
+        "A1"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "E8",
+        "C3"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "K4",
+        "C22"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "K7",
+        "D8"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "C26",
+        "C32"
+      ],
+      "why": "'primary driver of cfrna variation' is given as library diversity (NG80) (C26) and as BPC (C32)."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "C14"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    }
+  ]
+}
