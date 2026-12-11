@@ -1,0 +1,367 @@
+{
+  "skill": "manuscript-argument-map",
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "who had a poor response to immunotherapy",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node R2: Every line of evidence for this root claim passes through C8d; if it falls, the claim has none. It rests on: C8d (Discussion): \"These results suggest that high-risk patients are less likely to benefit from immunotherapy\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-2",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "We further validated SRPI using two independent datasets",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node R6: Every line of evidence for this root claim passes through C6; if it falls, the claim has none. It rests on: C6 (Results): \"the performance and robust prognostic value of the SRPI was also validated in two independent testing sets\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-3",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "These results from GO and KEGG enrichment analysis may explain the poor prognosis of subtype 1",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C3: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E3a (Results): \"Genes upregulated in subtype 1 were functionally annotated as cancer-related signalings\"; E3b (Results): \"we found that a total of 24 pathways were differentially enriched between the two subtypes\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-4",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "These two subtypes also had distinct intrinsic tumor immunogenicity and genomic alterations, resulting in different survival outcomes",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C4g: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E4a (Results): \"TP53 was the most frequently mutated gene in subtype 1 (54%), with a significantly lower mutation frequency in subtype 2 compared to subtype 1\"; E4b (Results): \"the proportion of patients with FGFR3 mutations in subtype 2 was significantly higher than those in subtype 1\"; E4c (Results): \"subtype 1 tend to have a higher TMB than those in subtype 2\"; and 2 more.",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-5",
+      "category": "Claims and evidence",
+      "section": "Introduction",
+      "quote": "We also constructed a novel stemness-related prognostic index (SRPI) that was highly prognostic in multiple cohorts",
+      "summary": "A novelty claim cites no closest prior work",
+      "detail": "Argument map, novel-without-search, node CN: A novelty claim with no citation of the closest prior work under it.",
+      "action": "Cite the closest prior work and say what differs from it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A novelty claim cites no closest prior work"
+        }
+      ]
+    },
+    {
+      "id": "AM-6",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "Overall, we found the SRPI had a good classification ability comparable to the established classification systems",
+      "summary": "A comparison whose evidence measured only one side",
+      "detail": "Argument map, comparison-one-sided, node C7: The claim compares SRPI, established classification systems, but no evidence under it measured SRPI, established classification systems. It rests on: E7a (Results): \"the low-risk group contained more stroma-rich tumors\"; E7b (Results): \"the low-risk group contained more Ba/Sq tumors\"; E7c (Results): \"the high-risk group contained more low-immunity tumors and fewer high-immunity tumors\"; and 1 more.",
+      "action": "Show the measurement of the missing group, or narrow the comparison.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A comparison whose evidence measured only one side"
+        }
+      ]
+    },
+    {
+      "id": "AM-7",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "these results implied that the SRPI may determine a specific immune profile and could help select the right patients for immunotherapy",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C8a: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E8a (Results): \"populations in the two risk groups from IMvigor210 cohort\"; E8b (Results): \"populations in the two risk groups from GSE176307 cohort\"; E8c (Results): \"high-risk patients had lower TMB and TNB compared to low-risk patients\"; and 8 more.",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-8",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "These results suggest that high-risk patients are less likely to benefit from immunotherapy",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C8d: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E7a (Results): \"the low-risk group contained more stroma-rich tumors\"; E8a (Results): \"populations in the two risk groups from IMvigor210 cohort\"; E8b (Results): \"populations in the two risk groups from GSE176307 cohort\"; and 9 more.",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-9",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "These results suggest that the SFK inhibitor might be effective in targeting BC",
+      "summary": "A claim's only evidence is first given in the Discussion",
+      "detail": "Argument map, discussion-only, node C15: The only evidence for this claim is first stated in the Discussion. It rests on: E15 (Discussion): \"Notably, Src is expressed at high levels in urothelial tissues, and bladder urothelial carcinoma shows the elevated expression of Src\".",
+      "action": "Report the evidence in the Results, or word the claim as an interpretation.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim's only evidence is first given in the Discussion"
+        }
+      ]
+    },
+    {
+      "id": "AM-10",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "These results suggest that the SFK inhibitor might be effective in targeting BC",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C15: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E15 (Discussion): \"Notably, Src is expressed at high levels in urothelial tissues, and bladder urothelial carcinoma shows the elevated expression of Src\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-11",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "suggesting that there is a potential subpopulation of patients with high sensitivity to this drug",
+      "summary": "A claim rests only on cited work or stated assumptions",
+      "detail": "Argument map, citation-only, node C14: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: Ci14 (Discussion): \"Although dasatinib alone showed modest efficacy in many clinical trials, partial response and stable diseases have been observed\".",
+      "action": "Add the paper's own result for it, or word it as resting on the cited work.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim rests only on cited work or stated assumptions"
+        }
+      ]
+    },
+    {
+      "id": "AM-12",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "The SRPI established in this study may help select the right patients for dasatinib treatment",
+      "summary": "A claim rests only on cited work or stated assumptions",
+      "detail": "Argument map, citation-only, node C13: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: Ci14 (Discussion): \"Although dasatinib alone showed modest efficacy in many clinical trials, partial response and stable diseases have been observed\".",
+      "action": "Add the paper's own result for it, or word it as resting on the cited work.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim rests only on cited work or stated assumptions"
+        }
+      ]
+    },
+    {
+      "id": "AM-13",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "further investigation of these genes may help explain the relationship between EMT and TIME",
+      "summary": "A claim's only evidence is first given in the Discussion",
+      "detail": "Argument map, discussion-only, node C17: The only evidence for this claim is first stated in the Discussion. It rests on: E17 (Discussion): \"the screened nine genes are associated not only with tumor-infiltrating immune cells but also with the activation of the EMT pathway\".",
+      "action": "Report the evidence in the Results, or word the claim as an interpretation.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim's only evidence is first given in the Discussion"
+        }
+      ]
+    },
+    {
+      "id": "AM-14",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "and 218 DEGs",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node M218: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-15",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "patients with lower expression of CXCL13 or CXCL9 have a higher risk score of SRPI and a worse prognosis in IMvigor210 cohort",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node E16: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-16",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "who had a poor response to immunotherapy",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node R2: The paper states this against the claim and does not answer it: K8i (Discussion): \"since there are limited BC patients who received immunotherapy alone, the SRPI should be further validated in immunotherapy cohorts\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-17",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "BC patients with high SRPI risk score may benefit from dasatinib treatment",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node R10: The paper states this against the claim and does not answer it: K14 (Discussion): \"more robust models (such as spontaneous tumor model, orthotopic or patient-derived xenograft model) are needed to assess the real effect of dasatinib\"; K15 (Discussion): \"but further studies are needed to clarify this point\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-18",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "We then performed consensus clustering based on the 189 mRNAsi-related genes",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node E2a: 'genes used for consensus clustering' is given as 189 genes (E2a) and as 218 genes (M218), which differ by more than rounding. It rests on: M218 (Methods): \"and 218 DEGs\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    },
+    {
+      "id": "AM-19",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "Patients with higher mRNAsi had significantly earlier clinical stages (I/II",
+      "summary": "A statement the paper ties to no claim",
+      "detail": "Argument map, unlinked, node E1c: The paper states this but the map ties it to no claim.",
+      "action": "Tie it to the claim it serves, or cut it.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A statement the paper ties to no claim"
+        }
+      ]
+    }
+  ],
+  "changes": []
+}

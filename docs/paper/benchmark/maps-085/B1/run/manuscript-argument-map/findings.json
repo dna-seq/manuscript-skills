@@ -1,0 +1,310 @@
+{
+  "skill": "manuscript-argument-map",
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Children performed highest on relative clauses, followed by complement clauses, and last on adverbial clauses",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node C6: Every line of evidence for this root claim passes through C24; if it falls, the claim has none. It rests on: C24 (Results): \"overall, children performed best on relative clauses, followed by complement clauses and the lowest performance was on adverbial clauses\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-2",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "This is the first study to report on a large sample of English",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node C9: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-3",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "This is the first study to report on a large sample of English",
+      "summary": "A novelty claim cites no closest prior work",
+      "detail": "Argument map, novel-without-search, node C9: A novelty claim with no citation of the closest prior work under it.",
+      "action": "Cite the closest prior work and say what differs from it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A novelty claim cites no closest prior work"
+        }
+      ]
+    },
+    {
+      "id": "AM-4",
+      "category": "Claims and evidence",
+      "section": "Conclusion",
+      "quote": "the dataset provides a guide for clinicians regarding when they might expect differences",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node C13: Every line of evidence for this root claim passes through C11; if it falls, the claim has none. It rests on: C11 (Conclusion): \"This is further supported by the fact that the lower performance of boys (versus girls) and children living in social disadvantage (versus those who were more a\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-5",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "This information can be used by clinicians to identify gaps in understanding",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node C14: Every line of evidence for this root claim passes through C12; if it falls, the claim has none. It rests on: C12 (Abstract): \"This study furnishes a reference dataset of the growth in typically developing children's understanding of complex sentences\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-6",
+      "category": "Claims and evidence",
+      "section": "Conclusion",
+      "quote": "those included account for the majority of multi",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node C15: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-7",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "has been designed to reflect how children process language in everyday interactions",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node C16: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-8",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "it is not surprising that they show a slower rate of complex syntactic development up to around 7 years",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C31: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E21 (Results): \"an interaction between sex and SES [F(1 1728) = 4.0858\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-9",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "syntactic input from teachers in school is a likely factor in reducing these effects",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C35: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E23 (Results): \"the interaction was significant at a 90% confidence level\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-10",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "may be reflective of how these verbs are used semantically in the linguistic input",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C40: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E26 (Results): \"Total CC with ‘thinks’ Items Correct | 67.5%\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-11",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "Consequently, children have not achieved full mastery of think clauses until 9 years and beyond",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C41: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E26 (Results): \"Total CC with ‘thinks’ Items Correct | 67.5%\"; E27 (Results): \"we see an upward trajectory from 5 to 8 years, at which point these constructions are still not mastered\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-12",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "would seem best explained by a combination of factors",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node C45: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E28 (Results): \"Total AD with ‘because’ Items Correct | 82.6%\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-13",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "Our data also contradict the premise that by assessing children between 5 and 6",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node C38: The paper states this against the claim and does not answer it: K7 (Discussion): \"Our contradictory findings may be accounted for by task differences.\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-14",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node C18: 'main sample low ses share' is given as 11.6 % (C18) and as 13.50 % (E1), which differ by more than rounding. It rests on: E1 (Methods): \"226 | 37.67 | 81 | 13.50\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    },
+    {
+      "id": "AM-15",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "Total (*n* = 122) 5;01",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node E2: 'test-retest sample size' is given as 122 (E2) and as 129 (E7), which differ by more than rounding. It rests on: E7 (Results): \"(total *n* = 129)\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    },
+    {
+      "id": "AM-16",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "across all age bins (*n* = 129",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node E10: 'tecs-e/trog-2 sample size' is given as 131 (E3) and as 129 (E10), which differ by more than rounding. It rests on: E3 (Abstract): \"(*n* = 131) and a main normative sample\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    }
+  ],
+  "changes": []
+}

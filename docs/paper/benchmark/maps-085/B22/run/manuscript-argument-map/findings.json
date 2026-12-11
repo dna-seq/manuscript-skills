@@ -1,0 +1,158 @@
+{
+  "skill": "manuscript-argument-map",
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "have been implicated in a multisystem disease including microcephaly, developmental delay, and brittle hair and nail phenotypes",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node RB: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-2",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Exome sequencing determined that the patient is compound heterozygous for p.Arg341His and p.Arg370Trp",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node RG: Every line of evidence for this root claim passes through CG1; if it falls, the claim has none. It rests on: CG1 (Results): \"WES analysis found biallelic variants in the\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-3",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "At present, the proband has delayed speech development and fine motor skills",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node E2: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-4",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "was diagnosed with failure to thrive, hypoglycemia, hepatomegaly, and elevated transaminases",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node E6: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-5",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node RP: The paper states this against the claim and does not answer it: K4 (Results): \"Reflexes are normal, and neurological assessment shows no measurable residual disease\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-6",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "the average enzyme activity was decreased in patient fibroblasts compared to controls",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node CF1: The paper states this against the claim and does not answer it: K1 (Results): \"however, there was significant variability in the samples\"; K2 (Discussion): \"enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-7",
+      "category": "Claims and evidence",
+      "section": "Title",
+      "quote": "Loss‐of‐Function *CARS1* Variants in a Patient With Microcephaly, Developmental Delay, and a Brittle Hair Phenotype",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node RT: The paper states this against the claim and does not answer it: K3 (Discussion): \"Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-8",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "consistent with phenotypes found in other ARS‐associated recessive multisystem disease",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node RC: The paper states this against the claim and does not answer it: K9 (Discussion): \"further investigation is required into why the brittle hair phenotype currently remains unique to\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    }
+  ],
+  "changes": []
+}

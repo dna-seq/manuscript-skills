@@ -1,0 +1,519 @@
+{
+  "skill": "manuscript-argument-map",
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Title",
+      "quote": "Fourfold lifespan extension in *C. elegans* daf-2 mutant males",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node T1: Every line of evidence for this root claim passes through F1; if it falls, the claim has none. It rests on: F1 (Results): \"Loss of *daf-2* extends male lifespan fourfold\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-2",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Aging is a universal biological process driven by conserved genetic networks",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node B0: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-3",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "inhibiting its activity has long been established as a primary mechanism to extend lifespan across diverse species",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node B1: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-4",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "our understanding of this pathway’s limits has been constrained by a historical focus on hermaphroditic models",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node B2: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-5",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "a classic insulin receptor mutation extends male survival to an unprecedented extreme, vastly surpassing the established benchmarks of the field",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node A2: Every line of evidence for this root claim passes through F1; if it falls, the claim has none. It rests on: F1 (Results): \"Loss of *daf-2* extends male lifespan fourfold\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-6",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "this extraordinary lifespan expansion remains strictly dependent on the canonical FOXO transcription factor",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node A3: Every line of evidence for this root claim passes through R4; if it falls, the claim has none. It rests on: R4 (Results): \"Together, these data indicate that the extreme lifespan of male *C. elegans* without functional DAF-2 requires functional DAF-16.\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-7",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth",
+      "summary": "A comparison whose evidence measured only one side",
+      "detail": "Argument map, comparison-one-sided, node A4: The claim compares male daf-2, hermaphrodite daf-2, but no evidence under it measured hermaphrodite daf-2. It rests on: E20 (Results): \"Male *daf-2* mutants were observed to be more optically opaque than male WTs during adulthood.\"; E21 (Results): \"male *daf-2* mutants were significantly longer than male WTs at day 14 of adulthood\"; E22 (Results): \"at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO\"; and 1 more.",
+      "action": "Show the measurement of the missing group, or narrow the comparison.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A comparison whose evidence measured only one side"
+        }
+      ]
+    },
+    {
+      "id": "AM-8",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "massively accumulating neutral lipids to support sustained somatic preservation",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node A5: Every line of evidence for this root claim passes through D12; if it falls, the claim has none. It rests on: D12 (Discussion): \"The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our animal\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-9",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "massively accumulating neutral lipids to support sustained somatic preservation",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node A5: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E22 (Results): \"at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO\"; E23 (Results): \"significantly greater ORO stain intensity at day 14 and day 20 of adulthood\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-10",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "These findings establish biological sex as a primary determinant of longevity potential",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node A6: Every line of evidence for this root claim passes through I1; if it falls, the claim has none. It rests on: I1 (Introduction): \"while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension, *daf-2* males experience a fourfold increase\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-11",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "These findings establish biological sex as a primary determinant of longevity potential",
+      "summary": "A general claim rests on evidence from one system",
+      "detail": "Argument map, general-from-one-system, node A6: A general claim whose evidence comes from one system (daf-2(e1370)). It rests on: E10 (Results): \"Male *daf-2* median lifespan was a marked 506.9% of the hermaphrodite *daf-2* median (73.5 days vs 14.5 days)\"; E11 (Results): \"male *daf-2* mean lifespan was 310.7% of the hermaphrodite *daf-2* mean (69.9 days vs 22.5 days)\"; E12 (Results): \"Male *daf-2* overall survival was significantly improved over hermaphrodite *daf-2* survival (logrank P<0.0001) and hazard ratio was significantly reduced (HR=0\"; and 5 more.",
+      "action": "Narrow the claim to the system tested, or add a second system.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A general claim rests on evidence from one system"
+        }
+      ]
+    },
+    {
+      "id": "AM-12",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "provide a new framework for identifying hidden, sex-specific mechanisms capable of promoting extreme healthy longevity",
+      "summary": "A novelty claim cites no closest prior work",
+      "detail": "Argument map, novel-without-search, node A7: A novelty claim with no citation of the closest prior work under it.",
+      "action": "Cite the closest prior work and say what differs from it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A novelty claim cites no closest prior work"
+        }
+      ]
+    },
+    {
+      "id": "AM-13",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "This provides not only a new blueprint for sex-specific biomarkers of aging",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node Z2: Every line of evidence for this root claim passes through Z1; if it falls, the claim has none. It rests on: Z1 (Discussion): \"unlocking a survival potential previously unobserved in metazoans\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-14",
+      "category": "Claims and evidence",
+      "section": "Introduction",
+      "quote": "Together these position the IIS pathway as a potent, evolutionarily conserved mediator of longevity",
+      "summary": "A claim rests only on cited work or stated assumptions",
+      "detail": "Argument map, citation-only, node I0: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: N11 (Introduction): \"effectively doubled lifespan\"; N12 (Introduction): \"have also reported lifespan extension in mutants with interruptions along the IIS pathway\"; N13 (Introduction): \"have been identified in families with exceptional longevity\".",
+      "action": "Add the paper's own result for it, or word it as resting on the cited work.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim rests only on cited work or stated assumptions"
+        }
+      ]
+    },
+    {
+      "id": "AM-15",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "By identifying a 110-day “longevity ceiling",
+      "summary": "A step of the argument carries other claims with nothing beneath it",
+      "detail": "Argument map, unsupported-intermediate, node D3: This claim carries D16, D4, Z3, but nothing in the paper supports it in turn.",
+      "action": "Give the evidence for this step, or state it as an assumption.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A step of the argument carries other claims with nothing beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-16",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "in males, the same DAF-16 activation produces a nearly fourfold increase",
+      "summary": "A comparison whose evidence measured only one side",
+      "detail": "Argument map, comparison-one-sided, node D6: The claim compares male daf-2, hermaphrodite daf-2, but no evidence under it measured hermaphrodite daf-2. It rests on: E5 (Results): \"Male *daf-2* median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)\"; E6 (Results): \"mean lifespan was 360.3% of the WT males (19.4 days vs 69.9 days)\"; E7 (Results): \"Male *daf-2* overall survival was significantly improved over WT males (logrank P<0.0001), and hazard ratio was significantly reduced (HR=0.0185; P<0.0001)\".",
+      "action": "Show the measurement of the missing group, or narrow the comparison.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A comparison whose evidence measured only one side"
+        }
+      ]
+    },
+    {
+      "id": "AM-17",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node D9: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E12 (Results): \"Male *daf-2* overall survival was significantly improved over hermaphrodite *daf-2* survival (logrank P<0.0001) and hazard ratio was significantly reduced (HR=0\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-18",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node D10: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E22 (Results): \"at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO\"; E23 (Results): \"significantly greater ORO stain intensity at day 14 and day 20 of adulthood\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-19",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis",
+      "summary": "A strongly worded claim rests on hedged findings",
+      "detail": "Argument map, stronger-than-support, node D10: Strongly worded, while every claim supporting it is hedged. It rests on: D12 (Discussion): \"The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our animal\".",
+      "action": "Match the claim's wording to the hedged findings beneath it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A strongly worded claim rests on hedged findings"
+        }
+      ]
+    },
+    {
+      "id": "AM-20",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our animals",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node D12: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E22 (Results): \"at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO\"; E23 (Results): \"significantly greater ORO stain intensity at day 14 and day 20 of adulthood\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-21",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "Male *daf-2* mutants were observed to be more optically opaque than male WTs during adulthood",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node E20: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-22",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "unlocking a survival potential previously unobserved in metazoans",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node Z1: The paper states this against the claim and does not answer it: N3 (Discussion): \"ablation of the *daf-2(e1370)* germ line precursor cells extends hermaphrodite *daf-2(e1370)* lifespan to a level comparable to our mutant males\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-23",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node D10: 'male daf-2 lifespan extension' is given as fourfold (T1, F1, D6) and as 408.3 % (E5) and as 360.3 % (E6) and as 4 fold (D10), which differ by more than rounding. It rests on: D6 (Discussion): \"in males, the same DAF-16 activation produces a nearly fourfold increase\"; E5 (Results): \"Male *daf-2* median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)\"; E6 (Results): \"mean lifespan was 360.3% of the WT males (19.4 days vs 69.9 days)\"; and 2 more.",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    },
+    {
+      "id": "AM-24",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "mean lifespan was 153.1% of the WT mean lifespan (14.7 days vs 22.5 days",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node E3: 'hermaphrodite daf-2 lifespan extension' is given as doubled fold (N11) and as twofold (I1, N2) and as 153.1 % (E3), which differ by more than rounding. It rests on: I1 (Introduction): \"while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension, *daf-2* males experience a fourfold increase\"; N11 (Introduction): \"effectively doubled lifespan\"; N2 (Discussion): \"In hermaphrodites, DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    },
+    {
+      "id": "AM-25",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "Male *daf-2* median lifespan was a marked 506.9% of the hermaphrodite *daf-2* median (73.5 days vs 14.5 days",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node E10: 'male daf-2 over hermaphrodite daf-2 lifespan' is given as twice fold (R1H) and as 506.9 % (E10) and as 310.7 % (E11), which differ by more than rounding. It rests on: E11 (Results): \"male *daf-2* mean lifespan was 310.7% of the hermaphrodite *daf-2* mean (69.9 days vs 22.5 days)\"; R1H (Results): \"Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    },
+    {
+      "id": "AM-26",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "Median lifespan of male *daf-16* mutants was 94.7% of the male WT median (18 days vs 19 days",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node E41: 'male wt median lifespan' is given as 18 days (E8) and as 19 days (E41), which differ by more than rounding. It rests on: E8 (Results): \"The male WT median lifespan was 128.6% of the hermaphrodite WT median (18 days vs 14 days)\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    },
+    {
+      "id": "AM-27",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "The male WT median lifespan was 128.6% of the hermaphrodite WT median (18 days vs 14 days",
+      "summary": "A statement the paper ties to no claim",
+      "detail": "Argument map, unlinked, node E8: The paper states this but the map ties it to no claim.",
+      "action": "Tie it to the claim it serves, or cut it.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A statement the paper ties to no claim"
+        }
+      ]
+    }
+  ],
+  "changes": []
+}

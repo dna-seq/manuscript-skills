@@ -1,0 +1,1731 @@
+{
+  "paper": "paper.md",
+  "nodes": [
+    {
+      "id": "C1",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Scores increased with age from 5–9 years with considerable growth in development between 5;06 and 7 years",
+      "text": "Scores rise with age, growing most between 5;06 and 7 years."
+    },
+    {
+      "id": "C2",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Abstract",
+      "quote": "suggesting that 7 years is an important milestone in children's understanding of complex syntax",
+      "text": "Seven years is a milestone for complex syntax."
+    },
+    {
+      "id": "C3",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Girls performed significantly better than boys, particularly between 6 and 7 years.",
+      "text": "Girls score higher than boys, mostly at 6 to 7 years."
+    },
+    {
+      "id": "C4",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Those from disadvantaged backgrounds scored significantly lower than those who were more affluent, until 7 years",
+      "text": "Disadvantaged children score lower than affluent ones until age 7."
+    },
+    {
+      "id": "C5",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "this was more marked in boys than in girls",
+      "text": "The SES gap is larger in boys than in girls."
+    },
+    {
+      "id": "C6",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Children performed highest on relative clauses, followed by complement clauses, and last on adverbial clauses.",
+      "text": "Relative > complement > adverbial clauses."
+    },
+    {
+      "id": "C7",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "This study provides a developmental hierarchy as well as important information regarding growth",
+      "text": "The study gives a developmental hierarchy of complex syntax."
+    },
+    {
+      "id": "C8",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "concurrent validity and internal consistency",
+      "text": "TECS-E has strong test-retest reliability, concurrent validity and internal consistency."
+    },
+    {
+      "id": "C9",
+      "kind": "claim",
+      "root": true,
+      "type": "novel",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "This is the first study to report on a large sample of English",
+      "text": "First large-sample study of complex syntax comprehension at 5 to 9."
+    },
+    {
+      "id": "C10",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Conclusion",
+      "quote": "was found to be both internally and externally reliable",
+      "text": "TECS-E is internally and externally reliable."
+    },
+    {
+      "id": "C11",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Conclusion",
+      "quote": "This is further supported by the fact that the lower performance of boys (versus girls) and children living in social disadvantage (versus those who were more affluent) was no longer observed after 7 years.",
+      "text": "Sex and SES gaps vanish after 7, supporting the milestone."
+    },
+    {
+      "id": "C12",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "This study furnishes a reference dataset of the growth in typically developing children's understanding of complex sentences",
+      "text": "The study gives a normative reference dataset."
+    },
+    {
+      "id": "C13",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Conclusion",
+      "quote": "the dataset provides a guide for clinicians regarding when they might expect differences",
+      "text": "Clinicians can tell when sex and SES gaps should resolve."
+    },
+    {
+      "id": "C14",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "This information can be used by clinicians to identify gaps in understanding",
+      "text": "Clinicians can use the data to find gaps and plan interventions."
+    },
+    {
+      "id": "C15",
+      "kind": "claim",
+      "root": true,
+      "type": "general",
+      "strength": "plain",
+      "section": "Conclusion",
+      "quote": "those included account for the majority of multi",
+      "text": "The constructions tested cover most multi-clause sentences children meet."
+    },
+    {
+      "id": "C16",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "has been designed to reflect how children process language in everyday interactions",
+      "text": "TECS-E reflects everyday language processing."
+    },
+    {
+      "id": "C17",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "to ensure that the final sample accurately represented the population of the Republic of Ireland",
+      "text": "The 600-child sample represents Ireland by sex, SES and locale."
+    },
+    {
+      "id": "C18",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Methods",
+      "quote": "using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location",
+      "text": "Exclusion matched the census: 49.66% male, 31.4% rural, 11.6% low SES."
+    },
+    {
+      "id": "E1",
+      "kind": "evidence",
+      "section": "Methods",
+      "quote": "226 | 37.67 | 81 | 13.50",
+      "text": "Table 1: 81 of 600 (13.5%) in the disadvantaged band.",
+      "shown_in": "Table 1",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E2",
+      "kind": "evidence",
+      "section": "Methods",
+      "quote": "Total (*n* = 122) 5;01",
+      "text": "Table 1: test-retest sample n = 122.",
+      "shown_in": "Table 1",
+      "design": "observation",
+      "system": "test-retest sample"
+    },
+    {
+      "id": "E3",
+      "kind": "evidence",
+      "section": "Abstract",
+      "quote": "(*n* = 131) and a main normative sample",
+      "text": "Concurrent-validity sample n = 131.",
+      "shown_in": "Table 1",
+      "design": "observation",
+      "system": "TROG-2 sample"
+    },
+    {
+      "id": "C19",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "indicating that the test is internally consistent and that most items are testing the same knowledge",
+      "text": "The test is internally consistent."
+    },
+    {
+      "id": "E4",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "with a McDonalds omega value of 0.77 across all ages",
+      "text": "Omega 0.77 overall.",
+      "shown_in": "Results text (omega)",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E5",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Cronbach's alpha was 0.924 (SEM 8.789)",
+      "text": "Alpha 0.924.",
+      "shown_in": "Results text (alpha)",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E6",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "0.836 for complement clauses",
+      "text": "Per-family alphas 0.80 to 0.84.",
+      "shown_in": "Results text (alpha)",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "K1",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "weakest for children between 8 and 9 years",
+      "text": "Omega only 0.6 at 8 to 9 years."
+    },
+    {
+      "id": "C20",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "This is likely driven by the fact that older children performed near ceiling on many of the items.",
+      "text": "Low omega in older children is due to ceiling."
+    },
+    {
+      "id": "C21",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "is also externally reliable, indicated by a strong Pearson correlation of .88 on test",
+      "text": "TECS-E is externally reliable (test-retest r = .88)."
+    },
+    {
+      "id": "E7",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "(total *n* = 129)",
+      "text": "Test-retest r = 0.88 (95% CI 0.83-0.91), total n = 129, p = 0.15.",
+      "shown_in": "Figure S1",
+      "design": "observation",
+      "system": "test-retest sample"
+    },
+    {
+      "id": "E8",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The mean difference was −1.7, and the 95% limits of agreement were −11.5 to 8.2.",
+      "text": "Bland-Altman bias -1.7, LoA -11.5 to 8.2.",
+      "shown_in": "Figure S3",
+      "design": "observation",
+      "system": "test-retest sample"
+    },
+    {
+      "id": "C22",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "high levels of agreement shown on a Bland Altman analysis",
+      "text": "High agreement between administrations."
+    },
+    {
+      "id": "E9",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "a one way ANOVA indicated that the difference was not significant",
+      "text": "Younger bins gained more on retest; ANOVA ns (F(1 6556), p = 0.15).",
+      "shown_in": "Figures S3–S9",
+      "design": "observation",
+      "system": "test-retest sample"
+    },
+    {
+      "id": "C23",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "indicating a moderate correlation between both measures",
+      "text": "TECS-E and TROG-2 correlate moderately."
+    },
+    {
+      "id": "E10",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "across all age bins (*n* = 129)",
+      "text": "r = 0.48 (95% CI 0.33-0.60), n = 129.",
+      "shown_in": "Figure S10",
+      "design": "observation",
+      "system": "TROG-2 sample"
+    },
+    {
+      "id": "K2",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "there are few constructions in common across both tests",
+      "text": "TROG-2 and TECS-E share few constructions."
+    },
+    {
+      "id": "CT1",
+      "kind": "citation",
+      "section": "Measures",
+      "quote": "is considered a valid and reliable measure",
+      "text": "TROG-2 is valid and reliable (Bishop 2003)."
+    },
+    {
+      "id": "C24",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "overall, children performed best on relative clauses, followed by complement clauses and the lowest performance was on adverbial clauses",
+      "text": "Relative > complement > adverbial."
+    },
+    {
+      "id": "E11",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the type of construction had a significant main effect on how children performed",
+      "text": "ANOVA: construction F(2 1728) = 55.34.",
+      "shown_in": "Table 3",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E12",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The Fisher LSD post hoc analysis revealed that all three constructions were significantly different",
+      "text": "All three families differ pairwise (LSD).",
+      "shown_in": "Table 3",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E13",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Our plot shows no bias for the majority of constructions",
+      "text": "d-prime plot: no response bias for most constructions.",
+      "shown_in": "Figure S2",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "K3",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "a mild *yes* bias for the adverbial clauses",
+      "text": "Adverbial scores carry a mild yes bias."
+    },
+    {
+      "id": "K4",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "children's performance on adverbial and complement clauses was not significantly different in this previous study",
+      "text": "Earlier study found no adverbial/complement difference."
+    },
+    {
+      "id": "C25",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "However, it is noteworthy that the sample size was small",
+      "text": "That earlier study was small (n = 33)."
+    },
+    {
+      "id": "C26",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "children's performance increased with age on each family of constructions",
+      "text": "Scores increase with age in every family."
+    },
+    {
+      "id": "E14",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "children's performance increased with age [F (5 1728) = 101.64",
+      "text": "ANOVA: age F(5 1728) = 101.64.",
+      "shown_in": "Figure 1",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E15",
+      "kind": "evidence",
+      "section": "Discussion",
+      "quote": "from 77%–95% correct for relative clauses, 65%–91% correct for complement clauses and 63%–89% correct for adverbial clauses",
+      "text": "Ranges by family from 5 to 8 years.",
+      "shown_in": "Table S2",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "C27",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "For adverbial and complement constructions, the steep upward trajectory is longer and continues to 7 years",
+      "text": "Steepest growth runs to 7 years."
+    },
+    {
+      "id": "E16",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "a steep upward trajectory in children's performance from 5;06 to 6;06 years",
+      "text": "Relatives rise steeply 5;06 to 6;06.",
+      "shown_in": "Figure 2a",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E17",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "there is a steep upward curve in children's understanding of these constructions, with a continuing upward trajectory until about 7 years",
+      "text": "Complements rise steeply to about 7.",
+      "shown_in": "Figure 2b",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E18",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the steep upward increase in children's understanding of *because* and *if* clauses at 5;06 years",
+      "text": "Because and if clauses jump at 5;06.",
+      "shown_in": "Figure 2c",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E19",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "females performed better than males [F(1 1728) = 14.66",
+      "text": "ANOVA: sex F(1 1728) = 14.66.",
+      "shown_in": "Figure 1a",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "E20",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "an interaction between age and sex [F(5 1728) = 3.738",
+      "text": "Age x sex interaction p = 0.002.",
+      "shown_in": "Figure 1a",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "C28",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Figure 1a shows how the significant difference in sex is driven by the higher performance of females compared to males between 6 and 7 years of age.",
+      "text": "The sex gap sits at 6 to 7 years."
+    },
+    {
+      "id": "C29",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "suggesting a faster rate of syntactic development in females in this age range",
+      "text": "Girls develop syntax faster at 6 to 7."
+    },
+    {
+      "id": "CT2",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "who also noted a decrease in differences as children get older",
+      "text": "Etchell 2018, Lange 2016: sex gaps shrink with age."
+    },
+    {
+      "id": "E21",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "an interaction between sex and SES [F(1 1728) = 4.0858",
+      "text": "Sex x SES interaction p = 0.043.",
+      "shown_in": "Figure 1b",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "C30",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Figure 1b shows how the significantly higher performance of females compared to males is more marked in children from low SES backgrounds.",
+      "text": "The sex gap is larger in low-SES children."
+    },
+    {
+      "id": "C31",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "it is not surprising that they show a slower rate of complex syntactic development up to around 7 years",
+      "text": "Boys and disadvantaged children develop more slowly, as risk literature predicts."
+    },
+    {
+      "id": "CT3",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "are more likely to be identified as at risk for language disorder",
+      "text": "Norbury 2016, McKean 2018: boys and poor children are at risk."
+    },
+    {
+      "id": "E22",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "children from low SES backgrounds achieved lower scores compared to children from high or average SES backgrounds",
+      "text": "ANOVA: SES F(1 1728) = 26.71.",
+      "shown_in": "Figure 1c",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "C32",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "children from socially disadvantaged backgrounds performed significantly lower on all clause types than their more advantaged peers",
+      "text": "Disadvantaged children score lower on every clause type."
+    },
+    {
+      "id": "C33",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "was no longer observed in children after 7 years of age",
+      "text": "The SES gap is gone after 7."
+    },
+    {
+      "id": "E23",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the interaction was significant at a 90% confidence level",
+      "text": "Age x SES p = 0.066, called significant at 90%.",
+      "shown_in": "Figure 1c",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "K5",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "while there was no significant interaction between age and SES at a 95% confidence level",
+      "text": "Age x SES interaction not significant at the paper's own 95% level."
+    },
+    {
+      "id": "C34",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "our data indicates that by 7 years the effect of SES was no longer evident",
+      "text": "SES effect gone by 7."
+    },
+    {
+      "id": "C35",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "syntactic input from teachers in school is a likely factor in reducing these effects",
+      "text": "Teachers' syntactic input closes the SES gap."
+    },
+    {
+      "id": "CT4",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "reported greatest syntactic growth in preschool classes where teachers’ language was more syntactically complex",
+      "text": "Huttenlocher 2002: teacher syntax drives growth."
+    },
+    {
+      "id": "CT5",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "Our findings align with Huttenlocher et al.",
+      "text": "Huttenlocher 2002 found the same SES gap."
+    },
+    {
+      "id": "C36",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "intransitive subject relatives were the highest scoring relative clauses, followed by transitive subject and lastly object relatives",
+      "text": "Intransitive subject > transitive subject > object relatives."
+    },
+    {
+      "id": "E24",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Total RC Subject Intransitive Items Correct | 90.4%",
+      "text": "90.4%, 87.7%, 82.4% correct.",
+      "shown_in": "Table 3; Figure 2a",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "K6",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "there were no significant differences between subject intransitive and transitive relatives across all ages",
+      "text": "The two subject relatives never differ significantly."
+    },
+    {
+      "id": "C37",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Younger children performed significantly lower on object relatives than both types of subject relatives.",
+      "text": "Under 6;06 object relatives are harder."
+    },
+    {
+      "id": "E25",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "if the difference between any two sets of scores was larger than 0.358",
+      "text": "LSD threshold 0.358 used per age bin.",
+      "shown_in": "Figure 2",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "C38",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Our data also contradict the premise that by assessing children between 5 and 6",
+      "text": "Discourse-relevant object relatives do not remove the processing cost at 5 to 6;06."
+    },
+    {
+      "id": "K7",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "Our contradictory findings may be accounted for by task differences.",
+      "text": "Task differences may explain the clash with Kidd 2007."
+    },
+    {
+      "id": "CT6",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "Our findings are in keeping with previous literature indicating a subject relative advantage",
+      "text": "Diessel & Tomasello 2005; Frizelle 2019a."
+    },
+    {
+      "id": "C39",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Children consistently performed significantly lower on *think* constructions than each of the other complement",
+      "text": "Think is lowest at every age."
+    },
+    {
+      "id": "E26",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Total CC with ‘thinks’ Items Correct | 67.5%",
+      "text": "Think 67.5% vs wish 83.9, pretend 83.0, know 81.5.",
+      "shown_in": "Table 3; Figure 2b",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "C40",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "may be reflective of how these verbs are used semantically in the linguistic input",
+      "text": "Think vs know reflects how the verbs are used in input."
+    },
+    {
+      "id": "CT7",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "were used to express certainty rather than uncertainty",
+      "text": "Howard 2008: think in input mostly expresses certainty."
+    },
+    {
+      "id": "C41",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Consequently, children have not achieved full mastery of think clauses until 9 years and beyond.",
+      "text": "Think is mastered only at 9 or later."
+    },
+    {
+      "id": "E27",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "we see an upward trajectory from 5 to 8 years, at which point these constructions are still not mastered",
+      "text": "Think not mastered at 8.",
+      "shown_in": "Figure 2b",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "C42",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Our data showed that children's highest performance was on the *because* clauses",
+      "text": "Because > before > after = if."
+    },
+    {
+      "id": "E28",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Total AD with ‘because’ Items Correct | 82.6%",
+      "text": "Because 82.6, before 78.2, after 71.8, if 70.6%.",
+      "shown_in": "Table 3; Figure 2c",
+      "design": "observation",
+      "system": "main normative sample"
+    },
+    {
+      "id": "K8",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "contrasts with De Ruiter et al. ([2018]), who reported a lower performance on both *because* and *if* relative to *before* and *after* clauses",
+      "text": "De Ruiter 2018 found the opposite order."
+    },
+    {
+      "id": "A1",
+      "kind": "assumption",
+      "section": "Discussion",
+      "quote": "In our paradigm, sentences are designed to reflect causal events that could happen in the real world",
+      "text": "TECS-E causal items are plausible, De Ruiter's were not."
+    },
+    {
+      "id": "K9",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "However, our findings contrast with those of De Ruiter et al.",
+      "text": "Earlier studies found above-chance because/if at 5 and before/after at 3 to 4."
+    },
+    {
+      "id": "C43",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "Differences in children's performance are likely related to different testing methodologies as well as sample size.",
+      "text": "The clash comes from method and sample size."
+    },
+    {
+      "id": "C44",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "our data suggests that the frequency of specific structural types is not sufficient to account for this pattern",
+      "text": "Frequency does not explain the if-clause result."
+    },
+    {
+      "id": "CT8",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "Given that *because* and *if* are more frequent than *after* and *before* sentences",
+      "text": "Diessel 2001, De Ruiter 2017: because/if are more frequent."
+    },
+    {
+      "id": "C45",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "would seem best explained by a combination of factors",
+      "text": "Before beats after because after is ambiguous in input."
+    },
+    {
+      "id": "CT9",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "is used 4 times more often in other constructions in child",
+      "text": "Leech 2014 / De Ruiter 2017: after mostly used in other constructions."
+    },
+    {
+      "id": "A2",
+      "kind": "assumption",
+      "section": "Measures",
+      "quote": "In this regard, the memory load is similar to that required when processing language in everyday discourse.",
+      "text": "Truth-value animations carry an everyday memory load."
+    },
+    {
+      "id": "CT10",
+      "kind": "citation",
+      "section": "Measures",
+      "quote": "which significantly increases the cognitive load of the task",
+      "text": "Frizelle 2017: picture-choice tasks add load."
+    },
+    {
+      "id": "A3",
+      "kind": "assumption",
+      "section": "Introduction",
+      "quote": "To the best of our knowledge, no study has focused specifically on children's understanding of a range of complex structures",
+      "text": "No earlier study of this range at 5 to 9."
+    },
+    {
+      "id": "CT11",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "which account for the majority of multi",
+      "text": "Diessel 2004: these families are most multi-clause sentences."
+    },
+    {
+      "id": "K10",
+      "kind": "caveat",
+      "section": "Conclusion",
+      "quote": "does not include less prototypical examples of complex syntactic structures",
+      "text": "No although-adverbials or whose-relatives."
+    },
+    {
+      "id": "K11",
+      "kind": "caveat",
+      "section": "Introduction",
+      "quote": "This was essentially a descriptive rather than a theoretical study.",
+      "text": "Descriptive, not theoretical."
+    },
+    {
+      "id": "K12",
+      "kind": "caveat",
+      "section": "Measures",
+      "quote": "because children have a 50% chance of getting the item correct",
+      "text": "Chance is 50% on each item."
+    }
+  ],
+  "links": [
+    {
+      "source": "C26",
+      "target": "C1",
+      "type": "supports",
+      "warrant": "Growth with age in every family is the Abstract's first result."
+    },
+    {
+      "source": "C27",
+      "target": "C1",
+      "type": "supports",
+      "warrant": "Steep growth to 7 is the 'considerable growth' named."
+    },
+    {
+      "source": "C27",
+      "target": "C2",
+      "type": "supports",
+      "warrant": "Growth slows after 7, so 7 is called a milestone."
+    },
+    {
+      "source": "C11",
+      "target": "C2",
+      "type": "supports",
+      "warrant": "The paper says the closing of the sex and SES gaps further supports the milestone."
+    },
+    {
+      "source": "C28",
+      "target": "C11",
+      "type": "supports",
+      "warrant": "The sex gap is placed at 6 to 7 years."
+    },
+    {
+      "source": "C33",
+      "target": "C11",
+      "type": "supports",
+      "warrant": "The SES gap is not seen after 7."
+    },
+    {
+      "source": "E19",
+      "target": "C3",
+      "type": "supports",
+      "warrant": "Sex main effect, girls higher."
+    },
+    {
+      "source": "C28",
+      "target": "C3",
+      "type": "supports",
+      "warrant": "'Particularly between 6 and 7 years'."
+    },
+    {
+      "source": "C32",
+      "target": "C4",
+      "type": "supports",
+      "warrant": "Disadvantaged children score lower."
+    },
+    {
+      "source": "C33",
+      "target": "C4",
+      "type": "supports",
+      "warrant": "'Until 7 years'."
+    },
+    {
+      "source": "C30",
+      "target": "C5",
+      "type": "supports",
+      "warrant": "The sex x SES interaction is the gap being larger in boys."
+    },
+    {
+      "source": "C24",
+      "target": "C6",
+      "type": "supports",
+      "warrant": "Results order of families."
+    },
+    {
+      "source": "C24",
+      "target": "C7",
+      "type": "supports",
+      "warrant": "Family order is part of the hierarchy."
+    },
+    {
+      "source": "C36",
+      "target": "C7",
+      "type": "supports",
+      "warrant": "Order within relatives."
+    },
+    {
+      "source": "C39",
+      "target": "C7",
+      "type": "supports",
+      "warrant": "Order within complements."
+    },
+    {
+      "source": "C42",
+      "target": "C7",
+      "type": "supports",
+      "warrant": "Order within adverbials."
+    },
+    {
+      "source": "C26",
+      "target": "C7",
+      "type": "supports",
+      "warrant": "Growth information."
+    },
+    {
+      "source": "K11",
+      "target": "C7",
+      "type": "qualifies"
+    },
+    {
+      "source": "C10",
+      "target": "C8",
+      "type": "supports",
+      "warrant": "Reliability results back the Abstract's reliability claim."
+    },
+    {
+      "source": "C23",
+      "target": "C8",
+      "type": "supports",
+      "warrant": "TROG-2 correlation is the concurrent validity evidence."
+    },
+    {
+      "source": "C19",
+      "target": "C10",
+      "type": "supports",
+      "warrant": "Internal consistency."
+    },
+    {
+      "source": "C21",
+      "target": "C10",
+      "type": "supports",
+      "warrant": "External reliability."
+    },
+    {
+      "source": "A3",
+      "target": "C9",
+      "type": "supports",
+      "warrant": "No earlier study, so this is the first."
+    },
+    {
+      "source": "CT11",
+      "target": "C15",
+      "type": "supports",
+      "warrant": "Diessel 2004 is the source for the coverage claim."
+    },
+    {
+      "source": "K10",
+      "target": "C15",
+      "type": "qualifies"
+    },
+    {
+      "source": "C17",
+      "target": "C12",
+      "type": "supports",
+      "warrant": "A representative sample makes the data a reference."
+    },
+    {
+      "source": "C26",
+      "target": "C12",
+      "type": "supports",
+      "warrant": "Age-by-age growth is the dataset's content."
+    },
+    {
+      "source": "C7",
+      "target": "C12",
+      "type": "supports",
+      "warrant": "The hierarchy is part of the reference."
+    },
+    {
+      "source": "K10",
+      "target": "C12",
+      "type": "qualifies"
+    },
+    {
+      "source": "C11",
+      "target": "C13",
+      "type": "supports",
+      "warrant": "Gaps closing after 7 is what clinicians are told to expect."
+    },
+    {
+      "source": "C12",
+      "target": "C14",
+      "type": "supports",
+      "warrant": "The reference data let clinicians spot gaps."
+    },
+    {
+      "source": "A2",
+      "target": "C16",
+      "type": "supports",
+      "warrant": "The load is said to match everyday discourse."
+    },
+    {
+      "source": "CT10",
+      "target": "C16",
+      "type": "supports",
+      "warrant": "Picture choice adds load that TECS-E avoids."
+    },
+    {
+      "source": "K12",
+      "target": "C16",
+      "type": "qualifies"
+    },
+    {
+      "source": "C18",
+      "target": "C17",
+      "type": "supports",
+      "warrant": "Stratified exclusion to census proportions."
+    },
+    {
+      "source": "E1",
+      "target": "C18",
+      "type": "supports",
+      "warrant": "Table 1 gives the resulting proportions."
+    },
+    {
+      "source": "E2",
+      "target": "C21",
+      "type": "supports",
+      "warrant": "Test-retest sample as described in Methods."
+    },
+    {
+      "source": "E3",
+      "target": "C23",
+      "type": "supports",
+      "warrant": "Concurrent-validity sample as described in the Abstract."
+    },
+    {
+      "source": "E4",
+      "target": "C19",
+      "type": "supports",
+      "warrant": "Composite reliability."
+    },
+    {
+      "source": "E5",
+      "target": "C19",
+      "type": "supports",
+      "warrant": "Alpha across items."
+    },
+    {
+      "source": "E6",
+      "target": "C19",
+      "type": "supports",
+      "warrant": "Alpha per family."
+    },
+    {
+      "source": "K1",
+      "target": "C19",
+      "type": "attacks",
+      "answered_by": [
+        "C20"
+      ]
+    },
+    {
+      "source": "E7",
+      "target": "C21",
+      "type": "supports",
+      "warrant": "Test-retest correlation."
+    },
+    {
+      "source": "C22",
+      "target": "C21",
+      "type": "supports",
+      "warrant": "Agreement as well as correlation."
+    },
+    {
+      "source": "E8",
+      "target": "C22",
+      "type": "supports",
+      "warrant": "Bland-Altman bias and limits."
+    },
+    {
+      "source": "E9",
+      "target": "C22",
+      "type": "supports",
+      "warrant": "Retest gain does not differ by age."
+    },
+    {
+      "source": "E10",
+      "target": "C23",
+      "type": "supports",
+      "warrant": "TECS-E/TROG-2 correlation 0.48."
+    },
+    {
+      "source": "K2",
+      "target": "C23",
+      "type": "qualifies"
+    },
+    {
+      "source": "CT1",
+      "target": "C23",
+      "type": "supports",
+      "warrant": "TROG-2 is an established reference."
+    },
+    {
+      "source": "E11",
+      "target": "C24",
+      "type": "supports",
+      "warrant": "Main effect of construction."
+    },
+    {
+      "source": "E12",
+      "target": "C24",
+      "type": "supports",
+      "warrant": "Pairwise differences."
+    },
+    {
+      "source": "E13",
+      "target": "C24",
+      "type": "supports",
+      "warrant": "No response bias for most constructions."
+    },
+    {
+      "source": "K3",
+      "target": "C24",
+      "type": "qualifies"
+    },
+    {
+      "source": "K4",
+      "target": "C24",
+      "type": "attacks",
+      "answered_by": [
+        "C25"
+      ]
+    },
+    {
+      "source": "E14",
+      "target": "C26",
+      "type": "supports",
+      "warrant": "Main effect of age."
+    },
+    {
+      "source": "E15",
+      "target": "C26",
+      "type": "supports",
+      "warrant": "Ranges per family."
+    },
+    {
+      "source": "E16",
+      "target": "C27",
+      "type": "supports",
+      "warrant": "Relatives rise steeply."
+    },
+    {
+      "source": "E17",
+      "target": "C27",
+      "type": "supports",
+      "warrant": "Complements rise to 7."
+    },
+    {
+      "source": "E18",
+      "target": "C27",
+      "type": "supports",
+      "warrant": "Adverbials jump at 5;06."
+    },
+    {
+      "source": "E20",
+      "target": "C28",
+      "type": "supports",
+      "warrant": "Age x sex interaction."
+    },
+    {
+      "source": "C28",
+      "target": "C29",
+      "type": "supports",
+      "warrant": "The gap at 6 to 7 read as faster development."
+    },
+    {
+      "source": "CT2",
+      "target": "C28",
+      "type": "supports",
+      "warrant": "Sex gaps shrink with age elsewhere."
+    },
+    {
+      "source": "E21",
+      "target": "C30",
+      "type": "supports",
+      "warrant": "Sex x SES interaction."
+    },
+    {
+      "source": "CT3",
+      "target": "C31",
+      "type": "supports",
+      "warrant": "Boys and poor children are at risk."
+    },
+    {
+      "source": "C30",
+      "target": "C31",
+      "type": "supports",
+      "warrant": "The interaction the paper explains."
+    },
+    {
+      "source": "E22",
+      "target": "C32",
+      "type": "supports",
+      "warrant": "SES main effect."
+    },
+    {
+      "source": "CT5",
+      "target": "C32",
+      "type": "supports",
+      "warrant": "Same gap in Huttenlocher 2002."
+    },
+    {
+      "source": "E23",
+      "target": "C33",
+      "type": "supports",
+      "warrant": "Age x SES at 90%."
+    },
+    {
+      "source": "K5",
+      "target": "C33",
+      "type": "attacks",
+      "answered_by": [
+        "E23"
+      ]
+    },
+    {
+      "source": "C33",
+      "target": "C34",
+      "type": "supports",
+      "warrant": "Same finding restated."
+    },
+    {
+      "source": "C34",
+      "target": "C35",
+      "type": "supports",
+      "warrant": "The gap closing is what teacher input would explain."
+    },
+    {
+      "source": "CT4",
+      "target": "C35",
+      "type": "supports",
+      "warrant": "Teacher syntax drove growth in preschool."
+    },
+    {
+      "source": "E24",
+      "target": "C36",
+      "type": "supports",
+      "warrant": "Means by type."
+    },
+    {
+      "source": "K6",
+      "target": "C36",
+      "type": "qualifies"
+    },
+    {
+      "source": "E25",
+      "target": "C37",
+      "type": "supports",
+      "warrant": "LSD per age bin."
+    },
+    {
+      "source": "C37",
+      "target": "C38",
+      "type": "supports",
+      "warrant": "Object relatives harder despite being discourse relevant."
+    },
+    {
+      "source": "K7",
+      "target": "C38",
+      "type": "attacks"
+    },
+    {
+      "source": "CT6",
+      "target": "C37",
+      "type": "supports",
+      "warrant": "Subject relative advantage elsewhere."
+    },
+    {
+      "source": "E26",
+      "target": "C39",
+      "type": "supports",
+      "warrant": "Means by verb."
+    },
+    {
+      "source": "C39",
+      "target": "C40",
+      "type": "supports",
+      "warrant": "The think-know gap to be explained."
+    },
+    {
+      "source": "CT7",
+      "target": "C40",
+      "type": "supports",
+      "warrant": "Input uses think for certainty."
+    },
+    {
+      "source": "C40",
+      "target": "C41",
+      "type": "supports",
+      "warrant": "'Consequently'."
+    },
+    {
+      "source": "E27",
+      "target": "C41",
+      "type": "supports",
+      "warrant": "Not mastered at 8."
+    },
+    {
+      "source": "E28",
+      "target": "C42",
+      "type": "supports",
+      "warrant": "Means by connective."
+    },
+    {
+      "source": "K8",
+      "target": "C42",
+      "type": "attacks",
+      "answered_by": [
+        "A1"
+      ]
+    },
+    {
+      "source": "K9",
+      "target": "C27",
+      "type": "attacks",
+      "answered_by": [
+        "C43"
+      ]
+    },
+    {
+      "source": "C42",
+      "target": "C44",
+      "type": "supports",
+      "warrant": "The if-clause result to explain."
+    },
+    {
+      "source": "CT8",
+      "target": "C44",
+      "type": "supports",
+      "warrant": "Frequency predicts the opposite."
+    },
+    {
+      "source": "C42",
+      "target": "C45",
+      "type": "supports",
+      "warrant": "Before above after."
+    },
+    {
+      "source": "CT9",
+      "target": "C45",
+      "type": "supports",
+      "warrant": "After is used more in other constructions."
+    }
+  ],
+  "flags": [
+    {
+      "kind": "single-support",
+      "nodes": [
+        "C6",
+        "C24"
+      ],
+      "node": "C6",
+      "why": "Every line of evidence for this root claim passes through C24; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-1"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "C9"
+      ],
+      "node": "C9",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-2"
+      ]
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "C9"
+      ],
+      "node": "C9",
+      "why": "A novelty claim with no citation of the closest prior work under it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-3"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "C13",
+        "C11"
+      ],
+      "node": "C13",
+      "why": "Every line of evidence for this root claim passes through C11; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-4"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "C14",
+        "C12"
+      ],
+      "node": "C14",
+      "why": "Every line of evidence for this root claim passes through C12; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-5"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "C15"
+      ],
+      "node": "C15",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-6"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "C16"
+      ],
+      "node": "C16",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C31",
+        "E21"
+      ],
+      "node": "C31",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-8"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C35",
+        "E23"
+      ],
+      "node": "C35",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-9"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C40",
+        "E26"
+      ],
+      "node": "C40",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-10"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C41",
+        "E26",
+        "E27"
+      ],
+      "node": "C41",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-11"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C45",
+        "E28"
+      ],
+      "node": "C45",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C38",
+        "K7"
+      ],
+      "node": "C38",
+      "why": "The paper states this against the claim and does not answer it: K7 (Discussion): \"Our contradictory findings may be accounted for by task differences.\".",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-13"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "C18",
+        "E1"
+      ],
+      "node": "C18",
+      "why": "'main sample low ses share' is given as 11.6 % (C18) and as 13.50 % (E1), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-14"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E2",
+        "E7"
+      ],
+      "node": "E2",
+      "why": "'test-retest sample size' is given as 122 (E2) and as 129 (E7), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-15"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E10",
+        "E3"
+      ],
+      "node": "E10",
+      "why": "'tecs-e/trog-2 sample size' is given as 131 (E3) and as 129 (E10), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-16"
+      ]
+    }
+  ],
+  "shape": {
+    "roots": [
+      {
+        "id": "C1",
+        "depth": 2,
+        "evidence": 5
+      },
+      {
+        "id": "C2",
+        "depth": 3,
+        "evidence": 5
+      },
+      {
+        "id": "C3",
+        "depth": 2,
+        "evidence": 2
+      },
+      {
+        "id": "C4",
+        "depth": 2,
+        "evidence": 2
+      },
+      {
+        "id": "C5",
+        "depth": 2,
+        "evidence": 1
+      },
+      {
+        "id": "C6",
+        "depth": 2,
+        "evidence": 3
+      },
+      {
+        "id": "C7",
+        "depth": 2,
+        "evidence": 8
+      },
+      {
+        "id": "C8",
+        "depth": 4,
+        "evidence": 9
+      },
+      {
+        "id": "C9",
+        "depth": 1,
+        "evidence": 0
+      },
+      {
+        "id": "C10",
+        "depth": 3,
+        "evidence": 7
+      },
+      {
+        "id": "C11",
+        "depth": 2,
+        "evidence": 2
+      },
+      {
+        "id": "C12",
+        "depth": 3,
+        "evidence": 9
+      },
+      {
+        "id": "C13",
+        "depth": 3,
+        "evidence": 2
+      },
+      {
+        "id": "C14",
+        "depth": 4,
+        "evidence": 9
+      },
+      {
+        "id": "C15",
+        "depth": 1,
+        "evidence": 0
+      },
+      {
+        "id": "C16",
+        "depth": 1,
+        "evidence": 0
+      },
+      {
+        "id": "C17",
+        "depth": 2,
+        "evidence": 1
+      }
+    ],
+    "median_depth": 2,
+    "max_depth": 4
+  }
+}

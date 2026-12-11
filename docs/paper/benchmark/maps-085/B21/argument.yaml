@@ -1,0 +1,408 @@
+paper: paper.md
+nodes:
+  # ---- Roots: Abstract ----
+  - {id: A1, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "Different trajectories including medical pathways and assessments without gender‐affirming treatment were observed.",
+     text: "Referred youth followed varied paths, medical and non-medical."}
+  - {id: A2, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quantity: {name: GnRHa share of cohort, value: "10.7", unit: "%"},
+     quote: "Puberty suppression with gonadotropin‐releasing hormone agonists (GnRHa) was initiated among 135/1258 (10.7%)",
+     text: "About one in ten got puberty blockers."}
+  - {id: A3, kind: claim, root: true, type: comparative, strength: plain, section: Abstract,
+     compares: [AMAB, AFAB],
+     quote: "significantly more persons assigned male gender at birth (AMAB) than AFAB",
+     text: "Puberty blockers were given more often to those assigned male at birth."}
+  - {id: A4, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quantity: {name: GAHT share of cohort, value: "62.2", unit: "%"},
+     quote: "Gender‐affirming hormonal treatment (GAHT) was initiated in 783/1258 (62.2%).",
+     text: "About three in five started cross-sex hormones."}
+  - {id: A5, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quantity: {name: GnRHa to GAHT continuation rate, value: "97", unit: "%"},
+     quote: "The continuation rate from GnRHa to GAHT was 97%.",
+     text: "Nearly all on blockers went on to hormones."}
+  - {id: A6, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quantity: {name: discharge without medical treatment, value: "22.0", unit: "%"},
+     quote: "among those who attended at least one appointment, was 264/1198 (22.0%)",
+     text: "About a fifth of attenders were discharged without medical treatment."}
+  - {id: A7, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "Eighteen AFAB detransitioned after initiated GAHT, eleven due to a cessation of transgender identity.",
+     text: "Eighteen assigned-female patients stopped hormones; eleven no longer identified as transgender."}
+  - {id: A8, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quantity: {name: mortality, value: "0.9", unit: "%"},
+     quote: "Mortality rate in the cohort until end of 2023 was 11/1258 (0.9%).",
+     text: "Eleven of the cohort had died by end of 2023."}
+  - {id: A9, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "There was a high continuation rate from GnRHa to GAHT.",
+     text: "Continuation from blockers to hormones was high."}
+  - {id: A10, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "Various trajectories highlights the need for long",
+     text: "The varied paths show long-term follow-up is needed."}
+  # ---- Roots: Conclusion ----
+  - {id: C11, kind: claim, root: true, type: descriptive, strength: plain, section: Conclusion,
+     quote: "owing to its large sample size, including all children and adolescents referred to a national gender clinic over two decades",
+     text: "The study is informative because it covers every referral over twenty years."}
+  - {id: C12, kind: claim, root: true, type: descriptive, strength: plain, section: Conclusion,
+     quote: "Our findings highlight the necessity for long",
+     text: "The findings show long-term follow-up and support are needed."}
+  - {id: C13, kind: claim, root: true, type: descriptive, strength: plain, section: Conclusion,
+     quote: "The study reports varying trajectories, encompassing both medical pathways and assessments ended without",
+     text: "Trajectories varied, medical and non-medical."}
+  - {id: C14, kind: claim, root: true, type: descriptive, strength: plain, section: Conclusion,
+     quote: "There is a need for ongoing research on gender",
+     text: "More research on benefits and risks of early treatment is needed."}
+  # ---- Methods ----
+  - {id: E29, kind: evidence, section: Methods, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI cohort], shown_in: Methods,
+     quote: "giving a total sample of *N* = 1258", text: "1258 referred youths were included."}
+  - {id: E30, kind: evidence, section: Methods, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI cohort], shown_in: Methods,
+     quote: "All referred persons were included in GIRCA regardless of whether they were given an appointment",
+     text: "Every referral is in the registry, seen or not."}
+  - {id: K4, kind: caveat, section: Methods,
+     quote: "Only the final trajectory for each person by the end of data collection was registered from medical charts.",
+     text: "Only each person's last trajectory was recorded."}
+  - {id: K5, kind: caveat, section: Methods,
+     quote: "There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI",
+     text: "What happened after discharge may be missing."}
+  - {id: K6, kind: caveat, section: Methods,
+     quote: "Information on treatment by health care providers outside OUS was only possible to register in GIRCA if clinicians at OUS were informed",
+     text: "Outside treatment is recorded only if the hospital learned of it."}
+  # ---- Results: participants ----
+  - {id: E1, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI cohort], shown_in: Figure 1,
+     quantity: {name: discharge without medical treatment, value: "22.0", unit: "%"},
+     quote: "264/1198 (22.0%) were discharged without any gender‐affirming medical treatment at the NCGI",
+     text: "264 of 1198 attenders discharged without medical treatment."}
+  - {id: R1, kind: claim, type: comparative, strength: plain, section: Results, compares: [AFAB, AMAB],
+     quote: "There were no statistically significant gender differences among those who were discharged without any medical treatment",
+     text: "Discharge without treatment did not differ by birth sex."}
+  - {id: E2, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [AFAB, AMAB], shown_in: "chi-square in text",
+     quote: "χ^2^ (1) = 1.34, *p* ≤ 0.24", text: "Chi-square test for sex difference in discharge."}
+  # ---- Results: GnRHa ----
+  - {id: E3, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI cohort], shown_in: Table 1,
+     quantity: {name: GnRHa share of cohort, value: "10.7", unit: "%"},
+     quote: "GnRHa treatment at the NCGI was initiated in 135/1258 (10.7%)", text: "135 of 1258 started blockers."}
+  - {id: E4, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [AMAB, AFAB], shown_in: Table 1,
+     quote: "χ^2^ (1) = 22.9, *p* ≤ 0.001", text: "16.9% of AMAB vs 7.9% of AFAB on blockers (chi-square)."}
+  - {id: R4, kind: claim, type: comparative, strength: plain, section: Results, compares: [AMAB, AFAB],
+     quote: "and in significantly more AMAB than AFAB", text: "Blockers more common in AMAB."}
+  - {id: R2, kind: claim, type: comparative, strength: plain, section: Results, compares: [AMAB, AFAB],
+     quote: "AMAB were significantly older at treatment initiation", text: "AMAB started blockers older."}
+  - {id: E5, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [AMAB, AFAB], shown_in: "means in text",
+     quote: "(13.0 years (SD 1.0)) compared to AFAB (12.2 years (SD 1.3)", text: "Mean age at blocker start by sex."}
+  - {id: K7, kind: caveat, section: Results,
+     quote: "nine of them had the treatment continued by an endocrinologist at OUS and are included in the total number of persons treated",
+     text: "The 135 'at the NCGI' include nine who started blockers elsewhere."}
+  # ---- Results: continuation ----
+  - {id: E7, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [GnRHa-treated], shown_in: "96/101 in text",
+     quantity: {name: continuation at NCGI, value: "95.1", unit: "%"},
+     quote: "96/101 (95.1%) continued to GAHT", text: "96 of 101 eligible blocker users went on to hormones at the NCGI."}
+  - {id: E8, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [GnRHa-treated], shown_in: "text",
+     quantity: {name: GnRHa to GAHT continuation rate, value: "97.0", unit: "%"},
+     quote: "which gives a 97.0% continuation rate", text: "With two treated elsewhere, 97.0% continued."}
+  - {id: E9, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [GnRHa-treated], shown_in: "6/135 in text",
+     quote: "Discontinuation of GnRHa was registered in 6/135 (4.4%).", text: "Six stopped blockers."}
+  # ---- Results: GAHT ----
+  - {id: E10, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI cohort], shown_in: Table 1,
+     quantity: {name: GAHT share of cohort, value: "62.2", unit: "%"},
+     quote: "GAHT was initiated at the NCGI in 783/1258 (62.2%).", text: "783 of 1258 started hormones."}
+  - {id: R3, kind: claim, type: comparative, strength: plain, section: Results, compares: [AFAB, AMAB],
+     quote: "The use of GAHT was significantly more prevalent among AFAB", text: "Hormones more common in AFAB."}
+  - {id: E11, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [AFAB, AMAB], shown_in: Table 1,
+     quote: "χ^2^ (1) = 18.2", text: "66.2% AFAB vs 53.7% AMAB on hormones."}
+  - {id: E12, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [GAHT-treated], shown_in: Table 2,
+     quote: "Among 469/783 (60.0%) using GAHT, treatment was initiated at the age of 18 years or older",
+     text: "60% started hormones at 18 or later, in the adult team."}
+  - {id: K8, kind: caveat, section: Results,
+     quote: "Initiation of GAHT at other locations than the NCGI was registered in 143/783 (18.3%).",
+     text: "Some of the 783 'at the NCGI' started hormones elsewhere."}
+  # ---- Results: surgery ----
+  - {id: E16, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [AFAB], shown_in: Table 1,
+     quote: "the most prevalent surgery was mastectomy (338/861(39.3%))", text: "39.3% of AFAB had mastectomy."}
+  - {id: R5, kind: claim, type: comparative, strength: plain, section: Results, compares: [AMAB, AFAB],
+     quote: "There was a statistically significant gender difference in those who underwent external genital surgery",
+     text: "External genital surgery more common in AMAB."}
+  - {id: E15, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [AMAB, AFAB], shown_in: Table 1,
+     quote: "73/397 (18.4%) AMAB versus 28/861 (3.3%) AFAB", text: "Counts of external genital surgery by sex."}
+  # ---- Results: per referral year ----
+  - {id: R7, kind: claim, type: descriptive, strength: plain, section: Results,
+     quote: "there has been a fluctuating change in the proportion of GnRHa treatment at the NCGI over the two decades",
+     text: "Blocker use rose and fell across referral years."}
+  - {id: E17, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [referral year 2020, referral year 2015], shown_in: Table 3,
+     quote: "GnRHa was initiated among 3.1% (5/162) of those referred in 2020, compared to 22.5% (23/102) of those referred in 2015",
+     text: "Blocker share by referral year."}
+  - {id: R8, kind: claim, type: descriptive, strength: hedged, section: Results,
+     quote: "Of those eligible for GAHT per referral year, there are fluctuations in the proportions",
+     text: "Hormone share fluctuates by referral year."}
+  - {id: E31, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [referral years], shown_in: Table 3,
+     quote: "Referral year, proportion (%) treated with GnRHa at the NCGI per referral year",
+     text: "Table 3 gives blocker and hormone shares for each referral year."}
+  - {id: K9, kind: caveat, section: Results,
+     quote: "one cannot interpret these numbers",
+     text: "Recent referral years have too little follow-up to read hormone shares."}
+  # ---- Results: detransition ----
+  - {id: E18, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [GAHT-treated], shown_in: "18/783 in text",
+     quantity: {name: detransitioners after GAHT, value: "18", unit: persons},
+     quote: "18 (2.3%) were registered with a discontinuation of GAHT in GIRCA", text: "18 stopped hormones."}
+  - {id: E19, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [detransitioners], shown_in: "text",
+     quote: "All were AFAB and had started GAHT between 2015 and 2021.", text: "All 18 were AFAB, started 2015-2021."}
+  - {id: E20, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [detransitioners], shown_in: "text",
+     quote: "Core detransitioning with a cessation of transgender identity was registered among eleven",
+     text: "Eleven core detransitioners."}
+  - {id: E23, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [detransitioners], shown_in: "text",
+     quote: "five were satisfied with the changes achieved and two had fertility concerns",
+     text: "Reasons of the seven non-core detransitioners."}
+  - {id: E21, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [AFAB treatment years 2015-2021], shown_in: "text",
+     quote: "varied between 1.3% (1/79) and 10.2% (6/59), with 2018 as the peak year",
+     text: "Detransition share per treatment year, peaking in 2018."}
+  # ---- Results: mortality ----
+  - {id: E24, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI cohort], shown_in: "11/1258 in text",
+     quantity: {name: mortality, value: "0.9", unit: "%"},
+     quote: "The mortality rate in the cohort by the end of 2023 was 11/1258 (0.9%).", text: "11 deaths."}
+  - {id: E25, kind: evidence, section: Results, design: observation, system: NCGI cohort 2000-2020,
+     about: [deceased], shown_in: "text",
+     quote: "Five of the deceased had initiated GAHT", text: "Five of the dead had started hormones."}
+  - {id: K10, kind: caveat, section: Discussion,
+     quote: "Our Norwegian study could not clarify mortality reasons among the referred.",
+     text: "Causes of death are unknown."}
+  # ---- Discussion ----
+  - {id: E28, kind: evidence, section: Discussion, design: observation, system: NCGI cohort 2000-2020,
+     about: [discharged without treatment], shown_in: "Figure 1, Appendix S1",
+     quote: "The most prevalent reason was a multidisciplinary decision to stop the assessment",
+     text: "Most discharges were team decisions over mental health."}
+  - {id: E27, kind: evidence, section: Discussion, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI attenders], shown_in: Figure 1,
+     quote: "was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI",
+     text: "62 desisted before any medical treatment."}
+  - {id: D11, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "Our low desistence numbers might be related to the discussion on social transition as an active intervention",
+     text: "Low desistance may come from prior social transition."}
+  - {id: D11b, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "Other factors explaining the high persistence rate could be the requirement of referrals from local child and adolescent psychiatric outpatient clinics",
+     text: "Low desistance may come from referral filtering by local clinics."}
+  - {id: X33, kind: citation, section: Discussion,
+     quote: "possibly consolidating transgender identity", text: "Review on social transition (ref 33)."}
+  - {id: K11, kind: caveat, section: Discussion,
+     quote: "our study could not differentiate between those with a childhood onset of GI/GD and those with adolescent onset",
+     text: "Onset age could not be separated."}
+  - {id: K12, kind: caveat, section: Discussion,
+     quote: "some persons discharged from the NCGI due to mental health concerns or not meeting diagnostic criteria for GD/GI may later desist",
+     text: "Desistance after discharge is not seen."}
+  - {id: D1, kind: claim, type: comparative, strength: plain, section: Discussion, compares: [NCGI cohort, Dutch study],
+     quote: "This is much lower than the 63% reported in a Dutch study",
+     text: "Norwegian blocker use is far below the Dutch rate."}
+  - {id: X15, kind: citation, section: Discussion,
+     quote: "assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018",
+     text: "Dutch cohort study (ref 15)."}
+  - {id: D2, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "The lower prevalence might reflect the fact that the Norwegian approach have differed from the Dutch Protocol.",
+     text: "The gap may come from a more cautious Norwegian practice."}
+  - {id: D3, kind: claim, type: comparative, strength: plain, section: Discussion, compares: [Norwegian sample, Dutch study],
+     quote: "the gender ratio was opposite in the Norwegian sample",
+     text: "Sex ratio among blocker users is reversed compared with the Dutch."}
+  - {id: D3b, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "There might be a greater clinical focus on biological gain when blocking masculine puberty",
+     text: "Clinicians may favour blocking male puberty."}
+  - {id: D4, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "We found a high continuation rate (95%–97%) of those treated with GnRHa who subsequently started GAHT.",
+     text: "Continuation was 95-97%."}
+  - {id: D4b, kind: claim, type: comparative, strength: plain, section: Discussion, compares: [NCGI cohort, Dutch Cohort],
+     quote: "This is in line with a Dutch study linking patient data",
+     text: "Continuation matches the Dutch 98%."}
+  - {id: X19, kind: citation, section: Discussion,
+     quote: "to a nationwide prescription registry with a continuation rate of 98%", text: "Dutch registry study (ref 19)."}
+  - {id: K13, kind: caveat, section: Discussion,
+     quote: "GnRHa treatment is also hypothesised to be a possible consolidator of gender identity",
+     text: "High continuation may reflect blockers consolidating identity, not reassurance."}
+  - {id: E26, kind: evidence, section: Discussion, design: observation, system: NCGI cohort 2000-2020,
+     about: [NCGI cohort over 16], shown_in: Table 1,
+     quantity: {name: GAHT share of those over 16, value: "66.9", unit: "%"},
+     quote: "783/1171 (66.9%) started GAHT at the NCGI", text: "Two thirds of those 16 or older started hormones."}
+  - {id: K14, kind: caveat, section: Discussion,
+     quote: "Consequently, our numbers also include those starting treatment after the age of 18 years.",
+     text: "Hormone counts include starts in adulthood."}
+  - {id: D7, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "The high prevalence of GAHT in our Norwegian sample could be due to the inclusion of all registered GAHT regardless of age at initiation.",
+     text: "High hormone share may reflect counting adult starts."}
+  - {id: D8, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "More than half started GAHT after the age of 18 years, underlining the importance of close collaboration with an adult service",
+     text: "Most hormone starts are adult, so links to adult care matter."}
+  - {id: D9, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "it could be related to the natural earlier debut of puberty in AFAB",
+     text: "More AFAB on hormones may follow earlier puberty."}
+  - {id: K15, kind: caveat, section: Discussion,
+     quote: "The reason for this is unknown", text: "Why more AFAB got hormones is unknown."}
+  - {id: D5, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "We found a reduction in the use of GnRHa in recent years.", text: "Blocker use fell recently."}
+  - {id: D6, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "Reduction in treatment could be the result of a more restrained clinical practice in Norway",
+     text: "The fall may follow more restrained practice."}
+  - {id: X23, kind: citation, section: Discussion,
+     quote: "following increased concern regarding the risk/benefit within part of the medical community",
+     text: "Norwegian and Swedish reviews (refs 23, 25)."}
+  - {id: D12, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "the gender difference could be due to the higher percentage of AFAB treated with GAHT in our young cohort",
+     text: "All detransitioners being AFAB may reflect more AFAB on hormones."}
+  - {id: D13, kind: claim, type: descriptive, strength: hedged, section: Discussion,
+     quote: "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back",
+     text: "Detransition may be starting to rise."}
+  - {id: X30, kind: citation, section: Discussion,
+     quote: "This coincides with the sharp increase in referrals to the NCGI.", text: "Earlier paper on referral numbers (ref 30)."}
+  - {id: K16, kind: caveat, section: Discussion,
+     quote: "The detransition numbers reported in this study are too small to draw any conclusions.",
+     text: "Too few detransitioners for conclusions."}
+  - {id: K17, kind: caveat, section: Discussion,
+     quote: "found a 7.9% discontinuation rate of GAHT, underscoring the possibility of our detransition numbers being an underestimate",
+     text: "A Finnish register found more discontinuation; ours may be undercounted."}
+  - {id: K18, kind: caveat, section: Discussion,
+     quote: "persons discontinuing medical treatment might be lost", text: "People who stop may drop out of follow-up."}
+  - {id: X36, kind: citation, section: Discussion,
+     quote: "the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population",
+     text: "Finnish register on mortality (ref 36)."}
+  - {id: D14, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "the mortality rate emphasises the need for caretaking of the overall health",
+     text: "Deaths show overall health needs care."}
+  # ---- Strengths and limitations ----
+  - {id: S1, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "offering a scientific basis for discussing the most evident approach",
+     text: "The data can ground the debate on approach to care."}
+  - {id: K1, kind: caveat, section: Discussion,
+     quote: "Data were retrieved from a quality registry based on a retrospective chart review; therefore, some information could be missing.",
+     text: "Retrospective chart data may be incomplete."}
+  - {id: K2, kind: caveat, section: Discussion,
+     quote: "it does not include persons who obtain treatment from other healthcare professionals or self",
+     text: "Treatment outside the clinic or self-medication is not counted."}
+  - {id: K3, kind: caveat, section: Discussion,
+     quote: "Given the evolving scientific discussions over the two decades",
+     text: "Treatment criteria may have changed over time."}
+  # ---- Introduction ----
+  - {id: X4, kind: citation, section: Introduction,
+     quote: "highlight the low evidence of efficacy and safety in the medical treatment of children and adolescents with GI",
+     text: "Cass report and systematic reviews (refs 4-8)."}
+links:
+  # Abstract roots from Results evidence (the Abstract restates the Results numbers)
+  - {from: E3, to: A2, type: supports, warrant: "The Results count of blocker starts is the Abstract's figure."}
+  - {from: E4, to: R4, type: supports, warrant: "Chi-square test on Table 1's blocker counts by birth sex."}
+  - {from: R4, to: A3, type: supports, warrant: "The Results finding the Abstract restates."}
+  - {from: E10, to: A4, type: supports, warrant: "The Results count of hormone starts is the Abstract's figure."}
+  - {from: E7, to: A5, type: supports, warrant: "Continuation among eligible blocker users at the NCGI."}
+  - {from: E8, to: A5, type: supports, warrant: "Continuation counting two who continued outside OUS."}
+  - {from: E9, to: A5, type: supports, warrant: "Few stopped blockers."}
+  - {from: A5, to: A9, type: supports, warrant: "The 97% rate is what 'high continuation' rests on."}
+  - {from: D4, to: A9, type: supports, warrant: "Discussion restates the 95-97% continuation."}
+  - {from: E7, to: D4, type: supports, warrant: "The 95.1% end of the range."}
+  - {from: E8, to: D4, type: supports, warrant: "The 97.0% end of the range."}
+  - {from: E1, to: A6, type: supports, warrant: "The Results discharge count is the Abstract's figure."}
+  - {from: E18, to: A7, type: supports, warrant: "18 registered with hormone discontinuation."}
+  - {from: E19, to: A7, type: supports, warrant: "All 18 were AFAB."}
+  - {from: E20, to: A7, type: supports, warrant: "Eleven were core detransitioners."}
+  - {from: E23, to: A7, type: supports, warrant: "The other seven were non-core."}
+  - {from: E24, to: A8, type: supports, warrant: "The Results mortality count is the Abstract's figure."}
+  - {from: E25, to: A8, type: supports, warrant: "Who among the dead had been treated."}
+  # Trajectories vary
+  - {from: A2, to: A1, type: supports, warrant: "Blockers are one pathway."}
+  - {from: A4, to: A1, type: supports, warrant: "Hormones are another."}
+  - {from: A6, to: A1, type: supports, warrant: "Assessments ended without treatment are a third."}
+  - {from: A7, to: A1, type: supports, warrant: "Detransition is a fourth."}
+  - {from: E28, to: A1, type: supports, warrant: "Why assessments ended without treatment."}
+  - {from: E27, to: A1, type: supports, warrant: "Some desisted before treatment (Figure 1)."}
+  - {from: A2, to: C13, type: supports, warrant: "Blocker pathway."}
+  - {from: A4, to: C13, type: supports, warrant: "Hormone pathway."}
+  - {from: A6, to: C13, type: supports, warrant: "Assessments ended without treatment."}
+  - {from: R5, to: C13, type: supports, warrant: "Surgical pathways differ by sex."}
+  - {from: E16, to: C13, type: supports, warrant: "Mastectomy as the commonest surgery."}
+  - {from: K4, to: A1, type: qualifies}
+  - {from: K4, to: C13, type: qualifies}
+  - {from: K5, to: A6, type: attacks, answered_by: []}
+  - {from: K5, to: A7, type: attacks, answered_by: []}
+  - {from: K6, to: A4, type: qualifies}
+  - {from: K7, to: A2, type: qualifies}
+  - {from: K8, to: A4, type: qualifies}
+  - {from: K14, to: A4, type: qualifies}
+  - {from: K2, to: A4, type: qualifies}
+  - {from: K10, to: A8, type: qualifies}
+  - {from: K17, to: A7, type: attacks, answered_by: []}
+  - {from: K18, to: A7, type: attacks, answered_by: []}
+  # Results claims
+  - {from: E2, to: R1, type: supports, warrant: "Chi-square test finds no sex difference in discharge."}
+  - {from: E5, to: R2, type: supports, warrant: "Mean ages at blocker start by sex, t-test."}
+  - {from: E11, to: R3, type: supports, warrant: "Chi-square test on Table 1's hormone counts by sex."}
+  - {from: E15, to: R5, type: supports, warrant: "Counts and chi-square for external genital surgery."}
+  - {from: E17, to: R7, type: supports, warrant: "Blocker share differs between referral years."}
+  - {from: E31, to: R7, type: supports, warrant: "Table 3 per-year shares."}
+  - {from: E31, to: R8, type: supports, warrant: "Table 3 per-year hormone shares."}
+  - {from: K9, to: R8, type: qualifies}
+  # Need for follow-up and research
+  - {from: A1, to: A10, type: supports, warrant: "Varied trajectories call for long-term follow-up."}
+  - {from: A1, to: C12, type: supports, warrant: "Varied trajectories call for long-term follow-up."}
+  - {from: C13, to: C12, type: supports, warrant: "The Conclusion's varied trajectories precede the call for follow-up."}
+  - {from: D8, to: A10, type: supports, warrant: "Most hormone starts fall in adult care."}
+  - {from: D8, to: C12, type: supports, warrant: "Most hormone starts fall in adult care."}
+  - {from: E12, to: D8, type: supports, warrant: "469 of 783 started at 18 or older."}
+  - {from: D14, to: C12, type: supports, warrant: "Deaths point to overall health care needs."}
+  - {from: A8, to: D14, type: supports, warrant: "The 0.9% mortality."}
+  - {from: K10, to: D14, type: qualifies}
+  - {from: X4, to: C14, type: supports, warrant: "Low evidence of efficacy and safety calls for research."}
+  # Sample and strengths
+  - {from: E29, to: C11, type: supports, warrant: "The cohort size."}
+  - {from: E30, to: C11, type: supports, warrant: "All referrals included."}
+  - {from: E29, to: S1, type: supports, warrant: "A full national cohort."}
+  - {from: A1, to: S1, type: supports, warrant: "Medical and non-medical trajectories both described."}
+  - {from: S1, to: C11, type: supports, warrant: "The basis for discussion is the insight claimed."}
+  - {from: K1, to: C11, type: attacks, answered_by: []}
+  - {from: K2, to: C11, type: qualifies}
+  # Desistance
+  - {from: E27, to: D11, type: supports, warrant: "The low desistance being explained."}
+  - {from: X33, to: D11, type: supports, warrant: "Social transition may consolidate identity."}
+  - {from: E27, to: D11b, type: supports, warrant: "The high persistence being explained."}
+  - {from: K11, to: D11, type: qualifies}
+  - {from: K12, to: D11, type: attacks, answered_by: []}
+  - {from: K12, to: D11b, type: attacks, answered_by: []}
+  # Blockers against the Dutch
+  - {from: E3, to: D1, type: supports, warrant: "Norway's 10.7%."}
+  - {from: X15, to: D1, type: supports, warrant: "The Dutch 63%."}
+  - {from: D1, to: D2, type: supports, warrant: "The gap to be explained."}
+  - {from: E4, to: D3, type: supports, warrant: "More AMAB than AFAB on blockers in Norway."}
+  - {from: X15, to: D3, type: supports, warrant: "More AFAB in the Dutch study."}
+  - {from: D3, to: D3b, type: supports, warrant: "The reversed ratio to be explained."}
+  - {from: D4, to: D4b, type: supports, warrant: "Norway's 95-97%."}
+  - {from: X19, to: D4b, type: supports, warrant: "The Dutch 98%."}
+  - {from: K13, to: D4b, type: attacks, answered_by: []}
+  # Hormones
+  - {from: E12, to: D7, type: supports, warrant: "Most started hormones after 18."}
+  - {from: E26, to: D7, type: supports, warrant: "The high share among those over 16."}
+  - {from: R3, to: D9, type: supports, warrant: "The sex difference being explained."}
+  - {from: K15, to: D9, type: qualifies}
+  # Trend over referral years
+  - {from: E17, to: D5, type: supports, warrant: "3.1% in 2020 against 22.5% in 2015."}
+  - {from: K3, to: D5, type: qualifies}
+  - {from: D5, to: D6, type: supports, warrant: "The fall to be explained."}
+  - {from: X23, to: D6, type: supports, warrant: "Reports of concern over risk and benefit."}
+  # Detransition
+  - {from: R3, to: D12, type: supports, warrant: "More AFAB were on hormones."}
+  - {from: E19, to: D12, type: supports, warrant: "All detransitioners AFAB."}
+  - {from: E21, to: D13, type: supports, warrant: "Rates per treatment year, peaking in 2018."}
+  - {from: E19, to: D13, type: supports, warrant: "All started in 2015 or later."}
+  - {from: X30, to: D13, type: supports, warrant: "Starts coincide with the rise in referrals."}
+  - {from: K16, to: D12, type: attacks, answered_by: []}
+  - {from: K16, to: D13, type: attacks, answered_by: []}

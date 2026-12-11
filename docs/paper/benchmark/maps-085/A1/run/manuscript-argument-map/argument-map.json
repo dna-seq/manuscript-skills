@@ -1,0 +1,1739 @@
+{
+  "paper": "paper.md",
+  "nodes": [
+    {
+      "id": "T1",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Title",
+      "quote": "Fourfold lifespan extension in *C. elegans* daf-2 mutant males",
+      "text": "daf-2 mutant males live four times as long."
+    },
+    {
+      "id": "B0",
+      "kind": "claim",
+      "root": true,
+      "type": "general",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Aging is a universal biological process driven by conserved genetic networks",
+      "text": "Aging is universal and driven by conserved genetic networks."
+    },
+    {
+      "id": "B1",
+      "kind": "claim",
+      "root": true,
+      "type": "general",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "inhibiting its activity has long been established as a primary mechanism to extend lifespan across diverse species",
+      "text": "Lowering insulin/IGF-I signaling extends lifespan across species."
+    },
+    {
+      "id": "B2",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "our understanding of this pathway’s limits has been constrained by a historical focus on hermaphroditic models",
+      "text": "What is known of the pathway's limits comes mostly from hermaphrodites."
+    },
+    {
+      "id": "A1",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "the latent potential of this canonical aging pathway is profoundly amplified by male-specific biology",
+      "text": "Male biology amplifies the lifespan effect of the pathway."
+    },
+    {
+      "id": "A2",
+      "kind": "claim",
+      "root": true,
+      "type": "novel",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "a classic insulin receptor mutation extends male survival to an unprecedented extreme, vastly surpassing the established benchmarks of the field",
+      "text": "The daf-2 mutation extends male survival further than anything reported before."
+    },
+    {
+      "id": "A3",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "this extraordinary lifespan expansion remains strictly dependent on the canonical FOXO transcription factor",
+      "text": "The extension requires DAF-16/FOXO."
+    },
+    {
+      "id": "A4",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth",
+      "text": "A metabolic reprogramming specific to males separates long life from stunted growth."
+    },
+    {
+      "id": "A5",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "massively accumulating neutral lipids to support sustained somatic preservation",
+      "text": "The accumulated neutral lipids support the preservation of the body."
+    },
+    {
+      "id": "A6",
+      "kind": "claim",
+      "root": true,
+      "type": "general",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "These findings establish biological sex as a primary determinant of longevity potential",
+      "text": "Sex is a primary determinant of how long an organism can live."
+    },
+    {
+      "id": "A7",
+      "kind": "claim",
+      "root": true,
+      "type": "novel",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "provide a new framework for identifying hidden, sex-specific mechanisms capable of promoting extreme healthy longevity",
+      "text": "The findings give a new framework for finding sex-specific mechanisms of healthy longevity."
+    },
+    {
+      "id": "Z1",
+      "kind": "claim",
+      "root": true,
+      "type": "novel",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "unlocking a survival potential previously unobserved in metazoans",
+      "text": "The male DAF-16/FOXO network multiplies survival to a level never seen in animals."
+    },
+    {
+      "id": "Z2",
+      "kind": "claim",
+      "root": true,
+      "type": "novel",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "This provides not only a new blueprint for sex-specific biomarkers of aging",
+      "text": "The work is a blueprint for sex-specific biomarkers of aging."
+    },
+    {
+      "id": "Z3",
+      "kind": "claim",
+      "root": true,
+      "type": "general",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "identifies the maximal plastic limits of healthy lifespan extension through the allosteric modulation of core signaling pathways",
+      "text": "The work identifies the upper limit of healthy lifespan extension by allosteric modulation of core pathways."
+    },
+    {
+      "id": "N10",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "Aging is a universal biological process and is among the greatest risk factors for chronic disease",
+      "text": "MacNee et al. 2014: aging is universal and a risk factor for chronic disease."
+    },
+    {
+      "id": "N11",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "effectively doubled lifespan",
+      "text": "Kenyon et al. 1993: a point mutation in daf-2 doubled lifespan."
+    },
+    {
+      "id": "N12",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "have also reported lifespan extension in mutants with interruptions along the IIS pathway",
+      "text": "Fly and mouse studies report longer life in IIS mutants."
+    },
+    {
+      "id": "N13",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "have been identified in families with exceptional longevity",
+      "text": "Suh et al. 2008: human IGF1R mutations in long-lived families."
+    },
+    {
+      "id": "I0",
+      "kind": "claim",
+      "type": "general",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Together these position the IIS pathway as a potent, evolutionarily conserved mediator of longevity.",
+      "text": "The IIS pathway is a conserved mediator of longevity."
+    },
+    {
+      "id": "N14",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "significant longevity benefits were only achieved in one sex",
+      "text": "In the fly and mouse studies only one sex lived longer."
+    },
+    {
+      "id": "S1",
+      "kind": "assumption",
+      "section": "Introduction",
+      "quote": "Worm studies largely employ hermaphrodites, leaving the impact of sex unstudied.",
+      "text": "Worm studies use hermaphrodites, so the effect of sex is unstudied."
+    },
+    {
+      "id": "I1",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Introduction",
+      "quote": "while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension, *daf-2* males experience a fourfold increase",
+      "text": "daf-2 doubles hermaphrodite lifespan and quadruples male lifespan."
+    },
+    {
+      "id": "I2",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "coupled with a similar extension of healthspan",
+      "text": "Healthspan is extended about as much as lifespan."
+    },
+    {
+      "id": "R1H",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants",
+      "text": "daf-2 males live twice as long as daf-2 hermaphrodites (the subsection's heading)."
+    },
+    {
+      "id": "R1",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "male *daf-2* mutants markedly outlived hermaphrodite WTs, male WTs, and even hermaphrodite *daf-2* mutants",
+      "text": "daf-2 males outlived all three other groups."
+    },
+    {
+      "id": "RH",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Hermaphrodite *daf-2* mutants displayed notable extensions in lifespan over hermaphrodite WTs, consistent with previous reports",
+      "text": "daf-2 hermaphrodites lived notably longer than wild-type hermaphrodites."
+    },
+    {
+      "id": "F1",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Loss of *daf-2* extends male lifespan fourfold",
+      "text": "Losing daf-2 extends male lifespan fourfold (Figure 1's title)."
+    },
+    {
+      "id": "E1",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "we carried out three independently replicated lifespan analyses",
+      "text": "Three replicate lifespan experiments, 44 to 118 animals per group.",
+      "shown_in": "Figure 1A-C",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E2",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Hermaphrodite *daf-2* median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days)",
+      "text": "Median lifespan of daf-2 hermaphrodites was about that of wild type (14.5 against 14 days).",
+      "shown_in": "Table 1",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E3",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "mean lifespan was 153.1% of the WT mean lifespan (14.7 days vs 22.5 days)",
+      "text": "Mean lifespan of daf-2 hermaphrodites was 153.1 % of wild type.",
+      "shown_in": "Table 1",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E4",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Hermaphrodite *daf-2* overall survival was significantly improved over hermaphrodite WTs (logrank P<0.0001), and hazard ratio was significantly reduced (HR=0.4753; P<0.0001)",
+      "text": "Survival of daf-2 hermaphrodites was better than wild type (logrank, hazard ratio 0.48).",
+      "shown_in": "Table 1",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E5",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Male *daf-2* median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)",
+      "text": "Median lifespan of daf-2 males was 408.3 % of wild-type males.",
+      "shown_in": "Figure 1, Table 1",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E6",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "mean lifespan was 360.3% of the WT males (19.4 days vs 69.9 days)",
+      "text": "Mean lifespan of daf-2 males was 360.3 % of wild-type males.",
+      "shown_in": "Figure 1, Table 1",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E7",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Male *daf-2* overall survival was significantly improved over WT males (logrank P<0.0001), and hazard ratio was significantly reduced (HR=0.0185; P<0.0001)",
+      "text": "Survival of daf-2 males was better than wild-type males (logrank, hazard ratio 0.02).",
+      "shown_in": "Table 1",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E8",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The male WT median lifespan was 128.6% of the hermaphrodite WT median (18 days vs 14 days)",
+      "text": "Wild-type males already outlived wild-type hermaphrodites (median 18 against 14 days).",
+      "shown_in": "Figure 1, Table 1",
+      "design": "observation",
+      "system": "N2 wild type"
+    },
+    {
+      "id": "E10",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Male *daf-2* median lifespan was a marked 506.9% of the hermaphrodite *daf-2* median (73.5 days vs 14.5 days)",
+      "text": "Median lifespan of daf-2 males was 506.9 % of daf-2 hermaphrodites.",
+      "shown_in": "Figure 1, Table 1",
+      "design": "observation",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E11",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "male *daf-2* mean lifespan was 310.7% of the hermaphrodite *daf-2* mean (69.9 days vs 22.5 days)",
+      "text": "Mean lifespan of daf-2 males was 310.7 % of daf-2 hermaphrodites.",
+      "shown_in": "Figure 1, Table 1",
+      "design": "observation",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E12",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Male *daf-2* overall survival was significantly improved over hermaphrodite *daf-2* survival (logrank P<0.0001) and hazard ratio was significantly reduced (HR=0.0585; P<0.0001)",
+      "text": "Survival of daf-2 males was better than daf-2 hermaphrodites (logrank, hazard ratio 0.06).",
+      "shown_in": "Table 1",
+      "design": "observation",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "K1",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "Animals were grown at 15°C until L4 stage, then shifted to 20°C for survival studies",
+      "text": "One temperature regime: 15 °C to L4, then 20 °C."
+    },
+    {
+      "id": "K2",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "Hermaphrodites were transferred to new plates every other day until egg-laying ceased and then every three days after that",
+      "text": "Hermaphrodites were handled more often than males, which were moved every three days."
+    },
+    {
+      "id": "R2L",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Male daf-2 Mutants are Longer and Accumulate More Lipids in Adulthood",
+      "text": "daf-2 males are longer than wild-type males in adulthood (the subsection's heading)."
+    },
+    {
+      "id": "R2",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Together, these indicate that *daf-2* male *C. elegans* accumulate more lipids in adulthood.",
+      "text": "daf-2 males accumulate more lipids in adulthood."
+    },
+    {
+      "id": "E20",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Male *daf-2* mutants were observed to be more optically opaque than male WTs during adulthood.",
+      "text": "daf-2 males looked more opaque than wild-type males.",
+      "shown_in": "none",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E21",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "male *daf-2* mutants were significantly longer than male WTs at day 14 of adulthood",
+      "text": "daf-2 males were longer than wild-type males at day 14.",
+      "shown_in": "Figure 2A",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E22",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO",
+      "text": "More of the daf-2 male body stained with oil red O at days 14 and 20.",
+      "shown_in": "Figure 2B, 2D",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E23",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "significantly greater ORO stain intensity at day 14 and day 20 of adulthood",
+      "text": "Oil red O staining was more intense in daf-2 males at days 14 and 20.",
+      "shown_in": "Figure 2C, 2D",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "K6",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "significantly less of the *daf-2* male body stained for ORO compared to WT males as day 1 adults",
+      "text": "At day 1 daf-2 males stained less for lipid than wild-type males."
+    },
+    {
+      "id": "R3H",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Male daf-2 Mutants Retain Motility and Resist Oxidative Stress",
+      "text": "daf-2 males keep moving and resist oxidative stress (the subsection's heading)."
+    },
+    {
+      "id": "R3",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "These data indicate that the male *daf-2* longevity is not simply a state of protracted frailty.",
+      "text": "The long life of daf-2 males is not prolonged frailty."
+    },
+    {
+      "id": "E30",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "day 10 *daf-2* males displayed significantly greater thrashing rates compared to WTs",
+      "text": "At day 10 daf-2 males thrashed faster than wild type; at day 1 the rates were alike.",
+      "shown_in": "Figure 3A",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "E31",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "a significantly greater proportion of *daf-2* males survived 5mM and 10mM concentrations of hydrogen peroxide compared to WT males",
+      "text": "More daf-2 males survived 5 and 10 mM hydrogen peroxide.",
+      "shown_in": "Figure 3B",
+      "design": "intervention",
+      "system": "daf-2(e1370)"
+    },
+    {
+      "id": "K5",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "survival following a 4-hour incubation at the indicated hydrogen peroxide concentrations in day 1 males",
+      "text": "The peroxide test was done on day 1 males only."
+    },
+    {
+      "id": "K9",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "various concentrations of H~2~O~2~ (0mM, 5mM, 10mM, and 15mM)",
+      "text": "The assay as described ran 0, 5, 10 and 15 mM."
+    },
+    {
+      "id": "R4",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Together, these data indicate that the extreme lifespan of male *C. elegans* without functional DAF-2 requires functional DAF-16.",
+      "text": "The extreme lifespan of daf-2 males requires DAF-16."
+    },
+    {
+      "id": "E40",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The lifespan of male WTs, male *daf-16*, and male *daf-2/daf-16* mutants were generally comparable with each other and notably shorter than the male *daf-2* mutants",
+      "text": "Wild-type, daf-16 and double-mutant males lived about equally long, and much shorter than daf-2 males.",
+      "shown_in": "Figure 4",
+      "design": "intervention",
+      "system": "daf-2(e1370) daf-16(mu86)"
+    },
+    {
+      "id": "E41",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Median lifespan of male *daf-16* mutants was 94.7% of the male WT median (18 days vs 19 days)",
+      "text": "daf-16 males had 94.7 % of the wild-type male median (18 against 19 days).",
+      "shown_in": "Figure 4, Table 2",
+      "design": "intervention",
+      "system": "daf-16(mu86)"
+    },
+    {
+      "id": "E42",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Median lifespan of male *daf-2/daf-16* mutants was 84.2% of the male WTs (16 days vs 19 days)",
+      "text": "Double-mutant males had 84.2 % of the wild-type male median.",
+      "shown_in": "Figure 4, Table 2",
+      "design": "intervention",
+      "system": "daf-2(e1370) daf-16(mu86)"
+    },
+    {
+      "id": "E43",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Overall survival was not different in male *daf-16/daf-2* mutants compared to male WTs (logrank P=0.1877)",
+      "text": "Overall survival of double-mutant males did not differ from wild type, though their hazard ratio was higher.",
+      "shown_in": "Table 2",
+      "design": "intervention",
+      "system": "daf-2(e1370) daf-16(mu86)"
+    },
+    {
+      "id": "K3",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "Male *daf-16(mu86)* and *daf-2(e1370);daf-16(mu86)* mutants were generated by incubating L4 animals at 30°C for 5-6 hours",
+      "text": "daf-16 and double-mutant males came from heat-shocked parents; daf-2 males from spontaneous males."
+    },
+    {
+      "id": "K4",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "as well as aggregated *daf-2(e1370)* male appended from",
+      "text": "The daf-2 male curve in Figure 4 is the pooled curve of Figure 1, added for visual reference."
+    },
+    {
+      "id": "D1",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "the physiological plasticity inherent in the IIS signaling architecture is far more expansive than the benchmarks established over the past three decades",
+      "text": "The pathway can extend life further than thirty years of benchmarks showed."
+    },
+    {
+      "id": "N1",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "noted that *daf-2* mutant males possess a significant survival advantage over their wild-type counterparts",
+      "text": "Gems and Riddle 2000 already found sex-dependent effects of IIS and longer-lived daf-2 males."
+    },
+    {
+      "id": "N1B",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "These earlier reports focused primarily on the behavioral and environmental modulators of male lifespan",
+      "text": "The earlier reports were about behaviour and environment (mating costs, density)."
+    },
+    {
+      "id": "D2",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Our data here reveals a far more focused genetic expansion.",
+      "text": "The present data show a more focused, genetic extension than the earlier reports."
+    },
+    {
+      "id": "D3",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "By identifying a 110-day “longevity ceiling,”",
+      "text": "The study identified a 110-day ceiling on lifespan."
+    },
+    {
+      "id": "D4",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "we demonstrate that the male IIS output is not merely a variation of the hermaphrodite program, but a distinct, fourfold amplification of somatic maintenance",
+      "text": "The male response is a distinct fourfold amplification of somatic maintenance, not a variant of the hermaphrodite one."
+    },
+    {
+      "id": "D5",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "the 110-day longevity expansion is entirely dependent on functional DAF-16",
+      "text": "The 110-day extension depends entirely on DAF-16."
+    },
+    {
+      "id": "N2",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "In hermaphrodites, DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension",
+      "text": "Kenyon 1993 and Ogg 1997: about twofold extension in hermaphrodites."
+    },
+    {
+      "id": "D6",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "in males, the same DAF-16 activation produces a nearly fourfold increase",
+      "text": "The same DAF-16 activation gives nearly fourfold in males against twofold in hermaphrodites."
+    },
+    {
+      "id": "D7",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "This discrepancy suggests that DAF-16 operates within a unique male-specific chromatin environment",
+      "text": "DAF-16 may work in a male-specific chromatin environment and bind other targets."
+    },
+    {
+      "id": "D8",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "This permissive chromatin landscape allows male DAF-16 to unlock latent survival pathways that remain dormant or suppressed in the hermaphrodite situation.",
+      "text": "The male chromatin landscape lets DAF-16 switch on survival pathways that stay off in hermaphrodites."
+    },
+    {
+      "id": "N3",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "ablation of the *daf-2(e1370)* germ line precursor cells extends hermaphrodite *daf-2(e1370)* lifespan to a level comparable to our mutant males",
+      "text": "Hsin and Kenyon 1999: daf-2 hermaphrodites without germline precursors live about as long as these males."
+    },
+    {
+      "id": "N4",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "the germline produces signals that impair DAF-16 and DAF-12 activity, shortening lifespan",
+      "text": "The proposed mechanism: germline signals impair DAF-16 and DAF-12."
+    },
+    {
+      "id": "D9",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals.",
+      "text": "The data implicate oocytes as the source of the life-shortening signals."
+    },
+    {
+      "id": "D10",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis.”",
+      "text": "The fourfold longevity rests on a metabolic change after development."
+    },
+    {
+      "id": "N5",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "impairments in *daf-2* mutant lipid accumulation results in a partial normalization of lifespan",
+      "text": "Wang et al. 2008: impairing lipid accumulation in daf-2 mutants partly normalizes lifespan."
+    },
+    {
+      "id": "N6",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "The loss of DAF-2 function has previously been associated with increased lipid accumulation",
+      "text": "Kimura 1997 and Murphy 2003: loss of DAF-2 goes with more lipid."
+    },
+    {
+      "id": "D12",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our animals.",
+      "text": "The lipid accumulation may contribute to the longer life."
+    },
+    {
+      "id": "D13",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "This suggests that IIS disruption in males triggers a critical temporal window of metabolic reprogramming",
+      "text": "Disrupting IIS in males may trigger a window of metabolic reprogramming, moving resources to late-life maintenance."
+    },
+    {
+      "id": "N7",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "lifespan extension is usually linked to stunted growth or reduced physical size",
+      "text": "Bartke 2017: in daf-2 hermaphrodites, dwarf mice and caloric restriction, long life goes with small size."
+    },
+    {
+      "id": "D14",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "this 4-fold lifespan expansion challenges the canonical premise that extreme longevity requires a compensatory reduction in somatic growth",
+      "text": "The result challenges the premise that extreme longevity needs reduced growth."
+    },
+    {
+      "id": "D15",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "we observe a surprising uncoupling of this growth-longevity axis that challenges the “disposable soma” theory",
+      "text": "Growth and longevity are uncoupled here, against the disposable soma theory."
+    },
+    {
+      "id": "D16",
+      "kind": "claim",
+      "type": "novel",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "dictates a radical reallocation of resources unseen in traditional longevity interventions",
+      "text": "110-day survival with continued late-life growth means a reallocation of resources not seen in other interventions."
+    }
+  ],
+  "links": [
+    {
+      "source": "N10",
+      "target": "B0",
+      "type": "supports",
+      "warrant": "The Introduction repeats the sentence with this citation."
+    },
+    {
+      "source": "N11",
+      "target": "I0",
+      "type": "supports",
+      "warrant": "The first daf-2 result in worms."
+    },
+    {
+      "source": "N12",
+      "target": "I0",
+      "type": "supports",
+      "warrant": "The same in flies and mice."
+    },
+    {
+      "source": "N13",
+      "target": "I0",
+      "type": "supports",
+      "warrant": "The same pathway in long-lived human families."
+    },
+    {
+      "source": "I0",
+      "target": "B1",
+      "type": "supports",
+      "warrant": "The Introduction's summary of the cited work is what the Abstract calls long established."
+    },
+    {
+      "source": "S1",
+      "target": "B2",
+      "type": "supports",
+      "warrant": "Worm work on hermaphrodites is the historical focus the Abstract names."
+    },
+    {
+      "source": "N14",
+      "target": "B2",
+      "type": "supports",
+      "warrant": "Sex differences in fly and mouse IIS mutants show what a one-sex focus leaves out."
+    },
+    {
+      "source": "E3",
+      "target": "RH",
+      "type": "supports",
+      "warrant": "The mean is longer in daf-2 hermaphrodites."
+    },
+    {
+      "source": "E4",
+      "target": "RH",
+      "type": "supports",
+      "warrant": "Survival curves and hazard differ."
+    },
+    {
+      "source": "E2",
+      "target": "RH",
+      "type": "attacks",
+      "answered_by": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "source": "E5",
+      "target": "F1",
+      "type": "supports",
+      "warrant": "The median ratio is the fourfold of the figure's title."
+    },
+    {
+      "source": "E6",
+      "target": "F1",
+      "type": "supports",
+      "warrant": "The mean ratio of the same comparison."
+    },
+    {
+      "source": "E7",
+      "target": "F1",
+      "type": "supports",
+      "warrant": "The survival difference is significant."
+    },
+    {
+      "source": "K1",
+      "target": "F1",
+      "type": "qualifies"
+    },
+    {
+      "source": "F1",
+      "target": "T1",
+      "type": "supports",
+      "warrant": "The figure's finding is the title's claim."
+    },
+    {
+      "source": "E1",
+      "target": "R1",
+      "type": "supports",
+      "warrant": "The replicate survival curves show daf-2 males above every other group."
+    },
+    {
+      "source": "E7",
+      "target": "R1",
+      "type": "supports",
+      "warrant": "Against wild-type males."
+    },
+    {
+      "source": "E12",
+      "target": "R1",
+      "type": "supports",
+      "warrant": "Against daf-2 hermaphrodites."
+    },
+    {
+      "source": "E10",
+      "target": "R1H",
+      "type": "supports",
+      "warrant": "The median ratio between the sexes in daf-2."
+    },
+    {
+      "source": "E11",
+      "target": "R1H",
+      "type": "supports",
+      "warrant": "The mean ratio between the sexes in daf-2."
+    },
+    {
+      "source": "E12",
+      "target": "R1H",
+      "type": "supports",
+      "warrant": "The survival difference between the sexes in daf-2."
+    },
+    {
+      "source": "K2",
+      "target": "R1H",
+      "type": "qualifies"
+    },
+    {
+      "source": "RH",
+      "target": "I1",
+      "type": "supports",
+      "warrant": "The hermaphrodite half of the contrast."
+    },
+    {
+      "source": "F1",
+      "target": "I1",
+      "type": "supports",
+      "warrant": "The male half of the contrast."
+    },
+    {
+      "source": "R1H",
+      "target": "I1",
+      "type": "supports",
+      "warrant": "The direct comparison of the sexes in daf-2."
+    },
+    {
+      "source": "I1",
+      "target": "A1",
+      "type": "supports",
+      "warrant": "A larger extension in males is the amplification by male biology."
+    },
+    {
+      "source": "D4",
+      "target": "A1",
+      "type": "supports",
+      "warrant": "The Discussion's statement of the same amplification."
+    },
+    {
+      "source": "I1",
+      "target": "A6",
+      "type": "supports",
+      "warrant": "The Introduction draws sex as a primary determinant from the twofold against fourfold contrast."
+    },
+    {
+      "source": "A1",
+      "target": "A7",
+      "type": "supports",
+      "warrant": "The Abstract says these findings provide the framework."
+    },
+    {
+      "source": "R1",
+      "target": "A1",
+      "type": "supports",
+      "warrant": "daf-2 males outlive even daf-2 hermaphrodites."
+    },
+    {
+      "source": "F1",
+      "target": "D1",
+      "type": "supports",
+      "warrant": "A fourfold extension is above the twofold benchmark."
+    },
+    {
+      "source": "D1",
+      "target": "A2",
+      "type": "supports",
+      "warrant": "Beyond the benchmarks is the unprecedented extreme."
+    },
+    {
+      "source": "F1",
+      "target": "A2",
+      "type": "supports",
+      "warrant": "The extension itself."
+    },
+    {
+      "source": "N1B",
+      "target": "D2",
+      "type": "supports",
+      "warrant": "What the earlier reports were about, against which the paper sets its own."
+    },
+    {
+      "source": "F1",
+      "target": "D2",
+      "type": "supports",
+      "warrant": "The genetic extension the paper sets against the earlier reports."
+    },
+    {
+      "source": "D2",
+      "target": "A2",
+      "type": "supports",
+      "warrant": "The paper's case that its result goes beyond the earlier male work."
+    },
+    {
+      "source": "N1",
+      "target": "A2",
+      "type": "attacks",
+      "answered_by": [
+        "D2"
+      ]
+    },
+    {
+      "source": "D3",
+      "target": "D4",
+      "type": "supports",
+      "warrant": "The paper says it demonstrates the amplification by identifying the ceiling."
+    },
+    {
+      "source": "I1",
+      "target": "D4",
+      "type": "supports",
+      "warrant": "The twofold against fourfold contrast."
+    },
+    {
+      "source": "E40",
+      "target": "R4",
+      "type": "supports",
+      "warrant": "Without daf-16 the daf-2 males live no longer than wild type."
+    },
+    {
+      "source": "E41",
+      "target": "R4",
+      "type": "supports",
+      "warrant": "daf-16 alone leaves the median near wild type."
+    },
+    {
+      "source": "E42",
+      "target": "R4",
+      "type": "supports",
+      "warrant": "The double mutant's median is at or below wild type."
+    },
+    {
+      "source": "E43",
+      "target": "R4",
+      "type": "supports",
+      "warrant": "The double mutant's survival does not differ from wild type."
+    },
+    {
+      "source": "K3",
+      "target": "R4",
+      "type": "qualifies"
+    },
+    {
+      "source": "K4",
+      "target": "R4",
+      "type": "qualifies"
+    },
+    {
+      "source": "R4",
+      "target": "A3",
+      "type": "supports",
+      "warrant": "DAF-16 is the FOXO transcription factor."
+    },
+    {
+      "source": "R4",
+      "target": "D5",
+      "type": "supports",
+      "warrant": "The Discussion restates the requirement."
+    },
+    {
+      "source": "N2",
+      "target": "D6",
+      "type": "supports",
+      "warrant": "The hermaphrodite side of the asymmetry, from earlier work."
+    },
+    {
+      "source": "F1",
+      "target": "D6",
+      "type": "supports",
+      "warrant": "The male side of the asymmetry."
+    },
+    {
+      "source": "D6",
+      "target": "D7",
+      "type": "supports",
+      "warrant": "The paper reads the discrepancy as a sign of a male chromatin environment."
+    },
+    {
+      "source": "D7",
+      "target": "D8",
+      "type": "supports",
+      "warrant": "The chromatin environment is what permits the latent pathways."
+    },
+    {
+      "source": "N3",
+      "target": "D8",
+      "type": "supports",
+      "warrant": "The paper calls its work consistent with hermaphrodites reaching this lifespan once the germline is removed."
+    },
+    {
+      "source": "D5",
+      "target": "Z1",
+      "type": "supports",
+      "warrant": "The extension runs through DAF-16."
+    },
+    {
+      "source": "D6",
+      "target": "Z1",
+      "type": "supports",
+      "warrant": "The same activation gives more in males: the multiplier."
+    },
+    {
+      "source": "D8",
+      "target": "Z1",
+      "type": "supports",
+      "warrant": "The unlocked pathways are the hidden survival potential."
+    },
+    {
+      "source": "N3",
+      "target": "Z1",
+      "type": "attacks"
+    },
+    {
+      "source": "N3",
+      "target": "D9",
+      "type": "supports",
+      "warrant": "Removing the germline extends daf-2 hermaphrodite lifespan."
+    },
+    {
+      "source": "N4",
+      "target": "D9",
+      "type": "supports",
+      "warrant": "The proposed germline signal is the mechanism the paper builds on."
+    },
+    {
+      "source": "E12",
+      "target": "D9",
+      "type": "supports",
+      "warrant": "The paper's own data on this are the males, which make no oocytes, outliving hermaphrodites of the same genotype."
+    },
+    {
+      "source": "E20",
+      "target": "R2",
+      "type": "supports",
+      "warrant": "The opacity is the observation the staining was done to explain."
+    },
+    {
+      "source": "E22",
+      "target": "R2",
+      "type": "supports",
+      "warrant": "More of the body stains for neutral lipid."
+    },
+    {
+      "source": "E23",
+      "target": "R2",
+      "type": "supports",
+      "warrant": "The stain is more intense."
+    },
+    {
+      "source": "K6",
+      "target": "R2",
+      "type": "qualifies"
+    },
+    {
+      "source": "R2",
+      "target": "D13",
+      "type": "supports",
+      "warrant": "Lower lipid at day 1 and higher later is the temporal window."
+    },
+    {
+      "source": "D13",
+      "target": "A4",
+      "type": "supports",
+      "warrant": "The reprogramming the Abstract names."
+    },
+    {
+      "source": "E22",
+      "target": "D12",
+      "type": "supports",
+      "warrant": "Lipid rises in the long-lived genotype; lipid itself was not changed."
+    },
+    {
+      "source": "E23",
+      "target": "D12",
+      "type": "supports",
+      "warrant": "Lipid rises in the long-lived genotype; lipid itself was not changed."
+    },
+    {
+      "source": "N5",
+      "target": "D12",
+      "type": "supports",
+      "warrant": "Elsewhere, impairing lipid accumulation shortened daf-2 lifespan."
+    },
+    {
+      "source": "N6",
+      "target": "D12",
+      "type": "supports",
+      "warrant": "Loss of DAF-2 has gone with lipid accumulation before."
+    },
+    {
+      "source": "D12",
+      "target": "D10",
+      "type": "supports",
+      "warrant": "The lipid profile's contribution is the metabolic foundation."
+    },
+    {
+      "source": "D10",
+      "target": "A5",
+      "type": "supports",
+      "warrant": "The metabolic change is said to underlie the longevity."
+    },
+    {
+      "source": "D12",
+      "target": "A5",
+      "type": "supports",
+      "warrant": "Lipids contributing to long life is lipids supporting preservation."
+    },
+    {
+      "source": "E21",
+      "target": "R2L",
+      "type": "supports",
+      "warrant": "Body length at day 14."
+    },
+    {
+      "source": "R2L",
+      "target": "D15",
+      "type": "supports",
+      "warrant": "Long-lived males are longer, not smaller."
+    },
+    {
+      "source": "N7",
+      "target": "D15",
+      "type": "supports",
+      "warrant": "The usual link of long life with small size, which this is set against."
+    },
+    {
+      "source": "D15",
+      "target": "D14",
+      "type": "supports",
+      "warrant": "The uncoupling is the challenge to the premise."
+    },
+    {
+      "source": "D14",
+      "target": "A4",
+      "type": "supports",
+      "warrant": "Long life without stunted growth."
+    },
+    {
+      "source": "D15",
+      "target": "D16",
+      "type": "supports",
+      "warrant": "Growth with long life implies resources are allocated differently."
+    },
+    {
+      "source": "D3",
+      "target": "D16",
+      "type": "supports",
+      "warrant": "The 110-day survival named in the sentence."
+    },
+    {
+      "source": "D16",
+      "target": "A4",
+      "type": "supports",
+      "warrant": "The reallocation is the reprogramming."
+    },
+    {
+      "source": "E30",
+      "target": "R3H",
+      "type": "supports",
+      "warrant": "Thrashing at day 10."
+    },
+    {
+      "source": "E31",
+      "target": "R3H",
+      "type": "supports",
+      "warrant": "Survival of hydrogen peroxide."
+    },
+    {
+      "source": "K5",
+      "target": "R3H",
+      "type": "qualifies"
+    },
+    {
+      "source": "K9",
+      "target": "R3H",
+      "type": "qualifies"
+    },
+    {
+      "source": "R3H",
+      "target": "R3",
+      "type": "supports",
+      "warrant": "Motility and stress resistance are the paper's signs of health."
+    },
+    {
+      "source": "R3",
+      "target": "I2",
+      "type": "supports",
+      "warrant": "Not frail is the extension of healthspan."
+    },
+    {
+      "source": "I2",
+      "target": "A7",
+      "type": "supports",
+      "warrant": "The healthy in healthy longevity."
+    },
+    {
+      "source": "I2",
+      "target": "Z3",
+      "type": "supports",
+      "warrant": "The healthy in healthy lifespan extension."
+    },
+    {
+      "source": "D3",
+      "target": "Z3",
+      "type": "supports",
+      "warrant": "The 110-day ceiling is the limit named."
+    },
+    {
+      "source": "Z1",
+      "target": "Z2",
+      "type": "supports",
+      "warrant": "The paper's This refers to the multiplier."
+    },
+    {
+      "source": "Z1",
+      "target": "Z3",
+      "type": "supports",
+      "warrant": "The paper's This refers to the multiplier."
+    }
+  ],
+  "flags": [
+    {
+      "kind": "single-support",
+      "nodes": [
+        "T1",
+        "F1"
+      ],
+      "node": "T1",
+      "why": "Every line of evidence for this root claim passes through F1; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-1"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "B0"
+      ],
+      "node": "B0",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-2"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "B1"
+      ],
+      "node": "B1",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-3"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "B2"
+      ],
+      "node": "B2",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-4"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A2",
+        "F1"
+      ],
+      "node": "A2",
+      "why": "Every line of evidence for this root claim passes through F1; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-5"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A3",
+        "R4"
+      ],
+      "node": "A3",
+      "why": "Every line of evidence for this root claim passes through R4; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-6"
+      ]
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "A4",
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "node": "A4",
+      "why": "The claim compares male daf-2, hermaphrodite daf-2, but no evidence under it measured hermaphrodite daf-2.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A5",
+        "D12"
+      ],
+      "node": "A5",
+      "why": "Every line of evidence for this root claim passes through D12; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-8"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "A5",
+        "E22",
+        "E23"
+      ],
+      "node": "A5",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-9"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "A6",
+        "I1"
+      ],
+      "node": "A6",
+      "why": "Every line of evidence for this root claim passes through I1; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-10"
+      ]
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "A6",
+        "E10",
+        "E11",
+        "E12",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "node": "A6",
+      "why": "A general claim whose evidence comes from one system (daf-2(e1370)).",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-11"
+      ]
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "A7"
+      ],
+      "node": "A7",
+      "why": "A novelty claim with no citation of the closest prior work under it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "Z2",
+        "Z1"
+      ],
+      "node": "Z2",
+      "why": "Every line of evidence for this root claim passes through Z1; if it falls, the claim has none.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-13"
+      ]
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "I0",
+        "N11",
+        "N12",
+        "N13"
+      ],
+      "node": "I0",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-14"
+      ]
+    },
+    {
+      "kind": "unsupported-intermediate",
+      "nodes": [
+        "D3",
+        "D16",
+        "D4",
+        "Z3"
+      ],
+      "node": "D3",
+      "why": "This claim carries D16, D4, Z3, but nothing in the paper supports it in turn.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-15"
+      ]
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "D6",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "node": "D6",
+      "why": "The claim compares male daf-2, hermaphrodite daf-2, but no evidence under it measured hermaphrodite daf-2.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-16"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "D9",
+        "E12"
+      ],
+      "node": "D9",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-17"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "D10",
+        "E22",
+        "E23"
+      ],
+      "node": "D10",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-18"
+      ]
+    },
+    {
+      "kind": "stronger-than-support",
+      "nodes": [
+        "D10",
+        "D12"
+      ],
+      "node": "D10",
+      "why": "Strongly worded, while every claim supporting it is hedged.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-19"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "D12",
+        "E22",
+        "E23"
+      ],
+      "node": "D12",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-20"
+      ]
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "E20"
+      ],
+      "node": "E20",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-21"
+      ]
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "Z1",
+        "N3"
+      ],
+      "node": "Z1",
+      "why": "The paper states this against the claim and does not answer it: N3 (Discussion): \"ablation of the *daf-2(e1370)* germ line precursor cells extends hermaphrodite *daf-2(e1370)* lifespan to a level comparable to our mutant males\".",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-22"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "D10",
+        "D6",
+        "E5",
+        "E6",
+        "F1",
+        "T1"
+      ],
+      "node": "D10",
+      "why": "'male daf-2 lifespan extension' is given as fourfold (T1, F1, D6) and as 408.3 % (E5) and as 360.3 % (E6) and as 4 fold (D10), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-23"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E3",
+        "I1",
+        "N11",
+        "N2"
+      ],
+      "node": "E3",
+      "why": "'hermaphrodite daf-2 lifespan extension' is given as doubled fold (N11) and as twofold (I1, N2) and as 153.1 % (E3), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-24"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E10",
+        "E11",
+        "R1H"
+      ],
+      "node": "E10",
+      "why": "'male daf-2 over hermaphrodite daf-2 lifespan' is given as twice fold (R1H) and as 506.9 % (E10) and as 310.7 % (E11), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-25"
+      ]
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E41",
+        "E8"
+      ],
+      "node": "E41",
+      "why": "'male wt median lifespan' is given as 18 days (E8) and as 19 days (E41), which differ by more than rounding.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-26"
+      ]
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "E8"
+      ],
+      "node": "E8",
+      "why": "The paper states this but the map ties it to no claim.",
+      "severity": "info",
+      "finding_ids": [
+        "AM-27"
+      ]
+    }
+  ],
+  "shape": {
+    "roots": [
+      {
+        "id": "T1",
+        "depth": 2,
+        "evidence": 3
+      },
+      {
+        "id": "B0",
+        "depth": 1,
+        "evidence": 0
+      },
+      {
+        "id": "B1",
+        "depth": 2,
+        "evidence": 0
+      },
+      {
+        "id": "B2",
+        "depth": 1,
+        "evidence": 0
+      },
+      {
+        "id": "A1",
+        "depth": 4,
+        "evidence": 9
+      },
+      {
+        "id": "A2",
+        "depth": 3,
+        "evidence": 3
+      },
+      {
+        "id": "A3",
+        "depth": 2,
+        "evidence": 4
+      },
+      {
+        "id": "A4",
+        "depth": 4,
+        "evidence": 4
+      },
+      {
+        "id": "A5",
+        "depth": 3,
+        "evidence": 2
+      },
+      {
+        "id": "A6",
+        "depth": 3,
+        "evidence": 8
+      },
+      {
+        "id": "A7",
+        "depth": 5,
+        "evidence": 11
+      },
+      {
+        "id": "Z1",
+        "depth": 5,
+        "evidence": 7
+      },
+      {
+        "id": "Z2",
+        "depth": 6,
+        "evidence": 7
+      },
+      {
+        "id": "Z3",
+        "depth": 6,
+        "evidence": 9
+      }
+    ],
+    "median_depth": 3,
+    "max_depth": 6
+  }
+}

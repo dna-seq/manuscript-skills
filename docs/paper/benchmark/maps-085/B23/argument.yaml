@@ -1,0 +1,416 @@
+paper: paper.md
+nodes:
+  # Roots: Abstract
+  - {id: R1, kind: claim, root: true, type: comparative, strength: plain, section: Abstract, compares: [subtype 1, subtype 2],
+     quote: "BC patients were classified into two stemness subtypes with distinct prognosis, functional annotations, genomic variations and immune profiles",
+     text: "Two stemness subtypes differ in prognosis, function, genomics and immunity."}
+  - {id: R2, kind: claim, root: true, type: comparative, strength: plain, section: Abstract, compares: [high-risk group, low-risk group],
+     quote: "who had a poor response to immunotherapy", text: "High-SRPI patients respond poorly to immunotherapy."}
+  - {id: R3, kind: claim, root: true, type: comparative, strength: plain, section: Abstract, compares: [high-risk group, low-risk group],
+     quote: "were less sensitive to commonly used chemotherapeutic agents, FGFR inhibitors, and EGFR inhibitors",
+     text: "High-SRPI patients are less sensitive to chemotherapy, FGFR and EGFR inhibitors."}
+  - {id: R4, kind: claim, root: true, type: comparative, strength: plain, section: Abstract, compares: [dasatinib, candidate compounds],
+     quote: "We further identified that dasatinib was the most promising therapeutic agent for this subgroup of patients",
+     text: "Dasatinib is the most promising agent for high-SRPI patients."}
+  - {id: R5, kind: claim, root: true, type: general, strength: strong, section: Abstract,
+     quote: "demonstrates that SRPI is a promising tool for predicting prognosis and therapeutic opportunities for BC patients",
+     text: "SRPI predicts prognosis and therapy options in bladder cancer."}
+  - {id: R6, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "We further validated SRPI using two independent datasets", text: "SRPI validated in two external datasets."}
+  - {id: R7, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "This study provides further insights into the stemness classification of BC", text: "Insight into stemness classification of BC."}
+  # Roots: conclusion paragraph
+  - {id: R8, kind: claim, root: true, type: general, strength: plain, section: Discussion,
+     quote: "In summary, SRPI is a promising biomarker for predicting prognosis and therapeutic opportunities in BC",
+     text: "SRPI is a promising biomarker for prognosis and therapy."}
+  - {id: R9, kind: claim, root: true, type: descriptive, strength: hedged, section: Discussion,
+     quote: "SRPI may help in distinguishing clinical, genomic, TIME, and molecular characteristics",
+     text: "SRPI separates clinical, genomic, immune and molecular characteristics."}
+  - {id: R10, kind: claim, root: true, type: causal, strength: hedged, section: Discussion,
+     quote: "BC patients with high SRPI risk score may benefit from dasatinib treatment",
+     text: "High-SRPI patients may benefit from dasatinib."}
+  - {id: K15, kind: caveat, section: Discussion, quote: "but further studies are needed to clarify this point",
+     text: "Dasatinib benefit needs further study."}
+  # Stemness indices
+  - {id: C1, kind: claim, type: descriptive, strength: plain, section: Results,
+     quote: "Of the five stemness indices, the mRNA expression-based stemness index (mRNAsi) was significantly associated with the prognosis of BC",
+     text: "mRNAsi alone of five indices tracks prognosis."}
+  - {id: E1, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 1a,
+     about: [mRNAsi, DNA methylation-based stemness index],
+     quote: "Kaplan–Meier curves for overall survival of bladder cancer patients in the high and low groups of different stemness indices",
+     text: "Survival curves by high/low group for each stemness index."}
+  - {id: E1b, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 1c,
+     quote: "mRNAsi was higher in the neuroendocrine-like subtypes of BC", text: "mRNAsi higher in neuroendocrine-like subtypes."}
+  - {id: E1c, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 1b,
+     quote: "Patients with higher mRNAsi had significantly earlier clinical stages (I/II)", text: "Higher mRNAsi goes with earlier stage."}
+  - {id: C1d, kind: claim, type: comparative, strength: plain, section: Discussion, compares: [mRNAsi, DNA methylation-based stemness index],
+     quote: "we discovered that mRNAsi, instead of DNA methylation-based stemness index or epigenomic-based stemness index, was significantly related to the prognosis of BC patients",
+     text: "mRNAsi, not methylation-based indices, relates to prognosis."}
+  # Stemness subtypes
+  - {id: E2a, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Supplementary Data 2,
+     quantity: {name: genes used for consensus clustering, value: "189", unit: genes},
+     quote: "We then performed consensus clustering based on the 189 mRNAsi-related genes", text: "Clustering on 189 mRNAsi-related genes."}
+  - {id: M218, kind: evidence, section: Methods, design: observation, system: BLCA cohort, shown_in: none,
+     quantity: {name: genes used for consensus clustering, value: "218", unit: genes},
+     quote: "and 218 DEGs", text: "Methods: clustering on immune signatures and 218 DEGs."}
+  - {id: E2k, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 2a–c,
+     quote: "The most optimized classification was obtained when", text: "k = 2 is optimal."}
+  - {id: E2b, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 2c, about: [subtype 1, subtype 2],
+     quote: "The principal component analysis also confirmed the expression profile difference between the two stemness subtypes",
+     text: "PCA separates the two subtypes."}
+  - {id: C2a, kind: claim, type: descriptive, strength: plain, section: Results,
+     quote: "Thus, BC patients were classified into two clusters, referred to as subtype 1 and subtype 2", text: "Two stemness clusters."}
+  - {id: C2, kind: claim, type: comparative, strength: plain, section: Results, compares: [subtype 2, subtype 1],
+     quote: "Patients in subtype 2 had significantly longer OS than those in subtype 1", text: "Subtype 2 lives longer."}
+  - {id: E2, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 2b, about: [subtype 1, subtype 2],
+     quote: "Kaplan–Meier curve for overall survival of different clusters", text: "Survival curves by cluster."}
+  - {id: E2d, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 2d, about: [subtype 1, subtype 2],
+     quote: "Subtype 1 mainly consisted of high-immunity, grade G3/G4 and stage III/IV patients", text: "Subtype 1 is high-immunity, high grade and stage."}
+  - {id: E3a, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 2e, about: [subtype 1, subtype 2],
+     quote: "Genes upregulated in subtype 1 were functionally annotated as cancer-related signalings", text: "Subtype 1 genes in cancer pathways."}
+  - {id: E3b, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 2g, about: [subtype 1, subtype 2],
+     quote: "we found that a total of 24 pathways were differentially enriched between the two subtypes", text: "24 pathways differ by ssGSEA."}
+  - {id: C3, kind: claim, type: causal, strength: hedged, section: Results,
+     quote: "These results from GO and KEGG enrichment analysis may explain the poor prognosis of subtype 1",
+     text: "Enriched pathways may explain subtype 1's poor prognosis."}
+  # Genomic and TIME patterns of subtypes
+  - {id: E4c, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 3a–b, about: [subtype 1, subtype 2],
+     quote: "subtype 1 tend to have a higher TMB than those in subtype 2", text: "Subtype 1 has higher TMB."}
+  - {id: E4a, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 3c, about: [subtype 1, subtype 2],
+     quote: "TP53 was the most frequently mutated gene in subtype 1 (54%), with a significantly lower mutation frequency in subtype 2 compared to subtype 1",
+     text: "TP53 mutated more in subtype 1."}
+  - {id: E4b, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 3e, about: [subtype 1, subtype 2],
+     quote: "the proportion of patients with FGFR3 mutations in subtype 2 was significantly higher than those in subtype 1",
+     text: "FGFR3 mutated more in subtype 2."}
+  - {id: K4, kind: caveat, section: Results,
+     quote: "However, the mutation frequencies of HRAS, ARID1A, KMT2D, PIK3CA, and MUC16 was not significantly different between the two subtypes",
+     text: "Several genes do not differ."}
+  - {id: C4g, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "These two subtypes also had distinct intrinsic tumor immunogenicity and genomic alterations, resulting in different survival outcomes",
+     text: "Immunogenicity and genomic differences cause the survival difference."}
+  - {id: E5a, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 3g, about: [subtype 1, subtype 2],
+     quote: "We found subtype 1 had a lower proportion of CD8+ T cells, helper T cells, regulatory T cells (Tregs), activated dendritic cells",
+     text: "Subtype 1 has fewer CD8+ and helper T cells."}
+  - {id: E5b, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 3h, about: [subtype 1, subtype 2],
+     quote: "CTLA4 and its ligands, PD1 and its ligands, TIGIT and its ligands involved in inhibiting the immune activity of T cells were upregulated in subtype 1",
+     text: "Checkpoint genes up in subtype 1."}
+  - {id: C5a, kind: claim, type: comparative, strength: hedged, section: Results, compares: [subtype 1, subtype 2],
+     quote: "These findings suggest potential differences in intrinsic tumor immunogenicity between the two stemness subtypes",
+     text: "Subtypes may differ in immunogenicity."}
+  - {id: C5b, kind: claim, type: descriptive, strength: hedged, section: Results,
+     quote: "immune escape may exist in patients of subtype 1", text: "Immune escape may occur in subtype 1."}
+  # SRPI development and validation
+  - {id: C6, kind: claim, type: general, strength: plain, section: Results,
+     quote: "the performance and robust prognostic value of the SRPI was also validated in two independent testing sets",
+     text: "SRPI is prognostic in two external sets."}
+  - {id: E6a, kind: evidence, section: Results, design: observation, system: BLCA training set, shown_in: Supplementary Fig. 2h,
+     about: [low-risk group, high-risk group],
+     quote: "In the training set, patients in the low-risk group had a significantly longer OS than those in the high-risk group",
+     text: "Training set: low-risk lives longer (HR 3.19)."}
+  - {id: E6b, kind: evidence, section: Results, design: observation, system: BLCA training set, shown_in: Supplementary Fig. 2j–l,
+     quote: "with an AUC of 0.729 at 1 year, 0.704 at 3 years, and 0.728 at 5 years", text: "Training AUCs about 0.7."}
+  - {id: E6e, kind: evidence, section: Results, design: observation, system: BLCA internal testing set, shown_in: Fig. 4c–d,
+     quote: "The SRPI still displayed reliable predictive ability for 1-year, 3-year, and 5-year OS rates in the internal testing set",
+     text: "Internal testing set holds up."}
+  - {id: E6c, kind: evidence, section: Results, design: observation, system: GSE31684, shown_in: Fig. 4e–f,
+     quote: "GSE31684: HR, 2.79 (95% CI, 1.39–5.61)", text: "External HR 2.79."}
+  - {id: E6d, kind: evidence, section: Results, design: observation, system: GSE13507, shown_in: Fig. 4g–h,
+     quote: "GSE13507: HR, 1.82 (95% CI, 1.13–2.93)", text: "External HR 1.82."}
+  - {id: C6m, kind: claim, type: descriptive, strength: plain, section: Results,
+     quote: "age, clinical stage, and SRPI risk score were independent risk factors for predicting the prognosis of BC",
+     text: "SRPI is an independent prognostic factor."}
+  - {id: E6f, kind: evidence, section: Results, design: observation, system: BLCA training set, shown_in: Supplementary Fig. 2m–o,
+     quote: "The results of univariate and multivariate Cox analysis confirmed", text: "Uni- and multivariate Cox models."}
+  - {id: CN, kind: claim, type: novel, strength: plain, section: Introduction,
+     quote: "We also constructed a novel stemness-related prognostic index (SRPI) that was highly prognostic in multiple cohorts",
+     text: "A new prognostic index."}
+  - {id: E16b, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 4b,
+     quote: "these nine genes are closely associated to BC", text: "Nine genes track progression and prognosis."}
+  # Molecular subtypes
+  - {id: C7, kind: claim, type: comparative, strength: plain, section: Results, compares: [SRPI, established classification systems],
+     quote: "Overall, we found the SRPI had a good classification ability comparable to the established classification systems",
+     text: "SRPI classifies as well as established systems."}
+  - {id: E7a, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Supplementary Fig. 3a–b,
+     about: [low-risk group, high-risk group], quote: "the low-risk group contained more stroma-rich tumors", text: "Low-risk has more stroma-rich tumours."}
+  - {id: E7b, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Supplementary Fig. 3a–b,
+     about: [low-risk group, high-risk group], quote: "the low-risk group contained more Ba/Sq tumors", text: "Low-risk has more Ba/Sq tumours."}
+  - {id: E7d, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Supplementary Fig. 3c–d,
+     about: [low-risk group, high-risk group], quote: "the low-risk group consisted of a higher proportion of the luminal-infiltrated subtype",
+     text: "Low-risk has more luminal-infiltrated tumours."}
+  - {id: E7c, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Supplementary Fig. 3e–f,
+     about: [low-risk group, high-risk group], quote: "the high-risk group contained more low-immunity tumors and fewer high-immunity tumors",
+     text: "High-risk has more low-immunity tumours."}
+  - {id: C7i, kind: claim, type: comparative, strength: plain, section: Results, compares: [low-risk group, high-risk group],
+     quote: "which showed better response to immunotherapy as indicated by a higher Immune190 score and combined positive score",
+     text: "Low-risk-enriched subtypes respond better to immunotherapy."}
+  - {id: Ci7a, kind: citation, section: Results, quote: "patients with basal tumors appeared to benefit from nivolumab", text: "CheckMate 275: basal tumours benefit."}
+  - {id: Ci7b, kind: citation, section: Results, quote: "patients with this subtype seemed to benefit most from checkpoint inhibition with azetolizumab",
+     text: "IMvigor210: luminal-infiltrated benefit."}
+  # Immune profiles and immunotherapy
+  - {id: E8c, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 5a–b, about: [high-risk group, low-risk group],
+     quote: "high-risk patients had lower TMB and TNB compared to low-risk patients", text: "High-risk has lower TMB and TNB."}
+  - {id: E8d, kind: evidence, section: Results, design: observation, system: IMvigor210 and BLCA cohorts, shown_in: Supplementary Figs. 5a and 6a,
+     quote: "found that the SRPI risk score was negatively correlated with most of these genes", text: "Risk score falls with checkpoint genes."}
+  - {id: E8e, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Supplementary Fig. 7a–d, about: [high-risk group, low-risk group],
+     quote: "The high-risk group had lower Stromal, Immune, and ESTIMATE scores, and higher tumor purity", text: "High-risk has less stroma and immune cells."}
+  - {id: E8f, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Supplementary Fig. 7e, about: [high-risk group, low-risk group],
+     quote: "found that the high-risk group had decreased CD8+ T cells, helper T cells, and activated CD4+ T cells", text: "High-risk has fewer T cells."}
+  - {id: E8g, kind: evidence, section: Results, design: observation, system: IMvigor210, shown_in: Supplementary Fig. 5e–f, about: [high-risk group, low-risk group],
+     quote: "Indeed, the high-risk group had a higher T cell exclusion score", text: "High-risk has higher T cell exclusion."}
+  - {id: K8, kind: caveat, section: Results, quote: "but had a similar T cell dysfunction score compared to the low-risk group",
+     text: "T cell dysfunction does not differ."}
+  - {id: E8h, kind: evidence, section: Results, design: observation, system: IMvigor210, shown_in: Supplementary Fig. 5i–j, about: [high-risk group, low-risk group],
+     quote: "high-risk patients had lower T cell-inflamed scores and higher TIDE scores", text: "High-risk has higher TIDE."}
+  - {id: E8i, kind: evidence, section: Results, design: observation, system: IMvigor210, shown_in: Fig. 5c–d, about: [high-risk group, low-risk group],
+     quote: "The proportion of immune-desert phenotype was remarkably higher in the high-risk group", text: "High-risk more often immune-desert."}
+  - {id: E8k, kind: evidence, section: Results, design: observation, system: IMvigor210, shown_in: Supplementary Fig. 5k–l, about: [high-risk group, low-risk group],
+     quote: "the proportion of predicted immunotherapy responders in IMvigor210 cohort was significantly higher in the low-risk group",
+     text: "More predicted responders in low-risk."}
+  - {id: E8a, kind: evidence, section: Results, design: observation, system: IMvigor210, shown_in: Fig. 5e, about: [high-risk group, low-risk group],
+     quote: "populations in the two risk groups from IMvigor210 cohort", text: "Observed ICI responses by risk group, IMvigor210."}
+  - {id: E8b, kind: evidence, section: Results, design: observation, system: GSE176307, shown_in: Fig. 5g, about: [high-risk group, low-risk group],
+     quote: "populations in the two risk groups from GSE176307 cohort", text: "Observed ICI responses by risk group, GSE176307."}
+  - {id: E8j, kind: evidence, section: Results, design: observation, system: IMvigor210, shown_in: Fig. 5f–i, about: [high-risk group, low-risk group],
+     quote: "patients in the low-risk group had significantly longer OS and progression-free survival compared to those in the high-risk group",
+     text: "Low-risk lives longer under ICI."}
+  - {id: C8b, kind: claim, type: comparative, strength: plain, section: Results, compares: [low-risk group, high-risk group],
+     quote: "The SRPI was found to have predictive value for ICIs, with the low-risk group included more patients who achieved CR or PR after treatment of ICIs",
+     text: "More ICI responders in the low-risk group."}
+  - {id: C8a, kind: claim, type: causal, strength: hedged, section: Results,
+     quote: "these results implied that the SRPI may determine a specific immune profile and could help select the right patients for immunotherapy",
+     text: "SRPI may determine an immune profile and select ICI patients."}
+  - {id: C8d, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "These results suggest that high-risk patients are less likely to benefit from immunotherapy",
+     text: "High-risk patients benefit less from immunotherapy."}
+  - {id: K8i, kind: caveat, section: Discussion,
+     quote: "since there are limited BC patients who received immunotherapy alone, the SRPI should be further validated in immunotherapy cohorts",
+     text: "Few immunotherapy patients; needs validation."}
+  # Drug sensitivity
+  - {id: C9, kind: claim, type: comparative, strength: plain, section: Results, compares: [high-risk group, low-risk group],
+     quote: "Sensitivity analysis revealed that the high-risk group was less sensitive to commonly used chemotherapeutic agents",
+     text: "High-risk less sensitive to chemotherapy and FGFR/EGFR inhibitors."}
+  - {id: E9, kind: evidence, section: Results, design: observation, system: BLCA cohort, shown_in: Fig. 5j–l, about: [low-risk group, high-risk group],
+     quote: "The differences in the estimated IC50 value of chemotherapeutic agents", text: "Estimated IC50 by risk group."}
+  - {id: K9, kind: caveat, section: Methods, quote: "R package was used to predict the drug sensitivity of each sample",
+     text: "Patient drug sensitivity is predicted, not measured."}
+  # Dasatinib
+  - {id: C10, kind: claim, type: comparative, strength: plain, section: Results, compares: [dasatinib, candidate compounds],
+     quote: "Overall, dasatinib was considered the most promising therapeutic agent for high-risk BC patients",
+     text: "Dasatinib ranks first among candidates."}
+  - {id: E10b, kind: evidence, section: Results, design: observation, system: CTRP, GDSC and PRISM, shown_in: Fig. 6c–h, about: [candidate compounds],
+     quote: "As a result, we obtained five compounds from CTRP", text: "Screen yields 16 candidate compounds."}
+  - {id: E10a, kind: evidence, section: Results, design: observation, system: CTRP, GDSC and PRISM, shown_in: Supplementary Data 7,
+     about: [dasatinib, candidate compounds], quote: "It was screened from all three datasets", text: "Dasatinib found in all three screens."}
+  - {id: E10c, kind: evidence, section: Results, design: observation, system: TCGA BLCA, shown_in: Fig. 6i–k,
+     quote: "The target gene of dasatinib was upregulated in BC tissues and correlated with the OS of BC patients",
+     text: "Dasatinib target up in tumours and tied to OS."}
+  - {id: A10, kind: assumption, section: Results,
+     quote: "A higher fold change value and a more significant correlation with OS indicated a greater potential for the candidate agent in BC treatment",
+     text: "Target fold change and OS link mark a good drug."}
+  - {id: Ci10a, kind: citation, section: Results, quote: "Dasatinib has experimental and clinical evidence for BC treatment", text: "Literature on dasatinib in BC."}
+  - {id: Ci10b, kind: citation, section: Results,
+     quote: "Inhibitory effects of dasatinib on BC cell lines were also observed in two previous drug repurposing screen studies",
+     text: "Earlier repurposing screens."}
+  - {id: Ci10c, kind: citation, section: Results,
+     quote: "a phase II trial demonstrated the safety and effectiveness of dasatinib in the neoadjuvant therapy of muscle-invasive BC",
+     text: "Phase II neoadjuvant trial."}
+  - {id: E10d, kind: evidence, section: Results, design: observation, system: HPA and TCGA, shown_in: Fig. 7a–e,
+     quote: "Src, the target of dasatinib, is highly expressed in bladder urothelium and is upregulated in BC tissues",
+     text: "Src high in bladder and BC."}
+  - {id: E10e, kind: evidence, section: Results, design: observation, system: TCGA BLCA, shown_in: Fig. 7d, about: [Asians, races],
+     quote: "Asians had higher expression levels of Src in BC", text: "Src higher in Asian patients."}
+  - {id: C10s, kind: claim, type: comparative, strength: hedged, section: Results, compares: [Asians, other races],
+     quote: "indicating a higher likelihood of benefitting from dasatinib for BC patients in Asia", text: "Asian patients more likely to benefit."}
+  - {id: E11a, kind: evidence, section: Results, design: intervention, system: BC cell lines, shown_in: Fig. 7f,
+     quote: "dasatinib was experimentally shown to have a potent anti-cancer effect for BC, and 5637 cells were most sensitive to dasatinib treatment",
+     text: "Dasatinib kills BC cell lines; 5637 most sensitive."}
+  - {id: E11d, kind: evidence, section: Results, design: observation, system: BC cell lines, shown_in: Fig. 7g,
+     quote: "we selected RT4 as the low-risk group, and T24 as the high-risk group", text: "RT4 low-risk, T24 high-risk."}
+  - {id: E11b, kind: evidence, section: Results, design: intervention, system: T24 and RT4 cells, shown_in: Fig. 7h, about: [high-risk cells, low-risk cells],
+     quote: "Treatment with dasatinib significantly inhibited the growth of BC cell lines", text: "Dasatinib cuts colony formation."}
+  - {id: K11, kind: caveat, section: Results, quote: "but did not affect cell apoptosis", text: "No effect on apoptosis."}
+  - {id: E11c, kind: evidence, section: Results, design: intervention, system: T24 and RT4 xenografts, shown_in: Fig. 7j, about: [high-risk cells, low-risk cells],
+     quote: "T24 and RT4 cell-derived xenograft model, and mice were treated with dasatinib", text: "Xenografts treated with dasatinib."}
+  - {id: C11, kind: claim, type: comparative, strength: plain, section: Results, compares: [high-risk cells, low-risk cells],
+     quote: "The inhibitory effect of dasatinib on high-risk cells was more significant than that on low-risk cells",
+     text: "Dasatinib hits high-risk cells harder."}
+  - {id: C12, kind: claim, type: causal, strength: hedged, section: Results,
+     quote: "our results suggested that BC patients in the high-risk group were less sensitive to immunotherapy, chemotherapy, FGFR- and EGFR-targeted therapy, meanwhile they may benefit from dasatinib",
+     text: "High-risk patients resist standard therapies and may benefit from dasatinib."}
+  - {id: C15, kind: claim, type: causal, strength: hedged, section: Discussion,
+     quote: "These results suggest that the SFK inhibitor might be effective in targeting BC", text: "SFK inhibitors may work in BC."}
+  - {id: Ci15a, kind: citation, section: Discussion,
+     quote: "Src promotes EGF-induced EMT by upregulation of ZEB1 and ZEB2 through AKT signaling in gastric cancer", text: "Src drives EMT in other cancers."}
+  - {id: E15, kind: evidence, section: Discussion, design: observation, system: HPA and TCGA, shown_in: Fig. 7a–e,
+     quote: "Notably, Src is expressed at high levels in urothelial tissues, and bladder urothelial carcinoma shows the elevated expression of Src",
+     text: "Src high in urothelium and BC."}
+  - {id: Ci15b, kind: citation, section: Discussion, quote: "dasatinib demonstrated synergistic effects with anti-PD1 therapy",
+     text: "Dasatinib plus anti-PD1 in mouse models."}
+  - {id: K12, kind: caveat, section: Discussion,
+     quote: "found that the addition of dasatinib to docetaxel did not improve OS for metastatic castration-resistant prostate cancer patients",
+     text: "Phase III prostate trial failed."}
+  - {id: K13, kind: caveat, section: Discussion, quote: "The results did not compare favorably to historical responses to standard therapy",
+     text: "Lung cancer trial weaker than standard."}
+  - {id: Ci14, kind: citation, section: Discussion,
+     quote: "Although dasatinib alone showed modest efficacy in many clinical trials, partial response and stable diseases have been observed",
+     text: "Some trial patients responded."}
+  - {id: C14, kind: claim, type: descriptive, strength: hedged, section: Discussion,
+     quote: "suggesting that there is a potential subpopulation of patients with high sensitivity to this drug", text: "A sensitive subpopulation may exist."}
+  - {id: C13, kind: claim, type: descriptive, strength: hedged, section: Discussion,
+     quote: "The SRPI established in this study may help select the right patients for dasatinib treatment", text: "SRPI may select dasatinib patients."}
+  - {id: K14, kind: caveat, section: Discussion,
+     quote: "more robust models (such as spontaneous tumor model, orthotopic or patient-derived xenograft model) are needed to assess the real effect of dasatinib",
+     text: "Better models needed for dasatinib."}
+  # Hub genes as biomarkers
+  - {id: C16, kind: claim, type: general, strength: plain, section: Discussion,
+     quote: "Hence, the SRPI is clinically applicable and can be used as biomarkers for predicting prognosis and drug response",
+     text: "SRPI is clinically applicable."}
+  - {id: A16, kind: assumption, section: Discussion, quote: "which are easily detected clinically and therefore ideal biomarkers",
+     text: "Secreted proteins are easy clinical biomarkers."}
+  - {id: Ci16a, kind: citation, section: Discussion,
+     quote: "revealed that CXCL13, as a surrogate for tertiary lymphoid structures, is a potential predictive marker of response to ICIs",
+     text: "CXCL13 predicts ICI response."}
+  - {id: Ci16b, kind: citation, section: Discussion, quote: "It is also a valuable prognostic biomarker and therapeutic target in BC",
+     text: "CXCL9 is a BC biomarker."}
+  - {id: Ci16c, kind: citation, section: Discussion, quote: "Knockdown of EFEMP1 decreased the incidence of MIBC in an orthotopic mouse model",
+     text: "EFEMP1 knockdown in mice."}
+  - {id: E16, kind: evidence, section: Discussion, design: observation, system: IMvigor210, shown_in: none,
+     quote: "patients with lower expression of CXCL13 or CXCL9 have a higher risk score of SRPI and a worse prognosis in IMvigor210 cohort",
+     text: "Low CXCL13/CXCL9 means high risk and worse prognosis."}
+  - {id: E17, kind: evidence, section: Discussion, design: observation, system: BLCA cohort, shown_in: Supplementary Fig. 4c,
+     quote: "the screened nine genes are associated not only with tumor-infiltrating immune cells but also with the activation of the EMT pathway",
+     text: "Nine genes tied to immune cells and EMT."}
+  - {id: C17, kind: claim, type: descriptive, strength: hedged, section: Discussion,
+     quote: "further investigation of these genes may help explain the relationship between EMT and TIME", text: "Genes may explain EMT and TIME."}
+  # Limitations
+  - {id: K1, kind: caveat, section: Discussion,
+     quote: "the SRPI should be further validated in a larger sample size by our center and multicenter data in the future",
+     text: "Needs larger validation."}
+  - {id: A1, kind: assumption, section: Discussion,
+     quote: "although there were enough samples from independent datasets to support our study conclusions", text: "Samples suffice."}
+  - {id: K2, kind: caveat, section: Discussion,
+     quote: "the SRPI should be further validated in a cohort contains more African Americans and Asians", text: "Needs more diverse cohorts."}
+links:
+  # stemness index
+  - {from: E1, to: C1, type: supports, warrant: "Survival curves split by each index show mRNAsi tracks OS."}
+  - {from: E1b, to: C1, type: supports, warrant: "mRNAsi is higher in subtypes the cited work ties to worse prognosis."}
+  - {from: C1, to: C1d, type: supports, warrant: "Only mRNAsi of the five indices was prognostic."}
+  - {from: C1d, to: R7, type: supports, warrant: "The choice of mRNAsi grounds the stemness classification."}
+  # subtypes
+  - {from: E2a, to: C2a, type: supports, warrant: "Consensus clustering on the mRNAsi-related genes gives the clusters."}
+  - {from: M218, to: C2a, type: supports, warrant: "Methods state the genes the clustering used."}
+  - {from: E2k, to: C2a, type: supports, warrant: "k = 2 is the optimal number of clusters."}
+  - {from: E2b, to: C2a, type: supports, warrant: "PCA separates the two clusters."}
+  - {from: C2a, to: R1, type: supports, warrant: "The two stemness subtypes exist."}
+  - {from: C2a, to: R7, type: supports, warrant: "The classification is the insight."}
+  - {from: E2, to: C2, type: supports, warrant: "Survival curves by cluster."}
+  - {from: C2, to: R1, type: supports, warrant: "Distinct prognosis."}
+  - {from: E2d, to: R1, type: supports, warrant: "Subtypes differ in clinical and immune subtype makeup."}
+  - {from: E3a, to: C3, type: supports, warrant: "Subtype 1 genes fall in cancer pathways."}
+  - {from: E3b, to: C3, type: supports, warrant: "24 pathways differ, mostly up in subtype 1."}
+  - {from: C3, to: R1, type: supports, warrant: "Distinct functional annotations."}
+  - {from: E4c, to: C4g, type: supports, warrant: "TMB differs between subtypes."}
+  - {from: E4a, to: C4g, type: supports, warrant: "TP53 mutation rate differs."}
+  - {from: E4b, to: C4g, type: supports, warrant: "FGFR3 mutation rate differs."}
+  - {from: K4, to: C4g, type: qualifies}
+  - {from: E5a, to: C5a, type: supports, warrant: "Immune cell infiltration differs."}
+  - {from: E5b, to: C5a, type: supports, warrant: "Checkpoint gene expression differs."}
+  - {from: E5b, to: C5b, type: supports, warrant: "Inhibitory checkpoint genes are up in subtype 1."}
+  - {from: E5a, to: C5b, type: supports, warrant: "Fewer cytotoxic T cells in subtype 1."}
+  - {from: C5a, to: C4g, type: supports, warrant: "Immunogenicity difference is part of the cause."}
+  - {from: C4g, to: R1, type: supports, warrant: "Distinct genomic variations and immune profiles."}
+  - {from: C5b, to: R1, type: supports, warrant: "Distinct immune profiles."}
+  # SRPI
+  - {from: E6a, to: C6, type: supports, warrant: "Training-set survival split."}
+  - {from: E6b, to: C6, type: supports, warrant: "Time-dependent AUCs."}
+  - {from: E6e, to: C6, type: supports, warrant: "Internal testing set."}
+  - {from: E6c, to: C6, type: supports, warrant: "External HR in GSE31684."}
+  - {from: E6d, to: C6, type: supports, warrant: "External HR in GSE13507."}
+  - {from: E6f, to: C6m, type: supports, warrant: "Multivariate Cox keeps SRPI."}
+  - {from: C6, to: R6, type: supports, warrant: "Validation in two independent sets."}
+  - {from: C6, to: R5, type: supports, warrant: "SRPI predicts prognosis."}
+  - {from: C6m, to: R5, type: supports, warrant: "SRPI is prognostic beyond stage and age."}
+  - {from: C6, to: R8, type: supports, warrant: "SRPI predicts prognosis."}
+  - {from: C6, to: CN, type: supports, warrant: "Prognostic in multiple cohorts."}
+  - {from: K1, to: R5, type: attacks, answered_by: [A1]}
+  - {from: K2, to: R5, type: qualifies}
+  # molecular subtypes
+  - {from: E7a, to: C7, type: supports, warrant: "Risk groups map onto Consensus subtypes."}
+  - {from: E7b, to: C7, type: supports, warrant: "Risk groups map onto Ba/Sq."}
+  - {from: E7d, to: C7, type: supports, warrant: "Risk groups map onto TCGA subtypes."}
+  - {from: E7c, to: C7, type: supports, warrant: "Risk groups map onto immune subtypes."}
+  - {from: E7a, to: C7i, type: supports, warrant: "Low-risk holds the stroma-rich tumours."}
+  - {from: Ci7a, to: C7i, type: supports, warrant: "Basal tumours benefit from nivolumab."}
+  - {from: Ci7b, to: C7i, type: supports, warrant: "Luminal-infiltrated tumours benefit from atezolizumab."}
+  - {from: C7, to: R9, type: supports, warrant: "SRPI distinguishes molecular characteristics."}
+  - {from: C7i, to: C8d, type: supports, warrant: "Low-risk tumours are the immunotherapy-responsive kinds."}
+  # immune
+  - {from: E8c, to: C8a, type: supports, warrant: "Lower TMB/TNB predicts worse ICI response."}
+  - {from: E8d, to: C8a, type: supports, warrant: "Risk score falls with checkpoint genes."}
+  - {from: E8e, to: C8a, type: supports, warrant: "Less immune infiltration in high-risk."}
+  - {from: E8f, to: C8a, type: supports, warrant: "Fewer T cells in high-risk."}
+  - {from: E8g, to: C8a, type: supports, warrant: "T cell exclusion signature."}
+  - {from: K8, to: C8a, type: qualifies}
+  - {from: E8h, to: C8a, type: supports, warrant: "TIDE predicts low benefit."}
+  - {from: E8i, to: C8a, type: supports, warrant: "Immune-desert phenotype."}
+  - {from: E8k, to: C8b, type: supports, warrant: "Predicted responders."}
+  - {from: E8a, to: C8b, type: supports, warrant: "Observed responses, IMvigor210."}
+  - {from: E8b, to: C8b, type: supports, warrant: "Observed responses, GSE176307."}
+  - {from: E8j, to: C8b, type: supports, warrant: "Survival under ICI by risk group."}
+  - {from: C8b, to: C8a, type: supports, warrant: "Observed responses follow SRPI."}
+  - {from: C8a, to: C8d, type: supports, warrant: "Immune profile of high-risk predicts poor response."}
+  - {from: C8b, to: C8d, type: supports, warrant: "Lower response rates in two ICI cohorts."}
+  - {from: C8d, to: R2, type: supports, warrant: "High-risk respond poorly."}
+  - {from: K8i, to: R2, type: attacks, answered_by: []}
+  - {from: C8a, to: R9, type: supports, warrant: "SRPI distinguishes TIME."}
+  - {from: E8c, to: R9, type: supports, warrant: "SRPI distinguishes genomic characteristics."}
+  - {from: C8b, to: R5, type: supports, warrant: "SRPI predicts immunotherapy response."}
+  - {from: C8b, to: R8, type: supports, warrant: "SRPI predicts therapy response."}
+  # drugs
+  - {from: E9, to: C9, type: supports, warrant: "Estimated IC50 by risk group."}
+  - {from: K9, to: C9, type: qualifies}
+  - {from: C9, to: R3, type: supports, warrant: "High-risk less sensitive."}
+  - {from: C9, to: R5, type: supports, warrant: "Therapeutic opportunities."}
+  - {from: C9, to: R8, type: supports, warrant: "Therapeutic opportunities."}
+  - {from: C9, to: C12, type: supports, warrant: "Less sensitive to chemotherapy and targeted drugs."}
+  - {from: C8d, to: C12, type: supports, warrant: "Less sensitive to immunotherapy."}
+  - {from: E10b, to: C10, type: supports, warrant: "Screen gives the candidates."}
+  - {from: E10a, to: C10, type: supports, warrant: "Dasatinib alone recurs in all three screens."}
+  - {from: E10c, to: C10, type: supports, warrant: "Target up and tied to OS."}
+  - {from: A10, to: C10, type: supports, warrant: "Ranking rule for candidates."}
+  - {from: Ci10a, to: C10, type: supports, warrant: "Prior evidence in BC."}
+  - {from: Ci10b, to: C10, type: supports, warrant: "Prior repurposing screens."}
+  - {from: Ci10c, to: C10, type: supports, warrant: "Phase II trial."}
+  - {from: E10d, to: C10, type: supports, warrant: "Target expressed in BC."}
+  - {from: E10e, to: C10s, type: supports, warrant: "Src higher in Asian patients."}
+  - {from: E11d, to: C11, type: supports, warrant: "Choice of high- and low-risk cell lines."}
+  - {from: E11b, to: C11, type: supports, warrant: "Colony formation in T24 and RT4."}
+  - {from: E11c, to: C11, type: supports, warrant: "Xenograft growth."}
+  - {from: K11, to: C11, type: qualifies}
+  - {from: E11a, to: C12, type: supports, warrant: "Dasatinib is active on BC cells."}
+  - {from: C11, to: C12, type: supports, warrant: "Dasatinib works better on high-risk cells."}
+  - {from: C10, to: C12, type: supports, warrant: "Dasatinib is the top candidate."}
+  - {from: C10, to: R4, type: supports, warrant: "Dasatinib ranks first."}
+  - {from: C12, to: R4, type: supports, warrant: "Experimental confirmation."}
+  - {from: C12, to: R10, type: supports, warrant: "High-risk may benefit from dasatinib."}
+  - {from: Ci15a, to: C15, type: supports, warrant: "SFKs drive progression in solid cancers."}
+  - {from: E15, to: C15, type: supports, warrant: "Src is high in BC."}
+  - {from: Ci15b, to: C15, type: supports, warrant: "Preclinical synergy."}
+  - {from: C15, to: R10, type: supports, warrant: "SFK inhibitors may work in BC."}
+  - {from: Ci14, to: C14, type: supports, warrant: "Some trial patients responded."}
+  - {from: C14, to: C13, type: supports, warrant: "A sensitive subgroup to select."}
+  - {from: C13, to: R10, type: supports, warrant: "SRPI picks dasatinib patients."}
+  - {from: K12, to: R10, type: attacks, answered_by: [C14]}
+  - {from: K13, to: R10, type: attacks, answered_by: [C14]}
+  - {from: K14, to: R10, type: attacks, answered_by: []}
+  - {from: K15, to: R10, type: attacks, answered_by: []}
+  # hub genes
+  - {from: A16, to: C16, type: supports, warrant: "Secreted proteins are measurable."}
+  - {from: Ci16a, to: C16, type: supports, warrant: "CXCL13 marks ICI response."}
+  - {from: Ci16b, to: C16, type: supports, warrant: "CXCL9 is a BC biomarker."}
+  - {from: Ci16c, to: C16, type: supports, warrant: "EFEMP1 matters for invasion."}
+  - {from: E16, to: C16, type: supports, warrant: "Chemokine expression tracks risk and prognosis."}
+  - {from: E16b, to: C16, type: supports, warrant: "The genes track progression."}
+  - {from: C16, to: R8, type: supports, warrant: "Clinically applicable biomarker."}
+  - {from: E17, to: C17, type: supports, warrant: "Genes tied to immune cells and EMT."}
+  - {from: C17, to: R9, type: supports, warrant: "TIME characteristics."}

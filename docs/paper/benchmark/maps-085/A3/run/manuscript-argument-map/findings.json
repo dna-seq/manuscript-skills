@@ -1,0 +1,386 @@
+{
+  "skill": "manuscript-argument-map",
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "3D cell segmentation remains a critical bottleneck due to diverse cell morphologies, low signal-to-noise ratios, and data scarcity",
+      "summary": "A headline claim has no evidence of the paper's own beneath it",
+      "detail": "Argument map, unsupported, node C0: No path of support leads from this root claim to the paper's own evidence.",
+      "action": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A headline claim has no evidence of the paper's own beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-2",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node C4: Every line of evidence for this root claim passes through D9; if it falls, the claim has none. It rests on: D9 (Discussion): \"This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-3",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "providing researchers with a versatile tool for effective 3D segmentation in dense samples",
+      "summary": "Every line of evidence for a headline claim passes through one result",
+      "detail": "Argument map, single-support, node C11: Every line of evidence for this root claim passes through D9; if it falls, the claim has none. It rests on: D9 (Discussion): \"This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization\".",
+      "action": "Add an independent line of evidence, or say that the claim rests on that one result.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Every line of evidence for a headline claim passes through one result"
+        }
+      ]
+    },
+    {
+      "id": "AM-4",
+      "category": "Claims and evidence",
+      "section": "Introduction",
+      "quote": "aggregating 2D features for volumetric data remains no substitute for natively 3D expressive power",
+      "summary": "A step of the argument carries other claims with nothing beneath it",
+      "detail": "Argument map, unsupported-intermediate, node I2: This claim carries D11, but nothing in the paper supports it in turn.",
+      "action": "Give the evidence for this step, or state it as an assumption.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A step of the argument carries other claims with nothing beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-5",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "the h-maxima transform highlights local extrema that are not only significant but also well-connected, conferring robustness to internal brightness variabilities within cells",
+      "summary": "A claim rests only on cited work or stated assumptions",
+      "detail": "Argument map, citation-only, node R1: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: CT1 (Results): \"We draw on methods developed by Luc Vincent, using the h-maxima transform for seed detection prior to watershed segmentation\".",
+      "action": "Add the paper's own result for it, or word it as resting on the cited work.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim rests only on cited work or stated assumptions"
+        }
+      ]
+    },
+    {
+      "id": "AM-6",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "The former needs larger batch sizes to yield stable estimates of mean and variance across features, which is infeasible for true three-dimensional processing",
+      "summary": "A step of the argument carries other claims with nothing beneath it",
+      "detail": "Argument map, unsupported-intermediate, node R4: This claim carries D5, but nothing in the paper supports it in turn.",
+      "action": "Give the evidence for this step, or state it as an assumption.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A step of the argument carries other claims with nothing beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-7",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "To our knowledge, this is the first method to match StarDist-3D on Parhyale",
+      "summary": "A novelty claim cites no closest prior work",
+      "detail": "Argument map, novel-without-search, node R8: A novelty claim with no citation of the closest prior work under it.",
+      "action": "Cite the closest prior work and say what differs from it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A novelty claim cites no closest prior work"
+        }
+      ]
+    },
+    {
+      "id": "AM-8",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node D12: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E12 (Results): \"the former exhibits higher scores at lower IoU thresholds, while the latter shows higher values at higher IoU thresholds\"; E7 (Results): \"StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements\".",
+      "action": "Word the claim as an association, or add the experiment that changes the factor.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-9",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline",
+      "summary": "A step of the argument carries other claims with nothing beneath it",
+      "detail": "Argument map, unsupported-intermediate, node M6: This claim carries R3, but nothing in the paper supports it in turn.",
+      "action": "Give the evidence for this step, or state it as an assumption.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A step of the argument carries other claims with nothing beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-10",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline",
+      "summary": "A novelty claim cites no closest prior work",
+      "detail": "Argument map, novel-without-search, node M6: A novelty claim with no citation of the closest prior work under it.",
+      "action": "Cite the closest prior work and say what differs from it.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A novelty claim cites no closest prior work"
+        }
+      ]
+    },
+    {
+      "id": "AM-11",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "This forced agreement promotes global coherence in the final heatmap output, effectively reducing split errors in large or elongated structures",
+      "summary": "A step of the argument carries other claims with nothing beneath it",
+      "detail": "Argument map, unsupported-intermediate, node M7: This claim carries D4, but nothing in the paper supports it in turn.",
+      "action": "Give the evidence for this step, or state it as an assumption.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A step of the argument carries other claims with nothing beneath it"
+        }
+      ]
+    },
+    {
+      "id": "AM-12",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "We replicated this failure on multiple machines",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node E10: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-13",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node M1: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-14",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node M2: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-15",
+      "category": "Claims and evidence",
+      "section": "Methods",
+      "quote": "We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node M4: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-16",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "including j=24 can introduce artificial ringing artifacts in the background",
+      "summary": "Evidence the paper reports but never shows",
+      "detail": "Argument map, not-shown, node M5: The paper reports this measurement but shows no figure, table or number for it.",
+      "action": "Show the measurement (a figure, table or number), or say where it is.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Evidence the paper reports but never shows"
+        }
+      ]
+    },
+    {
+      "id": "AM-17",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with comparable accuracy on the fourth",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node C2: The paper states this against the claim and does not answer it: K3 (Results): \"benchmarked an earlier Cellpose version on this dataset without the texture-latching failure\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-18",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "Penumbria handles initial cell detection well, as seen in the high scores at lower IoU thresholds",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node D7: The paper states this against the claim and does not answer it: E7 (Results): \"StarDist-3D leads at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements\"; E12 (Results): \"the former exhibits higher scores at lower IoU thresholds, while the latter shows higher values at higher IoU thresholds\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-19",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "this layer is particularly important for preserving coherent shapes of large objects beyond the network’s effective receptive field",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node D4: The paper states this against the claim and does not answer it: K8 (Methods): \"While we do not provide a formal improvement table for this tuning\".",
+      "action": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-20",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes",
+      "summary": "One quantity is given two different values",
+      "detail": "Argument map, conflicting-quantity, node C5: 'zebrafish dataset volumes' is given as seven volumes (C5, M10) and as 6 volumes (M11), which differ by more than rounding. It rests on: M10 (Methods): \"we incorporate our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543)\"; M11 (Data availability): \"6 annotated images of confocal h2bgcamp neurons in zebrafish\".",
+      "action": "Give one value, or say why the values differ (cohort, measure, rounding).",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "One quantity is given two different values"
+        }
+      ]
+    }
+  ],
+  "changes": []
+}
