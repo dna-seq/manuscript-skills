@@ -35,4 +35,6 @@ twice; a retro of the map runs with general fixes; a report of extra catches, no
 "also use figure analysis skill to actually see if the graph it produces as visualization is usable at all": render
 the dashboard's Argument map tab and argmap.py's graph for real maps of different sizes to images (a headless browser
 through uv), and review them with manuscript-figures as a reader would see them (legible labels, overlaps, crossings,
-whether the flags stand out, how 150 nodes read), then fix what it finds.
+whether the flags stand out, how 150 nodes read), then fix what it finds. If the layered layout overlaps or tangles
+on the large maps, try a force-directed layout (Anton: "check if it is needed at all"), inline and offline, and keep
+whichever the figure review reads better, measured by overlaps and crossings on the same maps.
