@@ -19,3 +19,20 @@ lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). A run Opus 5.5
 Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on Fable with Fable seats. The draft
 from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four runs), A4, A5, B1; B2 holds only its
 notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fable (both 2 of 2); B21 and B23 ran in Codex.
+
+## RM12 — the 0.86.0 rerun's defects, and a second reader for the argument map
+
+**State:** unattended (decided: retro fixes are the lead's, D9; built next, one release)
+**Owner:** lead
+
+The rerun of A3, A4 and B22 on 0.86.0 ([benchmark/rerun-086.md](paper/benchmark/rerun-086.md)) found 16 defects.
+Two cost referee points or most of the noise: the agents again wrote their own script to carry grouped report items
+into `decisions.yaml`, replacing each seat's own ask with its group's action, so A3 lost "Cellpose in 3D mode"
+(`workspaces.py adjudicate` should take the groups itself and keep each member's ask); and the mappers mapped the
+Methods' procedure, which `argmap.py` reads as claims (47 % noise against 25 % on maps-085). The rest: citation
+reading shared between `sample_claims.py` and `scan.py` ("[[6], [7]]", value lists), `support.py` refusing `priority:
+all`, `check_findings.py --adjudicated` exiting 0 on a failure, quotes clipped by `argmap.py`, smaller ones in
+`check_availability.py`, `scan.py`, `guard.py`, `models.py`, `retro.py`. Fixes are general (D9). Then the second
+reader Codex gpt-6.3-astra proposed ([maps-085/astra-review.md](paper/benchmark/maps-085/astra-review.md)): a flag
+becomes a finding only when a fresh reader names the claim, quotes what undermines it and finds no answer elsewhere;
+measured on all eleven maps by the noise it removes and the catches it keeps.
