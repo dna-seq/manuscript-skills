@@ -106,3 +106,12 @@ branch's `docs/argument-map-experiment.md` before any run. Rejected: merging bef
 (`claude-fable-5-2`), used for it. Any benchmark run or argument map that Opus 5.5's safeguards stop is rerun
 fresh on Fable, its referee seats too (`models.py run claude --model claude-fable-5-2`), and its score says the
 model, so the Fable runs are a marked arm. Rejected: dropping biology papers, or recording the stop as the result.
+
+## D13 — The argument map joins main if it adds catches without regressions (2026-12-11)
+
+"so if it allows to catch more reviwer points and does not cause regressions I assume it must be integrated into
+main?" The test is against the current panel (with the practitioner), not the one the experiment first beat: maps of
+A4 and A5 checked against the points those runs still miss or catch partly. It merges when it catches at least one
+of them, the full suite passes, its flags stay under half noise, and the referees stay independent (the map's flags
+go to adjudication, never to a seat). Rejected: merging on the first result, which was measured against the older
+panel.
