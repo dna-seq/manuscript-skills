@@ -1,0 +1,216 @@
+summary: >-
+  Eight blind argument maps on the benchmark (manuscript-argument-map 0.85.0, fresh agents, a frozen worktree). Every
+  map passed its check, so the runs left no failed commands; what they struggled with is in each builder's log.md
+  (what the method left unclear and how they decided) and in the scoring (score.md: 42 of 158 findings noise;
+  overlap.md: 76 repeats of other stages; graph-review.md: the graphs unreadable whole). The map runs were made
+  outside runs.py, so `retro.py collect` has no run.json to read; signals.json here is empty and every defect cites
+  the logs and the analysis documents by quote. Process notes that are no defect of the plugin: the builders
+  appended to argument.yaml with shell heredocs instead of Edit calls (A1, A4, A5, B1), one used the system python3
+  for a text replacement (B21), and three runs paused for the account's usage limit (A1, A3, A4).
+defects:
+  - id: R1
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      "Every claim of the Abstract is a root" made background sentences (what is known, what others found) roots, and
+      a root on citations alone was flagged major unsupported: 8 of the 42 noise findings (A1 3, A3, B1, B21, B22).
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/A1/log.md, quote: "These three are an effect of the rule, not a fault of the paper"}
+      - {file: docs/paper/benchmark/maps-085/A3/log.md, quote: "That flag comes from the rule, and it is the weakest flag in the set."}
+      - {file: docs/paper/benchmark/maps-085/B22/log.md, quote: "That flag is an effect of the rule more than a fault of the paper."}
+    fix: >-
+      A claim may be `background: true` (no root, asks nothing; refused on a root); a root resting only on citations is
+      citation-only, minor, not unsupported; method.md says which Abstract sentences are background.
+    fixed_in: 6ee9b70
+  - id: R2
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: "One finding per flag flooded the authors: A4 had 25 causal-from-observation findings saying one thing."
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/A4/log.md, quote: "25 of 32 flags are causal-from-observation"}
+    fix: >-
+      Three or more flags of one kind under one root claim are one finding listing every claim (`grouped`,
+      `GROUPED`); A4's 32 findings are 13.
+    fixed_in: 6ee9b70
+  - id: R3
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      Number words above twelve were not read ("Eighteen" against 18 drew a conflicting quantity, so the builder took
+      the quantity out), nor "nearly fourfold" or a range ("95%–97%"), and a value that read as no number still
+      raised a conflict; "doubled" with unit fold printed "doubled fold".
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/B21/log.md, quote: "`measure` knows no \"eighteen\""}
+      - {file: docs/paper/benchmark/maps-085/A1/log.md, quote: "\"nearly fourfold\" does not parse"}
+      - {file: docs/paper/benchmark/maps-085/A1/log.md, quote: "the flag text then prints \"doubled fold\""}
+      - {file: docs/paper/benchmark/maps-085/B21/log.md, quote: "would be read as 95 and flag against the Abstract's 97%"}
+    fix: >-
+      `number_word` reads thirteen to ninety and compounds, `QUALIFIERS` and `RANGE` are read, one side that is no
+      number raises no conflict, `written` prints a ratio word without its unit.
+    fixed_in: 6ee9b70
+  - id: R4
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      A caveat answered only by reading the result again at a looser threshold (not significant at 95 %,
+      "significant at a 90% confidence level") counted as answered, so the map lost one of B1's retraction reasons.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/B1/log.md, quote: "The structure cannot show that the answer lowers the paper's own threshold"}
+    fix: "An answer whose every node reads a looser threshold (LOOSER) leaves the attack unanswered, and the flag says why."
+    fixed_in: 6ee9b70
+  - id: R5
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      A title or Abstract claim listing phenotypes the Results never report (B22's microcephaly and hypotonia, which
+      both panels raised) could not be flagged: one list is one node.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/B22/log.md, quote: "the map cannot show a missing item of a list"}
+    fix: >-
+      `check` reads the paper's Results section (a structured Abstract's Results skipped) and flags each list item of
+      a title or Abstract root it never names (absent-from-results, major).
+    fixed_in: 6ee9b70
+  - id: R6
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      "An intervention on any route counts" let yeast experiments on the variant hide that nothing manipulated the
+      step from lost function to the patient's disease, and pushed A1's builder to rewire links to get the right design.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/B22/log.md, quote: "the check counts \"an intervention on any route\""}
+      - {file: docs/paper/benchmark/maps-085/A1/log.md, quote: "Had R2 been placed under D12, the default intervention design"}
+    fix: >-
+      Each route from the claim down is judged by the design written nearest the claim; `design` may sit on a
+      claim-to-claim link (method.md).
+    fixed_in: 6ee9b70
+  - id: R7
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      The loose group match read "DNase treatment" inside "no DNase treatment", so a one-sided comparison was missed.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/A4/log.md, quote: "the loose name match reads \"DNase treatment\" as inside \"no DNase treatment\""}
+    fix: Two names that differ by a negation word (`NEGATIONS`) are never one group.
+    fixed_in: 6ee9b70
+  - id: R8
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      Arithmetic the map could not hold: PC1 + PC2 = 65.35 % stated as 68.35 %, and phenotype counts that add to
+      neither total (the integrity check caught the first).
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/A4/log.md, quote: "Two inconsistencies the method cannot express"}
+    fix: A quantity may name its `parts`; the check adds them up and flags a total they miss (arithmetic, major).
+    fixed_in: 6ee9b70
+  - id: R9
+    kind: false-alarm
+    cost: wrong result
+    owner: manuscript-argument-map
+    what: >-
+      The method did not say that two statistics (median, mean) or two experiments of one measure are two quantities,
+      so A1 drew two spurious major conflicts, one of which the integrity check had dismissed for that reason.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/A1/log.md, quote: "The method does not say whether two statistics of one"}
+      - {file: docs/paper/benchmark/maps-085/A1/log.md, quote: "so a major conflicting-quantity finding; it is two experiments"}
+      - {file: docs/paper/benchmark/maps-085/overlap.md, quote: "The integrity check listed the same difference and dismissed it"}
+    fix: method.md names a quantity per statistic, cohort, experiment and denominator.
+    fixed_in: 6ee9b70
+  - id: R10
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      A comparison with a cohort another paper measured was flagged one-sided (B21's Dutch figures, 3 noise findings).
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/B21/log.md, quote: "whether a cited comparator counts as \"measured\" is a judgement"}
+    fix: A citation's `about` under the claim counts as measured; method.md says to give it.
+    fixed_in: 6ee9b70
+  - id: R11
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: >-
+      Hedged guesses in the Discussion ("could be", "may reflect", "we posit") were flagged as causal claims from
+      observation (9 noise findings), and variance-decomposition wording ("the primary driver") was typed causal (5).
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/A4/log.md, quote: "\"driver\", \"determinant\", \"dictated by\", \"led to\", \"attributable"}
+      - {file: docs/paper/benchmark/maps-085/score.md, quote: "flagged as causal claims from"}
+    fix: >-
+      A hedged causal claim below the roots is not flagged; method.md types "the main driver of the variation" read
+      off a decomposition as descriptive.
+    fixed_in: 6ee9b70
+  - id: R12
+    kind: false-alarm
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    what: A headline resting on its own Results finding was flagged single-support (5 noise findings).
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/score.md, quote: "a headline resting on its own Results finding"}
+    fix: single-support fires only when the one node is not a Results claim.
+    fixed_in: 6ee9b70
+  - id: R13
+    kind: unclear-instruction
+    cost: wrong result
+    owner: manuscript-argument-map
+    what: >-
+      The method did not say how a case report's clinical prose is shown (two weak not-shown flags on B22) or that a
+      maintenance or future-work sentence does not attack a claim (A5).
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/B22/log.md, quote: "two `not-shown` flags are weak."}
+      - {file: docs/paper/benchmark/maps-085/A5/log.md, quote: "as well be a `qualifies`. I kept `attacks`"}
+    fix: >-
+      method.md gives case prose `shown_in: text` and makes future-work and upkeep sentences `qualifies`.
+    fixed_in: 6ee9b70
+  - id: R14
+    kind: other
+    cost: confusion
+    owner: skills/manuscript-dashboard/scripts/collect.py
+    what: >-
+      The map repeated other stages: 76 of 158 findings make a point another stage of the same run made, so the
+      authors would read one point two or three times.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/overlap.md, quote: "On the dashboard every one of these is a separate problem"}
+    fix: >-
+      collect.py folds an AM finding that quotes another stage's passage into that finding (51 of 158 on the
+      benchmark); the argument-map and peer-review SKILL.md send reworded repeats to the adjudication's merges.
+    fixed_in: 8d85c4e
+  - id: R15
+    kind: other
+    cost: confusion
+    owner: skills/manuscript-dashboard/scripts/dashboard.py
+    what: >-
+      The graphs could not be read: the tab opened on the left edge of a graph up to 6,560 pixels wide with the root
+      claims out of view and labels running out of their boxes; argmap.py's Mermaid page drew 9,206 to 21,333 pixels.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/graph-review.md, quote: "the pane is 706 pixels wide and opened on the left edge"}
+      - {file: docs/paper/benchmark/maps-085/graph-review.md, quote: "one strip 9,206 pixels wide"}
+    fix: >-
+      One root's part at a time, links down the page, crossings cut by sweeps, the view centred, labels kept in their
+      boxes, rings only where a flag is, an open node's links highlighted; one Mermaid diagram per root (the tab lives
+      in manuscript-dashboard's assets/dashboard.html, which dashboard.py renders).
+    fixed_in: 0cb01b8, 4871673
+  - id: R16
+    kind: missed
+    cost: wrong result
+    owner: manuscript-argument-map
+    what: >-
+      Tensions a structural check cannot see: clustering on genes the clusters define, a 268-sample training set said
+      to be 3:2 of 403, two "primary driver" claims naming different drivers, a Results "fluctuating change" that
+      becomes a Discussion "reduction". The panels caught the first two.
+    evidence:
+      - {file: docs/paper/benchmark/maps-085/B23/log.md, quote: "A training set of 268 samples is said to be a 3:2 split"}
+      - {file: docs/paper/benchmark/maps-085/A4/log.md, quote: "Also two \"primary driver\" claims (library"}
+      - {file: docs/paper/benchmark/maps-085/B21/log.md, quote: "the check has no flag for this kind of shift"}
+    fix: >-
+      Not fixed: they need the meaning of the words, which the referee panel and the integrity check read; the
+      `parts` check can now hold a stated split when the builder records it.
+    fixed_in: open
+not_defects: []

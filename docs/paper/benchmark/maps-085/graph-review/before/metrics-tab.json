@@ -1,0 +1,56 @@
+{
+ "B22-whole": {
+  "nodes": 46,
+  "edges": 57,
+  "overlaps": 12,
+  "crossings": 157,
+  "through": 53,
+  "width": 3120,
+  "height": 364
+ },
+ "B22-whole-unfolded": {
+  "nodes": 47,
+  "edges": 58,
+  "overlaps": 12,
+  "crossings": 156,
+  "through": 53,
+  "width": 3120,
+  "height": 364
+ },
+ "A3-whole": {
+  "nodes": 61,
+  "edges": 63,
+  "overlaps": 12,
+  "crossings": 101,
+  "through": 52,
+  "width": 3292,
+  "height": 456
+ },
+ "A3-whole-unfolded": {
+  "nodes": 70,
+  "edges": 74,
+  "overlaps": 14,
+  "crossings": 146,
+  "through": 83,
+  "width": 4324,
+  "height": 456
+ },
+ "A4-whole": {
+  "nodes": 116,
+  "edges": 138,
+  "overlaps": 35,
+  "crossings": 252,
+  "through": 148,
+  "width": 6560,
+  "height": 548
+ },
+ "A4-whole-unfolded": {
+  "nodes": 117,
+  "edges": 139,
+  "overlaps": 35,
+  "crossings": 262,
+  "through": 148,
+  "width": 6732,
+  "height": 548
+ }
+}

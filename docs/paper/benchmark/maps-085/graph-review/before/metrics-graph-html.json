@@ -1,0 +1,74 @@
+{
+ "A1-mermaid": {
+  "nodes": 83,
+  "edges": 91,
+  "overlaps": 0,
+  "crossings": 62,
+  "through": 44,
+  "width": 10609,
+  "height": 1351
+ },
+ "A3-mermaid": {
+  "nodes": 75,
+  "edges": 79,
+  "overlaps": 0,
+  "crossings": 66,
+  "through": 42,
+  "width": 10860,
+  "height": 879
+ },
+ "A4-mermaid": {
+  "nodes": 142,
+  "edges": 164,
+  "overlaps": 0,
+  "crossings": 384,
+  "through": 206,
+  "width": 21333,
+  "height": 1142
+ },
+ "A5-mermaid": {
+  "nodes": 71,
+  "edges": 74,
+  "overlaps": 0,
+  "crossings": 118,
+  "through": 138,
+  "width": 11158,
+  "height": 942
+ },
+ "B1-mermaid": {
+  "nodes": 99,
+  "edges": 90,
+  "overlaps": 0,
+  "crossings": 94,
+  "through": 50,
+  "width": 14344,
+  "height": 983
+ },
+ "B21-mermaid": {
+  "nodes": 90,
+  "edges": 96,
+  "overlaps": 0,
+  "crossings": 155,
+  "through": 112,
+  "width": 14870,
+  "height": 1022
+ },
+ "B22-mermaid": {
+  "nodes": 59,
+  "edges": 70,
+  "overlaps": 0,
+  "crossings": 120,
+  "through": 48,
+  "width": 9206,
+  "height": 870
+ },
+ "B23-mermaid": {
+  "nodes": 112,
+  "edges": 116,
+  "overlaps": 0,
+  "crossings": 146,
+  "through": 136,
+  "width": 17436,
+  "height": 998
+ }
+}

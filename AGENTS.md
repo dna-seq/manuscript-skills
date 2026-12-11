@@ -475,6 +475,19 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   [docs/argument-map-experiment.md](docs/argument-map-experiment.md). Tests: `tests/test_argmap.py`; eval:
   `evals/manuscript-argument-map.yaml`; the tab's script is compiled and run against a stand-in page with
   `uv run --with quickjs pytest tests/test_argmap.py` (skipped without quickjs).
+- **The argument map on the whole benchmark (RM11).** Eight blind maps (`docs/paper/benchmark/maps-085/`: `score.md`,
+  `overlap.md`, `retro/`, `graph-review.md` with its images) caught no referee point in full that the panels missed
+  and two in part; 27 % of their findings were noise, 65 % repeated another stage. `argmap.py`: `background: true`
+  claims ask nothing, a root on citations alone is citation-only (minor), three or more flags of one kind under one
+  root are one finding (`grouped`), number words, qualifiers and ranges are read, an answer at a looser threshold is no
+  answer (`LOOSER`), `absent-from-results` (a title or Abstract list item the Results never name), the design nearest
+  the claim decides a route, negated groups differ, a cited side is measured, hedged causal guesses and a headline on
+  its own Results finding are no flags, `arithmetic` (`parts` that miss their total); `graph --html` draws one Mermaid
+  diagram per root. `collect.py fold_argument_map` folds an AM finding quoting another stage's passage into that
+  finding (`folded`). The tab opens a large map on one root's part (a bar shows another or the whole), places each
+  node under the lowest node it links to, orders levels by crossing sweeps, centres the view, keeps labels in their
+  boxes, rings only a flag's own node and highlights an open node's links; a force layout drew more crossings and
+  was not kept. Tests: `tests/test_argmap.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

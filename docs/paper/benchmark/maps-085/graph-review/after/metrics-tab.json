@@ -1,0 +1,83 @@
+{
+ "B22-default": {
+  "nodes": 24,
+  "edges": 30,
+  "overlaps": 0,
+  "crossings": 3,
+  "through": 4,
+  "width": 1400,
+  "height": 456
+ },
+ "B22-whole": {
+  "nodes": 47,
+  "edges": 59,
+  "overlaps": 0,
+  "crossings": 38,
+  "through": 9,
+  "width": 3120,
+  "height": 456
+ },
+ "B22-whole-unfolded": {
+  "nodes": 51,
+  "edges": 62,
+  "overlaps": 0,
+  "crossings": 36,
+  "through": 10,
+  "width": 3120,
+  "height": 456
+ },
+ "A3-default": {
+  "nodes": 26,
+  "edges": 26,
+  "overlaps": 0,
+  "crossings": 2,
+  "through": 4,
+  "width": 1744,
+  "height": 456
+ },
+ "A3-whole": {
+  "nodes": 73,
+  "edges": 77,
+  "overlaps": 0,
+  "crossings": 64,
+  "through": 18,
+  "width": 3292,
+  "height": 548
+ },
+ "A3-whole-unfolded": {
+  "nodes": 74,
+  "edges": 78,
+  "overlaps": 0,
+  "crossings": 73,
+  "through": 22,
+  "width": 3464,
+  "height": 548
+ },
+ "A4-default": {
+  "nodes": 58,
+  "edges": 68,
+  "overlaps": 0,
+  "crossings": 19,
+  "through": 18,
+  "width": 3120,
+  "height": 548
+ },
+ "A4-whole": {
+  "nodes": 107,
+  "edges": 135,
+  "overlaps": 0,
+  "crossings": 278,
+  "through": 68,
+  "width": 5872,
+  "height": 640
+ },
+ "A4-whole-unfolded": {
+  "nodes": 110,
+  "edges": 138,
+  "overlaps": 0,
+  "crossings": 308,
+  "through": 72,
+  "width": 6388,
+  "height": 640
+ }
+}

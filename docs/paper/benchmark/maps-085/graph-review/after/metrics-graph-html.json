@@ -1,0 +1,936 @@
+{
+ "A1-perroot": [
+  {
+   "nodes": 6,
+   "edges": 5,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1093,
+   "height": 446
+  },
+  {
+   "nodes": 2,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 303
+  },
+  {
+   "nodes": 5,
+   "edges": 4,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 809,
+   "height": 431
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 568,
+   "height": 303
+  },
+  {
+   "nodes": 20,
+   "edges": 22,
+   "overlaps": 0,
+   "crossings": 6,
+   "through": 0,
+   "width": 3352,
+   "height": 870
+  },
+  {
+   "nodes": 10,
+   "edges": 11,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1117,
+   "height": 679
+  },
+  {
+   "nodes": 8,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1678,
+   "height": 446
+  },
+  {
+   "nodes": 14,
+   "edges": 14,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1877,
+   "height": 846
+  },
+  {
+   "nodes": 7,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1088,
+   "height": 679
+  },
+  {
+   "nodes": 16,
+   "edges": 15,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 3072,
+   "height": 718
+  },
+  {
+   "nodes": 28,
+   "edges": 30,
+   "overlaps": 0,
+   "crossings": 6,
+   "through": 2,
+   "width": 4041,
+   "height": 1070
+  },
+  {
+   "nodes": 19,
+   "edges": 20,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 1,
+   "width": 2547,
+   "height": 1088
+  },
+  {
+   "nodes": 20,
+   "edges": 21,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 1,
+   "width": 2547,
+   "height": 1264
+  },
+  {
+   "nodes": 28,
+   "edges": 29,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 1,
+   "width": 3681,
+   "height": 1288
+  },
+  {
+   "nodes": 3,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 542,
+   "height": 342
+  }
+ ],
+ "A3-perroot": [
+  {
+   "nodes": 2,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 303
+  },
+  {
+   "nodes": 26,
+   "edges": 26,
+   "overlaps": 0,
+   "crossings": 1,
+   "through": 5,
+   "width": 3855,
+   "height": 679
+  },
+  {
+   "nodes": 16,
+   "edges": 16,
+   "overlaps": 0,
+   "crossings": 1,
+   "through": 1,
+   "width": 3097,
+   "height": 503
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 526,
+   "height": 294
+  },
+  {
+   "nodes": 10,
+   "edges": 10,
+   "overlaps": 0,
+   "crossings": 1,
+   "through": 0,
+   "width": 984,
+   "height": 798
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 526,
+   "height": 270
+  },
+  {
+   "nodes": 2,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 246
+  },
+  {
+   "nodes": 8,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1249,
+   "height": 598
+  },
+  {
+   "nodes": 6,
+   "edges": 6,
+   "overlaps": 0,
+   "crossings": 1,
+   "through": 0,
+   "width": 828,
+   "height": 518
+  },
+  {
+   "nodes": 5,
+   "edges": 4,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 843,
+   "height": 431
+  },
+  {
+   "nodes": 6,
+   "edges": 5,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1124,
+   "height": 446
+  },
+  {
+   "nodes": 22,
+   "edges": 23,
+   "overlaps": 0,
+   "crossings": 1,
+   "through": 8,
+   "width": 2766,
+   "height": 798
+  },
+  {
+   "nodes": 10,
+   "edges": 10,
+   "overlaps": 0,
+   "crossings": 1,
+   "through": 0,
+   "width": 984,
+   "height": 750
+  },
+  {
+   "nodes": 2,
+   "edges": 0,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 556,
+   "height": 94
+  }
+ ],
+ "A4-perroot": [
+  {
+   "nodes": 12,
+   "edges": 11,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1574,
+   "height": 646
+  },
+  {
+   "nodes": 37,
+   "edges": 38,
+   "overlaps": 0,
+   "crossings": 18,
+   "through": 17,
+   "width": 5635,
+   "height": 846
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 494
+  },
+  {
+   "nodes": 8,
+   "edges": 8,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 1,
+   "width": 1417,
+   "height": 566
+  },
+  {
+   "nodes": 82,
+   "edges": 89,
+   "overlaps": 0,
+   "crossings": 82,
+   "through": 74,
+   "width": 13222,
+   "height": 918
+  },
+  {
+   "nodes": 51,
+   "edges": 51,
+   "overlaps": 0,
+   "crossings": 6,
+   "through": 6,
+   "width": 7388,
+   "height": 1046
+  },
+  {
+   "nodes": 63,
+   "edges": 68,
+   "overlaps": 0,
+   "crossings": 5,
+   "through": 8,
+   "width": 9138,
+   "height": 846
+  },
+  {
+   "nodes": 4,
+   "edges": 3,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 539,
+   "height": 455
+  },
+  {
+   "nodes": 3,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 574,
+   "height": 246
+  }
+ ],
+ "A5-perroot": [
+  {
+   "nodes": 16,
+   "edges": 15,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 2818,
+   "height": 718
+  },
+  {
+   "nodes": 4,
+   "edges": 3,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 808,
+   "height": 327
+  },
+  {
+   "nodes": 5,
+   "edges": 4,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1099,
+   "height": 342
+  },
+  {
+   "nodes": 5,
+   "edges": 4,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 843,
+   "height": 494
+  },
+  {
+   "nodes": 4,
+   "edges": 3,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 820,
+   "height": 342
+  },
+  {
+   "nodes": 26,
+   "edges": 25,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 4,
+   "width": 5241,
+   "height": 694
+  },
+  {
+   "nodes": 34,
+   "edges": 33,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 2,
+   "width": 6266,
+   "height": 894
+  },
+  {
+   "nodes": 7,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 2,
+   "through": 1,
+   "width": 1099,
+   "height": 542
+  },
+  {
+   "nodes": 7,
+   "edges": 6,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1130,
+   "height": 566
+  },
+  {
+   "nodes": 26,
+   "edges": 25,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 5649,
+   "height": 694
+  },
+  {
+   "nodes": 6,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1426,
+   "height": 294
+  }
+ ],
+ "B1-perroot": [
+  {
+   "nodes": 9,
+   "edges": 8,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1659,
+   "height": 431
+  },
+  {
+   "nodes": 13,
+   "edges": 12,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 2107,
+   "height": 616
+  },
+  {
+   "nodes": 5,
+   "edges": 4,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 682,
+   "height": 383
+  },
+  {
+   "nodes": 7,
+   "edges": 6,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1100,
+   "height": 455
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 398
+  },
+  {
+   "nodes": 7,
+   "edges": 6,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1380,
+   "height": 407
+  },
+  {
+   "nodes": 19,
+   "edges": 18,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 3537,
+   "height": 479
+  },
+  {
+   "nodes": 18,
+   "edges": 17,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 1,
+   "width": 2570,
+   "height": 750
+  },
+  {
+   "nodes": 2,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 255
+  },
+  {
+   "nodes": 12,
+   "edges": 11,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 2008,
+   "height": 574
+  },
+  {
+   "nodes": 7,
+   "edges": 6,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1100,
+   "height": 431
+  },
+  {
+   "nodes": 24,
+   "edges": 24,
+   "overlaps": 0,
+   "crossings": 3,
+   "through": 2,
+   "width": 3829,
+   "height": 631
+  },
+  {
+   "nodes": 8,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1100,
+   "height": 583
+  },
+  {
+   "nodes": 25,
+   "edges": 25,
+   "overlaps": 0,
+   "crossings": 3,
+   "through": 2,
+   "width": 3829,
+   "height": 783
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 534,
+   "height": 279
+  },
+  {
+   "nodes": 4,
+   "edges": 3,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 836,
+   "height": 255
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 470
+  },
+  {
+   "nodes": 23,
+   "edges": 12,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 4017,
+   "height": 479
+  }
+ ],
+ "B21-perroot": [
+  {
+   "nodes": 23,
+   "edges": 23,
+   "overlaps": 0,
+   "crossings": 2,
+   "through": 2,
+   "width": 4255,
+   "height": 518
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 539,
+   "height": 255
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 422
+  },
+  {
+   "nodes": 6,
+   "edges": 5,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1399,
+   "height": 279
+  },
+  {
+   "nodes": 4,
+   "edges": 3,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 806,
+   "height": 294
+  },
+  {
+   "nodes": 3,
+   "edges": 2,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 533,
+   "height": 318
+  },
+  {
+   "nodes": 8,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1952,
+   "height": 327
+  },
+  {
+   "nodes": 4,
+   "edges": 3,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 733,
+   "height": 246
+  },
+  {
+   "nodes": 6,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 1,
+   "width": 851,
+   "height": 446
+  },
+  {
+   "nodes": 26,
+   "edges": 26,
+   "overlaps": 0,
+   "crossings": 3,
+   "through": 5,
+   "width": 4253,
+   "height": 670
+  },
+  {
+   "nodes": 28,
+   "edges": 30,
+   "overlaps": 0,
+   "crossings": 11,
+   "through": 7,
+   "width": 4763,
+   "height": 846
+  },
+  {
+   "nodes": 35,
+   "edges": 40,
+   "overlaps": 0,
+   "crossings": 19,
+   "through": 7,
+   "width": 5360,
+   "height": 670
+  },
+  {
+   "nodes": 17,
+   "edges": 16,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 3414,
+   "height": 470
+  },
+  {
+   "nodes": 2,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 279
+  },
+  {
+   "nodes": 38,
+   "edges": 29,
+   "overlaps": 0,
+   "crossings": 12,
+   "through": 10,
+   "width": 6390,
+   "height": 494
+  }
+ ],
+ "B22-perroot": [
+  {
+   "nodes": 30,
+   "edges": 32,
+   "overlaps": 0,
+   "crossings": 6,
+   "through": 2,
+   "width": 4790,
+   "height": 798
+  },
+  {
+   "nodes": 2,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 276,
+   "height": 255
+  },
+  {
+   "nodes": 11,
+   "edges": 10,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 2355,
+   "height": 422
+  },
+  {
+   "nodes": 5,
+   "edges": 4,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 813,
+   "height": 518
+  },
+  {
+   "nodes": 10,
+   "edges": 11,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 2,
+   "width": 1522,
+   "height": 670
+  },
+  {
+   "nodes": 31,
+   "edges": 35,
+   "overlaps": 0,
+   "crossings": 8,
+   "through": 3,
+   "width": 4746,
+   "height": 846
+  },
+  {
+   "nodes": 8,
+   "edges": 7,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1249,
+   "height": 518
+  },
+  {
+   "nodes": 6,
+   "edges": 5,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 969,
+   "height": 542
+  },
+  {
+   "nodes": 18,
+   "edges": 20,
+   "overlaps": 0,
+   "crossings": 6,
+   "through": 3,
+   "width": 2691,
+   "height": 846
+  }
+ ],
+ "B23-perroot": [
+  {
+   "nodes": 21,
+   "edges": 22,
+   "overlaps": 0,
+   "crossings": 1,
+   "through": 0,
+   "width": 3808,
+   "height": 646
+  },
+  {
+   "nodes": 21,
+   "edges": 21,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 2,
+   "width": 3764,
+   "height": 759
+  },
+  {
+   "nodes": 4,
+   "edges": 3,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 533,
+   "height": 455
+  },
+  {
+   "nodes": 39,
+   "edges": 40,
+   "overlaps": 0,
+   "crossings": 2,
+   "through": 3,
+   "width": 6787,
+   "height": 950
+  },
+  {
+   "nodes": 19,
+   "edges": 18,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 3466,
+   "height": 470
+  },
+  {
+   "nodes": 7,
+   "edges": 6,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1327,
+   "height": 374
+  },
+  {
+   "nodes": 10,
+   "edges": 9,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1493,
+   "height": 622
+  },
+  {
+   "nodes": 22,
+   "edges": 21,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 4726,
+   "height": 470
+  },
+  {
+   "nodes": 22,
+   "edges": 22,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 2,
+   "width": 4042,
+   "height": 622
+  },
+  {
+   "nodes": 50,
+   "edges": 50,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 1,
+   "width": 8370,
+   "height": 950
+  },
+  {
+   "nodes": 5,
+   "edges": 1,
+   "overlaps": 0,
+   "crossings": 0,
+   "through": 0,
+   "width": 1083,
+   "height": 222
+  }
+ ]
+}

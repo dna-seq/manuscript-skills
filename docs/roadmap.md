@@ -22,7 +22,8 @@ notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fab
 
 ## RM11 — the argument map on the whole benchmark
 
-**State:** building (2026-12-11)
+**State:** built on branch rm11 (2026-12-11), not merged: `docs/paper/benchmark/maps-085/` (score, overlap, retro,
+graph review)
 **Owner:** lead
 
 Anton: "apply it to our benhcmark and see what happens, than check if we do not have conflictcs with other skills or
