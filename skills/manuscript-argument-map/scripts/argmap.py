@@ -17,7 +17,7 @@ ask about, each flag with the nodes it rests on:
 - unsupported-intermediate: a claim that is no root and carries other claims, with nothing under it;
 - citation-only: a claim whose support is only citations or stated assumptions;
 - discussion-only: a claim whose only own evidence is stated first in the Discussion;
-- single-support: a root claim all of whose evidence passes through one node;
+- single-support: a root claim with two or more pieces of evidence that all pass through one node;
 - unanswered-attack: what the paper says against a claim and never answers, one flag per claim however many
   statements make the point;
 - conflicting-quantity: one quantity given two values that differ by more than rounding (numbers with units:
@@ -321,7 +321,7 @@ def check(doc: dict) -> list[dict]:
                  f"This claim carries {', '.join(carried)}, but nothing in the paper supports it in turn.")
         if evidence and all(LATE.search(nodes[x].get("section") or "") for x in evidence):
             flag("discussion-only", [nid, *evidence], "The only evidence for this claim is first stated in the Discussion.")
-        if is_root(nid) and evidence:
+        if is_root(nid) and len(evidence) >= 2:
             routes = [p for p in paths(nid) if nodes[p[-1]]["kind"] == "evidence"]
             common = set(routes[0][1:]) if routes else set()
             for p in routes[1:]:
@@ -482,7 +482,8 @@ def finding_items(doc: dict, flags: list[dict], paper: str) -> dict:
     for i, f in enumerate(flags, 1):
         node = nodes[f["node"]]
         others = [x for x in f["nodes"] if x != f["node"]]
-        rests = ("" if f["kind"] == "unanswered-attack" or not others else " It rests on: " + "; ".join(
+        lead = {"shallow": " The others: ", "uneven": " The others: ", "circular": " The others: "}.get(f["kind"], " It rests on: ")
+        rests = ("" if f["kind"] in ("unanswered-attack", "unsupported-intermediate") or not others else lead + "; ".join(
             f"{x} ({nodes[x].get('section') or '?'}): \"{str(nodes[x]['quote'])[:160]}\"" for x in others[:3])
             + (f"; and {len(others) - 3} more" if len(others) > 3 else "") + ".")
         found = verbatim(node["quote"], paper)
