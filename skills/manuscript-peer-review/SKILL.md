@@ -290,7 +290,10 @@ Follow [adjudication.md](references/adjudication.md). When the reference check r
 waits for its `findings.json`: a cited source's own words can settle a referee concern on the sentence that cites it.
 When the argument map ran (step 4b), read its `AM` findings beside the referees': a concern a flag supports says so
 in its `verdict_evidence` (the flag's node quoted); a flag no referee raised is listed in the adjudication for you to
-weigh, and is never turned into a referee's concern.
+weigh, and is never turned into a referee's concern. The authors see each point once: an AM finding on the passage
+another stage's finding quotes is folded into it by `collect.py`; one that makes another stage's point on another
+passage is merged into that finding in `merges.json`; one another stage dismissed for a reason that holds is
+dismissed with that reason.
 
 1. Apply the claim-consequence gate and, with the prior work resolved in step 4, the fairness filter
    (no "not novel" without a named, resolved prior work; no "run experiment X" unless the claim needs it;

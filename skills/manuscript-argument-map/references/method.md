@@ -21,28 +21,45 @@ paraphrase (`text`) in your own plain words.
     another figure). A caveat is never typed as a claim; it reaches a claim through `attacks` or `qualifies`.
 - `root: true` on each claim of the title and the Abstract, and on each claim of the Discussion's conclusion (its
   last paragraph, or a section headed Conclusion). A root may also stand in the Results when the Abstract repeats
-  it.
+  it. A sentence that states what is already known, what others found or the gap the paper fills ("Ageing is
+  universal", "X has long been established", "GIST lacks a dedicated resource") is no root, even in the Abstract:
+  give it `background: true`, link its citations to it, and the check asks nothing of it. Its own claim about the
+  gap ("no dedicated resource exists") stays a root when the paper's own work (a search, a screen) is offered for it.
 - `type` on a claim, as the wording makes it:
-  - `causal` (causes, drives, fuels, is required for, mediates, because, helps, improves);
+  - `causal` (causes, drives, fuels, is required for, mediates, because, helps, improves). "The main driver of
+    the variation" or "the primary determinant" read off a variance decomposition or a principal component is
+    `descriptive`: it says how much variation goes with a factor, not that changing it would change the outcome;
   - `comparative` (differs, more than, specific to, unlike, outperforms);
   - `general` (in all, universal, establishes X as a determinant, across, robust);
   - `novel` (first, unprecedented, previously unknown, new);
   - `descriptive` (anything else).
 - `strength` on a claim: `strong` (establish, demonstrate, prove, unprecedented, strictly), `plain`, or `hedged`
-  (suggest, may, consistent with).
+  (suggest, may, could, might, we posit, consistent with). A hedged causal claim below the roots ("could reflect a
+  more restrained practice") is a guess the paper already words as one, and the check leaves it alone; type it as
+  the paper words it all the same.
 - On a `comparative` claim, `compares`: the groups or conditions it sets against each other, in short names
   (`[male daf-2, hermaphrodite daf-2]`).
 - On evidence, `about`: the groups or conditions it measured, in short names; `design`: `intervention` (the paper
   changed something and measured the effect: a mutant, a treatment, an ablation, a knock-down) or `observation` (it
   measured without manipulating it); `system`: the model, strain, allele, dataset or cohort it was measured in.
+  A citation that reports a compared group (a Dutch cohort's 63 %) takes `about` too: the cited side is then
+  measured, by others, and whether the two are comparable is the referees' question, not a missing side.
   The check matches the names of `compares` and `about` loosely (case, plurals, hyphens and word order aside, and a
-  name whose words all occur in the other: "Cellpose" is measured by "Cellpose-SAM"), so use the paper's own words
-  for each group and the same head word each time.
+  name whose words all occur in the other: "Cellpose" is measured by "Cellpose-SAM"; but a name that adds "no",
+  "non", "without" or "untreated" is the opposite group), so use the paper's own words for each group and the same
+  head word each time.
 - `quantity` on any node that states a number for something the paper states elsewhere too: `{name: short name,
-  value: "4", unit: fold}`. Use the same name each time the paper speaks of the same quantity. Write the value as
+  value: "4", unit: fold}`. Use the same name each time the paper speaks of the same quantity, and a different name
+  for a different statistic or sample: the median and the mean of one comparison are two quantities ("male lifespan
+  extension, median"), as are one measure in two experiments or cohorts (wild-type median in Figure 1 and in
+  Figure 4) and one share over two denominators (of those referred, of those who attended). A total the paper gives
+  with its parts (PC1 and PC2 "together 68.35%", phenotype groups that make up the cohort) takes `parts: [name,
+  name, ...]`, the names of the parts' own quantities, and the check adds them up. Write the value as
   the paper writes it ("fourfold", "408", "38.1"); the check compares numbers with their units, so "fourfold" and
   "408 %" agree, as do 38 % and 38.1 %, while "twofold" and 153 % do not (rounding at the coarser value written, at
-  most 5 % of it). Percentages and folds compare as ratios; any other unit only with itself.
+  most 5 % of it). Percentages and folds compare as ratios; any other unit only with itself. Number words are read
+  ("Eighteen", "twenty-five", "nearly fourfold"), a range as its middle ("95–97%"); a value the check cannot read
+  as a number raises no conflict, so write the paper's words and let it compare what it can.
 
 ## Links
 
@@ -50,9 +67,16 @@ paraphrase (`text`) in your own plain words.
   it, in the paper's terms. Add `design` when the evidence bears differently on this claim than on another: a
   genotype comparison is an intervention for "the mutant lives longer" and an observation for "lipids drive the
   longevity", since the lipids were never changed. Without `design` on the link the evidence node's own counts.
+  `design` also goes on a link from one claim to another when that step was never manipulated: yeast that test a
+  variant are an intervention for "the variant abolishes function", but the step from there to "loss of function
+  causes the patient's disease" is `design: observation`. On each route from a claim down to its evidence, the
+  design written nearest the claim decides.
 - `attacks`: the paper itself states something against the target: a caveat, a conflicting result, a limitation,
   an alternative explanation it raises. Add `answered_by` with the nodes where the paper answers it, or leave it
-  empty when the paper does not. Several statements that make one point against one claim (four statistics of one
+  empty when the paper does not. A sentence of future work ("further studies are needed") or upkeep ("will need
+  maintenance") that does not weigh against the claim is `qualifies`, not `attacks`. An answer that only reads the
+  attacked result again at a looser threshold ("significant at a 90% confidence level" after "not significant at
+  95%") is no answer; name it in `answered_by` as the paper offers it, and the check still asks. Several statements that make one point against one claim (four statistics of one
   test) each get their link; the check gives the claim one flag for all of them.
 - `qualifies`: the source limits the target's scope (one strain, one temperature, under these conditions).
 
@@ -69,7 +93,12 @@ carries others with nothing under it (a "110-day ceiling" no Results sentence gi
   at least three words, so the finding can quote it.
 - Map what the paper offers, not what it should have offered: a missing control is visible as a comparative claim
   whose evidence covers one group, never as a node you add.
-- Every claim of the Abstract is a root. Every Results subsection gives at least one claim.
+- Every claim of the Abstract is a root, its background aside. Every Results subsection gives at least one
+  claim. A list in a title or Abstract claim ("microcephaly, developmental delay, hypotonia") stays one node; the
+  check reads the paper's Results section for each item and flags one the Results never name.
+- `shown_in: none` is for a measurement or experiment the paper says it did and gives no figure, table or number
+  for. A clinical finding stated in a case description ("he has delayed speech") is shown by that sentence: give it
+  `shown_in: text`.
 - Do not mark a link `supports` unless the paper presents it as support; a node the paper never ties to a claim is
   left unlinked, and the check lists it. A node named only in `answered_by` counts as tied.
 - Use `assumption` only for what the argument needs and the paper states; an assumption it never states is not in
@@ -86,6 +115,7 @@ nodes:
   - {id: E1, kind: evidence, section: Results, design: intervention, system: daf-2(e1370),
      about: [male daf-2, male wild type], shown_in: Figure 1,
      quantity: {name: male lifespan extension, value: "408", unit: "%"}, quote: "...", text: "..."}
+  - {id: B0, kind: claim, background: true, section: Abstract, quote: "...", text: "..."}
   - {id: E2, kind: evidence, section: Results, shown_in: none, quote: "...", text: "..."}
   - {id: K1, kind: caveat, section: Discussion, quote: "...", text: "..."}
 links:

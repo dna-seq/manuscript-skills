@@ -61,7 +61,9 @@ def test_each_structural_flag_fires_on_its_case():
     assert set(kinds["shallow"][0]["nodes"]) == {"C2", "C3"}
     assert [f["nodes"] for f in kinds["unlinked"]] == [["E3"]]  # K4 answers an attack, so it is tied
     assert kinds["unlinked"][0]["severity"] == "info"
-    assert [f["nodes"] for f in kinds["single-support"]] == [["C1", "C4"]]  # never a root on one piece of evidence
+    assert "single-support" not in kinds  # C1 rests on the Results finding C4: a headline on its finding is no flag
+    doc["nodes"][3]["section"] = "Discussion"
+    assert [f["nodes"] for f in _kinds(doc)["single-support"]] == [["C1", "C4"]]  # never a root on one evidence
 
 
 def test_the_design_on_the_link_decides_a_causal_claim():
@@ -290,3 +292,136 @@ def test_the_tab_draws_folds_and_opens_nodes():
     assert "E5" in json.loads(after) and len(json.loads(after)) == 154
     assert ctx.eval("tab") == "argmap" and ctx.eval("opened") == "AM-1"
     assert "never shown" in ctx.eval("text.join(' ')")
+
+
+# --- RM11: what the eight benchmark maps taught -----------------------------------------------------------------
+
+def _node(nid: str, kind: str, quote: str, **extra) -> dict:
+    return {"id": nid, "kind": kind, "quote": quote, "section": extra.pop("section", "Results"), **extra}
+
+
+def _flags(nodes: list[dict], links: list[dict], paper: str | None = None) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for f in argmap.check({"nodes": nodes, "links": links}, paper):
+        out.setdefault(f["kind"], []).append(f)
+    return out
+
+
+def test_background_the_paper_takes_as_known_asks_nothing_and_a_cited_root_is_minor():
+    nodes = [_node("B0", "claim", "Ageing is universal", section="Abstract", background=True),
+             _node("C1", "claim", "IIS inhibition extends life", root=True, section="Abstract"),
+             _node("T1", "citation", "Kenyon 1993 showed it", section="Introduction")]
+    links = [{"from": "T1", "to": "B0", "type": "supports"}, {"from": "T1", "to": "C1", "type": "supports"}]
+    kinds = _flags(nodes, links)
+    assert "unsupported" not in kinds  # a root on cited work alone is citation-only, minor, not unsupported
+    assert [f["nodes"][0] for f in kinds["citation-only"]] == ["C1"] and kinds["citation-only"][0]["severity"] == "minor"
+    nodes[0]["root"] = True
+    assert any("background" in p for p in argmap.refusals({"nodes": nodes, "links": links}, "Ageing is universal"))
+
+
+def test_number_words_above_twelve_and_unreadable_values_raise_no_conflict():
+    m = argmap.measure
+    assert argmap.agree(m("Eighteen", None), m("18", None))
+    assert argmap.agree(m("twenty-five", "cohorts"), m("25", "cohorts"))
+    assert argmap.agree(m("nearly fourfold", None), m("408", "%"))
+    assert argmap.agree(m("95–97", "%"), m("97", "%")) and argmap.agree(m("95-97%", None), m("96", "%"))
+    nodes = [_node("A7", "evidence", "Eighteen detransitioned", quantity={"name": "n", "value": "a dozen and a half"}),
+             _node("E18", "evidence", "18 detransitioned", quantity={"name": "n", "value": "18"})]
+    assert "conflicting-quantity" not in _flags(nodes, [])  # one side reads as no number: nothing claimed
+    assert argmap.written({"value": "doubled", "unit": "fold"}) == "doubled"
+    assert argmap.written({"value": "fourfold", "unit": "fold"}) == "fourfold"
+
+
+def test_parts_that_do_not_add_up_to_their_total_are_flagged():
+    nodes = [_node("E1", "evidence", "PC1 captured 42.89%", quantity={"name": "pc1", "value": "42.89", "unit": "%"}),
+             _node("E2", "evidence", "PC2 captured 22.46%", quantity={"name": "pc2", "value": "22.46", "unit": "%"}),
+             _node("E3", "evidence", "the first two captured 68.35%",
+                   quantity={"name": "pc1 and pc2", "value": "68.35", "unit": "%", "parts": ["pc1", "pc2"]})]
+    flag = _flags(nodes, [])["arithmetic"][0]
+    assert flag["severity"] == "major" and flag["nodes"] == ["E3", "E1", "E2"] and "65.35" in flag["why"]
+    nodes[2]["quantity"]["value"] = "65.35"
+    assert "arithmetic" not in _flags(nodes, [])
+    counts = [_node(f"N{i}", "evidence", f"group {i} counted", quantity={"name": f"g{i}", "value": v})
+              for i, v in enumerate(["979", "739", "572"])]
+    counts.append(_node("T", "evidence", "all samples counted", quantity={"name": "all", "value": "2,356",
+                                                                         "parts": ["g0", "g1", "g2"]}))
+    assert "2290" in _flags(counts, [])["arithmetic"][0]["why"]
+    nodes[2]["quantity"]["parts"] = ["pc1"]
+    assert any("two or more" in p for p in argmap.refusals({"nodes": nodes, "links": []}, ""))
+
+
+def test_an_answer_at_a_looser_threshold_is_no_answer():
+    nodes = [_node("C1", "claim", "the SES gap closes at seven"),
+             _node("K5", "caveat", "no significant interaction at a 95% confidence level"),
+             _node("E23", "evidence", "the interaction was significant at a 90% confidence level")]
+    links = [{"from": "K5", "to": "C1", "type": "attacks", "answered_by": ["E23"]}]
+    flag = _flags(nodes, links)["unanswered-attack"][0]
+    assert flag["nodes"] == ["C1", "K5", "E23"] and "looser threshold" in flag["why"]
+    nodes[2]["quote"] = "a mixed model with the child as a random effect gave p = 0.01"
+    assert "unanswered-attack" not in _flags(nodes, links)
+
+
+def test_a_headline_list_item_the_results_never_report_is_flagged():
+    paper = ("# Variants in a patient with microcephaly and brittle hair\n\n## Abstract\n\n### Results\n\n"
+             "We present a patient with short stature, microcephaly, brittle hair, and ataxia.\n\n## Results\n\n"
+             "He has short stature (-3 SD). Brittle hair is shown in Figure 1. Gait was unsteady with ataxia.\n\n"
+             "## Discussion\n\nMicrocephaly is known in other synthetase diseases.\n")
+    nodes = [_node("RP", "claim", "a patient with short stature, microcephaly, brittle hair, and ataxia", root=True,
+                   section="Abstract")]
+    flag = _flags(nodes, [], paper)["absent-from-results"][0]
+    assert flag["why"].startswith("The claim names microcephaly;") and flag["severity"] == "major"
+    assert "absent-from-results" not in _flags(nodes, [])  # without the paper's text it is not checked
+    assert "absent-from-results" not in _flags(nodes, [], paper.replace("## Results", "## Findings"))
+
+
+def test_an_observational_step_above_an_intervention_decides_the_causal_claim():
+    nodes = [_node("RD", "claim", "depleted function leads to the disease", root=True, type="causal",
+                   section="Discussion"),
+             _node("CF", "claim", "the variant abolishes function", type="causal"),
+             _node("E15", "evidence", "the variant did not rescue yeast growth", design="intervention")]
+    links = [{"from": "E15", "to": "CF", "type": "supports"}, {"from": "CF", "to": "RD", "type": "supports"}]
+    assert "causal-from-observation" not in _flags(nodes, links)  # the yeast changed the variant
+    links[1]["design"] = "observation"  # nothing changed the patient's function and watched the disease follow
+    flag = _flags(nodes, links)["causal-from-observation"][0]
+    assert flag["nodes"] == ["RD", "E15"] and flag["severity"] == "major"
+
+
+def test_a_negated_group_is_not_the_group_and_a_cited_side_is_measured():
+    assert not argmap.same_group("DNase treatment", "no DNase treatment")
+    assert not argmap.same_group("treated", "untreated")
+    nodes = [_node("D1", "claim", "lower than the 63% of a Dutch study", type="comparative", compares=["NCGI", "Dutch"]),
+             _node("E3", "evidence", "GnRHa in 135 of 1258", about=["NCGI cohort"]),
+             _node("T9", "citation", "a Dutch study reported 63%", about=["Dutch cohort"])]
+    links = [{"from": "E3", "to": "D1", "type": "supports"}, {"from": "T9", "to": "D1", "type": "supports"}]
+    assert "comparison-one-sided" not in _flags(nodes, links)
+    nodes[2]["about"] = []
+    assert "comparison-one-sided" in _flags(nodes, links)
+
+
+def test_a_hedged_guess_is_not_read_as_a_causal_claim_from_observation():
+    nodes = [_node("D9", "claim", "it could be related to earlier puberty", type="causal", strength="hedged",
+                   section="Discussion"),
+             _node("E11", "evidence", "the difference was significant", design="observation")]
+    links = [{"from": "E11", "to": "D9", "type": "supports"}]
+    assert "causal-from-observation" not in _flags(nodes, links)
+    nodes[0]["strength"] = "plain"
+    assert "causal-from-observation" in _flags(nodes, links)
+
+
+def test_many_flags_of_one_kind_under_one_root_are_one_finding():
+    nodes = [_node("R", "claim", "technical factors drive the profiles", root=True, section="Abstract",
+                   type="descriptive")]
+    links = []
+    for i in range(5):
+        nodes += [_node(f"C{i}", "claim", f"factor {i} drives variation", type="causal"),
+                  _node(f"E{i}", "evidence", f"factor {i} correlated with PC{i}", design="observation")]
+        links += [{"from": f"E{i}", "to": f"C{i}", "type": "supports"}, {"from": f"C{i}", "to": "R", "type": "supports"}]
+    doc = {"nodes": nodes, "links": links}
+    paper = " ".join(n["quote"] for n in nodes)
+    flags = argmap.check(doc)
+    assert len([f for f in flags if f["kind"] == "causal-from-observation"]) == 5
+    items = argmap.finding_items(doc, flags, paper)["findings"]
+    grouped = [i for i in items if i["summary"].startswith("5 causal claims")]
+    assert len(grouped) == 1 and "C0" in grouped[0]["detail"] and "C4" in grouped[0]["detail"]
+    assert all(f["finding_ids"] == [grouped[0]["id"]] for f in flags if f["kind"] == "causal-from-observation")
+    assert grouped[0]["quote"] == "factor 0 drives variation"

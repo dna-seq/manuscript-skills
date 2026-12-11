@@ -41,10 +41,18 @@ coordinator reads them beside the referees' findings at adjudication, so the ref
    ```
 
    Each flag becomes one finding (`AM-1`, ...), quoting the paper's node, category Claims and evidence, stage
-   writing, never a decision: major for a root claim with no evidence, a causal root claim resting on observation
-   and a quantity given two values; optional for a node tied to nothing; minor otherwise. It writes the stage report
+   writing, never a decision: major for a root claim with no evidence, a causal root claim resting on observation,
+   a quantity given two values, parts that do not add up to their total and a headline item the Results never
+   report; optional for a node tied to nothing; minor otherwise. Three or more flags of one kind under one root
+   claim are one finding that lists every claim. It writes the stage report
    and `findings.json` through manuscript-dashboard's `stage_findings.py`, which refuses a quote the paper lacks
    before writing, and `argument-map.json` beside them, which the dashboard's Argument map tab draws.
 4. **Draw it**, when wanted outside the dashboard: `uv run --script scripts/argmap.py graph
    RUN/manuscript-argument-map/argument.yaml --md graph.md` (a Mermaid diagram).
 5. Report the flags in plain words, each with the paper's quotes.
+
+At adjudication (manuscript-peer-review's, or manuscript-improve's) an AM finding is one more reader's point, never
+a second copy of one: `collect.py` folds an AM finding that quotes the passage another stage's finding quotes into
+that finding (its point added to the detail, the skill and source kept). One that makes another stage's point on
+another passage goes into that finding with a `merge` in `merges.json`; one another stage dismissed with a reason
+that holds is dismissed with that reason.
