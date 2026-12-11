@@ -469,7 +469,7 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   preferences shared with the global file are in `settings.py` and are pinned by tests.
 - **Runs**: `runs.py` (`start`, `add`, `change`, `finish`, `validate`). Each finding-producing skill writes
   `RUN/<skill>/stage-report.md` and `findings.json` ([stage findings](skills/manuscript-dashboard/references/stage-findings.md)).
-- **Finding prefixes** (IC RF RP PR PF JS JA PE DS ST FG IM RR RM MP CA) are listed in six places that must
+- **Finding prefixes** (IC RF RP PR PF JS JA PE DS ST FG IM RR RM MP CA AM) are listed in six places that must
   agree: `stage-findings.md`, `collect.py` `PREFIX`, `export_docx.py` `PREFIX`/`NAME`,
   `manuscript-peer-review/scripts/check_findings.py` `STAGE_PREFIXES`, `finding-schema.md`, and the
   dashboard's `SKILL` icon map. `tests/test_panels_0_19.py` checks them.

@@ -1,0 +1,50 @@
+---
+name: manuscript-argument-map
+description: >-
+  Map a paper's own argument as a graph: the claims of its title and Abstract at the root, the findings that carry
+  them, and the evidence, citations, assumptions and the paper's own caveats under each, every node quoted from the
+  paper. A script then reads the graph's structure only and flags root claims with no evidence beneath, support that
+  is only cited, causal claims resting on observation, comparisons that measured one side, general claims from one
+  system, one quantity given two values, evidence reported but never shown, unanswered caveats, circular support,
+  and a graph too shallow or uneven for the paper's claims. The flags become the stage's findings (AM), and the
+  dashboard draws the map. An optional stage: its flags go to the referee panel's adjudication, never to a seat. Use
+  manuscript-peer-review for the referee panel and manuscript-integrity-check for claims and numbers.
+---
+
+# Argument map
+
+Whether a paper's argument, drawn as a graph and read for its structure alone, shows what referees raise: a claim
+whose only support is cited, a caveat the paper states and never answers, a comparison that measured one side, a
+number given two values. It changes no manuscript. A flag is a question for the authors, never a verdict: the paper
+may answer it in words the map did not catch.
+
+It runs on request or as an optional stage of manuscript-peer-review (before adjudication) and of
+manuscript-improve. Inside the referee panel the map and its flags stay out of every seat's workspace: the
+coordinator reads them beside the referees' findings at adjudication, so the referees stay independent.
+
+1. **Build the map.** Read [references/method.md](references/method.md) whole, then the paper, and write
+   `argument.yaml` in the run's `manuscript-argument-map/` folder. Map what the paper offers, not what it should
+   offer.
+2. **Check it** from this skill's folder:
+
+   ```bash
+   uv run --script scripts/argmap.py check RUN/manuscript-argument-map/argument.yaml --paper PAPER.md --md RUN/manuscript-argument-map/flags.md
+   ```
+
+   Exit 2 lists what makes the map not the paper's (a quote it lacks, an unknown node or link, a field outside its
+   values): fix the map and run it again. Exit 0 lists the flags with the map's shape (each root claim's depth and
+   evidence).
+3. **Write the findings** for the run:
+
+   ```bash
+   uv run --script scripts/argmap.py findings RUN/manuscript-argument-map/argument.yaml --paper PAPER.md --run RUN
+   ```
+
+   Each flag becomes one finding (`AM-1`, ...), quoting the paper's node, category Claims and evidence, stage
+   writing, never a decision: major for a root claim with no evidence, a causal root claim resting on observation
+   and a quantity given two values; optional for a node tied to nothing; minor otherwise. It writes the stage report
+   and `findings.json` through manuscript-dashboard's `stage_findings.py`, which refuses a quote the paper lacks
+   before writing, and `argument-map.json` beside them, which the dashboard's Argument map tab draws.
+4. **Draw it**, when wanted outside the dashboard: `uv run --script scripts/argmap.py graph
+   RUN/manuscript-argument-map/argument.yaml --md graph.md` (a Mermaid diagram).
+5. Report the flags in plain words, each with the paper's quotes.

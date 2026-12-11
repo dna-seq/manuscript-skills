@@ -1,0 +1,661 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml>=6"]
+# ///
+"""Check a paper's argument map (references/method.md), write its flags as the stage's findings, and draw it.
+
+    uv run --script argmap.py check MAP.yaml --paper PAPER.md [--json FLAGS.json] [--md FLAGS.md]
+    uv run --script argmap.py findings MAP.yaml --paper PAPER.md --run RUN
+    uv run --script argmap.py tree MAP.yaml [--md TREE.md]
+    uv run --script argmap.py graph MAP.yaml [--md GRAPH.md] [--html GRAPH.html]
+
+`check` first refuses a map that is not the paper's (a quote the paper lacks, an unknown node, a link of an unknown
+kind, a field outside its values), exit 2. Then it reads the map's structure only and lists what a referee would
+ask about, each flag with the nodes it rests on:
+
+- unsupported: a root claim with no path of `supports` down to the paper's own evidence;
+- unsupported-intermediate: a claim that is no root and carries other claims, with nothing under it;
+- citation-only: a claim whose support is only citations or stated assumptions;
+- discussion-only: a claim whose only own evidence is stated first in the Discussion;
+- single-support: a root claim all of whose evidence passes through one node;
+- unanswered-attack: what the paper says against a claim and never answers, one flag per claim however many
+  statements make the point;
+- conflicting-quantity: one quantity given two values that differ by more than rounding (numbers with units:
+  "fourfold" agrees with 408 %, 38 % with 38.1 %, "twofold" not with 153 %);
+- causal-from-observation: a causal claim whose own evidence all observes the factor it names (the design on the
+  link from the evidence, else the evidence's own);
+- comparison-one-sided: a comparative claim whose evidence never measured one of the groups it compares (names
+  matched loosely: case, plurals, hyphens, word order, a name whose words all occur in the other);
+- general-from-one-system: a general claim whose evidence comes from one model, strain, dataset or cohort;
+- stronger-than-support: a strongly worded claim whose supporting claims are all hedged;
+- novel-without-search: a novelty claim supported by no citation;
+- not-shown: evidence the paper reports and never shows (`shown_in: none`);
+- circular: a claim that supports itself through others;
+- unlinked: a node tied to nothing (a node named in an `answered_by` counts as tied);
+- shallow: most root claims rest straight on evidence, with no Results claim between (the paper leaps from data to
+  conclusion, or the map skipped its steps: check which);
+- uneven: one root claim holds most of the evidence while others rest on one leaf or none.
+
+`findings` checks the map the same way and writes the stage's report and findings.json through
+manuscript-dashboard's stage_findings.py (prefix AM, category Claims and evidence, stage writing, never a decision;
+major for an unsupported root claim, a causal claim from observation at the root and a conflicting quantity, info
+for an unlinked node, minor otherwise), each finding quoting the paper's node word for word; beside them it writes
+`argument-map.json` (nodes, links, flags with their finding ids, shape), which the dashboard's Argument map tab
+draws. `graph` draws the map as a Mermaid diagram, in Markdown or an HTML page.
+
+Exit 0 checked or written (flags or none), 1 the findings were refused (each problem printed), 2 the map is refused.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import re
+import statistics
+import sys
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+SKILL = "manuscript-argument-map"
+PREFIX = "AM"
+STAGE_FINDINGS = Path(__file__).resolve().parents[2] / "manuscript-dashboard" / "scripts" / "stage_findings.py"
+KINDS = {"claim", "evidence", "citation", "assumption", "caveat"}
+TYPES = {"causal", "comparative", "general", "novel", "descriptive"}
+STRENGTHS = {"strong", "plain", "hedged"}
+DESIGNS = {"intervention", "observation"}
+LINKS = {"supports", "attacks", "qualifies"}
+NOT_SHOWN = {"none", "not shown"}
+LATE = re.compile(r"discussion|conclusion", re.IGNORECASE)
+
+# Each flag's finding: a title of at most fifteen words and the smallest change that answers it.
+SUMMARY = {
+    "unsupported": "A headline claim has no evidence of the paper's own beneath it",
+    "unsupported-intermediate": "A step of the argument carries other claims with nothing beneath it",
+    "citation-only": "A claim rests only on cited work or stated assumptions",
+    "discussion-only": "A claim's only evidence is first given in the Discussion",
+    "single-support": "Every line of evidence for a headline claim passes through one result",
+    "unanswered-attack": "The paper raises a point against its own claim and leaves it unanswered",
+    "conflicting-quantity": "One quantity is given two different values",
+    "causal-from-observation": "A causal claim rests on observation only; nothing manipulated the factor",
+    "comparison-one-sided": "A comparison whose evidence measured only one side",
+    "general-from-one-system": "A general claim rests on evidence from one system",
+    "stronger-than-support": "A strongly worded claim rests on hedged findings",
+    "novel-without-search": "A novelty claim cites no closest prior work",
+    "not-shown": "Evidence the paper reports but never shows",
+    "circular": "Claims that support each other in a ring",
+    "unlinked": "A statement the paper ties to no claim",
+    "shallow": "Most headline claims rest straight on data, with no finding between",
+    "uneven": "One headline claim holds most of the evidence; others hold almost none",
+}
+ACTION = {
+    "unsupported": "Point the claim to the result that shows it, or narrow it to what the paper shows.",
+    "unsupported-intermediate": "Give the evidence for this step, or state it as an assumption.",
+    "citation-only": "Add the paper's own result for it, or word it as resting on the cited work.",
+    "discussion-only": "Report the evidence in the Results, or word the claim as an interpretation.",
+    "single-support": "Add an independent line of evidence, or say that the claim rests on that one result.",
+    "unanswered-attack": "Answer the point where the paper raises it, or narrow the claim it weighs against.",
+    "conflicting-quantity": "Give one value, or say why the values differ (cohort, measure, rounding).",
+    "causal-from-observation": "Word the claim as an association, or add the experiment that changes the factor.",
+    "comparison-one-sided": "Show the measurement of the missing group, or narrow the comparison.",
+    "general-from-one-system": "Narrow the claim to the system tested, or add a second system.",
+    "stronger-than-support": "Match the claim's wording to the hedged findings beneath it.",
+    "novel-without-search": "Cite the closest prior work and say what differs from it.",
+    "not-shown": "Show the measurement (a figure, table or number), or say where it is.",
+    "circular": "Rest one of these claims on evidence outside the ring.",
+    "unlinked": "Tie it to the claim it serves, or cut it.",
+    "shallow": "Give the findings that carry each conclusion, or check the map for skipped steps.",
+    "uneven": "Give the thinly supported claims their evidence, or narrow them.",
+}
+
+
+def norm(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"[*_`]|\^|\[|\]", "", text)
+    text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    return " ".join(text.split()).lower()
+
+
+def refusals(doc: dict, paper: str) -> list[str]:
+    out: list[str] = []
+    nodes = doc.get("nodes") or []
+    ids = [n.get("id") for n in nodes]
+    if len(ids) != len(set(ids)):
+        out.append("Two nodes share an id.")
+    text = norm(paper)
+    for n in nodes:
+        nid = n.get("id")
+        if n.get("kind") not in KINDS:
+            out.append(f"{nid}: kind must be one of {sorted(KINDS)}.")
+        if not n.get("quote") or norm(str(n["quote"])) not in text:
+            out.append(f"{nid}: the quote is not in the paper: {str(n.get('quote'))[:80]!r}")
+        for field, allowed in (("type", TYPES), ("strength", STRENGTHS), ("design", DESIGNS)):
+            if n.get(field) is not None and n[field] not in allowed:
+                out.append(f"{nid}: {field} must be one of {sorted(allowed)}.")
+        q = n.get("quantity")
+        if q is not None and (not isinstance(q, dict) or q.get("name") is None or q.get("value") is None):
+            out.append(f"{nid}: quantity needs a name and a value.")
+    known = set(ids)
+    for i, link in enumerate(doc.get("links") or [], 1):
+        if link.get("type") not in LINKS:
+            out.append(f"link {i}: type must be one of {sorted(LINKS)}.")
+        if link.get("design") is not None and (link["design"] not in DESIGNS or link.get("type") != "supports"):
+            out.append(f"link {i}: design is one of {sorted(DESIGNS)}, on a supports link only.")
+        for end in ("from", "to"):
+            if link.get(end) not in known:
+                out.append(f"link {i}: {end} names no node ({link.get(end)}).")
+        for other in link.get("answered_by") or []:
+            if other not in known:
+                out.append(f"link {i}: answered_by names no node ({other}).")
+    return out
+
+
+# ---------- groups and quantities, compared loosely ----------
+
+def _singular(word: str) -> str:
+    if len(word) > 3 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        return word[:-1]
+    return word
+
+
+def group_words(name: str) -> frozenset[str]:
+    return frozenset(_singular(w) for w in re.findall(r"[^\W_]+", norm(str(name))))
+
+
+def same_group(a: str, b: str) -> bool:
+    """One group under two labels: case, plurals, hyphens and word order aside, or one name's words all in the
+    other's ("Cellpose" and "Cellpose-SAM", "daf-2 males" and "male daf-2 mutants")."""
+    wa, wb = group_words(a), group_words(b)
+    return bool(wa and wb) and (wa <= wb or wb <= wa)
+
+
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+                "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20, "hundred": 100, "thousand": 1000,
+                "twice": 2, "double": 2, "doubled": 2, "triple": 3, "tripled": 3, "half": 0.5}
+FOLD = {"fold", "x", "×", "times", "-fold"}
+PERCENT = {"%", "percent", "per cent", "pct"}
+NUMBER = re.compile(r"[-+]?\d[\d,]*(?:\.(\d+))?")
+
+
+def measure(value: Any, unit: Any) -> tuple[float, float, str] | None:
+    """(the value in its family's base unit, the half step it was written to, the family), or None when it is no
+    number. "fourfold" and "4 fold" are 4 in the ratio family, "408 %" 4.08; any other unit is its own family."""
+    text = norm(str(value))
+    unit_text = norm(str(unit or ""))
+    m = NUMBER.search(text)
+    if m:
+        number = float(m.group(0).replace(",", ""))
+        step = 0.5 * 10 ** -len(m.group(1) or "")
+        rest = (text[:m.start()] + text[m.end():]).strip()
+    else:
+        word = re.fullmatch(r"([a-z]+?)-?(fold)?", text.replace(" ", ""))
+        if not word or word.group(1) not in NUMBER_WORDS:
+            return None
+        number, step, rest = float(NUMBER_WORDS[word.group(1)]), 0.5, "fold" if word.group(2) else ""
+    unit_text = unit_text or rest
+    if unit_text in FOLD or unit_text.endswith("fold"):
+        return number, step, "ratio"
+    if unit_text in PERCENT or unit_text.startswith("%"):
+        return number / 100, step / 100, "ratio"
+    return number, step, " ".join(_singular(w) for w in unit_text.split())
+
+
+def agree(a: tuple[float, float, str] | None, b: tuple[float, float, str] | None) -> bool | None:
+    """Whether two measures are one value as written (within the coarser rounding, at most 5 % of the larger), or
+    None when they cannot be compared (no number, or two families)."""
+    if a is None or b is None or a[2] != b[2]:
+        return None
+    tolerance = min(max(a[1], b[1]), 0.05 * max(abs(a[0]), abs(b[0])))
+    return abs(a[0] - b[0]) <= tolerance + 1e-12
+
+
+def written(q: dict) -> str:
+    return f"{q.get('value')} {q.get('unit') or ''}".strip()
+
+
+# ---------- the check ----------
+
+def supporters_of(doc: dict) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = defaultdict(list)
+    for link in doc.get("links") or []:
+        if link.get("type") == "supports":
+            out[link["to"]].append(link["from"])
+    return out
+
+
+def check(doc: dict) -> list[dict]:
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    links = doc.get("links") or []
+    supporters = supporters_of(doc)
+    supported = {link["from"] for link in links if link["type"] == "supports"}
+    flags: list[dict] = []
+
+    def is_root(nid: str) -> bool:
+        return bool(nodes[nid].get("root"))
+
+    def flag(kind: str, nodes_: list[str], why: str, node: str | None = None, severity: str = "minor") -> None:
+        flags.append({"kind": kind, "nodes": nodes_, "node": node or nodes_[0], "why": why, "severity": severity})
+
+    def below(nid: str) -> set[str]:
+        """Every node reached from nid down supports links, nid aside."""
+        seen: set[str] = set()
+        stack = list(supporters.get(nid, []))
+        while stack:
+            x = stack.pop()
+            if x in seen or x == nid:
+                continue
+            seen.add(x)
+            stack += supporters.get(x, [])
+        return seen
+
+    def leaves(nid: str, seen: frozenset = frozenset()) -> set[str]:
+        """The nodes without supporters of their own reached from nid by supports."""
+        if nid in seen:
+            return set()
+        under = supporters.get(nid, [])
+        if not under:
+            return {nid}
+        out: set[str] = set()
+        for b in under:
+            out |= leaves(b, seen | {nid})
+        return out
+
+    def paths(nid: str, seen: tuple = ()) -> list[tuple[str, ...]]:
+        if nid in seen:
+            return []
+        under = supporters.get(nid, [])
+        if not under:
+            return [(nid,)]
+        return [(nid, *p) for b in under for p in paths(b, seen + (nid,))]
+
+    def own_evidence(nid: str) -> list[str]:
+        return sorted(x for x in leaves(nid) if x != nid and nodes[x]["kind"] == "evidence")
+
+    def design_for(evidence: str, claim: str) -> str | None:
+        """The evidence's design as it bears on this claim: the design on its supports links into the claim's
+        subtree, else the evidence node's own; an intervention on any route counts."""
+        within = below(claim) | {claim}
+        designs = {link.get("design") or nodes[evidence].get("design") for link in links
+                   if link["type"] == "supports" and link["from"] == evidence and link["to"] in within}
+        return "intervention" if "intervention" in designs else "observation" if designs == {"observation"} else None
+
+    def quote(nid: str) -> str:
+        return f"{nid} ({nodes[nid].get('section') or '?'}): \"{str(nodes[nid]['quote'])[:160]}\""
+
+    # circular
+    def cycle(nid: str, stack: tuple) -> tuple | None:
+        if nid in stack:
+            return stack[stack.index(nid):] + (nid,)
+        for b in supporters.get(nid, []):
+            found = cycle(b, stack + (nid,))
+            if found:
+                return found
+        return None
+    seen_cycles: set[frozenset] = set()
+    for nid in nodes:
+        c = cycle(nid, ())
+        if c and frozenset(c) not in seen_cycles:
+            seen_cycles.add(frozenset(c))
+            flag("circular", list(c)[:-1], "These claims support each other in a ring; none rests on evidence outside it.")
+
+    for nid, n in nodes.items():
+        if n["kind"] != "claim":
+            continue
+        under = leaves(nid) - {nid}
+        evidence = own_evidence(nid)
+        if is_root(nid) and not evidence:
+            flag("unsupported", [nid], "No path of support leads from this root claim to the paper's own evidence.",
+                 severity="major")
+        elif under and all(nodes[x]["kind"] in ("citation", "assumption") for x in under):
+            flag("citation-only", [nid, *sorted(under)],
+                 "Everything under this claim is other work or a stated assumption; the paper shows none of it.")
+        if not is_root(nid) and nid in supported and not supporters.get(nid):
+            carried = sorted({link["to"] for link in links if link["type"] == "supports" and link["from"] == nid})
+            flag("unsupported-intermediate", [nid, *carried],
+                 f"This claim carries {', '.join(carried)}, but nothing in the paper supports it in turn.")
+        if evidence and all(LATE.search(nodes[x].get("section") or "") for x in evidence):
+            flag("discussion-only", [nid, *evidence], "The only evidence for this claim is first stated in the Discussion.")
+        if is_root(nid) and evidence:
+            routes = [p for p in paths(nid) if nodes[p[-1]]["kind"] == "evidence"]
+            common = set(routes[0][1:]) if routes else set()
+            for p in routes[1:]:
+                common &= set(p[1:])
+            if common:
+                key = sorted(common, key=lambda x: routes[0].index(x))[0]
+                flag("single-support", [nid, key],
+                     f"Every line of evidence for this root claim passes through {key}; if it falls, the claim has none.")
+        if n.get("type") == "causal" and evidence and all(design_for(x, nid) == "observation" for x in evidence):
+            flag("causal-from-observation", [nid, *evidence],
+                 "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+                 severity="major" if is_root(nid) else "minor")
+        if n.get("type") == "comparative" and n.get("compares") and evidence:
+            measured = [a for x in evidence for a in nodes[x].get("about") or []]
+            missing = [g for g in n["compares"] if not any(same_group(g, m) for m in measured)]
+            if missing:
+                flag("comparison-one-sided", [nid, *evidence],
+                     f"The claim compares {', '.join(n['compares'])}, but no evidence under it measured "
+                     f"{', '.join(missing)}.")
+        if n.get("type") == "general" and evidence:
+            systems = {norm(nodes[x]["system"]) for x in evidence if nodes[x].get("system")}
+            if len(systems) <= 1:
+                flag("general-from-one-system", [nid, *evidence],
+                     f"A general claim whose evidence comes from one system ({', '.join(systems) or 'unnamed'}).")
+        if n.get("strength") == "strong":
+            claims_below = [b for b in supporters.get(nid, []) if nodes[b]["kind"] == "claim"]
+            if claims_below and all(nodes[b].get("strength") == "hedged" for b in claims_below):
+                flag("stronger-than-support", [nid, *claims_below],
+                     "Strongly worded, while every claim supporting it is hedged.")
+        if n.get("type") == "novel" and not any(nodes[x]["kind"] == "citation" for x in leaves(nid)):
+            flag("novel-without-search", [nid], "A novelty claim with no citation of the closest prior work under it.")
+
+    for nid, n in nodes.items():
+        if n["kind"] == "evidence" and norm(str(n.get("shown_in") or "")) in NOT_SHOWN:
+            flag("not-shown", [nid], "The paper reports this measurement but shows no figure, table or number for it.")
+
+    # One flag per claim for everything the paper leaves unanswered against it: several statistics or sentences
+    # that make one point against one claim are one question for the authors.
+    against: dict[str, list[str]] = defaultdict(list)
+    for link in links:
+        if link["type"] == "attacks" and not link.get("answered_by") and link["from"] not in against[link["to"]]:
+            against[link["to"]].append(link["from"])
+    for target, sources in against.items():
+        said = "; ".join(quote(s) for s in sources[:3]) + (f"; and {len(sources) - 3} more" if len(sources) > 3 else "")
+        flag("unanswered-attack", [target, *sources],
+             f"The paper states this against the claim and does not answer it: {said}.", node=target)
+
+    values: dict[str, list[tuple[str, dict]]] = defaultdict(list)
+    for nid, n in nodes.items():
+        q = n.get("quantity")
+        if isinstance(q, dict) and q.get("name") is not None:
+            values[norm(str(q["name"]))].append((nid, q))
+    for name, given in values.items():
+        measures = [measure(q.get("value"), q.get("unit")) for _, q in given]
+        differ = False
+        for i in range(len(given)):
+            for j in range(i + 1, len(given)):
+                same = agree(measures[i], measures[j])
+                if same is None:
+                    same = norm(written(given[i][1])) == norm(written(given[j][1]))
+                differ |= not same
+        if differ:
+            by_value: dict[str, list[str]] = defaultdict(list)
+            for nid, q in given:
+                by_value[written(q)].append(nid)
+            flag("conflicting-quantity", sorted(nid for nid, _ in given),
+                 f"'{name}' is given as " + " and as ".join(f"{v} ({', '.join(ids)})" for v, ids in by_value.items())
+                 + ", which differ by more than rounding.", severity="major")
+
+    shape = shape_of(nodes, supporters)
+    roots = shape["roots"]
+    if len(roots) >= 2:
+        flat = [r for r in roots if r["depth"] <= 1]
+        if len(flat) * 2 > len(roots):
+            flag("shallow", [r["id"] for r in flat],
+                 f"{len(flat)} of {len(roots)} root claims rest straight on evidence, with no Results claim between.")
+        counts = sorted((r["evidence"] for r in roots), reverse=True)
+        total = sum(counts)
+        if total >= 4 and counts[0] * 3 >= total * 2 and sum(1 for c in counts if c <= 1) >= 1:
+            heavy = [r["id"] for r in roots if r["evidence"] == counts[0]]
+            thin = [r["id"] for r in roots if r["evidence"] <= 1]
+            flag("uneven", heavy + thin,
+                 f"{', '.join(heavy)} holds {counts[0]} of {total} pieces of evidence; {', '.join(thin)} rest on one or none.")
+
+    linked = {link["from"] for link in links} | {link["to"] for link in links}
+    linked |= {x for link in links for x in link.get("answered_by") or []}
+    for nid, n in nodes.items():
+        if nid not in linked and not n.get("root"):
+            flag("unlinked", [nid], "The paper states this but the map ties it to no claim.", severity="info")
+    return flags
+
+
+def shape_of(nodes: dict, supporters: dict) -> dict:
+    """Each root claim's depth (the longest chain of supports down to the paper's evidence) and its evidence count."""
+    def depth(nid: str, seen: frozenset = frozenset()) -> int:
+        below = [b for b in supporters.get(nid, []) if b not in seen]
+        return 0 if not below else 1 + max(depth(b, seen | {nid}) for b in below)
+
+    def evidence(nid: str, seen: frozenset = frozenset()) -> set[str]:
+        out = {nid} if nodes[nid]["kind"] == "evidence" else set()
+        for b in supporters.get(nid, []):
+            if b not in seen:
+                out |= evidence(b, seen | {nid})
+        return out
+
+    roots = [{"id": nid, "depth": depth(nid), "evidence": len(evidence(nid) - {nid})}
+             for nid, n in nodes.items() if n.get("root")]
+    depths = sorted(r["depth"] for r in roots)
+    return {"roots": roots, "median_depth": statistics.median_low(depths) if depths else 0,
+            "max_depth": max(depths, default=0)}
+
+
+def shape_line(doc: dict) -> tuple[dict, str]:
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    shape = shape_of(nodes, supporters_of(doc))
+    return shape, (f"{len(nodes)} nodes, {len(doc.get('links') or [])} links. Root claims: {len(shape['roots'])}; "
+                   f"median depth {shape['median_depth']}, deepest {shape['max_depth']}.")
+
+
+def flags_markdown(flags: list[dict], doc: dict) -> str:
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    shape, line = shape_line(doc)
+    lines = ["# The argument map's flags", "", f"{line} {len(flags)} flags.", "",
+             "| Root | Depth | Evidence |", "|---|---|---|",
+             *[f"| {r['id']} | {r['depth']} | {r['evidence']} |" for r in shape["roots"]], ""]
+    by: dict[str, list[dict]] = defaultdict(list)
+    for f in flags:
+        by[f["kind"]].append(f)
+    for kind, group in by.items():
+        lines += [f"## {kind} ({len(group)})", ""]
+        for f in group:
+            lines.append(f"- {f['why']}")
+            for nid in f["nodes"][:4]:
+                n = nodes[nid]
+                lines.append(f"  - {nid} ({n.get('section', '?')}): \"{str(n['quote'])[:160]}\"")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+# ---------- the stage's findings ----------
+
+def verbatim(quote: str, paper: str) -> str | None:
+    """The paper's own words for a map quote (which the check matched after setting case and markup aside), or
+    None when they cannot be found again or are under three words."""
+    words = re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", str(quote)))
+    if len(words) < 3:
+        return None
+    m = re.search(r"[\W_]+".join(re.escape(w) for w in words), paper, re.IGNORECASE)
+    if not m or "@rev" in m.group(0):
+        return None
+    return m.group(0)
+
+
+def finding_items(doc: dict, flags: list[dict], paper: str) -> dict:
+    """The items file stage_findings.py writes the report and findings.json from: one finding per flag."""
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    findings = []
+    for i, f in enumerate(flags, 1):
+        node = nodes[f["node"]]
+        others = [x for x in f["nodes"] if x != f["node"]]
+        rests = ("" if f["kind"] == "unanswered-attack" or not others else " It rests on: " + "; ".join(
+            f"{x} ({nodes[x].get('section') or '?'}): \"{str(nodes[x]['quote'])[:160]}\"" for x in others[:3])
+            + (f"; and {len(others) - 3} more" if len(others) > 3 else "") + ".")
+        found = verbatim(node["quote"], paper)
+        item = {"id": f"{PREFIX}-{i}", "summary": SUMMARY[f["kind"]],
+                "detail": f"Argument map, {f['kind']}, node {f['node']}: {f['why']}{rests}",
+                "action": ACTION[f["kind"]], "quote": found, "category": "Claims and evidence",
+                "section": str(node.get("section") or "Whole paper"), "severity": f["severity"], "stage": "writing",
+                "confidence": "candidate", "decision": False}
+        if found is None:
+            item["looked_in"] = [f"{node.get('section') or 'the paper'}, the map's node {f['node']}: "
+                                 f"\"{str(node['quote'])[:120]}\""]
+        f["finding_ids"] = [item["id"]]
+        findings.append(item)
+    _, line = shape_line(doc)
+    return {"intro": (f"The paper's argument mapped as a graph and read for its structure only. {line} Each point "
+                      "is a question for the authors, never a verdict: the paper may answer it in words the map did "
+                      "not catch."), "findings": findings}
+
+
+def map_record(doc: dict, flags: list[dict]) -> dict:
+    """What the dashboard's Argument map tab draws: the nodes, the links, the flags with their findings, the shape."""
+    shape, _ = shape_line(doc)
+    keep = ("id", "kind", "root", "type", "strength", "section", "quote", "text", "shown_in", "design", "system")
+    nodes = [{k: (bool(n[k]) if k == "root" else str(n[k])) for k in keep if n.get(k) is not None}
+             for n in doc.get("nodes") or []]
+    links = [{"source": link["from"], "target": link["to"], "type": link["type"],
+              **({"warrant": str(link["warrant"])} if link.get("warrant") else {}),
+              **({"answered_by": [str(x) for x in link["answered_by"]]} if link.get("answered_by") else {})}
+             for link in doc.get("links") or []]
+    return {"paper": str(doc.get("paper") or ""), "nodes": nodes, "links": links,
+            "flags": [{k: f[k] for k in ("kind", "nodes", "node", "why", "severity", "finding_ids") if k in f}
+                      for f in flags],
+            "shape": shape}
+
+
+def _stage_findings() -> Any:
+    spec = importlib.util.spec_from_file_location("argmap_stage_findings", STAGE_FINDINGS)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["argmap_stage_findings"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def write_findings(doc: dict, paper_path: Path, run: Path) -> int:
+    paper = paper_path.read_text(encoding="utf-8")
+    flags = check(doc)
+    items = finding_items(doc, flags, paper)
+    folder = run / SKILL
+    folder.mkdir(parents=True, exist_ok=True)
+    items_path = folder / "argument-map.items.yaml"
+    items_path.write_text(yaml.safe_dump(items, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
+    code = _stage_findings().main([str(items_path), "--run", str(run), "--skill", SKILL, "--paper", str(paper_path),
+                                   "--heading", "## What the argument map asks"])
+    if code == 0:
+        (folder / "argument-map.json").write_text(json.dumps(map_record(doc, flags), indent=2, ensure_ascii=False)
+                                                  + "\n", encoding="utf-8")
+    return code
+
+
+# ---------- drawings ----------
+
+def tree_markdown(doc: dict) -> str:
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    under: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for link in doc.get("links") or []:
+        under[link["to"]].append((link["type"], link["from"]))
+    mark = {"supports": "+", "attacks": "-", "qualifies": "~"}
+    lines = ["# Argument map", "", "`+` supports, `-` attacks, `~` qualifies.", ""]
+
+    def walk(nid: str, depth: int, how: str, seen: frozenset) -> None:
+        n = nodes[nid]
+        tag = "/".join(x for x in (n["kind"], n.get("type"), n.get("strength")) if x)
+        lines.append(f"{'  ' * depth}- {how}{nid} [{tag}] {n.get('text') or n['quote']}")
+        if nid in seen:
+            return
+        for kind, child in under.get(nid, []):
+            walk(child, depth + 1, f"{mark[kind]} ", seen | {nid})
+
+    for nid, n in nodes.items():
+        if n.get("root"):
+            walk(nid, 0, "", frozenset())
+    return "\n".join(lines) + "\n"
+
+
+SHAPES = {"claim": ('["', '"]'), "evidence": ('("', '")'), "citation": ('[["', '"]]'), "assumption": ('{{"', '"}}'),
+          "caveat": ('>"', '"]')}
+
+
+def mermaid(doc: dict, flagged: set[str]) -> str:
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    out = ["flowchart BT"]
+    for nid, n in nodes.items():
+        label = f"{nid}: {n.get('text') or n['quote']}"
+        label = re.sub(r'["<>{}\[\]|#]', "'", label)[:90]
+        left, right = SHAPES[n["kind"]]
+        out.append(f"  {nid}{left}{label}{right}")
+    styles = []
+    for i, link in enumerate(doc.get("links") or []):
+        arrow = {"supports": "-->", "attacks": "-->", "qualifies": "-.->"}[link["type"]]
+        out.append(f"  {link['from']} {arrow} {link['to']}")
+        if link["type"] == "attacks":
+            styles.append(f"  linkStyle {i} stroke:#c0392b,stroke-width:2px")
+    out += styles
+    out.append("  classDef root stroke-width:3px")
+    out.append("  classDef flagged stroke:#d35400,stroke-dasharray:4 2")
+    roots = [nid for nid, n in nodes.items() if n.get("root")]
+    if roots:
+        out.append(f"  class {','.join(roots)} root")
+    if flagged & set(nodes):
+        out.append(f"  class {','.join(sorted(flagged & set(nodes)))} flagged")
+    return "\n".join(out) + "\n"
+
+
+def graph_html(diagram: str, title: str) -> str:
+    return (f"<!doctype html><html><head><meta charset='utf-8'><title>{title}</title>"
+            "<style>body{font-family:sans-serif;margin:16px;background:#fff}</style></head><body>"
+            f"<h1>{title}</h1><p>Boxes are claims, rounded boxes evidence, double boxes citations, diamonds "
+            "assumptions, flags caveats; arrows point to what they support, red ones attack, dashed ones qualify; "
+            "thick borders are root claims, dashed orange ones carry a flag.</p>"
+            f"<pre class='mermaid'>{diagram}</pre>"
+            "<script type='module'>import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';"
+            "mermaid.initialize({startOnLoad:true,flowchart:{useMaxWidth:false}});</script></body></html>\n")
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="command", required=True)
+    c = sub.add_parser("check")
+    c.add_argument("map", type=Path)
+    c.add_argument("--paper", type=Path, required=True)
+    c.add_argument("--json", type=Path)
+    c.add_argument("--md", type=Path)
+    fi = sub.add_parser("findings")
+    fi.add_argument("map", type=Path)
+    fi.add_argument("--paper", type=Path, required=True)
+    fi.add_argument("--run", type=Path, required=True)
+    t = sub.add_parser("tree")
+    t.add_argument("map", type=Path)
+    t.add_argument("--md", type=Path)
+    g = sub.add_parser("graph")
+    g.add_argument("map", type=Path)
+    g.add_argument("--md", type=Path)
+    g.add_argument("--html", type=Path)
+    args = ap.parse_args(argv)
+    doc = yaml.safe_load(args.map.read_text(encoding="utf-8")) or {}
+    if args.command == "graph":
+        flagged = {x for f in check(doc) for x in f["nodes"]}
+        diagram = mermaid(doc, flagged)
+        if args.html:
+            args.html.write_text(graph_html(diagram, f"Argument map: {doc.get('paper', '')}"), encoding="utf-8")
+        md = "```mermaid\n" + diagram + "```\n"
+        (args.md.write_text(md, encoding="utf-8") if args.md else print(md if not args.html else ""))
+        return 0
+    if args.command == "tree":
+        out = tree_markdown(doc)
+        (args.md.write_text(out, encoding="utf-8") if args.md else print(out))
+        return 0
+    if problems := refusals(doc, args.paper.read_text(encoding="utf-8")):
+        print("\n".join(problems))
+        return 2
+    if args.command == "findings":
+        return write_findings(doc, args.paper, args.run)
+    flags = check(doc)
+    if args.json:
+        args.json.write_text(json.dumps({"flags": flags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    md = flags_markdown(flags, doc)
+    (args.md.write_text(md, encoding="utf-8") if args.md else print(md))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

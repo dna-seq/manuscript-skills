@@ -1,0 +1,151 @@
+"""manuscript-argument-map's argmap.py on a small hand-made map: the refusals, each structural flag, the loose
+comparisons of groups and quantities, the findings it writes for the run, and the drawings."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+FIX = ROOT / "tests/fixtures/argmap"
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+argmap = _load("argmap", ROOT / "skills/manuscript-argument-map/scripts/argmap.py")
+PAPER = (FIX / "paper.md").read_text(encoding="utf-8")
+
+
+def _map() -> dict:
+    return yaml.safe_load((FIX / "map.yaml").read_text(encoding="utf-8"))
+
+
+def _kinds(doc: dict) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for f in argmap.check(doc):
+        out.setdefault(f["kind"], []).append(f)
+    return out
+
+
+def test_the_map_is_refused_when_a_quote_is_not_the_papers():
+    doc = _map()
+    doc["nodes"][0]["quote"] = "words the paper never says"
+    assert any("not in the paper" in p for p in argmap.refusals(doc, PAPER))
+
+
+def test_a_design_belongs_on_a_supports_link_only():
+    doc = _map()
+    doc["links"][-1]["design"] = "observation"  # an attack
+    assert any("on a supports link only" in p for p in argmap.refusals(doc, PAPER))
+
+
+def test_each_structural_flag_fires_on_its_case():
+    doc = _map()
+    assert argmap.refusals(doc, PAPER) == []
+    kinds = _kinds(doc)
+    one_sided = kinds["comparison-one-sided"][0]["why"]
+    assert one_sided.endswith("measured hermaphrodite mutant.")  # "Male mutants" is the measured "male mutant"
+    assert kinds["general-from-one-system"][0]["nodes"][0] == "C3"
+    assert set(kinds["shallow"][0]["nodes"]) == {"C2", "C3"}
+    assert [f["nodes"] for f in kinds["unlinked"]] == [["E3"]]  # K4 answers an attack, so it is tied
+    assert kinds["unlinked"][0]["severity"] == "info"
+
+
+def test_the_design_on_the_link_decides_a_causal_claim():
+    doc = _map()
+    flag = _kinds(doc)["causal-from-observation"][0]
+    assert flag["nodes"] == ["C2", "E2"] and flag["severity"] == "major"  # E2 is an intervention, not for C2
+    doc["links"][2].pop("design")
+    assert "causal-from-observation" not in _kinds(doc)
+
+
+def test_quantities_compare_as_numbers_with_units():
+    m = argmap.measure
+    assert argmap.agree(m("fourfold", None), m("408", "%"))
+    assert argmap.agree(m("4-fold", None), m("408%", None))
+    assert argmap.agree(m("38", "%"), m("38.1", "%"))
+    assert not argmap.agree(m("twofold", None), m("153", "%"))
+    assert not argmap.agree(m("18", "days"), m("19", "days"))
+    assert argmap.agree(m("6", "volumes"), m("6", "days")) is None  # two families: compared as written
+    flag = _kinds(_map())["conflicting-quantity"][0]
+    assert flag["severity"] == "major" and "fourfold (C1)" in flag["why"] and "2 fold (C4)" in flag["why"]
+    doc = _map()
+    doc["nodes"][3]["quantity"] = {"name": "male extension", "value": "408", "unit": "%"}
+    assert "conflicting-quantity" not in _kinds(doc)
+
+
+def test_several_statements_against_one_claim_are_one_flag():
+    flags = _kinds(_map())["unanswered-attack"]
+    assert len(flags) == 1 and flags[0]["nodes"] == ["C1", "K2", "K3"] and flags[0]["node"] == "C1"
+    assert "Late survival was lower" in flags[0]["why"] and "hazard ratio" in flags[0]["why"]
+
+
+def test_caveats_are_not_read_as_claims():
+    kinds = _kinds(_map())
+    flagged = {x for group in kinds.values() for f in group for x in f["nodes"] if f["kind"] != "unanswered-attack"}
+    assert not flagged & {"K1", "K2", "K3", "K4"}
+
+
+def test_evidence_reported_but_never_shown_is_flagged():
+    assert [f["nodes"] for f in _kinds(_map())["not-shown"]] == [["E4"]]
+
+
+def test_a_step_that_carries_claims_with_nothing_under_it_is_flagged():
+    flag = _kinds(_map())["unsupported-intermediate"][0]
+    assert flag["nodes"] == ["C5", "C3"]
+
+
+@pytest.mark.parametrize("a, b, same", [("Male mutants", "male mutant", True), ("daf-2 males", "male daf-2 mutants", True),
+                                        ("Cellpose", "Cellpose-SAM", True), ("hermaphrodite mutant", "male mutant", False)])
+def test_group_names_match_loosely(a: str, b: str, same: bool):
+    assert argmap.same_group(a, b) is same
+
+
+def test_the_stage_writes_its_findings_and_the_map_for_the_dashboard(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    shutil.copy(FIX / "paper.md", paper)
+    run = tmp_path / "RUN"
+    assert argmap.main(["findings", str(FIX / "map.yaml"), "--paper", str(paper), "--run", str(run)]) == 0
+    folder = run / "manuscript-argument-map"
+    doc = json.loads((folder / "findings.json").read_text(encoding="utf-8"))
+    findings = doc["findings"]
+    assert doc["skill"] == "manuscript-argument-map" and all(f["id"].startswith("AM-") for f in findings)
+    assert {f["category"] for f in findings} == {"Claims and evidence"}
+    assert {f["stage"] for f in findings} == {"writing"} and not any(f["decision"] for f in findings)
+    by_summary = {f["summary"]: f for f in findings}
+    causal = by_summary[argmap.SUMMARY["causal-from-observation"]]
+    assert causal["severity"] == "major" and causal["quote"] == "Lipid accumulation drives this longevity"
+    assert by_summary[argmap.SUMMARY["unlinked"]]["severity"] == "info"
+    assert by_summary[argmap.SUMMARY["not-shown"]]["severity"] == "minor"
+    check = _load("stage_check_argmap", ROOT / "skills/manuscript-dashboard/scripts/stage_check.py")
+    inputs = [{"name": paper.name, "original": paper.as_posix(), "copy": paper.name, "marked": [PAPER],
+               "clean": [PAPER]}]
+    assert check.problems(doc, "manuscript-argument-map", folder, inputs) == []
+    drawn = json.loads((folder / "argument-map.json").read_text(encoding="utf-8"))
+    assert len(drawn["nodes"]) == 13 and drawn["links"][0] == {"source": "C4", "target": "C1", "type": "supports"}
+    assert {fid for f in drawn["flags"] for fid in f["finding_ids"]} == {f["id"] for f in findings}
+    assert drawn["shape"]["max_depth"] == 2
+
+
+def test_a_quote_is_given_back_in_the_papers_own_words():
+    assert argmap.verbatim("mutant males LIVE fourfold longer", PAPER) == "Mutant males live fourfold longer"
+    assert argmap.verbatim("two words", PAPER) is None
+
+
+def test_the_graph_draws_every_node_and_marks_attacks():
+    doc = _map()
+    diagram = argmap.mermaid(doc, {"C2"})
+    assert diagram.startswith("flowchart BT") and "K2 --> C1" in diagram and "linkStyle 7 stroke:#c0392b" in diagram
+    assert "class C2 flagged" in diagram and 'K1>"' in diagram
