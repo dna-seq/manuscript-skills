@@ -1287,6 +1287,10 @@ def draft_decisions(result: dict[str, Any], left: dict[str, Any], given: dict[st
         if "concern" in decided.get(fid, {}):
             lines.append(f"    concern: {scalar(f.get('concern'))}")
         elif f.get("defence_outcome") == "partly answered" and open_part and not f.get("narrowed"):
+            if f.get("defence_quote"):
+                lines.append("    # the defence's answer: " + " ".join(str(f["defence_quote"]).split()))
+                lines.append("    # if it only states the position the concern disputes, it answers nothing: replace the")
+                lines.append("    # offered concern with the referee's own (above) and judge it as raised")
             lines.append(f"    concern: {scalar(open_part)}  # the open part, offered as the narrowed concern")
     return "\n".join(lines) + "\n"
 

@@ -204,6 +204,9 @@ def test_adjudicate_drafts_a_decisions_file_that_it_reads_back(tmp_path: Path):
     data = yaml.safe_load(text)
     assert set(data["findings"]) == {"SK-1", "EV-2"}
     assert data["findings"]["SK-1"]["concern"] == "Tuning used the test folds."
+    # The defence's answer stands beside the offered narrowing, to be tested before the referee's point is cut.
+    sk1 = text.split("  SK-1:", 1)[1].split("\n  EV-2:", 1)[0]
+    assert "# the defence's answer: " in sk1 and "answers nothing" in sk1
     assert data["findings"]["EV-2"] == {"verdict": None, "triage": None}
     # The draft, unfilled, decides nothing; filled, it adjudicates.
     assert runner.invoke(workspaces.app, ["adjudicate", str(work), "--draft-decisions", str(draft)]).exit_code == 1
