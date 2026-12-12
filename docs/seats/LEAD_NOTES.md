@@ -154,6 +154,11 @@ file, and the kit's role `classes/lead/LEAD.md`.
 - Running a downloaded scanner here is denied by the auto-mode classifier; read its source with `gh api` instead.
 - RM12 defect 6 pushed (c456028, suite 2851 passed): `adjudicate --items` and `asks_left_out` (named terms in a
   member's ask its item lacks). Unreleased with the rest. Suite runs serially (no xdist): `uv run pytest -q`, ~10 min.
+- 0.88.0 released and pinned (1cdc2c3): RM12 built whole (adjudicate --items, retro reads Codex events, the
+  map's second reading measured on eleven maps, referee points judged with sound-point scores). The A3, A4,
+  B22 reruns on 0.88.0 run detached (`manuscript-bench/run-088.sh`, log run-088.log); score them against
+  the earlier runs and on sound points when they finish, then close RM12. The second reading's inputs
+  (sheets, labels) are under `manuscript-bench/second-reading/`, copied into the benchmark.
 
 ## Standing word from the maintainer
 
