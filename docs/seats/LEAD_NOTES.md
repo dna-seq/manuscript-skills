@@ -152,6 +152,8 @@ file, and the kit's role `classes/lead/LEAD.md`.
   in the PR's sweep run log (per-check lines). Still lost: "No eval or Function constructor" (5; no tracked file
   matches its pattern, file unknown) and lockfiles in its bundle (3). The hesreallyhim entry is a form Anton submits.
 - Running a downloaded scanner here is denied by the auto-mode classifier; read its source with `gh api` instead.
+- RM12 defect 6 pushed (c456028, suite 2851 passed): `adjudicate --items` and `asks_left_out` (named terms in a
+  member's ask its item lacks). Unreleased with the rest. Suite runs serially (no xdist): `uv run pytest -q`, ~10 min.
 
 ## Standing word from the maintainer
 
