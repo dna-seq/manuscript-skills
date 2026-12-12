@@ -36,5 +36,5 @@ fold and merges, `runs.py finish` moving stage times, `scan.py` (arXiv DOIs, dat
 
 Done on main (2026-12-12): defect 2 (a9ee6f8: an answer beside a change is partial, the item kept; eleven maps: right
 kept 50 to 51 of 65, noise unchanged), defect 1 (e315941: adjudication.md and `--draft-decisions` test the defence's
-answer before narrowing), the `unknown` severity of defect 4 (f35d95b). Next: the rest of defect 4 (`asks_left_out`
-false alarms, items' options), then 5, 6, 7, 12 by cost.
+answer before narrowing), defect 4 (f35d95b, 8a096a1), 7 (a6c4d30), 11 (e9f3f34), 12 (7c50a44), 14 (ea1e43f).
+Next: 5, 6, 3, 8, 9, 10, 13 by cost, then the release.
