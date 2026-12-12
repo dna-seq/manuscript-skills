@@ -1623,3 +1623,14 @@ def test_adjudicate_items_beside_decisions_a_group_of_the_same_findings_and_the_
 def test_an_items_severity_in_the_finding_scale_maps_to_the_adjudication_scale():
     # output-format.md maps the adjudication's severities to the findings' scale; an item may carry either.
     assert workspaces.ITEM_SEVERITY["unknown"] == "uncertain" and workspaces.ITEM_SEVERITY["info"] == "optional"
+
+
+def test_an_ask_names_no_specific_by_a_compound_a_citation_a_doi_or_a_lone_capital():
+    # A compound counts by its named part, so an item naming Zernike keeps an ask about the Zernike-parameterized layer.
+    assert workspaces.named_terms("Show the Zernike-parameterized layer on GPU-based runs, as I asked.") == ["Zernike", "GPU"]
+    assert workspaces.named_terms("Compare with Chen et al. (2021), (Smith, 2019), doi:10.1000/xyz123 and Cellpose 3D.") \
+        == ["Cellpose", "3D"]
+    items = [{"id": "PR-1", "merges": ["SK-1"], "summary": "Zernike layer untested", "action": "Ablate it.",
+              "options": ["Run the GPU timing."]}]
+    findings = {"SK-1": {"change_my_mind": "Ablate the Zernike-parameterized layer and report GPU-based timing."}}
+    assert workspaces.asks_left_out(items, findings) == []
