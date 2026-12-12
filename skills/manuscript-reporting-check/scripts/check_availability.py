@@ -1017,7 +1017,7 @@ ACCESS_ROUTE = re.compile(r"apply|application|authori[sz]ed access|data access c
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(\\])")
 # A controlled-access archive and its accessions: data there are granted by the archive's access committee, which is
 # a valid data statement, not material offered on request by the authors.
-CONTROLLED_ARCHIVE = re.compile(r"\bEGA\b|European Genome[- ]?phenome Archive|\bdbGaP\b|database of Genotypes and "
+CONTROLLED_ARCHIVE = re.compile(r"\bEGA\b|European Genome[-‐‑– ]?phenome Archive|\bdbGaP\b|database of Genotypes and "
                                 r"Phenotypes|\bJGA\b|Japanese Genotype[- ]?phenotype Archive|\bNBDC\b", re.IGNORECASE)
 CONTROLLED_ACCESSION = re.compile(r"\bEGA[SDC]\d{11}\b|\bphs\d{6}(?:\.v\d+(?:\.p\d+)?)?\b|\bJGA[SD]\d{6,}\b|"
                                   r"\bhum\d{4}\b", re.IGNORECASE)
@@ -1044,11 +1044,11 @@ def analyse_statements(statements: list[Statement], lines: list[str], identifier
 
 def request_sentences(lines: list[str], skip: list[bool], sections: Optional[list[str]] = None,
                       statements: Optional[list[Statement]] = None,
-                      tables: Optional[list[bool]] = None) -> list[tuple[int, str, str]]:
+                      tables: Optional[list[bool]] = None, with_context: bool = False) -> list[tuple]:
     """Sentences offering material on request, read across line breaks within a paragraph, each with the line
-    of the request phrase and the phrase itself. Only availability claims count: a sentence inside an
-    availability statement, or one in a Methods-like section that names what is shared. Table rows are never
-    read."""
+    of the request phrase and the phrase itself (and, with `with_context`, the whole sentence and the next one, where
+    an archive may be named). Only availability claims count: a sentence inside an availability statement, or one in
+    a Methods-like section that names what is shared. Table rows are never read."""
     sections = sections if sections is not None else [""] * len(lines)
     tables = tables if tables is not None else table_mask(lines)
     in_statement = {n for s in statements or [] for n in range(s.start, s.end + 1)}
@@ -1064,7 +1064,8 @@ def request_sentences(lines: list[str], skip: list[bool], sections: Optional[lis
                 starts.append((len(text), j))
                 text += lines[j].strip() + " "
             pos = 0
-            for sentence in SENTENCE.split(text):
+            sentences = SENTENCE.split(text)
+            for k, sentence in enumerate(sentences):
                 at = text.index(sentence, pos)
                 pos = at + len(sentence)
                 m = REQUEST.search(sentence)
@@ -1073,8 +1074,9 @@ def request_sentences(lines: list[str], skip: list[bool], sections: Optional[lis
                 j = max(j for offset, j in starts if offset <= at + m.start())
                 if j + 1 in in_statement or (SHARES_MATERIAL.search(sentence)
                                               and (not sections[j] or METHODS_TITLE.search(sections[j]))):
-                    out.append((j + 1, _plain(_trim(sentence.strip(), m.start(), len(m.group(0)))),
-                                _plain(m.group(0))))
+                    found = (j + 1, _plain(_trim(sentence.strip(), m.start(), len(m.group(0)))), _plain(m.group(0)))
+                    context = " ".join(x.strip() for x in sentences[k:k + 2])
+                    out.append((*found, _plain(context)) if with_context else found)
             paragraph = []
     return out
 
@@ -2108,11 +2110,14 @@ def findings_for(lines: list[str], skip: list[bool], statements: list[Statement]
                                       "it cannot be shared and how to apply for access."))
     out += _unidentified_archives(statements, lines, identifiers, sections, tables)
     out += _own_data_finding(lines, skip, statements, identifiers, sections, tables)
-    for line_no, sentence, phrase in request_sentences(lines, skip, sections, statements, tables):
+    for line_no, sentence, phrase, context in request_sentences(lines, skip, sections, statements, tables,
+                                                                with_context=True):
         where = {"line": line_no, "excerpt": sentence[:120], "quote": sentence, "span": phrase,
                  "section": sections[line_no - 1]}
-        archive = CONTROLLED_ARCHIVE.search(sentence)
-        if archive and CONTROLLED_ACCESSION.search(sentence):
+        # An archive named in the sentence or the next one ("...granted upon request; the files were downloaded from
+        # the European Genome-phenome Archive") makes the request a controlled-access route.
+        archive = CONTROLLED_ARCHIVE.search(context)
+        if archive and CONTROLLED_ACCESSION.search(context):
             continue  # data under controlled access in an archive, with its accession: a valid data statement
         if archive:
             out.append(Finding(check="controlled-access-accession", severity=Severity.optional, stage=Stage.final,

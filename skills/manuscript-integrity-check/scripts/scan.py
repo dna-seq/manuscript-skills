@@ -1138,6 +1138,25 @@ def _declaration_findings(text_lower: str) -> list[Finding]:
     return out
 
 
+def _under_ai_heading(lines: list[str]) -> set[int]:
+    """The 1-based numbers of the lines under a heading that declares AI use ("Use of AI tools", "Declaration of
+    generative AI", "LLM usage statement"), to the next heading of its level or above."""
+    heads = AI_DISCLOSURE[:2]
+    out: set[int] = set()
+    level = None
+    for i, line in enumerate(lines, 1):
+        m = re.match(r"^(#{1,6})\s", line)
+        if m:
+            if level is not None and len(m.group(1)) <= level:
+                level = None
+            if level is None and any(re.search(p, line.lower()) for p in heads):
+                level = len(m.group(1))
+                continue
+        if level is not None:
+            out.add(i)
+    return out
+
+
 def _ai_use_findings(lines: list[str], text_lower: str, ref_start: Optional[int],
                      revision_markers: bool = False) -> list[Finding]:
     body = lines[: (ref_start or len(lines) + 1) - 1]
@@ -1145,6 +1164,9 @@ def _ai_use_findings(lines: list[str], text_lower: str, ref_start: Optional[int]
                               "The text names an AI tool or a large language model ('{match}').",
                               "If the sentence describes the authors' own use of the tool, check whether the "
                               "chosen journal asks for a statement about that use.")
+    # A sentence under a heading that declares AI use is the statement itself, not a mention that asks for one.
+    declared = _under_ai_heading(body)
+    mentions = [f for f in mentions if not (f.line and f.line in declared)]
     out: list[Finding] = []
     has_disclosure = any(re.search(p, text_lower) for p in AI_DISCLOSURE)
     if (mentions or revision_markers) and not has_disclosure:

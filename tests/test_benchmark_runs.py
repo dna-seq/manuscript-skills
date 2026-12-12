@@ -1480,3 +1480,43 @@ def test_adjudicate_lists_a_referees_specific_ask_that_its_groups_general_text_r
     out = json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))
     sk = next(f for f in out["findings"] if f["id"] == "SK-1")
     assert sk["original_change_my_mind"] == "Run the competitor in its 3D mode."
+
+
+def test_the_ai_use_statement_is_not_asked_about_itself():
+    lines = ["# Paper", "", "## Methods", "", "We segmented cells with Cellpose.", "", "### Use of AI tools", "",
+             "Large language models (ChatGPT) were used to edit the text.", "", "## References", ""]
+    found = scan._ai_use_findings(lines, "\n".join(lines).lower(), None)
+    assert not [f for f in found if "names an AI tool" in f.message]
+    assert scan._under_ai_heading(lines) == {8, 9, 10}
+    lines[6] = "### Acknowledgements"
+    found = scan._ai_use_findings(lines, "\n".join(lines).lower(), None)
+    assert [f for f in found if "names an AI tool" in f.message]
+
+
+def test_an_incremental_effect_is_no_claim_about_other_work():
+    cue = check_findings._prior_work_cue
+    assert cue("No matched single-versus-double comparison estimates the incremental benefit or its uncertainty.") is None
+    assert cue("The incremental value of the score over age alone is not reported.") is None
+    assert cue("The contribution is incremental over existing tools.").group(0).lower() == "incremental"
+    assert cue("This is an incremental contribution.") is not None
+
+
+def test_a_consortium_cited_without_its_article_names_the_work():
+    record = {"title": "Blood collection tube and RNA purification method recommendations",
+              "authors": ["The exRNAQC Consortium", "Anckaert", "Avila Cobos"]}
+    assert check_findings.names_the_work("exRNAQC Consortium (2025)", record)
+    assert not check_findings.names_the_work("Smith et al. (2025)", record)
+
+
+def test_an_archive_named_far_along_the_sentence_or_in_the_next_makes_a_request_controlled_access(tmp_path: Path):
+    long = ("## Methods\n\nAll raw FASTQ files from publicly available datasets were downloaded from the NCBI Sequence "
+            "Read Archive. Access to protected datasets (Decruyenaere and colleagues, two cohorts of plasma samples "
+            "sequenced with the same kit) was granted upon request by corresponding authors; the corresponding FASTQ "
+            "files were downloaded from the European Genome‐phenome Archive (EGA).\n")
+    nxt = ("## Methods\n\nAccess to the protected sequencing data was granted upon request by the corresponding "
+           "authors. The files were then downloaded from dbGaP.\n")
+    for name, text in (("long", long), ("next", nxt)):
+        paper = tmp_path / f"{name}.md"
+        paper.write_text("# T\n\n" + text, encoding="utf-8")
+        checks = {f.check for f in availability.check(paper).findings}
+        assert "controlled-access-accession" in checks and "request-only" not in checks, (name, checks)

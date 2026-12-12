@@ -402,7 +402,11 @@ def _quote_size(quote: str) -> tuple[int, int]:
 # --- the contract -----------------------------------------------------------------------------------------
 
 _PRIOR_WORK_CUE = re.compile(
-    r"\b(?:not (?:novel|new)|lacks? novelty|novelty (?:is|seems) (?:limited|overstated|unclear)|incremental|"
+    r"\b(?:not (?:novel|new)|lacks? novelty|novelty (?:is|seems) (?:limited|overstated|unclear)|"
+    # "incremental" judges the work; "the incremental benefit" of a treatment is an effect size and claims nothing.
+    r"incremental(?!\s+(?:benefits?|gains?|value|effects?|improvements?|changes?|costs?|increases?|decreases?|risks?|"
+    r"validity|accuracy|predictive|prognostic|information|variance|explained|r2|r²|auc|c-statistic|yield|utility|"
+    r"dose|doses|steps?|learning|training|updates?))|"
     r"(?:already|previously) (?:been )?(?:shown|done|published|reported|described|proposed|developed|available)|"
     r"prior (?:work|art|tools?|methods?|studies|study)|existing (?:tools?|methods?|work|approaches|software|"
     r"predictors?|scores?|resources?|databases?)|has been (?:done|shown|published|reported)|"
@@ -1620,11 +1624,15 @@ def _fold(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", text))
 
 
+_GROUP_SMALL_WORDS = {"the", "of", "and", "for", "on", "in", "de", "la", "le", "et"}
+
+
 def names_the_work(citation: str, record: dict[str, Any]) -> bool:
     """Does the citation name the work the identifier resolved to: one of its first three authors' family names, or
     three of its title's longer words?"""
     words = _fold(citation)
-    authors = [_fold(a) for a in (record.get("authors") or [])[:3] if a]
+    # A group author ("The exRNAQC Consortium") is named without its small words ("exRNAQC Consortium (2025)").
+    authors = [_fold(a) - _GROUP_SMALL_WORDS for a in (record.get("authors") or [])[:3] if a]
     if any(a and a <= words for a in authors):
         return True
     title = {w for w in _fold(record.get("title") or "") if len(w) > 3}
