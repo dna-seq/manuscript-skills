@@ -1618,3 +1618,8 @@ def test_adjudicate_items_beside_decisions_a_group_of_the_same_findings_and_the_
     assert result.exit_code == 1
     assert "PR-2 merges FP-9, which the findings file does not have" in result.output
     assert "SK-1 is merged by two items, PR-1 and PR-2" in result.output
+
+
+def test_an_items_severity_in_the_finding_scale_maps_to_the_adjudication_scale():
+    # output-format.md maps the adjudication's severities to the findings' scale; an item may carry either.
+    assert workspaces.ITEM_SEVERITY["unknown"] == "uncertain" and workspaces.ITEM_SEVERITY["info"] == "optional"

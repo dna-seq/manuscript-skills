@@ -1039,7 +1039,7 @@ def replaced_asks(findings: list[dict]) -> list[str]:
 GROUP_FIELDS = ("severity", "triage", "stage", "route", "hand_to", "placement", "cost")
 # A report item's severity (stage-findings.md) in the adjudicated findings' terms (check_findings.py).
 ITEM_SEVERITY = {"blocker": "blocker", "major": "major", "minor": "optional", "info": "optional",
-                 "optional": "optional", "uncertain": "uncertain"}
+                 "optional": "optional", "uncertain": "uncertain", "unknown": "uncertain"}
 def item_groups(items: list[Any], given: dict[str, Any], findings: dict[str, dict]
                 ) -> tuple[dict[str, Any], dict[str, str], list[str]]:
     """The report's items (the stage_findings.py items file: each root cause with `merges`) as decision groups: one
