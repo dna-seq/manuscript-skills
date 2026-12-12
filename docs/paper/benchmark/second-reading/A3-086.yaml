@@ -1,0 +1,344 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node gpu: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: factors (Data preprocessing): "Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.".
+    # quote: permitting end-to-end GPU inference
+    claim: "Penumbria formulates segmentation as a regression problem on distances to cell boundaries, supporting instance reconstruction without shape priors and permitting end-to-end GPU inference."
+    undermined_by: "However, because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result"
+    answered: null
+    change: "Say in the Abstract that the reported accuracy uses morphological-reconstruction seeding and that the end-to-end GPU variant is an auxiliary option with dataset-dependent accuracy."
+  AM-2:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node grid: Every line of evidence for this root claim passes through coherent; if it falls, the claim has none. It rests on: coherent (Discussion): "Secondly, we could extend the concept of capsule networks [[42]] from Gestalt-like perceptual hierarchy concordance to a geometric context, where recursively [...]".
+    # quote: a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence between them such that a detection is only confident where concordance holds across scales simultaneously
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node uses: Every line of evidence for this root claim passes through versatile; if it falls, the claim has none. It rests on: versatile (Discussion): "This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape [...]".
+    # quote: Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization
+    claim: "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization."
+    undermined_by: "Among these datasets, two were provided by [[12]]: Platynereis-Nuclei-CBG and Mouse-Skull-Nuclei-CBG. Furthermore, we benchmarked our model on the Parhyale-Nuclei-IGFL dataset"
+    answered: null
+    change: "Drop or hedge the membrane-dynamics and protein-localization claim, since no such analysis was done and three of the four benchmarks segment nuclei."
+  AM-4:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node uses: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: curve (Design choices for Penumbria): "Mean average precision as a function of IoU threshold for Penumbria, StarDist-3D, Cellpose-SAM, and zero-shot Cellpose-SAM across all four benchmark datasets."; lowStats (Discussion): "high scores at lower IoU thresholds."; mouseFlat (Consistent performance gains across datasets and IoU thresholds): "with minimal decline across the 0.1-0.6 IoU range."; and 8 more.
+    # quote: Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # A headline claim has no evidence of the paper's own beneath it (major)
+    # Argument map, unsupported, node easy: No path of support leads from this root claim to the paper's own evidence.
+    # quote: on which Penumbria can be easily and quickly trained
+    claim: "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes, on which Penumbria can be easily and quickly trained."
+    undermined_by: "Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations"
+    answered: null
+    change: "Report training time and hardware for the zebrafish dataset, or remove 'easily and quickly'."
+  AM-6:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node relevant: Every line of evidence for this root claim passes through versatile; if it falls, the claim has none. It rests on: versatile (Discussion): "This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape [...]".
+    # quote: It is thus particularly relevant in areas of biomedicine where training data are available, and high morphological fidelity is critical
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # A novelty claim cites no closest prior work (minor)
+    # Argument map, novel-without-search, node parFirst: A novelty claim with no citation of the closest prior work under it.
+    # quote: To our knowledge, this is the first method to match StarDist-3D on Parhyale
+    claim: "To our knowledge, this is the first method to match StarDist-3D on Parhyale"
+    undermined_by: "To evaluate Penumbria, we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]]."
+    answered: null
+    change: "Remove the priority claim or support it with published results of other methods on Parhyale."
+  AM-8:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node tuning: The claim compares finetuned Cellpose-SAM, Penumbria, but no evidence under it measured Penumbria. It rests on: replicate (Consistent performance gains across datasets and IoU thresholds): "We replicated this failure on multiple machines."; texture (Consistent performance gains across datasets and IoU thresholds): "with the model latching onto background texture and generating many false positives across multiple configurations.".
+    # quote: Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations
+    claim: "Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three"
+    undermined_by: "We therefore report Cellpose-SAM zero-shot performance."
+    answered: null
+    change: "Show the finetuned Cellpose-SAM results and settings that failed, and state in the Abstract and Table 2 that on Platy-CBG Penumbria was compared with an untrained Cellpose-SAM."
+  AM-9:
+    # 4 causal claims under one headline claim rest on observation only (minor)
+    # Argument map, causal-from-observation, nodes explain, resolution, sampling, split under advantage ("Penumbria demonstrates that a natively 3D approach with minimal shape priors and morphologically adaptive [...]"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: explain (Discussion): "We observe that these performance differences are tied to the underlying architectures of each method."; resolution (Discussion): "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is [...]"; sampli
+    # quote: We observe that these performance differences are tied to the underlying architectures of each method
+    claim: "We observe that these performance differences are tied to the underlying architectures of each method."
+    undermined_by: "The baseline methods were trained with their recommended settings (supplementary Material)."
+    answered: null
+    change: "Present the architectural explanations as hypotheses or test them (e.g. StarDist-3D without downsampling, equal postprocessing tuning for all methods), since only Penumbria's postprocessing was tuned with Optuna."
+  AM-10:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node vit: This claim carries axial, but nothing in the paper supports it in turn.
+    # quote: Additionally, while 2D Cellpose can use Vision Transformers (ViT), the cubic scaling of sequence length in 3D makes a natively higher-dimensional extension computationally infeasible for now
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-11:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node eccentric: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: radial (Introduction): "StarDist-3D represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to [...]".
+    # quote: This effect becomes even more pronounced when cells have eccentric or non-convex shapes, as the star-convex assumption no longer holds
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-12:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node smooth: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: factors (Data preprocessing): "Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.".
+    # quote: Continuous image regression represents a smooth optimization target for neural networks while allowing greyscale morphological operations to facilitate iterative region growing under local connectivity constraints
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node discrete: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: factors (Data preprocessing): "Upsampling factors in z were matched to the nearest integer of the anisotropy factor for each dataset, for example, 7 for Parhyale and 5 for Platy-CBG.".
+    # quote: By framing the segmentation task as a regression of re-scaled Euclidean distance transforms (EDT), we avoided many of the discretization issues found in standard segmentation methods
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-14:
+    # 3 steps under one headline claim carry others with nothing beneath (minor)
+    # Argument map, unsupported-intermediate, nodes patch, seq, skip under arch ("A U-Net-based architecture with xLSTM bottleneck blocks and patch embeddings enables multi-scale feature extraction [...]"): This claim carries arch, context, but nothing in the paper supports it in turn. The claims: patch (Core Architecture): "the network generates patch embeddings with various convolutional kernel sizes"; seq (Design choices for Penumbria): "At the bottleneck, the xLSTM processes the heavily compressed feature volume sequentially and bidirectionally, before [...]"; skip (Core Architecture): "This is 
+    # quote: the network generates patch embeddings with various convolutional kernel sizes
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-15:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node platform: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: linux (Core Architecture): "Linux-based environments such as Segmamba [[32]]".
+    # quote: Furthermore, it is not confined to Linux-based environments such as Segmamba [[32]], an important consideration given that biologists often work with Windows machines
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-16:
+    # 5 steps under one headline claim carry others with nothing beneath (minor)
+    # Argument map, unsupported-intermediate, nodes threshold, input, diagram, config, oneChange under title ("Penumbria: Advanced 3D cell segmentation for biomedical imaging"): This claim carries optimal, but nothing in the paper supports it in turn. The claims: threshold (Design choices for Penumbria): "FRN, by contrast, can normalize feature scales while keeping brightness cues intact and avoiding bias drift via [...]"; input (Design choices for Penumbria): "The input, an image cube with a sidelength of 128 and 1 color channel in this example, is first passed to the Zernike [...]"; diagram (Desig
+    # quote: FRN, by contrast, can normalize feature scales while keeping brightness cues intact and avoiding bias drift via threshold linear units
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-17:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node drop: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: dc (Adaptive Optical Preprocessing): "The DC component is always preserved to maintain stable global intensity scales, following established regularization techniques [[46], [47]].".
+    # quote: During training, we randomly mask individual frequency components with probability p
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-18:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node modes: This claim carries choice, but nothing in the paper supports it in turn.
+    # quote: These low-order, primarily rotationally symmetric modes represent consistent distortions, such as defocus and spherical aberration
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-19:
+    # A claim's only evidence is first given in the Discussion (minor)
+    # Argument map, discussion-only, node noise: The only evidence for this claim is first stated in the Discussion. It rests on: noiseTest (Discussion): "including j=24 can introduce artificial ringing artifacts in the background.".
+    # quote: higher-order polynomials tend to pick up on stochastic noise
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-20:
+    # A general claim rests on evidence from one system (minor)
+    # Argument map, general-from-one-system, node stable: A general claim whose evidence comes from one system (four 3d benchmark datasets). It rests on: zTable (Adaptive Optical Preprocessing): "Evaluation of stability and performance of the Zernike phase layer with moments j∈{3,4,12} compared to the baseline architecture.".
+    # quote: The layer also generally stabilizes performance across data folds
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-21:
+    # 6 steps under one headline claim carry others with nothing beneath (minor)
+    # Argument map, unsupported-intermediate, nodes stride, fusion, agreement, imprint, hintRate, regular under grid ("a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence [...]"): This claim carries bank, large, but nothing in the paper supports it in turn. The claims: stride (Scaled Grid GeoCaps Layer): "These scales use increasing strides for coarser grid sampling and increasing dilation rates to expand the effective [...]"; fusion (Adaptive Optical Preprocessing): "Subsequently, feature maps are projected to the lowest resolution
+    # quote: These scales use increasing strides for coarser grid sampling and increasing dilation rates to expand the effective receptive field
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-22:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node remedy: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: mouseBoost (Scaled Grid GeoCaps Layer): "we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset"; others (Scaled Grid GeoCaps Layer): "results for all other datasets remained within a noise margin of 0.5%.".
+    # quote: As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-23:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node stop: This claim carries fit, but nothing in the paper supports it in turn.
+    # quote: Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-24:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node feather: This claim carries tiles, but nothing in the paper supports it in turn.
+    # quote: Furthermore, we employ Euclidean-distance-weighted feathering to prevent intensity jumps and ensure a seamless transition between tiles
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-25:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node step: This claim carries tiles, but nothing in the paper supports it in turn.
+    # quote: A sliding-window step size of half the predicted cube works best
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-26:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node reflect: This claim carries tiles, but nothing in the paper supports it in turn.
+    # quote: Images are padded to a shape that is divisible by this tiling, using reflective padding to enhance realism
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-27:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node resize: This claim carries tune, but nothing in the paper supports it in turn.
+    # quote: Before performing Optuna tuning on morphological postprocessing parameters for watershed seeding, the predicted heatmaps are resampled to their original resolution using bicubic interpolation
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-28:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node equal: This claim carries most, but nothing in the paper supports it in turn.
+    # quote: We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against
+    claim: "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against."
+    undermined_by: "postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations"
+    answered: null
+    change: "State plainly that test images are disjoint from the validation images used for early stopping and Optuna tuning, since the sentence can be read as validating and testing on the same folds."
+  AM-29:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node largeView: This claim carries boundary, but nothing in the paper supports it in turn.
+    # quote: Parhyale and Mouse Skull include an axial view for better inspection
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-30:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node crop: This claim carries rescale, but nothing in the paper supports it in turn.
+    # quote: We use the following bicubic upsampling factors and image crop sizes for the datasets Parhyale, Platy-CBG, Mouse Skull, and Zebrafish confocal, respectively: [[7], [1], [1]]: [128, 128, 128], [[5], [1], [1]]: [128, 128, 128], [[1], [1], [1]]: [128, 128, 128], [[1], [1], [1]]: [64, 64, 64]
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-31:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node standardize: This claim carries distortion, but nothing in the paper supports it in turn.
+    # quote: Secondly, we develop a Global Zernike Layer situated at the input stage to account for optical variability across different microscopes
+    claim: "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain"
+    undermined_by: "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale."
+    answered: null
+    change: "Show that the learned phase mask corrects a known aberration (e.g. on synthetically aberrated volumes) or describe it as a learned frequency-domain filter with small gains, giving run-to-run variability for those gains."
+  AM-32:
+    # 3 measurements under one headline claim are reported but never shown (minor)
+    # Argument map, not-shown, nodes texture, replicate, hardware under peak ("achieving up to a 38% improvement in mean average precision over the second-best method."): The paper reports this measurement but shows no figure, table or number for it. The claims: texture (Consistent performance gains across datasets and IoU thresholds): "with the model latching onto background texture and generating many false positives across multiple configurations."; replicate (Consistent performance gains across datasets and IoU thresholds): "We replicated this failure on multiple machines."; hardware (Training a
+    # quote: with the model latching onto background texture and generating many false positives across multiple configurations
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-33:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node bias: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: We also employ a specific sampling strategy, as we observe that random sampling without regard to cell density or illumination variability biases the training distribution towards unrepresentative samples, a common shortcoming of many existing segmentation pipelines
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-34:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node ablateSeed: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: a comprehensive ablation study comparing performance with and without morphological reconstruction is provided in the Supplementary Material
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-35:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node internal: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]]
+    claim: "our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d"
+    undermined_by: "our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d"
+    answered: null
+    change: "Report the backbone comparison (U-vixLSTM vs U-Net and Segformer3d per dataset) or remove the claim."
+  AM-36:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node frnObs: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence
+    claim: "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence."
+    undermined_by: "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence."
+    answered: null
+    change: "Report the FRN versus BatchNorm ablation with false-positive counts and a test, or drop 'significantly'."
+  AM-37:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node noiseTest: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: including j=24 can introduce artificial ringing artifacts in the background
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-38:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node optimalTest: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy
+    claim: "We found that optimizing only the coefficients for indices j∈{3,4,12}, representing longitudinal shift, defocus, and primary spherical aberration, produced the most consistent improvements in segmentation accuracy."
+    undermined_by: "Evaluation of stability and performance of the Zernike phase layer with moments j∈{3,4,12} compared to the baseline architecture."
+    answered: null
+    change: "Show the comparison with other moment sets (including j=24 and its ringing artifacts) that led to choosing j∈{3,4,12}."
+  AM-39:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node large: The paper states this against the claim and does not answer it: noTable (Scaled Grid GeoCaps Layer): "While we do not provide a formal improvement table for this tuning".
+    # quote: Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s effective receptive field (Online Methods)
+    claim: "Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s effective receptive field (Online Methods)."
+    undermined_by: "While we do not provide a formal improvement table for this tuning, we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%."
+    answered: null
+    change: "Provide the SGG ablation table (with and without the layer and the distillation, per dataset, over runs) that the Discussion relies on."
+  AM-40:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node remedy: The paper states this against the claim and does not answer it: noTable (Scaled Grid GeoCaps Layer): "While we do not provide a formal improvement table for this tuning".
+    # quote: As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier
+    claim: "The layer also generally stabilizes performance across data folds, except for the Mouse Skull dataset. As discussed in the following section, the Scaled GeoCaps (SGG) layer specifically addresses this outlier."
+    undermined_by: "While we do not provide a formal improvement table for this tuning"
+    answered: null
+    change: "Show fold-to-fold variability on Mouse Skull with and without the SGG layer, since the only evidence given is an untabulated mean gain, not stability across folds."
+  AM-41:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node available: 'annotated zebrafish volumes' is given as seven volumes (data, volumes, releaseCount) and as 6 volumes (available), which differ by more than rounding. It rests on: data (Data preprocessing): "our own dataset of seven labeled image cubes"; releaseCount (Abstract): "a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes"; volumes (Data preprocessing): "seven labeled image cubes from zebrafish neurons".
+    # quote: 6 annotated images of confocal h2bgcamp neurons in zebrafish
+    claim: "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes"
+    undermined_by: "6 annotated images of confocal h2bgcamp neurons in zebrafish."
+    answered: null
+    change: "Reconcile the number of zebrafish volumes (seven in the Abstract and Methods, six in Data availability) and name where the data are deposited."
+  AM-42:
+    # A statement the paper ties to no claim (info)
+    # Argument map, unlinked, node clip: The paper states this but the map ties it to no claim.
+    # quote: All large images from which object crops are sampled are clipped between the 1st and 99.9th percentiles, then normalized to the [0, 1] range
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null

@@ -1,0 +1,112 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node C9: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: A3 (Introduction): "To the best of our knowledge, no study has focused specifically on children's understanding of a range of complex structures".
+    # quote: This is the first study to report on a large sample of English
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A novelty claim cites no closest prior work (minor)
+    # Argument map, novel-without-search, node C9: A novelty claim with no citation of the closest prior work under it.
+    # quote: This is the first study to report on a large sample of English
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node C13: Every line of evidence for this root claim passes through C11; if it falls, the claim has none. It rests on: C11 (Conclusion): "This is further supported by the fact that the lower performance of boys (versus girls) and children living in social disadvantage (versus those who were more [...]".
+    # quote: the dataset provides a guide for clinicians regarding when they might expect differences
+    claim: "the dataset provides a guide for clinicians regarding when they might expect differences between boys’ and girls’ understanding of complex sentences to resolve, as well as an approximate age at which children living in social disadvantage perform comparably to their more affluent peers"
+    undermined_by: "while there was no significant interaction between age and SES at a 95% confidence level"
+    answered: null
+    change: "Base the clinical guidance on age-specific tests of the sex and SES gaps, or say that the age at which the SES gap closes was not established at the paper's own 95% threshold."
+  AM-4:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node C14: Every line of evidence for this root claim passes through C12; if it falls, the claim has none. It rests on: C12 (Abstract): "This study furnishes a reference dataset of the growth in typically developing children's understanding of complex sentences".
+    # quote: This information can be used by clinicians to identify gaps in understanding
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node C15: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: CT11 (Discussion): "which account for the majority of multi".
+    # quote: those included account for the majority of multi
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node C16: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: A2 (Measures): "In this regard, the memory load is similar to that required when processing language in everyday discourse."; CT10 (Measures): "which significantly increases the cognitive load of the task".
+    # quote: has been designed to reflect how children process language in everyday interactions
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node C31: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E21 (Results): "an interaction between sex and SES [F(1 1728) = 4.0858".
+    # quote: it is not surprising that they show a slower rate of complex syntactic development up to around 7 years
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-8:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node C41: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E26 (Results): "Total CC with ‘thinks’ Items Correct | 67.5%"; E27 (Results): "we see an upward trajectory from 5 to 8 years, at which point these constructions are still not mastered".
+    # quote: Consequently, children have not achieved full mastery of think clauses until 9 years and beyond
+    claim: "Consequently, children have not achieved full mastery of think clauses until 9 years and beyond."
+    undermined_by: "The differential between children's understanding of the mental verbs think versus know may be reflective of how these verbs are used semantically in the linguistic input."
+    answered: null
+    change: "Replace 'Consequently' with a hedged statement and say that think clauses were not mastered by 8;11, the oldest age tested, instead of asserting 9 years and beyond."
+  AM-9:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node C33: The paper states this against the claim: K5 (Results): "while there was no significant interaction between age and SES at a 95% confidence level"; its only answer reads the result at a looser threshold than its own: E23 (Results): "the interaction was significant at a 90% confidence level".
+    # quote: was no longer observed in children after 7 years of age
+    claim: "Figure 1c shows how the lower performance in children from low socio-economic areas was no longer observed in children after 7 years of age."
+    undermined_by: "while there was no significant interaction between age and SES at a 95% confidence level [F(5 1728) = 2.0701, p = 0.066], the interaction was significant at a 90% confidence level"
+    answered: null
+    change: "Report the age-by-SES interaction as not significant at the chosen 95% level and either test the SES gap per age bin or withdraw the claim that it closes after 7 years (Abstract, Discussion and Conclusion included)."
+  AM-10:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node C38: The paper states this against the claim and does not answer it: K7 (Discussion): "Our contradictory findings may be accounted for by task differences.".
+    # quote: Our data also contradict the premise that by assessing children between 5 and 6
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-11:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node C18: 'main sample low ses share' is given as 11.6 % (C18) and as 13.50 % (E1), which differ by more than rounding. It rests on: E1 (Methods): "226 | 37.67 | 81 | 13.50".
+    # quote: using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location
+    claim: "This sample was subsequently reduced to 600 (i.e., 100 children per age bin), using random stratified exclusion, to accurately reflect the Irish population in terms of SES, sex and geographic location, based on the most recent figures available from the Central Statistics Office 2016 census (i.e., 49.66% male, 50.34% female, 31.4% rural, 11.6% low SES)"
+    undermined_by: "Total (n = 600) | | 303 | 50.50 | 297 | 49.50 | 413 | 68.83 | 187 | 31.17 | 62 | 10.33 | 231 | 38.50 | 226 | 37.67 | 81 | 13.50"
+    answered: null
+    change: "Explain which Table 1 SES categories correspond to the census '11.6% low SES' and why the final sample has 13.5% disadvantaged, or correct the claim that stratification matched the census on SES."
+  AM-12:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node E2: 'test-retest sample size' is given as 122 (E2) and as 129 (E7), which differ by more than rounding. It rests on: E7 (Results): "(total *n* = 129)".
+    # quote: Total (*n* = 122) 5;01
+    claim: "a sample for whom we could ascertain test-retest reliability (n = 122)"
+    undermined_by: "5;0 (n = 13), 5;6 (n = 14), 6;0 (n = 14), 6;6 (n = 15), 7;0 (n = 48), 8;0 (n = 25) (total n = 129)"
+    answered: null
+    change: "Reconcile the test-retest sample size (122 in the Abstract and Table 1, 129 in the Results) and say which children entered the analysis."
+  AM-13:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node E10: 'tecs-e/trog-2 sample size' is given as 131 (E3) and as 129 (E10), which differ by more than rounding. It rests on: E3 (Abstract): "(*n* = 131) and a main normative sample".
+    # quote: across all age bins (*n* = 129)
+    claim: "a sample to explore concurrent validity, using the Test for the Reception of Grammar (TROG-2) (n = 131)"
+    undermined_by: "their performance on the TROG-2 (using standard scores for both measures), across all age bins (n = 129)"
+    answered: null
+    change: "Reconcile the TECS-E/TROG-2 sample size (131 in the Abstract and Table 1, 129 in the Results) and say why any children were left out of the correlation."

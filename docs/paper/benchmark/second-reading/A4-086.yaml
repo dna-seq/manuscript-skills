@@ -1,0 +1,160 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node title: Every line of evidence for this root claim passes through bench; if it falls, the claim has none. It rests on: bench (Abstract): "Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies".
+    # quote: Systematic cross-study assessment of RNA-Seq experimental workflows for plasma cell-free transcriptome profiling
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node noise: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness [...]"; centerCell (Results): "For instance, distinct sample clusters in the Chen ([Fig. 4B](#fig4)) and Flomics ([Supplementary fig. 6A](#supp4)) datasets were strongly associated with [...]"; codingCalc (Methods): "NP80 (number of genes accounting for 80% of protein-coding read
+    # quote: Remarkably, this technical noise is so profound that variation within plasma cfRNA samples exceeds that found across a wide range of human tissues
+    claim: "Remarkably, this technical noise is so profound that variation within plasma cfRNA samples exceeds that found across a wide range of human tissues."
+    undermined_by: "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues sampled from 4 individuals in ENCODE samples ([Fig. 5A](#fig5))."
+    answered: null
+    change: "Quantify the comparison on the gDNA-free subset (e.g. dispersion in a shared PCA or correlation distances) instead of reading it off Fig. 5A, and say that the cfRNA set spans many studies, protocols and phenotypes while the tissues come from one protocol and 4 individuals."
+  AM-3:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node risk: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: both (Results): "both cohorts included non-cancer and cancer phenotypes"; more (Results): "Similar observations apply to the Moufarrej study, which shows differences in microbial fractions between the Site 1 (8.6%) and Site 2 (2.4%) batches (p = [...]"; otherV (Results): "Other confounding factors included read length (Block and Roskams-Hieter, score = 0.4) and centrifugation protocol (Ibarra (plasma), score = 1.0), which were [...]"; and 2 more.
+    # quote: critical pre-analytical factors are often confounded with patient phenotypes, jeopardizing the validity of biomarker discovery efforts
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # A headline claim has no evidence of the paper's own beneath it (major)
+    # Argument map, unsupported, node clinical: No path of support leads from this root claim to the paper's own evidence.
+    # quote: Implementing such standardization in clinical practice, however, remains a primary challenge
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # A headline claim has no evidence of the paper's own beneath it (major)
+    # Argument map, unsupported, node logistics: No path of support leads from this root claim to the paper's own evidence.
+    # quote: Logistical constraints often make it difficult to homogenize procedures between healthy and disease cohorts, which can perpetuate the confounding variables identified in our analysis
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # 4 causal claims under one headline claim rest on observation only (minor)
+    # Argument map, causal-from-observation, nodes oligo, suscept, spinEffect, humanbias under bench ("Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: oligo (Results): "For WRO, oligo-dT priming is genuinely RNA-selective: only polyadenylated molecules are reverse-transcribed, excluding [...]"; suscept (Discussion): "We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to [...]"; spinEffect (Results): "Similar
+    # quote: For WRO, oligo-dT priming is genuinely RNA-selective: only polyadenylated molecules are reverse-transcribed, excluding gDNA at the priming step
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # 9 causal claims under one headline claim rest on observation only (minor)
+    # Argument map, causal-from-observation, nodes digest, biotypes, random, dominance, false, require, randomize, dnase, deplete under guide ("provides evidence-based guidelines to improve experimental design"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: digest (Results): "The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic [...]"; biotypes (Results): "This analysis revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology [...]"; random (Results)
+    # quote: The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic property of the exome capture chemistry
+    claim: "The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic property of the exome capture chemistry."
+    undermined_by: "Toden et al. do not explicitly mention this step, but given the shared lab origin (namely, Molecular Stethoscope Inc.) and near-identical extraction protocol across all three studies, we consider it likely that this study used the same DNAse-based experimental workflow."
+    answered: null
+    change: "Present the attribution as an inference: no EB dataset without DNase exists here to separate DNase from capture, so soften the recommendation that DNase rather than enrichment chemistry is 'the determinant'."
+  AM-8:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node compareMetrics: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: definition (Results): "A higher NG80 value indicates greater LD, reflecting a more even capture of the cfRNA profile without domination by a few highly abundant transcripts.".
+    # quote: NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually intuitive representation of transcriptomic complexity
+    claim: "NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually intuitive representation of transcriptomic complexity."
+    undermined_by: "and Gini index (R=-1, [Supplementary fig. 4B](#supp4))"
+    answered: null
+    change: "Drop 'mathematically bounded' as an advantage (the Gini index is bounded too) and explain the R = -1 with Gini, which suggests NG80 carries the same information."
+  AM-9:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node driver: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness [...]"; codingCalc (Methods): "NP80 (number of genes accounting for 80% of protein-coding reads) values were calculated using the same procedure, after pre-filtering the raw counts matrix to [...]"; dirty (Results): "In contrast, gDNA-contaminated datasets (Block, Sun) displayed
+    # quote: library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library preparation strategy
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # A general claim rests on evidence from one system (minor)
+    # Argument map, general-from-one-system, node blood: A general claim whose evidence comes from one system (gdna-free cfrna). It rests on: six (Results): "These six MCTs contributed, on average, 69.28% of the cell-free transcriptome"; two (Results): "erythrocytes and platelets being the two most abundant cell types across all samples (56.62 +/- 16.89%, average fraction +/- SD)"; union (Methods): "This global MCT list consisted of platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils, and was kept for further analysis.".
+    # quote: Across all studies, the cfRNA landscape was dominated by only six major cell types (MCTs, see Methods) (platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils), all of them hematopoietic, consistent with previous findings^[5],[39
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-11:
+    # A strongly worded claim rests on hedged findings (minor)
+    # Argument map, stronger-than-support, node stable: Strongly worded, while every claim supporting it is hedged. It rests on: cross (Results): "suggesting that microbial reads do not cross-map to the human genome to skew human gene abundance profiles".
+    # quote: confirming that microbial sequences do not skew human gene quantification
+    claim: "confirming that microbial sequences do not skew human gene quantification"
+    undermined_by: "However, this stability is lost in samples with an average effective fragment length (EFL, defined in [Supplementary fig. 1B](#supp4)) below 100 bp (median r=0.61)"
+    answered: null
+    change: "Test the mis-assignment explanation (e.g. whether reads removed from short-EFL samples align to the human genome) or limit the conclusion to samples with EFL of at least 100 bp."
+  AM-12:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node insilico: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: discard (Results): "This approach not only leads to a considerable loss of sequence data, but also systematically discards all genuine single-exon genes from downstream analyses."; previous (Results): "a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^".
+    # quote: The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^, is often impractical
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node tailproblem: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: frag (Introduction): "A primary hurdle is the biochemical instability of RNA in solution, which leads to exceedingly low concentrations of cfRNA in plasma, combined with high levels [...]"; poly (Results): "only polyadenylated molecules are reverse-transcribed".
+    # quote: This latter approach is generally considered unsuitable for cfRNA, as the high degree of RNA degradation means most fragments lack the polyA tail required by this technique
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-14:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node retro: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: agree (Results): "Finally, alternative proxies for gDNA contamination, such as the fraction of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness [...]"; cleanlist (Results): "The studies meeting these criteria (at both the dataset and batch level) were Chalasani, Chen, Decruyenaere, Flomics, Ibarra, Moufarrej, Reggiardo [...]"; wei (Results): "cfDNA samples from the Wei study consistently exhibited near-zero FSR (0.08 +/-
+    # quote: retrospectively, by applying computational data quality filters
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-15:
+    # 3 claims under one headline claim face points the paper leaves unanswered (minor)
+    # Argument map, unanswered-attack, nodes path, retro, only under path ("By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible [...]"): The paper states this against the claim and does not answer it: clinical (Discussion): "Implementing such standardization in clinical practice, however, remains a primary challenge.". The claims: path (Abstract): "By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible [...]"; retro (Discussion): "retrospectively, by applying computational
+    # quote: By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible cfRNA research
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-16:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node conf: The paper states this against the claim and does not answer it: missing (Results): "Importantly, assessing the full impact of these variables was hindered by the lack of metadata reporting.".
+    # quote: we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-17:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node contam: The paper states this against the claim and does not answer it: relative (Results): "artificially inflating the relative abundance of more stable contaminants like human gDNA and microbial sequences".
+    # quote: This disparity strongly suggests varying contamination levels during experimental procedures
+    claim: "This disparity strongly suggests varying contamination levels during experimental procedures"
+    undermined_by: "The loss of endogenous RNA fragments would introduce a compositional bias, artificially inflating the relative abundance of more stable contaminants like human gDNA and microbial sequences."
+    answered: null
+    change: "Reconcile the two explanations given for the pilot cohort (more contamination during processing versus degradation inflating the relative share of contaminants), or present both as possibilities."
+  AM-18:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node zbatch: The paper states this against the claim and does not answer it: bio (Results): "we cannot conclusively rule out a genuine biological signal without orthogonal validation".
+    # quote: the magnitude of this difference in platelet RNA representation raises the strong possibility of a technical batch effect
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-19:
+    # Stated parts do not add up to their stated total (major)
+    # Argument map, arithmetic, node pca: 'pca combined' is given as 68.35 %, but its parts 42.89 % + 22.46 % add up to 65.35. It rests on: p1 (Results): "42.89% for PC1"; p2 (Results): "and 22.46% for PC2".
+    # quote: PCA revealed that the first two components (PC) captured 68.35% of the total variation
+    claim: "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2"
+    undermined_by: "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2"
+    answered: null
+    change: "Correct the total (42.89% + 22.46% = 65.35%) or the component values."

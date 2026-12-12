@@ -1,0 +1,21 @@
+paper: A4-086
+labels:
+  AM-1: {label: noise, why: "A title supported by the whole analysis; single-support is not a flaw here."}
+  AM-2: {label: right, why: "The headline that cfRNA variation exceeds that across tissues rests on a visual PCA impression, with ENCODE tissues projected onto axes driven by cfRNA technical factors; it is not quantified."}
+  AM-3: {label: noise, why: "The confounding is measured directly with Cramér's V (Fig. 1C); it is a descriptive finding, not a causal inference."}
+  AM-4: {label: noise, why: "A practical remark in the Discussion."}
+  AM-5: {label: noise, why: "A practical remark in the Discussion."}
+  AM-6: {label: noise, why: "Textbook mechanism of oligo-dT priming."}
+  AM-7: {label: right, why: "The low gDNA in EB is 'therefore attributable' to DNase, yet one of the three studies never reports DNase, and no EB data without DNase are compared."}
+  AM-8: {label: noise, why: "NG80 is bounded by definition; the remark is a defensible choice of metric."}
+  AM-9: {label: noise, why: "The paper shows gDNA contamination inflating NG80 and protocol-dependent biotype profiles."}
+  AM-10: {label: noise, why: "Deconvolution on gDNA-free datasets is the right scope, and the finding agrees with cited work."}
+  AM-11: {label: noise, why: "It rests on a direct benchmark (median r = 0.96, independent of microbial fraction); the short-fragment drop is explained as filtering misassignment."}
+  AM-12: {label: noise, why: "It is argued with reasons (data loss, single-exon genes discarded)."}
+  AM-13: {label: noise, why: "Background on oligo-dT and degraded RNA."}
+  AM-14: {label: noise, why: "Hedged 'to a much lower extent', which matches the failed regression attempt."}
+  AM-15: {label: noise, why: "That implementation is hard does not undercut offering guidelines."}
+  AM-16: {label: noise, why: "The confounding is shown where metadata exist; the paper notes the metadata gaps itself."}
+  AM-17: {label: noise, why: "Both explanations are technical, and the paper raises the degradation hypothesis itself."}
+  AM-18: {label: noise, why: "The paper hedges properly and states the alternative."}
+  AM-19: {label: right, why: "42.89% + 22.46% = 65.35%, not the stated 68.35%."}

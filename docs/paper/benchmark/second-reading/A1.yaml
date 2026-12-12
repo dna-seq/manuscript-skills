@@ -1,0 +1,192 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node B0: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: N10 (Introduction): "Aging is a universal biological process and is among the greatest risk factors for chronic disease".
+    # quote: Aging is a universal biological process driven by conserved genetic networks
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node B1: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: N11 (Introduction): "effectively doubled lifespan"; N12 (Introduction): "have also reported lifespan extension in mutants with interruptions along the IIS pathway"; N13 (Introduction): "have been identified in families with exceptional longevity".
+    # quote: inhibiting its activity has long been established as a primary mechanism to extend lifespan across diverse species
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node B2: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: N14 (Introduction): "significant longevity benefits were only achieved in one sex"; S1 (Introduction): "Worm studies largely employ hermaphrodites, leaving the impact of sex unstudied.".
+    # quote: our understanding of this pathway’s limits has been constrained by a historical focus on hermaphroditic models
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node A4: The claim compares male daf-2, hermaphrodite daf-2, but no evidence under it measured hermaphrodite daf-2. It rests on: E20 (Results): "Male *daf-2* mutants were observed to be more optically opaque than male WTs during adulthood."; E21 (Results): "male *daf-2* mutants were significantly longer than male WTs at day 14 of adulthood"; E22 (Results): "at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO"; and 1 more.
+    # quote: it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth
+    claim: "it fuels a male-specific metabolic reprogramming that uncouples aging from stunted growth"
+    undermined_by: "The loss of DAF-2 function has previously been associated with increased lipid accumulation"
+    answered: null
+    change: "Either measure body length and ORO staining in daf-2 and WT hermaphrodites alongside the males, or drop \"male-specific\" from the Abstract, since lipids and length were compared only between daf-2 and WT males."
+  AM-5:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node A5: Every line of evidence for this root claim passes through D12; if it falls, the claim has none. It rests on: D12 (Discussion): "The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our [...]".
+    # quote: massively accumulating neutral lipids to support sustained somatic preservation
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node A5: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E22 (Results): "at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO"; E23 (Results): "significantly greater ORO stain intensity at day 14 and day 20 of adulthood".
+    # quote: massively accumulating neutral lipids to support sustained somatic preservation
+    claim: "massively accumulating neutral lipids to support sustained somatic preservation"
+    undermined_by: "The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our animals"
+    answered: null
+    change: "State in the Abstract that the lipid accumulation is associated with, not shown to support, the extended survival, since no experiment altered lipid stores in the males."
+  AM-7:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node A6: Every line of evidence for this root claim passes through I1; if it falls, the claim has none. It rests on: I1 (Introduction): "while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension, *daf-2* males experience a fourfold increase".
+    # quote: These findings establish biological sex as a primary determinant of longevity potential
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-8:
+    # A general claim rests on evidence from one system (minor)
+    # Argument map, general-from-one-system, node A6: A general claim whose evidence comes from one system (daf-2(e1370)). It rests on: E10 (Results): "Male *daf-2* median lifespan was a marked 506.9% of the hermaphrodite *daf-2* median (73.5 days vs 14.5 days)"; E11 (Results): "male *daf-2* mean lifespan was 310.7% of the hermaphrodite *daf-2* mean (69.9 days vs 22.5 days)"; E12 (Results): "Male *daf-2* overall survival was significantly improved over hermaphrodite *daf-2* survival (logrank P<0.0001) and hazard ratio was significantly reduced [...]"; and 5 more.
+    # quote: These findings establish biological sex as a primary determinant of longevity potential
+    claim: "These findings establish biological sex as a primary determinant of longevity potential"
+    undermined_by: "Here, we investigate the influence of biological sex on the well documented *daf-2* mutant *C. elegans* model of longevity"
+    answered: null
+    change: "Restrict the conclusion to the daf-2(e1370) allele in C. elegans, or test other alleles or longevity interventions before calling sex a primary determinant of longevity potential."
+  AM-9:
+    # A novelty claim cites no closest prior work (minor)
+    # Argument map, novel-without-search, node A7: A novelty claim with no citation of the closest prior work under it.
+    # quote: provide a new framework for identifying hidden, sex-specific mechanisms capable of promoting extreme healthy longevity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node Z2: Every line of evidence for this root claim passes through Z1; if it falls, the claim has none. It rests on: Z1 (Discussion): "unlocking a survival potential previously unobserved in metazoans".
+    # quote: This provides not only a new blueprint for sex-specific biomarkers of aging
+    claim: "This provides not only a new blueprint for sex-specific biomarkers of aging but also identifies the maximal plastic limits of healthy lifespan extension through the allosteric modulation of core signaling pathways"
+    undermined_by: "ablation of the *daf-2(e1370)* germ line precursor cells extends hermaphrodite *daf-2(e1370)* lifespan to a level comparable to our mutant males"
+    answered: null
+    change: "Remove the claims about biomarkers, maximal limits and allosteric modulation, none of which the study measured, and which the cited germline-ablation result already matches."
+  AM-11:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node I0: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: N11 (Introduction): "effectively doubled lifespan"; N12 (Introduction): "have also reported lifespan extension in mutants with interruptions along the IIS pathway"; N13 (Introduction): "have been identified in families with exceptional longevity".
+    # quote: Together these position the IIS pathway as a potent, evolutionarily conserved mediator of longevity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-12:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node D3: This claim carries D16, D4, Z3, but nothing in the paper supports it in turn.
+    # quote: By identifying a 110-day “longevity ceiling
+    claim: "By identifying a 110-day “longevity ceiling,” we demonstrate that the male IIS output is not merely a variation of the hermaphrodite program, but a distinct, fourfold amplification of somatic maintenance"
+    undermined_by: "Male *daf-2* median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)"
+    answered: null
+    change: "Report the maximum lifespan (110 days) with its data in the Results, and drop \"longevity ceiling\" and \"amplification of somatic maintenance\", which no experiment establishes."
+  AM-13:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node D6: The claim compares male daf-2, hermaphrodite daf-2, but no evidence under it measured hermaphrodite daf-2. It rests on: E5 (Results): "Male *daf-2* median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)"; E6 (Results): "mean lifespan was 360.3% of the WT males (19.4 days vs 69.9 days)"; E7 (Results): "Male *daf-2* overall survival was significantly improved over WT males (logrank P<0.0001), and hazard ratio was significantly reduced (HR=0.0185; P<0.0001)".
+    # quote: in males, the same DAF-16 activation produces a nearly fourfold increase
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-14:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node D9: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E12 (Results): "Male *daf-2* overall survival was significantly improved over hermaphrodite *daf-2* survival (logrank P<0.0001) and hazard ratio was significantly reduced [...]".
+    # quote: Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals
+    claim: "Our data presented here build off this proposed mechanism and implicate oocytes as the origin for these signals"
+    undermined_by: "Male *daf-2* overall survival was significantly improved over hermaphrodite *daf-2* survival (logrank P<0.0001) and hazard ratio was significantly reduced (HR=0.0585; P<0.0001)"
+    answered: null
+    change: "Remove the claim about oocytes or present it as a hypothesis, since the only comparison is males against hermaphrodites, which differ in far more than oocytes."
+  AM-15:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node D10: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E22 (Results): "at day 14 and day 20 *daf-2* males had significantly greater percentages of their body staining for ORO"; E23 (Results): "significantly greater ORO stain intensity at day 14 and day 20 of adulthood".
+    # quote: the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis
+    claim: "the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis.”"
+    undermined_by: "The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our animals"
+    answered: null
+    change: "Reword the sentence as a hypothesis consistent with the ORO data, matching the hedged statement later in the same paragraph."
+  AM-16:
+    # A strongly worded claim rests on hedged findings (minor)
+    # Argument map, stronger-than-support, node D10: Strongly worded, while every claim supporting it is hedged. It rests on: D12 (Discussion): "The increased lipid accumulation through adulthood in our animals may indicate that a pro-longevity lipid profile contributes to the extended life of our [...]".
+    # quote: the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-17:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node E20: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: Male *daf-2* mutants were observed to be more optically opaque than male WTs during adulthood
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-18:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node Z1: The paper states this against the claim and does not answer it: N3 (Discussion): "ablation of the *daf-2(e1370)* germ line precursor cells extends hermaphrodite *daf-2(e1370)* lifespan to a level comparable to our mutant males".
+    # quote: unlocking a survival potential previously unobserved in metazoans
+    claim: "unlocking a survival potential previously unobserved in metazoans"
+    undermined_by: "ablation of the *daf-2(e1370)* germ line precursor cells extends hermaphrodite *daf-2(e1370)* lifespan to a level comparable to our mutant males"
+    answered: null
+    change: "Delete \"previously unobserved in metazoans\", which the paper's own citation of germline-ablated daf-2 hermaphrodites contradicts."
+  AM-19:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node D10: 'male daf-2 lifespan extension' is given as fourfold (T1, F1, D6) and as 408.3 % (E5) and as 360.3 % (E6) and as 4 fold (D10), which differ by more than rounding. It rests on: D6 (Discussion): "in males, the same DAF-16 activation produces a nearly fourfold increase"; E5 (Results): "Male *daf-2* median lifespan was 408.3% of the WT male median (18 days vs 73.5 days)"; E6 (Results): "mean lifespan was 360.3% of the WT males (19.4 days vs 69.9 days)"; and 2 more.
+    # quote: the physical foundation of this 4-fold longevity lies in a post-developmental “metabolic metamorphosis
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-20:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node E3: 'hermaphrodite daf-2 lifespan extension' is given as doubled (N11) and as twofold (I1, N2) and as 153.1 % (E3), which differ by more than rounding. It rests on: I1 (Introduction): "while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension, *daf-2* males experience a fourfold increase"; N11 (Introduction): "effectively doubled lifespan"; N2 (Discussion): "In hermaphrodites, DAF-16 activation via loss of DAF-2 activity yields an approximately twofold lifespan extension".
+    # quote: mean lifespan was 153.1% of the WT mean lifespan (14.7 days vs 22.5 days)
+    claim: "while *daf-2* hermaphrodites exhibit the canonical twofold lifespan extension, *daf-2* males experience a fourfold increase"
+    undermined_by: "Hermaphrodite *daf-2* median lifespan (14.5 days) was comparable to that of the hermaphrodite WTs (14 days), however mean lifespan was 153.1% of the WT mean lifespan"
+    answered: null
+    change: "Give the hermaphrodite extension the study actually measured (median about equal to WT, mean 153%) instead of the canonical twofold, and discuss why the hermaphrodite effect was smaller than reported before."
+  AM-21:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node E10: 'male daf-2 over hermaphrodite daf-2 lifespan' is given as twice (R1H) and as 506.9 % (E10) and as 310.7 % (E11), which differ by more than rounding. It rests on: E11 (Results): "male *daf-2* mean lifespan was 310.7% of the hermaphrodite *daf-2* mean (69.9 days vs 22.5 days)"; R1H (Results): "Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants".
+    # quote: Male *daf-2* median lifespan was a marked 506.9% of the hermaphrodite *daf-2* median (73.5 days vs 14.5 days)
+    claim: "Male daf-2 Mutants Live Twice as Long as Hermaphrodite daf-2 Mutants"
+    undermined_by: "Male *daf-2* median lifespan was a marked 506.9% of the hermaphrodite *daf-2* median (73.5 days vs 14.5 days) and male *daf-2* mean lifespan was 310.7% of the hermaphrodite *daf-2* mean"
+    answered: null
+    change: "Change the section heading to match the reported ratios (about three to five times), or say which measure \"twice\" refers to."
+  AM-22:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node E41: 'male wt median lifespan' is given as 18 days (E8) and as 19 days (E41), which differ by more than rounding. It rests on: E8 (Results): "The male WT median lifespan was 128.6% of the hermaphrodite WT median (18 days vs 14 days)".
+    # quote: Median lifespan of male *daf-16* mutants was 94.7% of the male WT median (18 days vs 19 days)
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-23:
+    # A statement the paper ties to no claim (info)
+    # Argument map, unlinked, node E8: The paper states this but the map ties it to no claim.
+    # quote: The male WT median lifespan was 128.6% of the hermaphrodite WT median (18 days vs 14 days)
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null

@@ -1,0 +1,44 @@
+paper: A3-086
+labels:
+  AM-1: {label: noise, why: "Describing the pipeline's GPU capability is not a causal claim, and the cited upsampling passage is irrelevant to it."}
+  AM-2: {label: noise, why: "This describes how the layer is designed, not a result."}
+  AM-3: {label: right, why: "No downstream analysis of membrane dynamics or protein localization is done, and the benchmarks are mostly nuclei."}
+  AM-4: {label: repeat, of: AM-3, why: "The same unsupported downstream-analysis claim, at the same sentence."}
+  AM-5: {label: right, why: "'Easily and quickly trained' comes with no training time, effort or comparison."}
+  AM-6: {label: noise, why: "A scope statement that names its own condition (training data needed)."}
+  AM-7: {label: right, why: "The first-to-match-StarDist claim cites no other published results on Parhyale."}
+  AM-8: {label: right, why: "Platy-CBG is benchmarked against zero-shot Cellpose-SAM after an unreported fine-tuning failure; the fine-tuned results are never shown, so the comparison is not fair."}
+  AM-9: {label: right, why: "The Discussion says architecture differences explain the performance gaps (e.g. 'This loss of resolution explains why StarDist-3D...'), but no experiment tests these mechanisms."}
+  AM-10: {label: noise, why: "Background on the computational scaling of other methods."}
+  AM-11: {label: noise, why: "A known property of star-convex priors, stated as background."}
+  AM-12: {label: noise, why: "A design rationale, not an empirical claim."}
+  AM-13: {label: noise, why: "A design rationale for the regression target."}
+  AM-14: {label: noise, why: "This describes the architecture."}
+  AM-15: {label: noise, why: "A trivial platform-compatibility remark."}
+  AM-16: {label: noise, why: "Architecture description and design rationale."}
+  AM-17: {label: noise, why: "This describes the training procedure."}
+  AM-18: {label: noise, why: "Standard optics background on Zernike modes."}
+  AM-19: {label: right, why: "The claim that higher-order modes pick up noise (j = 24 ringing) has no result behind it."}
+  AM-20: {label: noise, why: "Hedged with 'generally', and the paper names the exception."}
+  AM-21: {label: noise, why: "This describes the layer's design."}
+  AM-22: {label: right, why: "The SGG layer is said to fix the Mouse Skull outlier with a 15% gain, but the paper concedes it gives no table for this."}
+  AM-23: {label: noise, why: "A training procedure detail."}
+  AM-24: {label: noise, why: "An inference procedure detail."}
+  AM-25: {label: noise, why: "A procedural tuning choice."}
+  AM-26: {label: noise, why: "A procedural detail."}
+  AM-27: {label: noise, why: "A procedural detail."}
+  AM-28: {label: noise, why: "This describes the evaluation protocol."}
+  AM-29: {label: noise, why: "A figure description."}
+  AM-30: {label: noise, why: "Preprocessing parameters."}
+  AM-31: {label: noise, why: "The design purpose of the layer; Table 3 ablates it."}
+  AM-32: {label: repeat, of: AM-8, why: "The same unshown Cellpose-SAM fine-tuning failure, at the same passage."}
+  AM-33: {label: right, why: "The claimed sampling bias and the benefit of the crop-sampling scheme are asserted with no ablation or data."}
+  AM-34: {label: noise, why: "The ablation is in the Supplementary Material, as stated."}
+  AM-35: {label: right, why: "'Our own experiments confirm' a gain over U-Net and Segformer3d, but no such results are reported."}
+  AM-36: {label: right, why: "FRN is said to 'significantly' reduce false positives, with no ablation numbers or test."}
+  AM-37: {label: repeat, of: AM-19, why: "The same unshown j = 24 ringing claim."}
+  AM-38: {label: right, why: "The choice of j in {3,4,12} as giving the most consistent gains is not supported by any comparison of other mode sets."}
+  AM-39: {label: right, why: "The Discussion cites 'further ablation experiments' for the SGG layer on large objects, but the Methods admit there is no table."}
+  AM-40: {label: repeat, of: AM-22, why: "The same missing SGG improvement table, at the same passage."}
+  AM-41: {label: right, why: "The released dataset is seven volumes in the Abstract and Methods but 6 annotated images in Data availability."}
+  AM-42: {label: noise, why: "A preprocessing detail."}

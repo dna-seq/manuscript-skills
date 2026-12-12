@@ -1,0 +1,15 @@
+paper: B1
+labels:
+  AM-1: {label: noise, why: "A first-study claim rests on the literature by nature; the Introduction hedges it and reviews the closest work."}
+  AM-2: {label: noise, why: "The Introduction cites the closest prior work (Jiang et al. 2018, Frizelle et al. 2018) and says why it differs."}
+  AM-3: {label: right, why: "The clinical guidance on when sex and SES gaps resolve rests on an age-by-SES interaction that was not significant at the paper's own 95% level."}
+  AM-4: {label: noise, why: "Using a normative dataset to spot gaps is the ordinary use of norms; the dataset is shown."}
+  AM-5: {label: noise, why: "Citing Diessel for the share of multi-clause sentences is appropriate background."}
+  AM-6: {label: noise, why: "This states what the test was designed for, not a measured result."}
+  AM-7: {label: noise, why: "A hedged explanatory remark in the Discussion, read as a causal claim."}
+  AM-8: {label: right, why: "'Consequently' ties the think-clause delay to input semantics the study never measured, and '9 years and beyond' extrapolates past the 8;11 sample."}
+  AM-9: {label: right, why: "The paper says the SES gap disappears after 7 years, but the age-by-SES interaction has p = 0.066 and is accepted only at a looser 90% level."}
+  AM-10: {label: noise, why: "The paper does answer the contradiction with task differences and gives reasons."}
+  AM-11: {label: right, why: "The sample was meant to match the census's 11.6% low SES, yet Table 1 shows 13.50% disadvantaged, and the paper does not explain the gap."}
+  AM-12: {label: right, why: "The test-retest sample is n = 122 in the Abstract and Table 1 but n = 129 (bins sum to 129) in the Results."}
+  AM-13: {label: right, why: "The TROG-2 sample is n = 131 in the Abstract and Table 1 but n = 129 in the Results."}

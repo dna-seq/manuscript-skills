@@ -1,0 +1,128 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node C14: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: X4 (Introduction): "highlight the low evidence of efficacy and safety in the medical treatment of children and adolescents with GI".
+    # quote: There is a need for ongoing research on gender
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A claim's only evidence is first given in the Discussion (minor)
+    # Argument map, discussion-only, node D11: The only evidence for this claim is first stated in the Discussion. It rests on: E27 (Discussion): "was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI".
+    # quote: Our low desistence numbers might be related to the discussion on social transition as an active intervention
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # A claim's only evidence is first given in the Discussion (minor)
+    # Argument map, discussion-only, node D11b: The only evidence for this claim is first stated in the Discussion. It rests on: E27 (Discussion): "was registered in 62/1198 (5.2%) of those attending at least one appointment at the NCGI".
+    # quote: Other factors explaining the high persistence rate could be the requirement of referrals from local child and adolescent psychiatric outpatient clinics
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node D1: The claim compares NCGI cohort, Dutch study, but no evidence under it measured Dutch study. It rests on: E3 (Results): "GnRHa treatment at the NCGI was initiated in 135/1258 (10.7%)".
+    # quote: This is much lower than the 63% reported in a Dutch study
+    claim: "In our cohort, 135/1258 (10.7%) had initiated GnRHa treatment at the NCGI. This is much lower than the 63% reported in a Dutch study assessing young people visiting the national gender clinic before the age of 18 years between 1997 and 2018."
+    undermined_by: "All referred persons were included in GIRCA regardless of whether they were given an appointment at the NCGI or not."
+    answered: null
+    change: "Compare the GnRHa rate on a denominator matching the Dutch study's (e.g. those assessed, or those of eligible age and pubertal stage), as done for GAHT, before reading the gap as a more cautious Norwegian practice."
+  AM-5:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node D3: The claim compares Norwegian sample, Dutch study, but no evidence under it measured Norwegian sample, Dutch study. It rests on: E4 (Results): "χ^2^ (1) = 22.9, *p* ≤ 0.001".
+    # quote: the gender ratio was opposite in the Norwegian sample
+    claim: "Interestingly, the gender ratio was opposite in the Norwegian sample, with a significantly higher prevalence of GnRHa treatment among AMAB (16.9%) compared to significantly more AFAB (53%–77% depending on age) in the Dutch study."
+    undermined_by: "| GnRHa of total | 135 (10.7%) | 68 (7.9%) | 67 (16.9%) |"
+    answered: null
+    change: "Compare like with like: 16.9% is the share of AMAB who were treated, whereas 53-77% AFAB reads as the AFAB share among those treated, and by that measure the Norwegian treated group is about half AFAB (68 of 135), not the opposite."
+  AM-6:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node D4b: The claim compares NCGI cohort, Dutch Cohort, but no evidence under it measured NCGI cohort, Dutch Cohort. It rests on: E7 (Results): "96/101 (95.1%) continued to GAHT"; E8 (Results): "which gives a 97.0% continuation rate".
+    # quote: This is in line with a Dutch study linking patient data
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node A6: The paper states this against the claim and does not answer it: K5 (Methods): "There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI".
+    # quote: among those who attended at least one appointment, was 264/1198 (22.0%)
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-8:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node A7: The paper states this against the claim and does not answer it: K5 (Methods): "There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI"; K17 (Discussion): "found a 7.9% discontinuation rate of GAHT, underscoring the possibility of our detransition numbers being an underestimate"; K18 (Discussion): "persons discontinuing medical treatment might be lost".
+    # quote: Eighteen AFAB detransitioned after initiated GAHT, eleven due to a cessation of transgender identity
+    claim: "Eighteen AFAB detransitioned after initiated GAHT, eleven due to a cessation of transgender identity."
+    undermined_by: "There could be missing data in GIRCA regarding trajectories if this occurred after a discharge from the NCGI or if clinicians at OUS were not informed."
+    answered: "underscoring the possibility of our detransition numbers being an underestimate"
+    change: "Carry the underestimate caveat into the Abstract and Key notes."
+  AM-9:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node C11: The paper states this against the claim and does not answer it: K1 (Discussion): "Data were retrieved from a quality registry based on a retrospective chart review; therefore, some information could be missing.".
+    # quote: owing to its large sample size, including all children and adolescents referred to a national gender clinic over two decades
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node D11: The paper states this against the claim and does not answer it: K12 (Discussion): "some persons discharged from the NCGI due to mental health concerns or not meeting diagnostic criteria for GD/GI may later desist".
+    # quote: Our low desistence numbers might be related to the discussion on social transition as an active intervention
+    claim: "Our low desistence numbers might be related to the discussion on social transition as an active intervention possibly consolidating transgender identity"
+    undermined_by: "Additionally, some persons discharged from the NCGI due to mental health concerns or not meeting diagnostic criteria for GD/GI may later desist from their transgender identity."
+    answered: null
+    change: "State that desistance after discharge is not captured, so 62/1198 (5.2%) is a lower bound, before offering explanations for a low desistance or high persistence rate."
+  AM-11:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node D11b: The paper states this against the claim and does not answer it: K12 (Discussion): "some persons discharged from the NCGI due to mental health concerns or not meeting diagnostic criteria for GD/GI may later desist".
+    # quote: Other factors explaining the high persistence rate could be the requirement of referrals from local child and adolescent psychiatric outpatient clinics
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-12:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node D4b: The paper states this against the claim and does not answer it: K13 (Discussion): "GnRHa treatment is also hypothesised to be a possible consolidator of gender identity".
+    # quote: This is in line with a Dutch study linking patient data
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node D12: The paper states this against the claim and does not answer it: K16 (Discussion): "The detransition numbers reported in this study are too small to draw any conclusions.".
+    # quote: the gender difference could be due to the higher percentage of AFAB treated with GAHT in our young cohort
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-14:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node D13: The paper states this against the claim and does not answer it: K16 (Discussion): "The detransition numbers reported in this study are too small to draw any conclusions.".
+    # quote: Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back
+    claim: "Our detransitioning numbers could potentially be the beginning of an increase in persons transitioning back to their birth-assigned gender. Indeed, among AFAB started on GAHT in 2018, one in ten have stopped gender-affirming medical treatment"
+    undermined_by: "The detransition numbers reported in this study are too small to draw any conclusions."
+    answered: null
+    change: "Drop the trend reading, or give detransition per GAHT start year with the follow-up time each cohort had (later starters had less time to stop) and confidence intervals."
+  AM-15:
+    # A statement the paper ties to no claim (info)
+    # Argument map, unlinked, node X36: The paper states this but the map ties it to no claim.
+    # quote: the mortality rate (0.5%) was not significantly different among persons attending gender identity clinics compared to the general population
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null

@@ -1,0 +1,10 @@
+paper: B22
+labels:
+  AM-1: {label: noise, why: "Background on prior CARS1 disease, properly cited."}
+  AM-2: {label: noise, why: "A clinical description in a case report; the supplement holds further details."}
+  AM-3: {label: noise, why: "Clinical history in a case report needs no figure."}
+  AM-4: {label: noise, why: "A case report normally lists phenotypes seen over the course of the illness, even if some have since resolved."}
+  AM-5: {label: noise, why: "The paper states that the decrease is not significant and calls for further analysis."}
+  AM-6: {label: noise, why: "Loss of function is shown in the yeast assays; the open question is only aminoacylation in patient cells."}
+  AM-7: {label: noise, why: "That the brittle-hair question is open does not undercut the claim of consistency with other ARS diseases."}
+  AM-8: {label: right, why: "The title and Abstract name microcephaly and hypotonia, but the clinical Results give no head circumference and never mention hypotonia."}

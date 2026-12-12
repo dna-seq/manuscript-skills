@@ -34,22 +34,36 @@ coordinator reads them beside the referees' findings at adjudication, so the ref
    Exit 2 lists what makes the map not the paper's (a quote it lacks, an unknown node or link, a field outside its
    values): fix the map and run it again. Exit 0 lists the flags with the map's shape (each root claim's depth and
    evidence).
-3. **Write the findings** for the run:
+3. **Read the flags again, from the paper.** Most flags are noise; a second reading keeps the ones an author should
+   see. Write the worksheet, then give it to a fresh agent (never the mapper) with the paper alone, no map:
 
    ```bash
-   uv run --script scripts/argmap.py findings RUN/manuscript-argument-map/argument.yaml --paper PAPER.md --run RUN
+   uv run --script scripts/argmap.py reading RUN/manuscript-argument-map/argument.yaml --paper PAPER.md --out RUN/manuscript-argument-map/reading.yaml
    ```
 
-   Each flag becomes one finding (`AM-1`, ...), quoting the paper's node, category Claims and evidence, stage
+   For each item the reader copies from the paper the precise claim at stake (`claim`), the passage that undermines
+   it (`undermined_by`), any passage elsewhere that answers it (`answered`), and writes the change in one sentence
+   (`change`); all four stay empty when the flag names no real problem, and of two items on one problem at one place
+   only one is filled.
+4. **Write the findings** for the run:
+
+   ```bash
+   uv run --script scripts/argmap.py findings RUN/manuscript-argument-map/argument.yaml --paper PAPER.md --run RUN --reading RUN/manuscript-argument-map/reading.yaml
+   ```
+
+   An item becomes a finding only when its reading quotes the claim and what undermines it, finds no answer, and
+   names the change, which becomes its action; every other flag stays on the graph (`graph_only`, with why), linked
+   to no finding. A reading that misses an item or quotes words the paper lacks is refused.
+   Each flag the reading keeps is one finding (`AM-1`, ...), quoting the paper's node, category Claims and evidence, stage
    writing, never a decision: major for a root claim with no evidence, a causal root claim resting on observation,
    a quantity given two values, parts that do not add up to their total and a headline item the Results never
    report; optional for a node tied to nothing; minor otherwise. Three or more flags of one kind under one root
    claim are one finding that lists every claim. It writes the stage report
    and `findings.json` through manuscript-dashboard's `stage_findings.py`, which refuses a quote the paper lacks
    before writing, and `argument-map.json` beside them, which the dashboard's Argument map tab draws.
-4. **Draw it**, when wanted outside the dashboard: `uv run --script scripts/argmap.py graph
+5. **Draw it**, when wanted outside the dashboard: `uv run --script scripts/argmap.py graph
    RUN/manuscript-argument-map/argument.yaml --md graph.md` (a Mermaid diagram).
-5. Report the flags in plain words, each with the paper's quotes.
+6. Report the flags in plain words, each with the paper's quotes.
 
 At adjudication (manuscript-peer-review's, or manuscript-improve's) an AM finding is one more reader's point, never
 a second copy of one: `collect.py` folds an AM finding that quotes the passage another stage's finding quotes into

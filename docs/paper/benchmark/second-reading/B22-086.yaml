@@ -1,0 +1,72 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node Unique: The claim compares CARS1 patients, other ARS patients, but no evidence under it measured other ARS patients. It rests on: Hair (Results): "Photograph showing brittle hair phenotype of the proband.".
+    # quote: the brittle hair phenotype currently remains unique to *CARS1* patients
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node Conclusion: Every line of evidence for this root claim passes through Broad; if it falls, the claim has none. It rests on: Broad (Discussion): "This study expands both the clinical and genotypic heterogeneity of *CARS1*‐associated disease.".
+    # quote: our data support an expansion of the allelic and phenotypic heterogeneity of *CARS1‐*associated recessive disease
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node Mean: The paper states this against the claim and does not answer it: Variation (Results): "there was significant variability in the samples."; Significance (Discussion): "enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to [...]".
+    # quote: The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%)
+    claim: "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%)"
+    undermined_by: "Although enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates"
+    answered: null
+    change: "Report the fibroblast assay in the Results as not significantly different from controls, with the number of replicates, the values and the test, and say whether 37% is the residual activity or the reduction."
+  AM-4:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node Unique: The paper states this against the claim and does not answer it: SharedHair (Discussion): "brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy".
+    # quote: the brittle hair phenotype currently remains unique to *CARS1* patients
+    claim: "further investigation is required into why the brittle hair phenotype currently remains unique to CARS1 patients"
+    undermined_by: "the proband presents with brittle hair, which has also been described in patients with AARS1- and MARS1-associated trichothiodystrophy"
+    answered: null
+    change: "Remove the statement that brittle hair is unique to CARS1 patients, which the paragraph's own earlier sentence contradicts."
+  AM-5:
+    # A headline claim names something the Results never report (major)
+    # Argument map, absent-from-results, node Case: The claim names microcephaly, muscular hypotonia; the Results section never mentions them.
+    # quote: Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia
+    claim: "Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia."
+    undermined_by: "As of March 2024, he was 7 years old, 13.4 kg (−3 SDS), 102.5 cm tall (−4.49 SDS)"
+    answered: null
+    change: "Report head circumference (with SDS and age) and the muscle-tone findings in the clinical Results, since microcephaly and hypotonia are claimed in the title and phenotype list but neither is documented."
+  AM-6:
+    # A statement the paper ties to no claim (info)
+    # Argument map, unlinked, node Heart: The paper states this but the map ties it to no claim.
+    # quote: echocardiography ordered due to previous heart murmur showed membranous ventricular septal defect, which has since closed
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # A statement the paper ties to no claim (info)
+    # Argument map, unlinked, node EarlyEEG: The paper states this but the map ties it to no claim.
+    # quote: At 1 year of age, he had EEG changes that prompted treatment with levetiracetam until the age of 3
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-8:
+    # A statement the paper ties to no claim (info)
+    # Argument map, unlinked, node Karyotype: The paper states this but the map ties it to no claim.
+    # quote: The proband has a normal male karyotype (46, XY)
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null

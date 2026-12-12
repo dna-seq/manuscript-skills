@@ -1,0 +1,21 @@
+paper: A3
+labels:
+  AM-1: {label: noise, why: "Background motivation in the Abstract."}
+  AM-2: {label: right, why: "Downstream use for membrane dynamics or protein localisation is asserted but never tested; benchmarks are mostly nuclei."}
+  AM-3: {label: noise, why: "Versatility for dense 3D samples is backed by the four-dataset benchmark."}
+  AM-4: {label: noise, why: "Introduction framing that the benchmark against Cellpose-SAM partly addresses."}
+  AM-5: {label: noise, why: "Known property of an established cited method (Vincent)."}
+  AM-6: {label: noise, why: "Standard, cited rationale for replacing BatchNorm."}
+  AM-7: {label: right, why: "'First method to match StarDist-3D on Parhyale' names no prior benchmarks on that dataset (e.g. EmbedSeg's)."}
+  AM-8: {label: right, why: "Performance differences are attributed to architectures without any experiment isolating architecture."}
+  AM-9: {label: right, why: "StarDist's drop at high IoU is 'explained' by downsampling without testing it (StarDist's grid is configurable)."}
+  AM-10: {label: right, why: "'First learnable Zernike phase mask in a deep pipeline' ignores prior learned-phase-mask/deep-optics work."}
+  AM-11: {label: noise, why: "Procedural note on reproducing a baseline failure; no figure needed."}
+  AM-12: {label: right, why: "'Our own experiments confirm' an improvement over UNet/Segformer3d, but no numbers are given."}
+  AM-13: {label: right, why: "FRN is said to significantly reduce false positives with no ablation shown."}
+  AM-14: {label: right, why: "Choice of Zernike indices {3,4,12} as best is asserted without showing the comparison."}
+  AM-15: {label: repeat, of: AM-14, why: "Same unshown Zernike-mode selection experiment (j=24 artifacts)."}
+  AM-16: {label: right, why: "'Outperforms Cellpose-SAM on all four' counts Platy, where Cellpose-SAM was a failed fine-tune replaced by zero-shot."}
+  AM-17: {label: right, why: "Detection at low IoU is claimed as a strength although StarDist-3D leads there on Parhyale."}
+  AM-18: {label: right, why: "SGG importance rests on ablations the paper admits it does not present."}
+  AM-19: {label: right, why: "Zebrafish dataset is seven volumes in the text but six images in Data availability."}

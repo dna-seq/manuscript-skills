@@ -1,0 +1,15 @@
+paper: A5
+labels:
+  AM-1: {label: noise, why: "Abstract feature description of an optional interface."}
+  AM-2: {label: right, why: "Conclusion says the LLM layer 'improves' navigation and interpretation with no user or accuracy evaluation."}
+  AM-3: {label: right, why: "'Fundamentally transforms the user experience' is asserted with no evaluation of the assistant."}
+  AM-4: {label: repeat, of: AM-3, why: "Same Discussion paragraph, same untested LLM benefit claim."}
+  AM-5: {label: right, why: "A 'scalable and transferable framework' is claimed from one platform, only 'key code components' released."}
+  AM-6: {label: repeat, of: AM-5, why: "Same sentence, same overgeneralisation."}
+  AM-7: {label: noise, why: "Curation note that TCGA holds no GIST cohort; not a claim needing a figure."}
+  AM-8: {label: right, why: "Public APIs are a claimed feature but no endpoints, documentation or example are given."}
+  AM-9: {label: noise, why: "Needing maintenance does not contradict the claim that the LLM leaves the backend untouched."}
+  AM-10: {label: right, why: "Text reports three transcriptomic NIH-risk cohorts, Fig. 3C legend shows four."}
+  AM-11: {label: right, why: "Text reports three metastasis datasets, Fig. 3E legend shows four."}
+  AM-12: {label: noise, why: "Informational unlinked node."}
+  AM-13: {label: noise, why: "Informational unlinked node."}

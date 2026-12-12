@@ -1,0 +1,25 @@
+paper: A1
+labels:
+  AM-1: {label: noise, why: "Opening background sentence of the Abstract; needs no evidence from this paper."}
+  AM-2: {label: noise, why: "Well-established background, properly cited in the Introduction."}
+  AM-3: {label: noise, why: "Motivating framing about the field's use of hermaphrodites, not a result."}
+  AM-4: {label: right, why: "Lipid and body-length changes are called male-specific, but hermaphrodite daf-2 lipids and length were never measured here."}
+  AM-5: {label: right, why: "Abstract states lipids 'support' somatic preservation, but the only link is a hedged Discussion speculation."}
+  AM-6: {label: repeat, of: AM-5, why: "Same Abstract claim: lipid accumulation is only observed, never manipulated, yet stated as causal."}
+  AM-7: {label: noise, why: "The root rests on the Results survival data, not only on the Introduction sentence; the structural flag misreads the support."}
+  AM-8: {label: right, why: "'Sex as a primary determinant of longevity potential' is generalised from one daf-2 allele in one species."}
+  AM-9: {label: noise, why: "Vague closing phrase; the closest prior work (Gems & Riddle 2000) is cited in the Discussion."}
+  AM-10: {label: right, why: "No biomarkers were studied, so 'a new blueprint for sex-specific biomarkers' has no support."}
+  AM-11: {label: noise, why: "Background summary of cited literature."}
+  AM-12: {label: right, why: "The '110-day longevity ceiling' appears nowhere in the Results (median 73.5 d, no maximum given)."}
+  AM-13: {label: noise, why: "Hermaphrodite daf-2 was measured in the Results; the real issue is the mismatch with the twofold figure (AM-20)."}
+  AM-14: {label: right, why: "No experiment touches oocytes or germline signals, yet the data are said to implicate oocytes."}
+  AM-15: {label: right, why: "Lipid accumulation is declared the 'physical foundation' of the longevity from correlational staining only."}
+  AM-16: {label: repeat, of: AM-15, why: "Same Discussion sentence: firm causal wording over a hedged 'may indicate'."}
+  AM-17: {label: noise, why: "Opacity is an informal observation that motivated the ORO staining, which is quantified."}
+  AM-18: {label: right, why: "'Previously unobserved in metazoans' conflicts with the paper's own citation of germline-ablated daf-2 hermaphrodites reaching comparable lifespan."}
+  AM-19: {label: noise, why: "408% median and 360% mean are consistent with 'nearly fourfold'."}
+  AM-20: {label: right, why: "Paper claims the canonical twofold extension for hermaphrodites, but its own data show unchanged median and 1.5x mean."}
+  AM-21: {label: right, why: "Section heading says 'twice as long' while the text reports 507% median and 311% mean."}
+  AM-22: {label: noise, why: "18 vs 19 days are male WT medians from two separate experiments, not one quantity."}
+  AM-23: {label: noise, why: "Informational unlinked node, no problem."}

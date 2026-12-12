@@ -1,0 +1,15 @@
+paper: A4
+labels:
+  AM-1: {label: right, why: "Protocol is confounded with study/lab, so cross-study observational data cannot assign variance to protocol as a determinant."}
+  AM-2: {label: noise, why: "Datasets with and without DNase are both measured; the association is shown."}
+  AM-3: {label: right, why: "All EB sets had (or are assumed to have) DNase, so DNase vs capture cannot be separated; capture itself removes most gDNA."}
+  AM-4: {label: right, why: "Shannon entropy and Gini are also bounded, so the claimed advantage of NG80 is unsupported."}
+  AM-5: {label: noise, why: "The ncRNA explanation of low LD is supported by the NP80/NG80 analysis."}
+  AM-6: {label: right, why: "Centrifugation is said to 'lead to' platelet differences, but it is confounded with collection site."}
+  AM-7: {label: repeat, of: AM-3, why: "Discussion restates the DNase-not-chemistry claim 'as noted above'."}
+  AM-8: {label: right, why: "Double DNase recommendation rests on one (in-house) dataset that differs in many other respects."}
+  AM-9: {label: noise, why: "Discarding unspliced reads removes single-exon genes by definition."}
+  AM-10: {label: noise, why: "Hedged recommendation with stated reasons and caveat about the single dataset."}
+  AM-11: {label: right, why: "'First' claim made without naming comparable earlier cross-study cfRNA analyses."}
+  AM-12: {label: noise, why: "The paper already hedges and states both possibilities."}
+  AM-13: {label: right, why: "'Only reliable path' is concluded while the paper admits advanced batch correction was not evaluated."}

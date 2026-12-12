@@ -1,0 +1,120 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, node R2: Every line of evidence for this root claim passes through C8d; if it falls, the claim has none. It rests on: C8d (Discussion): "These results suggest that high-risk patients are less likely to benefit from immunotherapy".
+    # quote: who had a poor response to immunotherapy
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node C4g: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E4a (Results): "TP53 was the most frequently mutated gene in subtype 1 (54%), with a significantly lower mutation frequency in subtype 2 compared to subtype 1"; E4b (Results): "the proportion of patients with FGFR3 mutations in subtype 2 was significantly higher than those in subtype 1"; E4c (Results): "subtype 1 tend to have a higher TMB than those in subtype 2"; and 2 more.
+    # quote: These two subtypes also had distinct intrinsic tumor immunogenicity and genomic alterations, resulting in different survival outcomes
+    claim: "These two subtypes also had distinct intrinsic tumor immunogenicity and genomic alterations, resulting in different survival outcomes."
+    undermined_by: "Subtype 1 mainly consisted of high-immunity, grade G3/G4 and stage III/IV patients"
+    answered: null
+    change: "Replace 'resulting in' with associative wording, and test whether the subtype survival difference holds after adjusting for stage and grade."
+  AM-3:
+    # A novelty claim cites no closest prior work (minor)
+    # Argument map, novel-without-search, node CN: A novelty claim with no citation of the closest prior work under it.
+    # quote: We also constructed a novel stemness-related prognostic index (SRPI) that was highly prognostic in multiple cohorts
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node C7: The claim compares SRPI, established classification systems, but no evidence under it measured SRPI, established classification systems. It rests on: E7a (Results): "the low-risk group contained more stroma-rich tumors"; E7b (Results): "the low-risk group contained more Ba/Sq tumors"; E7c (Results): "the high-risk group contained more low-immunity tumors and fewer high-immunity tumors"; and 1 more.
+    # quote: Overall, we found the SRPI had a good classification ability comparable to the established classification systems
+    claim: "Overall, we found the SRPI had a good classification ability comparable to the established classification systems (Supplementary Fig. 3g)."
+    undermined_by: "Regarding the Consensus subtypes^[21]^ (Supplementary Fig. 3a, b), the low-risk group contained more stroma-rich tumors"
+    answered: null
+    change: "Name the measure (e.g. C-index or time-dependent AUC for survival) on which SRPI was compared with each classification system and give the values."
+  AM-5:
+    # A claim's only evidence is first given in the Discussion (minor)
+    # Argument map, discussion-only, node C15: The only evidence for this claim is first stated in the Discussion. It rests on: E15 (Discussion): "Notably, Src is expressed at high levels in urothelial tissues, and bladder urothelial carcinoma shows the elevated expression of Src".
+    # quote: These results suggest that the SFK inhibitor might be effective in targeting BC
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node C14: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: Ci14 (Discussion): "Although dasatinib alone showed modest efficacy in many clinical trials, partial response and stable diseases have been observed".
+    # quote: suggesting that there is a potential subpopulation of patients with high sensitivity to this drug
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node C13: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: Ci14 (Discussion): "Although dasatinib alone showed modest efficacy in many clinical trials, partial response and stable diseases have been observed".
+    # quote: The SRPI established in this study may help select the right patients for dasatinib treatment
+    claim: "The SRPI established in this study may help select the right patients for dasatinib treatment."
+    undermined_by: "According to the results, we selected RT4 as the low-risk group, and T24 as the high-risk group (Fig. 7g)."
+    answered: null
+    change: "Test dasatinib on several cell lines or models per risk group, since one line each cannot separate SRPI risk from the other differences between T24 and RT4, and temper the patient-selection claim until then."
+  AM-8:
+    # A claim's only evidence is first given in the Discussion (minor)
+    # Argument map, discussion-only, node C17: The only evidence for this claim is first stated in the Discussion. It rests on: E17 (Discussion): "the screened nine genes are associated not only with tumor-infiltrating immune cells but also with the activation of the EMT pathway".
+    # quote: further investigation of these genes may help explain the relationship between EMT and TIME
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-9:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node M218: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: and 218 DEGs
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node E16: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: patients with lower expression of CXCL13 or CXCL9 have a higher risk score of SRPI and a worse prognosis in IMvigor210 cohort
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-11:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node R2: The paper states this against the claim and does not answer it: K8i (Discussion): "since there are limited BC patients who received immunotherapy alone, the SRPI should be further validated in immunotherapy cohorts".
+    # quote: who had a poor response to immunotherapy
+    claim: "Using the SRPI, we identified a specific subgroup of BC patients with high SRPI, who had a poor response to immunotherapy"
+    undermined_by: "since there are limited BC patients who received immunotherapy alone, the SRPI should be further validated in immunotherapy cohorts to confirm its associations not only with survival outcomes but also with immunotherapy responses"
+    answered: null
+    change: "Give the response counts and test results from IMvigor210 and GSE176307 in the text and word the Abstract claim as an association that still needs validation."
+  AM-12:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node R10: The paper states this against the claim and does not answer it: K14 (Discussion): "more robust models (such as spontaneous tumor model, orthotopic or patient-derived xenograft model) are needed to assess the real effect of dasatinib"; K15 (Discussion): "but further studies are needed to clarify this point".
+    # quote: BC patients with high SRPI risk score may benefit from dasatinib treatment
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, node E2a: 'genes used for consensus clustering' is given as 189 genes (E2a) and as 218 genes (M218), which differ by more than rounding. It rests on: M218 (Methods): "and 218 DEGs".
+    # quote: We then performed consensus clustering based on the 189 mRNAsi-related genes
+    claim: "We then performed consensus clustering based on the 189 mRNAsi-related genes (Supplementary Data 2)."
+    undermined_by: "to identify stemness subtypes based on the enrichment scores of 29 previously reported immune signatures^[66]^ and 218 DEGs"
+    answered: null
+    change: "Make Methods and Results agree on what the consensus clustering used (189 genes, or 29 immune signatures plus 218 DEGs, which the Results derive from the subtypes themselves)."
+  AM-14:
+    # A statement the paper ties to no claim (info)
+    # Argument map, unlinked, node E1c: The paper states this but the map ties it to no claim.
+    # quote: Patients with higher mRNAsi had significantly earlier clinical stages (I/II)
+    claim: "Of the five stemness indices, the mRNA expression-based stemness index (mRNAsi) was significantly associated with the prognosis of BC (Fig. 1a)."
+    undermined_by: "Patients with higher mRNAsi had significantly earlier clinical stages (I/II) (p = 0.0038)"
+    answered: null
+    change: "State the direction of the mRNAsi-survival association and reconcile it with higher mRNAsi in earlier-stage tumours and with the poor-prognosis subtype 1 being high-immunity and late-stage."

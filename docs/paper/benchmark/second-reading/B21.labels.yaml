@@ -1,0 +1,17 @@
+paper: B21
+labels:
+  AM-1: {label: noise, why: "A call for more research based on cited reviews needs no data of the paper's own."}
+  AM-2: {label: noise, why: "The desistance count is in Figure 1, and the explanation is offered with 'might'."}
+  AM-3: {label: noise, why: "A hedged possible explanation; the count is in Figure 1."}
+  AM-4: {label: noise, why: "Comparing with a cited Dutch figure is ordinary use of the literature."}
+  AM-5: {label: noise, why: "The Dutch side comes from a cited study; comparing with the literature is legitimate."}
+  AM-6: {label: noise, why: "The Dutch continuation rate is cited; the comparison is legitimate."}
+  AM-7: {label: noise, why: "Missing trajectories after discharge do not affect the count of people discharged without treatment."}
+  AM-8: {label: right, why: "The Abstract and Conclusion give 18 detransitioners as a plain count, while the paper concedes later loss to follow-up and a likely underestimate; the headline should say it is a lower bound."}
+  AM-9: {label: noise, why: "The paper states its missing-data limitation; the large-sample statement is still accurate."}
+  AM-10: {label: noise, why: "A hedged speculation that the paper itself immediately qualifies."}
+  AM-11: {label: noise, why: "A hedged speculation that the paper itself qualifies."}
+  AM-12: {label: noise, why: "Noting a counter-hypothesis in the Discussion is balance, not an unanswered flaw."}
+  AM-13: {label: noise, why: "A hedged 'could be', placed right after the paper says the numbers are too small for conclusions."}
+  AM-14: {label: noise, why: "A hedged 'could potentially' speculation, read as a firm claim."}
+  AM-15: {label: noise, why: "Background on cited Finnish mortality; it needs no link to a claim."}

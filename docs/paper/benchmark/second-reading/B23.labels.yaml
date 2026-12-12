@@ -1,0 +1,16 @@
+paper: B23
+labels:
+  AM-1: {label: noise, why: "Poor immunotherapy response in the high-risk group rests on Results from IMvigor210 and GSE176307 (Fig. 5e-i), not on one Discussion sentence."}
+  AM-2: {label: right, why: "'Resulting in different survival outcomes' asserts that the subtypes' genomic and immune differences cause the survival difference, which is only an observed association."}
+  AM-3: {label: right, why: "The SRPI is called novel, but no earlier stemness or mRNAsi prognostic signature for bladder cancer is cited or compared."}
+  AM-4: {label: right, why: "The paper says the SRPI classifies as well as established systems, but the text gives no metric, only subtype proportions."}
+  AM-5: {label: noise, why: "The Src expression evidence is shown in the Results (Fig. 7a-e); the claim is hedged."}
+  AM-6: {label: noise, why: "A hedged reading of cited trials in the Discussion."}
+  AM-7: {label: noise, why: "The drug screen and the cell-line and xenograft results (Figs. 6-7) support it, and it is hedged with 'may'."}
+  AM-8: {label: noise, why: "A hedged suggestion for future work, with Supplementary Fig. 4c cited."}
+  AM-9: {label: noise, why: "The 218 DEGs are listed in Supplementary Data 3."}
+  AM-10: {label: noise, why: "Lower CXCL13/CXCL9 giving a higher risk score follows from their negative coefficients, and the expression pattern is shown in Supplementary Fig. 2i."}
+  AM-11: {label: noise, why: "The paper states the need for further validation; with 298 and 103 patients, the immunotherapy cohorts are not trivial."}
+  AM-12: {label: noise, why: "Hedged with 'may', and the paper itself says further studies are needed."}
+  AM-13: {label: right, why: "The Results cluster on 189 mRNAsi-related genes; the Methods cluster on 29 immune signatures and 218 DEGs, the DEGs that the Results derive only after clustering."}
+  AM-14: {label: noise, why: "A descriptive association; it needs no link to a claim."}

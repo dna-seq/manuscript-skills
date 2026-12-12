@@ -1,0 +1,72 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node RB: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: T1 (Background): "were previously implicated in a multisystem recessive disease that includes microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. [...]".
+    # quote: have been implicated in a multisystem disease including microcephaly, developmental delay, and brittle hair and nail phenotypes
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node E2: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: At present, the proband has delayed speech development and fine motor skills
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, node E6: The paper reports this measurement but shows no figure, table or number for it.
+    # quote: was diagnosed with failure to thrive, hypoglycemia, hepatomegaly, and elevated transaminases
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node RP: The paper states this against the claim and does not answer it: K4 (Results): "Reflexes are normal, and neurological assessment shows no measurable residual disease".
+    # quote: we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia
+    claim: "Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia."
+    undermined_by: "Reflexes are normal, and neurological assessment shows no measurable residual disease."
+    answered: null
+    change: "Say at which age each feature was present and which have resolved (ataxic gait, elevated transaminases), instead of listing them as the current phenotype."
+  AM-5:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node CF1: The paper states this against the claim and does not answer it: K1 (Results): "however, there was significant variability in the samples"; K2 (Discussion): "enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells".
+    # quote: the average enzyme activity was decreased in patient fibroblasts compared to controls
+    claim: "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%)"
+    undermined_by: "Although enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates"
+    answered: null
+    change: "Report the fibroblast assay in the Results as not significantly different from controls, with the number of replicates, the values and the test, and say whether 37% is the residual activity or the reduction."
+  AM-6:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node RT: The paper states this against the claim and does not answer it: K3 (Discussion): "Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation".
+    # quote: Loss‐of‐Function *CARS1* Variants in a Patient With Microcephaly, Developmental Delay, and a Brittle Hair Phenotype
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node RC: The paper states this against the claim and does not answer it: K9 (Discussion): "further investigation is required into why the brittle hair phenotype currently remains unique to".
+    # quote: consistent with phenotypes found in other ARS‐associated recessive multisystem disease
+    claim: "further investigation is required into why the brittle hair phenotype currently remains unique to CARS1 patients"
+    undermined_by: "the proband presents with brittle hair, which has also been described in patients with AARS1- and MARS1-associated trichothiodystrophy"
+    answered: null
+    change: "Remove the statement that brittle hair is unique to CARS1 patients, which the paragraph's own earlier sentence contradicts."
+  AM-8:
+    # A headline claim names something the Results never report (major)
+    # Argument map, absent-from-results, node RP: The claim names microcephaly, muscular hypotonia; the Results section never mentions them.
+    # quote: we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia
+    claim: "Loss-of-Function CARS1 Variants in a Patient With Microcephaly, Developmental Delay, and a Brittle Hair Phenotype"
+    undermined_by: "As of March 2024, he was 7 years old, 13.4 kg (−3 SDS), 102.5 cm tall (−4.49 SDS)"
+    answered: null
+    change: "Report head circumference (with SDS and age) and the muscle-tone findings in the clinical Results, since microcephaly is in the title and hypotonia in the phenotype list but neither is documented."

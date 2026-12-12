@@ -1,0 +1,10 @@
+paper: B22-086
+labels:
+  AM-1: {label: right, why: "The claim that brittle hair is unique to CARS1 is contradicted by the paper's own statement that AARS1/MARS1 trichothiodystrophy patients have it."}
+  AM-2: {label: noise, why: "A conclusion resting on the case and its functional data is ordinary for a case report."}
+  AM-3: {label: noise, why: "The paper states that the enzyme decrease is not significant and calls for further analysis."}
+  AM-4: {label: repeat, of: AM-1, why: "The same contradiction about brittle hair being unique to CARS1, at the same sentence."}
+  AM-5: {label: right, why: "The headline names microcephaly and hypotonia, but the clinical Results give no head circumference and never mention hypotonia."}
+  AM-6: {label: noise, why: "A clinical detail; it needs no link to a claim."}
+  AM-7: {label: noise, why: "A clinical detail; it needs no link to a claim."}
+  AM-8: {label: noise, why: "A routine finding that excludes other causes."}

@@ -1,0 +1,112 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # 10 causal claims under one headline claim rest on observation only (major)
+    # Argument map, causal-from-observation, nodes R2, C17, C23, C24, C27, C30, C31, C32, D1, D10 under R2 ("whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library [...]"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: R2 (Abstract): "whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library [...]"; C17 (Results): "the library’s biotype profile was fundamentally dictated by the BPC methodology"; C23 (Results): "the primary driver of c
+    # quote: whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library diversity
+    claim: "whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library diversity"
+    undermined_by: "Of note, datasets from the same laboratory (Chen, Tao, Zhu) clustered together"
+    answered: null
+    change: "Say in the Abstract and Results that protocol is nested within study and laboratory, so its share of the variance cannot be separated from laboratory and cohort effects, and describe the factors as associated with the variation rather than determining it."
+  AM-2:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node C9: The claim compares no DNase treatment, DNase treatment, but no evidence under it measured DNase treatment. It rests on: E15 (Results): "displayed extremely low FSR values (0.80 +/- 2.50%), suggesting these samples consisted almost entirely of gDNA"; E16 (Results): "This analysis revealed substantial variation in gDNA contamination across studies"; E17 (Results): "cfDNA samples from the Wei study consistently exhibited near-zero FSR"; and 1 more.
+    # quote: High levels of gDNA contamination were strongly associated with the absence of DNase treatment during library preparation
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node C10: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E18 (Results): "Conversely, EB and WRO datasets showed consistently low levels of gDNA".
+    # quote: The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic property of the exome capture chemistry
+    claim: "The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic property of the exome capture chemistry"
+    undermined_by: "Toden *et al.* do not explicitly mention this step, but given the shared lab origin (namely, Molecular Stethoscope Inc.) and near-identical extraction protocol across all three studies, we consider it likely that this study used the same DNAse-based experimental workflow"
+    answered: null
+    change: "Present the attribution as untested, since every EB dataset is DNase-treated (one only by assumption) and capture also removes the non-exonic bulk of gDNA, so the data cannot separate the two."
+  AM-4:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node C16: This claim carries D8, but nothing in the paper supports it in turn.
+    # quote: NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually intuitive representation
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # 3 causal claims under one headline claim rest on observation only (minor)
+    # Argument map, causal-from-observation, nodes C18, C25, D4 under R5 ("Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies and provides evidence-based guidelines [...]"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: C18 (Results): "the reduced LD in whole-transcriptome datasets is a direct consequence of the overwhelming abundance of specific [...]"; C25 (Results): "Collectively, these results highlight the major influence of experimental protocols on the cfRNA profiles observed"; D4 (Discussion): "We demonstrate t
+    # quote: the reduced LD in whole-transcriptome datasets is a direct consequence of the overwhelming abundance of specific non-coding RNA subclasses
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # 3 causal claims under one headline claim rest on observation only (minor)
+    # Argument map, causal-from-observation, nodes C20, C21, C26 under R1 ("Our analysis reveals that the donor phenotype typically explains a negligible fraction of the transcriptomic variation"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: C20 (Results): "inter-sample heterogeneity was primarily driven by pre-analytical variables rather than donor phenotype"; C21 (Results): "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites [...]"; C26 (Results): "confirming that technical batc
+    # quote: inter-sample heterogeneity was primarily driven by pre-analytical variables rather than donor phenotype
+    claim: "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites led to a significant disparity in the contribution of platelet-derived RNA"
+    undermined_by: "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites"
+    answered: null
+    change: "Say that the platelet difference is associated with collection site, which differs in centrifugation and possibly in other handling, instead of attributing it to centrifugation."
+  AM-7:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node C36: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: E15 (Results): "displayed extremely low FSR values (0.80 +/- 2.50%), suggesting these samples consisted almost entirely of gDNA"; E16 (Results): "This analysis revealed substantial variation in gDNA contamination across studies"; E17 (Results): "cfDNA samples from the Wei study consistently exhibited near-zero FSR"; and 2 more.
+    # quote: Rigorous DNase treatment, not the choice of enrichment chemistry
+    claim: "Rigorous DNase treatment, not the choice of enrichment chemistry *per se*, is the determinant of a gDNA-free library"
+    undermined_by: "Toden *et al.* do not explicitly mention this step, but given the shared lab origin (namely, Molecular Stethoscope Inc.) and near-identical extraction protocol across all three studies, we consider it likely that this study used the same DNAse-based experimental workflow"
+    answered: null
+    change: "Soften the recommendation to say DNase treatment is advisable, since no dataset in the study separates DNase treatment from exome capture."
+  AM-8:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node C37: The claim compares double DNase treatment, non-EB protocols, but no evidence under it measured double DNase treatment, non-EB protocols. It rests on: E50 (Results): "we have compiled our main quality metrics into a comprehensive figure that scores methodologies according to their performance".
+    # quote: Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols
+    claim: "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols"
+    undermined_by: "Genomic DNA was removed using bovine DNase I (Promega) and HL-dsDNase (ArcticZymes Technologies)"
+    answered: null
+    change: "Name the datasets that used double versus single DNase treatment and show the comparison, noting if the recommendation rests mainly on the authors' own Flomics dataset."
+  AM-9:
+    # A step of the argument carries other claims with nothing beneath it (minor)
+    # Argument map, unsupported-intermediate, node C39: This claim carries R7, but nothing in the paper supports it in turn.
+    # quote: This approach not only leads to a considerable loss of sequence data, but also systematically discards all genuine single-exon genes
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node C40: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: A1 (Results): "This latter approach is generally considered unsuitable for cfRNA".
+    # quote: we hesitate to recommend oligo-dT-based (WRO) methods, as they are ill-suited for the degraded nature of cfRNA
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-11:
+    # A novelty claim cites no closest prior work (minor)
+    # Argument map, novel-without-search, node D3: A novelty claim with no citation of the closest prior work under it.
+    # quote: ours is the first to systematically investigate this issue at such a comprehensive scale using a controlled, uniform bioinformatics pipeline
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-12:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node C22: The paper states this against the claim and does not answer it: K10 (Results): "we cannot conclusively rule out a genuine biological signal without orthogonal validation".
+    # quote: the magnitude of this difference in platelet RNA representation raises the strong possibility of a technical batch effect
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node D12: The paper states this against the claim and does not answer it: K15 (Discussion): "the systematic evaluation of more advanced batch-correction methods remains a vital future perspective".
+    # quote: these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery
+    claim: "these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery"
+    undermined_by: "while the systematic evaluation of more advanced batch-correction methods remains a vital future perspective"
+    answered: null
+    change: "Drop \"the only reliable path\", since only a linear correction for NG80 and FSR was tried and dedicated batch-correction methods were not evaluated."
