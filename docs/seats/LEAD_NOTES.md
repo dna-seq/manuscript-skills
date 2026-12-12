@@ -159,6 +159,11 @@ file, and the kit's role `classes/lead/LEAD.md`.
   B22 reruns on 0.88.0 run detached (`manuscript-bench/run-088.sh`, log run-088.log); score them against
   the earlier runs and on sound points when they finish, then close RM12. The second reading's inputs
   (sheets, labels) are under `manuscript-bench/second-reading/`, copied into the benchmark.
+- **Codex plugin moves: `codex plugin marketplace upgrade manuscript-skills`, always named.** Unnamed, it
+  upgraded the seats kit's Codex copy too (0.1.366 to 0.1.367, 2026-12-12 07:08) and its hook root went stale:
+  every Codex command on the machine refused. Told desk-antonkulaga/tooling (649512090). The three 0.88.0
+  reruns stopped on it; reset each `*-088` folder to its `frozen` commit and run `run-088.sh` again once
+  Codex runs.
 
 ## Standing word from the maintainer
 
