@@ -11,19 +11,23 @@
 
 `check` first refuses a map that is not the paper's (a quote the paper lacks, an unknown node, a link of an unknown
 kind, a field outside its values), exit 2. Then it reads the map's structure only and lists what a referee would
-ask about, each flag with the nodes it rests on:
+ask about, each flag with the nodes it rests on (a sentence about future work supports nothing):
 
-- unsupported: a root claim with no path of `supports` down to the paper's own evidence;
-- unsupported-intermediate: a claim that is no root and carries other claims, with nothing under it;
+- unsupported: a root claim with no path of `supports` down to the paper's own evidence (a root of the
+  Introduction, Background or case history is the paper's starting point, not checked);
+- unsupported-intermediate: a claim that is no root and carries other claims, with nothing under it (a Methods
+  step says what was done, and is not checked);
 - citation-only: a claim whose support is only citations or stated assumptions;
 - discussion-only: a claim whose only own evidence is stated first in the Discussion;
-- single-support: a root claim with two or more pieces of evidence that all pass through one node;
+- single-support: a root claim with two or more pieces of evidence that all pass through one node (not when that
+  node is a Results claim or the root's own claim in other words);
 - unanswered-attack: what the paper says against a claim and never answers, one flag per claim however many
   statements make the point;
 - conflicting-quantity: one quantity given two values that differ by more than rounding (numbers with units:
   "fourfold" agrees with 408 %, 38 % with 38.1 %, "twofold" not with 153 %);
 - causal-from-observation: a causal claim whose own evidence all observes the factor it names (the design on the
-  link from the evidence, else the evidence's own);
+  link from the evidence, else the evidence's own; a modal or a hypothesis in the quote, "can", "may",
+  "supports the hypothesis", is a guess and not flagged);
 - comparison-one-sided: a comparative claim whose evidence never measured one of the groups it compares (names
   matched loosely: case, plurals, hyphens, word order, a name whose words all occur in the other);
 - general-from-one-system: a general claim whose evidence comes from one model, strain, dataset or cohort;
@@ -31,7 +35,8 @@ ask about, each flag with the nodes it rests on:
 - novel-without-search: a novelty claim supported by no citation;
 - not-shown: evidence the paper reports and never shows (`shown_in: none`);
 - circular: a claim that supports itself through others;
-- unlinked: a node tied to nothing (a node named in an `answered_by` counts as tied);
+- unlinked: a node tied to nothing (a node named in an `answered_by` counts as tied; the Title, Abstract,
+  Introduction, case history and Methods set the scene and are not flagged);
 - absent-from-results: an item of a list in a title or Abstract claim that the Results section never names (the
   paper's text is read for this one; a paper with no Results heading is not checked);
 - arithmetic: a quantity whose `parts` (other quantities' names) do not add up to it beyond rounding;
@@ -77,6 +82,18 @@ NOT_SHOWN = {"none", "not shown"}
 LATE = re.compile(r"discussion|conclusion", re.IGNORECASE)
 RESULTS = re.compile(r"result", re.IGNORECASE)
 HEADLINE = re.compile(r"^(?:title|abstract)", re.IGNORECASE)
+METHODS = re.compile(r"method|procedure|protocol|experimental (?:design|procedures)|materials", re.IGNORECASE)
+# Prose that sets the scene rather than argues: no unlinked flag there, and a root claim there is background.
+SCENE = re.compile(r"^(?:title|abstract|introduction|background|case (?:history|report|presentation|description))",
+                   re.IGNORECASE)
+BACKGROUND = re.compile(r"^(?:introduction|background|case (?:history|report|presentation|description))", re.IGNORECASE)
+# A modal or a hypothesis in the quote is a guess whatever the map's strength says ("can", "supports the hypothesis").
+MODAL = re.compile(r"\b(?:may|might|could|can|would|possibly|perhaps|likely|suggests?|suggesting|"
+                   r"(?:supports?|consistent with) the (?:hypothesis|idea|notion|possibility))\b", re.IGNORECASE)
+# What the paper leaves to later work shows nothing yet and supports no claim.
+FUTURE = re.compile(r"\bfuture (?:work|stud(?:y|ies)|research)\b|\bremains? to be\b|\bwill be (?:needed|required|"
+                    r"necessary)\b|\bfurther (?:work|stud(?:y|ies)|research|experiments)\b.{0,40}\b(?:needed|required|"
+                    r"warranted|will)\b|\bwe (?:plan|intend) to\b", re.IGNORECASE)
 # An answer that only reads the result again at a looser threshold than the paper's own is no answer.
 LOOSER = re.compile(r"\b(?:9[0-4]|[5-8]\d)\s?%\s*(?:confidence|level|significance)|\bp\s*[<≤]\s*0?\.1\b|"
                     r"\bmarginal(?:ly)?\s+significan|\b(?:trend(?:ed|ing)?|approach(?:ed|ing))\s+(?:toward|towards)?\s*"
@@ -219,7 +236,8 @@ NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, 
 RATIO_WORDS = {"twice", "double", "doubled", "triple", "tripled", "half"}
 QUALIFIERS = re.compile(r"^(?:nearly|almost|about|approximately|around|roughly|over|more than|less than|under|"
                         r"some|circa|ca\.?|~|≈)\s*", re.IGNORECASE)
-RANGE = re.compile(r"^\s*([-+]?\d[\d,]*(?:\.\d+)?)\s*%?\s*(?:-|–|—|to)\s*([-+]?\d[\d,]*(?:\.\d+)?)")
+RANGE = re.compile(r"^\s*(?:between|from)?\s*([-+]?\d[\d,]*(?:\.\d+)?)\s*%?\s*(?:-|–|—|to|and)\s*"
+                   r"([-+]?\d[\d,]*(?:\.\d+)?)", re.IGNORECASE)
 
 
 def number_word(text: str) -> float | None:
@@ -284,10 +302,16 @@ def written(q: dict) -> str:
 
 # ---------- the check ----------
 
+def future_work(node: dict | None) -> bool:
+    """A sentence about work still to do (future studies, what remains to be shown), which supports no claim."""
+    return bool(node) and bool(FUTURE.search(str(node.get("quote") or "")))
+
+
 def supporters_of(doc: dict) -> dict[str, list[str]]:
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
     out: dict[str, list[str]] = defaultdict(list)
     for link in doc.get("links") or []:
-        if link.get("type") == "supports":
+        if link.get("type") == "supports" and not future_work(nodes.get(link["from"])):
             out[link["to"]].append(link["from"])
     return out
 
@@ -327,18 +351,41 @@ def list_items(quote: str) -> list[str]:
     return items if len(items) >= 3 else []
 
 
+ENDINGS = ("ations", "ation", "ically", "ical", "ities", "ity", "ness", "ics", "ias", "ia", "ic", "ous", "al",
+           "ies", "es", "ed", "ing", "s", "y")
+
+
+def stem(word: str) -> str:
+    """A word's stem across its forms ("ataxia", "ataxic"; "epilepsy", "epileptic"): a common ending off, at least
+    four letters kept, at most six compared."""
+    for end in ENDINGS:
+        if word.endswith(end) and len(word) - len(end) >= 4:
+            word = word[: -len(end)]
+            break
+    return word[:6]
+
+
 def absent_from(item: str, text: str) -> bool:
-    """Whether none of an item's own words (five letters or more, a common stem of six) occurs in the text."""
+    """Whether none of an item's own words (five letters or more) occurs in the text in any of its forms."""
     words = [w for w in re.findall(r"[^\W\d_]+", norm(item)) if len(w) >= 5 and w not in STOP]
     low = norm(text)
-    return bool(words) and not any(w[:6] in low for w in words)
+    return bool(words) and not any(stem(w) in low for w in words)
+
+
+def clip(text: Any, limit: int) -> str:
+    """A quote shortened at a word, never inside one, with "[...]" where it was cut."""
+    text = str(text)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return f"{cut} [...]"
 
 
 def check(doc: dict, paper: str | None = None) -> list[dict]:
     nodes = {n["id"]: n for n in doc.get("nodes") or []}
     links = doc.get("links") or []
     supporters = supporters_of(doc)
-    supported = {link["from"] for link in links if link["type"] == "supports"}
+    supported = {x for under in supporters.values() for x in under}
     flags: list[dict] = []
 
     def is_root(nid: str) -> bool:
@@ -398,7 +445,7 @@ def check(doc: dict, paper: str | None = None) -> list[dict]:
         return "intervention" if "intervention" in designs else "observation" if designs == {"observation"} else None
 
     def quote(nid: str) -> str:
-        return f"{nid} ({nodes[nid].get('section') or '?'}): \"{str(nodes[nid]['quote'])[:160]}\""
+        return f"{nid} ({nodes[nid].get('section') or '?'}): \"{clip(nodes[nid]['quote'], 160)}\""
 
     # circular
     def cycle(nid: str, stack: tuple) -> tuple | None:
@@ -422,13 +469,15 @@ def check(doc: dict, paper: str | None = None) -> list[dict]:
         under = leaves(nid) - {nid}
         evidence = own_evidence(nid)
         cited_only = bool(under) and all(nodes[x]["kind"] in ("citation", "assumption") for x in under)
-        if is_root(nid) and not evidence and not cited_only:
+        if is_root(nid) and not evidence and not cited_only and not BACKGROUND.match(str(n.get("section") or "")):
             flag("unsupported", [nid], "No path of support leads from this root claim to the paper's own evidence.",
                  severity="major")
         elif cited_only:
             flag("citation-only", [nid, *sorted(under)],
                  "Everything under this claim is other work or a stated assumption; the paper shows none of it.")
-        if not is_root(nid) and nid in supported and not supporters.get(nid):
+        # A step of the Methods says what was done; the procedure under it is no missing support.
+        procedure = bool(METHODS.search(str(n.get("section") or "")))
+        if not is_root(nid) and nid in supported and not supporters.get(nid) and not procedure:
             carried = sorted({link["to"] for link in links if link["type"] == "supports" and link["from"] == nid})
             flag("unsupported-intermediate", [nid, *carried],
                  f"This claim carries {', '.join(carried)}, but nothing in the paper supports it in turn.")
@@ -442,10 +491,12 @@ def check(doc: dict, paper: str | None = None) -> list[dict]:
             key = sorted(common, key=lambda x: routes[0].index(x))[0] if common else None
             # A Results claim that carries a headline is its finding, not a weak point; one result standing for a
             # claim of the Discussion, the Introduction or a single measurement is.
-            if key and not (nodes[key]["kind"] == "claim" and RESULTS.search(nodes[key].get("section") or "")):
+            if key and not (nodes[key]["kind"] == "claim" and (RESULTS.search(nodes[key].get("section") or "")
+                                                               or restates(nodes[key], n))):
                 flag("single-support", [nid, key],
                      f"Every line of evidence for this root claim passes through {key}; if it falls, the claim has none.")
-        hedged_step = n.get("strength") == "hedged" and not is_root(nid)  # "may reflect" already says it is a guess
+        # "may reflect" already says it is a guess; a modal in the quote says so at a root too
+        hedged_step = (n.get("strength") == "hedged" and not is_root(nid)) or bool(MODAL.search(str(n.get("quote") or "")))
         if (n.get("type") == "causal" and evidence and not hedged_step
                 and all(design_for(x, nid) == "observation" for x in evidence)):
             flag("causal-from-observation", [nid, *evidence],
@@ -572,9 +623,20 @@ def check(doc: dict, paper: str | None = None) -> list[dict]:
     linked = {link["from"] for link in links} | {link["to"] for link in links}
     linked |= {x for link in links for x in link.get("answered_by") or []}
     for nid, n in nodes.items():
-        if nid not in linked and not n.get("root"):
+        if nid not in linked and not n.get("root") and not SCENE.match(str(n.get("section") or "")) \
+                and not METHODS.search(str(n.get("section") or "")):
             flag("unlinked", [nid], "The paper states this but the map ties it to no claim.", severity="info")
     return flags
+
+
+def restates(step: dict, claim: dict) -> bool:
+    """Whether a claim under another says the same thing (most of its content words are the other's): the headline's
+    own finding in other words, in whatever section, is no single point of failure."""
+    def content(n: dict) -> set[str]:
+        return {stem(w) for w in re.findall(r"[^\W\d_]+", norm(str(n.get("quote") or ""))) if len(w) >= 4
+                and w not in STOP}
+    a, b = content(step), content(claim)
+    return bool(a and b) and len(a & b) >= 0.5 * min(len(a), len(b))
 
 
 def shape_of(nodes: dict, supporters: dict) -> dict:
@@ -619,7 +681,7 @@ def flags_markdown(flags: list[dict], doc: dict) -> str:
             lines.append(f"- {f['why']}")
             for nid in f["nodes"][:4]:
                 n = nodes[nid]
-                lines.append(f"  - {nid} ({n.get('section', '?')}): \"{str(n['quote'])[:160]}\"")
+                lines.append(f"  - {nid} ({n.get('section', '?')}): \"{clip(n['quote'], 160)}\"")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -635,7 +697,18 @@ def verbatim(quote: str, paper: str) -> str | None:
     m = re.search(r"[\W_]+".join(re.escape(w) for w in words), paper, re.IGNORECASE)
     if not m or "@rev" in m.group(0):
         return None
-    return m.group(0)
+    end = m.end()
+    tail = re.match(r"[%‰°)\]}]+", paper[end:])  # "(37%)" keeps its "%)", never cut to "(37"
+    if tail and str(quote).rstrip(" .,;:\"'”’").endswith(tail.group(0)[-1]):
+        end += tail.end()
+    elif tail and "%" in tail.group(0) and "%" in str(quote):
+        end += tail.group(0).index("%") + 1
+    found = paper[m.start():end]
+    if found.count("(") > found.count(")"):  # a bracket the quote opened closes within a few characters
+        close = re.match(r"[^()\n]{0,12}?\)", paper[end:])
+        if close:
+            found += close.group(0)
+    return found
 
 
 def root_of(doc: dict, nid: str) -> str | None:
@@ -693,7 +766,7 @@ def finding_items(doc: dict, flags: list[dict], paper: str) -> dict:
         others = [x for x in f["nodes"] if x != f["node"]]
         lead = {"shallow": " The others: ", "uneven": " The others: ", "circular": " The others: "}.get(f["kind"], " It rests on: ")
         rests = ("" if f["kind"] in ("unanswered-attack", "unsupported-intermediate") or not others else lead + "; ".join(
-            f"{x} ({nodes[x].get('section') or '?'}): \"{str(nodes[x]['quote'])[:160]}\"" for x in others[:3])
+            f"{x} ({nodes[x].get('section') or '?'}): \"{clip(nodes[x]['quote'], 160)}\"" for x in others[:3])
             + (f"; and {len(others) - 3} more" if len(others) > 3 else "") + ".")
         found = verbatim(node["quote"], paper)
         item = {"id": f"{PREFIX}-{i}", "summary": SUMMARY[f["kind"]],
@@ -703,7 +776,7 @@ def finding_items(doc: dict, flags: list[dict], paper: str) -> dict:
                 "confidence": "candidate", "decision": False}
         if found is None:
             item["looked_in"] = [f"{node.get('section') or 'the paper'}, the map's node {f['node']}: "
-                                 f"\"{str(node['quote'])[:120]}\""]
+                                 f"\"{clip(node['quote'], 120)}\""]
         f["finding_ids"] = [item["id"]]
         findings.append(item)
     _, line = shape_line(doc)
@@ -719,9 +792,9 @@ def _group_item(i: int, group: list[dict], nodes: dict, paper: str, root: str | 
     order = {"blocker": 0, "major": 1, "minor": 2, "info": 3}
     lead = next((f for f in group if verbatim(nodes[f["node"]]["quote"], paper)), group[0])
     found = verbatim(nodes[lead["node"]]["quote"], paper)
-    each = "; ".join(f"{f['node']} ({nodes[f['node']].get('section') or '?'}): \"{str(nodes[f['node']]['quote'])[:120]}\""
+    each = "; ".join(f"{f['node']} ({nodes[f['node']].get('section') or '?'}): \"{clip(nodes[f['node']]['quote'], 120)}\""
                      for f in group)
-    under = f" under {root} (\"{str(nodes[root]['quote'])[:120]}\")" if root else ""
+    under = f" under {root} (\"{clip(nodes[root]['quote'], 120)}\")" if root else ""
     item = {"id": f"{PREFIX}-{i}", "summary": GROUPED[kind].format(n=len(group)),
             "detail": (f"Argument map, {kind}, nodes {', '.join(f['node'] for f in group)}{under}: "
                        f"{group[0]['why']} The claims: {each}."),

@@ -63,6 +63,8 @@ def test_each_structural_flag_fires_on_its_case():
     assert kinds["unlinked"][0]["severity"] == "info"
     assert "single-support" not in kinds  # C1 rests on the Results finding C4: a headline on its finding is no flag
     doc["nodes"][3]["section"] = "Discussion"
+    assert "single-support" not in _kinds(doc)  # the headline in other words, in any section, is its own finding
+    doc["nodes"][3]["quote"] = "Lipid stores set the pace of ageing"
     assert [f["nodes"] for f in _kinds(doc)["single-support"]] == [["C1", "C4"]]  # never a root on one evidence
 
 
@@ -405,7 +407,12 @@ def test_a_hedged_guess_is_not_read_as_a_causal_claim_from_observation():
     links = [{"from": "E11", "to": "D9", "type": "supports"}]
     assert "causal-from-observation" not in _flags(nodes, links)
     nodes[0]["strength"] = "plain"
+    assert "causal-from-observation" not in _flags(nodes, links)  # "could" in the quote is a guess, whatever the field
+    nodes[0]["quote"] = "it is related to earlier puberty"
     assert "causal-from-observation" in _flags(nodes, links)
+    root = [_node("R", "claim", "Lipid loss can extend lifespan", type="causal", strength="plain", root=True,
+                  section="Abstract"), nodes[1]]
+    assert "causal-from-observation" not in _flags(root, [{"from": "E11", "to": "R", "type": "supports"}])
 
 
 def test_many_flags_of_one_kind_under_one_root_are_one_finding():
@@ -509,3 +516,42 @@ def test_the_graph_page_draws_one_diagram_per_root_claim(tmp_path: Path):
     assert "<h2>C1: Mutant males live fourfold longer</h2>" in page and "Under no root claim" in page
     part = argmap.mermaid(_map(), set(), argmap.part_of(_map(), "C2"))
     assert "E2" in part and "E1" not in part and "class C2 claim" in part
+
+
+def test_the_procedure_and_the_scene_raise_no_structural_flags():
+    """A Methods step carries what was done (no unsupported step under it), and Introduction, Abstract, case history
+    and Methods prose tied to nothing is not flagged; a future-work sentence supports nothing."""
+    nodes = [_node("R", "claim", "the segmentation is accurate in three dimensions", root=True, section="Abstract",
+                   type="descriptive", strength="plain"),
+             _node("M1", "claim", "models were trained on the full stack", section="Methods",
+                   type="descriptive", strength="plain"),
+             _node("E1", "evidence", "accuracy was 0.91 on held-out stacks", section="Results"),
+             _node("I1", "claim", "segmentation underlies most imaging studies", section="Introduction"),
+             _node("H1", "claim", "the patient presented at age four", section="Case presentation"),
+             _node("F1", "claim", "future studies will test other tissues", section="Discussion")]
+    links = [{"from": "M1", "to": "R", "type": "supports"}, {"from": "E1", "to": "R", "type": "supports"},
+             {"from": "F1", "to": "R", "type": "supports"}]
+    flags = _flags(nodes, links)
+    assert "unsupported-intermediate" not in flags and "unlinked" not in flags
+    nodes[1]["section"] = "Results"
+    assert "unsupported-intermediate" in _flags(nodes, links)
+    assert argmap.supporters_of({"nodes": nodes, "links": links})["R"] == ["M1", "E1"]  # F1 left out
+
+
+def test_a_root_of_the_introduction_is_background_not_an_unsupported_headline():
+    nodes = [_node("I", "claim", "loss of autophagy shortens life", root=True, section="Introduction", type="causal")]
+    assert "unsupported" not in _flags(nodes, [])
+    nodes[0]["section"] = "Abstract"
+    assert "unsupported" in _flags(nodes, [])
+
+
+def test_ranges_word_forms_and_quotes_kept_whole():
+    assert argmap.agree(argmap.measure("between 0.1 and 0.9", None), argmap.measure("0.1 - 0.9", None))
+    assert argmap.agree(argmap.measure("from 10 to 20", "mg"), argmap.measure("15", "mg"))
+    assert not argmap.absent_from("ataxia", "Gait was ataxic in two patients.")
+    assert not argmap.absent_from("epilepsy", "Both had epileptic seizures.")
+    assert argmap.absent_from("hypotonia", "Gait was ataxic in two patients.")
+    paper = "Of the cohort, most responded (37%) within a week."
+    assert argmap.verbatim("most responded (37%)", paper) == "most responded (37%)"
+    assert argmap.verbatim("most responded (37", paper) == "most responded (37%)"
+    assert argmap.clip("word " * 50, 30).endswith("word [...]") and len(argmap.clip("word " * 50, 30)) <= 36
