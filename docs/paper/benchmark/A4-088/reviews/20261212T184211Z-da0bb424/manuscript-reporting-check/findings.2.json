@@ -1,0 +1,151 @@
+{
+  "skill": "manuscript-reporting-check",
+  "findings": [
+    {
+      "id": "RP-1",
+      "category": "Numbers and statistics",
+      "section": "Methods, Variance partition analysis",
+      "quote": "The analysis was done on the full cohort of 2,356 samples.",
+      "summary": "The model population cannot be reconstructed.",
+      "detail": "Methods limit cell deconvolution to selected cell-free RNA datasets, yet platelet contribution and phenotype enter the model. Phenotype was unavailable for 66 samples. A missing value, a zero and an unknown category have different meanings here.",
+      "action": "Give the fitted sample count, covariate completeness by specimen type, coding and exclusions, and the number of genes with successful fits. Reconcile this with the 1,586 selected plasma samples.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The model population cannot be reconstructed."
+        }
+      ]
+    },
+    {
+      "id": "RP-2",
+      "category": "Numbers and statistics",
+      "section": "Results, Cell-free RNA libraries are enriched in microbial sequences",
+      "quote": "PKUFH vs. SMMU (EHBH) p = 2.4e-02",
+      "summary": "The precision of the site and batch contrasts is unclear.",
+      "detail": "The Chen comparisons, the site contrast in Moufarrej and the platelet comparison in Zhu lack independent donor counts and intervals here. Merging technical runs does not establish independence across samples. The number of tests affects interpretation of the nominal 0.024.",
+      "action": "Give donors and libraries per group, pairing, test statistic, tails, effect with interval, test family and adjustment or exploratory status. Explain how site clustering and repeated donors enter the inference.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The precision of the site and batch contrasts is unclear."
+        }
+      ]
+    },
+    {
+      "id": "RP-3",
+      "category": "Reporting and availability",
+      "section": "Methods, Dataset and sample inclusion criteria",
+      "quote": "We systematically included cfRNA-Seq datasets published prior to February 2024 that we identified as having publicly accessible raw FASTQ files.",
+      "summary": "Readers cannot repeat the selection of studies.",
+      "detail": "The eligibility date and exclusions are useful, but a reader cannot tell how the search found eligible studies or how protected access fit the rule. Sun, Tao and Wang carry 2024 dates, which alone cannot settle their eligibility.",
+      "action": "Give sources, queries, search date, date convention, eligibility decisions and the handling of protected and optimization datasets. Specify which exclusions preceded review of the results.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Readers cannot repeat the selection of studies."
+        }
+      ]
+    },
+    {
+      "id": "RP-4",
+      "category": "Reporting and availability",
+      "section": "Methods, Primary and secondary bioinformatics analysis",
+      "quote": "Mapped fragments were deduplicated using samtools “markDuplicates” or umiTools “UMI-dedup”, depending on the presence of UMIs in the library construction methods.",
+      "summary": "The printed settings leave the actual processing ambiguous.",
+      "detail": "The names do not identify the exact executed steps. The STAR string also prints “–outFilterType” with a different dash. This matters because several metrics depend on which duplicates were removed.",
+      "action": "Quote the recorded commands, versions and per-library choices from the run configuration. State whether duplicates were marked or removed before each count and how the DNA controls were processed. Include the random seed for the stochastic embedding.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The printed settings leave the actual processing ambiguous."
+        }
+      ]
+    },
+    {
+      "id": "RP-5",
+      "category": "Numbers and statistics",
+      "section": "Results, Impact of protocol on cfRNA library diversity",
+      "quote": "WRR datasets, in contrast, displayed a substantially higher ratio (2.68 +/- 40.90)",
+      "summary": "The summaries obscure variation across libraries and studies.",
+      "detail": "A median with a standard deviation this large gives little sense of a typical range. Methods average biotype percentages within batches while Results also quote medians. A reader cannot tell which units get equal weight.",
+      "action": "Define the unit, weighting, group size, box and whiskers, and give quartiles for skewed ratios. State the correlation type, precision and sample count behind the reported Gini correlation of −1.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The summaries obscure variation across libraries and studies."
+        }
+      ]
+    },
+    {
+      "id": "RP-6",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "All external sequencing datasets used in this paper are available from public repositories, as specified in the corresponding original study.",
+      "summary": "The access statement obscures a controlled dataset.",
+      "detail": "Methods identify protected Decruyenaere data obtained by request. The statement points to the original studies but gives no direct route for this case. It does identify the internal series at https://www.ebi.ac.uk/ena/browser/view/PRJEB90290 and its alias.",
+      "action": "List the study accessions, application route for protected data and location of the processed matrices and sample key. Check these against Supplementary Table 1.",
+      "severity": "minor",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The access statement obscures a controlled dataset."
+        }
+      ]
+    },
+    {
+      "id": "RP-7",
+      "category": "Reporting and availability",
+      "section": "Code availability",
+      "quote": "All code produced as part of this analysis is located in GitHub at the following URLs",
+      "summary": "The code links can change between runs.",
+      "detail": "The three repository links and the development branch in Methods do not identify the snapshot used for the figures.",
+      "action": "For a low-cost reproducibility improvement, record the exact commits, environment and usage terms for https://github.com/Flomics/fl-cfRNAmeta, https://github.com/Flomics/fl-kraken2 and https://github.com/Flomics/fl-KrakenBAM.",
+      "severity": "info",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The code links can change between runs."
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Repository contents and archive access",
+      "why": "The blind review excludes opening the external code and data sites.",
+      "leaves_open": "Licences, releases, deposited sample counts and availability of processed files remain unverified."
+    },
+    {
+      "check": "Supplementary material and journal form",
+      "why": "Only links were supplied and the local eLife form contains no numbered questions.",
+      "leaves_open": "Tables may already contain some of the requested details. Current journal requirements remain unverified."
+    }
+  ],
+  "changes": []
+}

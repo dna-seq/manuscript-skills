@@ -1,0 +1,40 @@
+{
+  "adjudicated": "reviews/20261212T184211Z-da0bb424/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261212T184211Z-da0bb424/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261212T184211Z-da0bb424/manuscript-peer-review/defender/defence.json",
+  "replaced_asks": [],
+  "asks_left_out": [
+    "SK-1 (item PR-2): its own ask names cfRNA, which the item does not: \"First repeat the variance analysis on plasma cfRNA alone, using the exclusions specified for batch correction. Show laboratory-by-protocol counts, estimate cont\"; keep it under the item's action",
+    "EV-4 (item PR-3): its own ask names Reggiardo, which the item does not: \"Specify the phenotype levels used in the fit. Compare disease groups within studies and within overlapping processing strata, showing uncertainty and heterogene\"; keep it under the item's action",
+    "EV-23 (item PR-3): its own ask names ENCODE, which the item does not: \"Give unique donor counts and repeated-sampling structure by study and contrast where available. Account for repeats by grouping observations by donor or check o\"; keep it under the item's action",
+    "FP-5 (item PR-4): its own ask names PC, which the item does not: \"Compare the variance attributed to measured handling variables before and after including NG80 and inferred cell fractions. Alternatively, present the PC associ\"; keep it under the item's action",
+    "SK-6 (item PR-6): its own ask names Verwilt, Li, which the item does not: \"Test how known RNA profiles change with increasing DNA admixture at matched fragment lengths and selection schemes, using available controls or in silico mixtur\"; keep it under the item's action",
+    "FP-11 (item PR-9): its own ask names long-RNA, which the item does not: \"Carry the Discussion’s long-RNA qualification into the recommendation and specify which aims are poorly served. A comparison of the assays for their intended us\"; keep it under the item's action",
+    "SK-13 (item PR-13): its own ask names Wood, Lu, Langmead, which the item does not: \"For a minimum-length claim, show taxonomic sensitivity and false assignments against known-origin sequences over a range of lengths around 100 bp while holding \"; keep it under the item's action",
+    "FP-15 (item PR-13): its own ask names 35-mer, PlusPF, which the item does not: \"Report 100 bp as the grouping used for the observed association. To retain a taxonomic requirement, test known human and microbial sequences across lengths with\"; keep it under the item's action",
+    "EV-17 (item PR-14): its own ask names DNA-specific, which the item does not: \"Report differences in fractions assigned to microbial taxa, with contamination and compositional change as possible explanations. Retain the source and molecula\"; keep it under the item's action",
+    "SK-11 (item PR-14): its own ask names Tao, which the item does not: \"Report the relative abundance of reads assigned to microbial taxa and leave the molecule and source unresolved. If retaining a DNA contamination mechanism, sepa\"; keep it under the item's action",
+    "SK-10 (item PR-15): its own ask names Larson, Vorperian, Nesselbush, which the item does not: \"Show a within-site centrifugation comparison if available. Otherwise report a difference in predicted platelet RNA between sites using different protocols and d\"; keep it under the item's action",
+    "FP-6 (item PR-17): its own ask names 1038/s41467-025-58157-y, Moufarrej, which the item does not: \"Limit the inference to global structure in this pooled analysis. Contrast it with Moore’s targeted endpoint and the placental and immune subtypes reported in ma\"; keep it under the item's action",
+    "EV-21 (item PR-18): its own ask names Flomics, which the item does not: \"Reconcile starting, merged, excluded and retained counts separately for the 15 studies, Flomics and each reference resource. Give the run-to-sample mapping, spe\"; keep it under the item's action",
+    "SK-16 (item PR-18): its own ask names cfRNA, which the item does not: \"Reconcile the starting and retained numbers by source after merging, explicitly separating Wei, ENCODE, Ibarra serum and buffy coat from plasma cfRNA. A cross-r\"; keep it under the item's action",
+    "SK-15 (item PR-21): its own ask names long-RNA, which the item does not: \"Describe the contribution as a synthesis across 15 published studies plus Flomics under common long-RNA processing. On the paper’s account, technical sensitivit\"; keep it under the item's action"
+  ],
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 42,
+    "not answered": 23
+  },
+  "reread_with_reference": [
+    "EV-25",
+    "SK-15"
+  ]
+}

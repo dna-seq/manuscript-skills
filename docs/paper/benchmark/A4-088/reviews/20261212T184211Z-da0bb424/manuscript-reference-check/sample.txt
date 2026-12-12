@@ -1,0 +1,6 @@
+{
+  "out": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/claims-all.yaml",
+  "cited_sentences": 35,
+  "by_priority": 0,
+  "listed": 35
+}

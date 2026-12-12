@@ -1,0 +1,31 @@
+{
+  "adjudicated": "reviews/20261212T184211Z-da0bb424/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261212T184211Z-da0bb424/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261212T184211Z-da0bb424/manuscript-peer-review/defender/defence.json",
+  "replaced_asks": [],
+  "asks_left_out": [
+    "EV-7 (item PR-5): its own ask names log-TPM, which the item does not: \"Compare a defined quantity such as mean squared distance from each group centroid in the same log-TPM feature space, checking balanced subsamples and uncertaint\"; keep it under the item's action",
+    "SK-6 (item PR-6): its own ask names RNA, which the item does not: \"Test how known RNA profiles change with increasing DNA admixture at matched fragment lengths and selection schemes, using available controls or in silico mixtur\"; keep it under the item's action",
+    "FP-1 (item PR-6): its own ask names RNA, which the item does not: \"Estimate the two proxies across known RNA and DNA proportions at the observed read lengths and transcript compositions, including an exon-selected comparison. S\"; keep it under the item's action",
+    "FP-2 (item PR-7): its own ask names PCA, which the item does not: \"Give the exact inclusion rules with parentheses and counts by protocol for the 1,586 libraries and for Figure 6. Show the separation after applying the high-qua\"; keep it under the item's action",
+    "FP-12 (item PR-11): its own ask names RN7SL, which the item does not: \"Report fractions of assigned fragments alongside TPM for the same biotypes in ENCODE and plasma, including the handling of reads shared between RN7SL loci. Reca\"; keep it under the item's action",
+    "SK-11 (item PR-14): its own ask names RNA, which the item does not: \"Report the relative abundance of reads assigned to microbial taxa and leave the molecule and source unresolved. If retaining a DNA contamination mechanism, sepa\"; keep it under the item's action"
+  ],
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 42,
+    "not answered": 23
+  },
+  "reread_with_reference": [
+    "EV-25",
+    "SK-15"
+  ]
+}

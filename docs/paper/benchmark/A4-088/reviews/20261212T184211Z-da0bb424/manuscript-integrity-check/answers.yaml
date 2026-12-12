@@ -1,0 +1,3 @@
+answers:
+- {id: PR-18, from: manuscript-peer-review, answer: proposed, records: [IC-2, IC-3], why: Reconcile the reference subsets and fitted populations using the sample key.}
+- {id: PR-19, from: manuscript-peer-review, answer: proposed, records: [IC-1], why: The components imply 65.35 percent. Verify the fitted values before editing.}

@@ -1,0 +1,4338 @@
+{
+  "paper": "paper.md",
+  "nodes": [
+    {
+      "id": "Assessment",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Title",
+      "quote": "Systematic cross-study assessment of RNA-Seq experimental workflows for plasma cell-free transcriptome profiling",
+      "text": "The study systematically assesses plasma cfRNA sequencing workflows across studies."
+    },
+    {
+      "id": "Promise",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Plasma cell-free RNA (cfRNA) is a promising source of non-invasive biomarkers",
+      "text": "Plasma cfRNA has potential as a source of non-invasive biomarkers."
+    },
+    {
+      "id": "Barriers",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "its clinical translation is hindered by technical challenges and a lack of protocol standardization, which compromises reproducibility and comparability across studies.",
+      "text": "Technical problems and inconsistent protocols impede clinical use and cross-study replication."
+    },
+    {
+      "id": "Need",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "There is a need for a systematic evaluation of existing cfRNA-Seq workflows to understand the drivers of technical variability.",
+      "text": "The field needs a systematic evaluation of sources of technical variation."
+    },
+    {
+      "id": "CrossStudy",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Here, we address this gap by performing a comprehensive cross-study analysis of 2,166 cfRNA-Seq samples from 15 published studies and an in-house generated dataset",
+      "text": "The analysis covers 2,166 cfRNA samples from 15 published studies and the authors’ own dataset."
+    },
+    {
+      "id": "Controlled",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "applying a uniform bioinformatics pipeline to enable a controlled comparison of experimental workflows.",
+      "text": "The shared pipeline enables a controlled comparison of experimental workflows."
+    },
+    {
+      "id": "Phenotype",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Our analysis reveals that the donor phenotype typically explains a negligible fraction of the transcriptomic variation",
+      "text": "Donor phenotype typically explains little of the variation in transcript abundance."
+    },
+    {
+      "id": "Technical",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library diversity.",
+      "text": "Protocol choice, genomic DNA contamination and library diversity are the main sources of expression variation."
+    },
+    {
+      "id": "Tissues",
+      "kind": "claim",
+      "root": true,
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Remarkably, this technical noise is so profound that variation within plasma cfRNA samples exceeds that found across a wide range of human tissues.",
+      "text": "Plasma cfRNA profiles vary more than expression across diverse human tissues."
+    },
+    {
+      "id": "Confounding",
+      "kind": "claim",
+      "root": true,
+      "type": "general",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "Finally, we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes",
+      "text": "Pre-analytical factors often coincide with differences in patient phenotype."
+    },
+    {
+      "id": "Validity",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "strong",
+      "section": "Abstract",
+      "quote": "critical pre-analytical factors are often confounded with patient phenotypes, jeopardizing the validity of biomarker discovery efforts.",
+      "text": "Confounding threatens the validity of biomarker discovery."
+    },
+    {
+      "id": "Benchmark",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies",
+      "text": "The study provides a comprehensive benchmark of current cfRNA sequencing methods."
+    },
+    {
+      "id": "Guidance",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "provides evidence-based guidelines to improve experimental design.",
+      "text": "The study offers evidence-based guidance for improving experimental design."
+    },
+    {
+      "id": "Reproducibility",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "plain",
+      "section": "Abstract",
+      "quote": "By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible cfRNA research.",
+      "text": "The dominant technical factors offer targets for making cfRNA studies more robust and reproducible."
+    },
+    {
+      "id": "ClinicalStudies",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "text": "Earlier studies report cancer-related cfRNA changes and predictions of gestational age and pregnancy risks."
+    },
+    {
+      "id": "Instability",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "A primary hurdle is the biochemical instability of RNA in solution, which leads to exceedingly low concentrations of cfRNA in plasma, combined with high levels of molecular fragmentation^[11]^.",
+      "text": "Earlier work describes scarce, highly fragmented RNA in plasma."
+    },
+    {
+      "id": "WorkflowBias",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "Each step of the cfRNA-Seq workflow (from blood extraction to bioinformatics analysis) represents a critical control point where variability, bias and error can be introduced, potentially compromising the integrity and interpretation of the final results^[11]–[13]^.",
+      "text": "Previous studies identify opportunities for error and bias throughout the workflow."
+    },
+    {
+      "id": "EarlierScope",
+      "kind": "citation",
+      "section": "Introduction",
+      "quote": "Most studies examining the influence of pre-analytical variables have either been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based methods on a small number of genes^[14]–[17]^.",
+      "text": "Earlier pre-analytical studies largely covered miRNAs or a few mRNAs measured by PCR."
+    },
+    {
+      "id": "PipelineDifferences",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Introduction",
+      "quote": "Adding to this challenge, studies often employ varied and non-standard bioinformatics analysis pipelines, which further complicates direct cross-study comparison.",
+      "text": "Different computational pipelines also complicate comparisons between studies."
+    },
+    {
+      "id": "StudySet",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished)",
+      "text": "The authors combine data from 15 published studies with their own Flomics data.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "CfCount",
+      "kind": "evidence",
+      "section": "Introduction",
+      "quote": "Here, we present a comprehensive cross-study analysis of 2,166 cfRNA-Seq samples, comprising data from 15 published studies and an in-house generated dataset (Flomics).",
+      "text": "The combined cfRNA collection contains 2,166 samples.",
+      "shown_in": "Supplementary Table 1",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "DNAReference",
+      "kind": "evidence",
+      "section": "Introduction",
+      "quote": "To provide a comparative baseline, we also include reference datasets from cell-free DNA-Seq (N=90 samples)",
+      "text": "The analysis includes 90 cfDNA reference samples.",
+      "shown_in": "Supplementary Table 1",
+      "design": "observation",
+      "system": "Wei"
+    },
+    {
+      "id": "TissueReference",
+      "kind": "evidence",
+      "section": "Introduction",
+      "quote": "bulk tissue RNA-Seq (N=100 samples).",
+      "text": "There are 100 bulk tissue RNA reference samples.",
+      "shown_in": "Supplementary Table 1",
+      "design": "observation",
+      "system": "ENCODE/EN-TEx"
+    },
+    {
+      "id": "Selected",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In total, 2,356 Illumina-sequenced samples were selected for analysis ([Supplementary table 1](#supp1)).",
+      "text": "The analysis includes 2,356 libraries across the three sample sources.",
+      "shown_in": "Supplementary Table 1",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "Selection",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "We systematically included cfRNA-Seq datasets published prior to February 2024 that we identified as having publicly accessible raw FASTQ files.",
+      "text": "The search covered pre-February 2024 cfRNA studies identified as having accessible raw reads."
+    },
+    {
+      "id": "Heterogeneity",
+      "kind": "claim",
+      "type": "general",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Our cross-study analysis revealed a profound lack of standardization in experimental protocols, with significant differences observed both across and within individual studies.",
+      "text": "Protocols vary substantially between studies and between batches in a study."
+    },
+    {
+      "id": "SpinDifferences",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Some studies employed a single centrifugation step while others used two, with wide variability in both speed and duration ([Fig. 1A](#fig1)).",
+      "text": "Studies differ in the number, speed and duration of centrifugations.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "Reporting",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "these critical parameters were often insufficiently reported",
+      "text": "Studies often omit key centrifugation details.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "ReportingLiterature",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "these critical parameters were often insufficiently reported, as described previously^[29]^, hindering reproducibility.",
+      "text": "Earlier work also describes incomplete reporting of pre-analytical variables."
+    },
+    {
+      "id": "Preparation",
+      "kind": "claim",
+      "type": "general",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Similar variability was also observed in the library preparation protocols.",
+      "text": "Library construction also varies across studies."
+    },
+    {
+      "id": "Kits",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "While most studies utilized established commercial kits, others employed custom methods.",
+      "text": "Commercial kits predominate, with custom methods in some studies.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "Priming",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In contrast to the random priming used by most protocols, the Reggiardo dataset employed an oligo-dT-based strategy^[30]^.",
+      "text": "Reggiardo used oligo-dT while most protocols used random priming.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "Capture",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The majority of datasets consisted of whole-transcriptome libraries, with three studies using exome capture instead.",
+      "text": "Three studies used exome capture and most used whole-transcriptome sequencing.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "Digestion",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Moreover, a number of studies did not perform DNase treatment to remove contaminating genomic DNA (gDNA).",
+      "text": "Several studies omitted DNase treatment.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "CohortScope",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "The datasets included in this analysis exhibited considerable variability in scope ([Fig. 1B](#fig1)).",
+      "text": "The studies cover different combinations of clinical groups."
+    },
+    {
+      "id": "Conditions",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "While most studies focused on comparisons between healthy and disease states, four included only healthy individuals, and four compared healthy controls to multiple cancer types.",
+      "text": "Four studies enrolled only healthy people and four included multiple cancers alongside controls.",
+      "shown_in": "Figure 1B",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "Healthy",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The cohorts represented a wide range of conditions, including healthy controls (N=979)",
+      "text": "The cohorts include 979 healthy controls.",
+      "shown_in": "Figure 1B",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "Cancer",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "various cancers (N=739)",
+      "text": "Cancer accounts for 739 samples.",
+      "shown_in": "Figure 1B",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "OtherDisease",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "and non-cancer diseases (N=572).",
+      "text": "The cohorts include 572 samples from people with other diseases.",
+      "shown_in": "Figure 1B",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "MissingLabels",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "Phenotype information could not be inferred for a total of 66 samples from the Chalasani, Ibarra and Toden datasets.",
+      "text": "Phenotype was unknown for 66 samples in three datasets."
+    },
+    {
+      "id": "WithinStudy",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Within datasets that included samples from healthy and disease subjects, we observed that the phenotype was sometimes confounded with pre-analytical variables ([Fig. 1C](#fig1)).",
+      "text": "The authors found pre-analytical differences associated with case or control status in some datasets."
+    },
+    {
+      "id": "CenterScores",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In particular, the collection center was partially confounded with the phenotype in the Chen (Crámer’s V score = 0.6) and Toden (score = 0.8) studies, and was completely confounded in the Reggiardo study (score = 1.0), where pancreatic cancer and healthy samples originated from two different providers.",
+      "text": "Center and phenotype overlap partly in Chen and Toden and completely in Reggiardo, where cases and controls came from different providers.",
+      "shown_in": "Figure 1C",
+      "design": "observation",
+      "system": "Chen, Toden and Reggiardo"
+    },
+    {
+      "id": "OtherScores",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Other confounding factors included read length (Block and Roskams-Hieter, score = 0.4) and centrifugation protocol (Ibarra (plasma), score = 1.0), which were partially and fully confounded with the phenotype, respectively.",
+      "text": "Read length is partly confounded in two studies and centrifugation fully confounded in Ibarra plasma.",
+      "shown_in": "Figure 1C",
+      "design": "observation",
+      "system": "Block, Roskams-Hieter and Ibarra plasma"
+    },
+    {
+      "id": "Balanced",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In contrast, the Moufarrej dataset demonstrated appropriate experimental design by evenly distributing control and disease samples across its two collection sites and centrifugation protocols (score=0.0), thereby minimizing the risk of confounding the results.",
+      "text": "Moufarrej balanced clinical groups across both sites and centrifugation protocols, giving a score of zero.",
+      "shown_in": "Figure 1C",
+      "design": "observation",
+      "system": "Moufarrej"
+    },
+    {
+      "id": "ProviderAlternative",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "This raises the concern that the observed differences in cfRNA-Seq profile could stem from variations in sample processing between providers rather than the disease state itself.",
+      "text": "Differences in processing by the two Reggiardo providers could mimic disease differences."
+    },
+    {
+      "id": "MissingCenters",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "For example, information about the collection center was not specified in 8 of the 14 datasets, making it impossible to assess its influence in those cases.",
+      "text": "Missing collection sites in eight of fourteen datasets prevented assessment there."
+    },
+    {
+      "id": "MultiplePhenotypes",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "Only datasets studying more than one phenotypic condition were included.",
+      "text": "The confounding analysis covers studies with multiple phenotypes."
+    },
+    {
+      "id": "AvailableFactors",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "For clarity, we also excluded pre-analytical variables that were fully uniform or unspecified across all datasets.",
+      "text": "The plot excludes variables always constant or unspecified within datasets."
+    },
+    {
+      "id": "Uniform",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "the pipeline encapsulates best-practice methodologies for NGS analysis of long RNAs, including extensive data quality assessment, mapping of reads with STAR^[33]^, and subsequent gene quantification using Salmon^[34]^.",
+      "text": "The shared pipeline applies best practices for long RNA quality control, mapping and quantification."
+    },
+    {
+      "id": "SamePipeline",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "To ensure a standardized analysis of all datasets, we processed all samples with a single, uniform bioinformatics pipeline, nf-core/rnaseq^[31]^ ([Fig. 1D](#fig1)).",
+      "text": "All samples went through nf-core/rnaseq.",
+      "shown_in": "Figure 1D",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "Adaptations",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "Pipeline run settings were adapted to individual datasets via configuration files according to relevant pre-analytical variables (see Methods and [Supplementary table 2](#supp2)).",
+      "text": "Run settings were tailored to each dataset’s pre-analytical features."
+    },
+    {
+      "id": "Microbial",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Cell-free RNA libraries are enriched in microbial sequences",
+      "text": "Microbial sequences are enriched in cell-free RNA libraries, particularly those made by random priming."
+    },
+    {
+      "id": "Mapping",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "This variability in mapping efficiency was strongly associated with the BPC employed",
+      "text": "The fraction of reads that map to the human genome differs by protocol category."
+    },
+    {
+      "id": "DepthAndMapping",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "An initial quality control analysis revealed substantial disparities across all datasets in both sequencing depth ([Supplementary fig. 1A](#supp4)) and the proportion of reads mapping to the human genome ([Fig. 2A](#fig2)).",
+      "text": "Sequencing depth and human alignment rates vary widely across datasets.",
+      "shown_in": "Supplementary Figure 1A and Figure 2A",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "WRRMapping",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "cell-free WRR libraries exhibited significantly lower mapping rates compared to those from bulk tissue (ENCODE).",
+      "text": "Random-primed cell-free libraries have lower human mapping rates than bulk tissue.",
+      "shown_in": "Figure 2A",
+      "design": "observation",
+      "system": "WRR and ENCODE"
+    },
+    {
+      "id": "EBMapping",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In contrast, EB protocols (Chalasani, Ibarra, Toden) yielded high mapping statistics comparable to those of tissue-derived libraries.",
+      "text": "Exome capture libraries have high mapping rates similar to tissue.",
+      "shown_in": "Figure 2A",
+      "design": "observation",
+      "system": "Chalasani, Ibarra, Toden and ENCODE"
+    },
+    {
+      "id": "BatchMapping",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Notably, a stark divergence was observed even within the same protocol, with the Roskams-Hieter “pilot” and “validation” cohorts showing markedly different median mapping rates of 31% and 87%, respectively, despite an identical processing workflow^[3]^.",
+      "text": "Median human mapping is 31% in the pilot and 87% in validation under the same workflow.",
+      "shown_in": "Figure 2A",
+      "design": "observation",
+      "system": "Roskams-Hieter"
+    },
+    {
+      "id": "HumanShare",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "This analysis revealed that bulk tissue RNA libraries consisted predominantly of human sequences (97 +/- 4.6% mean relative abundance +/- SD), while cell-free WRR-based samples showed a markedly reduced fraction of human reads (77.4 +/- 20.3%).",
+      "text": "Human reads average 97% in bulk tissue and 77.4% in random-primed cfRNA.",
+      "shown_in": "Figure 2B",
+      "design": "observation",
+      "system": "ENCODE and cell-free WRR libraries"
+    },
+    {
+      "id": "MicrobeShare",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In these libraries, the non-human fraction was primarily composed of microbial (*i.e.*, fungal or bacterial) sequences (50.2 +/- 26.6% mean +/- SD, excluding Kraken2-unclassified reads, [Fig. 2B](#fig2), [Supplementary fig. 2](#supp4)).",
+      "text": "Fungal and bacterial sequences predominate among non-human WRR reads after unclassified reads are excluded.",
+      "shown_in": "Figure 2B and Supplementary Figure 2",
+      "design": "observation",
+      "system": "WRR cfRNA libraries"
+    },
+    {
+      "id": "EBMicrobes",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "EB libraries were largely devoid of microbial reads (2.1 +/- 4.6%), consistent with their use of human-specific capture probesets.",
+      "text": "The microbial share is 2.1% in human-targeted capture libraries.",
+      "shown_in": "Figure 2B",
+      "design": "observation",
+      "system": "EB cfRNA libraries"
+    },
+    {
+      "id": "WROMicrobes",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Similarly, WRO-based libraries were mainly devoid of microbial reads (2.1 +/- 2.3%, mean microbial fraction +/- SD), consistent with the general lack of compatible polyA tails in bacterial sequences.",
+      "text": "Microbial reads account for 2.1% with oligo-dT priming, which disfavors bacterial RNA.",
+      "shown_in": "Figure 2B",
+      "design": "observation",
+      "system": "Reggiardo"
+    },
+    {
+      "id": "MappingLoss",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "Hence, we posit that the poor mapping rates in affected samples are largely explained by a high proportion of microbial-derived sequences ([Supplementary fig. 3](#supp4)), which fail to align to the human genome due to sequence divergence.",
+      "text": "Many reads may fail to map to the human genome because they come from microbes."
+    },
+    {
+      "id": "Unclassified",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Custom protocols were instead characterized by an enrichment in sequences unclassified by Kraken2 (median fraction: 83.5%, 60.7% and 53.3%, respectively).",
+      "text": "Custom protocols have median unclassified fractions of 83.5%, 60.7% and 53.3%.",
+      "shown_in": "Figure 2B",
+      "design": "observation",
+      "system": "Custom cfRNA libraries"
+    },
+    {
+      "id": "ShortCustom",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the shorter effective fragment length (EFL, which depends on both cDNA fragment size and sequencing fragment length) of these libraries ([Supplementary fig. 1B](#supp4))",
+      "text": "Custom protocols yield shorter effective fragments.",
+      "shown_in": "Supplementary Figure 1B",
+      "design": "observation",
+      "system": "Custom cfRNA libraries"
+    },
+    {
+      "id": "KrakenAccuracy",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "a factor known to impair the software’s classification accuracy^[35]^.",
+      "text": "The authors cite reduced Kraken2 accuracy for short sequences."
+    },
+    {
+      "id": "CustomAssignment",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "This is possibly attributable to the shorter effective fragment length (EFL, which depends on both cDNA fragment size and sequencing fragment length) of these libraries ([Supplementary fig. 1B](#supp4))",
+      "text": "Short fragments may explain why Kraken2 leaves so many reads from custom protocols unclassified."
+    },
+    {
+      "id": "MicrobialOrigins",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "The observed differences in microbial sequence enrichment could stem from several sources: the experimental protocol, laboratory contaminations, or genuine biological differences in the cell-free sequence composition of the donors",
+      "text": "Protocol selection, laboratory contamination and genuine donor differences could all explain microbial enrichment."
+    },
+    {
+      "id": "MicrobialLiterature",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^.",
+      "text": "Earlier studies report biological differences in circulating microbial sequences."
+    },
+    {
+      "id": "PilotMicrobes",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In the Roskams-Hieter study, the “pilot” cohort exhibited a significantly higher microbial read fraction (52.0%) compared to its “validation” counterpart (6.4%) (Mann-Whitney U test p=2.8e-15).",
+      "text": "The pilot has 52.0% microbial reads versus 6.4% in validation.",
+      "shown_in": "Figure 2B and Supplementary Figure 2",
+      "design": "observation",
+      "system": "Roskams-Hieter"
+    },
+    {
+      "id": "BatchMix",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "both cohorts included non-cancer and cancer phenotypes",
+      "text": "Both Roskams-Hieter batches include cancer and non-cancer samples.",
+      "shown_in": "Figure 1B",
+      "design": "observation",
+      "system": "Roskams-Hieter"
+    },
+    {
+      "id": "SiteMicrobes",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Similar observations apply to the Moufarrej study, which shows differences in microbial fractions between the Site 1 (8.6%) and Site 2 (2.4%) batches (p = 2.5e-26), and different collection centers in the Chen study",
+      "text": "Microbial fractions differ between the two Moufarrej sites and among Chen centers.",
+      "shown_in": "Supplementary Figure 2G, Moufarrej p = 2.5e-26",
+      "design": "observation",
+      "system": "Moufarrej and Chen"
+    },
+    {
+      "id": "Contamination",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "This disparity strongly suggests varying contamination levels during experimental procedures, as both cohorts included non-cancer and cancer phenotypes, making true biological differences in circulating microbial RNA abundance unlikely.",
+      "text": "The authors suspect that contamination varied during processing of the Roskams-Hieter cohorts."
+    },
+    {
+      "id": "DNAProblem",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "Prior studies have highlighted genomic DNA (gDNA) contamination as a significant challenge in cfRNA analysis^[12]^.",
+      "text": "Prior work identifies genomic DNA as a challenge in cfRNA analysis."
+    },
+    {
+      "id": "DNABiasLiterature",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "As gDNA fragments lack distinctive features to differentiate them from most RNA-derived reads, they can skew transcriptome profiles and gene quantification^[37],[38]^.",
+      "text": "Earlier work says DNA reads that resemble RNA reads can distort expression estimates."
+    },
+    {
+      "id": "Splicing",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "only RNA-derived fragments are expected to span splice junctions",
+      "text": "The authors expect only RNA-derived fragments to span splice junctions."
+    },
+    {
+      "id": "Proxy",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Since only RNA-derived fragments are expected to span splice junctions, FSR is inversely correlated with the level of gDNA contamination.",
+      "text": "A lower fraction of spliced reads indicates more genomic DNA."
+    },
+    {
+      "id": "WeiFSR",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "As expected, cfDNA samples from the Wei study consistently exhibited near-zero FSR (0.08 +/- 0.01%, median +/- SD), confirming the metric’s validity.",
+      "text": "Wei cfDNA libraries have a median spliced fraction of 0.08%.",
+      "shown_in": "Figure 3A",
+      "design": "observation",
+      "system": "Wei"
+    },
+    {
+      "id": "OtherProxies",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Finally, alternative proxies for gDNA contamination, such as the fraction of exonic reads (FER, [Supplementary fig. 1C](#supp4)) and data strandedness ([Supplementary fig. 1D](#supp4)), yielded results largely consistent with the FSR analysis.",
+      "text": "Exonic fractions and strandedness give broadly similar contamination estimates to spliced fractions.",
+      "shown_in": "Supplementary Figures 1C and 1D",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "Decruyenaere",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "A notable exception was the Decruyenaere dataset, which showed high FER but low FSR.",
+      "text": "Decruyenaere combines a high exonic read fraction with a low spliced fraction."
+    },
+    {
+      "id": "Unspliced",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "This specific discrepancy may be attributable to an enrichment of genuine, small unspliced transcripts in these libraries, as reported in the following section.",
+      "text": "An abundance of short, unspliced RNA transcripts could account for the discrepancy."
+    },
+    {
+      "id": "DNAHeterogeneity",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "This analysis revealed substantial variation in gDNA contamination across studies.",
+      "text": "Estimated genomic DNA contamination varies widely between studies."
+    },
+    {
+      "id": "NoDNase",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "High levels of gDNA contamination were strongly associated with the absence of DNase treatment during library preparation.",
+      "text": "High estimated contamination is associated with omission of DNase."
+    },
+    {
+      "id": "LowFSR",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "For instance, several cfRNA-Seq datasets lacking DNase treatment (Block, Giráldez, Sun and Wang, [Fig. 1A](#fig1)) displayed extremely low FSR values (0.80 +/- 2.50%)",
+      "text": "Block, Giráldez, Sun and Wang lacked DNase treatment and had a spliced fraction of 0.80%.",
+      "shown_in": "Figures 1A and 3A",
+      "design": "observation",
+      "system": "Block, Giráldez, Sun and Wang"
+    },
+    {
+      "id": "NearlyDNA",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "suggesting these samples consisted almost entirely of gDNA.",
+      "text": "These four sets of libraries may consist almost entirely of DNA."
+    },
+    {
+      "id": "LowDNA",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Conversely, EB and WRO datasets showed consistently low levels of gDNA, though the underlying mechanism differs between the two categories.",
+      "text": "Exome capture and oligo-dT datasets consistently show little genomic DNA.",
+      "shown_in": "Figure 3A",
+      "design": "observation",
+      "system": "Chalasani, Ibarra, Toden and Reggiardo"
+    },
+    {
+      "id": "OligoSelects",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "For WRO, oligo-dT priming is genuinely RNA-selective: only polyadenylated molecules are reverse-transcribed, excluding gDNA at the priming step.",
+      "text": "Oligo-dT priming selects polyadenylated molecules and excludes genomic DNA."
+    },
+    {
+      "id": "BaitBinding",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "it selects fragments by complementarity to exonic bait sequences, a criterion met equally by cDNA and gDNA fragments that happen to overlap exonic regions.",
+      "text": "Exon probes can bind either cDNA or genomic DNA overlapping their targets."
+    },
+    {
+      "id": "ReportedDNase",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "Chalasani *et al.* and Ibarra *et al.* both report DNase treatment prior to reverse transcription ([Fig. 1A](#fig1)).",
+      "text": "Chalasani and Ibarra report DNase digestion before reverse transcription."
+    },
+    {
+      "id": "TodenOmission",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "Note that the Toden dataset is annotated per their published Methods, which do not mention DNase treatment.",
+      "text": "Toden’s published methods do not mention a DNase step."
+    },
+    {
+      "id": "SharedLab",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the shared lab origin (namely, Molecular Stethoscope Inc.) and near-identical extraction protocol across all three studies",
+      "text": "The three capture studies share a laboratory and nearly identical extraction protocols.",
+      "shown_in": "Figure 1A",
+      "design": "observation",
+      "system": "Chalasani, Ibarra and Toden"
+    },
+    {
+      "id": "TodenDNase",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "we consider it likely that this study used the same DNAse-based experimental workflow.",
+      "text": "The authors infer that Toden likely used the same DNase workflow."
+    },
+    {
+      "id": "EBDigestion",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic property of the exome capture chemistry.",
+      "text": "The authors attribute the low genomic DNA content of the capture libraries to prior DNase digestion."
+    },
+    {
+      "id": "BatchDNA",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "In addition to protocol-driven differences, we observed significant batch effects within some studies.",
+      "text": "DNA contamination estimates differ between the Reggiardo batches and between the Roskams-Hieter batches."
+    },
+    {
+      "id": "ReggiardoFSR",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The two Reggiardo cohorts displayed markedly different median FSR values (24.7% for BioIVT vs 34.1% for DLS, MWW test p=0.011), possibly due to differences in the quality of RNA libraries that were generated.",
+      "text": "Median spliced fractions differ between BioIVT and DLS, possibly because of differences in library quality.",
+      "shown_in": "Figure 3A",
+      "design": "observation",
+      "system": "Reggiardo"
+    },
+    {
+      "id": "PilotFSR",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The Roskams-Hieter “pilot” cohort had a much higher gDNA contamination level than its “validation” counterpart (18.8% vs 32.3%, respectively, MWW test p=5.5e-14).",
+      "text": "Spliced fractions are 18.8% in the pilot and 32.3% in validation.",
+      "shown_in": "Figure 3A",
+      "design": "observation",
+      "system": "Roskams-Hieter"
+    },
+    {
+      "id": "Degradation",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "We hypothesize that the “pilot” cohort consists mainly of significantly degraded RNA.",
+      "text": "The authors suspect extensive RNA degradation in the Roskams-Hieter pilot."
+    },
+    {
+      "id": "Composition",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "The loss of endogenous RNA fragments would introduce a compositional bias, artificially inflating the relative abundance of more stable contaminants like human gDNA and microbial sequences.",
+      "text": "Loss of endogenous RNA would raise the relative shares of more stable contaminants."
+    },
+    {
+      "id": "Information",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "In this context, library diversity (LD) serves as a critical quality metric, providing a faithful proxy to a library’s information content.",
+      "text": "The authors take library diversity as a proxy for the information in a library."
+    },
+    {
+      "id": "DiversityMetric",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity.",
+      "text": "The authors propose NG80 as an intuitive proxy for library diversity and information content."
+    },
+    {
+      "id": "DiversityCorrelations",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Across the analyzed datasets, NG80 exhibited a strong relationship with established metrics of diversity and inequality such as Shannon entropy (*R*=0.73, [Supplementary fig. 4A](#supp4)) and Gini index (*R*=-1, [Supplementary fig. 4B](#supp4)).",
+      "text": "NG80 correlates positively with Shannon entropy and negatively with the Gini index.",
+      "shown_in": "Supplementary Figures 4A and 4B",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "Evenness",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "A higher NG80 value indicates greater LD, reflecting a more even capture of the cfRNA profile without domination by a few highly abundant transcripts.",
+      "text": "Higher NG80 means that more genes account for 80% of reads and that the distribution is more even."
+    },
+    {
+      "id": "MetricAdvantages",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually intuitive representation of transcriptomic complexity.",
+      "text": "The authors find NG80 mathematically bounded and easier to interpret than entropy or the Gini index."
+    },
+    {
+      "id": "Diversity",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Our analysis revealed marked heterogeneity in LD across datasets ([Fig. 3B](#fig3)).",
+      "text": "Library diversity differs substantially across datasets."
+    },
+    {
+      "id": "CaptureDiversity",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "All EB enrichment protocols produced consistently diverse libraries (2,571 +/- 656, median NG80 +/- SD), comparable to those from bulk tissue RNA (ENCODE, 2,375 +/- 1,122).",
+      "text": "Median NG80 is 2,571 for exome capture and 2,375 for bulk tissue.",
+      "shown_in": "Figure 3B",
+      "design": "observation",
+      "system": "EB studies and ENCODE"
+    },
+    {
+      "id": "WholeDiversity",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "gDNA-free whole-cfRNA-Seq studies (including both WRO and WRR datasets) consistently displayed lower library diversities (261 +/- 1,023).",
+      "text": "Median NG80 is 261 for whole-transcriptome libraries classified as free of DNA.",
+      "shown_in": "Figure 3B",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets"
+    },
+    {
+      "id": "HighNG80",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In contrast, gDNA-contaminated datasets (Block, Sun) displayed high NG80 values (11,545 +/- 5,497 and 4,429 +/- 2,766, respectively).",
+      "text": "Block and Sun have unusually high NG80 values of 11,545 and 4,429.",
+      "shown_in": "Figure 3B",
+      "design": "observation",
+      "system": "Block and Sun"
+    },
+    {
+      "id": "DNAReferenceDiversity",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the high LD observed in pure cfDNA libraries (Wei, 16,680 +/- 423).",
+      "text": "The Wei DNA reference has an NG80 of 16,680.",
+      "shown_in": "Figure 3B",
+      "design": "observation",
+      "system": "Wei"
+    },
+    {
+      "id": "Inflation",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "This is likely an artifact of uniform genomic sampling from contaminating gDNA, which mimics the high LD observed in pure cfDNA libraries (Wei, 16,680 +/- 423).",
+      "text": "Even genomic sampling of contaminating DNA probably inflates apparent library diversity."
+    },
+    {
+      "id": "Biotypes",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "This analysis revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology, particularly the underlying capture and reverse transcriptase (RT) priming strategy.",
+      "text": "Capture and priming strategies shape which RNA biotypes dominate a library."
+    },
+    {
+      "id": "CodingEB",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "As expected, EB datasets yielded libraries composed predominantly of protein-coding genes (mRNA, 91.8 +/- 14.7% median fraction +/- SD)",
+      "text": "The median mRNA fraction is 91.8% in exome capture libraries.",
+      "shown_in": "Figure 3C",
+      "design": "observation",
+      "system": "EB datasets"
+    },
+    {
+      "id": "CodingWRR",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "In stark contrast, WRR datasets had a lower fraction of protein-coding fragments (21.0 +/- 17.9%), and were instead comparatively enriched in various noncoding RNAs.",
+      "text": "WRR libraries have 21.0% coding fragments and more noncoding RNA.",
+      "shown_in": "Figure 3C",
+      "design": "observation",
+      "system": "WRR datasets"
+    },
+    {
+      "id": "SRP",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Signal recognition particle RNAs (srpRNAs) were particularly prominent in this category, whereas they were detected at negligible levels in capture-based libraries, suggesting their exclusion from the capture probe sets.",
+      "text": "Signal recognition particle RNA is prominent in WRR and scarce in capture libraries.",
+      "shown_in": "Figure 3C",
+      "design": "observation",
+      "system": "WRR and EB datasets"
+    },
+    {
+      "id": "Ribosomal",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Across these diverse strategies, ribosomal RNA (rRNA) depletion was consistently effective, with rRNA constituting only a minor fraction of most libraries (2.42 +/- 6.51%).",
+      "text": "Most libraries have little ribosomal RNA after depletion.",
+      "shown_in": "Figure 3C",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "CodingWRO",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The importance of the library construction method was further underscored in the WRO-based samples where libraries rich in protein-coding genes were produced.",
+      "text": "Oligo-dT libraries contain a large protein-coding fraction.",
+      "shown_in": "Figure 3C",
+      "design": "observation",
+      "system": "Reggiardo"
+    },
+    {
+      "id": "PolyA",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "This likely occurred due to the use of oligo-dT RT priming, which selectively enriches poly-adenylated transcripts.",
+      "text": "The authors attribute the WRO coding enrichment to selection for polyadenylated transcripts."
+    },
+    {
+      "id": "TissueSRP",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The high srpRNA fraction observed in the ENCODE bulk tissue data (mean: 48.32 +/- 22.99%)",
+      "text": "Random-primed tissue libraries also have a large srpRNA fraction, averaging 48.32%.",
+      "shown_in": "Figure 3C",
+      "design": "observation",
+      "system": "ENCODE"
+    },
+    {
+      "id": "RatioMeaning",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "A NP80/NG80 ratio approaching one indicates that LD is primarily driven by protein-coding genes, whereas a higher ratio suggests that abundant non-coding transcripts are reducing the overall NG80 value.",
+      "text": "A high ratio of coding diversity to overall diversity suggests that abundant noncoding RNA reduces NG80."
+    },
+    {
+      "id": "CodingRatioEB",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "As predicted, capture-based datasets exhibited a ratio close to one (1.03 +/- 3.17, median NP80/NG80 +/- SD).",
+      "text": "The median NP80 to NG80 ratio is 1.03 in capture datasets.",
+      "shown_in": "Figure 3D",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets"
+    },
+    {
+      "id": "CodingRatioWRR",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "WRR datasets, in contrast, displayed a substantially higher ratio (2.68 +/- 40.90), with the most pronounced increases in datasets dominated by non-coding RNAs (Decruyenaere, Flomics, Moufarrej).",
+      "text": "The median WRR ratio is 2.68, with the largest increases in libraries dominated by noncoding RNA.",
+      "shown_in": "Figure 3D",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets"
+    },
+    {
+      "id": "NoncodingEffect",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "These results indicate that the reduced LD in whole-transcriptome datasets is a direct consequence of the overwhelming abundance of specific non-coding RNA subclasses, which are otherwise depleted by EB or WRO-based methods.",
+      "text": "A few abundant noncoding RNA classes reduce diversity in whole-transcriptome libraries."
+    },
+    {
+      "id": "DiversitySources",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library preparation strategy",
+      "text": "Genomic DNA content and library preparation largely determine library diversity."
+    },
+    {
+      "id": "BloodCells",
+      "kind": "claim",
+      "type": "general",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Across all studies, the cfRNA landscape was dominated by only six major cell types (MCTs, see Methods) (platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils), all of them hematopoietic, consistent with previous findings^[5],[39]^.",
+      "text": "Platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils dominate predicted contributions across studies."
+    },
+    {
+      "id": "BloodFraction",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "These six MCTs contributed, on average, 69.28% of the cell-free transcriptome (SD: 12.74%, [Fig. 4A](#fig4) and [Supplementary fig. 5](#supp4)), with erythrocytes and platelets being the two most abundant cell types across all samples (56.62 +/- 16.89%, average fraction +/- SD).",
+      "text": "The six cell types account for an estimated 69.28% on average, including 56.62% from erythrocytes and platelets together.",
+      "shown_in": "Figure 4A and Supplementary Figure 5",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets"
+    },
+    {
+      "id": "BloodLiterature",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "all of them hematopoietic, consistent with previous findings^[5],[39]^.",
+      "text": "The hematopoietic predominance agrees with prior studies."
+    },
+    {
+      "id": "CellScope",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "Only gDNA-free cfRNA-Seq datasets were analyzed.",
+      "text": "The cell estimates apply to cfRNA datasets classified as free of genomic DNA."
+    },
+    {
+      "id": "CellProfiles",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Clustering samples based on relative MCT contribution revealed that inter-sample heterogeneity was primarily driven by pre-analytical variables rather than donor phenotype ([Supplementary fig. 6](#supp4)).",
+      "text": "Samples group more by pre-analytical conditions than by phenotype when compared by cell composition."
+    },
+    {
+      "id": "CenterClusters",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "For instance, distinct sample clusters in the Chen ([Fig. 4B](#fig4)) and Flomics ([Supplementary fig. 6A](#supp4)) datasets were strongly associated with specific collection centers.",
+      "text": "Predicted cell fractions cluster by collection center in Chen and Flomics.",
+      "shown_in": "Figure 4B and Supplementary Figure 6A",
+      "design": "observation",
+      "system": "Chen and Flomics"
+    },
+    {
+      "id": "PlateletSites",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites led to a significant disparity in the contribution of platelet-derived RNA ([Supplementary Fig. 6D](#supp4)).",
+      "text": "Platelet RNA contributions differ significantly between the Moufarrej sites.",
+      "shown_in": "Supplementary Figure 6D",
+      "design": "observation",
+      "system": "Moufarrej"
+    },
+    {
+      "id": "SpinLiterature",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "This finding is consistent with recent studies linking platelet RNA contamination with centrifugation settings in cfRNA-Seq data^[1]^.",
+      "text": "Earlier work links platelet RNA contamination to centrifugation settings."
+    },
+    {
+      "id": "SpinEffect",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites led to a significant disparity in the contribution of platelet-derived RNA",
+      "text": "The authors attribute the site difference in platelet RNA to single versus double centrifugation."
+    },
+    {
+      "id": "Erythrocyte",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Furthermore, the two Reggiardo batches exhibited high-erythrocyte signatures consistent with high levels of hemolysis during plasma extraction ([Fig. 4A](#fig4)).",
+      "text": "Both Reggiardo batches show strong erythrocyte signals consistent with hemolysis.",
+      "shown_in": "Figure 4A",
+      "design": "observation",
+      "system": "Reggiardo"
+    },
+    {
+      "id": "ZhuException",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "Notably, the Zhu dataset was the only case where samples clustered clearly by phenotype (healthy vs liver cancer)",
+      "text": "Zhu alone shows clear grouping of samples by phenotype."
+    },
+    {
+      "id": "ZhuPlatelets",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the clustering being driven by a large difference in platelet fraction between the two groups (8.9% in healthy vs 55.8% in liver cancer, MWU test p=7.4e-12).",
+      "text": "The Zhu clusters reflect platelet fractions of 8.9% in controls and 55.8% in liver cancer.",
+      "shown_in": "8.9% versus 55.8%, MWU p=7.4e-12",
+      "design": "observation",
+      "system": "Zhu"
+    },
+    {
+      "id": "ZhuBatch",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "the magnitude of this difference in platelet RNA representation raises the strong possibility of a technical batch effect",
+      "text": "The large platelet difference raises the possibility of a technical batch effect."
+    },
+    {
+      "id": "ZhuBiology",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "we cannot conclusively rule out a genuine biological signal without orthogonal validation.",
+      "text": "A true biological difference remains possible without independent validation."
+    },
+    {
+      "id": "CellLiterature",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "its composition can be biased by experimental factors leading to cellular RNA contamination, as reported previously^[1],[11]^.",
+      "text": "Earlier studies report cellular RNA contamination linked to experimental conditions."
+    },
+    {
+      "id": "PCAFraction",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "PCA revealed that the first two components (PC) captured 68.35% of the total variation",
+      "text": "The paper reports that the first two principal components jointly explain 68.35% of variation."
+    },
+    {
+      "id": "FirstPC",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "42.89% for PC1",
+      "text": "PC1 accounts for 42.89% of variation in the full cohort.",
+      "shown_in": "Figure 5A",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "SecondPC",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "22.46% for PC2",
+      "text": "PC2 accounts for 22.46% of variation in the full cohort.",
+      "shown_in": "Figure 5A",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "StudyStructure",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Collectively, these results highlight the major influence of experimental protocols on the cfRNA profiles observed.",
+      "text": "The major expression patterns reflect the experimental protocols."
+    },
+    {
+      "id": "StudyClusters",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "When visualized, samples separated into distinct groups that corresponded to their original studies ([Fig. 5A](#fig5)) and their associated BPC ([Figure 5B](#fig5)), an effect even more evident in t-SNE maps ([Supplementary fig. 7A](#supp4)).",
+      "text": "PCA groups libraries by study and protocol, with even clearer grouping in t-SNE.",
+      "shown_in": "Figures 5A and 5B and Supplementary Figure 7A",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "LabClusters",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Of note, datasets from the same laboratory (Chen, Tao, Zhu) clustered together.",
+      "text": "Data from Chen, Tao and Zhu group together and come from one laboratory.",
+      "shown_in": "Figure 5A",
+      "design": "observation",
+      "system": "Chen, Tao and Zhu"
+    },
+    {
+      "id": "HealthyClusters",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "A targeted sub-analysis restricted to healthy controls (N=979) demonstrated that samples clustered consistently by laboratory and protocol",
+      "text": "The 979 healthy controls still cluster by laboratory and protocol.",
+      "shown_in": "Supplementary Figure 7B",
+      "design": "observation",
+      "system": "Healthy controls"
+    },
+    {
+      "id": "HealthyPersistence",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "confirming that technical batch effects remain the dominant source of variation even within a biologically more homogeneous cohort ([Supplementary fig 7B](#supp4)).",
+      "text": "Technical variation still dominates among healthy controls."
+    },
+    {
+      "id": "NG80Axis",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the primary driver of cell-free transcriptome variation was library diversity (measured by NG80, [Fig. 5C](#fig5)), which was strongly correlated with PC1.",
+      "text": "NG80 tracks PC1, the leading axis of expression variation.",
+      "shown_in": "Figure 5C",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "FSRAxis",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "The second major driver was the gDNA contamination level (measured by FSR, [Fig. 5D](#fig5)), which was strongly correlated with PC2",
+      "text": "The spliced fraction tracks PC2, the second axis of variation.",
+      "shown_in": "Figure 5D",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "DNAOutliers",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "As expected, cfDNA samples were strong outliers in the PCA.",
+      "text": "DNA reference samples are PCA outliers.",
+      "shown_in": "Figure 5A",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "PCAInterpretation",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "Given that library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library preparation strategy, these findings confirm the dominance of technical factors.",
+      "text": "The main expression axes reflect predominantly technical variation."
+    },
+    {
+      "id": "AfterAdjustment",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Even after major technical drivers were corrected for, donor phenotypes remained non-separable, while dataset-specific batch effects persisted as the primary organizational feature of the data.",
+      "text": "After adjustment, samples still group by dataset and phenotypes remain mixed.",
+      "shown_in": "Supplementary Figure 7C",
+      "design": "intervention",
+      "system": "Plasma cfRNA libraries"
+    },
+    {
+      "id": "AdjustmentFailure",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Attempts to regress out the dominant influence of gDNA contamination and library diversity through linear modeling failed to restore biological clustering ([Supplementary fig. 7C](#supp4)).",
+      "text": "Regression on library diversity and the spliced fraction failed to restore biological clusters."
+    },
+    {
+      "id": "PlasmaOnly",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "Only plasma cfRNA-Seq datasets were taken into account in this analysis",
+      "text": "The regression analysis covers plasma cfRNA only."
+    },
+    {
+      "id": "PlateletEffect",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "Focusing on the gDNA-free datasets, we confirmed that the platelet RNA fraction is a strong contributor to cell-free transcriptome profiles, although its influence was not as large as gDNA contamination or library diversity ([Fig 5E](#fig5)).",
+      "text": "Platelet RNA contributes to profile differences less than DNA contamination or library diversity."
+    },
+    {
+      "id": "PlateletPCA",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the platelet RNA fraction is a strong contributor to cell-free transcriptome profiles",
+      "text": "Platelet fractions vary with the expression pattern in the gDNA-free subset.",
+      "shown_in": "Figure 5E",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets"
+    },
+    {
+      "id": "CellAgreement",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Within datasets, the gene abundance-based PCA also revealed clusters of samples consistent with the groupings observed in the cell type of origin analysis ([Supplementary figs. 7D-G](#supp4)).",
+      "text": "Within studies the expression clusters resemble those based on predicted cell sources.",
+      "shown_in": "Supplementary Figures 7D–G",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets"
+    },
+    {
+      "id": "MicrobialSubset",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "Since gDNA contamination levels were found to be confounded with microbial contamination in some datasets, we again decided to include only gDNA-free datasets in this analysis.",
+      "text": "The microbial PCA uses only gDNA-free datasets because DNA and microbial contamination sometimes coincide."
+    },
+    {
+      "id": "MicrobialPCA",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "We observed no detectable influence ([Fig. 5F](#fig5))",
+      "text": "The authors see no microbial gradient in the expression analysis.",
+      "shown_in": "Figure 5F",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets"
+    },
+    {
+      "id": "FilterAgreement",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "We found that the correlation between these ‘human-only’ and ‘unfiltered’ gene abundances is both high (median r=0.96 across all samples, [Supplementary fig. 8A](#supp4)), and largely independent of the non-human read fraction ([Supplementary fig. 8B](#supp4))",
+      "text": "Human-only and unfiltered abundance estimates have median correlation 0.96, largely independent of foreign read content.",
+      "shown_in": "Supplementary Figures 8A and 8B",
+      "design": "intervention",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "CrossMapping",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "suggesting that microbial reads do not cross-map to the human genome to skew human gene abundance profiles.",
+      "text": "Microbial reads appear unlikely to distort human profiles by aligning to human genes."
+    },
+    {
+      "id": "HumanRobust",
+      "kind": "claim",
+      "type": "general",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length",
+      "text": "Human gene estimates are generally robust to microbial reads across fragment lengths."
+    },
+    {
+      "id": "ShortException",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "However, this stability is lost in samples with an average effective fragment length (EFL, defined in [Supplementary fig. 1B](#supp4)) below 100 bp (median r=0.61)",
+      "text": "The agreement between filtered and unfiltered profiles breaks down below 100 bp."
+    },
+    {
+      "id": "LengthCorrelation",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "However, this stability is lost in samples with an average effective fragment length (EFL, defined in [Supplementary fig. 1B](#supp4)) below 100 bp (median r=0.61), compared to longer fragments (median r=0.96; p < 2.2e-16, Wilcoxon rank sum test, [Supplementary fig. 8A](#supp4)).",
+      "text": "Median agreement between human-only and unfiltered estimates is 0.61 below 100 bp and 0.96 for longer fragments.",
+      "shown_in": "Supplementary Figure 8A",
+      "design": "intervention",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "Misassignment",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "This instability is likely a technical artifact caused by taxonomic mis-assignment",
+      "text": "The authors suspect that taxonomic assignment errors explain the instability."
+    },
+    {
+      "id": "HumanLoss",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "In these cases, genuine human fragments are mistakenly removed during the filtering process, whereas longer fragments (EFL ≥ 100 bp) provide the necessary specificity to ensure robust and accurate phylogenetic assignments by Kraken2.",
+      "text": "Filtering wrongly removes short human fragments, while longer ones allow specific assignments."
+    },
+    {
+      "id": "TissueSpread",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues sampled from 4 individuals in ENCODE samples ([Fig. 5A](#fig5)).",
+      "text": "Even the gDNA-free cfRNA data vary more than the ENCODE samples from 29 tissues in four people.",
+      "shown_in": "Figure 5A",
+      "design": "observation",
+      "system": "gDNA-free cfRNA datasets and ENCODE"
+    },
+    {
+      "id": "TissueScope",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "29 different tissues sampled from 4 individuals in ENCODE samples",
+      "text": "The tissue reference comes from four ENCODE donors."
+    },
+    {
+      "id": "Partition",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "This analysis confirmed that the Broad Protocol Category (BPC) is the primary determinant of transcriptomic variation",
+      "text": "Broad protocol category explains the largest share of gene expression variance."
+    },
+    {
+      "id": "ProtocolShare",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the Broad Protocol Category (BPC) is the primary determinant of transcriptomic variation, explaining the largest fraction of variance across genes.",
+      "text": "Protocol category ranks first for the fraction of variation explained across genes.",
+      "shown_in": "Figure 5G",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "OtherShares",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Significant contributions were also attributed to library diversity (NG80), gDNA contamination levels (FSR) and dataset-specific batch effects",
+      "text": "Diversity, DNA contamination and study-specific effects all contribute to variation in expression.",
+      "shown_in": "Figure 5G",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "PhenotypeShare",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the donor phenotype accounted for only a negligible fraction of the total variance.",
+      "text": "The variance partition assigns a negligible share of expression differences to donor phenotype.",
+      "shown_in": "Figure 5G",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "DepthShare",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Interestingly, we observed that the number of mapped fragments (sequencing depth) retained a substantial influence on variance",
+      "text": "Mapped fragment count retains a substantial share of variance.",
+      "shown_in": "Figure 5G",
+      "design": "observation",
+      "system": "All 2,356 sequencing libraries"
+    },
+    {
+      "id": "DepthNoise",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "indicating that TPM normalization is insufficient to fully eliminate depth-dependent technical noise.",
+      "text": "Normalization to TPM leaves depth-related variation."
+    },
+    {
+      "id": "PartitionScope",
+      "kind": "caveat",
+      "section": "Methods",
+      "quote": "The analysis was done on the full cohort of 2,356 samples.",
+      "text": "The variance partition covers the full set of 2,356 samples."
+    },
+    {
+      "id": "FilteredDominance",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Even in this filtered subset, technical factors remained the dominant drivers",
+      "text": "Technical factors still dominate after restriction to plasma samples with little genomic DNA."
+    },
+    {
+      "id": "FilteredSubset",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "We performed a principal component analysis restricted exclusively to gDNA-free plasma samples (N=1,586).",
+      "text": "The restricted plasma analysis includes 1,586 samples classified as free of genomic DNA."
+    },
+    {
+      "id": "FilteredPC",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "the first principal component (PC1) accounted for 60.49% of the total variance and primarily separated samples by protocol and laboratory ([Supplementary fig. 7H](#supp4)).",
+      "text": "PC1 accounts for 60.49% and principally separates laboratories and protocols.",
+      "shown_in": "Supplementary Figure 7H",
+      "design": "observation",
+      "system": "1,586 gDNA-free plasma samples"
+    },
+    {
+      "id": "FilteredPhenotypes",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "When colored by clinical status, samples of different phenotypes remained largely intermingled within their respective technical clusters, and a targeted sub-analysis focusing only on healthy controls (N=979) confirmed that protocol-driven separation persists regardless of donor health.",
+      "text": "Phenotypes mix within clusters, and the 979 controls still separate by protocol.",
+      "shown_in": "Supplementary Figures 7H and 7B",
+      "design": "observation",
+      "system": "1,586 gDNA-free plasma samples"
+    },
+    {
+      "id": "RemovalFailure",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "These results demonstrate that removing contaminated samples is insufficient to overcome the lack of standardization in the cfRNA-Seq field.",
+      "text": "Excluding contaminated samples alone fails to overcome protocol heterogeneity."
+    },
+    {
+      "id": "Determinants",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Determinants of cfRNA profile variation are predominantly technical",
+      "text": "Technical variables account for the dominant patterns in cfRNA expression."
+    },
+    {
+      "id": "Recommendations",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Based on our analysis, we provide the following recommendations to guide experimental design, protocol selection and accurate reporting of results in cfRNA-Seq research.",
+      "text": "The recommendations address study design, protocol choice and reporting."
+    },
+    {
+      "id": "Exclusions",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "We do not cover topics that have already been extensively evaluated by the exRNAQC consortium^[11]^, such as blood collection tubes,RNA extraction kits, or small RNA profiling.",
+      "text": "The recommendations leave tubes, extraction kits and small RNA profiling to exRNAQC."
+    },
+    {
+      "id": "Consistent",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "Our finding that pre-analytical variables and batch effects are the predominant drivers of variation in cfRNA profiles underscores the critical need for homogeneous sample processing within any given study.",
+      "text": "Samples within a study should undergo uniform processing."
+    },
+    {
+      "id": "Randomization",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "When uniform processing is not feasible, experimental design must incorporate randomization of samples across variables of interest to avoid confounding results.",
+      "text": "When processing must vary, samples should be randomized across the relevant factors to avoid confounding."
+    },
+    {
+      "id": "Report",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "To foster maximum interpretability and reproducibility, we strongly advise that all experimental variables be exhaustively reported according to available standards, as proposed previously^[11],[29]^.",
+      "text": "The authors strongly recommend reporting all experimental variables using available standards."
+    },
+    {
+      "id": "ReportFSR",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "Because our analysis identified gDNA contamination as a major source of technical noise, comprehensive reporting of its proxies, such as the fraction of spliced reads (FSR), is essential.",
+      "text": "Reports should include an indicator of genomic DNA contamination such as the spliced fraction."
+    },
+    {
+      "id": "Standards",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "all experimental variables be exhaustively reported according to available standards, as proposed previously^[11],[29]^.",
+      "text": "Previous work recommends standards for reporting experimental variables."
+    },
+    {
+      "id": "ProtocolGuide",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "This data provides clear, evidence-based guidance about which approach to use under different scenarios.",
+      "text": "The quality metrics guide protocol selection for different research goals."
+    },
+    {
+      "id": "QualitySummary",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "Fraction of high-quality libraries in each dataset.",
+      "text": "Each dataset has a reported fraction of libraries meeting the study’s quality criteria.",
+      "shown_in": "Figure 6 and Supplementary Figure 9",
+      "design": "observation",
+      "system": "Published cfRNA studies and Flomics"
+    },
+    {
+      "id": "UseCapture",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "We recommend exome capture based (EB) workflows for studies focusing on known protein-coding genes, as they consistently produced the most diverse and gDNA-free libraries.",
+      "text": "The authors recommend exome capture for work on known coding genes."
+    },
+    {
+      "id": "CaptureLimit",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "Researchers adopting an EB workflow should not assume equivalent protection against gDNA, unless a comparable digestion step is included in their protocol.",
+      "text": "The low DNA levels in the capture studies may depend on comparable digestion in new workflows."
+    },
+    {
+      "id": "DigestionEffect",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "Rigorous DNase treatment, not the choice of enrichment chemistry *per se*, is the determinant of a gDNA-free library.",
+      "text": "The authors identify rigorous DNase digestion as the determinant of freedom from genomic DNA."
+    },
+    {
+      "id": "ExplorationLimit",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "On the other hand, EB protocols are ill-suited to more exploratory analyses such as the investigation of microbial signatures, or biomarker discovery outside well-annotated human genes.",
+      "text": "Exome capture has limited use for microbial signatures or targets outside annotated human genes."
+    },
+    {
+      "id": "UseWRR",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "For such purposes, whole-transcriptome random-primed (WRR) protocols are more suitable.",
+      "text": "The authors prefer random-primed whole-transcriptome sequencing to exome capture for exploratory questions."
+    },
+    {
+      "id": "Deplete",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "To correct for typical low library diversity of WRR methods, affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^, is required.",
+      "text": "The authors call for affinity depletion of abundant RNA classes to improve the diversity of random-primed libraries."
+    },
+    {
+      "id": "DepletionLiterature",
+      "kind": "citation",
+      "section": "Results",
+      "quote": "affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^",
+      "text": "Other studies used affinity-based depletion of abundant RNA."
+    },
+    {
+      "id": "WRRDigestion",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "Given the susceptibility of WRR methods to gDNA contamination, rigorous DNase treatment should be considered essential.",
+      "text": "The authors consider thorough DNase digestion essential for WRR."
+    },
+    {
+      "id": "DoubleDNase",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols.",
+      "text": "Double digestion appears to yield the most consistently high-quality libraries among non-capture methods."
+    },
+    {
+      "id": "ReadRemoval",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^, is often impractical.",
+      "text": "The authors consider computational removal of unspliced reads impractical in many cases."
+    },
+    {
+      "id": "LostTranscripts",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "This approach not only leads to a considerable loss of sequence data, but also systematically discards all genuine single-exon genes from downstream analyses.",
+      "text": "Removing unspliced reads loses sequence data and excludes all genuine single-exon genes."
+    },
+    {
+      "id": "AvoidWRO",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Results",
+      "quote": "Conversely, we hesitate to recommend oligo-dT-based (WRO) methods, as they are ill-suited for the degraded nature of cfRNA",
+      "text": "The authors hesitate to recommend oligo-dT priming for degraded plasma RNA."
+    },
+    {
+      "id": "TailLoss",
+      "kind": "assumption",
+      "section": "Results",
+      "quote": "This latter approach is generally considered unsuitable for cfRNA, as the high degree of RNA degradation means most fragments lack the polyA tail required by this technique.",
+      "text": "Degraded cfRNA fragments often lack the polyA tail needed for oligo-dT priming."
+    },
+    {
+      "id": "OneWRO",
+      "kind": "caveat",
+      "section": "Results",
+      "quote": "the single representative dataset in our study may have been affected by cellular RNA contamination.",
+      "text": "The sole WRO dataset may contain cellular RNA."
+    },
+    {
+      "id": "AvoidCustom",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Results",
+      "quote": "We cannot recommend custom protocols at this time",
+      "text": "The authors decline to recommend custom protocols at present."
+    },
+    {
+      "id": "CustomQuality",
+      "kind": "evidence",
+      "section": "Results",
+      "quote": "they often produced low-quality libraries or required idiosyncratic bioinformatics pipeline settings",
+      "text": "Custom protocols often gave low-quality libraries or needed special analytical settings.",
+      "shown_in": "Figure 6 and Supplementary Table 2",
+      "design": "observation",
+      "system": "Custom cfRNA datasets"
+    },
+    {
+      "id": "MinimumLength",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Results",
+      "quote": "we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.",
+      "text": "Phylogenetic profiling requires an effective fragment length of at least 100 bp."
+    },
+    {
+      "id": "FirstSurvey",
+      "kind": "claim",
+      "type": "novel",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "ours is the first to systematically investigate this issue at such a comprehensive scale using a controlled, uniform bioinformatics pipeline",
+      "text": "The authors claim the first systematic evaluation of this scale with a uniform pipeline."
+    },
+    {
+      "id": "PreviousWork",
+      "kind": "citation",
+      "section": "Discussion",
+      "quote": "other studies have highlighted the importance of technical factors^[1],[11],[12]^",
+      "text": "Earlier studies had already emphasized technical variables."
+    },
+    {
+      "id": "LongRNA",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "Because this uniform analytical approach is optimized for mRNA and lncRNA quantification, our findings and recommendations apply primarily to the long RNA fraction of the cell-free transcriptome.",
+      "text": "The findings and guidance apply chiefly to long RNAs such as mRNA and lncRNA."
+    },
+    {
+      "id": "Susceptibility",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to contamination from both human and microbial gDNA.",
+      "text": "The authors attribute susceptibility to human and microbial DNA contamination to the scarcity and degradation of plasma RNA."
+    },
+    {
+      "id": "HumanBias",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "human gDNA contamination of cfRNA creates strong biases in human gene expression quantification.",
+      "text": "Human genomic DNA distorts estimates of human gene expression."
+    },
+    {
+      "id": "FirstBias",
+      "kind": "claim",
+      "type": "novel",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "We show for the first time on a large scale that human gDNA contamination of cfRNA creates strong biases in human gene expression quantification.",
+      "text": "The authors claim the first large-scale demonstration that genomic DNA biases human gene estimates."
+    },
+    {
+      "id": "ImpactContrast",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "While both are prevalent, their impact on data interpretation differs dramatically.",
+      "text": "Human DNA and microbial reads have very different effects on human expression estimates."
+    },
+    {
+      "id": "MicrobialRisk",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "Nevertheless, this susceptibility to microbial contamination can confound studies that aim to link microbial signatures to specific phenotypes, and thus requires special attention.",
+      "text": "Contamination can confound associations between microbial signatures and clinical status."
+    },
+    {
+      "id": "FewSpecies",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "Using this measure, our analysis reveals that cfRNA libraries are prone to being overwhelmed by a few, likely uninformative RNA species.",
+      "text": "A few RNA species can dominate cfRNA libraries and may carry little information."
+    },
+    {
+      "id": "PlateletBias",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "strong",
+      "section": "Discussion",
+      "quote": "In addition, we confirm the significant influence of platelet RNA contamination on cell-free transcriptome profiles.",
+      "text": "Platelet RNA contamination contributes significantly to expression differences."
+    },
+    {
+      "id": "ClinicalRisk",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "This profound heterogeneity, which we show can create more variation than that observed across 29 distinct human tissues, represents a critical challenge to the reproducibility and clinical application of cfRNA-based diagnostics.",
+      "text": "The observed technical variation poses a challenge to reproducibility and clinical use of cfRNA diagnostics."
+    },
+    {
+      "id": "Control",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Encouragingly, the strong biases introduced by most technical and pre-analytical variables are largely controllable.",
+      "text": "The authors consider most sources of technical bias controllable."
+    },
+    {
+      "id": "Prospective",
+      "kind": "claim",
+      "type": "comparative",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "Their influence can be minimized both prospectively, through the use of optimal, consistent experimental conditions, and retrospectively, by applying computational data quality filters (*e.g.* by eliminating gDNA-contaminated samples, or ignoring lowly-expressed genes), though to a much lower extent.",
+      "text": "The authors expect consistent experimental conditions to limit bias more than retrospective filtering."
+    },
+    {
+      "id": "MultipleLevels",
+      "kind": "claim",
+      "type": "descriptive",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "This suggests that the technical noise in cfRNA is deeply embedded across multiple levels.",
+      "text": "Technical variation may persist at several levels."
+    },
+    {
+      "id": "Standardize",
+      "kind": "claim",
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery.",
+      "text": "The authors suggest that experimental standardization is the only reliable route to robust cfRNA biomarker discovery."
+    },
+    {
+      "id": "FutureCorrection",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "the systematic evaluation of more advanced batch-correction methods remains a vital future perspective",
+      "text": "The authors leave more advanced correction methods for future evaluation."
+    },
+    {
+      "id": "Implementation",
+      "kind": "caveat",
+      "section": "Discussion",
+      "quote": "Implementing such standardization in clinical practice, however, remains a primary challenge.",
+      "text": "Clinical implementation of standardized procedures remains difficult."
+    },
+    {
+      "id": "Logistics",
+      "kind": "claim",
+      "root": true,
+      "type": "causal",
+      "strength": "hedged",
+      "section": "Discussion",
+      "quote": "Logistical constraints often make it difficult to homogenize procedures between healthy and disease cohorts, which can perpetuate the confounding variables identified in our analysis.",
+      "text": "Logistical constraints impede uniform handling of cases and controls and may perpetuate confounding."
+    },
+    {
+      "id": "Framework",
+      "kind": "claim",
+      "root": true,
+      "type": "descriptive",
+      "strength": "plain",
+      "section": "Discussion",
+      "quote": "By quantifying the impact of these variables, addressing concerning batch effects that can confound results, and providing clear recommendations, this work offers a framework to design more robust, reproducible, and clinically meaningful cfRNA-Seq studies.",
+      "text": "The authors offer a framework for robust, reproducible and clinically meaningful cfRNA studies."
+    }
+  ],
+  "links": [
+    {
+      "source": "CrossStudy",
+      "target": "Assessment",
+      "type": "supports",
+      "warrant": "The combined collection puts multiple experimental workflows in the same study."
+    },
+    {
+      "source": "Controlled",
+      "target": "Assessment",
+      "type": "supports",
+      "warrant": "The shared computational analysis provides a common basis for the assessment."
+    },
+    {
+      "source": "Benchmark",
+      "target": "Assessment",
+      "type": "supports",
+      "warrant": "The comparison of quality metrics across workflows constitutes the assessment."
+    },
+    {
+      "source": "DNAReference",
+      "target": "Assessment",
+      "type": "supports",
+      "warrant": "The cfDNA reference provides a baseline for interpreting contamination in the cfRNA workflows."
+    },
+    {
+      "source": "TissueReference",
+      "target": "Assessment",
+      "type": "supports",
+      "warrant": "The tissue libraries provide a comparative baseline for the cfRNA measurements."
+    },
+    {
+      "source": "LongRNA",
+      "target": "Assessment",
+      "type": "qualifies"
+    },
+    {
+      "source": "ClinicalStudies",
+      "target": "Promise",
+      "type": "supports",
+      "warrant": "Reported cancer and pregnancy signals illustrate the proposed diagnostic uses."
+    },
+    {
+      "source": "Instability",
+      "target": "Barriers",
+      "type": "supports",
+      "warrant": "The low concentration and fragmentation make plasma RNA difficult to handle."
+    },
+    {
+      "source": "WorkflowBias",
+      "target": "Barriers",
+      "type": "supports",
+      "warrant": "Variation during collection, processing and analysis can compromise the resulting profiles."
+    },
+    {
+      "source": "PipelineDifferences",
+      "target": "Barriers",
+      "type": "supports",
+      "warrant": "Differences in computational analysis add another source of disagreement between studies."
+    },
+    {
+      "source": "EarlierScope",
+      "target": "Need",
+      "type": "supports",
+      "warrant": "The previous evaluations left whole workflows for long RNA largely unexamined."
+    },
+    {
+      "source": "Barriers",
+      "target": "Need",
+      "type": "supports",
+      "warrant": "The authors link slow biomarker validation to the need to examine workflow variability."
+    },
+    {
+      "source": "StudySet",
+      "target": "CrossStudy",
+      "type": "supports",
+      "warrant": "The curated studies and Flomics supply the external and in-house components of the comparison."
+    },
+    {
+      "source": "CfCount",
+      "target": "CrossStudy",
+      "type": "supports",
+      "warrant": "This is the size of the cfRNA collection analyzed across those sources."
+    },
+    {
+      "source": "CohortScope",
+      "target": "CrossStudy",
+      "type": "supports",
+      "warrant": "The composition of the cohorts describes the clinical range of the cross-study collection."
+    },
+    {
+      "source": "Selection",
+      "target": "CrossStudy",
+      "type": "qualifies"
+    },
+    {
+      "source": "Uniform",
+      "target": "Controlled",
+      "type": "supports",
+      "warrant": "Using the same long RNA processing workflow limits computational differences between protocols."
+    },
+    {
+      "source": "Adaptations",
+      "target": "Controlled",
+      "type": "qualifies"
+    },
+    {
+      "source": "PhenotypeShare",
+      "target": "Phenotype",
+      "type": "supports",
+      "warrant": "The full-cohort decomposition directly estimates the share attributable to clinical phenotype."
+    },
+    {
+      "source": "FilteredDominance",
+      "target": "Phenotype",
+      "type": "supports",
+      "warrant": "Clinical groups remain intermingled in the cleaner subset."
+    },
+    {
+      "source": "AdjustmentFailure",
+      "target": "Phenotype",
+      "type": "supports",
+      "warrant": "Regressing out the two main technical measures still leaves disease groups mixed."
+    },
+    {
+      "source": "PartitionScope",
+      "target": "Phenotype",
+      "type": "qualifies"
+    },
+    {
+      "source": "Determinants",
+      "target": "Technical",
+      "type": "supports",
+      "warrant": "The variance partition and the main expression axes both implicate protocol, genomic DNA and diversity."
+    },
+    {
+      "source": "LongRNA",
+      "target": "Technical",
+      "type": "qualifies"
+    },
+    {
+      "source": "TissueSpread",
+      "target": "Tissues",
+      "type": "supports",
+      "warrant": "The plasma libraries span a wider range than the tissue reference even when the comparison is restricted to gDNA-free cfRNA."
+    },
+    {
+      "source": "TissueScope",
+      "target": "Tissues",
+      "type": "qualifies"
+    },
+    {
+      "source": "WithinStudy",
+      "target": "Confounding",
+      "type": "supports",
+      "warrant": "Several datasets show an association between phenotype and at least one handling or sequencing variable."
+    },
+    {
+      "source": "MissingCenters",
+      "target": "Confounding",
+      "type": "attacks"
+    },
+    {
+      "source": "WithinStudy",
+      "target": "Validity",
+      "type": "supports",
+      "warrant": "In Reggiardo, separating cases from controls also separates two providers, so processing could mimic disease."
+    },
+    {
+      "source": "MicrobialRisk",
+      "target": "Validity",
+      "type": "supports",
+      "warrant": "Studies of microbial biomarkers can confuse contamination with phenotype differences."
+    },
+    {
+      "source": "ProviderAlternative",
+      "target": "Validity",
+      "type": "qualifies"
+    },
+    {
+      "source": "Controlled",
+      "target": "Benchmark",
+      "type": "supports",
+      "warrant": "The shared pipeline allows experimental workflows to be compared on a common basis."
+    },
+    {
+      "source": "Heterogeneity",
+      "target": "Benchmark",
+      "type": "supports",
+      "warrant": "The comparison covers diverse collection and preparation procedures."
+    },
+    {
+      "source": "ProtocolGuide",
+      "target": "Benchmark",
+      "type": "supports",
+      "warrant": "The synthesis of workflow quality metrics is the basis for the benchmark."
+    },
+    {
+      "source": "DiversityMetric",
+      "target": "Benchmark",
+      "type": "supports",
+      "warrant": "NG80 gives the authors a common way to describe the information in different libraries."
+    },
+    {
+      "source": "Selection",
+      "target": "Benchmark",
+      "type": "qualifies"
+    },
+    {
+      "source": "Recommendations",
+      "target": "Guidance",
+      "type": "supports",
+      "warrant": "The paper translates the comparisons into guidance on processing, allocation, reporting and protocol choice."
+    },
+    {
+      "source": "LongRNA",
+      "target": "Guidance",
+      "type": "qualifies"
+    },
+    {
+      "source": "Technical",
+      "target": "Reproducibility",
+      "type": "supports",
+      "warrant": "The main sources of variation identify priorities for improving reproducibility."
+    },
+    {
+      "source": "Control",
+      "target": "Reproducibility",
+      "type": "supports",
+      "warrant": "The authors argue that these sources can be reduced through design choices."
+    },
+    {
+      "source": "Standardize",
+      "target": "Reproducibility",
+      "type": "supports",
+      "warrant": "Preventing technical variation is the authors’ proposed route to more consistent results."
+    },
+    {
+      "source": "SpinDifferences",
+      "target": "Heterogeneity",
+      "type": "supports",
+      "warrant": "Even the plasma separation procedures differ across studies."
+    },
+    {
+      "source": "Preparation",
+      "target": "Heterogeneity",
+      "type": "supports",
+      "warrant": "Variation continues through selection and library construction."
+    },
+    {
+      "source": "Reporting",
+      "target": "Heterogeneity",
+      "type": "supports",
+      "warrant": "Incomplete descriptions make these procedures hard to reproduce."
+    },
+    {
+      "source": "OtherScores",
+      "target": "Heterogeneity",
+      "type": "supports",
+      "warrant": "Read length and centrifugation vary even among samples from the same study."
+    },
+    {
+      "source": "Kits",
+      "target": "Preparation",
+      "type": "supports",
+      "warrant": "Studies used different kinds of library preparation kits."
+    },
+    {
+      "source": "Priming",
+      "target": "Preparation",
+      "type": "supports",
+      "warrant": "The reverse transcription strategies select different RNA molecules."
+    },
+    {
+      "source": "Capture",
+      "target": "Preparation",
+      "type": "supports",
+      "warrant": "The studies differ in whether they enrich exons."
+    },
+    {
+      "source": "Digestion",
+      "target": "Preparation",
+      "type": "supports",
+      "warrant": "Removal of genomic DNA was not universal."
+    },
+    {
+      "source": "Conditions",
+      "target": "CohortScope",
+      "type": "supports",
+      "warrant": "The studies cover different numbers and combinations of conditions."
+    },
+    {
+      "source": "Healthy",
+      "target": "CohortScope",
+      "type": "supports",
+      "warrant": "The control population spans studies with and without disease groups."
+    },
+    {
+      "source": "Cancer",
+      "target": "CohortScope",
+      "type": "supports",
+      "warrant": "Several cancer types contribute to the pooled case population."
+    },
+    {
+      "source": "OtherDisease",
+      "target": "CohortScope",
+      "type": "supports",
+      "warrant": "The case population also includes conditions outside oncology."
+    },
+    {
+      "source": "MissingLabels",
+      "target": "CohortScope",
+      "type": "qualifies"
+    },
+    {
+      "source": "CenterScores",
+      "target": "WithinStudy",
+      "type": "supports",
+      "warrant": "The center scores reach 0.6, 0.8 and 1.0 where case and control sourcing differs."
+    },
+    {
+      "source": "OtherScores",
+      "target": "WithinStudy",
+      "type": "supports",
+      "warrant": "The association also appears for read length and for sample centrifugation."
+    },
+    {
+      "source": "MissingLabels",
+      "target": "WithinStudy",
+      "type": "qualifies"
+    },
+    {
+      "source": "Balanced",
+      "target": "WithinStudy",
+      "type": "qualifies"
+    },
+    {
+      "source": "MultiplePhenotypes",
+      "target": "WithinStudy",
+      "type": "qualifies"
+    },
+    {
+      "source": "AvailableFactors",
+      "target": "WithinStudy",
+      "type": "qualifies"
+    },
+    {
+      "source": "ProviderAlternative",
+      "target": "WithinStudy",
+      "type": "qualifies"
+    },
+    {
+      "source": "MissingCenters",
+      "target": "WithinStudy",
+      "type": "qualifies"
+    },
+    {
+      "source": "SamePipeline",
+      "target": "Uniform",
+      "type": "supports",
+      "warrant": "One pipeline applies the same sequence of analytical steps to all datasets."
+    },
+    {
+      "source": "Adaptations",
+      "target": "Uniform",
+      "type": "qualifies"
+    },
+    {
+      "source": "HumanShare",
+      "target": "Microbial",
+      "type": "supports",
+      "warrant": "The classified human fraction is lower in cell-free WRR libraries than in tissue."
+    },
+    {
+      "source": "MicrobeShare",
+      "target": "Microbial",
+      "type": "supports",
+      "warrant": "Taxonomic assignments identify fungal and bacterial sequences in the non-human fraction."
+    },
+    {
+      "source": "EBMicrobes",
+      "target": "Microbial",
+      "type": "qualifies"
+    },
+    {
+      "source": "WROMicrobes",
+      "target": "Microbial",
+      "type": "qualifies"
+    },
+    {
+      "source": "MicrobialOrigins",
+      "target": "Microbial",
+      "type": "qualifies"
+    },
+    {
+      "source": "WRRMapping",
+      "target": "Mapping",
+      "type": "supports",
+      "warrant": "The random-primed libraries map less often than the tissue reference."
+    },
+    {
+      "source": "EBMapping",
+      "target": "Mapping",
+      "type": "supports",
+      "warrant": "Capture libraries approach the tissue reference on the same measure."
+    },
+    {
+      "source": "DepthAndMapping",
+      "target": "Mapping",
+      "type": "supports",
+      "warrant": "The initial quality assessment shows the differences in human alignment that the authors compare by protocol."
+    },
+    {
+      "source": "BatchMapping",
+      "target": "Mapping",
+      "type": "qualifies"
+    },
+    {
+      "source": "Mapping",
+      "target": "MappingLoss",
+      "type": "supports",
+      "warrant": "The protocol with low mapping rates is the one with substantial non-human content."
+    },
+    {
+      "source": "Microbial",
+      "target": "MappingLoss",
+      "type": "supports",
+      "warrant": "The abundant microbial reads in affected libraries lack matching human sequence."
+    },
+    {
+      "source": "BatchMapping",
+      "target": "MappingLoss",
+      "type": "supports",
+      "warrant": "Within the same protocol the pilot maps less well than validation."
+    },
+    {
+      "source": "PilotMicrobes",
+      "target": "MappingLoss",
+      "type": "supports",
+      "warrant": "The pilot with poorer human mapping also contains many more microbial reads."
+    },
+    {
+      "source": "Unclassified",
+      "target": "CustomAssignment",
+      "type": "supports",
+      "warrant": "Most reads in each of these libraries lack a taxonomic assignment."
+    },
+    {
+      "source": "ShortCustom",
+      "target": "CustomAssignment",
+      "type": "supports",
+      "warrant": "The affected libraries have the short fragments implicated in assignment errors."
+    },
+    {
+      "source": "KrakenAccuracy",
+      "target": "CustomAssignment",
+      "type": "supports",
+      "warrant": "The cited dependence of classification accuracy on length supplies a mechanism."
+    },
+    {
+      "source": "PilotMicrobes",
+      "target": "Contamination",
+      "type": "supports",
+      "warrant": "The two batches differ sharply in microbial abundance under the same workflow."
+    },
+    {
+      "source": "BatchMix",
+      "target": "Contamination",
+      "type": "supports",
+      "warrant": "The authors consider a biological explanation less likely because both batches contain both phenotype groups."
+    },
+    {
+      "source": "SiteMicrobes",
+      "target": "Contamination",
+      "type": "supports",
+      "warrant": "Similar site differences occur within two further studies."
+    },
+    {
+      "source": "MicrobialOrigins",
+      "target": "Contamination",
+      "type": "attacks",
+      "answered_by": [
+        "BatchMix",
+        "PilotMicrobes",
+        "SiteMicrobes"
+      ]
+    },
+    {
+      "source": "MicrobialLiterature",
+      "target": "Contamination",
+      "type": "attacks",
+      "answered_by": [
+        "BatchMix",
+        "PilotMicrobes",
+        "SiteMicrobes"
+      ]
+    },
+    {
+      "source": "Splicing",
+      "target": "Proxy",
+      "type": "supports",
+      "warrant": "DNA should add reads without adding splice junctions."
+    },
+    {
+      "source": "WeiFSR",
+      "target": "Proxy",
+      "type": "supports",
+      "warrant": "The DNA reference yields the near-zero value predicted for DNA."
+    },
+    {
+      "source": "OtherProxies",
+      "target": "Proxy",
+      "type": "supports",
+      "warrant": "Two other indicators generally give the same contamination pattern."
+    },
+    {
+      "source": "Decruyenaere",
+      "target": "Proxy",
+      "type": "attacks",
+      "answered_by": [
+        "Unspliced"
+      ]
+    },
+    {
+      "source": "CodingRatioWRR",
+      "target": "Unspliced",
+      "type": "supports",
+      "warrant": "Decruyenaere is among the libraries dominated by noncoding RNA in the subsequent analysis."
+    },
+    {
+      "source": "NoDNase",
+      "target": "DNAHeterogeneity",
+      "type": "supports",
+      "warrant": "The datasets without digestion include conspicuously DNA-rich libraries."
+    },
+    {
+      "source": "LowDNA",
+      "target": "DNAHeterogeneity",
+      "type": "supports",
+      "warrant": "Two other protocol categories show consistently little DNA."
+    },
+    {
+      "source": "BatchDNA",
+      "target": "DNAHeterogeneity",
+      "type": "supports",
+      "warrant": "Contamination estimates also vary between cohorts processed within a study."
+    },
+    {
+      "source": "NearlyDNA",
+      "target": "NoDNase",
+      "type": "supports",
+      "warrant": "The strongest apparent contamination occurs in libraries made without digestion."
+    },
+    {
+      "source": "ReportedDNase",
+      "target": "NoDNase",
+      "type": "supports",
+      "warrant": "Two low-contamination capture studies explicitly used DNase."
+    },
+    {
+      "source": "LowDNA",
+      "target": "NoDNase",
+      "type": "supports",
+      "warrant": "The capture libraries provide the low-contamination side of the association."
+    },
+    {
+      "source": "OligoSelects",
+      "target": "NoDNase",
+      "type": "qualifies"
+    },
+    {
+      "source": "LowFSR",
+      "target": "NearlyDNA",
+      "type": "supports",
+      "warrant": "The four untreated datasets have very few junction-spanning reads."
+    },
+    {
+      "source": "Proxy",
+      "target": "NearlyDNA",
+      "type": "supports",
+      "warrant": "The DNA reference establishes how to interpret such small spliced fractions."
+    },
+    {
+      "source": "SharedLab",
+      "target": "TodenDNase",
+      "type": "supports",
+      "warrant": "Toden shared the extraction procedure and laboratory with the other capture datasets."
+    },
+    {
+      "source": "ReportedDNase",
+      "target": "TodenDNase",
+      "type": "supports",
+      "warrant": "Both other studies state that their shared workflow included DNase."
+    },
+    {
+      "source": "LowDNA",
+      "target": "EBDigestion",
+      "type": "supports",
+      "warrant": "All three capture datasets show the low contamination in question."
+    },
+    {
+      "source": "ReportedDNase",
+      "target": "EBDigestion",
+      "type": "supports",
+      "warrant": "Two of the three capture workflows document a DNA removal step."
+    },
+    {
+      "source": "TodenDNase",
+      "target": "EBDigestion",
+      "type": "supports",
+      "warrant": "The authors infer a similar digestion step for the third dataset."
+    },
+    {
+      "source": "BaitBinding",
+      "target": "EBDigestion",
+      "type": "supports",
+      "warrant": "Complementarity to exons alone cannot distinguish the two sources of DNA."
+    },
+    {
+      "source": "NoDNase",
+      "target": "EBDigestion",
+      "type": "supports",
+      "warrant": "Very low splicing in undigested libraries links DNA carryover to the digestion step."
+    },
+    {
+      "source": "TodenOmission",
+      "target": "EBDigestion",
+      "type": "attacks",
+      "answered_by": [
+        "TodenDNase"
+      ]
+    },
+    {
+      "source": "ReggiardoFSR",
+      "target": "BatchDNA",
+      "type": "supports",
+      "warrant": "The two Reggiardo providers have different spliced read fractions."
+    },
+    {
+      "source": "PilotFSR",
+      "target": "BatchDNA",
+      "type": "supports",
+      "warrant": "The smaller spliced fraction indicates a larger DNA contribution in the pilot."
+    },
+    {
+      "source": "Proxy",
+      "target": "BatchDNA",
+      "type": "supports",
+      "warrant": "The spliced fraction supplies the common indicator for these batch comparisons."
+    },
+    {
+      "source": "PilotFSR",
+      "target": "Degradation",
+      "type": "supports",
+      "warrant": "The pilot appears to contain a larger fraction of genomic DNA."
+    },
+    {
+      "source": "PilotMicrobes",
+      "target": "Degradation",
+      "type": "supports",
+      "warrant": "The same batch has a larger microbial fraction."
+    },
+    {
+      "source": "Composition",
+      "target": "Degradation",
+      "type": "supports",
+      "warrant": "Degradation of endogenous RNA could increase both fractions together."
+    },
+    {
+      "source": "DiversityCorrelations",
+      "target": "DiversityMetric",
+      "type": "supports",
+      "warrant": "NG80 tracks two established measures of diversity and inequality."
+    },
+    {
+      "source": "MetricAdvantages",
+      "target": "DiversityMetric",
+      "type": "supports",
+      "warrant": "The count of contributing genes gives the proposed measure an intuitive interpretation."
+    },
+    {
+      "source": "Information",
+      "target": "DiversityMetric",
+      "type": "supports",
+      "warrant": "The proposed use of NG80 for biomarker assessment relies on diversity reflecting information content."
+    },
+    {
+      "source": "Evenness",
+      "target": "MetricAdvantages",
+      "type": "supports",
+      "warrant": "NG80 describes complexity as a count of the genes accounting for most reads."
+    },
+    {
+      "source": "CaptureDiversity",
+      "target": "Diversity",
+      "type": "supports",
+      "warrant": "The exome capture libraries approach the diversity of tissue RNA."
+    },
+    {
+      "source": "WholeDiversity",
+      "target": "Diversity",
+      "type": "supports",
+      "warrant": "Whole-transcriptome libraries with little DNA have much smaller NG80 values."
+    },
+    {
+      "source": "Inflation",
+      "target": "Diversity",
+      "type": "supports",
+      "warrant": "Apparent diversity can also be high in DNA-contaminated libraries."
+    },
+    {
+      "source": "HighNG80",
+      "target": "Inflation",
+      "type": "supports",
+      "warrant": "Two DNA-contaminated datasets have high diversity estimates."
+    },
+    {
+      "source": "DNAReferenceDiversity",
+      "target": "Inflation",
+      "type": "supports",
+      "warrant": "The pure DNA reference shows the same pattern more strongly."
+    },
+    {
+      "source": "NearlyDNA",
+      "target": "Inflation",
+      "type": "supports",
+      "warrant": "The very low spliced fractions identify a source of genomic reads in Block and Sun."
+    },
+    {
+      "source": "CodingEB",
+      "target": "Biotypes",
+      "type": "supports",
+      "warrant": "Targeted exon probes yield predominantly coding reads."
+    },
+    {
+      "source": "CodingWRR",
+      "target": "Biotypes",
+      "type": "supports",
+      "warrant": "Random priming yields substantially more noncoding RNA."
+    },
+    {
+      "source": "SRP",
+      "target": "Biotypes",
+      "type": "supports",
+      "warrant": "The authors infer that the capture probe sets exclude an abundant WRR RNA class."
+    },
+    {
+      "source": "PolyA",
+      "target": "Biotypes",
+      "type": "supports",
+      "warrant": "The WRO libraries show the pattern expected from polyadenylation-dependent priming."
+    },
+    {
+      "source": "TissueSRP",
+      "target": "Biotypes",
+      "type": "supports",
+      "warrant": "Bulk RNA libraries made with the same random priming as WRR also contain abundant srpRNA."
+    },
+    {
+      "source": "Ribosomal",
+      "target": "Biotypes",
+      "type": "qualifies"
+    },
+    {
+      "source": "CodingWRO",
+      "target": "PolyA",
+      "type": "supports",
+      "warrant": "The coding enrichment occurs in the oligo-dT libraries."
+    },
+    {
+      "source": "OligoSelects",
+      "target": "PolyA",
+      "type": "supports",
+      "warrant": "Oligo-dT selects polyadenylated RNA and excludes species such as srpRNA."
+    },
+    {
+      "source": "OneWRO",
+      "target": "PolyA",
+      "type": "qualifies"
+    },
+    {
+      "source": "RatioMeaning",
+      "target": "NoncodingEffect",
+      "type": "supports",
+      "warrant": "The ratio compares how many genes account for most coding reads with how many account for most reads overall."
+    },
+    {
+      "source": "CodingRatioEB",
+      "target": "NoncodingEffect",
+      "type": "supports",
+      "warrant": "Coding-only and overall diversity are similar when the libraries are enriched for exons."
+    },
+    {
+      "source": "CodingRatioWRR",
+      "target": "NoncodingEffect",
+      "type": "supports",
+      "warrant": "The ratio rises most where noncoding transcripts dominate the library."
+    },
+    {
+      "source": "Biotypes",
+      "target": "NoncodingEffect",
+      "type": "supports",
+      "warrant": "The protocols differ in their retention of specifically abundant noncoding species."
+    },
+    {
+      "source": "Inflation",
+      "target": "DiversitySources",
+      "type": "supports",
+      "warrant": "DNA contamination can mimic broad transcript coverage."
+    },
+    {
+      "source": "NoncodingEffect",
+      "target": "DiversitySources",
+      "type": "supports",
+      "warrant": "Selective retention of abundant RNA classes accounts for low diversity in whole-transcriptome data."
+    },
+    {
+      "source": "Diversity",
+      "target": "DiversitySources",
+      "type": "supports",
+      "warrant": "The observed NG80 distributions differ by protocol and DNA content."
+    },
+    {
+      "source": "BloodFraction",
+      "target": "BloodCells",
+      "type": "supports",
+      "warrant": "The six blood cell types account for over half the estimated transcriptome on average."
+    },
+    {
+      "source": "BloodLiterature",
+      "target": "BloodCells",
+      "type": "supports",
+      "warrant": "Previous cell-of-origin studies also identified predominantly blood-derived RNA."
+    },
+    {
+      "source": "CellScope",
+      "target": "BloodCells",
+      "type": "qualifies"
+    },
+    {
+      "source": "CenterClusters",
+      "target": "CellProfiles",
+      "type": "supports",
+      "warrant": "Collection site identifies distinct groups in two datasets."
+    },
+    {
+      "source": "SpinEffect",
+      "target": "CellProfiles",
+      "type": "supports",
+      "warrant": "The Moufarrej platelet differences follow a pre-analytical difference between sites."
+    },
+    {
+      "source": "Erythrocyte",
+      "target": "CellProfiles",
+      "type": "supports",
+      "warrant": "The Reggiardo profiles are consistent with release of cellular RNA during extraction."
+    },
+    {
+      "source": "CellLiterature",
+      "target": "CellProfiles",
+      "type": "supports",
+      "warrant": "Previously reported cellular contamination provides a route for processing to alter the inferred cell mixture."
+    },
+    {
+      "source": "ZhuException",
+      "target": "CellProfiles",
+      "type": "attacks",
+      "answered_by": [
+        "ZhuBatch"
+      ]
+    },
+    {
+      "source": "CellScope",
+      "target": "CellProfiles",
+      "type": "qualifies"
+    },
+    {
+      "source": "PlateletSites",
+      "target": "SpinEffect",
+      "type": "supports",
+      "warrant": "The site difference in platelet RNA coincides with the difference in centrifugation."
+    },
+    {
+      "source": "SpinLiterature",
+      "target": "SpinEffect",
+      "type": "supports",
+      "warrant": "The direction of interpretation follows an earlier link between centrifugation and platelet contamination."
+    },
+    {
+      "source": "ZhuPlatelets",
+      "target": "ZhuBatch",
+      "type": "supports",
+      "warrant": "The authors regard the size of the difference in platelet RNA as a reason to suspect a batch effect."
+    },
+    {
+      "source": "ZhuBiology",
+      "target": "ZhuBatch",
+      "type": "attacks"
+    },
+    {
+      "source": "FirstPC",
+      "target": "PCAFraction",
+      "type": "supports",
+      "warrant": "The first component supplies the first reported share of total variance."
+    },
+    {
+      "source": "SecondPC",
+      "target": "PCAFraction",
+      "type": "supports",
+      "warrant": "The second component supplies the other reported share of total variance."
+    },
+    {
+      "source": "PCAFraction",
+      "target": "StudyStructure",
+      "type": "supports",
+      "warrant": "The axes on which the study groups separate account for much of the reported variation."
+    },
+    {
+      "source": "StudyClusters",
+      "target": "StudyStructure",
+      "type": "supports",
+      "warrant": "Two visualization methods recover the protocol and study groupings."
+    },
+    {
+      "source": "LabClusters",
+      "target": "StudyStructure",
+      "type": "supports",
+      "warrant": "Data from the same laboratory group together across studies."
+    },
+    {
+      "source": "HealthyPersistence",
+      "target": "StudyStructure",
+      "type": "supports",
+      "warrant": "Disease heterogeneity is unnecessary for the observed separation."
+    },
+    {
+      "source": "HealthyClusters",
+      "target": "HealthyPersistence",
+      "type": "supports",
+      "warrant": "Grouping by laboratory and protocol persists with disease differences removed."
+    },
+    {
+      "source": "StudyStructure",
+      "target": "PCAInterpretation",
+      "type": "supports",
+      "warrant": "Samples separate according to protocol and laboratory."
+    },
+    {
+      "source": "NG80Axis",
+      "target": "PCAInterpretation",
+      "type": "supports",
+      "warrant": "The first axis follows library diversity."
+    },
+    {
+      "source": "FSRAxis",
+      "target": "PCAInterpretation",
+      "type": "supports",
+      "warrant": "The second axis follows the indicator of DNA contamination."
+    },
+    {
+      "source": "DNAOutliers",
+      "target": "PCAInterpretation",
+      "type": "supports",
+      "warrant": "The DNA reference samples fall well outside the main RNA groups."
+    },
+    {
+      "source": "DiversitySources",
+      "target": "PCAInterpretation",
+      "type": "supports",
+      "warrant": "The authors interpret the NG80 axis as technical because both preparation and DNA content affect diversity."
+    },
+    {
+      "source": "AfterAdjustment",
+      "target": "AdjustmentFailure",
+      "type": "supports",
+      "warrant": "The corrected profiles still separate by dataset while disease groups overlap."
+    },
+    {
+      "source": "PlasmaOnly",
+      "target": "AdjustmentFailure",
+      "type": "qualifies"
+    },
+    {
+      "source": "PlateletPCA",
+      "target": "PlateletEffect",
+      "type": "supports",
+      "warrant": "Platelet abundance tracks expression differences even among samples with little DNA."
+    },
+    {
+      "source": "NG80Axis",
+      "target": "PlateletEffect",
+      "type": "supports",
+      "warrant": "Diversity is associated with the leading component of the full data."
+    },
+    {
+      "source": "FSRAxis",
+      "target": "PlateletEffect",
+      "type": "supports",
+      "warrant": "The spliced fraction tracks the other main component."
+    },
+    {
+      "source": "CellAgreement",
+      "target": "PlateletEffect",
+      "type": "supports",
+      "warrant": "Expression and cell composition recover similar groups within studies."
+    },
+    {
+      "source": "CellProfiles",
+      "target": "PlateletEffect",
+      "type": "supports",
+      "warrant": "The cell analysis links variation in platelet RNA to sample processing."
+    },
+    {
+      "source": "ZhuPlatelets",
+      "target": "PlateletEffect",
+      "type": "supports",
+      "warrant": "The platelet fraction separates the one cohort with clear phenotype clustering."
+    },
+    {
+      "source": "MicrobialPCA",
+      "target": "CrossMapping",
+      "type": "supports",
+      "warrant": "Microbial read abundance has no detectable association with the expression pattern in this subset."
+    },
+    {
+      "source": "MicrobialSubset",
+      "target": "CrossMapping",
+      "type": "qualifies"
+    },
+    {
+      "source": "CrossMapping",
+      "target": "HumanRobust",
+      "type": "supports",
+      "warrant": "The expression analysis gives no indication of systematic microbial cross-mapping."
+    },
+    {
+      "source": "FilterAgreement",
+      "target": "HumanRobust",
+      "type": "supports",
+      "warrant": "Removing reads classified as non-human usually leaves gene abundance estimates highly correlated."
+    },
+    {
+      "source": "ShortException",
+      "target": "HumanRobust",
+      "type": "attacks",
+      "answered_by": [
+        "Misassignment",
+        "HumanLoss"
+      ]
+    },
+    {
+      "source": "CustomAssignment",
+      "target": "Misassignment",
+      "type": "supports",
+      "warrant": "Custom libraries with short fragments likewise have many unclassified reads."
+    },
+    {
+      "source": "KrakenAccuracy",
+      "target": "Misassignment",
+      "type": "supports",
+      "warrant": "The cited loss of accuracy with short reads provides an explanation for the filtering effect."
+    },
+    {
+      "source": "LengthCorrelation",
+      "target": "Misassignment",
+      "type": "supports",
+      "warrant": "The filtering result becomes unstable specifically among samples with short fragments."
+    },
+    {
+      "source": "Misassignment",
+      "target": "HumanLoss",
+      "type": "supports",
+      "warrant": "Human fragments given the wrong taxonomic label are lost from the human-only counts."
+    },
+    {
+      "source": "ProtocolShare",
+      "target": "Partition",
+      "type": "supports",
+      "warrant": "The genome-wide comparison of explained fractions ranks protocol highest."
+    },
+    {
+      "source": "PartitionScope",
+      "target": "Partition",
+      "type": "qualifies"
+    },
+    {
+      "source": "DepthShare",
+      "target": "DepthNoise",
+      "type": "supports",
+      "warrant": "Depth still accounts for variability in TPM-normalized expression."
+    },
+    {
+      "source": "FilteredPC",
+      "target": "FilteredDominance",
+      "type": "supports",
+      "warrant": "Protocol and laboratory still separate samples along the largest axis of variance."
+    },
+    {
+      "source": "FilteredPhenotypes",
+      "target": "FilteredDominance",
+      "type": "supports",
+      "warrant": "Clinical status fails to separate samples within those clusters."
+    },
+    {
+      "source": "FilteredSubset",
+      "target": "FilteredDominance",
+      "type": "qualifies"
+    },
+    {
+      "source": "FilteredDominance",
+      "target": "RemovalFailure",
+      "type": "supports",
+      "warrant": "The major technical groupings persist after the authors exclude samples classified as contaminated."
+    },
+    {
+      "source": "PCAInterpretation",
+      "target": "Determinants",
+      "type": "supports",
+      "warrant": "Both leading axes align with technical features."
+    },
+    {
+      "source": "Partition",
+      "target": "Determinants",
+      "type": "supports",
+      "warrant": "Protocol ranks first in the gene-wise decomposition of expression variation."
+    },
+    {
+      "source": "OtherShares",
+      "target": "Determinants",
+      "type": "supports",
+      "warrant": "Library diversity, DNA content and study-specific effects contribute alongside protocol."
+    },
+    {
+      "source": "DepthNoise",
+      "target": "Determinants",
+      "type": "supports",
+      "warrant": "Residual depth effects provide another source of technical variation."
+    },
+    {
+      "source": "FilteredDominance",
+      "target": "Determinants",
+      "type": "supports",
+      "warrant": "The technical structure persists among gDNA-free samples."
+    },
+    {
+      "source": "PlateletEffect",
+      "target": "Determinants",
+      "type": "supports",
+      "warrant": "The platelet fraction contributes a further, smaller source of variation."
+    },
+    {
+      "source": "Tissues",
+      "target": "Determinants",
+      "type": "supports",
+      "warrant": "The authors take greater variation in plasma than across distinct tissues as corroboration of a technical origin."
+    },
+    {
+      "source": "Consistent",
+      "target": "Recommendations",
+      "type": "supports",
+      "warrant": "The authors recommend consistent handling as a design principle."
+    },
+    {
+      "source": "Randomization",
+      "target": "Recommendations",
+      "type": "supports",
+      "warrant": "Randomization covers situations where processing must differ."
+    },
+    {
+      "source": "Report",
+      "target": "Recommendations",
+      "type": "supports",
+      "warrant": "The reporting recommendations aim to let other groups interpret and repeat the work."
+    },
+    {
+      "source": "ProtocolGuide",
+      "target": "Recommendations",
+      "type": "supports",
+      "warrant": "The protocol comparisons supply recommendations for distinct research aims."
+    },
+    {
+      "source": "Exclusions",
+      "target": "Recommendations",
+      "type": "qualifies"
+    },
+    {
+      "source": "Determinants",
+      "target": "Consistent",
+      "type": "supports",
+      "warrant": "The authors prioritize uniform handling because technical variability dominates the profiles."
+    },
+    {
+      "source": "ClinicalRisk",
+      "target": "Consistent",
+      "type": "supports",
+      "warrant": "The authors call for consistent processing because technical differences threaten the reproducibility of disease signals."
+    },
+    {
+      "source": "WithinStudy",
+      "target": "Randomization",
+      "type": "supports",
+      "warrant": "Links between processing conditions and disease groups show how unbalanced handling can confound a comparison."
+    },
+    {
+      "source": "Balanced",
+      "target": "Randomization",
+      "type": "supports",
+      "warrant": "Equal allocation across the two sites and spin protocols in Moufarrej coincides with a zero association score."
+    },
+    {
+      "source": "Reporting",
+      "target": "Report",
+      "type": "supports",
+      "warrant": "Missing centrifugation details hinder replication."
+    },
+    {
+      "source": "ReportingLiterature",
+      "target": "Report",
+      "type": "supports",
+      "warrant": "Earlier studies also identify inadequate reporting of processing details."
+    },
+    {
+      "source": "Standards",
+      "target": "Report",
+      "type": "supports",
+      "warrant": "The authors refer readers to existing reporting standards."
+    },
+    {
+      "source": "ReportFSR",
+      "target": "Report",
+      "type": "supports",
+      "warrant": "DNA contamination is a specific quality measure the authors consider essential to disclose."
+    },
+    {
+      "source": "FSRAxis",
+      "target": "ReportFSR",
+      "type": "supports",
+      "warrant": "The spliced fraction tracks a major component of expression variation."
+    },
+    {
+      "source": "Proxy",
+      "target": "ReportFSR",
+      "type": "supports",
+      "warrant": "The metric indicates contamination that may otherwise escape notice."
+    },
+    {
+      "source": "QualitySummary",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The authors summarize quality across workflows using the same success criteria."
+    },
+    {
+      "source": "UseCapture",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The coding-gene recommendation specifies a use for targeted sequencing."
+    },
+    {
+      "source": "UseWRR",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The exploration recommendation covers microbial and less well annotated signatures."
+    },
+    {
+      "source": "Deplete",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The recommendation addresses the low diversity of random-primed libraries."
+    },
+    {
+      "source": "WRRDigestion",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The guidance addresses DNA carryover in susceptible workflows."
+    },
+    {
+      "source": "AvoidWRO",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The authors identify limitations of polyA-dependent priming."
+    },
+    {
+      "source": "AvoidCustom",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The custom methods illustrate the value of quality and comparability in protocol choice."
+    },
+    {
+      "source": "MinimumLength",
+      "target": "ProtocolGuide",
+      "type": "supports",
+      "warrant": "The fragment length recommendation specifies a condition for microbial profiling."
+    },
+    {
+      "source": "CodingEB",
+      "target": "UseCapture",
+      "type": "supports",
+      "warrant": "The capture libraries concentrate the protein-coding transcripts of interest."
+    },
+    {
+      "source": "CaptureDiversity",
+      "target": "UseCapture",
+      "type": "supports",
+      "warrant": "The exome protocols consistently yield diverse libraries."
+    },
+    {
+      "source": "WholeDiversity",
+      "target": "UseCapture",
+      "type": "supports",
+      "warrant": "The whole-transcriptome alternatives show lower diversity in the gDNA-free data."
+    },
+    {
+      "source": "LowDNA",
+      "target": "UseCapture",
+      "type": "supports",
+      "warrant": "The capture workflows examined also have low estimated DNA levels."
+    },
+    {
+      "source": "CaptureLimit",
+      "target": "UseCapture",
+      "type": "qualifies"
+    },
+    {
+      "source": "ExplorationLimit",
+      "target": "UseCapture",
+      "type": "qualifies"
+    },
+    {
+      "source": "EBDigestion",
+      "target": "DigestionEffect",
+      "type": "supports",
+      "warrant": "The capture libraries had a shared upstream digestion step that can explain their low DNA levels."
+    },
+    {
+      "source": "NoDNase",
+      "target": "DigestionEffect",
+      "type": "supports",
+      "warrant": "Several datasets with no digestion have very low spliced fractions."
+    },
+    {
+      "source": "CaptureLimit",
+      "target": "DigestionEffect",
+      "type": "qualifies"
+    },
+    {
+      "source": "OligoSelects",
+      "target": "DigestionEffect",
+      "type": "qualifies"
+    },
+    {
+      "source": "MicrobeShare",
+      "target": "UseWRR",
+      "type": "supports",
+      "warrant": "Random priming retains microbial sequences relevant to microbial signatures."
+    },
+    {
+      "source": "EBMicrobes",
+      "target": "UseWRR",
+      "type": "supports",
+      "warrant": "Human capture libraries contain little microbial sequence."
+    },
+    {
+      "source": "Biotypes",
+      "target": "UseWRR",
+      "type": "supports",
+      "warrant": "Random priming retains a wider range of noncoding targets than human exon capture."
+    },
+    {
+      "source": "DepletionLiterature",
+      "target": "Deplete",
+      "type": "supports",
+      "warrant": "Prior studies provide examples of the proposed depletion approach."
+    },
+    {
+      "source": "FewSpecies",
+      "target": "Deplete",
+      "type": "supports",
+      "warrant": "The authors recommend removing the abundant RNA classes that dominate the signal."
+    },
+    {
+      "source": "DigestionEffect",
+      "target": "WRRDigestion",
+      "type": "supports",
+      "warrant": "The authors connect DNA removal to digestion during library preparation."
+    },
+    {
+      "source": "DoubleDNase",
+      "target": "WRRDigestion",
+      "type": "supports",
+      "warrant": "The reported consistency of double digestion motivates its use for whole-transcriptome work."
+    },
+    {
+      "source": "ReadRemoval",
+      "target": "WRRDigestion",
+      "type": "supports",
+      "warrant": "The authors describe substantial information loss with the proposed computational alternative."
+    },
+    {
+      "source": "QualitySummary",
+      "target": "DoubleDNase",
+      "type": "supports",
+      "warrant": "The authors compare non-capture methods by the fraction of libraries that meet their quality criteria."
+    },
+    {
+      "source": "LostTranscripts",
+      "target": "ReadRemoval",
+      "type": "supports",
+      "warrant": "The filter would remove informative RNA along with possible DNA."
+    },
+    {
+      "source": "TailLoss",
+      "target": "AvoidWRO",
+      "type": "supports",
+      "warrant": "Priming requires a tail that many degraded fragments lack."
+    },
+    {
+      "source": "Erythrocyte",
+      "target": "AvoidWRO",
+      "type": "supports",
+      "warrant": "The strong erythrocyte signatures raise concerns about cellular RNA in the only WRO dataset."
+    },
+    {
+      "source": "OneWRO",
+      "target": "AvoidWRO",
+      "type": "qualifies"
+    },
+    {
+      "source": "CustomQuality",
+      "target": "AvoidCustom",
+      "type": "supports",
+      "warrant": "Poor quality and unusual analysis requirements make cross-study comparisons difficult."
+    },
+    {
+      "source": "HumanLoss",
+      "target": "MinimumLength",
+      "type": "supports",
+      "warrant": "The authors expect longer fragments to prevent false assignments and loss of genuine human signal."
+    },
+    {
+      "source": "LengthCorrelation",
+      "target": "MinimumLength",
+      "type": "supports",
+      "warrant": "The sharp difference in agreement above and below 100 bp motivates the proposed boundary."
+    },
+    {
+      "source": "CrossStudy",
+      "target": "FirstSurvey",
+      "type": "supports",
+      "warrant": "The authors emphasize the number of cfRNA samples and independent studies."
+    },
+    {
+      "source": "Controlled",
+      "target": "FirstSurvey",
+      "type": "supports",
+      "warrant": "The uniform computational comparison is part of the stated advance."
+    },
+    {
+      "source": "EarlierScope",
+      "target": "FirstSurvey",
+      "type": "supports",
+      "warrant": "The authors contrast the analysis with earlier targeted or small RNA evaluations."
+    },
+    {
+      "source": "Selected",
+      "target": "FirstSurvey",
+      "type": "supports",
+      "warrant": "The full collection includes both reference data and the cfRNA studies being assessed."
+    },
+    {
+      "source": "PreviousWork",
+      "target": "FirstSurvey",
+      "type": "qualifies"
+    },
+    {
+      "source": "Instability",
+      "target": "Susceptibility",
+      "type": "supports",
+      "warrant": "The cited work describes the low concentration and fragmentation of circulating RNA."
+    },
+    {
+      "source": "DNAProblem",
+      "target": "Susceptibility",
+      "type": "supports",
+      "warrant": "Contamination of cfRNA by genomic DNA had also been described previously."
+    },
+    {
+      "source": "DNAHeterogeneity",
+      "target": "Susceptibility",
+      "type": "supports",
+      "warrant": "Several datasets contain high estimated levels of human DNA."
+    },
+    {
+      "source": "MappingLoss",
+      "target": "Susceptibility",
+      "type": "supports",
+      "warrant": "The authors attribute much of the low human mapping to microbial sequences."
+    },
+    {
+      "source": "Degradation",
+      "target": "Susceptibility",
+      "type": "supports",
+      "warrant": "In the pilot, the authors propose that RNA loss increased the relative shares of both contaminants."
+    },
+    {
+      "source": "DNABiasLiterature",
+      "target": "HumanBias",
+      "type": "supports",
+      "warrant": "Genomic reads can resemble RNA reads and enter gene counts."
+    },
+    {
+      "source": "FSRAxis",
+      "target": "HumanBias",
+      "type": "supports",
+      "warrant": "The DNA indicator varies strongly along the second expression axis."
+    },
+    {
+      "source": "Inflation",
+      "target": "HumanBias",
+      "type": "supports",
+      "warrant": "Genomic sampling can make the transcript distribution appear more diverse."
+    },
+    {
+      "source": "OtherShares",
+      "target": "HumanBias",
+      "type": "supports",
+      "warrant": "DNA content contributes to expression variation in the variance decomposition."
+    },
+    {
+      "source": "HumanBias",
+      "target": "FirstBias",
+      "type": "supports",
+      "warrant": "The reported distortion is the effect the authors say they show at scale."
+    },
+    {
+      "source": "Selected",
+      "target": "FirstBias",
+      "type": "supports",
+      "warrant": "The authors base the scale of that comparison on the combined set of sequencing libraries."
+    },
+    {
+      "source": "HumanBias",
+      "target": "ImpactContrast",
+      "type": "supports",
+      "warrant": "Human DNA contributes to systematic changes in the estimates."
+    },
+    {
+      "source": "HumanRobust",
+      "target": "ImpactContrast",
+      "type": "supports",
+      "warrant": "Removing microbial reads has little effect on human estimates overall."
+    },
+    {
+      "source": "Contamination",
+      "target": "MicrobialRisk",
+      "type": "supports",
+      "warrant": "Differences in processing between batches or centers could mimic differences in circulating microbial signals."
+    },
+    {
+      "source": "WithinStudy",
+      "target": "MicrobialRisk",
+      "type": "supports",
+      "warrant": "Center and patient phenotype coincide in some of these comparisons."
+    },
+    {
+      "source": "Susceptibility",
+      "target": "MicrobialRisk",
+      "type": "supports",
+      "warrant": "With little intact endogenous RNA, contamination may figure prominently in microbial profiles."
+    },
+    {
+      "source": "NoncodingEffect",
+      "target": "FewSpecies",
+      "type": "supports",
+      "warrant": "Restricting diversity to coding reads reveals the weight of a few noncoding classes."
+    },
+    {
+      "source": "DiversityMetric",
+      "target": "FewSpecies",
+      "type": "supports",
+      "warrant": "Low NG80 indicates that a small number of genes account for most reads."
+    },
+    {
+      "source": "PlateletEffect",
+      "target": "PlateletBias",
+      "type": "supports",
+      "warrant": "The platelet signal follows expression clusters even in gDNA-free data."
+    },
+    {
+      "source": "SpinEffect",
+      "target": "PlateletBias",
+      "type": "supports",
+      "warrant": "The differences between centrifugation protocols link the signal to specimen handling."
+    },
+    {
+      "source": "BloodCells",
+      "target": "PlateletBias",
+      "type": "supports",
+      "warrant": "Platelets are one of the two largest estimated cellular sources of circulating RNA."
+    },
+    {
+      "source": "Tissues",
+      "target": "ClinicalRisk",
+      "type": "supports",
+      "warrant": "Technical differences among plasma libraries can exceed the spread across tissues."
+    },
+    {
+      "source": "Validity",
+      "target": "ClinicalRisk",
+      "type": "supports",
+      "warrant": "Phenotype imbalances can undermine disease signatures."
+    },
+    {
+      "source": "Phenotype",
+      "target": "ClinicalRisk",
+      "type": "supports",
+      "warrant": "The small contribution of phenotype illustrates the difficulty of isolating biological signals."
+    },
+    {
+      "source": "Prospective",
+      "target": "Control",
+      "type": "supports",
+      "warrant": "The authors identify experimental consistency and quality filtering as ways to limit technical variability."
+    },
+    {
+      "source": "DigestionEffect",
+      "target": "Control",
+      "type": "supports",
+      "warrant": "Digestion offers a way to control one of the main technical influences."
+    },
+    {
+      "source": "SpinEffect",
+      "target": "Control",
+      "type": "supports",
+      "warrant": "Centrifugation is a controllable step linked to the platelet signal."
+    },
+    {
+      "source": "AdjustmentFailure",
+      "target": "Control",
+      "type": "qualifies"
+    },
+    {
+      "source": "RemovalFailure",
+      "target": "Control",
+      "type": "qualifies"
+    },
+    {
+      "source": "RemovalFailure",
+      "target": "Prospective",
+      "type": "supports",
+      "warrant": "Filtering out contaminated samples leaves substantial technical separation."
+    },
+    {
+      "source": "AdjustmentFailure",
+      "target": "Prospective",
+      "type": "supports",
+      "warrant": "Statistical adjustment also leaves major batch effects."
+    },
+    {
+      "source": "AdjustmentFailure",
+      "target": "MultipleLevels",
+      "type": "supports",
+      "warrant": "Dataset groupings survive adjustment for the two main technical measures."
+    },
+    {
+      "source": "RemovalFailure",
+      "target": "MultipleLevels",
+      "type": "supports",
+      "warrant": "The clean plasma subset still separates by laboratory and protocol."
+    },
+    {
+      "source": "MultipleLevels",
+      "target": "Standardize",
+      "type": "supports",
+      "warrant": "Residual structure after filtering and adjustment motivates prevention during collection and processing."
+    },
+    {
+      "source": "Control",
+      "target": "Standardize",
+      "type": "supports",
+      "warrant": "The main sources of bias are described as amenable to experimental control."
+    },
+    {
+      "source": "FutureCorrection",
+      "target": "Standardize",
+      "type": "qualifies"
+    },
+    {
+      "source": "Implementation",
+      "target": "Standardize",
+      "type": "qualifies"
+    },
+    {
+      "source": "WithinStudy",
+      "target": "Logistics",
+      "type": "supports",
+      "warrant": "The documented associations illustrate the confounding that unequal procedures can perpetuate."
+    },
+    {
+      "source": "Determinants",
+      "target": "Framework",
+      "type": "supports",
+      "warrant": "The analysis identifies the variables that contribute most to expression differences."
+    },
+    {
+      "source": "Confounding",
+      "target": "Framework",
+      "type": "supports",
+      "warrant": "The study identifies batch imbalances that can obscure clinical effects."
+    },
+    {
+      "source": "Guidance",
+      "target": "Framework",
+      "type": "supports",
+      "warrant": "The recommendations translate the analysis into choices for future study designs."
+    },
+    {
+      "source": "Reproducibility",
+      "target": "Framework",
+      "type": "supports",
+      "warrant": "The proposed route to reducing technical variability underlies the framework."
+    },
+    {
+      "source": "LongRNA",
+      "target": "Framework",
+      "type": "qualifies"
+    },
+    {
+      "source": "Implementation",
+      "target": "Framework",
+      "type": "qualifies"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Controlled",
+        "SamePipeline"
+      ],
+      "node": "Controlled",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-1"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Validity",
+        "BatchMapping",
+        "BatchMix",
+        "CenterScores",
+        "DepthAndMapping",
+        "EBMapping",
+        "HumanShare",
+        "LowDNA",
+        "LowFSR",
+        "MicrobeShare",
+        "OtherProxies",
+        "OtherScores",
+        "PilotFSR",
+        "PilotMicrobes",
+        "ReggiardoFSR",
+        "SiteMicrobes",
+        "WRRMapping",
+        "WeiFSR"
+      ],
+      "node": "Validity",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major",
+      "finding_ids": [],
+      "graph_only": "the second reading found no claim undermined by the paper's own text"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Guidance",
+        "AfterAdjustment",
+        "Balanced",
+        "BatchMapping",
+        "BatchMix",
+        "CaptureDiversity",
+        "CellAgreement",
+        "CenterClusters",
+        "CenterScores",
+        "CodingEB",
+        "CodingRatioEB",
+        "CodingRatioWRR",
+        "CodingWRO",
+        "CodingWRR",
+        "CustomQuality",
+        "DNAOutliers",
+        "DNAReferenceDiversity",
+        "DepthAndMapping",
+        "DepthShare",
+        "DiversityCorrelations",
+        "EBMapping",
+        "EBMicrobes",
+        "Erythrocyte",
+        "FSRAxis",
+        "FilteredPC",
+        "FilteredPhenotypes",
+        "FirstPC",
+        "HealthyClusters",
+        "HighNG80",
+        "HumanShare",
+        "LabClusters",
+        "LengthCorrelation",
+        "LowDNA",
+        "LowFSR",
+        "MicrobeShare",
+        "NG80Axis",
+        "OtherProxies",
+        "OtherScores",
+        "OtherShares",
+        "PhenotypeShare",
+        "PilotFSR",
+        "PilotMicrobes",
+        "PlateletPCA",
+        "PlateletSites",
+        "ProtocolShare",
+        "QualitySummary",
+        "ReggiardoFSR",
+        "Reporting",
+        "SRP",
+        "SecondPC",
+        "SharedLab",
+        "ShortCustom",
+        "SiteMicrobes",
+        "StudyClusters",
+        "TissueSRP",
+        "TissueSpread",
+        "Unclassified",
+        "WRRMapping",
+        "WeiFSR",
+        "WholeDiversity",
+        "ZhuPlatelets"
+      ],
+      "node": "Guidance",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major",
+      "finding_ids": [],
+      "graph_only": "the second reading found no claim undermined by the paper's own text"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Reproducibility",
+        "AfterAdjustment",
+        "CaptureDiversity",
+        "CellAgreement",
+        "CenterClusters",
+        "CodingEB",
+        "CodingRatioEB",
+        "CodingRatioWRR",
+        "CodingWRO",
+        "CodingWRR",
+        "DNAOutliers",
+        "DNAReferenceDiversity",
+        "DepthShare",
+        "Erythrocyte",
+        "FSRAxis",
+        "FilteredPC",
+        "FilteredPhenotypes",
+        "FirstPC",
+        "HealthyClusters",
+        "HighNG80",
+        "LabClusters",
+        "LowDNA",
+        "LowFSR",
+        "NG80Axis",
+        "OtherProxies",
+        "OtherShares",
+        "PlateletPCA",
+        "PlateletSites",
+        "ProtocolShare",
+        "SRP",
+        "SecondPC",
+        "SharedLab",
+        "StudyClusters",
+        "TissueSRP",
+        "TissueSpread",
+        "WeiFSR",
+        "WholeDiversity",
+        "ZhuPlatelets"
+      ],
+      "node": "Reproducibility",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-4"
+      ]
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "Preparation",
+        "Capture",
+        "Digestion",
+        "Kits",
+        "Priming"
+      ],
+      "node": "Preparation",
+      "why": "A general claim whose evidence comes from one system (published cfrna studies and flomics).",
+      "severity": "minor",
+      "finding_ids": [],
+      "graph_only": "the second reading found no claim undermined by the paper's own text"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "EBDigestion",
+        "LowDNA",
+        "LowFSR",
+        "OtherProxies",
+        "SharedLab",
+        "WeiFSR"
+      ],
+      "node": "EBDigestion",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-4"
+      ]
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "MetricAdvantages",
+        "Evenness"
+      ],
+      "node": "MetricAdvantages",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-6"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Biotypes",
+        "CodingEB",
+        "CodingWRO",
+        "CodingWRR",
+        "SRP",
+        "TissueSRP"
+      ],
+      "node": "Biotypes",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "NoncodingEffect",
+        "CodingEB",
+        "CodingRatioEB",
+        "CodingRatioWRR",
+        "CodingWRO",
+        "CodingWRR",
+        "SRP",
+        "TissueSRP"
+      ],
+      "node": "NoncodingEffect",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-8"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "DiversitySources",
+        "CaptureDiversity",
+        "CodingEB",
+        "CodingRatioEB",
+        "CodingRatioWRR",
+        "CodingWRO",
+        "CodingWRR",
+        "DNAReferenceDiversity",
+        "HighNG80",
+        "LowFSR",
+        "OtherProxies",
+        "SRP",
+        "TissueSRP",
+        "WeiFSR",
+        "WholeDiversity"
+      ],
+      "node": "DiversitySources",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-9"
+      ]
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "BloodCells",
+        "BloodFraction"
+      ],
+      "node": "BloodCells",
+      "why": "A general claim whose evidence comes from one system (gdna-free cfrna datasets).",
+      "severity": "minor",
+      "finding_ids": [],
+      "graph_only": "answered in the paper: \"To investigate how these experimental variables shape the cellular contributions to the cell-free transcriptome, we [...]\""
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "SpinEffect",
+        "PlateletSites"
+      ],
+      "node": "SpinEffect",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-4"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "HumanLoss",
+        "LengthCorrelation",
+        "ShortCustom",
+        "Unclassified"
+      ],
+      "node": "HumanLoss",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Randomization",
+        "Balanced",
+        "CenterScores",
+        "OtherScores"
+      ],
+      "node": "Randomization",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [],
+      "graph_only": "the second reading found no claim undermined by the paper's own text"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "DigestionEffect",
+        "LowDNA",
+        "LowFSR",
+        "OtherProxies",
+        "SharedLab",
+        "WeiFSR"
+      ],
+      "node": "DigestionEffect",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-4"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Deplete",
+        "CodingEB",
+        "CodingRatioEB",
+        "CodingRatioWRR",
+        "CodingWRO",
+        "CodingWRR",
+        "DiversityCorrelations",
+        "SRP",
+        "TissueSRP"
+      ],
+      "node": "Deplete",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "kind": "stronger-than-support",
+      "nodes": [
+        "Deplete",
+        "FewSpecies"
+      ],
+      "node": "Deplete",
+      "why": "Strongly worded, while every claim supporting it is hedged.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-12"
+      ]
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "ReadRemoval",
+        "LostTranscripts"
+      ],
+      "node": "ReadRemoval",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor",
+      "finding_ids": [],
+      "graph_only": "the second reading found no claim undermined by the paper's own text"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "MinimumLength",
+        "LengthCorrelation",
+        "ShortCustom",
+        "Unclassified"
+      ],
+      "node": "MinimumLength",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-7"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "Susceptibility",
+        "BatchMapping",
+        "DepthAndMapping",
+        "EBMapping",
+        "HumanShare",
+        "LowDNA",
+        "LowFSR",
+        "MicrobeShare",
+        "OtherProxies",
+        "PilotFSR",
+        "PilotMicrobes",
+        "ReggiardoFSR",
+        "WRRMapping",
+        "WeiFSR"
+      ],
+      "node": "Susceptibility",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-14"
+      ]
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "HumanBias",
+        "DNAReferenceDiversity",
+        "FSRAxis",
+        "HighNG80",
+        "LowFSR",
+        "OtherProxies",
+        "OtherShares",
+        "WeiFSR"
+      ],
+      "node": "HumanBias",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-15"
+      ]
+    },
+    {
+      "kind": "stronger-than-support",
+      "nodes": [
+        "HumanBias",
+        "Inflation"
+      ],
+      "node": "HumanBias",
+      "why": "Strongly worded, while every claim supporting it is hedged.",
+      "severity": "minor",
+      "finding_ids": [],
+      "graph_only": "the second reading found no claim undermined by the paper's own text"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "PlateletBias",
+        "BloodFraction",
+        "CellAgreement",
+        "CenterClusters",
+        "Erythrocyte",
+        "FSRAxis",
+        "NG80Axis",
+        "PlateletPCA",
+        "PlateletSites",
+        "ZhuPlatelets"
+      ],
+      "node": "PlateletBias",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-17"
+      ]
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "Prospective",
+        "AfterAdjustment",
+        "FilteredPC",
+        "FilteredPhenotypes"
+      ],
+      "node": "Prospective",
+      "why": "The claim compares consistent experimental conditions, computational data quality filters, but no evidence under it measured consistent experimental conditions.",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-18"
+      ]
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "Confounding",
+        "MissingCenters"
+      ],
+      "node": "Confounding",
+      "why": "The paper states this against the claim and does not answer it: MissingCenters (Results): \"For example, information about the collection center was not specified in 8 of the 14 datasets, making it impossible to assess its influence in those cases.\".",
+      "severity": "minor",
+      "finding_ids": [
+        "AM-19"
+      ]
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "ZhuBatch",
+        "ZhuBiology"
+      ],
+      "node": "ZhuBatch",
+      "why": "The paper states this against the claim and does not answer it: ZhuBiology (Results): \"we cannot conclusively rule out a genuine biological signal without orthogonal validation.\".",
+      "severity": "minor",
+      "finding_ids": [],
+      "graph_only": "the second reading found no claim undermined by the paper's own text"
+    },
+    {
+      "kind": "arithmetic",
+      "nodes": [
+        "PCAFraction",
+        "FirstPC",
+        "SecondPC"
+      ],
+      "node": "PCAFraction",
+      "why": "'full cohort first two pcs variance' is given as 68.35 %, but its parts 42.89 % + 22.46 % add up to 65.35.",
+      "severity": "major",
+      "finding_ids": [
+        "AM-21"
+      ]
+    }
+  ],
+  "shape": {
+    "roots": [
+      {
+        "id": "Assessment",
+        "depth": 9,
+        "evidence": 39
+      },
+      {
+        "id": "CrossStudy",
+        "depth": 2,
+        "evidence": 6
+      },
+      {
+        "id": "Controlled",
+        "depth": 2,
+        "evidence": 1
+      },
+      {
+        "id": "Phenotype",
+        "depth": 2,
+        "evidence": 4
+      },
+      {
+        "id": "Technical",
+        "depth": 8,
+        "evidence": 34
+      },
+      {
+        "id": "Tissues",
+        "depth": 1,
+        "evidence": 1
+      },
+      {
+        "id": "Confounding",
+        "depth": 2,
+        "evidence": 2
+      },
+      {
+        "id": "Validity",
+        "depth": 7,
+        "evidence": 17
+      },
+      {
+        "id": "Benchmark",
+        "depth": 8,
+        "evidence": 31
+      },
+      {
+        "id": "Guidance",
+        "depth": 11,
+        "evidence": 60
+      },
+      {
+        "id": "Reproducibility",
+        "depth": 9,
+        "evidence": 37
+      },
+      {
+        "id": "Logistics",
+        "depth": 2,
+        "evidence": 2
+      },
+      {
+        "id": "Framework",
+        "depth": 12,
+        "evidence": 60
+      }
+    ],
+    "median_depth": 7,
+    "max_depth": 12
+  }
+}

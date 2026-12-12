@@ -1,0 +1,668 @@
+manuscript: paper.md
+claims:
+- id: A1r1
+  location: paper.md:9 (Introduction)
+  claim: Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte
+    of considerable promise, offering a dynamic and systemic view into human physiological
+    and pathological states^[1]–[6]^.
+  reference: '1'
+  priority: other
+  source: doi:10.1038/s41586-025-08834-1
+  quote: Sensitive methods for detection of cell-free RNA (cfRNA) could facilitate
+    non-invasive gene expression profiling and monitoring of diseases1–6. ... In analytical
+    validations, we find RARE-Seq to be ~50-fold more sensitive for detecting tumor-derived
+    cfRNA than whole transcriptome RNA-seq, with a limit of detection of 0.05%.
+- id: A1r3
+  location: paper.md:9 (Introduction)
+  claim: Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte
+    of considerable promise, offering a dynamic and systemic view into human physiological
+    and pathological states^[1]–[6]^.
+  reference: '3'
+  priority: other
+  source: doi:10.1038/s41698-022-00270-y
+  quote: We identified potential cfRNA biomarkers using plasma cfRNA-sequencing of
+    a pilot sample set and validated potential cfRNA biomarkers in an independent
+    sample set.
+- id: A1r4
+  location: paper.md:9 (Introduction)
+  claim: Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte
+    of considerable promise, offering a dynamic and systemic view into human physiological
+    and pathological states^[1]–[6]^.
+  reference: '4'
+  priority: other
+  source: doi:10.7150/thno.48206
+  quote: We then integrated 53 exoRNA-seq datasets and 65 self-profiled cell-free
+    RNA-seq (cfRNA-seq) datasets to identify recurrent variations in liver cancer
+    patients.
+- id: A1r5
+  location: paper.md:9 (Introduction)
+  claim: Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte
+    of considerable promise, offering a dynamic and systemic view into human physiological
+    and pathological states^[1]–[6]^.
+  reference: '5'
+  priority: other
+  source: doi:10.1038/s41467-021-22444-1
+  quote: We develop a strategy to preserve, extract, and sequence extracellular mRNAs
+    from patient plasma while avoiding confounding background noise from circulating
+    blood cells, and use this approach to conduct a transcriptome-wide characterization
+    of circulating RNA in the blood of cancer and non-cancer participants from the
+    Circulating Cell-free Genome Atlas Study (CCGA, NCT02889978).
+- id: A1r6
+  location: paper.md:9 (Introduction)
+  claim: Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte
+    of considerable promise, offering a dynamic and systemic view into human physiological
+    and pathological states^[1]–[6]^.
+  reference: '6'
+  priority: other
+  source: doi:10.1038/s41467-024-53851-9
+  quote: In this study, we analyze orphan non-coding RNAs (oncRNAs) from serum samples
+    of 1050 individuals diagnosed with non-small cell lung cancer (NSCLC) at various
+    stages, as well as sex-, age-, and BMI-matched controls.
+- id: A2r2
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '2'
+  priority: other
+  source: doi:10.7554/eLife.75181
+  quote: Moreover, human and microbial cfRNAs both have cancer type specificity, and
+    combining two types of features could distinguish tumors of five different primary
+    locations with an average recall of 60.4%.
+- id: A2r3
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '3'
+  priority: other
+  source: doi:10.1038/s41698-022-00270-y
+  quote: The linear combination identified by LDA in the pilot cohort of the LVQ feature
+    set showed significant separation in the validation sample set between MM and
+    HCC from NC donors, consistent with our previous results (Fig.
+- id: A2r4
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '4'
+  priority: other
+  source: doi:10.7150/thno.48206
+  quote: Subsequently, we identified more than 100 recurrent variations in plasma
+    from liver cancer patients by integrating exoRNA-seq and cfRNA-seq datasets.
+- id: A2r7
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '7'
+  priority: other
+  source: doi:10.3389/fonc.2022.963641
+  quote: RNAseq analyses in tumors, normal liver tissue, plasma, and plasma derived
+    EVs led to the detection of 5480 high-risk tumor specific mRNA variants in the
+    circulation of HCC patients.
+- id: A2r8
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '8'
+  priority: other
+  source: doi:10.3389/fonc.2023.1221471
+  quote: A large number of differentially abundant genes were identified between the
+    cell-free transcriptomes of DLBCL patients, PMBCL patients, and healthy controls.
+- id: A2r10
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '10'
+  priority: other
+  source: doi:10.3389/fped.2020.605219
+  quote: In recent years, there have been major advances in the application of non-invasive
+    techniques to predict pregnancy-related complications, for example by measuring
+    cell-free RNA (cfRNA) in maternal blood. ... Here, we review the physiologic origins
+    of cfRNA and its novel applications and corresponding challenges to monitor fetal
+    and maternal health and predict pregnancy-related complications.
+- id: A2r21
+  location: paper.md:9 (Introduction)
+  claim: For example, studies have demonstrated significant disruptions in cfRNA profiles
+    in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal
+    plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.
+  reference: '21'
+  priority: other
+  source: doi:10.1038/s41586-022-04410-z
+  quote: This enabled the identification and independent validation of a panel of
+    18 genes that when measured between 5 and 16 weeks of gestation can form the basis
+    of a liquid biopsy test that would identify mothers at risk of preeclampsia long
+    before clinical symptoms manifest themselves.
+- id: A3r11
+  location: paper.md:13 (Introduction)
+  claim: A primary hurdle is the biochemical instability of RNA in solution, which
+    leads to exceedingly low concentrations of cfRNA in plasma, combined with high
+    levels of molecular fragmentation^[11]^. cfRNA is susceptible to degradation by
+    ubiquitous ribonucleases (RNases) present in blood and surfaces, necessitating
+    meticulous sample handling and processing.
+  reference: '11'
+  priority: other
+  source: doi:10.1038/s41467-025-58607-7
+  quote: Given the labile nature of RNA and the release of exRNA and cellular RNA
+    by cells under stress8,9, standardized quantification is a necessity.
+- id: A4r11
+  location: paper.md:13 (Introduction)
+  claim: Each step of the cfRNA-Seq workflow (from blood extraction to bioinformatics
+    analysis) represents a critical control point where variability, bias and error
+    can be introduced, potentially compromising the integrity and interpretation of
+    the final results^[11]–[13]^.
+  reference: '11'
+  priority: other
+  source: doi:10.1038/s41467-025-58607-7
+  quote: Blood preservation tubes failed to stabilize exRNA and RNA purification methods
+    differed significantly in performance, causing variations in concentration, detected
+    gene numbers, replicability and observed transcriptome complexity. ... Critical
+    interactions between tubes, purification methods and time intervals were identified.
+- id: A5r15
+  location: paper.md:15 (Introduction)
+  claim: Most studies examining the influence of pre-analytical variables have either
+    been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based
+    methods on a small number of genes^[14]–[17]^.
+  reference: '15'
+  priority: other
+  source: doi:10.1373/clinchem.2019.303271
+  quote: Methods By using reverse transcription quantitative real-time PCR and next-generation
+    sequencing (NGS), we compared extraction efficiencies of 5 different protocols
+    for cfmiRNA and 2 protocols for EVmiRNA isolation in a multicentric manner.
+- id: A5r16
+  location: paper.md:15 (Introduction)
+  claim: Most studies examining the influence of pre-analytical variables have either
+    been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based
+    methods on a small number of genes^[14]–[17]^.
+  reference: '16'
+  priority: other
+  source: doi:10.1038/srep19529
+  quote: Here, we compared the efficiency of commonly used RNA extraction kits in
+    miRNA recovery from cells, plasma and urine/plasma-derived exosomes, using single-gene
+    RT-qPCR and miRNA profiling.
+- id: A5r17
+  location: paper.md:15 (Introduction)
+  claim: Most studies examining the influence of pre-analytical variables have either
+    been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based
+    methods on a small number of genes^[14]–[17]^.
+  reference: '17'
+  priority: other
+  source: doi:10.1038/srep09430
+  quote: Evaluation of extraction kits and RT-qPCR systems adapted to high-throughput
+    platform for circulating miRNAs
+- id: A6r2
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '2'
+  priority: other
+  source: doi:10.7554/eLife.75181
+  quote: To obtain a better understanding of plasma cell-free RNAs (cfRNAs) in cancer
+    patients, we profiled cfRNAs in ~300 plasma samples of 5 cancer types (colorectal
+    cancer, stomach cancer, liver cancer, lung cancer, and esophageal cancer) and
+    healthy donors (HDs) with RNA-seq.
+- id: A6r3
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '3'
+  priority: other
+  source: doi:10.1038/s41698-022-00270-y
+  quote: We identified potential cfRNA biomarkers using plasma cfRNA-sequencing of
+    a pilot sample set and validated potential cfRNA biomarkers in an independent
+    sample set.
+- id: A6r4
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '4'
+  priority: other
+  source: doi:10.7150/thno.48206
+  quote: We then integrated 53 exoRNA-seq datasets and 65 self-profiled cell-free
+    RNA-seq (cfRNA-seq) datasets to identify recurrent variations in liver cancer
+    patients.
+- id: A6r7
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '7'
+  priority: other
+  source: doi:10.3389/fonc.2022.963641
+  quote: Approach RNAseq analysis was carried out in the plasma of 14 individuals
+    with a diagnosis of HCC, 8 with LC and no HCC, and 6 with no liver disease diagnosis.
+- id: A6r8
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '8'
+  priority: other
+  source: doi:10.3389/fonc.2023.1221471
+  quote: Overlap analyses with matched FFPE samples showed that blood plasma has a
+    unique transcriptomic profile that significantly differs from that of the tumor
+    tissue.
+- id: A6r9
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '9'
+  priority: other
+  source: doi:10.1126/science.aar3819
+  quote: In a pilot study of 31 healthy pregnant women, we found that measurement
+    of nine cell-free RNA (cfRNA) transcripts in maternal blood predicted gestational
+    age with comparable accuracy to ultrasound but at substantially lower cost. ...
+    In a related study of 38 women (23 full-term and 15 preterm deliveries), all at
+    elevated risk of delivering preterm, we identified seven cfRNA transcripts that
+    accurately classified women who delivered preterm up to 2 months in advance of
+    labor.
+- id: A6r18
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '18'
+  priority: other
+  source: doi:10.1152/ajpgi.00397.2020
+  quote: Here, we describe a novel cell-free (cf)-mRNA sequencing approach that can
+    accurately and reproducibly profile low levels of circulating mRNAs and evaluate
+    the feasibility of developing a cf-mRNA-based NAFLD fibrosis classifier.
+- id: A6r19
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '19'
+  priority: other
+  source: doi:10.15252/embj.2019101695
+  quote: We report that plasma contains fragmented mRNAs and lncRNAs that are missed
+    by standard small RNA-seq protocols due to lack of 5' phosphate or presence of
+    3' phosphate.
+- id: A6r20
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '20'
+  priority: other
+  source: doi:10.1038/s41467-019-14253-4
+  quote: Further, longitudinal studies involving bone marrow ablation followed by
+    hematopoietic stem cell transplantation in multiple myeloma and acute myeloid
+    leukemia patients indicate that cf-mRNA levels reflect the transcriptional activity
+    of bone marrow-resident hematopoietic lineages during bone marrow reconstitution.
+    ... d RNA-Seq was performed in five paired plasma and buffy coat samples from
+    healthy control individuals.
+- id: A6r21
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '21'
+  priority: other
+  source: doi:10.1038/s41586-022-04410-z
+  quote: Here we used 404 blood samples from 199 pregnant mothers to identify and
+    validate cfRNA transcriptomic changes that are associated with preeclampsia, a
+    multi-organ syndrome that is the second largest cause of maternal death globally
+    5 .
+- id: A6r22
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '22'
+  priority: other
+  source: doi:10.1038/s41551-023-01081-7
+  quote: The ExoRNeasy kit (Qiagen) was used to isolate cell-free RNA from blood plasma
+    of de-identified healthy controls (blood collected in K2EDTA tubes; Discovery
+    Life Sciences) and patients with pancreatic cancer (blood collected in K2EDTA
+    tubes; BioIVT).
+- id: A6r24
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '24'
+  priority: other
+  source: doi:10.1016/j.xcrm.2023.101281
+  quote: Additionally, microbial cfRNA abundance (derived from total cfRNA-seq data)
+    more effectively distinguished the two cancer types compared with features derived
+    from human cfRNAs, consistent with our previous findings12 (Figure 3D).
+- id: A6r25
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '25'
+  priority: other
+  source: doi:10.1126/sciadv.abb1654
+  quote: Here, we conducted a comprehensive profiling of circulating, cell-free messenger
+    RNA (cf-mRNA) in plasma of 126 patients with AD and 116 healthy controls of similar
+    age.
+- id: A6r26
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '26'
+  priority: other
+  source: doi:10.1038/s41467-023-44461-y
+  quote: We develop a sensitive library preparation method that is robust down to
+    100 µl input plasma to analyze cfRNAs independent of their 5'-end modifications.
+- id: A6r27
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '27'
+  priority: other
+  source: doi:10.1016/j.cell.2023.02.018
+  quote: Here, we present the EN-TEx resource of 1,635 open-access datasets from four
+    donors (∼30 tissues × ∼15 assays).
+- id: A6r28
+  location: paper.md:23 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^,
+    supplemented by an in-house dataset (Flomics, unpublished) and, for reference,
+    samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA,
+    Wei^[28]^) ([Fig. 1A](#fig1), see Methods).
+  reference: '28'
+  priority: other
+  source: doi:10.1002/1878-0261.12757
+  quote: Using shallow WGS across 90 plasma samples from 70 pancreatic cancer patients,
+    we detected somatic copy number alterations (CNAs) in 34 subjects (48.6%).
+- id: A8r22
+  location: paper.md:29 (Results, Lack of standardization in pre-analytical and library
+    preparation protocols)
+  claim: In contrast to the random priming used by most protocols, the Reggiardo dataset
+    employed an oligo-dT-based strategy^[30]^.
+  reference: '22'
+  priority: other
+  source: doi:10.1038/s41551-023-01081-7
+  quote: Full-length cDNA was synthesized from cell-free RNA from pancreatic cancer
+    and healthy control samples (Takara SMART-Seq HT kit).
+- id: A10r33
+  location: paper.md:39 (Results, A best-practice, uniform data processing pipeline)
+  claim: Implemented in the Nextflow^[32]^ language, the pipeline encapsulates best-practice
+    methodologies for NGS analysis of long RNAs, including extensive data quality
+    assessment, mapping of reads with STAR^[33]^, and subsequent gene quantification
+    using Salmon^[34]^.
+  reference: '33'
+  priority: other
+  source: doi:10.1093/bioinformatics/bts635
+  quote: Results To align our large (>80 billon reads) ENCODE Transcriptome RNA-seq
+    dataset, we developed the Spliced Transcripts Alignment to a Reference (STAR)
+    software based on a previously undescribed RNA-seq alignment algorithm that uses
+    sequential maximum mappable seed search in uncompressed suffix arrays followed
+    by seed clustering and stitching procedure.
+- id: A14r24
+  location: paper.md:49 (Results, Cell-free RNA libraries are enriched in microbial
+    sequences)
+  claim: 'The observed differences in microbial sequence enrichment could stem from
+    several sources: the experimental protocol, laboratory contaminations, or genuine
+    biological differences in the cell-free sequence composition of the donors, as
+    reported elsewhere^[2],[24],[36]^.'
+  reference: '24'
+  priority: other
+  source: doi:10.1016/j.xcrm.2023.101281
+  quote: Additionally, microbial cfRNA abundance (derived from total cfRNA-seq data)
+    more effectively distinguished the two cancer types compared with features derived
+    from human cfRNAs, consistent with our previous findings12 (Figure 3D).
+- id: A14r2
+  location: paper.md:49 (Results, Cell-free RNA libraries are enriched in microbial
+    sequences)
+  claim: 'The observed differences in microbial sequence enrichment could stem from
+    several sources: the experimental protocol, laboratory contaminations, or genuine
+    biological differences in the cell-free sequence composition of the donors, as
+    reported elsewhere^[2],[24],[36]^.'
+  reference: '2'
+  priority: other
+  source: doi:10.7554/eLife.75181
+  quote: Given the low concentration of both human and microbial cfRNAs in plasma,
+    little contamination could have detrimental impacts on downstream analysis.
+- id: A14r36
+  location: paper.md:49 (Results, Cell-free RNA libraries are enriched in microbial
+    sequences)
+  claim: 'The observed differences in microbial sequence enrichment could stem from
+    several sources: the experimental protocol, laboratory contaminations, or genuine
+    biological differences in the cell-free sequence composition of the donors, as
+    reported elsewhere^[2],[24],[36]^.'
+  reference: '36'
+  priority: other
+  source: doi:10.1038/s41587-025-02731-8
+  quote: We report low-input multiple methylation sequencing, a method for profiling
+    modification patterns in cfRNA, enabling the detection of diverse transfer RNAs
+    and small noncoding RNAs derived from both the human genome and the microbiome.
+    ... RNA modification patterns in microbiome-derived cfRNA accurately reflect host
+    microbiota activity and hold potential for the early detection of colorectal cancer.
+- id: A16r38
+  location: 'paper.md:53 (Results, Genomic DNA contamination: a major pitfall in cell-free
+    RNA profiling)'
+  claim: As gDNA fragments lack distinctive features to differentiate them from most
+    RNA-derived reads, they can skew transcriptome profiles and gene quantification^[37],[38]^.
+  reference: '38'
+  priority: other
+  source: doi:10.3390/diagnostics11071160
+  quote: The presence of contaminating gDNA in RNA preparations is a frequent cause
+    of false positives in RT-PCR-based analysis.
+- id: A17r1
+  location: paper.md:77 (Results, The cellular origin of cfRNA is mainly hematopoietic
+    and shaped by pre-analytical variables)
+  claim: While plasma cfRNA reflects contributions from all blood-irrigated tissues
+    and thus holds great diagnostic potential, its composition can be biased by experimental
+    factors leading to cellular RNA contamination, as reported previously^[1],[11]^.
+  reference: '1'
+  priority: other
+  source: doi:10.1038/s41586-025-08834-1
+  quote: We demonstrate that platelet contamination can substantially confound cfRNA
+    analyses and develop an approach to overcome it.
+- id: A18r39
+  location: paper.md:77 (Results, The cellular origin of cfRNA is mainly hematopoietic
+    and shaped by pre-analytical variables)
+  claim: Across all studies, the cfRNA landscape was dominated by only six major cell
+    types (MCTs, see Methods) (platelets, monocytes, erythrocytes, B cells, macrophages
+    and neutrophils), all of them hematopoietic, consistent with previous findings^[5],[39]^.
+  reference: '39'
+  priority: other
+  source: doi:10.1038/s41587-021-01188-9
+  quote: Platelets, erythrocyte/erythroid progenitors and leukocytes comprised the
+    majority of observed signal, whose respective proportions were generally consistent
+    with recent estimates from serum cfRNA2 and plasma cfDNA14.
+- id: A19r1
+  location: paper.md:81 (Results, The cellular origin of cfRNA is mainly hematopoietic
+    and shaped by pre-analytical variables)
+  claim: This finding is consistent with recent studies linking platelet RNA contamination
+    with centrifugation settings in cfRNA-Seq data^[1]^.
+  reference: '1'
+  priority: other
+  source: doi:10.1038/s41586-025-08834-1
+  quote: We demonstrate that platelet contamination can substantially confound cfRNA
+    analyses and develop an approach to overcome it.
+- id: A20r1
+  location: paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly
+    technical)
+  claim: A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.
+  reference: '1'
+  priority: other
+  source: doi:10.1038/s41586-025-08834-1
+  quote: In analytical validations, we find RARE-Seq to be ~50-fold more sensitive
+    for detecting tumor-derived cfRNA than whole transcriptome RNA-seq, with a limit
+    of detection of 0.05%.
+- id: A20r2
+  location: paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly
+    technical)
+  claim: A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.
+  reference: '2'
+  priority: other
+  source: doi:10.7554/eLife.75181
+  quote: Moreover, human and microbial cfRNAs both have cancer type specificity, and
+    combining two types of features could distinguish tumors of five different primary
+    locations with an average recall of 60.4%.
+- id: A20r4
+  location: paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly
+    technical)
+  claim: A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.
+  reference: '4'
+  priority: other
+  source: doi:10.7150/thno.48206
+  quote: Subsequently, we identified more than 100 recurrent variations in plasma
+    from liver cancer patients by integrating exoRNA-seq and cfRNA-seq datasets.
+- id: A20r5
+  location: paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly
+    technical)
+  claim: A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.
+  reference: '5'
+  priority: other
+  source: doi:10.1038/s41467-021-22444-1
+  quote: We set out to identify tumor-specific transcripts among the background of
+    RNA from healthy blood cells by focusing our search on genes rarely detected in
+    the plasma of non-cancer individuals.
+- id: A20r6
+  location: paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly
+    technical)
+  claim: A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.
+  reference: '6'
+  priority: other
+  source: doi:10.1038/s41467-024-53851-9
+  quote: In this study, we analyze orphan non-coding RNAs (oncRNAs) from serum samples
+    of 1050 individuals diagnosed with non-small cell lung cancer (NSCLC) at various
+    stages, as well as sex-, age-, and BMI-matched controls.
+- id: A23r11
+  location: paper.md:107 (Results, Recommendations for cfRNA-Seq studies)
+  claim: To foster maximum interpretability and reproducibility, we strongly advise
+    that all experimental variables be exhaustively reported according to available
+    standards, as proposed previously^[11],[29]^.
+  reference: '11'
+  priority: other
+  source: doi:10.1038/s41467-025-58607-7
+  quote: We provide 11 analytical performance metrics for exRNA quantification methods
+    and put forward recommendations for both users and manufacturers of RNA purification
+    methods and blood collection tubes, collectively, essential groundwork for exRNA-based
+    precision medicine applications.
+- id: A24r41
+  location: paper.md:109 (Results, Recommendations for cfRNA-Seq studies)
+  claim: To correct for typical low library diversity of WRR methods, affinity-based
+    depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs,
+    as employed in other studies^[1],[5],[41]^, is required.
+  reference: '41'
+  priority: other
+  source: doi:10.1186/s12575-023-00193-3
+  quote: We demonstrate that the blocking strategy is highly efficient, reproducible,
+    specific, and generally results in better transcriptome coverage and complexity.
+    ... Conclusion Our method does not require modifications of the library preparation
+    procedure apart from simply adding blocking oligonucleotides to the RT reaction
+    and can thus be easily integrated into virtually any RNA sequencing library preparation
+    protocol.
+- id: A25r5
+  location: paper.md:109 (Results, Recommendations for cfRNA-Seq studies)
+  claim: The *in-silico* removal of unspliced reads, a strategy previously proposed
+    to mitigate gDNA contamination^[2],[5],[24]^, is often impractical.
+  reference: '5'
+  priority: other
+  source: doi:10.1038/s41467-021-22444-1
+  quote: All downstream analyses relied on the use of “strict RNA reads,” defined
+    as read pairs where at least 1 read overlapped an exon-exon junction (Supplementary
+    Fig.
+- id: A25r24
+  location: paper.md:109 (Results, Recommendations for cfRNA-Seq studies)
+  claim: The *in-silico* removal of unspliced reads, a strategy previously proposed
+    to mitigate gDNA contamination^[2],[5],[24]^, is often impractical.
+  reference: '24'
+  priority: other
+  source: doi:10.1016/j.xcrm.2023.101281
+  quote: Duplicates in the aligned reads were removed using GATK MarkDuplicates.45
+    To avoid the impact of potential DNA contamination, only intron-spanning reads
+    were considered for gene expression quantification.36 Intron-spanning reads were
+    defined as a read pair with a CIGAR string in which at least one mate contains
+    ‘N’ in the BAM files.
+- id: A26r1
+  location: paper.md:119 (Discussion)
+  claim: While other studies have highlighted the importance of technical factors^[1],[11],[12]^,
+    ours is the first to systematically investigate this issue at such a comprehensive
+    scale using a controlled, uniform bioinformatics pipeline, leading to several
+    novel findings.
+  reference: '1'
+  priority: other
+  source: doi:10.1038/s41586-025-08834-1
+  quote: We demonstrate that platelet contamination can substantially confound cfRNA
+    analyses and develop an approach to overcome it.
+- id: A28r33
+  location: paper.md:182 (Methods, Primary and secondary bioinformatics analysis)
+  claim: All RNA-Seq datasets were processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^
+    pipeline (version 3.8.1, [Fig. 1D](#fig1)) from raw data (FASTQ files), using
+    STAR^[33]^ as the read mapping software and Salmon^[34]^ to quantify annotated
+    genes.
+  reference: '33'
+  priority: other
+  source: doi:10.1093/bioinformatics/bts635
+  quote: Results To align our large (>80 billon reads) ENCODE Transcriptome RNA-seq
+    dataset, we developed the Spliced Transcripts Alignment to a Reference (STAR)
+    software based on a previously undescribed RNA-seq alignment algorithm that uses
+    sequential maximum mappable seed search in uncompressed suffix arrays followed
+    by seed clustering and stitching procedure.
+- id: A28r34
+  location: paper.md:182 (Methods, Primary and secondary bioinformatics analysis)
+  claim: All RNA-Seq datasets were processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^
+    pipeline (version 3.8.1, [Fig. 1D](#fig1)) from raw data (FASTQ files), using
+    STAR^[33]^ as the read mapping software and Salmon^[34]^ to quantify annotated
+    genes.
+  reference: '34'
+  priority: other
+  source: doi:10.1038/nmeth.4197
+  quote: We introduce Salmon, a lightweight method for quantifying transcript abundance
+    from RNA-seq reads.
+- id: A34r39
+  location: paper.md:212 (Methods, Cell type of origin deconvolution)
+  claim: The nu-SVR deconvolution method, as developed by Vorperian *et al.*^[39]^,
+    was employed to predict the relative cell type contribution in cfRNA.
+  reference: '39'
+  priority: other
+  source: doi:10.1038/s41587-021-01188-9
+  quote: The resulting basis matrix was used in our nu-SVR deconvolution code, available
+    on GitHub, under the name ‘tsp_v1_basisMatrix.txt’.
+- id: A35r39
+  location: paper.md:212 (Methods, Cell type of origin deconvolution)
+  claim: We used Tabula Sapiens^[44]^ 1.0, as provided in the Vorperian *et al.* paper,
+    as the cell type basis matrix for nu-SVR.
+  reference: '39'
+  priority: other
+  source: doi:10.1038/s41587-021-01188-9
+  quote: We used Tabula Sapiens version 1.0 (TSP)12, a multiple-donor whole-body cell
+    atlas spanning 24 tissues and organs, to define a basis matrix whose gene set
+    accurately and simultaneously resolved the distinct cell types in TSP.

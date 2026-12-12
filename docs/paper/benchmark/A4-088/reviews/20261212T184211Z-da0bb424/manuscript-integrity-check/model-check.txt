@@ -1,0 +1,2 @@
+Codex CLI: ready, model codex/gpt-6.3-astra
+Codex sign-in: ChatGPT, a work workspace (plan self_serve_business_prolite).

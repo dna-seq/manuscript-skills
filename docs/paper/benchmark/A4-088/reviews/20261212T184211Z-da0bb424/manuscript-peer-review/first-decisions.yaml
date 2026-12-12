@@ -1,0 +1,479 @@
+groups: {}
+findings:
+  EV-1:
+    verdict: confirmed
+    triage: substance
+    concern: The pooled protocol ranking may reflect differences between biological materials. The paper gives no plasma-only partition
+      with the gene filter recalculated and no corresponding fractions for the 1,586 selected plasma samples.
+    change_my_mind: Show the protocol ranking after refitting the gene filter and model only to plasma cfRNA. Contrast it with
+      the pooled fit and the 1,586 subset.
+  EV-2:
+    verdict: confirmed
+    triage: substance
+  EV-3:
+    verdict: confirmed
+    triage: substance
+    concern: How much of the protocol ranking is separable from laboratory? The text lacks a complete list of protocols by study
+      and laboratory, contrasts within laboratories and an analysis of sensitivity to omitting laboratories.
+    change_my_mind: List the actual laboratory and protocol combinations and give the contrasts supported within laboratories.
+      Report how omitting a laboratory changes the ranking.
+  EV-4:
+    verdict: confirmed
+    triage: substance
+    concern: The variance model’s phenotype levels and the size and heterogeneity of disease effects within comparable site and
+      processing strata remain unknown. The paper does not show how within-study gene filtering affects the estimates or give uncertainty
+      for individual disease contrasts.
+    change_my_mind: Show disease contrasts and their uncertainty within comparable processing strata. Name the phenotype levels
+      in the partition and identify strata with no overlap.
+  EV-5:
+    verdict: confirmed
+    triage: substance
+  EV-6:
+    verdict: confirmed
+    triage: substance
+    concern: Figure 5G gives no numerical summaries for each factor, variance-weighted total or uncertainty across independent
+      studies in the supplied text. The claims of significance and of negligible total variance from phenotype exceed the descriptive
+      ranking.
+    change_my_mind: For Figure 5G give the per-factor estimates and uncertainty by study. Use summed component variances to make
+      a statement about total variance or keep it gene-wise.
+  EV-7:
+    verdict: confirmed
+    triage: substance
+  EV-8:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The supplied text gives no before-and-after PC correlations for the NG80 and FSR correction. Persistent study clustering
+      under this model leaves the reproducibility of disease contrasts after adjustment and the comparative reliability of alternative
+      methods unresolved.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Report PC correlations before and after the stated adjustment and limit the inference to the observed clustering.
+      Evaluate replication directly to claim that it fails.
+    adjudicator_note: Only the exclusivity of the advice and the unreported before-and-after correlations remain in question.
+  EV-9:
+    verdict: confirmed
+    triage: substance
+    severity: optional
+    adjudicator_note: The reported total is inconsistent, but this alone does not invalidate the clustering.
+  EV-10:
+    verdict: confirmed
+    triage: substance
+    concern: The FSR and FER thresholds for batches do not establish that individual libraries are free of DNA. The paper lacks
+      calibration of DNA content, agreement between proxies by read length and protocol, and checks of deconvolution and PCA under
+      alternative cutoffs or individual filtering.
+    change_my_mind: Show proxy agreement and cutoff sensitivity by assay and length. Describe the strata by the screens they passed
+      unless measured admixtures calibrate DNA content.
+  EV-11:
+    verdict: confirmed
+    triage: substance
+    concern: The authors infer DNase treatment in Toden and generalize from whole workflows. No otherwise matched comparison of
+      one and two digestions or breakdown of passing counts by documented regimen isolates the benefit of a second digestion.
+    change_my_mind: Mark Toden as unknown, give passing counts by documented regimen and restrict conclusions to complete workflows
+      unless matched digestion contrasts exist.
+  EV-12:
+    verdict: confirmed
+    triage: substance
+    concern: Does exome capture recover more distinct coding targets at matched sequencing effort? The paper does not compare absolute
+      NP80 and shared coding targets at equal input depth and again at equal coding depth to distinguish yield from evenness.
+    change_my_mind: At matched input and coding depths compare shared coding targets detected and absolute NP80 before suggesting
+      superior coding breadth.
+  EV-13:
+    verdict: confirmed
+    triage: substance
+    concern: Why use the 80% cutoff, and does NG80 predict reproducible disease signals beyond Gini and depth across protocols?
+      No independent biomarker endpoint validates that interpretation.
+    change_my_mind: Justify the 80% point as a concentration summary or show that it predicts replication beyond depth and Gini.
+  EV-14:
+    verdict: confirmed
+    triage: substance
+  EV-15:
+    verdict: confirmed
+    triage: substance
+  EV-16:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The Discussion still treats platelet signal as contamination. Comparability of predicted contributions from the six
+      cell types across assays remains untested without marker coverage by workflow and a fit using commonly observed markers.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Treat the estimates as assay-dependent predictions and distinguish a platelet signal from contamination. Test
+      how missing markers affect the six estimates before pooling.
+    adjudicator_note: The Results describe prediction. The distinction between signal and contamination needs to persist in Discussion.
+  EV-17:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Including cancer and non-cancer samples in both Roskams-Hieter batches leaves differences in case mix or endogenous
+      yield open. The reported microbial fractions establish neither the source of the signal nor its identity as genomic DNA.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Describe batch differences in microbial fractions with case composition, yield and contamination still possible.
+      Identify molecular origin only where controls discriminate it.
+    adjudicator_note: The authors acknowledge several sources. That qualification needs to follow the later attribution to microbial
+      DNA.
+  EV-18:
+    verdict: confirmed
+    triage: substance
+    concern: The claim of robustness to microbial interference across lengths exceeds the paired comparison. The paper reports
+      neither gene-level changes by abundance, microbial fraction and length relative to random read removal nor an independent
+      measure of false human alignments.
+    change_my_mind: Show paired changes for low-count genes by length and microbial fraction against random removal, or report
+      only the observed correlations.
+  EV-19:
+    verdict: confirmed
+    triage: substance
+    concern: How was average EFL calculated, and why should 100 bp mark a minimum for phylogenetic accuracy? No within-workflow
+      series using known-origin reads separates a length threshold from differences between protocols.
+    change_my_mind: Define how EFL was averaged. Treat 100 bp as the analysis split unless known-origin data varying length within
+      a workflow support an operating threshold.
+  EV-20:
+    verdict: confirmed
+    triage: substance
+    severity: uncertain
+  EV-21:
+    verdict: confirmed
+    triage: substance
+    concern: The manuscript does not reconcile pre-merge, merged, excluded and retained counts by source. It lacks a run-to-sample
+      mapping with specimen type and analysis membership and leaves unclear where the references enter the starting counts and
+      how the 100 ENCODE libraries were selected.
+    change_my_mind: Give a per-source run and sample ledger before and after merging and exclusion. Label materials, reference
+      selection and analysis membership.
+  EV-22:
+    verdict: downgraded
+    triage: substance
+    severity: uncertain
+    adjudicator_note: A repeated count could be intentional. The remaining request is to identify the intersection, not to infer
+      exclusion from identical numbers.
+  EV-23:
+    verdict: confirmed
+    triage: substance
+    severity: uncertain
+  EV-24:
+    verdict: confirmed
+    triage: substance
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: methods
+  EV-25:
+    verdict: downgraded
+    triage: polish
+    concern: The supplied text does not reconcile the reported execution of 3.8.1 with the 3.18.0 citation. No run record ties
+      the three repositories to exact revisions, environments and dataset configurations used to generate the counts.
+    severity: optional
+    change_my_mind: Match 3.8.1 or the corrected version to a run record, then pin all three code repositories, settings and environment.
+    adjudicator_note: The difference between a citation and the run version is a traceability issue. It does not show the authors
+      ran the wrong pipeline.
+  EV-26:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Calling 21.0% a share of protein-coding fragments conflates the TPM composition with the raw counts used for NG80.
+      The fraction of assigned fragments consumed by each biotype is unreported.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Report TPM shares as such. Show shares from assigned counts to justify statements about allocation of fragments.
+    adjudicator_note: The Methods specify TPM. The concern is limited to wording unless the authors want to infer actual read consumption.
+  EV-27:
+    verdict: confirmed
+    triage: substance
+    concern: The WRR, EB and WRO percentages lack an explicit common denominator for microbial reads. No cross-tabulation of taxonomic
+      class, including unclassified reads, against human mapping status quantifies the fraction of the mapping deficit explained
+      by microbes.
+    change_my_mind: Give the denominator by WRR, EB and WRO and tabulate assignment against human mapping, including unclassified
+      reads.
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    concern: Does protocol still explain the largest median gene-wise fraction in a plasma-only partition? The paper gives no within-laboratory
+      contrasts or analysis omitting laboratories in turn to separate protocol from laboratory and specimen effects.
+    change_my_mind: Establish whether the median ranking persists in plasma after leaving laboratories out. State where within-laboratory
+      contrasts cannot be estimated.
+  SK-2:
+    verdict: confirmed
+    triage: substance
+  SK-3:
+    verdict: confirmed
+    triage: substance
+    concern: The pooled Phenotype term has unspecified levels and does not estimate the typical disease effect within studies or
+      sites. The paper gives neither a variance-weighted total nor the distribution and uncertainty of within-study effects needed
+      to infer how often technical variation masks them.
+    change_my_mind: Show the phenotype coding and the spread of within-site, within-study effects. State whether the quantity presented
+      is the typical gene fraction or a variance-weighted total.
+  SK-4:
+    verdict: confirmed
+    triage: substance
+  SK-5:
+    verdict: confirmed
+    triage: substance
+  SK-6:
+    verdict: confirmed
+    triage: substance
+    concern: How accurately do FSR and FER estimate DNA content and the resulting gene-level errors across fragment lengths and
+      selection methods? No matched admixture calibration or analysis of sensitivity to the screening cutoffs substantiates the
+      strength of the bias claimed in the Discussion.
+    change_my_mind: Check known DNA admixtures across selection schemes and fragment lengths for gene-level bias or refrain from
+      inferring purity and proportion.
+  SK-7:
+    verdict: confirmed
+    triage: substance
+    concern: Does higher NG80 predict recovery of a reproducible biological contrast? The NP80/NG80 ratio cannot establish how
+      many shared coding targets are recovered at fixed depth, and the diagnostic value of abundant transcripts or of depleting
+      them remains untested.
+    change_my_mind: Use absolute coding breadth on shared targets at fixed depth or test recovery of a prespecified contrast before
+      calling the ratio informative for biomarkers.
+  SK-8:
+    verdict: confirmed
+    triage: substance
+    concern: Does a second DNase digestion improve quality with the remaining workflow and input held fixed? The paper does not
+      isolate its incremental benefit, establish that depletion is necessary or consistently preserve Toden’s unknown treatment
+      status.
+    change_my_mind: Report Flomics as a complete procedure. To separate the additional digestion and depletion effects, vary each
+      step while holding the rest fixed.
+  SK-9:
+    verdict: confirmed
+    triage: substance
+  SK-10:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The site comparison does not distinguish an additional spin from other Moufarrej site differences or establish that
+      predicted platelet RNA represents contamination. No within-site spin contrast supports the causal wording.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Show a spin contrast independent of site or present the platelet difference as a site association compatible
+      with several explanations.
+    adjudicator_note: The external spin comparison supports plausibility, leaving only independent identification within this cohort
+      unresolved.
+  SK-11:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The relative microbial fraction cannot establish increased microbial input, microbial DNA identity or laboratory carryover.
+      The attribution to processing and genomic DNA lacks independent evidence separating those possibilities from donor RNA and
+      compositional change.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Leave the DNA identity and direction of absolute microbial input open unless a source-specific measurement
+      supports them.
+    adjudicator_note: The text already gives biological and laboratory alternatives. The later molecular attribution still exceeds
+      the evidence.
+  SK-12:
+    verdict: confirmed
+    triage: substance
+    concern: How much do individual genes change with microbial fraction and fragment length, and which unclassified reads were
+      retained? Without a known-origin comparison, cross-mapping errors shared by both count sets and the cause of the short-fragment
+      drop remain unresolved.
+    change_my_mind: Specify how unclassified reads enter the filter and show gene-wise changes by length and burden. Validate assignments
+      on known inputs for accuracy claims.
+  SK-13:
+    verdict: confirmed
+    triage: substance
+    concern: Is 100 bp necessary or sufficient for accurate microbial calls? No estimates of taxonomic sensitivity or false assignments
+      on sequences of known origin around that cutoff separate length from composition and protocol.
+    change_my_mind: Estimate sensitivity and false assignments across lengths around 100 bp at fixed composition or state only
+      the observed grouping.
+  SK-14:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The failure to restore visible clustering after NG80 and FSR adjustment does not establish that standardization is
+      the only reliable route to reproducible biomarkers. The relative performance of other corrections and recovery of smaller
+      disease signals remain open.
+    change_my_mind: Report residual separation after NG80 and FSR adjustment without excluding other correction methods or smaller
+      reproducible signatures.
+    adjudicator_note: The discussion already acknowledges other methods. Only the word “only” and inference about recovery need
+      changing.
+  SK-15:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The claims to be first at this scale in systematic workflow comparison and in showing genomic DNA bias lack a defined
+      comparison with earlier work by scale, endpoints and processing. The stated breadth of the synthesis alone cannot establish
+      priority.
+    severity: optional
+    change_my_mind: Specify the distinct scale, endpoints and common processing in place of both priority claims, or provide a
+      dated comparison.
+    adjudicator_note: Earlier related work limits claims about precedence but does not disprove the narrower comparison at this
+      scale.
+  SK-16:
+    verdict: confirmed
+    triage: substance
+  SK-17:
+    verdict: confirmed
+    triage: substance
+    severity: optional
+    adjudicator_note: The sum is decisive about inconsistency and cannot identify the typo without the eigenvalues.
+  SK-18:
+    verdict: downgraded
+    triage: substance
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: methods
+    concern: The unit, statistic and precision of the observed inverse correlation are unclear. An illustrative tie on NG80 cannot
+      disprove the empirical correlation in these libraries.
+    adjudicator_note: The counterexample does not disprove an empirical correlation in this dataset. Only its precision and interpretation
+      remain in question.
+  FP-1:
+    verdict: confirmed
+    triage: substance
+    concern: The RNA junction rate across read lengths and transcript mixtures and the exonic fraction in selected DNA remain uncalibrated.
+      The screen cannot establish near-total DNA at 0.80% FSR or absence of DNA in a passing batch without those reference points.
+    change_my_mind: Test variation in RNA junction rates and DNA exon overlap at the observed lengths and targets or describe proxy-defined
+      batches without estimates of absolute content.
+  FP-2:
+    verdict: confirmed
+    triage: substance
+    concern: The paper does not give counts per protocol for either screen or show whether every library in the 1,586 passed an
+      individual screen. It remains unclear whether high FER alone suffices under Figure 6 and whether separation persists after
+      applying that rule to individual libraries.
+    change_my_mind: Tabulate each screen by protocol, show whether high FER alone admits a low-NG80 library and repeat the plasma
+      comparison after individual screening.
+  FP-3:
+    verdict: confirmed
+    triage: substance
+    concern: The plasma-specific ordering remains unestimated. A plasma-only partition with its own prevalence filter and checks
+      for sensitivity to individual studies or laboratories would show whether protocol still ranks first when material and study
+      composition change.
+    change_my_mind: Recompute prevalence in plasma, show the resulting variance ordering and check its dependence on individual
+      laboratories.
+  FP-4:
+    verdict: confirmed
+    triage: substance
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    concern: How much variation associated with NG80 reflects genuine shifts in transcript or cell composition? The joint fit does
+      not separate this from processing effects or show what changes when expression-derived covariates are added to recorded design
+      factors.
+    change_my_mind: Separate measured handling variables from downstream summaries in nested fits or describe the dependence of
+      both PC and model associations on transcript composition.
+  FP-6:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Persistent study clustering after one adjustment leaves the reproducibility of targeted disease signals and the relative
+      merits of other corrections unresolved. There are no site-balanced, clinically stratified within-study estimates or comparisons
+      with the targeted findings attributed to Moore and Elovitz.
+    severity: optional
+    change_my_mind: Explain why a targeted endpoint such as Moore’s or a maternal blood subtype as studied by Elovitz can persist
+      without global separation. Limit the claim to this correction.
+    adjudicator_note: The manuscript evaluates global separation, so targeted papers illustrate a scope distinction and need not
+      be added.
+  FP-7:
+    verdict: confirmed
+    triage: substance
+  FP-8:
+    verdict: confirmed
+    triage: substance
+    concern: Does capture improve reproducible coding-target detection or biomarker yield at a common read budget? The paper gives
+      no study-level depth curves, absolute NP80 comparisons or shared-target detection results that separate coding recovery from
+      a change in the NG80 denominator.
+    change_my_mind: Give protocol-specific depth curves for shared coding targets and absolute NP80, including replication by study,
+      or restrict advice to measured concentration.
+  FP-9:
+    verdict: confirmed
+    triage: substance
+    severity: uncertain
+  FP-10:
+    verdict: confirmed
+    triage: substance
+    concern: Can the benefit of double digestion be separated from extraction, library preparation and sequencing in Flomics? No
+      matched comparison of one and two digestions establishes the incremental benefit, and the common EB digestion claim still
+      relies on an undocumented step in Toden.
+    change_my_mind: Distinguish the Flomics regimen from evidence for an incremental digestion effect and preserve Toden’s unknown
+      status.
+  FP-11:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The custom-protocol recommendation leaves unclear whether the criticism applies only to comparable long-RNA profiles
+      or also to recovery of the fragments targeted by the Giráldez assays. Performance on those specific targets is not reported
+      separately for the two arms.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Limit advice on custom methods to long-RNA comparability. Name the fragment classes that the shared metric
+      cannot assess.
+    adjudicator_note: The stated long-RNA scope addresses most of this concern. Carry it into the recommendation for custom assays.
+  FP-12:
+    verdict: confirmed
+    triage: substance
+    concern: The 21.0% WRR coding and 48.32% ENCODE srpRNA estimates are shares of TPM. The paper does not report fragment counts
+      by biotype, how it allocated reads shared by RN7SL loci or how removing each class changed NG80, so the case for mandatory
+      depletion remains open.
+    change_my_mind: Check ENCODE and plasma count fractions, attribution across RN7SL loci and NG80 sensitivity to dominant genes
+      before inferring loss of fragment budget.
+  FP-13:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The Discussion identifies microbial genomic DNA contamination without distinguishing DNA from RNA or laboratory background
+      from donor material. Relative taxonomic assignments and the pilot–validation contrast do not resolve either question without
+      independent controls.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: State the measured taxonomic assignments and withhold the genomic DNA explanation unless data distinguish template
+      and source.
+    adjudicator_note: The remaining question concerns the stronger wording in Discussion, not whether the authors considered other
+      sources.
+  FP-14:
+    verdict: confirmed
+    triage: substance
+    concern: An overall correlation cannot identify which genes change in abundance or detection as fragment length and microbial
+      burden vary. The treatment of unclassified reads and whether errors arose before or during filtering remain unresolved.
+    change_my_mind: Describe what happened to unclassified reads and give detection losses by abundance, burden and length, or
+      restrict robustness to aggregate agreement.
+  FP-15:
+    verdict: confirmed
+    triage: substance
+    concern: The 100 bp minimum for phylogenetic profiling lacks a taxonomic error curve or evidence of a breakpoint. Comparisons
+      across lengths using sequences of known origin with composition and protocol held fixed would be needed to quantify false
+      and unclassified calls by rank for this configuration.
+    change_my_mind: Use known human and microbial sequences spanning 100 bp at the stated k-mer size to validate an error curve,
+      or omit the minimum.
+  FP-16:
+    verdict: downgraded
+    triage: misread-risk
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    adjudicator_note: The site imbalance supports a descriptive association and no extra study is needed for that statement.
+  FP-17:
+    verdict: confirmed
+    triage: substance
+    concern: Are the pooled 69.28% and 56.62% estimates comparable across assays with different marker coverage? The paper gives
+      neither marker retention by lineage and protocol nor estimates restricted to markers observed across assays.
+    change_my_mind: Report marker coverage by lineage and assay, then refit with common markers or label the aggregate percentages
+      as conditional predictions.
+  FP-18:
+    verdict: confirmed
+    triage: substance
+    severity: uncertain
+  FP-19:
+    verdict: downgraded
+    triage: substance
+    severity: optional
+    adjudicator_note: The arithmetic is compatible with reference samples already in the pool. The missing allocation still obscures
+      eligibility.
+  FP-20:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Does oligo-dT priming exclude genomic DNA in the Reggiardo workflow? Enrichment for polyadenylated transcripts and
+      the observed spliced-read fractions cannot establish the origin of every template without a control that distinguishes DNA
+      from RNA.
+    severity: optional
+    route: fixable-in-text
+    cost: text
+    placement: with-claim
+    change_my_mind: Describe enrichment in Reggiardo and withhold the guarantee of DNA exclusion absent a template-specific control.
+    adjudicator_note: The authors describe enrichment. Their remaining claim about absolute exclusion can be qualified without
+      further experiments.

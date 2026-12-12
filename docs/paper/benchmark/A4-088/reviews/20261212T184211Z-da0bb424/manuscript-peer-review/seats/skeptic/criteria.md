@@ -1,0 +1,8 @@
+C1. The introduction leaves the intended user, the failure being addressed or the advance over named earlier work too unclear to judge significance, or a priority claim depends on a distinction the evidence does not establish.
+C2. The benchmark gives one method a material advantage through unequal inputs, tuning, exclusions or reference labels, or omits the comparison needed to attribute a gain to the proposed method.
+C3. Reuse of subjects, features, labels or selection data across development and evaluation could account for the claimed independent performance.
+C4. A plausible error in sample identity, reference alignment, assay processing or batch assignment could generate the headline omics pattern and the reported checks do not distinguish it.
+C5. The unit of analysis, uncertainty, multiplicity or sensitivity to data selection makes the direction or magnitude of a central result unreliable.
+C6. The title, abstract or conclusions generalise beyond the tested setting, substitute a proxy for the stated endpoint or infer a biological explanation that the data cannot distinguish from a concrete alternative.
+C7. A key figure, table or analysis description conflicts with the stated result or omits information needed to reconstruct and interpret the decisive comparison.
+C3: nothing to raise; checked Methods, Replicate merging, Microbial reads cross-mapping analysis, Cell type of origin deconvolution, Variance partition analysis and Batch effect correction by linear modeling. There is no claim of independent training and test performance. SK-4 addresses reuse of expression measurements for interpretation within the same cohort.

@@ -1,0 +1,25 @@
+claims:
+- id: A10r32
+  location: paper.md:39 (Results, A best-practice, uniform data processing pipeline)
+  claim: Implemented in the Nextflow^[32]^ language, the pipeline encapsulates best-practice
+    methodologies for NGS analysis of long RNAs, including extensive data quality
+    assessment, mapping of reads with STAR^[33]^, and subsequent gene quantification
+    using Salmon^[34]^.
+  reference: '32'
+  priority: other
+  source: doi:10.1038/nbt.3820
+- id: A19r1
+  location: paper.md:81 (Results, The cellular origin of cfRNA is mainly hematopoietic
+    and shaped by pre-analytical variables)
+  claim: This finding is consistent with recent studies linking platelet RNA contamination
+    with centrifugation settings in cfRNA-Seq data^[1]^.
+  reference: '1'
+  priority: load-bearing
+  source: doi:10.1038/s41586-025-08834-1
+- id: A34r39
+  location: paper.md:212 (Methods, Cell type of origin deconvolution)
+  claim: The nu-SVR deconvolution method, as developed by Vorperian *et al.*^[39]^,
+    was employed to predict the relative cell type contribution in cfRNA.
+  reference: '39'
+  priority: load-bearing
+  source: doi:10.1038/s41587-021-01188-9

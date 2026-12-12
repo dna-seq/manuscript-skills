@@ -1,0 +1,486 @@
+findings:
+- id: PR-1
+  summary: The actual libraries in the fitted model remain unclear.
+  detail: (Figure 5G and Variance partition analysis) All three referees found that the pooled comparison includes DNA and
+    tissue references. Platelet estimates cover a subset and 66 phenotypes are unknown. The plasma PCA cannot answer the variance
+    question.
+  action: Limit the claim to the fitted cohort or repeat the partition in plasma cfRNA.
+  quote: across the entire cohort
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Figure 5G and Variance partition analysis
+  merges:
+  - EV-1
+  - FP-3
+  - EV-2
+  - SK-2
+  - FP-4
+  triage: substance
+  decision: true
+  options:
+  - For the mixture actually fitted, give its formula, exclusions, missing-value codes and counts by study.
+  - Refit on plasma cfRNA with a fresh gene filter, then compare the pooled, plasma and screened fits, with and without the
+    platelet term.
+  cost: reanalysis
+  route: author-required
+- id: PR-2
+  summary: Protocol and laboratory can identify the same libraries.
+  detail: (Results, Determinants of cfRNA profile variation) The methods and critical readers found three related capture
+    datasets from one laboratory. A random study term cannot supply contrasts the design lacks.
+  action: Describe workflow combinations or estimate independent effects within laboratories.
+  quote: the Broad Protocol Category (BPC) is the primary determinant
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results, Determinants of cfRNA profile variation
+  merges:
+  - EV-3
+  - SK-1
+  triage: substance
+  decision: true
+  options:
+  - Report associations with the observed workflow combinations and show a study by laboratory by protocol table.
+  - In plasma cfRNA estimate within-laboratory contrasts where possible, then omit each laboratory in turn and check the ranking.
+  cost: reanalysis
+  route: author-required
+- id: PR-3
+  summary: The pooled summary cannot quantify typical disease effects.
+  detail: (Results and Figure 5G) The methods and critical readers found that the median gene fraction gives each gene equal
+    weight. Repeated donors and site imbalance can also obscure signals in a disease subset. Reggiardo and the repeated ENCODE
+    tissues require separate treatment.
+  action: Report the typical gene fraction or estimate within-study disease effects.
+  quote: the donor phenotype accounted for only a negligible fraction of the total variance
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results and Figure 5G
+  merges:
+  - EV-4
+  - EV-6
+  - SK-3
+  - EV-23
+  triage: substance
+  decision: true
+  options:
+  - Report the phenotype levels and numerical gene-wise summaries. Limit the inference to the fitted cohort. Mark inseparable
+    comparisons such as Reggiardo and separate the repeated ENCODE tissues.
+  - Estimate effects within comparable sites and studies, account for repeats by donor and give uncertainty across studies.
+    For a total share sum variances before dividing. Repeat the gene filter within studies and report where donors cannot
+    be linked.
+  cost: reanalysis
+  route: author-required
+- id: PR-4
+  summary: Several predictors come from the expression profiles they explain.
+  detail: (Methods, Variance partition analysis) All three readers questioned the interpretation of NG80, FER, FSR and inferred
+    platelets as independent technical causes. Zhu illustrates a biological alternative.
+  action: Qualify the PC associations or compare models with and without derived predictors.
+  quote: platelet contribution, and mapped reads
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Methods, Variance partition analysis
+  merges:
+  - EV-5
+  - SK-4
+  - FP-5
+  triage: substance
+  decision: true
+  options:
+  - Describe the PC and model associations as conditional on summaries of the same expression data.
+  - Compare a model restricted to recorded design factors and phenotype with successive additions of those summaries. To explain
+    variation in NG80 itself, model it as the outcome.
+  cost: reanalysis
+  route: author-required
+- id: PR-5
+  summary: The tissue comparison needs a measure of dispersion.
+  detail: (Results, Comparison with ENCODE) All three readers saw a comparison in two projected dimensions. The tissue series
+    has four donors. Unequal group sizes and repeated tissues affect the uncertainty.
+  action: Describe Figure 5A or estimate a dispersion ratio for plasma and ENCODE.
+  quote: larger than that observed across 29 different tissues
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results, Comparison with ENCODE
+  merges:
+  - EV-7
+  - SK-5
+  - FP-7
+  triage: substance
+  decision: true
+  options:
+  - Describe the pattern in Figure 5A and keep the technical explanation as a hypothesis.
+  - Compare distances to each group centroid in one log-TPM space. Report the ratio with balanced subsamples and uncertainty
+    by donor and study, checking depth.
+  cost: reanalysis
+  route: author-required
+- id: PR-6
+  summary: Splicing and exon coverage cannot certify purity.
+  detail: (Results, Genomic DNA contamination) The three referees accept Wei as a useful DNA control. Decruyenaere passes
+    on exon coverage despite little splicing. The rule cannot estimate a percentage of DNA in a library. The warnings from
+    Verwilt and Li provide context.
+  action: Report proxy values or calibrate FSR and FER against known admixtures.
+  quote: median FSR > 10% or FER > 75%
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results, Genomic DNA contamination
+  merges:
+  - EV-10
+  - SK-6
+  - FP-1
+  triage: substance
+  decision: true
+  options:
+  - Name batches by their observed FSR or FER screen. Leave the amount of DNA unknown.
+  - Check concordance by length and protocol, vary cutoffs, and calibrate gene-level errors with known RNA and DNA mixtures
+    including exon selection.
+  cost: reanalysis
+  route: author-required
+- id: PR-7
+  summary: The quality ranking depends on how the rule is evaluated.
+  detail: (Figure 6 and Results) All three readers asked whether FER above 75% alone qualifies when NG80 is low. The batch
+    threshold of 10% FSR differs from the library rule.
+  action: Publish the exact NG80, FSR and FER rule or also test the sensitivity of the ranking.
+  quote: an NG80 of more than 1,000 and an FSR greater than 20% or an FER of more than 75%
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Figure 6 and Results
+  merges:
+  - EV-14
+  - SK-9
+  - FP-2
+  triage: substance
+  decision: true
+  options:
+  - Document the actual parentheses, rationale and pass counts by protocol for each screen in Methods. Limit rankings to that
+    rule.
+  - Show how the ranking and PCA of 1,586 samples change under individual screening, alternative cutoffs and both interpretations.
+  cost: reanalysis
+  route: author-required
+- id: PR-8
+  summary: The workflows do not isolate the effect of digestion.
+  detail: (Recommendations and Genomic DNA contamination) All three readers distinguished the complete Flomics workflow from
+    the added digestion. Toden treatment is unknown. Polyadenylated enrichment cannot guarantee DNA exclusion in Reggiardo.
+  action: Describe the Flomics regimen or test an extra DNase step on matched samples.
+  quote: double DNase treatment as a highly effective approach
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Recommendations and Genomic DNA contamination
+  merges:
+  - EV-11
+  - SK-8
+  - FP-10
+  - FP-20
+  triage: substance
+  decision: true
+  options:
+  - Report pass fractions by documented regimen. Describe oligo-dT selectivity and present double digestion and depletion
+    as options.
+  - Compare matched inputs with one and two digestions, and validate residual DNA directly before claiming protection.
+  cost: new-data
+  route: author-required
+- id: PR-9
+  summary: The score does not compare recovery of the same targets.
+  detail: (Recommendations, Protocol choice) All three readers asked what a laboratory recovers for a fixed sequencing budget.
+    The NP80/NG80 ratio can rise when its denominator falls. Custom protocols target other fragments.
+  action: Limit advice to long-RNA composition or compare absolute coding breadth at equal depth.
+  quote: they consistently produced the most diverse and gDNA-free libraries
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Recommendations, Protocol choice
+  merges:
+  - EV-12
+  - FP-8
+  - FP-11
+  - SK-7
+  triage: substance
+  decision: true
+  options:
+  - Restrict the advice to observed composition for long-RNA comparisons and state the targets each assay omits.
+  - Compare absolute NP80 and reproducibly detected shared targets by study at equal input and coding depth. Include depth
+    curves and a defined disease contrast for claims of utility. Evaluate custom arms separately for the fragments each targets.
+  cost: reanalysis
+  route: author-required
+- id: PR-10
+  summary: NG80 measures concentration, leaving biomarker performance unknown.
+  detail: (Discussion and Results, Library diversity) The methods and critical readers found no independent endpoint. A reported
+    Gini correlation of −1 could reflect rounding, and an empirical correlation does not imply equivalence.
+  action: Explain NG80 as concentration or test biomarker replication.
+  quote: actual biomarker information content
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Discussion and Results, Library diversity
+  merges:
+  - EV-13
+  - SK-18
+  triage: substance
+  decision: true
+  options:
+  - Define the 80% choice, verify the unrounded correlation, its type, unit and ties, and interpret NG80 as concentration.
+  - Test whether NG80 predicts replication of a defined biological signal beyond Gini and read depth.
+  cost: reanalysis
+  route: author-required
+- id: PR-11
+  summary: TPM shares and fragment shares differ.
+  detail: (Results, Library composition) The methods reader and practitioner found that the 21.0% WRR and 48.32% ENCODE examples
+    come from summed TPM. NG80 uses counts.
+  action: Relabel TPM percentages or measure actual fragment shares.
+  quote: lower fraction of protein-coding fragments
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results, Library composition
+  merges:
+  - EV-26
+  - FP-12
+  triage: substance
+  decision: true
+  options:
+  - Call these shares of total TPM and qualify the proposed explanation for the count pattern.
+  - Compare assigned fragments by biotype, account for shared RN7SL reads and recompute NG80 after excluding the dominant
+    genes. Test each proposed noncoding class separately.
+  cost: reanalysis
+  route: author-required
+- id: PR-12
+  summary: Agreement after filtering cannot establish accuracy.
+  detail: (Results and Methods, Re-quantification) All three readers noted a fall in median correlation from 0.96 to 0.61.
+    A global correlation can hide loss of low-count targets.
+  action: Report paired agreement or test for gene-specific losses.
+  quote: microbial sequences do not skew human gene quantification
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results and Methods, Re-quantification
+  merges:
+  - EV-18
+  - SK-12
+  - FP-14
+  - EV-20
+  triage: substance
+  decision: true
+  options:
+  - Describe paired log-count agreement by length. Report retained pairs, unclassified reads and losses among human alignments.
+  - Measure detection changes by gene abundance, microbial fraction and length against equal random removal. Use known inputs
+    to estimate absolute error.
+  cost: reanalysis
+  route: author-required
+- id: PR-13
+  summary: The 100 bp split has no accuracy calibration.
+  detail: (Recommendations, Microbial profiling) The three referees distinguished correlation after filtering from a test
+    of taxonomic assignment. Wood, Lu and Langmead simulate reads at one length, which cannot establish a minimum.
+  action: Describe the EFL split or estimate error across lengths using the 35-mer PlusPF configuration.
+  quote: at least 100 bp as a requirement
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Recommendations, Microbial profiling
+  merges:
+  - EV-19
+  - SK-13
+  - FP-15
+  triage: substance
+  decision: true
+  options:
+  - Define mean EFL and present 100 bp as the grouping used in this comparison.
+  - Estimate sensitivity and false assignments around 100 bp with known-origin mixtures at fixed composition, workflow and
+    Kraken2 settings, using the 35-mer PlusPF index. Include unclassified fractions by taxonomic rank.
+  cost: reanalysis
+  route: author-required
+- id: PR-14
+  summary: Relative assignments cannot identify the source of microbial material.
+  detail: (Results, Microbial enrichment) The three readers found no common denominator for 77.4% human and 50.2% microbial
+    in WRR. A lower human yield can raise the latter. Mixed case status in both batches does not ensure balance. The Chen
+    and Tao precedents leave origin unresolved.
+  action: Report relative assignments or test their origin with DNA-specific controls.
+  quote: varying contamination levels during experimental procedures
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results, Microbial enrichment
+  merges:
+  - EV-17
+  - SK-11
+  - FP-13
+  - EV-27
+  - EV-24
+  triage: substance
+  decision: true
+  options:
+  - Report assigned fractions with explicit denominators and separate DNA, RNA, donor and laboratory hypotheses. Label the
+    Chen tests exploratory.
+  - Cross-tabulate mapping and all taxonomic classes for WRR, EB and WRO. Give centre sizes, effects, intervals and multiplicity.
+    For source attribution add DNA-specific measurements, matched nuclease controls and extraction blanks.
+  cost: reanalysis
+  route: author-required
+- id: PR-15
+  summary: Site and centrifugation change together.
+  detail: (Results, Cellular origin) The three readers found a plausible mechanism but no independent spin contrast at Moufarrej.
+    Chen also has site imbalance. Larson and Vorperian describe blood-cell signals, while Nesselbush tests spin speed.
+  action: Describe the site association or isolate the effect of centrifugation.
+  quote: led to a significant disparity in the contribution of platelet-derived RNA
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results, Cellular origin
+  merges:
+  - EV-15
+  - SK-10
+  - FP-16
+  triage: substance
+  decision: true
+  options:
+  - Report the direction and size of the predicted site difference and describe centrifugation as a possible explanation.
+  - Compare within sites or handling strata with overlap and estimate phenotype and centre differences with uncertainty.
+  cost: reanalysis
+  route: author-required
+- id: PR-16
+  summary: Assay coverage could change the inferred mixture.
+  detail: (Results, Cellular origin) The methods reader and practitioner questioned pooling the 69.28% and 56.62% estimates
+    across different target sets. The union of major types need not hold in every sample.
+  action: Qualify mixture estimates or repeat the comparison on common markers.
+  quote: to predict the relative abundance of contributing cell types
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Results, Cellular origin
+  merges:
+  - EV-16
+  - FP-17
+  triage: substance
+  decision: true
+  options:
+  - Describe model predictions in selected datasets and distinguish platelet signal from contamination.
+  - Report lineage marker retention and repeat deconvolution using the basis restricted to consistently measured genes.
+  cost: reanalysis
+  route: author-required
+- id: PR-17
+  summary: One correction cannot settle whether targeted disease signals replicate.
+  detail: (Discussion, Batch correction) All three readers accept that leading components still group by study. The targeted
+    question in Moore and the maternal blood subtypes in [Elovitz](https://doi.org/10.1038/s41467-025-58157-y) illustrate
+    different endpoints.
+  action: Give the planned PC correlations before and after NG80 and FSR adjustment. Confine the conclusion to residual separation
+    under this model and recommend balanced collection as a precaution. Point to within-site contrasts such as Moufarrej for
+    the separate question of disease effects.
+  quote: the only reliable path to robust cfRNA biomarker discovery
+  severity: major
+  category: Claims and evidence
+  stage: writing
+  section: Discussion, Batch correction
+  merges:
+  - EV-8
+  - SK-14
+  - FP-6
+  triage: misread-risk
+  cost: text
+  placement: with-claim
+  route: fixable-in-text
+- id: PR-18
+  summary: The starting and retained populations cannot be reconciled by source.
+  detail: (Methods, Sample collection and Results, Figure 5) All three readers agree with the integrity check. Removing 437
+    study exclusions and six Wei samples reaches 2,356 before the ENCODE exclusions. A pool including 96 Wei and 100 selected
+    tissues could work.
+  action: Map runs to samples by source, distinguishing plasma, Ibarra serum and buffy coat, Wei and ENCODE. Identify each
+    PCA subset, including whether the same 979 controls occur before and after screening. Give the selection rule for 100
+    tissue libraries and the rows for each cfRNA study and Flomics in Supplementary Table 1.
+  quote: bringing the total to 2,799
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Methods, Sample collection and Results, Figure 5
+  merges:
+  - EV-21
+  - EV-22
+  - SK-16
+  - FP-19
+  triage: substance
+  cost: text
+  placement: methods
+  route: fixable-in-text
+  owner: manuscript-integrity-check
+- id: PR-19
+  summary: The reported PCA total disagrees with its components.
+  detail: (Results, Figure 5A) The methods and critical readers reproduced the integrity check and obtained 65.35%, three
+    percentage points below 68.35%.
+  action: Verify both fractions against the same eigenvalues before correcting the text and Figure 5A.
+  quote: 42.89% for PC1 and 22.46% for PC2
+  severity: minor
+  category: Claims and evidence
+  stage: now
+  section: Results, Figure 5A
+  merges:
+  - EV-9
+  - SK-17
+  triage: substance
+  cost: text
+  placement: with-claim
+  route: fixable-in-text
+  owner: manuscript-integrity-check
+- id: PR-20
+  summary: The input counts for diversity need a traceable definition.
+  detail: (Methods, Processing and NG80) The practitioner and reporting check found separate descriptions of duplicate processing
+    and quantification. The effect of ERCC spike-ins in Flomics remains unclear.
+  action: Trace UMI and non-UMI examples from STAR through duplicate removal to Salmon and NG80. State whether duplicates
+    and spike-ins enter the counts, give their shares and qualify comparisons if they do.
+  quote: Salmon raw counts matrix
+  severity: major
+  category: Claims and evidence
+  stage: now
+  section: Methods, Processing and NG80
+  merges:
+  - FP-9
+  - FP-18
+  triage: substance
+  cost: text
+  placement: methods
+  route: fixable-in-text
+  owner: manuscript-reporting-check
+- id: PR-21
+  summary: The two claims of priority lack a defined comparison.
+  detail: (Discussion, Novelty) The critical reader and reference check found relevant earlier comparisons of processing and
+    DNA carryover. They do not establish which study was first at this scale.
+  action: Describe the 15 published studies plus Flomics and the common long-RNA processing. Keep either priority claim only
+    with a dated comparison of scope and endpoints.
+  quote: ours is the first to systematically investigate this issue
+  severity: minor
+  category: Claims and evidence
+  stage: writing
+  section: Discussion, Novelty
+  merges:
+  - SK-15
+  triage: misread-risk
+  cost: text
+  placement: with-claim
+  route: fixable-in-text
+  owner: manuscript-reference-check
+- id: PR-22
+  summary: The cited release differs from the stated version.
+  detail: (Methods and Code availability) The methods reader and reference check found 3.18.0 in the citation, while the reporting
+    check found mutable code links.
+  action: Check the executed version and pin all three repositories, parameters, references and environments to the final
+    archived revisions.
+  quote: version 3.8.1, [Fig. 1D](#fig1)
+  severity: minor
+  category: Claims and evidence
+  stage: final
+  section: Methods and Code availability
+  merges:
+  - EV-25
+  triage: polish
+  cost: text
+  placement: supplement
+  route: fixable-in-text
+not_checked:
+- check: Figures and supplementary files
+  why: The six legends were available, but their images, tables and additional plots were missing.
+  leaves_open: Axes, sample membership, distributions and details supplied only in those files remain unverified.
+- check: Implementation and data
+  why: The exercise excluded access to external repositories and individual records.
+  leaves_open: No reconstruction of the fitted models, library processing or sample exclusions was possible.
+- check: Current journal instructions
+  why: The local catalogue lacks a reviewer form and the blind protocol excludes live verification.
+  leaves_open: The simulation cannot establish present editorial requirements.

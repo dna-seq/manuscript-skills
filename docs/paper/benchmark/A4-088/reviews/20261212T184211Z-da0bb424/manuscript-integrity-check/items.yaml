@@ -1,0 +1,233 @@
+findings:
+- id: IC-1
+  summary: The two component percentages disagree with their total.
+  detail: In Results, the two percentages for Figure 5A sum to 65.35%, leaving a gap of 3.00 percentage points when rounding
+    can explain at most 0.015. The separate 60.49% figure concerns a subset.
+  action: Check the eigenvalues and plotted labels from that same run before correcting the total or either component.
+  quote: PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46%
+    for PC2
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Results, Determinants of cfRNA profile variation
+- id: IC-2
+  summary: The stated starting pool does not explain the exclusions.
+  detail: In Methods the 15 studies lose 437 samples, leaving 2,362. Removing six Wei samples leaves 2,356. Counting the 1,494
+    ENCODE exclusions as well leaves 862. The Introduction instead counts 2,166 + 90 + 100 = 2,356. Methods also mention serum
+    and buffy coat exclusions only for batch correction.
+  action: Separate reference cohorts from plasma at entry and exit. Give the specimen types and donor counts behind each total,
+    including the 979 controls before and after filtering. Check whether 96 Wei and 100 already selected ENCODE libraries
+    were inside the 2,799.
+  quote: The 15 selected studies comprised a total of 2,747 samples after replicate merging, plus 52 internal Flomics samples,
+    bringing the total to 2,799
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Methods, Dataset and sample inclusion criteria
+- id: IC-3
+  summary: The pooled variance analysis cannot establish a typical phenotype effect within plasma.
+  detail: Results say “across the entire cohort” and Methods include tissue RNA and cell-free DNA. Protocols cluster by study
+    and laboratory. Library diversity and platelet estimates also come from the expression data, so adjusting for them can
+    absorb biological variation. A visually mixed plot cannot exclude a smaller disease signature.
+  action: Report numerical variance shares, uncertainty and dependence among predictors. Compare within informative plasma
+    datasets and examine sensitivity to removing expression-derived covariates, or limit the conclusion to the pooled description.
+  quote: Our analysis reveals that the donor phenotype typically explains a negligible fraction of the transcriptomic variation
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Abstract and Results, Figure 5G
+  options:
+  - Describe the pooled variance estimates and remove the general inference about a typical donor phenotype.
+  - Test the within-plasma conclusion in informative studies and report its sensitivity to covariate choice.
+  decision: true
+- id: IC-4
+  summary: The tissue comparison has no defined measure of spread.
+  detail: The Abstract makes a quantitative comparison. Results cite “29 different tissues sampled from 4 individuals” in
+    a pooled projection. The apparent spread depends on the axes, the number of samples and donor replication.
+  action: Compare dispersion on the same features and scale with donor and study uncertainty, or describe only the distribution
+    visible on the plotted axes.
+  quote: variation within plasma cfRNA samples exceeds that found across a wide range of human tissues
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Abstract and Results, Figure 5A
+  options:
+  - Restrict the comparison to what is visible in the projection.
+  - Quantify comparable dispersion and uncertainty across studies and donors.
+  decision: true
+- id: IC-5
+  summary: The proxy rules cannot certify an absence of genomic DNA.
+  detail: Results show near-zero splicing in the DNA control, yet Decruyenaere has high exon overlap and low splicing. Fragment
+    length, unspliced RNA and exonic capture can change these fractions. Passing either batch threshold cannot establish purity
+    in each library, nor does low splicing quantify the DNA fraction.
+  action: Name the group by its measured criteria. Show concordance of the proxies by protocol and how the main findings change
+    under alternative cutoffs. Reserve absolute purity or amount for calibrated measurements.
+  quote: we classified dataset batches with a median FSR > 10% or FER > 75% as “gDNA-free”
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Results, Genomic DNA contamination
+- id: IC-6
+  summary: The comparison does not isolate a digestion effect.
+  detail: Recommendations rank a treatment within bundled workflows. The three capture datasets share a laboratory and Results
+    say “Toden *et al.* do not explicitly mention this step”. Treating all three as documented and attributing differences
+    to digestion alone hides that uncertainty. A common analysis pipeline controls only part of the comparison.
+  action: Keep unreported treatment distinct from confirmed use and absence. Rank the observed bundles only, or substantiate
+    an isolated treatment effect with a comparable contrast. Separate the general advice from the superiority claim.
+  quote: Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality
+    libraries among all non-EB protocols
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Recommendations and Results, Genomic DNA contamination
+  options:
+  - Limit the ranking to observed workflow combinations.
+  - Provide a comparison that isolates treatment from other protocol and laboratory differences.
+  decision: true
+- id: IC-7
+  summary: The quality rule has two possible readings.
+  detail: In Figure 6 a library with high exon overlap but low diversity passes if exon overlap alone suffices. It fails if
+    diversity is always required. The 20% sample splicing cutoff also differs from the earlier 10% batch cutoff. These could
+    be distinct intended endpoints.
+  action: Put the parenthesized rule and reasons for both thresholds in Methods. Give passing counts and denominators per
+    workflow in Results and show whether nearby choices change the ranking.
+  quote: High-quality libraries are defined as those exhibiting an NG80 of more than 1,000 and an FSR greater than 20% or
+    an FER of more than 75%
+  severity: major
+  stage: now
+  category: Comprehension
+  section: Figure 6 legend and Recommendations
+- id: IC-8
+  summary: The filtering experiment cannot establish accuracy or a universal length threshold.
+  detail: Recommendations extend beyond Results, which say “this stability is lost” below 100 bp. The median correlation falls
+    from 0.96 to 0.61. Comparing two count vectors after classification cannot identify true microbial origin, false removal
+    of human reads or gene-specific bias. Dichotomizing length does not locate a breakpoint.
+  action: Distinguish unfiltered counts from sensitivity to filtering. Report changes by gene, length and study, and treat
+    100 bp as the tested split unless independent truth labels support an accuracy requirement.
+  quote: human gene quantification is generally robust against microbial sequence interference regardless of fragment length
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Results, Microbial reads and Recommendations
+- id: IC-9
+  summary: The microbial percentages need explicit denominators.
+  detail: Results report 77.4% human reads in random-primed libraries. That leaves 22.6% on the same denominator. The 50.2%
+    can describe a conditional fraction, but readers need to know whether the capture, oligo-dT and site percentages use the
+    same base. Different denominators change the comparison.
+  action: Give each numerator, eligible read count and order of averaging. State how unclassified and synthetic reads enter
+    the fractions, then compare protocols on one denominator.
+  quote: the non-human fraction was primarily composed of microbial (*i.e.*, fungal or bacterial) sequences (50.2 +/- 26.6%
+    mean +/- SD, excluding Kraken2-unclassified reads
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Results, Cell-free RNA libraries are enriched in microbial sequences
+- id: IC-10
+  summary: Library evenness does not measure biomarker value.
+  detail: The Discussion treats the gene count needed to reach 80% of reads as a measure of useful signal. Results show very
+    high counts in DNA controls and describe a different target set for capture libraries. A change in the coding-only ratio
+    cannot establish which excluded transcripts are uninformative.
+  action: Limit interpretation to concentration among measured genes. Compare a common feature set and depth before ranking
+    informativeness, and reserve biomarker claims for direct predictive evidence.
+  quote: To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive
+    metric for evaluating library diversity
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Discussion and Results, Library diversity
+- id: IC-11
+  summary: The platelet comparison cannot separate site from handling.
+  detail: The Results pair each handling condition with a collection site, so even perfect balance of phenotype across sites
+    cannot separate the two factors. The estimated contribution also depends on a reference mixture. The Zhu paragraph appropriately
+    retains a biological explanation.
+  action: Describe an association with the combined site and handling conditions and distinguish estimated RNA fractions from
+    measured contamination. Give the magnitude and uncertainty for the site contrast.
+  quote: differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites
+    led to a significant disparity in the contribution of platelet-derived RNA
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Results, Cellular origin
+- id: IC-12
+  summary: The direction of the pilot comparison depends on its label.
+  detail: The Results call the first value higher, although 18.8 is below 32.3. Lower splicing is consistent with the authors’
+    interpretation if the percentages measure splicing. The sentence reads as if they were DNA fractions.
+  action: Identify the measured quantity beside both values and retain the inverse interpretation only if these are spliced-read
+    fractions.
+  quote: The Roskams-Hieter “pilot” cohort had a much higher gDNA contamination level than its “validation” counterpart (18.8%
+    vs 32.3%, respectively, MWW test p=5.5e-14)
+  severity: minor
+  stage: now
+  category: Numbers and statistics
+  section: Results, Genomic DNA contamination
+- id: IC-13
+  summary: Several analysis cutoffs lack a stated basis.
+  detail: Methods leave the 0.999 screen, expression above one transcript per million in 10% of samples, the two 10% cell-type
+    rules and the 80% diversity target unexplained. A near-perfect correlation screen can leave strong dependencies in place.
+  action: Identify defaults, prior conventions or analyst choices, list retained and removed variables and report sensitivity
+    of the main conclusions. The embedding already reports similar results across the three settings it tried.
+  quote: Variables with an RMS canonical correlation higher than 0.999 with either BPC or Dataset, as detected by the function,
+    were excluded from the model
+  severity: minor
+  stage: now
+  category: Comprehension
+  section: Methods, Cell type of origin and Variance partition analysis
+- id: IC-14
+  summary: One correction model cannot establish that standardization is the only solution.
+  detail: Although the Discussion acknowledges untested alternatives, the reported model adjusted only two proxies and assessed
+    visible clustering. A disease signal can remain without separating the first two components.
+  action: Keep the recommendation for consistent processing and restrict the negative conclusion to the correction and readout
+    tested.
+  quote: experimental standardization is the only reliable path to robust cfRNA biomarker discovery
+  severity: minor
+  stage: writing
+  category: Claims and evidence
+  section: Discussion, batch correction
+- id: IC-15
+  summary: The text is slightly longer than the recorded guidance.
+  detail: The Abstract is about 201–202 words, and the main text about 5,319 after excluding Methods, references, legends
+    and headings. The [eLife guide](https://reviewer.elifesciences.org/author-guide/editorial-process), recorded 15 November
+    2026, suggests 150–200 and 5,000 respectively. These are recommendations.
+  action: If shortening, condense repeated motivation in the Introduction and use the space for the main numerical result.
+    Keep the limits of the comparison.
+  quote: There is a need for a systematic evaluation of existing cfRNA-Seq workflows to understand the drivers of technical
+    variability
+  severity: info
+  stage: journal
+  category: Journal requirements
+  section: Abstract and main text
+- id: IC-16
+  summary: Readers need the relevant interests and role of the in-house provider.
+  detail: Results compare an internal dataset with external workflows. Additional information lists funding and contributions
+    but gives no competing interests statement in this copy. The affiliations and roles affecting interpretation cannot be
+    inferred.
+  action: State the relevant relationships, if any, and how the in-house workflow was evaluated.
+  quote: supplemented by an in-house dataset (Flomics, unpublished)
+  severity: minor
+  stage: final
+  category: Submission package
+  section: Additional information and Funding
+- id: IC-17
+  summary: Two award identifiers differ between sections.
+  detail: The Acknowledgements give the first two awards as PAQ20-011298 and PAQ2022-012611. Funding gives PTQ2020-011298
+    and PTQ2022-012611 for those recipients.
+  action: Check the first two identifiers against the award records and use each verified form consistently.
+  quote: references PAQ20-011298, PAQ2022-012611, PTQ2022-012612 and PTQ2023-012932
+  severity: minor
+  stage: final
+  category: Submission package
+  section: Acknowledgements and Funding
+dismissed:
+- summary: The apparent overall total mismatch
+  why: The opening counts include separate DNA and tissue controls. The unresolved issue is the flow into that total.
+- summary: The software screen found repeated stock phrases
+  why: Counts of phrases cannot establish authorship or invalidate the findings.
+not_checked:
+- check: Numerical reproduction and implementation
+  why: The linked tables, image panels, code and execution records are outside the supplied folder.
+  leaves_open: Exact memberships, plotted values and correspondence between reported methods and executed commands remain
+    open.
+- check: Live venue rules and final files
+  why: The blind scope permits local journal notes and only the manuscript was supplied.
+  leaves_open: Current requirements, submission forms and final file hygiene are unverified. The [policy snapshot](https://reviewer.elifesciences.org/author-guide/journal-policies)
+    dated 15 October 2026 describes disclosure of AI use in Methods if applicable.

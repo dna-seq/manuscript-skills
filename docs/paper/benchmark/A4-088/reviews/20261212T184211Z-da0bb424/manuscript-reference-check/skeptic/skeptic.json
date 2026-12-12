@@ -1,0 +1,51 @@
+[
+  {
+    "id": "A7",
+    "outcome": "confirmed",
+    "quote": "As pre-analytical variables strongly influence exRNA measurements, their reporting is essential for meaningful interpretation and replication of results. The aim of this review was to chart to what extent pre-analytical variables are documented, to pinpoint shortcomings and to improve future reporting. In total, 200 blood plasma exRNA studies published in 2018 or 2023 were reviewed for annotation of 22 variables associated with blood collection, plasma preparation, and RNA purification. Our results show that pre-analytical variables are poorly documented, with only three out of 22 variables described in over half of the publications.",
+    "where": "A7.txt, line 2, review rationale and results of the reporting audit",
+    "note": "The authors’ own audit found frequent omissions in reporting pre-analytical variables in blood plasma exRNA studies. They explicitly describe reporting as essential for replication, without measuring how often replication failed."
+  },
+  {
+    "id": "A13",
+    "outcome": "rejected",
+    "quote": "",
+    "where": "A13.txt, both passes covered lines 1–168, including the figure legends (7, 12), results (16–26), methods (28–125) and supplementary table and figure descriptions (131–134).",
+    "note": "Pass 1 searched for EFL, cDNA, fragment size and read length and found separate experiments using simulated 100-bp reads and real 151-bp reads. Pass 2 searched from the start for accuracy, sensitivity, discordance and paired-end versus single-end comparisons and found tests of classifier settings and speed, but no evidence that shorter effective fragments reduce Kraken 2 accuracy."
+  },
+  {
+    "id": "A16",
+    "outcome": "partial",
+    "quote": "To address this gap in our knowledge, here we added different concentrations of gDNA to total RNA preparations and subjected them to RNA-seq analysis. Results We found that the contaminating gDNA altered the quantification of transcripts at relatively high concentrations. Differentially expressed genes (DEGs) resulting from gDNA contamination may therefore contribute to higher rates of false enrichment of pathways compared with analogous samples lacking numerous DEGs.",
+    "where": "A16.txt, line 2, end of Background and opening of Results",
+    "note": "Adding gDNA to total RNA altered transcript quantification at relatively high concentrations, and the authors suggest possible false pathway enrichment. They do not establish that gDNA fragments lack distinguishing features relative to most RNA-derived reads."
+  },
+  {
+    "id": "A19",
+    "outcome": "confirmed",
+    "quote": "Given the significant enrichment of platelet transcripts in cfRNA (Fig. 1c), we suspected that residual platelets not removed during plasma isolation may confound cfRNA analysis. To test this, we compared cfRNA concentrations using three different centrifugation speeds to isolate plasma (n=32). Consistent with our hypothesis, the median concentration was ~7.5-fold higher at 1200xG than 2500xG (1.72 ng/mL vs 0.23 ng/mL; P= 0.000052; Fig. 1d). Furthermore, average expression of platelet-specific genes (n=130)12 was significantly associated with centrifugation speed (Fig. 1e).",
+    "where": "A19.txt, line 5, “Platelet genes are enriched in cfRNA”, results for Fig. 1d–e",
+    "note": "The plasma cfRNA study directly links centrifugation speed to expression of platelet-specific genes, supporting the stated association with residual platelet RNA. The fold difference refers to total cfRNA concentration."
+  },
+  {
+    "id": "A22",
+    "outcome": "partial",
+    "quote": "By evaluating their impact on deep transcriptome profiling of microRNAs and mRNAs in blood plasma or serum, we compared ten blood collection tubes, three blood processing time intervals, and eight RNA purification methods. In addition, we assessed interactions among a selected pre-analytical variable set, resulting in 456 extracellular transcriptomes.",
+    "where": "A22.txt, Abstract, line 3. The study summary on line 7 identifies exRNAQC.",
+    "note": "The exRNAQC study compared blood collection tubes and RNA purification methods using plasma or serum microRNA and mRNA profiles. The excerpt does not specify which methods were kits or establish a broader evaluation of small RNA profiling beyond microRNAs."
+  },
+  {
+    "id": "A23",
+    "outcome": "partial",
+    "quote": "In conclusion, our results highlight the lack of reporting pre-analytical variables in exRNA studies and advocate for a consistent use of available standards, endorsed by funders and journals.",
+    "where": "A23.txt, line 2, concluding sentence of the review",
+    "note": "The authors recommend consistent use of available standards for reporting pre-analytical variables in exRNA studies. The manuscript extends that recommendation to exhaustive reporting of every experimental variable."
+  },
+  {
+    "id": "A25",
+    "outcome": "partial",
+    "quote": "To avoid the impact of potential DNA contamination, only intron-spanning reads were considered.",
+    "where": "A25.txt, line 3, final sentence before Quality control, with the read-pair definition on line 6",
+    "note": "The authors used the cited filter to mitigate potential DNA contamination and counted a pair as intron-spanning if at least one mate spanned an intron. The passage establishes prior use but gives no evidence that the strategy is often impractical."
+  }
+]

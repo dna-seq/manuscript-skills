@@ -1,0 +1,32 @@
+{
+  "output": "reviews/20261212T184211Z-da0bb424/manuscript-dashboard/findings.draft.json",
+  "counts": {
+    "confirmed_findings": 62,
+    "addressed_findings": 0,
+    "open_findings": 62,
+    "resolution_unknown": 0,
+    "candidate_findings": 11,
+    "dismissed_flags": 2,
+    "applied_edits": 0,
+    "proposed_edits": 0
+  },
+  "signals": 101,
+  "benchmark": null,
+  "todo": {
+    "file": "paper.todo.json",
+    "marks": 0,
+    "restated": []
+  },
+  "folded": [
+    {
+      "finding": "AM-12",
+      "into": "RF-8",
+      "words": 23
+    },
+    {
+      "finding": "AM-21",
+      "into": "IC-1",
+      "words": 14
+    }
+  ]
+}

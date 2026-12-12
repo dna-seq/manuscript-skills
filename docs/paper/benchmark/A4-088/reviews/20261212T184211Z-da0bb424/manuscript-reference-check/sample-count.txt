@@ -1,0 +1,5 @@
+{
+  "cited_sentences": 35,
+  "by_priority": 0,
+  "population": 35
+}

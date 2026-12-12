@@ -1,0 +1,19 @@
+software-tool              A tool, pipeline, library or web service and its evaluation
+method-benchmark           A new method compared with existing ones on shared data
+database-resource          A dataset, database, atlas or curated resource
+public-data-reanalysis     New analysis of existing public or controlled-access data
+observational-human        Cohort, case-control or cross-sectional study of people
+genetic-association        GWAS, candidate-gene, rare-variant or QTL association study
+mendelian-randomization    Causal inference from genetic instruments
+polygenic-score            Development, validation or application of polygenic scores
+prediction-model           Diagnostic or prognostic model, including machine-learning models
+randomized-trial           Randomised or other interventional trial in people
+animal-experiment          In vivo experiments in animals
+in-vitro-experiment        Cell, tissue or biochemical laboratory experiments
+omics-profiling            Sequencing, expression, epigenomic, proteomic or metabolomic profiling
+microbiome-metagenomics    Microbial community or metagenomic studies
+systematic-review          Systematic review or meta-analysis
+case-report                Report of one or a few individuals
+qualitative                Interviews, focus groups and other qualitative research
+simulation-theory          Simulation, mathematical modelling or theory without new data
+ai-generated-science       An AI system produced the scientific content (see `ai-science-design.md`)

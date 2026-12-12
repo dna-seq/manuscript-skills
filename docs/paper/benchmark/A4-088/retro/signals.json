@@ -1,0 +1,276 @@
+{
+  "run": "20261212T184211Z-da0bb424",
+  "plugin": {
+    "version": "0.88.0",
+    "commit": "1cdc2c39a21ca8c92733c74cbe0f923a8c860fc1"
+  },
+  "signals": [
+    {
+      "id": "G1",
+      "kind": "stage_time",
+      "where": "manuscript-argument-map",
+      "evidence": "19.8 minutes, status completed",
+      "skill": "manuscript-argument-map",
+      "minutes": 19.8
+    },
+    {
+      "id": "G2",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "26.1 minutes, status partial",
+      "skill": "manuscript-integrity-check",
+      "minutes": 26.1
+    },
+    {
+      "id": "G3",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G4",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G5",
+      "kind": "retried_workspace",
+      "where": "manuscript-integrity-check/style.2.txt",
+      "evidence": "built again beside style.txt",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G6",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "The apparent overall total mismatch — dismissed: The opening counts include separate DNA and tissue controls. The unresolved issue is the flow into that total.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G7",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: flag",
+      "evidence": "The software screen found repeated stock phrases — dismissed: Counts of phrases cannot establish authorship or invalidate the findings.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "G8",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "33.6 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 33.6
+    },
+    {
+      "id": "G9",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G10",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G11",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/style.2.txt",
+      "evidence": "built again beside style.txt",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "G12",
+      "kind": "stage_time",
+      "where": "manuscript-reference-check",
+      "evidence": "25.8 minutes, status partial",
+      "skill": "manuscript-reference-check",
+      "minutes": 25.8
+    },
+    {
+      "id": "G13",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G14",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G15",
+      "kind": "retried_workspace",
+      "where": "manuscript-reference-check/style.2.txt",
+      "evidence": "built again beside style.txt",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "G16",
+      "kind": "stage_time",
+      "where": "manuscript-reporting-check",
+      "evidence": "4.5 minutes, status partial",
+      "skill": "manuscript-reporting-check",
+      "minutes": 4.5
+    },
+    {
+      "id": "G17",
+      "kind": "retried_workspace",
+      "where": "manuscript-reporting-check/findings.2.json",
+      "evidence": "built again beside findings.json",
+      "skill": "manuscript-reporting-check"
+    },
+    {
+      "id": "G18",
+      "kind": "retried_workspace",
+      "where": "manuscript-reporting-check/stage-report.2.md",
+      "evidence": "built again beside stage-report.md",
+      "skill": "manuscript-reporting-check"
+    },
+    {
+      "id": "G19",
+      "kind": "retried_workspace",
+      "where": "manuscript-reporting-check/style.2.txt",
+      "evidence": "built again beside style.txt",
+      "skill": "manuscript-reporting-check"
+    },
+    {
+      "id": "G20",
+      "kind": "helper_script",
+      "where": "manuscript-dashboard/join.py",
+      "evidence": "34 lines in the run folder"
+    },
+    {
+      "id": "G21",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/condense.py",
+      "evidence": "47 lines in the run folder"
+    },
+    {
+      "id": "G22",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/group-records.py",
+      "evidence": "24 lines in the run folder"
+    },
+    {
+      "id": "G23",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/judgments.py",
+      "evidence": "44 lines in the run folder"
+    },
+    {
+      "id": "G24",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/refine.py",
+      "evidence": "44 lines in the run folder"
+    },
+    {
+      "id": "G25",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/weighting.py",
+      "evidence": "38 lines in the run folder"
+    },
+    {
+      "id": "G26",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/cited-abstracts.py",
+      "evidence": "16 lines in the run folder"
+    },
+    {
+      "id": "G27",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/copy-passages.py",
+      "evidence": "24 lines in the run folder"
+    },
+    {
+      "id": "G28",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/read-cited.py",
+      "evidence": "17 lines in the run folder"
+    },
+    {
+      "id": "G29",
+      "kind": "helper_script",
+      "where": "seat-commands.py",
+      "evidence": "13 lines in the run folder"
+    },
+    {
+      "id": "G30",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote read-cited.py",
+      "file": "$V/read-cited.py"
+    },
+    {
+      "id": "G31",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote copy-passages.py",
+      "file": "$V/copy-passages.py"
+    },
+    {
+      "id": "G32",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote cited-abstracts.py",
+      "file": "$V/cited-abstracts.py"
+    },
+    {
+      "id": "G33",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote seat-commands.py",
+      "file": "$R/seat-commands.py"
+    },
+    {
+      "id": "G34",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote judgments.py",
+      "file": "$P/judgments.py"
+    },
+    {
+      "id": "G35",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote weighting.py",
+      "file": "$P/weighting.py"
+    },
+    {
+      "id": "G36",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote refine.py",
+      "file": "$P/refine.py"
+    },
+    {
+      "id": "G37",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote condense.py",
+      "file": "$P/condense.py"
+    },
+    {
+      "id": "G38",
+      "kind": "helper_script",
+      "where": "A4-088-events.jsonl: shell",
+      "evidence": "the agent wrote join.py",
+      "file": "$D/join.py"
+    },
+    {
+      "id": "G39",
+      "kind": "log_line",
+      "where": "run-log.md:171",
+      "evidence": "- 2026-12-12T20:03:05+01:00 Both offline support gates returned 1 for mismatches. Ellipses joined passages too far apart in A11 and A6r20. Recheck adjacent sentences for A11 and the paired-specimen caption for A6r20. A2 polarity is a word-list false alarm about comparable accuracy. A6 uses a count a"
+    }
+  ]
+}

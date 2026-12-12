@@ -1,0 +1,253 @@
+{
+  "skill": "manuscript-argument-map",
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "applying a uniform bioinformatics pipeline to enable a controlled comparison of experimental workflows",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node Controlled: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: SamePipeline (Results): \"To ensure a standardized analysis of all datasets, we processed all samples with a single, uniform bioinformatics pipeline, nf-core/rnaseq^[31]^ ([Fig. [...]\". Second reading: the claim \"applying a uniform bioinformatics pipeline to enable a controlled comparison of experimental workflows\" is undermined by \"Notably, a stark divergence was observed even within the same protocol, with the Roskams-Hieter “pilot” and “validation” cohorts showing markedly different [...]\".",
+      "action": "Call this a cross-study comparison with standardized bioinformatics and explain that cohort and laboratory differences can still affect estimates of workflow performance.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-4",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible cfRNA research",
+      "summary": "4 causal claims under one headline claim rest on observation only",
+      "detail": "Argument map, causal-from-observation, nodes Reproducibility, EBDigestion, SpinEffect, DigestionEffect under Reproducibility (\"By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible [...]\"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: Reproducibility (Abstract): \"By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible [...]\"; EBDigestion (Results): \"The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic [...]\"; SpinEffect (Results): \"differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites [...]\"; DigestionEffect (Results): \"Rigorous DNase treatment, not the choice of enrichment chemistry *per se*, is the determinant of a gDNA-free library.\". Second reading: the claim \"The low gDNA content of EB samples is therefore attributable to the DNAse treatment step rather than an intrinsic property of the exome capture chemistry\" is undermined by \"Chalasani *et al.* and Ibarra *et al.* both report DNase treatment prior to reverse transcription ([Fig. 1A](#fig1)). Toden *et al.* do not explicitly mention [...]\".",
+      "action": "Describe DNase digestion as a plausible explanation for low gDNA in the three EB datasets from one laboratory, given the unconfirmed treatment in Toden and the lack of an untreated EB comparison.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "4 causal claims under one headline claim rest on observation only"
+        }
+      ]
+    },
+    {
+      "id": "AM-6",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually intuitive representation of transcriptomic complexity",
+      "summary": "A claim rests only on cited work or stated assumptions",
+      "detail": "Argument map, citation-only, node MetricAdvantages: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: Evenness (Results): \"A higher NG80 value indicates greater LD, reflecting a more even capture of the cfRNA profile without domination by a few highly abundant transcripts.\". Second reading: the claim \"NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually intuitive representation of transcriptomic [...]\" is undermined by \"Across the analyzed datasets, NG80 exhibited a strong relationship with established metrics of diversity and inequality such as Shannon entropy (*R*=0.73 [...]\".",
+      "action": "Present NG80’s gene count as a reason for choosing it and drop the claim of superiority, since the Gini index is also bounded and correlations do not measure interpretability.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A claim rests only on cited work or stated assumptions"
+        }
+      ]
+    },
+    {
+      "id": "AM-7",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "This analysis revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology, particularly the underlying capture and reverse transcriptase (RT) priming strategy",
+      "summary": "4 causal claims under one headline claim rest on observation only",
+      "detail": "Argument map, causal-from-observation, nodes Biotypes, HumanLoss, Deplete, MinimumLength under Benchmark (\"Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies\"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: Biotypes (Results): \"This analysis revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology [...]\"; HumanLoss (Results): \"In these cases, genuine human fragments are mistakenly removed during the filtering process, whereas longer fragments [...]\"; Deplete (Results): \"To correct for typical low library diversity of WRR methods, affinity-based depletion of abundant, presumably [...]\"; MinimumLength (Results): \"we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies [...]\". Second reading: the claim \"This analysis revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology, particularly the underlying capture and reverse [...]\" is undermined by \"Conversely, we hesitate to recommend oligo-dT-based (WRO) methods, as they are ill-suited for the degraded nature of cfRNA, and the single representative [...]\".",
+      "action": "Report the observed differences in biotype composition by protocol and qualify the attribution to priming strategy because the only WRO dataset may contain cellular RNA.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "4 causal claims under one headline claim rest on observation only"
+        }
+      ]
+    },
+    {
+      "id": "AM-8",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "These results indicate that the reduced LD in whole-transcriptome datasets is a direct consequence of the overwhelming abundance of specific non-coding RNA subclasses, which are otherwise depleted by EB or WRO-based methods",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node NoncodingEffect: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: CodingEB (Results): \"As expected, EB datasets yielded libraries composed predominantly of protein-coding genes (mRNA, 91.8 +/- 14.7% median fraction +/- SD)\"; CodingRatioEB (Results): \"As predicted, capture-based datasets exhibited a ratio close to one (1.03 +/- 3.17, median NP80/NG80 +/- SD).\"; CodingRatioWRR (Results): \"WRR datasets, in contrast, displayed a substantially higher ratio (2.68 +/- 40.90), with the most pronounced increases in datasets dominated by non-coding RNAs [...]\"; and 4 more. Second reading: the claim \"These results indicate that the reduced LD in whole-transcriptome datasets is a direct consequence of the overwhelming abundance of specific non-coding RNA [...]\" is undermined by \"NP80 (number of genes accounting for 80% of protein-coding reads) values were calculated using the same procedure, after pre-filtering the raw counts matrix to [...]\".",
+      "action": "Report the higher median NP80/NG80 ratio in WRR libraries and test each noncoding subclass separately before attributing the difference to specific subclasses.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-9",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library preparation strategy",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node DiversitySources: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: CaptureDiversity (Results): \"All EB enrichment protocols produced consistently diverse libraries (2,571 +/- 656, median NG80 +/- SD), comparable to those from bulk tissue RNA (ENCODE [...]\"; CodingEB (Results): \"As expected, EB datasets yielded libraries composed predominantly of protein-coding genes (mRNA, 91.8 +/- 14.7% median fraction +/- SD)\"; CodingRatioEB (Results): \"As predicted, capture-based datasets exhibited a ratio close to one (1.03 +/- 3.17, median NP80/NG80 +/- SD).\"; and 11 more. Second reading: the claim \"Given that library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library preparation strategy, these [...]\" is undermined by \"The remaining variables were modelled as follows: continuous variables (NG80, FER, FSR, platelet contribution, and mapped reads) were included as fixed [...]\".",
+      "action": "Describe the associations of NG80 with protocol and gDNA proxies, or model NG80 as the outcome to estimate how much of its variation technical factors explain relative to donor phenotype.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-12",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "To correct for typical low library diversity of WRR methods, affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^, is required",
+      "summary": "A strongly worded claim rests on hedged findings",
+      "detail": "Argument map, stronger-than-support, node Deplete: Strongly worded, while every claim supporting it is hedged. It rests on: FewSpecies (Discussion): \"Using this measure, our analysis reveals that cfRNA libraries are prone to being overwhelmed by a few, likely uninformative RNA species.\". Second reading: the claim \"To correct for typical low library diversity of WRR methods, affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as [...]\" is undermined by \"Using this measure, our analysis reveals that cfRNA libraries are prone to being overwhelmed by a few, likely uninformative RNA species\".",
+      "action": "Present affinity depletion as an option for WRR libraries dominated by a few transcripts and recommend testing whether it improves diversity while preserving informative RNAs.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A strongly worded claim rests on hedged findings"
+        }
+      ]
+    },
+    {
+      "id": "AM-14",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to contamination from both human and microbial gDNA",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node Susceptibility: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: BatchMapping (Results): \"Notably, a stark divergence was observed even within the same protocol, with the Roskams-Hieter “pilot” and “validation” cohorts showing markedly different [...]\"; DepthAndMapping (Results): \"An initial quality control analysis revealed substantial disparities across all datasets in both sequencing depth ([Supplementary fig. 1A](#supp4)) and the [...]\"; EBMapping (Results): \"In contrast, EB protocols (Chalasani, Ibarra, Toden) yielded high mapping statistics comparable to those of tissue-derived libraries.\"; and 10 more. Second reading: the claim \"We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to contamination from both human and microbial [...]\" is undermined by \"We hypothesize that the “pilot” cohort consists mainly of significantly degraded RNA. The loss of endogenous RNA fragments would introduce a compositional [...]\".",
+      "action": "Present degradation of low-input cfRNA as a possible explanation for the higher relative abundance of contaminants and refer to microbial reads as sequences of undetermined DNA or RNA origin.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-15",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "human gDNA contamination of cfRNA creates strong biases in human gene expression quantification",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node HumanBias: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: DNAReferenceDiversity (Results): \"the high LD observed in pure cfDNA libraries (Wei, 16,680 +/- 423).\"; FSRAxis (Results): \"The second major driver was the gDNA contamination level (measured by FSR, [Fig. 5D](#fig5)), which was strongly correlated with PC2\"; HighNG80 (Results): \"In contrast, gDNA-contaminated datasets (Block, Sun) displayed high NG80 values (11,545 +/- 5,497 and 4,429 +/- 2,766, respectively).\"; and 4 more. Second reading: the claim \"We show for the first time on a large scale that human gDNA contamination of cfRNA creates strong biases in human gene expression quantification\" is undermined by \"The second major driver was the gDNA contamination level (measured by FSR, [Fig. 5D](#fig5)), which was strongly correlated with PC2 and thus has a strong [...]\".",
+      "action": "Report the association between FSR and PC2, or quantify gene-level bias against a matched reference with known gDNA content before claiming a large causal effect.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-17",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "In addition, we confirm the significant influence of platelet RNA contamination on cell-free transcriptome profiles",
+      "summary": "A causal claim rests on observation only; nothing manipulated the factor",
+      "detail": "Argument map, causal-from-observation, node PlateletBias: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: BloodFraction (Results): \"These six MCTs contributed, on average, 69.28% of the cell-free transcriptome (SD: 12.74%, [Fig. 4A](#fig4) and [Supplementary fig. 5](#supp4)), with [...]\"; CellAgreement (Results): \"Within datasets, the gene abundance-based PCA also revealed clusters of samples consistent with the groupings observed in the cell type of origin analysis [...]\"; CenterClusters (Results): \"For instance, distinct sample clusters in the Chen ([Fig. 4B](#fig4)) and Flomics ([Supplementary fig. 6A](#supp4)) datasets were strongly associated with [...]\"; and 6 more. Second reading: the claim \"In addition, we confirm the significant influence of platelet RNA contamination on cell-free transcriptome profiles\" is undermined by \"Notably, the Zhu dataset was the only case where samples clustered clearly by phenotype (healthy vs liver cancer), with the clustering being driven by a large [...]\".",
+      "action": "Describe the association between predicted platelet RNA fractions and expression profiles and reserve attribution to contamination for cases with independent evidence of platelet carryover.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A causal claim rests on observation only; nothing manipulated the factor"
+        }
+      ]
+    },
+    {
+      "id": "AM-18",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "quote": "Their influence can be minimized both prospectively, through the use of optimal, consistent experimental conditions, and retrospectively, by applying computational data quality filters (*e.g.* by eliminating gDNA-contaminated samples, or ignoring lowly-expressed genes), though to a much lower extent",
+      "summary": "A comparison whose evidence measured only one side",
+      "detail": "Argument map, comparison-one-sided, node Prospective: The claim compares consistent experimental conditions, computational data quality filters, but no evidence under it measured consistent experimental conditions. It rests on: AfterAdjustment (Results): \"Even after major technical drivers were corrected for, donor phenotypes remained non-separable, while dataset-specific batch effects persisted as the primary [...]\"; FilteredPC (Results): \"the first principal component (PC1) accounted for 60.49% of the total variance and primarily separated samples by protocol and laboratory ([Supplementary fig. [...]\"; FilteredPhenotypes (Results): \"When colored by clinical status, samples of different phenotypes remained largely intermingled within their respective technical clusters, and a targeted [...]\". Second reading: the claim \"Their influence can be minimized both prospectively, through the use of optimal, consistent experimental conditions, and retrospectively, by applying [...]\" is undermined by \"While our current study focuses on these filters to expose raw technical heterogeneity, we found that even regressing out primary technical drivers (NG80 and [...]\".",
+      "action": "Report the residual clustering after filtering and regression and omit “though to a much lower extent” unless both approaches are compared on the same outcome in comparable samples.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A comparison whose evidence measured only one side"
+        }
+      ]
+    },
+    {
+      "id": "AM-19",
+      "category": "Claims and evidence",
+      "section": "Abstract",
+      "quote": "Finally, we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes",
+      "summary": "The paper raises a point against its own claim and leaves it unanswered",
+      "detail": "Argument map, unanswered-attack, node Confounding: The paper states this against the claim and does not answer it: MissingCenters (Results): \"For example, information about the collection center was not specified in 8 of the 14 datasets, making it impossible to assess its influence in those cases.\". Second reading: the claim \"Finally, we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes\" is undermined by \"Importantly, assessing the full impact of these variables was hindered by the lack of metadata reporting. For example, information about the collection center [...]\".",
+      "action": "Replace “often” with counts for each factor, including that three of the six datasets reporting collection center showed confounding and eight of fourteen lacked center information.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The paper raises a point against its own claim and leaves it unanswered"
+        }
+      ]
+    },
+    {
+      "id": "AM-21",
+      "category": "Claims and evidence",
+      "section": "Results",
+      "quote": "PCA revealed that the first two components (PC) captured 68.35% of the total variation",
+      "summary": "Stated parts do not add up to their stated total",
+      "detail": "Argument map, arithmetic, node PCAFraction: 'full cohort first two pcs variance' is given as 68.35 %, but its parts 42.89 % + 22.46 % add up to 65.35. It rests on: FirstPC (Results): \"42.89% for PC1\"; SecondPC (Results): \"22.46% for PC2\". Second reading: the claim \"PCA revealed that the first two components (PC) captured 68.35% of the total variation\" is undermined by \"42.89% for PC1 and 22.46% for PC2\".",
+      "action": "Check the full-cohort PCA output and correct the combined variance to 65.35% if the reported component values of 42.89% and 22.46% are accurate.",
+      "severity": "major",
+      "stage": "writing",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Stated parts do not add up to their stated total"
+        }
+      ]
+    }
+  ],
+  "changes": []
+}

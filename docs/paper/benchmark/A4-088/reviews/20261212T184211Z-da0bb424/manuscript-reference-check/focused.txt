@@ -1,0 +1,5 @@
+# Sources read for the claims
+
+- **doi:10.1038/s41467-025-58607-7** (A3r11): full text, 76308 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/retry/doi_10.1038_s41467-025-58607-7.txt`
+- **doi:10.1073/pnas.2001675117** (A15r12): no text. Europe PMC lists a free full text (often an author manuscript) that its API does not serve; read it at the link below. Free pages: https://europepmc.org/article/PMC/PMC7431080, https://europepmc.org/articles/PMC7431080, https://europepmc.org/articles/PMC7431080?pdf=render, https://doi.org/10.1073/pnas.2001675117.
+

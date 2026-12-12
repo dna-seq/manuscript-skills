@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "source": "doi:10.1038/nbt.3820",
+      "claims": [
+        "A10r32"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "There is no open-access full text and no abstract; the work is paywalled or not deposited.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/nbt.3820"
+    },
+    {
+      "source": "doi:10.1038/s41586-025-08834-1",
+      "claims": [
+        "A19r1"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/retry2/doi_10.1038_s41586-025-08834-1.txt",
+      "characters": 94562,
+      "via": "ncbi:pmc efetch",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41586-025-08834-1"
+    },
+    {
+      "source": "doi:10.1038/s41587-021-01188-9",
+      "claims": [
+        "A34r39"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/retry2/doi_10.1038_s41587-021-01188-9.txt",
+      "characters": 60944,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41587-021-01188-9"
+    }
+  ]
+}

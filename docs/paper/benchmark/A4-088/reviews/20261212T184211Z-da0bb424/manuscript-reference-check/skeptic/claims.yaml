@@ -1,0 +1,51 @@
+claims:
+- id: A7
+  claim: Furthermore, these critical parameters were often insufficiently reported, as described previously^[29]^,
+    hindering reproducibility.
+  reference: '29'
+  asked: confirm
+  source: sources/A7.txt
+  source_given: the whole source
+- id: A13
+  claim: This is possibly attributable to the shorter effective fragment length (EFL, which depends on both cDNA
+    fragment size and sequencing fragment length) of these libraries ([Supplementary fig. 1B](#supp4)), a factor
+    known to impair the software’s classification accuracy^[35]^.
+  reference: '35'
+  asked: search the whole source
+  source: sources/A13.txt
+  source_given: the whole source
+- id: A16
+  claim: As gDNA fragments lack distinctive features to differentiate them from most RNA-derived reads, they can
+    skew transcriptome profiles and gene quantification^[37],[38]^.
+  reference: '37'
+  asked: confirm
+  source: sources/A16.txt
+  source_given: the whole source
+- id: A19
+  claim: This finding is consistent with recent studies linking platelet RNA contamination with centrifugation settings
+    in cfRNA-Seq data^[1]^.
+  reference: '1'
+  asked: confirm
+  source: sources/A19.txt
+  source_given: a passage of the source with at least a paragraph either side
+- id: A22
+  claim: We do not cover topics that have already been extensively evaluated by the exRNAQC consortium^[11]^, such
+    as blood collection tubes,RNA extraction kits, or small RNA profiling.
+  reference: '11'
+  asked: confirm
+  source: sources/A22.txt
+  source_given: a passage of the source with at least a paragraph either side
+- id: A23
+  claim: To foster maximum interpretability and reproducibility, we strongly advise that all experimental variables
+    be exhaustively reported according to available standards, as proposed previously^[11],[29]^.
+  reference: '29'
+  asked: confirm
+  source: sources/A23.txt
+  source_given: the whole source
+- id: A25
+  claim: The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^,
+    is often impractical.
+  reference: '2'
+  asked: confirm
+  source: sources/A25.txt
+  source_given: a passage of the source with at least a paragraph either side

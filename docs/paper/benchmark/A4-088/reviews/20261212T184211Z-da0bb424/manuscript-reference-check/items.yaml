@@ -1,0 +1,190 @@
+findings:
+- id: RF-1
+  summary: The source list does not establish a plasma-only population.
+  detail: Methods list these exclusions without identifying the retained material. The [Sun abstract](https://doi.org/10.1093/nsr/nwae022)
+    describes “cfRNA in serum from patients with liver cancer”. The source also describes plasma experiments. The result could
+    mix specimen and protocol effects.
+  action: Cross-reference the retained accession and specimen for each Sun library. Do the same for Ibarra serum and buffy
+    coat, and state which analyses actually use plasma alone.
+  quote: 'Sun *et al.*: cfDNA samples (n = 4), protocol optimization samples (n = 11)'
+  severity: major
+  stage: now
+  category: References
+  section: Results, Lack of standardization and Methods, inclusion criteria
+- id: RF-2
+  summary: The two batches shared reported procedures but differed in execution.
+  detail: The [Roskams-Hieter Methods](https://doi.org/10.1038/s41698-022-00270-y) specify uniform processing within a set,
+    then say “The validation set and the pilot set were collected and processed independently by two groups of staff.” The
+    31% and 87% mapping estimates come from the reanalysis. The cited study cannot exclude differences in handling.
+  action: Distinguish a shared nominal protocol from separate processing teams when interpreting contamination and degradation.
+  quote: despite an identical processing workflow^[3]^
+  severity: major
+  stage: now
+  category: References
+  section: Results, Cell-free RNA libraries are enriched in microbial sequences
+- id: RF-3
+  summary: The cited software release differs from the stated version.
+  detail: Methods specify 3.8.1. The [DataCite title](https://doi.org/10.5281/zenodo.14537300) for reference 31 says “nf-core/rnaseq
+    v3.18.0 - Lithium Lynx”. Both could refer to the same software family, but the citation cannot establish which version
+    ran.
+  action: Check the run log and cite the exact release used, distinguishing it from a general software credit.
+  quote: pipeline (version 3.8.1, [Fig. 1D](#fig1))
+  severity: minor
+  stage: now
+  category: References
+  section: Methods, Primary and secondary bioinformatics analysis
+- id: RF-4
+  summary: The novelty statements lack a reproducible search.
+  detail: The Discussion also claims priority for large-scale DNA bias. The [consortium abstract](https://doi.org/10.1038/s41467-025-58607-7)
+    reports “456 extracellular transcriptomes”. This gives context but cannot establish priority or refute a distinct cross-study
+    synthesis.
+  action: Describe the contribution by the number and scope of studies. For either priority claim give a dated search, queries
+    and a definition of comparable scale.
+  quote: ours is the first to systematically investigate this issue at such a comprehensive scale
+  severity: minor
+  stage: now
+  category: References
+  section: Discussion, first paragraph
+- id: RF-5
+  summary: Examples do not establish how common a study design is.
+  detail: The Introduction cites four examples. [Srinivasan and colleagues](https://doi.org/10.1016/j.cell.2019.03.024) describe
+    “10 exRNA isolation methods across 5 biofluids” in the abstract. These studies illustrate particular scopes without estimating
+    their frequency across the literature.
+  action: Describe the cited examples directly or report the denominator and how the earlier studies were selected.
+  quote: Most studies examining the influence of pre-analytical variables have either been limited to miRNAs, or confined
+    to targeted mRNA analysis using PCR-based methods on a small number of genes
+  severity: minor
+  stage: now
+  category: References
+  section: Introduction, pre-analytical literature
+- id: RF-6
+  summary: The preeclampsia example has a more direct source in this bibliography.
+  detail: The [Ngo abstract](https://doi.org/10.1126/science.aar3819) reports gestational age and preterm classification.
+    The second citation is a review. The [primary study already cited as reference 21](https://doi.org/10.1038/s41586-022-04410-z)
+    reports “independent validation of a panel of 18 genes” for preeclampsia risk.
+  action: Place the primary citation beside that outcome and preserve its study population and timing.
+  quote: cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^
+  severity: minor
+  stage: now
+  category: References
+  section: Introduction, pregnancy outcomes
+- id: RF-7
+  summary: The priming assignment needs a direct link to the dataset.
+  detail: Results cite a [Smart-Seq methods paper](https://doi.org/10.1038/nbt.2282) describing “oligo(dT) priming”. The [Reggiardo
+    Methods](https://doi.org/10.1038/s41551-023-01081-7) name the “Takara SMART-Seq HT kit”. The first citation alone cannot
+    identify the particular libraries in this comparison.
+  action: Connect the kit and the retained library identifiers to the cited protocol, since this is the only dataset in that
+    category.
+  quote: the Reggiardo dataset employed an oligo-dT-based strategy^[30]^
+  severity: minor
+  stage: now
+  category: References
+  section: Results, Lack of standardization
+- id: RF-8
+  summary: A published use of depletion cannot establish that it is required.
+  detail: The [Larson Methods](https://doi.org/10.1038/s41467-021-22444-1) say “Libraries were depleted of abundant sequences”
+    and name RN7SL. The protocol is a precedent. The benchmark gives no comparison establishing necessity or the loss of information
+    for the proposed use.
+  action: Keep the precedent and limit the recommendation to the intended targets unless a comparison measures the trade-off.
+  quote: affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other
+    studies^[1],[5],[41]^, is required
+  severity: major
+  stage: now
+  category: References
+  section: Recommendations, library diversity
+- id: RF-9
+  summary: The citations support a narrower statement about blood-cell contributions.
+  detail: The [Larson Results](https://doi.org/10.1038/s41467-021-22444-1) report that “The majority of circulating transcripts”
+    derive from blood cells. The six types here come from a union across datasets. Neither that union nor a blood-cell majority
+    establishes the same six in every dataset.
+  action: Distinguish the published evidence for blood-cell predominance from the six types identified using this paper’s
+    thresholds. Scope the estimates to the included subset.
+  quote: Across all studies, the cfRNA landscape was dominated by only six major cell types
+  severity: minor
+  stage: writing
+  category: References
+  section: Results, Cellular origin
+- id: RF-10
+  summary: The software paper does not test the proposed fragment-length effect.
+  detail: The [Kraken 2 Methods](https://doi.org/10.1186/s13059-019-1891-0) describe “100-bp paired-end Illumina sequence
+    data”. Two readings of the full text found no controlled comparison across effective lengths. A simulation at 100 bp cannot
+    establish a minimum.
+  action: Present the length effect as a hypothesis about these libraries or cite a validation with matched input and known
+    labels spanning the cutoff.
+  quote: a factor known to impair the software’s classification accuracy
+  severity: major
+  stage: now
+  category: References
+  section: Results, Cell-free RNA libraries are enriched in microbial sequences
+- id: RF-11
+  summary: The source documents fragmentation without identifying the cause of low concentration.
+  detail: The [consortium Results](https://doi.org/10.1038/s41467-025-58607-7) report that “blood-derived exRNA was highly
+    fragmented”. Lability and low yield can coexist without establishing the size of the causal contribution.
+  action: State the observed properties separately. Reserve the causal explanation for a study of loss during handling.
+  quote: which leads to exceedingly low concentrations of cfRNA in plasma
+  severity: minor
+  stage: writing
+  category: References
+  section: Introduction, Technical barriers
+- id: RF-12
+  summary: The cited experiments do not establish contributions from every perfused tissue.
+  detail: The [RARE-Seq study](https://doi.org/10.1038/s41586-025-08834-1) shows that “platelet contamination can substantially
+    confound cfRNA analyses”. This supports the second clause. Neither citation is a census of tissue sources.
+  action: Say that multiple tissues can contribute and attach these citations to the handling claim.
+  quote: all blood-irrigated tissues
+  severity: minor
+  stage: writing
+  category: References
+  section: Results, Cellular origin
+- id: RF-13
+  summary: The spike experiment supports bias under specific conditions.
+  detail: The [Li abstract](https://doi.org/10.1186/s12864-022-08785-1) reports altered estimates “at relatively high concentrations”.
+    The [MALAT1 study](https://doi.org/10.3390/diagnostics11071160) concerns a specific detection problem. Neither passage
+    quantifies the fraction of reads that cannot be distinguished.
+  action: Describe possible bias at high contamination. Separate the difficulty of assigning unspliced reads from the empirical
+    quantification result.
+  quote: gDNA fragments lack distinctive features to differentiate them from most RNA-derived reads
+  severity: minor
+  stage: writing
+  category: References
+  section: Results, Genomic DNA contamination
+- id: RF-14
+  summary: The consortium comparison covered specific processing choices and RNA classes.
+  detail: The [consortium abstract](https://doi.org/10.1038/s41467-025-58607-7) specifies “ten blood collection tubes” and
+    profiles microRNAs and mRNAs. This does not cover all forms of small RNA profiling.
+  action: List the comparisons and RNA classes that justify the boundary of this review.
+  quote: topics that have already been extensively evaluated
+  severity: minor
+  stage: writing
+  category: References
+  section: Results, Recommendations
+- id: RF-15
+  summary: The reporting survey supports a narrower recommendation.
+  detail: The [review abstract](https://doi.org/10.1002/1878-0261.13647) advocates “consistent use of available standards”
+    for pre-analytical variables. The authors extend that guidance to the entire experiment.
+  action: Attribute the earlier recommendation to its specific scope and state the broader advice as your proposal.
+  quote: all experimental variables be exhaustively reported
+  severity: minor
+  stage: writing
+  category: References
+  section: Results, Recommendations
+- id: RF-16
+  summary: The filtering example establishes previous use, leaving feasibility to this study.
+  detail: The [Chen Methods](https://doi.org/10.7554/eLife.75181) say “only intron-spanning reads were considered”. That supports
+    the precedent. Whether the loss is impractical depends on the targets and read budget.
+  action: Keep the precedent. Give retention and single-exon losses for these libraries or state the cost conditionally.
+  quote: a strategy previously proposed to mitigate gDNA contamination
+  severity: minor
+  stage: writing
+  category: References
+  section: Results, Recommendations
+not_checked:
+- check: Earlier DNA study (A15)
+  why: The cited PNAS text remained inaccessible after a second retrieval and Crossref supplied no abstract.
+  leaves_open: The precise scope of the earlier warning in reference 12.
+- check: Pipeline and aligner implementations (A9, A10, A28, A31, A33)
+  why: References 31 and 32 lacked retrievable text. Methods papers cannot establish which versions and settings actually ran here.
+  leaves_open: Execution history and whether the quantifier used the inputs specified.
+- check: Site metadata and annotation release (A27, A29)
+  why: The source describes batch information and the GENCODE abstract describes the resource. The repository and build files were outside this blind reading.
+  leaves_open: The actual centre labels and release v39 need an archived file or manifest.

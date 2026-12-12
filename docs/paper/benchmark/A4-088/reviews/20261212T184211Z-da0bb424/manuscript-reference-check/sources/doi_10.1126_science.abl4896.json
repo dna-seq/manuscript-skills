@@ -1,0 +1,20 @@
+{
+  "given": "doi:10.1126/science.abl4896",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "The full text is in PubMed Central (PMC9812260), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+  "free_urls": [
+    "https://europepmc.org/article/PMC/PMC9812260",
+    "https://pure.au.dk/portal/en/publications/9eb97abe-c5d7-4cb8-bab4-2a881dccc331",
+    "https://europepmc.org/articles/PMC9812260",
+    "https://europepmc.org/articles/PMC9812260?pdf=render",
+    "https://doi.org/10.1126/science.abl4896"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

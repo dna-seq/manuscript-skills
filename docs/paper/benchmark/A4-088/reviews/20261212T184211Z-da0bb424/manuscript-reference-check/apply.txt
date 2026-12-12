@@ -1,0 +1,62 @@
+{
+  "applied": [
+    {
+      "id": "A7",
+      "reading": "confirmed",
+      "skeptic": "confirmed"
+    },
+    {
+      "id": "A13",
+      "reading": "rejected",
+      "skeptic": "rejected"
+    },
+    {
+      "id": "A16",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A19",
+      "reading": "confirmed",
+      "skeptic": "confirmed"
+    },
+    {
+      "id": "A22",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A23",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A25",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "stricter": [
+    {
+      "id": "A16",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A22",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A23",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A25",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "next": "run support.py again: it counts these claims at the skeptic's stricter outcome"
+}

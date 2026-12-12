@@ -1,0 +1,2542 @@
+{
+  "claims_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/additional.yaml",
+  "online": false,
+  "cache_dir": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources",
+  "summary": {
+    "source_unavailable": 0,
+    "quote_not_found": 0,
+    "polarity_mismatch": 0,
+    "numbers_missing": 16,
+    "quote_located": 40,
+    "claims": 56,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 30
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 0,
+      "partly supported": 0,
+      "not supported": 0,
+      "could not be checked": 0
+    },
+    "unrated": [
+      "A1r1",
+      "A1r3",
+      "A1r4",
+      "A1r5",
+      "A1r6",
+      "A2r2",
+      "A2r3",
+      "A2r4",
+      "A2r7",
+      "A2r8",
+      "A2r10",
+      "A2r21",
+      "A3r11",
+      "A4r11",
+      "A5r15",
+      "A5r16",
+      "A5r17",
+      "A6r2",
+      "A6r3",
+      "A6r4",
+      "A6r7",
+      "A6r8",
+      "A6r9",
+      "A6r18",
+      "A6r19",
+      "A6r20",
+      "A6r21",
+      "A6r22",
+      "A6r24",
+      "A6r25",
+      "A6r26",
+      "A6r27",
+      "A6r28",
+      "A8r22",
+      "A10r33",
+      "A14r24",
+      "A14r2",
+      "A14r36",
+      "A16r38",
+      "A17r1",
+      "A18r39",
+      "A19r1",
+      "A20r1",
+      "A20r2",
+      "A20r4",
+      "A20r5",
+      "A20r6",
+      "A23r11",
+      "A24r41",
+      "A25r5",
+      "A25r24",
+      "A26r1",
+      "A28r33",
+      "A28r34",
+      "A34r39",
+      "A35r39"
+    ],
+    "skeptic_stricter": [],
+    "sentence": "No claim has an outcome yet. 56 claims have no outcome yet (A1r1, A1r3, A1r4, A1r5, A1r6, A2r2, A2r3, A2r4, A2r7, A2r8, A2r10, A2r21, A3r11, A4r11, A5r15, A5r16, A5r17, A6r2, A6r3, A6r4, A6r7, A6r8, A6r9, A6r18, A6r19, A6r20, A6r21, A6r22, A6r24, A6r25, A6r26, A6r27, A6r28, A8r22, A10r33, A14r24, A14r2, A14r36, A16r38, A17r1, A18r39, A19r1, A20r1, A20r2, A20r4, A20r5, A20r6, A23r11, A24r41, A25r5, A25r24, A26r1, A28r33, A28r34, A34r39 and A35r39)."
+  },
+  "results": [
+    {
+      "id": "A1r1",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "1",
+      "claim": "Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte of considerable promise, offering a dynamic and systemic view into human physiological and pathological states^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Sensitive methods for detection of cell-free RNA (cfRNA) could facilitate non-invasive gene expression profiling and monitoring of diseases1–6. ... In analytical validations, we find RARE-Seq to be ~50-fold more sensitive for detecting tumor-derived cfRNA than whole transcriptome RNA-seq, with a limit of detection of 0.05%.",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1038/s41586-025-08834-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-025-08834-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 94562,
+        "url": "https://doi.org/10.1038/s41586-025-08834-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "pmcan ultrasensitive method for detection of cellfree rna sensitive methods for detection of cellfree rna (cfrna) could facilitate noninvasive gene expression profiling and monitoring of diseases1-6. here, we describe rareseq (random priming & affinity capture of cellfree rna fragments for enrichment analysis by sequencing), a novel method optimized for cfrna analysis. we demonstrate that platelet contamination can substantially confound cfrna analyses and develop an approach to overcome it. in analytical validations, we find rareseq to be ~50-fold more sensitive for detecting tumorderived cfrna than whole transcriptome rnaseq, with a limit of detection of 0.05%.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A1r3",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "3",
+      "claim": "Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte of considerable promise, offering a dynamic and systemic view into human physiological and pathological states^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We identified potential cfRNA biomarkers using plasma cfRNA-sequencing of a pilot sample set and validated potential cfRNA biomarkers in an independent sample set.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41698-022-00270-y",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41698-022-00270-y.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 39676,
+        "url": "https://doi.org/10.1038/s41698-022-00270-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we identified potential cfrna biomarkers using plasma cfrnasequencing of a pilot sample set and validated potential cfrna biomarkers in an independent sample set.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A1r4",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "4",
+      "claim": "Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte of considerable promise, offering a dynamic and systemic view into human physiological and pathological states^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We then integrated 53 exoRNA-seq datasets and 65 self-profiled cell-free RNA-seq (cfRNA-seq) datasets to identify recurrent variations in liver cancer patients.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7150/thno.48206",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7150_thno.48206.txt",
+        "reason": "The full text is in PubMed Central (PMC7681086), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7681086",
+          "https://www.thno.org/v11p0181.pdf",
+          "https://europepmc.org/articles/PMC7681086",
+          "https://europepmc.org/articles/PMC7681086?pdf=render"
+        ],
+        "characters": 2244,
+        "url": "https://doi.org/10.7150/thno.48206",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we then integrated 53 exornaseq datasets and 65 selfprofiled cellfree rnaseq (cfrnaseq) datasets to identify recurrent variations in liver cancer patients.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A1r5",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "5",
+      "claim": "Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte of considerable promise, offering a dynamic and systemic view into human physiological and pathological states^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We develop a strategy to preserve, extract, and sequence extracellular mRNAs from patient plasma while avoiding confounding background noise from circulating blood cells, and use this approach to conduct a transcriptome-wide characterization of circulating RNA in the blood of cancer and non-cancer participants from the Circulating Cell-free Genome Atlas Study (CCGA, NCT02889978).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-021-22444-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-021-22444-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 57063,
+        "url": "https://doi.org/10.1038/s41467-021-22444-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we develop a strategy to preserve, extract, and sequence extracellular mrnas from patient plasma while avoiding confounding background noise from circulating blood cells, and use this approach to conduct a transcriptomewide characterization of circulating rna in the blood of cancer and noncancer participants from the circulating cellfree genome atlas study (ccga, nct02889978).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A1r6",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "6",
+      "claim": "Plasma cell-free RNA (cfRNA) has recently emerged as a non-invasive analyte of considerable promise, offering a dynamic and systemic view into human physiological and pathological states^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "In this study, we analyze orphan non-coding RNAs (oncRNAs) from serum samples of 1050 individuals diagnosed with non-small cell lung cancer (NSCLC) at various stages, as well as sex-, age-, and BMI-matched controls.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-024-53851-9",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-024-53851-9.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 54102,
+        "url": "https://doi.org/10.1038/s41467-024-53851-9",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "in this study, we analyze orphan noncoding rnas (oncrnas) from serum samples of 1050 individuals diagnosed with nonsmall cell lung cancer (nsclc) at various stages, as well as sex-, age-, and bmimatched controls.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A2r2",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "2",
+      "claim": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Moreover, human and microbial cfRNAs both have cancer type specificity, and combining two types of features could distinguish tumors of five different primary locations with an average recall of 60.4%.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7554/eLife.75181",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7554_eLife.75181.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 77516,
+        "url": "https://doi.org/10.7554/eLife.75181",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "moreover, human and microbial cfrnas both have cancer type specificity, and combining two types of features could distinguish tumors of five different primary locations with an average recall of 60.4%.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A2r3",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "3",
+      "claim": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The linear combination identified by LDA in the pilot cohort of the LVQ feature set showed significant separation in the validation sample set between MM and HCC from NC donors, consistent with our previous results (Fig.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41698-022-00270-y",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41698-022-00270-y.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 39676,
+        "url": "https://doi.org/10.1038/s41698-022-00270-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the linear combination identified by lda in the pilot cohort of the lvq feature set showed significant separation in the validation sample set between mm and hcc from nc donors, consistent with our previous results (fig.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A2r4",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "4",
+      "claim": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Subsequently, we identified more than 100 recurrent variations in plasma from liver cancer patients by integrating exoRNA-seq and cfRNA-seq datasets.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7150/thno.48206",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7150_thno.48206.txt",
+        "reason": "The full text is in PubMed Central (PMC7681086), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7681086",
+          "https://www.thno.org/v11p0181.pdf",
+          "https://europepmc.org/articles/PMC7681086",
+          "https://europepmc.org/articles/PMC7681086?pdf=render"
+        ],
+        "characters": 2244,
+        "url": "https://doi.org/10.7150/thno.48206",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "subsequently, we identified more than 100 recurrent variations in plasma from liver cancer patients by integrating exornaseq and cfrnaseq datasets.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A2r7",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "7",
+      "claim": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "RNAseq analyses in tumors, normal liver tissue, plasma, and plasma derived EVs led to the detection of 5480 high-risk tumor specific mRNA variants in the circulation of HCC patients.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.3389/fonc.2022.963641",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2022.963641.txt",
+        "reason": "The full text is in PubMed Central (PMC9793749), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC9793749",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2022.963641/pdf",
+          "https://europepmc.org/articles/PMC9793749",
+          "https://europepmc.org/articles/PMC9793749?pdf=render"
+        ],
+        "characters": 2417,
+        "url": "https://doi.org/10.3389/fonc.2022.963641",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "rnaseq analyses in tumors, normal liver tissue, plasma, and plasma derived evs led to the detection of 5480 highrisk tumor specific mrna variants in the circulation of hcc patients.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A2r8",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "8",
+      "claim": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "A large number of differentially abundant genes were identified between the cell-free transcriptomes of DLBCL patients, PMBCL patients, and healthy controls.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.3389/fonc.2023.1221471",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2023.1221471.txt",
+        "reason": "The full text is in PubMed Central (PMC10634215), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC10634215",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+          "https://europepmc.org/articles/PMC10634215",
+          "https://europepmc.org/articles/PMC10634215?pdf=render"
+        ],
+        "characters": 2599,
+        "url": "https://doi.org/10.3389/fonc.2023.1221471",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "a large number of differentially abundant genes were identified between the cellfree transcriptomes of dlbcl patients, pmbcl patients, and healthy controls.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A2r10",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "10",
+      "claim": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "In recent years, there have been major advances in the application of non-invasive techniques to predict pregnancy-related complications, for example by measuring cell-free RNA (cfRNA) in maternal blood. ... Here, we review the physiologic origins of cfRNA and its novel applications and corresponding challenges to monitor fetal and maternal health and predict pregnancy-related complications.",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.3389/fped.2020.605219",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fped.2020.605219.txt",
+        "reason": "The full text is in PubMed Central (PMC7767905), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7767905",
+          "https://europepmc.org/articles/PMC7767905",
+          "https://europepmc.org/articles/PMC7767905?pdf=render"
+        ],
+        "characters": 739,
+        "url": "https://doi.org/10.3389/fped.2020.605219",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "in recent years, there have been major advances in the application of noninvasive techniques to predict pregnancyrelated complications, for example by measuring cellfree rna (cfrna) in maternal blood. in contrast to cellfree dna (cfdna), which is already in clinical use to diagnose fetal aneuploidy, circulating rna levels can correspond with tissuespecific gene expression and provide a snapshot of prenatal health across gestation. here, we review the physiologic origins of cfrna and its novel applications and corresponding challenges to monitor fetal and maternal health and predict pregnancyrelated complications.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A2r21",
+      "location": "paper.md:9 (Introduction)",
+      "reference": "21",
+      "claim": "For example, studies have demonstrated significant disruptions in cfRNA profiles in patients with various cancers^[2]–[4],[7],[8]^, and cfRNAs detected in maternal plasma can predict gestational age and risks of preterm birth or preeclampsia^[9],[10]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "This enabled the identification and independent validation of a panel of 18 genes that when measured between 5 and 16 weeks of gestation can form the basis of a liquid biopsy test that would identify mothers at risk of preeclampsia long before clinical symptoms manifest themselves.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-022-04410-z",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-022-04410-z.txt",
+        "reason": "The full text is in PubMed Central (PMC8971130), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC8971130",
+          "https://europepmc.org/articles/PMC8971130",
+          "https://europepmc.org/articles/PMC8971130?pdf=render"
+        ],
+        "characters": 1368,
+        "url": "https://doi.org/10.1038/s41586-022-04410-z",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "this enabled the identification and independent validation of a panel of 18 genes that when measured between 5 and 16 weeks of gestation can form the basis of a liquid biopsy test that would identify mothers at risk of preeclampsia long before clinical symptoms manifest themselves.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A3r11",
+      "location": "paper.md:13 (Introduction)",
+      "reference": "11",
+      "claim": "A primary hurdle is the biochemical instability of RNA in solution, which leads to exceedingly low concentrations of cfRNA in plasma, combined with high levels of molecular fragmentation^[11]^. cfRNA is susceptible to degradation by ubiquitous ribonucleases (RNases) present in blood and surfaces, necessitating meticulous sample handling and processing.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Given the labile nature of RNA and the release of exRNA and cellular RNA by cells under stress8,9, standardized quantification is a necessity.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-025-58607-7",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-025-58607-7.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 76308,
+        "url": "https://doi.org/10.1038/s41467-025-58607-7",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "given the labile nature of rna and the release of exrna and cellular rna by cells under stress8,9, standardized quantification is a necessity.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A4r11",
+      "location": "paper.md:13 (Introduction)",
+      "reference": "11",
+      "claim": "Each step of the cfRNA-Seq workflow (from blood extraction to bioinformatics analysis) represents a critical control point where variability, bias and error can be introduced, potentially compromising the integrity and interpretation of the final results^[11]–[13]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Blood preservation tubes failed to stabilize exRNA and RNA purification methods differed significantly in performance, causing variations in concentration, detected gene numbers, replicability and observed transcriptome complexity. ... Critical interactions between tubes, purification methods and time intervals were identified.",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1038/s41467-025-58607-7",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-025-58607-7.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 76308,
+        "url": "https://doi.org/10.1038/s41467-025-58607-7",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "blood preservation tubes failed to stabilize exrna and rna purification methods differed significantly in performance, causing variations in concentration, detected gene numbers, replicability and observed transcriptome complexity. critical interactions between tubes, purification methods and time intervals were identified.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A5r15",
+      "location": "paper.md:15 (Introduction)",
+      "reference": "15",
+      "claim": "Most studies examining the influence of pre-analytical variables have either been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based methods on a small number of genes^[14]–[17]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Methods By using reverse transcription quantitative real-time PCR and next-generation sequencing (NGS), we compared extraction efficiencies of 5 different protocols for cfmiRNA and 2 protocols for EVmiRNA isolation in a multicentric manner.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1373/clinchem.2019.303271",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1373_clinchem.2019.303271.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [
+          "https://academic.oup.com/clinchem/article-pdf/65/9/1132/32639267/clinchem1132.pdf"
+        ],
+        "characters": 2054,
+        "url": "https://doi.org/10.1373/clinchem.2019.303271",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "methods by using reverse transcription quantitative realtime pcr and nextgeneration sequencing (ngs), we compared extraction efficiencies of 5 different protocols for cfmirna and 2 protocols for evmirna isolation in a multicentric manner.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A5r16",
+      "location": "paper.md:15 (Introduction)",
+      "reference": "16",
+      "claim": "Most studies examining the influence of pre-analytical variables have either been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based methods on a small number of genes^[14]–[17]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here, we compared the efficiency of commonly used RNA extraction kits in miRNA recovery from cells, plasma and urine/plasma-derived exosomes, using single-gene RT-qPCR and miRNA profiling.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/srep19529",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_srep19529.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 53598,
+        "url": "https://doi.org/10.1038/srep19529",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we compared the efficiency of commonly used rna extraction kits in mirna recovery from cells, plasma and urine/plasmaderived exosomes, using singlegene rtqpcr and mirna profiling.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A5r17",
+      "location": "paper.md:15 (Introduction)",
+      "reference": "17",
+      "claim": "Most studies examining the influence of pre-analytical variables have either been limited to miRNAs, or confined to targeted mRNA analysis using PCR-based methods on a small number of genes^[14]–[17]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Evaluation of extraction kits and RT-qPCR systems adapted to high-throughput platform for circulating miRNAs",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/srep09430",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_srep09430.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 27416,
+        "url": "https://doi.org/10.1038/srep09430",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "evaluation of extraction kits and rtqpcr systems adapted to highthroughput platform for circulating mirnas micrornas regulate gene expression at the posttranscriptional level.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A6r2",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "2",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "To obtain a better understanding of plasma cell-free RNAs (cfRNAs) in cancer patients, we profiled cfRNAs in ~300 plasma samples of 5 cancer types (colorectal cancer, stomach cancer, liver cancer, lung cancer, and esophageal cancer) and healthy donors (HDs) with RNA-seq.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7554/eLife.75181",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7554_eLife.75181.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 77516,
+        "url": "https://doi.org/10.7554/eLife.75181",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "to obtain a better understanding of plasma cellfree rnas (cfrnas) in cancer patients, we profiled cfrnas in ~300 plasma samples of 5 cancer types (colorectal cancer, stomach cancer, liver cancer, lung cancer, and esophageal cancer) and healthy donors (hds) with rnaseq.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A6r3",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "3",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "We identified potential cfRNA biomarkers using plasma cfRNA-sequencing of a pilot sample set and validated potential cfRNA biomarkers in an independent sample set.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41698-022-00270-y",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41698-022-00270-y.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 39676,
+        "url": "https://doi.org/10.1038/s41698-022-00270-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we identified potential cfrna biomarkers using plasma cfrnasequencing of a pilot sample set and validated potential cfrna biomarkers in an independent sample set.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A6r4",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "4",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "We then integrated 53 exoRNA-seq datasets and 65 self-profiled cell-free RNA-seq (cfRNA-seq) datasets to identify recurrent variations in liver cancer patients.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7150/thno.48206",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7150_thno.48206.txt",
+        "reason": "The full text is in PubMed Central (PMC7681086), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7681086",
+          "https://www.thno.org/v11p0181.pdf",
+          "https://europepmc.org/articles/PMC7681086",
+          "https://europepmc.org/articles/PMC7681086?pdf=render"
+        ],
+        "characters": 2244,
+        "url": "https://doi.org/10.7150/thno.48206",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we then integrated 53 exornaseq datasets and 65 selfprofiled cellfree rnaseq (cfrnaseq) datasets to identify recurrent variations in liver cancer patients.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r7",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "7",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Approach RNAseq analysis was carried out in the plasma of 14 individuals with a diagnosis of HCC, 8 with LC and no HCC, and 6 with no liver disease diagnosis.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.3389/fonc.2022.963641",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2022.963641.txt",
+        "reason": "The full text is in PubMed Central (PMC9793749), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC9793749",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2022.963641/pdf",
+          "https://europepmc.org/articles/PMC9793749",
+          "https://europepmc.org/articles/PMC9793749?pdf=render"
+        ],
+        "characters": 2417,
+        "url": "https://doi.org/10.3389/fonc.2022.963641",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "approach rnaseq analysis was carried out in the plasma of 14 individuals with a diagnosis of hcc, 8 with lc and no hcc, and 6 with no liver disease diagnosis.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r8",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "8",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Overlap analyses with matched FFPE samples showed that blood plasma has a unique transcriptomic profile that significantly differs from that of the tumor tissue.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.3389/fonc.2023.1221471",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2023.1221471.txt",
+        "reason": "The full text is in PubMed Central (PMC10634215), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC10634215",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+          "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+          "https://europepmc.org/articles/PMC10634215",
+          "https://europepmc.org/articles/PMC10634215?pdf=render"
+        ],
+        "characters": 2599,
+        "url": "https://doi.org/10.3389/fonc.2023.1221471",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "overlap analyses with matched ffpe samples showed that blood plasma has a unique transcriptomic profile that significantly differs from that of the tumor tissue.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r9",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "9",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "In a pilot study of 31 healthy pregnant women, we found that measurement of nine cell-free RNA (cfRNA) transcripts in maternal blood predicted gestational age with comparable accuracy to ultrasound but at substantially lower cost. ... In a related study of 38 women (23 full-term and 15 preterm deliveries), all at elevated risk of delivering preterm, we identified seven cfRNA transcripts that accurately classified women who delivered preterm up to 2 months in advance of labor.",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1126/science.aar3819",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_science.aar3819.txt",
+        "reason": "The full text is in PubMed Central (PMC7734383), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7734383",
+          "https://science.sciencemag.org/content/sci/360/6393/1133.full.pdf",
+          "https://europepmc.org/articles/PMC7734383",
+          "https://europepmc.org/articles/PMC7734383?pdf=render"
+        ],
+        "characters": 1029,
+        "url": "https://doi.org/10.1126/science.aar3819",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [
+          "15"
+        ],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "in a pilot study of 31 healthy pregnant women, we found that measurement of nine cellfree rna (cfrna) transcripts in maternal blood predicted gestational age with comparable accuracy to ultrasound but at substantially lower cost. in a related study of 38 women (23 fullterm and 15 preterm deliveries), all at elevated risk of delivering preterm, we identified seven cfrna transcripts that accurately classified women who delivered preterm up to 2 months in advance of labor.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r18",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "18",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Here, we describe a novel cell-free (cf)-mRNA sequencing approach that can accurately and reproducibly profile low levels of circulating mRNAs and evaluate the feasibility of developing a cf-mRNA-based NAFLD fibrosis classifier.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1152/ajpgi.00397.2020",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1152_ajpgi.00397.2020.txt",
+        "reason": "The full text is in PubMed Central (PMC8238173), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC8238173",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8238173",
+          "https://europepmc.org/articles/PMC8238173",
+          "https://doi.org/10.1152/ajpgi.00397.2020"
+        ],
+        "characters": 2068,
+        "url": "https://doi.org/10.1152/ajpgi.00397.2020",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we describe a novel cellfree (cf)-mrna sequencing approach that can accurately and reproducibly profile low levels of circulating mrnas and evaluate the feasibility of developing a cfmrnabased nafld fibrosis classifier.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r19",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "19",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "We report that plasma contains fragmented mRNAs and lncRNAs that are missed by standard small RNA-seq protocols due to lack of 5' phosphate or presence of 3' phosphate.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.15252/embj.2019101695",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.15252_embj.2019101695.txt",
+        "reason": "The full text is in PubMed Central (PMC6545557), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6545557",
+          "https://onlinelibrary.wiley.com/doi/pdfdirect/10.15252/embj.2019101695",
+          "https://europepmc.org/articles/PMC6545557",
+          "https://europepmc.org/articles/PMC6545557?pdf=render"
+        ],
+        "characters": 1445,
+        "url": "https://doi.org/10.15252/embj.2019101695",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we report that plasma contains fragmented mrnas and lncrnas that are missed by standard small rnaseq protocols due to lack of 5' phosphate or presence of 3' phosphate.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r20",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "20",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "d RNA-Seq was performed in five paired plasma and buffy coat samples from healthy control individuals.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-019-14253-4",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-019-14253-4.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 51102,
+        "url": "https://doi.org/10.1038/s41467-019-14253-4",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "d rnaseq was performed in five paired plasma and buffy coat samples from healthy control individuals.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A6r21",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "21",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Here we used 404 blood samples from 199 pregnant mothers to identify and validate cfRNA transcriptomic changes that are associated with preeclampsia, a multi-organ syndrome that is the second largest cause of maternal death globally 5 .",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-022-04410-z",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-022-04410-z.txt",
+        "reason": "The full text is in PubMed Central (PMC8971130), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC8971130",
+          "https://europepmc.org/articles/PMC8971130",
+          "https://europepmc.org/articles/PMC8971130?pdf=render"
+        ],
+        "characters": 1368,
+        "url": "https://doi.org/10.1038/s41586-022-04410-z",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here we used 404 blood samples from 199 pregnant mothers to identify and validate cfrna transcriptomic changes that are associated with preeclampsia, a multiorgan syndrome that is the second largest cause of maternal death globally 5.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r22",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "22",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "The ExoRNeasy kit (Qiagen) was used to isolate cell-free RNA from blood plasma of de-identified healthy controls (blood collected in K2EDTA tubes; Discovery Life Sciences) and patients with pancreatic cancer (blood collected in K2EDTA tubes; BioIVT).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41551-023-01081-7",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41551-023-01081-7.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 36504,
+        "url": "https://doi.org/10.1038/s41551-023-01081-7",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "methods cellfree rna isolation from blood plasma the exorneasy kit (qiagen) was used to isolate cellfree rna from blood plasma of deidentified healthy controls (blood collected in k2edta tubes; discovery life sciences) and patients with pancreatic cancer (blood collected in k2edta tubes; bioivt).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A6r24",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "24",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Additionally, microbial cfRNA abundance (derived from total cfRNA-seq data) more effectively distinguished the two cancer types compared with features derived from human cfRNAs, consistent with our previous findings12 (Figure 3D).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.xcrm.2023.101281",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.xcrm.2023.101281.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60176,
+        "url": "https://doi.org/10.1016/j.xcrm.2023.101281",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "additionally, microbial cfrna abundance (derived from total cfrnaseq data) more effectively distinguished the two cancer types compared with features derived from human cfrnas, consistent with our previous findings12 (figure 3d).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A6r25",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "25",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Here, we conducted a comprehensive profiling of circulating, cell-free messenger RNA (cf-mRNA) in plasma of 126 patients with AD and 116 healthy controls of similar age.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1126/sciadv.abb1654",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_sciadv.abb1654.txt",
+        "reason": "The full text is in PubMed Central (PMC7821903), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7821903",
+          "https://europepmc.org/articles/PMC7821903",
+          "https://europepmc.org/articles/PMC7821903?pdf=render"
+        ],
+        "characters": 1182,
+        "url": "https://doi.org/10.1126/sciadv.abb1654",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we conducted a comprehensive profiling of circulating, cellfree messenger rna (cfmrna) in plasma of 126 patients with ad and 116 healthy controls of similar age.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r26",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "26",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "We develop a sensitive library preparation method that is robust down to 100 µl input plasma to analyze cfRNAs independent of their 5'-end modifications.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-023-44461-y",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-023-44461-y.txt",
+        "reason": "The full text is in PubMed Central (PMC10761679), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC10761679",
+          "https://www.nature.com/articles/s41467-023-44461-y.pdf",
+          "https://www.nature.com/articles/s41467-023-44461-y.pdf",
+          "https://europepmc.org/articles/PMC10761679",
+          "https://europepmc.org/articles/PMC10761679?pdf=render"
+        ],
+        "characters": 1179,
+        "url": "https://doi.org/10.1038/s41467-023-44461-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we develop a sensitive library preparation method that is robust down to 100 μl input plasma to analyze cfrnas independent of their 5'-end modifications.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r27",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "27",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here, we present the EN-TEx resource of 1,635 open-access datasets from four donors (∼30 tissues × ∼15 assays).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.cell.2023.02.018",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.cell.2023.02.018.txt",
+        "reason": "The full text is in PubMed Central (PMC10074325), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC10074325",
+          "https://escholarship.org/uc/item/9xg116dt",
+          "https://europepmc.org/articles/PMC10074325",
+          "https://europepmc.org/articles/PMC10074325?pdf=render",
+          "https://doi.org/10.1016/j.cell.2023.02.018"
+        ],
+        "characters": 1239,
+        "url": "https://doi.org/10.1016/j.cell.2023.02.018",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [
+          "15"
+        ],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we present the entex resource of 1,635 openaccess datasets from four donors (∼30 tissues x ∼15 assays).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6r28",
+      "location": "paper.md:23 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "28",
+      "claim": "We curated a diverse collection of cfRNA-Seq data from 15 published studies^[2]–[4],[7]–[9],[18]–[26]^, supplemented by an in-house dataset (Flomics, unpublished) and, for reference, samples from bulk tissue RNA-Seq (ENCODE/EN-TEx^[27]^) and cell-free DNA-Seq (cfDNA, Wei^[28]^) ([Fig. 1A](#fig1), see Methods).",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Using shallow WGS across 90 plasma samples from 70 pancreatic cancer patients, we detected somatic copy number alterations (CNAs) in 34 subjects (48.6%).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1002/1878-0261.12757",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1002_1878-0261.12757.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 32103,
+        "url": "https://doi.org/10.1002/1878-0261.12757",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "15"
+        ],
+        "found": [],
+        "missing": [
+          "15"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "using shallow wgs across 90 plasma samples from 70 pancreatic cancer patients, we detected somatic copy number alterations (cnas) in 34 subjects (48.6%).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A8r22",
+      "location": "paper.md:29 (Results, Lack of standardization in pre-analytical and library preparation protocols)",
+      "reference": "22",
+      "claim": "In contrast to the random priming used by most protocols, the Reggiardo dataset employed an oligo-dT-based strategy^[30]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Full-length cDNA was synthesized from cell-free RNA from pancreatic cancer and healthy control samples (Takara SMART-Seq HT kit).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41551-023-01081-7",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41551-023-01081-7.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 36504,
+        "url": "https://doi.org/10.1038/s41551-023-01081-7",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "library preparation for cellfree rnaseq fulllength cdna was synthesized from cellfree rna from pancreatic cancer and healthy control samples (takara smartseq ht kit).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A10r33",
+      "location": "paper.md:39 (Results, A best-practice, uniform data processing pipeline)",
+      "reference": "33",
+      "claim": "Implemented in the Nextflow^[32]^ language, the pipeline encapsulates best-practice methodologies for NGS analysis of long RNAs, including extensive data quality assessment, mapping of reads with STAR^[33]^, and subsequent gene quantification using Salmon^[34]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Results To align our large (>80 billon reads) ENCODE Transcriptome RNA-seq dataset, we developed the Spliced Transcripts Alignment to a Reference (STAR) software based on a previously undescribed RNA-seq alignment algorithm that uses sequential maximum mappable seed search in uncompressed suffix arrays followed by seed clustering and stitching procedure.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/bioinformatics/bts635",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_bioinformatics_bts635.txt",
+        "reason": "The full text is in PubMed Central (PMC3530905), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC3530905",
+          "https://academic.oup.com/bioinformatics/article-pdf/29/1/15/17101697/bts635.pdf",
+          "https://europepmc.org/articles/PMC3530905",
+          "https://europepmc.org/articles/PMC3530905?pdf=render",
+          "https://doi.org/10.1093/bioinformatics/bts635"
+        ],
+        "characters": 1689,
+        "url": "https://doi.org/10.1093/bioinformatics/bts635",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "results to align our large (>80 billon reads) encode transcriptome rnaseq dataset, we developed the spliced transcripts alignment to a reference (star) software based on a previously undescribed rnaseq alignment algorithm that uses sequential maximum mappable seed search in uncompressed suffix arrays followed by seed clustering and stitching procedure.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A14r24",
+      "location": "paper.md:49 (Results, Cell-free RNA libraries are enriched in microbial sequences)",
+      "reference": "24",
+      "claim": "The observed differences in microbial sequence enrichment could stem from several sources: the experimental protocol, laboratory contaminations, or genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Additionally, microbial cfRNA abundance (derived from total cfRNA-seq data) more effectively distinguished the two cancer types compared with features derived from human cfRNAs, consistent with our previous findings12 (Figure 3D).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.xcrm.2023.101281",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.xcrm.2023.101281.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60176,
+        "url": "https://doi.org/10.1016/j.xcrm.2023.101281",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "additionally, microbial cfrna abundance (derived from total cfrnaseq data) more effectively distinguished the two cancer types compared with features derived from human cfrnas, consistent with our previous findings12 (figure 3d).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A14r2",
+      "location": "paper.md:49 (Results, Cell-free RNA libraries are enriched in microbial sequences)",
+      "reference": "2",
+      "claim": "The observed differences in microbial sequence enrichment could stem from several sources: the experimental protocol, laboratory contaminations, or genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Given the low concentration of both human and microbial cfRNAs in plasma, little contamination could have detrimental impacts on downstream analysis.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7554/eLife.75181",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7554_eLife.75181.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 77516,
+        "url": "https://doi.org/10.7554/eLife.75181",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "given the low concentration of both human and microbial cfrnas in plasma, little contamination could have detrimental impacts on downstream analysis.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A14r36",
+      "location": "paper.md:49 (Results, Cell-free RNA libraries are enriched in microbial sequences)",
+      "reference": "36",
+      "claim": "The observed differences in microbial sequence enrichment could stem from several sources: the experimental protocol, laboratory contaminations, or genuine biological differences in the cell-free sequence composition of the donors, as reported elsewhere^[2],[24],[36]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We report low-input multiple methylation sequencing, a method for profiling modification patterns in cfRNA, enabling the detection of diverse transfer RNAs and small noncoding RNAs derived from both the human genome and the microbiome. ... RNA modification patterns in microbiome-derived cfRNA accurately reflect host microbiota activity and hold potential for the early detection of colorectal cancer.",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1038/s41587-025-02731-8",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-025-02731-8.txt",
+        "reason": "The full text is in PubMed Central (PMC13621429), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC13621429",
+          "https://europepmc.org/articles/PMC13621429",
+          "https://europepmc.org/articles/PMC13621429?pdf=render"
+        ],
+        "characters": 595,
+        "url": "https://doi.org/10.1038/s41587-025-02731-8",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we report lowinput multiple methylation sequencing, a method for profiling modification patterns in cfrna, enabling the detection of diverse transfer rnas and small noncoding rnas derived from both the human genome and the microbiome. rna modification patterns in microbiomederived cfrna accurately reflect host microbiota activity and hold potential for the early detection of colorectal cancer.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A16r38",
+      "location": "paper.md:53 (Results, Genomic DNA contamination: a major pitfall in cell-free RNA profiling)",
+      "reference": "38",
+      "claim": "As gDNA fragments lack distinctive features to differentiate them from most RNA-derived reads, they can skew transcriptome profiles and gene quantification^[37],[38]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The presence of contaminating gDNA in RNA preparations is a frequent cause of false positives in RT-PCR-based analysis.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.3390/diagnostics11071160",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3390_diagnostics11071160.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 25382,
+        "url": "https://doi.org/10.3390/diagnostics11071160",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the effect of genomic dna contamination on the detection of circulating long noncoding rnas: the paradigm of malat1 abstract the presence of contaminating gdna in rna preparations is a frequent cause of false positives in rtpcrbased analysis.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A17r1",
+      "location": "paper.md:77 (Results, The cellular origin of cfRNA is mainly hematopoietic and shaped by pre-analytical variables)",
+      "reference": "1",
+      "claim": "While plasma cfRNA reflects contributions from all blood-irrigated tissues and thus holds great diagnostic potential, its composition can be biased by experimental factors leading to cellular RNA contamination, as reported previously^[1],[11]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We demonstrate that platelet contamination can substantially confound cfRNA analyses and develop an approach to overcome it.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-025-08834-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-025-08834-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 94562,
+        "url": "https://doi.org/10.1038/s41586-025-08834-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we demonstrate that platelet contamination can substantially confound cfrna analyses and develop an approach to overcome it.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A18r39",
+      "location": "paper.md:77 (Results, The cellular origin of cfRNA is mainly hematopoietic and shaped by pre-analytical variables)",
+      "reference": "39",
+      "claim": "Across all studies, the cfRNA landscape was dominated by only six major cell types (MCTs, see Methods) (platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils), all of them hematopoietic, consistent with previous findings^[5],[39]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Platelets, erythrocyte/erythroid progenitors and leukocytes comprised the majority of observed signal, whose respective proportions were generally consistent with recent estimates from serum cfRNA2 and plasma cfDNA14.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41587-021-01188-9",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-021-01188-9.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60944,
+        "url": "https://doi.org/10.1038/s41587-021-01188-9",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "platelets, erythrocyte/erythroid progenitors and leukocytes comprised the majority of observed signal, whose respective proportions were generally consistent with recent estimates from serum cfrna2 and plasma cfdna14.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A19r1",
+      "location": "paper.md:81 (Results, The cellular origin of cfRNA is mainly hematopoietic and shaped by pre-analytical variables)",
+      "reference": "1",
+      "claim": "This finding is consistent with recent studies linking platelet RNA contamination with centrifugation settings in cfRNA-Seq data^[1]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We demonstrate that platelet contamination can substantially confound cfRNA analyses and develop an approach to overcome it.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-025-08834-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-025-08834-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 94562,
+        "url": "https://doi.org/10.1038/s41586-025-08834-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we demonstrate that platelet contamination can substantially confound cfrna analyses and develop an approach to overcome it.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A20r1",
+      "location": "paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly technical)",
+      "reference": "1",
+      "claim": "A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "In analytical validations, we find RARE-Seq to be ~50-fold more sensitive for detecting tumor-derived cfRNA than whole transcriptome RNA-seq, with a limit of detection of 0.05%.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-025-08834-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-025-08834-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 94562,
+        "url": "https://doi.org/10.1038/s41586-025-08834-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "in analytical validations, we find rareseq to be ~50-fold more sensitive for detecting tumorderived cfrna than whole transcriptome rnaseq, with a limit of detection of 0.05%.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A20r2",
+      "location": "paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly technical)",
+      "reference": "2",
+      "claim": "A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Moreover, human and microbial cfRNAs both have cancer type specificity, and combining two types of features could distinguish tumors of five different primary locations with an average recall of 60.4%.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7554/eLife.75181",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7554_eLife.75181.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 77516,
+        "url": "https://doi.org/10.7554/eLife.75181",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "moreover, human and microbial cfrnas both have cancer type specificity, and combining two types of features could distinguish tumors of five different primary locations with an average recall of 60.4%.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A20r4",
+      "location": "paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly technical)",
+      "reference": "4",
+      "claim": "A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Subsequently, we identified more than 100 recurrent variations in plasma from liver cancer patients by integrating exoRNA-seq and cfRNA-seq datasets.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.7150/thno.48206",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7150_thno.48206.txt",
+        "reason": "The full text is in PubMed Central (PMC7681086), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7681086",
+          "https://www.thno.org/v11p0181.pdf",
+          "https://europepmc.org/articles/PMC7681086",
+          "https://europepmc.org/articles/PMC7681086?pdf=render"
+        ],
+        "characters": 2244,
+        "url": "https://doi.org/10.7150/thno.48206",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "subsequently, we identified more than 100 recurrent variations in plasma from liver cancer patients by integrating exornaseq and cfrnaseq datasets.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A20r5",
+      "location": "paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly technical)",
+      "reference": "5",
+      "claim": "A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We set out to identify tumor-specific transcripts among the background of RNA from healthy blood cells by focusing our search on genes rarely detected in the plasma of non-cancer individuals.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-021-22444-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-021-22444-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 57063,
+        "url": "https://doi.org/10.1038/s41467-021-22444-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we set out to identify tumorspecific transcripts among the background of rna from healthy blood cells by focusing our search on genes rarely detected in the plasma of noncancer individuals.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A20r6",
+      "location": "paper.md:87 (Results, Determinants of cfRNA profile variation are predominantly technical)",
+      "reference": "6",
+      "claim": "A primary goal of cfRNA-Seq is the discovery of disease-related gene signatures^[1]–[6]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "In this study, we analyze orphan non-coding RNAs (oncRNAs) from serum samples of 1050 individuals diagnosed with non-small cell lung cancer (NSCLC) at various stages, as well as sex-, age-, and BMI-matched controls.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-024-53851-9",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-024-53851-9.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 54102,
+        "url": "https://doi.org/10.1038/s41467-024-53851-9",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "in this study, we analyze orphan noncoding rnas (oncrnas) from serum samples of 1050 individuals diagnosed with nonsmall cell lung cancer (nsclc) at various stages, as well as sex-, age-, and bmimatched controls.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A23r11",
+      "location": "paper.md:107 (Results, Recommendations for cfRNA-Seq studies)",
+      "reference": "11",
+      "claim": "To foster maximum interpretability and reproducibility, we strongly advise that all experimental variables be exhaustively reported according to available standards, as proposed previously^[11],[29]^.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We provide 11 analytical performance metrics for exRNA quantification methods and put forward recommendations for both users and manufacturers of RNA purification methods and blood collection tubes, collectively, essential groundwork for exRNA-based precision medicine applications.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-025-58607-7",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-025-58607-7.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 76308,
+        "url": "https://doi.org/10.1038/s41467-025-58607-7",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we provide 11 analytical performance metrics for exrna quantification methods and put forward recommendations for both users and manufacturers of rna purification methods and blood collection tubes, collectively, essential groundwork for exrnabased precision medicine applications.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A24r41",
+      "location": "paper.md:109 (Results, Recommendations for cfRNA-Seq studies)",
+      "reference": "41",
+      "claim": "To correct for typical low library diversity of WRR methods, affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^, is required.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We demonstrate that the blocking strategy is highly efficient, reproducible, specific, and generally results in better transcriptome coverage and complexity. ... Conclusion Our method does not require modifications of the library preparation procedure apart from simply adding blocking oligonucleotides to the RT reaction and can thus be easily integrated into virtually any RNA sequencing library preparation protocol.",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1186/s12575-023-00193-3",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s12575-023-00193-3.txt",
+        "reason": "The full text is in PubMed Central (PMC9996952), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC9996952",
+          "https://biologicalproceduresonline.biomedcentral.com/counter/pdf/10.1186/s12575-023-00193-3",
+          "https://europepmc.org/articles/PMC9996952",
+          "https://europepmc.org/articles/PMC9996952?pdf=render"
+        ],
+        "characters": 1504,
+        "url": "https://doi.org/10.1186/s12575-023-00193-3",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we demonstrate that the blocking strategy is highly efficient, reproducible, specific, and generally results in better transcriptome coverage and complexity. conclusion our method does not require modifications of the library preparation procedure apart from simply adding blocking oligonucleotides to the rt reaction and can thus be easily integrated into virtually any rna sequencing library preparation protocol.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A25r5",
+      "location": "paper.md:109 (Results, Recommendations for cfRNA-Seq studies)",
+      "reference": "5",
+      "claim": "The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^, is often impractical.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "All downstream analyses relied on the use of “strict RNA reads,” defined as read pairs where at least 1 read overlapped an exon-exon junction (Supplementary Fig.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41467-021-22444-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-021-22444-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 57063,
+        "url": "https://doi.org/10.1038/s41467-021-22444-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "all downstream analyses relied on the use of \"strict rna reads,\" defined as read pairs where at least 1 read overlapped an exonexon junction (supplementary fig.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A25r24",
+      "location": "paper.md:109 (Results, Recommendations for cfRNA-Seq studies)",
+      "reference": "24",
+      "claim": "The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^, is often impractical.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Duplicates in the aligned reads were removed using GATK MarkDuplicates.45 To avoid the impact of potential DNA contamination, only intron-spanning reads were considered for gene expression quantification.36 Intron-spanning reads were defined as a read pair with a CIGAR string in which at least one mate contains ‘N’ in the BAM files.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.xcrm.2023.101281",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.xcrm.2023.101281.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60176,
+        "url": "https://doi.org/10.1016/j.xcrm.2023.101281",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "duplicates in the aligned reads were removed using gatk markduplicates.45 to avoid the impact of potential dna contamination, only intronspanning reads were considered for gene expression quantification.36 intronspanning reads were defined as a read pair with a cigar string in which at least one mate contains 'n' in the bam files.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A26r1",
+      "location": "paper.md:119 (Discussion)",
+      "reference": "1",
+      "claim": "While other studies have highlighted the importance of technical factors^[1],[11],[12]^, ours is the first to systematically investigate this issue at such a comprehensive scale using a controlled, uniform bioinformatics pipeline, leading to several novel findings.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We demonstrate that platelet contamination can substantially confound cfRNA analyses and develop an approach to overcome it.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-025-08834-1",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "ncbi:pmc efetch",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-025-08834-1.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 94562,
+        "url": "https://doi.org/10.1038/s41586-025-08834-1",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we demonstrate that platelet contamination can substantially confound cfrna analyses and develop an approach to overcome it.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A28r33",
+      "location": "paper.md:182 (Methods, Primary and secondary bioinformatics analysis)",
+      "reference": "33",
+      "claim": "All RNA-Seq datasets were processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^ pipeline (version 3.8.1, [Fig. 1D](#fig1)) from raw data (FASTQ files), using STAR^[33]^ as the read mapping software and Salmon^[34]^ to quantify annotated genes.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Results To align our large (>80 billon reads) ENCODE Transcriptome RNA-seq dataset, we developed the Spliced Transcripts Alignment to a Reference (STAR) software based on a previously undescribed RNA-seq alignment algorithm that uses sequential maximum mappable seed search in uncompressed suffix arrays followed by seed clustering and stitching procedure.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/bioinformatics/bts635",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_bioinformatics_bts635.txt",
+        "reason": "The full text is in PubMed Central (PMC3530905), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC3530905",
+          "https://academic.oup.com/bioinformatics/article-pdf/29/1/15/17101697/bts635.pdf",
+          "https://europepmc.org/articles/PMC3530905",
+          "https://europepmc.org/articles/PMC3530905?pdf=render",
+          "https://doi.org/10.1093/bioinformatics/bts635"
+        ],
+        "characters": 1689,
+        "url": "https://doi.org/10.1093/bioinformatics/bts635",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "3.8"
+        ],
+        "found": [],
+        "missing": [
+          "3.8"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "results to align our large (>80 billon reads) encode transcriptome rnaseq dataset, we developed the spliced transcripts alignment to a reference (star) software based on a previously undescribed rnaseq alignment algorithm that uses sequential maximum mappable seed search in uncompressed suffix arrays followed by seed clustering and stitching procedure.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A28r34",
+      "location": "paper.md:182 (Methods, Primary and secondary bioinformatics analysis)",
+      "reference": "34",
+      "claim": "All RNA-Seq datasets were processed using the nf-core/rnaseq^[31]^ Nextflow^[32]^ pipeline (version 3.8.1, [Fig. 1D](#fig1)) from raw data (FASTQ files), using STAR^[33]^ as the read mapping software and Salmon^[34]^ to quantify annotated genes.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "We introduce Salmon, a lightweight method for quantifying transcript abundance from RNA-seq reads.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/nmeth.4197",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_nmeth.4197.txt",
+        "reason": "The full text is in PubMed Central (PMC5600148), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC5600148",
+          "https://europepmc.org/articles/PMC5600148",
+          "https://europepmc.org/articles/PMC5600148?pdf=render"
+        ],
+        "characters": 554,
+        "url": "https://doi.org/10.1038/nmeth.4197",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "3.8"
+        ],
+        "found": [],
+        "missing": [
+          "3.8"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we introduce salmon, a lightweight method for quantifying transcript abundance from rnaseq reads.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A34r39",
+      "location": "paper.md:212 (Methods, Cell type of origin deconvolution)",
+      "reference": "39",
+      "claim": "The nu-SVR deconvolution method, as developed by Vorperian *et al.*^[39]^, was employed to predict the relative cell type contribution in cfRNA.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The resulting basis matrix was used in our nu-SVR deconvolution code, available on GitHub, under the name ‘tsp_v1_basisMatrix.txt’.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41587-021-01188-9",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-021-01188-9.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60944,
+        "url": "https://doi.org/10.1038/s41587-021-01188-9",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "of barcode genes = 3,000-5,000 filter nonhematopoietic genes = false the resulting basis matrix was used in our nusvr deconvolution code, available on github, under the name 'tsp_v1_basismatrix.txt'.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A35r39",
+      "location": "paper.md:212 (Methods, Cell type of origin deconvolution)",
+      "reference": "39",
+      "claim": "We used Tabula Sapiens^[44]^ 1.0, as provided in the Vorperian *et al.* paper, as the cell type basis matrix for nu-SVR.",
+      "priority": "other",
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We used Tabula Sapiens version 1.0 (TSP)12, a multiple-donor whole-body cell atlas spanning 24 tissues and organs, to define a basis matrix whose gene set accurately and simultaneously resolved the distinct cell types in TSP.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41587-021-01188-9",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-021-01188-9.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60944,
+        "url": "https://doi.org/10.1038/s41587-021-01188-9",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "1.0"
+        ],
+        "found": [
+          "1.0"
+        ],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we used tabula sapiens version 1.0 (tsp)12, a multipledonor wholebody cell atlas spanning 24 tissues and organs, to define a basis matrix whose gene set accurately and simultaneously resolved the distinct cell types in tsp.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

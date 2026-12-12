@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "source": "doi:10.1038/s41467-025-58607-7",
+      "claims": [
+        "A3r11"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/retry/doi_10.1038_s41467-025-58607-7.txt",
+      "characters": 76308,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41467-025-58607-7"
+    },
+    {
+      "source": "doi:10.1073/pnas.2001675117",
+      "claims": [
+        "A15r12"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC lists a free full text (often an author manuscript) that its API does not serve; read it at the link below.",
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC7431080",
+        "https://europepmc.org/articles/PMC7431080",
+        "https://europepmc.org/articles/PMC7431080?pdf=render",
+        "https://doi.org/10.1073/pnas.2001675117"
+      ],
+      "url": "https://doi.org/10.1073/pnas.2001675117"
+    }
+  ]
+}

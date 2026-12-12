@@ -1,0 +1,159 @@
+{
+  "merge": [
+    {
+      "keep": "PR-1",
+      "ids": [
+        "RP-1"
+      ]
+    },
+    {
+      "keep": "PR-2",
+      "ids": [
+        "AM-1"
+      ],
+      "detail": "(Results, Determinants of cfRNA profile variation) The methods and critical readers found three related capture datasets from one laboratory. A random study term cannot supply contrasts the design lacks. (EV-3, SK-1) A standardized alignment and quantification pipeline does not make the acquisition conditions comparable."
+    },
+    {
+      "keep": "PR-3",
+      "ids": [
+        "IC-3"
+      ]
+    },
+    {
+      "keep": "PR-4",
+      "ids": [
+        "AM-9"
+      ],
+      "detail": "(Methods, Variance partition analysis) All three readers questioned the interpretation of NG80, FER, FSR and inferred platelets as independent technical causes. Zhu illustrates a biological alternative. (EV-5, SK-4, FP-5) A claim about what determines NG80 needs an analysis with NG80 as the outcome."
+    },
+    {
+      "keep": "PR-5",
+      "ids": [
+        "IC-4"
+      ]
+    },
+    {
+      "keep": "PR-6",
+      "ids": [
+        "IC-5",
+        "AM-15"
+      ],
+      "detail": "(Results, Genomic DNA contamination) The three referees accept Wei as a useful DNA control. Decruyenaere passes on exon coverage despite little splicing. The rule cannot estimate a percentage of DNA in a library. The warnings from Verwilt and Li provide context. (EV-10, SK-6, FP-1) A correlation between FSR and PC2 cannot establish the size of gene-level bias."
+    },
+    {
+      "keep": "PR-7",
+      "ids": [
+        "IC-7"
+      ]
+    },
+    {
+      "keep": "PR-8",
+      "ids": [
+        "IC-6",
+        "AM-4"
+      ],
+      "detail": "(Recommendations and Genomic DNA contamination) All three readers distinguished the complete Flomics workflow from the added digestion. Toden treatment is unknown. Polyadenylated enrichment cannot guarantee DNA exclusion in Reggiardo. (EV-11, SK-8, FP-10, FP-20) The map also links the spin comparison and the general promise of improved replication to this causal inference. Capture lacks an untreated matched group here."
+    },
+    {
+      "keep": "PR-10",
+      "ids": [
+        "IC-10"
+      ]
+    },
+    {
+      "keep": "PR-11",
+      "ids": [
+        "AM-7",
+        "AM-8"
+      ],
+      "detail": "(Results, Library composition) The methods reader and practitioner found that the 21.0% WRR and 48.32% ENCODE examples come from summed TPM. NG80 uses counts. (EV-26, FP-12) The one oligo-dT series may also have cellular RNA. Test the contribution of each noncoding class. Related claims about filtering, depletion and length are addressed separately."
+    },
+    {
+      "keep": "PR-13",
+      "ids": [
+        "IC-8",
+        "RF-10"
+      ],
+      "detail": "(Recommendations, Microbial profiling) The three referees distinguished correlation after filtering from a test of taxonomic assignment. Wood, Lu and Langmead simulate reads at one length, which cannot establish a minimum. (EV-19, SK-13, FP-15) The source reports a simulation at 100 bp. That choice alone cannot calibrate the cutoff."
+    },
+    {
+      "keep": "PR-14",
+      "ids": [
+        "IC-9",
+        "AM-14"
+      ],
+      "detail": "(Results, Microbial enrichment) The three readers found no common denominator for 77.4% human and 50.2% microbial in WRR. A lower human yield can raise the latter. Mixed case status in both batches does not ensure balance. The Chen and Tao precedents leave origin unresolved. (EV-17, SK-11, FP-13, EV-27, EV-24) The comparison cannot establish that degradation or low yield independently increased the amount of contaminating material."
+    },
+    {
+      "keep": "PR-15",
+      "ids": [
+        "IC-11"
+      ]
+    },
+    {
+      "keep": "PR-16",
+      "ids": [
+        "AM-17"
+      ],
+      "detail": "(Results, Cellular origin) The methods reader and practitioner questioned pooling the 69.28% and 56.62% estimates across different target sets. The union of major types need not hold in every sample. (EV-16, FP-17) In Zhu the authors acknowledge a possible biological origin for the platelet signal."
+    },
+    {
+      "keep": "PR-17",
+      "ids": [
+        "IC-14"
+      ]
+    },
+    {
+      "keep": "PR-18",
+      "ids": [
+        "IC-2",
+        "RF-1"
+      ],
+      "detail": "(Methods, Sample collection and Results, Figure 5) All three readers agree with the integrity check. Removing 437 study exclusions and six Wei samples reaches 2,356 before the ENCODE exclusions. A pool including 96 Wei and 100 selected tissues could work. (EV-21, EV-22, SK-16, FP-19) The Sun study also describes serum. Verify the retained specimens from the accession table."
+    },
+    {
+      "keep": "IC-1",
+      "ids": [
+        "PR-19"
+      ]
+    },
+    {
+      "keep": "PR-20",
+      "ids": [
+        "RP-4"
+      ],
+      "detail": "(Methods, Processing and NG80) The practitioner and reporting check found separate descriptions of duplicate processing and quantification. The effect of ERCC spike-ins in Flomics remains unclear. (FP-9, FP-18) Include the actual per-library commands and parameters."
+    },
+    {
+      "keep": "PR-21",
+      "ids": [
+        "RF-4"
+      ]
+    },
+    {
+      "keep": "PR-22",
+      "ids": [
+        "RF-3",
+        "RP-7"
+      ]
+    }
+  ],
+  "update": [
+    {
+      "id": "AM-6",
+      "assessment": "confirmed",
+      "summary": "A bounded gene count need not be easier to interpret than Gini."
+    },
+    {
+      "id": "AM-18",
+      "assessment": "confirmed",
+      "summary": "The study did not compare prevention and correction on a common outcome."
+    },
+    {
+      "id": "AM-19",
+      "assessment": "confirmed",
+      "summary": "Missing site data limit how often confounding can be established.",
+      "action": "Report at least three examples among six datasets with site information and eight of fourteen missing that information. Check Figure 1C before specifying an exact count."
+    }
+  ]
+}

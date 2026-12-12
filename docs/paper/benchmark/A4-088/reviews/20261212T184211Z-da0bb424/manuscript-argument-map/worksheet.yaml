@@ -1,0 +1,176 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node Controlled: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: SamePipeline (Results): "To ensure a standardized analysis of all datasets, we processed all samples with a single, uniform bioinformatics pipeline, nf-core/rnaseq^[31]^ ([Fig. [...]".
+    # quote: applying a uniform bioinformatics pipeline to enable a controlled comparison of experimental workflows
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node Validity: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: BatchMapping (Results): "Notably, a stark divergence was observed even within the same protocol, with the Roskams-Hieter “pilot” and “validation” cohorts showing markedly different [...]"; BatchMix (Results): "both cohorts included non-cancer and cancer phenotypes"; CenterScores (Results): "In particular, the collection center was partially confounded with the phenotype in the Chen (Crámer’s V score = 0.6) and Toden (score = 0.8) studies, and
+    # quote: critical pre-analytical factors are often confounded with patient phenotypes, jeopardizing the validity of biomarker discovery efforts
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, node Guidance: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: AfterAdjustment (Results): "Even after major technical drivers were corrected for, donor phenotypes remained non-separable, while dataset-specific batch effects persisted as the primary [...]"; Balanced (Results): "In contrast, the Moufarrej dataset demonstrated appropriate experimental design by evenly distributing control and disease samples across its two collection [...]"; BatchMapping (Results): "Notably, a stark divergence was observed 
+    # quote: provides evidence-based guidelines to improve experimental design
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # 4 causal claims under one headline claim rest on observation only (major)
+    # Argument map, causal-from-observation, nodes Reproducibility, EBDigestion, SpinEffect, DigestionEffect under Reproducibility ("By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible [...]"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: Reproducibility (Abstract): "By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible [...]"; EBDigestion (Results): "The low gDNA content of EB samples is therefore attributable to the 
+    # quote: By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible cfRNA research
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # A general claim rests on evidence from one system (minor)
+    # Argument map, general-from-one-system, node Preparation: A general claim whose evidence comes from one system (published cfrna studies and flomics). It rests on: Capture (Results): "The majority of datasets consisted of whole-transcriptome libraries, with three studies using exome capture instead."; Digestion (Results): "Moreover, a number of studies did not perform DNase treatment to remove contaminating genomic DNA (gDNA)."; Kits (Results): "While most studies utilized established commercial kits, others employed custom methods."; and 1 more.
+    # quote: Similar variability was also observed in the library preparation protocols
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node MetricAdvantages: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: Evenness (Results): "A higher NG80 value indicates greater LD, reflecting a more even capture of the cfRNA profile without domination by a few highly abundant transcripts.".
+    # quote: NG80 offers important advantages over these measures: it is mathematically bounded and provides a more conceptually intuitive representation of transcriptomic complexity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # 4 causal claims under one headline claim rest on observation only (minor)
+    # Argument map, causal-from-observation, nodes Biotypes, HumanLoss, Deplete, MinimumLength under Benchmark ("Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies"): A causal claim whose evidence all observes, and none manipulates, the factor it names. The claims: Biotypes (Results): "This analysis revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology [...]"; HumanLoss (Results): "In these cases, genuine human fragments are mistakenly removed during the filtering process, whereas longer fragments [...]"; Deplete (Results): "To cor
+    # quote: This analysis revealed that the library’s biotype profile was fundamentally dictated by the BPC methodology, particularly the underlying capture and reverse transcriptase (RT) priming strategy
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-8:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node NoncodingEffect: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: CodingEB (Results): "As expected, EB datasets yielded libraries composed predominantly of protein-coding genes (mRNA, 91.8 +/- 14.7% median fraction +/- SD)"; CodingRatioEB (Results): "As predicted, capture-based datasets exhibited a ratio close to one (1.03 +/- 3.17, median NP80/NG80 +/- SD)."; CodingRatioWRR (Results): "WRR datasets, in contrast, displayed a substantially higher ratio (2.68 +/- 40.90), with the most pronounced increa
+    # quote: These results indicate that the reduced LD in whole-transcriptome datasets is a direct consequence of the overwhelming abundance of specific non-coding RNA subclasses, which are otherwise depleted by EB or WRO-based methods
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-9:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node DiversitySources: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: CaptureDiversity (Results): "All EB enrichment protocols produced consistently diverse libraries (2,571 +/- 656, median NG80 +/- SD), comparable to those from bulk tissue RNA (ENCODE [...]"; CodingEB (Results): "As expected, EB datasets yielded libraries composed predominantly of protein-coding genes (mRNA, 91.8 +/- 14.7% median fraction +/- SD)"; CodingRatioEB (Results): "As predicted, capture-based datasets exhibited a ratio close t
+    # quote: library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library preparation strategy
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # A general claim rests on evidence from one system (minor)
+    # Argument map, general-from-one-system, node BloodCells: A general claim whose evidence comes from one system (gdna-free cfrna datasets). It rests on: BloodFraction (Results): "These six MCTs contributed, on average, 69.28% of the cell-free transcriptome (SD: 12.74%, [Fig. 4A](#fig4) and [Supplementary fig. 5](#supp4)), with [...]".
+    # quote: Across all studies, the cfRNA landscape was dominated by only six major cell types (MCTs, see Methods) (platelets, monocytes, erythrocytes, B cells, macrophages and neutrophils), all of them hematopoietic, consistent with previous findings^[5],[39
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-11:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node Randomization: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: Balanced (Results): "In contrast, the Moufarrej dataset demonstrated appropriate experimental design by evenly distributing control and disease samples across its two collection [...]"; CenterScores (Results): "In particular, the collection center was partially confounded with the phenotype in the Chen (Crámer’s V score = 0.6) and Toden (score = 0.8) studies, and was [...]"; OtherScores (Results): "Other confounding factors included read
+    # quote: When uniform processing is not feasible, experimental design must incorporate randomization of samples across variables of interest to avoid confounding results
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-12:
+    # A strongly worded claim rests on hedged findings (minor)
+    # Argument map, stronger-than-support, node Deplete: Strongly worded, while every claim supporting it is hedged. It rests on: FewSpecies (Discussion): "Using this measure, our analysis reveals that cfRNA libraries are prone to being overwhelmed by a few, likely uninformative RNA species.".
+    # quote: To correct for typical low library diversity of WRR methods, affinity-based depletion of abundant, presumably uninformative genes such as rRNA and srpRNAs, as employed in other studies^[1],[5],[41]^, is required
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, node ReadRemoval: Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: LostTranscripts (Results): "This approach not only leads to a considerable loss of sequence data, but also systematically discards all genuine single-exon genes from downstream analyses.".
+    # quote: The *in-silico* removal of unspliced reads, a strategy previously proposed to mitigate gDNA contamination^[2],[5],[24]^, is often impractical
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-14:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node Susceptibility: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: BatchMapping (Results): "Notably, a stark divergence was observed even within the same protocol, with the Roskams-Hieter “pilot” and “validation” cohorts showing markedly different [...]"; DepthAndMapping (Results): "An initial quality control analysis revealed substantial disparities across all datasets in both sequencing depth ([Supplementary fig. 1A](#supp4)) and the [...]"; EBMapping (Results): "In contrast, EB protocols (Chalasani,
+    # quote: We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to contamination from both human and microbial gDNA
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-15:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node HumanBias: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: DNAReferenceDiversity (Results): "the high LD observed in pure cfDNA libraries (Wei, 16,680 +/- 423)."; FSRAxis (Results): "The second major driver was the gDNA contamination level (measured by FSR, [Fig. 5D](#fig5)), which was strongly correlated with PC2"; HighNG80 (Results): "In contrast, gDNA-contaminated datasets (Block, Sun) displayed high NG80 values (11,545 +/- 5,497 and 4,429 +/- 2,766, respectively)."; and 4 more.
+    # quote: human gDNA contamination of cfRNA creates strong biases in human gene expression quantification
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-16:
+    # A strongly worded claim rests on hedged findings (minor)
+    # Argument map, stronger-than-support, node HumanBias: Strongly worded, while every claim supporting it is hedged. It rests on: Inflation (Results): "This is likely an artifact of uniform genomic sampling from contaminating gDNA, which mimics the high LD observed in pure cfDNA libraries (Wei, 16,680 +/- 423).".
+    # quote: human gDNA contamination of cfRNA creates strong biases in human gene expression quantification
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-17:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, node PlateletBias: A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: BloodFraction (Results): "These six MCTs contributed, on average, 69.28% of the cell-free transcriptome (SD: 12.74%, [Fig. 4A](#fig4) and [Supplementary fig. 5](#supp4)), with [...]"; CellAgreement (Results): "Within datasets, the gene abundance-based PCA also revealed clusters of samples consistent with the groupings observed in the cell type of origin analysis [...]"; CenterClusters (Results): "For instance, distinct sample clusters in 
+    # quote: In addition, we confirm the significant influence of platelet RNA contamination on cell-free transcriptome profiles
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-18:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node Prospective: The claim compares consistent experimental conditions, computational data quality filters, but no evidence under it measured consistent experimental conditions. It rests on: AfterAdjustment (Results): "Even after major technical drivers were corrected for, donor phenotypes remained non-separable, while dataset-specific batch effects persisted as the primary [...]"; FilteredPC (Results): "the first principal component (PC1) accounted for 60.49% of the total variance and primarily separated samples by protocol and laboratory ([Supplementary f
+    # quote: Their influence can be minimized both prospectively, through the use of optimal, consistent experimental conditions, and retrospectively, by applying computational data quality filters (*e.g.* by eliminating gDNA-contaminated samples, or ignoring lowly-expressed genes), though to a much lower extent
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-19:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node Confounding: The paper states this against the claim and does not answer it: MissingCenters (Results): "For example, information about the collection center was not specified in 8 of the 14 datasets, making it impossible to assess its influence in those cases.".
+    # quote: Finally, we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-20:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node ZhuBatch: The paper states this against the claim and does not answer it: ZhuBiology (Results): "we cannot conclusively rule out a genuine biological signal without orthogonal validation.".
+    # quote: the magnitude of this difference in platelet RNA representation raises the strong possibility of a technical batch effect
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-21:
+    # Stated parts do not add up to their stated total (major)
+    # Argument map, arithmetic, node PCAFraction: 'full cohort first two pcs variance' is given as 68.35 %, but its parts 42.89 % + 22.46 % add up to 65.35. It rests on: FirstPC (Results): "42.89% for PC1"; SecondPC (Results): "22.46% for PC2".
+    # quote: PCA revealed that the first two components (PC) captured 68.35% of the total variation
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null

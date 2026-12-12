@@ -1,0 +1,28 @@
+# manuscript-integrity-check
+
+Status: **partial**. Local text and citation checks ran. Neither the plots and supplements nor the analysis inputs were supplied as files. The blind protocol bars inspection of external study code, repositories and live venue pages. The two companion checks document further limits.
+
+- report: [stage-report.2.md](stage-report.2.md)
+- check: [findings.2.json](findings.2.json)
+- check: [checked.2.txt](checked.2.txt)
+- check: [style.2.txt](style.2.txt)
+- check: [scan.json](scan.json)
+- check: [scan.md](scan.md)
+- check: [scan.references.md](scan.references.md)
+- check: [numbers.md](numbers.md)
+- check: [numbers.json](numbers.json)
+- check: [arithmetic.md](arithmetic.md)
+- check: [calibration.md](calibration.md)
+- check: [guard.txt](guard.txt)
+- check: [section-roles.md](section-roles.md)
+- check: [hygiene.json](hygiene.json)
+- check: [hygiene.md](hygiene.md)
+- check: [venue.txt](venue.txt)
+- check: [code-claims.yaml](code-claims.yaml)
+- check: [ledger-recheck.json](ledger-recheck.json)
+- check: [deps.txt](deps.txt)
+- check: [model-check.txt](model-check.txt)
+- other: [items.yaml](items.yaml)
+- check: [findings.3.json](findings.3.json)
+- check: [checked.3.txt](checked.3.txt)
+- other: [answer.txt](answer.txt)

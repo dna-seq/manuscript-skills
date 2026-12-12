@@ -1,0 +1,19 @@
+{
+  "given": "doi:10.3389/fonc.2022.963641",
+  "kind": "doi",
+  "scope": "abstract",
+  "via": "europepmc:abstract",
+  "cache_file": null,
+  "reason": "The full text is in PubMed Central (PMC9793749), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+  "free_urls": [
+    "https://europepmc.org/article/PMC/PMC9793749",
+    "https://www.frontiersin.org/articles/10.3389/fonc.2022.963641/pdf",
+    "https://europepmc.org/articles/PMC9793749",
+    "https://europepmc.org/articles/PMC9793749?pdf=render"
+  ],
+  "characters": 0,
+  "url": null,
+  "aimed_at_ai": [],
+  "hidden_for_ai": [],
+  "reused_from": null
+}

@@ -1,0 +1,487 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C4"
+      ],
+      "location": "Introduction, final paragraph, and Results, Determinants of cfRNA profile variation, Figure 5A–B and G",
+      "quote": "By applying a uniform bioinformatics pipeline specifically tailored for long RNA analysis (such as mRNA and lncRNA), we perform a controlled comparison of protocol performance and quantify the primary sources of variation across datasets.",
+      "concern": "A common computational pipeline cannot separate protocol from laboratory or specimen. The full analysis includes cfDNA as a protocol category and bulk tissues, all three capture studies share a laboratory, and oligo-dT has one study, so these differences could produce the ranking despite the Dataset random effect and the healthy-only check.",
+      "claim": "The abstract calls this a controlled comparison of workflows, and Figure 5G is used to identify broad protocol category as the primary determinant of plasma cfRNA variation.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "First repeat the variance analysis on plasma cfRNA alone, using the exclusions specified for batch correction. Show laboratory-by-protocol counts, estimate contrasts where protocols overlap within laboratories, and check stability when individual laboratories are omitted. Where the design cannot separate effects, describe the observed study workflows and drop the controlled comparison claim. The potential advance is a cross-study regularity in the ordering of variance components.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The comparison is about plasma workflows. Reference analytes and laboratories unique to a protocol can create between-category variance unrelated to the effect of changing that protocol.",
+      "group": "workflow components confounded with study or site"
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Methods, Variance partition analysis, paragraphs 2–4, read with Collection and curation of clinical and experimental metadata and Cell type of origin deconvolution, Figure 5G",
+      "quote": "The analysis was done on the full cohort of 2,356 samples.",
+      "concern": "The model includes platelet contribution and Phenotype, yet deconvolution covers only batches labelled gDNA-free and 66 samples lack inferred phenotypes. The supplied methods do not explain how the fit retained 2,356 libraries, leaving open exclusion of entire protocol groups or coding of missing values in a way that identifies protocol.",
+      "claim": "The reported ordering of protocol, quality metrics and phenotype in Figure 5G comes from a fit to all 2,356 libraries.",
+      "consequence": "reproducibility",
+      "severity": "major",
+      "change_my_mind": "Give the sample counts by dataset before and after model fitting, the coding for unknown phenotypes and the provenance of any platelet estimates outside the deconvolution subset. Compare the model without platelet fraction on all eligible samples to fits with and without that covariate on the same complete cases, or correct the stated model and restrict inference to the fitted cohort.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Whether a whole batch drops out or acquires a common imputed predictor can determine which source of variance ranks first.",
+      "kind": "absence",
+      "looked_in": [
+        "Methods, Collection and curation of clinical and experimental metadata",
+        "Methods, Cell type of origin deconvolution",
+        "Methods, Variance partition analysis",
+        "Results, Figure 5G and accompanying text",
+        "Supplementary Table 1 listed under Additional files, not supplied"
+      ]
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "criterion": [
+        "C5",
+        "C6"
+      ],
+      "location": "Abstract, sentence 4, Results, Figure 5G and filtered PCA, and Methods, Variance partition analysis",
+      "quote": "Our analysis reveals that the donor phenotype typically explains a negligible fraction of the transcriptomic variation, whose main determinants are technical – principally protocol choice, genomic DNA contamination levels and library diversity.",
+      "concern": "One pooled random effect for Phenotype can be small when disease contrasts differ by study, act in opposite directions or involve only a few genes. Figure 5G summarises per-gene fractions for genes passing a cohort-wide prevalence filter, and neither their median nor lack of separation on two principal components estimates the typical within-study disease signal.",
+      "claim": "Donor phenotype typically explains negligible variation and technical effects often mask biological signals.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Specify the phenotype levels fitted. Estimate disease contributions within studies with case–control overlap at the same sites, show the distribution and uncertainty across studies, and distinguish the median per-gene fraction from any variance-weighted total. Alternatively limit the abstract to the small pooled phenotype term for the retained genes and leave the size or masking of within-study signals open.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A claim about what typically happens in a study needs contrasts within informative studies. The simplified labels described for Cramér’s V do not establish the model coding."
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "criterion": [
+        "C4",
+        "C6"
+      ],
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5C, E and G, and Methods, RNA library diversity analysis and Cell type of origin deconvolution",
+      "quote": "Given that library diversity is itself mainly driven by technical variables such as gDNA contamination levels and the library preparation strategy, these findings confirm the dominance of technical factors.",
+      "concern": "NG80 and the expression profiles come from the same sequencing counts, and platelet fraction is inferred from expression. A biological increase in a few abundant cell-specific transcripts can move PC1, lower NG80 and change predicted cell fractions together, so crediting their shared variation to technical noise assumes the conclusion.",
+      "claim": "The association between library diversity and PC1 confirms the predominance of technical effects.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Show how the partition changes when starting with recorded design factors and phenotype, then adding expression-derived summaries. Treat the incremental associations as descriptive unless independent processing contrasts identify their technical component. Narrowing the wording to covariation of expression with diversity and inferred composition would suffice.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The same biological change enters both the proposed technical predictor and the response. A nested model comparison would reveal how much the attribution depends on this choice."
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "criterion": [
+        "C5",
+        "C7"
+      ],
+      "kind": "absence",
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5A, and Abstract, sentence 5",
+      "quote": "Remarkably, the variation observed even within the gDNA-free cfRNA-Seq datasets was larger than that observed across 29 different tissues sampled from 4 individuals in ENCODE samples ([Fig. 5A](#fig5)).",
+      "looked_in": [
+        "Abstract",
+        "Results, Determinants of cfRNA profile variation, including Figure 5A–F legend and the restricted plasma PCA",
+        "Methods, Dimensionality reduction and Variance partition analysis",
+        "Discussion, opening paragraph",
+        "Supplementary Figure 7 cited in the text, PDF not supplied"
+      ],
+      "concern": "No common numerical measure of dispersion or uncertainty accompanies the comparison in the supplied text. Axes fitted to all 2,356 libraries can favour differences between the many plasma studies, and a larger point cloud can span more extreme values than 100 tissue libraries from four donors even at equal dispersion.",
+      "claim": "Even plasma libraries classified as gDNA-free vary more than 29 human tissues, which the abstract attributes to technical noise.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Compare mean squared distances to each group’s own centroid on the same genes in the full transformed space. Report the ratio with uncertainty accounting for repeated tissues per donor and clustering by plasma study, and check comparable depths within protocols. The potentially new effect is greater dispersion in this collection. Even a confirmed difference would leave its cause open. Without that comparison, describe only apparent spread in the pooled projection.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The conclusion concerns total heterogeneity. Ranges on pooled axes and the percentage explained by a separately fitted plasma PC do not measure that quantity."
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C4"
+      ],
+      "location": "Discussion, paragraph 2, Results, Genomic DNA contamination, Figure 3A, and Methods, Primary and secondary bioinformatics analysis",
+      "quote": "We show for the first time on a large scale that human gDNA contamination of cfRNA creates strong biases in human gene expression quantification.",
+      "concern": "Near-zero splicing in the Wei DNA control checks the DNA endpoint, but short fragments or genuine unspliced RNAs can also lower FSR. The authors acknowledge the latter possibility for Decruyenaere, and exonic baits can capture DNA, so the additional FER and strandedness checks still leave DNA content and the magnitude of gene-level error uncalibrated.",
+      "claim": "The interpretation of very low FSR as nearly pure DNA and of passing batches as DNA-free underpins the claim of strong DNA-induced quantification bias.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Test how known RNA profiles change with increasing DNA admixture at matched fragment lengths and selection schemes, using available controls or in silico mixtures where appropriate. Without calibration, label batches by the actual FSR or FER rule, check the main conclusions across cutoffs and describe suspected contamination. The paper credits Verwilt and colleagues with the extracellular DNA concern and Li and colleagues with the risk of biased expression results. The contribution supported here is wider assessment of those risks through proxies.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: An all-DNA control cannot establish how many genuine RNA reads miss junctions or how large a gene-level bias a given proxy value entails.",
+      "prior_work": [
+        {
+          "citation": "Verwilt, et (2020). When DNA gets in the way: A cautionary note for DNA contamination in extracellular RNA-seq studies.",
+          "identifier": "10.1073/pnas.2001675117",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        },
+        {
+          "citation": "Li, Zhang, Wang (2022). Genes expressed at low levels raise false discovery rates in RNA samples contaminated with genomic DNA.",
+          "identifier": "10.1186/s12864-022-08785-1",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        }
+      ]
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C6"
+      ],
+      "location": "Discussion, paragraph 3, Results, Impact of protocol on cfRNA library diversity, Figure 3B–D, and Recommendations, Figure 6",
+      "quote": "To assess the actual biomarker information content of cfRNA samples, we propose NG80 as a straightforward and intuitive metric for evaluating library diversity.",
+      "concern": "NG80 counts how many genes account for most reads, so a library enriched for one highly discriminative transcript could score poorly and the Wei DNA controls score exceptionally well. The NP80/NG80 ratio usefully shows sensitivity to noncoding RNA abundance, but it does not establish that exome capture recovers more useful coding markers or that abundant transcripts are uninformative.",
+      "claim": "NG80 captures actual biomarker information and supports the recommendation of exome capture for coding biomarkers on the basis of superior diversity.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "For coding breadth compare absolute NP80 at a common sequencing budget for shared targets. For biomarker information show recovery of a defined biological contrast. A sufficient text revision would present NG80 as an intuitive way to express how concentrated read counts are, the exome result as target enrichment, and depletion as an option whose diagnostic benefit remains untested.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: Diversity of reads across all genes and information about disease among coding targets can move in opposite directions."
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C4"
+      ],
+      "location": "Results, Recommendations for cfRNA-Seq studies, paragraph citing Figure 6, Genomic DNA contamination, and Methods, Flomics cfRNA-Seq library preparation",
+      "quote": "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols.",
+      "concern": "The two enzymes in the Flomics workflow come bundled with its extraction kit, handling and library preparation. The comparison of whole workflows does not isolate a second digestion, and even the proposed common DNase exposure of the three capture studies is inferred for Toden.",
+      "claim": "DNase treatment determines DNA-free status and double treatment produces the most consistent high-quality libraries outside exome capture.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "For an incremental benefit, compare one and two digestions with the same workflow and input material. Otherwise report the complete Flomics workflow’s observed performance, retain Toden as unknown and describe a second digestion as a hypothesis. Give each recommendation its own paragraph. The data support coding enrichment by capture, while the necessity of depletion and benefit of a second digestion remain untested here.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: Only a contrast that varies digestion separately can identify its incremental effect. No new experiment is needed to describe the bundled workflow.",
+      "group": "workflow components confounded with study or site"
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Figure 6 legend and Results, Genomic DNA contamination, final paragraph",
+      "quote": "High-quality libraries are defined as those exhibiting an NG80 of more than 1,000 and an FSR greater than 20% or an FER of more than 75%.",
+      "concern": "Under one reading an FER above 75% suffices even with NG80 below 1,000, whereas under the other every library must clear the diversity cutoff. This distinction matters for comparisons with exome capture, which selects exonic fragments, and the earlier rule uses batch medians and a different FSR threshold.",
+      "claim": "The fraction of high-quality libraries in each dataset underpins the relative performance recommendations in Figure 6.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "State the exact parenthesised rule used in the code, distinguish this sample-level screen from the 10% batch FSR rule and give passing counts over denominators. A worked case with high FER and low NG80 would settle which samples qualify.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "criterion": [
+        "C4",
+        "C6"
+      ],
+      "location": "Results, The cellular origin of cfRNA, paragraph discussing Figure 4B and Supplementary Figure 6D, and Figure 1C comparison",
+      "quote": "Similarly, differences in centrifugation protocols (double vs single centrifugation) between the two Moufarrej collection sites led to a significant disparity in the contribution of platelet-derived RNA ([Supplementary Fig. 6D](#supp4)).",
+      "concern": "The reported contrast is between two sites, so any other site-specific difference in collection or donor mix could move the inferred platelet fraction. A Cramér’s V of zero with phenotype does not separate centrifugation from site, and deconvolution alone cannot establish platelet contamination.",
+      "claim": "Pre-analytical handling drives the cellular origin pattern, specifically that an additional spin caused the Moufarrej platelet difference.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Show a within-site centrifugation comparison if available. Otherwise report a difference in predicted platelet RNA between sites using different protocols and describe the centrifugation explanation as a hypothesis. The extension is wider scope across datasets. The manuscript attributes hematopoietic predominance to Larson and colleagues and Vorperian and colleagues, and the platelet–centrifugation link to Nesselbush and colleagues.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: A site comparison cannot identify the effect of one processing step when its settings travel with the site.",
+      "prior_work": [
+        {
+          "citation": "Larson, et (2021). A comprehensive characterization of the cell-free transcriptome reveals tissue- and subtype-specific biomarkers for cancer detection.",
+          "identifier": "10.1038/s41467-021-22444-1",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        },
+        {
+          "citation": "Vorperian, Moufarrej, Quake (2022). Cell types of origin of the cell-free transcriptome.",
+          "identifier": "10.1038/s41587-021-01188-9",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        },
+        {
+          "citation": "Nesselbush, et (2025). An ultrasensitive method for detection of cell-free RNA.",
+          "identifier": "10.1038/s41586-025-08834-1",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        }
+      ],
+      "group": "workflow components confounded with study or site"
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "criterion": [
+        "C4",
+        "C6"
+      ],
+      "location": "Discussion, paragraph 2, Results, Figure 2B and Roskams-Hieter comparison, Methods, Taxonomic distribution analysis",
+      "quote": "We demonstrate that the low concentration and highly degraded nature of cfRNA makes it particularly susceptible to contamination from both human and microbial gDNA.",
+      "concern": "Kraken2 assigns a taxon to a sequence but cannot tell whether that sequence entered the library as microbial DNA, microbial RNA or a reagent contaminant. The authors’ own hypothesis of reduced endogenous RNA in the pilot batch could increase the microbial fraction without any additional microbial input, even if both batches contain cancer and control samples.",
+      "claim": "The study demonstrates susceptibility to microbial genomic DNA contamination and interprets batch differences as strong evidence of processing contamination.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Report the relative abundance of reads assigned to microbial taxa and leave the molecule and source unresolved. If retaining a DNA contamination mechanism, separate DNA from RNA and process background from donor material using evidence such as matched nuclease controls and extraction blanks. The additional observation is batch variability in microbial assignments. The paper already attributes microbial findings to the Chen and Tao studies.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: Taxonomic origin, nucleic acid type and the route into a tube are distinct properties. The descriptive result needs no new data.",
+      "prior_work": [
+        {
+          "citation": "Chen, et (2022). Cancer type classification using plasma cell-free RNAs derived from human and microbes.",
+          "identifier": "10.7554/eLife.75181",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        },
+        {
+          "citation": "Tao, et (2023). Cell-free multi-omics analysis reveals potential biomarkers in gastrointestinal cancer patients’ blood.",
+          "identifier": "10.1016/j.xcrm.2023.101281",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        }
+      ]
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C6"
+      ],
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5F and Supplementary Figure 8A–B, and Methods, Microbial reads cross-mapping analysis",
+      "quote": "We found that the correlation between these ‘human-only’ and ‘unfiltered’ gene abundances is both high (median r=0.96 across all samples, [Supplementary fig. 8A](#supp4)), and largely independent of the non-human read fraction ([Supplementary fig. 8B](#supp4)), confirming that microbial sequences do not skew human gene quantification.",
+      "concern": "A within-library correlation across log counts can remain high despite large changes in a small set of genes or systematic losses across abundant genes. Reads misclassified as human would persist in both quantifications, so the paired filter comparison has no independent reference for false human alignments.",
+      "claim": "Microbial sequences do not cross-map sufficiently to bias human gene quantification, even in samples with short fragments.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Report per-gene changes after filtering by microbial fraction and length, and state what happened to unclassified reads. To claim accuracy, challenge the workflow with known non-human reads mixed into a fixed human background. Alternatively report the paired sensitivity analysis as the contribution, retaining the median correlation of 0.61 below 100 bp and leaving the cause of the drop open.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The paired perturbation measures sensitivity to one classifier. A known-origin challenge is necessary only to make a statement about errors both analyses can share."
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C6"
+      ],
+      "location": "Results, Recommendations for cfRNA-Seq studies, last paragraph, and Methods, Microbial reads cross-mapping analysis",
+      "quote": "Finally, while we find that human gene quantification is generally robust against microbial sequence interference regardless of fragment length, we identify an effective sequencing fragment length (EFL) of at least 100 bp as a requirement for cfRNA-Seq studies involving phylogenetic profiling.",
+      "concern": "The test splits libraries at a mean effective length of 100 bp and measures agreement in human counts after filtering, without measuring correct microbial calls. Short fragments also characterise the custom protocols, so a protocol difference could explain the group contrast even in the absence of a length threshold.",
+      "claim": "At least 100 bp is required for accurate phylogenetic profiling and suffices for reliable taxonomic assignment.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "For a minimum-length claim, show taxonomic sensitivity and false assignments against known-origin sequences over a range of lengths around 100 bp while holding composition and processing fixed. Otherwise call 100 bp the grouping used for this analysis and describe the observed difference in human-count stability. The length dependence discussed with reference to Wood, Lu and Langmead is background, and the proposed new minimum remains untested.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: A difference across a chosen cut point in one outcome cannot locate a threshold in a different outcome.",
+      "prior_work": [
+        {
+          "citation": "Wood, Lu, Langmead (2019). Improved metagenomic analysis with Kraken 2.",
+          "identifier": "10.1186/s13059-019-1891-0",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        }
+      ]
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Discussion, penultimate paragraph, and Methods, Batch effect correction by linear modeling",
+      "quote": "Consequently, while the systematic evaluation of more advanced batch-correction methods remains a vital future perspective, these results suggest that experimental standardization is the only reliable path to robust cfRNA biomarker discovery.",
+      "concern": "I would quote this sentence in a rejection letter because it rules out alternatives the authors explicitly leave for future work. A regression that retains disease status while adjusting for NG80 and FSR can leave the leading PCs dominated by study even when a smaller disease-specific signal is reproducible.",
+      "claim": "Experimental standardization is the only reliable path to robust biomarker discovery.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Say that adjusting for NG80 and FSR did not restore visible phenotype grouping on the leading components and that preventing confounding at collection is prudent. Leave the comparative reliability of correction methods and biomarker reproducibility open. No new method benchmark is needed for that conclusion.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "criterion": "C1",
+      "location": "Discussion, first two paragraphs, read with Introduction, final two paragraphs, and Recommendations, first paragraph",
+      "quote": "While other studies have highlighted the importance of technical factors^[1],[11],[12]^, ours is the first to systematically investigate this issue at such a comprehensive scale using a controlled, uniform bioinformatics pipeline, leading to several novel findings.",
+      "concern": "The phrases “at such a comprehensive scale” and “on a large scale” supply no boundary for either priority claim. The manuscript itself credits exRNAQC with evaluating pre-analytical choices, Van and colleagues with documenting reporting gaps and Verwilt and colleagues with the DNA problem, leaving priority for this particular combination of scale and comparisons unverified.",
+      "claim": "The study is the first systematic assessment at this scale and the first large-scale demonstration of gDNA bias.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Describe the contribution as a synthesis across 15 published studies plus Flomics under common long-RNA processing. On the paper’s account, technical sensitivity, reporting gaps and DNA interference are established. The extension is the joint comparison of phenotype imbalance, sequence composition, diversity and expression across workflows. Define the scale and distinguish the specific findings from earlier evaluations or remove both priority claims. Priority for the synthesis remains open.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "prior_work": [
+        {
+          "citation": "exRNAQC Consortium (2025). Blood collection tube and RNA purification method recommendations for extracellular RNA transcriptome profiling.",
+          "identifier": "10.1038/s41467-025-58607-7",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        },
+        {
+          "citation": "Van, et (2024). Subpar reporting of pre-analytical variables in RNA-focused blood plasma studies.",
+          "identifier": "10.1002/1878-0261.13647",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        },
+        {
+          "citation": "Verwilt, et (2020). When DNA gets in the way: A cautionary note for DNA contamination in extracellular RNA-seq studies.",
+          "identifier": "10.1073/pnas.2001675117",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external resolution)"
+        }
+      ]
+    },
+    {
+      "id": "SK-16",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Methods, Dataset and sample inclusion criteria, and Introduction, final paragraph",
+      "quote": "The 15 selected studies comprised a total of 2,747 samples after replicate merging, plus 52 internal Flomics samples, bringing the total to 2,799.",
+      "concern": "The listed exclusions for the cfRNA studies total 437, leaving 2,362 from the stated 2,799, whereas the introduction reports 2,166 cfRNA libraries before adding 90 Wei and 100 ENCODE controls. Subtracting the six Wei exclusions yields exactly 2,356, which suggests reference samples may already be in the starting count despite its description.",
+      "claim": "The benchmark contains 2,166 cfRNA samples from the specified sources and a separate set of 190 references.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "change_my_mind": "Reconcile the starting and retained numbers by source after merging, explicitly separating Wei, ENCODE, Ibarra serum and buffy coat from plasma cfRNA. A cross-reference to the corresponding rows and specimen labels in Supplementary Table 1 would suffice if it supplies that reconciliation.",
+      "route": "author-required",
+      "cost": "text"
+    },
+    {
+      "id": "SK-17",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Results, Determinants of cfRNA profile variation, Figure 5A",
+      "quote": "PCA revealed that the first two components (PC) captured 68.35% of the total variation (42.89% for PC1 and 22.46% for PC2, [Fig. 5A](#fig5)).",
+      "concern": "The two reported components sum to 65.35%, three percentage points below the stated 68.35%. The difference exceeds rounding error and leaves the amount of variance displayed in the main comparison uncertain.",
+      "claim": "The two axes used to compare studies and tissues capture 68.35% of total variation.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Check both axis percentages and the total against the same pooled PCA output and correct the inconsistent value. If both component percentages stand, report 65.35%.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-18",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Results, Impact of protocol on cfRNA library diversity, Supplementary Figure 4B citation, and Methods, RNA library diversity analysis",
+      "quote": "Across the analyzed datasets, NG80 exhibited a strong relationship with established metrics of diversity and inequality such as Shannon entropy (*R*=0.73, [Supplementary fig. 4A](#supp4)) and Gini index (*R*=-1, [Supplementary fig. 4B](#supp4)).",
+      "concern": "The reported perfect inverse association is surprising because counts of (81, 10, 9) and (99, 1, 0), for example, both give NG80 of one and different Gini values. Methods specifies separate calculations on the same matrix, but the supplied text leaves open rounding of a strong association driven largely by differences between studies.",
+      "claim": "Concordance with Gini supports the interpretation of NG80 as a diversity measure across workflows.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Give the correlation type, unit and unrounded value, and check the paired sample values within protocols, including libraries tied on NG80. If rounding accounts for the result, describe a strong inverse association. The useful contribution of NG80 is a reframing of read concentration in numbers of genes.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The metrics use different parts of the count distribution. A near-perfect pooled association need not make their within-protocol rankings interchangeable."
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Introduction, penultimate and final paragraphs",
+      "quote": "This has contributed to a lack of standardization, hindering the reproducibility and comparability of findings across different laboratories. Adding to this challenge, studies often employ varied and non-standard bioinformatics analysis pipelines, which further complicates direct cross-study comparison. Ultimately, this slows the validation of promising cfRNA biomarkers for clinical application, underscoring the urgent need to assess and standardize these workflows.",
+      "note": "By the end of the introduction the reader knows who faces the problem, what breaks when laboratories compare results and what a common long-RNA analysis can contribute. The title fits a cross-study assessment. The case for the work stands without a priority claim."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Primary and secondary bioinformatics analysis",
+      "quote": "We used genome assembly version GRCh38 coupled with the GENCODE v39 annotation^[42]^. We incorporated the synthetic SIRV-set 3 spike-in transcripts (including the ERCC mix) to both the reference genome and annotation.",
+      "note": "The common GRCh38 and GENCODE v39 reference, matching spike-in annotation and common STAR settings address a concrete alternative explanation for cross-study differences, namely remapping each study to a different assembly or annotation."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Replicate merging",
+      "quote": "Specifically, the “Isolate” column from the provided SRA metadata was used to identify replicates and merge their FASTQs into a single sample-specific FASTQ.",
+      "note": "Merging the identified Chalasani and Toden technical runs avoids counting those runs as separate samples. This is a useful identity check at the metadata level. No independent sequence-based check for donor swaps is described in the supplied text."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Confounding pre-analytical factors, Figure 1C",
+      "quote": "In particular, the collection center was partially confounded with the phenotype in the Chen (Crámer’s V score = 0.6) and Toden (score = 0.8) studies, and was completely confounded in the Reggiardo study (score = 1.0), where pancreatic cancer and healthy samples originated from two different providers.",
+      "note": "The Reggiardo example identifies a real design limitation directly from metadata. Disease and provider cannot be distinguished there, regardless of which expression model is used. The balanced Moufarrej example and the explicit account of missing centre data give this comparison useful context."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Determinants of cfRNA profile variation, healthy-control analysis citing Supplementary Figure 7B",
+      "quote": "A targeted sub-analysis restricted to healthy controls (N=979) demonstrated that samples clustered consistently by laboratory and protocol",
+      "note": "Restricting to healthy controls addresses the possibility that clustering arises solely from different diagnostic categories across studies. The reported persistence of clustering supports a study association even with a narrower range of diagnoses."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Genomic DNA contamination, Figure 3A",
+      "quote": "As expected, cfDNA samples from the Wei study consistently exhibited near-zero FSR (0.08 +/- 0.01%, median +/- SD)",
+      "note": "A DNA-only reference gives a valuable empirical check on how often the pipeline calls splicing in a library expected to contain almost none. The authors also report the discordant exon and splice measures for Decruyenaere."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Impact of protocol on cfRNA library diversity, Figure 3D",
+      "quote": "We then computed the ratio of NP80 to the overall LD (NG80) for each sample in gDNA-free datasets ([Fig. 3D](#fig3)).",
+      "note": "Recalculating diversity within the coding portion of each library directly tests how much the all-gene measure depends on dominant noncoding species. This is a useful comparison for readers deciding what RNA fraction they wish to study."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, The cellular origin of cfRNA, Zhu comparison",
+      "quote": "While the magnitude of this difference in platelet RNA representation raises the strong possibility of a technical batch effect, we cannot conclusively rule out a genuine biological signal without orthogonal validation.",
+      "note": "The authors keep both donor biology and processing differences in play despite the striking predicted platelet contrast. This is an appropriate interpretation of an observational deconvolution result."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Microbial reads cross-mapping analysis",
+      "quote": "These “human-only” BAM files were subsequently used to re-quantify genes using nf-core/rnaseq using the same parameters as for the “unfiltered” BAM files obtained previously.",
+      "note": "Paired re-quantification with fixed settings isolates the effect of applying the taxonomic filter to each library. Reporting the marked drop in agreement for short fragments makes the limits of that procedure visible."
+    }
+  ],
+  "report": {
+    "seat": "skeptic",
+    "summary": "The authors reprocess sequencing data from 15 published studies and their Flomics cohort to ask how technical choices shape plasma cell-free RNA profiles. Their strongest contribution is a cross-study synthesis that documents how library composition varies and pinpoints cases where disease status and collection site cannot be separated. The claim that protocol dominates while donor phenotype generally contributes little rests on a pooled model whose sample membership is unclear and whose protocol categories also distinguish laboratories and specimen types. A comparison restricted to plasma, with disease contrasts estimated within informative studies, would show how much of that conclusion survives. Several practical recommendations could stand as observations about the workflows tested if the authors distinguish quality indicators from demonstrated effects on biomarker recovery.",
+    "recommendations": [
+      {
+        "venue": "eLife",
+        "recommendation": "major-revision",
+        "reason": "The variance analysis needs a reproducible cohort definition and comparisons that separate study composition from protocol and phenotype effects. Reanalysis of the existing libraries and narrower claims about tissue dispersion, contamination, biomarker information and taxonomic accuracy could preserve a useful Research Article.",
+        "rests_on": [
+          "SK-1",
+          "SK-2",
+          "SK-3",
+          "SK-4",
+          "SK-5",
+          "SK-6",
+          "SK-7",
+          "SK-8",
+          "SK-12",
+          "SK-13",
+          "SK-14"
+        ],
+        "fit": "The cross-study genomics and bioinformatics question fits the stated scope. This recommendation concerns the evidence for the conclusions, with no additional journal-specific validation requirement."
+      }
+    ]
+  }
+}

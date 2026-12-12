@@ -1,0 +1,7 @@
+12 10.1073/pnas.2001675117 {'date-parts': [[2020, 8, 11]]} 
+32 10.1038/nbt.3820 {'date-parts': [[2017, 4, 11]]} 
+23 10.1093/nsr/nwae022 {'date-parts': [[2024, 1, 13]]} Abstract 
+                   Cell-free RNA (cfRNA) allows assessment of health, status, and phenotype of a variety of human organs and is a potential biomarker to non-invasively diagnose numerous dise
+24 10.1016/j.xcrm.2023.101281 None 
+26 10.1038/s41467-023-44461-y {'date-parts': [[2024, 1, 2]]} Abstract 
+                   Cell-free RNAs (cfRNAs) offer an opportunity to detect diseases from a transcriptomic perspective, however, existing techniques have fallen short in generating a comprehen

@@ -1,0 +1,47 @@
+# Sources read for the claims
+
+- **doi:10.1038/s41586-025-08834-1** (A1r1, A17r1, A19r1, A20r1, A24r1, A26r1): abstract, 1687 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-025-08834-1.txt`
+- **doi:10.7554/eLife.75181** (A1r2, A2r2, A6r2, A14r2, A20r2, A25r2): full text, 77516 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7554_eLife.75181.txt`
+- **doi:10.1038/s41698-022-00270-y** (A1r3, A2r3, A6r3, A11r3, A20r3): full text, 39676 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41698-022-00270-y.txt`
+- **doi:10.7150/thno.48206** (A1r4, A2r4, A6r4, A20r4): abstract, 2244 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7150_thno.48206.txt`
+- **doi:10.1038/s41467-021-22444-1** (A1r5, A18r5, A20r5, A24r5, A25r5): full text, 57063 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-021-22444-1.txt`
+- **doi:10.1038/s41467-024-53851-9** (A1r6, A20r6): full text, 54102 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-024-53851-9.txt`
+- **doi:10.3389/fonc.2022.963641** (A2r7, A6r7): abstract, 2417 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2022.963641.txt`
+- **doi:10.3389/fonc.2023.1221471** (A2r8, A6r8): abstract, 2599 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2023.1221471.txt`
+- **doi:10.1126/science.aar3819** (A2r9, A6r9): abstract, 1029 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_science.aar3819.txt`
+- **doi:10.3389/fped.2020.605219** (A2r10): abstract, 739 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fped.2020.605219.txt`
+- **doi:10.1038/s41467-025-58607-7** (A3r11, A4r11, A17r11, A22r11, A23r11, A26r11): no text. Reading doi:10.1038/s41467-025-58607-7 took more than its 25 seconds of its own requests (it stopped after 48 s, 23 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.
+- **doi:10.1073/pnas.2001675117** (A4r12, A15r12, A26r12): no text. Reading doi:10.1073/pnas.2001675117 took more than its 25 seconds of its own requests (it stopped after 168 s, 143 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget. Free pages: https://europepmc.org/article/PMC/PMC7431080, https://europepmc.org/articles/PMC7431080, https://europepmc.org/articles/PMC7431080?pdf=render, https://doi.org/10.1073/pnas.2001675117.
+- **doi:10.1186/s40364-022-00409-w** (A4r13): abstract, 1118 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s40364-022-00409-w.txt`
+- **doi:10.1016/j.cell.2019.03.024** (A5r14): abstract, 1257 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.cell.2019.03.024.txt`
+- **doi:10.1373/clinchem.2019.303271** (A5r15): abstract, 2054 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1373_clinchem.2019.303271.txt`
+- **doi:10.1038/srep19529** (A5r16): full text, 53598 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_srep19529.txt`
+- **doi:10.1038/srep09430** (A5r17): full text, 27416 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_srep09430.txt`
+- **doi:10.1152/ajpgi.00397.2020** (A6r18): abstract, 2068 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1152_ajpgi.00397.2020.txt`
+- **doi:10.15252/embj.2019101695** (A6r19): abstract, 1445 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.15252_embj.2019101695.txt`
+- **doi:10.1038/s41467-019-14253-4** (A6r20): full text, 51102 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-019-14253-4.txt`
+- **doi:10.1038/s41586-022-04410-z** (A6r21): abstract, 1368 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-022-04410-z.txt`
+- **doi:10.1038/s41551-023-01081-7** (A6r22): full text, 36504 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41551-023-01081-7.txt`
+- **doi:10.1093/nsr/nwae022** (A6r23): full text, 40258 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_nsr_nwae022.txt`
+- **doi:10.1016/j.xcrm.2023.101281** (A6r24, A14r24, A25r24): full text, 60176 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.xcrm.2023.101281.txt`
+- **doi:10.1126/sciadv.abb1654** (A6r25): abstract, 1182 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_sciadv.abb1654.txt`
+- **doi:10.1038/s41467-023-44461-y** (A6r26): abstract, 1179 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-023-44461-y.txt`
+- **doi:10.1016/j.cell.2023.02.018** (A6r27): abstract, 1239 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.cell.2023.02.018.txt`
+- **doi:10.1002/1878-0261.12757** (A6r28): full text, 32103 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1002_1878-0261.12757.txt`
+- **doi:10.1002/1878-0261.13647** (A7r29, A23r29): abstract, 1331 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1002_1878-0261.13647.txt`
+- **doi:10.1038/nbt.2282** (A8r30): full text, 45414 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_nbt.2282.txt`
+- **doi:10.5281/zenodo.14537300** (A9r31, A28r31): no text. Europe PMC does not index this work, so no legal open-access copy was found.
+- **doi:10.1038/nbt.3820** (A10r32, A28r32): no text. There is no open-access full text and no abstract; the work is paywalled or not deposited.
+- **doi:10.1093/bioinformatics/bts635** (A10r33, A28r33): abstract, 1689 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_bioinformatics_bts635.txt`
+- **doi:10.1038/nmeth.4197** (A10r34, A28r34, A33r34): abstract, 554 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_nmeth.4197.txt`
+- **doi:10.1186/s13059-019-1891-0** (A12r35, A13r35, A31r35): full text, 58874 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s13059-019-1891-0.txt`
+- **doi:10.1038/s41587-025-02731-8** (A14r36): abstract, 595 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-025-02731-8.txt`
+- **doi:10.1186/s12864-022-08785-1** (A16r37): abstract, 1323 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s12864-022-08785-1.txt`
+- **doi:10.3390/diagnostics11071160** (A16r38): full text, 25382 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3390_diagnostics11071160.txt`
+- **doi:10.1038/s41587-021-01188-9** (A18r39, A27r39, A34r39): abstract, 511 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-021-01188-9.txt`
+- **doi:10.1186/s12859-016-1323-z** (A21r40): full text, 41631 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s12859-016-1323-z.txt`
+- **doi:10.1186/s12575-023-00193-3** (A24r41): abstract, 1504 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s12575-023-00193-3.txt`
+- **doi:10.1093/nar/gkae1078** (A29r42, A32r42): abstract, 1363 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_nar_gkae1078.txt`
+- **doi:10.1093/bioinformatics/bts356** (A30r43): abstract, 1264 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_bioinformatics_bts356.txt`
+- **doi:10.1126/science.abl4896** (A35r44): abstract, 935 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_science.abl4896.txt`
+

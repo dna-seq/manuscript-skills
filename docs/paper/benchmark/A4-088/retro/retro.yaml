@@ -1,0 +1,332 @@
+summary: >-
+  The 0.88.0 rerun of A4 in Codex: integrity check (with its reference and reporting substages), the default panel
+  (evidence-statistics, skeptic, practitioner), the defender, the mapper and the map's second reader as seven fresh
+  Codex sessions, and `runs.py validate --final` passed in 37 minutes (15 for 0.86.0). The 0.86.0 defects it was built
+  to fix held: the Part 2 items went in through `adjudicate --items`, `check_findings --adjudicated` passed 65 of 65,
+  and the Chen centre point reached the ranked list. What hurt most: adjudication narrowed 42 partly answered concerns
+  to the defender's open part as drafted, which dropped a sound referee point (the quality rule penalising the
+  random-primed protocols the paper itself recommends) and the single oligo-dT study; the new asks check read neither
+  an item's options nor cited authors as context, so the agent rewrote Part 2 three times with scripts of its own; the
+  rendered report repeated each decision's action in its options; and the agent wrote ten helper scripts, for passages,
+  publication dates, seat command audits, map cross-references and cross-stage merges.
+defects:
+  - id: R1
+    kind: misleading-instruction
+    cost: wrong result
+    owner: manuscript-peer-review
+    known: "new; the concern-side twin of the asks kept since 0.88.0 (A3-086 R1, A4-086 R1)"
+    instruction: {file: skills/manuscript-peer-review/references/adjudication.md, quote: "Narrow it to the part the defence left open"}
+    what: >-
+      42 of 65 concerns came back partly answered, and `adjudicate --draft-decisions` offered each defender's open part
+      as the narrowed concern; the agent kept them as drafted, as the text says. Where the defender's answering quote
+      was the other side of the tension the concern named, the narrowing dropped the point itself: two referees said
+      the whole-library NG80 rule penalises random-primed libraries (EV-12, FP-8), and the defender answered with the
+      paper's own recommendation of those protocols for exploratory work, so both concerns were cut to a depth-matched
+      coding comparison and the referee's point (R1.4b, judged sound) reached no report or finding. EV-3 and SK-1 lost
+      "oligo-dT has one study" the same way. Nothing listed what a narrowing removed: `asks_left_out` reads asks only.
+    evidence:
+      - {quote: "Whole-library NG80 penalizes random-primed libraries for capturing abundant noncoding molecules that EB excludes by design.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/findings.adjudicated.json}
+      - {quote: "The quality rule rewards removing abundant noncoding transcripts even if exactly the same coding fragments are recovered.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/findings.adjudicated.json}
+      - {quote: "For such purposes, whole-transcriptome random-primed (WRR) protocols are more suitable.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/defender/defence.json}
+      - {quote: "and oligo-dT has one study", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/findings.adjudicated.json}
+    fix: >-
+      The text says a narrowed concern keeps every point the answering text does not answer, and that a passage stating
+      the claim the concern finds contradicted (a recommendation the rule works against, a limitation the Abstract
+      ignores, a threshold the Methods apply differently) answers nothing; the defender's brief says the same.
+      `adjudicate` lists `narrowed_away`: each specific of a member's `original_concern` (as `named_terms` reads asks,
+      plus its subject nouns) that neither the narrowed concern nor the defence quote holds, for the adjudicator to
+      restore or to say why it was answered. Test it with concerns from several fields where the answering quote is
+      the conflicting statement.
+  - id: R2
+    kind: failed
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    known: new
+    what: >-
+      `asks_left_out` looks for a member's specifics in an item's summary, detail, action and quote, never in its
+      options. After the agent shortened each decision's action and kept the details in the options, six asks were
+      listed as dropped although their words were in the options; the agent moved the words back into the short actions
+      and details with a script (condense.py) and ran adjudicate again.
+    evidence:
+      - G9
+      - G10
+      - G21
+      - G37
+      - {quote: "workspaces.py checks action but ignores options even when the words are there.", file: docs/paper/benchmark/A4-088/run-log.md}
+      - {quote: "# The panel asks checker looks only in detail and action.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/condense.py}
+      - {quote: "(\"summary\", \"detail\", \"action\", \"quote\")", file: skills/manuscript-peer-review/scripts/workspaces.py}
+    fix: >-
+      Read an item's `options` (and `owner` hand-off text) with its summary, detail and action; a test item whose
+      specific sits only in option 2 passes.
+  - id: R3
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    known: "known class (A3-088 R4: compounds read as specifics), recurs and widens to cited authors and DOIs"
+    what: >-
+      The first `--items` pass listed 15 asks as left out. Several named only the cited works a seat gave as context
+      for its ask (Verwilt, Li; Wood, Lu, Langmead; Larson, Vorperian, Nesselbush; a DOI), others compounds again
+      (long-RNA, DNA-specific, 35-mer). The agent wrote refine.py to paste the names into the items' options and
+      details, which then needed the condensing of R2.
+    evidence:
+      - G24
+      - G36
+      - {quote: "its own ask names Verwilt, Li, which the item does not", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/grouped.txt}
+      - {quote: "its own ask names 1038/s41467-025-58157-y, Moufarrej", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/grouped.txt}
+      - {quote: "The first items pass flagged 15 missing named specifics, including source names used for context", file: docs/paper/benchmark/A4-088/run-log.md}
+    fix: >-
+      Author surnames (a run of capitalised names before "and colleagues", "et al.", a year or a citation, or names in
+      the paper's reference list) and DOIs or URLs are context, listed apart as "named for context" and never as a
+      dropped ask; with A3-088 R4's compound rule. Test on asks from several fields that cite their sources.
+  - id: R4
+    kind: misleading-instruction
+    cost: time
+    owner: manuscript-peer-review
+    known: new
+    instruction: {file: skills/manuscript-peer-review/references/output-format.md, quote: "`decision: true`; `action` names both, the narrower claim first"}
+    what: >-
+      The table tells a decision's `action` to name both ways forward, and `stage_findings.py` prints the action and
+      then each option as a numbered line, followed by "This choice is yours." The agent built each action as "option 1.
+      Alternatively, option 2" (refine.py), and Part 2 repeated every alternative twice; it then shortened 16 actions
+      by script (condense.py), which set off R2.
+    evidence:
+      - G21
+      - G37
+      - {quote: "The generated report repeats decision actions verbatim in numbered options and appends a stock sentence.", file: docs/paper/benchmark/A4-088/run-log.md}
+      - {quote: "f['action']=x+' Alternatively, '+y[0].lower()+y[1:]", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/refine.py}
+    fix: >-
+      With `options`, the action is one short sentence naming the choice ("Narrow the claim or repeat the analysis in
+      plasma"), and the options carry each way whole; output-format.md says so, and `stage_findings.py check` warns on
+      an action that holds an option word for word.
+  - id: R5
+    kind: other
+    cost: confusion
+    owner: skills/manuscript-dashboard/scripts/stage_findings.py
+    known: new
+    what: >-
+      The rendered report doubles the stop after a quote that ends a sentence ("... original study.”.", four times in
+      the final reports) and leaves the item's `section` out of the line, so the agent added a location guide to the
+      reporting report by hand and, in the peer review, pasted each section into the detail by script (refine.py,
+      then condense.py into brackets).
+    evidence:
+      - G17
+      - G18
+      - {quote: "Its Markdown omits the section field, appends This choice is yours even to factual questions, and doubles punctuation after full quotes.", file: docs/paper/benchmark/A4-088/run-log.md}
+      - {quote: "original study.”.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reporting-check/stage-report.2.md}
+      - {quote: "f['detail']=f['section']+'. '+f['detail']", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/refine.py}
+    fix: >-
+      `_where` drops the closing stop when the quote ends in one (. ? !), and the line names the section after the
+      quote ("(Results, Library composition)"); a test renders a quote ending in a stop and an item with a section.
+  - id: R6
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-dashboard/scripts/collect.py
+    known: new
+    what: >-
+      `collect.py` folds a map finding into another stage's finding on its passage, but proposes nothing for findings
+      of two other stages on one passage or one hand-off (IC-3 with PR-3, IC-7 with PR-7, RF-3 and RP-7 with PR-22,
+      the hand-offs `stage_findings.py answer` had just recorded). The agent wrote join.py to list 20 merges.
+    evidence:
+      - G20
+      - G38
+      - {quote: "merge('PR-3','IC-3')", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-dashboard/join.py}
+    fix: >-
+      `collect.py` writes `merge_candidates`: findings of different stages that quote one sentence, or that a recorded
+      hand-off answer links (`--record`), with the one to keep; `--merge-candidates` takes them, and the agent edits
+      only the exceptions.
+  - id: R7
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    known: new
+    what: >-
+      `adjudicate --reference` puts a reference-check finding on each concern quoting its sentence, but nothing does
+      the same for the argument map, whose findings the skill says are read at adjudication. The agent wrote
+      weighting.py to add the map's node quotes to 30 concerns' verdict_evidence by a hand-made table of nodes.
+    evidence:
+      - G25
+      - G35
+      - {quote: "The argument reading supports this point", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-peer-review/weighting.py}
+    fix: >-
+      `adjudicate --map argument-map.json` lists, per concern, the map findings and graph-only flags whose nodes quote
+      its sentence (`map_evidence`), as `--reference` does, for the adjudicator to cite or set aside.
+  - id: R8
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: "known class (RM7 R14: --fetch-only now names the file), fix incomplete: the passage is still copied by hand"
+    what: >-
+      With the sources in the cache, the agent wrote read-cited.py to search each source's sentences by pattern and
+      copy-passages.py to write the chosen sentences, joined by " ... ", into claims.yaml for all 35 claims and an
+      additional set; the ellipsis joins then met R11.
+    evidence:
+      - G27
+      - G28
+      - G30
+      - G31
+      - {quote: "c['quote']=' ... '.join(parts)", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/copy-passages.py}
+      - {quote: "Manually chose passages for all 35 sentences", file: docs/paper/benchmark/A4-088/run-log.md}
+    fix: >-
+      `support.py passages CLAIMS --terms` lists, per claim, the cached source's sentences ranked by the claim's words
+      and numbers with their index, and `support.py quote CLAIMS ID=N[,M]` writes the chosen sentences into the claim
+      (adjacent ones joined whole, distant ones refused with their distance).
+  - id: R9
+    kind: slow
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: "known (A4 R1; the 0.82.0 per-source budget counts only a source's own requests), fix incomplete"
+    what: >-
+      The first fetch, with a 25-second budget per source, took about 16 minutes: a source waiting on a busy host is not
+      charged for the wait, so one stopped after 168 s. Sources it kept as abstracts gave full text at an 80-second
+      budget (reference 1: an abstract of 1,687 characters, then 94,562 characters), and the agent ran two more fetches
+      into separate cache folders to recover three full texts. Whether the budget ended the full-text request of
+      reference 1 is not shown: only two sources say their budget ran out.
+    evidence:
+      - {quote: "it stopped after 168 s, 143 s of them waiting for a busy host", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/fetch.txt}
+      - {quote: "abstract, 1687 characters", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/fetch.txt}
+      - {quote: "full text, 94562 characters", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/focused2.txt}
+      - {quote: "The 25-second source budget excluded time waiting on a busy host, so one timeout took 168 seconds.", file: docs/paper/benchmark/A4-088/run-log.md}
+    fix: >-
+      Give the fetch a wall-clock limit as a whole (waits included) beside the per-source budget, and say in the
+      report when a source is kept as an abstract because its full-text request ran out of time, so the next run asks
+      again for the full text into the same cache; find out first whether reference 1's abstract came from a cut
+      request.
+  - id: R10
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: "known class (A3 R5: \"3D\" read as a number, fixed in 0.78.0 for that case), recurs"
+    what: >-
+      Four claims were flagged for numbers the source need not hold: the paper's own count of its studies ("15
+      published studies"), a software version ("version 2.1.2", read as 2.1), a resource's release ("Tabula Sapiens
+      1.0") and the paper's own reanalysis results (31% and 87%) cited for a sentence about processing. The agent
+      checked each by hand.
+    evidence:
+      - G39
+      - {quote: "The claim gives 15, which the passage does not contain.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/support-final.md}
+      - {quote: "The claim gives 2.1, which the passage does not contain.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/support-final.md}
+    fix: >-
+      Read a version string whole and never ask it of a paper (version, v, release, a number after a tool's name);
+      ask a number only when it sits in the clause the citation supports, not in the paper's own counts or results
+      ("we", "our", "here", "this study", a count of the paper's own datasets); a test on sentences from several fields.
+  - id: R11
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: "same as A3-088 R12 (polarity read by the word list), recurs"
+    what: >-
+      "predicted gestational age with comparable accuracy to ultrasound" was read as stating no association against
+      a claim of prediction, and the gate exited 1 on every pass; the agent set it aside as a word-list false alarm.
+    evidence:
+      - G39
+      - {quote: "The passage states no difference or association, but the claim states an association.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/support-final.md}
+    fix: >-
+      As A3-088 R12: "comparable", "similar to", "as accurate as" said of a method's performance against a reference
+      are no null finding; a polarity flag alone never sets the exit code.
+  - id: R12
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: new
+    what: >-
+      A quote of three accurate sentences joined by " ... " was reported "not found" with "the quote may be misquoted",
+      because its last part lay further from the others than the joining allows; the report did not say the parts were
+      found. The agent shortened the excerpts (A11, A6r20) and ran the gate again.
+    evidence:
+      - G39
+      - {quote: "was not found in the source text.", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/support.md}
+      - {quote: "Passage checking treated distant parts of two accurate excerpts as missing", file: docs/paper/benchmark/A4-088/run-log.md}
+    fix: >-
+      When every part of a joined quote occurs in order but too far apart, say "each part found, N words apart: quote
+      the parts as separate passages" instead of "not found".
+  - id: R13
+    kind: manual-work
+    cost: time
+    owner: skills/manuscript-integrity-check/scripts/scan.py
+    known: new
+    what: >-
+      The paper's eligibility rule ("published prior to February 2024") needed the cited studies' online dates, and
+      scan.py keeps years only; the agent wrote cited-abstracts.py to ask Crossref for each record's online and print
+      dates (and abstracts, which Crossref did not have for the two that lacked them).
+    evidence:
+      - G26
+      - G32
+      - {quote: "'published-online','published-print','abstract'", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-reference-check/cited-abstracts.py}
+      - {quote: "The record's print and online years beside `resolved_year`", file: skills/manuscript-integrity-check/scripts/scan.py}
+    fix: >-
+      Keep each record's full online and print dates in scan.json beside the years, and list them when the paper states
+      an eligibility window or a search date, so a date rule is checked from the scan.
+  - id: R14
+    kind: manual-work
+    cost: confusion
+    owner: skills/manuscript-other-models/scripts/models.py
+    known: new
+    what: >-
+      To report whether the seven fresh sessions ran cleanly, the agent wrote seat-commands.py to read each
+      seat-run.stdout.txt and count shell commands that exited non-zero; `models.py run` records the session's
+      status but not its failed commands.
+    evidence:
+      - G29
+      - G33
+      - {quote: "if i.get('exit_code')!=0", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/seat-commands.py}
+      - {quote: "Audited command exit records across the seven fresh workspaces.", file: docs/paper/benchmark/A4-088/run-log.md}
+    fix: >-
+      `models.py run` reads the CLI's event stream (Codex `exec --json`, Claude's stream-json) and writes `commands:
+      {run, failed: [command, exit code, last output line]}` into seat-run.json, said in the "Seat finished" line.
+  - id: R15
+    kind: unclear-instruction
+    cost: confusion
+    owner: manuscript-argument-map
+    known: new
+    what: >-
+      Step 3 says to give the reading worksheet to a fresh agent to fill, but `models.py run` returns only the files a
+      seat creates, and leaves a given file it changed in the copy. The agent saw this beforehand and had the reader
+      write completed.yaml, then carried it back by hand.
+    evidence:
+      - {quote: "Will give the worksheet as a separate input and request a new completed filename because models.py retains only newly created outputs.", file: docs/paper/benchmark/A4-088/run-log.md}
+      - {quote: "and changed is reported and left as it was", file: skills/manuscript-other-models/scripts/models.py}
+    fix: >-
+      The step gives the command: the worksheet goes in as reading.yaml, the reader writes completed.yaml (`--expect
+      completed.yaml`), and `argmap.py findings --reading` takes it from the reader's workspace; or `models.py run
+      --return FILE` copies back a named given file the seat changed.
+  - id: R16
+    kind: missed
+    cost: wrong result
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: "same as A3-088 R7, recurs"
+    what: >-
+      The second reader filled both `answered` and `change` on the six blood cell types said to dominate "across all
+      studies" (the deconvolution covered only the datasets classed free of DNA), and `findings --reading` held it back
+      as answered in the paper. The panel raised the point (PR-16), so only the map's corroboration was lost.
+    evidence:
+      - {quote: "Specify that the six hematopoietic cell types together accounted for an estimated 69.28% of cfRNA", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-argument-map/reading.yaml}
+      - {quote: "answered in the paper", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-argument-map/argument-map.json}
+    fix: As A3-088 R7.
+  - id: R17
+    kind: manual-work
+    cost: confusion
+    owner: skills/manuscript-argument-map/scripts/argmap.py
+    known: "same as A3-088 R6, recurs"
+    what: >-
+      Two grouped findings (AM-4 under the Abstract's reproducibility claim, AM-7 under the benchmark claim) quote their
+      headline node while the second reader's claim and change are about one node of the group (the DNase attribution;
+      the biotypes dictated by priming, with one oligo-dT study); the agent read every node of both by hand before
+      merging them.
+    evidence:
+      - {quote: "4 causal claims under one headline claim rest on observation only", file: docs/paper/benchmark/A4-088/reviews/20261212T184211Z-da0bb424/manuscript-argument-map/findings.json}
+      - {quote: "Read all map points including the multiple nodes in AM-4 and AM-7.", file: docs/paper/benchmark/A4-088/run-log.md}
+    fix: As A3-088 R6.
+not_defects:
+  - {signal: G3, why: "The integrity report written again after the style check listed short declarative chains, as the end-of-stage checklist says (\"rewrite what it lists\"), and to split the grant discrepancy into its own finding."}
+  - {signal: G4, why: "As G3."}
+  - {signal: G5, why: "As G3: the style check of the rewritten report."}
+  - {signal: G11, why: "The style check of the rewritten peer-review report, as the checklist asks."}
+  - {signal: G13, why: "The reference report written again after the style check, as the checklist asks; findings.2.json follows the rewritten report."}
+  - {signal: G14, why: "As G13."}
+  - {signal: G15, why: "As G13."}
+  - {signal: G19, why: "The style check of the rewritten reporting report."}
+  - {signal: G6, why: "The agent's own consistency check of the overall total, set aside with its reason; no script raised it (number_check listed the 13 'samples' values to look at, as designed)."}
+  - {signal: G7, why: "scan.py's list-only note on stock phrases in the paper, set aside by the agent; the note claims nothing about authorship, so the set-aside reason answers a point the scan did not make."}
+  - {signal: G22, why: "The agent wrote its Part 2 items file from a table of its own (group-records.py) and gave it to `adjudicate --items`, as designed; the items' text is the adjudicator's to write."}
+  - {signal: G23, why: "The agent's verdicts, severities and routes written into the decisions file `--draft-decisions` drafted (judgments.py), as designed (A3-088 G13); its acceptance of the drafted open parts is R1."}
+  - {signal: G34, why: "As G23, seen in the transcript."}

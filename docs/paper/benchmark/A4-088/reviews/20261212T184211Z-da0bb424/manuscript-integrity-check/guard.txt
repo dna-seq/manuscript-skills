@@ -1,0 +1,23 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+No sentence of the title, the Abstract or the Conclusions claims more than the body sentences closest to it, or leaves out a limit the closest one states. The check compares wording, so still read the summary against the Results.
+
+It compared nine summary sentences with 361 body sentences (the Introduction and the back matter are neither). Three summary sentences have no close body sentence and are listed at the end. Two summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the Abstract (line 5): “Here, we address this gap by performing a comprehensive cross-study analysis of 2,166 cfRNA-Seq samples from 15 published studies and an in-house generated…”
+  - The closest body sentence, in the Results, A best-practice, uniform data processing pipeline (line 39): “To ensure a standardized analysis of all datasets, we processed all samples with a single, uniform bioinformatics pipeline, nf-core/rnaseq^[31]^ ([Fig. 1D](#fig1)).”
+- In the Abstract (line 5): “Our work serves as a comprehensive benchmark of current cfRNA-Seq methodologies and provides evidence-based guidelines to improve experimental design.”
+  - The closest body sentence, in the Results, Recommendations for cfRNA-Seq studies (line 105): “Based on our analysis, we provide the following recommendations to guide experimental design, protocol selection and accurate reporting of results in cfRNA-Seq research.”
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “There is a need for a systematic evaluation of existing cfRNA-Seq workflows to understand the drivers of technical variability.”
+- In the Abstract (line 5): “Finally, we demonstrate that critical pre-analytical factors are often confounded with patient phenotypes, jeopardizing the validity of biomarker discovery efforts.” Strong words: demonstrate.
+- In the Abstract (line 5): “By highlighting the dominance of controllable technical factors, we offer a path towards more robust and reproducible cfRNA research.”
+

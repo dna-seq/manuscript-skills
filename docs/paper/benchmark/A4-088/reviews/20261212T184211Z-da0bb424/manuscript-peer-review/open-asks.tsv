@@ -1,0 +1,42 @@
+EV-1	Show the protocol ranking after refitting the gene filter and model only to plasma cfRNA. Contrast it with the pooled fit and the 1,586 subset.
+EV-3	List the actual laboratory and protocol combinations and give the contrasts supported within laboratories. Report how omitting a laboratory changes the ranking.
+EV-4	Show disease contrasts and their uncertainty within comparable processing strata. Name the phenotype levels in the partition and identify strata with no overlap.
+EV-6	For Figure 5G give the per-factor estimates and uncertainty by study. Use summed component variances to make a statement about total variance or keep it gene-wise.
+EV-8	Report PC correlations before and after the stated adjustment and limit the inference to the observed clustering. Evaluate replication directly to claim that it fails.
+EV-10	Show proxy agreement and cutoff sensitivity by assay and length. Describe the strata by the screens they passed unless measured admixtures calibrate DNA content.
+EV-11	Mark Toden as unknown, give passing counts by documented regimen and restrict conclusions to complete workflows unless matched digestion contrasts exist.
+EV-12	At matched input and coding depths compare shared coding targets detected and absolute NP80 before suggesting superior coding breadth.
+EV-13	Justify the 80% point as a concentration summary or show that it predicts replication beyond depth and Gini.
+EV-16	Treat the estimates as assay-dependent predictions and distinguish a platelet signal from contamination. Test how missing markers affect the six estimates before pooling.
+EV-17	Describe batch differences in microbial fractions with case composition, yield and contamination still possible. Identify molecular origin only where controls discriminate it.
+EV-18	Show paired changes for low-count genes by length and microbial fraction against random removal, or report only the observed correlations.
+EV-19	Define how EFL was averaged. Treat 100 bp as the analysis split unless known-origin data varying length within a workflow support an operating threshold.
+EV-21	Give a per-source run and sample ledger before and after merging and exclusion. Label materials, reference selection and analysis membership.
+EV-25	Match 3.8.1 or the corrected version to a run record, then pin all three code repositories, settings and environment.
+EV-26	Report TPM shares as such. Show shares from assigned counts to justify statements about allocation of fragments.
+EV-27	Give the denominator by WRR, EB and WRO and tabulate assignment against human mapping, including unclassified reads.
+SK-1	Establish whether the median ranking persists in plasma after leaving laboratories out. State where within-laboratory contrasts cannot be estimated.
+SK-3	Show the phenotype coding and the spread of within-site, within-study effects. State whether the quantity presented is the typical gene fraction or a variance-weighted total.
+SK-6	Check known DNA admixtures across selection schemes and fragment lengths for gene-level bias or refrain from inferring purity and proportion.
+SK-7	Use absolute coding breadth on shared targets at fixed depth or test recovery of a prespecified contrast before calling the ratio informative for biomarkers.
+SK-8	Report Flomics as a complete procedure. To separate the additional digestion and depletion effects, vary each step while holding the rest fixed.
+SK-10	Show a spin contrast independent of site or present the platelet difference as a site association compatible with several explanations.
+SK-11	Leave the DNA identity and direction of absolute microbial input open unless a source-specific measurement supports them.
+SK-12	Specify how unclassified reads enter the filter and show gene-wise changes by length and burden. Validate assignments on known inputs for accuracy claims.
+SK-13	Estimate sensitivity and false assignments across lengths around 100 bp at fixed composition or state only the observed grouping.
+SK-14	Report residual separation after NG80 and FSR adjustment without excluding other correction methods or smaller reproducible signatures.
+SK-15	Specify the distinct scale, endpoints and common processing in place of both priority claims, or provide a dated comparison.
+FP-1	Test variation in RNA junction rates and DNA exon overlap at the observed lengths and targets or describe proxy-defined batches without estimates of absolute content.
+FP-2	Tabulate each screen by protocol, show whether high FER alone admits a low-NG80 library and repeat the plasma comparison after individual screening.
+FP-3	Recompute prevalence in plasma, show the resulting variance ordering and check its dependence on individual laboratories.
+FP-5	Separate measured handling variables from downstream summaries in nested fits or describe the dependence of both PC and model associations on transcript composition.
+FP-6	Explain why a targeted endpoint such as Moore’s or a maternal blood subtype as studied by Elovitz can persist without global separation. Limit the claim to this correction.
+FP-8	Give protocol-specific depth curves for shared coding targets and absolute NP80, including replication by study, or restrict advice to measured concentration.
+FP-10	Distinguish the Flomics regimen from evidence for an incremental digestion effect and preserve Toden’s unknown status.
+FP-11	Limit advice on custom methods to long-RNA comparability. Name the fragment classes that the shared metric cannot assess.
+FP-12	Check ENCODE and plasma count fractions, attribution across RN7SL loci and NG80 sensitivity to dominant genes before inferring loss of fragment budget.
+FP-13	State the measured taxonomic assignments and withhold the genomic DNA explanation unless data distinguish template and source.
+FP-14	Describe what happened to unclassified reads and give detection losses by abundance, burden and length, or restrict robustness to aggregate agreement.
+FP-15	Use known human and microbial sequences spanning 100 bp at the stated k-mer size to validate an error curve, or omit the minimum.
+FP-17	Report marker coverage by lineage and assay, then refit with common markers or label the aggregate percentages as conditional predictions.
+FP-20	Describe enrichment in Reggiardo and withhold the guarantee of DNA exclusion absent a template-specific control.

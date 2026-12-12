@@ -1,0 +1,19 @@
+claims:
+- id: A3r11
+  location: paper.md:13 (Introduction)
+  claim: A primary hurdle is the biochemical instability of RNA in solution, which
+    leads to exceedingly low concentrations of cfRNA in plasma, combined with high
+    levels of molecular fragmentation^[11]^. cfRNA is susceptible to degradation by
+    ubiquitous ribonucleases (RNases) present in blood and surfaces, necessitating
+    meticulous sample handling and processing.
+  reference: '11'
+  priority: load-bearing
+  source: doi:10.1038/s41467-025-58607-7
+- id: A15r12
+  location: 'paper.md:53 (Results, Genomic DNA contamination: a major pitfall in cell-free
+    RNA profiling)'
+  claim: Prior studies have highlighted genomic DNA (gDNA) contamination as a significant
+    challenge in cfRNA analysis^[12]^.
+  reference: '12'
+  priority: load-bearing
+  source: doi:10.1073/pnas.2001675117

@@ -1,0 +1,742 @@
+{
+  "sources": [
+    {
+      "source": "doi:10.1038/s41586-025-08834-1",
+      "claims": [
+        "A1r1",
+        "A17r1",
+        "A19r1",
+        "A20r1",
+        "A24r1",
+        "A26r1"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-025-08834-1.txt",
+      "characters": 1687,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC13215214",
+        "https://europepmc.org/articles/PMC13215214",
+        "https://europepmc.org/articles/PMC13215214?pdf=render",
+        "https://doi.org/10.1038/s41586-025-08834-1"
+      ],
+      "url": "https://doi.org/10.1038/s41586-025-08834-1"
+    },
+    {
+      "source": "doi:10.7554/eLife.75181",
+      "claims": [
+        "A1r2",
+        "A2r2",
+        "A6r2",
+        "A14r2",
+        "A20r2",
+        "A25r2"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7554_eLife.75181.txt",
+      "characters": 77516,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.7554/eLife.75181"
+    },
+    {
+      "source": "doi:10.1038/s41698-022-00270-y",
+      "claims": [
+        "A1r3",
+        "A2r3",
+        "A6r3",
+        "A11r3",
+        "A20r3"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41698-022-00270-y.txt",
+      "characters": 39676,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41698-022-00270-y"
+    },
+    {
+      "source": "doi:10.7150/thno.48206",
+      "claims": [
+        "A1r4",
+        "A2r4",
+        "A6r4",
+        "A20r4"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.7150_thno.48206.txt",
+      "characters": 2244,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC7681086",
+        "https://www.thno.org/v11p0181.pdf",
+        "https://europepmc.org/articles/PMC7681086",
+        "https://europepmc.org/articles/PMC7681086?pdf=render"
+      ],
+      "url": "https://doi.org/10.7150/thno.48206"
+    },
+    {
+      "source": "doi:10.1038/s41467-021-22444-1",
+      "claims": [
+        "A1r5",
+        "A18r5",
+        "A20r5",
+        "A24r5",
+        "A25r5"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-021-22444-1.txt",
+      "characters": 57063,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41467-021-22444-1"
+    },
+    {
+      "source": "doi:10.1038/s41467-024-53851-9",
+      "claims": [
+        "A1r6",
+        "A20r6"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-024-53851-9.txt",
+      "characters": 54102,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41467-024-53851-9"
+    },
+    {
+      "source": "doi:10.3389/fonc.2022.963641",
+      "claims": [
+        "A2r7",
+        "A6r7"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2022.963641.txt",
+      "characters": 2417,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC9793749",
+        "https://www.frontiersin.org/articles/10.3389/fonc.2022.963641/pdf",
+        "https://europepmc.org/articles/PMC9793749",
+        "https://europepmc.org/articles/PMC9793749?pdf=render"
+      ],
+      "url": "https://doi.org/10.3389/fonc.2022.963641"
+    },
+    {
+      "source": "doi:10.3389/fonc.2023.1221471",
+      "claims": [
+        "A2r8",
+        "A6r8"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fonc.2023.1221471.txt",
+      "characters": 2599,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC10634215",
+        "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+        "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+        "https://www.frontiersin.org/articles/10.3389/fonc.2023.1221471/pdf?isPublishedV2=False",
+        "https://europepmc.org/articles/PMC10634215",
+        "https://europepmc.org/articles/PMC10634215?pdf=render"
+      ],
+      "url": "https://doi.org/10.3389/fonc.2023.1221471"
+    },
+    {
+      "source": "doi:10.1126/science.aar3819",
+      "claims": [
+        "A2r9",
+        "A6r9"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_science.aar3819.txt",
+      "characters": 1029,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC7734383",
+        "https://science.sciencemag.org/content/sci/360/6393/1133.full.pdf",
+        "https://europepmc.org/articles/PMC7734383",
+        "https://europepmc.org/articles/PMC7734383?pdf=render"
+      ],
+      "url": "https://doi.org/10.1126/science.aar3819"
+    },
+    {
+      "source": "doi:10.3389/fped.2020.605219",
+      "claims": [
+        "A2r10"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3389_fped.2020.605219.txt",
+      "characters": 739,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC7767905",
+        "https://europepmc.org/articles/PMC7767905",
+        "https://europepmc.org/articles/PMC7767905?pdf=render"
+      ],
+      "url": "https://doi.org/10.3389/fped.2020.605219"
+    },
+    {
+      "source": "doi:10.1038/s41467-025-58607-7",
+      "claims": [
+        "A3r11",
+        "A4r11",
+        "A17r11",
+        "A22r11",
+        "A23r11",
+        "A26r11"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading doi:10.1038/s41467-025-58607-7 took more than its 25 seconds of its own requests (it stopped after 48 s, 23 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41467-025-58607-7"
+    },
+    {
+      "source": "doi:10.1073/pnas.2001675117",
+      "claims": [
+        "A4r12",
+        "A15r12",
+        "A26r12"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Reading doi:10.1073/pnas.2001675117 took more than its 25 seconds of its own requests (it stopped after 168 s, 143 s of them waiting for a busy host, which do not count), so it was left; run the fetch again (texts already read are kept) or give a longer --source-budget.",
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC7431080",
+        "https://europepmc.org/articles/PMC7431080",
+        "https://europepmc.org/articles/PMC7431080?pdf=render",
+        "https://doi.org/10.1073/pnas.2001675117"
+      ],
+      "url": "https://doi.org/10.1073/pnas.2001675117"
+    },
+    {
+      "source": "doi:10.1186/s40364-022-00409-w",
+      "claims": [
+        "A4r13"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s40364-022-00409-w.txt",
+      "characters": 1118,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC9385245",
+        "https://europepmc.org/articles/PMC9385245",
+        "https://europepmc.org/articles/PMC9385245?pdf=render"
+      ],
+      "url": "https://doi.org/10.1186/s40364-022-00409-w"
+    },
+    {
+      "source": "doi:10.1016/j.cell.2019.03.024",
+      "claims": [
+        "A5r14"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.cell.2019.03.024.txt",
+      "characters": 1257,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC6557167",
+        "http://www.cell.com/article/S0092867419302867/pdf",
+        "https://europepmc.org/articles/PMC6557167",
+        "https://europepmc.org/articles/PMC6557167?pdf=render",
+        "https://doi.org/10.1016/j.cell.2019.03.024"
+      ],
+      "url": "https://doi.org/10.1016/j.cell.2019.03.024"
+    },
+    {
+      "source": "doi:10.1373/clinchem.2019.303271",
+      "claims": [
+        "A5r15"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1373_clinchem.2019.303271.txt",
+      "characters": 2054,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://academic.oup.com/clinchem/article-pdf/65/9/1132/32639267/clinchem1132.pdf"
+      ],
+      "url": "https://doi.org/10.1373/clinchem.2019.303271"
+    },
+    {
+      "source": "doi:10.1038/srep19529",
+      "claims": [
+        "A5r16"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_srep19529.txt",
+      "characters": 53598,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/srep19529"
+    },
+    {
+      "source": "doi:10.1038/srep09430",
+      "claims": [
+        "A5r17"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_srep09430.txt",
+      "characters": 27416,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/srep09430"
+    },
+    {
+      "source": "doi:10.1152/ajpgi.00397.2020",
+      "claims": [
+        "A6r18"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1152_ajpgi.00397.2020.txt",
+      "characters": 2068,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC8238173",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8238173",
+        "https://europepmc.org/articles/PMC8238173",
+        "https://doi.org/10.1152/ajpgi.00397.2020"
+      ],
+      "url": "https://doi.org/10.1152/ajpgi.00397.2020"
+    },
+    {
+      "source": "doi:10.15252/embj.2019101695",
+      "claims": [
+        "A6r19"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.15252_embj.2019101695.txt",
+      "characters": 1445,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC6545557",
+        "https://onlinelibrary.wiley.com/doi/pdfdirect/10.15252/embj.2019101695",
+        "https://europepmc.org/articles/PMC6545557",
+        "https://europepmc.org/articles/PMC6545557?pdf=render"
+      ],
+      "url": "https://doi.org/10.15252/embj.2019101695"
+    },
+    {
+      "source": "doi:10.1038/s41467-019-14253-4",
+      "claims": [
+        "A6r20"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-019-14253-4.txt",
+      "characters": 51102,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41467-019-14253-4"
+    },
+    {
+      "source": "doi:10.1038/s41586-022-04410-z",
+      "claims": [
+        "A6r21"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41586-022-04410-z.txt",
+      "characters": 1368,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC8971130",
+        "https://europepmc.org/articles/PMC8971130",
+        "https://europepmc.org/articles/PMC8971130?pdf=render"
+      ],
+      "url": "https://doi.org/10.1038/s41586-022-04410-z"
+    },
+    {
+      "source": "doi:10.1038/s41551-023-01081-7",
+      "claims": [
+        "A6r22"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41551-023-01081-7.txt",
+      "characters": 36504,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/s41551-023-01081-7"
+    },
+    {
+      "source": "doi:10.1093/nsr/nwae022",
+      "claims": [
+        "A6r23"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_nsr_nwae022.txt",
+      "characters": 40258,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1093/nsr/nwae022"
+    },
+    {
+      "source": "doi:10.1016/j.xcrm.2023.101281",
+      "claims": [
+        "A6r24",
+        "A14r24",
+        "A25r24"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.xcrm.2023.101281.txt",
+      "characters": 60176,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1016/j.xcrm.2023.101281"
+    },
+    {
+      "source": "doi:10.1126/sciadv.abb1654",
+      "claims": [
+        "A6r25"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_sciadv.abb1654.txt",
+      "characters": 1182,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC7821903",
+        "https://europepmc.org/articles/PMC7821903",
+        "https://europepmc.org/articles/PMC7821903?pdf=render"
+      ],
+      "url": "https://doi.org/10.1126/sciadv.abb1654"
+    },
+    {
+      "source": "doi:10.1038/s41467-023-44461-y",
+      "claims": [
+        "A6r26"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41467-023-44461-y.txt",
+      "characters": 1179,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC10761679",
+        "https://www.nature.com/articles/s41467-023-44461-y.pdf",
+        "https://www.nature.com/articles/s41467-023-44461-y.pdf",
+        "https://europepmc.org/articles/PMC10761679",
+        "https://europepmc.org/articles/PMC10761679?pdf=render"
+      ],
+      "url": "https://doi.org/10.1038/s41467-023-44461-y"
+    },
+    {
+      "source": "doi:10.1016/j.cell.2023.02.018",
+      "claims": [
+        "A6r27"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1016_j.cell.2023.02.018.txt",
+      "characters": 1239,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC10074325",
+        "https://escholarship.org/uc/item/9xg116dt",
+        "https://europepmc.org/articles/PMC10074325",
+        "https://europepmc.org/articles/PMC10074325?pdf=render",
+        "https://doi.org/10.1016/j.cell.2023.02.018"
+      ],
+      "url": "https://doi.org/10.1016/j.cell.2023.02.018"
+    },
+    {
+      "source": "doi:10.1002/1878-0261.12757",
+      "claims": [
+        "A6r28"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1002_1878-0261.12757.txt",
+      "characters": 32103,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1002/1878-0261.12757"
+    },
+    {
+      "source": "doi:10.1002/1878-0261.13647",
+      "claims": [
+        "A7r29",
+        "A23r29"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1002_1878-0261.13647.txt",
+      "characters": 1331,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC12234387",
+        "https://europepmc.org/articles/PMC12234387",
+        "https://europepmc.org/articles/PMC12234387?pdf=render"
+      ],
+      "url": "https://doi.org/10.1002/1878-0261.13647"
+    },
+    {
+      "source": "doi:10.1038/nbt.2282",
+      "claims": [
+        "A8r30"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_nbt.2282.txt",
+      "characters": 45414,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/nbt.2282"
+    },
+    {
+      "source": "doi:10.5281/zenodo.14537300",
+      "claims": [
+        "A9r31",
+        "A28r31"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "Europe PMC does not index this work, so no legal open-access copy was found.",
+      "free_urls": [],
+      "url": "https://doi.org/10.5281/zenodo.14537300"
+    },
+    {
+      "source": "doi:10.1038/nbt.3820",
+      "claims": [
+        "A10r32",
+        "A28r32"
+      ],
+      "scope": "none",
+      "text": null,
+      "characters": 0,
+      "via": null,
+      "reason": "There is no open-access full text and no abstract; the work is paywalled or not deposited.",
+      "free_urls": [],
+      "url": "https://doi.org/10.1038/nbt.3820"
+    },
+    {
+      "source": "doi:10.1093/bioinformatics/bts635",
+      "claims": [
+        "A10r33",
+        "A28r33"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_bioinformatics_bts635.txt",
+      "characters": 1689,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC3530905",
+        "https://academic.oup.com/bioinformatics/article-pdf/29/1/15/17101697/bts635.pdf",
+        "https://europepmc.org/articles/PMC3530905",
+        "https://europepmc.org/articles/PMC3530905?pdf=render",
+        "https://doi.org/10.1093/bioinformatics/bts635"
+      ],
+      "url": "https://doi.org/10.1093/bioinformatics/bts635"
+    },
+    {
+      "source": "doi:10.1038/nmeth.4197",
+      "claims": [
+        "A10r34",
+        "A28r34",
+        "A33r34"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_nmeth.4197.txt",
+      "characters": 554,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC5600148",
+        "https://europepmc.org/articles/PMC5600148",
+        "https://europepmc.org/articles/PMC5600148?pdf=render"
+      ],
+      "url": "https://doi.org/10.1038/nmeth.4197"
+    },
+    {
+      "source": "doi:10.1186/s13059-019-1891-0",
+      "claims": [
+        "A12r35",
+        "A13r35",
+        "A31r35"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s13059-019-1891-0.txt",
+      "characters": 58874,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1186/s13059-019-1891-0"
+    },
+    {
+      "source": "doi:10.1038/s41587-025-02731-8",
+      "claims": [
+        "A14r36"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-025-02731-8.txt",
+      "characters": 595,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC13621429",
+        "https://europepmc.org/articles/PMC13621429",
+        "https://europepmc.org/articles/PMC13621429?pdf=render"
+      ],
+      "url": "https://doi.org/10.1038/s41587-025-02731-8"
+    },
+    {
+      "source": "doi:10.1186/s12864-022-08785-1",
+      "claims": [
+        "A16r37"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s12864-022-08785-1.txt",
+      "characters": 1323,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC9351092",
+        "https://europepmc.org/articles/PMC9351092",
+        "https://europepmc.org/articles/PMC9351092?pdf=render"
+      ],
+      "url": "https://doi.org/10.1186/s12864-022-08785-1"
+    },
+    {
+      "source": "doi:10.3390/diagnostics11071160",
+      "claims": [
+        "A16r38"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.3390_diagnostics11071160.txt",
+      "characters": 25382,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.3390/diagnostics11071160"
+    },
+    {
+      "source": "doi:10.1038/s41587-021-01188-9",
+      "claims": [
+        "A18r39",
+        "A27r39",
+        "A34r39"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1038_s41587-021-01188-9.txt",
+      "characters": 511,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC9200634",
+        "https://escholarship.org/uc/item/97z3r1ww",
+        "https://europepmc.org/articles/PMC9200634",
+        "https://europepmc.org/articles/PMC9200634?pdf=render"
+      ],
+      "url": "https://doi.org/10.1038/s41587-021-01188-9"
+    },
+    {
+      "source": "doi:10.1186/s12859-016-1323-z",
+      "claims": [
+        "A21r40"
+      ],
+      "scope": "full_text",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s12859-016-1323-z.txt",
+      "characters": 41631,
+      "via": "europepmc:fullTextXML",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1186/s12859-016-1323-z"
+    },
+    {
+      "source": "doi:10.1186/s12575-023-00193-3",
+      "claims": [
+        "A24r41"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1186_s12575-023-00193-3.txt",
+      "characters": 1504,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC9996952",
+        "https://biologicalproceduresonline.biomedcentral.com/counter/pdf/10.1186/s12575-023-00193-3",
+        "https://europepmc.org/articles/PMC9996952",
+        "https://europepmc.org/articles/PMC9996952?pdf=render"
+      ],
+      "url": "https://doi.org/10.1186/s12575-023-00193-3"
+    },
+    {
+      "source": "doi:10.1093/nar/gkae1078",
+      "claims": [
+        "A29r42",
+        "A32r42"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_nar_gkae1078.txt",
+      "characters": 1363,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC11701607",
+        "https://doi.org/10.1093/nar/gkae1078",
+        "https://europepmc.org/articles/PMC11701607",
+        "https://europepmc.org/articles/PMC11701607?pdf=render"
+      ],
+      "url": "https://doi.org/10.1093/nar/gkae1078"
+    },
+    {
+      "source": "doi:10.1093/bioinformatics/bts356",
+      "claims": [
+        "A30r43"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1093_bioinformatics_bts356.txt",
+      "characters": 1264,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [],
+      "url": "https://doi.org/10.1093/bioinformatics/bts356"
+    },
+    {
+      "source": "doi:10.1126/science.abl4896",
+      "claims": [
+        "A35r44"
+      ],
+      "scope": "abstract",
+      "text": "reviews/20261212T184211Z-da0bb424/manuscript-reference-check/sources/doi_10.1126_science.abl4896.txt",
+      "characters": 935,
+      "via": "europepmc:abstract",
+      "reason": null,
+      "free_urls": [
+        "https://europepmc.org/article/PMC/PMC9812260",
+        "https://pure.au.dk/portal/en/publications/9eb97abe-c5d7-4cb8-bab4-2a881dccc331",
+        "https://europepmc.org/articles/PMC9812260",
+        "https://europepmc.org/articles/PMC9812260?pdf=render",
+        "https://doi.org/10.1126/science.abl4896"
+      ],
+      "url": "https://doi.org/10.1126/science.abl4896"
+    }
+  ]
+}

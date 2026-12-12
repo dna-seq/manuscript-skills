@@ -1,0 +1,32 @@
+[
+  {
+    "guideline": "MINSEQE 1.0",
+    "n": "1",
+    "topic": "Samples and variables",
+    "text": "Describe the biological system, the samples and the experimental variables being studied."
+  },
+  {
+    "guideline": "MINSEQE 1.0",
+    "n": "2",
+    "topic": "Read data",
+    "text": "Supply the sequence reads for every assay together with base-level quality scores, e.g. as FASTQ."
+  },
+  {
+    "guideline": "MINSEQE 1.0",
+    "n": "3",
+    "topic": "Processed data",
+    "text": "Supply the final processed or summary data that the conclusions rest on, with its format described."
+  },
+  {
+    "guideline": "MINSEQE 1.0",
+    "n": "4",
+    "topic": "Experiment overview",
+    "text": "Give a study summary and state which data files come from which sample."
+  },
+  {
+    "guideline": "MINSEQE 1.0",
+    "n": "5",
+    "topic": "Protocols",
+    "text": "Report the essential wet-lab and computational protocols, from sample preparation through alignment and analysis."
+  }
+]

@@ -100,12 +100,20 @@ def main(argv: list[str]) -> int:
              "paper (`points/<PAPER>.yaml`). Written by `sound_points.py`; the judgements are a fresh reader's, made "
              "without the runs' scores.", "",
              "| Score | Run | All points | Sound points | Set aside (opinion or mistaken) |", "|---|---|---|---|---|"]
-    missing, seen = [], set()
+    missing, seen, seen_runs = [], set(), set()
     for score in sorted(HERE.glob("*/score.md")):
         for r in count(score):
-            if (r["paper"], r["cells"]) in seen:
-                continue  # the same run compared again in a later score file
+            # A column names its run by a folder (`../A4-086/`), or "this run" for the score's own; the same run
+            # compared again in a later score file is left out, by its folder or, unnamed, by its cells. A run of its
+            # own that scores every item as an earlier run did is still a row.
+            named = re.search(r"\.\./([^/`]+)/", r["run"])
+            run_id = named.group(1) if named else score.parent.name if "this run" in r["run"] else None
+            if (r["paper"], run_id) in seen_runs or (
+                    (r["paper"], r["cells"]) in seen and "this run" not in r["run"]):
+                continue
             seen.add((r["paper"], r["cells"]))
+            if run_id:
+                seen_runs.add((r["paper"], run_id))
             lines.append(f"| {r['score']} | {r['run']} | {fmt(r['all'])} | {fmt(r['sound'])} | "
                          f"{', '.join(r['set_aside']) or 'none'} |")
             missing += [f"{r['paper']} {i}" for i in r["unjudged"]]

@@ -1,0 +1,6 @@
+# Sources read for the claims
+
+- **doi:10.1038/nbt.3820** (A10r32): no text. There is no open-access full text and no abstract; the work is paywalled or not deposited.
+- **doi:10.1038/s41586-025-08834-1** (A19r1): full text, 94562 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/retry2/doi_10.1038_s41586-025-08834-1.txt`
+- **doi:10.1038/s41587-021-01188-9** (A34r39): full text, 60944 characters, in `reviews/20261212T184211Z-da0bb424/manuscript-reference-check/retry2/doi_10.1038_s41587-021-01188-9.txt`
+
