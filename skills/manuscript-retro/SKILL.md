@@ -28,7 +28,9 @@ It judges the plugin, never the paper, and writes no findings for the dashboard.
   (`check.2.json`), workspaces built again (`defender.2`), flags a stage dismissed with its reason, and any script
   inside the folder.
 - **The session's transcript**, when the user gives it or the host shows where it is (Claude Code keeps one JSON
-  lines file per session, and one per delegated agent): tool calls that failed, commands refused because the run was
+  lines file per session, and one per delegated agent; a Codex run gives the same from the events `codex exec
+  --json` printed, saved to a file):
+  tool calls that failed, commands refused because the run was
   busy, the same command run again and again, scripts the agent wrote. Ask for it once; the run folder alone still
   gives most signals.
 - **The agent's own log**, when it kept one (`run-log.md` in a benchmark run): the lines where it names a struggle,

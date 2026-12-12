@@ -133,3 +133,44 @@ def test_a_findings_attempt_that_only_adds_hand_off_answers_is_no_retried_worksp
     (stage / "findings.3.json").write_text(json.dumps({"findings": [{"id": "IC-1"}, {"id": "IC-2"}]}), encoding="utf-8")
     seen = {p.name: retro._only_adds_answers(p, retro.NUMBERED.match(p.name)) for p in stage.glob("findings.*.json")}
     assert seen == {"findings.2.json": True, "findings.3.json": False}  # .3 adds a finding: built again
+
+
+def test_codex_exec_events_give_the_same_signals_as_a_claude_transcript(tmp_path: Path):
+    def done(n, command, output, code, status="completed"):
+        return {"type": "item.completed", "item": {"id": f"item_{n}", "type": "command_execution", "command": command,
+                                                   "aggregated_output": output, "exit_code": code, "status": status}}
+    wrap = "/usr/bin/bash -lc '{}'"
+    lines = [
+        {"type": "thread.started", "thread_id": "t"}, {"type": "turn.started"},
+        {"type": "item.started", "item": {"id": "item_0", "type": "command_execution", "command": wrap.format("ls"),
+                                          "aggregated_output": "", "exit_code": None, "status": "in_progress"}},
+        done(0, wrap.format("ls"), "a\n", 0),
+        done(1, wrap.format("uv run --script scripts/runs.py exec RUN"), "Run is busy: /home/someone/x.", 1, "failed"),
+        done(2, wrap.format("K=/opt/kit; S=$K/skills\ncheck_findings.py F"),
+             "{\n\"ok\": false\n}\nls: cannot access '/data/someone/run/x'\nEV-14 not yet a finding", 1, "failed"),
+        done(3, wrap.format("cat >$T/decide.py <<PY\nimport yaml\nPY\npython $T/decide.py"), "", 0),
+        done(4, wrap.format("cat > /home/someone/plugin/skills/x/scripts/y.py <<PY\nPY"), "", 0),
+        {"type": "item.completed", "item": {"id": "item_5", "type": "file_change", "status": "completed",
+                                            "changes": [{"path": "/home/someone/scratch/link.py", "kind": "add"}]}},
+        {"type": "item.started", "item": {"id": "item_6", "type": "command_execution",
+                                          "command": wrap.format("uv run --script support.py long"),
+                                          "aggregated_output": "", "exit_code": None, "status": "in_progress"}},
+        {"type": "error", "message": "stream disconnected before completion"},
+        {"type": "item.completed", "item": {"id": "item_7", "type": "agent_message", "text": "Done."}},
+    ]
+    events = tmp_path / "events.jsonl"
+    events.write_text("\n".join(json.dumps(l) for l in lines) + "\nnot json\n", encoding="utf-8")
+    signals = _collect(tmp_path, "--transcript", str(events))["signals"]
+    busy = [s for s in signals if s["kind"] == "busy"]
+    errors = [s["evidence"] for s in signals if s["kind"] == "tool_error"]
+    wrote = sorted(s["evidence"] for s in signals if s["kind"] == "helper_script" and "events.jsonl" in s["where"])
+    assert len(busy) == 1 and "/home/someone" not in busy[0]["evidence"]
+    # The step the script ended on and the end of its output, where the error is; no account's data folder.
+    failed = next(e for e in errors if "EV-14" in e)
+    assert failed.startswith("… check_findings.py F") and "K=/opt/kit" not in failed and "bash -lc" not in failed
+    assert "<data>/run/x" in failed and "someone" not in failed
+    assert any("support.py long" in e and "never finished" in e for e in errors)
+    assert any("stream disconnected" in e for e in errors)
+    assert len(errors) == 3, errors
+    # A script the agent wrote by a shell redirect or a patch, never one under the plugin's skills/.
+    assert wrote == ["the agent wrote decide.py", "the agent wrote link.py"]

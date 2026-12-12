@@ -8,8 +8,8 @@
     retro.py check RETRO.yaml --signals SIGNALS.json
     retro.py issue RETRO.yaml --signals SIGNALS.json --out ISSUE.md
 
-`collect` reads what the run left and, when given, the session's transcript (Claude Code's JSON lines) and a plain
-log the agent kept. Each signal has an id (G1, G2, ...), a kind, where it was seen and its evidence:
+`collect` reads what the run left and, when given, the session's transcript (Claude Code's JSON lines, or the events
+of Codex's `exec --json`) and a plain log the agent kept. Each signal has an id (G1, G2, ...), a kind, where it was seen and its evidence:
 
 - failed_command   a command the run recorded with a non-zero exit, with the first lines of its error output
 - interrupted      a command the run recorded as started and never finished
@@ -76,8 +76,9 @@ HOME = re.compile(r"(?:/home|/Users)/[^/\s]+|[A-Za-z]:\\\\Users\\\\[^\\\\\s]+")
 
 
 def private(text: str) -> str:
-    """No machine paths in what a signal quotes: home folders become ~, temp folders <tmp>."""
+    """No machine paths in what a signal quotes: home folders become ~, data folders <data>, temp folders <tmp>."""
     text = HOME.sub("~", str(text))
+    text = re.sub(r"/data/[^/\s\"']+", "<data>", text)  # a cluster's per-account data folder names the account
     return re.sub(r"/tmp/[^\s\"']+", "<tmp>", text)
 
 
@@ -163,7 +164,69 @@ def _blocks(entry: dict) -> list[dict]:
     return content if isinstance(content, list) else []
 
 
+# A script written by a shell redirect (`cat >$T/decide.py <<PY`, `tee x.sh`): Codex agents write files this way.
+REDIRECTED_SCRIPT = re.compile(r"(?:>{1,2}|\btee(?:\s+-a)?)\s*[\"']?([^\s\"'<>|;&()]+\.(?:py|sh|ps1|js|ts|[rR]))(?![\w.])")
+SHELL_WRAP = re.compile(r"^\S*(?:bash|sh|zsh)\s+-l?c\s+(['\"])(?P<body>.*)\1$", re.DOTALL)
+
+
+def _unwrapped(command: str) -> str:
+    """A Codex command without the shell it was run under (`/usr/bin/bash -lc '...'`)."""
+    m = SHELL_WRAP.match(command.strip())
+    return (m.group("body") if m else command).strip()
+
+
+def _wrote_script(path: Path, target: str, how: str, written: set[str], out: Signals) -> None:
+    if "/skills/" not in target and target not in written:
+        written.add(target)
+        out.add("helper_script", f"{path.name}: {how}", f"the agent wrote {Path(target).name}", file=private(target))
+
+
+def _codex_event(entry: dict, path: Path, state: dict, out: Signals) -> None:
+    """One line of Codex's `exec --json` events, read for the signals a Claude transcript gives."""
+    kind, item = entry.get("type"), entry.get("item") or {}
+    if kind in ("error", "turn.failed"):
+        message = entry.get("message") or (entry.get("error") or {}).get("message") or entry
+        out.add("tool_error", f"{path.name}: {kind}", first_lines(str(message)))
+        return
+    if item.get("type") == "file_change" and kind == "item.completed":
+        for change in item.get("changes") or []:
+            target = str(change.get("path") or "")
+            if Path(target).suffix in SCRIPT_SUFFIXES:
+                _wrote_script(path, target, "patch", state["written"], out)
+        return
+    if item.get("type") != "command_execution":
+        return
+    command = _unwrapped(str(item.get("command") or ""))
+    if kind == "item.started":
+        state["open"][item.get("id")] = command
+        return
+    if kind != "item.completed":
+        return
+    state["open"].pop(item.get("id"), None)
+    state["seen"][command] = state["seen"].get(command, 0) + 1
+    for m in REDIRECTED_SCRIPT.finditer(command):
+        _wrote_script(path, m.group(1), "shell", state["written"], out)
+    text = str(item.get("aggregated_output") or "")
+    shown = _last_step(command)
+    if "Run is busy" in text:
+        busy = next(l for l in text.splitlines() if "Run is busy" in l)
+        out.add("busy", f"{path.name}: command", f"{shown} → {first_lines(busy, 1)}")
+    elif item.get("status") == "failed" or str(item.get("exit_code") or 0) not in ("0", "None"):
+        # A script's error comes last in the joined output, after whatever its earlier steps printed.
+        tail = "\n".join([l for l in text.splitlines() if l.strip()][-3:])
+        out.add("tool_error", f"{path.name}: command (exit {item.get('exit_code')})", f"{shown} → {first_lines(tail)}")
+
+
+def _last_step(command: str, width: int = 160) -> str:
+    """The step a long shell script ended on (its last line that does something), not the preamble it opens with."""
+    lines = [l.strip() for l in command.splitlines() if l.strip() and not l.strip().startswith("#")]
+    shown = " ".join(command.split()) if len(lines) <= 1 else "… " + lines[-1]
+    return shown[:width]
+
+
 def from_transcript(path: Path, out: Signals) -> None:
+    """A Claude Code transcript, or Codex's `exec --json` events (told apart line by line)."""
+    codex: dict[str, Any] = {"open": {}, "seen": {}, "written": set()}
     calls: dict[str, dict] = {}
     seen_commands: dict[str, int] = {}
     written: set[str] = set()
@@ -172,16 +235,17 @@ def from_transcript(path: Path, out: Signals) -> None:
             entry = json.loads(line)
         except ValueError:
             continue
+        if not isinstance(entry, dict):
+            continue
+        if "item" in entry or str(entry.get("type", "")).startswith(("thread.", "turn.")) or entry.get("type") == "error":
+            _codex_event(entry, path, codex, out)
+            continue
         for b in _blocks(entry):
             if b.get("type") == "tool_use":
                 calls[b.get("id", "")] = b
                 inp = b.get("input") or {}
                 if b.get("name") in ("Write", "Edit") and Path(str(inp.get("file_path", ""))).suffix in SCRIPT_SUFFIXES:
-                    target = str(inp.get("file_path"))
-                    if "/skills/" not in target and target not in written:
-                        written.add(target)
-                        out.add("helper_script", f"{path.name}: {b.get('name')}", f"the agent wrote {Path(target).name}",
-                                file=private(target))
+                    _wrote_script(path, str(inp.get("file_path")), str(b.get("name")), written, out)
                 if b.get("name") == "Bash":
                     cmd = str(inp.get("command", "")).strip()
                     seen_commands[cmd] = seen_commands.get(cmd, 0) + 1
@@ -197,6 +261,9 @@ def from_transcript(path: Path, out: Signals) -> None:
                 elif str(b.get("is_error")).lower() == "true":
                     out.add("tool_error", f"{path.name}: {call.get('name', 'tool')}",
                             f"{command[:160]} → {first_lines(text)}")
+    for command in codex["open"].values():
+        out.add("tool_error", f"{path.name}: command", f"{' '.join(command.split())[:160]} → never finished")
+    seen_commands = {c: seen_commands.get(c, 0) + codex["seen"].get(c, 0) for c in {*seen_commands, *codex["seen"]}}
     for cmd, n in seen_commands.items():
         if n >= 3 and "until" not in cmd and "sleep" not in cmd:
             out.add("tool_error", f"{path.name}: Bash repeated", f"the same command {n} times: {cmd[:160]}", repeats=n)
@@ -227,7 +294,7 @@ def markdown(signals: list[dict], run: str) -> str:
 def collect(run: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="The run folder (holds run.json)")],
             out: Annotated[Path, typer.Option("--out", help="SIGNALS.json")],
             transcript: Annotated[Optional[list[Path]], typer.Option("--transcript", exists=True, dir_okay=False,
-                                                                     help="A session transcript (JSON lines)")] = None,
+                                                                     help="A session transcript: Claude Code's JSON lines or Codex's exec --json events")] = None,
             log: Annotated[Optional[Path], typer.Option("--log", exists=True, dir_okay=False,
                                                         help="A plain log the agent kept")] = None,
             md: Annotated[Optional[Path], typer.Option("--md")] = None) -> None:
