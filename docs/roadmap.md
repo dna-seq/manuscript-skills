@@ -33,3 +33,8 @@ findings --reading` holds back an item whose reader filled both `answered` and `
 `asks_left_out` false alarms and the `unknown` severity, `check_findings.py --adjudicated` regrouping, `collect.py`'s
 fold and merges, `runs.py finish` moving stage times, `scan.py` (arXiv DOIs, dates), the venue catalogue, `support.py`,
 `stage_findings.py`, four instructions followed as written, `models.py`, `retro.py`. Fixes are general (D9).
+
+Done on main (2026-12-12): defect 2 (a9ee6f8: an answer beside a change is partial, the item kept; eleven maps: right
+kept 50 to 51 of 65, noise unchanged), defect 1 (e315941: adjudication.md and `--draft-decisions` test the defence's
+answer before narrowing), the `unknown` severity of defect 4 (f35d95b). Next: the rest of defect 4 (`asks_left_out`
+false alarms, items' options), then 5, 6, 7, 12 by cost.
