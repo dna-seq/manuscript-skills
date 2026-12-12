@@ -68,6 +68,16 @@
       "Visualize what this manuscript review caught and changed so I can show my colleagues.",
       "Check our figures as they will look in print and tell us which belong in the supplement.",
       "Pull what our co-authors commented on the last round's Google Doc and show how the new round answers each comment."
+    ],
+    "privacyPolicyURL": "https://github.com/dna-seq/manuscript-skills/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/dna-seq/manuscript-skills/blob/main/LICENSE",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "screenshots": [
+      "./docs/images/dashboard-overview.png",
+      "./docs/images/dashboard-manuscript.png",
+      "./docs/images/dashboard-reviewers.png",
+      "./docs/images/dashboard-journals.png"
     ]
   }
 }
