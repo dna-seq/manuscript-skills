@@ -1037,6 +1037,92 @@ def replaced_asks(findings: list[dict]) -> list[str]:
 
 
 GROUP_FIELDS = ("severity", "triage", "stage", "route", "hand_to", "placement", "cost")
+# A report item's severity (stage-findings.md) in the adjudicated findings' terms (check_findings.py).
+ITEM_SEVERITY = {"blocker": "blocker", "major": "major", "minor": "optional", "info": "optional",
+                 "optional": "optional", "uncertain": "uncertain"}
+def item_groups(items: list[Any], given: dict[str, Any], findings: dict[str, dict]
+                ) -> tuple[dict[str, Any], dict[str, str], list[str]]:
+    """The report's items (the stage_findings.py items file: each root cause with `merges`) as decision groups: one
+    group per item, its fields read from the item (severity, stage, route, author-required for a decision, hand_to
+    from `owner`, triage, placement, cost). A group the coordinator already wrote for the same findings keeps its name
+    and its fields; the item fills only what it lacks. Never a member's `concern` or `change_my_mind`: the item's
+    action is the group's, the asks stay each referee's. Returns the groups, each finding's item, and problems."""
+    groups = {name: dict(spec or {}) for name, spec in given.items()}
+    by_set = {frozenset(map(str, spec.get("findings") or [])): name for name, spec in groups.items()}
+    item_of: dict[str, str] = {}
+    problems: list[str] = []
+    for item in items:
+        if not isinstance(item, dict) or not item.get("merges"):
+            continue
+        iid, merges = str(item.get("id") or "?"), [str(m) for m in item["merges"]]
+        bad = False
+        for fid in merges:
+            if fid not in findings:
+                problems.append(f"Item {iid} merges {fid}, which the findings file does not have.")
+                bad = True
+            elif fid in item_of:
+                problems.append(f"{fid} is merged by two items, {item_of[fid]} and {iid}; a concern belongs to one "
+                                "root cause.")
+                bad = True
+            else:
+                item_of[fid] = iid
+        if bad:
+            continue
+        spec: dict[str, Any] = {"findings": merges}
+        if item.get("severity") is not None:
+            spec["severity"] = ITEM_SEVERITY.get(str(item["severity"]), item["severity"])
+        for key in ("stage", "route", "hand_to", "triage", "placement", "cost"):
+            if item.get(key) is not None:
+                spec[key] = item[key]
+        if "route" not in spec and item.get("decision"):
+            spec["route"] = "author-required"
+        if "hand_to" not in spec and item.get("owner") in check_findings().HAND_TO:
+            spec["hand_to"] = item["owner"]
+        name = by_set.get(frozenset(merges))
+        if name is not None:
+            groups[name] = {**spec, **{k: v for k, v in groups[name].items() if v is not None}}
+        else:
+            groups[iid if iid not in groups else f"{iid} (item)"] = spec
+    return groups, item_of, problems
+
+
+# Capitalised words that name no specific: a paper's parts and display items, identifiers in general.
+_GENERIC_TERMS = {"table", "tables", "figure", "figures", "fig", "results", "methods", "abstract", "discussion",
+                  "introduction", "supplementary", "supplement", "id", "ids"}
+
+
+def named_terms(text: str) -> list[str]:
+    """The named specifics of an ask: a word with a digit (3D, U-Net2) or a capital after a sentence's first word
+    (Cellpose, StarDist, FRN, Table), the ones a general action drops."""
+    out: list[str] = []
+    for sentence in re.split(r"(?<=[.;:!?])\s+", str(text)):
+        for n, word in enumerate(re.findall(r"[A-Za-z0-9][A-Za-z0-9/-]*", sentence)):
+            if (any(c.isdigit() for c in word) and any(c.isalpha() for c in word)) or (
+                    n and any(c.isupper() for c in word)):
+                if word.lower() not in _GENERIC_TERMS and word.lower() not in (w.lower() for w in out):
+                    out.append(word)
+    return out
+
+
+def asks_left_out(items: list[Any], findings: dict[str, dict]) -> list[str]:
+    """Members whose own ask names a specific (a mode, a tool, a dataset, a table) that the item merging them never
+    names, in its summary, detail or action: keep that ask under the item's action."""
+    out = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        said = " ".join(str(item.get(k) or "") for k in ("summary", "detail", "action", "quote")).lower()
+        for fid in map(str, item.get("merges") or []):
+            f = findings.get(fid)
+            if not f or f.get("route") == "dropped":
+                continue
+            ask = f.get("original_change_my_mind") or f.get("change_my_mind") or ""
+            missing = [t for t in named_terms(ask) if not re.search(r"(?<![a-z0-9])" + re.escape(t.lower())
+                                                                    + r"(?![a-z0-9])", said)]
+            if missing:
+                out.append(f"{fid} (item {item.get('id')}): its own ask names {', '.join(missing)}, which the item "
+                           f"does not: \"{' '.join(str(ask).split())[:160]}\"; keep it under the item's action")
+    return out
 
 
 def drafted_evidence(answer: dict[str, Any]) -> str:
@@ -1070,11 +1156,12 @@ def value_problems(where: str, fields: dict[str, Any]) -> list[str]:
 
 
 def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[str, str], answers: list[dict[str, Any]],
-                decisions: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+                decisions: dict[str, Any], items: Optional[list[Any]] = None) -> tuple[dict[str, Any], dict[str, Any]]:
     """The merged findings with the defence on each, through the id map, and the coordinator's decisions applied:
     `groups` (NAME: {findings: [ids], severity, triage, stage, route, hand_to, placement, cost}) and `findings` (ID:
     any fields, `verdict` and `verdict_evidence` among them; a new `concern` on a partly answered finding keeps the
-    referee's words as `original_concern` and sets `narrowed`). Returns the file and what is left to judge."""
+    referee's words as `original_concern` and sets `narrowed`). With the report's `items`, each item is a group
+    (`item_groups`) and its members carry `report_item`. Returns the file and what is left to judge."""
     DEFENCE_OUTCOMES = check_findings().DEFENCE_OUTCOMES
     out = json.loads(json.dumps(merged))
     findings = {str(f.get("id")): f for f in out.get("findings", []) if isinstance(f, dict)}
@@ -1105,6 +1192,12 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
             f.setdefault("defence_quote", a["quote"])
         f.setdefault("verdict_evidence", drafted_evidence(a))
     groups = decisions.get("groups") or {}
+    item_of: dict[str, str] = {}
+    if items:
+        groups, item_of, item_problems = item_groups(items, groups, findings)
+        problems += item_problems
+        for fid, iid in item_of.items():
+            findings[fid]["report_item"] = iid
     for name, spec in groups.items():
         problems += value_problems(f"Group {name}", spec or {})
         for fid in spec.get("findings") or []:
@@ -1137,7 +1230,7 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
                                 f"'{findings[fid].get('route')}' a group or decision gave it is not taken.")
             findings[fid]["route"] = "dropped"
     live = [f for fid, f in findings.items() if f.get("route") != "dropped"]
-    left = {"replaced_asks": replaced_asks(live),
+    left = {"replaced_asks": replaced_asks(live), "asks_left_out": asks_left_out(items or [], findings),
             "to_judge": [fid for fid, f in findings.items() if f.get("route") != "dropped" and not f.get("verdict")],
             "to_narrow": [str(f.get("id")) for f in live if f.get("defence_outcome") == "partly answered"
                           and f.get("verdict") == "confirmed" and not f.get("narrowed")],
@@ -1218,6 +1311,9 @@ def adjudicate(
     reference: Annotated[Optional[Path], typer.Option(help="The reference check's findings.json from the same run: "
                                                       "attach its findings on a concern's sentence (needs --paper)")] = None,
     paper: Annotated[Optional[Path], typer.Option(help="The manuscript the quotes come from (with --reference)")] = None,
+    items_file: Annotated[Optional[Path], typer.Option("--items", help="The report's items file (the one "
+                                                       "stage_findings.py takes): each item's `merges` become a group "
+                                                       "with the item's fields; members keep their own asks")] = None,
     draft: Annotated[Optional[Path], typer.Option("--draft-decisions", help="Write a decisions file to edit (every "
                                                   "finding to judge, its defence outcome, the fields to fill) "
                                                   "and nothing else")] = None,
@@ -1246,6 +1342,11 @@ def adjudicate(
         idmap = json.loads(ids.read_text(encoding="utf-8"))
         merged = json.loads((work / str(idmap.get("findings") or "findings.merged.json")).read_text(encoding="utf-8"))
         answers = json.loads(defence.read_text(encoding="utf-8"))
+        items: list[Any] = []
+        if items_file is not None:
+            import yaml  # YAML is a superset of JSON: one reader for both
+            loaded = yaml.safe_load(items_file.read_text(encoding="utf-8")) or {}
+            items = loaded.get("findings") or [] if isinstance(loaded, dict) else loaded
         given: dict[str, Any] = {}
         if decisions is not None:
             text = decisions.read_text(encoding="utf-8")
@@ -1258,7 +1359,8 @@ def adjudicate(
         refuse(str(exc))
         return
     answers = answers.get("answers", []) if isinstance(answers, dict) else answers
-    result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given)
+    result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given,
+                                items)
     if reference is not None:
         if paper is None:
             refuse("--reference needs --paper, the manuscript both checks quote.")

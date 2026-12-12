@@ -334,7 +334,13 @@ dismissed with that reason.
    triage, stage, cost or hand-off that `check_findings.py` would refuse, naming each. It lists what is still
    to judge, to narrow and to group, and each member whose own ask a text shared across its group replaced
    (`replaced_asks`: keep the specific ask);
-   run it again with `--replace` as the decisions grow. Then rerun
+   run it again with `--replace` as the decisions grow. Once Part 2's items are drafted (step 7's items file),
+   give it with `--items ITEMS.yaml` rather than copying them into the decisions by a script of your own: each item
+   becomes the group of the concerns it `merges` (its severity, stage, route, author-required for a decision,
+   `owner` as hand-off; a group you already wrote for the same concerns keeps its name and fields), each member
+   carries `report_item`, and no member's `concern` or `change_my_mind` is touched. It lists under `asks_left_out`
+   each member whose own ask names a specific (a mode, a tool, a dataset) the item never names: add that ask under
+   the item's action, or say in the item why it is left out. Then rerun
    the step 4 command on it, with the same supplementary files, criteria and `venue.md`, plus
    `--adjudicated`; every reported finding and report must pass.
 

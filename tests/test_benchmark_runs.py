@@ -1538,3 +1538,80 @@ def test_one_citation_reading_in_scan_guard_and_the_claim_sample():
     assert [m.group(2) for m in scan.SUP_CITE_RE.finditer(isotope)] == ["4"]
     text = "# T\n\n## Results\n\nCells were segmented as before [[6], [7]]. Values lay in [0, 1].\n"
     assert [c["markers"] for c in sample_claims.cited_sentences(text)] == [["[6]", "[7]"]]
+
+
+def _items_case(tmp_path: Path, action: str) -> tuple[Path, Path]:
+    import json
+    import yaml
+    work = _defence(tmp_path)
+    merged = json.loads((work / "findings.merged.json").read_text(encoding="utf-8"))
+    merged["findings"][0]["change_my_mind"] = "Run the competitor in its 3D mode."
+    merged["findings"][1]["change_my_mind"] = "Add a ResNet-50 baseline and report Table 2 again."
+    (work / "findings.merged.json").write_text(json.dumps(merged), encoding="utf-8")
+    items = tmp_path / "items.yaml"
+    items.write_text(yaml.safe_dump({"findings": [
+        {"id": "PR-1", "summary": "The benchmark settings are not matched.", "quote": "folds were held out",
+         "detail": "Referees 1 and 2.", "action": action, "severity": "minor", "stage": "now",
+         "decision": True, "options": ["Narrow the claim.", "Rerun the comparison."],
+         "owner": "manuscript-reporting-check", "merges": ["SK-1", "EV-2"]}]}), encoding="utf-8")
+    return work, items
+
+
+def test_adjudicate_takes_the_groups_from_the_report_items_and_keeps_each_members_ask(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    work, items = _items_case(tmp_path, "Clarify the benchmark settings.")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--items", str(items)])
+    assert result.exit_code == 0, result.output
+    out = {f["id"]: f for f in json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))["findings"]}
+    for fid in ("SK-1", "EV-2"):
+        f = out[fid]
+        assert f["group"] == "PR-1" and f["report_item"] == "PR-1"
+        assert f["severity"] == "optional" and f["stage"] == "now" and f["route"] == "author-required"
+        assert f["hand_to"] == "manuscript-reporting-check"
+    # Each member keeps its own ask; the item's action is never written over it.
+    assert out["SK-1"]["change_my_mind"] == "Run the competitor in its 3D mode."
+    assert out["EV-2"]["change_my_mind"] == "Add a ResNet-50 baseline and report Table 2 again."
+    left = json.loads(result.output)
+    assert not left["ungrouped"] and not left["replaced_asks"]
+    # The item's action drops both specific asks: each is listed, to be kept under the action.
+    said = " ".join(left["asks_left_out"])
+    assert "SK-1 (item PR-1): its own ask names Cellpose, 3D" not in said  # the ask's first word is no name
+    assert "SK-1 (item PR-1): its own ask names 3D," in said and "EV-2 (item PR-1): its own ask names ResNet-50," in said
+    assert "Table" not in said.split("which the item")[0]  # a display item alone is no specific
+
+
+def test_adjudicate_items_lists_no_ask_the_items_action_already_says(tmp_path: Path):
+    import json
+    from typer.testing import CliRunner
+    work, items = _items_case(tmp_path, "Match the settings: run the competitor in its 3D mode and add a "
+                                        "ResNet-50 baseline.")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--items", str(items)])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.output)["asks_left_out"] == []
+
+
+def test_adjudicate_items_beside_decisions_a_group_of_the_same_findings_and_the_items_problems(tmp_path: Path):
+    import json
+    import yaml
+    from typer.testing import CliRunner
+    work, items = _items_case(tmp_path, "Clarify the benchmark settings.")
+    decisions = tmp_path / "decisions.yaml"
+    # A group the coordinator already wrote for the same findings keeps its name and its own fields.
+    decisions.write_text(yaml.safe_dump({"groups": {"bench": {"findings": ["EV-2", "SK-1"], "severity": "major"}}}),
+                         encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--items", str(items),
+                                                 "--decisions", str(decisions)])
+    assert result.exit_code == 0, result.output
+    out = {f["id"]: f for f in json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))["findings"]}
+    assert out["SK-1"]["group"] == "bench" and out["SK-1"]["severity"] == "major"
+    assert out["SK-1"]["stage"] == "now" and out["SK-1"]["report_item"] == "PR-1"
+    # An item naming a finding the file lacks, or a finding two items merge, is refused before anything is written.
+    data = yaml.safe_load(items.read_text(encoding="utf-8"))
+    data["findings"].append({"id": "PR-2", "summary": "x", "action": "y", "severity": "major",
+                             "merges": ["SK-1", "FP-9"]})
+    items.write_text(yaml.safe_dump(data), encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--items", str(items), "--replace"])
+    assert result.exit_code == 1
+    assert "PR-2 merges FP-9, which the findings file does not have" in result.output
+    assert "SK-1 is merged by two items, PR-1 and PR-2" in result.output
