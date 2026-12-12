@@ -148,6 +148,13 @@ def test_every_cited_sentence_is_listed_and_a_range_spans_its_numbers(tmp_path: 
     assert [c["id"] for c in listed["claims"]] == ["A1", "A2", "A3"]
     assert {c["priority"] for c in listed["claims"]} == {"all"}
     assert not any("Smith" in c["claim"] for c in listed["claims"])
+    support = _load("support_all", ROOT / "skills/manuscript-reference-check/scripts/support.py")
+    sampled = tmp_path / "sample.yaml"
+    result = CliRunner().invoke(sample_claims.app, [str(paper), "--claims", str(claims), "--out", str(sampled)])
+    assert result.exit_code == 0, result.output
+    for written in (out, sampled):  # every mode's claims file is one support.py reads
+        for c in yaml.safe_load(written.read_text(encoding="utf-8"))["claims"]:
+            support.ClaimIn.model_validate({**c, "location": c.get("location") or "Results"})
 
 
 def _defence(tmp_path: Path) -> Path:

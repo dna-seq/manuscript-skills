@@ -53,6 +53,25 @@ SCRIPT_SUFFIXES = {".py", ".sh", ".ps1", ".js", ".ts", ".r", ".R"}
 STRUGGLE = re.compile(r"\b(?:STRUGGLE|MISS(?:ED)?|work-?around|false positive|false alarm|fudge|by hand|"
                       r"wrote (?:a|my own|the) (?:script|generator|wrapper|helper)|refused|trap)\b", re.IGNORECASE)
 NUMBERED = re.compile(r"^(?P<stem>.+?)\.(?P<n>\d+)(?P<ext>\.[A-Za-z0-9]+)?$")
+# What a later attempt of a stage's findings may add by design (stage_findings.py answer: hand-off answers, changes).
+ADDED_BY_DESIGN = ("answers", "changes")
+
+
+def _only_adds_answers(path: Path, m: re.Match) -> bool:
+    """Whether a numbered JSON file differs from the attempt before it only in what is added by design, so that it is
+    no workspace built again (findings.2.json written by `stage_findings.py answer`)."""
+    if (m.group("ext") or "") != ".json":
+        return False
+    n = int(m.group("n"))
+    before = path.parent / (f"{m.group('stem')}.{n - 1}.json" if n > 2 else f"{m.group('stem')}.json")
+    try:
+        new, old = (json.loads(x.read_text(encoding="utf-8")) for x in (path, before))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(new, dict) or not isinstance(old, dict):
+        return False
+    strip = lambda d: {k: v for k, v in d.items() if k not in ADDED_BY_DESIGN}  # noqa: E731
+    return strip(new) == strip(old)
 HOME = re.compile(r"(?:/home|/Users)/[^/\s]+|[A-Za-z]:\\\\Users\\\\[^\\\\\s]+")
 
 
@@ -116,7 +135,8 @@ def from_run(run: Path, out: Signals) -> dict:
                             skill=skill, attempts=len(names))
             for p in sorted([*folder.glob("*"), *folder.glob("briefs/*")]):
                 m = NUMBERED.match(p.name)
-                if m and (p.parent / ((m.group("stem")) + (m.group("ext") or ""))).exists() and not p.name.startswith("check"):
+                if m and (p.parent / ((m.group("stem")) + (m.group("ext") or ""))).exists() and not p.name.startswith("check") \
+                        and not _only_adds_answers(p, m):
                     out.add("retried_workspace", f"{skill}/{p.relative_to(folder).as_posix()}",
                             f"built again beside {m.group('stem')}{m.group('ext') or ''}", skill=skill)
             findings = folder / "findings.json"

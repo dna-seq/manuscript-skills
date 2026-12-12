@@ -220,11 +220,17 @@ REFUSED_MODEL = re.compile(r"not supported when using Codex|model_not_found|mode
                            re.IGNORECASE)
 
 
-def codex_refusal_advice(error: str, cli_version: str) -> str:
+def codex_refusal_advice(error: str, cli_version: str, model: str | None = None,
+                         default_model: str | None = None) -> str:
     """What to do when Codex refused a model. Both causes seen so far leave a weaker model looking like the only
-    choice: a CLI older than the model (its error blames "a ChatGPT account"), and a personal plan."""
+    choice: a CLI older than the model (its error blames "a ChatGPT account"), and a personal plan. When the CLI's
+    default model answered the same check, the CLI is not too old: the name given is no model id ("gpt-6", a family)."""
     if not REFUSED_MODEL.search(error):
         return ""
+    if model and default_model:
+        return (f"Codex refused \"{model}\" but answered with its default model, {default_model}: the CLI is not too "
+                f"old, and \"{model}\" is probably a family or a short name rather than a model id. Name an exact id "
+                f"(models.py detect lists the ones this CLI knows), or leave --model out to use {default_model}.")
     return (f"Codex refused this model. Before choosing an older one, update Codex CLI (this one is "
             f"{cli_version or 'of unknown version'}; codex update, or the package manager it came from): a CLI too old "
             f"for a model is refused with the words \"not supported when using Codex with a ChatGPT account\" even on "
@@ -695,7 +701,20 @@ def check(cli: str, model: Annotated[str | None, typer.Option()] = None,
                          None if shared_state else base / "codex-home")
     result = {"cli": cli, "name": info.name, "version": version(cli)} | result
     ok = result["status"] == "answered"
-    advice = codex_refusal_advice(result["error"], result["version"]) if cli == "codex" and not ok else ""
+    default_model = None
+    if cli == "codex" and not ok and model and REFUSED_MODEL.search(result["error"]):
+        # Before blaming the CLI's age, see whether its default model answers: a name that is no model id is refused
+        # with the same words.
+        with tempfile.TemporaryDirectory(prefix="manuscript-seat-check-") as folder:
+            base = Path(folder)
+            (base / "copy").mkdir()
+            fallback = session(cli, base / "copy", PING, None, effort, timeout, base / "stdout", base / "stderr",
+                               None if shared_state else base / "codex-home")
+        if fallback["status"] == "answered":
+            default_model = fallback.get("model") or "its default"
+            result["default_model_answered"] = default_model
+    advice = (codex_refusal_advice(result["error"], result["version"], model, default_model)
+              if cli == "codex" and not ok else "")
     if cli == "codex":
         result["account"] = codex_account()
     emit(result | ({"advice": advice} if advice else {}), as_json,

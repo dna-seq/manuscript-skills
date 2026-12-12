@@ -92,7 +92,8 @@ USER_AGENT = ("manuscript-reference-check/1.0 (claim-support check by the author
               "https://github.com/dna-seq/manuscript-skills)")
 STATUSES = ("source_unavailable", "quote_not_found", "polarity_mismatch", "numbers_missing", "quote_located")
 FLAGGED = {"quote_not_found", "polarity_mismatch", "numbers_missing"}
-PRIORITIES = {"load-bearing", "abstract", "borrowed-number", "first-only", "other", "sample"}
+# The priority classes, and what sample_claims.py writes: "sample" for a drawn sentence, "all" for --all.
+PRIORITIES = {"load-bearing", "abstract", "borrowed-number", "first-only", "other", "sample", "all"}
 # The reading's outcome of a claim (references/claim-support.md), recorded by the agent; the script never sets it.
 OUTCOMES = ("confirmed", "partial", "rejected", "blocked")
 # Each outcome in the report's words (claim-support.md, Outcomes), and how strict it is: a skeptic's outcome stricter

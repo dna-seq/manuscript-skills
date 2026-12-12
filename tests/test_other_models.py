@@ -391,3 +391,10 @@ def test_inside_a_codex_session_a_codex_seat_starts_without_a_sandbox_of_its_own
     assert result.exit_code == 0, result.output
     record = json.loads((workspace / "seat-run.json").read_text(encoding="utf-8"))
     assert "danger-full-access" in record["command"] and record["write_isolation"].startswith("by the host's Codex")
+
+
+def test_a_refused_name_the_default_model_answers_is_called_no_model_id_not_an_old_cli(fakes) -> None:
+    error = "The 'gpt-6' model is not supported when using Codex with a ChatGPT account."
+    advice = models.codex_refusal_advice(error, "codex-cli 0.152.0", "gpt-6", "gpt-6.3-astra")
+    assert "not too old" in advice and "gpt-6.3-astra" in advice and "codex update" not in advice
+    assert "codex update" in models.codex_refusal_advice(error, "codex-cli 0.152.0", "gpt-6", None)

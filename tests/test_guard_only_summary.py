@@ -209,3 +209,12 @@ def test_the_peer_review_fixtures_summaries_restate_their_bodies(name: str) -> N
     "VarRank scores only missense variants" (0.29 similar), so its "only" is not asked for."""
     text = (ROOT / "evals" / "fixtures" / "manuscript-peer-review" / name).read_text(encoding="utf-8")
     assert guard.summary_check(text)["findings"] == []
+
+
+def test_a_scope_the_summary_names_in_other_words_is_not_missing() -> None:
+    scope = lambda text: [f for f in guard.summary_check(text)["findings"] if f["kind"] == "scope"]  # noqa: E731
+    assert scope(PAPER)  # the Abstract leaves out "in mice"
+    assert not scope(_edit("Loss of Foo reduces tumour growth by 40%.",
+                           "Murine loss of Foo reduces tumour growth by 40%."))
+    assert guard._scope_named("model:yeast", "Yeast complementation assays showed")
+    assert not guard._scope_named("this-study", "this study")

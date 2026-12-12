@@ -947,6 +947,22 @@ def _scope_keys(text: str) -> list[tuple[str, str]]:
     return keys
 
 
+SCOPE_FORMS = {"mouse": ("mouse", "mice", "murine"), "fly": ("fly", "flies", "drosophila"),
+               "worm": ("worm", "nematode", "elegans"), "people": ("people", "person", "human")}
+
+
+def _scope_named(key: str, text: str) -> bool:
+    """Whether a sentence names a scope's head word in any form: "yeast" in "Yeast complementation assays", "mice" in
+    "murine", "patients" in "patient-derived". Only keys with a head word (a model, a people group, an ancestry, a
+    data kind or a build); "this study" or "a subset" need their phrase."""
+    if ":" not in key:
+        return False
+    head = key.split(":", 1)[1]
+    forms = SCOPE_FORMS.get(head, ()) + (head,)
+    return any(re.search(rf"\b{re.escape(f[:max(4, len(f) - 2)] if len(f) > 4 else f)}", text, re.IGNORECASE)
+               for f in forms)
+
+
 def _status_keys(text: str) -> list[tuple[str, str]]:
     taken: list[tuple[int, int]] = []
     keys = []
@@ -2307,6 +2323,8 @@ def summary_check(text: str) -> dict[str, object]:
                     continue  # "measured" or "observed" describes the method; leaving it out widens nothing
                 if lost and lost <= {k for k, _ in keys(stated[(part, x.section)])}:
                     continue  # the part states it once, in another of its sentences
+                if kind == "scope" and lost and all(_scope_named(k, x.text) for k in lost):
+                    continue  # the sentence names the scope in other words ("Yeast complementation assays showed")
             # A raised claim no body sentence supports is shown beside the closest one only when that one is about the
             # same thing; else beside none (never "state-of-the-art" beside an unrelated Methods sentence).
             shown = matches[0] if close else None

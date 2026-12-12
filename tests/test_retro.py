@@ -121,3 +121,15 @@ def test_a_misleading_instruction_quotes_the_text_the_agent_followed():
     right = {**base, "instruction": {"file": "skills/manuscript-argument-map/references/method.md",
                                      "quote": "leave out nothing the paper offers"}}
     assert retro.problems_of({"defects": [right]}, signals, ROOT) == []
+
+
+def test_a_findings_attempt_that_only_adds_hand_off_answers_is_no_retried_workspace(tmp_path: Path):
+    stage = tmp_path / "manuscript-integrity-check"
+    stage.mkdir()
+    first = {"findings": [{"id": "IC-1"}], "answers": []}
+    (stage / "findings.json").write_text(json.dumps(first), encoding="utf-8")
+    (stage / "findings.2.json").write_text(json.dumps({**first, "answers": [{"id": "PR-8", "answer": "done"}]}),
+                                           encoding="utf-8")
+    (stage / "findings.3.json").write_text(json.dumps({"findings": [{"id": "IC-1"}, {"id": "IC-2"}]}), encoding="utf-8")
+    seen = {p.name: retro._only_adds_answers(p, retro.NUMBERED.match(p.name)) for p in stage.glob("findings.*.json")}
+    assert seen == {"findings.2.json": True, "findings.3.json": False}  # .3 adds a finding: built again
