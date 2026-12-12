@@ -7,8 +7,8 @@
     uv run --script second_reading.py [--out second-reading.md]
 
 `second-reading/<MAP>.yaml` is the second reader's worksheet as `argmap.py reading` wrote it and the reader filled it
-(an item is kept when claim, undermined_by and change are filled and answered is empty, as `argmap.py findings
---reading` keeps it). `second-reading/<MAP>.labels.yaml` is another reader's label for each item, made without the
+(an item is kept when claim, undermined_by and change are filled, an answer beside a change being a partial one, as
+`argmap.py findings --reading` keeps it). `second-reading/<MAP>.labels.yaml` is another reader's label for each item, made without the
 first reader's answers: right (a real problem), repeat (a real problem another item names at the same place) or noise.
 The table says, per map, how many of each the reading kept and held back.
 """
@@ -26,7 +26,7 @@ LABELS = ("right", "repeat", "noise")
 
 def kept(reading: dict) -> bool:
     r = reading or {}
-    return bool(r.get("claim") and r.get("undermined_by") and str(r.get("change") or "").strip() and not r.get("answered"))
+    return bool(r.get("claim") and r.get("undermined_by") and str(r.get("change") or "").strip())
 
 
 def measure(name: str) -> dict:

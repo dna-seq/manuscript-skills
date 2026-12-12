@@ -581,7 +581,7 @@ def test_a_flag_becomes_a_finding_only_after_a_second_reading_holds_it(tmp_path:
                                    "answered": None, "change": "Say the data show an association."}
     reading["readings"][answered] = {"claim": "Lipid accumulation drives this longevity",
                                      "undermined_by": "Lipid accumulation drives this longevity",
-                                     "answered": "Lipid accumulation drives this longevity", "change": "x"}
+                                     "answered": "Lipid accumulation drives this longevity", "change": None}
     sheet.write_text(yaml.safe_dump(reading), encoding="utf-8")
     assert argmap.main(["findings", str(FIX / "map.yaml"), "--paper", str(paper), "--run", str(run),
                         "--reading", str(sheet)]) == 0
@@ -597,6 +597,18 @@ def test_a_flag_becomes_a_finding_only_after_a_second_reading_holds_it(tmp_path:
     viz = sys.modules["dashboard"]
     data = viz.Inventory.model_validate(_inventory(run, collect))  # the dashboard takes a flag kept on the graph
     assert any(flag.graph_only for flag in data.argument_map.flags)
+
+
+def test_an_answer_beside_a_change_is_partial_and_the_item_is_kept():
+    doc = yaml.safe_load((FIX / "map.yaml").read_text(encoding="utf-8"))
+    items = argmap.finding_items(doc, argmap.check(doc, PAPER), PAPER)["findings"]
+    claim = "Lipid accumulation drives this longevity"
+    readings = {i["id"]: {"claim": None} for i in items}
+    readings[items[0]["id"]] = {"claim": claim, "undermined_by": claim, "answered": claim,
+                                "change": "Name what the answer leaves open."}
+    kept, held, problems = argmap.gate(items, readings, PAPER)
+    assert not problems and [k["id"] for k in kept] == [items[0]["id"]]
+    assert kept[0]["action"] == "Name what the answer leaves open." and "answers it in part" in kept[0]["detail"]
 
 
 def test_a_second_reading_with_an_item_missing_or_a_quote_the_paper_lacks_is_refused(tmp_path: Path):
