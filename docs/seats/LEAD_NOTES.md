@@ -164,6 +164,9 @@ file, and the kit's role `classes/lead/LEAD.md`.
   every Codex command on the machine refused. Told desk-antonkulaga/tooling (649512090). Codex ran again by
   19:00 CET; the reruns restarted then from their `frozen` commits (the failed start's files kept in
   `manuscript-bench/failed-start-088/`), one after another, log run-088.log.
+- RM12 closed 2026-12-12: the reruns scored (`benchmark/rerun-088.md`; A3 10 / 7 / 4, A4 11 / 3 / 0, B22 2 / 2; map
+  noise 47 % to 3 %). Their fourteen joined defects are RM13, unattended, next. Scoring went one agent per paper,
+  serially, each modelled on the run before (A3-086, then A3-088), with leak words checked by the lead.
 
 ## Standing word from the maintainer
 
