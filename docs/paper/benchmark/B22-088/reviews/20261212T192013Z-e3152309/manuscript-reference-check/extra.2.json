@@ -1,0 +1,114 @@
+{
+  "claims_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/extra.2.yaml",
+  "online": false,
+  "cache_dir": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources",
+  "summary": {
+    "source_unavailable": 0,
+    "quote_not_found": 0,
+    "polarity_mismatch": 0,
+    "numbers_missing": 0,
+    "quote_located": 2,
+    "claims": 2,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 1
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 0,
+      "partly supported": 0,
+      "not supported": 0,
+      "could not be checked": 0
+    },
+    "unrated": [
+      "Evidence-AARS",
+      "Evidence-MARS"
+    ],
+    "skeptic_stricter": [],
+    "sentence": "No claim has an outcome yet. 2 claims have no outcome yet (Evidence-AARS and Evidence-MARS)."
+  },
+  "results": [
+    {
+      "id": "Evidence-AARS",
+      "location": "Discussion",
+      "reference": "4",
+      "claim": "which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy",
+      "priority": null,
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "electron microscopic examination showed trichorrhexis nodosa and fractures",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/hmg/ddab123",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddab123.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 40041,
+        "url": "https://doi.org/10.1093/hmg/ddab123",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "s1a), and electron microscopic examination showed trichorrhexis nodosa and fractures (supplementary material, fig.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "Evidence-MARS",
+      "location": "Discussion",
+      "reference": "4",
+      "claim": "which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy",
+      "priority": null,
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Polarized light microscopy examination revealed a moderate tiger-tail pattern and showed hair fractures",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/hmg/ddab123",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddab123.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 40041,
+        "url": "https://doi.org/10.1093/hmg/ddab123",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "polarized light microscopy examination revealed a moderate tigertail pattern and showed hair fractures (supplementary material, fig.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

@@ -1,0 +1,903 @@
+paper: paper.md
+nodes:
+
+  # Title and abstract
+  - id: C1
+    kind: claim
+    section: Title
+    root: true
+    type: descriptive
+    strength: plain
+    quote: "Loss‐of‐Function *CARS1* Variants in a Patient With Microcephaly, Developmental Delay, and a Brittle Hair Phenotype"
+    text: "The patient with microcephaly, developmental delay and brittle hair carries CARS1 variants that impair function."
+  - id: B1
+    kind: claim
+    section: Abstract
+    background: true
+    type: descriptive
+    strength: plain
+    quote: "Mutations in cysteinyl‐tRNA synthetase (*CARS1*) have been implicated in a multisystem disease including microcephaly, developmental delay, and brittle hair and nail phenotypes."
+    text: "Earlier work linked CARS1 mutations to a multisystem disorder with microcephaly, developmental delay and brittle hair and nails."
+  - id: C2
+    kind: claim
+    section: Abstract
+    root: true
+    type: descriptive
+    strength: plain
+    quote: "Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia."
+    text: "The boy has liver disease, hypothyroidism, short stature, developmental delay, microcephaly, low muscle tone, brittle hair and ataxia."
+  - id: C3
+    kind: claim
+    section: Abstract
+    root: true
+    type: descriptive
+    strength: plain
+    quote: "Exome sequencing determined that the patient is compound heterozygous for p.Arg341His and p.Arg370Trp *CARS1*."
+    text: "The patient carries p.Arg341His and p.Arg370Trp on different CARS1 alleles."
+  - id: C4
+    kind: claim
+    section: Abstract
+    root: true
+    type: causal
+    strength: plain
+    quote: "Yeast complementation assays showed that the p.Arg341His variant has a hypomorphic effect"
+    text: "In yeast, p.Arg341His causes a partial loss of CARS1 function."
+  - id: C5
+    kind: claim
+    section: Abstract
+    root: true
+    type: causal
+    strength: plain
+    quote: "the p.Arg370Trp variant causes a complete loss‐of‐function effect."
+    text: "In yeast, p.Arg370Trp causes complete loss of CARS1 function."
+  - id: C6
+    kind: claim
+    section: Abstract
+    root: true
+    type: novel
+    strength: plain
+    quote: "This study is the second report of pathogenic *CARS1* variants"
+    text: "The authors describe this case as the second report of disease-causing CARS1 variants."
+  - id: C7
+    kind: claim
+    section: Abstract
+    root: true
+    type: novel
+    strength: plain
+    quote: "expands the allelic and phenotypic heterogeneity of *CARS1*‐associated disease."
+    text: "The case broadens the range of CARS1 disease alleles and clinical features."
+
+  # Discussion conclusion
+  - id: C8
+    kind: claim
+    section: Discussion
+    root: true
+    type: novel
+    strength: plain
+    quote: "our data support an expansion of the allelic and phenotypic heterogeneity of *CARS1‐*associated recessive disease"
+    text: "The findings extend the range of alleles and manifestations of recessive CARS1 disease."
+  - id: C9
+    kind: claim
+    section: Discussion
+    root: true
+    type: comparative
+    strength: hedged
+    compares: ["proband", "other ARS patients"]
+    quote: "consistent with phenotypes found in other ARS‐associated recessive multisystem disease"
+    text: "The patient's features fit those of other recessive multisystem ARS disorders."
+  - id: C10
+    kind: claim
+    section: Discussion
+    root: true
+    type: causal
+    strength: hedged
+    quote: "supports the hypothesis that a depletion in ARS function leads to the recessive disease phenotypes."
+    text: "The authors suggest that reduced ARS function causes the recessive disease features."
+
+  # Background and previous reports
+  - id: S1
+    kind: citation
+    section: Background
+    about: ["previous CARS1 patients"]
+    quote: "Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously implicated in a multisystem recessive disease that includes microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. 2019)."
+    text: "Kuo and colleagues previously linked CARS1 to recessive disease with developmental, head growth, hair and nail findings."
+  - id: S2
+    kind: citation
+    section: Background
+    quantity: {name: "human ARSs", value: "37", unit: "ARSs"}
+    quote: "There are 37 human ARSs—all nuclear‐encoded—that are responsible for charging tRNA in the cytoplasm and the mitochondria (Antonellis and Green 2008)."
+    text: "Antonellis and Green describe 37 human enzymes that charge cytoplasmic and mitochondrial tRNAs."
+  - id: B2
+    kind: claim
+    section: Background
+    background: true
+    type: general
+    strength: plain
+    quantity: {name: "human ARSs", value: "37", unit: "ARSs"}
+    quote: "All 37 ARSs have been associated with recessive, multisystem phenotypes that often affect the central nervous system"
+    text: "All 37 human ARSs have links to recessive disorders affecting several systems."
+  - id: S3
+    kind: citation
+    section: Background
+    about: ["other ARS patients"]
+    quantity: {name: "human ARSs", value: "37", unit: "ARSs"}
+    quote: "All 37 ARSs have been associated with recessive, multisystem phenotypes that often affect the central nervous system (Kuo and Antonellis 2020)."
+    text: "Kuo and Antonellis report multisystem recessive phenotypes across the 37 ARSs."
+  - id: S4
+    kind: citation
+    section: Background
+    about: ["other ARS patients"]
+    quote: "Variants in ARS‐associated recessive disease have loss‐of‐function effects on protein function (Meyer‐Schuman and Antonellis 2017)."
+    text: "Meyer-Schuman and Antonellis report loss of protein function in recessive ARS disorders."
+  - id: C11
+    kind: claim
+    section: Background
+    type: novel
+    strength: plain
+    quote: "one previously identified by Kuo et al. and one previously unreported"
+    text: "The patient carries one previously reported CARS1 variant and one new variant."
+
+  # Results — Clinical Data
+  - id: E1
+    kind: evidence
+    section: Results
+    design: observation
+    system: "proband and family"
+    about: ["proband", "parents"]
+    shown_in: "Figure 1A"
+    quote: "The proband (Figure 1A) is of Bulgarian descent and was born at 38 weeks gestation to unaffected parents."
+    text: "The affected boy was born to unaffected parents."
+  - id: E2
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "He presented with intrauterine growth restriction and fetal hypotrophy at 36 weeks gestation."
+    text: "Fetal growth restriction and hypotrophy were apparent at 36 weeks."
+  - id: E3
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "He was born at slightly below average weight and height (2.45 kg, 47 cm, ≤ 5 percentile)."
+    text: "Birth weight was 2.45 kg and length was 47 cm."
+  - id: E4
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "At 3 months, he had not gained any weight"
+    text: "His weight had not increased by three months."
+  - id: C12
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quote: "was diagnosed with failure to thrive"
+    text: "The boy was diagnosed with failure to thrive in infancy."
+  - id: E5
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "was diagnosed with failure to thrive, hypoglycemia, hepatomegaly, and elevated transaminases"
+    text: "The early diagnoses included hypoglycemia, an enlarged liver and raised transaminases."
+  - id: E6
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "He began to walk at 2 years and 6 months, at which point he could speak simple words but could not form sentences."
+    text: "He first walked at two and a half and then spoke only simple words."
+  - id: C13
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quote: "He presented with developmental delay"
+    text: "The child showed developmental delay."
+  - id: C14
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quote: "on physical examination at 2 years and 9 months he had short stature"
+    text: "Examination at two years and nine months showed short stature."
+  - id: E7
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "he had short stature, facial dysmorphisms (bitemporal narrowing, midface hypoplasia, downslating palpebral fissures, hypotelorism, blue sclerae, anteverted concha, low nasal base, divergent strabismus), brittle hair (Figure 1B), positive bilateral Babinski reflexes, and ataxic gait."
+    text: "The examination documented short stature, facial differences, brittle hair, bilateral Babinski signs and an ataxic gait."
+  - id: E8
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "Figure 1B"
+    quote: "Photograph showing brittle hair phenotype of the proband."
+    text: "The photograph shows the boy's brittle hair."
+  - id: E9
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "Laboratory findings were notable for elevated liver transaminases, dyslipidemia, hypoalbuminemia, hypoglycemia, and hypothyroidism"
+    text: "Blood tests showed elevated liver transaminases, dyslipidemia, low albumin, low glucose and hypothyroidism."
+  - id: K1
+    kind: caveat
+    section: Results
+    quote: "at 7 years of age transaminases are normal."
+    text: "Transaminase levels were normal by age seven."
+  - id: E10
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "Abdominal ultrasound showed lesions on the liver—potentially hemangiomas"
+    text: "Ultrasound revealed liver lesions that might be hemangiomas."
+  - id: E11
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "By 6 years and 9 months of age, he had two generalized tonic–clonic seizures"
+    text: "The child had two generalized tonic–clonic seizures by six years and nine months."
+  - id: K2
+    kind: caveat
+    section: Results
+    quote: "EEG was normal."
+    text: "The EEG was normal despite the seizure history."
+  - id: E12
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "As of March 2024, he was 7 years old, 13.4 kg (−3 SDS), 102.5 cm tall (−4.49 SDS)"
+    text: "At seven years the boy weighed 13.4 kg and measured 102.5 cm, 4.49 standard deviations below the height reference."
+  - id: E13
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband"]
+    shown_in: "text"
+    quote: "At present, the proband has delayed speech development and fine motor skills."
+    text: "Speech and fine motor development remain delayed."
+  - id: K3
+    kind: caveat
+    section: Results
+    quote: "Reflexes are normal, and neurological assessment shows no measurable residual disease."
+    text: "Reflexes are now normal and the neurological examination shows no measurable residual disease."
+
+  # Results — Variant Data
+  - id: E14
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband", "p.Arg341His CARS1", "p.Arg370Trp CARS1"]
+    shown_in: "Figure 1A,D"
+    quote: "WES analysis found biallelic variants in the *CARS1* gene: c.1022G>A (p.Arg341His) and c.1108C>T (p.Arg370Trp) (Figure 1A,D)."
+    text: "The exome calls were c.1022G>A (p.Arg341His) and c.1108C>T (p.Arg370Trp)."
+  - id: C15
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quote: "WES analysis found biallelic variants in the *CARS1* gene"
+    text: "Exome sequencing identified biallelic CARS1 variants."
+  - id: E15
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 proband"
+    about: ["proband", "p.Arg341His CARS1", "p.Arg370Trp CARS1"]
+    shown_in: "Figure 1D"
+    quote: "Sanger sequencing confirmed the presence of both variants in the heterozygous state in the proband (Figure 1D)."
+    text: "Sanger sequencing confirmed that the child was heterozygous at both sites."
+  - id: E16
+    kind: evidence
+    section: Results
+    design: observation
+    system: "proband and family"
+    about: ["mother", "father", "p.Arg341His CARS1", "p.Arg370Trp CARS1"]
+    shown_in: "Figure 1A"
+    quote: "Sequencing of the parents revealed that the mother is heterozygous for the c.1022G>A allele and the father is heterozygous for the c.1108C>T allele."
+    text: "The mother carried c.1022G>A and the father carried c.1108C>T, each in the heterozygous state."
+  - id: K4
+    kind: caveat
+    section: Results
+    quote: "The proband's brother, who has cryptorchidism and refractory eye anomalies, has not yet undergone genetic analysis (Figure 1A)."
+    text: "The brother with cryptorchidism and eye anomalies has not had genetic testing."
+  - id: E17
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 multiple‐species alignment"
+    about: ["Arg341", "Arg370"]
+    shown_in: "Figure 1C"
+    quote: "The p.Arg341 residue is conserved among all analyzed species, and the p.Arg370 residue is conserved among human, mouse, and zebrafish (Figure 1C)."
+    text: "Arg341 was conserved in every species examined and Arg370 in human, mouse and zebrafish."
+  - id: E18
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 protein domains"
+    about: ["p.Arg341His CARS1", "p.Arg370Trp CARS1"]
+    shown_in: "Figure 1D"
+    quote: "Both variants fall within the catalytic domain of the CARS1 protein (Figure 1D)."
+    text: "Both substituted residues lie in the catalytic domain."
+  - id: E19
+    kind: evidence
+    section: Results
+    design: observation
+    system: "CARS1 protein domains"
+    about: ["previously described CARS1 variants", "newly described CARS1 variant"]
+    shown_in: "Figure 1E"
+    quote: "Diagram of CARS1 protein domains with previously described variants shown at the top of the figure and the newly described variant shown at the bottom of the figure."
+    text: "The domain diagram distinguishes the newly reported variant from earlier variants."
+  - id: C16
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quantity: {name: "gnomAD p.Arg341His detections", value: "26/599,544", unit: "alleles"}
+    quote: "The p.Arg341His variant is present in gnomAD at a low frequency (26/599,544)"
+    text: "p.Arg341His is rare in gnomAD."
+  - id: C17
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quantity: {name: "gnomAD p.Arg370Trp detections", value: "5/1,526,966", unit: "alleles"}
+    quote: "as is the p.Arg370Trp variant (5/1,526,966)."
+    text: "p.Arg370Trp is also rare in gnomAD."
+  - id: E20
+    kind: evidence
+    section: Results
+    design: observation
+    system: "gnomAD"
+    about: ["p.Arg341His CARS1"]
+    shown_in: "Table 1"
+    quantity: {name: "gnomAD p.Arg341His detections", value: "26/599,544", unit: "alleles"}
+    quote: "c.1022G>A | p.Arg341His | 26/599,544 | 0.000043 | 0"
+    text: "gnomAD lists 26 p.Arg341His alleles among 599,544, with a minor allele frequency of 0.000043."
+  - id: E21
+    kind: evidence
+    section: Results
+    design: observation
+    system: "gnomAD"
+    about: ["p.Arg370Trp CARS1"]
+    shown_in: "Table 1"
+    quantity: {name: "gnomAD p.Arg370Trp detections", value: "5/1,526,966", unit: "alleles"}
+    quote: "c.1108C>T | p.Arg370Trp | 5/1,526,966 | 0.000003 | 0"
+    text: "gnomAD lists 5 p.Arg370Trp alleles among 1,526,966, with a minor allele frequency of 0.000003."
+  - id: E22
+    kind: evidence
+    section: Results
+    design: observation
+    system: "gnomAD"
+    about: ["p.Arg341His CARS1", "p.Arg370Trp CARS1"]
+    shown_in: "Table 1"
+    quantity: {name: "gnomAD homozygotes for either variant", value: "None", unit: "individuals"}
+    quote: "None of these variants were found in the homozygous state."
+    text: "Neither variant occurred in a homozygous individual in gnomAD."
+  - id: C18
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: hedged
+    quote: "These data indicate that these variants occur at amino‐acid residues that are potentially important for enzyme function."
+    text: "The two substitutions affect residues that may matter for enzyme function."
+
+  # Results — Functional Data and interpretation of the enzyme assay
+  - id: E23
+    kind: evidence
+    section: Results
+    design: observation
+    system: "patient and control fibroblast lysates"
+    about: ["patient fibroblasts", "control fibroblasts"]
+    shown_in: "Figure S1"
+    quantity: {name: "mean CARS1 activity in patient fibroblasts versus controls", value: "37", unit: "%"}
+    quote: "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%)"
+    text: "The authors report 37% for average CARS1 activity in the patient–control comparison."
+  - id: C19
+    kind: claim
+    section: Discussion
+    type: comparative
+    strength: plain
+    compares: ["patient fibroblasts", "control fibroblasts"]
+    quote: "the average enzyme activity was decreased in patient fibroblasts compared to controls."
+    text: "Average CARS1 aminoacylation activity was lower in the patient's fibroblasts."
+  - id: S5
+    kind: citation
+    section: Results
+    about: ["previous CARS1 patients"]
+    quote: "levels previously shown in Kuo et al. (Kuo et al. 2019)"
+    text: "Kuo and colleagues previously reported CARS1 activity levels in affected patients."
+  - id: C20
+    kind: claim
+    section: Results
+    type: comparative
+    strength: plain
+    compares: ["patient fibroblasts", "previous CARS1 patients"]
+    quote: "similar to levels previously shown in Kuo et al. (Kuo et al. 2019)"
+    text: "The mean CARS1 activity resembled levels reported in previous cases."
+  - id: K5
+    kind: caveat
+    section: Results
+    quote: "there was significant variability in the samples."
+    text: "Activity varied considerably among samples."
+  - id: E24
+    kind: evidence
+    section: Results
+    design: observation
+    system: "patient and control fibroblast lysates"
+    about: ["patient fibroblasts", "control fibroblasts"]
+    shown_in: "Figure S1"
+    quantity: {name: "GARS1 activity relative to control", value: "80", unit: "%"}
+    quote: "GARS1 activity, determined simultaneously, was similar to the control activity (80% of control) (Figure S1)."
+    text: "The GARS1 internal control measured 80% of control activity, which the authors considered similar."
+  - id: K6
+    kind: caveat
+    section: Discussion
+    quote: "enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates"
+    text: "Variation between replicates left the patient–control difference in CARS1 activity statistically nonsignificant."
+  - id: K7
+    kind: caveat
+    section: Discussion
+    quote: "Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation."
+    text: "Whether the mutant proteins have an aminoacylation defect remains to be determined."
+
+  # Results — Functional Data from yeast complementation
+  - id: A1
+    kind: assumption
+    section: Results
+    quote: "*CRS1* encodes the yeast ortholog of *CARS1*."
+    text: "The authors identify CRS1 as the yeast counterpart of human CARS1."
+  - id: E25
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "haploid ∆CRS1 yeast"
+    about: ["empty plasmid"]
+    shown_in: "Figure 2A"
+    quote: "Yeast transformed with an empty plasmid did not grow"
+    text: "Yeast carrying the empty plasmid failed to grow."
+  - id: C21
+    kind: claim
+    section: Results
+    type: causal
+    strength: strong
+    quote: "confirming that *CRS1* is an essential gene."
+    text: "Yeast require CRS1 for viability."
+  - id: E26
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "haploid ∆CRS1 yeast"
+    about: ["wild‐type CARS1"]
+    shown_in: "Figure 2A"
+    quote: "Wild‐type human *CARS1* supported yeast growth"
+    text: "Yeast grew with wild-type human CARS1."
+  - id: C22
+    kind: claim
+    section: Results
+    type: causal
+    strength: plain
+    quote: "indicating that human *CARS1* is able to complement the loss of yeast *CRS1*."
+    text: "Human CARS1 can restore growth when yeast lack CRS1."
+  - id: E27
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "haploid ∆CRS1 yeast"
+    about: ["p.Arg341His CARS1", "wild‐type CARS1"]
+    shown_in: "Figure 2A,B"
+    quote: "The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B)"
+    text: "The p.Arg341His construct allowed growth below the wild-type level."
+  - id: E28
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "haploid ∆CRS1 yeast"
+    about: ["p.Arg370Trp CARS1"]
+    shown_in: "Figure 2A,B"
+    quote: "The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B)"
+    text: "No yeast growth was visible with p.Arg370Trp."
+  - id: E29
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "haploid ∆CRS1 yeast"
+    about: ["wild‐type CARS1", "p.Arg341His CARS1", "p.Arg370Trp CARS1"]
+    shown_in: "Figure 2B"
+    quantity: {name: "yeast growth one‐way ANOVA p", value: "< 0.0001", unit: "p"}
+    quote: "Quantification of all replicates (one‐way ANOVA *p* < 0.0001)"
+    text: "The overall test of growth across replicates gave p below 0.0001."
+  - id: E30
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "haploid ∆CRS1 yeast"
+    about: ["wild‐type CARS1", "p.Arg341His CARS1"]
+    shown_in: "Figure 2B"
+    quantity: {name: "yeast growth p.Arg341His versus wild type adjusted p", value: "< 0.0001", unit: "p"}
+    quote: "Tukey HSD between wild‐type and p.Arg341His; **** = *p* adj < 0.0001"
+    text: "The adjusted p value for growth with p.Arg341His versus wild type was below 0.0001."
+  - id: E31
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "haploid ∆CRS1 yeast"
+    about: ["wild‐type CARS1", "p.Arg370Trp CARS1"]
+    shown_in: "Figure 2B"
+    quantity: {name: "yeast growth p.Arg370Trp versus wild type adjusted p", value: "< 0.0001", unit: "p"}
+    quote: "Tukey HSD between wild‐type and each independent p.Arg370Trp construct; **** = *p* adj < 0.0001"
+    text: "Each independent p.Arg370Trp construct differed from wild type with an adjusted p value below 0.0001."
+  - id: C23
+    kind: claim
+    section: Results
+    type: comparative
+    strength: strong
+    compares: ["wild‐type CARS1", "p.Arg341His CARS1", "p.Arg370Trp CARS1"]
+    quantity: {name: "yeast growth one‐way ANOVA p", value: "< 0.0001", unit: "p"}
+    quote: "Quantification of all replicates (one‐way ANOVA *p* < 0.0001) demonstrates decreased growth with the p.Arg341His variant (Tukey HSD between wild‐type and p.Arg341His; **** = *p* adj < 0.0001) and the p.Arg370Trp variant (Tukey HSD between wild‐type and each independent p.Arg370Trp construct; **** = *p* adj < 0.0001)."
+    text: "Across replicates, both variants gave less yeast growth than wild-type CARS1."
+  - id: C24
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quantity: {name: "yeast growth p.Arg341His versus wild type adjusted p", value: "< 0.0001", unit: "p"}
+    quote: "p.Arg341His is hypomorphic (*p* adj < 0.0001)"
+    text: "The p.Arg341His allele retains partial function in yeast."
+  - id: S6
+    kind: citation
+    section: Results
+    about: ["p.Arg341His CARS1"]
+    quote: "p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019)."
+    text: "Kuo and colleagues previously showed partial function of p.Arg341His in this model."
+  - id: C25
+    kind: claim
+    section: Results
+    type: causal
+    strength: plain
+    quantity: {name: "yeast growth p.Arg370Trp versus wild type adjusted p", value: "< 0.0001", unit: "p"}
+    quote: "p.Arg370Trp causes a loss‐of‐function effect (*p* adj < 0.0001) in this system (Figure 2B)."
+    text: "The quantitative assay supports loss of function with p.Arg370Trp in yeast."
+  - id: C26
+    kind: claim
+    section: Results
+    type: descriptive
+    strength: plain
+    quote: "indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model."
+    text: "The p.Arg370Trp allele has no detectable function in this yeast model."
+
+  # Discussion and clinical comparisons
+  - id: C27
+    kind: claim
+    section: Discussion
+    type: descriptive
+    strength: plain
+    quote: "Here we present a patient with biallelic *CARS1* variants and a multisystem disease including hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia."
+    text: "The child with two CARS1 variants has a multisystem disorder involving growth, development, liver, thyroid, muscle tone, hair and coordination."
+  - id: C28
+    kind: claim
+    section: Discussion
+    type: comparative
+    strength: plain
+    compares: ["proband", "previous CARS1 patients"]
+    quote: "As described in previous *CARS1* patients, the proband presents with brittle hair"
+    text: "Brittle hair links the proband to earlier CARS1 cases."
+  - id: S7
+    kind: citation
+    section: Discussion
+    about: ["AARS1 patients", "MARS1 patients"]
+    quote: "brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021)."
+    text: "The authors cite reports of brittle hair in AARS1- and MARS1-associated trichothiodystrophy."
+  - id: C29
+    kind: claim
+    section: Discussion
+    type: comparative
+    strength: plain
+    compares: ["proband", "previous CARS1 patients"]
+    quote: "Additionally, the proband presents with other phenotypes described in *CARS1* patients, including developmental delay, failure to thrive, seizures, and liver dysfunction"
+    text: "Developmental delay, failure to thrive, seizures and liver dysfunction also match earlier CARS1 cases."
+  - id: S8
+    kind: citation
+    section: Discussion
+    about: ["previous CARS1 patients"]
+    quote: "other phenotypes described in *CARS1* patients, including developmental delay, failure to thrive, seizures, and liver dysfunction (Kuo et al. 2019)."
+    text: "Kuo and colleagues reported developmental delay, failure to thrive, seizures and liver dysfunction in CARS1 patients."
+  - id: C30
+    kind: claim
+    section: Discussion
+    type: comparative
+    strength: plain
+    compares: ["proband", "previous CARS1 patients"]
+    quote: "Other phenotypes observed in this case, while not previously observed in *CARS1* patients"
+    text: "The boy has additional features that earlier CARS1 cases did not show."
+  - id: C31
+    kind: claim
+    section: Discussion
+    type: comparative
+    strength: plain
+    compares: ["proband", "other ARS patients"]
+    quote: "Other phenotypes observed in this case, while not previously observed in *CARS1* patients, have been observed in patients with biallelic variants in other tRNA synthetases (Table 2)."
+    text: "Some findings new to CARS1 disease also occur with biallelic variants in other tRNA synthetases."
+  - id: K8
+    kind: caveat
+    section: Discussion
+    quote: "It is currently unclear what leads to differential phenotypes between the proband and previously reported cases of *CARS1*‐associated disease."
+    text: "The authors cannot explain why the clinical features differ among CARS1 cases."
+  - id: C32
+    kind: claim
+    section: Discussion
+    type: comparative
+    strength: plain
+    compares: ["CARS1 patients", "other ARS patients"]
+    quote: "the brittle hair phenotype currently remains unique to *CARS1* patients."
+    text: "The authors describe brittle hair as unique to CARS1 patients."
+  - id: K9
+    kind: caveat
+    section: Discussion
+    quote: "further investigation is required into why the brittle hair phenotype currently remains unique to *CARS1* patients."
+    text: "The authors call for more work to explain the reported specificity of brittle hair."
+
+  # Discussion — Table 2
+  - id: S9
+    kind: citation
+    section: Discussion
+    about: ["other ARS patients", "FARSA patients"]
+    quote: "Dyslipidemia | *FARSA* (Krenke et al. 2019)"
+    text: "Krenke and colleagues reported dyslipidemia in FARSA disease."
+  - id: S10
+    kind: citation
+    section: Discussion
+    about: ["other ARS patients", "FARSA patients", "FARSB patients", "IARS1 patients", "KARS1 patients", "LARS1 patients", "MARS1 patients", "QARS1 patients", "YARS1 patients"]
+    quote: "Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)"
+    text: "The table links elevated transaminases to FARSA, FARSB, IARS1, KARS1, LARS1, MARS1, QARS1 and YARS1."
+  - id: S11
+    kind: citation
+    section: Discussion
+    about: ["other ARS patients", "FARSA patients", "FARSB patients", "IARS1 patients", "KARS1 patients", "LARS1 patients", "MARS1 patients", "YARS1 patients"]
+    quote: "Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)"
+    text: "The cited reports link low albumin to FARSA, FARSB, IARS1, KARS1, LARS1, MARS1 and YARS1."
+  - id: S12
+    kind: citation
+    section: Discussion
+    about: ["other ARS patients", "FARSB patients", "LARS1 patients", "YARS1 patients"]
+    quote: "Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)"
+    text: "The table lists hypoglycemia in FARSB, LARS1 and YARS1 disorders."
+  - id: S13
+    kind: citation
+    section: Discussion
+    about: ["other ARS patients", "FARSA patients", "FARSB patients", "MARS1 patients", "YARS1 patients"]
+    quote: "Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021)"
+    text: "The cited cases of FARSA, FARSB, MARS1 and YARS1 disease include hypothyroidism."
+
+links:
+  - {from: S1, to: B1, type: supports,
+     warrant: "Kuo and colleagues reported the combination of developmental, head growth, hair and nail findings in recessive CARS1 disease."}
+  - {from: S2, to: B2, type: supports,
+     warrant: "The cited count of human ARSs gives the full set covered by the disease associations."}
+  - {from: S3, to: B2, type: supports,
+     warrant: "The cited work reports recessive multisystem disease associations for every member of that set."}
+  - {from: E4, to: C12, type: supports,
+     warrant: "The child had gained no weight by the time of the failure-to-thrive diagnosis."}
+  - {from: E2, to: C12, type: supports,
+     warrant: "The fetal history places poor growth before the diagnosis in infancy."}
+  - {from: E3, to: C12, type: supports,
+     warrant: "Low weight and length at birth document the start of the postnatal growth history."}
+  - {from: E6, to: C13, type: supports,
+     warrant: "Walking began at two and a half years, when the child still could not form sentences."}
+  - {from: E13, to: C13, type: supports,
+     warrant: "The continuing difficulties with speech and fine motor skills document the developmental delay."}
+  - {from: E12, to: C14, type: supports,
+     warrant: "The height recorded at age seven also placed him well below the reference height."}
+  - {from: C13, to: C2, type: supports, design: observation,
+     warrant: "Delayed motor and language development account for the developmental findings in the case description."}
+  - {from: C14, to: C2, type: supports, design: observation,
+     warrant: "Short stature was recorded on physical examination."}
+  - {from: E7, to: C2, type: supports,
+     warrant: "The examination documented both brittle hair and an ataxic gait."}
+  - {from: E5, to: C2, type: supports,
+     warrant: "Liver enlargement and raised transaminases were already present in infancy."}
+  - {from: E9, to: C2, type: supports,
+     warrant: "The laboratory findings include hypothyroidism and raised liver transaminases."}
+  - {from: E10, to: C2, type: supports,
+     warrant: "The ultrasound documents liver involvement in the child."}
+  - {from: K1, to: C2, type: qualifies}
+  - {from: K3, to: C2, type: qualifies}
+  - {from: E14, to: C15, type: supports,
+     warrant: "The two exome calls identify different substitutions in CARS1."}
+  - {from: E15, to: C15, type: supports,
+     warrant: "Sanger sequencing independently confirmed both heterozygous sequence changes."}
+  - {from: C15, to: C3, type: supports, design: observation,
+     warrant: "The exome finding identifies the two CARS1 variants in the patient."}
+  - {from: E16, to: C3, type: supports,
+     warrant: "The different parental genotypes place the two variants on opposite parental alleles."}
+  - {from: K4, to: C3, type: qualifies}
+  - {from: E20, to: C16, type: supports,
+     warrant: "The table gives only 26 copies of p.Arg341His among 599,544 alleles."}
+  - {from: E21, to: C17, type: supports,
+     warrant: "The table gives only five copies of p.Arg370Trp among 1,526,966 alleles."}
+  - {from: E17, to: C18, type: supports,
+     warrant: "The affected arginines are conserved across the species identified in the alignment."}
+  - {from: E18, to: C18, type: supports,
+     warrant: "Both substitutions lie in the part of CARS1 responsible for catalysis."}
+  - {from: C16, to: C18, type: supports, design: observation,
+     warrant: "The authors include the low population frequency of p.Arg341His in their assessment of Arg341."}
+  - {from: C17, to: C18, type: supports, design: observation,
+     warrant: "The rarity of p.Arg370Trp contributes to the authors' assessment of Arg370."}
+  - {from: E22, to: C18, type: supports,
+     warrant: "The population data also lack homozygotes for either substitution."}
+  - {from: C3, to: C11, type: supports, design: observation,
+     warrant: "The proband's genotype identifies the two alleles being compared with the earlier report."}
+  - {from: S6, to: C11, type: supports,
+     warrant: "The earlier study of p.Arg341His identifies the member of the pair already reported by Kuo and colleagues."}
+  - {from: E19, to: C11, type: supports,
+     warrant: "The protein diagram places the newly described variant separately from the previously described variants."}
+  - {from: E23, to: C19, type: supports,
+     warrant: "The fibroblast assay gives the measured difference in average CARS1 activity between patient and control cells."}
+  - {from: E24, to: C19, type: supports,
+     warrant: "The authors found activity similar to control levels for GARS1, the internal control measured alongside CARS1."}
+  - {from: K5, to: C19, type: attacks, answered_by: []}
+  - {from: K6, to: C19, type: attacks, answered_by: []}
+  - {from: K7, to: C19, type: qualifies}
+  - {from: C19, to: C20, type: supports, design: observation,
+     warrant: "The patient mean supplies the current case's side of the activity comparison."}
+  - {from: S5, to: C20, type: supports,
+     warrant: "The earlier CARS1 measurements supply the reference for the reported similarity."}
+  - {from: E25, to: C21, type: supports,
+     warrant: "Yeast lacking endogenous CRS1 failed to grow with the empty vector."}
+  - {from: A1, to: C22, type: supports,
+     warrant: "The authors test replacement of yeast CRS1 by its human counterpart."}
+  - {from: C21, to: C22, type: supports,
+     warrant: "The requirement for CRS1 makes growth after its deletion a test of functional replacement."}
+  - {from: E26, to: C22, type: supports,
+     warrant: "The wild-type human gene supported growth of the CRS1 deletion strain."}
+  - {from: E29, to: C23, type: supports,
+     warrant: "The overall test found a difference in yeast growth across the tested constructs."}
+  - {from: E30, to: C23, type: supports,
+     warrant: "The pairwise test distinguishes p.Arg341His growth from wild-type growth."}
+  - {from: E31, to: C23, type: supports,
+     warrant: "Each independently generated p.Arg370Trp construct differed from wild type in the pairwise tests."}
+  - {from: E27, to: C23, type: supports,
+     warrant: "The spots show the direction of the p.Arg341His growth difference relative to wild type."}
+  - {from: E28, to: C23, type: supports,
+     warrant: "The p.Arg370Trp spots show no growth in the variant condition."}
+  - {from: E26, to: C23, type: supports,
+     warrant: "Wild-type CARS1 supported the growth used as the reference for both variants."}
+  - {from: C22, to: C24, type: supports,
+     warrant: "Wild-type complementation provides the reference for how much function p.Arg341His retains."}
+  - {from: C23, to: C24, type: supports,
+     warrant: "The quantified reduction relative to wild type shows that p.Arg341His does not fully restore growth."}
+  - {from: E27, to: C24, type: supports,
+     warrant: "Growth with p.Arg341His shows that the allele retains some activity."}
+  - {from: S6, to: C24, type: supports,
+     warrant: "The earlier complementation result also identified p.Arg341His as a partial loss-of-function allele."}
+  - {from: C22, to: C25, type: supports,
+     warrant: "Wild-type human CARS1 can restore growth in the same yeast model used for p.Arg370Trp."}
+  - {from: C23, to: C25, type: supports,
+     warrant: "Reduced growth with each p.Arg370Trp construct supports loss of complementation by this variant."}
+  - {from: C25, to: C26, type: supports,
+     warrant: "The quantitative comparison confirms impaired function of p.Arg370Trp in this system."}
+  - {from: E28, to: C26, type: supports,
+     warrant: "The absence of any visible rescue is the basis for calling the loss complete."}
+  - {from: C24, to: C4, type: supports,
+     warrant: "The combination of residual growth and reduced complementation is the hypomorphic effect reported for p.Arg341His."}
+  - {from: C26, to: C5, type: supports,
+     warrant: "The yeast assay found no residual complementation by p.Arg370Trp."}
+  - {from: C2, to: C27, type: supports, design: observation,
+     warrant: "The child's clinical findings span several organ systems."}
+  - {from: C3, to: C27, type: supports, design: observation,
+     warrant: "The child's two CARS1 alleles establish the genotype accompanying that clinical presentation."}
+  - {from: C27, to: C1, type: supports, design: observation,
+     warrant: "The case description places the two alleles in the patient with the three features highlighted in the title."}
+  - {from: C4, to: C1, type: supports,
+     warrant: "The partial functional deficit accounts for the title's classification of p.Arg341His."}
+  - {from: C5, to: C1, type: supports,
+     warrant: "The complete functional deficit accounts for the classification of p.Arg370Trp."}
+  - {from: E8, to: C28, type: supports,
+     warrant: "The photograph documents brittle hair in the current patient."}
+  - {from: B1, to: C28, type: supports, design: observation,
+     warrant: "The previously described CARS1 syndrome included brittle hair."}
+  - {from: S8, to: C29, type: supports,
+     warrant: "The cited CARS1 cases provide the earlier clinical findings used for comparison."}
+  - {from: C13, to: C29, type: supports, design: observation,
+     warrant: "The proband shares developmental delay with the previously described patients."}
+  - {from: C12, to: C29, type: supports, design: observation,
+     warrant: "The diagnosis in infancy documents failure to thrive in this patient."}
+  - {from: E11, to: C29, type: supports,
+     warrant: "The two tonic–clonic events document the seizure history in the present case."}
+  - {from: E5, to: C29, type: supports,
+     warrant: "Hepatomegaly and elevated transaminases in infancy document the liver findings in the proband."}
+  - {from: K2, to: C29, type: qualifies}
+  - {from: E9, to: C30, type: supports,
+     warrant: "The authors draw the additional features compared with earlier CARS1 cases from the patient's laboratory findings."}
+  - {from: K8, to: C30, type: qualifies}
+  - {from: C30, to: C31, type: supports, design: observation,
+     warrant: "The additional findings in this patient are the features compared with other synthetase disorders."}
+  - {from: S9, to: C31, type: supports,
+     warrant: "The FARSA report provides a precedent for the patient's dyslipidemia."}
+  - {from: S10, to: C31, type: supports,
+     warrant: "Several other synthetase disorders also feature elevated liver transaminases."}
+  - {from: S11, to: C31, type: supports,
+     warrant: "Reports of low albumin in other synthetase disorders parallel the proband's hypoalbuminemia."}
+  - {from: S12, to: C31, type: supports,
+     warrant: "The table identifies three other synthetase disorders with hypoglycemia."}
+  - {from: S13, to: C31, type: supports,
+     warrant: "The reports of hypothyroidism provide a parallel for the patient's thyroid finding."}
+  - {from: C28, to: C32, type: supports, design: observation,
+     warrant: "The occurrence of brittle hair in this and previous CARS1 cases underlies the discussion of its specificity."}
+  - {from: S7, to: C32, type: attacks, answered_by: []}
+  - {from: K9, to: C32, type: qualifies}
+  - {from: B1, to: C6, type: supports, design: observation,
+     warrant: "The previous association described by Kuo and colleagues supplies the earlier report of CARS1 disease."}
+  - {from: C27, to: C6, type: supports, design: observation,
+     warrant: "The present case brings two CARS1 variants together with a multisystem disorder."}
+  - {from: C28, to: C6, type: supports, design: observation,
+     warrant: "The shared brittle hair phenotype links this patient clinically to the earlier CARS1 cases."}
+  - {from: C29, to: C6, type: supports, design: observation,
+     warrant: "The other shared clinical findings also support relating this child's illness to CARS1 disease."}
+  - {from: C18, to: C6, type: supports, design: observation,
+     warrant: "The possible functional importance of both altered residues bears on whether the alleles are pathogenic."}
+  - {from: C20, to: C6, type: supports, design: observation,
+     warrant: "The authors relate the child's reduced mean activity to levels reported in the earlier CARS1 cases."}
+  - {from: C4, to: C6, type: supports, design: observation,
+     warrant: "The partial functional deficit in yeast bears on the interpretation of one inherited allele in the patient."}
+  - {from: C5, to: C6, type: supports, design: observation,
+     warrant: "Loss of yeast complementation by the other inherited allele also bears on its interpretation in the patient."}
+  - {from: C11, to: C7, type: supports, design: observation,
+     warrant: "One of the patient's two alleles adds to the previously reported CARS1 variants."}
+  - {from: C30, to: C7, type: supports, design: observation,
+     warrant: "Findings absent from the earlier CARS1 cases extend the reported clinical range."}
+  - {from: C6, to: C7, type: supports, design: observation,
+     warrant: "The authors count the new allele and clinical findings as part of CARS1 disease on the basis of their pathogenic interpretation."}
+  - {from: C11, to: C8, type: supports, design: observation,
+     warrant: "The previously unreported allele extends the set of variants in patients with recessive CARS1 disease."}
+  - {from: C30, to: C8, type: supports, design: observation,
+     warrant: "The additional clinical findings extend the phenotype of the recessive disorder."}
+  - {from: C27, to: C8, type: supports, design: observation,
+     warrant: "The new combination of clinical features accompanies biallelic CARS1 variants in the same child."}
+  - {from: E1, to: C8, type: supports,
+     warrant: "The child is affected while both parents are unaffected, consistent with the recessive presentation."}
+  - {from: C31, to: C9, type: supports, design: observation,
+     warrant: "The authors identify the same laboratory and endocrine findings in reports of other recessive ARS diseases."}
+  - {from: S7, to: C9, type: supports,
+     warrant: "Brittle hair has also been reported in trichothiodystrophy associated with two other synthetases."}
+  - {from: C1, to: C10, type: supports, design: observation,
+     warrant: "The patient's multisystem presentation occurs together with two functionally impaired CARS1 alleles."}
+  - {from: C19, to: C10, type: supports, design: observation,
+     warrant: "The lower mean activity in the patient's fibroblasts is an observation of reduced ARS function in an affected child."}
+  - {from: C9, to: C10, type: supports, design: observation,
+     warrant: "The clinical overlap places the CARS1 case in the wider pattern of recessive ARS disorders."}
+  - {from: B2, to: C10, type: supports, design: observation,
+     warrant: "Recessive multisystem disease has been associated with the whole ARS family considered in the hypothesis."}
+  - {from: S4, to: C10, type: supports,
+     warrant: "The cited work reports loss of protein function in variants associated with recessive ARS disease."}

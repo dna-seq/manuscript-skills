@@ -1,0 +1,7 @@
+C1. A proposed molecular diagnosis depends on an uncertain variant call, unestablished inheritance, or a phenotype match that leaves a credible competing diagnosis unexamined.
+C2. The profiling workflow leaves the choice of candidate, a negative result or a key molecular measurement irreproducible because the inputs, reference, selection rules or processing steps cannot be reconstructed.
+C3. A claimed functional effect cannot be distinguished from the assay background, sample source, handling, batch or another difference between the case and its comparators.
+C4. The number of independent observations, effect size, variation or testing strategy cannot support the claimed difference, consistency or absence of an effect.
+C5. A pivotal experiment cannot be repeated or checked because the tested material, assay conditions, readout or link between the primary evidence and the reported result is unclear.
+C6. The conclusions treat a prediction, a laboratory readout or a single clinical course as establishing a mechanism, disease attribution or clinical implication beyond what was observed.
+C1: nothing to raise about the core molecular diagnosis after checking Clinical Data, Sanger Sequencing, Variant Data and the Figure 1A and 1D legend. The reported heterozygous calls, different parental origins and overlapping clinical features support the proposed diagnosis. The pedigree and traces were unavailable for visual confirmation.

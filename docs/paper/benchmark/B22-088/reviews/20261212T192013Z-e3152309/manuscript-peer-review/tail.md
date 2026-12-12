@@ -1,0 +1,5 @@
+## What this review did not have
+
+Only the manuscript text, legends and descriptions of supporting files were supplied. I could not inspect Figures 1 and 2, the enzyme plot, the primer table or the expanded clinical record. Those materials might answer several questions. I had no raw observations or analysis files with which to reproduce the measurements, no clinical records to confirm the phenotype and no permissions or institutional records to inspect. The separate policy report covers what needs checking before submission.
+
+The reference check resolved all 21 cited identities, but only three full texts were available. Abstracts left many detailed comparisons open. The limited topic search cannot establish publication order. The blind review excluded live journal pages, so it leaves current submission requirements open. The readers used separate sessions of the same model (Codex, gpt-6.3-astra). Instructions limited each reader to its assigned files, without an operating-system barrier to reading other files. Agreement can reflect shared blind spots.

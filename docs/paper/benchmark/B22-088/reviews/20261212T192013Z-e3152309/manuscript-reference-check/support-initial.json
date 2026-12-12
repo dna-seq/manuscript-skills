@@ -1,0 +1,2198 @@
+{
+  "claims_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/first-reading.yaml",
+  "online": false,
+  "cache_dir": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources",
+  "summary": {
+    "source_unavailable": 27,
+    "quote_not_found": 0,
+    "polarity_mismatch": 0,
+    "numbers_missing": 4,
+    "quote_located": 18,
+    "claims": 49,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 21
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 12,
+      "partly supported": 2,
+      "not supported": 0,
+      "could not be checked": 35
+    },
+    "unrated": [],
+    "skeptic_stricter": [],
+    "sentence": "Of the 49 claims read, 12 supported, 2 partly supported, 0 not supported, 35 could not be checked."
+  },
+  "results": [
+    {
+      "id": "A1.1",
+      "location": "paper.md:23 (Background)",
+      "reference": "1",
+      "claim": "Aminoacyl‐tRNA synthetases (ARSs) are essential enzymes that charge tRNA with cognate amino acids (Antonellis and Green 2008).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Aminoacyl-tRNA synthetases (ARSs) are ubiquitously expressed, essential enzymes responsible for performing the first step of protein synthesis. Specifically, ARSs attach amino acids to their cognate tRNA molecules in the cytoplasm and mitochondria.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1146/annurev.genom.9.081307.164204",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1146_annurev.genom.9.081307.164204.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [
+          "http://arjournals.annualreviews.org/doi/abs/10.1146/annurev.genom.9.081307.164204"
+        ],
+        "characters": 850,
+        "url": "https://doi.org/10.1146/annurev.genom.9.081307.164204",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "aminoacyltrna synthetases (arss) are ubiquitously expressed, essential enzymes responsible for performing the first step of protein synthesis. specifically, arss attach amino acids to their cognate trna molecules in the cytoplasm and mitochondria.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A2.1",
+      "location": "paper.md:23 (Background)",
+      "reference": "1",
+      "claim": "There are 37 human ARSs—all nuclear‐encoded—that are responsible for charging tRNA in the cytoplasm and the mitochondria (Antonellis and Green 2008).",
+      "priority": "borrowed-number",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Specifically, ARSs attach amino acids to their cognate tRNA molecules in the cytoplasm and mitochondria.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1146/annurev.genom.9.081307.164204",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1146_annurev.genom.9.081307.164204.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [
+          "http://arjournals.annualreviews.org/doi/abs/10.1146/annurev.genom.9.081307.164204"
+        ],
+        "characters": 850,
+        "url": "https://doi.org/10.1146/annurev.genom.9.081307.164204",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "37"
+        ],
+        "found": [],
+        "missing": [
+          "37"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "specifically, arss attach amino acids to their cognate trna molecules in the cytoplasm and mitochondria.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A3.11",
+      "location": "paper.md:23 (Background)",
+      "reference": "11",
+      "claim": "All 37 ARSs have been associated with recessive, multisystem phenotypes that often affect the central nervous system (Kuo and Antonellis 2020).",
+      "priority": "borrowed-number",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Second, missense, nonsense, and frameshift alleles cause recessive multisystem disorders that differentially affect tissues depending on which ARS is mutated.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.tig.2019.11.007",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.tig.2019.11.007.txt",
+        "reason": "The full text is in PubMed Central (PMC6980692), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6980692",
+          "https://europepmc.org/articles/pmc6980692?pdf=render",
+          "https://europepmc.org/articles/PMC6980692",
+          "https://europepmc.org/articles/PMC6980692?pdf=render",
+          "https://doi.org/10.1016/j.tig.2019.11.007"
+        ],
+        "characters": 1051,
+        "url": "https://doi.org/10.1016/j.tig.2019.11.007",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "37"
+        ],
+        "found": [],
+        "missing": [
+          "37"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "second, missense, nonsense, and frameshift alleles cause recessive multisystem disorders that differentially affect tissues depending on which ars is mutated.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A4.14",
+      "location": "paper.md:23 (Background)",
+      "reference": "14",
+      "claim": "Variants in ARS‐associated recessive disease have loss‐of‐function effects on protein function (Meyer‐Schuman and Antonellis 2017).",
+      "priority": "other",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The vast majority of these mutations show loss-of-function effects and impair protein translation.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/hmg/ddx231",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddx231.txt",
+        "reason": "The full text is in PubMed Central (PMC5886470), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC5886470",
+          "https://academic.oup.com/hmg/article-pdf/26/R2/R114/24338760/ddx231.pdf",
+          "https://europepmc.org/articles/PMC5886470",
+          "https://europepmc.org/articles/PMC5886470?pdf=render",
+          "https://doi.org/10.1093/hmg/ddx231"
+        ],
+        "characters": 1452,
+        "url": "https://doi.org/10.1093/hmg/ddx231",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the vast majority of these mutations show lossoffunction effects and impair protein translation.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A5.12",
+      "location": "paper.md:23 (Background)",
+      "reference": "12",
+      "claim": "Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously implicated in a multisystem recessive disease that includes microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. 2019).",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Cysteinyl-tRNA synthetase (CARS) encodes the enzyme that charges tRNA Cys  with cysteine in the cytoplasm. ... Here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails. Each affected person carries bi-allelic CARS variants",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "123859"
+        ],
+        "found": [],
+        "missing": [
+          "123859"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "cysteinyltrna synthetase (cars) encodes the enzyme that charges trna cys with cysteine in the cytoplasm. to date, cars variants have not been implicated in any human disease phenotype. here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails. each affected person carries biallelic cars variants: one individual is compound heterozygous for c.1138c>t (p.gln380 ∗) and c.1022g>a (p.arg341his), two related individuals are compound heterozygous for c.1076c>t (p.ser359leu) and c.1199t>a (p.leu400gln), and one individual is homozygous for c.2061dup (p.ser688glnfs ∗ 2).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A6.12",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "12",
+      "claim": "Yeast complementation assays to study the functional consequences of *CARS1* variants were performed as previously described (Kuo et al. 2019).",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Measurement of protein abundance, yeast complementation assays, and assessments of tRNA charging indicate that each CARS variant causes a loss-of-function effect.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "measurement of protein abundance, yeast complementation assays, and assessments of trna charging indicate that each cars variant causes a lossoffunction effect.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A7.6",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "6",
+      "claim": "After mutagenesis, the *CARS1* open reading frame was fully sequenced to confirm the presence of only the desired variant and then recombined into the pYY1 expression vector bearing the *LEU2* gene (Chien et al. 2014) using Gateway cloning (Invitrogen).",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1371/journal.pone.0094659",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1371_journal.pone.0094659.txt",
+        "reason": "The full text is in PubMed Central (PMC3990555), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC3990555",
+          "https://europepmc.org/articles/PMC3990555",
+          "https://europepmc.org/articles/PMC3990555?pdf=render"
+        ],
+        "characters": 1281,
+        "url": "https://doi.org/10.1371/journal.pone.0094659",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A8.12",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "12",
+      "claim": "The p.Arg341His *CARS1* pYY1 expression construct was generated in previous studies (Kuo et al. 2019).",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A9.12",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "12",
+      "claim": "These constructs were transformed into a haploid ∆*CRS1* yeast strain with viability maintained using an exogenous copy of *CRS1* on the pRS316 maintenance vector containing the *URA3* gene (Kuo et al. 2019).",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A10.3",
+      "location": "paper.md:49 (Methods, Yeast Complementation Assays)",
+      "reference": "3",
+      "claim": "A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10 or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss of the maintenance vector (Boeke et al. 1984).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Wild-type strains of yeast (or ura3 mutant strains containing a plasmid-borne URA3+ gene) are unable to grow on medium containing the pyrimidine analog 5-fluoro-orotic acid, whereas ura3- mutants grow normally.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1007/BF00330984",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1007_BF00330984.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 587,
+        "url": "https://doi.org/10.1007/BF00330984",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "10",
+          "1",
+          "10",
+          "1",
+          "100",
+          "0.1",
+          "5"
+        ],
+        "found": [
+          "5"
+        ],
+        "missing": [
+          "10",
+          "1",
+          "10",
+          "1",
+          "100",
+          "0.1"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "wildtype strains of yeast (or ura3 mutant strains containing a plasmidborne ura3+ gene) are unable to grow on medium containing the pyrimidine analog 5-fluoroorotic acid, whereas ura3- mutants grow normally.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A11.15",
+      "location": "paper.md:53 (Methods, Yeast Spot Quantification)",
+      "reference": "15",
+      "claim": "Yeast growth was quantified using ImageJ based on the protocol described in Petropavlovskiy et al. 2020 (Petropavlovskiy et al. 2020).",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We present a detailed protocol that describes the evaluation of the growth and survival of yeast cells by quantitatively analyzing spotting assays.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.xpro.2020.100182",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.xpro.2020.100182.txt",
+        "reason": "The full text is in PubMed Central (PMC7757406), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7757406",
+          "https://doi.org/10.1016/j.xpro.2020.100182",
+          "https://europepmc.org/articles/PMC7757406",
+          "https://europepmc.org/articles/PMC7757406?pdf=render"
+        ],
+        "characters": 720,
+        "url": "https://doi.org/10.1016/j.xpro.2020.100182",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "2020"
+        ],
+        "found": [],
+        "missing": [],
+        "year_like_missing": [
+          "2020"
+        ]
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we present a detailed protocol that describes the evaluation of the growth and survival of yeast cells by quantitatively analyzing spotting assays.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A12.9",
+      "location": "paper.md:65 (Results, Variant Data)",
+      "reference": "9",
+      "claim": "The frequency of these variants in the general population was assessed using the gnomAD database (Table 1) (Karczewski et al. 2020).",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here we describe the aggregation of 125,748 exomes and 15,708 genomes from human sequencing studies into the Genome Aggregation Database (gnomAD).",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-020-2308-7",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1038_s41586-020-2308-7.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60136,
+        "url": "https://doi.org/10.1038/s41586-020-2308-7",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here we describe the aggregation of 125,748 exomes and 15,708 genomes from human sequencing studies into the genome aggregation database (gnomad).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A13.12",
+      "location": "paper.md:76 (Results, Functional Data)",
+      "reference": "12",
+      "claim": "The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%), similar to levels previously shown in Kuo et al. (Kuo et al. 2019); however, there was significant variability in the samples.",
+      "priority": "load-bearing",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A14.12",
+      "location": "paper.md:78 (Results, Functional Data)",
+      "reference": "12",
+      "claim": "We used a haploid yeast strain with endogenous *CRS1* deleted and with viability maintained via a maintenance vector harboring *CRS1* and *URA3* generated in a previous study (Kuo et al. 2019).",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A15.12",
+      "location": "paper.md:78 (Results, Functional Data)",
+      "reference": "12",
+      "claim": "The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019).",
+      "priority": "load-bearing",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Measurement of protein abundance, yeast complementation assays, and assessments of tRNA charging indicate that each CARS variant causes a loss-of-function effect.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "measurement of protein abundance, yeast complementation assays, and assessments of trna charging indicate that each cars variant causes a lossoffunction effect.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A16.12",
+      "location": "paper.md:84 (Discussion)",
+      "reference": "12",
+      "claim": "Functional data supports a partial loss‐of‐function effect for p.Arg341His *CARS1*, as previously demonstrated (Kuo et al. 2019), and a complete loss‐of‐function effect for p.Arg370Trp *CARS1*.",
+      "priority": "load-bearing",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Measurement of protein abundance, yeast complementation assays, and assessments of tRNA charging indicate that each CARS variant causes a loss-of-function effect.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "measurement of protein abundance, yeast complementation assays, and assessments of trna charging indicate that each cars variant causes a lossoffunction effect.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A17.4",
+      "location": "paper.md:86 (Discussion)",
+      "reference": "4",
+      "claim": "the proband presents with brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We performed whole-exome sequencing (WES) or whole-genome sequencing (WGS) in a group of 34 unsolved cases with multi-system phenotypes, each characterized by the presence of the hair alterations that are typical of TTD and by the absence of reported photosensitivity in the clinical presentations, combined with normal NER activity in cultured cells. Sequence data were aligned with the human reference genome GRCh37-hg19, and lists of sequence variants were obtained. We identified two cases (TTD236AM and TTD1GL) carrying potentially pathogenic variants in the AARS1 gene and one case (TTD17PV) with variants in the MARS1 gene.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/hmg/ddab123",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddab123.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 40041,
+        "url": "https://doi.org/10.1093/hmg/ddab123",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "results we performed wholeexome sequencing (wes) or wholegenome sequencing (wgs) in a group of 34 unsolved cases with multisystem phenotypes, each characterized by the presence of the hair alterations that are typical of ttd and by the absence of reported photosensitivity in the clinical presentations, combined with normal ner activity in cultured cells. sequence data were aligned with the human reference genome grch37-hg19, and lists of sequence variants were obtained. we identified two cases (ttd236am and ttd1gl) carrying potentially pathogenic variants in the aars1 gene and one case (ttd17pv) with variants in the mars1 gene.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A17.12",
+      "location": "paper.md:86 (Discussion)",
+      "reference": "12",
+      "claim": "As described in previous *CARS1* patients, the proband presents with brittle hair",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A18.12",
+      "location": "paper.md:86 (Discussion)",
+      "reference": "12",
+      "claim": "Additionally, the proband presents with other phenotypes described in *CARS1* patients, including developmental delay, failure to thrive, seizures, and liver dysfunction (Kuo et al. 2019).",
+      "priority": "load-bearing",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A19.10",
+      "location": "paper.md:92 (Discussion)",
+      "reference": "10",
+      "claim": "| Dyslipidemia | *FARSA* (Krenke et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1111/cge.13614",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1111_cge.13614.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1363,
+        "url": "https://doi.org/10.1111/cge.13614",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A20.2",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "2",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1002/humu.23424",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1002_humu.23424.txt",
+        "reason": "The full text is in PubMed Central (PMC5992071), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC5992071",
+          "https://europepmc.org/articles/PMC5992071",
+          "https://europepmc.org/articles/PMC5992071?pdf=render",
+          "https://doi.org/10.1002/humu.23424"
+        ],
+        "characters": 1587,
+        "url": "https://doi.org/10.1002/humu.23424",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A20.7",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "7",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "partial",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "P1–3 had markedly elevated liver enzymes (Fig. 4) in the first year of life, normalizing with age in P2 and to a lesser extent in P3. ... Conversely, P4 only showed elevated liver enzymes in the final stage of his disease and P5 only during two episodes of antiepileptic drug introduction.",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1038/s41436-018-0048-y",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1038_s41436-018-0048-y.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 35487,
+        "url": "https://doi.org/10.1038/s41436-018-0048-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "liver disease p1-3 had markedly elevated liver enzymes (fig. 4) in the first year of life, normalizing with age in p2 and to a lesser extent in p3. there were no signs of known (metabolic) liver diseases. during infections, liver enzymes rose dramatically in these patients, accompanied by transient (p3) and refractory (p1) ascites in the context of progressive liver failure. liver ultrasound imaging showed normal homogeneous aspect at age 1 month and progressive enlargement from age 2 months onwards in p1; a slightly enlarged, diffusely hyperechogenic liver and left lobe hypertrophy, with normalization of echogenicity from age 2.5 years onwards in p2; and an enlarged liver with multiple hypoechogenic masses at 13 months, confirmed with mri abdomen and persistent at age 5.5 years, with then also echogenic nodules in the pancreas in p3. liver biopsy showed microand macrovesicular steatosis in p1 and combined steatosis and cirrhosis in p3. liver steatosis, cholestasis, and extensive fibrosis were present at autopsy in p1 (fig. 3b). conversely, p4 only showed elevated liver enzymes in the final stage of his disease and p5 only during two episodes of antiepileptic drug introduction.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A20.10",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "10",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1111/cge.13614",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1111_cge.13614.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1363,
+        "url": "https://doi.org/10.1111/cge.13614",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A20.13",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "13",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The most prominent clinical findings are recurrent elevation of liver transaminases up to liver failure and encephalopathic episodes, both triggered by febrile illness",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41436-020-0904-4",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1038_s41436-020-0904-4.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1623,
+        "url": "https://doi.org/10.1038/s41436-020-0904-4",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "the most prominent clinical findings are recurrent elevation of liver transaminases up to liver failure and encephalopathic episodes, both triggered by febrile illness.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A20.16",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "16",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ejmg.2018.04.005",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ejmg.2018.04.005.txt",
+        "reason": "The full text is in PubMed Central (PMC6133759), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6133759",
+          "https://europepmc.org/articles/PMC6133759",
+          "https://europepmc.org/articles/PMC6133759?pdf=render",
+          "https://doi.org/10.1016/j.ejmg.2018.04.005"
+        ],
+        "characters": 1581,
+        "url": "https://doi.org/10.1016/j.ejmg.2018.04.005",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A20.18",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "18",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1093/hmg/ddy344",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddy344.txt",
+        "reason": "The full text is in PubMed Central (PMC6360277), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6360277",
+          "https://europepmc.org/articles/pmc6360277?pdf=render",
+          "https://europepmc.org/articles/PMC6360277",
+          "https://europepmc.org/articles/PMC6360277?pdf=render",
+          "https://doi.org/10.1093/hmg/ddy344"
+        ],
+        "characters": 1825,
+        "url": "https://doi.org/10.1093/hmg/ddy344",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A20.19",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "19",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2018.06.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2018.06.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6035289), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6035289",
+          "https://europepmc.org/articles/PMC6035289",
+          "https://europepmc.org/articles/PMC6035289?pdf=render"
+        ],
+        "characters": 1659,
+        "url": "https://doi.org/10.1016/j.ajhg.2018.06.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A20.21",
+      "location": "paper.md:93 (Discussion)",
+      "reference": "21",
+      "claim": "| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1210/jendso/bvaa196",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1210_jendso_bvaa196.txt",
+        "reason": "The full text is in PubMed Central (PMC7806200), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200?pdf=render"
+        ],
+        "characters": 1968,
+        "url": "https://doi.org/10.1210/jendso/bvaa196",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.2",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "2",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1002/humu.23424",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1002_humu.23424.txt",
+        "reason": "The full text is in PubMed Central (PMC5992071), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC5992071",
+          "https://europepmc.org/articles/PMC5992071",
+          "https://europepmc.org/articles/PMC5992071?pdf=render",
+          "https://doi.org/10.1002/humu.23424"
+        ],
+        "characters": 1587,
+        "url": "https://doi.org/10.1002/humu.23424",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.5",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "5",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1111/cge.14120",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1111_cge.14120.txt",
+        "reason": "The full text is in PubMed Central (PMC9303323), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC9303323",
+          "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/cge.14120",
+          "https://europepmc.org/articles/PMC9303323",
+          "https://europepmc.org/articles/PMC9303323?pdf=render"
+        ],
+        "characters": 846,
+        "url": "https://doi.org/10.1111/cge.14120",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.7",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "7",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Blood albumin concentrations were severely decreased P1–4 in their first year of age and increased temporarily upon albumin infusions in P1–2",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41436-018-0048-y",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1038_s41436-018-0048-y.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 35487,
+        "url": "https://doi.org/10.1038/s41436-018-0048-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "alt alanine transaminase, ast aspartate transaminase, crp creactive protein, gammagt, gammaglutamyltransferase additional common clinical symptoms hypoalbuminemia blood albumin concentrations were severely decreased p1-4 in their first year of age and increased temporarily upon albumin infusions in p1-2 (fig.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A21.8",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "8",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1186/s12920-023-01662-0",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1186_s12920-023-01662-0.txt",
+        "reason": "The full text is in PubMed Central (PMC10571242), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC10571242",
+          "https://bmcmedgenomics.biomedcentral.com/counter/pdf/10.1186/s12920-023-01662-0",
+          "https://europepmc.org/articles/PMC10571242",
+          "https://europepmc.org/articles/PMC10571242?pdf=render"
+        ],
+        "characters": 1528,
+        "url": "https://doi.org/10.1186/s12920-023-01662-0",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.10",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "10",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1111/cge.13614",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1111_cge.13614.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1363,
+        "url": "https://doi.org/10.1111/cge.13614",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.13",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "13",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1038/s41436-020-0904-4",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1038_s41436-020-0904-4.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1623,
+        "url": "https://doi.org/10.1038/s41436-020-0904-4",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.16",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "16",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ejmg.2018.04.005",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ejmg.2018.04.005.txt",
+        "reason": "The full text is in PubMed Central (PMC6133759), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6133759",
+          "https://europepmc.org/articles/PMC6133759",
+          "https://europepmc.org/articles/PMC6133759?pdf=render",
+          "https://doi.org/10.1016/j.ejmg.2018.04.005"
+        ],
+        "characters": 1581,
+        "url": "https://doi.org/10.1016/j.ejmg.2018.04.005",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.17",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "17",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1111/cge.13943",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1111_cge.13943.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1436,
+        "url": "https://doi.org/10.1111/cge.13943",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.18",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "18",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1093/hmg/ddy344",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddy344.txt",
+        "reason": "The full text is in PubMed Central (PMC6360277), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6360277",
+          "https://europepmc.org/articles/pmc6360277?pdf=render",
+          "https://europepmc.org/articles/PMC6360277",
+          "https://europepmc.org/articles/PMC6360277?pdf=render",
+          "https://doi.org/10.1093/hmg/ddy344"
+        ],
+        "characters": 1825,
+        "url": "https://doi.org/10.1093/hmg/ddy344",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.19",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "19",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2018.06.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2018.06.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6035289), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6035289",
+          "https://europepmc.org/articles/PMC6035289",
+          "https://europepmc.org/articles/PMC6035289?pdf=render"
+        ],
+        "characters": 1659,
+        "url": "https://doi.org/10.1016/j.ajhg.2018.06.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.20",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "20",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1002/humu.23595",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1002_humu.23595.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1187,
+        "url": "https://doi.org/10.1002/humu.23595",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A21.21",
+      "location": "paper.md:94 (Discussion)",
+      "reference": "21",
+      "claim": "| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018; Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1210/jendso/bvaa196",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1210_jendso_bvaa196.txt",
+        "reason": "The full text is in PubMed Central (PMC7806200), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200?pdf=render"
+        ],
+        "characters": 1968,
+        "url": "https://doi.org/10.1210/jendso/bvaa196",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A22.2",
+      "location": "paper.md:95 (Discussion)",
+      "reference": "2",
+      "claim": "| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1002/humu.23424",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1002_humu.23424.txt",
+        "reason": "The full text is in PubMed Central (PMC5992071), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC5992071",
+          "https://europepmc.org/articles/PMC5992071",
+          "https://europepmc.org/articles/PMC5992071?pdf=render",
+          "https://doi.org/10.1002/humu.23424"
+        ],
+        "characters": 1587,
+        "url": "https://doi.org/10.1002/humu.23424",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A22.7",
+      "location": "paper.md:95 (Discussion)",
+      "reference": "7",
+      "claim": "| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Metabolic investigations were performed in P3 at age 13 months upon presentation with hypoglycemia, abnormal liver enzymes, and status epilepticus.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41436-018-0048-y",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1038_s41436-018-0048-y.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 35487,
+        "url": "https://doi.org/10.1038/s41436-018-0048-y",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "metabolic investigations were performed in p3 at age 13 months upon presentation with hypoglycemia, abnormal liver enzymes, and status epilepticus.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A22.18",
+      "location": "paper.md:95 (Discussion)",
+      "reference": "18",
+      "claim": "| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "progressive cholestatic liver disease, pancreatic insufficiency, hypoglycemia, anemia, intermittent proteinuria",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/hmg/ddy344",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddy344.txt",
+        "reason": "The full text is in PubMed Central (PMC6360277), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6360277",
+          "https://europepmc.org/articles/pmc6360277?pdf=render",
+          "https://europepmc.org/articles/PMC6360277",
+          "https://europepmc.org/articles/PMC6360277?pdf=render",
+          "https://doi.org/10.1093/hmg/ddy344"
+        ],
+        "characters": 1825,
+        "url": "https://doi.org/10.1093/hmg/ddy344",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "affected children expressed a more severe phenotype than previously reported, including poor growth, developmental delay, brain dysmyelination, sensorineural hearing loss, nystagmus, progressive cholestatic liver disease, pancreatic insufficiency, hypoglycemia, anemia, intermittent proteinuria, recurrent bloodstream infections and chronic pulmonary disease.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A22.21",
+      "location": "paper.md:95 (Discussion)",
+      "reference": "21",
+      "claim": "| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Although hypoglycemia has been associated with pathogenic  YARS  mutations, this report provides more conclusive data that a  YARS  variant can cause hyperinsulinemic hypoglycemia",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1210/jendso/bvaa196",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1210_jendso_bvaa196.txt",
+        "reason": "The full text is in PubMed Central (PMC7806200), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200?pdf=render"
+        ],
+        "characters": 1968,
+        "url": "https://doi.org/10.1210/jendso/bvaa196",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "although hypoglycemia has been associated with pathogenic yars mutations, this report provides more conclusive data that a yars variant can cause hyperinsulinemic hypoglycemia.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A23.8",
+      "location": "paper.md:96 (Discussion)",
+      "reference": "8",
+      "claim": "| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Thyroid dysfunction should be considered as a phenotype with variable penetrance.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1186/s12920-023-01662-0",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1186_s12920-023-01662-0.txt",
+        "reason": "The full text is in PubMed Central (PMC10571242), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC10571242",
+          "https://bmcmedgenomics.biomedcentral.com/counter/pdf/10.1186/s12920-023-01662-0",
+          "https://europepmc.org/articles/PMC10571242",
+          "https://europepmc.org/articles/PMC10571242?pdf=render"
+        ],
+        "characters": 1528,
+        "url": "https://doi.org/10.1186/s12920-023-01662-0",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "thyroid dysfunction should be considered as a phenotype with variable penetrance.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A23.10",
+      "location": "paper.md:96 (Discussion)",
+      "reference": "10",
+      "claim": "| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1111/cge.13614",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1111_cge.13614.txt",
+        "reason": "Only the abstract is openly available; the full text is paywalled or not deposited.",
+        "free_urls": [],
+        "characters": 1363,
+        "url": "https://doi.org/10.1111/cge.13614",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A23.16",
+      "location": "paper.md:96 (Discussion)",
+      "reference": "16",
+      "claim": "| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |",
+      "priority": "other",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We report a male infant of non-consanguineous origin, presenting with successive onset of transfusion-dependent anemia, hypothyroidism, cholestasis, interstitial lung disease, and developmental delay",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ejmg.2018.04.005",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ejmg.2018.04.005.txt",
+        "reason": "The full text is in PubMed Central (PMC6133759), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6133759",
+          "https://europepmc.org/articles/PMC6133759",
+          "https://europepmc.org/articles/PMC6133759?pdf=render",
+          "https://doi.org/10.1016/j.ejmg.2018.04.005"
+        ],
+        "characters": 1581,
+        "url": "https://doi.org/10.1016/j.ejmg.2018.04.005",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "we report a male infant of nonconsanguineous origin, presenting with successive onset of transfusiondependent anemia, hypothyroidism, cholestasis, interstitial lung disease, and developmental delay.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A23.19",
+      "location": "paper.md:96 (Discussion)",
+      "reference": "19",
+      "claim": "| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2018.06.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2018.06.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6035289), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6035289",
+          "https://europepmc.org/articles/PMC6035289",
+          "https://europepmc.org/articles/PMC6035289?pdf=render"
+        ],
+        "characters": 1659,
+        "url": "https://doi.org/10.1016/j.ajhg.2018.06.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    },
+    {
+      "id": "A23.21",
+      "location": "paper.md:96 (Discussion)",
+      "reference": "21",
+      "claim": "| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB* (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |",
+      "priority": "other",
+      "outcome": "blocked",
+      "skeptic_outcome": null,
+      "status": "source_unavailable",
+      "flags": [
+        "source_unavailable"
+      ],
+      "quote": null,
+      "match": null,
+      "source": {
+        "given": "doi:10.1210/jendso/bvaa196",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1210_jendso_bvaa196.txt",
+        "reason": "The full text is in PubMed Central (PMC7806200), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200",
+          "https://europepmc.org/articles/PMC7806200?pdf=render"
+        ],
+        "characters": 1968,
+        "url": "https://doi.org/10.1210/jendso/bvaa196",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Only the abstract was available and no quote was given; read the full text."
+      ]
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

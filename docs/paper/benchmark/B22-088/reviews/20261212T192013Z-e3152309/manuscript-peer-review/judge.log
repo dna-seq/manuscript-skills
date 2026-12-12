@@ -1,0 +1,5 @@
+Group PR-9 sets severity to 'unknown', which check_findings.py refuses: severity is one of blocker, major, optional, uncertain.
+Group PR-10 sets severity to 'unknown', which check_findings.py refuses: severity is one of blocker, major, optional, uncertain.
+Group PR-11 sets severity to 'unknown', which check_findings.py refuses: severity is one of blocker, major, optional, uncertain.
+Group PR-12 sets severity to 'unknown', which check_findings.py refuses: severity is one of blocker, major, optional, uncertain.
+Group PR-18 sets severity to 'unknown', which check_findings.py refuses: severity is one of blocker, major, optional, uncertain.

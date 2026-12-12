@@ -1,0 +1,183 @@
+summary: >-
+  The 0.88.0 rerun of B22 in Codex: integrity check (with its reference and reporting substages), policy fit, the
+  default panel (evidence-statistics, skeptic, practitioner), the defender, the source skeptic, the mapper and the
+  map's second reader as seven fresh Codex sessions, and `runs.py validate --final` passed in 31 minutes (15 for
+  0.86.0, which ran no reference or reporting substage). The 0.86.0 defects it was built to fix held: support.py took
+  the sampler's claims, the map no longer called ataxia absent, and collect folded all three map findings into the
+  stages that held their passages. What hurt: `adjudicate --items` refused the severity `unknown` that the report's own
+  table gives an uncertain item; the full-text fetch took nearly eight minutes for three full texts out of 21; the
+  catalogue had no entry for the target journal and `venues.py show` answered its name with two hundred keys; and the
+  known defects of the A3-088 and A4-088 runs recurred (stage times overwritten by a second finish, a doubled stop
+  after a quote, an ask check reading the pronoun "I" as a specific, support.py's number and ellipsis false alarms).
+defects:
+  - id: R1
+    kind: failed
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    known: new
+    what: >-
+      The agent wrote its Part 2 items with the severity the report uses for an uncertain point (`unknown`, as the
+      table in output-format.md maps it), and `adjudicate --items` passed it through to the groups unchanged, then
+      refused all five (PR-9, PR-10, PR-11, PR-12, PR-18) because check_findings.py knows only `uncertain`. The agent
+      wrote the same five groups again by hand with `uncertain` and kept `unknown` in the items.
+    evidence:
+      - G20
+      - {quote: "Group PR-9 sets severity to 'unknown', which check_findings.py refuses", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-peer-review/judge.log}
+      - {quote: "The output-format.md table says unknown for uncertain.", file: docs/paper/benchmark/B22-088/run-log.md}
+      - {quote: "| severity `blocker`, `major`, `optional`, `uncertain` | `blocker`, `major`, `info`, `unknown` |", file: skills/manuscript-peer-review/references/output-format.md}
+    fix: >-
+      `ITEM_SEVERITY` translates every severity stage_findings.py accepts (`unknown` to `uncertain` among them), and a
+      test feeds each value stage_findings.py accepts through `item_groups` and `check_findings`, so the two
+      vocabularies cannot drift apart again.
+  - id: R2
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-peer-review/scripts/workspaces.py
+    known: "known class (A3-088 R4, A4-088 R3: what `asks_left_out` reads as a specific), recurs with the pronoun I"
+    what: >-
+      `asks_left_out` listed five asks; four were real (the allele names p.Arg341His and p.Arg370Trp, the author Kuo)
+      and the agent restored them. The fifth (FP-8) named "I", the pronoun in the seat's own ask, as a specific the
+      item lacked; the agent rewrote the item in the first person to clear it.
+    evidence:
+      - G20
+      - {quote: "its own ask names I, which the item does not", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-peer-review/judge-2.log}
+      - {quote: "For the fifth the checker treated the pronoun I as a missed scientific term.", file: docs/paper/benchmark/B22-088/run-log.md}
+    fix: >-
+      As A3-088 R4: a specific is a word with a digit, or a capitalised word that is not a sentence's first, a
+      pronoun ("I") or a word of the paper's parts; the class fix is a stop list of capitalised function words, tested
+      on asks written in the first person.
+  - id: R3
+    kind: false-alarm
+    cost: confusion
+    owner: skills/manuscript-peer-review/scripts/check_findings.py
+    known: "same as A3-088 R3, recurs"
+    what: >-
+      After `adjudicate --items` had put the 49 surviving concerns in 19 report items, `check_findings.py
+      --adjudicated` still sorted them by shared text into 15 groups and told the agent to merge groups that share a
+      root cause; the agent set the clustering aside and kept its 19 items.
+    evidence:
+      - {quote: "Script similarity clustering gives 15 groups, but the explicit adjudication distinguishes 19 actionable root causes", file: docs/paper/benchmark/B22-088/run-log.md}
+      - {quote: "fall into 15 groups that share text", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-peer-review/check-adjudicated.md}
+    fix: As A3-088 R3.
+  - id: R4
+    kind: failed
+    cost: confusion
+    owner: skills/manuscript-journal-adapt/scripts/venues.py
+    known: new
+    what: >-
+      The target journal (Molecular Genetics & Genomic Medicine, a Wiley journal) has no entry in the catalogue.
+      `venues.py show` given its name exited 2 with every one of about two hundred keys, among them a different
+      genomics journal and the publisher's own entry (`wiley`); the agent read the list, found no entry and briefed
+      the seats with no rules. Under the benchmark's blindness it could not read the journal's pages, so the skill's
+      step for a journal not in the catalogue could not run; what the script could have said (no such journal, the
+      publisher's entry, the nearest names) it left to the agent.
+    evidence:
+      - G19
+      - {quote: "unknown venue 'Molecular Genetics & Genomic Medicine'", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-peer-review/catalogue.log}
+      - {quote: "venues.py show with the full journal name exited 2, no such key.", file: docs/paper/benchmark/B22-088/run-log.md}
+    fix: >-
+      `show` (and `stale`) take a journal's name as well as its key, matched against each entry's name and aliases;
+      for a name with no entry they print the nearest few names, the publisher's entry when one matches a word of the
+      name or the user names the publisher, and the peer-review step to follow for a journal not in the catalogue,
+      never the whole list of keys.
+  - id: R5
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: "same as A4-088 R10 (numbers the source need not hold), recurs"
+    what: >-
+      support.py exited 1 on every pass for four numbers. Two (the 37 synthetases, read against abstracts only) are a
+      fair prompt to read the full text. The other two are numbers no source needs to hold: the gene's catalogue
+      identifier written in the paper ("MIM: 123859") and the paper's own spotting volumes and dilutions in a method
+      sentence citing the selection principle (10 uL, 1:10, 1:100, 0.1 %).
+    evidence:
+      - {quote: "The claim gives 123859, which the passage does not contain.", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-reference-check/support-final.md}
+      - {quote: "The claim gives 10, 1, 10, 1, 100 and 0.1, which the passage does not contain.", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-reference-check/support-final.md}
+      - {quote: "support.py final still exits 1 on the documented number flags.", file: docs/paper/benchmark/B22-088/run-log.md}
+    fix: >-
+      As A4-088 R10: numbers inside an identifier (MIM, OMIM, accession, catalogue, version and release numbers) and
+      the paper's own quantities in a method sentence whose citation is for a principle are not compared with the
+      source; the gate fails only on a borrowed number.
+  - id: R6
+    kind: false-alarm
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: "same as A4-088 R12 (an ellipsis-joined quote reported not found), recurs"
+    what: >-
+      A quote of three accurate passages of Botta et al. joined by " ... " was reported "not found" with "The quote may
+      be misquoted", although each part is in the source; the agent split it by patient into extra.2.yaml and ran
+      support.py again.
+    evidence:
+      - G13
+      - G14
+      - G15
+      - G16
+      - {quote: "was not found in the source text.", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-reference-check/extra.md}
+      - {quote: "all text visible but spans too far apart for matching together", file: docs/paper/benchmark/B22-088/run-log.md}
+    fix: As A4-088 R12.
+  - id: R7
+    kind: slow
+    cost: time
+    owner: skills/manuscript-reference-check/scripts/support.py
+    known: "same as A4-088 R9 (the fetch and its per-source budget), recurs"
+    what: >-
+      `support.py --fetch-only --source-budget 25` took 7 minutes 44 seconds for 21 DOIs and kept 18 of them as
+      abstracts, several of which the report itself says are full texts in PubMed Central that neither Europe PMC nor
+      NCBI returned in time; 35 of 49 comparisons stayed unsettled and the stage was left partial.
+    evidence:
+      - {quote: "The 21 DOI text fetches took 7m44s. Three full texts and 18 abstracts.", file: docs/paper/benchmark/B22-088/run-log.md}
+      - {quote: "but neither Europe PMC's API nor NCBI's returned it", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-reference-check/support-final.md}
+    fix: As A4-088 R9; and a source PubMed Central lists as full text and that came back as an abstract is fetched again at the end with a longer budget before the report calls it abstract-only.
+  - id: R8
+    kind: other
+    cost: confusion
+    owner: skills/manuscript-integrity-check/scripts/runs.py
+    known: "same as A3-088 R9, recurs"
+    what: >-
+      After `stage_findings.py answer` recorded the panel's hand-offs, the agent finished the integrity, reference and
+      reporting stages again; `runs.py finish` overwrote each finished_at, so they read 29.4, 29.0 and 28.8 minutes
+      instead of 12, 11 and 3. The agent noted the overwrite in its log.
+    evidence:
+      - G2
+      - G12
+      - G17
+      - {quote: "Registering new versions that differ only by answers and refreshing the three stage finishes.", file: docs/paper/benchmark/B22-088/run-log.md}
+    fix: As A3-088 R9.
+  - id: R9
+    kind: other
+    cost: confusion
+    owner: skills/manuscript-dashboard/scripts/stage_findings.py
+    known: "same as A4-088 R5 (a doubled stop after a quote), recurs"
+    what: >-
+      Every rendered report puts a second stop after a quote that ends its own sentence; the agent kept it so the
+      findings' evidence would still match the report.
+    evidence:
+      - {quote: "stage_findings inserts a second period after quotes ending with punctuation", file: docs/paper/benchmark/B22-088/run-log.md}
+      - {quote: "“Informed consent was obtained from the proband's parents.”.", file: docs/paper/benchmark/B22-088/reviews/20261212T192013Z-e3152309/manuscript-policy-fit/stage-report.md}
+    fix: As A4-088 R5.
+  - id: R10
+    kind: unclear-instruction
+    cost: time
+    owner: manuscript-integrity-check
+    known: new
+    what: >-
+      The end-of-stage checklist says to add each finding with `stage_findings.py add`; the stage-findings reference
+      says items files written whole work too. The agent wrote each stage's items file whole, as the reference allows,
+      then read the checklist's sentence as a requirement and ran `add` once per finding for all six stages
+      (checked-entries.yaml beside each items file), a second check of findings the write had already checked.
+    evidence:
+      - {quote: "I noticed the shared checklist also calls for stage_findings.py add on individual entries.", file: docs/paper/benchmark/B22-088/run-log.md}
+      - {quote: "Add each finding", file: skills/manuscript-integrity-check/references/project-workflow.md}
+      - {quote: "Several items files written whole", file: skills/manuscript-dashboard/references/stage-findings.md}
+    fix: >-
+      The checklist says what stage-findings.md says: build the items file with `add` (each finding checked as it
+      goes in) or write it whole; the write checks every record either way, so a whole file needs no second check.
+not_defects:
+  - {signal: G3, why: "As A4-088 G3: the integrity report written again after the style check listed declarative chains, as the end-of-stage checklist says (\"rewrite what it lists\"); findings.2.json follows the rewritten report."}
+  - {signal: G4, why: "As G3."}
+  - {signal: G5, why: "As G3: the style check of the rewritten report."}
+  - {signal: G6, why: "The agent's own check of the two gnomAD frequencies against their denominators, set aside with its reason; no script raised it."}
+  - {signal: G7, why: "As A3-088 G7: scan.py's list-only note on stock phrases in the paper, set aside by the agent."}
+  - {signal: G9, why: "SK-12 refuted at adjudication on the defender's answer; a judgement of the paper, not of the plugin."}
+  - {signal: G11, why: "Policy fit's applicability check (trial registration, device rules) set aside because the paper assigns no intervention, as designed."}
+  - {signal: G18, why: "As A3-088 G16: the agent's own support judgements and quotes, kept in a table, written into claims.yaml for support.py and skeptic.py; the script narrows two claims to the part each reference is cited for."}

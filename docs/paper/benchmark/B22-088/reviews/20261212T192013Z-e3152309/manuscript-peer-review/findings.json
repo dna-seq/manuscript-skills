@@ -1,0 +1,408 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Claims and evidence",
+      "section": "Title, Abstract, Clinical Data and Discussion",
+      "quote": "developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.",
+      "summary": "Head size and muscle tone need clinical documentation.",
+      "detail": "Referees 1 (5), 2 (1, 6) and 3 (7) found height, weight and motor milestones in Clinical Data. None establishes either label. (SK-1, EV-10, FP-5, SK-15)",
+      "action": "Give the head circumference with age, sex-specific reference and centile or z score, plus a dated examination of tone. Cite the exact Clinical Data S1 entries if available. Remove unsupported labels from the case summaries and title.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Head size and muscle tone need clinical documentation."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Claims and evidence",
+      "section": "Title, Abstract, Functional Data and Discussion",
+      "quote": "a complete loss‐of‐function effect for p.Arg370Trp",
+      "summary": "The limit on the yeast finding disappears in the Discussion.",
+      "detail": "Referees 2 (4) and 3 (2) accept the observed growth contrast. Fibroblasts carrying both alleles cannot identify residual human activity for either one. (SK-4, FP-1)",
+      "action": "Carry “in this model” through the title and interpretation. Describe partial rescue for p.Arg341His and no detectable rescue for p.Arg370Trp. Keep depletion as a hypothesis in the context of [Meyer‐Schuman and Antonellis](https://doi.org/10.1093/hmg/ddx231) and credit the p.Arg341His observation to Kuo et al. (2019). An absolute biochemical claim would require allele-specific evidence accounting for protein abundance and sensitivity.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The limit on the yeast finding disappears in the Discussion."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Claims and evidence",
+      "section": "Abstract Conclusion and Variant Data",
+      "quote": "report of pathogenic *CARS1* variants",
+      "summary": "The pathogenicity assessment needs a rationale for each allele.",
+      "detail": "Referee 3 (1) finds the diagnosis plausible given rarity, inheritance and the yeast findings. The weight assigned to each observation remains unclear. (FP-17)",
+      "action": "Explain how each classification follows from the evidence and where the patient-cell result is inconclusive. If classification is uncertain, describe p.Arg370Trp as a candidate allele supporting a likely diagnosis.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The pathogenicity assessment needs a rationale for each allele."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Claims and evidence",
+      "section": "Background, Discussion and Table 2",
+      "quote": "Other phenotypes observed in this case, while not previously observed in *CARS1* patients",
+      "summary": "The comparison with earlier CARS1 cases leaves the proposed additions unclear.",
+      "detail": "Referees 1 (6), 2 (2, 5) and 3 (3) ask what this case adds for clinicians. Table 2 covers other genes, and an elevated transaminase may fall within the liver involvement already reported. (SK-2, EV-15, FP-2)",
+      "action": "Compare each proposed addition with [Kuo et al.](https://doi.org/10.1016/j.ajhg.2019.01.006), separating recorded presence, documented absence and unknown status. Distinguish the shared features from candidate additions.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The comparison with earlier CARS1 cases leaves the proposed additions unclear."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Claims and evidence",
+      "section": "Abstract Conclusion, Clinical Data and Discussion",
+      "quote": "expands the allelic and phenotypic heterogeneity",
+      "summary": "Some additional metabolic findings may reflect feeding or liver illness.",
+      "detail": "Referees 1 (3), 2 (3) and 3 (3) note that failure to thrive, hypoglycemia and liver abnormalities coincided. One child's course leaves several explanations open. (EV-9, SK-3, FP-3)",
+      "action": "Describe co-occurrence in the Abstract and conclusion. Relate low glucose and albumin to feeding support and subsequent normalization of transaminases where the records allow, and discuss secondary causes.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Some additional metabolic findings may reflect feeding or liver illness."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Numbers and statistics",
+      "section": "Yeast Complementation Assays, Yeast Spot Quantification and Figure 2",
+      "quote": "Replicates were averaged to get final values.",
+      "summary": "The unit of analysis behind the yeast comparisons is unclear.",
+      "detail": "Referees 1 (2, 7), 2 (8) and 3 (4) cannot trace each construct through the three experiments to the ANOVA. The legend distinguishes two constructs only for p.Arg370Trp. (EV-2, EV-3, SK-6, FP-9)",
+      "action": "Identify which p.Arg341His constructs were pooled or counted separately. Show day-three values by experiment, transformation, construct and colony with matched wild type, normalization and averaging. Report each run descriptively or justify the independent sample size and error degrees of freedom and reanalyse if needed.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present the three experiments descriptively and omit pooled significance claims.",
+        "Retain inference after accounting for clustering within transformations and matching within runs."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The unit of analysis behind the yeast comparisons is unclear."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Numbers and statistics",
+      "section": "Functional Data and Figure 2",
+      "quote": "growth compared to wild‐type across all replicates",
+      "summary": "The reported contrasts cannot quantify the difference in residual rescue.",
+      "detail": "Referees 1 (1), 2 (8) and 3 (9) distinguish the visual ordering from the Tukey tests against wild type. The analysis uses only undiluted day-three spots. (EV-1, SK-5, FP-18)",
+      "action": "Describe reduced growth for p.Arg341His and no detectable rescue for p.Arg370Trp at that reading, or quantify the variant and empty-vector differences by transformation, with uncertainty, background spread and the smallest detectable rescue. Say whether existing dilution and later readings agree.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the growth pattern and reserve statistical claims for the comparisons actually supported.",
+        "Estimate residual rescue and the difference between alleles from the independent observations."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The reported contrasts cannot quantify the difference in residual rescue."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Methods and reproducibility",
+      "section": "Enzyme Analysis",
+      "quote": "[^13^C4, ^15^N] cysteine",
+      "summary": "The isotope label is incompatible with cysteine’s three carbon atoms.",
+      "detail": "Referees 2 (7) and 3 (5) flag four labelled carbons at both mentions. This may be a notation error, but the analyte identity matters to the human result. (FP-12, SK-8)",
+      "action": "Check the recorded reagent, monitored species and acquisition record together. If documented, correct both labels and report the recorded mass transition. Otherwise set aside the estimate and explain what remains supported by yeast.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The isotope label is incompatible with cysteine’s three carbon atoms."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Numbers and statistics",
+      "section": "Enzyme Analysis, Functional Data, Figure S1 and Discussion",
+      "quote": "GARS1 activity, determined simultaneously, was similar to the control activity (80% of control)",
+      "summary": "The fibroblast result needs the independent observations and their spread.",
+      "detail": "Referees 1 (4), 2 (7) and 3 (6) find one control line in Methods. An unexplained spread limits the significance of the CARS1 trend and the interpretation of 80% as similar. (EV-6, SK-7, FP-16)",
+      "action": "Show paired CARS1 and GARS1 values by line and lysate, shared processing and technical repeats in Figure S1. Give the test and result if supported, otherwise describe the two lines and leave specificity and the reason for nonsignificance open.",
+      "severity": "unknown",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The fibroblast result needs the independent observations and their spread."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Numbers and statistics",
+      "section": "Enzyme Analysis and Functional Data",
+      "quote": "compared to controls (37%)",
+      "summary": "The activity denominator and its comparison with earlier patients are ambiguous.",
+      "detail": "Referees 1 (4), 2 (7) and 3 (6) see two readings. A 37% reduction leaves 63% activity, whereas 37% remaining implies a 63% reduction. (EV-7, FP-14, FP-15)",
+      "action": "Set control to 100%, state the residual percentage beside the nonsignificant result and document units, timing, input and any GARS1 normalization. Identify endpoint signals as such. Give the comparable genotype and range from Kuo et al. or omit the similarity claim.",
+      "severity": "unknown",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The activity denominator and its comparison with earlier patients are ambiguous."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Methods and reproducibility",
+      "section": "Yeast Complementation Assays",
+      "quote": "1 mL of saturated culture",
+      "summary": "Equal culture volumes leave the starting cell numbers uncertain.",
+      "detail": "Referees 1 (7) and 3 (9) ask whether unequal inputs could contribute to the observed growth differences. (EV-4, FP-10)",
+      "action": "Describe any recorded input comparison or companion growth observations before selection. If unavailable, explain this limitation when interpreting spot intensities and keep the comparison qualitative.",
+      "severity": "unknown",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Equal culture volumes leave the starting cell numbers uncertain."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Numbers and statistics",
+      "section": "Yeast Spot Quantification",
+      "quote": "Both the background and the empty vector control measures were subtracted",
+      "summary": "The subtraction steps could count the same background twice.",
+      "detail": "Referees 1 (8) and 3 (9) cannot tell whether the vector value was already corrected. An extra subtraction could obscure weak growth. (EV-5, FP-11)",
+      "action": "Give the formula and a worked ImageJ example with the matching spot, background, vector and wild type. If the baseline was removed twice, omit unreliable ratios or recalculate them and report any change in interpretation.",
+      "severity": "unknown",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Restrict the description to the visual findings if the ratios cannot be supported.",
+        "Verify the calculation and reanalyse the existing images if the baseline was counted twice."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The subtraction steps could count the same background twice."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Methods and reproducibility",
+      "section": "Yeast Complementation Assays and Table S1",
+      "quote": "the *CARS1* open reading frame was fully sequenced",
+      "summary": "The reference for the expressed sequence needs identifying.",
+      "detail": "Referee 1 (7) distinguishes confirmation of the intended change from identification of the sequence used for the inserts. (EV-16)",
+      "action": "Give the versioned coding sequence or clone for wild type and both variants, any differences and the actual primer table or a verified insert record.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The reference for the expressed sequence needs identifying."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "References",
+      "section": "Discussion",
+      "quote": "the brittle hair phenotype currently remains unique to *CARS1* patients",
+      "summary": "Brittle hair also occurs in the cited comparison disorders.",
+      "detail": "Referees 1 (6), 2 (5) and 3 (7) identify the contradiction. The reference check confirms the counterexamples in [Botta et al.](https://doi.org/10.1093/hmg/ddab123). (EV-11, SK-10, FP-4)",
+      "action": "Describe the feature reported by Kuo et al. as shared with AARS1 and MARS1 disorders. Retain specificity only for a documented distinguishing trait with a supporting comparison.",
+      "severity": "info",
+      "stage": "now",
+      "owner": "manuscript-reference-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Brittle hair also occurs in the cited comparison disorders."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "category": "References",
+      "section": "Abstract Conclusion and Background",
+      "quote": "This study is the second report",
+      "summary": "The earlier series cannot establish publication order.",
+      "detail": "Referee 2 (5) and the reference check found no defined count of prior reports. The paper already attributes the core syndrome and partial p.Arg341His rescue to Kuo et al. (SK-11)",
+      "action": "Describe an additional patient with p.Arg370Trp in trans with p.Arg341His. Retain priority only with a defined scope, search date and documented basis for the count.",
+      "severity": "info",
+      "stage": "writing",
+      "owner": "manuscript-reference-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The earlier series cannot establish publication order."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Methods and reproducibility",
+      "section": "Exome Sequencing and Variant Data",
+      "quote": "data was processed through PhenoSystems by GensearchNGS",
+      "summary": "The route from the exome to the two alleles remains unclear.",
+      "detail": "Referees 1 (9), 2 (9) and 3 (8) agree with the reporting check. Confirmation and parental testing do not tell readers which other explanations were assessed. (EV-12, SK-16, FP-6)",
+      "action": "Summarize the build, caller and annotation versions, callable regions, variant classes, inheritance and phenotype filters, and plausible alternatives. Disclose a restricted CARS1 review if applicable and leave the additional features unassigned.",
+      "severity": "info",
+      "stage": "now",
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The route from the exome to the two alleles remains unclear."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Numbers and statistics",
+      "section": "Variant Data and Table 1",
+      "quote": "The frequency of these variants in the general population was assessed using the gnomAD database",
+      "summary": "The allele counts need matching database and transcript records.",
+      "detail": "Referees 1 (9), 2 (9) and 3 (8) agree with the integrity check. Both ratios round correctly, yet both denominators exceed the 282,912 alleles possible in the [cited cohort](https://doi.org/10.1038/s41586-020-2308-7). A later release or different subsets could explain this. (EV-13, SK-13, FP-7)",
+      "action": "Give the transcript version, build, coordinates, release, site links, datasets and filters. Explain each denominator from its site record and avoid giving zero homozygotes undue weight.",
+      "severity": "info",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The allele counts need matching database and transcript records."
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "category": "Methods and reproducibility",
+      "section": "Enzyme Analysis",
+      "quote": "12 mmol/L MgCl, 25 mol/L KCl",
+      "summary": "The stated salt units and chemical notation need checking.",
+      "detail": "Referees 1 (8), 2 (7) and 3 (6) agree with the integrity check that the written composition is implausible. The text alone cannot establish what was used. (EV-8, SK-9, FP-13)",
+      "action": "Verify the salt identities, concentration units and distinction between stock and final values against the assay record, correcting only documented errors.",
+      "severity": "unknown",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The stated salt units and chemical notation need checking."
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "category": "Claims and evidence",
+      "section": "Variant Data and Figure 1",
+      "quote": "Both variants fall within the catalytic domain of the CARS1 protein (Figure 1D).",
+      "summary": "The domain claim points to the sequence traces.",
+      "detail": "Referees 1 (9), 2 (6) and 3 (8) and the integrity check find that the legend assigns the domain diagram to E. I could verify the legend only because the diagram was unavailable. (EV-14, SK-14, FP-8)",
+      "action": "Check both residues against the domain boundaries and protein reference. Cite panel E if it supports the claim or supply the interval and qualify the localization as warranted.",
+      "severity": "info",
+      "stage": "writing",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The domain claim points to the sequence traces."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The Background already identifies the specific new allele but lacks a formal question (SK-12).",
+      "why": "It says one allele was previously unreported without identifying which one. Methods supplies the distinction later. The direct clinical comparison is addressed separately."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Original figures, supplementary records and analyses",
+      "why": "Only legends and supporting file descriptions were supplied.",
+      "leaves_open": "The underlying plots, head circumference, tone findings, construct identities and statistical calculations remain unverified."
+    },
+    {
+      "check": "Live submission and review rules",
+      "why": "The local venue catalogue has no matching guide and the blind review excludes live journal pages.",
+      "leaves_open": "Current instructions, desk requirements and the journal's own referee form remain unverified."
+    },
+    {
+      "check": "Completeness of earlier clinical comparisons",
+      "why": "Only three cited full texts were available and the field search was limited.",
+      "leaves_open": "Publication order and the full history of each feature remain unresolved."
+    }
+  ],
+  "changes": []
+}

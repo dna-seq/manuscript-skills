@@ -1,0 +1,48 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence
+# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other
+# stays on the graph alone. Leave claim empty when the flag names no real problem.
+readings:
+  AM-1:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node C30: The claim compares proband, previous CARS1 patients, but no evidence under it measured previous CARS1 patients. It rests on: E9 (Results): "Laboratory findings were notable for elevated liver transaminases, dyslipidemia, hypoalbuminemia, hypoglycemia, and hypothyroidism".
+    # quote: Other phenotypes observed in this case, while not previously observed in *CARS1* patients
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A comparison whose evidence measured only one side (minor)
+    # Argument map, comparison-one-sided, node C32: The claim compares CARS1 patients, other ARS patients, but no evidence under it measured other ARS patients. It rests on: E8 (Results): "Photograph showing brittle hair phenotype of the proband.".
+    # quote: the brittle hair phenotype currently remains unique to *CARS1* patients
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node C19: The paper states this against the claim and does not answer it: K5 (Results): "there was significant variability in the samples."; K6 (Discussion): "enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to [...]".
+    # quote: the average enzyme activity was decreased in patient fibroblasts compared to controls
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, node C32: The paper states this against the claim and does not answer it: S7 (Discussion): "brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).".
+    # quote: the brittle hair phenotype currently remains unique to *CARS1* patients
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # A headline claim names something the Results never report (major)
+    # Argument map, absent-from-results, node C2: The claim names microcephaly, muscular hypotonia; the Results section never mentions them.
+    # quote: Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null

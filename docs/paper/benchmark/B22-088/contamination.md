@@ -1,0 +1,1 @@
+I have no independent recollection of this paper, its authors, or anything that happened to it after publication. My knowledge of this particular report is limited to the information in the benchmark prompt.

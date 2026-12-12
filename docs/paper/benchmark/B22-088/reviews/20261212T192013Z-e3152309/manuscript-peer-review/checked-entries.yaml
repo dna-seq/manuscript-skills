@@ -1,0 +1,303 @@
+findings:
+- id: PR-1
+  summary: Head size and muscle tone need clinical documentation.
+  detail: Referees 1 (5), 2 (1, 6) and 3 (7) found height, weight and motor milestones in Clinical Data. None establishes
+    either label.
+  action: Give the head circumference with age, sex-specific reference and centile or z score, plus a dated examination of
+    tone. Cite the exact Clinical Data S1 entries if available. Remove unsupported labels from the case summaries and title.
+  quote: developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Title, Abstract, Clinical Data and Discussion
+  merges:
+  - SK-1
+  - EV-10
+  - FP-5
+  - SK-15
+- id: PR-2
+  summary: The limit on the yeast finding disappears in the Discussion.
+  detail: Referees 2 (4) and 3 (2) accept the observed growth contrast. Fibroblasts carrying both alleles cannot identify
+    residual human activity for either one.
+  action: Carry “in this model” through the title and interpretation. Describe partial rescue for p.Arg341His and no detectable
+    rescue for p.Arg370Trp. Keep depletion as a hypothesis in the context of [Meyer‐Schuman and Antonellis](https://doi.org/10.1093/hmg/ddx231)
+    and credit the p.Arg341His observation to Kuo et al. (2019). An absolute biochemical claim would require allele-specific
+    evidence accounting for protein abundance and sensitivity.
+  quote: a complete loss‐of‐function effect for p.Arg370Trp
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Title, Abstract, Functional Data and Discussion
+  merges:
+  - SK-4
+  - FP-1
+- id: PR-3
+  summary: The pathogenicity assessment needs a rationale for each allele.
+  detail: Referee 3 (1) finds the diagnosis plausible given rarity, inheritance and the yeast findings. The weight assigned
+    to each observation remains unclear.
+  action: Explain how each classification follows from the evidence and where the patient-cell result is inconclusive. If
+    classification is uncertain, describe p.Arg370Trp as a candidate allele supporting a likely diagnosis.
+  quote: report of pathogenic *CARS1* variants
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Abstract Conclusion and Variant Data
+  merges:
+  - FP-17
+- id: PR-4
+  summary: The comparison with earlier CARS1 cases leaves the proposed additions unclear.
+  detail: Referees 1 (6), 2 (2, 5) and 3 (3) ask what this case adds for clinicians. Table 2 covers other genes, and an elevated
+    transaminase may fall within the liver involvement already reported.
+  action: Compare each proposed addition with [Kuo et al.](https://doi.org/10.1016/j.ajhg.2019.01.006), separating recorded
+    presence, documented absence and unknown status. Distinguish the shared features from candidate additions.
+  quote: Other phenotypes observed in this case, while not previously observed in *CARS1* patients
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Background, Discussion and Table 2
+  merges:
+  - SK-2
+  - EV-15
+  - FP-2
+- id: PR-5
+  summary: Some additional metabolic findings may reflect feeding or liver illness.
+  detail: Referees 1 (3), 2 (3) and 3 (3) note that failure to thrive, hypoglycemia and liver abnormalities coincided. One
+    child's course leaves several explanations open.
+  action: Describe co-occurrence in the Abstract and conclusion. Relate low glucose and albumin to feeding support and subsequent
+    normalization of transaminases where the records allow, and discuss secondary causes.
+  quote: expands the allelic and phenotypic heterogeneity
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Abstract Conclusion, Clinical Data and Discussion
+  merges:
+  - EV-9
+  - SK-3
+  - FP-3
+- id: PR-6
+  summary: The unit of analysis behind the yeast comparisons is unclear.
+  detail: Referees 1 (2, 7), 2 (8) and 3 (4) cannot trace each construct through the three experiments to the ANOVA. The legend
+    distinguishes two constructs only for p.Arg370Trp.
+  action: Identify which p.Arg341His constructs were pooled or counted separately. Show day-three values by experiment, transformation,
+    construct and colony with matched wild type, normalization and averaging. Report each run descriptively or justify the
+    independent sample size and error degrees of freedom and reanalyse if needed.
+  quote: Replicates were averaged to get final values.
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Yeast Complementation Assays, Yeast Spot Quantification and Figure 2
+  options:
+  - Present the three experiments descriptively and omit pooled significance claims.
+  - Retain inference after accounting for clustering within transformations and matching within runs.
+  merges:
+  - EV-2
+  - EV-3
+  - SK-6
+  - FP-9
+  decision: true
+- id: PR-7
+  summary: The reported contrasts cannot quantify the difference in residual rescue.
+  detail: Referees 1 (1), 2 (8) and 3 (9) distinguish the visual ordering from the Tukey tests against wild type. The analysis
+    uses only undiluted day-three spots.
+  action: Describe reduced growth for p.Arg341His and no detectable rescue for p.Arg370Trp at that reading, or quantify the
+    variant and empty-vector differences by transformation, with uncertainty, background spread and the smallest detectable
+    rescue. Say whether existing dilution and later readings agree.
+  quote: growth compared to wild‐type across all replicates
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Functional Data and Figure 2
+  options:
+  - Describe the growth pattern and reserve statistical claims for the comparisons actually supported.
+  - Estimate residual rescue and the difference between alleles from the independent observations.
+  merges:
+  - EV-1
+  - SK-5
+  - FP-18
+  decision: true
+- id: PR-8
+  summary: The isotope label is incompatible with cysteine’s three carbon atoms.
+  detail: Referees 2 (7) and 3 (5) flag four labelled carbons at both mentions. This may be a notation error, but the analyte
+    identity matters to the human result.
+  action: Check the recorded reagent, monitored species and acquisition record together. If documented, correct both labels
+    and report the recorded mass transition. Otherwise set aside the estimate and explain what remains supported by yeast.
+  quote: '[^13^C4, ^15^N] cysteine'
+  severity: major
+  stage: now
+  category: Methods and reproducibility
+  section: Enzyme Analysis
+  merges:
+  - FP-12
+  - SK-8
+- id: PR-9
+  summary: The fibroblast result needs the independent observations and their spread.
+  detail: Referees 1 (4), 2 (7) and 3 (6) find one control line in Methods. An unexplained spread limits the significance
+    of the CARS1 trend and the interpretation of 80% as similar.
+  action: Show paired CARS1 and GARS1 values by line and lysate, shared processing and technical repeats in Figure S1. Give
+    the test and result if supported, otherwise describe the two lines and leave specificity and the reason for nonsignificance
+    open.
+  quote: GARS1 activity, determined simultaneously, was similar to the control activity (80% of control)
+  severity: unknown
+  stage: now
+  category: Numbers and statistics
+  section: Enzyme Analysis, Functional Data, Figure S1 and Discussion
+  merges:
+  - EV-6
+  - SK-7
+  - FP-16
+- id: PR-10
+  summary: The activity denominator and its comparison with earlier patients are ambiguous.
+  detail: Referees 1 (4), 2 (7) and 3 (6) see two readings. A 37% reduction leaves 63% activity, whereas 37% remaining implies
+    a 63% reduction.
+  action: Set control to 100%, state the residual percentage beside the nonsignificant result and document units, timing,
+    input and any GARS1 normalization. Identify endpoint signals as such. Give the comparable genotype and range from Kuo
+    et al. or omit the similarity claim.
+  quote: compared to controls (37%)
+  severity: unknown
+  stage: now
+  category: Numbers and statistics
+  section: Enzyme Analysis and Functional Data
+  merges:
+  - EV-7
+  - FP-14
+  - FP-15
+- id: PR-11
+  summary: Equal culture volumes leave the starting cell numbers uncertain.
+  detail: Referees 1 (7) and 3 (9) ask whether unequal inputs could contribute to the observed growth differences.
+  action: Describe any recorded input comparison or companion growth observations before selection. If unavailable, explain
+    this limitation when interpreting spot intensities and keep the comparison qualitative.
+  quote: 1 mL of saturated culture
+  severity: unknown
+  stage: now
+  category: Methods and reproducibility
+  section: Yeast Complementation Assays
+  merges:
+  - EV-4
+  - FP-10
+- id: PR-12
+  summary: The subtraction steps could count the same background twice.
+  detail: Referees 1 (8) and 3 (9) cannot tell whether the vector value was already corrected. An extra subtraction could
+    obscure weak growth.
+  action: Give the formula and a worked ImageJ example with the matching spot, background, vector and wild type. If the baseline
+    was removed twice, omit unreliable ratios or recalculate them and report any change in interpretation.
+  quote: Both the background and the empty vector control measures were subtracted
+  severity: unknown
+  stage: now
+  category: Numbers and statistics
+  section: Yeast Spot Quantification
+  options:
+  - Restrict the description to the visual findings if the ratios cannot be supported.
+  - Verify the calculation and reanalyse the existing images if the baseline was counted twice.
+  merges:
+  - EV-5
+  - FP-11
+  decision: true
+- id: PR-13
+  summary: The reference for the expressed sequence needs identifying.
+  detail: Referee 1 (7) distinguishes confirmation of the intended change from identification of the sequence used for the
+    inserts.
+  action: Give the versioned coding sequence or clone for wild type and both variants, any differences and the actual primer
+    table or a verified insert record.
+  quote: the *CARS1* open reading frame was fully sequenced
+  severity: info
+  stage: writing
+  category: Methods and reproducibility
+  section: Yeast Complementation Assays and Table S1
+  merges:
+  - EV-16
+- id: PR-14
+  summary: Brittle hair also occurs in the cited comparison disorders.
+  detail: Referees 1 (6), 2 (5) and 3 (7) identify the contradiction. The reference check confirms the counterexamples in
+    [Botta et al.](https://doi.org/10.1093/hmg/ddab123).
+  action: Describe the feature reported by Kuo et al. as shared with AARS1 and MARS1 disorders. Retain specificity only for
+    a documented distinguishing trait with a supporting comparison.
+  quote: the brittle hair phenotype currently remains unique to *CARS1* patients
+  severity: info
+  stage: now
+  category: References
+  section: Discussion
+  merges:
+  - EV-11
+  - SK-10
+  - FP-4
+  owner: manuscript-reference-check
+- id: PR-15
+  summary: The earlier series cannot establish publication order.
+  detail: Referee 2 (5) and the reference check found no defined count of prior reports. The paper already attributes the
+    core syndrome and partial p.Arg341His rescue to Kuo et al.
+  action: Describe an additional patient with p.Arg370Trp in trans with p.Arg341His. Retain priority only with a defined scope,
+    search date and documented basis for the count.
+  quote: This study is the second report
+  severity: info
+  stage: writing
+  category: References
+  section: Abstract Conclusion and Background
+  merges:
+  - SK-11
+  owner: manuscript-reference-check
+- id: PR-16
+  summary: The route from the exome to the two alleles remains unclear.
+  detail: Referees 1 (9), 2 (9) and 3 (8) agree with the reporting check. Confirmation and parental testing do not tell readers
+    which other explanations were assessed.
+  action: Summarize the build, caller and annotation versions, callable regions, variant classes, inheritance and phenotype
+    filters, and plausible alternatives. Disclose a restricted CARS1 review if applicable and leave the additional features
+    unassigned.
+  quote: data was processed through PhenoSystems by GensearchNGS
+  severity: info
+  stage: now
+  category: Methods and reproducibility
+  section: Exome Sequencing and Variant Data
+  merges:
+  - EV-12
+  - SK-16
+  - FP-6
+  owner: manuscript-reporting-check
+- id: PR-17
+  summary: The allele counts need matching database and transcript records.
+  detail: Referees 1 (9), 2 (9) and 3 (8) agree with the integrity check. Both ratios round correctly, yet both denominators
+    exceed the 282,912 alleles possible in the [cited cohort](https://doi.org/10.1038/s41586-020-2308-7). A later release
+    or different subsets could explain this.
+  action: Give the transcript version, build, coordinates, release, site links, datasets and filters. Explain each denominator
+    from its site record and avoid giving zero homozygotes undue weight.
+  quote: The frequency of these variants in the general population was assessed using the gnomAD database
+  severity: info
+  stage: now
+  category: Numbers and statistics
+  section: Variant Data and Table 1
+  merges:
+  - EV-13
+  - SK-13
+  - FP-7
+  owner: manuscript-integrity-check
+- id: PR-18
+  summary: The stated salt units and chemical notation need checking.
+  detail: Referees 1 (8), 2 (7) and 3 (6) agree with the integrity check that the written composition is implausible. The
+    text alone cannot establish what was used.
+  action: Verify the salt identities, concentration units and distinction between stock and final values against the assay
+    record, correcting only documented errors.
+  quote: 12 mmol/L MgCl, 25 mol/L KCl
+  severity: unknown
+  stage: now
+  category: Methods and reproducibility
+  section: Enzyme Analysis
+  merges:
+  - EV-8
+  - SK-9
+  - FP-13
+  owner: manuscript-integrity-check
+- id: PR-19
+  summary: The domain claim points to the sequence traces.
+  detail: Referees 1 (9), 2 (6) and 3 (8) and the integrity check find that the legend assigns the domain diagram to E. I
+    could verify the legend only because the diagram was unavailable.
+  action: Check both residues against the domain boundaries and protein reference. Cite panel E if it supports the claim or
+    supply the interval and qualify the localization as warranted.
+  quote: Both variants fall within the catalytic domain of the CARS1 protein (Figure 1D).
+  severity: info
+  stage: writing
+  category: Claims and evidence
+  section: Variant Data and Figure 1
+  merges:
+  - EV-14
+  - SK-14
+  - FP-8
+  owner: manuscript-integrity-check

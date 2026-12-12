@@ -1,0 +1,376 @@
+groups:
+  Framing premise:
+    findings:
+    - SK-12
+    triage: polish
+    severity: optional
+    stage: writing
+    cost: text
+findings:
+  EV-1:
+    verdict: confirmed
+    triage: substance
+    concern: Figure 2B compares each variant with wild type, leaving growth above empty vector and the difference between p.Arg341His and p.Arg370Trp
+      unquantified. No detection limit or later readings by construct exclude weak or delayed p.Arg370Trp rescue.
+    change_my_mind: Keep the day-three yeast pattern qualitative or give the between-allele and empty-vector contrasts, uncertainty, detection limit
+      and any later results by transformation.
+  EV-2:
+    verdict: confirmed
+    triage: substance
+  EV-3:
+    verdict: confirmed
+    triage: substance
+  EV-4:
+    verdict: confirmed
+    triage: substance
+  EV-5:
+    verdict: confirmed
+    triage: substance
+  EV-6:
+    verdict: confirmed
+    triage: substance
+  EV-7:
+    verdict: confirmed
+    triage: substance
+  EV-8:
+    verdict: confirmed
+    triage: substance
+  EV-9:
+    verdict: confirmed
+    triage: substance
+    concern: The report does not specify which findings extend the CARS1 phenotype or whether hypoglycemia and hypoalbuminemia persisted following
+      feeding support or improvement in liver indices. It leaves secondary causes unexamined.
+    change_my_mind: Name the possible additions and relate the glucose and albumin observations to nutrition and liver disease. Where follow-up is
+      missing, describe their attribution as unresolved.
+    verdict_evidence: 'Partly answered: The history places hypoglycemia with weight faltering and liver abnormalities before tube feeding. It also
+      reports normal transaminases at seven years, without dating hypoalbuminemia relative to those events. Answering text: “At 3 months, he had not
+      gained any weight and was diagnosed with failure to thrive, hypoglycemia, hepatomegaly, and elevated transaminases, and nasogastric tube feedings
+      were initiated from ages 1 through 3 years.” (Results, Clinical Data (line 59)). Open part: The report does not specify which findings extend
+      the CARS1 phenotype or whether hypoglycemia and hypoalbuminemia persisted following feeding support or improvement in liver indices. It leaves
+      secondary causes unexamined. RF-4 shows how context matters even in the cited comparison disorders. The comparative table cannot assign causality
+      to this child.'
+  EV-10:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'Microcephaly appears in the title and case summaries. The birth and seven-year measurements cover weight and length or height
+      only, and the Clinical Data S1 listing gives no head circumference, age at measurement or reference score. The defender looked in: Title (line
+      1); Abstract, Background (line 7); Abstract, Methods (line 11); Background (line 23); Methods, Clinical Methods (line 29); Results, Clinical
+      Data (line 59); Figure 1 legend (line 61); Discussion, paragraph 1 (line 84); Supporting information, Clinical Data S1 description (line 118);
+      figures/index.md, Figure 1 (legend only). AM-5, node C2, “Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental
+      delay, microcephaly, muscular hypotonia, brittle hair, and ataxia” includes both labels missing from the supplied Results. The scores there concern
+      height and weight.'
+  EV-11:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The same paragraph describes brittle hair in AARS1- and MARS1-associated trichothiodystrophy and then calls it unique to CARS1.
+      Neither the clinical description nor the Figure 1B legend defines a narrower hair abnormality that reconciles the two statements. The defender
+      looked in: Abstract, Background (line 7); Background (line 23); Results, Clinical Data (line 59); Figure 1 legend (line 61); Discussion, paragraph
+      2 (line 86); Table 2 (lines 88–96); Supporting information, Clinical Data S1 description (line 118); Reference 4, Botta et al. (line 125); Reference
+      12, Kuo et al. (line 133); figures/index.md, Figure 1 (legend only). AM-4, node C32, “the brittle hair phenotype currently remains unique to
+      *CARS1* patients” conflicts with the examples in the same paragraph. RF-1 confirms that Botta et al. describe the comparison disorders.'
+  EV-12:
+    verdict: confirmed
+    triage: substance
+  EV-13:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'Both fractions round to the listed frequencies, but both denominators exceed the 282,912 autosomal alleles possible in the 141,456
+      people named in reference 9. Table 1 has superscripts without accompanying notes, and the paper provides no release, subset, filters, build,
+      genomic keys or versioned coding transcript for checking the counts. The defender looked in: Methods, Exome Sequencing (line 33); Methods, Sanger
+      Sequencing (line 37); Methods, Multiple‐Species Alignment (line 41); Figure 1 legend (line 61); Results, Variant Data (line 65); Table 1, including
+      column headings and both variants (lines 67–72); Reference 9, Karczewski et al. (line 130). Each frequency rounds as printed. Twice the 141,456
+      people in the cited cohort yields 282,912, below both denominators. A different release remains plausible.'
+  EV-14:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Variant Data cites Figure 1D for catalytic localization. Without the Figure 1E image or a source for the CARS1 catalytic domain boundaries,
+      the reported placement of Arg341 and Arg370 cannot be checked.
+    change_my_mind: Check the domain boundaries and protein reference for both residues and cite panel E if it supports the localization.
+    verdict_evidence: 'Partly answered: The legend identifies E as the domain diagram and D as the sequencing panel. Methods give NP_001742.1 for the
+      human alignment, without linking that accession to the diagram. Answering text: “(D) Sanger sequencing of proband gDNA validating the missense
+      variants found by WES. (E) Diagram of CARS1 protein domains with previously described variants shown at the top of the figure and the newly described
+      variant shown at the bottom of the figure. Variants identified in the proband are in red.” (Figure 1 legend (line 61)). Open part: Variant Data
+      cites Figure 1D for catalytic localization. Without the Figure 1E image or a source for the CARS1 catalytic domain boundaries, the reported placement
+      of Arg341 and Arg370 cannot be checked. The legend gives the intended domain panel, limiting the problem to a pointer and a verification question.
+      It does not show a wrong domain assignment.'
+  EV-15:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The authors describe liver dysfunction as shared and include elevated transaminases in a table of other synthetase disorders.
+      No earlier CARS1 case comparison distinguishes explicitly negative assessments of the proposed additions from missing observations. The defender
+      looked in: Abstract, Background (line 7); Abstract, Methods (line 11); Abstract, Conclusion (line 19); Background (line 23); Results, Clinical
+      Data (line 59); Discussion, paragraph 1 (line 84); Discussion, paragraph 2 (line 86); Table 2 (lines 88–96); Discussion, conclusion (line 98);
+      Supporting information, Clinical Data S1 description (line 118); Reference 12, Kuo et al. (line 133). AM-1, node C30, “Other phenotypes observed
+      in this case, while not previously observed in *CARS1* patients” identifies the one-sided comparison. The earlier series abstract supports overlap
+      but cannot document absence in each patient.'
+  EV-16:
+    verdict: confirmed
+    triage: polish
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The title and case summaries assert microcephaly. The examination, brain imaging history and Figure 1 legend provide no dated
+      head-size assessment or age- and sex-referenced measurement, and the supplied Clinical Data S1 entry contains only its title. The defender looked
+      in: Title (line 1); Abstract, Background (line 7); Abstract, Methods (line 11); Background (line 23); Methods, Clinical Methods (line 29); Results,
+      Clinical Data (line 59); Figure 1 legend (line 61); Discussion, paragraph 1 (line 84); Supporting information, Clinical Data S1 description (line
+      118); figures/index.md, Figure 1 (legend only). AM-5, node C2, “Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental
+      delay, microcephaly, muscular hypotonia, brittle hair, and ataxia” includes both labels missing from the supplied Results. The scores there concern
+      height and weight.'
+  SK-2:
+    verdict: confirmed
+    triage: substance
+    concern: The comparison with earlier CARS1 cases does not distinguish documented absence from missing information for each laboratory finding in
+      Table 2. In particular, it leaves unclear whether elevated transaminases add anything to previously reported liver dysfunction.
+    change_my_mind: Compare the specific Table 2 features with Kuo et al. (2019), distinguishing missing observations from documented absence and clarifying
+      overlap with liver dysfunction.
+    verdict_evidence: 'Partly answered: The Discussion identifies established overlap with earlier CARS1 cases. The five laboratory findings in Clinical
+      Data also appear in Table 2, which lists associations with other synthetases. Answering text: “As described in previous *CARS1* patients, the
+      proband presents with brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et
+      al. 2019; Botta et al. 2021). Additionally, the proband presents with other phenotypes described in *CARS1* patients, including developmental
+      delay, failure to thrive, seizures, and liver dysfunction (Kuo et al. 2019).” (Discussion, paragraph 2 (line 86)). Open part: The comparison
+      with earlier CARS1 cases does not distinguish documented absence from missing information for each laboratory finding in Table 2. In particular,
+      it leaves unclear whether elevated transaminases add anything to previously reported liver dysfunction. AM-1, node C30, “Other phenotypes observed
+      in this case, while not previously observed in *CARS1* patients” identifies the one-sided comparison. The earlier series abstract supports overlap
+      but cannot document absence in each patient.'
+  SK-3:
+    verdict: confirmed
+    triage: substance
+    concern: The report leaves unclear whether hypoglycemia and hypoalbuminemia are proposed CARS1 manifestations or concurrent findings. It does not
+      trace glucose and albumin through feeding support and transaminase normalization or consider secondary nutritional and hepatic explanations.
+    change_my_mind: Describe the additional findings as co-occurrences or relate their course to feeding support and transaminase normalization and
+      discuss secondary causes.
+    verdict_evidence: 'Partly answered: The Abstract and the concluding Discussion paragraph claim phenotypic expansion in general terms, without naming
+      hypoglycemia or hypoalbuminemia. The Discussion acknowledges uncertainty about differences between cases, and Clinical Data places early hypoglycemia
+      alongside poor growth and liver abnormalities. Answering text: “It is currently unclear what leads to differential phenotypes between the proband
+      and previously reported cases of *CARS1*‐associated disease.” (Discussion, paragraph 2 (line 86)). Open part: The report leaves unclear whether
+      hypoglycemia and hypoalbuminemia are proposed CARS1 manifestations or concurrent findings. It does not trace glucose and albumin through feeding
+      support and transaminase normalization or consider secondary nutritional and hepatic explanations. RF-4 shows how context matters even in the
+      cited comparison disorders. The comparative table cannot assign causality to this child.'
+  SK-4:
+    verdict: confirmed
+    triage: substance
+    concern: The opening Discussion calls the p.Arg370Trp loss complete without specifying yeast. Failure to rescue growth under these conditions does
+      not establish zero intrinsic charging activity for this allele.
+    change_my_mind: Limit the opening Discussion to the effect observed in yeast and keep intrinsic charging activity unresolved. Retain the prior
+      context for the depletion hypothesis.
+    verdict_evidence: 'Partly answered: The Abstract names yeast complementation, the Discussion leaves aminoacylation unresolved, and the conclusion
+      presents depletion as a hypothesis. Results also credit Kuo et al. for the earlier p.Arg341His observation. Answering text: “The p.Arg341His
+      *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic
+      allele in this model as previously demonstrated (Kuo et al. 2019). The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B),
+      indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model.” (Results, Functional Data, yeast (line 78)). Open part:
+      The opening Discussion calls the p.Arg370Trp loss complete without specifying yeast. Failure to rescue growth under these conditions does not
+      establish zero intrinsic charging activity for this allele. The mechanism is appropriately a hypothesis at the end. RF-3 also qualifies the general
+      loss-of-function premise.'
+  SK-5:
+    verdict: confirmed
+    triage: substance
+    concern: Functional Data uses the Figure 2B comparisons with wild type to support different degrees of rescue. Those tests cannot establish how
+      reliably p.Arg341His exceeds empty vector or how much residual p.Arg370Trp growth could go undetected.
+    change_my_mind: Keep statistical conclusions to differences from wild type or display the day-three residual growth against the matched empty-vector
+      range by transformation.
+  SK-6:
+    verdict: confirmed
+    triage: substance
+    concern: The number of p.Arg341His constructs contributing to each yeast experiment and the averaging level before ANOVA are unclear. No results
+      by transformation or statistical details show how the analysis handled colonies sharing a transformation or wild-type denominator.
+    change_my_mind: Give the p.Arg341His construct count and pooling level and address dependence among colonies and shared controls, or report only
+      descriptive results by transformation.
+  SK-7:
+    verdict: confirmed
+    triage: substance
+  SK-8:
+    verdict: confirmed
+    triage: substance
+  SK-9:
+    verdict: confirmed
+    triage: substance
+  SK-10:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The sentence citing Kuo and Botta already describes brittle hair as recurrent in CARS1 and shared with AARS1 and MARS1 disorders.
+      The final sentence still asserts uniqueness, and no distinct hair phenotype or supporting comparison resolves that contradiction. The defender
+      looked in: Abstract, Background (line 7); Background (line 23); Results, Clinical Data (line 59); Figure 1 legend (line 61); Discussion, paragraph
+      2 (line 86); Table 2 (lines 88–96); Supporting information, Clinical Data S1 description (line 118); Reference 4, Botta et al. (line 125); Reference
+      12, Kuo et al. (line 133); figures/index.md, Figure 1 (legend only). AM-4, node C32, “the brittle hair phenotype currently remains unique to
+      *CARS1* patients” conflicts with the examples in the same paragraph. RF-1 confirms that Botta et al. describe the comparison disorders.'
+  SK-11:
+    verdict: confirmed
+    triage: misread-risk
+    verdict_evidence: 'The paper cites one prior clinical report without explaining how the authors counted reports or defined the scope of novelty.
+      The five p.Arg370Trp alleles in gnomAD document population observations, which do not establish an earlier clinical report in an affected person.
+      The defender looked in: Abstract, Results (line 15); Abstract, Conclusion (line 19); Background (line 23); Methods, Yeast Complementation Assays
+      (line 49); Figure 1 legend (line 61); Results, Variant Data (line 65); Table 1, including column headings and both variants (lines 67–72); Results,
+      Functional Data, yeast (line 78); Discussion, paragraph 1 (line 84); Discussion, paragraph 2 (line 86); Discussion, conclusion (line 98); Reference
+      12, Kuo et al. (line 133). RF-2 establishes a precedent only. The count should be qualified or left out.'
+  SK-12:
+    verdict: refuted
+    triage: polish
+    verdict_evidence: 'By the end of the Background the reader knows that one allele is proposed as new, but the Abstract and Background do not say
+      which one. Methods later link p.Arg341His to prior work, and the Background does leave the clinical question unstated. Answering text: “Here,
+      we present a patient with biallelic *CARS1* variants—one previously identified by Kuo et al. and one previously unreported—who presents with
+      hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.” (Background (line
+      23)). The premise about identification in Background is refuted. The preference for a question at that transition adds no distinct claim consequence.'
+  SK-13:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'Table 1 pairs each coding and protein change with counts and zero homozygotes. The protein accession for the alignment and Sanger
+      confirmation of the proband do not identify a coding transcript version, gnomAD release or genomic records explaining the different allele numbers.
+      The defender looked in: Methods, Exome Sequencing (line 33); Methods, Sanger Sequencing (line 37); Methods, Multiple‐Species Alignment (line
+      41); Figure 1 legend (line 61); Results, Variant Data (line 65); Table 1, including column headings and both variants (lines 67–72); Reference
+      9, Karczewski et al. (line 130). Each frequency rounds as printed. Twice the 141,456 people in the cited cohort yields 282,912, below both denominators.
+      A different release remains plausible.'
+  SK-14:
+    verdict: downgraded
+    triage: misread-risk
+    concern: Figure 1D validates sequence changes. Neither the Figure 1E image nor a catalytic interval on an identified CARS1 sequence is available
+      to verify the reported domain placement of Arg341 and Arg370.
+    change_my_mind: Verify both positions against a sourced interval for the mapped protein and cite panel E only if it displays that evidence.
+    verdict_evidence: 'Partly answered: The legend assigns protein domains and variant markers to E, while D validates the DNA changes. NP_001742.1
+      appears in the alignment method only. Answering text: “(D) Sanger sequencing of proband gDNA validating the missense variants found by WES. (E)
+      Diagram of CARS1 protein domains with previously described variants shown at the top of the figure and the newly described variant shown at the
+      bottom of the figure. Variants identified in the proband are in red.” (Figure 1 legend (line 61)). Open part: Figure 1D validates sequence changes.
+      Neither the Figure 1E image nor a catalytic interval on an identified CARS1 sequence is available to verify the reported domain placement of
+      Arg341 and Arg370. The legend gives the intended domain panel, limiting the problem to a pointer and a verification question. It does not show
+      a wrong domain assignment.'
+  SK-15:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'Clinical Data dates walking to 2 years 6 months and reports bilateral Babinski responses and an ataxic gait at 2 years 9 months.
+      Neither that examination nor follow-up documents low muscle tone, and only the title of Clinical Data S1 is available. The defender looked in:
+      Abstract, Methods (line 11); Background (line 23); Methods, Clinical Methods (line 29); Results, Clinical Data (line 59); Discussion, paragraph
+      1 (line 84); Supporting information, Clinical Data S1 description (line 118). AM-5, node C2, “Here, we present a patient with hepatopathy, hypothyroidism,
+      short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia” includes both labels missing from the supplied
+      Results. The scores there concern height and weight.'
+  SK-16:
+    verdict: confirmed
+    triage: substance
+  FP-1:
+    verdict: confirmed
+    triage: substance
+    concern: The Discussion calls p.Arg370Trp loss complete without specifying yeast. The absence of observed growth cannot distinguish lack of charging
+      activity from activity below the rescue threshold or low expression in yeast.
+    change_my_mind: State the yeast limit at the Discussion claim and leave residual human activity open unless specific evidence addresses protein
+      abundance and sensitivity.
+    verdict_evidence: 'Partly answered: The Discussion explicitly leaves a biochemical defect unresolved. The Abstract names the yeast assay, and the
+      Results restrict the complete-loss inference to that model. Answering text: “Although enzyme analysis did not show any statistically significant
+      differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates, the average
+      enzyme activity was decreased in patient fibroblasts compared to controls. Further analysis is required to interrogate if the mutant CARS1 proteins
+      are defective in aminoacylation.” (Discussion, paragraph 1 (line 84)). Open part: The Discussion calls p.Arg370Trp loss complete without specifying
+      yeast. The absence of observed growth cannot distinguish lack of charging activity from activity below the rescue threshold or low expression
+      in yeast. The mechanism is appropriately a hypothesis at the end. RF-3 also qualifies the general loss-of-function premise.'
+  FP-2:
+    verdict: confirmed
+    triage: substance
+    concern: The proposed expansion of the CARS1 phenotype lacks a direct comparison of the five findings with the earlier cases. Their prior assessment
+      status and the distinction between elevated transaminases and known liver involvement remain unclear.
+    change_my_mind: Compare each proposed addition directly with the earlier CARS1 series, separating liver overlap from additional findings and recording
+      unreported status as unknown.
+    verdict_evidence: 'Partly answered: Clinical Data lists the same five laboratory findings as Table 2. The Discussion identifies liver dysfunction
+      as a known feature of CARS1 disease, and Table 2 links elevated transaminases to other synthetases. Answering text: “Laboratory findings were
+      notable for elevated liver transaminases, dyslipidemia, hypoalbuminemia, hypoglycemia, and hypothyroidism; although, at 7 years of age transaminases
+      are normal.” (Results, Clinical Data (line 59)). Open part: The proposed expansion of the CARS1 phenotype lacks a direct comparison of the five
+      findings with the earlier cases. Their prior assessment status and the distinction between elevated transaminases and known liver involvement
+      remain unclear. AM-1, node C30, “Other phenotypes observed in this case, while not previously observed in *CARS1* patients” identifies the one-sided
+      comparison. The earlier series abstract supports overlap but cannot document absence in each patient.'
+  FP-3:
+    verdict: confirmed
+    triage: substance
+    concern: The report does not date hypoalbuminemia or track glucose and albumin through tube feeding and the later normalization of transaminases.
+      The Discussion does not weigh poor intake or liver dysfunction as alternative explanations for these findings.
+    change_my_mind: Report available glucose and albumin follow-up alongside feeding and liver changes or acknowledge the unresolved nutritional and
+      hepatic alternatives.
+    verdict_evidence: 'Partly answered: Clinical Data places hypoglycemia at three months and tube feeding at ages one through three. The only explicit
+      later laboratory update in this passage concerns transaminases. Answering text: “Laboratory findings were notable for elevated liver transaminases,
+      dyslipidemia, hypoalbuminemia, hypoglycemia, and hypothyroidism; although, at 7 years of age transaminases are normal.” (Results, Clinical Data
+      (line 59)). Open part: The report does not date hypoalbuminemia or track glucose and albumin through tube feeding and the later normalization
+      of transaminases. The Discussion does not weigh poor intake or liver dysfunction as alternative explanations for these findings. RF-4 shows how
+      context matters even in the cited comparison disorders. The comparative table cannot assign causality to this child.'
+  FP-4:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Discussion both asserts uniqueness and associates brittle hair with all three disorders, without identifying a distinguishing
+      hair-shaft feature. The supplied Botta citation alone cannot verify the concern’s additional detail about sulfur deficiency. The defender looked
+      in: Abstract, Background (line 7); Background (line 23); Results, Clinical Data (line 59); Figure 1 legend (line 61); Discussion, paragraph 2
+      (line 86); Table 2 (lines 88–96); Supporting information, Clinical Data S1 description (line 118); Reference 4, Botta et al. (line 125); Reference
+      12, Kuo et al. (line 133); figures/index.md, Figure 1 (legend only). AM-4, node C32, “the brittle hair phenotype currently remains unique to
+      *CARS1* patients” conflicts with the examples in the same paragraph. RF-1 confirms that Botta et al. describe the comparison disorders.'
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'At seven years the reported −3 and −4.49 SDS refer to weight and height respectively. Neither the birth measurements nor the
+      subsequent examinations give a head circumference or standardized head size, and the Clinical Data S1 description supplies no measurement. The
+      defender looked in: Title (line 1); Abstract, Background (line 7); Abstract, Methods (line 11); Background (line 23); Methods, Clinical Methods
+      (line 29); Results, Clinical Data (line 59); Figure 1 legend (line 61); Discussion, paragraph 1 (line 84); Supporting information, Clinical Data
+      S1 description (line 118); figures/index.md, Figure 1 (legend only). AM-5, node C2, “Here, we present a patient with hepatopathy, hypothyroidism,
+      short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia” includes both labels missing from the supplied
+      Results. The scores there concern height and weight.'
+  FP-6:
+    verdict: confirmed
+    triage: substance
+  FP-7:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The allele fractions round correctly, and the larger denominator is about 2.55 times the smaller. Both exceed twice the 141,456
+      people named in reference 9, and no release, build, genomic identifiers or site-specific sample sets explain their origin. The defender looked
+      in: Methods, Exome Sequencing (line 33); Methods, Sanger Sequencing (line 37); Methods, Multiple‐Species Alignment (line 41); Figure 1 legend
+      (line 61); Results, Variant Data (line 65); Table 1, including column headings and both variants (lines 67–72); Reference 9, Karczewski et al.
+      (line 130). Each frequency rounds as printed. Twice the 141,456 people in the cited cohort yields 282,912, below both denominators. A different
+      release remains plausible.'
+  FP-8:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The Results cite Figure 1D for a CARS1 domain assignment. No annotated interval tied to the mapped protein is available to check that
+      residues 341 and 370 lie inside its catalytic domain.
+    change_my_mind: Give the protein reference and boundaries to check both residues and correct the panel pointer if verified.
+    verdict_evidence: 'Partly answered: The legend points to the relevant panel, and the alignment method identifies the human protein as NP_001742.1.
+      The supplied index contains no diagram. Answering text: “(D) Sanger sequencing of proband gDNA validating the missense variants found by WES.
+      (E) Diagram of CARS1 protein domains with previously described variants shown at the top of the figure and the newly described variant shown
+      at the bottom of the figure.” (Figure 1 legend (line 61)). Open part: The Results cite Figure 1D for a CARS1 domain assignment. No annotated
+      interval tied to the mapped protein is available to check that residues 341 and 370 lie inside its catalytic domain. The legend gives the intended
+      domain panel, limiting the problem to a pointer and a verification question. It does not show a wrong domain assignment.'
+  FP-9:
+    verdict: confirmed
+    triage: substance
+    concern: Figure 2B lacks independent sample sizes by group, allocation of p.Arg341His constructs, control matching and the level of averaging.
+      The text gives no contrasts by transformation or account of how the ANOVA handled dependence among colonies from the same run.
+    change_my_mind: Provide group counts and allocation for each construct and transformation, with the control matching and level of averaging. Address
+      clustering or restrict reporting to descriptive contrasts by run.
+  FP-10:
+    verdict: confirmed
+    triage: substance
+  FP-11:
+    verdict: confirmed
+    triage: substance
+  FP-12:
+    verdict: confirmed
+    triage: substance
+  FP-13:
+    verdict: confirmed
+    triage: substance
+  FP-14:
+    verdict: confirmed
+    triage: substance
+  FP-15:
+    verdict: confirmed
+    triage: substance
+  FP-16:
+    verdict: confirmed
+    triage: substance
+    concern: The paper gives no paired CARS1 and GARS1 activities, units or spread by independent lysate, with technical repeats distinguished. The
+      80% GARS1 value alone cannot show whether the lower CARS1 mean is selective.
+    change_my_mind: Give the paired results and variation by independent lysate and separate technical repeats, or describe the 80% without inferring
+      selectivity.
+  FP-17:
+    verdict: confirmed
+    triage: substance
+    concern: The paper does not explain how the yeast evidence for p.Arg370Trp, together with the genetic observations in one child, justifies the
+      pathogenic designation. The fibroblast result cannot isolate that allele’s effect.
+    change_my_mind: Justify the weight of the yeast and family evidence in the classification of p.Arg370Trp, or call it a candidate allele consistent
+      with a likely diagnosis.
+  FP-18:
+    verdict: confirmed
+    triage: substance
+    concern: The paper does not say whether the yeast growth pattern seen in undiluted day 3 spots held at lower densities or whether either p.Arg370Trp
+      construct showed late growth. The interpretation extends beyond the specified quantitative endpoint.
+    change_my_mind: Say whether the existing dilutions or later readings changed the pattern for either p.Arg370Trp construct or restrict the quantitative
+      interpretation to the observed endpoint.

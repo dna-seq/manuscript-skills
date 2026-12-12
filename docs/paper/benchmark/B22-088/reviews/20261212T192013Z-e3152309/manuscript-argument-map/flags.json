@@ -1,0 +1,54 @@
+{
+  "flags": [
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C30",
+        "E9"
+      ],
+      "node": "C30",
+      "why": "The claim compares proband, previous CARS1 patients, but no evidence under it measured previous CARS1 patients.",
+      "severity": "minor"
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C32",
+        "E8"
+      ],
+      "node": "C32",
+      "why": "The claim compares CARS1 patients, other ARS patients, but no evidence under it measured other ARS patients.",
+      "severity": "minor"
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C19",
+        "K5",
+        "K6"
+      ],
+      "node": "C19",
+      "why": "The paper states this against the claim and does not answer it: K5 (Results): \"there was significant variability in the samples.\"; K6 (Discussion): \"enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to [...]\".",
+      "severity": "minor"
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C32",
+        "S7"
+      ],
+      "node": "C32",
+      "why": "The paper states this against the claim and does not answer it: S7 (Discussion): \"brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).\".",
+      "severity": "minor"
+    },
+    {
+      "kind": "absent-from-results",
+      "nodes": [
+        "C2"
+      ],
+      "node": "C2",
+      "why": "The claim names microcephaly, muscular hypotonia; the Results section never mentions them.",
+      "severity": "major"
+    }
+  ]
+}

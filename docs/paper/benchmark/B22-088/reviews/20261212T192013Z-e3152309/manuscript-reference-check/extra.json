@@ -1,0 +1,111 @@
+{
+  "claims_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/extra.yaml",
+  "online": false,
+  "cache_dir": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources",
+  "summary": {
+    "source_unavailable": 0,
+    "quote_not_found": 1,
+    "polarity_mismatch": 0,
+    "numbers_missing": 0,
+    "quote_located": 1,
+    "claims": 2,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 2
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 0,
+      "partly supported": 0,
+      "not supported": 0,
+      "could not be checked": 0
+    },
+    "unrated": [
+      "Evidence-Botta",
+      "Evidence-Cohort"
+    ],
+    "skeptic_stricter": [],
+    "sentence": "No claim has an outcome yet. 2 claims have no outcome yet (Evidence-Botta and Evidence-Cohort)."
+  },
+  "results": [
+    {
+      "id": "Evidence-Botta",
+      "location": "Discussion",
+      "reference": "4",
+      "claim": "which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy",
+      "priority": null,
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_not_found",
+      "flags": [
+        "quote_not_found"
+      ],
+      "quote": "electron microscopic examination showed trichorrhexis nodosa and fractures ... Identification of a homozygous MARS1 mutation in one NPS-TTD case ... Polarized light microscopy examination revealed a moderate tiger-tail pattern and showed hair fractures",
+      "match": null,
+      "source": {
+        "given": "doi:10.1093/hmg/ddab123",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddab123.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 40041,
+        "url": "https://doi.org/10.1093/hmg/ddab123",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": null,
+      "polarity": [],
+      "secondary_markers": [],
+      "context": null,
+      "closest_passage": "healthy donors), as reported in all psand npsttd cases. in addition, methionine was undetectable in ttd17pv hair (supplementary material, fig. s1c). polarized light microscopy examination revealed a moderate tigertail pattern and showed hair fractures (supplementary material, fig.",
+      "closest_ratio": 0.51,
+      "notes": []
+    },
+    {
+      "id": "Evidence-Cohort",
+      "location": "Table 1",
+      "reference": "9",
+      "claim": "The frequency of these variants in the general population was assessed using the gnomAD database",
+      "priority": null,
+      "outcome": null,
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "The mutational constraint spectrum quantified from variation in 141,456 humans",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1038/s41586-020-2308-7",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1038_s41586-020-2308-7.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 60136,
+        "url": "https://doi.org/10.1038/s41586-020-2308-7",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "pmcthe mutational constraint spectrum quantified from variation in 141,456 humans genetic variants that inactivate proteincoding genes are a powerful source of information about the phenotypic consequences of gene disruption: genes that are crucial for the function of an organism will be depleted of such variants in natural populations, whereas nonessential genes will tolerate t",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

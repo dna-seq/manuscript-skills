@@ -1,0 +1,13 @@
+claims:
+- id: Evidence-Botta
+  location: Discussion
+  claim: "which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy"
+  reference: "4"
+  source: doi:10.1093/hmg/ddab123
+  quote: "electron microscopic examination showed trichorrhexis nodosa and fractures ... Identification of a homozygous MARS1 mutation in one NPS-TTD case ... Polarized light microscopy examination revealed a moderate tiger-tail pattern and showed hair fractures"
+- id: Evidence-Cohort
+  location: Table 1
+  claim: "The frequency of these variants in the general population was assessed using the gnomAD database"
+  reference: "9"
+  source: doi:10.1038/s41586-020-2308-7
+  quote: "The mutational constraint spectrum quantified from variation in 141,456 humans"

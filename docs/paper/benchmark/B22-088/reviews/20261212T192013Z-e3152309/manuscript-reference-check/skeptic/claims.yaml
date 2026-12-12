@@ -1,0 +1,22 @@
+claims:
+- id: A5.12
+  claim: 'Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes the CARS1 protein that charges
+    tRNA with cysteine in the cytoplasm, were previously implicated in a multisystem recessive disease that includes
+    microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. 2019).'
+  reference: '12'
+  asked: confirm
+  source: sources/A5.12.txt
+  source_given: the whole source
+- id: A17.4
+  claim: the proband presents with brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated
+    trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).
+  reference: '4'
+  asked: confirm
+  source: sources/A17.4.txt
+  source_given: a passage of the source with at least a paragraph either side
+- id: A17.12
+  claim: As described in previous *CARS1* patients, the proband presents with brittle hair
+  reference: '12'
+  asked: confirm
+  source: sources/A17.12.txt
+  source_given: the whole source

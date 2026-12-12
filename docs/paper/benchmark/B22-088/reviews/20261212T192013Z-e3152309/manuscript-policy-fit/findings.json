@@ -1,0 +1,119 @@
+{
+  "skill": "manuscript-policy-fit",
+  "findings": [
+    {
+      "id": "PF-1",
+      "category": "Ethics, privacy and scope",
+      "section": "Clinical Methods, Consent and Figure 1B",
+      "quote": "Informed consent was obtained from the proband's parents.",
+      "summary": "The consent statement leaves permission to publish the child’s case and photograph unresolved.",
+      "detail": "Clinical Methods and Consent repeat the same sentence. Figure 1B promises a “Photograph showing brittle hair phenotype of the proband.” Consent to evaluation or testing alone would leave publication of the case, photograph, pedigree, genetic results and Clinical Data S1 unresolved. The draft does not say whether permission was written.",
+      "action": "Check the recorded permission from the legal guardians against the final text, images and supplement before submission. Confirm its publication scope and form accurately, including assent if relevant. Resolve any gap with the responsible team or withhold the affected material pending authorization.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The consent statement leaves permission to publish the child’s case and photograph unresolved."
+        }
+      ]
+    },
+    {
+      "id": "PF-2",
+      "category": "Ethics, privacy and scope",
+      "section": "Variant Data and Figure 1A",
+      "quote": "The proband's brother, who has cryptorchidism and refractory eye anomalies, has not yet undergone genetic analysis (Figure 1A).",
+      "summary": "The report discloses information about relatives beyond the child’s own diagnosis.",
+      "detail": "Variant Data gives an untested sibling’s medical history and assigns each allele to a parent. The statement about consent for the proband leaves the scope for each relative unclear. Omitting names alone may still allow recognition of this family.",
+      "action": "Verify publication coverage for the parents’ individual results and the sibling’s details, including the pedigree and supplement. Retain the segregation evidence where authorized. Omit unnecessary sibling diagnoses and keep untested status clear.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The report discloses information about relatives beyond the child’s own diagnosis."
+        }
+      ]
+    },
+    {
+      "id": "PF-3",
+      "category": "Ethics, privacy and scope",
+      "section": "Exome Sequencing, Enzyme Analysis and Consent",
+      "quote": "Aminoacylation activity of CARS1 was assayed in fibroblast lysates of the patient and a control cell line.",
+      "summary": "The basis for using the clinical samples and control cells is unclear.",
+      "detail": "Enzyme Analysis goes beyond describing routine care. The text gives no provenance for the control line and no institutional determination covering family testing, specimen use or the functional study. A case-report designation alone cannot settle those questions. Silence does not establish a breach.",
+      "action": "Distinguish care from research use and confirm the source and permitted use of the cells. Report the actual institutional decision for each relevant activity, including authority and reference if applicable, or the documented reason review was unnecessary. Keep a consent waiver separate from an exemption.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The basis for using the clinical samples and control cells is unclear."
+        }
+      ]
+    },
+    {
+      "id": "PF-4",
+      "category": "Ethics, privacy and scope",
+      "section": "Clinical Data, Figure 1 and Clinical Data S1",
+      "quote": "As of March 2024, he was 7 years old",
+      "summary": "The combined case details could identify the child even without a name.",
+      "detail": "Clinical Data combines a calendar date, age, descent, distinctive examination findings and a detailed timeline with a rare genotype and an image. The photograph and supplemental history were unavailable, so their identifying content remains unknown.",
+      "action": "Use ages where calendar dates add little. Review the final photograph for recognizable features, labels and metadata, and the supplement for unnecessary identifiers. Preserve clinically important measurements and chronology. If the image adds little or falls outside permission, omit it or obtain appropriate permission.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The combined case details could identify the child even without a name."
+        }
+      ]
+    },
+    {
+      "id": "PF-5",
+      "category": "Ethics, privacy and scope",
+      "section": "Supporting information and declarations",
+      "quote": "**Clinical Data S1.** Expanded clinical evaluation of the proband.",
+      "summary": "Publication of selected findings does not settle permission to release underlying records.",
+      "detail": "Supporting information promises expanded clinical detail. The declarations give no basis for wider access to family sequences or clinical files, which is a separate decision from publication of selected variants.",
+      "action": "State actual restrictions and any authorized access route separately from shareable laboratory summaries. Check the reporting review before finalizing one data statement.",
+      "severity": "minor",
+      "stage": "final",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Publication of selected findings does not settle permission to release underlying records."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "A trial or device requirement",
+      "why": "The history describes treatment and the Methods describe analyses. The manuscript proposes no assigned intervention or clinical software product."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Live journal instructions and local rules",
+      "why": "The blind review on 12 December 2026 excluded outside policy pages. The supplied materials contain no current Clinical Report instructions or institutional determinations.",
+      "leaves_open": "the precise form of declarations, any exceptions and the need for review at each participating institution."
+    },
+    {
+      "check": "Publication authorization and image content",
+      "why": "No permission records, figure files or supplements were supplied.",
+      "leaves_open": "the scope of permission and whether the final files contain identifiers."
+    }
+  ],
+  "changes": []
+}

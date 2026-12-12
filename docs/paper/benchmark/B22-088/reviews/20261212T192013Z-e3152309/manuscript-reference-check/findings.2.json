@@ -1,0 +1,131 @@
+{
+  "skill": "manuscript-reference-check",
+  "findings": [
+    {
+      "id": "RF-1",
+      "category": "References",
+      "section": "Discussion",
+      "quote": "In addition, further investigation is required into why the brittle hair phenotype currently remains unique to *CARS1* patients.",
+      "summary": "The cited evidence conflicts with describing brittle hair as unique to CARS1.",
+      "detail": "The Discussion itself names AARS1 and MARS1. In Results, [Botta and colleagues](https://doi.org/10.1093/hmg/ddab123) report “trichorrhexis nodosa and fractures” in the AARS1 case and “showed hair fractures” in the MARS1 case. An earlier comparison about hair and nails cannot establish current exclusivity for hair alone.",
+      "action": "Describe the shared hair finding and specify any genuinely distinctive pattern separately with supporting evidence.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited evidence conflicts with describing brittle hair as unique to CARS1."
+        }
+      ]
+    },
+    {
+      "id": "RF-2",
+      "category": "References",
+      "section": "Abstract Conclusion and Background",
+      "quote": "This study is the second report of pathogenic *CARS1* variants",
+      "summary": "The cited series establishes a precedent but cannot establish publication order.",
+      "detail": "The Abstract and Background claim priority without search terms or a date. The [2019 abstract](https://doi.org/10.1016/j.ajhg.2019.01.006) describes “four subjects from three families” and lists “c.1022G>A (p.Arg341His)”. Neither a single series nor a limited topic search settles what all earlier cases contained.",
+      "action": "Frame the contribution as a further family and a different allele combination compared with that series. Keep a broader priority claim only with documented search coverage.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited series establishes a precedent but cannot establish publication order."
+        }
+      ]
+    },
+    {
+      "id": "RF-3",
+      "category": "References",
+      "section": "Background",
+      "quote": "Variants in ARS‐associated recessive disease have loss‐of‐function effects on protein function (Meyer‐Schuman and Antonellis 2017).",
+      "summary": "The cited review qualifies the loss-of-function pattern.",
+      "detail": "The [review abstract](https://doi.org/10.1093/hmg/ddx231) says “The vast majority of these mutations show loss-of-function effects”. The Background omits the qualifier.",
+      "action": "Describe this pattern as typical and retain the citation.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited review qualifies the loss-of-function pattern."
+        }
+      ]
+    },
+    {
+      "id": "RF-4",
+      "category": "References",
+      "section": "Table 2",
+      "quote": "*KARS1* (Fuchs et al. 2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *QARS1* (Fuchs et al. 2019)",
+      "summary": "The liver comparison omits clinical context that changes attribution.",
+      "detail": "In the liver disease section, [Fuchs and colleagues](https://doi.org/10.1038/s41436-018-0048-y) describe the KARS case “in the final stage of his disease” and the QARS case “only during two episodes of antiepileptic drug introduction”. Table 2 lists elevated transaminases across disorders without distinguishing those settings.",
+      "action": "Label these as reported co-occurrences and add a short note on timing and competing explanations. Avoid using the comparison as direct evidence of disease causation.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The liver comparison omits clinical context that changes attribution."
+        }
+      ]
+    },
+    {
+      "id": "RF-5",
+      "category": "References",
+      "section": "Background",
+      "quote": "Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859)",
+      "summary": "The syndrome citation does not verify the catalogue identifier in the available text.",
+      "detail": "The Background cites the [earlier series](https://doi.org/10.1016/j.ajhg.2019.01.006). Its abstract describes “microcephaly, developmental delay, and brittle hair and nails” under the gene name CARS. This supports the disease comparison. The specific catalogue number is outside that passage.",
+      "action": "Keep the clinical citation and give a direct database reference for the identifier when verified. The available text gives no reason to infer a wrong number.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The syndrome citation does not verify the catalogue identifier in the available text."
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Detailed source claims",
+      "why": "DOI-based retrieval supplied full texts for Botta, Fuchs and Karczewski and only abstracts for the other 18. Many precise Table 2 associations, the earlier enzyme values, degree of residual rescue and detailed method attributions remain unresolved.",
+      "leaves_open": "whether the full articles support each of those details."
+    },
+    {
+      "check": "The two Background statements about 37 enzymes",
+      "why": "The [2008](https://doi.org/10.1146/annurev.genom.9.081307.164204) and [2020](https://doi.org/10.1016/j.tig.2019.11.007) abstracts did not verify both the locus count and universal recessive involvement. The earlier series predates the later review.",
+      "leaves_open": "whether the cited reviews support the exact scope at the time."
+    }
+  ],
+  "changes": [],
+  "answers": [
+    {
+      "id": "PR-14",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "RF-1"
+      ]
+    },
+    {
+      "id": "PR-15",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "RF-2"
+      ]
+    }
+  ]
+}

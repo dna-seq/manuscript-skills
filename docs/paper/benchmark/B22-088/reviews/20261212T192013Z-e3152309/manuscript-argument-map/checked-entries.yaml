@@ -1,0 +1,47 @@
+findings:
+- id: AM-1
+  summary: A comparison whose evidence measured only one side
+  detail: 'Argument map, comparison-one-sided, node C30: The claim compares proband, previous CARS1 patients, but no evidence
+    under it measured previous CARS1 patients. It rests on: E9 (Results): "Laboratory findings were notable for elevated liver
+    transaminases, dyslipidemia, hypoalbuminemia, hypoglycemia, and hypothyroidism". Second reading: the claim "Other phenotypes
+    observed in this case, while not previously observed in *CARS1* patients, have been observed in patients with biallelic
+    variants in other tRNA [...]" is undermined by "Laboratory findings were notable for elevated liver transaminases, dyslipidemia,
+    hypoalbuminemia, hypoglycemia, and hypothyroidism".'
+  action: For each laboratory finding claimed as new, cite the earlier *CARS1* case data and distinguish findings that went
+    unreported from those explicitly assessed and found absent.
+  quote: Other phenotypes observed in this case, while not previously observed in *CARS1* patients
+  severity: minor
+  stage: writing
+  category: Claims and evidence
+  section: Discussion
+  confidence: candidate
+- id: AM-4
+  summary: The paper raises a point against its own claim and leaves it unanswered
+  detail: 'Argument map, unanswered-attack, node C32: The paper states this against the claim and does not answer it: S7 (Discussion):
+    "brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo
+    et al. 2019; Botta et al. 2021).". Second reading: the claim "In addition, further investigation is required into why
+    the brittle hair phenotype currently remains unique to *CARS1* patients" is undermined by "As described in previous *CARS1*
+    patients, the proband presents with brittle hair, which has also been described in patients with *AARS1‐* and [...]".'
+  action: Delete the sentence asking why brittle hair is unique to *CARS1* and retain the comparison with *AARS1* and *MARS1*.
+  quote: the brittle hair phenotype currently remains unique to *CARS1* patients
+  severity: minor
+  stage: writing
+  category: Claims and evidence
+  section: Discussion
+  confidence: candidate
+- id: AM-5
+  summary: A headline claim names something the Results never report
+  detail: 'Argument map, absent-from-results, node C2: The claim names microcephaly, muscular hypotonia; the Results section
+    never mentions them. Second reading: the claim "Here, we present a patient with hepatopathy, hypothyroidism, short stature,
+    developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia" is undermined by "As of March 2024, he
+    was 7 years old, 13.4 kg (−3 SDS), 102.5 cm tall (−4.49 SDS), and treated with L‐thyroxin, ursodeoxycholic acid, and levetiracetam.
+    At [...]".'
+  action: In Clinical Data, report the proband’s head circumference and age-specific percentile and describe when and how
+    hypotonia was documented, or remove any unsupported diagnosis wherever it appears.
+  quote: Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular
+    hypotonia, brittle hair, and ataxia
+  severity: major
+  stage: writing
+  category: Claims and evidence
+  section: Abstract
+  confidence: candidate

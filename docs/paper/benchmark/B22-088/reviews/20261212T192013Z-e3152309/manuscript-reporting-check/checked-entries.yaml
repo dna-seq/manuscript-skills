@@ -1,0 +1,70 @@
+findings:
+- id: RP-1
+  summary: The main clinical account lacks measurements for two prominent findings.
+  detail: The Abstract lists microcephaly and hypotonia. Clinical Data gives height and weight but no head circumference or
+    tone examination. Neither a normal later scan nor a gait description establishes these signs.
+  action: Bring the age, head circumference, reference score and examination findings into Clinical Data from the records
+    or qualify the labels. Give the relevant developmental assessment result if available (CARE items 6 and 8).
+  quote: Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular
+    hypotonia, brittle hair, and ataxia.
+  severity: major
+  stage: now
+  category: Reporting and availability
+  section: Clinical Data
+  decision: true
+- id: RP-2
+  summary: It is unclear which independent measurements support the growth comparisons.
+  detail: Yeast Spot Quantification and Figure 2 name analysis of variance and adjusted Tukey comparisons. The Methods mention
+    two constructs per variant, three experiments and two to four colonies. The legend distinguishes two constructs only for
+    Arg370Trp. Averages could represent different levels of replication.
+  action: Identify each group, exclusions, independent units, group sizes, averaging order and handling of shared wild-type
+    controls. Give the normalized effects and uncertainty, the test statistic, degrees of freedom, comparison family and analysis
+    software. Justify using undiluted day-three spots and the background setting.
+  quote: Replicates were averaged to get final values.
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Yeast Spot Quantification and Figure 2
+  decision: true
+- id: RP-3
+  summary: Readers cannot assess the size or uncertainty of the fibroblast difference.
+  detail: Functional Data could mean either 37% of control or 63% of control after a 37% reduction. Enzyme Analysis names
+    one control line. Only the Discussion reports a nonsignificant comparison, without a test or a count of replicates.
+  action: State the denominator, donor and line counts, replicate types, values and dispersion for both enzymes. Report the
+    actual comparison and uncertainty in Results or give a descriptive account if inference is unsupported.
+  quote: The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%), similar
+    to levels previously shown in Kuo et al. (Kuo et al. 2019); however, there was significant variability in the samples.
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Enzyme Analysis and Functional Data
+  decision: true
+- id: RP-4
+  summary: The route from the exome to the two candidate variants is unclear.
+  detail: Exome Sequencing does not explain coverage, filtering, annotation or competing diagnoses. Sanger confirmation answers
+    whether the calls were present. It cannot show how alternatives were weighed.
+  action: Summarize the platform, reference build, call quality, relevant coverage, software versions, filtering and classification
+    criteria actually used. State what other explanations were assessed and what the test could miss (CARE item 8c and MINSEQE
+    item 5).
+  quote: Sequencing was performed on DNA from venous blood, and data was processed through PhenoSystems by GensearchNGS.
+  severity: major
+  stage: now
+  category: Reporting and availability
+  section: Exome Sequencing
+  decision: true
+- id: RP-5
+  summary: The manuscript gives no access terms for the evidence behind the figures.
+  detail: The supporting information list names an enzyme figure and a clinical supplement but gives no access route for numerical
+    measurements or rules for using family data.
+  action: Identify the shareable growth and enzyme values, where to find them and any restrictions. Separately describe the
+    actual limits on clinical and sequence data and any permitted request route. Do not promise public access to family records.
+  quote: null
+  severity: major
+  stage: final
+  looked_in:
+  - Methods
+  - Supporting information
+  - declarations after Discussion
+  category: Reporting and availability
+  section: Supporting information and declarations
+  decision: true

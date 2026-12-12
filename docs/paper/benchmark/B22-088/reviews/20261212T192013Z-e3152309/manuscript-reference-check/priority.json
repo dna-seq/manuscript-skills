@@ -1,0 +1,178 @@
+{
+  "claims_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/priority.yaml",
+  "online": false,
+  "cache_dir": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources",
+  "summary": {
+    "source_unavailable": 0,
+    "quote_not_found": 0,
+    "polarity_mismatch": 0,
+    "numbers_missing": 1,
+    "quote_located": 2,
+    "claims": 3,
+    "with_secondary_markers": 0,
+    "sources_aimed_at_ai": 0,
+    "sources_hiding_text_for_ai": 0,
+    "sources_reused": 0,
+    "sources_read": 2
+  },
+  "outcomes": {
+    "counts": {
+      "supported": 3,
+      "partly supported": 0,
+      "not supported": 0,
+      "could not be checked": 0
+    },
+    "unrated": [],
+    "skeptic_stricter": [],
+    "sentence": "Of the 3 claims read, 3 supported, 0 partly supported, 0 not supported, 0 could not be checked."
+  },
+  "results": [
+    {
+      "id": "A5.12",
+      "location": "paper.md:23 (Background)",
+      "reference": "12",
+      "claim": "Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously implicated in a multisystem recessive disease that includes microcephaly, developmental delay, and brittle hair and nail phenotypes (Kuo et al. 2019).",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "numbers_missing",
+      "flags": [
+        "numbers_missing"
+      ],
+      "quote": "Cysteinyl-tRNA synthetase (CARS) encodes the enzyme that charges tRNA Cys  with cysteine in the cytoplasm. ... Here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails. Each affected person carries bi-allelic CARS variants",
+      "match": "ellipsis",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [
+          "123859"
+        ],
+        "found": [],
+        "missing": [
+          "123859"
+        ],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "cysteinyltrna synthetase (cars) encodes the enzyme that charges trna cys with cysteine in the cytoplasm. to date, cars variants have not been implicated in any human disease phenotype. here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails. each affected person carries biallelic cars variants: one individual is compound heterozygous for c.1138c>t (p.gln380 ∗) and c.1022g>a (p.arg341his), two related individuals are compound heterozygous for c.1076c>t (p.ser359leu) and c.1199t>a (p.leu400gln), and one individual is homozygous for c.2061dup (p.ser688glnfs ∗ 2).",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    },
+    {
+      "id": "A17.4",
+      "location": "paper.md:86 (Discussion)",
+      "reference": "4",
+      "claim": "the proband presents with brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "We performed whole-exome sequencing (WES) or whole-genome sequencing (WGS) in a group of 34 unsolved cases with multi-system phenotypes, each characterized by the presence of the hair alterations that are typical of TTD and by the absence of reported photosensitivity in the clinical presentations, combined with normal NER activity in cultured cells. Sequence data were aligned with the human reference genome GRCh37-hg19, and lists of sequence variants were obtained. We identified two cases (TTD236AM and TTD1GL) carrying potentially pathogenic variants in the AARS1 gene and one case (TTD17PV) with variants in the MARS1 gene.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1093/hmg/ddab123",
+        "kind": "doi",
+        "scope": "full_text",
+        "via": "europepmc:fullTextXML",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1093_hmg_ddab123.txt",
+        "reason": null,
+        "free_urls": [],
+        "characters": 40041,
+        "url": "https://doi.org/10.1093/hmg/ddab123",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "results we performed wholeexome sequencing (wes) or wholegenome sequencing (wgs) in a group of 34 unsolved cases with multisystem phenotypes, each characterized by the presence of the hair alterations that are typical of ttd and by the absence of reported photosensitivity in the clinical presentations, combined with normal ner activity in cultured cells. sequence data were aligned with the human reference genome grch37-hg19, and lists of sequence variants were obtained. we identified two cases (ttd236am and ttd1gl) carrying potentially pathogenic variants in the aars1 gene and one case (ttd17pv) with variants in the mars1 gene.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": []
+    },
+    {
+      "id": "A17.12",
+      "location": "paper.md:86 (Discussion)",
+      "reference": "12",
+      "claim": "As described in previous *CARS1* patients, the proband presents with brittle hair",
+      "priority": "load-bearing",
+      "outcome": "confirmed",
+      "skeptic_outcome": null,
+      "status": "quote_located",
+      "flags": [],
+      "quote": "Here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails.",
+      "match": "exact",
+      "source": {
+        "given": "doi:10.1016/j.ajhg.2019.01.006",
+        "kind": "doi",
+        "scope": "abstract",
+        "via": "europepmc:abstract",
+        "cache_file": "reviews/20261212T192013Z-e3152309/manuscript-reference-check/sources/doi_10.1016_j.ajhg.2019.01.006.txt",
+        "reason": "The full text is in PubMed Central (PMC6407526), but neither Europe PMC's API nor NCBI's returned it (a scanned article, a publisher that allows no full text through the API, or the request failed); only the abstract was read. Read the full text at the link below, or run the fetch again.",
+        "free_urls": [
+          "https://europepmc.org/article/PMC/PMC6407526",
+          "http://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://www.cell.com/article/S0002929719300060/pdf",
+          "https://europepmc.org/articles/PMC6407526",
+          "https://europepmc.org/articles/PMC6407526?pdf=render",
+          "https://doi.org/10.1016/j.ajhg.2019.01.006"
+        ],
+        "characters": 1949,
+        "url": "https://doi.org/10.1016/j.ajhg.2019.01.006",
+        "aimed_at_ai": [],
+        "hidden_for_ai": [],
+        "reused_from": null
+      },
+      "numbers": {
+        "in_claim": [],
+        "found": [],
+        "missing": [],
+        "year_like_missing": []
+      },
+      "polarity": [],
+      "secondary_markers": [],
+      "context": "here, we report on four subjects from three families with complex syndromes that include microcephaly, developmental delay, and brittle hair and nails.",
+      "closest_passage": null,
+      "closest_ratio": null,
+      "notes": [
+        "Located in the abstract; the full text was not available."
+      ]
+    }
+  ],
+  "sample": null,
+  "note": "Mechanical checks only. A located quote does not show that the source supports the claim, and no status here means 'confirmed': a reader decides that from the passage (references/claim-support.md)."
+}

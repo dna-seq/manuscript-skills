@@ -1,0 +1,34 @@
+{
+  "adjudicated": "reviews/20261212T192013Z-e3152309/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261212T192013Z-e3152309/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261212T192013Z-e3152309/manuscript-peer-review/defender/defence.json",
+  "replaced_asks": [],
+  "asks_left_out": [
+    "EV-3 (item PR-6): its own ask names Arg341His, which the item does not: \"Identify the p.Arg341His constructs tested in each run, show how their results were combined if there were two, or limit the two-construct description to p.Arg3\"; keep it under the item's action",
+    "EV-1 (item PR-7): its own ask names Arg341His, Arg370Trp, which the item does not: \"Describe reduced growth with p.Arg341His and no detectable rescue with p.Arg370Trp under the stated yeast conditions, specifying the observation day. To retain \"; keep it under the item's action",
+    "FP-18 (item PR-7): its own ask names Arg370Trp, which the item does not: \"Say whether the ordering held in the existing dilution series and through the last observation, especially whether either p.Arg370Trp construct showed late grow\"; keep it under the item's action",
+    "SK-10 (item PR-14): its own ask names Kuo, which the item does not: \"Remove the uniqueness premise. Describe brittle hair as a recurring feature of CARS1 disease in the account of Kuo et al. (2019), shared with the AARS1 and MARS\"; keep it under the item's action",
+    "FP-8 (item PR-19): its own ask names I, which the item does not: \"Check both positions against the domain boundaries for the protein accession used, then cite panel E if it displays those boundaries and positions. The supplied\"; keep it under the item's action"
+  ],
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 1,
+    "answered": 0,
+    "partly answered": 17,
+    "not answered": 32
+  },
+  "reread_with_reference": [
+    "EV-11",
+    "EV-9",
+    "FP-17",
+    "FP-4",
+    "SK-10",
+    "SK-11"
+  ]
+}

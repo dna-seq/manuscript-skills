@@ -1,0 +1,13 @@
+claims:
+- id: Evidence-AARS
+  location: Discussion
+  claim: "which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy"
+  reference: "4"
+  source: doi:10.1093/hmg/ddab123
+  quote: "electron microscopic examination showed trichorrhexis nodosa and fractures"
+- id: Evidence-MARS
+  location: Discussion
+  claim: "which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy"
+  reference: "4"
+  source: doi:10.1093/hmg/ddab123
+  quote: "Polarized light microscopy examination revealed a moderate tiger-tail pattern and showed hair fractures"

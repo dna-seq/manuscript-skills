@@ -1,0 +1,902 @@
+{
+  "answers": [
+    {
+      "id": "D1",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The only buffer recipe gives KCl as 25 mol/L. Neither the activity results nor the Figure S1 caption gives a second concentration or a correction that would establish the intended units."
+    },
+    {
+      "id": "D2",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Yeast Complementation Assays (line 49)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "The authors selected colonies bearing both plasmids, grew them to saturation and used equal culture and spotting volumes. They report no comparison of starting density or viability, matched growth control before counterselection, or qualification of the day 3 signal for unequal inocula."
+    },
+    {
+      "id": "D3",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Exome Sequencing (line 33)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Abstract, Results (line 15)",
+        "Methods, Exome Sequencing (line 33)",
+        "Methods, Sanger Sequencing (line 37)",
+        "Results, Clinical Data (line 59)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Results, Functional Data, yeast (line 78)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)"
+      ],
+      "note": "Parental segregation, conservation, rarity and yeast growth support considering CARS1. The paper does not describe how the exome review prioritized this pair or whether it identified another possible explanation for hypothyroidism."
+    },
+    {
+      "id": "D4",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Exome Sequencing (line 33)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Abstract, Results (line 15)",
+        "Methods, Exome Sequencing (line 33)",
+        "Methods, Sanger Sequencing (line 37)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Supporting information, Clinical Data S1 description (line 118)"
+      ],
+      "note": "The paper identifies the sequencing center, sample, software and confirmation procedure. It gives no reference build, caller or annotation versions, callable regions, selection criteria, analysis restrictions or outcome of a search for other candidates."
+    },
+    {
+      "id": "D5",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Yeast Spot Quantification (line 53)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Reference 15, Petropavlovskiy et al. (line 136)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "The authors describe ImageJ background subtraction before densitometry. They do not say whether they then corrected the empty-vector reading for the measured plate background, so the text neither confirms nor excludes double subtraction."
+    },
+    {
+      "id": "D6",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract, Methods (line 11)",
+      "open_part": null,
+      "looked_in": [
+        "Title (line 1)",
+        "Abstract, Background (line 7)",
+        "Abstract, Methods (line 11)",
+        "Background (line 23)",
+        "Methods, Clinical Methods (line 29)",
+        "Results, Clinical Data (line 59)",
+        "Figure 1 legend (line 61)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "Microcephaly appears in the title and case summaries. The birth and seven-year measurements cover weight and length or height only, and the Clinical Data S1 listing gives no head circumference, age at measurement or reference score."
+    },
+    {
+      "id": "D7",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 1 (line 84)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "Methods identify the patient and a control cell line, and Results mention variability without providing lysate counts, technical repeat counts, individual values or dispersion. The ANOVA and Tukey tests apply to yeast, leaving the statistical basis for attributing the fibroblast result to variability unspecified."
+    },
+    {
+      "id": "D8",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract, Methods (line 11)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Background (line 23)",
+        "Methods, Clinical Methods (line 29)",
+        "Results, Clinical Data (line 59)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Clinical Data S1 description (line 118)"
+      ],
+      "note": "Clinical Data dates walking to 2 years 6 months and reports bilateral Babinski responses and an ataxic gait at 2 years 9 months. Neither that examination nor follow-up documents low muscle tone, and only the title of Clinical Data S1 is available."
+    },
+    {
+      "id": "D9",
+      "outcome": "partly answered",
+      "quote": "The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019). The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B), indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model.",
+      "location": "Results, Functional Data, yeast (line 78)",
+      "open_part": "The opening Discussion calls the p.Arg370Trp loss complete without specifying yeast. Failure to rescue growth under these conditions does not establish zero intrinsic charging activity for this allele.",
+      "looked_in": [
+        "Abstract, Results (line 15)",
+        "Background (line 23)",
+        "Methods, Enzyme Analysis (line 45)",
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "Reference 12, Kuo et al. (line 133)",
+        "Reference 14, Meyer‐Schuman and Antonellis (line 135)",
+        "figures/index.md, Figure 2 (legend only)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The Abstract names yeast complementation, the Discussion leaves aminoacylation unresolved, and the conclusion presents depletion as a hypothesis. Results also credit Kuo et al. for the earlier p.Arg341His observation."
+    },
+    {
+      "id": "D10",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Functional Data, fibroblasts (line 76)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "Reference 12, Kuo et al. (line 133)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The manuscript identifies GARS1 as an internal control and gives its result as 80% of control, but leaves open whether 37% for CARS1 is residual activity or a reduction. It gives no rate units, lysate input, reaction duration, GARS1 normalization rule or common scale for the comparison with Kuo et al."
+    },
+    {
+      "id": "D11",
+      "outcome": "partly answered",
+      "quote": "(D) Sanger sequencing of proband gDNA validating the missense variants found by WES. (E) Diagram of CARS1 protein domains with previously described variants shown at the top of the figure and the newly described variant shown at the bottom of the figure. Variants identified in the proband are in red.",
+      "location": "Figure 1 legend (line 61)",
+      "open_part": "Variant Data cites Figure 1D for catalytic localization. Without the Figure 1E image or a source for the CARS1 catalytic domain boundaries, the reported placement of Arg341 and Arg370 cannot be checked.",
+      "looked_in": [
+        "Methods, Multiple‐Species Alignment (line 41)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "The legend identifies E as the domain diagram and D as the sequencing panel. Methods give NP_001742.1 for the human alignment, without linking that accession to the diagram."
+    },
+    {
+      "id": "D12",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2 (line 86)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Background (line 7)",
+        "Background (line 23)",
+        "Results, Clinical Data (line 59)",
+        "Figure 1 legend (line 61)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "Reference 4, Botta et al. (line 125)",
+        "Reference 12, Kuo et al. (line 133)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "The same paragraph describes brittle hair in AARS1- and MARS1-associated trichothiodystrophy and then calls it unique to CARS1. Neither the clinical description nor the Figure 1B legend defines a narrower hair abnormality that reconciles the two statements."
+    },
+    {
+      "id": "D13",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The substrate list and the release step give the same four-carbon tracer notation for cysteine. The text identifies a glycine internal standard but supplies no alternative cysteine label, acquisition transition or correction that would verify the analyte."
+    },
+    {
+      "id": "D14",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Yeast Spot Quantification (line 53)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Reference 15, Petropavlovskiy et al. (line 136)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "The protocol specifies ImageJ preprocessing, four background samples and one reading per undiluted spot. It does not specify how those samples were combined, whether the empty-vector reading was corrected for them, or which vector and wild-type values were paired with each spot."
+    },
+    {
+      "id": "D15",
+      "outcome": "premise not supported",
+      "quote": "Here, we present a patient with biallelic *CARS1* variants—one previously identified by Kuo et al. and one previously unreported—who presents with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular hypotonia, brittle hair, and ataxia.",
+      "location": "Background (line 23)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Background (line 7)",
+        "Abstract, Methods (line 11)",
+        "Abstract, Results (line 15)",
+        "Abstract, Conclusion (line 19)",
+        "Background (line 23)",
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Results, Variant Data (line 65)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Results, Functional Data, yeast (line 78)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)"
+      ],
+      "note": "By the end of the Background the reader knows that one allele is proposed as new, but the Abstract and Background do not say which one. Methods later link p.Arg341His to prior work, and the Background does leave the clinical question unstated."
+    },
+    {
+      "id": "D16",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Functional Data, fibroblasts (line 76)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "Reference 12, Kuo et al. (line 133)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The Discussion reports a nonsignificant difference, but no passage distinguishes 37% of control from a 37% decrease. Reference 12 is a bibliographic entry, and the manuscript gives no earlier activity value, genotype-specific range or comparable assay scale."
+    },
+    {
+      "id": "D17",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The sole recipe lists 12 mmol/L MgCl and 25 mol/L KCl. No second formulation or assay record in the supplied material verifies the magnesium salt or either final concentration."
+    },
+    {
+      "id": "D18",
+      "outcome": "partly answered",
+      "quote": "As described in previous *CARS1* patients, the proband presents with brittle hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021). Additionally, the proband presents with other phenotypes described in *CARS1* patients, including developmental delay, failure to thrive, seizures, and liver dysfunction (Kuo et al. 2019).",
+      "location": "Discussion, paragraph 2 (line 86)",
+      "open_part": "The comparison with earlier CARS1 cases does not distinguish documented absence from missing information for each laboratory finding in Table 2. In particular, it leaves unclear whether elevated transaminases add anything to previously reported liver dysfunction.",
+      "looked_in": [
+        "Abstract, Background (line 7)",
+        "Abstract, Methods (line 11)",
+        "Abstract, Conclusion (line 19)",
+        "Background (line 23)",
+        "Results, Clinical Data (line 59)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "Reference 12, Kuo et al. (line 133)"
+      ],
+      "note": "The Discussion identifies established overlap with earlier CARS1 cases. The five laboratory findings in Clinical Data also appear in Table 2, which lists associations with other synthetases."
+    },
+    {
+      "id": "D19",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Abstract, Conclusion (line 19)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Results (line 15)",
+        "Abstract, Conclusion (line 19)",
+        "Background (line 23)",
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Results, Functional Data, yeast (line 78)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Discussion, conclusion (line 98)",
+        "Reference 12, Kuo et al. (line 133)"
+      ],
+      "note": "The paper cites one prior clinical report without explaining how the authors counted reports or defined the scope of novelty. The five p.Arg370Trp alleles in gnomAD document population observations, which do not establish an earlier clinical report in an affected person."
+    },
+    {
+      "id": "D20",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Yeast Complementation Assays (line 49)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "Growth on medium lacking leucine and uracil selected transformants carrying both plasmids. No paired observations compare their viable inputs before counterselection, and the paper gives no limit on how much of the intensity difference could reflect starting cell numbers."
+    },
+    {
+      "id": "D21",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2 (line 86)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Background (line 7)",
+        "Background (line 23)",
+        "Results, Clinical Data (line 59)",
+        "Figure 1 legend (line 61)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "Reference 4, Botta et al. (line 125)",
+        "Reference 12, Kuo et al. (line 133)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "The Discussion both asserts uniqueness and associates brittle hair with all three disorders, without identifying a distinguishing hair-shaft feature. The supplied Botta citation alone cannot verify the concern’s additional detail about sulfur deficiency."
+    },
+    {
+      "id": "D22",
+      "outcome": "partly answered",
+      "quote": "The p.Arg341His *CARS1* variant supported yeast growth, but not equally to wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic allele in this model as previously demonstrated (Kuo et al. 2019). The p.Arg370Trp *CARS1* variant did not support any yeast growth (Figure 2A,B), indicating that p.Arg370Trp *CARS1* is a complete loss‐of‐function allele in this model. Spots at the undiluted concentration taken from day 3 images were quantified to measure yeast growth compared to wild‐type across all replicates, which supports the observations that p.Arg341His is hypomorphic (*p* adj < 0.0001) and that p.Arg370Trp causes a loss‐of‐function effect (*p* adj < 0.0001) in this system (Figure 2B).",
+      "location": "Results, Functional Data, yeast (line 78)",
+      "open_part": "Figure 2B compares each variant with wild type, leaving growth above empty vector and the difference between p.Arg341His and p.Arg370Trp unquantified. No detection limit or later readings by construct exclude weak or delayed p.Arg370Trp rescue.",
+      "looked_in": [
+        "Abstract, Results (line 15)",
+        "Methods, Enzyme Analysis (line 45)",
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure 2 (legend only)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "Results describe the growth pattern in yeast and identify the undiluted day 3 measurements. The Figure 2B legend restricts the reported Tukey comparisons to wild type, and the Discussion leaves mutant aminoacylation unresolved."
+    },
+    {
+      "id": "D23",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Functional Data, fibroblasts (line 76)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The authors describe simultaneous GARS1 measurement and acknowledge the nonsignificant CARS1 comparison in the Discussion. They do not define the 37% scale, say whether the lines were processed together or give paired activities and variation by independent preparation versus technical repeat."
+    },
+    {
+      "id": "D24",
+      "outcome": "partly answered",
+      "quote": "Exome sequencing determined that the patient is compound heterozygous for p.Arg341His and p.Arg370Trp *CARS1*. Yeast complementation assays showed that the p.Arg341His variant has a hypomorphic effect and that the p.Arg370Trp variant causes a complete loss‐of‐function effect.",
+      "location": "Abstract, Results (line 15)",
+      "open_part": "The paper does not explain how the yeast evidence for p.Arg370Trp, together with the genetic observations in one child, justifies the pathogenic designation. The fibroblast result cannot isolate that allele’s effect.",
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Abstract, Results (line 15)",
+        "Abstract, Conclusion (line 19)",
+        "Background (line 23)",
+        "Methods, Exome Sequencing (line 33)",
+        "Methods, Sanger Sequencing (line 37)",
+        "Methods, Enzyme Analysis (line 45)",
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "Reference 12, Kuo et al. (line 133)"
+      ],
+      "note": "The Abstract gives allele-specific yeast findings. The main text adds parental segregation, rarity and previous evidence for p.Arg341His, and acknowledges that the fibroblast comparison was inconclusive."
+    },
+    {
+      "id": "D25",
+      "outcome": "partly answered",
+      "quote": "Although enzyme analysis did not show any statistically significant differences in CARS1 aminoacylation function between patient fibroblasts and control cells due to variability between replicates, the average enzyme activity was decreased in patient fibroblasts compared to controls. Further analysis is required to interrogate if the mutant CARS1 proteins are defective in aminoacylation.",
+      "location": "Discussion, paragraph 1 (line 84)",
+      "open_part": "The Discussion calls p.Arg370Trp loss complete without specifying yeast. The absence of observed growth cannot distinguish lack of charging activity from activity below the rescue threshold or low expression in yeast.",
+      "looked_in": [
+        "Abstract, Results (line 15)",
+        "Methods, Enzyme Analysis (line 45)",
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure 2 (legend only)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The Discussion explicitly leaves a biochemical defect unresolved. The Abstract names the yeast assay, and the Results restrict the complete-loss inference to that model."
+    },
+    {
+      "id": "D26",
+      "outcome": "partly answered",
+      "quote": "At 3 months, he had not gained any weight and was diagnosed with failure to thrive, hypoglycemia, hepatomegaly, and elevated transaminases, and nasogastric tube feedings were initiated from ages 1 through 3 years.",
+      "location": "Results, Clinical Data (line 59)",
+      "open_part": "The report does not specify which findings extend the CARS1 phenotype or whether hypoglycemia and hypoalbuminemia persisted following feeding support or improvement in liver indices. It leaves secondary causes unexamined.",
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Abstract, Conclusion (line 19)",
+        "Methods, Clinical Methods (line 29)",
+        "Results, Clinical Data (line 59)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)"
+      ],
+      "note": "The history places hypoglycemia with weight faltering and liver abnormalities before tube feeding. It also reports normal transaminases at seven years, without dating hypoalbuminemia relative to those events."
+    },
+    {
+      "id": "D27",
+      "outcome": "partly answered",
+      "quote": "Laboratory findings were notable for elevated liver transaminases, dyslipidemia, hypoalbuminemia, hypoglycemia, and hypothyroidism; although, at 7 years of age transaminases are normal.",
+      "location": "Results, Clinical Data (line 59)",
+      "open_part": "The report does not date hypoalbuminemia or track glucose and albumin through tube feeding and the later normalization of transaminases. The Discussion does not weigh poor intake or liver dysfunction as alternative explanations for these findings.",
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Abstract, Conclusion (line 19)",
+        "Methods, Clinical Methods (line 29)",
+        "Results, Clinical Data (line 59)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)"
+      ],
+      "note": "Clinical Data places hypoglycemia at three months and tube feeding at ages one through three. The only explicit later laboratory update in this passage concerns transaminases."
+    },
+    {
+      "id": "D28",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "Reference 12, Kuo et al. (line 133)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "Methods describe a 37°C reaction, acid termination, amino acid release and LC–MS/MS quantification. The listed albumin is a reagent, and the paper supplies no lysate amount, reaction duration, calculation of activity units or citation to a specific assay protocol."
+    },
+    {
+      "id": "D29",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Title (line 1)",
+      "open_part": null,
+      "looked_in": [
+        "Title (line 1)",
+        "Abstract, Background (line 7)",
+        "Abstract, Methods (line 11)",
+        "Background (line 23)",
+        "Methods, Clinical Methods (line 29)",
+        "Results, Clinical Data (line 59)",
+        "Figure 1 legend (line 61)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "The title and case summaries assert microcephaly. The examination, brain imaging history and Figure 1 legend provide no dated head-size assessment or age- and sex-referenced measurement, and the supplied Clinical Data S1 entry contains only its title."
+    },
+    {
+      "id": "D30",
+      "outcome": "partly answered",
+      "quote": "(D) Sanger sequencing of proband gDNA validating the missense variants found by WES. (E) Diagram of CARS1 protein domains with previously described variants shown at the top of the figure and the newly described variant shown at the bottom of the figure.",
+      "location": "Figure 1 legend (line 61)",
+      "open_part": "The Results cite Figure 1D for a CARS1 domain assignment. No annotated interval tied to the mapped protein is available to check that residues 341 and 370 lie inside its catalytic domain.",
+      "looked_in": [
+        "Methods, Multiple‐Species Alignment (line 41)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "The legend points to the relevant panel, and the alignment method identifies the human protein as NP_001742.1. The supplied index contains no diagram."
+    },
+    {
+      "id": "D31",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Table 1, including column headings and both variants (lines 67–72)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Exome Sequencing (line 33)",
+        "Methods, Sanger Sequencing (line 37)",
+        "Methods, Multiple‐Species Alignment (line 41)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Reference 9, Karczewski et al. (line 130)"
+      ],
+      "note": "Both fractions round to the listed frequencies, but both denominators exceed the 282,912 autosomal alleles possible in the 141,456 people named in reference 9. Table 1 has superscripts without accompanying notes, and the paper provides no release, subset, filters, build, genomic keys or versioned coding transcript for checking the counts."
+    },
+    {
+      "id": "D32",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Results, Variant Data (line 65)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Exome Sequencing (line 33)",
+        "Methods, Sanger Sequencing (line 37)",
+        "Methods, Multiple‐Species Alignment (line 41)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Reference 9, Karczewski et al. (line 130)"
+      ],
+      "note": "Table 1 pairs each coding and protein change with counts and zero homozygotes. The protein accession for the alignment and Sanger confirmation of the proband do not identify a coding transcript version, gnomAD release or genomic records explaining the different allele numbers."
+    },
+    {
+      "id": "D33",
+      "outcome": "partly answered",
+      "quote": "Aminoacylation activity of CARS1 was assayed in fibroblast lysates of the patient and a control cell line. In addition, GARS1 activity was simultaneously measured as an internal control.",
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "open_part": "The paper gives no paired CARS1 and GARS1 activities, units or spread by independent lysate, with technical repeats distinguished. The 80% GARS1 value alone cannot show whether the lower CARS1 mean is selective.",
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "Methods identify one control line and the purpose of the simultaneous GARS1 measurement. Results call 80% of control similar to control activity without explicitly claiming that this proves selectivity."
+    },
+    {
+      "id": "D34",
+      "outcome": "partly answered",
+      "quote": "(A) Representative yeast complementation data from three separate transformations showing yeast transformed with the pYY1 yeast expression construct containing either no insert, wild‐type *CARS1*, p.Arg341His *CARS1*, or one of two independently generated p.Arg370Trp *CARS1* constructs. Yeast cells were plated on 5‐FOA and images show undiluted spots from each transformation.",
+      "location": "Figure 2 legend, panels A and B (line 80)",
+      "open_part": "The number of p.Arg341His constructs contributing to each yeast experiment and the averaging level before ANOVA are unclear. No results by transformation or statistical details show how the analysis handled colonies sharing a transformation or wild-type denominator.",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "The legend identifies three transformations and distinguishes the two p.Arg370Trp constructs. Methods also report two to four colonies per experiment and say that replicates were averaged."
+    },
+    {
+      "id": "D35",
+      "outcome": "partly answered",
+      "quote": "(D) Sanger sequencing of proband gDNA validating the missense variants found by WES. (E) Diagram of CARS1 protein domains with previously described variants shown at the top of the figure and the newly described variant shown at the bottom of the figure. Variants identified in the proband are in red.",
+      "location": "Figure 1 legend (line 61)",
+      "open_part": "Figure 1D validates sequence changes. Neither the Figure 1E image nor a catalytic interval on an identified CARS1 sequence is available to verify the reported domain placement of Arg341 and Arg370.",
+      "looked_in": [
+        "Methods, Multiple‐Species Alignment (line 41)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "The legend assigns protein domains and variant markers to E, while D validates the DNA changes. NP_001742.1 appears in the alignment method only."
+    },
+    {
+      "id": "D36",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Title (line 1)",
+      "open_part": null,
+      "looked_in": [
+        "Title (line 1)",
+        "Abstract, Background (line 7)",
+        "Abstract, Methods (line 11)",
+        "Background (line 23)",
+        "Methods, Clinical Methods (line 29)",
+        "Results, Clinical Data (line 59)",
+        "Figure 1 legend (line 61)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "At seven years the reported −3 and −4.49 SDS refer to weight and height respectively. Neither the birth measurements nor the subsequent examinations give a head circumference or standardized head size, and the Clinical Data S1 description supplies no measurement."
+    },
+    {
+      "id": "D37",
+      "outcome": "partly answered",
+      "quote": "(B) Quantification of all replicates (one‐way ANOVA *p* < 0.0001) demonstrates decreased growth with the p.Arg341His variant (Tukey HSD between wild‐type and p.Arg341His; **** = *p* adj < 0.0001) and the p.Arg370Trp variant (Tukey HSD between wild‐type and each independent p.Arg370Trp construct; **** = *p* adj < 0.0001).",
+      "location": "Figure 2 legend, panels A and B (line 80)",
+      "open_part": "Functional Data uses the Figure 2B comparisons with wild type to support different degrees of rescue. Those tests cannot establish how reliably p.Arg341His exceeds empty vector or how much residual p.Arg370Trp growth could go undetected.",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "The legend explicitly describes reduced growth relative to wild type. Functional Data separately describes growth with p.Arg341His, no growth with the empty vector and no observed growth with p.Arg370Trp."
+    },
+    {
+      "id": "D38",
+      "outcome": "partly answered",
+      "quote": "A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10 or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss of the maintenance vector (Boeke et al. 1984). Plates were incubated at 30°C and yeast growth was visually inspected after 3–5 days.",
+      "location": "Methods, Yeast Complementation Assays (line 49)",
+      "open_part": "The paper does not say whether the yeast growth pattern seen in undiluted day 3 spots held at lower densities or whether either p.Arg370Trp construct showed late growth. The interpretation extends beyond the specified quantitative endpoint.",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "Methods describe the dilutions and a window for visual inspection. Results explicitly restrict quantification to undiluted day 3 spots and report no observed p.Arg370Trp growth overall."
+    },
+    {
+      "id": "D39",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Table 1, including column headings and both variants (lines 67–72)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Exome Sequencing (line 33)",
+        "Methods, Sanger Sequencing (line 37)",
+        "Methods, Multiple‐Species Alignment (line 41)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Reference 9, Karczewski et al. (line 130)"
+      ],
+      "note": "The allele fractions round correctly, and the larger denominator is about 2.55 times the smaller. Both exceed twice the 141,456 people named in reference 9, and no release, build, genomic identifiers or site-specific sample sets explain their origin."
+    },
+    {
+      "id": "D40",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The reaction buffer is listed with 12 mmol/L MgCl and 25 mol/L KCl. The paper gives no stock dilutions, alternate recipe or verified final concentrations that resolve the magnesium salt identity and potassium units."
+    },
+    {
+      "id": "D41",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Yeast Complementation Assays (line 49)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "Methods describe a previously generated p.Arg341His construct in the singular and later say two constructs were tested for each variant. Figure 2 distinguishes two only for p.Arg370Trp, leaving the number, identity and pooling of p.Arg341His constructs by run unresolved."
+    },
+    {
+      "id": "D42",
+      "outcome": "partly answered",
+      "quote": "It is currently unclear what leads to differential phenotypes between the proband and previously reported cases of *CARS1*‐associated disease.",
+      "location": "Discussion, paragraph 2 (line 86)",
+      "open_part": "The report leaves unclear whether hypoglycemia and hypoalbuminemia are proposed CARS1 manifestations or concurrent findings. It does not trace glucose and albumin through feeding support and transaminase normalization or consider secondary nutritional and hepatic explanations.",
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Abstract, Conclusion (line 19)",
+        "Methods, Clinical Methods (line 29)",
+        "Results, Clinical Data (line 59)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)"
+      ],
+      "note": "The Abstract and the concluding Discussion paragraph claim phenotypic expansion in general terms, without naming hypoglycemia or hypoalbuminemia. The Discussion acknowledges uncertainty about differences between cases, and Clinical Data places early hypoglycemia alongside poor growth and liver abnormalities."
+    },
+    {
+      "id": "D43",
+      "outcome": "partly answered",
+      "quote": "(A) Representative yeast complementation data from three separate transformations showing yeast transformed with the pYY1 yeast expression construct containing either no insert, wild‐type *CARS1*, p.Arg341His *CARS1*, or one of two independently generated p.Arg370Trp *CARS1* constructs. Yeast cells were plated on 5‐FOA and images show undiluted spots from each transformation.",
+      "location": "Figure 2 legend, panels A and B (line 80)",
+      "open_part": "Figure 2B lacks independent sample sizes by group, allocation of p.Arg341His constructs, control matching and the level of averaging. The text gives no contrasts by transformation or account of how the ANOVA handled dependence among colonies from the same run.",
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "Figure 2A names three separate transformations and identifies two p.Arg370Trp constructs. Figure 2B reports all three adjusted comparisons against wild type, and Methods describe normalization and averaging in general terms."
+    },
+    {
+      "id": "D44",
+      "outcome": "partly answered",
+      "quote": "Laboratory findings were notable for elevated liver transaminases, dyslipidemia, hypoalbuminemia, hypoglycemia, and hypothyroidism; although, at 7 years of age transaminases are normal.",
+      "location": "Results, Clinical Data (line 59)",
+      "open_part": "The proposed expansion of the CARS1 phenotype lacks a direct comparison of the five findings with the earlier cases. Their prior assessment status and the distinction between elevated transaminases and known liver involvement remain unclear.",
+      "looked_in": [
+        "Abstract, Background (line 7)",
+        "Abstract, Methods (line 11)",
+        "Abstract, Conclusion (line 19)",
+        "Background (line 23)",
+        "Results, Clinical Data (line 59)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "Reference 12, Kuo et al. (line 133)"
+      ],
+      "note": "Clinical Data lists the same five laboratory findings as Table 2. The Discussion identifies liver dysfunction as a known feature of CARS1 disease, and Table 2 links elevated transaminases to other synthetases."
+    },
+    {
+      "id": "D45",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Enzyme Analysis (line 45)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Enzyme Analysis (line 45)",
+        "Results, Functional Data, fibroblasts (line 76)",
+        "Discussion, paragraph 1 (line 84)",
+        "Supporting information, Figure S1 caption (line 114)",
+        "figures/index.md, Figure S1 (caption only)"
+      ],
+      "note": "The same four-carbon notation is used for cysteine before and after the reaction. No alternate isotope specification or acquisition record identifies the measured species, so the supplied text cannot distinguish a notation error from a problem affecting the estimate."
+    },
+    {
+      "id": "D46",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2 (line 86)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Background (line 7)",
+        "Background (line 23)",
+        "Results, Clinical Data (line 59)",
+        "Figure 1 legend (line 61)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "Reference 4, Botta et al. (line 125)",
+        "Reference 12, Kuo et al. (line 133)",
+        "figures/index.md, Figure 1 (legend only)"
+      ],
+      "note": "The sentence citing Kuo and Botta already describes brittle hair as recurrent in CARS1 and shared with AARS1 and MARS1 disorders. The final sentence still asserts uniqueness, and no distinct hair phenotype or supporting comparison resolves that contradiction."
+    },
+    {
+      "id": "D47",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Yeast Complementation Assays (line 49)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Multiple‐Species Alignment (line 41)",
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Figure 1 legend (line 61)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "Supporting information, Table S1 description (line 116)",
+        "Reference 12, Kuo et al. (line 133)"
+      ],
+      "note": "The authors report sequencing the entire open reading frame after mutagenesis, but identify no versioned coding reference, source clone or insert sequence for comparison. NP_001742.1 is the alignment protein, and Table S1 is represented only by its title."
+    },
+    {
+      "id": "D48",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Yeast Spot Quantification (line 53)",
+      "open_part": null,
+      "looked_in": [
+        "Methods, Yeast Complementation Assays (line 49)",
+        "Methods, Yeast Spot Quantification (line 53)",
+        "Results, Functional Data, yeast (line 78)",
+        "Figure 2 legend, panels A and B (line 80)",
+        "figures/index.md, Figure 2 (legend only)"
+      ],
+      "note": "The reported transformation and colony counts and the statement that replicates were averaged do not identify the observations used for the ANOVA error term. No matched day 3 values by run, independent sample sizes, error degrees of freedom or handling of shared controls are supplied."
+    },
+    {
+      "id": "D49",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Discussion, paragraph 2 (line 86)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Background (line 7)",
+        "Abstract, Methods (line 11)",
+        "Abstract, Conclusion (line 19)",
+        "Background (line 23)",
+        "Results, Clinical Data (line 59)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)",
+        "Reference 12, Kuo et al. (line 133)"
+      ],
+      "note": "The authors describe liver dysfunction as shared and include elevated transaminases in a table of other synthetase disorders. No earlier CARS1 case comparison distinguishes explicitly negative assessments of the proposed additions from missing observations."
+    },
+    {
+      "id": "D50",
+      "outcome": "not answered",
+      "quote": null,
+      "location": "Methods, Exome Sequencing (line 33)",
+      "open_part": null,
+      "looked_in": [
+        "Abstract, Methods (line 11)",
+        "Abstract, Results (line 15)",
+        "Methods, Exome Sequencing (line 33)",
+        "Methods, Sanger Sequencing (line 37)",
+        "Results, Clinical Data (line 59)",
+        "Results, Variant Data (line 65)",
+        "Table 1, including column headings and both variants (lines 67–72)",
+        "Discussion, paragraph 1 (line 84)",
+        "Discussion, paragraph 2 (line 86)",
+        "Table 2 (lines 88–96)",
+        "Discussion, conclusion (line 98)",
+        "Supporting information, Clinical Data S1 description (line 118)"
+      ],
+      "note": "Sanger and parental sequencing support the two CARS1 calls, and the Discussion recognizes phenotypic overlap with other disorders. Neither those comparisons nor the sequencing methods specify the genes, variant classes or inheritance and phenotype filters reviewed, or whether any plausible second diagnosis emerged."
+    }
+  ]
+}

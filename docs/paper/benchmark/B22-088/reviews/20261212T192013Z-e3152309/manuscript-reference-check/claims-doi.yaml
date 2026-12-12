@@ -1,0 +1,416 @@
+claims:
+- id: A1.1
+  location: paper.md:23 (Background)
+  claim: Aminoacyl‐tRNA synthetases (ARSs) are essential enzymes that charge tRNA
+    with cognate amino acids (Antonellis and Green 2008).
+  reference: "1"
+  source: doi:10.1146/annurev.genom.9.081307.164204
+  priority: other
+- id: A2.1
+  location: paper.md:23 (Background)
+  claim: There are 37 human ARSs—all nuclear‐encoded—that are responsible for charging
+    tRNA in the cytoplasm and the mitochondria (Antonellis and Green 2008).
+  reference: "1"
+  source: doi:10.1146/annurev.genom.9.081307.164204
+  priority: borrowed-number
+- id: A3.11
+  location: paper.md:23 (Background)
+  claim: All 37 ARSs have been associated with recessive, multisystem phenotypes that
+    often affect the central nervous system (Kuo and Antonellis 2020).
+  reference: "11"
+  source: doi:10.1016/j.tig.2019.11.007
+  priority: borrowed-number
+- id: A4.14
+  location: paper.md:23 (Background)
+  claim: Variants in ARS‐associated recessive disease have loss‐of‐function effects
+    on protein function (Meyer‐Schuman and Antonellis 2017).
+  reference: "14"
+  source: doi:10.1093/hmg/ddx231
+  priority: other
+- id: A5.12
+  location: paper.md:23 (Background)
+  claim: 'Mutations in cysteinyl‐tRNA synthetase (*CARS1*; MIM: 123859), which encodes
+    the CARS1 protein that charges tRNA with cysteine in the cytoplasm, were previously
+    implicated in a multisystem recessive disease that includes microcephaly, developmental
+    delay, and brittle hair and nail phenotypes (Kuo et al. 2019).'
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: load-bearing
+- id: A6.12
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: Yeast complementation assays to study the functional consequences of *CARS1*
+    variants were performed as previously described (Kuo et al. 2019).
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: other
+- id: A7.6
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: After mutagenesis, the *CARS1* open reading frame was fully sequenced to
+    confirm the presence of only the desired variant and then recombined into the
+    pYY1 expression vector bearing the *LEU2* gene (Chien et al. 2014) using Gateway
+    cloning (Invitrogen).
+  reference: "6"
+  source: doi:10.1371/journal.pone.0094659
+  priority: other
+- id: A8.12
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: The p.Arg341His *CARS1* pYY1 expression construct was generated in previous
+    studies (Kuo et al. 2019).
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: other
+- id: A9.12
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: These constructs were transformed into a haploid ∆*CRS1* yeast strain with
+    viability maintained using an exogenous copy of *CRS1* on the pRS316 maintenance
+    vector containing the *URA3* gene (Kuo et al. 2019).
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: other
+- id: A10.3
+  location: paper.md:49 (Methods, Yeast Complementation Assays)
+  claim: A 10 μL of each concentrated culture was spotted (undiluted or diluted 1:10
+    or 1:100 in water) on plates containing 0.1% 5‐FOA to select for spontaneous loss
+    of the maintenance vector (Boeke et al. 1984).
+  reference: "3"
+  source: doi:10.1007/BF00330984
+  priority: other
+- id: A11.15
+  location: paper.md:53 (Methods, Yeast Spot Quantification)
+  claim: Yeast growth was quantified using ImageJ based on the protocol described
+    in Petropavlovskiy et al. 2020 (Petropavlovskiy et al. 2020).
+  reference: "15"
+  source: doi:10.1016/j.xpro.2020.100182
+  priority: other
+- id: A12.9
+  location: paper.md:65 (Results, Variant Data)
+  claim: The frequency of these variants in the general population was assessed using
+    the gnomAD database (Table 1) (Karczewski et al. 2020).
+  reference: "9"
+  source: doi:10.1038/s41586-020-2308-7
+  priority: other
+- id: A13.12
+  location: paper.md:76 (Results, Functional Data)
+  claim: The average CARS1 aminoacylation activity was decreased in the patient cells
+    compared to controls (37%), similar to levels previously shown in Kuo et al. (Kuo
+    et al. 2019); however, there was significant variability in the samples.
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: load-bearing
+- id: A14.12
+  location: paper.md:78 (Results, Functional Data)
+  claim: We used a haploid yeast strain with endogenous *CRS1* deleted and with viability
+    maintained via a maintenance vector harboring *CRS1* and *URA3* generated in a
+    previous study (Kuo et al. 2019).
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: other
+- id: A15.12
+  location: paper.md:78 (Results, Functional Data)
+  claim: The p.Arg341His *CARS1* variant supported yeast growth, but not equally to
+    wild‐type *CARS1* (Figure 2A,B), indicating that p.Arg341His *CARS1* is a hypomorphic
+    allele in this model as previously demonstrated (Kuo et al. 2019).
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: load-bearing
+- id: A16.12
+  location: paper.md:84 (Discussion)
+  claim: Functional data supports a partial loss‐of‐function effect for p.Arg341His
+    *CARS1*, as previously demonstrated (Kuo et al. 2019), and a complete loss‐of‐function
+    effect for p.Arg370Trp *CARS1*.
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: load-bearing
+- id: A17.4
+  location: paper.md:86 (Discussion)
+  claim: As described in previous *CARS1* patients, the proband presents with brittle
+    hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated
+    trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).
+  reference: "4"
+  source: doi:10.1093/hmg/ddab123
+  priority: load-bearing
+- id: A17.12
+  location: paper.md:86 (Discussion)
+  claim: As described in previous *CARS1* patients, the proband presents with brittle
+    hair, which has also been described in patients with *AARS1‐* and *MARS1‐*associated
+    trichothiodystrophy (Kuo et al. 2019; Botta et al. 2021).
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: load-bearing
+- id: A18.12
+  location: paper.md:86 (Discussion)
+  claim: Additionally, the proband presents with other phenotypes described in *CARS1*
+    patients, including developmental delay, failure to thrive, seizures, and liver
+    dysfunction (Kuo et al. 2019).
+  reference: "12"
+  source: doi:10.1016/j.ajhg.2019.01.006
+  priority: load-bearing
+- id: A19.10
+  location: paper.md:92 (Discussion)
+  claim: '| Dyslipidemia | *FARSA* (Krenke et al. 2019) |'
+  reference: "10"
+  source: doi:10.1111/cge.13614
+  priority: other
+- id: A20.2
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "2"
+  source: doi:10.1002/humu.23424
+  priority: other
+- id: A20.7
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "7"
+  source: doi:10.1038/s41436-018-0048-y
+  priority: other
+- id: A20.10
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "10"
+  source: doi:10.1111/cge.13614
+  priority: other
+- id: A20.13
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "13"
+  source: doi:10.1038/s41436-020-0904-4
+  priority: other
+- id: A20.16
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "16"
+  source: doi:10.1016/j.ejmg.2018.04.005
+  priority: other
+- id: A20.18
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "18"
+  source: doi:10.1093/hmg/ddy344
+  priority: other
+- id: A20.19
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "19"
+  source: doi:10.1016/j.ajhg.2018.06.006
+  priority: other
+- id: A20.21
+  location: paper.md:93 (Discussion)
+  claim: '| Elevated liver transaminases | *FARSA* (Krenke et al. 2019), *FARSB* (Antonellis
+    et al. 2018; Xu et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al.
+    2019), *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018),
+    *QARS1* (Fuchs et al. 2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019)
+    |'
+  reference: "21"
+  source: doi:10.1210/jendso/bvaa196
+  priority: other
+- id: A21.2
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "2"
+  source: doi:10.1002/humu.23424
+  priority: other
+- id: A21.5
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "5"
+  source: doi:10.1111/cge.14120
+  priority: other
+- id: A21.7
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "7"
+  source: doi:10.1038/s41436-018-0048-y
+  priority: other
+- id: A21.8
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "8"
+  source: doi:10.1186/s12920-023-01662-0
+  priority: other
+- id: A21.10
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "10"
+  source: doi:10.1111/cge.13614
+  priority: other
+- id: A21.13
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "13"
+  source: doi:10.1038/s41436-020-0904-4
+  priority: other
+- id: A21.16
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "16"
+  source: doi:10.1016/j.ejmg.2018.04.005
+  priority: other
+- id: A21.17
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "17"
+  source: doi:10.1111/cge.13943
+  priority: other
+- id: A21.18
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "18"
+  source: doi:10.1093/hmg/ddy344
+  priority: other
+- id: A21.19
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "19"
+  source: doi:10.1016/j.ajhg.2018.06.006
+  priority: other
+- id: A21.20
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "20"
+  source: doi:10.1002/humu.23595
+  priority: other
+- id: A21.21
+  location: paper.md:94 (Discussion)
+  claim: '| Hypoalbuminemia | *FARSA* (Krenke et al. 2019; Guo et al. 2023; Charbit‐Henrion
+    et al. 2022; Schuch et al. 2021), *FARSB* (Antonellis et al. 2018; Xu et al. 2018;
+    Zadjali et al. 2018), *IARS1* (Fuchs et al. 2019), *KARS1* (Fuchs et al. 2019),
+    *LARS1* (Fuchs et al. 2019; Lenz et al. 2020), *MARS1* (Rips et al. 2018), *YARS1*
+    (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "21"
+  source: doi:10.1210/jendso/bvaa196
+  priority: other
+- id: A22.2
+  location: paper.md:95 (Discussion)
+  claim: '| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al.
+    2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "2"
+  source: doi:10.1002/humu.23424
+  priority: other
+- id: A22.7
+  location: paper.md:95 (Discussion)
+  claim: '| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al.
+    2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "7"
+  source: doi:10.1038/s41436-018-0048-y
+  priority: other
+- id: A22.18
+  location: paper.md:95 (Discussion)
+  claim: '| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al.
+    2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "18"
+  source: doi:10.1093/hmg/ddy344
+  priority: other
+- id: A22.21
+  location: paper.md:95 (Discussion)
+  claim: '| Hypoglycemia | *FARSB* (Antonellis et al. 2018), *LARS1* (Fuchs et al.
+    2019), *YARS1* (Zeiad et al. 2021; Williams et al. 2019) |'
+  reference: "21"
+  source: doi:10.1210/jendso/bvaa196
+  priority: other
+- id: A23.8
+  location: paper.md:96 (Discussion)
+  claim: '| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB*
+    (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |'
+  reference: "8"
+  source: doi:10.1186/s12920-023-01662-0
+  priority: other
+- id: A23.10
+  location: paper.md:96 (Discussion)
+  claim: '| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB*
+    (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |'
+  reference: "10"
+  source: doi:10.1111/cge.13614
+  priority: other
+- id: A23.16
+  location: paper.md:96 (Discussion)
+  claim: '| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB*
+    (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |'
+  reference: "16"
+  source: doi:10.1016/j.ejmg.2018.04.005
+  priority: other
+- id: A23.19
+  location: paper.md:96 (Discussion)
+  claim: '| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB*
+    (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |'
+  reference: "19"
+  source: doi:10.1016/j.ajhg.2018.06.006
+  priority: other
+- id: A23.21
+  location: paper.md:96 (Discussion)
+  claim: '| Hypothyroidism | *FARSA* (Krenke et al. 2019; Guo et al. 2023), *FARSB*
+    (Xu et al. 2018), *MARS1* (Rips et al. 2018), *YARS1* (Zeiad et al. 2021) |'
+  reference: "21"
+  source: doi:10.1210/jendso/bvaa196
+  priority: other

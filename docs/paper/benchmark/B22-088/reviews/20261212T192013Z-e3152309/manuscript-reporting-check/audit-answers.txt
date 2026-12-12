@@ -1,0 +1,53 @@
+partial|Title|Variants in a Patient|journal|The title identifies one patient without a case report label.
+missing|Title and abstract||journal|No keyword line appears in the supplied text.
+present|Abstract|expands the allelic and phenotypic heterogeneity|—|See the separate assessment of the strength of that claim.
+present|Abstract|short stature, developmental delay|—|The abstract lists presenting signs.
+partial|Abstract|the patient is compound heterozygous|journal|The abstract omits treatment and follow-up.
+present|Abstract|the second report of pathogenic|—|The conclusion gives the proposed contribution.
+present|Background|one previously identified by Kuo et al. and one previously unreported|—|The distinction identifies the proposed contribution.
+partial|Clinical Data|born at 38 weeks gestation|now|Details in combination may permit recognition.
+present|Clinical Data|failure to thrive|—|Symptoms and presentation are described.
+partial|Clinical Data|to unaffected parents|journal|Family history is reported. Psychosocial context may be in Clinical Data S1.
+partial|Clinical Data|nasogastric tube feedings were initiated|journal|The course is given with little about the response.
+partial|Clinical Data|ataxic gait|now|The head measurement and tone examination are unclear without Clinical Data S1.
+present|Clinical Data|At 4 years and 9 months of age|—|The narrative follows the child by age.
+present|Clinical Methods|Denver II screening|—|The examination and testing methods are listed.
+unclear|Clinical Data and Clinical Data S1||journal|The separate clinical history is unavailable.
+partial|Variant Data|WES analysis found biallelic variants|now|The text does not explain the differential diagnosis.
+not applicable|Discussion||—|No clinical staging claim is made.
+present|Clinical Data|treated with levetiracetam|—|Treatment types are listed.
+partial|Clinical Data|until the age of 3|journal|Some durations appear. Doses are unclear.
+partial|Clinical Data|two generalized tonic–clonic seizures|journal|The reason for later treatment is clearer than for stopping.
+partial|Clinical Data|delayed speech development and fine motor skills|now|Clarify which assessments were normal at follow-up.
+present|Clinical Data|transaminases are normal|—|Follow-up liver findings appear.
+unclear|Clinical Data and Clinical Data S1||journal|Adherence and tolerability may be in the supplement.
+unclear|Clinical Data and Clinical Data S1||journal|No adverse event assessment can be verified.
+partial|Discussion|variability between replicates|now|Explain the limits of inference from one case and the model.
+present|Discussion|Kuo et al. 2019; Botta et al. 2021|—|Prior reports are discussed.
+partial|Discussion|supports the hypothesis|now|Explain competing causes and limits of attribution.
+present|Discussion|In conclusion, our data support|—|The conclusion is a single paragraph.
+unclear|Clinical Data and Clinical Data S1||journal|No family perspective was available to review in the main text.
+partial|Consent|Informed consent was obtained|now|The scope of consent for publication remains unclear.
+missing|Methods and end matter||final|Access conditions for new materials are unspecified.
+not applicable|Methods||—|No antibody assay is reported.
+partial|Sanger Sequencing|The primer pairs used|journal|Table S1 was listed but unavailable.
+partial|Enzyme Analysis|a control cell line|now|Control provenance and donor count need clarification.
+not applicable|Methods||—|There was no animal experiment.
+partial|Yeast Complementation Assays|a haploid ∆*CRS1* yeast strain|journal|A source is cited. The exact strain identifier remains unclear.
+present|Clinical Data|he was 7 years old|—|Limit demographic detail to what is needed.
+not applicable|Methods||—|No trial or registered protocol is claimed.
+present|Yeast Complementation Assays|as previously described (Kuo et al. 2019)|—|There is a method citation.
+not applicable|Methods||—|No in vivo intervention experiment is reported.
+partial|Yeast Complementation Assays|across three experimental replicates|now|The unit for inference is unclear.
+missing|Clinical Methods and Consent||now|No review determination or basis for exemption appears. See the policy review.
+not applicable|Methods||—|No such scope is apparent from the report.
+partial|Figure 2|Quantification of all replicates|now|Explain how colonies were included in each average.
+partial|Yeast Spot Quantification|one‐way ANOVA and Tukey HSD tests|now|The enzyme test and the basis for independent observations are unclear.
+missing|Methods and end matter||final|The paper gives no data access statement.
+not applicable|Methods||—|No study-specific software is claimed.
+missing|Methods and end matter||journal|No completed checklist is mentioned. Journal rules remain unverified.
+present|Exome Sequencing|DNA from venous blood|—|The sample and clinical case are identified.
+unclear|Exome Sequencing and end matter||final|No deposit record was supplied. Protect individual data.
+partial|Variant Data|c.1022G>A (p.Arg341His) and c.1108C>T (p.Arg370Trp)|now|The variant calls are reported. The reference transcript is unclear.
+partial|Variant Data|Sequencing of the parents revealed|journal|Family results are assigned in prose. No file inventory is given.
+partial|Exome Sequencing|processed through PhenoSystems by GensearchNGS|now|The reference, coverage and interpretation criteria are missing.

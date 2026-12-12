@@ -1,0 +1,16 @@
+# Evidence by claim, read before the panel
+
+Question for Molecular Genetics & Genomic Medicine, Clinical Report. Does this child's presentation and genotype, together with the experimental findings, add evidence about recessive CARS1 disease? Designs are case-report, omics-profiling and in-vitro-experiment. Domains are clinical genetics, genomics and functional biology.
+
+| Claim | Type and wording | Evidence and justified strength |
+|---|---|---|
+| C1. Clinical features in title, Abstract Methods and Discussion (1, 11, 84) | Descriptive observation stated as present | Clinical Data (59) and caption 1B (61) support the reported hair, development, growth, gait and clinical history. The supplied Results give neither head size nor a hypotonia examination. Support for those labels is unresolved. |
+| C2. Compound heterozygosity (15) | Descriptive determination | Two heterozygous calls, confirmed by Sanger and reported in opposite parents (65). The family information supports phase. It does not show segregation in the untested sibling. |
+| C3. Different losses of function (1, 15, 78, 84) | Strong causal effect | The controls and reported growth in Results support impaired rescue in yeast. Null versus residual activity in people remains unmeasured per allele. The control contrasts do not estimate equivalence with no activity. |
+| C4. Pathogenic variants and more clinical and allelic diversity (19, 86, 98) | Causal and general claim asserted as established in Abstract, supported in conclusion | Rare alleles in trans, comparative conservation, clinical overlap and yeast effects support compatibility in one family. No direct attribution of every new feature. Table 2 compares other genes. |
+| C5. Second report, one unreported allele, unique hair (19, 23, 86) | Priority and exclusivity | A previous report is cited. No dated search. The earlier sentence at 86 directly supplies counterexamples for hair. |
+| C6. Loss of function as disease mechanism (98) | Causal hypothesis, explicitly hedged | The yeast evidence is experimental in that system. The human inference remains compatible, supported as a hypothesis. No claim to a proven aminoacylation defect, prognosis or treatment benefit. |
+
+The Discussion identifies the variable, nonsignificant fibroblast result and leaves aminoacylation unresolved. Preserve both limits and connect them explicitly to the meaning of complete loss. Unexplained clinical differences limit attribution of additional features. The untested sibling cannot supply further segregation evidence. Earlier imaging and transient abnormalities are part of the course. The follow-up wording needs an endpoint. Neither this reading nor a computational scan establishes what unseen supplements contain.
+
+Table 1 recalculation gives 26/599544 = 0.00004336629 and 5/1526966 = 0.00000327447. Both round as printed. The codon indices are consistent with the positions (ceiling of 1022/3 and 1108/3). This does not verify sequence identity. Reported patient dimensions lack reference curves for recalculation. The three experiments and two to four colonies cannot establish the statistical sample size by multiplication. No raw values, F statistic or degrees of freedom allow recomputation. No repository, AI-science claim or historic release is in scope.

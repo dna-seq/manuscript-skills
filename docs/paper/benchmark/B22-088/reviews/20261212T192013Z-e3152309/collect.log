@@ -1,0 +1,37 @@
+{
+  "output": "reviews/20261212T192013Z-e3152309/combined-check.json",
+  "counts": {
+    "confirmed_findings": 46,
+    "addressed_findings": 0,
+    "open_findings": 46,
+    "resolution_unknown": 0,
+    "candidate_findings": 1,
+    "dismissed_flags": 4,
+    "applied_edits": 0,
+    "proposed_edits": 0
+  },
+  "signals": 60,
+  "benchmark": null,
+  "todo": {
+    "file": "paper.todo.json",
+    "marks": 0,
+    "restated": []
+  },
+  "folded": [
+    {
+      "finding": "AM-1",
+      "into": "PR-4",
+      "words": 13
+    },
+    {
+      "finding": "AM-4",
+      "into": "IC-7",
+      "words": 10
+    },
+    {
+      "finding": "AM-5",
+      "into": "IC-1",
+      "words": 19
+    }
+  ]
+}

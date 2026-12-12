@@ -1,0 +1,166 @@
+findings:
+- id: IC-1
+  summary: Microcephaly and hypotonia need clinical support in the main case description.
+  detail: The Abstract and Discussion list both findings and the title leads with microcephaly. Clinical Data gives weight
+    and height but neither a head measurement nor findings about tone. The supplement could contain them.
+  action: Give the head circumference with age and reference score, the clinical evidence for low tone and a brief developmental
+    assessment in Results. If records cannot substantiate the labels, narrow the list and title accordingly.
+  quote: Here, we present a patient with hepatopathy, hypothyroidism, short stature, developmental delay, microcephaly, muscular
+    hypotonia, brittle hair, and ataxia.
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Title, Abstract and Clinical Data
+  decision: true
+- id: IC-2
+  summary: Failed yeast rescue does not establish zero human enzyme activity.
+  detail: The Abstract names yeast and Results says “in this model”. The Discussion states “a complete loss‐of‐function effect
+    for p.Arg370Trp *CARS1*” without that limit. The comparison with wild type shows a difference in growth. Neither that
+    contrast nor cells carrying both variants can quantify residual activity of this allele in people.
+  action: Keep the yeast context in the title and Discussion, describe no detectable rescue under the tested conditions and
+    retain the unresolved aminoacylation result. A stronger biochemical claim would need independent evidence specific to
+    this allele.
+  quote: Yeast complementation assays showed that the p.Arg341His variant has a hypomorphic effect and that the p.Arg370Trp
+    variant causes a complete loss‐of‐function effect.
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Abstract Results, Functional Data and Discussion
+- id: IC-3
+  summary: The conclusion combines a likely diagnosis with unproven expansion of the phenotype.
+  detail: The Abstract calls both alleles pathogenic. Opposite parental inheritance, rarity and yeast impairment support the
+    interpretation, but the variant classifications and consideration of other explanations are missing. Table 2 describes
+    other genes. It cannot attribute all the additional features in this child to CARS1.
+  action: State the evidence for each classification, distinguish shared features from candidate additions and describe alternatives
+    considered. Keep the final mechanistic statement as a hypothesis. If existing evidence cannot resolve attribution, report
+    the co-occurrences as observations in this family.
+  quote: This study is the second report of pathogenic *CARS1* variants and expands the allelic and phenotypic heterogeneity
+    of *CARS1*‐associated disease.
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Abstract Conclusion and Discussion
+- id: IC-4
+  summary: The reported fibroblast percentage permits two different readings.
+  detail: In Functional Data, a decrease of 37% leaves 63% of control, whereas 37% remaining means a 63% decrease. Although
+    Enzyme Analysis mentions one control line, the Results refer to controls in the plural. Only the Discussion says that
+    the contrast was nonsignificant, and Figure S1 was unavailable.
+  action: Verify the denominator and number of independent lines. Move the test result to Results beside the percentage, give
+    the observed variation and test used, and leave the biological interpretation in Discussion. Identify the basis for calling
+    the internal control at 80% similar.
+  quote: The average CARS1 aminoacylation activity was decreased in the patient cells compared to controls (37%)
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Functional Data and Discussion
+  decision: true
+- id: IC-5
+  summary: The analysis does not identify the observations behind the adjusted probabilities.
+  detail: Although the Methods describe two constructs for each variant, Figure 2 distinguishes two for Arg370Trp only. “Replicates
+    were averaged” leaves the unit unclear. Multiple colonies or measurements sharing a wild-type denominator need not be
+    independent.
+  action: Reconcile the constructs and report the group sizes, averaging, controls and experimental units for the analysis
+    of variance and Tukey contrasts. Give effects and uncertainty. If the analysis treated repeated observations as independent,
+    reanalyze by experiment or retain descriptive evidence only.
+  quote: For each variant, two independently‐generated expression constructs were tested across three experimental replicates,
+    and two to four colonies were spotted for analysis, per experiment.
+  severity: major
+  stage: now
+  category: Numbers and statistics
+  section: Yeast Complementation Assays, Yeast Spot Quantification and Figure 2
+  decision: true
+- id: IC-6
+  summary: The assay description contains suspect concentration and chemical labels.
+  detail: Enzyme Analysis mixes molar and millimolar units, a thousandfold distinction for the same numeral. The magnesium
+    salt notation and the repeated “[^13^C4, ^15^N] cysteine” label also warrant a check. A transcription error could prevent
+    readers from interpreting the measurement.
+  action: Check the published units, salt formula, isotope labels and assay duration against the actual laboratory record.
+    Report the verified entries without inferring replacements from a related assay.
+  quote: 50 mmol/L Tris buffer [pH 7.5], 12 mmol/L MgCl, 25 mol/L KCl
+  severity: major
+  stage: now
+  category: Methods and reproducibility
+  section: Enzyme Analysis
+  confidence: candidate
+  decision: true
+- id: IC-7
+  summary: The paragraph supplies its own counterexample to the brittle hair claim.
+  detail: The same Discussion paragraph says brittle hair “has also been described in patients with *AARS1‐* and *MARS1‐*associated
+    trichothiodystrophy”. The [cited study](https://doi.org/10.1093/hmg/ddab123) describes hair abnormalities in those groups.
+  action: Retain the clinical overlap and remove the exclusivity claim or specify a narrower distinguishing feature with evidence.
+  quote: In addition, further investigation is required into why the brittle hair phenotype currently remains unique to *CARS1*
+    patients.
+  severity: major
+  stage: now
+  category: References
+  section: Discussion
+- id: IC-8
+  summary: The proposed publication order and variant novelty need a dated comparison.
+  detail: The Abstract ranks the report and the Background calls one allele previously unreported. The manuscript identifies
+    a [prior series](https://doi.org/10.1016/j.ajhg.2019.01.006) but gives no search date, queries or inclusion criteria.
+    A count of cited reports cannot establish priority.
+  action: Compare this child directly with that series and identify the additional allele. Retain the ordinal or broader absence
+    claim only with a documented search covering earlier reports and variant synonyms.
+  quote: This study is the second report of pathogenic *CARS1* variants
+  severity: major
+  stage: now
+  category: Claims and evidence
+  section: Abstract Conclusion and Background
+- id: IC-9
+  summary: The population counts require a release and a versioned transcript.
+  detail: Variant Data cites a [database paper](https://doi.org/10.1038/s41586-020-2308-7) covering 141,456 people, at most
+    282,912 alleles at one diploid site. Both denominators exceed that ceiling, perhaps because the authors used a later release.
+    The three superscripts in Table 1 lack explanatory notes in this copy.
+  action: Restore the table notes. Give the sequence accessions with versions, build, database release, query date, filters
+    and site-specific denominators. Explain differences in coverage or datasets using the original queries.
+  quote: The p.Arg341His variant is present in gnomAD at a low frequency (26/599,544), as is the p.Arg370Trp variant (5/1,526,966).
+  severity: major
+  stage: now
+  category: Methods and reproducibility
+  section: Variant Data and Table 1
+  decision: true
+- id: IC-10
+  summary: The last examination needs a defined outcome.
+  detail: Clinical Data simultaneously describes delayed speech and fine motor skills and reports seizure treatment. Readers
+    may infer broader recovery than the examination supports.
+  action: Name the function, examination and time point so readers can distinguish normal findings from ongoing deficits.
+  quote: Reflexes are normal, and neurological assessment shows no measurable residual disease.
+  severity: minor
+  stage: writing
+  category: Writing and clarity
+  section: Clinical Data
+- id: IC-11
+  summary: The domain claim points to the sequencing panel.
+  detail: Variant Data points to panel D. The legend assigns Sanger traces to D and the domain diagram to E.
+  action: Use Figure 1E for the domain statement if the supplied legend matches the artwork.
+  quote: Both variants fall within the catalytic domain of the CARS1 protein (Figure 1D).
+  severity: minor
+  stage: writing
+  category: Figures and tables
+  section: Variant Data and Figure 1
+- id: IC-12
+  summary: The list of clinical examinations assigns echocardiography to two categories.
+  detail: Clinical Methods also lists echocardiography under imaging. This obscures which tests assessed development or neurological
+    function.
+  action: List heart imaging once, distinguish neurological testing from developmental scales and connect the assessments
+    to the relevant results.
+  quote: Neuropsychological assessment methods included electroencephalogram (EEG) and echocardiography.
+  severity: minor
+  stage: writing
+  category: Methods and reproducibility
+  section: Clinical Methods
+- id: IC-13
+  summary: Readers have no access statement for the data supporting the report.
+  detail: The supporting file list does not explain how to obtain quantitative observations or which family data must remain
+    restricted. The reporting and policy reviews address those different questions.
+  action: Give permitted access terms separately for laboratory summaries and clinical data. Include a request route only
+    if one exists.
+  quote: null
+  severity: major
+  stage: final
+  looked_in:
+  - Methods
+  - declarations and Supporting information
+  category: Reporting and availability
+  section: Supporting information and declarations
+  decision: true
