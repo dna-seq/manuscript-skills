@@ -1,0 +1,58 @@
+paper: A4
+points:
+  R1.1:
+    judgement: sound
+    why: BPC is named the primary determinant of variation, yet categories such as WRO rest on a single study, so protocol and study or laboratory effects cannot be separated.
+    quote: "This analysis confirmed that the Broad Protocol Category (BPC) is the primary determinant of transcriptomic variation, explaining the largest fraction of variance across genes."
+  R1.2a:
+    judgement: sound
+    why: High NG80 in Block and Sun is put down to gDNA, but Giráldez and Wang also lack DNase and have very low FSR without being discussed, so gDNA alone does not explain it.
+    quote: "This is likely an artifact of uniform genomic sampling from contaminating gDNA, which mimics the high LD observed in pure cfDNA libraries (Wei, 16,680 +/- 423)."
+  R1.2b:
+    judgement: sound
+    why: The NP80/NG80 ratio is used to confirm a conclusion already visible in the biotype composition, and its WRR spread (2.68 +/- 40.90) suggests instability that is not examined.
+    quote: "WRR datasets, in contrast, displayed a substantially higher ratio (2.68 +/- 40.90)"
+  R1.2c:
+    judgement: sound
+    why: NG80 is computed on raw counts at very different depths and is called the primary driver of variation, but its relation to depth, FSR and protocol is not examined.
+    quote: "Interestingly, we observed that the number of mapped fragments (sequencing depth) retained a substantial influence on variance, indicating that TPM normalization is insufficient to fully eliminate depth-dependent technical noise."
+  R1.3a:
+    judgement: sound
+    why: Phenotype is collapsed into healthy, cancer and non-cancer disease while diseases sit within single datasets, so disease variance can be absorbed by Dataset, yet the abstract calls phenotype negligible.
+    quote: "Our analysis reveals that the donor phenotype typically explains a negligible fraction of the transcriptomic variation"
+  R1.3b:
+    judgement: sound
+    why: The paper itself reports collection centre partly confounded with phenotype in Chen (V = 0.6) but then reads the Chen cell-type clusters as pre-analytical rather than phenotypic.
+    quote: "In particular, the collection center was partially confounded with the phenotype in the Chen (Crámer’s V score = 0.6)"
+  R1.3c:
+    judgement: sound
+    why: The only sub-analysis is healthy controls; no within-dataset phenotype analysis supports the general statement that biology is overwhelmed.
+    quote: "Our analysis reveals that the cell-free transcriptome landscape is overwhelmingly shaped not by biological signals, but by technical pre-analytical variables tied to the chosen experimental workflow."
+  R1.4a:
+    judgement: sound
+    why: The Figure 6 thresholds are given without rationale or validation against any performance endpoint (and FSR > 20 % differs from the FSR > 10 % gDNA-free cut used earlier).
+    quote: "High-quality libraries are defined as those exhibiting an NG80 of more than 1,000 and an FSR greater than 20% or an FER of more than 75%."
+  R1.4b:
+    judgement: sound
+    why: WRR libraries have a median NG80 far below 1,000, so the quality definition penalises the protocol the paper recommends for exploratory work.
+    quote: "For such purposes, whole-transcriptome random-primed (WRR) protocols are more suitable."
+  R2.1:
+    judgement: sound
+    why: The paper observes phenotype clustering in Zhu but does not quantify phenotype variance within any study, and equates low global variance share with negligible phenotype.
+    quote: "Notably, the Zhu dataset was the only case where samples clustered clearly by phenotype (healthy vs liver cancer)"
+  R2.2:
+    judgement: sound
+    why: The paper names Moufarrej as unconfounded but runs no within-cohort variance partition there, though the pooled VPA cannot separate confounded technical and phenotype effects.
+    quote: "In contrast, the Moufarrej dataset demonstrated appropriate experimental design by evenly distributing control and disease samples across its two collection sites and centrifugation protocols (score=0.0), thereby minimizing the risk of confounding the results."
+  R2.3:
+    judgement: sound
+    why: NG80 is presented as a faithful quality proxy and used with a 1,000 cut-off, but it is depth-dependent, inflated by gDNA and lowered by genuine ncRNA, and is not downsampled or justified.
+    quote: "In this context, library diversity (LD) serves as a critical quality metric, providing a faithful proxy to a library’s information content."
+  R2.4a:
+    judgement: sound
+    why: Figure 1A and the Results flag Toden's DNase as inferred, but the Recommendations then state it as fact for all three EB datasets.
+    quote: "reflects the DNase digestion step used upstream in the specific workflow shared by all three EB datasets"
+  R2.4b:
+    judgement: sound
+    why: Double-DNase superiority rests on cross-study comparison, where DNase strategy varies with laboratory and cohort; no same-sample comparison supports it.
+    quote: "Our analysis suggests double DNase treatment as a highly effective approach producing the most consistent high-quality libraries among all non-EB protocols."

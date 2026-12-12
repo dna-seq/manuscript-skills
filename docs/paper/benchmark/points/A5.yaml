@@ -1,0 +1,78 @@
+paper: A5
+points:
+  R1.1:
+    judgement: sound
+    why: The in vitro "validation" is one gene knocked down by unspecified siRNAs with no rescue or second siRNA, yet it is offered as biological support for the platform's prioritisation.
+    quote: "These experiments provide biological support for the dbGIST-derived prioritization of MCM7 and illustrate how the resource can generate experimentally testable target hypotheses."
+  R1.2:
+    judgement: sound
+    why: An AUC of 1.0 is reported from one macrophage dataset with no sample size or interval.
+    quote: "In a transcriptomic dataset derived from tumor-associated macrophages isolated from GIST tissues, MCM7 yielded an AUC of 1.0 in this cohort ([Fig. 3I](#fig3))."
+  R1.3:
+    judgement: sound
+    why: Many cohort-by-variable p-values are given without group sizes, effect sizes or any multiple-testing correction.
+    quote: "Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts (GSE136755: p = 0.017; E-MTAB-373: p = 0.0081; GSE47911: p = 0.038)"
+  R1.4:
+    judgement: mistaken
+    why: The paper already says drug response comes from prediction models and only nominates C6-ceramide for further testing; it claims no measured drug effect.
+    quote: "Drug-response analyses use pharmacogenomic prediction models trained on large public drug-screening resources, with derived results cached in the platform for rapid retrieval."
+  R1.5:
+    judgement: sound
+    why: The assistant is never evaluated (no accuracy, benchmark or error analysis), yet the discussion asserts it fundamentally transforms the user experience.
+    quote: "The conversational AI assistant fundamentally transforms the user experience by automating the interpretation of analytical results"
+  R2.1:
+    judgement: opinion
+    why: A presentation request; the paper does explain how the five layers map onto six pages, and the referee finds the structure understandable.
+    quote: "Although dbGIST integrates five primary omics layers, its analytical capabilities are organized into six omics-focused sub-pages, with non-coding RNA evidence presented as a separate evidence-aggregation page."
+  R2.2:
+    judgement: sound
+    why: For a live resource described as traceable, no version or date ties the reported analyses to a database state; versioning is only promised for the future.
+    quote: "maintain the platform as a versioned, interoperable, community-oriented resource for GIST research"
+  R2.3:
+    judgement: sound
+    why: Public APIs are claimed as a main reuse route but are described only in general terms; the paper itself says API documentation still needs improving.
+    quote: "Future versions of dbGIST will expand cohort coverage, improve API documentation"
+  R2.4:
+    judgement: sound
+    why: The paper mentions only selected derived outputs and visualization-ready data, leaving unclear whether the processed matrices can be downloaded.
+    quote: "dbGIST also provides public API access to selected analysis results and the corresponding visualization-ready data"
+  R2.5:
+    judgement: sound
+    why: Whether reported p-values are nominal or adjusted is never stated.
+    quote: "MCM7 was also higher in metastatic or recurrent tumors than in non-metastatic cases across three transcriptomic datasets (GSE21315: p = 0.036; GSE132542: p = 6e-06; E-MTAB-373: p = 8.7e-07)."
+  R2.6:
+    judgement: sound
+    why: ROC AUCs (0.87, 1.0) are reported without group sizes or confidence intervals and read as discriminatory performance.
+    quote: "In imatinib-response analyses, MCM7 expression was elevated in resistant cases (p = 0.00034) and showed discriminatory performance for resistance (AUC = 0.87; [Fig. 3H](#fig3))."
+  R2.7:
+    judgement: mistaken
+    why: The paper does not present MCM7 as tumour-specific; it frames it as proliferation-associated and notes its expression in cycling T cells.
+    quote: "These proliferative clusters included malignant cells and actively cycling T cells, both characterized by elevated proliferation markers such as MKI67."
+  R2.8:
+    judgement: sound
+    why: The predicted response metric for C6-ceramide (IC50, AUC, score) and its direction are not stated, so the sign of the correlation cannot be read.
+    quote: "(F) Scatter plots showing significant negative correlations between MCM7 expression and predicted response to C6-ceramide."
+  R2.9:
+    judgement: opinion
+    why: The referee calls the stated annotation approach reasonable; a marker-gene summary is a usability addition, not a gap the claims need.
+    quote: null
+  R2.10:
+    judgement: sound
+    why: The methods give no siRNA sequences, replicate numbers, statistical tests for CCK-8 and wound healing, or how wound closure was quantified.
+    quote: "All siRNAs were designed and synthesized by Sangon Biotech (China)."
+  R2.11:
+    judgement: sound
+    why: Wound closure over 48 h without blocking proliferation cannot separate migration from the proliferation loss the same knockdown causes, yet it is read as reduced migration.
+    quote: "Wound-healing assays further indicated reduced migratory potential after MCM7 depletion ([Fig. 7G, H, J, K](#fig7))."
+  R2.12:
+    judgement: sound
+    why: Same gap as R1.5 - the discussion's strongest LLM statements are unsupported by any evaluation.
+    quote: "A cornerstone of dbGIST’s utility lies in its LLM-powered framework, which we have successfully implemented to fundamentally transforms the user experience by automating the interpretation of analytical results [[26]]."
+  R3.1:
+    judgement: sound
+    why: Only raw-source accessions, code and the web site are listed; the harmonised matrices, the main contribution, have no persistent deposit.
+    quote: "dbGIST is available as an online resource through [https://www.dbgist.com](https://www.dbgist.com)."
+  R3.2:
+    judgement: sound
+    why: The paper says the LLM does not alter statistics, but not what tools it has, whether it can trigger modules or run code, while the discussion says it lets users directly mine the data.
+    quote: "empowering them to directly mine the integrated dataset for insights without relying on specialized bioinformatics support"
