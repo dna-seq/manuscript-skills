@@ -43,3 +43,10 @@ first ([rerun-086.md](paper/benchmark/rerun-086.md), "Instructions that read as 
 Codex's `exec --json` events as it reads a Claude transcript; and every referee point in the benchmark's scores is
 judged sound, opinion or mistaken against the paper, with catches and misses counted on sound points only (a referee
 can be too opinionated or wrong, and a run that echoes that earns nothing).
+
+Done on main (2026-12-12): the two instruction texts (8c9e545, released in 0.87.0); the argument map's defects 1 to 5
+(f553462: A3-086 74 to 58 flags, A4-086 36 to 32, B22-086 9 to 7, every flag removed a listed noise class, the A3
+partial catch kept); defects 8 to 16 (79dffb1, 15daa75, 99e40ae; one citation reading in scan.py, guard.py and
+sample_claims.py: A3 1 to 43 cited sentences). Defect 7 does not reproduce (the script exits 1; the agent's wrapper
+lost the code). Left: defect 6 beyond `replaced_asks` (`adjudicate --items`), retro reading Codex's events, the
+referee points judged, the second reader measured, the "design choice not tested" item; then the release and a rerun.
