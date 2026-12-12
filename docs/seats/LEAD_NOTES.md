@@ -161,9 +161,9 @@ file, and the kit's role `classes/lead/LEAD.md`.
   (sheets, labels) are under `manuscript-bench/second-reading/`, copied into the benchmark.
 - **Codex plugin moves: `codex plugin marketplace upgrade manuscript-skills`, always named.** Unnamed, it
   upgraded the seats kit's Codex copy too (0.1.366 to 0.1.367, 2026-12-12 07:08) and its hook root went stale:
-  every Codex command on the machine refused. Told desk-antonkulaga/tooling (649512090). The three 0.88.0
-  reruns stopped on it; reset each `*-088` folder to its `frozen` commit and run `run-088.sh` again once
-  Codex runs.
+  every Codex command on the machine refused. Told desk-antonkulaga/tooling (649512090). Codex ran again by
+  19:00 CET; the reruns restarted then from their `frozen` commits (the failed start's files kept in
+  `manuscript-bench/failed-start-088/`), one after another, log run-088.log.
 
 ## Standing word from the maintainer
 
