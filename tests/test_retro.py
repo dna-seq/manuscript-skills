@@ -174,3 +174,8 @@ def test_codex_exec_events_give_the_same_signals_as_a_claude_transcript(tmp_path
     assert len(errors) == 3, errors
     # A script the agent wrote by a shell redirect or a patch, never one under the plugin's skills/.
     assert wrote == ["the agent wrote decide.py", "the agent wrote link.py"]
+
+
+def test_a_busy_refusal_is_the_line_runs_py_prints_not_its_words_in_source():
+    assert retro.BUSY.search("Run is busy: RUN. Another writer held it for 30 s; retry once it finishes.")
+    assert not retro.BUSY.search('195:            typer.echo(f"Run is busy: {self.run}. Another writer held it')
