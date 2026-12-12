@@ -410,7 +410,7 @@ def test_killing_a_real_command_preserves_partial_output_and_attempt_metadata(ma
              sys.executable, '-c', "import time; print('partial output', flush=True); time.sleep(30)"]
     process=subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
     output=run/'manuscript-prose-edit/commands/0001.stdout.txt'
-    deadline=time.monotonic()+5
+    deadline=time.monotonic()+30  # under a full parallel suite the child takes seconds to start; it is killed once it wrote
     while time.monotonic()<deadline and not (output.exists() and 'partial output' in output.read_text()):
         time.sleep(0.01)
     os.killpg(process.pid, signal.SIGKILL)
