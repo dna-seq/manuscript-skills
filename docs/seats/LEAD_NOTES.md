@@ -142,6 +142,17 @@ file, and the kit's role `classes/lead/LEAD.md`.
 - Owed: B22 on Fable when its week resets (2026-12-14 09:59); further candidates B21 (ethics) and C (resisted, all
   known to the model); then the draft from the locked outline.
 
+## 2026-12-12 — 0.87.0 released; RM12 mostly on main; awesome lists
+
+- 0.87.0 released and pinned (bc944cc). Since then on main, unreleased: the Codex listing assets and PRIVACY.md
+  (28a62a9), RM12's script fixes (f553462, 79dffb1, 15daa75, 99e40ae), a test-timing fix (b50bf73). What RM12 has
+  left is in docs/roadmap.md. The next release carries all of it; then the pin, then a rerun of A3, A4 and B22.
+- Awesome-list PRs: the hashgraph-online/awesome-codex-plugins one (PR 929) passed its score gate (83 on its bundle);
+  its bundle check wanted `interface.composerIcon`, added in 28a62a9, rerun asked on the PR. The scanner's report is
+  in the PR's sweep run log (per-check lines). Still lost: "No eval or Function constructor" (5; no tracked file
+  matches its pattern, file unknown) and lockfiles in its bundle (3). The hesreallyhim entry is a form Anton submits.
+- Running a downloaded scanner here is denied by the auto-mode classifier; read its source with `gh api` instead.
+
 ## Standing word from the maintainer
 
 - **No manuscript runs without asking** (Anton, 2026-11-19, relayed by the desk's secretary to every lead): no
