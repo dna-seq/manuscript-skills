@@ -646,3 +646,16 @@ def test_handover_without_a_dashboard_says_so(manuscript: Path) -> None:
     result = runner.invoke(runs.app, ['handover', str(start(manuscript))])
     assert result.exit_code == 1 and 'render them first' in result.output
     assert not (manuscript.parent / 'paper.dashboard.html').exists()
+
+
+def test_finishing_a_stage_again_with_the_same_status_keeps_when_it_ended(manuscript: Path) -> None:
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    assert finish(run, 'manuscript-prose-edit', 'not_run', '--reason', 'out of scope').exit_code == 0
+    first = json.loads((run / 'run.json').read_text(encoding='utf-8'))['skills']['manuscript-prose-edit']['finished_at']
+    data = json.loads((run / 'run.json').read_text(encoding='utf-8'))
+    data['skills']['manuscript-prose-edit']['finished_at'] = '2020-01-01T00:00:00+00:00'
+    (run / 'run.json').write_text(json.dumps(data), encoding='utf-8')
+    assert finish(run, 'manuscript-prose-edit', 'not_run', '--reason', 'out of scope').exit_code == 0
+    again = json.loads((run / 'run.json').read_text(encoding='utf-8'))['skills']['manuscript-prose-edit']['finished_at']
+    assert first and again == '2020-01-01T00:00:00+00:00'
