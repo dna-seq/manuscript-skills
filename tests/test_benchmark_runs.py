@@ -1452,3 +1452,24 @@ def test_a_result_called_known_or_derivable_needs_the_prior_work_named():
         assert check_bench._PRIOR_WORK_CUE.search(concern), concern
     for concern in ("Report the standard deviation of each group.", "The known samples were excluded."):
         assert not check_bench._PRIOR_WORK_CUE.search(concern), concern
+
+
+def test_adjudicate_lists_a_referees_specific_ask_that_its_groups_general_text_replaced(tmp_path: Path):
+    import json
+    import yaml
+    from typer.testing import CliRunner
+    work = _defence(tmp_path)
+    merged = json.loads((work / "findings.merged.json").read_text(encoding="utf-8"))
+    merged["findings"][0]["change_my_mind"] = "Run the competitor in its 3D mode."
+    merged["findings"][1]["change_my_mind"] = "Add a majority-class baseline."
+    (work / "findings.merged.json").write_text(json.dumps(merged), encoding="utf-8")
+    general = "Clarify the benchmark settings."
+    decisions = tmp_path / "decisions.yaml"
+    decisions.write_text(yaml.safe_dump({"groups": {"bench": {"findings": ["SK-1", "EV-2"]}},
+                                         "findings": {"SK-1": {"change_my_mind": general},
+                                                      "EV-2": {"change_my_mind": general}}}), encoding="utf-8")
+    result = CliRunner().invoke(workspaces.app, ["adjudicate", str(work), "--decisions", str(decisions)])
+    assert "replaced_asks" in result.output and "3D mode" in result.output, result.output
+    out = json.loads((work / "findings.adjudicated.json").read_text(encoding="utf-8"))
+    sk = next(f for f in out["findings"] if f["id"] == "SK-1")
+    assert sk["original_change_my_mind"] == "Run the competitor in its 3D mode."

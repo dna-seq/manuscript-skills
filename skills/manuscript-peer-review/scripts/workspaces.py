@@ -1020,6 +1020,22 @@ def check_findings() -> ModuleType:
     return module
 
 
+def replaced_asks(findings: list[dict]) -> list[str]:
+    """Members of one group whose own ask (`change_my_mind`) was replaced by a text another member of the group also
+    got: a group's general action written over each referee's specific one, which loses what the referee asked."""
+    shared: dict[tuple[str, str], list[dict]] = {}
+    for f in findings:
+        if f.get("group") and f.get("original_change_my_mind"):
+            shared.setdefault((str(f["group"]), " ".join(str(f.get("change_my_mind") or "").split())), []).append(f)
+    out = []
+    for (group, _), members in shared.items():
+        if len(members) > 1:
+            out += [f"{f.get('id')} (group {group}): its own ask \"{str(f['original_change_my_mind'])[:120]}\" was "
+                    "replaced by the text its group's other members got; keep the specific ask under the group's action"
+                    for f in members]
+    return out
+
+
 GROUP_FIELDS = ("severity", "triage", "stage", "route", "hand_to", "placement", "cost")
 
 
@@ -1107,6 +1123,8 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
             continue
         fields = {k: v for k, v in (fields or {}).items() if v is not None and v != ""}  # blank: not decided yet
         problems += value_problems(f"The decision on {fid}", fields)
+        if "change_my_mind" in fields and f.get("change_my_mind") and fields["change_my_mind"] != f["change_my_mind"]:
+            f.setdefault("original_change_my_mind", f["change_my_mind"])
         if "concern" in fields and fields["concern"] != f.get("concern"):
             f.setdefault("original_concern", f.get("concern"))
             if f.get("defence_outcome") == "partly answered":
@@ -1119,7 +1137,8 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
                                 f"'{findings[fid].get('route')}' a group or decision gave it is not taken.")
             findings[fid]["route"] = "dropped"
     live = [f for fid, f in findings.items() if f.get("route") != "dropped"]
-    left = {"to_judge": [fid for fid, f in findings.items() if f.get("route") != "dropped" and not f.get("verdict")],
+    left = {"replaced_asks": replaced_asks(live),
+            "to_judge": [fid for fid, f in findings.items() if f.get("route") != "dropped" and not f.get("verdict")],
             "to_narrow": [str(f.get("id")) for f in live if f.get("defence_outcome") == "partly answered"
                           and f.get("verdict") == "confirmed" and not f.get("narrowed")],
             "ungrouped": [str(f.get("id")) for f in live if not f.get("group")],

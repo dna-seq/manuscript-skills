@@ -174,7 +174,11 @@ one sentence offering the robustness check or referees on another model family, 
   with the problem as a plain sentence that stands alone, names the referees and the concern numbers
   that raised it (the reports' own numbering), and ends with what to do: a text fix, or new work with
   the cheaper alternative of narrowing the claim. The script's groups are a starting point; merge the
-  groups that share a root cause.
+  groups that share a root cause. Merging joins the concerns; it never replaces them: under the item's action,
+  keep each referee's own specific ask that the action does not already say (a named setting, mode, control,
+  dataset or analysis: "run the competitor in its 3D mode", "add a within-centre contrast"), and in the decisions
+  file a member keeps its own `change_my_mind`. A general action ("clarify the benchmark settings") that drops a
+  specific ask loses the point the referee made.
 - **Group by when the authors can act**, with the headings above, current work first. A concern that
   threatens the support for a claim goes under "Fix now", including new analysis the claim needs. A
   misreading the wording invites, and polish, go under "Then the writing". Venue routes and the desk

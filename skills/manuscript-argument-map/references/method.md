@@ -2,7 +2,16 @@
 
 The map is the paper's own argument, not your view of it: what it claims, what it offers for each claim, and what
 it says against itself. Every node quotes the paper. Judgement comes later, from `argmap.py check`, which reads only
-the map's structure; so the map must say what the paper says and no more, and leave out nothing the paper offers.
+the map's structure; so the map must say what the paper says and no more, and leave out nothing the paper offers
+for a claim.
+
+What the paper offers for a claim is its argument; how the work was done is not. A Methods sentence that says what
+was done (a step, a setting, a tool, a loss function, a threshold) is no node, unless the paper offers it as the
+reason to believe a claim ("we hold out the same folds for every method", offered for a fair comparison, is
+evidence for that comparison). A design choice the paper explains ("to address this, we sample by density") is no
+claim to support either: map it only when a claim of the Results or Discussion rests on it. A map of a typical
+paper has tens of nodes, not hundreds; one that grows past the Results' claims and their support has mapped the
+procedure.
 
 ## Nodes
 

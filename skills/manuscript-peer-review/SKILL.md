@@ -332,7 +332,8 @@ dismissed with that reason.
    hand_to, placement, cost) and `findings` (id: verdict, and a narrowed `concern` and `change_my_mind`; the
    referee's words are kept as `original_concern`). Before it writes, it refuses a severity, route, verdict,
    triage, stage, cost or hand-off that `check_findings.py` would refuse, naming each. It lists what is still
-   to judge, to narrow and to group;
+   to judge, to narrow and to group, and each member whose own ask a text shared across its group replaced
+   (`replaced_asks`: keep the specific ask);
    run it again with `--replace` as the decisions grow. Then rerun
    the step 4 command on it, with the same supplementary files, criteria and `venue.md`, plus
    `--adjudicated`; every reported finding and report must pass.
