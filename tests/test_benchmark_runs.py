@@ -1520,3 +1520,21 @@ def test_an_archive_named_far_along_the_sentence_or_in_the_next_makes_a_request_
         paper.write_text("# T\n\n" + text, encoding="utf-8")
         checks = {f.check for f in availability.check(paper).findings}
         assert "controlled-access-accession" in checks and "request-only" not in checks, (name, checks)
+
+
+def test_one_citation_reading_in_scan_guard_and_the_claim_sample():
+    guard = sample_claims._guard()
+    cases = {  # the bracketed groups of each line, citation (False) or values (True)
+        "as shown before [[6], [7]] and in [[8]]": {"[6]": False, "[7]": False, "[8]": False},
+        "crop sizes [[7], [1], [1]]: [128, 128, 128], as in [3, 4] and [12]":
+            {"[7]": True, "[1]": True, "[128, 128, 128]": True, "[3, 4]": False, "[12]": False},
+        "scores in [0, 1] and the range [1, 10]": {"[0, 1]": True, "[1, 10]": True},
+    }
+    for line, want in cases.items():
+        assert {m.group(0): scan._value_list(line, m) for m in scan.NUMERIC_CITE_RE.finditer(line)} == want, line
+        assert {m.group(0): guard.numeric_value_list(line, m) for m in guard.CITE_NUMERIC.finditer(line)} == want
+    isotope = "release of [^13^C4, ^15^N] cysteine and [D2] glycine, as reported^4^."
+    assert set(guard.sentence_tokens(isotope)["citation"]) == {"[4]"}
+    assert [m.group(2) for m in scan.SUP_CITE_RE.finditer(isotope)] == ["4"]
+    text = "# T\n\n## Results\n\nCells were segmented as before [[6], [7]]. Values lay in [0, 1].\n"
+    assert [c["markers"] for c in sample_claims.cited_sentences(text)] == [["[6]", "[7]"]]

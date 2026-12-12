@@ -74,22 +74,6 @@ BRACKET_RANGE = re.compile(r"\[(\d+)\]\s*[-–—]\s*\[(\d+)\]")
 MAX_RANGE = 50
 
 
-VALUE_LIST = re.compile(r"\[\s*\d+(?:\s*,\s*\d+)+\s*\]|\[\[[^\[\]]*\](?:\s*,\s*\[[^\[\]]*\])*\]")
-
-
-def without_value_lists(sentence: str) -> str:
-    """The sentence with its bracketed lists of values taken out, as scan.py reads them: "[128, 128, 128]" (a number
-    repeated), "[[7], [1], [1]]" (brackets inside brackets), or a list after ":" or "=" ("size: [64, 64]") is a crop
-    size or a setting, never citations of references 128 or 7."""
-    def keep(m: re.Match) -> str:
-        numbers = re.findall(r"\d+", m.group(0))
-        before = sentence[:m.start()].rstrip()
-        value = (m.group(0).startswith("[[") or len(numbers) != len(set(numbers))
-                 or before.endswith((":", "=", "×")))
-        return " " if value else m.group(0)
-    return VALUE_LIST.sub(keep, sentence)
-
-
 def range_markers(sentence: str) -> set[str]:
     """The numbers a range written as two bracketed ends spans, its ends included: "[14]–[17]" gives [14] to [17]."""
     out: set[str] = set()
@@ -116,7 +100,7 @@ def cited_sentences(text: str) -> list[dict]:
         numbered = guard.NUMBERED_HEADING.match(top)
         if REFERENCE_LIST.match((numbered.group(2) if numbered else top).strip()):
             continue
-        plain = without_value_lists(s.text)
+        plain = s.text  # guard.sentence_tokens leaves value lists out, as scan.py does
         markers = sorted(set(guard.sentence_tokens(plain)["citation"]) | range_markers(plain), key=_marker_order)
         if markers:
             section = s.section[len(title) + 3:] if title and s.section.startswith(title + " > ") else s.section

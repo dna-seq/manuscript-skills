@@ -546,23 +546,38 @@ PAREN_GROUP_RE = re.compile(r"\(([^()]*?(?:19|20)\d{2}[a-z]?[^()]*)\)")
 NUMERIC_CITE_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
 
 
-def _value_list(line: str, m: re.Match) -> bool:
-    """A bracketed list of values, not citations: "[128, 128, 128]" (a number repeated), "[[7], [1], [1]]" (brackets
-    inside brackets), "size: [64, 64]" or "= [3, 4, 12]", such as crop sizes, never a citation of reference 128;
-    "[0, 1]" (no reference is numbered 0) and an interval ("the range [1, 10]", "the [1, 5] interval")."""
-    numbers = re.findall(r"\d+", m.group(1))
-    if len(numbers) != len(set(numbers)) or any(int(n) == 0 for n in numbers):  # no reference is numbered 0
+# A bracketed list of numbers is a citation unless it reads as values: a number repeated or a 0 (no reference is
+# numbered 0), a list after ":", "=" or "×", an interval ("the range [1, 10]"), or a bracket inside another that is
+# no list of citations. Brackets inside brackets are citations when the outer one holds only bracketed numbers with
+# none repeated ("[[6], [7]]", "[[8]]": a link-style citation); "[[7], [1], [1]]" is a crop size. guard.py and scan.py
+# read it alike (tests/test_benchmark_runs.py checks they agree).
+LINK_CITES = re.compile(r"\[\s*\[\d+(?:\s*[-–—,]\s*\d+)*\](?:\s*,\s*\[\d+(?:\s*[-–—,]\s*\d+)*\])*\s*\]")
+
+
+def numeric_value_list(text: str, m: re.Match) -> bool:
+    """Whether the bracketed numbers at `m` (a CITE_NUMERIC match) are values, not citations."""
+    outer = next((o for o in LINK_CITES.finditer(text) if o.start() <= m.start() and m.end() <= o.end()), None)
+    numbers = re.findall(r"\d+", (outer or m).group(0))
+    if len(numbers) != len(set(numbers)) or any(int(n) == 0 for n in numbers):
         return True
-    before = line[:m.start()]
-    inside = before.count("[") > before.count("]")
-    after = line[m.end():m.end() + 12].lower()
-    return (inside or before.rstrip().endswith((":", "=", "×"))
+    start, end = (outer or m).span()
+    before = text[:start]
+    if outer is None and before.count("[") > before.count("]"):
+        return True
+    after = text[end:end + 12].lower()
+    return (before.rstrip().endswith((":", "=", "×"))
             or bool(re.search(r"\b(?:range|interval|between|within)\s*$", before.lower()))
             or after.lstrip().startswith(("range", "interval")))
+
+
+def _value_list(line: str, m: re.Match) -> bool:
+    """A bracketed list of values, not citations: "[128, 128, 128]" (a number repeated), "[[7], [1], [1]]", "size:
+    [64, 64]" or "= [3, 4, 12]", "[0, 1]" and an interval; "[[6], [7]]" is a link-style citation (numeric_value_list)."""
+    return numeric_value_list(line, m)
 # Superscript numbers as citations, as guard.py reads them: "ageing<sup>2,3</sup>", "ageing.^4^"; never an exponent
 # ("R<sup>2</sup>", "cm^2^", "10<sup>-9</sup>"), which follows a short symbol or a digit.
 SUP_CITE_RE = re.compile(r"(?:(?<=[^\W\d_]{3})|(?<=[.,;:)\]\s]))(?:<sup>\s*(\d+(?:\s*[-–—,]\s*\d+)*)\s*</sup>"
-                         r"|\^(\d+(?:[-–—,]\d+)*)\^)", re.IGNORECASE)
+                         r"|\^(\d+(?:[-–—,]\d+)*)\^)(?-i:(?![A-Z][a-z]?\d*\b))", re.IGNORECASE)  # never an isotope: ^13^C4
 # A DOI link written "https://doi.org:10.1038/..." (a colon for the slash), which opens nothing.
 DOI_COLON_LINK = re.compile(rf"https?://(?:dx\.|www\.)?doi\.org:(10\.\d{{4,9}}/{DOI_BODY})", re.IGNORECASE)
 REF_HEADING = re.compile(r"^#{1,6}\s*\**\s*(?:\d+\.?\s*)?(references|bibliography|literature cited|works cited)\b"

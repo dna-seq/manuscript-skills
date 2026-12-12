@@ -1026,10 +1026,33 @@ def _rung_names(markers: list[tuple[int, str, str]]) -> str:
 CITE_TEX = re.compile(r"\\[a-zA-Z]*cite[a-zA-Z]*\*?(?:\[[^\]]*\]){0,2}\{([^}]+)\}")
 CITE_PANDOC = re.compile(r"(?<![\w.])@([A-Za-z][\w:.#$%&+?<>~/-]*[\w])")
 CITE_NUMERIC = re.compile(r"\[(\d+(?:\s*[-–—,]\s*\d+)*)\]")
+
+# A bracketed list of numbers is a citation unless it reads as values: a number repeated or a 0 (no reference is
+# numbered 0), a list after ":", "=" or "×", an interval ("the range [1, 10]"), or a bracket inside another that is
+# no list of citations. Brackets inside brackets are citations when the outer one holds only bracketed numbers with
+# none repeated ("[[6], [7]]", "[[8]]": a link-style citation); "[[7], [1], [1]]" is a crop size. guard.py and scan.py
+# read it alike (tests/test_benchmark_runs.py checks they agree).
+LINK_CITES = re.compile(r"\[\s*\[\d+(?:\s*[-–—,]\s*\d+)*\](?:\s*,\s*\[\d+(?:\s*[-–—,]\s*\d+)*\])*\s*\]")
+
+
+def numeric_value_list(text: str, m: re.Match) -> bool:
+    """Whether the bracketed numbers at `m` (a CITE_NUMERIC match) are values, not citations."""
+    outer = next((o for o in LINK_CITES.finditer(text) if o.start() <= m.start() and m.end() <= o.end()), None)
+    numbers = re.findall(r"\d+", (outer or m).group(0))
+    if len(numbers) != len(set(numbers)) or any(int(n) == 0 for n in numbers):
+        return True
+    start, end = (outer or m).span()
+    before = text[:start]
+    if outer is None and before.count("[") > before.count("]"):
+        return True
+    after = text[end:end + 12].lower()
+    return (before.rstrip().endswith((":", "=", "×"))
+            or bool(re.search(r"\b(?:range|interval|between|within)\s*$", before.lower()))
+            or after.lstrip().startswith(("range", "interval")))
 # Superscript numbers as citations ("ageing<sup>2,3</sup>", "ageing.^4^", a Word export's style): after a word of
 # three letters or more, or punctuation or a space, never an exponent ("R<sup>2</sup>", "cm^2^", "10<sup>-9</sup>").
 CITE_SUPERSCRIPT = re.compile(r"(?:(?<=[^\W\d_]{3})|(?<=[.,;:)\]\s]))(?:<sup>\s*(\d+(?:\s*[-–—,]\s*\d+)*)\s*</sup>"
-                              r"|\^(\d+(?:[-–—,]\d+)*)\^)", re.IGNORECASE)
+                              r"|\^(\d+(?:[-–—,]\d+)*)\^)(?-i:(?![A-Z][a-z]?\d*\b))", re.IGNORECASE)  # never an isotope: ^13^C4, ^15^N
 CITE_PAREN = re.compile(r"\((?:[^()]*?\b(?:19|20)\d{2}[a-z]?\b[^()]*?)\)")
 SURNAME = r"(?:(?:van|von|de|del|der|den|la|le|du) )*[A-ZÀ-ÖØ-ÞĀ-Ž][^\W\d_]*(?:['’\-][^\W\d_]+)*"
 AUTHOR_YEAR = re.compile(rf"({SURNAME})(?:\s+(?:et al\.?|(?:and|&) {SURNAME}))?,?\s+((?:19|20)\d{{2}}[a-z]?)")
@@ -1073,6 +1096,8 @@ def sentence_tokens(text: str) -> dict[str, Counter[str]]:
         cites["@" + m.group(1)] += 1
         spans.append(m.span())
     for m in CITE_NUMERIC.finditer(text):
+        if numeric_value_list(text, m):
+            continue
         cites.update(f"[{n}]" for n in _expand_numeric(m.group(1)))
         spans.append(m.span())
     for m in CITE_SUPERSCRIPT.finditer(text):
