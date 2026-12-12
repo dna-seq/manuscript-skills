@@ -496,6 +496,20 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   referees' concerns keeps each one's specific ask under the group's action; `workspaces.py adjudicate` keeps a
   replaced ask as `original_change_my_mind` and lists it under `replaced_asks`. Tests: `tests/test_retro.py`,
   `tests/test_benchmark_runs.py`.
+- **The reruns' last defects, a second reader for the map, sound referee points (0.88.0, RM12).** `workspaces.py
+  adjudicate --items ITEMS.yaml` makes each Part 2 item the group of the concerns it merges (its severity, stage,
+  route, `owner` as hand-off; a group already written for the same concerns keeps its name), sets `report_item`,
+  never touches a member's `concern` or `change_my_mind`, and lists `asks_left_out`: a member whose own ask names a
+  specific (a word with a digit, or capitalised after a sentence's first word; a paper's parts aside) its item never
+  names. `retro.py collect --transcript` also reads Codex's `exec --json` events (failed and unfinished commands,
+  busy refusals, scripts written by a shell redirect or a patch; `/data/<account>` masked). `argmap.py reading` writes
+  a worksheet a fresh agent fills from the paper alone (claim, undermined_by, answered, change), and `findings
+  --reading` keeps only the items it holds; the rest stay on the graph as `graph_only` (`dashboard.MapFlag`). Measured
+  on eleven maps by two blind readers (`docs/paper/benchmark/second-reading.md`). Every benchmark referee point of
+  A1, A3, A4, A5 is judged sound, opinion or mistaken (`docs/paper/benchmark/points/`), and `sound_points.py` counts
+  each score on sound points (`sound-points.md`). Earlier on main: the map's procedure noise, one citation reading
+  in scan.py, guard.py and sample_claims.py, and smaller false alarms (rerun-086.md defects 1 to 16). Tests:
+  `tests/test_benchmark_runs.py`, `tests/test_retro.py`, `tests/test_argmap.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
