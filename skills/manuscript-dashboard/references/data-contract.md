@@ -224,7 +224,7 @@ writes beside its `findings.json`: `paper` (the file's name), `nodes` (`id`, `ki
 `citation`, `assumption` or `caveat`, `root`, `quote` word for word from the paper, and where the map gives them
 `type`, `strength`, `section`, `text`, `shown_in`, `design`, `system`), `links` (`source`, `target`, `type` of
 `supports`, `attacks` or `qualifies`, `warrant`, `answered_by`), `flags` (`kind`, `nodes`, `node` the one its finding
-quotes, `why`, `severity`, `finding_ids`) and `shape` (`roots` with each root's `id`, `depth` and `evidence`,
+quotes, `why`, `severity`, `finding_ids`, and `graph_only`, why a second reading kept it on the graph with no finding) and `shape` (`roots` with each root's `id`, `depth` and `evidence`,
 `median_depth`, `max_depth`). Every link and flag names a node of the map. `collect.py` follows each flag's finding to
 the record kept after merging and drops one that was dismissed. Before that, an `AM` finding whose quote is the
 passage another stage's finding quotes (eight words in a row, or the whole of a shorter quote of five or more) is

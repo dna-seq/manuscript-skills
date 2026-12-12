@@ -820,7 +820,7 @@ def map_record(doc: dict, flags: list[dict]) -> dict:
               **({"answered_by": [str(x) for x in link["answered_by"]]} if link.get("answered_by") else {})}
              for link in doc.get("links") or []]
     return {"paper": str(doc.get("paper") or ""), "nodes": nodes, "links": links,
-            "flags": [{k: f[k] for k in ("kind", "nodes", "node", "why", "severity", "finding_ids") if k in f}
+            "flags": [{k: f[k] for k in ("kind", "nodes", "node", "why", "severity", "finding_ids", "graph_only") if k in f}
                       for f in flags],
             "shape": shape}
 
@@ -834,10 +834,74 @@ def _stage_findings() -> Any:
     return module
 
 
-def write_findings(doc: dict, paper_path: Path, run: Path) -> int:
+READING_FIELDS = ("claim", "undermined_by", "answered", "change")
+
+
+def reading_sheet(doc: dict, paper: str) -> str:
+    """The second reader's worksheet: each would-be finding with its flag, and the four fields to fill from the
+    paper itself (the precise claim, the passage that undermines it, any passage that answers it, the change)."""
+    items = finding_items(doc, check(doc, paper), paper)["findings"]
+    lines = ["# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:",
+             "#   claim: the precise claim at stake, copied from the paper",
+             "#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper",
+             "#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none",
+             "#   change: what the authors should change, one sentence",
+             "# An item becomes a finding only with claim, undermined_by and change filled and answered empty; any other",
+             "# stays on the graph alone. Leave claim empty when the flag names no real problem.",
+             "readings:"]
+    for item in items:
+        lines.append(f"  {item['id']}:")
+        lines.append(f"    # {item['summary']} ({item['severity']})")
+        lines.append("    # " + " ".join(str(item["detail"]).split())[:600])
+        if item.get("quote"):
+            lines.append("    # quote: " + " ".join(str(item["quote"]).split())[:300])
+        lines += [f"    {k}: null" for k in READING_FIELDS]
+    return "\n".join(lines) + "\n"
+
+
+def gate(items: list[dict], readings: dict, paper: str) -> tuple[list[dict], dict[str, str], list[str]]:
+    """The items a second reading holds, the reason each other one stays on the graph alone, and the problems that
+    refuse the reading (an item not read, an id the map does not have, a quote the paper lacks)."""
+    ids = {i["id"] for i in items}
+    problems = [f"The reading names {r}, which is no item of this map." for r in readings if r not in ids]
+    problems += [f"{i} has no reading." for i in sorted(ids - set(readings))]
+    kept, held = [], {}
+    for item in items:
+        r = readings.get(item["id"]) or {}
+        found = {}
+        for key in ("claim", "undermined_by", "answered"):
+            if r.get(key):
+                found[key] = verbatim(str(r[key]), paper)
+                if found[key] is None:
+                    problems.append(f"{item['id']}: its {key} is not in the paper: \"{clip(str(r[key]), 120)}\"")
+        if not r.get("claim") or not r.get("undermined_by"):
+            held[item["id"]] = "the second reading found no claim undermined by the paper's own text"
+        elif r.get("answered"):
+            held[item["id"]] = f"answered in the paper: \"{clip(str(found.get('answered') or r['answered']), 120)}\""
+        elif not str(r.get("change") or "").strip():
+            held[item["id"]] = "the second reading named no change"
+        else:
+            kept.append({**item, "action": " ".join(str(r["change"]).split()),
+                         "detail": f"{item['detail']} Second reading: the claim \"{clip(found['claim'] or '', 160)}\" "
+                                   f"is undermined by \"{clip(found['undermined_by'] or '', 160)}\"."})
+    return kept, held, problems
+
+
+def write_findings(doc: dict, paper_path: Path, run: Path, reading: Path | None = None) -> int:
     paper = paper_path.read_text(encoding="utf-8")
     flags = check(doc, paper)
     items = finding_items(doc, flags, paper)
+    if reading is not None:
+        readings = (yaml.safe_load(reading.read_text(encoding="utf-8")) or {}).get("readings") or {}
+        kept, held, problems = gate(items["findings"], readings, paper)
+        if problems:
+            print("\n".join(problems))
+            return 2
+        items["findings"] = kept
+        for f in flags:
+            if set(f.get("finding_ids") or []) & set(held):
+                f["graph_only"] = "; ".join(held[i] for i in f["finding_ids"] if i in held)
+                f["finding_ids"] = []
     folder = run / SKILL
     folder.mkdir(parents=True, exist_ok=True)
     items_path = folder / "argument-map.items.yaml"
@@ -960,6 +1024,12 @@ def main(argv: list[str] | None = None) -> int:
     fi.add_argument("map", type=Path)
     fi.add_argument("--paper", type=Path, required=True)
     fi.add_argument("--run", type=Path, required=True)
+    fi.add_argument("--reading", type=Path, help="The second reading (argmap.py reading): only the items it holds "
+                                                  "become findings; the rest stay on the graph")
+    rd = sub.add_parser("reading")
+    rd.add_argument("map", type=Path)
+    rd.add_argument("--paper", type=Path, required=True)
+    rd.add_argument("--out", type=Path, required=True)
     t = sub.add_parser("tree")
     t.add_argument("map", type=Path)
     t.add_argument("--md", type=Path)
@@ -991,7 +1061,13 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(problems))
         return 2
     if args.command == "findings":
-        return write_findings(doc, args.paper, args.run)
+        return write_findings(doc, args.paper, args.run, args.reading)
+    if args.command == "reading":
+        if args.out.exists():
+            print(f"{args.out} exists; fill it, or write the next one under a new name.")
+            return 2
+        args.out.write_text(reading_sheet(doc, args.paper.read_text(encoding="utf-8")), encoding="utf-8")
+        return 0
     flags = check(doc, args.paper.read_text(encoding="utf-8"))
     if args.json:
         args.json.write_text(json.dumps({"flags": flags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

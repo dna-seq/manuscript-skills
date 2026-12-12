@@ -555,3 +555,61 @@ def test_ranges_word_forms_and_quotes_kept_whole():
     assert argmap.verbatim("most responded (37%)", paper) == "most responded (37%)"
     assert argmap.verbatim("most responded (37", paper) == "most responded (37%)"
     assert argmap.clip("word " * 50, 30).endswith("word [...]") and len(argmap.clip("word " * 50, 30)) <= 36
+
+
+def test_a_flag_becomes_a_finding_only_after_a_second_reading_holds_it(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    shutil.copy(FIX / "paper.md", paper)
+    run = tmp_path / "RUN"
+    sheet = tmp_path / "reading.yaml"
+    assert argmap.main(["reading", str(FIX / "map.yaml"), "--paper", str(paper), "--out", str(sheet)]) == 0
+    reading = yaml.safe_load(sheet.read_text(encoding="utf-8"))
+    ids = list(reading["readings"])
+    assert ids and all(i.startswith("AM-") for i in ids)
+    entry = reading["readings"][ids[0]]
+    assert set(entry) >= {"claim", "undermined_by", "answered", "change"} and entry["claim"] is None
+    # Every item read: the causal one held (its claim and what undermines it quoted, no answer, a change); one answered
+    # elsewhere; the rest with no undermining passage. Only the first becomes a finding.
+    doc = yaml.safe_load((FIX / "map.yaml").read_text(encoding="utf-8"))
+    items = argmap.finding_items(doc, argmap.check(doc, PAPER), PAPER)["findings"]
+    causal = next(i["id"] for i in items if i["summary"] == argmap.SUMMARY["causal-from-observation"])
+    answered = next(i["id"] for i in items if i["id"] != causal)
+    for iid in ids:
+        reading["readings"][iid] = {"claim": None, "undermined_by": None, "answered": None, "change": None}
+    reading["readings"][causal] = {"claim": "Lipid accumulation drives this longevity",
+                                   "undermined_by": "Lipid accumulation drives this longevity",
+                                   "answered": None, "change": "Say the data show an association."}
+    reading["readings"][answered] = {"claim": "Lipid accumulation drives this longevity",
+                                     "undermined_by": "Lipid accumulation drives this longevity",
+                                     "answered": "Lipid accumulation drives this longevity", "change": "x"}
+    sheet.write_text(yaml.safe_dump(reading), encoding="utf-8")
+    assert argmap.main(["findings", str(FIX / "map.yaml"), "--paper", str(paper), "--run", str(run),
+                        "--reading", str(sheet)]) == 0
+    folder = run / "manuscript-argument-map"
+    findings = json.loads((folder / "findings.json").read_text(encoding="utf-8"))["findings"]
+    assert [f["id"] for f in findings] == [causal]
+    assert findings[0]["action"] == "Say the data show an association."
+    record = json.loads((folder / "argument-map.json").read_text(encoding="utf-8"))
+    held = [f for f in record["flags"] if f.get("graph_only")]
+    assert held and all(not f.get("finding_ids") for f in held)  # still drawn on the graph, linked to no finding
+    assert any("answered" in f["graph_only"] for f in held)
+    collect = _load("collect_argmap_gate", DASH / "scripts/collect.py")
+    viz = sys.modules["dashboard"]
+    data = viz.Inventory.model_validate(_inventory(run, collect))  # the dashboard takes a flag kept on the graph
+    assert any(flag.graph_only for flag in data.argument_map.flags)
+
+
+def test_a_second_reading_with_an_item_missing_or_a_quote_the_paper_lacks_is_refused(tmp_path: Path):
+    paper = tmp_path / "paper.md"
+    shutil.copy(FIX / "paper.md", paper)
+    sheet = tmp_path / "reading.yaml"
+    assert argmap.main(["reading", str(FIX / "map.yaml"), "--paper", str(paper), "--out", str(sheet)]) == 0
+    reading = yaml.safe_load(sheet.read_text(encoding="utf-8"))
+    first, *rest = list(reading["readings"])
+    reading["readings"] = {first: {"claim": "words the paper never had at all", "undermined_by": None,
+                                   "answered": None, "change": None}}
+    sheet.write_text(yaml.safe_dump(reading), encoding="utf-8")
+    run = tmp_path / "RUN"
+    assert argmap.main(["findings", str(FIX / "map.yaml"), "--paper", str(paper), "--run", str(run),
+                        "--reading", str(sheet)]) == 2
+    assert not (run / "manuscript-argument-map" / "findings.json").exists()

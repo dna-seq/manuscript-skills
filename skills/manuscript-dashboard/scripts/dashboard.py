@@ -729,6 +729,7 @@ class MapFlag(Record):
     why: Text
     severity: Literal["blocker", "major", "minor", "info", "unknown"] = "minor"
     finding_ids: list[Identity] = Field(default_factory=list)
+    graph_only: Text | None = None  # why a second reading kept this flag on the graph alone, with no finding
 
 
 class MapRoot(Record):
