@@ -488,6 +488,14 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   node under the lowest node it links to, orders levels by crossing sweeps, centres the view, keeps labels in their
   boxes, rings only a flag's own node and highlights an open node's links; a force layout drew more crossings and
   was not kept. Tests: `tests/test_argmap.py`.
+- **Instructions that mislead, and referees' asks kept (0.87.0).** From the 0.86.0 reruns of A3, A4 and B22
+  (`docs/paper/benchmark/rerun-086.md`): the two costliest defects were agents following a skill's text as written.
+  manuscript-retro has a `misleading-instruction` kind whose `instruction: {file, quote}` the check finds in the
+  skill's text, and asks of every defect which written instruction the agent followed. The argument map's method says
+  what a map leaves out (how the work was done, unless a step is offered as a reason to believe a claim). Merging
+  referees' concerns keeps each one's specific ask under the group's action; `workspaces.py adjudicate` keeps a
+  replaced ask as `original_change_my_mind` and lists it under `replaced_asks`. Tests: `tests/test_retro.py`,
+  `tests/test_benchmark_runs.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
