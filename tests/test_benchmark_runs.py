@@ -1634,3 +1634,10 @@ def test_an_ask_names_no_specific_by_a_compound_a_citation_a_doi_or_a_lone_capit
               "options": ["Run the GPU timing."]}]
     findings = {"SK-1": {"change_my_mind": "Ablate the Zernike-parameterized layer and report GPU-based timing."}}
     assert workspaces.asks_left_out(items, findings) == []
+
+
+def test_a_reports_line_names_the_section_and_never_doubles_a_quotes_stop():
+    assert stage_findings._where({"quote": "as in the original study."}) == "The manuscript reads “as in the original study.” "
+    assert stage_findings._where({"quote": "as in the original study.", "section": "Results, Library composition"}) \
+        == "The manuscript reads “as in the original study.” (Results, Library composition). "
+    assert stage_findings._where({"quote": "NG80 rewards depth"}) == "The manuscript reads “NG80 rewards depth”. "
