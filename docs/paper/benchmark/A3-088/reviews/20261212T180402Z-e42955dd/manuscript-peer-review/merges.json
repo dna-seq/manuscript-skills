@@ -1,0 +1,21 @@
+{
+  "merge": [
+    {"keep":"PR-1","ids":["IC-6","RP-1"]},
+    {"keep":"PR-2","ids":["IC-2"]},
+    {"keep":"PR-3","ids":["IC-3","RP-2"]},
+    {"keep":"PR-5","ids":["IC-4","AM-24"]},
+    {"keep":"PR-6","ids":["IC-5"]},
+    {"keep":"PR-7","ids":["IC-9"]},
+    {"keep":"PR-8","ids":["IC-7"]},
+    {"keep":"PR-10","ids":["RP-5"]},
+    {"keep":"PR-11","ids":["AM-6"]},
+    {"keep":"PR-12","ids":["IC-8","AM-26"]},
+    {"keep":"PR-13","ids":["RP-4"]},
+    {"keep":"PR-17","ids":["IC-10","RF-2","AM-18","AM-25"]},
+    {"keep":"PR-18","ids":["AM-22","AM-23"]},
+    {"keep":"PR-20","ids":["IC-12"]},
+    {"keep":"PR-21","ids":["IC-1","RP-3","AM-27"]},
+    {"keep":"PR-22","ids":["RF-1","AM-19"]},
+    {"keep":"PR-23","ids":["RP-6"]}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "applied": [
+    {
+      "id": "A11",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A22",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "stricter": [
+    {
+      "id": "A11",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A22",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "next": "run support.py again: it counts these claims at the skeptic's stricter outcome"
+}

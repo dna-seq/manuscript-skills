@@ -1,0 +1,60 @@
+findings:
+- id: RP-1
+  category: Methods and reproducibility
+  section: Training and Inference
+  severity: major
+  stage: now
+  summary: The split description leaves test independence unclear.
+  quote: "We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against."
+  detail: 'Training and Inference could mean the methods share partitions. It does not show whether validation and test images are disjoint within each run, or whether related cubes share a specimen. Three different folds cannot be counted as three separate replications of each test image.'
+  action: 'List specimen and volume IDs by role and run, including crop origins. Identify which partition selected models, thresholds, modes and baselines and when test images were first scored (DOME 1.2–1.3, 4.1).'
+- id: RP-2
+  category: Numbers and statistics
+  section: Figure 2
+  severity: major
+  stage: now
+  summary: Spread across images cannot establish the precision of the gains.
+  quote: "Shaded regions indicate one standard deviation across images."
+  detail: 'Figure 2 defines its bands, but the same image contributes to multiple thresholds and methods. Neither the independent sample size nor the variation in paired differences follows from the bands. Core Architecture also says “significantly reduces false positives” without a test or counts.'
+  action: 'Show per-volume and per-fold paired differences with specimen counts and relevant uncertainty, including for ablations. If testing was done, identify contrasts and multiplicity handling. Otherwise describe observed magnitudes without inferential language (DOME 4.4).'
+- id: RP-3
+  category: Reporting and availability
+  section: Data availability
+  severity: major
+  stage: now
+  summary: Readers cannot locate or reconstruct the annotated benchmark.
+  quote: "6 annotated images of confocal h2bgcamp neurons in zebrafish."
+  detail: 'Data availability names six images while Data preprocessing describes seven cubes. No locator or mapping connects these to 1,543 labels. The other datasets are named, but readers need the specific versions and label sets used.'
+  action: 'Give an access route, reuse terms and a file manifest for all four datasets. Identify exclusions, annotations, split files, voxel sizes, predicted masks and evaluation scripts (DOME 1.1, 1.4, 4.5).'
+- id: RP-4
+  category: Methods and reproducibility
+  section: Abstract and Data preprocessing
+  severity: major
+  stage: now
+  summary: The anatomical target of the hand labels needs a definition.
+  quote: "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes, on which Penumbria can be easily and quickly trained."
+  detail: 'The Abstract and Data preprocessing do not say whether labels trace nuclei, somata or full cells. That distinction changes the interpretation of strict overlap and any expected membrane accuracy.'
+  action: 'Describe the signal, annotation protocol, handling of touching and truncated objects, and checks on ambiguous boundaries. Identify the source animals and acquisitions behind the cubes (DOME 1.1).'
+- id: RP-5
+  category: Methods and reproducibility
+  section: Training and Inference
+  severity: major
+  stage: now
+  summary: The validation search cannot be repeated from its trial count.
+  quote: "postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations."
+  detail: 'Training and Inference gives a budget, but a reader cannot recover the objective, search ranges, final settings or stopping decisions. The software versions and seeds for training, augmentation, folds and tuning are also unspecified here.'
+  action: 'Give a configuration for each run, including baseline preprocessing, channels, resampling, optimization and checkpoint choice. Show how validation choices were frozen for testing (DOME 2.5, 2.7–2.8, 4.3).'
+- id: RP-6
+  category: Reporting and availability
+  section: Code availability
+  severity: info
+  stage: final
+  summary: The software link does not identify the evaluated release.
+  quote: "Our method is implemented in Python using PyTorch."
+  detail: 'Code availability gives https://github.com/postnubilaphoebus/Penumbria and describes a licence. The URL can point to different versions over time.'
+  action: 'Once results are final, cite the matching commit and archive it with dependencies, model files and a small example with expected results (DOME 3.4).'
+not_checked:
+- check: Repository and supplementary detail
+  why: 'The blind review excluded external repositories and supplied no supplement, table bodies or figure images. Installability, actual file contents and details reported there remain open.'
+- check: Journal checklist
+  why: 'The catalogue names an eLife form at https://elife-cdn.s3.amazonaws.com/xpub/guides/eLife_MDAR_checklist.pdf but bundles no items. The current form and its applicability could not be verified.'

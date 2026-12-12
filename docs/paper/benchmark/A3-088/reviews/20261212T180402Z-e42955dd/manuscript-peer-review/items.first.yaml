@@ -1,0 +1,356 @@
+intro: 'The numbers in parentheses refer to the concerns from the software referee (SW), skeptical reader (SK) and practitioner (FP). The proposed tests are the referees’ suggestions. The integrity, reporting and reference checks cited below all date from 12 December 2026.'
+findings:
+- id: PR-1
+  section: Training and Inference, Adaptive Optical Preprocessing
+  category: Methods and reproducibility
+  severity: major
+  stage: now
+  summary: The split description leaves the independence of the test images open.
+  quote: "Each algorithm is run 3 times on different folds for each dataset."
+  detail: 'Referees 1 and 2 agree with the reporting and integrity checks. Training uses common folds and “the validation images for 300 iterations”, and the authors describe successive modifications addressing Mouse Skull. Which images informed those choices matters for generalization, and the text establishes no leakage.'
+  action: 'First describe any reused tests as exploratory or within-source. Supply accession and annotation versions, inclusions, exclusions, split IDs and counts by specimen, acquisition and fold, when crops were drawn and when design and tuning ended. If test data informed selection, evaluate the fixed pipeline on untouched groups to claim independent performance.'
+  merges: [SW-1, SK-2, SK-3]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Report the scope actually tested if images influenced selection.
+  - Evaluate the frozen pipeline on untouched specimen groups.
+  cost: reanalysis
+- id: PR-2
+  section: Evaluation and Table 2
+  category: Numbers and statistics
+  severity: major
+  stage: now
+  summary: A merged prediction can qualify for two matches.
+  quote: "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives."
+  detail: 'All three referees raised the matching question from the integrity check. In Evaluation, an exact union of two equal objects scores 0.5 overlap with each. At a cutoff of 0.4 a one-to-one rule gives one true positive and one miss, while duplicate credit could give a perfect score.'
+  action: 'Name the common 3D evaluator or give its assignment objective, uniqueness, competing matches, ties, equality at the cutoff and treatment of ignored, partial and unmatched objects. A worked merge suffices if scoring was consistent. Rescore if methods used different rules or allowed duplicate credit.'
+  merges: [SW-2, SK-4, FP-12]
+  triage: substance
+  route: fixable-in-text
+  placement: methods
+  cost: text
+- id: PR-3
+  section: Results, Figure 2 and Table 2
+  category: Numbers and statistics
+  severity: major
+  stage: now
+  summary: The 38.1% lead needs a denominator and paired results.
+  quote: "a 38.1% improvement over Cellpose-SAM"
+  detail: 'Referees 1 and 2 echo the integrity and reporting checks. A ratio of means implies 0.732 / 1.381 ≈ 0.530 for Cellpose-SAM on Mouse Skull, whereas averaging percentage differences can give another result. Figure 2 shows “one standard deviation across images”, which cannot establish the precision of paired gains.'
+  action: 'Report observed means and the rounded Parhyale tie with its crossover. Show Table 2 arithmetic, IoU threshold grid, order of averaging, weights, empty cases and runner-up selection. To support consistency, give TP, FP and FN by method, image, fold and threshold plus paired overall and strict-overlap differences, test counts and fits per fold, separating repeats over seeds.'
+  merges: [SW-3, SW-4, SK-5]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Restrict the ranking to observed averages.
+  - Analyse paired variation over images, folds and fits.
+  cost: reanalysis
+- id: PR-4
+  section: Results, Training and Inference
+  category: Methods and reproducibility
+  severity: major
+  stage: now
+  summary: Comparable folds leave differences in tuning unresolved.
+  quote: "The baseline methods were trained with their recommended settings (supplementary Material)."
+  detail: 'All three referees ask what each competitor could optimize. In Training, Penumbria gets 300 Optuna iterations and “eight-fold test-time augmentation” with a background exception. As the reporting check notes, the available text cannot establish the effect of those choices.'
+  action: 'Give the runner-up denominator and limit the 38.1% gain to these configurations. Tabulate versions, initialization, input scale, z anisotropy, training and stopping, augmentation, validation budgets and selected settings for Penumbria and both competitors per dataset, including Cellpose-SAM 3D reconstruction and StarDist-3D probability and suppression thresholds. For a method comparison, test sensitivity to comparable searches on the same Mouse Skull folds and report both means.'
+  merges: [SW-5, SK-1, FP-3]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Compare the recorded configurations only.
+  - Repeat the comparison with matched validation searches.
+  cost: reanalysis
+- id: PR-5
+  section: Abstract, Figure 2 and Platy-CBG results
+  category: Claims and evidence
+  severity: info
+  stage: now
+  summary: The four comparisons mix Cellpose-SAM training regimes.
+  quote: "We therefore report Cellpose-SAM zero-shot performance."
+  detail: 'All three referees and the integrity check note this exception. Results explains the failure and says “We replicated this failure on multiple machines.” Selecting a stronger baseline could reduce the lead, but changing machines cannot isolate a release effect.'
+  action: 'Name the zero-shot Platy-CBG exception in the Abstract, Introduction and Table 2. Identify the mode per mean, which data triggered selection, both same-fold outcomes and false positives by configuration and machine. Limit the explanation to this fine-tuning recipe unless a matched version comparison holds stacks, normalization and folds fixed.'
+  merges: [SW-6, SW-7, SK-7, FP-4]
+  triage: substance
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+- id: PR-6
+  section: Abstract, Introduction, Results and Discussion
+  category: Claims and evidence
+  severity: major
+  stage: now
+  summary: Two comparator pipelines cannot establish the field-wide ranking.
+  quote: "achieves state-of-the-art accuracy across morphologically distinct cell populations"
+  detail: 'All three referees agree with the integrity check. Results names two approaches and reports a tie, while Methods already identifies closer distance-regression work. The supplied literature has no scores directly comparable on these splits.'
+  action: 'Name Mouse Skull, Parhyale, Platy-CBG and zebrafish, Cellpose-SAM and StarDist-3D, training regimes and averaging rule. Explain in the Introduction what the Zernike filter and routing add to watershed regression. A wider ranking needs justified coverage and matched runs with a flexible 3D method such as EmbedSeg (https://doi.org/10.1016/j.media.2022.102523) and a close approach such as Scherr and colleagues’ (https://doi.org/10.1101/2021.06.26.450019).'
+  merges: [SW-8, SK-6, FP-2]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Limit the claim to the two tested alternatives.
+  - Benchmark representative additional methods on identical splits.
+  cost: reanalysis
+- id: PR-7
+  section: Abstract, Evaluation and Discussion
+  category: Claims and evidence
+  severity: major
+  stage: now
+  summary: Strict overlap does not establish accuracy for membrane or protein measurements.
+  quote: "quantifying membrane dynamics or protein localization"
+  detail: 'All three referees and the integrity check distinguish the Discussion’s “IoU ≥ 0.6” from local displacement. Three dataset names specify nuclei, and Data availability does not define the zebrafish contour. A mask can retain high overlap despite local surface errors.'
+  action: 'Name the labelled compartment for each set, report retention of detections at strict volumetric IoU and describe downstream uses as prospective. Demonstrating suitability needs matched surface distances in physical units at the relevant boundary and agreement on the intended measurement against a reference.'
+  merges: [SW-23, SK-19, FP-1]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Present downstream measurements as prospective uses.
+  - Validate surfaces and downstream measurements against reference labels.
+  cost: new-data
+- id: PR-8
+  section: Abstract, Adaptive Optical Preprocessing and Discussion
+  category: Claims and evidence
+  severity: major
+  stage: now
+  summary: Better segmentation does not identify a corrected optical aberration.
+  quote: "a learnable correction for optical aberrations"
+  detail: 'All three referees agree with the integrity check. The Discussion cites an ablation whose endpoint is segmentation. The supplied abstracts describe pupil-plane modelling in Deep-blur (https://doi.org/10.1017/s2633903x24000096) and induced aberrations in Guo et al. (https://doi.org/10.1038/s41467-024-55267-x), different tests of the physics.'
+  action: 'Describe a learned Zernike phase filter and state the optical hypothesis. To test it, impose known defocus, compare recovery of contrast before segmentation to an unaberrated reference and an identity control under matched training, and count independent cases.'
+  merges: [SW-16, SK-9, FP-7]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Describe a learned input filter.
+  - Measure restoration under controlled optical perturbation.
+  cost: new-data
+- id: PR-9
+  section: Adaptive Optical Preprocessing and Figure 4
+  category: Methods and reproducibility
+  severity: major
+  stage: now
+  summary: The phase equation stops before the encoder input.
+  quote: "the layer applies a learned phase mask Φ to the Fourier-transformed input volume"
+  detail: 'All three referees note that Methods supplies the indices and preserves DC but omits the inverse and conversion to real data. Equal shifts of +π/3 on both members of a conjugate pair can halve a cosine if only its real part survives. This illustrates why the choice matters, without assuming this implementation.'
+  action: 'Specify the normalized functions for indices 3, 4 and 12, sampled frequency coordinates and support, conjugate handling in the mask and dropout, probability p and its rationale, inverse transform and real-output rule. One versioned forward pass with a test vector suffices. The reference check also distinguishes fixed from adaptive dropout.'
+  merges: [SW-14, SK-10, FP-8]
+  triage: substance
+  route: fixable-in-text
+  placement: methods
+  cost: text
+- id: PR-10
+  section: Materials and Methods, watershed and inference
+  category: Methods and reproducibility
+  severity: major
+  stage: now
+  summary: Two readings of the watershed rule produce different seeds.
+  quote: "we threshold the output of morphological reconstruction with the cell prominence"
+  detail: 'Referee 1 finds a distinction beyond the missing settings in the reporting check. Methods gives the marker and mask but also mentions “h-dome-derived seeds”. For [0,5,4,3,4,5,0] with h = 2, thresholding the reconstruction at ≥2 yields one connected seed, and thresholding the residual yields two.'
+  action: 'Give pseudocode covering both modes, smoothing, reconstruction, threshold inequality, plateau handling, 3D connectivity, seed labelling and cell confidence. Specify the simple alternative, Optuna objective, threshold weights, sampler, seeds, ranges and rationale on the −5 to +20 scale, separate tuning if any and selected values per fold and dataset.'
+  merges: [SW-11, SW-12]
+  triage: substance
+  route: fixable-in-text
+  placement: methods
+  cost: text
+- id: PR-11
+  section: Scaled Grid GeoCaps Layer, Figure 5 and Abstract
+  category: Methods and reproducibility
+  severity: major
+  stage: now
+  summary: Routing features together does not guarantee agreement at every detection.
+  quote: "A detection is only confident if evidence remains consistent across multiple scales simultaneously."
+  detail: 'Referees 1 and 2 note the distinction between the Figure 5 description “fused in a linear layer” and a necessary condition on confidence. Methods puts hints in “20% of training” but leaves their timing and the other encoder path unclear.'
+  action: 'Describe the adaptation of Sabour and colleagues’ routing as encouraging agreement. Define agreement and confidence. Give scale, stride, dilation, alignment, routing weights, iterations and fusion, the hint schedule, reason for 20% and inference behavior. To retain “only”, show the enforcing operation across all paths. Perturbing one scale could test dependence alone.'
+  merges: [SW-17, SK-14]
+  triage: substance
+  route: fixable-in-text
+  placement: methods
+  cost: text
+- id: PR-12
+  section: Scaled Grid GeoCaps Layer and Discussion
+  category: Claims and evidence
+  severity: major
+  stage: now
+  summary: The 15% result changes routing and label hints together.
+  quote: "in combination with this regularization, led to a 15% performance increase"
+  detail: 'All three referees echo the integrity check. Methods names Mouse Skull and a “noise margin of 0.5%” elsewhere but supplies neither the endpoint nor split counts. A better aggregate score cannot identify fewer splits in cells that exceed a crop.'
+  action: 'Move the joint SGG observation to Results as exploratory, giving both values, units, folds, repeats and the noise estimate. For separate effects compare the same Zernike model with direct fusion, routing and routing plus hints, matching hints where applicable and disabling them at test. Count reference objects split by size relative to crop or receptive field and by elongation under identical tiling, fusion and watershed.'
+  merges: [SW-18, SK-13, SW-19, SK-15, FP-9]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Report the combined modification as exploratory.
+  - Separate routing from hints and measure size-specific splitting.
+  cost: reanalysis
+- id: PR-13
+  section: Data preprocessing and Data availability
+  category: Methods and reproducibility
+  severity: major
+  stage: now
+  summary: The zebrafish labels need an inclusion and boundary rule.
+  quote: "our own dataset of seven labeled image cubes from zebrafish neurons"
+  detail: 'Referees 1 and 3 echo the reporting check. The authors describe dense packing and low signal, yet the reader cannot tell whether an unmatched dim object is an error or an unlabelled instance.'
+  action: 'Document the target, annotators and review, use of neighbouring planes, touching nuclei, dim objects, border rules, exclusions and counts. Explain uncertainty and partial coverage in training and scoring. Restrict conclusions to exhaustively assessed regions where necessary.'
+  merges: [SW-10, FP-11]
+  triage: substance
+  route: fixable-in-text
+  placement: methods
+  cost: text
+- id: PR-14
+  section: Data preprocessing and Training and Inference
+  category: Methods and reproducibility
+  severity: info
+  stage: now
+  summary: The training target depends on when labels change grids.
+  quote: "7 for Parhyale and 5 for Platy-CBG"
+  detail: 'Referees 1 and 3 find that Data preprocessing gives z factors and Inference gives the return interpolation. Computing distances on the native grid and then resampling can change the target relative to computing them after resampling.'
+  action: 'Trace a native plane through scaling and back. Give voxel spacing, alignment, label interpolation, order of per-instance distance calculation, rescaling and cropping, edge mapping and the reason for the foreground and background scales, including any validation selection.'
+  merges: [SW-26, FP-13]
+  triage: substance
+  route: fixable-in-text
+  placement: methods
+  cost: text
+- id: PR-15
+  section: Evaluation, Results and Table 2
+  category: Numbers and statistics
+  severity: info
+  stage: now
+  summary: The high-to-low ratio can improve when loose detections worsen.
+  quote: "H/L indicates consistency over all IoU-thresholds"
+  detail: 'Referee 1 and the integrity check note that Evaluation uses 0.6–0.9 and 0.1–0.4, omitting 0.5. For equal band sizes, holding the high mean at 0.40 and lowering the low mean from 0.80 to 0.50 raises the ratio from 0.50 to 0.80.'
+  action: 'Call H/L relative retention. State why these bands were chosen, show both absolute means and check nearby cutoffs or rely on the full curves.'
+  merges: [SW-22]
+  triage: substance
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+- id: PR-16
+  section: Adaptive Optical Preprocessing and Table 3
+  category: Claims and evidence
+  severity: info
+  stage: now
+  summary: The phase ablation leaves the effects of dropout and mode selection open.
+  quote: "ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale"
+  detail: 'Referees 1 and 2 find that Methods gives “vanilla U-vixLSTM” and exempts Mouse Skull from the stability observation. Table 3’s caption leaves open the control settings and the statistic for variation across folds.'
+  action: 'Report the exploratory change for the whole configuration in Results and specify relative percent or absolute points. To isolate phase learning, identify the mode-selection data and compare with zero phase, holding dropout, normalization and folds fixed. Give paired scores by dataset, fits, seeds and the stability statistic.'
+  merges: [SW-15, SK-11]
+  triage: substance
+  route: author-required
+  decision: true
+  options:
+  - Report the phase-layer package as tested.
+  - Isolate learned phase in a matched ablation.
+  cost: reanalysis
+- id: PR-17
+  section: Core Architecture and Discussion
+  category: Claims and evidence
+  severity: info
+  stage: now
+  summary: The benchmark cannot separate normalization and backbone effects.
+  quote: "We observe that FRN significantly reduces false positives"
+  detail: 'Referees 1 and 2 agree with the integrity and reference checks. Methods motivates FRN with a batch size of one and cites prior architecture work. Neither that constraint nor the external results give matched in-house comparisons.'
+  action: 'Separate the rationale for Singh and Krishnan’s FRN from Dutta and colleagues’ backbone in adjacent paragraphs. To retain comparative language, give false positives at matched recall and training stability under the same memory limit, varying normalization alone. Compare vanilla U-Net (Unet in the draft) and SegFormer3D with matched targets, sampling, postprocessing, folds and repeats.'
+  merges: [SW-20, SK-16, SW-21, SK-17]
+  triage: substance
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+- id: PR-18
+  section: Discussion, Cellpose and StarDist-3D
+  category: Claims and evidence
+  severity: info
+  stage: now
+  summary: The threshold curves cannot identify which sampling choices caused the losses.
+  quote: "requires downsampling the image by a factor of 4"
+  detail: 'All three referees agree with the integrity check. A coarse output grid can coexist with full-resolution input, and even a very elongated ellipsoid remains star-convex. Finite angular sampling can lose detail despite a valid common centre.'
+  action: 'Describe both mechanisms as hypotheses. Document input spacing, prediction grid per axis, patch size, 97 parameters and memory constraint. A causal account needs matched StarDist-3D resolution changes or orientation-specific Cellpose errors with varied axial information. Reserve failure of star-convexity for masks lacking a point from which every other point is visible inside the mask.'
+  merges: [SW-27, SK-18, FP-5, FP-6]
+  triage: substance
+  route: fixable-in-text
+  placement: limitations
+  cost: text
+- id: PR-19
+  section: Abstract and Training and Inference
+  category: Claims and evidence
+  severity: info
+  stage: now
+  summary: Hardware names and an iteration cap cannot establish training time.
+  quote: "can be easily and quickly trained"
+  detail: 'Referees 1 and 2 find “up to 120,000 iterations” and A100s and an RTX 4090 in Training. Neither the checkpoint time nor the work of tuning the zebrafish run follows from these details.'
+  action: 'Describe the setup in place of speed and ease, or give a worked command, manual steps, timed runs, hardware, elapsed time to the chosen checkpoint, peak memory and separate validation search time.'
+  merges: [SW-25, SK-22]
+  triage: substance
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+- id: PR-20
+  section: Abstract and Materials and Methods
+  category: Writing and clarity
+  severity: info
+  stage: writing
+  summary: The Abstract leaves the GPU variant easy to confuse with the main pipeline.
+  quote: "permitting end-to-end GPU inference"
+  detail: 'Referees 1 and 2 and the integrity check find that Methods explicitly calls simple thresholding “an auxiliary result”. Readers of the Abstract could still attribute the main numbers to it.'
+  action: 'Move that qualification beside GPU inference and label the seed rule for each result. Give paired scores, tuning procedure and run counts if claiming parity.'
+  merges: [SW-24, SK-21]
+  triage: misread-risk
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+- id: PR-21
+  section: Data availability, Abstract and Data preprocessing
+  category: Numbers and statistics
+  severity: major
+  stage: now
+  summary: Six annotated images may or may not account for seven benchmark cubes.
+  quote: "6 annotated images of confocal h2bgcamp neurons in zebrafish."
+  detail: 'All three referees found the mismatch recorded by the integrity and reporting checks. Data preprocessing says “seven labeled image cubes” with 1,543 neurons. Several cubes could come from one source, but no list establishes the relationship or lets another lab locate the masks.'
+  action: 'Reconcile counts or name the released subset. Supply the archive identifier, version, access conditions and a manifest linking each fish, stack, cube, image and mask to counts, exclusions, split and reproducible comparisons. State whether related crops cross folds.'
+  merges: [SW-9, SK-20, FP-10]
+  triage: substance
+  route: fixable-in-text
+  placement: with-claim
+  owner: manuscript-integrity-check
+  cost: text
+- id: PR-22
+  section: Parhyale results and Adaptive Optical Preprocessing
+  category: References
+  severity: info
+  stage: writing
+  summary: Two priority claims need historical evidence.
+  quote: "the first method to match StarDist-3D on Parhyale"
+  detail: 'Referee 2 and the reference check found “To our knowledge” before both this claim and “the first instance of using a learnable Zernike phase mask”. Those qualifications leave the comparison set undefined.'
+  action: 'Give the observed 0.443 Parhyale tie with StarDist-3D and different threshold profiles. Describe the restricted learned input mask and distinguish it from established Zernike polynomials, Canterakis’s 3D moments and Khan and colleagues’ spectral dropout. Priority needs a bounded comparison with earlier evaluations and imaging methods. The panel assigns less urgency because the tool’s utility stands without a first claim.'
+  merges: [SK-8, SK-12]
+  triage: misread-risk
+  route: fixable-in-text
+  placement: with-claim
+  owner: manuscript-reference-check
+  cost: text
+- id: PR-23
+  section: Code availability and Training and Inference
+  category: Reporting and availability
+  severity: info
+  stage: final
+  summary: The code link leaves the evaluated version unidentified.
+  quote: "Our method is implemented in Python using PyTorch."
+  detail: 'Referee 1 and the reporting check found a repository link in Code availability. The text alone cannot identify the benchmark state or command. The reporting check handles the release record.'
+  action: 'When the code is final, archive the tested commit and dependency versions with runnable configurations per dataset. Include initialization, seeds, crop frequencies, validation interval and stopping, plus an example from volume and labels through checkpoint selection to scores.'
+  merges: [SW-13]
+  triage: substance
+  route: fixable-in-text
+  placement: supplement
+  hand_to: manuscript-reporting-check
+  cost: text
+not_checked:
+- {check: 'Tables, figure panels and supplement', why: 'Only captions and a supplementary link were supplied.', leaves_open: 'Numerical rows, plotted errors, baseline settings and seed ablations may answer some concerns.'}
+- {check: 'Implementation and data', why: 'No local code, benchmark files or run logs were available to the panel, and external repositories were outside scope.', leaves_open: 'Actual partitions, numerical reproduction, annotation coverage and measured resource use remain unverified.'}
+- {check: 'Live venue instructions and a reviewer form', why: 'Blind review used dated plugin notes only.', leaves_open: 'The current category rules, licence compatibility and recommendation wording need confirmation.'}
+- {check: 'Exhaustive priority and full texts', why: 'The check was limited to cited identifiers and supplied abstracts, including a bounded topic search.', leaves_open: 'Historical priority and the merits of untested methods remain open.'}

@@ -1,0 +1,15 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1016/j.compbiomed.2019.04.006",
+  "title": "Learn to segment single cells with deep distance estimator and deep cell detector",
+  "authors": [
+    "Wang",
+    "Taft",
+    "Chen",
+    "Zhang",
+    "Wallace",
+    "Xu",
+    "Watkins",
+    "Xing"
+  ],
+  "abstract": ""
+}

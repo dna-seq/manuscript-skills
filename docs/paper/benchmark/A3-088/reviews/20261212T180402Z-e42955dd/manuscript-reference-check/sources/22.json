@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1109/WACV45572.2020.9093435",
+  "title": "Star-convex Polyhedra for 3D Object Detection and Segmentation in Microscopy",
+  "authors": [
+    "Weigert",
+    "Schmidt",
+    "Haase",
+    "Sugawara",
+    "Myers"
+  ],
+  "abstract": ""
+}

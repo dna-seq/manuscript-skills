@@ -1,0 +1,11 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1007/978-3-030-00934-2_30",
+  "title": "Cell Detection with Star-Convex Polygons",
+  "authors": [
+    "Schmidt",
+    "Weigert",
+    "Broaddus",
+    "Myers"
+  ],
+  "abstract": ""
+}

@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1007/978-3-031-72111-3_54",
+  "title": "SegMamba: Long-Range Sequential Modeling Mamba for 3D Medical Image Segmentation",
+  "authors": [
+    "Xing",
+    "Ye",
+    "Yang",
+    "Liu",
+    "Zhu"
+  ],
+  "abstract": ""
+}

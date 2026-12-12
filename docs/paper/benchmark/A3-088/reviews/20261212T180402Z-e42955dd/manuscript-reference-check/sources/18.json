@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1007/978-3-030-58539-6_13",
+  "title": "The Semantic Mutex Watershed for Efficient Bottom-Up Semantic Instance Segmentation",
+  "authors": [
+    "Wolf",
+    "Li",
+    "Pape",
+    "Bailoni",
+    "Kreshuk",
+    "Hamprecht"
+  ],
+  "abstract": ""
+}

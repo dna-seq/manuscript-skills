@@ -1,0 +1,103 @@
+Cited DOI and Crossref search filter active
+Blind scope excluded host export.arxiv.org
+api.crossref.org /works/10.1038/s41592-020-01018-x 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.12913/22998624/172771 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1148/ryai.220080 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.3390/make4010002 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/cvpr.2014.81 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/iccv.2015.169 429
+api.crossref.org /works/10.1109/iccv.2015.169 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/iccv.2017.324 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1016/j.procs.2022.01.135 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1007/978-3-030-58523-5_38 200
+Blind scope excluded host www.ebi.ac.uk
+Blind scope excluded host export.arxiv.org
+api.crossref.org /works/10.1109/cvpr42600.2020.01221 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1016/j.media.2022.102523 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/cvpr.2019.00904 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1007/978-3-030-32778-1_9 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/isbi.2019.8759242 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1016/j.compbiomed.2019.04.006 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1007/978-3-030-58539-6_13 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.7554/elife.57613 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1101/2021.06.26.450019 200
+Blind scope excluded host api.biorxiv.org
+Blind scope excluded host api.biorxiv.org
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1007/978-3-030-00934-2_30 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/wacv45572.2020.9093435 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/iccv51070.2023.00371 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1101/2025.04.28.651001 200
+Blind scope excluded host api.biorxiv.org
+Blind scope excluded host api.biorxiv.org
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1038/s41592-024-02580-4 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/83.217222 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1201/9781482277234-12 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1007/978-3-319-24574-4_28 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.52202/079017-3417 200
+Blind scope excluded host www.ebi.ac.uk
+Blind scope excluded host export.arxiv.org
+api.crossref.org /works/10.1007/978-3-031-72111-3_54 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1109/cvprw63382.2024.00503 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works 200
+api.crossref.org /works 429
+api.crossref.org /works 200
+api.crossref.org /works 200
+api.crossref.org /works 429
+Blind scope excluded host export.arxiv.org
+api.crossref.org /works 200
+api.crossref.org /works/10.1109/cvpr42600.2020.01125 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1016/s0031-8914(34)80259-5 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works 200
+api.crossref.org /works 429
+api.crossref.org /works 200
+Blind scope excluded host export.arxiv.org
+api.crossref.org /works 200
+api.crossref.org /works/10.7554/elife.19766 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1145/3292500.3330701 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1016/j.neunet.2018.09.009 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.3390/info16060475 200
+Blind scope excluded host www.ebi.ac.uk
+api.crossref.org /works/10.1007/978-3-030-01261-8_1 200
+Blind scope excluded host www.ebi.ac.uk
+Blind scope excluded host export.arxiv.org
+wrote reviews/20261212T180402Z-e42955dd/manuscript-integrity-check/scan.md and, entry by entry, reviews/20261212T180402Z-e42955dd/manuscript-integrity-check/scan.references.md
+6 online lookups did not answer, so the run cannot be called clean (exit code 3):
+  - line 175: doi:10.48550/arxiv.2205.09904 (arXiv did not answer.)
+  - line 186: doi:10.48550/arxiv.2004.01607 (arXiv did not answer.)
+  - line 200: doi:10.48550/arxiv.2406.16993 (arXiv did not answer.)
+  - line 202: doi:10.48550/arxiv.2406.04303 (arXiv did not answer.)
+  - line 215: doi:10.48550/arXiv.1412.6550 (arXiv did not answer.)
+  - line 221: doi:10.48550/arxiv.1607.08022 (arXiv did not answer.)
+Ask again for these only: add --retry-unanswered reviews/20261212T180402Z-e42955dd/manuscript-integrity-check/scan.json (and a new --json).

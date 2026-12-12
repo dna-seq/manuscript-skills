@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1007/978-3-319-24574-4_28",
+  "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+  "authors": [
+    "Ronneberger",
+    "Fischer",
+    "Brox"
+  ],
+  "abstract": ""
+}

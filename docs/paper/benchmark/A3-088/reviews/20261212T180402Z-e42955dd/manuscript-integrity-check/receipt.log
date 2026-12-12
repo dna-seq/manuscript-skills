@@ -1,0 +1,7 @@
+{
+  "findings": "reviews/20261212T180402Z-e42955dd/manuscript-integrity-check/findings.2.json",
+  "from": "findings.json",
+  "answers": 1,
+  "not_answered": [],
+  "check": "uv run --script ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.88.0/skills/manuscript-dashboard/scripts/stage_check.py reviews/20261212T180402Z-e42955dd --skill manuscript-integrity-check --file reviews/20261212T180402Z-e42955dd/manuscript-integrity-check/findings.2.json"
+}

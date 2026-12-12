@@ -1,0 +1,331 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "Numbers and statistics",
+      "section": "Abstract and Data availability",
+      "quote": "6 annotated images of confocal h2bgcamp neurons in zebrafish.",
+      "summary": "The stated release differs by one image from the training description.",
+      "detail": "Data availability gives six. The Abstract says “1,543 zebrafish neurons across seven volumes” and Data preprocessing gives seven cubes and the same count of neurons. If an image equals a cube, the difference is 7 − 6 = 1. No file list explains whether one was withheld or an image produced multiple cubes. The statement also lacks an access route (reporting check).",
+      "action": "Reconcile the units against a manifest giving specimen, image, cube, annotation count, split and release status. Give the location or access process and clarify what the 1,543 labels cover.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The stated release differs by one image from the training description."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Numbers and statistics",
+      "section": "Evaluation on challenging 3D microscopy datasets",
+      "quote": "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives.",
+      "summary": "Different matching rules can change the ranking at low overlap.",
+      "detail": "Evaluation defines a matched-object ratio at one intersection-over-union threshold. At 0.1, two predictions can overlap the same object enough to qualify. The formula does not determine the allowed assignments, the score for an empty image, or whether the reported mean weights images, cells or folds equally. It also differs from an area under a precision–recall curve.",
+      "action": "Give the one-to-one assignment rule actually used, tie handling, threshold grid and averaging order, with a worked example from the scoring code. Define the high-to-low ratio as retention at stricter thresholds and explain the omission of 0.5. A high ratio alone can accompany poor scores in both ranges.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Different matching rules can change the ranking at low overlap."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Numbers and statistics",
+      "section": "Results and Table 2",
+      "quote": "For Mouse Skull, Penumbria achieves an average MaP of 0.732, a 38.1% improvement over Cellpose-SAM, with minimal decline across the 0.1-0.6 IoU range.",
+      "summary": "The reported percentage lead needs its denominator and component scores.",
+      "detail": "Under a relative gain of means the Results imply a Cellpose-SAM score of 0.732 / 1.381 ≈ 0.530, an absolute gap of about 0.202. The printed 0.256 belongs to StarDist-3D. Table 2 calls the lead an “average percentage difference”, which could also mean averaging threshold-specific percentages. Those quantities need not agree.",
+      "action": "Supply Table 2 with all three means, the baseline mode and the formula used for each lead. Include scores by threshold and fold so readers can verify 38.1%, 9.5%, 22% and the high-to-low ratios. The inferred 0.530 should be checked against the actual run.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The reported percentage lead needs its denominator and component scores."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Claims and evidence",
+      "section": "Abstract and Results",
+      "quote": "Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with comparable accuracy on the fourth",
+      "summary": "A change of comparator mode affects the claim of four wins.",
+      "detail": "The Abstract reads as a single protocol. Results says of Platy-CBG, “We therefore report Cellpose-SAM zero-shot performance.” Figure 2 names both modes. Penumbria received 300 postprocessing trials, while the other methods used “their recommended settings”. The supplied text cannot separate method effects from tuning, resizing, model selection or the switch after fine-tuning failed.",
+      "action": "Show both Cellpose-SAM outcomes and the rule that selected the comparator, with matching input channels, scales, versions, validation budgets and test folds. Restrict conclusions to the tested configurations unless matched reruns support a broader comparison.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the comparisons by configuration and keep the failed run visible.",
+        "Use comparable validation budgets for each method and repeat the comparison on untouched test data."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A change of comparator mode affects the claim of four wins."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Claims and evidence",
+      "section": "Abstract and Discussion",
+      "quote": "a general-purpose 3D cell segmentation framework that achieves state-of-the-art accuracy across morphologically distinct cell populations and imaging conditions",
+      "summary": "Four separately trained benchmarks do not establish general superiority.",
+      "detail": "The Abstract goes beyond the Results, which say “we compared it against two established approaches”. The Discussion explicitly says “Penumbria’s effectiveness depends on the availability of training data”. Training on each domain tests adaptability with labels. No transfer result is reported. The “first” claims about Parhyale and the phase layer lack a documented search (reference check).",
+      "action": "State the observed comparisons on these four datasets, the need for local labels and the rounded tie. Reserve broader claims for evidence against relevant alternatives, including a simpler distance-regression model, or a test of transfer where transfer is intended.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Four separately trained benchmarks do not establish general superiority."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Methods and reproducibility",
+      "section": "Training and Inference and Design choices",
+      "quote": "occasionally choosing a random cell during a training pass and relaying an “imprint” of its heatmap label directly to the xLSTM.",
+      "summary": "Test isolation is unclear when training uses label hints and validation guides tuning.",
+      "detail": "Design choices explicitly places the hints in training. Training and Inference does not specify the replacement input at validation or test time, or show that cubes from a common acquisition stay together. The same folds across algorithms are useful for pairing but leave the partition roles unclear (reporting check). There is no demonstration of leakage here.",
+      "action": "Trace a fold through specimen assignment, training-only sampling and hints, checkpoint selection, postprocessing search and final inference. Identify any choices informed by test results and describe those scores as exploratory if necessary.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Test isolation is unclear when training uses label hints and validation guides tuning."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Claims and evidence",
+      "section": "Design choices and Adaptive Optical Preprocessing",
+      "quote": "This layer corrects optical aberrations such as tilt or defocus by applying a phase correction directly in the frequency domain",
+      "summary": "Segmentation gains cannot identify the physical aberration corrected.",
+      "detail": "Design choices names tilt while the Methods list longitudinal shift, defocus and primary spherical aberration. The reported +0.11% to +1.45% changes concern segmentation. A unit phase factor preserves Fourier magnitudes. The text does not show how an image-space filter corresponds to the microscope pupil or recovers lost contrast. A single learned mask need not adapt to different volumes.",
+      "action": "Define mode indexing, coordinates, coefficient sharing, inverse transform and treatment of complex output. For a real output show how conjugate symmetry is enforced or what projection is taken. Distinguish a useful learned filter from demonstrated correction.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Limit the interpretation to the observed segmentation changes under the learned filter.",
+        "Test recovery on known optical perturbations with a matched filter control and report residual errors."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Segmentation gains cannot identify the physical aberration corrected."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Claims and evidence",
+      "section": "Scaled Grid GeoCaps Layer",
+      "quote": "the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset",
+      "summary": "The Mouse Skull gain combines routing and label hints.",
+      "detail": "Scaled Grid GeoCaps Layer reports a joint change after adding the phase layer. It gives no formal table, no denominator for 15% and no estimate behind the 0.5% noise margin. Aggregate overlap cannot demonstrate fewer splits, establish a requirement for agreement at every scale or show how a crop conveys information outside its field of view.",
+      "action": "Report the paired scores, comparison model and uncertainty, specify routing and confidence calculations, and explain the behavior on objects larger than a tile. Attribute the result to the tested combination unless a comparison isolates each component.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Keep the combined observation and describe the proposed mechanism as a hypothesis.",
+        "Compare routing and hints separately on matched folds and measure splits by object size."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The Mouse Skull gain combines routing and label hints."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Claims and evidence",
+      "section": "Abstract and Discussion",
+      "quote": "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.",
+      "summary": "Overlap on labeled nuclei cannot validate membrane or protein measurements.",
+      "detail": "The Abstract extrapolates from object overlap to biological endpoints. Results says “Penumbria maintains performance at stricter overlap requirements”. Whole-volume overlap can stay high despite a local displacement, particularly for a large object. No membrane time series or localization error is reported. Three named benchmarks concern nuclei.",
+      "action": "Describe the applications as prospective. If accurate boundaries remain central, use suitable surface annotations and distances in physical units before making a claim about a specific downstream measurement.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Limit the result to instance overlap and present the biological uses as possibilities.",
+        "Validate boundary displacement and the proposed biological readout against an appropriate reference."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Overlap on labeled nuclei cannot validate membrane or protein measurements."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Claims and evidence",
+      "section": "Core Architecture and Discussion",
+      "quote": "We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence.",
+      "summary": "Architecture explanations exceed the comparisons shown.",
+      "detail": "Core Architecture gives no paired false-positive counts, normalization comparison or significance analysis. The Discussion also attributes StarDist-3D errors to fourfold downsampling and Cellpose performance to axial incoherence. No matched change of resolution or axial error analysis isolates those causes. The Platy observation on several machines bears on repeatability of a failure, not its cause.",
+      "action": "Describe these mechanisms as possible explanations unless controlled contrasts are available. For filter response normalization, give false-positive counts and the comparison conditions before claiming superiority, memory savings or retention of absolute brightness.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Architecture explanations exceed the comparisons shown."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Methods and reproducibility",
+      "section": "Materials and Methods",
+      "quote": "foreground values rescaled between -2.0 and +20.0 per cell and background set at -5.0.",
+      "summary": "Several tuning choices lack values or a traceable rationale.",
+      "detail": "Methods explains the integer upsampling and divisibility rules, but gives no similar basis for the distance scale, percentile clipping, 20% hints, 0.5% noise margin or high and low overlap ranges. The spectral dropout probability stays at “p”. The crop mixture, early stopping rule and search ranges are also unresolved.",
+      "action": "Identify fixed defaults, choices made by hand and values selected on validation data. Include the optimizer settings, trial and iteration limits, tile stride, eight transformations and background cutoff. Report any observed sensitivity of the main ranking.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Several tuning choices lack values or a traceable rationale."
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Claims and evidence",
+      "section": "Abstract and Materials and Methods",
+      "quote": "supporting instance reconstruction without shape priors and permitting end-to-end GPU inference.",
+      "summary": "The accelerated path changes the segmentation rule.",
+      "detail": "The Abstract permits a reading that the headline scores use the fully accelerated path. Methods says “we treat this GPU-optimized pipeline as an auxiliary result” because it replaces morphological reconstruction with thresholding. The supplement needed to size the cost was unavailable. Neither device names nor iteration limits substantiate quick training.",
+      "action": "Identify the path used for each score. Give the reported loss or variation and timing per training run and volume on named hardware if available. Otherwise omit the speed claim. Specify which platforms were actually tried.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The accelerated path changes the segmentation rule."
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Misplaced detail",
+      "section": "Adaptive Optical Preprocessing and Scaled Grid GeoCaps Layer",
+      "quote": "Numerical gains remain robust, ranging from +0.11% in zebrafish neurons to +1.45% in Parhyale.",
+      "summary": "Move the two ablation outcomes from Methods to Results.",
+      "detail": "The reader reaches the end of Results before seeing the phase comparison in Adaptive Optical Preprocessing and the combined 15% result in Scaled Grid GeoCaps Layer. The exception for Mouse Skull matters when interpreting stability.",
+      "action": "Report the magnitudes, units, comparison order and exception together in Results. Keep the designs in Methods with a pointer. Retain the rounded headline in the Introduction only with a pointer to the comparator settings.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Move the two ablation outcomes from Methods to Results."
+        }
+      ]
+    },
+    {
+      "id": "IC-14",
+      "category": "Writing and clarity",
+      "section": "Core Architecture",
+      "quote": "it only allows isotropically shaped image volumes that are divisible by 32",
+      "summary": "The input constraint needs a practical consequence.",
+      "detail": "Core Architecture treats physical voxel spacing and permissible tensor dimensions together. Users cannot tell whether a noncubic stack must be resized or can be padded and tiled. Upsampling also changes the number of voxels processed.",
+      "action": "Distinguish cube geometry, voxel spacing and divisibility per axis. State the cost in memory or extra tiles, how predictions return to native coordinates and how interpolation affects scoring.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The input constraint needs a practical consequence."
+        }
+      ]
+    },
+    {
+      "id": "IC-15",
+      "category": "Journal fit",
+      "section": "Abstract",
+      "quote": "A U-Net-based architecture with xLSTM bottleneck blocks and patch embeddings enables multi-scale feature extraction, long-range modeling of spatial context, and convolutional feature-volume tokenization.",
+      "summary": "The Abstract exceeds the recorded length recommendation.",
+      "detail": "The Abstract contains about 261 words by the scan. The catalogue quotes “The abstract would normally be 150–200 words” from https://reviewer.elifesciences.org/author-guide/editorial-process (15 November 2026). This guidance is unconfirmed for this article type.",
+      "action": "If aiming for 200 words, trim architectural detail first so the tested populations and comparator modes remain clear.",
+      "severity": "info",
+      "stage": "journal",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The Abstract exceeds the recorded length recommendation."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The reported 38% and 38.1% could appear inconsistent",
+      "why": "The latter rounds to the former. On Parhyale both leading means are reported as 0.443, which supports a tie to three decimals. The 0.324 Cellpose score is lower. The four named datasets agree with the dataset count."
+    },
+    {
+      "summary": "The automatic scan interpreted some citation numbers as current quantities",
+      "why": "The bracketed values in Design choices and Core Architecture identify sources. They do not measure a changing resource."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Numerical reproduction",
+      "why": "The supplied file has only captions for Tables 1–3 and Figures 1–5. There are no raw runs, images, masks or supplementary PDF. Fold means, dispersion, relative gains and exact ablations remain unverified."
+    },
+    {
+      "check": "Implementation and package",
+      "why": "No local source tree or manifest was supplied. The external repository is outside this review, so no claimed behavior, default, platform, licence or timing was cleared against code. The source hygiene check found no hidden prompt or secret. Repeat it with all final upload files."
+    },
+    {
+      "check": "Live policy and references",
+      "why": "The blind review excluded live journal pages, prior postings and external full text. Current article rules, checklist, visual requirements and complete reference support remain open. No competing interests statement was visible in the supplied text."
+    }
+  ],
+  "changes": []
+}

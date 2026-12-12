@@ -1,0 +1,67 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.177.1",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "danger-full-access",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-ab6a2zr1/last-message.txt",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=xhigh",
+    "-"
+  ],
+  "started_at": "2026-12-12T18:08:15+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-12T18:09:00+00:00",
+  "seconds": 44.7,
+  "exit_code": 0,
+  "status": "answered",
+  "error": "",
+  "session_id": "01a26b70-fa59-7473-8944-87ea214810e8",
+  "model_requested": "gpt-6.3-astra",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 68692,
+    "cached_input_tokens": 58240,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1480,
+    "reasoning_output_tokens": 623
+  },
+  "model": "codex/gpt-6.3-astra",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "read_isolation": "instruction-only",
+  "write_isolation": "by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "reviews/20261212T180402Z-e42955dd/manuscript-reference-check/skeptic",
+  "brief": "reviews/20261212T180402Z-e42955dd/manuscript-reference-check/briefs/skeptic.md",
+  "workspace_path_in_brief_replaced": 2,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [
+    "skeptic.json"
+  ],
+  "changed_not_returned": [],
+  "deleted_in_copy": []
+}

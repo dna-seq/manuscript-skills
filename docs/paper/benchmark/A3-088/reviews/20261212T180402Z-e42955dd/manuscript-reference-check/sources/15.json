@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1007/978-3-030-32778-1_9",
+  "title": "Towards Annotation-Free Segmentation of Fluorescently Labeled Cell Membranes in Confocal Microscopy Images",
+  "authors": [
+    "Eschweiler",
+    "Klose",
+    "Müller-Fouarge",
+    "Kopaczka",
+    "Stegmaier"
+  ],
+  "abstract": ""
+}

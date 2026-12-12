@@ -1,0 +1,16 @@
+[
+  {
+    "id": "A11",
+    "outcome": "partial",
+    "quote": "To obtain a model that generalizes better we adapted the pretrained transformer backbone of a foundation model (SAM) to the Cellpose framework.",
+    "where": "sources/A11.txt, paragraph 1, sentence 3",
+    "note": "The authors adapted SAM’s pretrained backbone to Cellpose to improve generalization. The text gives neither the scale of pretraining nor a date for the integration."
+  },
+  {
+    "id": "A22",
+    "outcome": "partial",
+    "quote": "In this paper, we extend this idea to allow the training of a student that is deeper and thinner than the teacher, using not only the outputs but also the intermediate representations learned by the teacher as hints to improve the training process and final performance of the student. Because the student intermediate hidden layer will generally be smaller than the teacher's intermediate hidden layer, additional parameters are introduced to map the student hidden layer to the prediction of the teacher hidden layer.",
+    "where": "sources/A22.txt, paragraph 1, sentences 3–4",
+    "note": "The authors propose training a student to predict a teacher’s intermediate representations, which supports the loose analogy. They do not specify that these representations are feature maps, and the individual shape hints for the xLSTM are the manuscript’s own distinction."
+  }
+]

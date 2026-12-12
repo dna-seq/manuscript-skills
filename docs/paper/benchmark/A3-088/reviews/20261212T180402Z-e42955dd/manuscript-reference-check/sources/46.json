@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1016/j.neunet.2018.09.009",
+  "title": "Regularization of deep neural networks with spectral dropout",
+  "authors": [
+    "Khan",
+    "Hayat",
+    "Porikli"
+  ],
+  "abstract": ""
+}

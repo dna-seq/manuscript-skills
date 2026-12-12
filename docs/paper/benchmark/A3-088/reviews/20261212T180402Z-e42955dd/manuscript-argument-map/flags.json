@@ -1,0 +1,360 @@
+{
+  "flags": [
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "R3",
+        "T6"
+      ],
+      "node": "R3",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "R4",
+        "A4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "node": "R4",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "R5",
+        "A5"
+      ],
+      "node": "R5",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "R6",
+        "T10",
+        "T11",
+        "T9"
+      ],
+      "node": "R6",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "R7"
+      ],
+      "node": "R7",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "R9",
+        "T18"
+      ],
+      "node": "R9",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R10",
+        "C8"
+      ],
+      "node": "R10",
+      "why": "Every line of evidence for this root claim passes through C8; if it falls, the claim has none.",
+      "severity": "minor"
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R12",
+        "C11"
+      ],
+      "node": "R12",
+      "why": "Every line of evidence for this root claim passes through C11; if it falls, the claim has none.",
+      "severity": "minor"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "R12",
+        "E11",
+        "E13",
+        "E15",
+        "E16",
+        "E21",
+        "E8"
+      ],
+      "node": "R12",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "major"
+    },
+    {
+      "kind": "unsupported",
+      "nodes": [
+        "R15"
+      ],
+      "node": "R15",
+      "why": "No path of support leads from this root claim to the paper's own evidence.",
+      "severity": "major"
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "C6"
+      ],
+      "node": "C6",
+      "why": "A novelty claim with no citation of the closest prior work under it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "discussion-only",
+      "nodes": [
+        "C9",
+        "E21"
+      ],
+      "node": "C9",
+      "why": "The only evidence for this claim is first stated in the Discussion.",
+      "severity": "minor"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C11",
+        "E11",
+        "E13",
+        "E15",
+        "E16",
+        "E21",
+        "E8"
+      ],
+      "node": "C11",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C12",
+        "T6"
+      ],
+      "node": "C12",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C13",
+        "T6"
+      ],
+      "node": "C13",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C14",
+        "T7",
+        "T8"
+      ],
+      "node": "C14",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C16",
+        "A5"
+      ],
+      "node": "C16",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C18",
+        "T11"
+      ],
+      "node": "C18",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C22",
+        "T14",
+        "T15"
+      ],
+      "node": "C22",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "C24"
+      ],
+      "node": "C24",
+      "why": "A novelty claim with no citation of the closest prior work under it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "general-from-one-system",
+      "nodes": [
+        "C25",
+        "E26",
+        "E27"
+      ],
+      "node": "C25",
+      "why": "A general claim whose evidence comes from one system (mouse skull, parhyale, platy-cbg and zebrafish neurons).",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C27",
+        "T18"
+      ],
+      "node": "C27",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C28",
+        "T19"
+      ],
+      "node": "C28",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C29",
+        "T18",
+        "T19"
+      ],
+      "node": "C29",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C32",
+        "A9",
+        "T20",
+        "T21"
+      ],
+      "node": "C32",
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C33",
+        "E13",
+        "E16"
+      ],
+      "node": "C33",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor"
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C34",
+        "E13",
+        "E16"
+      ],
+      "node": "C34",
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names.",
+      "severity": "minor"
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "E17"
+      ],
+      "node": "E17",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "E18"
+      ],
+      "node": "E18",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "E22"
+      ],
+      "node": "E22",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "E23"
+      ],
+      "node": "E23",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "not-shown",
+      "nodes": [
+        "E24"
+      ],
+      "node": "E24",
+      "why": "The paper reports this measurement but shows no figure, table or number for it.",
+      "severity": "minor"
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C30",
+        "K10"
+      ],
+      "node": "C30",
+      "why": "The paper states this against the claim and does not answer it: K10 (Materials and Methods): \"we do not provide a formal improvement table for this tuning\".",
+      "severity": "minor"
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E3",
+        "E4",
+        "R14"
+      ],
+      "node": "E3",
+      "why": "'zebrafish annotated image volumes' is given as seven volumes (R14, E3) and as 6 volumes (E4), which differ by more than rounding.",
+      "severity": "major"
+    }
+  ]
+}

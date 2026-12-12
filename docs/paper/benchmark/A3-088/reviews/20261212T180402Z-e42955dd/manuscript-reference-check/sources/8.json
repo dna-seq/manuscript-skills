@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1109/iccv.2017.324",
+  "title": "Focal Loss for Dense Object Detection",
+  "authors": [
+    "Lin",
+    "Goyal",
+    "Girshick",
+    "He",
+    "Dollar"
+  ],
+  "abstract": ""
+}

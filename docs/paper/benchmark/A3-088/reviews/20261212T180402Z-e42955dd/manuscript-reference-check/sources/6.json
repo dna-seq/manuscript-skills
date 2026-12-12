@@ -1,0 +1,11 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1109/cvpr.2014.81",
+  "title": "Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation",
+  "authors": [
+    "Girshick",
+    "Donahue",
+    "Darrell",
+    "Malik"
+  ],
+  "abstract": ""
+}

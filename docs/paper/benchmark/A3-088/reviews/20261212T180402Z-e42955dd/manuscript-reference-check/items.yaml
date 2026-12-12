@@ -1,0 +1,51 @@
+findings:
+- id: RF-1
+  section: Results and Adaptive Optical Preprocessing
+  category: References
+  severity: major
+  stage: now
+  summary: The two priority claims have no documented search.
+  quote: "To our knowledge, this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline"
+  detail: 'Adaptive Optical Preprocessing asserts priority for a whole class of architectures. Results also calls this “the first method to match StarDist-3D on Parhyale”. Neither section defines the search or the qualifying comparison. A tie at one reported precision cannot establish historical precedence.'
+  action: 'Describe the particular combination and the observed tie. To retain either first, give the databases, dates, terms and criteria used to compare earlier work.'
+- id: RF-2
+  section: Discussion
+  category: References
+  severity: minor
+  stage: now
+  summary: Global context has support, but its effect on false positives remains open.
+  quote: "placing xLSTM blocks at the bottleneck enables the model to capture the global context needed to filter out false positives effectively [[28]]."
+  detail: 'In the Discussion, the source only partly supports this explanation. The abstract at https://doi.org/10.48550/arxiv.2406.16993 describes “the temporal and global relationships within the patches extracted from the CNN feature maps”. This does not isolate a change in false detections here.'
+  action: 'Limit the citation to context modeling and identify the error counts behind the proposed effect, or label it as a hypothesis.'
+- id: RF-3
+  section: Adaptive Optical Preprocessing
+  category: References
+  severity: minor
+  stage: now
+  summary: The cited adaptive dropout method differs from the stated fixed rule.
+  quote: "The DC component is always preserved to maintain stable global intensity scales, following established regularization techniques [[46], [47]]."
+  detail: 'In Adaptive Optical Preprocessing the claim has partial support for the general idea. The abstract at https://doi.org/10.3390/info16060475 describes a method that “dynamically adjusts dropout rates based on the spectral characteristics of network gradients.” It does not settle whether the zero frequency is always retained. The other source yielded no abstract.'
+  action: 'Specify which steps are adaptations and cite the exact passage for any inherited rule.'
+- id: RF-4
+  section: Introduction
+  category: References
+  severity: minor
+  stage: now
+  summary: The Cellpose source supports the adaptation more directly than its scale.
+  quote: "Recently, CellPose has integrated SAM [[23], [24], [25]] to leverage large-scale pretraining."
+  detail: 'In the Introduction, the abstract at https://doi.org/10.1101/2025.04.28.651001 says “we adapted the pretrained transformer backbone of a foundation model (SAM) to the Cellpose framework.” That partly supports the sentence. It gives no training scale. The microscopy tool in reference 25 is a separate application.'
+  action: 'Use reference 24 for the adaptation and document scale separately if it matters.'
+- id: RF-5
+  section: Design choices for Penumbria
+  category: References
+  severity: minor
+  stage: now
+  summary: A teacher’s hidden representation and a cell label provide different hints.
+  quote: "loosely similar to teacher-student feature map distillation proposed by [[43]], except it provides individual shape hints."
+  detail: 'Design choices already marks the similarity as loose. The abstract at https://doi.org/10.48550/arXiv.1412.6550 supports the analogy in part, describing “intermediate representations learned by the teacher as hints”. It does not specify the feature maps or the direct label input used here.'
+  action: 'Keep the analogy limited to intermediate supervision and give the training label procedure its own description.'
+not_checked:
+- check: Full source support
+  why: 'Only the cited identifiers, Crossref searches and their registry abstracts were in scope. Of 42 DOI records, 13 supplied abstracts. For 38 sentences no available passage settled the technical details, including earlier Cellpose behavior, baseline settings and the normalization comparison.'
+- check: Complete identifier and notice coverage
+  why: 'Crossref carried no adverse notice on 36 cited records. Six arXiv DOIs resolved separately through DataCite. Seven entries lacked identifiers (34–37 and 40–42), and their Crossref search results did not establish the exact cited versions. Notice coverage is incomplete for these 13 entries. Secondary databases and full texts were outside the blind review.'

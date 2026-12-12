@@ -1,0 +1,139 @@
+{
+  "path": "paper.md",
+  "sha256": "b15ea836dfb85acb41d646ac8d7eb03e636cb96c5859bc935d6d790b53684ff9",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 69,
+      "excerpt": "…en as overlap requirements become more stringent (IoU ≥ 0.6). This makes the tool versatile for both simple c…",
+      "message": "A design constant with no stated reason: “IoU ≥ 0.6”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Discussion",
+      "quote": "[...] a higher accuracy even as overlap requirements become more stringent (IoU ≥ 0.6). This makes the tool versatile for both simple counting tasks and more [...]",
+      "quote_span": [
+        76,
+        85
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 85,
+      "excerpt": "…ed between -2.0 and +20.0 per cell and background set at -5.0. We use mean-squared error loss between predictio…",
+      "message": "A design constant with no stated reason: “set at -5.0”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Materials and Methods",
+      "quote": "[...] values rescaled between -2.0 and +20.0 per cell and background set at -5.0. We use mean-squared error loss between predictions and targets. [...]",
+      "quote_span": [
+        69,
+        80
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 123,
+      "excerpt": "…ts for all other datasets remained within a noise margin of 0.5%.",
+      "message": "A design constant with no stated reason: “margin of 0.5”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Materials and Methods, Scaled Grid GeoCaps Layer",
+      "quote": "[...] this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%.",
+      "quote_span": [
+        150,
+        163
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 131,
+      "excerpt": "…train the network using the SGD optimizer with a learning rate of 1e-4 and a momentum of 0.9. We explicitly hold out the same folds for valida…",
+      "message": "A design constant with no stated reason: “learning rate of 1e-4”, “momentum of 0.9”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Materials and Methods, Training and Inference",
+      "quote": "We train the network using the SGD optimizer with a learning rate of 1e-4 and a momentum of 0.9. We explicitly hold out the same folds for validation and [...]",
+      "quote_span": [
+        52,
+        95
+      ],
+      "stage": "writing"
+    }
+  ],
+  "checks": {
+    "ledger": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "constant": {
+      "assessed": 5,
+      "consistent": 1,
+      "candidates": 4,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "named-sample": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [],
+  "ledger": {}
+}

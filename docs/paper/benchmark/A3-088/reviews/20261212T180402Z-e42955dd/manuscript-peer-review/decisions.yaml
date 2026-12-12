@@ -1,0 +1,865 @@
+groups: {}
+findings:
+  SW-1:
+    verdict: confirmed
+    triage: substance
+    concern: No split manifest identifies the dataset and annotation versions, included and excluded volumes, parent acquisitions
+      or partition assignments and counts per run. It remains unclear how related crops were separated and which data informed
+      early stopping and architecture selection.
+    change_my_mind: Supply versions and a specimen-to-fold manifest for all runs, with exclusions, counts, crop separation
+      and data used for design and stopping. If test data informed selection, limit inference or use untouched groups.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The authors specify common validation and test folds, three runs on different folds
+      and use of validation images for postprocessing. This identifies the data used in one selection step. Answering text:
+      “We explicitly hold out the same folds for validation and testing for Penumbria and the methods we benchmark against.
+      Each algorithm is run 3 times on different folds for each dataset. We use a batch size of one to ensure consistency
+      across datasets and mitigate out-of-memory errors. Training proceeds for up to 120,000 iterations with early stopping,
+      and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations.” (Training
+      and Inference, folds and optimization (line 131)). Open part: No split manifest identifies the dataset and annotation
+      versions, included and excluded volumes, parent acquisitions or partition assignments and counts per run. It remains
+      unclear how related crops were separated and which data informed early stopping and architecture selection.'
+  SW-2:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The score formula starts from counts, and the watershed description ends with predicted instances.
+      No evaluator or assignment rule covers competing matches, threshold equality, ties or ignored, partial and unmatched
+      objects. The defender looked in: Figure 2 legend (line 37); Results, Evaluation, folds and metrics (line 45); Table
+      2 caption (line 51); Discussion, performance and applications (line 69); Materials and Methods, heatmap targets and
+      padding (line 85); Materials and Methods, watershed optimization (line 89); Figure 3 legend (line 105); Training and
+      Inference, folds and optimization (line 131); Training and Inference, tiling, resampling and hardware (line 133); Code
+      availability (line 151); Additional files, Supplementary file 1 link (line 169); figures/index.md, Figures 2 and 3.'
+  SW-3:
+    verdict: confirmed
+    triage: substance
+    concern: Reproducing the Mouse Skull lead requires the IoU grid, the choice between pooling counts and averaging image
+      scores, fold weights and zero-denominator rules. The text does not specify when the authors selected the runner-up or
+      whether they averaged percentage differences or compared the two means.
+    change_my_mind: Work from per-image counts to the two Mouse Skull means and relative lead, specifying thresholds, pooling
+      order, fold weights, ties, runner-up selection and empty denominators.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The evaluation paragraph specifies the score, threshold range and averaging of MaPs
+      for the dataset lead. A value near 0.530 for Cellpose-SAM is conditional on computing a relative difference of means.
+      Answering text: “Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds
+      between 0.1 and 0.9, and the standard deviation was calculated for each threshold across all images. MaP is calculated
+      by dividing the number of true positives by the sum of true positives, false positives, and false negatives. Moreover,
+      we calculated the percentage-wise lead of the best-performing method on each dataset by averaging MaP values across
+      all IoU thresholds.” (Results, Evaluation, folds and metrics (line 45)). Open part: Reproducing the Mouse Skull lead
+      requires the IoU grid, the choice between pooling counts and averaging image scores, fold weights and zero-denominator
+      rules. The text does not specify when the authors selected the runner-up or whether they averaged percentage differences
+      or compared the two means.'
+  SW-4:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The three runs use different folds, and the legend identifies variation across images. The supplied
+      text lacks the curves, image or fold scores, paired differences and within-fold fit counts needed to assess sensitivity
+      to splits, individual images or seeds. The defender looked in: Figure 2 legend (line 37); Results, Evaluation, folds
+      and metrics (line 45); Results, Consistent performance gains across datasets and IoU thresholds (line 47); Results,
+      comparators and Mouse Skull (line 49); Table 2 caption (line 51); Results, Parhyale (line 53); Results, Platy-CBG and
+      zebrafish (line 55); Discussion, performance and applications (line 69); Training and Inference, folds and optimization
+      (line 131); Additional files, Supplementary file 1 link (line 169); figures/index.md, Figure 2 legend.'
+  SW-5:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The authors describe shared validation and test folds, plus a zero-shot exception for Platy-CBG. The
+      linked settings are unavailable here, leaving baseline versions, initialization, scales, stopping rules, inference options
+      and use of validation data for tuning unspecified. The defender looked in: Figure 2 legend (line 37); Results, Evaluation,
+      folds and metrics (line 45); Results, comparators and Mouse Skull (line 49); Table 2 caption (line 51); Results, Platy-CBG
+      and zebrafish (line 55); Discussion, Cellpose (line 71); Discussion, StarDist-3D (line 73); Materials and Methods, watershed
+      optimization (line 89); Materials and Methods, Data preprocessing (line 95); Training and Inference, folds and optimization
+      (line 131); Training and Inference, tiling, resampling and hardware (line 133); Additional files, Supplementary file
+      1 link (line 169); Reference 22 (line 194); Reference 24 (line 196); figures/index.md, Figure 2 legend.'
+  SW-6:
+    verdict: downgraded
+    triage: substance
+    concern: The Abstract and Table 2 caption omit the Platy-CBG switch. The manuscript gives no common rule for choosing
+      the Cellpose-SAM mode and does not identify which data guided the decision, map every mean to a mode or supply paired
+      Platy-CBG results.
+    change_my_mind: Label the mode behind each mean in the Abstract and Table 2, state the selection rule and data and report
+      both Platy-CBG results on the same splits.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Results identify the reported Platy-CBG mode and describe the failure that prompted
+      the switch. The legend names both series without supplying their numerical values. Answering text: “Cellpose-SAM produced
+      much lower results here when finetuned, with the model latching onto background texture and generating many false positives
+      across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the
+      SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version
+      on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.” (Results,
+      Platy-CBG and zebrafish (line 55)). Open part: The Abstract and Table 2 caption omit the Platy-CBG switch. The manuscript
+      gives no common rule for choosing the Cellpose-SAM mode and does not identify which data guided the decision, map every
+      mean to a mode or supply paired Platy-CBG results. The second reading also flags AM-24, node E17, “Cellpose-SAM produced
+      much lower results here when finetuned, with the model latching onto background texture and generating many false positives
+      across multiple configurations.”. The switch is explicit in the dataset paragraph. Only the summary, rule for mode selection
+      and missing paired outcomes are at issue.'
+  SW-7:
+    verdict: downgraded
+    triage: substance
+    verdict_evidence: 'The Acknowledgements mention CellPose reruns on unspecified datasets, and the named GPUs describe Penumbria
+      training. The paper does not connect machines to Platy-CBG fits, checkpoints, folds, seeds, configurations or false-positive
+      outcomes, and the release explanation remains tentative. The defender looked in: Figure 2 legend (line 37); Results,
+      Evaluation, folds and metrics (line 45); Results, comparators and Mouse Skull (line 49); Results, Platy-CBG and zebrafish
+      (line 55); Training and Inference, folds and optimization (line 131); Training and Inference, tiling, resampling and
+      hardware (line 133); Acknowledgements (line 145); Additional files, Supplementary file 1 link (line 169); Reference
+      12 (line 184); figures/index.md, Figure 2 legend. The second reading also flags AM-24, node E17, “Cellpose-SAM produced
+      much lower results here when finetuned, with the model latching onto background texture and generating many false positives
+      across multiple configurations.”. Results calls the cause apparent. Limit the concern to what replication establishes,
+      without reading a definitive causal assertion into the text.'
+    concern: The multiple-machine observation is not linked to specific runs or false-positive counts. It cannot isolate a
+      release effect from configuration changes, even though the paper phrases that explanation tentatively.
+  SW-8:
+    verdict: confirmed
+    triage: substance
+    concern: The state-of-the-art claim lacks a rationale for the choice of comparators and an evaluation of a competitive
+      3D distance-regression and watershed method on the same splits.
+    change_my_mind: Restrict leadership to the four tests against two named pipelines, or justify coverage and run a matched
+      competitive 3D distance-regression and watershed comparison such as reference 20.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Abstract also gives a narrower comparison, and the Results name the four datasets.
+      The authors identify Scherr and colleagues as a close 3D alternative and describe their watershed approach. Answering
+      text: “Across four diverse 3D datasets selected to probe the limits of existing methods, Penumbria outperforms Cellpose-SAM
+      on all four and StarDist-3D on three, with comparable accuracy on the fourth, achieving up to a 38% improvement in mean
+      average precision over the second-best method.” (Abstract (line 5)). Open part: The state-of-the-art claim lacks a rationale
+      for the choice of comparators and an evaluation of a competitive 3D distance-regression and watershed method on the
+      same splits.'
+  SW-9:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The seven-volume and seven-cube descriptions agree on 1,543 neurons, while Data availability lists
+      six images. There is no data archive identifier, version, access statement or manifest linking acquisitions, masks,
+      counts and benchmark roles. The defender looked in: Abstract (line 5); Results, Evaluation on challenging 3D microscopy
+      datasets (line 41); Table 1 caption (line 43); Results, Platy-CBG and zebrafish (line 55); Materials and Methods, Data
+      preprocessing (line 95); Training and Inference, folds and optimization (line 131); Data availability (line 141); Code
+      availability (line 151); Additional files, Supplementary file 1 link (line 169). The second reading also flags AM-27,
+      node E3, “we incorporate our own dataset of seven labeled image cubes from zebrafish neurons”.'
+  SW-10:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The hand-labeling statement and h2bgcamp description do not specify which contour annotators traced.
+      No protocol describes coverage, inclusion and separation rules, truncated or uncertain objects, quality review, exclusion
+      counts or scoring masks. The defender looked in: Abstract (line 5); Results, Evaluation on challenging 3D microscopy
+      datasets (line 41); Table 1 caption (line 43); Results, Evaluation, folds and metrics (line 45); Results, Platy-CBG
+      and zebrafish (line 55); Materials and Methods, heatmap targets and padding (line 85); Materials and Methods, crop sampling
+      and validation (line 87); Materials and Methods, Data preprocessing (line 95); Figure 3 legend (line 105); Data availability
+      (line 141); Author Contributions (line 155); Additional files, Supplementary file 1 link (line 169); figures/index.md,
+      Figure 3 legend.'
+  SW-11:
+    verdict: confirmed
+    triage: substance
+    concern: For the primary watershed seeds, it remains unclear whether the implementation thresholds the reconstruction,
+      the original heatmap minus the reconstruction or a maxima mask. The 3D connectivity, comparison operator, handling of
+      plateaus and connected seed labeling are unspecified.
+    change_my_mind: Give the exact thresholded array and inequality, connectivity, plateaus and seed labelling with a two-peak
+      example.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The text defines the marker and mask, describes thresholding the reconstruction output
+      and separately identifies simple thresholding as an alternative. It also calls the primary seeds h-dome-derived. Answering
+      text: “Cell prominence defines the minimum value required for a cell to survive morphological reconstruction, which
+      involves repeatedly dilating a marker image (created by subtracting the prominence value from the original image) while
+      constrained by the original image as a mask. This pixel-connectivity-based process eliminates background variations
+      smaller than the prominence threshold while preserving image peaks, since we threshold the output of morphological reconstruction
+      with the cell prominence. Optional Gaussian smoothing may be applied before this step to improve heatmap cohesion. Then,
+      watershed flooding [[27]] is applied to the inverted heatmap using h-dome-derived seeds and the background threshold
+      to control label propagation.” (Materials and Methods, watershed optimization (line 89)). Open part: For the primary
+      watershed seeds, it remains unclear whether the implementation thresholds the reconstruction, the original heatmap minus
+      the reconstruction or a maxima mask. The 3D connectivity, comparison operator, handling of plateaus and connected seed
+      labeling are unspecified.'
+  SW-12:
+    verdict: confirmed
+    triage: substance
+    concern: The Optuna description omits the cell statistic compared to c, objective and weights, search ranges and their
+      rationale, sampler, seeds and selected settings per dataset and fold. It is unclear whether each seeding mode had its
+      own search.
+    change_my_mind: Define cell confidence, objective and weights, ranges and reasons, sampler and seeds, and give selected
+      values by fold, dataset and seeding mode, identifying any shared search.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The authors distinguish an alternative seed rule and specify validation tuning after
+      training. Listing simple thresholding among the five parameters leaves the organization of the search ambiguous. Answering
+      text: “While morphological reconstruction is our primary choice due to its superior performance consistency across datasets,
+      the h-dome transform can be substituted by simple thresholding for seed detection.” (Materials and Methods, alternative
+      seeding and GPU inference (line 91)). Open part: The Optuna description omits the cell statistic compared to c, objective
+      and weights, search ranges and their rationale, sampler, seeds and selected settings per dataset and fold. It is unclear
+      whether each seeding mode had its own search.'
+  SW-13:
+    verdict: downgraded
+    triage: substance
+    concern: No archived revision, dependency versions or runnable dataset configurations tie the Penumbria code to the benchmark.
+      Crop frequencies, initialization and sampling seeds, the validation interval, stopping and checkpoint rules and a worked
+      reproduction remain unspecified.
+    change_my_mind: Freeze the evaluated revision, dependencies and configurations, including crop frequencies, initialization,
+      seeds, validation interval and checkpoint rules, with a runnable worked example.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The paper identifies the crop types, the search for unusual patches before training
+      and the validation sampling rule. It also reports the optimizer and iteration ceiling. Answering text: “To address this,
+      we designed a dynamic crop sampling scheme that alternates between object-centered crops, random image locations, unusually
+      bright background patches, and unusually dark foreground patches, enhancing generalizability and improving foreground-background
+      separation. Unusually bright background patches are identified before training by locating local maxima in the background
+      within a neighborhood of an image crop size, and vice versa for the idiosyncratic foreground patches. For validation,
+      however, we retain object-centered crops to compute the loss, as this approach is efficient and performs reliably in
+      practice, without requiring full-image inference.” (Materials and Methods, crop sampling and validation (line 87)).
+      Open part: No archived revision, dependency versions or runnable dataset configurations tie the Penumbria code to the
+      benchmark. Crop frequencies, initialization and sampling seeds, the validation interval, stopping and checkpoint rules
+      and a worked reproduction remain unspecified. The authors describe the workflow. Packaging a runnable snapshot is a
+      final step, with no established defect in the repository.'
+  SW-14:
+    verdict: confirmed
+    triage: substance
+    concern: Reproducing the Zernike layer still requires the normalized basis on the frequency grid, its support, conjugate-pair
+      rules for masking and dropout, the value and selection of p, and the inverse transform and real-output rule.
+    change_my_mind: Define the three sampled functions, frequency support, conjugate treatment, dropout probability and selection,
+      inverse transform and real-output rule.
+    narrowed: true
+    verdict_evidence: 'Partly answered: Methods identifies a decomposition on the unit ball and labels the three modes. The
+      dropout rule explicitly protects the DC component, leaving the handling of other conjugate frequencies open. Answering
+      text: “We regularize the frequency response via Uniform Spectral Dropout. During training, we randomly mask individual
+      frequency components with probability p. The DC component is always preserved to maintain stable global intensity scales,
+      following established regularization techniques [[46], [47]].” (Adaptive Optical Preprocessing, Uniform Spectral Dropout
+      (line 111)). Open part: Reproducing the Zernike layer still requires the normalized basis on the frequency grid, its
+      support, conjugate-pair rules for masking and dropout, the value and selection of p, and the inverse transform and real-output
+      rule.'
+  SW-15:
+    verdict: downgraded
+    triage: substance
+    concern: The Zernike ablation leaves dropout, normalization and tuning controls, mode-selection data, the percentage convention
+      and the stability statistic unspecified. Paired fold results and repeat counts are missing for the reported gains and
+      change in variability.
+    change_my_mind: Identify mode selection and controls for dropout and normalization, percentage units, fold stability statistic
+      and paired results including repeat counts, or limit the inference to the tested preprocessing package.
+    narrowed: true
+    verdict_evidence: 'Partly answered: Table 3 defines the averaged endpoint, and the preceding paragraph identifies vanilla
+      U-vixLSTM as the reference and Mouse Skull as an exception. Only the table caption is available. Answering text: “Evaluation
+      of stability and performance of the Zernike phase layer with moments j∈{3,4,12} compared to the baseline architecture.
+      The average MaP boost is calculated over all IoU thresholds (0.1 - 0.9).” (Table 3 caption (line 115)). Open part: The
+      Zernike ablation leaves dropout, normalization and tuning controls, mode-selection data, the percentage convention and
+      the stability statistic unspecified. Paired fold results and repeat counts are missing for the reported gains and change
+      in variability. The comparison is named and Mouse Skull excepted. This is a secondary question about isolating a small
+      numerical effect.'
+  SW-16:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Figure 4 legend describes applying coefficients in two dimensions. The manuscript reports no measured
+      recovery of known aberrations against reference volumes, no restoration endpoint and no count of independent recovery
+      tests. The defender looked in: Abstract (line 5); Results, Design choices, optical preprocessing (line 29); Discussion,
+      optical correction (line 61); Discussion, mode selection (line 63); Materials and Methods, Adaptive Optical Preprocessing
+      (line 99); Adaptive Optical Preprocessing, Fourier expression (line 101); Adaptive Optical Preprocessing, phase mask
+      and modes (line 103); Figure 4 legend (line 107); Adaptive Optical Preprocessing, Uniform Spectral Dropout (line 111);
+      Adaptive Optical Preprocessing, sequential ablations (line 113); Table 3 caption (line 115); figures/index.md, Figure
+      4 legend.'
+  SW-17:
+    verdict: confirmed
+    triage: substance
+    concern: The SGG description omits exact grids and alignment, stride and dilation values, routing weights and iterations,
+      how and when hints enter the features, why 20% was chosen and how inference handles hints. No stated operation prevents
+      a confident detection when scales disagree.
+    change_my_mind: Specify grids, strides, alignment, dilation, routing weights, iterations, fusion, hint timing, reason
+      for 20% and inference behavior. Identify what enforces agreement or describe the intent.
+    narrowed: true
+    verdict_evidence: 'Partly answered: Figure 5 gives the direction of routing and the final projection and fusion steps.
+      The authors describe sending a random cell’s heatmap imprint to the xLSTM in Results and specify a shallow MLP during
+      20% of training in Methods. Answering text: “Routers iteratively weave small-scale information into coarser visual features.
+      Subsequently, feature maps are projected to the lowest resolution and fused in a linear layer.” (Figure 5 legend (line
+      109)). Open part: The SGG description omits exact grids and alignment, stride and dilation values, routing weights and
+      iterations, how and when hints enter the features, why 20% was chosen and how inference handles hints. No stated operation
+      prevents a confident detection when scales disagree. The second reading also flags AM-6, node R9, “a Scaled Geocaps
+      Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence between them
+      such that a detection is only confident where concordance holds across scales simultaneously”.'
+  SW-18:
+    verdict: confirmed
+    triage: substance
+    concern: The reported 15% Mouse Skull gain for SGG with hints lacks a fully specified control, metric, percentage convention
+      and paired scores by dataset, fold and fit. The authors give no basis for treating changes within 0.5% on other datasets
+      as noise.
+    change_my_mind: Give the exact control, endpoint, units, paired scores, folds and repeats underpinning 15% and the 0.5%
+      margin, separating hints from routing or limiting the result to the joint change.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The sequential ablation description places SGG on a backbone that includes Zernike.
+      Table 3 defines the endpoint for the Zernike comparison, and the authors do not explicitly extend the benchmark’s three-run
+      protocol to SGG tuning. Answering text: “Note that the ablation was carried out against vanilla U-vixLSTM, while the
+      SGG layer was ablated with the inclusion of the Zernike layer. This reflects how we developed these modifications in
+      turn.” (Adaptive Optical Preprocessing, sequential ablations (line 113)). Open part: The reported 15% Mouse Skull gain
+      for SGG with hints lacks a fully specified control, metric, percentage convention and paired scores by dataset, fold
+      and fit. The authors give no basis for treating changes within 0.5% on other datasets as noise. The second reading also
+      flags AM-26, node C30, “Further ablation experiments demonstrated that this layer is particularly important for preserving
+      coherent shapes of large objects beyond the network’s effective receptive field”.'
+  SW-19:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The authors specify Mouse Skull crop dimensions and explain how they blend overlapping predictions.
+      They give no split definition, size cutoff or paired count by extent linking the aggregate change to fewer splits beyond
+      a crop or receptive field. The defender looked in: Results, comparators and Mouse Skull (line 49); Discussion, routing
+      and large objects (line 65); Materials and Methods, Data preprocessing (line 95); Figure 3 legend (line 105); Adaptive
+      Optical Preprocessing, sequential ablations (line 113); Materials and Methods, Scaled Grid GeoCaps Layer (line 119);
+      Scaled Grid GeoCaps Layer, sampling and crop size (line 121); Scaled Grid GeoCaps Layer, regularization and tuning (line
+      123); Training and Inference, tiling, resampling and hardware (line 133); Additional files, Supplementary file 1 link
+      (line 169); figures/index.md, Figure 3 legend. The second reading also flags AM-26, node C30, “Further ablation experiments
+      demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s
+      effective receptive field”.'
+  SW-20:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The paper explains the batch-size constraint and also credits the recurrent bottleneck with reducing
+      false positives. No matched normalization runs give false-positive counts, an operating point, folds or repeats to substantiate
+      the claimed reduction or necessity. The defender looked in: Results, Design choices, backbone (line 25); Results, Design
+      choices, normalization (line 27); Results, comparators and Mouse Skull (line 49); Discussion, distance regression and
+      bottleneck (line 59); Discussion, FRN (line 67); Materials and Methods, crop sampling and validation (line 87); Materials
+      and Methods, watershed optimization (line 89); Adaptive Optical Preprocessing, sequential ablations (line 113); Table
+      3 caption (line 115); Materials and Methods, Core Architecture (line 127); Training and Inference, folds and optimization
+      (line 131); Additional files, Supplementary file 1 link (line 169); References 37–38 and 48–49 (lines 209–210 and 220–221).
+      The second reading also flags AM-18, node C18, “the network generates patch embeddings with various convolutional kernel
+      sizes, followed by visionLSTM blocks to enhance the architecture’s global perception, thereby reducing false positives”.'
+  SW-21:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The manuscript motivates the use of global context, but its named ablation control already includes
+      VisionLSTM. The supplied results give no configurations, folds, repeats or scores for the claimed in-house comparisons
+      with plain U-Net or Segformer3d. The defender looked in: Results, Design choices, backbone (line 25); Results, comparators
+      and Mouse Skull (line 49); Table 2 caption (line 51); Discussion, distance regression and bottleneck (line 59); Adaptive
+      Optical Preprocessing, sequential ablations (line 113); Table 3 caption (line 115); Materials and Methods, Core Architecture
+      (line 127); Training and Inference, folds and optimization (line 131); Additional files, Supplementary file 1 link (line
+      169); Reference 28 (line 200); Reference 33 (line 205). The second reading also flags AM-18, node C18, “the network
+      generates patch embeddings with various convolutional kernel sizes, followed by visionLSTM blocks to enhance the architecture’s
+      global perception, thereby reducing false positives”. The second reading also flags AM-25, node E23, “our own experiments
+      confirm that it consistently yields a measurable improvement across datasets”. RF-2 supports context modelling, leaving
+      error reduction to be tested.'
+  SW-22:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The authors define H/L as the sum for 0.6–0.9 divided by the sum for 0.1–0.4. They give no rationale
+      for the bands, absolute band totals or cutoff sensitivity analysis and do not address how a fall in the lower-band scores
+      alone can raise H/L. The defender looked in: Figure 2 legend (line 37); Results, Evaluation, folds and metrics (line
+      45); Results, comparators and Mouse Skull (line 49); Table 2 caption (line 51); Results, Parhyale (line 53); Results,
+      Platy-CBG and zebrafish (line 55); Discussion, performance and applications (line 69); figures/index.md, Figure 2 legend.'
+  SW-23:
+    verdict: confirmed
+    triage: substance
+    concern: The benchmark reports no local errors in physical units against relevant membrane contours and no comparison
+      with reference measurements of membrane dynamics or protein localization. The proposed applications remain unvalidated.
+    change_my_mind: State that strict overlaps motivate prospective applications. Retaining performance claims needs matched
+      surface distances in physical units and measurements of the intended downstream quantities.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The authors do describe retention at stricter overlap thresholds, including the comparison
+      on Platy-CBG. The metric still combines detection counts with a volumetric overlap cutoff. Answering text: “For the
+      Platy-CBG dataset, Penumbria and StarDist-3D show similar trends across lower IoU thresholds. Still, Penumbria maintains
+      higher scores at stringent overlap requirements, resulting in an average mAP gain of 9.5%.” (Results, Platy-CBG and
+      zebrafish (line 55)). Open part: The benchmark reports no local errors in physical units against relevant membrane contours
+      and no comparison with reference measurements of membrane dynamics or protein localization. The proposed applications
+      remain unvalidated. The second reading also flags AM-9, node R12, “Penumbria’s strong boundary accuracy further supports
+      downstream analyses such as quantifying membrane dynamics or protein localization.”.'
+  SW-24:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The Abstract does not specify the seed substitution that permits GPU inference. The supplied results do not link
+      scores to variants or give the paired accuracy changes, tuning procedures and run counts for the two seeding methods.
+    change_my_mind: Qualify GPU inference as the auxiliary mode, identify the mode behind the scores and show paired results
+      with tuning and runs if asserting comparable accuracy.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The authors call threshold seeding auxiliary, acknowledge performance fluctuations
+      and point to a supplementary comparison. The available text contains only the link to that file. Answering text: “While
+      morphological reconstruction is our primary choice due to its superior performance consistency across datasets, the
+      h-dome transform can be substituted by simple thresholding for seed detection. This substitution enables a fully end-to-end,
+      GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation.
+      However, because simple thresholding introduces minor performance fluctuations between different datasets, we treat
+      this GPU-optimized pipeline as an auxiliary result; a comprehensive ablation study comparing performance with and without
+      morphological reconstruction is provided in the Supplementary Material.” (Materials and Methods, alternative seeding
+      and GPU inference (line 91)). Open part: The Abstract does not specify the seed substitution that permits GPU inference.
+      The supplied results do not link scores to variants or give the paired accuracy changes, tuning procedures and run counts
+      for the two seeding methods. Methods makes the auxiliary path explicit. Bring that qualification forward and identify
+      the scored mode.'
+  SW-25:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The manuscript names the A100 and RTX 4090, mixed precision and a zebrafish crop size. It gives no
+      timed zebrafish run, peak memory measurement or account of which validation and tuning stages ran on the desktop. The
+      defender looked in: Abstract (line 5); Materials and Methods, watershed optimization (line 89); Materials and Methods,
+      Data preprocessing (line 95); Materials and Methods, Core Architecture (line 127); Training and Inference, folds and
+      optimization (line 131); Training and Inference, tiling, resampling and hardware (line 133); Data availability (line
+      141); Code availability (line 151); Additional files, Supplementary file 1 link (line 169). The second reading also
+      flags AM-10, node R15, “on which Penumbria can be easily and quickly trained”.'
+  SW-26:
+    verdict: downgraded
+    triage: substance
+    verdict_evidence: 'Methods gives the target levels, reflective padding and exclusion of padded pixels from the loss. It
+      leaves open how resampling, distance computation, intensity mapping and cropping are ordered, which label grid, spacing,
+      interpolation and edge alignment are used, and why those levels were chosen. The defender looked in: Materials and Methods,
+      heatmap targets and padding (line 85); Materials and Methods, crop sampling and validation (line 87); Materials and
+      Methods, watershed optimization (line 89); Materials and Methods, Data preprocessing (line 95); Materials and Methods,
+      Core Architecture (line 127); Training and Inference, tiling, resampling and hardware (line 133). The scaling factors
+      and return interpolation are present. The missing label grid details concern reproduction. No observed label corruption
+      follows.'
+  SW-27:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Discussion says the image is downsampled, but the supplied text gives no StarDist-3D input spacing,
+      axis-specific prediction grid or memory limit for these runs. No experiment varies resolution alone to test the proposed
+      cause of the strict-IoU decline. The defender looked in: Introduction, proposal-free methods (line 13); Results, comparators
+      and Mouse Skull (line 49); Table 2 caption (line 51); Results, Parhyale (line 53); Results, Platy-CBG and zebrafish
+      (line 55); Discussion, StarDist-3D (line 73); Materials and Methods, Data preprocessing (line 95); Training and Inference,
+      folds and optimization (line 131); Training and Inference, tiling, resampling and hardware (line 133); Additional files,
+      Supplementary file 1 link (line 169). The second reading also flags AM-22, node C33, “This loss of resolution explains
+      why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key.”.'
+  SK-1:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Mouse Skull paragraph identifies Cellpose-SAM as the comparator, and the paper specifies common
+      folds. The supplied text omits the runner-up mean, precise denominator and baseline validation searches, augmentation
+      and operating points needed to assess the contribution of tuning and averaging. The defender looked in: Abstract (line
+      5); Results, Evaluation, folds and metrics (line 45); Results, comparators and Mouse Skull (line 49); Table 2 caption
+      (line 51); Discussion, Cellpose (line 71); Discussion, StarDist-3D (line 73); Materials and Methods, watershed optimization
+      (line 89); Materials and Methods, Data preprocessing (line 95); Training and Inference, folds and optimization (line
+      131); Training and Inference, tiling, resampling and hardware (line 133); Additional files, Supplementary file 1 link
+      (line 169).'
+  SK-2:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The sampling paragraph distinguishes training crops from object-centered validation crops. The unit
+      assigned to a fold, timing of cropping and parent volume IDs are missing, so the reader cannot tell whether regions
+      recur across partitions. The defender looked in: Results, Evaluation on challenging 3D microscopy datasets (line 41);
+      Table 1 caption (line 43); Results, Evaluation, folds and metrics (line 45); Results, Platy-CBG and zebrafish (line
+      55); Materials and Methods, heatmap targets and padding (line 85); Materials and Methods, crop sampling and validation
+      (line 87); Materials and Methods, Data preprocessing (line 95); Training and Inference, folds and optimization (line
+      131); Training and Inference, tiling, resampling and hardware (line 133); Data availability (line 141); Additional files,
+      Supplementary file 1 link (line 169).'
+  SK-3:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The authors describe developing the modules in sequence, with Zernike present in the SGG comparison.
+      They assign Optuna tuning to validation images but never identify the data used to choose the modes or tune SGG, or
+      when they fixed the design. The defender looked in: Results, Evaluation, folds and metrics (line 45); Materials and
+      Methods, watershed optimization (line 89); Adaptive Optical Preprocessing, phase mask and modes (line 103); Adaptive
+      Optical Preprocessing, sequential ablations (line 113); Table 3 caption (line 115); Scaled Grid GeoCaps Layer, regularization
+      and tuning (line 123); Training and Inference, folds and optimization (line 131); Additional files, Supplementary file
+      1 link (line 169).'
+  SK-4:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The common score formula leaves the construction of its counts unspecified. The supplied material identifies
+      no shared matching routine or rule for a merged mask, competing matches or equality at the cutoff. The defender looked
+      in: Figure 2 legend (line 37); Results, Evaluation, folds and metrics (line 45); Results, comparators and Mouse Skull
+      (line 49); Table 2 caption (line 51); Results, Parhyale (line 53); Materials and Methods, watershed optimization (line
+      89); Training and Inference, folds and optimization (line 131); Code availability (line 151); Additional files, Supplementary
+      file 1 link (line 169); figures/index.md, Figure 2 legend.'
+  SK-5:
+    verdict: downgraded
+    triage: substance
+    concern: The consistency of Penumbria’s advantage across splits remains unquantified. The manuscript lacks paired overall
+      and high-IoU differences by fold, test volume counts and weights for combining images and folds.
+    change_my_mind: Quantify consistency with paired overall and strict fold differences, sample sizes and weighting, or limit
+      the ranking to observed averages and a tie at the precision given.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Parhyale paragraph explicitly reports the tie at the displayed precision and describes
+      the threshold crossover. The methods share folds, and the plotted spread is across images. Answering text: “On Parhyale,
+      Penumbria ties StarDist-3D at a mean mAP of 0.443, with complementary profiles: StarDist-3D leads at lower IoU thresholds
+      while Penumbria maintains performance at stricter overlap requirements, which require pixel-accurate boundaries to retain
+      detections.” (Results, Parhyale (line 53)). Open part: The consistency of Penumbria’s advantage across splits remains
+      unquantified. The manuscript lacks paired overall and high-IoU differences by fold, test volume counts and weights for
+      combining images and folds. Results gives the crossover and the tie. The open question concerns variation over folds
+      and precision of comparisons.'
+  SK-6:
+    verdict: confirmed
+    triage: substance
+    concern: The Abstract makes a broader ranking than the two tested competitors support. The Introduction omits the modules’
+      roles, and the Results do not fully specify the training mode and calculation behind each relative gain.
+    change_my_mind: Scope the ranking, explain the two additions in the Introduction and put training modes and averaging
+      together with the relative gain. Broader claims need representative matched tests.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Introduction limits its direct comparison to two named competitors and four datasets.
+      The Abstract and Results describe the filter and routing contributions, and Results disclose the Platy-CBG exception.
+      Answering text: “Across four diverse 3D datasets, each difficult enough to avoid saturation yet capable of exposing
+      specific contextual weaknesses, we consistently outperform Cellpose-SAM and match or exceed StarDist-3D, achieving up
+      to a 38% gain in mean average precision while training entirely from scratch.” (Introduction, closing comparison (line
+      17)). Open part: The Abstract makes a broader ranking than the two tested competitors support. The Introduction omits
+      the modules’ roles, and the Results do not fully specify the training mode and calculation behind each relative gain.'
+  SK-7:
+    verdict: downgraded
+    triage: substance
+    concern: The Abstract and Introduction omit the Platy-CBG exception. The four-dataset comparison lacks a mode label for
+      each Cellpose-SAM mean, a common selection rule and the two Platy-CBG means needed to quantify the switch.
+    change_my_mind: Mark the Platy-CBG exception beside the summary claims and give the mode per mean, both results and the
+      selection rule.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Results identify the Platy-CBG exception and give the authors’ reason for switching.
+      The text describes fine-tuning as worse but gives no size for that difference. Answering text: “Cellpose-SAM produced
+      much lower results here when finetuned, with the model latching onto background texture and generating many false positives
+      across multiple configurations. We replicated this failure on multiple machines. The behavior appears connected to the
+      SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier Cellpose version
+      on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.” (Results,
+      Platy-CBG and zebrafish (line 55)). Open part: The Abstract and Introduction omit the Platy-CBG exception. The four-dataset
+      comparison lacks a mode label for each Cellpose-SAM mean, a common selection rule and the two Platy-CBG means needed
+      to quantify the switch. The second reading also flags AM-24, node E17, “Cellpose-SAM produced much lower results here
+      when finetuned, with the model latching onto background texture and generating many false positives across multiple
+      configurations.”. Results reports the exception. Clarify the summarized comparison and how the mode was selected.'
+  SK-8:
+    verdict: confirmed
+    triage: misread-risk
+    verdict_evidence: 'The authors qualify priority with “To our knowledge” and report equal means of 0.443 with different
+      threshold profiles. No comparison of prior Parhyale annotations, splits and metrics establishes historical priority.
+      The defender looked in: Introduction, proposal-free methods (line 13); Introduction, closing comparison (line 17); Results,
+      Evaluation on challenging 3D microscopy datasets (line 41); Results, Evaluation, folds and metrics (line 45); Results,
+      comparators and Mouse Skull (line 49); Table 2 caption (line 51); Results, Parhyale (line 53); Additional files, Supplementary
+      file 1 link (line 169); Reference 12 (line 184); Reference 22 (line 194); Reference 44 (line 216). The second reading
+      also flags AM-11, node C6, “To our knowledge, this is the first method to match StarDist-3D on Parhyale”. RF-1 identifies
+      both unbounded priority claims. No supplied source settles priority, and this is not evidence that an earlier identical
+      result exists.'
+  SK-9:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'Figure 4 illustrates coefficient effects on a synthetic cell, and Table 3 describes segmentation MaP.
+      Neither provides a known distortion, an undistorted reference or a recovery measurement before segmentation to test
+      the physical correction claim. The defender looked in: Abstract (line 5); Results, Design choices, optical preprocessing
+      (line 29); Discussion, optical correction (line 61); Materials and Methods, Adaptive Optical Preprocessing (line 99);
+      Adaptive Optical Preprocessing, Fourier expression (line 101); Adaptive Optical Preprocessing, phase mask and modes
+      (line 103); Figure 4 legend (line 107); Adaptive Optical Preprocessing, sequential ablations (line 113); Table 3 caption
+      (line 115); figures/index.md, Figure 4 legend.'
+  SK-10:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The paper names the modes, describes a decomposition on the unit ball and says dropout preserves DC.
+      It gives no sampled grid functions, treatment of conjugate pairs, inverse transform or conversion to the real tensor
+      used by the encoder. The defender looked in: Results, Design choices, optical preprocessing (line 29); Figure 1 legend
+      (line 35); Discussion, mode selection (line 63); Materials and Methods, Adaptive Optical Preprocessing (line 99); Adaptive
+      Optical Preprocessing, Fourier expression (line 101); Adaptive Optical Preprocessing, phase mask and modes (line 103);
+      Figure 4 legend (line 107); Adaptive Optical Preprocessing, Uniform Spectral Dropout (line 111); Materials and Methods,
+      Core Architecture (line 127); Code availability (line 151); Additional files, Supplementary file 1 link (line 169);
+      figures/index.md, Figures 1 and 4.'
+  SK-11:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'Figure 1 places spectral dropout inside the phase layer, but the authors never say whether the vanilla
+      U-vixLSTM control used the same dropout and normalization. The supplied text gives no matched zero-phase comparison,
+      paired fold changes or percentage convention to isolate the learned phase. The defender looked in: Figure 1 legend (line
+      35); Discussion, optical correction (line 61); Discussion, mode selection (line 63); Adaptive Optical Preprocessing,
+      phase mask and modes (line 103); Adaptive Optical Preprocessing, Uniform Spectral Dropout (line 111); Adaptive Optical
+      Preprocessing, sequential ablations (line 113); Table 3 caption (line 115); Materials and Methods, Core Architecture
+      (line 127); Training and Inference, folds and optimization (line 131); Additional files, Supplementary file 1 link (line
+      169); figures/index.md, Figure 1 legend.'
+  SK-12:
+    verdict: confirmed
+    triage: misread-risk
+    verdict_evidence: 'The authors credit the mathematical ingredients and qualify priority with the phrase “To our knowledge”
+      in Methods. The segmentation ablation evaluates utility, and no comparison with earlier learned imaging pipelines establishes
+      priority for modular use. The defender looked in: Results, Design choices, normalization (line 27); Results, Design
+      choices, optical preprocessing (line 29); Materials and Methods, Adaptive Optical Preprocessing (line 99); Adaptive
+      Optical Preprocessing, Fourier expression (line 101); Adaptive Optical Preprocessing, phase mask and modes (line 103);
+      Figure 4 legend (line 107); Adaptive Optical Preprocessing, Uniform Spectral Dropout (line 111); Adaptive Optical Preprocessing,
+      sequential ablations (line 113); Table 3 caption (line 115); References 39–41 and 46–47 (lines 211–213 and 218–219);
+      figures/index.md, Figure 4 legend. The second reading also flags AM-19, node C24, “To our knowledge, this is the first
+      instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline”. RF-1 identifies
+      both unbounded priority claims. No supplied source settles priority, and this is not evidence that an earlier identical
+      result exists.'
+  SK-13:
+    verdict: confirmed
+    triage: substance
+    concern: The Mouse Skull comparison lacks a metric, absolute scores and an exact control. The authors do not isolate routing
+      by comparing it against direct fusion of the same features with the same hint schedule, or state how they handled hints
+      at inference.
+    change_my_mind: Report the metric, absolute scores and exact control. To isolate routing compare direct fusion on the
+      same features and hint schedule, specifying inference without hints, or state the joint observation.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The authors explicitly attribute the numerical change to the combination and describe
+      label hints as a training intervention. The Discussion goes further in crediting the layer with shape preservation.
+      Answering text: “By providing sparse shape hints via a shallow MLP to random cells during 20% of training, we leverage
+      the spatially anchored nature of the SGG layer to enforce bottleneck consistency. While we do not provide a formal improvement
+      table for this tuning, we found that the SGG layer, in combination with this regularization, led to a 15% performance
+      increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%.” (Scaled
+      Grid GeoCaps Layer, regularization and tuning (line 123)). Open part: The Mouse Skull comparison lacks a metric, absolute
+      scores and an exact control. The authors do not isolate routing by comparing it against direct fusion of the same features
+      with the same hint schedule, or state how they handled hints at inference. The second reading also flags AM-26, node
+      C30, “Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes
+      of large objects beyond the network’s effective receptive field”.'
+  SK-14:
+    verdict: confirmed
+    triage: substance
+    concern: The SGG description lacks a definition of agreement and a rule by which disagreement prevents a confident detection
+      despite the parallel encoder and skip paths.
+    change_my_mind: Define agreement and the condition through which disagreement blocks confidence along every path, or present
+      agreement as a design aim. Perturbing one scale could test dependence.
+    narrowed: true
+    verdict_evidence: 'Partly answered: Figure 5 describes agreement as an aim of routing and gives the fusion sequence. The
+      final confidence threshold in Methods has no stated link to agreement. Answering text: “Taking inspiration from Capsule
+      Networks, this layer seeks to find agreements not between part-whole relationships within an object, but different spatial
+      scales represented by different sampling frequencies, here illustrated with the point density per module. Routers iteratively
+      weave small-scale information into coarser visual features. Subsequently, feature maps are projected to the lowest resolution
+      and fused in a linear layer.” (Figure 5 legend (line 109)). Open part: The SGG description lacks a definition of agreement
+      and a rule by which disagreement prevents a confident detection despite the parallel encoder and skip paths. The second
+      reading also flags AM-6, node R9, “a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple
+      spatial scales, routing evidence between them such that a detection is only confident where concordance holds across
+      scales simultaneously”.'
+  SK-15:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The authors describe overlapping tiles, distance-weighted blending and a joint SGG and hint result.
+      They provide no per-object split comparison under fixed tiling and seeding, stratified by size or elongation, to distinguish
+      the proposed effect from other changes in detection. The defender looked in: Results, Design choices, seed detection
+      (line 23); Figure 1 legend (line 35); Results, comparators and Mouse Skull (line 49); Discussion, routing and large
+      objects (line 65); Materials and Methods, Data preprocessing (line 95); Figure 3 legend (line 105); Adaptive Optical
+      Preprocessing, sequential ablations (line 113); Materials and Methods, Scaled Grid GeoCaps Layer (line 119); Scaled
+      Grid GeoCaps Layer, sampling and crop size (line 121); Scaled Grid GeoCaps Layer, regularization and tuning (line 123);
+      Training and Inference, tiling, resampling and hardware (line 133); Additional files, Supplementary file 1 link (line
+      169); figures/index.md, Figure 3 legend. The second reading also flags AM-26, node C30, “Further ablation experiments
+      demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s
+      effective receptive field”.'
+  SK-16:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The authors cite Singh and Krishnan and explain why they chose FRN for batches of one. No comparison
+      varying only normalization reports false positives at matched recall, stability or memory use, leaving open how much
+      crop sampling and confidence filtering contributed. The defender looked in: Results, Design choices, normalization (line
+      27); Results, comparators and Mouse Skull (line 49); Discussion, FRN (line 67); Materials and Methods, crop sampling
+      and validation (line 87); Materials and Methods, watershed optimization (line 89); Table 3 caption (line 115); Materials
+      and Methods, Core Architecture (line 127); Training and Inference, folds and optimization (line 131); Additional files,
+      Supplementary file 1 link (line 169); References 37–38 and 48–49 (lines 209–210 and 220–221). The second reading also
+      flags AM-18, node C18, “the network generates patch embeddings with various convolutional kernel sizes, followed by
+      visionLSTM blocks to enhance the architecture’s global perception, thereby reducing false positives”.'
+  SK-17:
+    verdict: downgraded
+    triage: substance
+    concern: The manuscript reports no scores for plain U-Net and Segformer3d under a common pipeline to support the claimed
+      advantage of VisionLSTM in the authors’ own experiments.
+    change_my_mind: Separate the backbone rationale from the other components. Document common-pipeline comparisons with plain
+      U-Net and Segformer3d or limit this paragraph to motivation and attribution.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The manuscript credits Dutta and colleagues through reference 28 and explains the
+      backbone’s local and global roles. The Results section discusses normalization and the additional modules in separate
+      paragraphs. Answering text: “Penumbria uses U-VixLSTM [[28]] as its core architecture, which features a multi-stage
+      Unet design with VisionLSTM at the bottleneck, combining the strengths of both more local feature extractors (CNNs)
+      and global view modelers (xLSTM).” (Materials and Methods, Core Architecture (line 127)). Open part: The manuscript
+      reports no scores for plain U-Net and Segformer3d under a common pipeline to support the claimed advantage of VisionLSTM
+      in the authors’ own experiments. The second reading also flags AM-18, node C18, “the network generates patch embeddings
+      with various convolutional kernel sizes, followed by visionLSTM blocks to enhance the architecture’s global perception,
+      thereby reducing false positives”. The second reading also flags AM-25, node E23, “our own experiments confirm that
+      it consistently yields a measurable improvement across datasets”. RF-2 supports context modelling, leaving error reduction
+      to be tested. The attribution already appears. The open issue is the separate statement about the in-house trials.'
+  SK-18:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Discussion offers architectural explanations for results from complete workflows. There is no matched
+      StarDist-3D resolution experiment or Cellpose comparison varying axial information and measuring orientation-specific
+      errors to separate these causes from reconstruction differences. The defender looked in: Introduction, proposal-free
+      methods (line 13); Introduction, shape priors and volumetric context (line 15); Figure 2 legend (line 37); Results,
+      Evaluation, folds and metrics (line 45); Results, comparators and Mouse Skull (line 49); Results, Parhyale (line 53);
+      Results, Platy-CBG and zebrafish (line 55); Discussion, Cellpose (line 71); Discussion, StarDist-3D (line 73); Discussion,
+      concluding claim (line 75); Materials and Methods, watershed optimization (line 89); Materials and Methods, Data preprocessing
+      (line 95); Training and Inference, folds and optimization (line 131); Training and Inference, tiling, resampling and
+      hardware (line 133); Additional files, Supplementary file 1 link (line 169); figures/index.md, Figures 2 and 3. The
+      second reading also flags AM-22, node C33, “This loss of resolution explains why StarDist-3D scores tend to drop off
+      at higher IoU thresholds, where precision is key.”.'
+  SK-19:
+    verdict: confirmed
+    triage: substance
+    concern: Strict volumetric IoU leaves local surface displacement unmeasured. No surface errors in physical units against
+      membrane contours or downstream measurements validate the claims about membrane dynamics and protein localization.
+    change_my_mind: Separate measured strict overlap from prospective uses. Support stronger claims with local surface distances
+      and agreement on the intended measurement.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Parhyale result describes retained detections under a stricter overlap requirement.
+      Results name three nuclear datasets, and the zebrafish description leaves the precise contour unspecified. Answering
+      text: “On Parhyale, Penumbria ties StarDist-3D at a mean mAP of 0.443, with complementary profiles: StarDist-3D leads
+      at lower IoU thresholds while Penumbria maintains performance at stricter overlap requirements, which require pixel-accurate
+      boundaries to retain detections.” (Results, Parhyale (line 53)). Open part: Strict volumetric IoU leaves local surface
+      displacement unmeasured. No surface errors in physical units against membrane contours or downstream measurements validate
+      the claims about membrane dynamics and protein localization. The second reading also flags AM-9, node R12, “Penumbria’s
+      strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization.”.'
+  SK-20:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Abstract reports seven volumes and Data preprocessing reports seven cubes containing 1,543 neurons.
+      No file or fold mapping relates those units to the six annotated images, so the text establishes neither full coverage
+      nor an omission. The defender looked in: Abstract (line 5); Results, Evaluation on challenging 3D microscopy datasets
+      (line 41); Table 1 caption (line 43); Results, Platy-CBG and zebrafish (line 55); Materials and Methods, Data preprocessing
+      (line 95); Training and Inference, folds and optimization (line 131); Data availability (line 141); Additional files,
+      Supplementary file 1 link (line 169). The second reading also flags AM-27, node E3, “we incorporate our own dataset
+      of seven labeled image cubes from zebrafish neurons”.'
+  SK-21:
+    verdict: downgraded
+    triage: misread-risk
+    concern: The Abstract omits the switch to simple thresholding required for the described GPU implementation, and Results
+      do not identify the seed rule behind the headline scores.
+    change_my_mind: Say in the Abstract which seed change permits the GPU path, then identify the seed rule used in the main
+      comparison.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Abstract describes a capability without saying that every reported score used
+      GPU inference. The authors distinguish primary morphological reconstruction from the auxiliary GPU variant in Methods.
+      Answering text: “While morphological reconstruction is our primary choice due to its superior performance consistency
+      across datasets, the h-dome transform can be substituted by simple thresholding for seed detection. This substitution
+      enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall
+      watershed implementation. However, because simple thresholding introduces minor performance fluctuations between different
+      datasets, we treat this GPU-optimized pipeline as an auxiliary result; a comprehensive ablation study comparing performance
+      with and without morphological reconstruction is provided in the Supplementary Material.” (Materials and Methods, alternative
+      seeding and GPU inference (line 91)). Open part: The Abstract omits the switch to simple thresholding required for the
+      described GPU implementation, and Results do not identify the seed rule behind the headline scores. The capability is
+      explicit in Methods. The Abstract and score labels can clarify its scope.'
+  SK-22:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Discussion acknowledges a need for postprocessing tuning. Neither the iteration limits nor the
+      hardware list gives elapsed fitting and tuning times, the chosen zebrafish checkpoint or the user’s setup work. The
+      defender looked in: Abstract (line 5); Discussion, performance and applications (line 69); Materials and Methods, crop
+      sampling and validation (line 87); Materials and Methods, watershed optimization (line 89); Materials and Methods, alternative
+      seeding and GPU inference (line 91); Materials and Methods, Data preprocessing (line 95); Training and Inference, folds
+      and optimization (line 131); Training and Inference, tiling, resampling and hardware (line 133); Data availability (line
+      141); Code availability (line 151); Additional files, Supplementary file 1 link (line 169). The second reading also
+      flags AM-10, node R15, “on which Penumbria can be easily and quickly trained”.'
+  FP-1:
+    verdict: confirmed
+    triage: substance
+    concern: The zebrafish annotation compartment remains unclear, and the benchmark provides no comparison with plasma membrane
+      contours, their motion or protein assignment errors to validate the proposed applications.
+    change_my_mind: Define the compartment traced in zebrafish. Restrict conclusions to the labelled structures or provide
+      membrane contours or downstream measurements for the proposed use.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The dataset names identify three nuclear benchmarks. The zebrafish description in
+      Data availability adds h2bgcamp, which by itself does not establish which contours were labeled. Answering text: “Among
+      these datasets, two were provided by [[12]]: Platynereis-Nuclei-CBG and Mouse-Skull-Nuclei-CBG. Furthermore, we benchmarked
+      our model on the Parhyale-Nuclei-IGFL dataset [[44]] and our own dataset of confocal Zebrafish neurons.” (Results, Evaluation
+      on challenging 3D microscopy datasets (line 41)). Open part: The zebrafish annotation compartment remains unclear, and
+      the benchmark provides no comparison with plasma membrane contours, their motion or protein assignment errors to validate
+      the proposed applications. The second reading also flags AM-9, node R12, “Penumbria’s strong boundary accuracy further
+      supports downstream analyses such as quantifying membrane dynamics or protein localization.”.'
+  FP-2:
+    verdict: confirmed
+    triage: substance
+    concern: The Abstract extends the ranking beyond the two pipelines. The comparison lacks a rationale for their representativeness
+      or a flexible 3D alternative on shared splits. The supplied records do not establish another tool’s rank.
+    change_my_mind: Limit the ranking to the two configurations and explain task and shape differences, or justify coverage
+      and test a flexible 3D alternative such as EmbedSeg on the same splits and scoring.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The Introduction distinguishes flow, embedding and star-convex methods, and the authors
+      credit reference 12 for two datasets. The numerical benchmark covers Cellpose-SAM and StarDist-3D. Answering text: “CellPose,
+      for example, predicts flow fields from a heat-diffusion simulation and integrates them to recover cell shapes [[1]].
+      EmbedSeg instead learns pixel embeddings that cluster by object identity, with offset vectors and anisotropic bandwidths
+      to handle differences in cell size [[12], [13]]. Watershed-based methods remain a practical choice for crowded scenes
+      and are routinely applied as post-processing after heatmap regression [[14], [15], [16], [17], [18], [19], [20]]. StarDist-3D
+      represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over
+      a reference ellipsoid fitted to the data, with final shapes obtained via non-maximum suppression [[21], [22]].” (Introduction,
+      proposal-free methods (line 13)). Open part: The wider ranking lacks a comparison with a flexible 3D alternative such
+      as EmbedSeg using the same splits and scoring protocol. The manuscript omits MLDA-Net and CellSeg3D and gives no rationale
+      for treating the two baselines as representative.'
+  FP-3:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'A ratio of means would imply a Cellpose-SAM mean near 0.530, but the manuscript does not give that
+      mean directly. The shared folds and reference to recommended settings leave the actual baseline scaling, reconstruction
+      thresholds, test augmentation and validation searches undocumented in this copy. The defender looked in: Results, Evaluation,
+      folds and metrics (line 45); Results, comparators and Mouse Skull (line 49); Table 2 caption (line 51); Results, Platy-CBG
+      and zebrafish (line 55); Discussion, Cellpose (line 71); Discussion, StarDist-3D (line 73); Materials and Methods, watershed
+      optimization (line 89); Materials and Methods, Data preprocessing (line 95); Training and Inference, folds and optimization
+      (line 131); Training and Inference, tiling, resampling and hardware (line 133); Additional files, Supplementary file
+      1 link (line 169); Reference 22 (line 194); Reference 24 (line 196).'
+  FP-4:
+    verdict: downgraded
+    triage: substance
+    concern: The authors do not compare Cellpose versions on the same Platy-CBG stacks and folds with equivalent preprocessing
+      or report background false positives before and after fine-tuning. The cause of the texture failure remains open.
+    change_my_mind: Leave the cause of the Platy-CBG result open or compare releases under matched preprocessing and folds
+      with background false positives before and after fine-tuning.
+    narrowed: true
+    verdict_evidence: 'Partly answered: The authors describe the failure under fine-tuning, identify zero-shot reporting and
+      use tentative language about the release. They cite an earlier observation as context. Answering text: “Cellpose-SAM
+      produced much lower results here when finetuned, with the model latching onto background texture and generating many
+      false positives across multiple configurations. We replicated this failure on multiple machines. The behavior appears
+      connected to the SAM-based release rather than the Cellpose approach generally. For context, [[12]] benchmarked an earlier
+      Cellpose version on this dataset without the texture-latching failure. We therefore report Cellpose-SAM zero-shot performance.”
+      (Results, Platy-CBG and zebrafish (line 55)). Open part: The authors do not compare Cellpose versions on the same Platy-CBG
+      stacks and folds with equivalent preprocessing or report background false positives before and after fine-tuning. The
+      cause of the texture failure remains open. The second reading also flags AM-24, node E17, “Cellpose-SAM produced much
+      lower results here when finetuned, with the model latching onto background texture and generating many false positives
+      across multiple configurations.”. The proposed release explanation is tentative and Results discloses the failure. Paired
+      versions would be necessary only to identify the cause.'
+  FP-5:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The paper reports the Mouse Skull mean and describes crop sizes and integer scaling for Penumbria.
+      It gives no StarDist-3D input spacing, prediction grid, patch size, measured memory limit or controlled change in sampling
+      to establish the fourfold reduction or explain its effect. The defender looked in: Introduction, proposal-free methods
+      (line 13); Introduction, shape priors and volumetric context (line 15); Figure 2 legend (line 37); Results, comparators
+      and Mouse Skull (line 49); Table 2 caption (line 51); Results, Parhyale (line 53); Results, Platy-CBG and zebrafish
+      (line 55); Discussion, StarDist-3D (line 73); Materials and Methods, Data preprocessing (line 95); Training and Inference,
+      folds and optimization (line 131); Training and Inference, tiling, resampling and hardware (line 133); Additional files,
+      Supplementary file 1 link (line 169); Reference 22 (line 194); figures/index.md, Figure 2 legend. The second reading
+      also flags AM-22, node C33, “This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU
+      thresholds, where precision is key.”.'
+  FP-6:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The Introduction describes evenly distributed rays and a star-convex shape prior. The paper does not
+      separate finite angular sampling from failure of star-convexity or show that the masks lack an interior point from which
+      every other point is visible. The defender looked in: Introduction, proposal-free methods (line 13); Introduction, shape
+      priors and volumetric context (line 15); Results, Evaluation on challenging 3D microscopy datasets (line 41); Results,
+      comparators and Mouse Skull (line 49); Results, Parhyale (line 53); Results, Platy-CBG and zebrafish (line 55); Discussion,
+      StarDist-3D (line 73); Figure 3 legend (line 105); Reference 22 (line 194); figures/index.md, Figure 3 legend. The second
+      reading also flags AM-23, node C34, “This effect becomes even more pronounced when cells have eccentric or non-convex
+      shapes, as the star-convex assumption no longer holds.”.'
+  FP-7:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The equation multiplies the input spectrum by a phase factor, with spectral dropout described for training.
+      Neither the segmentation gains nor the synthetic illustration tests recovery of attenuated contrast, and the manuscript
+      does not discuss Deep-blur or the Guo study named in the concern. The defender looked in: Abstract (line 5); Results,
+      Design choices, optical preprocessing (line 29); Discussion, optical correction (line 61); Discussion, mode selection
+      (line 63); Materials and Methods, Adaptive Optical Preprocessing (line 99); Adaptive Optical Preprocessing, Fourier
+      expression (line 101); Adaptive Optical Preprocessing, phase mask and modes (line 103); Figure 4 legend (line 107);
+      Adaptive Optical Preprocessing, Uniform Spectral Dropout (line 111); Adaptive Optical Preprocessing, sequential ablations
+      (line 113); Table 3 caption (line 115); References 39–41 and 46–47 (lines 211–213 and 218–219); figures/index.md, Figure
+      4 legend.'
+  FP-8:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The indices are given physical names, and the dropout paragraph exempts DC. Neither supplies the actual
+      sampled mode functions, a conjugate-pair rule or the inverse and real-output operations needed to reproduce the tensor
+      entering the encoder. The defender looked in: Results, Design choices, optical preprocessing (line 29); Figure 1 legend
+      (line 35); Discussion, mode selection (line 63); Materials and Methods, Adaptive Optical Preprocessing (line 99); Adaptive
+      Optical Preprocessing, Fourier expression (line 101); Adaptive Optical Preprocessing, phase mask and modes (line 103);
+      Figure 4 legend (line 107); Adaptive Optical Preprocessing, Uniform Spectral Dropout (line 111); Materials and Methods,
+      Core Architecture (line 127); Training and Inference, tiling, resampling and hardware (line 133); Code availability
+      (line 151); Additional files, Supplementary file 1 link (line 169); figures/index.md, Figures 1 and 4.'
+  FP-9:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'Overlapping tiles and feathering combine predictions across crops, while the SGG description concerns
+      features sampled within a crop. The combined Mouse Skull change has no accompanying split counts by object extent or
+      controlled comparison keeping tiling and watershed fixed. The defender looked in: Results, Design choices, seed detection
+      (line 23); Results, comparators and Mouse Skull (line 49); Discussion, routing and large objects (line 65); Materials
+      and Methods, Data preprocessing (line 95); Figure 3 legend (line 105); Adaptive Optical Preprocessing, sequential ablations
+      (line 113); Materials and Methods, Scaled Grid GeoCaps Layer (line 119); Scaled Grid GeoCaps Layer, sampling and crop
+      size (line 121); Scaled Grid GeoCaps Layer, regularization and tuning (line 123); Training and Inference, tiling, resampling
+      and hardware (line 133); Additional files, Supplementary file 1 link (line 169); figures/index.md, Figure 3 legend.
+      The second reading also flags AM-26, node C30, “Further ablation experiments demonstrated that this layer is particularly
+      important for preserving coherent shapes of large objects beyond the network’s effective receptive field”.'
+  FP-10:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The zebrafish comparison and common fold protocol identify neither the images behind the reported lead
+      nor their parent fish or stacks. The counts in the Abstract, Methods and Data availability cannot be reconciled by file,
+      instance count or partition from the supplied material. The defender looked in: Abstract (line 5); Results, Evaluation
+      on challenging 3D microscopy datasets (line 41); Table 1 caption (line 43); Results, Evaluation, folds and metrics (line
+      45); Results, Platy-CBG and zebrafish (line 55); Materials and Methods, crop sampling and validation (line 87); Materials
+      and Methods, Data preprocessing (line 95); Training and Inference, folds and optimization (line 131); Data availability
+      (line 141); Code availability (line 151); Additional files, Supplementary file 1 link (line 169). The second reading
+      also flags AM-27, node E3, “we incorporate our own dataset of seven labeled image cubes from zebrafish neurons”.'
+  FP-11:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The paper identifies manual labeling, low signal and crowding. It gives no annotation or review protocol
+      governing adjacent planes, inclusion of dim objects, separation of touching structures, exhaustiveness or how uncertain
+      regions entered training and scoring. The defender looked in: Abstract (line 5); Results, Evaluation on challenging
+      3D microscopy datasets (line 41); Table 1 caption (line 43); Results, Evaluation, folds and metrics (line 45); Materials
+      and Methods, heatmap targets and padding (line 85); Materials and Methods, crop sampling and validation (line 87); Materials
+      and Methods, Data preprocessing (line 95); Figure 3 legend (line 105); Data availability (line 141); Author Contributions
+      (line 155); Additional files, Supplementary file 1 link (line 169); figures/index.md, Figure 3 legend.'
+  FP-12:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The example depends on whether the evaluator prioritizes overlap or the number of acceptable matches.
+      The supplied scoring description gives no assignment objective, uniqueness rule, tie or equality handling, or confirmation
+      of a shared implementation. The defender looked in: Figure 2 legend (line 37); Results, Evaluation, folds and metrics
+      (line 45); Results, comparators and Mouse Skull (line 49); Table 2 caption (line 51); Results, Parhyale (line 53); Discussion,
+      performance and applications (line 69); Materials and Methods, watershed optimization (line 89); Training and Inference,
+      folds and optimization (line 131); Code availability (line 151); Additional files, Supplementary file 1 link (line 169);
+      figures/index.md, Figure 2 legend.'
+  FP-13:
+    verdict: confirmed
+    triage: substance
+    verdict_evidence: 'The paper gives integer image scaling, per-cell distance rescaling and bicubic interpolation of predicted
+      heatmaps back to native resolution. It does not specify the grid or voxel spacing for the training distance transform,
+      the label interpolation rule, plane alignment or order of resampling and distance computation. The defender looked in:
+      Materials and Methods, heatmap targets and padding (line 85); Materials and Methods, crop sampling and validation (line
+      87); Materials and Methods, watershed optimization (line 89); Materials and Methods, Data preprocessing (line 95); Materials
+      and Methods, Core Architecture (line 127); Training and Inference, tiling, resampling and hardware (line 133); Additional
+      files, Supplementary file 1 link (line 169).'

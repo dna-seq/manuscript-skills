@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1016/j.media.2022.102523",
+  "title": "EmbedSeg: Embedding-based Instance Segmentation for Biomedical Microscopy Data",
+  "authors": [
+    "Lalit",
+    "Tomancak",
+    "Jug"
+  ],
+  "abstract": ""
+}

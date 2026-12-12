@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1109/isbi.2019.8759242",
+  "title": "CNN-Based Preprocessing to Optimize Watershed-Based Cell Segmentation in 3D Confocal Microscopy Images",
+  "authors": [
+    "Eschweiler",
+    "Spina",
+    "Choudhury",
+    "Meyerowitz",
+    "Cunha",
+    "Stegmaier"
+  ],
+  "abstract": ""
+}

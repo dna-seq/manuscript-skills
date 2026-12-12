@@ -1,0 +1,19 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1109/ICCV51070.2023.00371",
+  "title": "Segment Anything",
+  "authors": [
+    "Kirillov",
+    "Mintun",
+    "Ravi",
+    "Mao",
+    "Rolland",
+    "Gustafson",
+    "Xiao",
+    "Whitehead",
+    "Berg",
+    "Lo",
+    "Dollár",
+    "Girshick"
+  ],
+  "abstract": ""
+}

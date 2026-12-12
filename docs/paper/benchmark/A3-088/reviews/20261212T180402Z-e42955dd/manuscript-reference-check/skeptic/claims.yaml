@@ -1,0 +1,15 @@
+claims:
+- id: A11
+  claim: Recently, CellPose has integrated SAM [[23], [24], [25]] to leverage large-scale pretraining.
+  reference: '24'
+  asked: confirm
+  source: sources/A11.txt
+  source_given: the whole source
+- id: A22
+  claim: To stabilize the induced latent representation, we regularize the xLSTM input via localized feature distillation,
+    which is loosely similar to teacher-student feature map distillation proposed by [[43]], except it provides
+    individual shape hints.
+  reference: '43'
+  asked: confirm
+  source: sources/A22.txt
+  source_given: the whole source

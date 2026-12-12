@@ -1,0 +1,13 @@
+Two equal objects merged into a single exact union. Both overlaps equal 0.5.
+At 0.4 a one-to-one assignment gives 0.5 where credit for both would give 1.0
+At exactly 0.5 strict > gives 0.0 and inclusive >= with single credit gives 0.5
+Sparse and dense volume example. Image scores one of one and zero of nine.
+Image mean 0.5 vs pooled 0.1
+Ratio of means vs mean of ratios, two thresholds
+relative gains 0.3333333333333337 0.5714285714285715
+High scores fixed at .40 in both cases. Low scores change from .80 to .50.
+High/low ratios 0.5 0.8
+One frequency pair of a real cosine. Both phases shifted by +pi/3.
+Pair sum at zero is now (0.5000000000000001+0.8660254037844386j) vs original 1. Its real part is 0.5000000000000001
+Reconstruction example, marker f-h, nearest neighbours, h=2
+f [0, 5, 4, 3, 4, 5, 0] R [0, 3, 3, 3, 3, 3, 0] R>=2 [0, 1, 1, 1, 1, 1, 0] f-R>=2 [0, 1, 0, 0, 0, 1, 0]

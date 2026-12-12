@@ -1,0 +1,7 @@
+Installed 1 package in 52ms
+{
+  "report": "reviews/20261212T180402Z-e42955dd/manuscript-reference-check/stage-report.md",
+  "findings": "reviews/20261212T180402Z-e42955dd/manuscript-reference-check/findings.json",
+  "records": 5,
+  "check": "uv run --script ~/.codex/plugins/cache/manuscript-skills/manuscript-skills/0.88.0/skills/manuscript-dashboard/scripts/stage_check.py reviews/20261212T180402Z-e42955dd --skill manuscript-reference-check --file reviews/20261212T180402Z-e42955dd/manuscript-reference-check/findings.json"
+}

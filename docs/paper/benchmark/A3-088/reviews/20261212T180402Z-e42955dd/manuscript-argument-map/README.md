@@ -1,0 +1,35 @@
+# manuscript-argument-map
+
+Status: **completed**. 
+
+- brief: [briefs/mapper.md](briefs/mapper.md)
+- input: [mapper/method.md](mapper/method.md)
+- input: [mapper/paper.md](mapper/paper.md)
+- reader: [mapper/argument.yaml](mapper/argument.yaml) — seat: mapper (fresh agent), on codex/gpt-6.3-astra
+- other: [mapper/seat-run.json](mapper/seat-run.json)
+- brief: [mapper/seat-run.prompt.md](mapper/seat-run.prompt.md)
+- check: [argument.yaml](argument.yaml)
+- check: [flags.md](flags.md)
+- check: [flags.json](flags.json)
+- check: [map-check.log](map-check.log)
+- other: [tree.md](tree.md)
+- other: [graph.md](graph.md)
+- other: [graph.html](graph.html)
+- check: [reading.blank.yaml](reading.blank.yaml)
+- input: [reader/paper.md](reader/paper.md)
+- input: [reader/worksheet.yaml](reader/worksheet.yaml)
+- brief: [briefs/reader.md](briefs/reader.md)
+- reader: [reader/reading.yaml](reader/reading.yaml) — seat: second-reading (fresh agent), on codex/gpt-6.3-astra
+- other: [reader/seat-run.json](reader/seat-run.json)
+- brief: [reader/seat-run.prompt.md](reader/seat-run.prompt.md)
+- check: [reading.yaml](reading.yaml)
+- other: [argument-map.items.yaml](argument-map.items.yaml)
+- check: [argument-map.json](argument-map.json)
+- check: [map-findings.log](map-findings.log)
+- other: [reading-guide.md](reading-guide.md)
+- check: [guide-style.log](guide-style.log)
+- check: [guide-style2.log](guide-style2.log)
+- report: [stage-report.md](stage-report.md)
+- check: [findings.json](findings.json)
+- check: [style.log](style.log)
+- check: [check.log](check.log)

@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1109/cvpr42600.2020.01125",
+  "title": "Filter Response Normalization Layer: Eliminating Batch Dependence in the Training of Deep Neural Networks",
+  "authors": [
+    "Singh",
+    "Krishnan"
+  ],
+  "abstract": ""
+}

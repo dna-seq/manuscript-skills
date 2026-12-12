@@ -1,0 +1,57 @@
+Cited DOI and Crossref search filter active
+api.crossref.org /works/10.1101/2021.06.26.450019 200
+api.crossref.org /works/10.1016/j.media.2022.102523 200
+api.crossref.org /works/10.1109/wacv45572.2020.9093435 200
+api.crossref.org /works/10.7554/elife.19766 200
+api.crossref.org /works/10.1016/s0031-8914(34)80259-5 200
+api.crossref.org /works/10.1016/j.neunet.2018.09.009 200
+api.crossref.org /works/10.1109/cvpr42600.2020.01125 200
+api.crossref.org /works/10.48550/arxiv.2406.16993 404
+api.datacite.org /dois/10.48550/arxiv.2406.16993 200
+api.crossref.org /works/10.1109/cvprw63382.2024.00503 200
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+api.crossref.org /works/10.1101/2025.04.28.651001 200
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.crossref.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+Blind scope excluded host api.datacite.org
+SW-8: Scherr, Löffler, Neumann (2021). On improving an already competitive segmentation algorithm for the cell tracking challenge-lessons learned. Manuscript reference 20. (10.1101/2021.06.26.450019): verified, resolved in Crossref
+SK-6: Lalit, Tomancak, Jug (2022). Embedseg: Embedding-based instance segmentation for biomedical microscopy data. (10.1016/j.media.2022.102523): verified, resolved in Crossref
+SK-8: Weigert, Schmidt, Haase (2020). Star-convex polyhedra for 3D object detection and segmentation in microscopy. (10.1109/WACV45572.2020.9093435): verified, resolved in Crossref
+SK-8: Alwes, Enjolras, Averof (2016). Live imaging reveals the progenitors and cell dynamics of limb regeneration. (10.7554/eLife.19766): verified, resolved in Crossref
+SK-12: von (1934). Beugungstheorie des schneidenverfahrens und seiner verbesserten form der phasenkontrastmethode. (10.1016/s0031-8914(34)80259-5): verified, resolved in Crossref
+SK-12: Schwiegerling (2016). Description of zernike polynomials. (no identifier): unverified, no identifier
+SK-12: Canterakis (1999). 3D Zernike moments and Zernike affine invariants for 3D image analysis and recognition. (no identifier): unverified, no identifier
+SK-12: Khan, Hayat, Porikli (2019). Regularization of deep neural networks with spectral dropout. (10.1016/j.neunet.2018.09.009): verified, resolved in Crossref
+SK-14: Sabour, Frosst, Hinton (2017). Dynamic routing between capsules. (no identifier): unverified, no identifier
+SK-16: Singh, Krishnan (2020). Filter response normalization layer: Eliminating batch dependence in the training of deep neural networks. (10.1109/cvpr42600.2020.01125): verified, resolved in Crossref
+SK-17: Dutta, Bose, Roy (2024). Are vision xLSTM embedded UNet more reliable in medical 3D image segmentation?. (10.48550/arxiv.2406.16993): verified, resolved in DataCite
+SK-17: Perera, Navard, Yilmaz (2024). Segformer3d: an efficient transformer for 3d medical image segmentation. (10.1109/cvprw63382.2024.00503): verified, resolved in Crossref
+FP-2: Lalit, Tomancak, Jug (2022). Embedseg: Embedding-based instance segmentation for biomedical microscopy data. (10.1016/j.media.2022.102523): verified, resolved in Crossref
+FP-2: Hu B et al., IEEE journal of biomedical and health informatics 2025. MLDA-Net: Multi-Level Deep Aggregation Network for 3D Nuclei Instance Segmentation (10.1109/jbhi.2025.3529464): unverified, no answer from Crossref and DataCite; run it again
+FP-2: Achard C et al., eLife 2025. CellSeg3D, Self-supervised 3D cell segmentation for fluorescence microscopy (10.7554/elife.99848): unverified, no answer from Crossref and DataCite; run it again
+FP-3: Weigert, Schmidt, Haase (2020). Star-convex polyhedra for 3D object detection and segmentation in microscopy. (10.1109/WACV45572.2020.9093435): verified, resolved in Crossref
+FP-3: Pachitariu, Rariden, Stringer (2025). Cellpose-SAM: superhuman generalization for cellular segmentation. (10.1101/2025.04.28.651001): verified, resolved in Crossref
+FP-4: Lalit, Tomancak, Jug (2022). Embedseg: Embedding-based instance segmentation for biomedical microscopy data. (10.1016/j.media.2022.102523): verified, resolved in Crossref
+FP-5: Weigert, Schmidt, Haase (2020). Star-convex polyhedra for 3D object detection and segmentation in microscopy. (10.1109/WACV45572.2020.9093435): verified, resolved in Crossref
+FP-7: Debarnot V et al., Biological imaging 2024. Deep-blur: Blind identification and deblurring with convolutional neural networks (10.1017/s2633903x24000096): unverified, no answer from Crossref and DataCite; run it again
+FP-7: Guo M et al., Nature communications 2025. Deep learning-based aberration compensation improves contrast and resolution in fluorescence microscopy (10.1038/s41467-024-55267-x): unverified, no answer from Crossref and DataCite; run it again

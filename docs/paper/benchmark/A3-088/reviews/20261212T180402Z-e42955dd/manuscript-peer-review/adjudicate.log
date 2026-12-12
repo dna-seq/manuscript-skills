@@ -1,0 +1,29 @@
+{
+  "adjudicated": "reviews/20261212T180402Z-e42955dd/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261212T180402Z-e42955dd/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261212T180402Z-e42955dd/manuscript-peer-review/defender/defence.json",
+  "replaced_asks": [],
+  "asks_left_out": [
+    "SK-5 (item PR-3): its own ask names high-IoU, which the item does not: \"Show paired differences by fold for the overall and high-IoU means, with test volume counts and how images and folds were weighted. Alternatively, describe the \"; keep it under the item's action",
+    "SW-16 (item PR-8): its own ask names Zernike-parameterized, which the item does not: \"Describe the operation as a learned Zernike-parameterized phase filter and optical correction as a hypothesis. To retain demonstrated correction, show recovery \"; keep it under the item's action",
+    "SK-9 (item PR-8): its own ask names Zernike-parameterized, Fourier, which the item does not: \"Call it a learned Zernike-parameterized Fourier filter with modest reported segmentation gains and present correction as a hypothesis. To keep the physical clai\"; keep it under the item's action",
+    "FP-7 (item PR-8): its own ask names Zernike-parameterized, which the item does not: \"Describe the operation as a Zernike-parameterized spectral filter and the ablation as evidence about segmentation. Distinguish it from the pupil-plane point spr\"; keep it under the item's action",
+    "SK-21 (item PR-20): its own ask names GPU-based, which the item does not: \"Identify the seed rule used for the headline results and say that an auxiliary threshold-seeded variant permits fully GPU-based inference. Keep any result speci\"; keep it under the item's action"
+  ],
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 24,
+    "not answered": 38
+  },
+  "reread_with_reference": [
+    "SK-12"
+  ]
+}

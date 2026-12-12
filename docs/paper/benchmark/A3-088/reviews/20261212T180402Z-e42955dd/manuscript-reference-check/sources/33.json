@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1109/cvprw63382.2024.00503",
+  "title": "SegFormer3D: an Efficient Transformer for 3D Medical Image Segmentation",
+  "authors": [
+    "Perera",
+    "Navard",
+    "Yilmaz"
+  ],
+  "abstract": ""
+}

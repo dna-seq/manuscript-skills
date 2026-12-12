@@ -1,0 +1,33 @@
+Installed 19 packages in 263ms
+{
+  "output": "reviews/20261212T180402Z-e42955dd/manuscript-peer-review/inventory.json",
+  "counts": {
+    "confirmed_findings": 30,
+    "addressed_findings": 0,
+    "open_findings": 30,
+    "resolution_unknown": 0,
+    "candidate_findings": 5,
+    "dismissed_flags": 2,
+    "applied_edits": 0,
+    "proposed_edits": 0
+  },
+  "signals": 129,
+  "benchmark": null,
+  "todo": {
+    "file": "paper.todo.json",
+    "marks": 0,
+    "restated": []
+  },
+  "folded": [
+    {
+      "finding": "AM-9",
+      "into": "PR-7",
+      "words": 6
+    },
+    {
+      "finding": "AM-10",
+      "into": "PR-19",
+      "words": 6
+    }
+  ]
+}

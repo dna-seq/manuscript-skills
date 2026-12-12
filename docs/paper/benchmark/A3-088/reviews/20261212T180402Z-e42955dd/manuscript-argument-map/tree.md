@@ -1,0 +1,625 @@
+# Argument map
+
+`+` supports, `-` attacks, `~` qualifies.
+
+- R1 [claim/descriptive/plain] Penumbria advances 3D cell segmentation in biomedical images.
+  - + R2 [claim/general/plain] Penumbria achieves leading accuracy across cell shapes and imaging conditions.
+    - + R10 [claim/comparative/plain] Penumbria beats Cellpose-SAM on all four datasets and beats StarDist-3D on three, tying it on the fourth.
+      - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+        - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+          - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+          - + E7 [evidence] The three runs for each method use different folds of each dataset.
+          - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+          - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+          - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+          - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+          - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+        - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+          - + E12 [evidence] Both methods average 0.443 on Parhyale.
+          - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+          - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+        - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+    - + R11 [claim/comparative/plain] Penumbria’s largest gain in mean average precision over the runner-up is 38%.
+      - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+      - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+      - ~ K12 [caveat] Penumbria was trained from scratch for the comparisons.
+    - + C1 [claim/descriptive/plain] The datasets vary in imaging method, cell type and density. They include irregular shapes, uneven resolution and internal features that look like boundaries.
+      - + C2 [claim/causal/hedged] Image artifacts and background patterns can resemble cells and reveal differences between methods.
+        - + E17 [evidence] After fine-tuning, Cellpose-SAM repeatedly mistook background texture for cells on Platy-CBG.
+      - + E1 [evidence] The authors compare the methods on four datasets with different segmentation challenges.
+      - + T2 [citation] The cited study supplied the Platynereis and Mouse Skull nuclei images.
+      - + T3 [citation] The cited study supplied the Parhyale nuclei data.
+      - + E5 [evidence] The zebrafish images have weak signals and closely packed neurons.
+    - - K5 [caveat] The backbone requires isotropic volumes with dimensions divisible by 32.
+  - + R18 [claim/descriptive/plain] Penumbria is especially useful in biomedicine when training data are available and accurate cell shapes matter.
+    - + R12 [claim/causal/plain] Accurate boundaries help researchers measure membrane dynamics or protein localization.
+      - + C11 [claim/causal/plain] Good detection and precise outlines make the tool useful for counting cells and studying their boundaries.
+        - + C9 [claim/descriptive/plain] Penumbria detects cells well when only loose overlap is required.
+          - + E21 [evidence] Penumbria scores highly at low overlap thresholds.
+        - + C10 [claim/comparative/plain] Penumbria retains higher accuracy at overlap thresholds of 0.6 and above.
+          - + C4 [claim/comparative/plain] Penumbria retains more of its performance as the overlap threshold rises.
+            - + E8 [evidence] Penumbria has the higher ratio of scores at high versus low overlap thresholds.
+            - + A1 [assumption] The paper treats a higher ratio of scores at strict and loose overlap thresholds as a sign of greater consistency.
+            - + E11 [evidence] Penumbria loses little accuracy between overlap thresholds of 0.1 and 0.6 on Mouse Skull.
+          - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+          - + E15 [evidence] Penumbria and StarDist-3D follow similar trends at low overlap on Platy-CBG.
+          - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+        - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+      - + A3 [assumption] Membrane and protein measurements depend on the exact shape of the cell boundary.
+    - + R17 [claim/general/plain] Penumbria works well for a range of 3D segmentation tasks in dense samples.
+      - + R16 [claim/comparative/strong] The authors find a clear advantage on complex volumes for native 3D processing with few shape assumptions and adaptive postprocessing.
+        - + R4 [claim/causal/plain] Distance predictions let Penumbria recover individual cells without assuming a particular shape.
+          - + R3 [claim/descriptive/plain] Penumbria treats the distance to the cell boundary as the value to predict.
+            - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+              - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+          - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+            - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+          - + T5 [citation] The authors draw on prior work combining heatmap prediction with seeded watershed segmentation.
+          - + A4 [assumption] The authors treat local peaks as cell centers from which regions can grow.
+          - + C14 [claim/causal/plain] Selecting connected peaks helps prevent brightness changes within a cell from causing an incorrect split.
+            - + T7 [citation] The authors use earlier work on finding seeds by morphological reconstruction before watershed segmentation.
+            - + T8 [citation] In the account of Lux and Matula’s method, connectivity helps distinguish peaks more reliably than an intensity cutoff.
+        - + R10 [claim/comparative/plain] Penumbria beats Cellpose-SAM on all four datasets and beats StarDist-3D on three, tying it on the fourth.
+          - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+            - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+              - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+              - + E7 [evidence] The three runs for each method use different folds of each dataset.
+              - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+              - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+              - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+              - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+              - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+            - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+              - + E12 [evidence] Both methods average 0.443 on Parhyale.
+              - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+              - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+            - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+        - + C15 [claim/comparative/plain] Morphological reconstruction gives steadier performance across datasets than simple thresholding.
+          - + E22 [evidence] The authors report a supplementary comparison of the two ways of finding seeds.
+        - + C31 [claim/descriptive/plain] The authors link differences in performance to the design of each model.
+          - + C7 [claim/comparative/hedged] The authors suspect that the texture error on Platy-CBG is specific to the SAM release.
+            - + E17 [evidence] After fine-tuning, Cellpose-SAM repeatedly mistook background texture for cells on Platy-CBG.
+            - + E18 [evidence] The authors reproduced the texture error on several machines.
+            - + T4 [citation] An earlier Cellpose version avoided this error in the cited Platy-CBG benchmark.
+          - + E20 [evidence] On zebrafish, Cellpose leads StarDist-3D at low overlap and trails it at high overlap.
+          - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+            - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+              - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+              - + E7 [evidence] The three runs for each method use different folds of each dataset.
+              - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+              - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+              - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+              - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+              - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+            - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+              - + E12 [evidence] Both methods average 0.443 on Parhyale.
+              - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+              - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+            - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+          - + C12 [claim/causal/plain] Predicting scaled distances avoids many of the problems of assigning discrete labels.
+            - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+              - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+          - + C19 [claim/comparative/strong] VisionLSTM segmentation consistently outperforms plain U-Net and Segformer3d.
+            - + T12 [citation] The authors cite other hybrid models as examples of gains from combining architectures.
+            - + T13 [citation] The authors cite the original VisionLSTM study for improvements over U-Net and Segformer3d.
+            - + E23 [evidence] The authors also report improvements over U-Net and Segformer3d in their own experiments.
+          - + C21 [claim/causal/plain] The authors found it necessary to replace BatchNorm with FRN for 3D training.
+            - + C22 [claim/comparative/plain] Compared with BatchNorm, FRN keeps brightness cues while adjusting feature scales and limiting bias drift.
+              - + T14 [citation] The authors cite FRN’s small-batch stability and retention of brightness information needed for distance prediction.
+              - + T15 [citation] The authors contrast FRN with InstanceNorm on intensity, BatchNorm on stability and GroupNorm on memory.
+            - + A6 [assumption] Stable BatchNorm estimates need batches larger than the authors consider feasible for 3D.
+            - + E24 [evidence] The authors report fewer false positives with FRN, especially when brightness indicates a cell.
+          - + C25 [claim/general/strong] The Zernike ablation shows small but consistent accuracy gains under different imaging conditions.
+            - + E27 [evidence] Scores usually varied less between folds with the phase layer.
+            - + C26 [claim/causal/plain] Learning only modes 3, 4 and 12 gave the most consistent improvement in segmentation.
+              - + E26 [evidence] The gains from adding the phase layer range from 0.11% on zebrafish to 1.45% on Parhyale.
+              - + A7 [assumption] The chosen low-order modes represent recurring distortions such as defocus and spherical aberration.
+              - ~ K8 [caveat] Including a higher-order mode such as mode 24 can create background rings.
+            - - K7 [caveat] Mouse Skull was the exception to the increased stability across folds.
+            - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+          - + C30 [claim/causal/strong] The authors find that SGG helps preserve the shape of objects larger than the network’s effective field of view.
+            - + C29 [claim/causal/plain] Agreement across scales helps prevent large or elongated cells from splitting into multiple detections.
+              - + R9 [claim/causal/plain] Scaled Geocaps compares features at fixed grid points and requires agreement across scales for a confident detection.
+                - + C27 [claim/descriptive/plain] SGG applies capsule routing to the same location at different scales in place of parts of an object.
+                  - + T18 [citation] Capsule Networks supply the mechanism for routing information by agreement.
+              - + C28 [claim/causal/plain] A cell’s shape label provides a spatial pattern that helps organize the xLSTM features.
+                - + T19 [citation] The authors relate cell-specific hints to earlier work on teacher-student feature distillation.
+              - ~ K11 [caveat] For shapes such as those in Parhyale, the authors add local shape hints to guard against poorer performance.
+            - + A8 [assumption] A cell larger than a crop, as in Mouse Skull, needs wider spatial context to keep its shape intact.
+            - + E28 [evidence] Adding SGG with local shape hints improved Mouse Skull performance by 15%.
+            - + E29 [evidence] On the other three datasets the change was within the 0.5% noise margin.
+            - - K10 [caveat] The paper gives no formal table for the SGG tuning results.
+            - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+          - + C32 [claim/causal/strong] Poor alignment of Cellpose’s 2D predictions through the depth of a volume limits 3D segmentation.
+            - + T20 [citation] The original Cellpose approach recovers shapes by following a predicted flow field.
+            - + T21 [citation] Cellpose-SAM draws on large-scale pretraining.
+            - + A9 [assumption] The authors consider a native 3D transformer too costly because sequence length grows cubically.
+          - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+            - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+            - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+            - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+            - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+          - + C34 [claim/causal/plain] StarDist-3D loses more accuracy on irregular or nonconvex cells because they violate its shape assumption.
+            - + T22 [citation] StarDist-3D uses distances along rays to describe each cell as a star-convex polyhedron.
+            - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+              - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+              - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+              - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+              - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+            - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+      - + E5 [evidence] The zebrafish images have weak signals and closely packed neurons.
+      - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+      - + C11 [claim/causal/plain] Good detection and precise outlines make the tool useful for counting cells and studying their boundaries.
+        - + C9 [claim/descriptive/plain] Penumbria detects cells well when only loose overlap is required.
+          - + E21 [evidence] Penumbria scores highly at low overlap thresholds.
+        - + C10 [claim/comparative/plain] Penumbria retains higher accuracy at overlap thresholds of 0.6 and above.
+          - + C4 [claim/comparative/plain] Penumbria retains more of its performance as the overlap threshold rises.
+            - + E8 [evidence] Penumbria has the higher ratio of scores at high versus low overlap thresholds.
+            - + A1 [assumption] The paper treats a higher ratio of scores at strict and loose overlap thresholds as a sign of greater consistency.
+            - + E11 [evidence] Penumbria loses little accuracy between overlap thresholds of 0.1 and 0.6 on Mouse Skull.
+          - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+          - + E15 [evidence] Penumbria and StarDist-3D follow similar trends at low overlap on Platy-CBG.
+          - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+        - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+      - ~ K3 [caveat] Tuning the morphological postprocessing requires training data.
+    - ~ K3 [caveat] Tuning the morphological postprocessing requires training data.
+- R2 [claim/general/plain] Penumbria achieves leading accuracy across cell shapes and imaging conditions.
+  - + R10 [claim/comparative/plain] Penumbria beats Cellpose-SAM on all four datasets and beats StarDist-3D on three, tying it on the fourth.
+    - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+      - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+        - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+        - + E7 [evidence] The three runs for each method use different folds of each dataset.
+        - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+        - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+        - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+        - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+        - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+      - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+        - + E12 [evidence] Both methods average 0.443 on Parhyale.
+        - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+        - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+      - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+  - + R11 [claim/comparative/plain] Penumbria’s largest gain in mean average precision over the runner-up is 38%.
+    - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+    - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+    - ~ K12 [caveat] Penumbria was trained from scratch for the comparisons.
+  - + C1 [claim/descriptive/plain] The datasets vary in imaging method, cell type and density. They include irregular shapes, uneven resolution and internal features that look like boundaries.
+    - + C2 [claim/causal/hedged] Image artifacts and background patterns can resemble cells and reveal differences between methods.
+      - + E17 [evidence] After fine-tuning, Cellpose-SAM repeatedly mistook background texture for cells on Platy-CBG.
+    - + E1 [evidence] The authors compare the methods on four datasets with different segmentation challenges.
+    - + T2 [citation] The cited study supplied the Platynereis and Mouse Skull nuclei images.
+    - + T3 [citation] The cited study supplied the Parhyale nuclei data.
+    - + E5 [evidence] The zebrafish images have weak signals and closely packed neurons.
+  - - K5 [caveat] The backbone requires isotropic volumes with dimensions divisible by 32.
+- R3 [claim/descriptive/plain] Penumbria treats the distance to the cell boundary as the value to predict.
+  - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+    - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+- R4 [claim/causal/plain] Distance predictions let Penumbria recover individual cells without assuming a particular shape.
+  - + R3 [claim/descriptive/plain] Penumbria treats the distance to the cell boundary as the value to predict.
+    - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+      - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+  - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+    - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+  - + T5 [citation] The authors draw on prior work combining heatmap prediction with seeded watershed segmentation.
+  - + A4 [assumption] The authors treat local peaks as cell centers from which regions can grow.
+  - + C14 [claim/causal/plain] Selecting connected peaks helps prevent brightness changes within a cell from causing an incorrect split.
+    - + T7 [citation] The authors use earlier work on finding seeds by morphological reconstruction before watershed segmentation.
+    - + T8 [citation] In the account of Lux and Matula’s method, connectivity helps distinguish peaks more reliably than an intensity cutoff.
+- R5 [claim/causal/plain] The approach allows the whole inference pipeline to run on a GPU.
+  - + C16 [claim/causal/plain] Using a simple cutoff for seeds allows the entire inference pipeline to run on a GPU.
+    - + A5 [assumption] The rainfall watershed computation can run in parallel.
+  - ~ K4 [caveat] The GPU version is secondary because its thresholded seeds give slightly more variable performance between datasets.
+- R6 [claim/causal/plain] U-Net, xLSTM and patch embeddings extract features at several scales, capture distant context and turn convolutional features into tokens.
+  - + C18 [claim/causal/plain] Convolutions produce patch embeddings at different scales and VisionLSTM uses wider context to reject false detections.
+    - + T11 [citation] Prior work links convolutions to texture and sequence models to overall coherence.
+  - + T9 [citation] The cited study reports competitive results for U-vixLSTM under varied signal disturbances.
+  - + T10 [citation] The cited architectures combine recurrent sequence modeling with U-Net features at several scales.
+- R7 [claim/descriptive/plain] Penumbria adds a Global Zernike Phase Layer and a Scaled Geocaps Layer.
+  - + C17 [claim/novel/plain] The authors present Zernike and Scaled Grid Geocaps as two innovations and the normalization change as a modification.
+    - + C24 [claim/novel/hedged] The authors know of no earlier deep imaging pipeline with a learnable Zernike mask as a separate module.
+    - + C27 [claim/descriptive/plain] SGG applies capsule routing to the same location at different scales in place of parts of an object.
+      - + T18 [citation] Capsule Networks supply the mechanism for routing information by agreement.
+- R8 [claim/causal/plain] The Zernike layer learns to adjust phase in the frequency domain to correct defocus and tilt.
+  - + C23 [claim/causal/plain] Adjusting phase in the frequency domain corrects tilt or defocus before segmentation.
+    - + T16 [citation] The cited work describes how Zernike polynomials can represent variation over the lens.
+    - + T17 [citation] The cited extension allows the polynomials to describe a volume.
+    - + E25 [evidence] The paper illustrates how individual and combined coefficients change a synthetic cell.
+    - + C25 [claim/general/strong] The Zernike ablation shows small but consistent accuracy gains under different imaging conditions.
+      - + E27 [evidence] Scores usually varied less between folds with the phase layer.
+      - + C26 [claim/causal/plain] Learning only modes 3, 4 and 12 gave the most consistent improvement in segmentation.
+        - + E26 [evidence] The gains from adding the phase layer range from 0.11% on zebrafish to 1.45% on Parhyale.
+        - + A7 [assumption] The chosen low-order modes represent recurring distortions such as defocus and spherical aberration.
+        - ~ K8 [caveat] Including a higher-order mode such as mode 24 can create background rings.
+      - - K7 [caveat] Mouse Skull was the exception to the increased stability across folds.
+      - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+    - ~ K6 [caveat] The synthetic example illustrates the correction in only two dimensions.
+- R9 [claim/causal/plain] Scaled Geocaps compares features at fixed grid points and requires agreement across scales for a confident detection.
+  - + C27 [claim/descriptive/plain] SGG applies capsule routing to the same location at different scales in place of parts of an object.
+    - + T18 [citation] Capsule Networks supply the mechanism for routing information by agreement.
+- R10 [claim/comparative/plain] Penumbria beats Cellpose-SAM on all four datasets and beats StarDist-3D on three, tying it on the fourth.
+  - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+    - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+      - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+      - + E7 [evidence] The three runs for each method use different folds of each dataset.
+      - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+      - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+      - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+      - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+      - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+    - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+      - + E12 [evidence] Both methods average 0.443 on Parhyale.
+      - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+      - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+    - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+- R11 [claim/comparative/plain] Penumbria’s largest gain in mean average precision over the runner-up is 38%.
+  - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+  - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+  - ~ K12 [caveat] Penumbria was trained from scratch for the comparisons.
+- R12 [claim/causal/plain] Accurate boundaries help researchers measure membrane dynamics or protein localization.
+  - + C11 [claim/causal/plain] Good detection and precise outlines make the tool useful for counting cells and studying their boundaries.
+    - + C9 [claim/descriptive/plain] Penumbria detects cells well when only loose overlap is required.
+      - + E21 [evidence] Penumbria scores highly at low overlap thresholds.
+    - + C10 [claim/comparative/plain] Penumbria retains higher accuracy at overlap thresholds of 0.6 and above.
+      - + C4 [claim/comparative/plain] Penumbria retains more of its performance as the overlap threshold rises.
+        - + E8 [evidence] Penumbria has the higher ratio of scores at high versus low overlap thresholds.
+        - + A1 [assumption] The paper treats a higher ratio of scores at strict and loose overlap thresholds as a sign of greater consistency.
+        - + E11 [evidence] Penumbria loses little accuracy between overlap thresholds of 0.1 and 0.6 on Mouse Skull.
+      - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+      - + E15 [evidence] Penumbria and StarDist-3D follow similar trends at low overlap on Platy-CBG.
+      - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+    - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+  - + A3 [assumption] Membrane and protein measurements depend on the exact shape of the cell boundary.
+- R13 [claim/descriptive/plain] The authors release confocal images with 1,543 manually labeled zebrafish neurons.
+  - + E2 [evidence] The authors count 1,543 zebrafish neurons in their confocal data.
+  - + E4 [evidence] The data availability statement lists six annotated confocal images of zebrafish neurons.
+- R14 [claim/descriptive/plain] The zebrafish dataset spans seven volumes.
+  - + E3 [evidence] The authors used seven labeled zebrafish image cubes.
+- R15 [claim/descriptive/plain] Training Penumbria on the zebrafish images is quick and easy.
+- R16 [claim/comparative/strong] The authors find a clear advantage on complex volumes for native 3D processing with few shape assumptions and adaptive postprocessing.
+  - + R4 [claim/causal/plain] Distance predictions let Penumbria recover individual cells without assuming a particular shape.
+    - + R3 [claim/descriptive/plain] Penumbria treats the distance to the cell boundary as the value to predict.
+      - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+        - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+    - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+      - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+    - + T5 [citation] The authors draw on prior work combining heatmap prediction with seeded watershed segmentation.
+    - + A4 [assumption] The authors treat local peaks as cell centers from which regions can grow.
+    - + C14 [claim/causal/plain] Selecting connected peaks helps prevent brightness changes within a cell from causing an incorrect split.
+      - + T7 [citation] The authors use earlier work on finding seeds by morphological reconstruction before watershed segmentation.
+      - + T8 [citation] In the account of Lux and Matula’s method, connectivity helps distinguish peaks more reliably than an intensity cutoff.
+  - + R10 [claim/comparative/plain] Penumbria beats Cellpose-SAM on all four datasets and beats StarDist-3D on three, tying it on the fourth.
+    - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+      - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+        - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+        - + E7 [evidence] The three runs for each method use different folds of each dataset.
+        - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+        - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+        - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+        - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+        - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+      - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+        - + E12 [evidence] Both methods average 0.443 on Parhyale.
+        - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+        - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+      - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+  - + C15 [claim/comparative/plain] Morphological reconstruction gives steadier performance across datasets than simple thresholding.
+    - + E22 [evidence] The authors report a supplementary comparison of the two ways of finding seeds.
+  - + C31 [claim/descriptive/plain] The authors link differences in performance to the design of each model.
+    - + C7 [claim/comparative/hedged] The authors suspect that the texture error on Platy-CBG is specific to the SAM release.
+      - + E17 [evidence] After fine-tuning, Cellpose-SAM repeatedly mistook background texture for cells on Platy-CBG.
+      - + E18 [evidence] The authors reproduced the texture error on several machines.
+      - + T4 [citation] An earlier Cellpose version avoided this error in the cited Platy-CBG benchmark.
+    - + E20 [evidence] On zebrafish, Cellpose leads StarDist-3D at low overlap and trails it at high overlap.
+    - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+      - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+        - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+        - + E7 [evidence] The three runs for each method use different folds of each dataset.
+        - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+        - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+        - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+        - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+        - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+      - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+        - + E12 [evidence] Both methods average 0.443 on Parhyale.
+        - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+        - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+      - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+    - + C12 [claim/causal/plain] Predicting scaled distances avoids many of the problems of assigning discrete labels.
+      - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+        - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+    - + C19 [claim/comparative/strong] VisionLSTM segmentation consistently outperforms plain U-Net and Segformer3d.
+      - + T12 [citation] The authors cite other hybrid models as examples of gains from combining architectures.
+      - + T13 [citation] The authors cite the original VisionLSTM study for improvements over U-Net and Segformer3d.
+      - + E23 [evidence] The authors also report improvements over U-Net and Segformer3d in their own experiments.
+    - + C21 [claim/causal/plain] The authors found it necessary to replace BatchNorm with FRN for 3D training.
+      - + C22 [claim/comparative/plain] Compared with BatchNorm, FRN keeps brightness cues while adjusting feature scales and limiting bias drift.
+        - + T14 [citation] The authors cite FRN’s small-batch stability and retention of brightness information needed for distance prediction.
+        - + T15 [citation] The authors contrast FRN with InstanceNorm on intensity, BatchNorm on stability and GroupNorm on memory.
+      - + A6 [assumption] Stable BatchNorm estimates need batches larger than the authors consider feasible for 3D.
+      - + E24 [evidence] The authors report fewer false positives with FRN, especially when brightness indicates a cell.
+    - + C25 [claim/general/strong] The Zernike ablation shows small but consistent accuracy gains under different imaging conditions.
+      - + E27 [evidence] Scores usually varied less between folds with the phase layer.
+      - + C26 [claim/causal/plain] Learning only modes 3, 4 and 12 gave the most consistent improvement in segmentation.
+        - + E26 [evidence] The gains from adding the phase layer range from 0.11% on zebrafish to 1.45% on Parhyale.
+        - + A7 [assumption] The chosen low-order modes represent recurring distortions such as defocus and spherical aberration.
+        - ~ K8 [caveat] Including a higher-order mode such as mode 24 can create background rings.
+      - - K7 [caveat] Mouse Skull was the exception to the increased stability across folds.
+      - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+    - + C30 [claim/causal/strong] The authors find that SGG helps preserve the shape of objects larger than the network’s effective field of view.
+      - + C29 [claim/causal/plain] Agreement across scales helps prevent large or elongated cells from splitting into multiple detections.
+        - + R9 [claim/causal/plain] Scaled Geocaps compares features at fixed grid points and requires agreement across scales for a confident detection.
+          - + C27 [claim/descriptive/plain] SGG applies capsule routing to the same location at different scales in place of parts of an object.
+            - + T18 [citation] Capsule Networks supply the mechanism for routing information by agreement.
+        - + C28 [claim/causal/plain] A cell’s shape label provides a spatial pattern that helps organize the xLSTM features.
+          - + T19 [citation] The authors relate cell-specific hints to earlier work on teacher-student feature distillation.
+        - ~ K11 [caveat] For shapes such as those in Parhyale, the authors add local shape hints to guard against poorer performance.
+      - + A8 [assumption] A cell larger than a crop, as in Mouse Skull, needs wider spatial context to keep its shape intact.
+      - + E28 [evidence] Adding SGG with local shape hints improved Mouse Skull performance by 15%.
+      - + E29 [evidence] On the other three datasets the change was within the 0.5% noise margin.
+      - - K10 [caveat] The paper gives no formal table for the SGG tuning results.
+      - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+    - + C32 [claim/causal/strong] Poor alignment of Cellpose’s 2D predictions through the depth of a volume limits 3D segmentation.
+      - + T20 [citation] The original Cellpose approach recovers shapes by following a predicted flow field.
+      - + T21 [citation] Cellpose-SAM draws on large-scale pretraining.
+      - + A9 [assumption] The authors consider a native 3D transformer too costly because sequence length grows cubically.
+    - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+      - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+      - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+      - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+      - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+    - + C34 [claim/causal/plain] StarDist-3D loses more accuracy on irregular or nonconvex cells because they violate its shape assumption.
+      - + T22 [citation] StarDist-3D uses distances along rays to describe each cell as a star-convex polyhedron.
+      - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+        - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+        - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+        - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+        - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+      - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+- R17 [claim/general/plain] Penumbria works well for a range of 3D segmentation tasks in dense samples.
+  - + R16 [claim/comparative/strong] The authors find a clear advantage on complex volumes for native 3D processing with few shape assumptions and adaptive postprocessing.
+    - + R4 [claim/causal/plain] Distance predictions let Penumbria recover individual cells without assuming a particular shape.
+      - + R3 [claim/descriptive/plain] Penumbria treats the distance to the cell boundary as the value to predict.
+        - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+          - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+      - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+        - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+      - + T5 [citation] The authors draw on prior work combining heatmap prediction with seeded watershed segmentation.
+      - + A4 [assumption] The authors treat local peaks as cell centers from which regions can grow.
+      - + C14 [claim/causal/plain] Selecting connected peaks helps prevent brightness changes within a cell from causing an incorrect split.
+        - + T7 [citation] The authors use earlier work on finding seeds by morphological reconstruction before watershed segmentation.
+        - + T8 [citation] In the account of Lux and Matula’s method, connectivity helps distinguish peaks more reliably than an intensity cutoff.
+    - + R10 [claim/comparative/plain] Penumbria beats Cellpose-SAM on all four datasets and beats StarDist-3D on three, tying it on the fourth.
+      - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+        - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+          - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+          - + E7 [evidence] The three runs for each method use different folds of each dataset.
+          - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+          - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+          - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+          - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+          - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+        - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+          - + E12 [evidence] Both methods average 0.443 on Parhyale.
+          - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+          - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+        - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+    - + C15 [claim/comparative/plain] Morphological reconstruction gives steadier performance across datasets than simple thresholding.
+      - + E22 [evidence] The authors report a supplementary comparison of the two ways of finding seeds.
+    - + C31 [claim/descriptive/plain] The authors link differences in performance to the design of each model.
+      - + C7 [claim/comparative/hedged] The authors suspect that the texture error on Platy-CBG is specific to the SAM release.
+        - + E17 [evidence] After fine-tuning, Cellpose-SAM repeatedly mistook background texture for cells on Platy-CBG.
+        - + E18 [evidence] The authors reproduced the texture error on several machines.
+        - + T4 [citation] An earlier Cellpose version avoided this error in the cited Platy-CBG benchmark.
+      - + E20 [evidence] On zebrafish, Cellpose leads StarDist-3D at low overlap and trails it at high overlap.
+      - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+        - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+          - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+          - + E7 [evidence] The three runs for each method use different folds of each dataset.
+          - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+          - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+          - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+          - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+          - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+        - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+          - + E12 [evidence] Both methods average 0.443 on Parhyale.
+          - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+          - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+        - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+      - + C12 [claim/causal/plain] Predicting scaled distances avoids many of the problems of assigning discrete labels.
+        - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+          - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+      - + C19 [claim/comparative/strong] VisionLSTM segmentation consistently outperforms plain U-Net and Segformer3d.
+        - + T12 [citation] The authors cite other hybrid models as examples of gains from combining architectures.
+        - + T13 [citation] The authors cite the original VisionLSTM study for improvements over U-Net and Segformer3d.
+        - + E23 [evidence] The authors also report improvements over U-Net and Segformer3d in their own experiments.
+      - + C21 [claim/causal/plain] The authors found it necessary to replace BatchNorm with FRN for 3D training.
+        - + C22 [claim/comparative/plain] Compared with BatchNorm, FRN keeps brightness cues while adjusting feature scales and limiting bias drift.
+          - + T14 [citation] The authors cite FRN’s small-batch stability and retention of brightness information needed for distance prediction.
+          - + T15 [citation] The authors contrast FRN with InstanceNorm on intensity, BatchNorm on stability and GroupNorm on memory.
+        - + A6 [assumption] Stable BatchNorm estimates need batches larger than the authors consider feasible for 3D.
+        - + E24 [evidence] The authors report fewer false positives with FRN, especially when brightness indicates a cell.
+      - + C25 [claim/general/strong] The Zernike ablation shows small but consistent accuracy gains under different imaging conditions.
+        - + E27 [evidence] Scores usually varied less between folds with the phase layer.
+        - + C26 [claim/causal/plain] Learning only modes 3, 4 and 12 gave the most consistent improvement in segmentation.
+          - + E26 [evidence] The gains from adding the phase layer range from 0.11% on zebrafish to 1.45% on Parhyale.
+          - + A7 [assumption] The chosen low-order modes represent recurring distortions such as defocus and spherical aberration.
+          - ~ K8 [caveat] Including a higher-order mode such as mode 24 can create background rings.
+        - - K7 [caveat] Mouse Skull was the exception to the increased stability across folds.
+        - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+      - + C30 [claim/causal/strong] The authors find that SGG helps preserve the shape of objects larger than the network’s effective field of view.
+        - + C29 [claim/causal/plain] Agreement across scales helps prevent large or elongated cells from splitting into multiple detections.
+          - + R9 [claim/causal/plain] Scaled Geocaps compares features at fixed grid points and requires agreement across scales for a confident detection.
+            - + C27 [claim/descriptive/plain] SGG applies capsule routing to the same location at different scales in place of parts of an object.
+              - + T18 [citation] Capsule Networks supply the mechanism for routing information by agreement.
+          - + C28 [claim/causal/plain] A cell’s shape label provides a spatial pattern that helps organize the xLSTM features.
+            - + T19 [citation] The authors relate cell-specific hints to earlier work on teacher-student feature distillation.
+          - ~ K11 [caveat] For shapes such as those in Parhyale, the authors add local shape hints to guard against poorer performance.
+        - + A8 [assumption] A cell larger than a crop, as in Mouse Skull, needs wider spatial context to keep its shape intact.
+        - + E28 [evidence] Adding SGG with local shape hints improved Mouse Skull performance by 15%.
+        - + E29 [evidence] On the other three datasets the change was within the 0.5% noise margin.
+        - - K10 [caveat] The paper gives no formal table for the SGG tuning results.
+        - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+      - + C32 [claim/causal/strong] Poor alignment of Cellpose’s 2D predictions through the depth of a volume limits 3D segmentation.
+        - + T20 [citation] The original Cellpose approach recovers shapes by following a predicted flow field.
+        - + T21 [citation] Cellpose-SAM draws on large-scale pretraining.
+        - + A9 [assumption] The authors consider a native 3D transformer too costly because sequence length grows cubically.
+      - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+        - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+        - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+        - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+        - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+      - + C34 [claim/causal/plain] StarDist-3D loses more accuracy on irregular or nonconvex cells because they violate its shape assumption.
+        - + T22 [citation] StarDist-3D uses distances along rays to describe each cell as a star-convex polyhedron.
+        - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+          - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+          - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+          - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+          - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+        - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+  - + E5 [evidence] The zebrafish images have weak signals and closely packed neurons.
+  - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+  - + C11 [claim/causal/plain] Good detection and precise outlines make the tool useful for counting cells and studying their boundaries.
+    - + C9 [claim/descriptive/plain] Penumbria detects cells well when only loose overlap is required.
+      - + E21 [evidence] Penumbria scores highly at low overlap thresholds.
+    - + C10 [claim/comparative/plain] Penumbria retains higher accuracy at overlap thresholds of 0.6 and above.
+      - + C4 [claim/comparative/plain] Penumbria retains more of its performance as the overlap threshold rises.
+        - + E8 [evidence] Penumbria has the higher ratio of scores at high versus low overlap thresholds.
+        - + A1 [assumption] The paper treats a higher ratio of scores at strict and loose overlap thresholds as a sign of greater consistency.
+        - + E11 [evidence] Penumbria loses little accuracy between overlap thresholds of 0.1 and 0.6 on Mouse Skull.
+      - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+      - + E15 [evidence] Penumbria and StarDist-3D follow similar trends at low overlap on Platy-CBG.
+      - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+    - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+  - ~ K3 [caveat] Tuning the morphological postprocessing requires training data.
+- R18 [claim/descriptive/plain] Penumbria is especially useful in biomedicine when training data are available and accurate cell shapes matter.
+  - + R12 [claim/causal/plain] Accurate boundaries help researchers measure membrane dynamics or protein localization.
+    - + C11 [claim/causal/plain] Good detection and precise outlines make the tool useful for counting cells and studying their boundaries.
+      - + C9 [claim/descriptive/plain] Penumbria detects cells well when only loose overlap is required.
+        - + E21 [evidence] Penumbria scores highly at low overlap thresholds.
+      - + C10 [claim/comparative/plain] Penumbria retains higher accuracy at overlap thresholds of 0.6 and above.
+        - + C4 [claim/comparative/plain] Penumbria retains more of its performance as the overlap threshold rises.
+          - + E8 [evidence] Penumbria has the higher ratio of scores at high versus low overlap thresholds.
+          - + A1 [assumption] The paper treats a higher ratio of scores at strict and loose overlap thresholds as a sign of greater consistency.
+          - + E11 [evidence] Penumbria loses little accuracy between overlap thresholds of 0.1 and 0.6 on Mouse Skull.
+        - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+        - + E15 [evidence] Penumbria and StarDist-3D follow similar trends at low overlap on Platy-CBG.
+        - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+      - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+    - + A3 [assumption] Membrane and protein measurements depend on the exact shape of the cell boundary.
+  - + R17 [claim/general/plain] Penumbria works well for a range of 3D segmentation tasks in dense samples.
+    - + R16 [claim/comparative/strong] The authors find a clear advantage on complex volumes for native 3D processing with few shape assumptions and adaptive postprocessing.
+      - + R4 [claim/causal/plain] Distance predictions let Penumbria recover individual cells without assuming a particular shape.
+        - + R3 [claim/descriptive/plain] Penumbria treats the distance to the cell boundary as the value to predict.
+          - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+            - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+        - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+          - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+        - + T5 [citation] The authors draw on prior work combining heatmap prediction with seeded watershed segmentation.
+        - + A4 [assumption] The authors treat local peaks as cell centers from which regions can grow.
+        - + C14 [claim/causal/plain] Selecting connected peaks helps prevent brightness changes within a cell from causing an incorrect split.
+          - + T7 [citation] The authors use earlier work on finding seeds by morphological reconstruction before watershed segmentation.
+          - + T8 [citation] In the account of Lux and Matula’s method, connectivity helps distinguish peaks more reliably than an intensity cutoff.
+      - + R10 [claim/comparative/plain] Penumbria beats Cellpose-SAM on all four datasets and beats StarDist-3D on three, tying it on the fourth.
+        - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+          - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+            - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+            - + E7 [evidence] The three runs for each method use different folds of each dataset.
+            - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+            - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+            - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+            - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+            - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+          - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+            - + E12 [evidence] Both methods average 0.443 on Parhyale.
+            - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+            - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+          - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+      - + C15 [claim/comparative/plain] Morphological reconstruction gives steadier performance across datasets than simple thresholding.
+        - + E22 [evidence] The authors report a supplementary comparison of the two ways of finding seeds.
+      - + C31 [claim/descriptive/plain] The authors link differences in performance to the design of each model.
+        - + C7 [claim/comparative/hedged] The authors suspect that the texture error on Platy-CBG is specific to the SAM release.
+          - + E17 [evidence] After fine-tuning, Cellpose-SAM repeatedly mistook background texture for cells on Platy-CBG.
+          - + E18 [evidence] The authors reproduced the texture error on several machines.
+          - + T4 [citation] An earlier Cellpose version avoided this error in the cited Platy-CBG benchmark.
+        - + E20 [evidence] On zebrafish, Cellpose leads StarDist-3D at low overlap and trails it at high overlap.
+        - + C8 [claim/comparative/plain] Penumbria beats Cellpose-SAM and matches or beats StarDist-3D. Its gains range from 9% to 38% on most datasets.
+          - + C3 [claim/comparative/plain] Penumbria scores above both other methods on most benchmarks.
+            - + E6 [evidence] Each algorithm used the same folds in three runs per dataset.
+            - + E7 [evidence] The three runs for each method use different folds of each dataset.
+            - + E9 [evidence] On Mouse Skull, Penumbria averages 0.732, beating Cellpose-SAM by 38.1%.
+            - + E10 [evidence] StarDist-3D averages 0.256 on Mouse Skull.
+            - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+            - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+            - ~ K2 [caveat] The reported Platy-CBG comparison uses Cellpose-SAM without fine-tuning.
+          - + C5 [claim/comparative/plain] Penumbria and StarDist-3D tie on average on Parhyale but perform differently as the overlap threshold changes.
+            - + E12 [evidence] Both methods average 0.443 on Parhyale.
+            - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+            - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+          - + E14 [evidence] Cellpose averages 0.324 on Parhyale.
+        - + C12 [claim/causal/plain] Predicting scaled distances avoids many of the problems of assigning discrete labels.
+          - + C13 [claim/causal/plain] Continuous regression gives the network a smooth target and lets regions grow along connected pixels.
+            - + T6 [citation] Scherr and colleagues use distances within each cell to represent its shape and a second map for distances to neighbors.
+        - + C19 [claim/comparative/strong] VisionLSTM segmentation consistently outperforms plain U-Net and Segformer3d.
+          - + T12 [citation] The authors cite other hybrid models as examples of gains from combining architectures.
+          - + T13 [citation] The authors cite the original VisionLSTM study for improvements over U-Net and Segformer3d.
+          - + E23 [evidence] The authors also report improvements over U-Net and Segformer3d in their own experiments.
+        - + C21 [claim/causal/plain] The authors found it necessary to replace BatchNorm with FRN for 3D training.
+          - + C22 [claim/comparative/plain] Compared with BatchNorm, FRN keeps brightness cues while adjusting feature scales and limiting bias drift.
+            - + T14 [citation] The authors cite FRN’s small-batch stability and retention of brightness information needed for distance prediction.
+            - + T15 [citation] The authors contrast FRN with InstanceNorm on intensity, BatchNorm on stability and GroupNorm on memory.
+          - + A6 [assumption] Stable BatchNorm estimates need batches larger than the authors consider feasible for 3D.
+          - + E24 [evidence] The authors report fewer false positives with FRN, especially when brightness indicates a cell.
+        - + C25 [claim/general/strong] The Zernike ablation shows small but consistent accuracy gains under different imaging conditions.
+          - + E27 [evidence] Scores usually varied less between folds with the phase layer.
+          - + C26 [claim/causal/plain] Learning only modes 3, 4 and 12 gave the most consistent improvement in segmentation.
+            - + E26 [evidence] The gains from adding the phase layer range from 0.11% on zebrafish to 1.45% on Parhyale.
+            - + A7 [assumption] The chosen low-order modes represent recurring distortions such as defocus and spherical aberration.
+            - ~ K8 [caveat] Including a higher-order mode such as mode 24 can create background rings.
+          - - K7 [caveat] Mouse Skull was the exception to the increased stability across folds.
+          - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+        - + C30 [claim/causal/strong] The authors find that SGG helps preserve the shape of objects larger than the network’s effective field of view.
+          - + C29 [claim/causal/plain] Agreement across scales helps prevent large or elongated cells from splitting into multiple detections.
+            - + R9 [claim/causal/plain] Scaled Geocaps compares features at fixed grid points and requires agreement across scales for a confident detection.
+              - + C27 [claim/descriptive/plain] SGG applies capsule routing to the same location at different scales in place of parts of an object.
+                - + T18 [citation] Capsule Networks supply the mechanism for routing information by agreement.
+            - + C28 [claim/causal/plain] A cell’s shape label provides a spatial pattern that helps organize the xLSTM features.
+              - + T19 [citation] The authors relate cell-specific hints to earlier work on teacher-student feature distillation.
+            - ~ K11 [caveat] For shapes such as those in Parhyale, the authors add local shape hints to guard against poorer performance.
+          - + A8 [assumption] A cell larger than a crop, as in Mouse Skull, needs wider spatial context to keep its shape intact.
+          - + E28 [evidence] Adding SGG with local shape hints improved Mouse Skull performance by 15%.
+          - + E29 [evidence] On the other three datasets the change was within the 0.5% noise margin.
+          - - K10 [caveat] The paper gives no formal table for the SGG tuning results.
+          - ~ K9 [caveat] The Zernike test uses plain U-vixLSTM as its baseline. The SGG test starts with Zernike already included.
+        - + C32 [claim/causal/strong] Poor alignment of Cellpose’s 2D predictions through the depth of a volume limits 3D segmentation.
+          - + T20 [citation] The original Cellpose approach recovers shapes by following a predicted flow field.
+          - + T21 [citation] Cellpose-SAM draws on large-scale pretraining.
+          - + A9 [assumption] The authors consider a native 3D transformer too costly because sequence length grows cubically.
+        - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+          - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+          - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+          - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+          - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+        - + C34 [claim/causal/plain] StarDist-3D loses more accuracy on irregular or nonconvex cells because they violate its shape assumption.
+          - + T22 [citation] StarDist-3D uses distances along rays to describe each cell as a star-convex polyhedron.
+          - + C33 [claim/causal/plain] The authors attribute the decline in StarDist-3D scores at strict overlap to lost resolution.
+            - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+            - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+            - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+            - + A10 [assumption] The authors say predicting 97 values per voxel requires fourfold downsampling to fit GPU memory.
+          - ~ K1 [caveat] The regular nuclei in Parhyale fit the star-convex shape that StarDist-3D assumes.
+    - + E5 [evidence] The zebrafish images have weak signals and closely packed neurons.
+    - + E19 [evidence] On zebrafish neurons Penumbria averages 22% above Cellpose.
+    - + C11 [claim/causal/plain] Good detection and precise outlines make the tool useful for counting cells and studying their boundaries.
+      - + C9 [claim/descriptive/plain] Penumbria detects cells well when only loose overlap is required.
+        - + E21 [evidence] Penumbria scores highly at low overlap thresholds.
+      - + C10 [claim/comparative/plain] Penumbria retains higher accuracy at overlap thresholds of 0.6 and above.
+        - + C4 [claim/comparative/plain] Penumbria retains more of its performance as the overlap threshold rises.
+          - + E8 [evidence] Penumbria has the higher ratio of scores at high versus low overlap thresholds.
+          - + A1 [assumption] The paper treats a higher ratio of scores at strict and loose overlap thresholds as a sign of greater consistency.
+          - + E11 [evidence] Penumbria loses little accuracy between overlap thresholds of 0.1 and 0.6 on Mouse Skull.
+        - + E13 [evidence] StarDist-3D leads at low overlap on Parhyale, while Penumbria holds up at high overlap.
+        - + E15 [evidence] Penumbria and StarDist-3D follow similar trends at low overlap on Platy-CBG.
+        - + E16 [evidence] Penumbria’s higher scores at strict overlap give it a 9.5% average lead on Platy-CBG.
+      - + A2 [assumption] A detection must match the cell boundary closely to pass a strict overlap threshold.
+    - ~ K3 [caveat] Tuning the morphological postprocessing requires training data.
+  - ~ K3 [caveat] Tuning the morphological postprocessing requires training data.

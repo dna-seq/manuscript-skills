@@ -1,0 +1,11 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1038/s41592-020-01018-x",
+  "title": "Cellpose: a generalist algorithm for cellular segmentation",
+  "authors": [
+    "Stringer",
+    "Wang",
+    "Michaelos",
+    "Pachitariu"
+  ],
+  "abstract": ""
+}

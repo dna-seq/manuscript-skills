@@ -1,0 +1,17 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1148/ryai.220080",
+  "title": "Systematic Analysis of Common Factors Impacting Deep Learning Model Generalizability in Liver Segmentation",
+  "authors": [
+    "Konkel",
+    "Macdonald",
+    "Lafata",
+    "Zaki",
+    "Bozdogan",
+    "Chaudhry",
+    "Wang",
+    "Janas",
+    "Wiggins",
+    "Bashir"
+  ],
+  "abstract": ""
+}

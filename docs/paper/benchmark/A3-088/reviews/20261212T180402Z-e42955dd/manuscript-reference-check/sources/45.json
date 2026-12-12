@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.1145/3292500.3330701",
+  "title": "Optuna",
+  "authors": [
+    "Akiba",
+    "Sano",
+    "Yanase",
+    "Ohta",
+    "Koyama"
+  ],
+  "abstract": ""
+}

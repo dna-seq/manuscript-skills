@@ -1,0 +1,136 @@
+readings:
+  AM-1:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    claim: "supporting instance reconstruction without shape priors"
+    undermined_by: "a natively 3D approach with minimal shape priors and morphologically adaptive postprocessing"
+    answered: null
+    change: "Say that reconstruction does not require a fixed cell shape and explain the assumption that heatmap peaks mark cell centers."
+  AM-3:
+    claim: "permitting end-to-end GPU inference"
+    undermined_by: "However, because simple thresholding introduces minor performance fluctuations between different datasets, we treat this GPU-optimized pipeline as an auxiliary result"
+    answered: "While morphological reconstruction is our primary choice due to its superior performance consistency across datasets, the h-dome transform can be substituted by simple thresholding for seed detection. This substitution enables a fully end-to-end, GPU-based inference pipeline, leveraging the embarrassingly parallel nature of the rainfall watershed implementation."
+    change: "Clarify in the abstract that the full GPU pipeline uses simple thresholding in place of h-dome seed detection."
+  AM-4:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    claim: "a Scaled Geocaps Layer, which samples features at fixed grid locations across multiple spatial scales, routing evidence between them such that a detection is only confident where concordance holds across scales simultaneously."
+    undermined_by: "Crucially, this layer is directly fed to the xLSTM bottleneck alongside the longer Unet encoder path, exploiting the module’s high spatial expressivity."
+    answered: null
+    change: "Explain how disagreement across scales rules out a confident detection despite the separate encoder path, or say that routing encourages agreement."
+  AM-7:
+    claim: "Across four diverse 3D datasets selected to probe the limits of existing methods, Penumbria outperforms Cellpose-SAM on all four and StarDist-3D on three, with comparable accuracy on the fourth"
+    undermined_by: "We therefore report Cellpose-SAM zero-shot performance."
+    answered: "Mean average precision as a function of IoU threshold for Penumbria, StarDist-3D, Cellpose-SAM, and zero-shot Cellpose-SAM across all four benchmark datasets."
+    change: "Specify in the abstract that the reported Platy-CBG comparison uses zero-shot Cellpose-SAM."
+  AM-8:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-9:
+    claim: "Penumbria’s strong boundary accuracy further supports downstream analyses such as quantifying membrane dynamics or protein localization."
+    undermined_by: "Performance was measured using mean average precision (MaP) at intersection-over-union (IoU) thresholds between 0.1 and 0.9"
+    answered: null
+    change: "Describe membrane dynamics and protein localization as possible applications until the accuracy of those measurements has been tested directly."
+  AM-10:
+    claim: "We also release a hand-labeled confocal dataset of 1,543 zebrafish neurons across seven volumes, on which Penumbria can be easily and quickly trained."
+    undermined_by: "Training proceeds for up to 120,000 iterations with early stopping, and postprocessing parameters are optimized using Optuna [[45]] on the validation images for 300 iterations."
+    answered: null
+    change: "Report the setup steps and measured training time for the zebrafish data on a specified GPU, or drop the claims about ease and speed."
+  AM-11:
+    claim: "To our knowledge, this is the first method to match StarDist-3D on Parhyale"
+    undermined_by: "To evaluate Penumbria, we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]]."
+    answered: null
+    change: "Cite earlier Parhyale results obtained under comparable conditions or limit the claim to the observed tie at 0.443."
+  AM-12:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    claim: "This makes the tool versatile for both simple counting tasks and more demanding work, such as membrane dynamics and protein localization, where the exact shape of the cell boundary is the primary focus."
+    undermined_by: "MaP is calculated by dividing the number of true positives by the sum of true positives, false positives, and false negatives."
+    answered: null
+    change: "Support the counting claim by reporting the difference between predicted and annotated cell counts per volume, or present counting as a possible use."
+  AM-14:
+    claim: "By framing the segmentation task as a regression of re-scaled Euclidean distance transforms (EDT), we avoided many of the discretization issues found in standard segmentation methods."
+    undermined_by: "We selected our crop sizes and upscaling factors to balance two practical needs: meeting the U-vixLSTM’s 32-pixel divisibility rule and ensuring the accuracy of the distance transform (EDT) labels through integer scaling."
+    answered: null
+    change: "Identify which errors EDT regression avoids and measure them against a model trained on discrete labels with the same image scaling."
+  AM-15:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-16:
+    claim: "the h-maxima transform highlights local extrema that are not only significant but also well-connected, conferring robustness to internal brightness variabilities within cells and guarding against erroneous splitting."
+    undermined_by: "This pixel-connectivity-based process eliminates background variations smaller than the prominence threshold while preserving image peaks, since we threshold the output of morphological reconstruction with the cell prominence."
+    answered: null
+    change: "Limit the claim to suppressing peaks of low prominence or show how often each seeding method splits cells with uneven brightness."
+  AM-17:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-18:
+    claim: "In particular, the network generates patch embeddings with various convolutional kernel sizes, followed by visionLSTM blocks to enhance the architecture’s global perception, thereby reducing false positives."
+    undermined_by: "We largely retain this architecture but augment it by replacing BatchNorm with Filter Response Normalization (FRN), and adding the Zernike phase layer on top of a Scaled GeoCaps (SGG) layer. We observe that FRN significantly reduces false positives, especially on datasets where brightness is the primary indicator of cell presence."
+    answered: null
+    change: "Compare the number of false positives with and without the VisionLSTM blocks while keeping FRN and all other settings fixed."
+  AM-19:
+    claim: "To our knowledge, this is the first instance of using a learnable Zernike phase mask as a modular block within a deep imaging pipeline"
+    undermined_by: "This layer models optical aberrations using Zernike polynomials [[39], [40]]. To adapt these traditionally 2D series for volumetric data, we apply Fischer decomposition to factorize polynomials on the unit ball into their radial and harmonic components [[41]]."
+    answered: null
+    change: "Cite the closest work on learned optical corrections in imaging networks and explain how this layer differs, or drop the claim that it is the first."
+  AM-20:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-21:
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-22:
+    claim: "This loss of resolution explains why StarDist-3D scores tend to drop off at higher IoU thresholds, where precision is key."
+    undermined_by: "To evaluate Penumbria, we compared it against two established approaches: CellPose-SAM [[24]] and StarDist-3D [[22]]. The baseline methods were trained with their recommended settings (supplementary Material)."
+    answered: null
+    change: "Describe downsampling as a possible cause or compare StarDist-3D scores at high IoU across runs that differ only in the downsampling factor."
+  AM-23:
+    claim: "This effect becomes even more pronounced when cells have eccentric or non-convex shapes, as the star-convex assumption no longer holds."
+    undermined_by: "StarDist-3D represents cells as star-convex polyhedra, densely predicting boundary distances along rays evenly distributed over a reference ellipsoid fitted to the data, with final shapes obtained via non-maximum suppression [[21], [22]]."
+    answered: null
+    change: "Report the drop at high IoU separately for cells that fit the star-convex model and those that do not, since even an elongated cell can fit it."
+  AM-24:
+    claim: "Cellpose-SAM produced much lower results here when finetuned, with the model latching onto background texture and generating many false positives across multiple configurations. We replicated this failure on multiple machines."
+    undermined_by: "We therefore report Cellpose-SAM zero-shot performance."
+    answered: null
+    change: "For each Platy-CBG fine-tuning run, report the settings, machine and number of false positives, and show examples of background texture mistaken for cells."
+  AM-25:
+    claim: "The implementation of VisionLSTM for segmentation by [[28]] has so far received modest attention; however, both the results reported in their paper and our own experiments confirm that it consistently yields a measurable improvement across datasets compared to, for instance, vanilla Unet-based approaches or even Segformer3d [[33]]."
+    undermined_by: "Note that the ablation was carried out against vanilla U-vixLSTM, while the SGG layer was ablated with the inclusion of the Zernike layer."
+    answered: null
+    change: "Give the scores for VisionLSTM, U-Net and SegFormer3D on each dataset under the same conditions or remove the reference to the authors’ own experiments."
+  AM-26:
+    claim: "Further ablation experiments demonstrated that this layer is particularly important for preserving coherent shapes of large objects beyond the network’s effective receptive field"
+    undermined_by: "While we do not provide a formal improvement table for this tuning, we found that the SGG layer, in combination with this regularization, led to a 15% performance increase on the Mouse Skull dataset, while results for all other datasets remained within a noise margin of 0.5%."
+    answered: null
+    change: "Compare split rates for cells smaller and larger than the receptive field with SGG and label hints switched on and off independently."
+  AM-27:
+    claim: "we incorporate our own dataset of seven labeled image cubes from zebrafish neurons (N = 1,543) imaged with confocal microscopy"
+    undermined_by: "6 annotated images of confocal h2bgcamp neurons in zebrafish."
+    answered: null
+    change: "State how many zebrafish volumes were used and how many were released, and explain why Methods lists seven and Data availability lists six."
