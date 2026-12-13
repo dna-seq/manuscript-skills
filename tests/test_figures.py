@@ -371,3 +371,28 @@ def test_a_figure_supplement_is_an_item_of_its_own_and_its_citations_are_its_own
     cites = figures.citations(source, items)
     assert [c["id"] for c in cites] == ["Figure 3—figure supplement 1", "Figure 3"]
     assert all(c["exists"] for c in cites)
+
+
+def test_a_box_a_supplements_plain_pointer_and_table_headers_read_right(tmp_path: Path) -> None:
+    """A Box set as a table is Box 1 and cited as such; a supplement that captions its own items "Figure S1" means the
+    main text's Figure 4 by "Figure 4"; "Time, s" names a unit; a group-heading row has no missing values."""
+    main = tmp_path / "paper.md"
+    main.write_text(
+        "# P\n\n## 1. Users\n\nBox 1 says who it is for.\n\n**Box 1.** Who the tool is for.\n\n"
+        "| User | Starts at |\n|---|---|\n| Clinician | Report |\n| Student | Notebook |\n\n"
+        "Table 1 gives the times.\n\n**Table 1.** Times.\n\n"
+        "| Step | Time, s |\n|---|---|\n| Generation I | |\n| Annotation | 31.5 |\n| Scoring | 12.25 |\n\n"
+        "![A plot](f4.png)\n\n**Figure 4.** The plot.\n\nFigure 4 shows it; Box 1 again.\n", encoding="utf-8")
+    supp = tmp_path / "supp.md"
+    supp.write_text("# S\n\nThese are quantitative summaries. Figure 4 uses recorded fields; see Figure S1.\n\n"
+                    "![A](s1.png)\n\n**Figure S1.** More.\n", encoding="utf-8")
+    source, items = figures.find_figures(main)
+    ssource, sitems = figures.find_figures(supp, "supplement")
+    assert {f.id for f in items} == {"Box 1", "Table 1", "Figure 4"}
+    every = items + sitems
+    cites = figures.citations(source, every) + figures.citations(ssource, every, "supplement")
+    assert not [c for c in cites if not c["exists"]], [c["id"] for c in cites if not c["exists"]]
+    assert "Box 1" in {c["id"] for c in cites}
+    table = next(f for f in items if f.id == "Table 1")
+    _, notes = figures.table_notes(table, {"table_pt": 8, "column_mm": 85, "page_mm": 170, "max_rows": 12})
+    assert not [n for n in notes if "unit" in n or "empty" in n], notes
