@@ -625,3 +625,13 @@ def test_a_second_reading_with_an_item_missing_or_a_quote_the_paper_lacks_is_ref
     assert argmap.main(["findings", str(FIX / "map.yaml"), "--paper", str(paper), "--run", str(run),
                         "--reading", str(sheet)]) == 2
     assert not (run / "manuscript-argument-map" / "findings.json").exists()
+
+
+def test_a_kept_item_quotes_the_claim_its_reading_is_about():
+    doc = yaml.safe_load((FIX / "map.yaml").read_text(encoding="utf-8"))
+    items = argmap.finding_items(doc, argmap.check(doc, PAPER), PAPER)["findings"]
+    claim = "Lipid accumulation drives this longevity"
+    item = {**items[0], "quote": "a headline node's words"}
+    kept, _, problems = argmap.gate([item], {item["id"]: {"claim": claim, "undermined_by": claim, "change": "Say so."}},
+                                    PAPER)
+    assert not problems and claim in kept[0]["quote"]

@@ -886,7 +886,11 @@ def gate(items: list[dict], readings: dict, paper: str) -> tuple[list[dict], dic
             # A change written beside an answer says the answer is partial: the point stands, with the answer named.
             partly = (f" The paper answers it in part: \"{clip(found.get('answered') or '', 160)}\"."
                       if r.get("answered") else "")
-            kept.append({**item, "action": " ".join(change.split()),
+            # A grouped flag's item quotes its headline node; the finding quotes the claim the reading is about.
+            quote = item.get("quote")
+            if found.get("claim") and " ".join(str(found["claim"]).split()) not in " ".join(str(quote or "").split()):
+                quote = found["claim"]
+            kept.append({**item, "quote": quote, "action": " ".join(change.split()),
                          "detail": f"{item['detail']} Second reading: the claim \"{clip(found['claim'] or '', 160)}\" "
                                    f"is undermined by \"{clip(found['undermined_by'] or '', 160)}\".{partly}"})
     return kept, held, problems
