@@ -191,3 +191,5 @@ file, and the kit's role `classes/lead/LEAD.md`.
   supplementary files), R9 (a brief filler), R11 (figure remake, handover export). The improve run's retro is
   under the just-dna-lite clone's docs/manuscript/v0.7/reviews/<run>/manuscript-retro/ (read only: it quotes the
   paper). R18's "one year" flag came from the stage agent, not scan.py (which allows a year either way).
+- 2026-12-13 evening: RM15 filed from kron-fm/writer's retro (31 defects; the issue quotes an unpublished paper and
+  stays outside the repository, in the lead's attachments). R1 fixed (ceaf3ec). Next: R16, R3, R25/R27 with RM14 R12.
