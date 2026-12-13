@@ -1572,3 +1572,13 @@ def test_a_records_dates_are_kept_whole() -> None:
 def test_the_papers_own_interim_result_is_no_undated_figure() -> None:
     lines = [(1, "So far we have annotated 12 genomes."), (2, ""), (3, "The registry currently holds 1,200 genomes.")]
     assert [n for n, _ in scan_ic._undated(lines)] == [3]
+
+
+def test_a_reference_list_written_as_a_table_is_one_entry_per_row(tmp_path: Path) -> None:
+    lines = ["## References", "",
+             "| # | Authors | Year | Title | Journal | DOI |", "|---|---|---|---|---|---|",
+             "| 1 | Smith J, Jones K | 2020 | A study of things | Genetics | 10.1000/abc123 |",
+             "| 2 | Brown A | 2021 | Another long study title | Nature | 10.1000/def456 |", "", "## Next"]
+    entries = scan_ic._list_entries(lines, 1, False)
+    assert [n for n, _ in entries] == [5, 6]
+    assert entries[0][1] == "Smith J, Jones K. 2020. A study of things. Genetics. 10.1000/abc123"
