@@ -396,3 +396,16 @@ def test_a_box_a_supplements_plain_pointer_and_table_headers_read_right(tmp_path
     table = next(f for f in items if f.id == "Table 1")
     _, notes = figures.table_notes(table, {"table_pt": 8, "column_mm": 85, "page_mm": 170, "max_rows": 12})
     assert not [n for n in notes if "unit" in n or "empty" in n], notes
+
+
+def test_a_figure_of_a_cited_paper_is_no_missing_figure_and_cell_units_count(tmp_path: Path) -> None:
+    main = tmp_path / "paper.md"
+    main.write_text("# P\n\nThe model was tuned as before (Boshar et al. 2025, Fig. 3E; Agarwal 2025, Table S6), "
+                    "and Figure 1 shows ours.\n\n![A](f1.png)\n\n**Figure 1.** Ours.\n\n**Table 1.** Sizes.\n\n"
+                    "| Model | Parameters | Peak memory |\n|---|---|---|\n| A | 110.5 M | 12.25 GiB |\n"
+                    "| B | 350.75 M | 30.5 GiB |\n", encoding="utf-8")
+    source, items = figures.find_figures(main)
+    assert not [c for c in figures.citations(source, items) if not c["exists"]]
+    table = next(f for f in items if f.kind == "table")
+    _, notes = figures.table_notes(table, {"table_pt": 8, "column_mm": 85, "page_mm": 170, "max_rows": 12})
+    assert not [n for n in notes if "unit" in n], notes

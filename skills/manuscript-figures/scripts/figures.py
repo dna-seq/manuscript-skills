@@ -390,6 +390,8 @@ def citations(source: Source, items: list[Figure], part: str = "main") -> list[d
     def add(kind: str, number: str, item: Figure | None, at: int, label: str = "") -> None:
         if item is not None and item.source == source.path.name and item.start <= at < item.end:
             return  # the caption's own "Figure 2."
+        if item is None and not label and of_a_cited_work(source.text, at):
+            return  # "(Boshar et al. 2025, Fig. 3E)": a figure of the cited paper, not of this one
         caption = next((f.id for f in here if f.start <= at < f.end), "")
         noun = {"figure": "Figure", "box": "Box"}.get(kind, "Table")
         found.append({"id": item.id if item else (number if label else f"{noun} {number}"), "kind": kind, "exists": item is not None,
@@ -426,6 +428,18 @@ def citations(source: Source, items: list[Figure], part: str = "main") -> list[d
                 kind = by_label[label].kind if label in by_label else ("figure" if label.startswith("fig") else "table")
                 add(kind, label, by_label.get(label), m.start(), label)
     return sorted(found, key=lambda c: (c["part"] != "main", c["offset"]))
+
+
+CITED_WORK = re.compile(r"\bet\s+al\b|[A-Z][A-Za-z-]+,?\s+(?:19|20)\d{2}[a-z]?\b|\[\d+(?:[,–-]\s*\d+)*\]|\[@")
+
+
+def of_a_cited_work(text: str, at: int) -> bool:
+    """Whether the mention at `at` sits in one pair of brackets with a citation: another paper's figure or table."""
+    opened = text.rfind("(", max(0, at - 120), at)
+    if opened < 0 or text.find(")", opened, at) >= 0:
+        return False
+    closed = text.find(")", at, at + 120)
+    return closed >= 0 and CITED_WORK.search(text[opened + 1:closed]) is not None
 
 
 def citation_problems(items: list[Figure], cites: list[dict]) -> list[dict]:
@@ -471,7 +485,7 @@ NUMBER = re.compile(r"^[~≈<>±+−-]?\s*\d[\d,]*(?:\.(\d+))?\s*(?:[%×x]|[a-zA
 
 # A unit after a comma or a slash at the header's end: "Time, s", "Memory, GB", "Speed / reads s-1".
 HEADER_UNIT = re.compile(r"[,/]\s*[A-Za-zµ°%][\w°µ/·^⁻¹²³-]{0,8}\s*$")
-CELL_UNIT = re.compile(r"%|×|\d\s*(?:[µu]?s|ms|min|h|MB|GB|kB|KB|bp|kb|mm|cm|kg|mg|ml|x|°C)\b")
+CELL_UNIT = re.compile(r"%|×|\d\s*(?:[µu]?s|ms|min|h|MB|GB|TB|kB|KB|[KMGT]iB|bp|kb|Mb|Gb|mm|cm|kg|mg|ml|x|°C|[KMB])\b")
 
 
 def measured(values: list[str]) -> bool:
