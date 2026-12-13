@@ -1504,3 +1504,22 @@ def test_a_constant_reported_as_history_or_varied_elsewhere_has_its_reason(tmp_p
         "| Threshold | Files flagged |\n|---|---|\n| 5% | 12 |\n| 10% | 7 |\n| 20% | 3 |\n", encoding="utf-8")
     found = [f.message for f in nc.run(paper).findings if f.check == "constant"]
     assert found == ["A design constant with no stated reason: “cutoff of 30”"], found
+
+
+def test_scan_reads_table_dashes_denied_words_names_a_run_in_ai_label_and_a_stated_loo_limit(tmp_path: Path) -> None:
+    """Dashes marking empty table cells are no em dashes of the prose; 'not a guarantee' and a module named
+    'Superhuman' claim nothing; a bold 'Use of AI tools.' paragraph is the statement; leave-one-out validation is no
+    flag where its section says there is no separate test set."""
+    paper = tmp_path / "paper.md"
+    paper.write_text(
+        "# A tool\n\n## Results\n\n| Step | Time, s |\n|---|---|\n| Load | — |\n| Score | 12 |\n\n"
+        "The report is not a guarantee of health, and it is not a diagnosis. The Superhuman module lists traits.\n\n"
+        "The classifier was validated by leave-one-out cross-validation. It has no separate test set, so the "
+        "estimate is optimistic.\n\n## Acknowledgements\n\nWe thank the users.\n\n"
+        "**Use of AI tools.** Claude Code (Anthropic) was the main AI assistant in this work.\n\n## References\n\n",
+        encoding="utf-8")
+    found = scan_ic.scan(paper, online=False, search_unidentified=False).findings
+    checks = [(f.check, f.message) for f in found]
+    assert not [c for c in checks if c[0] in ("overclaim", "validation")], checks
+    assert not [c for c in checks if "em dash" in c[1]], checks
+    assert not [c for c in checks if "no statement about the authors' own use" in c[1]], checks

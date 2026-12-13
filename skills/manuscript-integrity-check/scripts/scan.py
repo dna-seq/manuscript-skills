@@ -54,7 +54,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 from enum import Enum
 from pathlib import Path
-from typing import Annotated, Optional
+from typing import Annotated, Callable, Optional
 
 import httpx
 import typer
@@ -421,11 +421,32 @@ OVERCLAIM = [
     r"\bdiagnos(?:e|is|tic)\b",
 ]
 
+OVERCLAIM_DENIED = re.compile(
+    r"\b(?:not|never|no|nor|neither|cannot|without)\s+(?:(?:a|an|the|any|to|be|is|are|meant|intended|offer|provide|"
+    r"make|give|replace|serve as|constitute|claim)\s+){0,4}$|n['’]t\s+(?:(?:a|an|the|any|be|offer|provide|make|give)\s+)"
+    r"{0,3}$", re.IGNORECASE)
+
+
+def _overclaim_asserted(line: str, m: re.Match[str]) -> bool:
+    """'not a guarantee', 'does not provide a diagnosis': a denied word claims nothing. A capitalised word inside a
+    sentence ('the Superhuman module') is a name."""
+    clause = re.split(r"[.;:!?]\s", line[:m.start()])[-1]
+    if OVERCLAIM_DENIED.search(clause[-60:]):
+        return False
+    word = m.group(0).strip()
+    starts_sentence = not clause.strip() or re.search(r"(?:^|[*#>\-]\s*)$", clause.strip()) is not None
+    return not (word[:1].isupper() and not word.isupper() and not starts_sentence)
+
+
 # Declarations publishers require. Each entry: label, heading/phrase patterns, severity if absent.
 # A disclosure is a statement about the authors' own use, not any sentence that says "LLM".
 AI_DISCLOSURE = [
     r"(?m)^#{1,6}.*\b(?:ai|artificial intelligence|llms?|language models?)\b.*\b(?:use|usage|disclosure|statement|declaration)\b",
     r"(?m)^#{1,6}.*\b(?:use|usage|disclosure|declaration) of (?:generative )?(?:ai|artificial intelligence|llms?)\b",
+    # The same label run in, in bold, at a paragraph's start: "**Use of AI tools.** Claude Code was ..."
+    r"(?m)^\s*\*\*[^*\n]*\b(?:(?:ai|artificial intelligence|llms?|language models?)\b[^*\n]*\b(?:use|usage|disclosure|"
+    r"statement|declaration)|(?:use|usage|disclosure|declaration) of (?:generative )?(?:ai|artificial intelligence|"
+    r"llms?|language models?))\b[^*\n]*\*\*",
     r"declaration of generative ai",
     r"ai[- ]assisted technolog",
     r"ai[- ]use statement",
@@ -653,7 +674,7 @@ def _ref_finding(ref: "Reference", finding: Finding) -> Finding:
 
 def _scan_patterns(lines: list[str], patterns: list[str], check: str, severity: Severity, message: str,
                    suggestion: str, flags: int = re.IGNORECASE, stop_line: Optional[int] = None, why: str = "",
-                   stage: str = "") -> list[Finding]:
+                   stage: str = "", keep: Optional[Callable[[str, re.Match[str]], bool]] = None) -> list[Finding]:
     compiled = [re.compile(p, flags) for p in patterns]
     out: list[Finding] = []
     for i, line in enumerate(lines, start=1):
@@ -661,6 +682,8 @@ def _scan_patterns(lines: list[str], patterns: list[str], check: str, severity: 
             break
         for rx in compiled:
             for m in rx.finditer(line):
+                if keep is not None and not keep(line, m):
+                    continue
                 out.append(_with_quote(Finding(check=check, severity=severity, line=i,
                                                excerpt=_excerpt(line, m.start(), m.end()),
                                                message=message.format(match=m.group(0).strip()),
@@ -1159,7 +1182,15 @@ def _under_ai_heading(lines: list[str]) -> set[int]:
     heads = AI_DISCLOSURE[:2]
     out: set[int] = set()
     level = None
+    run_in = False  # inside a paragraph that opens with a bold AI-use label
     for i, line in enumerate(lines, 1):
+        if re.search(AI_DISCLOSURE[2], line.lower()):
+            run_in = True
+        elif not line.strip():
+            run_in = False
+        if run_in:
+            out.add(i)
+            continue
         m = re.match(r"^(#{1,6})\s", line)
         if m:
             if level is not None and len(m.group(1)) <= level:
@@ -1648,7 +1679,7 @@ def _venue_findings(lines: list[str], body_words: int, abstract_words: Optional[
                            why="An archive and its DOI come once the code is final.",
                            suggestion="Whether the journal or the paper's reproducibility needs an archive is checked "
                                       "with the availability statement (manuscript-reporting-check)."))
-    if re.search(r"leave[- ]one[- ]out", text_lower):
+    if re.search(r"leave[- ]one[- ]out", text_lower) and not _loo_limit_stated(lines):
         first = next((i for i, l in enumerate(lines, start=1) if re.search(r"leave[- ]one[- ]out", l, re.IGNORECASE)),
                      None)
         out.append(Finding(check="validation", severity=Severity.info, line=first,
@@ -1709,11 +1740,32 @@ def _venue_findings(lines: list[str], body_words: int, abstract_words: Optional[
     return out
 
 
+LOO_LIMIT = re.compile(
+    r"\bno (?:separate|independent|held[- ]out|external|external validation|distinct) (?:test|validation)\b|"
+    r"\b(?:optimistic|overestimat|upper bound)|\bnot (?:been )?(?:tested|validated|evaluated) on (?:an? )?"
+    r"(?:independent|external|separate|held[- ]out)", re.IGNORECASE)
+
+
+def _loo_limit_stated(lines: list[str]) -> bool:
+    """Whether every section that mentions leave-one-out validation also says it lacks an independent test set or
+    that its estimate is optimistic: then the paper already states the limit the flag would raise."""
+    sections: list[list[str]] = [[]]
+    for line in lines:
+        if re.match(r"^#{1,6}\s", line):
+            sections.append([])
+        sections[-1].append(line)
+    named = [" ".join(s) for s in sections if re.search(r"leave[- ]one[- ]out", " ".join(s), re.IGNORECASE)]
+    return bool(named) and all(LOO_LIMIT.search(t) for t in named)
+
+
 def _dashes(lines: list[str], stop_line: Optional[int]) -> list[Finding]:
-    count = sum(l.count("—") for l in lines[: (stop_line or len(lines) + 1) - 1])
+    """Em dashes of the prose; a table row's dashes mark empty cells and are left out."""
+    prose = [(i, l) for i, l in enumerate(lines[: (stop_line or len(lines) + 1) - 1], start=1)
+             if not l.lstrip().startswith("|")]
+    count = sum(l.count("—") for _, l in prose)
     if count == 0:
         return []
-    first = next(i for i, l in enumerate(lines, start=1) if "—" in l)
+    first = next(i for i, l in prose if "—" in l)
     at = lines[first - 1].index("—")
     return [_with_quote(Finding(
         check="style", severity=Severity.minor, line=first,
@@ -3708,7 +3760,7 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
                                "'rediscovery' for known answers, and drop 'first' or 'novel' unless a literature "
                                "search shows it.",
                                why="Editors and referees read such words as hype unless the paper's own evidence "
-                                   "supports them.")
+                                   "supports them.", keep=_overclaim_asserted)
     findings += _dashes(lines, ref_start)
     findings += _abstract_numbers(lines, ref_start)
     findings += _abstract_metric_dump(lines)
