@@ -1488,3 +1488,19 @@ def test_a_design_constant_in_the_methods_needs_a_stated_reason(tmp_path: Path) 
     assert all(f.severity == nc.Severity.minor and "never supply" in f.suggestion for f in found)
     summary = report.checks["constant"]  # the Results' restatement is a result, not where the design is set
     assert (summary.assessed, summary.consistent, summary.candidates) == (4, 1, 3)
+
+
+def test_a_constant_reported_as_history_or_varied_elsewhere_has_its_reason(tmp_path: Path) -> None:
+    """A value an earlier version stored sets no rule, and a threshold a sensitivity table varies is explained, even
+    when that table is in the supplement and not in the next sentence."""
+    paper = tmp_path / "paper.md"
+    paper.write_text(
+        "# A paper\n\n## Methods\n\n"
+        "The earlier module version stored a weight of 0.475 for this genotype.\n\n"
+        "A scoring file is flagged when more than a threshold of 10% of its variants are missing.\n\n"
+        "A variant is kept above a cutoff of 30 reads.\n\n"
+        "## Supplementary\n\n"
+        "Table S5: Threshold sensitivity of the scoring-file audit.\n\n"
+        "| Threshold | Files flagged |\n|---|---|\n| 5% | 12 |\n| 10% | 7 |\n| 20% | 3 |\n", encoding="utf-8")
+    found = [f.message for f in nc.run(paper).findings if f.check == "constant"]
+    assert found == ["A design constant with no stated reason: “cutoff of 30”"], found
