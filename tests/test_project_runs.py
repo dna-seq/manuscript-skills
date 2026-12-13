@@ -659,3 +659,18 @@ def test_finishing_a_stage_again_with_the_same_status_keeps_when_it_ended(manusc
     assert finish(run, 'manuscript-prose-edit', 'not_run', '--reason', 'out of scope').exit_code == 0
     again = json.loads((run / 'run.json').read_text(encoding='utf-8'))['skills']['manuscript-prose-edit']['finished_at']
     assert first and again == '2020-01-01T00:00:00+00:00'
+
+
+def test_a_registered_file_written_on_afterwards_is_said_at_the_stages_next_command(manuscript: Path) -> None:
+    configure(manuscript)
+    run = start(manuscript)
+    notes = manuscript.parent / "finish-notes.md"
+    notes.write_text("First notes.\n", encoding="utf-8")
+    assert add(run, notes, 'other').exit_code == 0
+    registered = run / 'manuscript-prose-edit' / 'finish-notes.md'
+    registered.write_text("First notes.\nAppended later.\n", encoding="utf-8")
+    other = manuscript.parent / "other.md"
+    other.write_text("x\n", encoding="utf-8")
+    result = add(run, other, 'other')
+    assert result.exit_code == 0 and "finish-notes.md changed after it was registered" in result.output
+    assert "finish-notes.2.md" in result.output

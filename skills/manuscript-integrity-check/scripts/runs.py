@@ -921,10 +921,31 @@ def add(run: Path, skill: Annotated[str, typer.Option('--skill')],
         typer.echo(str(exc), err=True)
         raise typer.Exit(1) from exc
     save(run, data)
+    warn_changed(run, data, skill)
     typer.echo(str(run / item['path']))
 
 
 SKILLS_ROOT = Path(__file__).resolve().parents[2]
+
+
+def changed_since_registered(run: Path, data: dict, skill: str) -> list[str]:
+    """The stage's registered files whose text on disk no longer has the hash the record holds: a file appended to
+    or rewritten after `add` (finish-notes.md written on after it was registered), which `validate --final` would
+    otherwise find only at the end of the run."""
+    out = []
+    for item in (data.get('skills', {}).get(skill) or {}).get('artifacts', []):
+        path = run / item['path']
+        if path.is_file() and item.get('sha256') and digest(path) != item['sha256']:
+            out.append(item['path'])
+    return out
+
+
+def warn_changed(run: Path, data: dict, skill: str) -> None:
+    for path in changed_since_registered(run, data, skill):
+        stem, dot, ext = Path(path).name.rpartition('.')
+        typer.echo(f"Warning: {path} changed after it was registered, and the run records the earlier text. Put the "
+                   f"registered text back (git, or the copy you wrote from) and save what was added as the next "
+                   f"attempt ({stem}.2{dot}{ext}), registered with runs.py add.", err=True)
 
 
 def missing_script(argv: list[str], working: Path) -> str | None:
@@ -1280,6 +1301,7 @@ def finish(run: Path, skill: Annotated[str, typer.Option('--skill')],
     if status not in TERMINAL:
         raise typer.BadParameter(f"Choose {', '.join(sorted(TERMINAL))}.")
     data = read(run)
+    warn_changed(run.resolve(), data, skill)
     skipped = status == 'not_run' and skill not in data['skills']
     entry = ensure_skill(data, skill)
     if skipped:  # a stage the run never began has no start
