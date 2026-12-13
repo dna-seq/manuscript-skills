@@ -56,6 +56,9 @@ if mode == "sleep":
 if mode == "limit-after":  # the seat wrote all it had to, then the account's limit stopped the session
     Path("criteria.md").write_text("criteria")
     Path("findings.json").write_text('{{"findings": []}}')
+if mode == "fixable":  # a seat that leaves a required field out, and fills it when told what the check said
+    fixed = "fail a check" in prompt
+    Path("findings.json").write_text(json.dumps({{"findings": [dict({{"id": "SK-1"}}, **({{"consequence": "c"}} if fixed else {{}}))]}}))
 if mode == "stray":
     Path("findings.json").write_text('{{"findings": []}}\\n}}\\n')
 if mode in ("limit", "limit-after"):
@@ -465,3 +468,35 @@ def test_a_limited_referee_seat_is_told_the_one_command_that_builds_it_again(fak
     assert result.exit_code == 4, result.output
     assert f"workspaces.py again {work} skeptic`" in result.output
     assert models.again_command(tmp_path / "elsewhere") is None  # a reader's seat: no such record
+
+
+CHECKER = """import json, sys
+bad = [f["id"] for f in json.load(open(sys.argv[1]))["findings"] if "consequence" not in f]
+print("SK-1: consequence missing" if bad else "1 of 1 findings pass")
+sys.exit(1 if bad else 0)
+"""
+
+
+def test_a_seat_whose_files_fail_the_check_is_asked_once_to_fix_them(fakes, tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("FAKE_MODE", "fixable")
+    checker = tmp_path / "checker.py"
+    checker.write_text(CHECKER, encoding="utf-8")
+    workspace, brief = seat(tmp_path)
+    command = f"{sys.executable} {checker} {{workspace}}/findings.json"
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "findings.json", "--check", command])
+    assert result.exit_code == 0, result.output
+    assert "Check: failed, then passed after the seat fixed its files" in result.output
+    record = json.loads((workspace / "seat-run.json").read_text())
+    assert record["check"]["first"][0]["exit_code"] == 1 and "consequence missing" in record["check"]["first"][0]["output"]
+    assert record["check"]["passed"] and record["check"]["fix"]["status"] == "answered"
+    assert json.loads((workspace / "findings.json").read_text())["findings"][0]["consequence"] == "c"
+    prompts = [c["prompt"] for c in calls(fakes)]
+    assert len(prompts) == 2 and "SK-1: consequence missing" in prompts[1] and prompts[1].startswith(prompts[0])
+    # A seat that passes at once is run once.
+    monkeypatch.setenv("FAKE_MODE", "ok")
+    other, other_brief = seat(tmp_path, "ws2")
+    (tmp_path / "pass.py").write_text("import sys; sys.exit(0)", encoding="utf-8")
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(other), "--brief", str(other_brief),
+                                        "--check", f"{sys.executable} {tmp_path / 'pass.py'}"])
+    assert result.exit_code == 0 and "Check: passed" in result.output and len(calls(fakes)) == 3
