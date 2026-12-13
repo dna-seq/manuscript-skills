@@ -1473,3 +1473,27 @@ def test_passages_lists_and_picks_a_claims_sentences(tmp_path: Path) -> None:
     assert far.exit_code == 2 and "words apart" in far.output
     report = support.run(claims, online=False, cache_dir=tmp_path / "cache")
     assert report.results[0].status == "quote_located"
+
+
+def test_support_reads_a_pdf_and_a_spreadsheet_source(tmp_path: Path) -> None:
+    import fitz
+    from openpyxl import Workbook
+    pdf = tmp_path / "paper.pdf"
+    doc = fitz.open()
+    doc.new_page().insert_text((72, 72), "Lifespan rose by 18 percent in treated mice.")
+    doc.save(str(pdf))
+    doc.close()
+    book = Workbook()
+    book.active.title = "Table S8"
+    book.active.append(["gene", "effect"])
+    book.active.append(["APOE", 0.42])
+    xlsx = tmp_path / "supp.xlsx"
+    book.save(xlsx)
+    text, info = support.load_source("paper.pdf", tmp_path, None, tmp_path / "cache")
+    assert "Lifespan rose by 18 percent" in text and info.via == "pdf"
+    text, info = support.load_source("supp.xlsx", tmp_path, None, tmp_path / "cache")
+    assert "Sheet: Table S8" in text and "APOE\t0.42" in text and info.via == "spreadsheet"
+    broken = tmp_path / "broken.pdf"
+    broken.write_bytes(b"not a pdf")
+    text, info = support.load_source("broken.pdf", tmp_path, None, tmp_path / "cache")
+    assert text is None and "could not be read" in info.reason
