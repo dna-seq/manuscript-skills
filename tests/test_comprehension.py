@@ -227,3 +227,27 @@ def test_scan_check_finishes_a_spelling_out_and_marks_what_the_original_had(tmp_
     done.write_text("# T\n\n## Abstract\n\nA polygenic score (PGS) adds effects.\n\n## 1. Methods\n\n"
                     "Each polygenic score (PGS) is summed.\n", encoding="utf-8")
     assert runner.invoke(cp.app, ["scan", str(done), "--check"]).exit_code == 0
+
+
+NAMES_PAPER = """# A scorer
+
+## Abstract
+
+We score genomes against published weights.
+
+## Methods
+
+Variants were called with BWA v0.7.17 and scored with PLINK2 [12]. Reads were stored as BAM files. Carriers of
+BRCA1 and CYP2D6 variants were aligned to GRCh38. We report the PGS of each genome. Scores fell below the MAF.
+"""
+
+
+def test_scan_leaves_names_out_and_reads_a_known_file(tmp_path: Path) -> None:
+    terms = {i["term"] for i in cp.scan_text(NAMES_PAPER) if i["kind"] == "abbreviation"}
+    assert terms == {"PGS", "MAF"}, terms
+    known = tmp_path / "known.txt"
+    known.write_text("# readers of the field know these\nPGS, MAF\n", encoding="utf-8")
+    paper = tmp_path / "paper.md"
+    paper.write_text(NAMES_PAPER, encoding="utf-8")
+    result = CliRunner().invoke(cp.app, ["scan", str(paper), "--known-file", str(known), "--check"])
+    assert result.exit_code == 0, result.output
