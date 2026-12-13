@@ -47,3 +47,7 @@ joined with RM14's R12). Then the time costs: R21 and R8 (brief and reading-copy
 edits builder), R6 (a seat rerun after a usage limit), R7 (figures the manuscript never links), R17 (source readers),
 R5 (a registered file appended to), R24 (a hand-off to a reused stage). False alarms: R10 to R15, R30. The rest: R19,
 R20, R28, R29, R31, and `retro.py issue` copying machine paths from failed-command evidence.
+
+Done on main (2026-12-13): R1 (ceaf3ec), R3 (1b511ba), R16's readers (1a1762f: PDF and spreadsheet sources; the
+supplement fetch with a size cap and a run-folder .gitignore are left), R18 (0a2472a), R19 (896ad32), the issue's
+machine paths (51d711b).
