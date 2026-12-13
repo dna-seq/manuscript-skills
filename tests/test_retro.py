@@ -179,3 +179,10 @@ def test_codex_exec_events_give_the_same_signals_as_a_claude_transcript(tmp_path
 def test_a_busy_refusal_is_the_line_runs_py_prints_not_its_words_in_source():
     assert retro.BUSY.search("Run is busy: RUN. Another writer held it for 30 s; retry once it finishes.")
     assert not retro.BUSY.search('195:            typer.echo(f"Run is busy: {self.run}. Another writer held it')
+
+
+def test_private_hides_other_mounts_and_the_account_name(monkeypatch) -> None:
+    monkeypatch.setattr(retro, "_account", lambda: "ab1234")
+    text = retro.private("cd /scratch/ab1234/run && ls /mnt/lab/paper/run; ssh ab1234@host; /var/folders/x/y/T/z")
+    assert "ab1234" not in text and "/scratch/" not in text and "/mnt/lab" not in text and "/var/folders" not in text
+    assert retro.private("uses the abc tool") == "uses the abc tool"
