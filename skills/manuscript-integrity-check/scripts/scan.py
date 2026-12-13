@@ -3552,6 +3552,11 @@ CITATION_MARKS_RE = re.compile(r"\[\[?\s*\d+(?:\s*[-–,]\s*\d+)*\s*\]\]?(?:\([^
                                r"\^[\d,–-]+\^")
 
 
+# The authors' own measurement ("we have so far annotated 12 genomes", "our run currently takes 40 s"): the paper
+# dates it, and the check is for borrowed figures that go stale.
+OWN_RESULT_RE = re.compile(r"\b(?:we|our|us|this (?:study|paper|work|run|analysis|benchmark)|here)\b", re.IGNORECASE)
+
+
 def _undated(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
     """(line, sentence head) for each sentence with a number and a live cue ("currently", "as of", "to date",
     "so far", "now", "at present", "at the time of writing") but no year: a live figure must say when."""
@@ -3578,7 +3583,8 @@ def _undated(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
             s = text[pos:end].strip()
             if s:
                 body = CITATION_MARKS_RE.sub(" ", INLINE_URL_RE.sub(" ", s))  # "[[28]]" is a citation, no figure
-                if LIVE_NUMBER_RE.search(body) and LIVE_CUE_RE.search(body) and not YEAR_RE.search(body):
+                if LIVE_NUMBER_RE.search(body) and LIVE_CUE_RE.search(body) and not YEAR_RE.search(body) \
+                        and not OWN_RESULT_RE.search(body):
                     lead = len(text[pos:end]) - len(text[pos:end].lstrip())
                     at = max(ln for off, ln in starts if off <= pos + lead)
                     head = " ".join(s.split())

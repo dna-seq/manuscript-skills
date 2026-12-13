@@ -1567,3 +1567,8 @@ def test_a_records_dates_are_kept_whole() -> None:
     assert ref.resolved_dates == {"print": "2024-01", "online": "2023-11-02", "issued": "2023-11-02"}
     assert sorted(ref._record_years) == ["2023", "2024"]
     assert "resolved_dates" in ref.model_dump()
+
+
+def test_the_papers_own_interim_result_is_no_undated_figure() -> None:
+    lines = [(1, "So far we have annotated 12 genomes."), (2, ""), (3, "The registry currently holds 1,200 genomes.")]
+    assert [n for n, _ in scan_ic._undated(lines)] == [3]
