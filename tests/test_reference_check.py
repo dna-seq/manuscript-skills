@@ -1497,3 +1497,13 @@ def test_support_reads_a_pdf_and_a_spreadsheet_source(tmp_path: Path) -> None:
     broken.write_bytes(b"not a pdf")
     text, info = support.load_source("broken.pdf", tmp_path, None, tmp_path / "cache")
     assert text is None and "could not be read" in info.reason
+
+
+def test_fetch_only_takes_claims_without_a_location(tmp_path: Path) -> None:
+    (tmp_path / "src.txt").write_text("A source text.", encoding="utf-8")
+    claims = tmp_path / "claims.yaml"
+    claims.write_text("- id: C1\n  claim: Something [1].\n  reference: '[1]'\n  source: src.txt\n", encoding="utf-8")
+    (row,) = support.fetch_sources(claims, online=False, cache_dir=tmp_path / "cache")
+    assert row["text"] and row["claims"] == ["C1"]
+    with pytest.raises(support.ClaimsFileError):
+        support.load_claims(claims)  # the check itself still needs each claim's place in the manuscript

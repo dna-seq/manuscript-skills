@@ -1091,8 +1091,9 @@ class ClaimsFileError(ValueError):
         self.problems = problems
 
 
-def load_claims(path: Path) -> tuple[list[ClaimIn], Path]:
-    """The claims and the directory relative source paths resolve against. Raises ClaimsFileError."""
+def load_claims(path: Path, fetching: bool = False) -> tuple[list[ClaimIn], Path]:
+    """The claims and the directory relative source paths resolve against. Raises ClaimsFileError. `fetching`: the
+    list only names sources to read (--fetch-only), so a claim needs no location yet."""
     try:
         raw = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
@@ -1119,6 +1120,8 @@ def load_claims(path: Path) -> tuple[list[ClaimIn], Path]:
         if not isinstance(item, dict):
             problems.append(f"{label}: expected a mapping of fields, got {type(item).__name__}")
             continue
+        if fetching and not item.get("location"):
+            item = {**item, "location": "not given yet"}
         try:
             claim = ClaimIn.model_validate(item)
         except ValidationError as exc:
@@ -1310,7 +1313,7 @@ def fetch_sources(claims_path: Path, online: bool, cache_dir: Path, shared: bool
     """Each distinct source of the claims file, read into the cache with nothing checked: where its text is, how much
     of the work it holds, or why there is none. The claims may have no quote yet: the texts are read first, the
     passages copied from them after, so no agent runs the gate empty to fill the cache."""
-    claims, base = load_claims(claims_path)
+    claims, base = load_claims(claims_path, fetching=True)
     fetch = Fetcher(total) if online else None
     try:
         texts = read_sources([c.source for c in claims], base, fetch, cache_dir, shared, budget)
