@@ -435,3 +435,16 @@ def test_an_expected_json_file_with_stray_text_after_it_is_named_plainly(fakes, 
     said = record["unparsable"]["findings.json"]
     assert "one complete JSON document, then stray text" in said and "'}'" in said and said in result.output
     assert (workspace / "findings.json").read_text() == '{"findings": []}\n}\n'  # the seat's file as written
+
+
+def test_a_seats_failed_shell_commands_are_read_from_the_event_stream() -> None:
+    events = "\n".join(json.dumps(e) for e in [
+        {"type": "thread.started"},
+        {"type": "item.completed", "item": {"type": "command_execution", "command": "ls", "exit_code": 0,
+                                            "aggregated_output": "a\n"}},
+        {"type": "item.completed", "item": {"type": "command_execution", "command": "uv run x.py", "exit_code": 2,
+                                            "aggregated_output": "Traceback\nError: no such file\n"}},
+        {"type": "item.completed", "item": {"type": "agent_message", "text": "done"}}])
+    assert models.shell_commands("not json\n" + events) == {
+        "run": 2, "failed": [{"command": "uv run x.py", "exit_code": 2, "last_line": "Error: no such file"}]}
+    assert models.shell_commands('{"type": "result"}') is None
