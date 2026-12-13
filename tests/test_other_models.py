@@ -53,7 +53,12 @@ if name == "codex" and mode == "refresh":
     Path(home, "auth.json").write_text('{{"tokens": "SECRET-FRESH"}}')
 if mode == "sleep":
     time.sleep(60)
-if mode == "limit":
+if mode == "limit-after":  # the seat wrote all it had to, then the account's limit stopped the session
+    Path("criteria.md").write_text("criteria")
+    Path("findings.json").write_text('{{"findings": []}}')
+if mode == "stray":
+    Path("findings.json").write_text('{{"findings": []}}\\n}}\\n')
+if mode in ("limit", "limit-after"):
     if name == "claude":
         print(json.dumps({{"type": "result", "subtype": "success", "is_error": True, "api_error_status": 429,
                           "result": "You've hit your 5-hour limit \u00b7 resets 9:50pm (Europe/Berlin)"}}))
@@ -398,3 +403,35 @@ def test_a_refused_name_the_default_model_answers_is_called_no_model_id_not_an_o
     advice = models.codex_refusal_advice(error, "codex-cli 0.152.0", "gpt-6", "gpt-6.3-astra")
     assert "not too old" in advice and "gpt-6.3-astra" in advice and "codex update" not in advice
     assert "codex update" in models.codex_refusal_advice(error, "codex-cli 0.152.0", "gpt-6", None)
+
+
+def test_a_seat_stopped_after_writing_every_expected_file_is_answered_and_says_what_stopped_it(
+        fakes, tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("FAKE_MODE", "limit-after")
+    workspace, brief = seat(tmp_path)
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "criteria.md", "--expect", "findings.json"])
+    assert result.exit_code == 0, result.output
+    record = json.loads((workspace / "seat-run.json").read_text())
+    assert record["status"] == "answered" and record["stopped"]["status"] == "limited"
+    assert "after it had written every file it must" in record["note"] and record["note"] in result.output
+    # Without the files it must write, the same stop stays limited, and a rerun there names the way on.
+    other, brief2 = seat(tmp_path, "other")
+    stopped = runner.invoke(models.app, ["run", "claude", "--workspace", str(other), "--brief", str(brief2),
+                                         "--expect", "report.md"])
+    assert stopped.exit_code == 4 and json.loads((other / "seat-run.json").read_text())["status"] == "limited"
+    again = runner.invoke(models.app, ["run", "claude", "--workspace", str(other), "--brief", str(brief2)])
+    said = " ".join(again.output.replace("\u2502", " ").split())  # the error box wraps its lines
+    assert again.exit_code == 2 and "status limited" in said and "next free folder" in said
+
+
+def test_an_expected_json_file_with_stray_text_after_it_is_named_plainly(fakes, tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("FAKE_MODE", "stray")
+    workspace, brief = seat(tmp_path)
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "findings.json"])
+    record = json.loads((workspace / "seat-run.json").read_text())
+    assert result.exit_code == 1 and record["status"] == "failed"
+    said = record["unparsable"]["findings.json"]
+    assert "one complete JSON document, then stray text" in said and "'}'" in said and said in result.output
+    assert (workspace / "findings.json").read_text() == '{"findings": []}\n}\n'  # the seat's file as written

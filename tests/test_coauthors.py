@@ -251,7 +251,8 @@ def test_status_maps_each_comment_to_the_new_round_and_checks_the_ledger(rounds:
     capsys.readouterr()
     cli("status", ledger, "--new", new, "--json")
     rows = {r["id"]: r for r in json.loads(capsys.readouterr().out)["items"]}
-    assert rows["S1"]["problems"] == ["now is not in the new round, verbatim"]
+    [said] = rows["S1"]["problems"]
+    assert said.startswith("now is not in the new round, verbatim") and "comments.py set" in said
     assert [rows[i]["problems"] for i in ("C1", "C2", "C3")] == [[], [], []]
 
 
