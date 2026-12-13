@@ -690,6 +690,16 @@ def test_an_archive_named_without_an_identifier_is_not_assessed(tmp_path: Path) 
     assert (finding.severity, finding.line) == (ca.Severity.uncertain, 5) and "could not be checked" in finding.message
 
 
+@pytest.mark.parametrize("sentence", [
+    "The scorer has no 0.10.2 release on PyPI; PyPI has no such release, and the code is the Git tag v0.10.2.",
+    "PyPI has no 0.10.2 release of the scorer, so the code is given as the Git tag v0.10.2.",
+    "The package is not yet on CRAN; it installs from the source tarball.",
+])
+def test_an_archive_said_to_lack_the_record_is_no_missing_identifier(tmp_path: Path, sentence: str) -> None:
+    report = ca.check(_write(tmp_path, f"# T\n\n## Code availability\n\n{sentence}\n"))
+    assert not _checks(report, "archive-unidentified")
+
+
 def test_anonymised_review_links_are_extracted_never_looked_up_and_need_an_archive_by_acceptance(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mock_http: Callable[[Handler], list[str]]) -> None:
     tex = _write(tmp_path, PAPER2_AVAILABILITY, "paper.tex")
