@@ -1531,3 +1531,20 @@ def test_a_supplement_given_by_its_link_is_downloaded_to_the_shared_cache_within
     text, info = support.load_source("https://journal.example/suppl/big.csv", tmp_path, fetch, run_cache, shared=False)
     assert text is None and "over the 100 MB download cap" in info.reason and "never the run folder" in info.reason
     assert len(list((tmp_path / "shared" / "downloads").iterdir())) == 1
+
+
+def test_passages_find_shows_each_sentence_holding_a_term_with_its_index(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+    (tmp_path / "src.txt").write_text("Mice were housed in groups. Lifespan rose by 18% in treated mice. See Table 8 "
+                                      "for all values.\n\nTable 8 lists 0.42 for TP53. Nothing else here.\n",
+                                      encoding="utf-8")
+    claims = tmp_path / "claims.yaml"
+    claims.write_text("claims:\n- id: C1\n  location: Results\n  claim: TP53 scored 0.42 [3].\n  reference: '[3]'\n"
+                      "  source: src.txt\n", encoding="utf-8")
+    found = CliRunner().invoke(passages.app, ["find", str(claims), "C1", "table 8", "0.42", "TP5",
+                                              "--cache-dir", str(tmp_path / "cache")])
+    assert found.exit_code == 0, found.output
+    assert "### 'table 8': 2 sentence(s)" in found.output and "**[2] See Table 8 for all values.**" in found.output
+    assert "### '0.42': 1 sentence(s)" in found.output and "**[3] Table 8 lists 0.42 for TP53.**" in found.output
+    assert "### 'TP5': 0 sentence(s)" in found.output  # a part of a word is no hit
+    assert CliRunner().invoke(passages.app, ["find", str(claims), "C9", "x", "--cache-dir", str(tmp_path)]).exit_code == 2

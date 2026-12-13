@@ -4204,6 +4204,8 @@ def _reference_rows(refs: list[Reference]) -> list[str]:
                      "no identifier, and Crossref's best match fits" if (ref.title_similarity or 0) >= 0.6 else
                      "no identifier, and no close match in Crossref")
         notes = []
+        if ref.status != "no_identifier" and ref.title_similarity is not None:
+            notes.append(f"title {ref.title_similarity:.0%} like the record's")
         if ref.published_version:
             pv = ref.published_version
             notes.append(f"published since, {doi_url(pv.doi)}" if pv.doi else f"published since, in {pv.venue}")
