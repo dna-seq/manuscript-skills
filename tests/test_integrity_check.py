@@ -1523,3 +1523,17 @@ def test_scan_reads_table_dashes_denied_words_names_a_run_in_ai_label_and_a_stat
     assert not [c for c in checks if c[0] in ("overclaim", "validation")], checks
     assert not [c for c in checks if "em dash" in c[1]], checks
     assert not [c for c in checks if "no statement about the authors' own use" in c[1]], checks
+
+
+def test_reference_reading_of_a_named_tool_a_family_particle_and_an_identifier_page(tmp_path: Path) -> None:
+    """'(GenoPred, Pain et al., 2024)' cites Pain 2024; 'De Oliveira, T. L.' is no initial D; a registry's page field
+    holding an article identifier is no page to compare."""
+    assert scan_ic._author_year_citations("GenoPred, Pain et al., 2024") == [("Pain", "2024")]
+    assert scan_ic._author_year_citations("entered at EASRP 2026 and more") == []
+    ref = scan_ic.Reference(line=1, text="De Oliveira, T. L., Kulaga, A., & Zaharia, L. (2026). A personal genome. "
+                                         "Zenodo.")
+    ref.resolved_authors = ["De Oliveira, Tiago Lima", "Kulaga, Anton", "Zaharia, Livia"]
+    ref.resolved_title = "A personal genome"
+    scan_ic._compare_authors(ref, "DataCite")
+    assert (ref.author_check, ref.author_notes) == ("consistent", [])
+    assert scan_ic._first_page("s13742-015-0047-8") is None and scan_ic._first_page("1063-1070") == "1063"

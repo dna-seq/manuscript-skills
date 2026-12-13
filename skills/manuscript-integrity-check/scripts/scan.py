@@ -1334,6 +1334,11 @@ def _author_year_citations(group: str, whole: bool = False) -> list[tuple[str, s
     for segment in group.split(";"):
         text = CITE_LEAD.sub("", segment.strip())
         pos = 0
+        if not whole and AUTHOR_YEAR_RE.match(text) is None:
+            # "(GenoPred, Pain et al., 2024)": the tool the citation is for, named first, then its citation.
+            named = re.match(r"[^,\d]{1,40},\s+(?=\S)", text)
+            if named and AUTHOR_YEAR_RE.match(text, named.end()) is not None:
+                pos = named.end()
         while (m := AUTHOR_YEAR_RE.match(text, pos)) is not None:
             name = re.sub(r"\s+(?:et\s+al\.?|and|&).*$", "", m.group(1))
             if name.lower() not in NOT_AUTHORS:
@@ -2073,6 +2078,14 @@ def _compare_authors(ref: Reference, source: str) -> None:
         if place is not None:
             taken.add(place)
             cursor = place + 1
+    # A family name's particles written before it ("De Oliveira, T. L.") are part of it, never a given initial.
+    for (family, _), place in zip(people, places):
+        words = set(_fold(family).split())
+        k = place - 1 if place is not None else -1
+        while k >= 0 and k not in taken and tokens[k][1] in words and tokens[k][1] in NAME_PARTICLES \
+                and not re.search(r"[,;&]|\band\b", segment[spans[k][3]:spans[k + 1][2]], re.IGNORECASE):
+            taken.add(k)
+            k -= 1
     matched = [i for i, p in enumerate(places) if p is not None]
     notes: list[str] = []
     level = "consistent"
@@ -2925,6 +2938,10 @@ def _venue_named(entry: str, venue: str) -> bool:
 
 
 def _first_page(pages: Optional[str]) -> Optional[str]:
+    """The first page, or an article number ("e1234"); none for an article identifier a registry puts in its pages
+    field ("s13742-015-0047-8", BioMed Central's), which is no page and would differ from every entry."""
+    if pages and len(re.findall(r"[-–]+", pages)) >= 2:  # "1--10" is one range; "s1-015-0047-8" no page
+        return None
     found = re.match(r"\s*([A-Za-z]?\d+)", pages or "")
     return found.group(1).lower() if found else None
 
