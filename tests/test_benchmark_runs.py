@@ -1673,3 +1673,15 @@ def test_adjudicate_map_puts_the_argument_maps_flags_on_each_concerns_sentence()
     assert [x["finding_ids"] for x in links["SK-1"]] == [["AM-3"]]
     assert links["SK-2"][0]["graph_only"] == "held by the second reading"
     assert "SK-3" not in links
+
+
+def test_check_findings_says_its_result_and_keeps_an_earlier_report(tmp_path: Path) -> None:
+    report = {"summary": {"pass": 1, "findings": 2, "strengths_not_anchored": 0, "reports_failed": 0},
+              "findings": [{"id": "SK-1", "contract": "pass", "problems": []},
+                           {"id": "FP-3", "contract": "fail", "problems": ["The 'consequence' field is missing."]}]}
+    line = check_findings.result_line(report, ok=False)
+    assert line.startswith("check_findings: FAILED: 1 of 2 findings pass.") and "FP-3: The 'consequence'" in line
+    first = tmp_path / "check.md"
+    assert check_findings.free_attempt(first) == first
+    first.write_text("x", encoding="utf-8")
+    assert check_findings.free_attempt(first).name == "check.2.md"
