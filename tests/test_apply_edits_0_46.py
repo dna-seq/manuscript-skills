@@ -207,3 +207,26 @@ def test_a_reference_added_to_a_list_of_one_entry_per_paragraph_is_a_paragraph_o
                                   "Adams, A. (2020). One. *J*, 1.\n\nBaker, B. (2019). Two. *J*, 3.\n\n"
                                   "Cole, C. (2021). Three. *J*, 2.\n")
     assert not record["not_placed"]
+
+
+def test_a_before_text_wrapped_otherwise_than_the_file_is_placed_once_across_its_line_breaks() -> None:
+    text = "# Paper\n\nThe model was trained\non four cohorts and tested\non a fifth one.\n\nIt was trained on data.\n"
+    done = marks.apply_edits(text, [marks.Edit("trained on four cohorts and tested on a fifth",
+                                               "trained on four cohorts and validated on a fifth")], BY)
+    # Only the changed word moves; the file's own line breaks stay where they were.
+    assert done.text == "# Paper\n\nThe model was trained\non four cohorts and validated\non a fifth one.\n\nIt was trained on data.\n"
+    assert done.spread == (0,) and done.edits[0].before == "trained\non four cohorts and tested\non a fifth"
+    # A short phrase that occurs twice across line breaks is refused, as it is on one line.
+    twice = "A b\nc.\n\nA b c.\n"
+    with pytest.raises(marks.EditRefused, match="2 times across line breaks"):
+        marks.apply_edits(twice, [marks.Edit("A b  c", "A b d")], BY)
+    # An exact match is used as before, and reported as nothing spread.
+    assert marks.apply_edits(text, [marks.Edit("a fifth", "a sixth")], BY).spread == ()
+
+
+@pytest.mark.parametrize("before, after", [("tested on", "tested on held-out data on"), ("tested on", "not tested on"),
+                                           ("cohorts and tested", "cohorts")])
+def test_words_added_or_cut_at_either_end_of_a_wrapped_before_text_keep_the_file_whole(before: str, after: str) -> None:
+    text = "# Paper\n\nThe model was trained\non four cohorts and tested\non a fifth one.\n"
+    done = marks.apply_edits(text, [marks.Edit(before.replace(" on", "  on"), after)], BY)
+    assert " ".join(done.text.split()) == " ".join(text.split()).replace(before, after)

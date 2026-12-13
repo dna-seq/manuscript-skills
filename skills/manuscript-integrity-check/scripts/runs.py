@@ -1222,7 +1222,8 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
                          "path as the project lists it")] = None) -> None:
     """Apply a stage's edits to the working copy and record each with its change record, in one step, all or none.
 
-    Each edit is a clean before-text, found once in the clean text however the revision marks sit around it, and its
+    Each edit is a clean before-text, found once in the clean text however the revision marks sit around it (else
+    once word for word across its line breaks, reported under `across_line_breaks`), and its
     after-text (empty to delete it; an addition is the passage it follows, before and after). In a manuscript with
     revision marks each edit is marked as manuscript-revision-marks says: the segment holding it gets one round for
     the pass, and an edit no segment holds opens one (the edit's `segment` id, or the section's copy-edit segment,
@@ -1272,11 +1273,13 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
         raise typer.Exit(1) from exc
     target.write_bytes(done.text.encode('utf-8'))  # in place: the authors' file keeps its permissions
     records = [record_change(run, data, skill, item.get('section') or done.sections[n] or 'Whole manuscript',
-                             item['reason'], item['before'], item['after'] or None, item.get('comment') or '',
-                             document, exact=True)
+                             item['reason'], done.edits[n].before, done.edits[n].after or None,
+                             item.get('comment') or '', document, exact=True)
                for n, item in enumerate(items)]
     save(run, data)
-    typer.echo(json.dumps({'file': target.as_posix(), 'applied': len(items), 'segments_bumped': list(done.bumped),
+    spread = [f"edit {n + 1}: found across line breaks as {done.edits[n].before[:80]!r}" for n in done.spread]
+    typer.echo(json.dumps({'file': target.as_posix(), 'applied': len(items), 'across_line_breaks': spread,
+                           'segments_bumped': list(done.bumped),
                            'segments_opened': list(done.opened), 'segments_removed': list(done.removed), 'records': [r.as_posix() for r in records]}, indent=2))
 
 
