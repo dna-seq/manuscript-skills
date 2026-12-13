@@ -1608,3 +1608,13 @@ def test_a_preprint_cited_by_an_earlier_versions_title_is_the_same_work(tmp_path
     ref = scan_ic.check_references(paper, online=True, search_unidentified=False).references[0]
     assert ref.status != "mismatch", (ref.status, ref.title_similarity, ref.lookup_notes)
     assert any("version 1" in n for n in ref.lookup_notes)
+
+
+def test_total_rows_need_a_bare_label_and_schedule_points_are_no_constants(tmp_path: Path) -> None:
+    assert nc.TOTAL_ROW.match("Total") and nc.TOTAL_ROW.match("**Total (n)**") and nc.TOTAL_ROW.match("Grand total")
+    assert not nc.TOTAL_ROW.match("Total RNA-seq") and not nc.TOTAL_ROW.match("Total cholesterol")
+    paper = tmp_path / "paper.md"
+    paper.write_text("# P\n\n## Methods\n\nThe run was forked after 40000 steps and evaluated every 5000 steps. "
+                     "We trained for 200000 steps.\n", encoding="utf-8")
+    found = [f.message for f in nc.run(paper).findings if f.check == "constant"]
+    assert found == ["A design constant with no stated reason: “200000 steps”"], found
