@@ -1685,3 +1685,21 @@ def test_check_findings_says_its_result_and_keeps_an_earlier_report(tmp_path: Pa
     assert check_findings.free_attempt(first) == first
     first.write_text("x", encoding="utf-8")
     assert check_findings.free_attempt(first).name == "check.2.md"
+
+
+def test_a_handoff_to_a_reused_stage_is_answered_into_a_findings_file_of_its_own(tmp_path: Path, capsys):
+    import json
+    run = tmp_path / "run"
+    run.mkdir()
+    skill = "manuscript-journal-select"
+    (run / "run.json").write_text(json.dumps({"inputs": [], "skills": {skill: {
+        "status": "reused", "reason": "reused from the run of 24 November"}}}), encoding="utf-8")
+    review = run / "manuscript-peer-review"
+    review.mkdir()
+    (review / "findings.json").write_text(json.dumps({"skill": "manuscript-peer-review", "findings": [
+        {"id": "PR-32", "summary": "The venue's methods bar.", "owner": skill}]}), encoding="utf-8")
+    assert stage_findings.main(["answer", "--run", str(run), "--skill", skill, "--id", "PR-32", "--answer",
+                                "declined", "--why", "The venue choice is the authors'."]) == 0
+    written = json.loads((run / skill / "findings.json").read_text(encoding="utf-8"))
+    assert written["findings"] == [] and written["reused_from"] == "reused from the run of 24 November"
+    assert written["answers"][0]["id"] == "PR-32"
