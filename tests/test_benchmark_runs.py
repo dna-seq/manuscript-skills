@@ -1655,3 +1655,21 @@ def test_findings_the_adjudicator_put_in_different_items_stay_apart_though_they_
     assert sorted(sorted(g["findings"]) for g in groups) == [["FP-3", "SK-1"], ["SW-2"]]
     unlabelled = [{**rec("SK-1", None, "a"), "group_label": None}, {**rec("SW-2", None, "b"), "group_label": None}]
     assert len(check_findings._group(unlabelled)) == 1  # without labels a shared passage still joins them
+
+
+def test_adjudicate_map_puts_the_argument_maps_flags_on_each_concerns_sentence() -> None:
+    paper = ("# P\n\n## Results\n\nLipid accumulation drives this longevity in worms. We stained 40 animals.\n\n"
+             "Another sentence stands apart here.\n")
+    argument_map = {"nodes": [{"id": "C1", "quote": "Lipid accumulation drives this longevity"},
+                              {"id": "E1", "quote": "We stained 40 animals"},
+                              {"id": "C2", "quote": "Another sentence stands apart"}],
+                    "flags": [{"kind": "causal-from-observation", "why": "w", "node": "C1", "nodes": ["C1", "E1"],
+                               "finding_ids": ["AM-3"]},
+                              {"kind": "single-support", "why": "w2", "node": "C2", "nodes": ["C2"],
+                               "graph_only": "held by the second reading"}]}
+    findings = [{"id": "SK-1", "quote": "drives this longevity in worms"}, {"id": "SK-2", "quote": "stands apart"},
+                {"id": "SK-3", "quote": "drives this longevity", "route": "dropped"}]
+    links = workspaces.map_links(findings, argument_map, workspaces.Sentences(paper))
+    assert [x["finding_ids"] for x in links["SK-1"]] == [["AM-3"]]
+    assert links["SK-2"][0]["graph_only"] == "held by the second reading"
+    assert "SK-3" not in links
