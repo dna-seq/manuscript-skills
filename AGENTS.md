@@ -510,6 +510,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   each score on sound points (`sound-points.md`). Earlier on main: the map's procedure noise, one citation reading
   in scan.py, guard.py and sample_claims.py, and smaller false alarms (rerun-086.md defects 1 to 16). Tests:
   `tests/test_benchmark_runs.py`, `tests/test_retro.py`, `tests/test_argmap.py`.
+- **What the 0.88.0 reruns taught (0.89.0, RM13).** The reruns of A3, A4 and B22 on 0.88.0
+  (`docs/paper/benchmark/rerun-088.md`): A3 rose to 10 / 7 / 4, the map's noise fell from 47 % to 3 %. `argmap.py
+  findings --reading` keeps an item whose reader wrote a change beside an answer (a partial answer, named in the
+  finding); adjudication.md and `workspaces.py adjudicate --draft-decisions` test the defence's answer before a
+  concern is narrowed (a passage stating the position the concern disputes answers nothing); `--items` takes severity
+  `unknown`; `asks_left_out` reads a compound by its named part and skips citations, DOIs and a lone capital, and counts
+  an item's options; `runs.py finish` of a finished stage with the same status keeps its finish time;
+  `stage_findings.py` names a finding's section and never doubles a quote's stop; `retro.py` counts a busy refusal
+  only as runs.py prints it; three instructions rewritten (code claims only when the code can be read, an action with
+  options names the choice, an items file may be written whole). Tests: `tests/test_argmap.py`,
+  `tests/test_benchmark_runs.py`, `tests/test_project_runs.py`, `tests/test_retro.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
