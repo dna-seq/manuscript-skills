@@ -527,6 +527,15 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   keys (`unknown_venue`); eLife's entry carries its Tools and Resources code rule; `scan.py` resolves an arXiv id arXiv
   does not answer through its DOI's DataCite record. Tests: `tests/test_benchmark_runs.py`, `tests/test_argmap.py`,
   `tests/test_venue_structure.py`, `tests/test_reference_check.py`.
+- **A whole improve run's defects (0.91.0, RM14).** From a full manuscript-improve run on a co-authored paper and its
+  retro. `stage_findings.py`: evidence citing `stage-report.md` is the report the same call writes; quotes are checked
+  in every text input (`--supplement`). `runs.py add` refuses a `--name` that is no file name or lands on the stage's
+  own `findings.json`/`stage-report.md`; `rev_marks.py`/`runs.py apply` drop a segment an edit empties
+  (`segments_removed`); `skeptic.py apply` writes `claims.2.yaml` once the claims file is registered; `models.py`
+  counts a seat that wrote every `--expect` file before a limit as answered and fails unparsable JSON; a finding's
+  `quoted_in` names the file it quotes (the outside reader on the corrected version); `comments.py set` fills ledger
+  fields from a differences file, `status --strict` needs `--new`, and improve checks the ledger after the last edit.
+  Tests: `tests/test_stage_agent_reports.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
