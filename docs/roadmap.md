@@ -51,5 +51,4 @@ R20, R28, R29, R31, and `retro.py issue` copying machine paths from failed-comma
 Done on main (2026-12-13): R1 (ceaf3ec), R3 (1b511ba), R16's readers (1a1762f: PDF and spreadsheet sources), R18 (0a2472a), R19 (896ad32), the issue's
 machine paths (51d711b), R28 (8ce0eff), R15 (68f973e), R10 (c9bf326), R30 (bb8ecdb), R13 (d7be509), R14 (052bec0), R11 (b31ccf8), R12 (36bc4c4), R5's early warning (81bea7b), R24 (f67ebf8, bc9f9b6), R26 (c0904cc), R31 (5d30f70), R29's
 labels (fb4d796; one shared counter is left), R7 (7e2800b), R6 (c0cca4b), R20 (90037c5), R9 (9b41461), R21 (02bbcd8), R8 (40eb4a8); released in 0.93.0. Since: R16's rest (2d6ab42 run-folder .gitignore,
-c5b5fd0 capped download of a source's file link), R17 (e315fda). Left: R25/R27 with RM14 R12, R22, R23, R29's
-shared word counter.
+c5b5fd0 capped download of a source's file link), R17 (e315fda), R23 (21178be). Left: R25/R27 with RM14 R12, R22, R29's shared word counter.
