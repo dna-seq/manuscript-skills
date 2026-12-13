@@ -243,3 +243,14 @@ def test_the_recheck_counts_detail_an_edit_brought_forward(tmp_path: Path) -> No
     assert all("belongs in" in c["message"] for c in introduced)
     undone = recheck.compare_candidates(recheck._candidates(after, False), recheck._candidates(before, False))
     assert undone["placement"]["introduced"] == [] and len(undone["placement"]["resolved"]) == len(introduced)
+
+
+def test_a_small_edit_to_a_candidate_the_original_had_is_changed_not_new() -> None:
+    text = SEEDED.read_text(encoding="utf-8")
+    first = roles.check(text, "seeded.md").candidates[0]
+    words = first.quote.split()
+    edited_quote = " ".join(words[:-1] + ["indeed", words[-1]])
+    assert first.quote in text
+    after = roles.check(text.replace(first.quote, edited_quote, 1), "edited.md")
+    moved = roles.compare(roles.check(text, "seeded.md"), after)
+    assert moved["introduced"] == [] and moved["resolved"] == [] and len(moved["changed"]) == 1
