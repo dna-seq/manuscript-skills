@@ -27,9 +27,9 @@ notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fab
 
 The run's retro (21 defects) and one found after it. Released in 0.91.0: R1 to R8, R10, R13, R15, the ledger check
 after the last edit, and the texts for R9 and R21. Since on main (2026-12-13): R14 (1bf3451), R20 (34ea2fd), R19
-(487f904), R16 (f8a7479), R17 in part (f4e8112), R18 (10c9c50, e7e813a, 34dc47c). Left: R12 (six rebuilds of the
+(487f904), R16 (f8a7479), R17 in part (f4e8112), R18 (10c9c50, e7e813a, 34dc47c), R9 (02bbcd8, runs.py brief). Left: R12 (six rebuilds of the
 corrected version, each verified again), R17's rest (a main-text pointer to a supplementary section as a citation of
-its tables; the run's other supplementary files in the inventory), a script that fills the stage brief (R9), and R11's
+its tables; the run's other supplementary files in the inventory) and R11's
 figure remake and handover export.
 
 ## RM15 — a second whole improve run's defects (a 29,000-word paper, plugins 0.82.0 and 0.90.0)
@@ -51,4 +51,4 @@ R20, R28, R29, R31, and `retro.py issue` copying machine paths from failed-comma
 Done on main (2026-12-13): R1 (ceaf3ec), R3 (1b511ba), R16's readers (1a1762f: PDF and spreadsheet sources; the
 supplement fetch with a size cap and a run-folder .gitignore are left), R18 (0a2472a), R19 (896ad32), the issue's
 machine paths (51d711b), R28 (8ce0eff), R15 (68f973e), R10 (c9bf326), R30 (bb8ecdb), R13 (d7be509), R14 (052bec0), R11 (b31ccf8), R12 (36bc4c4), R5's early warning (81bea7b), R24 (f67ebf8, bc9f9b6), R26 (c0904cc), R31 (5d30f70), R29's
-labels (fb4d796; one shared counter is left), R7 (7e2800b), R6 (c0cca4b), R20 (90037c5).
+labels (fb4d796; one shared counter is left), R7 (7e2800b), R6 (c0cca4b), R20 (90037c5), R9 (9b41461), R21 (02bbcd8), R8 (40eb4a8).
