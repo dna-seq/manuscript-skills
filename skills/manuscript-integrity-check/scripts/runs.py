@@ -336,7 +336,33 @@ def skill_name(name: str) -> str:
     return name
 
 
+LARGE_FILE = 50 * 1024 * 1024  # a forge refuses files of about 100 MB and warns from 50 MB
+IGNORE_HEAD = ("# Written by runs.py: files of this run over 50 MB, left out of a commit of the run folder\n"
+               "# (a forge refuses them). The record keeps each one's hash; keep the file itself elsewhere.\n")
+
+
+def ignore_large(run: Path) -> list[str]:
+    """RUN/.gitignore listing the run's files over LARGE_FILE, so committing the run folder never fails on one;
+    written only when the list changes. Returns the list."""
+    large = []
+    for folder, _, files in os.walk(run):
+        for name in files:
+            path = Path(folder) / name
+            try:
+                if path.stat().st_size > LARGE_FILE:
+                    large.append('/' + path.relative_to(run).as_posix())
+            except OSError:
+                continue
+    target = run / '.gitignore'
+    text = IGNORE_HEAD + ''.join(f"{p}\n" for p in sorted(large)) if large else ''
+    current = target.read_text(encoding='utf-8') if target.is_file() else ''
+    if text != current and (large or current.startswith(IGNORE_HEAD)):
+        target.write_text(text, encoding='utf-8', newline='')
+    return sorted(large)
+
+
 def save(run: Path, data: dict[str, Any]) -> None:
+    ignore_large(run)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=run, delete=False, prefix=".run-") as handle:
         json.dump(data, handle, indent=2, ensure_ascii=False)
         handle.write("\n")

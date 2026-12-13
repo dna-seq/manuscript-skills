@@ -261,6 +261,11 @@ stage. Run a whole run from one installed or tagged copy of the plugin, and chan
 checkout or a worktree: a commit to the checkout a run uses can change the record format under a stage that is
 still running.
 
+A run folder may be committed with the paper. Every `runs.py` write keeps `RUN/.gitignore` listing the run's files
+over 50 MB (a downloaded supplement, a source's archive), since a forge refuses files of about 100 MB; the record
+keeps each one's hash. Keep such a file in the shared source cache or outside the project, never in the paper's
+repository.
+
 ### Files a delegated agent cannot create
 
 Claude Code's Write tool refuses a delegated agent (a subagent) any Markdown file whose name starts with

@@ -704,3 +704,18 @@ def test_a_stage_brief_is_written_with_every_mechanical_field_from_the_run(manus
     assert Path(runner.invoke(runs.app, args).output.strip()).name == 'reference-check.2.md'
     refused = runner.invoke(runs.app, [*args[:3], 'manuscript-write', *args[4:]])
     assert refused.exit_code != 0
+
+
+def test_a_file_too_big_for_a_forge_is_kept_out_of_a_commit_of_the_run(manuscript: Path, monkeypatch) -> None:
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    limit = max(p.stat().st_size for p in run.rglob('*') if p.is_file()) + 1000
+    monkeypatch.setattr(runs, 'LARGE_FILE', limit)
+    big = run / 'manuscript-reference-check' / 'sources' / 'supplement.zip'
+    big.parent.mkdir(parents=True)
+    big.write_bytes(b'x' * (limit + 1))
+    assert runs.ignore_large(run) == ['/manuscript-reference-check/sources/supplement.zip']
+    text = (run / '.gitignore').read_text(encoding='utf-8')
+    assert '/manuscript-reference-check/sources/supplement.zip\n' in text and text.startswith('# Written by runs.py')
+    monkeypatch.setattr(runs, 'LARGE_FILE', 10 ** 9)
+    assert runs.ignore_large(run) == [] and (run / '.gitignore').read_text(encoding='utf-8') == ''
