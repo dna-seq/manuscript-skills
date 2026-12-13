@@ -1388,3 +1388,22 @@ def test_a_doi_link_with_a_colon_is_its_doi_and_an_unparseable_link_is_unanswere
 
     assert scan._get(Refuses(), "https://example.org:10.1038/x") is None
     assert scan._head(Refuses(), "https://example.org:10.1038/y") is None
+
+
+def test_an_arxiv_id_arxiv_does_not_answer_is_resolved_through_its_dois_registrar(monkeypatch: pytest.MonkeyPatch) -> None:
+    record = {"data": {"attributes": {"titles": [{"title": "Error bounds for deep networks"}], "publicationYear": 2021,
+                                      "creators": [{"familyName": "Lovelace", "givenName": "Ada"}],
+                                      "types": {"resourceTypeGeneral": "Preprint"}}}}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "api.datacite.org" and request.url.path.lower() == "/dois/10.48550/arxiv.2101.00001":
+            return httpx.Response(200, json=record)
+        return httpx.Response(503)
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(scan.time, "sleep", lambda _: None)
+    ref = scan.Reference(line=1, text="Lovelace, A. (2021). Error bounds for deep networks. arXiv.", arxiv="2101.00001v2")
+    scan.resolve_references([ref], search_unidentified=False)
+    assert ref.status == "resolved" and ref.resolved_title == "Error bounds for deep networks" and ref.is_preprint
+    assert ref.doi is None and any("DataCite" in n for n in ref.lookup_notes)
