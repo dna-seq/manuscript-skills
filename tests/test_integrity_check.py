@@ -1582,3 +1582,29 @@ def test_a_reference_list_written_as_a_table_is_one_entry_per_row(tmp_path: Path
     entries = scan_ic._list_entries(lines, 1, False)
     assert [n for n, _ in entries] == [5, 6]
     assert entries[0][1] == "Smith J, Jones K. 2020. A study of things. Genetics. 10.1000/abc123"
+
+
+def test_a_preprint_cited_by_an_earlier_versions_title_is_the_same_work(tmp_path: Path, monkeypatch) -> None:
+    doi = "10.1101/2024.05.01.592000"
+    old_title = "Nucleotide transformers learn regulatory grammar across species"
+    new_title = "Foundation models of DNA sequence for genomic prediction tasks"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "api.crossref.org" and "/works/" in request.url.path:
+            return httpx.Response(200, json={"message": {
+                "DOI": doi, "type": "posted-content", "subtype": "preprint", "title": [new_title],
+                "author": [{"family": "Boshar", "given": "Sam"}], "issued": {"date-parts": [[2024, 5, 1]]},
+                "institution": [{"name": "bioRxiv"}]}})
+        if request.url.host == "api.biorxiv.org":
+            return httpx.Response(200, json={"collection": [{"version": "1", "title": old_title, "published": "NA"},
+                                                            {"version": "2", "title": new_title, "published": "NA"}]})
+        return httpx.Response(404)
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(scan_ic.time, "sleep", lambda _: None)
+    paper = _md_paper(tmp_path, "(Boshar et al., 2024)",
+                      f"Boshar, S., et al. (2024). {old_title}. bioRxiv. https://doi.org/{doi}")
+    ref = scan_ic.check_references(paper, online=True, search_unidentified=False).references[0]
+    assert ref.status != "mismatch", (ref.status, ref.title_similarity, ref.lookup_notes)
+    assert any("version 1" in n for n in ref.lookup_notes)
