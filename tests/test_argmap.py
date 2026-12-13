@@ -666,3 +666,12 @@ def test_collect_proposes_merges_for_two_stages_on_one_passage(tmp_path: Path):
     (group,) = collect.merge_candidates(findings)
     assert (group["keep"], group["ids"]) == ("PR-3", ["IC-3", "IC-4"])
     assert "manuscript-integrity-check and manuscript-peer-review" in group["why"]
+
+
+def test_collect_says_when_an_option_differs_from_the_last_collection(tmp_path: Path):
+    collect = _load("collect_changed_options", DASH / "scripts/collect.py")
+    (tmp_path / "findings.json").write_text(json.dumps({"title": "T", "manuscript": {"version": ""}}), encoding="utf-8")
+    now = {"title": "T", "manuscript": {"version": "v0.3"}}
+    (warning,) = collect.changed_options(tmp_path / "findings.2.json", now)
+    assert "--version 'v0.3'" in warning and "findings.json with ''" in warning
+    assert collect.changed_options(tmp_path / "findings.2.json", {"title": "T", "manuscript": {"version": ""}}) == []
