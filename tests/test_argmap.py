@@ -635,3 +635,18 @@ def test_a_kept_item_quotes_the_claim_its_reading_is_about():
     kept, _, problems = argmap.gate([item], {item["id"]: {"claim": claim, "undermined_by": claim, "change": "Say so."}},
                                     PAPER)
     assert not problems and claim in kept[0]["quote"]
+
+
+def test_a_finding_that_absorbed_a_map_finding_takes_the_next_on_its_passage(tmp_path: Path):
+    """An explicit merge put one AM finding into a referee's concern; a second AM finding on the same passage folds
+    into that concern too, rather than staying apart."""
+    run, _ = _run_with_map(tmp_path)
+    collect = _load("collect_argmap_fold_merged", DASH / "scripts/collect.py")
+    inventory = _inventory(run, collect)
+    causal = next(f for f in inventory["findings"] if f["quote"] == "Lipid accumulation drives this longevity")
+    merged = {**causal, "id": "PR-22", "summary": "A referee's concern on the lipid claim.",
+              "skills": ["manuscript-argument-map", "manuscript-peer-review"],
+              "sources": [{"skill": "manuscript-peer-review", "id": "PR-22"}, {"skill": "manuscript-argument-map", "id": "AM-19"}]}
+    inventory["findings"].append(merged)
+    folded = collect.fold_argument_map(inventory)
+    assert {"finding": causal["id"], "into": "PR-22", "words": 5} in folded

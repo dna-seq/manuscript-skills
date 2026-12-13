@@ -408,7 +408,9 @@ def fold_argument_map(inventory: dict) -> list[dict]:
     one sharing the most words; the first by ID on a tie): its skill and source join, its evidence too, and its
     point is added to the detail as corroboration; the kept finding's severity, decision and wording stay its own.
     Links to it (the adjudication's decisions, an edit's findings) follow it. Returns what was folded where."""
-    others = [f for f in inventory["findings"] if MAP_SKILL not in f["skills"]]
+    # Every finding but the map's own records: one that already absorbed a map finding (by an explicit merge or an
+    # earlier fold) stays a destination for the others on its passage.
+    others = [f for f in inventory["findings"] if f["skills"] != [MAP_SKILL]]
     folded, alias = [], {}
     for record in [f for f in inventory["findings"] if f["skills"] == [MAP_SKILL]]:
         scored = [(same_passage(record.get("quote"), o.get("quote")), o) for o in others]
