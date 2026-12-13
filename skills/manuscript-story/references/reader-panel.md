@@ -31,7 +31,8 @@ them. A reader that saves its answer writes `answer.md` in its folder (`readers/
 ([files a delegated agent cannot create](../../manuscript-integrity-check/references/project-workflow.md#files-a-delegated-agent-cannot-create)).
 
 Readers look at figures before they read sentences, so every seat's workspace holds them: `figures/`, made
-with `uv run --script ../manuscript-figures/scripts/figures.py workspace PAPER --into WORKSPACE/figures`,
+with `uv run --script ../manuscript-figures/scripts/figures.py workspace PAPER --into WORKSPACE/figures`
+(add `--figures-dir DIR` when the draft keeps its figure files in a folder it does not link),
 one PNG per figure (a PDF, SVG or EPS figure rendered) and `index.md` with each figure's number, caption and
 file. Nothing else goes with them: no measurement and no other stage's view of a figure.
 

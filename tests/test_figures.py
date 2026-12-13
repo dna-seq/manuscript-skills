@@ -409,3 +409,50 @@ def test_a_figure_of_a_cited_paper_is_no_missing_figure_and_cell_units_count(tmp
     table = next(f for f in items if f.kind == "table")
     _, notes = figures.table_notes(table, {"table_pt": 8, "column_mm": 85, "page_mm": 170, "max_rows": 12})
     assert not [n for n in notes if "unit" in n], notes
+
+
+UNLINKED = """# A paper
+
+## Results
+
+The model fits (Figure 1), and the panels agree (Figure 2; Supplementary Figure S1).
+
+Figure 1. The fit of the model.
+
+Figure 2. The panels.
+
+Supplementary Figure S1. The residuals.
+
+Figure 10. A figure with no file.
+"""
+
+
+def test_figures_kept_beside_the_text_are_found_by_their_number(tmp_path: Path) -> None:
+    paper = tmp_path / "draft" / "paper.md"
+    paper.parent.mkdir()
+    paper.write_text(UNLINKED, encoding="utf-8")
+    png(tmp_path / "draft" / "figures" / "Figure_1.png")
+    png(tmp_path / "draft" / "figures" / "fig2a.png")
+    png(tmp_path / "draft" / "figures" / "fig2b.png")
+    png(tmp_path / "draft" / "figures" / "FigS1.png")
+    (tmp_path / "draft" / "figures" / "fig1-notes.txt").write_text("notes", encoding="utf-8")  # no image: never taken
+    _, found = figures.find_figures(paper)
+    files = {f.id: f.files for f in found}
+    assert files["Figure 1"] == ["figures/Figure_1.png"]
+    assert files["Figure 2"] == ["figures/fig2a.png", "figures/fig2b.png"]
+    assert files["Figure S1"] == ["figures/FigS1.png"]  # "FigS1" is the supplement's, not Figure 1's
+    assert files["Figure 10"] == []  # "fig1" never matches Figure 10
+    assert all(f.unlinked for f in found if f.files)
+    # A folder elsewhere, named on the command line, as the seats' and the readers' workspaces take it.
+    elsewhere = tmp_path / "images"
+    png(elsewhere / "figure-10.png")
+    into = tmp_path / "seat" / "figures"
+    result = runner.invoke(figures.app, ["workspace", str(paper), "--into", str(into), "--figures-dir", str(elsewhere)])
+    assert result.exit_code == 0, result.output
+    index = (into / "index.md").read_text(encoding="utf-8")
+    assert "- **Figure 10**: `figure-10.png`" in index
+    assert "- **Figure 1**: (no image)" in index  # only the folder named is searched
+    out = tmp_path / "inventory"
+    assert runner.invoke(figures.app, ["inventory", str(paper), "--output-dir", str(out)]).exit_code == 0
+    assert any("Figure 1 is not linked from the manuscript; its image was read from figures/Figure_1.png" in n
+               for n in notes_of(out))

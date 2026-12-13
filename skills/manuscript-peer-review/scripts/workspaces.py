@@ -236,7 +236,8 @@ def figures_module() -> ModuleType:
 INDEX_LINE = re.compile(r"^- \*\*(?P<id>.+?)\*\*: (?P<images>\(no image\)|`[^`]+`(?:, `[^`]+`)*)(?P<rest>.*)$")
 
 
-def render_figures(documents: list[Path], into: Path, width: int, warnings: list[str]) -> None:
+def render_figures(documents: list[Path], into: Path, width: int, warnings: list[str],
+                   figures_dir: Optional[list[Path]] = None) -> None:
     """figures.py workspace on each document, merged into one folder with one index.md."""
     into.mkdir(parents=True)
     header: list[str] = []
@@ -246,7 +247,7 @@ def render_figures(documents: list[Path], into: Path, width: int, warnings: list
             out = Path(scratch) / str(n)
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
-                    figures_module().workspace(paper=document, into=out, width=width)
+                    figures_module().workspace(paper=document, into=out, width=width, figures_dir=figures_dir)
             except Exception as exc:  # an unreadable image must not stop the other documents' figures
                 warnings.append(f"The figures of {document.name} could not be rendered: {exc}")
                 continue
@@ -260,7 +261,8 @@ def render_figures(documents: list[Path], into: Path, width: int, warnings: list
                 images = re.findall(r"`([^`]+)`", match["images"])
                 if not images:
                     warnings.append(f"{match['id']} of {document.name} has no image: its file was not found beside "
-                                    f"{document.name}; give the document at its own place, beside its figures.")
+                                    f"{document.name}; give the document at its own place, beside its figures, or name the "
+                                    f"folder that holds them with --figures-dir.")
                 known = entries.get(match["id"])
                 if known and (known[0] or not images):
                     continue
@@ -279,7 +281,7 @@ def render_figures(documents: list[Path], into: Path, width: int, warnings: list
 
 
 def prepare(paper: Path, supplements: list[Path], folder: Optional[Path], extra: list[Path], all_files: bool,
-            width: int, scratch: Path) -> Prepared:
+            width: int, scratch: Path, figures_dir: Optional[list[Path]] = None) -> Prepared:
     warnings: list[str] = []
     documents: dict[str, str] = {}
     names: dict[str, str] = {}
@@ -296,7 +298,7 @@ def prepare(paper: Path, supplements: list[Path], folder: Optional[Path], extra:
         files[rel] = (source, without_comments(read_text(source), suffix) if suffix in READING_SUFFIXES else None)
         names.setdefault(source.name, f"supplementary/{rel}")
     figure_sources = [paper, *supplements, *(s for s, _ in files.values() if s.suffix.lower() in FIGURE_SUFFIXES)]
-    render_figures(figure_sources, scratch / "figures", width, warnings)
+    render_figures(figure_sources, scratch / "figures", width, warnings, figures_dir)
     return Prepared(documents, files, left, scratch / "figures", names, warnings)
 
 
@@ -547,6 +549,9 @@ Files = Annotated[Optional[Path], typer.Option("--files", exists=True, file_okay
                                                help="The folder of supplementary files")]
 File = Annotated[Optional[list[Path]], typer.Option("--file", exists=True, dir_okay=False,
                                                     help="A supplementary file to include whatever names it")]
+FiguresDir = Annotated[Optional[list[Path]], typer.Option(
+    "--figures-dir", exists=True, file_okay=False,
+    help="A folder of figure images the text does not link, named by number (figure-3.png); repeatable")]
 AllFiles = Annotated[bool, typer.Option("--all-files", help="Every file of --files, named in the text or not")]
 Width = Annotated[int, typer.Option(help="Width of each figure image, pixels")]
 
@@ -571,6 +576,7 @@ def seats(
                                                             "for that seat, as literature.md")] = None,
     suffix: Annotated[str, typer.Option("--suffix", help="Added to folder and brief names: @codex")] = "",
     width: Width = 1600,
+    figures_dir: FiguresDir = None,
 ) -> None:
     """Each seat's workspace (WORK/seats/SEAT) and its filled-in brief (WORK/briefs/SEAT.md)."""
     try:
@@ -598,7 +604,7 @@ def seats(
         questions = {s: domain_questions(modules[s]) for s in panel if modules.get(s)}
         work.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="seat-workspaces-") as scratch:
-            prepared = prepare(paper, supplement or [], files, file or [], all_files, width, Path(scratch))
+            prepared = prepare(paper, supplement or [], files, file or [], all_files, width, Path(scratch), figures_dir)
             built = []
             for s in panel:
                 workspace = next_free(work / "seats" / (folder_name(s) + folder_name(suffix)))
@@ -857,6 +863,7 @@ def defender(
     drop: Annotated[Optional[list[str]], typer.Option("--drop", help="ID=REASON for a finding dropped before the defence")] = None,
     seed: Annotated[Optional[int], typer.Option(help="Seed of the order; by default one from the file's contents")] = None,
     width: Width = 1600,
+    figures_dir: FiguresDir = None,
 ) -> None:
     """The defender's workspace (WORK/defender) with the findings stripped of who raised them, and the id map."""
     try:
@@ -868,7 +875,7 @@ def defender(
         seed = seed if seed is not None else int.from_bytes(hashlib.sha256(raw).digest()[:4], "big")
         work.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="defender-workspace-") as scratch:
-            prepared = prepare(paper, supplement or [], files, file or [], all_files, width, Path(scratch))
+            prepared = prepare(paper, supplement or [], files, file or [], all_files, width, Path(scratch), figures_dir)
             replaced: list[dict[str, Any]] = []
             packet, mapping, dropped, warnings = defence_packet(merged, pairs(drop, "--drop"), seed, prepared.names,
                                                                 replaced)
