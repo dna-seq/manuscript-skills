@@ -304,7 +304,7 @@ def test_a_latex_manuscript_gets_a_latex_corrected_version(tmp_path: Path) -> No
                                              str(tmp_path / "findings.json"), "--output-dir", str(tmp_path / "revision")])
     assert result.exit_code == 0, result.output
     names = sorted(p.name for p in (tmp_path / "revision").iterdir())
-    assert names == ["changes.md", "proposed.tex", "revised.tex", "revision.json"]
+    assert names == ["changes.md", "proposed.tex", "requested-claims.draft.yaml", "revised.tex", "revision.json"]
     assert "It runs in 39 seconds." in (tmp_path / "revision/proposed.tex").read_text()
     record = json.loads((tmp_path / "revision/revision.json").read_text())
     assert record["files"] == {"revised": "revised.tex", "proposed": "proposed.tex", "changes": "changes.md"}
