@@ -186,3 +186,6 @@ file, and the kit's role `classes/lead/LEAD.md`.
   Actions read and write), so a release push pins itself; until then the lead starts the pin.
 
 - Say where panes and Doc postings are looked at.
+- 2026-12-13: next unattended, RM14's leftovers (start with R14, guard.py `--summary` reading "remains necessary to"
+  as a certainty claim), then RM13's 6, 10, 13, 8's rest. The improve run's retro.yaml is outside this repository
+  (the run's own folder, named in this session's transcript); find it before building. Nothing edited yet.
