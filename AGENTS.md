@@ -536,6 +536,22 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   `quoted_in` names the file it quotes (the outside reader on the corrected version); `comments.py set` fills ledger
   fields from a differences file, `status --strict` needs `--new`, and improve checks the ledger after the last edit.
   Tests: `tests/test_stage_agent_reports.py`.
+- **The rest of the reruns' and the improve run's defects (0.92.0, RM13, RM14).** False alarms gone: guard.py
+  `--summary` reads a proof word under a need or a future ("remains necessary to establish") as open and drops the
+  body's "in this paper"; `check_availability.py` reads "PyPI has no such release" as absence; `number_check.py`
+  takes a value an earlier version stored, or one a sensitivity table varies, as explained; `comprehension.py scan`
+  leaves names out (cited or versioned tools, formats, gene and build symbols) and reads `--known-file`;
+  `figures.py` has a Box kind, a supplement's plain "Figure 4" is the main text's when it captions its own "Figure
+  S1", a header's ", s" is a unit, group-heading rows add no empty cells; `scan.py` skips table dashes, denied or
+  named overclaim words, reads a bold run-in AI-use label, a stated leave-one-out limit, a citation after a tool's
+  name, a family name's particle, an identifier in a pages field, a link-only entry as a web source (no Crossref
+  search), and a citation number as no current figure, and keeps each record's dates (`resolved_dates`).
+  `support.py`: correlatives and performance matches are no polarity, which alone no longer sets the exit code;
+  versions, identifiers and the paper's own clauses are not asked of the source; distant quote parts are named;
+  `--total-budget` limits the whole fetch. New `passages.py list|pick` chooses a claim's passage from the cached
+  source. `models.py` records a Codex seat's shell commands and failures (`commands`); `collect.py` writes
+  `merge-candidates.json` and folds a map finding into one that absorbed another; `workspaces.py adjudicate --map`
+  puts the map's flags on each concern's sentence. Tests: the scripts' own test files.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
