@@ -552,6 +552,30 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   source. `models.py` records a Codex seat's shell commands and failures (`commands`); `collect.py` writes
   `merge-candidates.json` and folds a map finding into one that absorbed another; `workspaces.py adjudicate --map`
   puts the map's flags on each concern's sentence. Tests: the scripts' own test files.
+- **A second whole improve run's defects (0.93.0, RM15, RM14).** From the retro of a full manuscript-improve run on
+  a 29,000-word paper. Wrong results and stops: a figures limit without a count reads as no limit (`dashboard.py`);
+  every question recorded on an applied edit reaches the Word review (`revise.py`); `support.py` reads PDF and
+  spreadsheet sources, and `--fetch-only` needs no location. Scripts the agent wrote for itself, now the plugin's:
+  `figures.py` reads a draft's figure files kept beside it or in its `figures/` folder by their number
+  (`figure-3.png`, `FigS1.png`), or in folders given with `--figures-dir` (also `workspaces.py seats` and
+  `defender`); `workspaces.py again WORK SEAT` builds one referee's or the defender's workspace again from
+  `WORK/builds.json` after a usage limit, and `models.py`'s limit message prints it; `models.py run --check
+  COMMAND` checks a seat's files (`{workspace}` its copy) and asks the seat once to fix them; `runs.py apply`
+  places a before-text that occurs once across the file's line breaks (`across_line_breaks`); `runs.py brief RUN
+  --skill SKILL --paper --stage --readable` writes a stage brief with every other field filled from the run;
+  manuscript-story's `readers.py prepare PAPER --into DIR` writes the reader panel's reading copy (draft notes out,
+  listed in `reading-copy.json`), each seat's folder per model and its brief; `revise.py` drafts
+  `requested-claims.draft.yaml`; a hand-off to a stage reused from an earlier run is answered in this run, and its
+  `finish` takes the source in place of a report. Records: a registered file written on afterwards is said at the
+  stage's next `add` or `finish`; `check_findings.py` always prints one result line and never writes over an earlier
+  report; `collect.py` says when its version or title differs from the last collection; dismissed flags name what
+  raised them, and a check that passed is no dismissed flag; the run's length line and the claim guard name their
+  counting rule; `retro.py` keeps other mounts of people's folders and the account's name out of the issue. False
+  alarms gone: `scan.py` reads a reference list written as a Markdown table, a preprint cited by an earlier
+  version's title, and the paper's own interim results as no undated figures; `section_roles.py --before` reads a
+  small edit to a candidate the original had as changed; `guard.py` reads a term renamed to the paragraph's own name
+  as a renaming to confirm; `figures.py` reads a figure of a cited paper as no missing figure and units written in
+  the cells; `number_check.py` needs a bare total label and reads schedule points as no design constants.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
