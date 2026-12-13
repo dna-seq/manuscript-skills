@@ -103,7 +103,7 @@ def test_the_run_records_the_length_at_the_start_and_after_each_stage_that_edits
     assert done.exit_code == 0, done.output
     data = json.loads((run / "run.json").read_text(encoding="utf-8"))
     assert data["skills"]["manuscript-prose-edit"]["length"] == {"paper.md": 19}
-    assert "Length after it: paper.md 19 words (+8 since the run began)." in (run / "README.md").read_text()
+    assert "Length after it: paper.md 19 words (+8 since the run began) (words from the title" in (run / "README.md").read_text()
     # The coordinator's own revise step records its mark too.
     assert runner.invoke(runs.app, ["stage", str(run), "--name", "revise", "--status", "completed"]).exit_code == 0
     stages = json.loads((run / "run.json").read_text(encoding="utf-8"))["skills"]["manuscript-improve"]["stages"]
