@@ -193,3 +193,8 @@ file, and the kit's role `classes/lead/LEAD.md`.
   paper). R18's "one year" flag came from the stage agent, not scan.py (which allows a year either way).
 - 2026-12-13 evening: RM15 filed from kron-fm/writer's retro (31 defects; the issue quotes an unpublished paper and
   stays outside the repository, in the lead's attachments). R1 fixed (ceaf3ec). Next: R16, R3, R25/R27 with RM14 R12.
+- 2026-12-14: 0.93.0 released (dc4a527, IBIMA pin read back), writers told (649792563): every RM15 fix on main
+  so far. RM15 left: R25/R27 with RM14 R12 (rebuild chain, re-checks), R22 (a paper kept as section files), R23
+  (panel phase plans), R17 (source readers), R16's rest (supplement fetch with a size cap, run-folder .gitignore),
+  R29's shared word counter. RM14 left: R17's rest, R11. A whole-suite run that crosses midnight fails three
+  tests in test_runs_0_19.py (their date is fixed at import): rerun them alone.
