@@ -61,6 +61,7 @@ unreadable project file, or an edit, a new version or a replacement the run's se
 
 from __future__ import annotations
 
+import ast
 import glob
 import hashlib
 import importlib.util
@@ -1281,6 +1282,96 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
     typer.echo(json.dumps({'file': target.as_posix(), 'applied': len(items), 'across_line_breaks': spread,
                            'segments_bumped': list(done.bumped),
                            'segments_opened': list(done.opened), 'segments_removed': list(done.removed), 'records': [r.as_posix() for r in records]}, indent=2))
+
+
+STAGE_BRIEF = PLUGIN_ROOT / 'skills' / 'manuscript-improve' / 'references' / 'stage-brief.md'
+STAGE_CHECK = PLUGIN_ROOT / 'skills' / 'manuscript-dashboard' / 'scripts' / 'stage_check.py'
+BRIEF_FIELD = re.compile(r"\{([A-Z][A-Z_]*)(?::[^{}]*)?\}")
+GIVEN_FIELDS = ('PAPER', 'THIS_STAGE', 'READABLE')  # what only the coordinator knows
+
+
+def stage_prefixes() -> dict[str, str]:
+    """stage_check.py's PREFIX map, read from its source: the one list of each skill's finding prefix."""
+    tree = ast.parse(STAGE_CHECK.read_text(encoding='utf-8'))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'PREFIX' for t in node.targets):
+            return ast.literal_eval(node.value)
+    return {}
+
+
+def given_text(value: str) -> str:
+    """A brief field as given: text, or @FILE for a file's text."""
+    return Path(value[1:]).read_text(encoding='utf-8').strip() if value.startswith('@') else value.strip()
+
+
+def brief_fields(run: Path, data: dict[str, Any], skill: str, stage_name: str, agent: str) -> dict[str, str]:
+    """The stage brief's mechanical fields, from the run record, the project settings and the plugin."""
+    ctx = data.get('context', {})
+    root = Path(ctx.get('project_root') or '.')
+    local = [i for i in data.get('inputs', []) if not i.get('remote')]
+    clean_dir = run / 'manuscript-improve' / 'clean'
+    clean = sorted(p.resolve().as_posix() for p in clean_dir.glob('*') if p.is_file()) if clean_dir.is_dir() else []
+    code = [projects.local_path(root, c).as_posix() if not projects.is_remote(c) else c
+            for c in (ctx.get('project', {}).get('code_roots') or [])]
+    effective = ctx.get('effective', {})
+    settings_lines = [f"- `{key}`: {value}" for key, value in effective.items()]
+    if models := ctx.get('project', {}).get('other_models'):
+        settings_lines.append(f"- other models: {', '.join(models)}")
+    return {
+        'SKILL': skill, 'PREFIX': stage_prefixes().get(skill, ''), 'VERSION': str(data.get('plugin', {}).get('version')),
+        'PLUGIN': (PLUGIN_ROOT / 'skills').as_posix(), 'RUN': run.resolve().as_posix(),
+        'INPUTS': ', '.join(Path(i['snapshot']).name for i in data.get('inputs', [])),
+        'CLEAN': ', '.join(f"`{c}`" for c in clean) or "the copies in inputs/ above (the manuscript keeps no revision marks)",
+        'CLEAN_PREFIX': clean_dir.resolve().as_posix() + '/',
+        'MASTERS': ', '.join(f"`{i['original']}`" for i in local) or "none (a connected document)",
+        'SUPPLEMENT_NAME': Path(local[1]['original']).name if len(local) > 1 else "(the run has no supplement)",
+        'CODE': ', '.join(f"`{c}`" for c in code) or "none connected",
+        'SETTINGS': '\n'.join(settings_lines) or "the defaults", 'STAGE_NAME': stage_name, 'AGENT': agent}
+
+
+@app.command()
+def brief(run: Path, skill: Annotated[str, typer.Option('--skill')],
+          paper: Annotated[str, typer.Option('--paper', help="This paper: what every stage needs and no file says "
+                                                             "(text, or @FILE)")],
+          stage: Annotated[str, typer.Option('--stage', help="This stage's own instructions (text, or @FILE)")],
+          readable: Annotated[str, typer.Option('--readable', help="The files about the paper the stage may read "
+                                                                   "(text, or @FILE)")],
+          stage_name: Annotated[str | None, typer.Option('--stage-name', help="The stage's short name in file "
+                                                                              "names (default: the skill's)")] = None,
+          agent: Annotated[str, typer.Option('--agent', help="The editing agent's name for the marks")] = 'claude',
+          settings_note: Annotated[str | None, typer.Option('--settings-note', help="The authors' answers to add "
+                                                                                    "under Settings")] = None) -> None:
+    """Write a stage's brief from references/stage-brief.md with every mechanical field filled from the run (skill,
+    finding prefix, plugin version and path, run, inputs, clean and working copies, code, settings), the three the
+    coordinator gives added, as RUN/manuscript-improve/briefs/STAGE.md (the next attempt when one exists). Refuses a
+    field left open. Prints the brief's path."""
+    data = read(run)
+    skill = skill_name(skill)
+    name = stage_name or skill.removeprefix('manuscript-')
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+        raise typer.BadParameter("--stage-name is a few letters and hyphens, such as prose-edit.")
+    fields = brief_fields(run, data, skill, name, agent)
+    if not fields['PREFIX']:
+        raise typer.BadParameter(f"{skill} has no finding prefix in stage_check.py: it is no stage of a run.")
+    for key, value in zip(GIVEN_FIELDS, (paper, stage, readable)):
+        fields[key] = given_text(value)
+        if not fields[key]:
+            raise typer.BadParameter(f"--{key.lower().replace('this_', '')} is empty.")
+    if settings_note:
+        fields['SETTINGS'] += '\n' + given_text(settings_note)
+    template = STAGE_BRIEF.read_text(encoding='utf-8').split('\n---\n', 1)[1].lstrip('\n')
+    text = BRIEF_FIELD.sub(lambda m: fields.get(m.group(1), m.group(0)), template)
+    if left := sorted({m.group(1) for m in BRIEF_FIELD.finditer(text)}):
+        typer.echo(f"No brief written: fields left open: {', '.join(left)}.", err=True)
+        raise typer.Exit(1)
+    out = run / 'manuscript-improve' / 'briefs' / f'{name}.md'
+    n = 1
+    while out.exists():
+        n += 1
+        out = out.with_name(f'{name}.{n}.md')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding='utf-8')
+    typer.echo(out.resolve().as_posix())
 
 
 @app.command()

@@ -8,7 +8,9 @@ paper-specific facts under "This paper" and the stage's own instructions under "
 Panel seats (referees, readers, the defender, critics) never get this brief: theirs is their skill's template.
 Each field is filled once, with a value of its own kind: a path, a name, or prose. `{STAGE_NAME}` is the stage's
 short name inside file names (`prose-edit`, a few letters and hyphens, never a sentence); `{THIS_STAGE}` is the
-prose of the stage's own instructions under "This stage". Before sending a brief, look for any `{` left in it.
+prose of the stage's own instructions under "This stage". `runs.py brief RUN --skill SKILL --paper ... --stage ...
+--readable ...` (manuscript-integrity-check) fills every field but those three from the run, the project settings
+and the plugin, and refuses a brief with a field left open.
 
 ---
 

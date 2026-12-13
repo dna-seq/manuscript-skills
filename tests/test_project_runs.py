@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import os
 import signal
 import subprocess
@@ -682,3 +683,24 @@ def test_a_reused_stage_finishes_with_its_source_and_no_report_of_its_own(manusc
     assert finish(run, 'manuscript-journal-select', 'reused', '--reason',
                   'reused from the run of 24 November').exit_code == 0
     assert finish(run, 'manuscript-journal-select', 'reused').exit_code == 1  # the source is still asked
+
+
+def test_a_stage_brief_is_written_with_every_mechanical_field_from_the_run(manuscript: Path) -> None:
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript, 'manuscript-improve')
+    (manuscript.parent / 'paper-facts.md').write_text('The authors want no new analyses.', encoding='utf-8')
+    args = ['brief', str(run), '--skill', 'manuscript-reference-check', '--paper', f"@{manuscript.parent / 'paper-facts.md'}",
+            '--stage', 'Check every reference.', '--readable', 'Only the manuscript.']
+    result = runner.invoke(runs.app, args)
+    assert result.exit_code == 0, result.output
+    brief = Path(result.output.strip())
+    assert brief == (run / 'manuscript-improve' / 'briefs' / 'reference-check.md').resolve()
+    text = brief.read_text(encoding='utf-8')
+    assert 'finding and proposal prefix `RF`' in text and '(`RF-C1`)' in text  # never a prefix of the coordinator's
+    assert run.resolve().as_posix() in text and '01-paper.md' in text and manuscript.as_posix() in text
+    assert 'The authors want no new analyses.' in text and 'Check every reference.' in text
+    assert '- `edits`:' in text and not re.search(r"\{[A-Z][A-Z_]*", text)
+    # A second brief for the same stage is the next attempt; a skill with no prefix is refused.
+    assert Path(runner.invoke(runs.app, args).output.strip()).name == 'reference-check.2.md'
+    refused = runner.invoke(runs.app, [*args[:3], 'manuscript-write', *args[4:]])
+    assert refused.exit_code != 0
