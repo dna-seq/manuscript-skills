@@ -198,5 +198,7 @@ file, and the kit's role `classes/lead/LEAD.md`.
   (panel phase plans), R17 (source readers), R16's rest (supplement fetch with a size cap, run-folder .gitignore),
   R29's shared word counter. RM14 left: R17's rest, R11. A whole-suite run that crosses midnight fails three
   tests in test_runs_0_19.py (their date is fixed at import): rerun them alone.
-- 2026-12-14, later: after 0.93.0, R16's rest (2d6ab42, c5b5fd0) and R17 (e315fda) on main. RM15 left: R25/R27
-  with RM14 R12, R22, R23, R29's shared counter. Not released yet.
+- 2026-12-14, later: after 0.93.0, R16's rest (2d6ab42, c5b5fd0), R17 (e315fda), R23 (21178be), R22 (835973f)
+  on main, not released. RM15 left: R25/R27 with RM14 R12 (sort recheck's introduced problems by the stage whose
+  change brought each in; measure each rebuild step before any incremental rebuild), R29's shared counter (labels
+  done; a shared module is a refactor across five scripts, weigh it against its risk). RM14 left: R17's rest, R11.
