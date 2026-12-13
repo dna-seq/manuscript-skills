@@ -104,3 +104,13 @@ def test_summary_ignores_this_paper_framing_and_open_proof() -> None:
     report = guard.summary_check(SUMMARY_PAPER)
     kinds = [(f["kind"], f["change"]) for f in report["findings"]]
     assert not [k for k in kinds if k[0] in ("scope", "evidential")], kinds
+
+
+def test_a_renaming_to_the_paragraphs_own_term_is_to_confirm_not_to_revert() -> None:
+    before = "# T\n\n## Results\n\nTraining took 120 GPU-hours on one node. Table 2 lists the A100-hours of each model.\n"
+    after = before.replace("120 GPU-hours", "120 A100-hours")
+    report = guard.compare(before, after)
+    assert report["renamed"] == [{"from": "GPU-hours", "to": "A100-hours", "count": 1}]
+    assert guard.exit_code(report) == 0
+    lost = guard.compare(before, before.replace("120 GPU-hours on one node", "a day on one node"))
+    assert lost["renamed"] == [] and guard.exit_code(lost) == 1
