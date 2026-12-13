@@ -1551,3 +1551,19 @@ def test_a_link_only_entry_is_a_web_source_not_an_unverified_reference(tmp_path:
     web.status = article.status = "not_checked"
     found = scan_ic._reference_findings([web, article])
     assert [f.line for f in found if f.message == scan_ic.NO_IDENTIFIER] == [2]
+
+
+def test_a_citation_number_is_no_current_figure() -> None:
+    lines = [(1, "The method has so far received little attention [[28]]."),
+             (2, ""), (3, "The registry currently holds 1,200 genomes [4].")]
+    assert [n for n, _ in scan_ic._undated(lines)] == [3]
+
+
+def test_a_records_dates_are_kept_whole() -> None:
+    ref = scan_ic.Reference(line=1, text="A. (2024). T. J, 1, 2.")
+    scan_ic._crossref_bibliographic(ref, {"published-online": {"date-parts": [[2023, 11, 2]]},
+                                          "published-print": {"date-parts": [[2024, 1]]},
+                                          "issued": {"date-parts": [[2023, 11, 2]]}})
+    assert ref.resolved_dates == {"print": "2024-01", "online": "2023-11-02", "issued": "2023-11-02"}
+    assert sorted(ref._record_years) == ["2023", "2024"]
+    assert "resolved_dates" in ref.model_dump()

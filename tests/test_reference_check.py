@@ -878,6 +878,7 @@ def test_reference_json_keeps_every_earlier_field() -> None:
     from_cite_check = {"url", "other_ids", "cited_title", "other_id_checks", "url_status", "title_check"}
     from_title_search = {"resolved_venues", "resolved_volume", "resolved_pages"}
     second_registry = {"second_source"}  # 0.19.0: a correction is applied only when two sources agree
+    second_registry |= {"resolved_dates"}  # the record's print, online and issued dates, for a date rule
     assert set(scan.Reference(line=1, text="x").model_dump()) == (earlier | added | from_cite_check | from_title_search
                                                                   | second_registry)
 

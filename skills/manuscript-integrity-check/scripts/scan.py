@@ -135,6 +135,9 @@ class Reference(BaseModel):
     url_status: Optional[str] = None  # the url field's answer: "ok HTTP 200", "dead HTTP 404", "blocked ...", "unknown ..."
     resolved_title: Optional[str] = None
     resolved_year: Optional[str] = None
+    # The record's dates as precise as it gives them ("2023-11-02", "2024-01"): print, online and issued, so a paper's
+    # eligibility window or search date ("published before February 2024") is checked from the scan.
+    resolved_dates: dict[str, str] = {}
     # The record's journal names, volume and pages (or article number), compared with the entry's
     resolved_venues: list[str] = []
     resolved_volume: Optional[str] = None
@@ -2376,10 +2379,13 @@ def _crossref_bibliographic(ref: Reference, msg: dict) -> None:
     ref.resolved_pages = str(pages) if pages else None
     ref._article_number = str(msg["article-number"]) if msg.get("article-number") else None
     ref._record_years = []
-    for key in ("published-print", "published-online"):
+    ref.resolved_dates = {}
+    for key in ("published-print", "published-online", "issued"):
         parts = (msg.get(key) or {}).get("date-parts") or [[None]]
         if parts and parts[0] and parts[0][0]:
-            ref._record_years.append(str(parts[0][0]))
+            if key != "issued":
+                ref._record_years.append(str(parts[0][0]))
+            ref.resolved_dates[key.removeprefix("published-")] = "-".join(f"{int(x):02d}" for x in parts[0] if x)
 
 
 def _resolve_doi(client: httpx.Client, ref: Reference) -> Optional[tuple[str, str, Optional[str]]]:
@@ -3541,6 +3547,11 @@ def _prose_lines(path: Path, text: str) -> list[tuple[int, str]]:
     return out
 
 
+# Numbered citations as Markdown and LaTeX exports write them: "[28]", "[[28]]", "[3, 5-7]", "<sup>4</sup>", "^4^".
+CITATION_MARKS_RE = re.compile(r"\[\[?\s*\d+(?:\s*[-–,]\s*\d+)*\s*\]\]?(?:\([^)]*\))?|<sup>[\d,\s–-]+</sup>|"
+                               r"\^[\d,–-]+\^")
+
+
 def _undated(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
     """(line, sentence head) for each sentence with a number and a live cue ("currently", "as of", "to date",
     "so far", "now", "at present", "at the time of writing") but no year: a live figure must say when."""
@@ -3566,7 +3577,7 @@ def _undated(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
             end = m.end() if m else len(text)
             s = text[pos:end].strip()
             if s:
-                body = INLINE_URL_RE.sub(" ", s)
+                body = CITATION_MARKS_RE.sub(" ", INLINE_URL_RE.sub(" ", s))  # "[[28]]" is a citation, no figure
                 if LIVE_NUMBER_RE.search(body) and LIVE_CUE_RE.search(body) and not YEAR_RE.search(body):
                     lead = len(text[pos:end]) - len(text[pos:end].lstrip())
                     at = max(ln for off, ln in starts if off <= pos + lead)
