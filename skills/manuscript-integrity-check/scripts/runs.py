@@ -750,7 +750,8 @@ def problems(run: Path, data: dict[str, Any], final: bool = False) -> list[str]:
             if stored(path) != item['sha256']:
                 errors.append(f"Missing or changed evidence: {item['path']}")
         roles = [item['role'] for item in entry['artifacts']]
-        if entry['status'] in TERMINAL - {'not_run'} and 'report' not in roles:
+        # A reused stage's report is the earlier run's, named in its reason: none is saved in this run.
+        if entry['status'] in TERMINAL - {'not_run', 'reused'} and 'report' not in roles:
             errors.append(f"{name}: no saved report")
         if entry['status'] in {'completed', 'partial'} and name not in NO_FINDINGS:
             if problem := findings_problem(run, data, name):  # the dashboard counts the run from these files

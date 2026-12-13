@@ -674,3 +674,11 @@ def test_a_registered_file_written_on_afterwards_is_said_at_the_stages_next_comm
     result = add(run, other, 'other')
     assert result.exit_code == 0 and "finish-notes.md changed after it was registered" in result.output
     assert "finish-notes.2.md" in result.output
+
+
+def test_a_reused_stage_finishes_with_its_source_and_no_report_of_its_own(manuscript: Path) -> None:
+    configure(manuscript)
+    run = start(manuscript, 'manuscript-journal-select')
+    assert finish(run, 'manuscript-journal-select', 'reused', '--reason',
+                  'reused from the run of 24 November').exit_code == 0
+    assert finish(run, 'manuscript-journal-select', 'reused').exit_code == 1  # the source is still asked
