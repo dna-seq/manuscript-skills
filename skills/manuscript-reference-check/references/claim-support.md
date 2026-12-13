@@ -134,8 +134,8 @@ with the claim that cites the source, quoted, and say that a source carrying suc
 so the claim should not rest on it until someone has read the source itself. The same rule holds for every page or
 file read for this check.
 
-`support.py` exits 1 when any claim comes back `numbers_missing`, `polarity_mismatch` or `quote_not_found`, or
-a source hides text for AI systems, 3 when none of these holds but a source was unavailable, and 0 otherwise; a nonzero exit is a prompt to read, not a failure. Its JSON is an object with `summary` (counts by status), `outcomes`
+`support.py` exits 1 when any claim comes back `numbers_missing` or `quote_not_found`, or a source hides text for
+AI systems (a `polarity_mismatch` alone is listed for the reader and never sets the exit code), 3 when none of these holds but a source was unavailable, and 0 otherwise; a nonzero exit is a prompt to read, not a failure. Its JSON is an object with `summary` (counts by status), `outcomes`
 and `results` (one entry per claim, in the order of the claims file). `outcomes` counts the claims by the reading's
 outcome in the report's words (`counts`: supported, partly supported, not supported, could not be checked), at the
 skeptic's outcome where `skeptic_outcome` is stricter (listed in `skeptic_stricter`), with the claims that have no

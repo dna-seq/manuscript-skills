@@ -1408,3 +1408,22 @@ def test_an_arxiv_id_arxiv_does_not_answer_is_resolved_through_its_dois_registra
     scan.resolve_references([ref], search_unidentified=False)
     assert ref.status == "resolved" and ref.resolved_title == "Error bounds for deep networks" and ref.is_preprint
     assert ref.doi is None and any("DataCite" in n for n in ref.lookup_notes)
+
+
+def test_support_reads_correlatives_performance_versions_identifiers_and_distant_parts() -> None:
+    """'not only ... but also' negates nothing; 'comparable accuracy to ultrasound' is no null finding; a version or a
+    catalogue number is never asked of the source; a polarity flag alone does not fail the run; a joined quote whose
+    parts lie far apart says so."""
+    assert not support.polarity_mismatch(
+        "The model uses not only the outputs but also the intermediate representations, which improves accuracy [3].",
+        "Using the intermediate representations improved accuracy.")
+    assert not support.polarity_mismatch("The clock predicted gestational age with comparable accuracy to ultrasound [4].",
+                                         "Gestational age was predicted from the clock.")
+    assert support.polarity_mismatch("Expression did not differ between groups [5].", "Expression increased in cases.")
+    numbers = support.check_numbers("We used version 2.1.2 of the tool and Tabula Sapiens 1.0, and the gene "
+                                    "(MIM: 123859) raised risk 3.5-fold [6].", "risk rose 3.5-fold")
+    assert numbers.missing == [], numbers
+    assert support.check_numbers("HbA1c fell to 7.5 [7].", "HbA1c fell.").missing == ["7.5"]
+    far = "alpha beta gamma delta. " + "filler words here. " * 600 + "epsilon zeta eta theta."
+    assert support.parts_apart("alpha beta gamma delta ... epsilon zeta eta theta", support.normalise(far)) > 1500
+    assert support.parts_apart("alpha beta gamma delta ... missing words", support.normalise(far)) is None

@@ -56,8 +56,8 @@ Once the reading has recorded each claim's `outcome` (and skeptic.py its `skepti
 claims by outcome in the report's words (supported, partly supported, not supported, could not be checked), at the
 skeptic's outcome where it is stricter, in the JSON's `outcomes` and under "The reading's outcomes".
 
-Exit codes: 0 every quote located with no flag; 1 at least one claim flagged (quote_not_found,
-polarity_mismatch, numbers_missing) or a source that hides text for AI systems; 2 usage error or malformed claims
+Exit codes: 0 every quote located with no flag but polarity (a word list's reading, listed for the reader); 1 at
+least one claim flagged quote_not_found or numbers_missing, or a source that hides text for AI systems; 2 usage error or malformed claims
 file; 3 nothing flagged, but at least one source was unavailable, so the run cannot be called clean.
 """
 
@@ -262,6 +262,23 @@ def locate(quote: str, source: str) -> Optional[tuple[int, int, str]]:
     return None
 
 
+def parts_apart(quote: str, source: str) -> Optional[int]:
+    """For a quote joined by ellipses that `locate` did not find: the largest gap, in words, between its parts when
+    every part occurs in the source in order but too far apart; None when a part is missing."""
+    segments = [s.strip(" ,;:") for s in (normalise(x) for x in ELLIPSIS_RE.split(quote)) if s.strip(" ,;:.")]
+    if len(segments) < 2:
+        return None
+    cursor, widest = 0, 0
+    for n, seg in enumerate(segments):
+        at = source.find(seg, cursor)
+        if at < 0:
+            return None
+        if n:
+            widest = max(widest, len(source[cursor:at].split()))
+        cursor = at + len(seg)
+    return widest
+
+
 def closest_passage(quote: str, source: str) -> tuple[Optional[str], Optional[float]]:
     """The source window most like the quote, to show what the source says instead."""
     q_words = quote.split()
@@ -373,10 +390,19 @@ class NumberCheck(BaseModel):
     year_like_missing: list[str] = []  # reported, never flagged: "in 2019" rarely needs to be in the quote
 
 
+# Numbers that name a thing rather than state a quantity: a version or release ("version 2.1.2", "v3", "Tabula
+# Sapiens 1.0", "release 108"), a catalogue identifier ("MIM: 123859", "OMIM 123859", "accession GSE12345").
+NAMING_NUMBER_RE = re.compile(
+    r"\b(?:version|v|release|build|rel\.?)\s*\d+(?:\.\d+)*\b|(?-i:\b[A-Z][\w-]*\s+(?:\d+\.\d+\.\d+|\d+\.0)\b)(?!\s*%)|"
+    r"\b(?:MIM|OMIM|accession|catalog(?:ue)?|PMID|PMCID|RRID|ID)\s*(?:number|no\.?|#)?\s*[:#]?\s*[A-Z]*\d+\b",
+    re.IGNORECASE)
+
+
 def check_numbers(claim: str, quote: str) -> NumberCheck:
     quote_values = {value for _, value in numbers_in(normalise(quote))}
     result = NumberCheck()
-    for raw, value in numbers_in(normalise(strip_citations(claim))):
+    claim = NAMING_NUMBER_RE.sub(" ", strip_citations(claim))
+    for raw, value in numbers_in(normalise(claim)):
         result.in_claim.append(raw)
         if value in quote_values:
             result.found.append(raw)
@@ -412,9 +438,19 @@ def _negated(text: str, start: int) -> bool:
     return bool(NEGATION_RE.search(window))
 
 
+# Frames that hold "not" or "no" and negate nothing: "not only the outputs but also ...", "no less than".
+CORRELATIVE_RE = re.compile(r"\b(?:not (?:only|just|merely|simply|solely)|no less than|nothing but|no sooner)\b")
+# A method's performance said to match a reference ("comparable accuracy to ultrasound", "as accurate as") is a
+# result of the method, no null finding.
+PERFORMANCE_MATCH_RE = re.compile(
+    r"\b(?:similar|comparable|equivalent)\s+(?:\w+\s+)?(?:accuracy|performance|precision|sensitivity|specificity|"
+    r"error|errors|auc|agreement|reliability|power)\b|\bas (?:accurate|precise|sensitive|specific|reliable|good|well) as\b")
+
+
 def polarity_terms(text: str) -> set[str]:
     """Labels for the direction a normalised text states: up, down, null, assoc, and not_up/not_down/not_assoc."""
     labels: set[str] = set()
+    text = PERFORMANCE_MATCH_RE.sub(lambda m: " " * len(m.group(0)), CORRELATIVE_RE.sub(lambda m: " " * len(m.group(0)), text))
     null_spans = [m.span() for m in NULL_RE.finditer(text)]
     if null_spans:
         labels.add("null")
@@ -1094,6 +1130,9 @@ def check_claim(claim: ClaimIn, text: Optional[str], source: SourceInfo) -> Clai
                                 "may hold it.")
         else:
             result.status, result.flags = "quote_not_found", ["quote_not_found"]
+            if (gap := parts_apart(claim.quote, norm_source)) is not None:
+                result.notes.append(f"Each part of the quote is in the source, in order, but up to {gap} words apart, "
+                                    f"more than a joined quote may skip: quote the parts as separate passages.")
         return result
     start, end, kind = found
     result.match = kind
@@ -1296,7 +1335,8 @@ def outcome_counts(results: list["ClaimResult"]) -> dict[str, Any]:
 
 
 def exit_code(report: SupportReport) -> int:
-    if any(r.status in FLAGGED or r.source.hidden_for_ai for r in report.results):
+    # A polarity flag is a word list's reading, a prompt to read the passage: alone it never fails the run.
+    if any((set(r.flags) & (FLAGGED - {"polarity_mismatch"})) or r.source.hidden_for_ai for r in report.results):
         return 1
     if any(r.status == "source_unavailable" for r in report.results):
         return 3
