@@ -1641,3 +1641,17 @@ def test_a_reports_line_names_the_section_and_never_doubles_a_quotes_stop():
     assert stage_findings._where({"quote": "as in the original study.", "section": "Results, Library composition"}) \
         == "The manuscript reads “as in the original study.” (Results, Library composition). "
     assert stage_findings._where({"quote": "NG80 rewards depth"}) == "The manuscript reads “NG80 rewards depth”. "
+
+
+def test_findings_the_adjudicator_put_in_different_items_stay_apart_though_they_quote_one_passage():
+    quote = {"status": "verified", "file": "paper.md", "start": 0, "end": 40, "line": 3, "excerpt": "x"}
+    def rec(fid, item, concern):
+        return {"id": fid, "seat": "s", "location": "Abstract", "kind": "passage", "severity": "major",
+                "route": None, "verdict": "confirmed", "triage": None, "concern": concern, "group_label": item,
+                "contract": "pass", "quote": quote, "looked_in": None, "hand_to": None, "cost": None, "stage": None}
+    groups = check_findings._group([rec("SK-1", "PR-1", "Annotation rules are not given."),
+                                    rec("SW-2", "PR-2", "Training speed is not measured."),
+                                    rec("FP-3", "PR-1", "Who annotated the volumes?")])
+    assert sorted(sorted(g["findings"]) for g in groups) == [["FP-3", "SK-1"], ["SW-2"]]
+    unlabelled = [{**rec("SK-1", None, "a"), "group_label": None}, {**rec("SW-2", None, "b"), "group_label": None}]
+    assert len(check_findings._group(unlabelled)) == 1  # without labels a shared passage still joins them
