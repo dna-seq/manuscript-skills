@@ -449,3 +449,9 @@ def test_mark_refuses_what_it_cannot_place_and_never_writes_over_a_file_it_canno
     (run / "manuscript-dashboard/findings.json").unlink()
     early = runner.invoke(todo.app, ["mark", str(run), "D1", "--mark", "approved"])
     assert early.exit_code != 0 and "dashboard" in early.output
+
+
+def test_a_figures_limit_without_a_count_reads_as_no_limit() -> None:
+    """A venue that states no display-item limit was once written as a limit with a null count; it reads as none."""
+    assert viz.Figures.model_validate({"limit": {"count": None, "counts": "figures"}}).limit is None
+    assert viz.Figures.model_validate({"limit": {"count": 7}}).limit.count == 7
