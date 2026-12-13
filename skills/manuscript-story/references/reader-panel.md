@@ -12,6 +12,13 @@ notices or author planning notes that will not appear in the paper. Preserve sci
 Keep the source snapshot and record what was excluded in the parent run, outside the readers' briefs.
 Reading measures that omit front matter do not make the exported file itself a clean reading copy.
 If a source artifact cannot be removed confidently, retain it and state the resulting limit on the panel.
+`uv run --script scripts/readers.py prepare PAPER --into RUN/manuscript-story/readers [--seat "name: who the
+reader is"] ... [--model codex] [--figures-dir DIR]` does all of this: the reading copy (comments, revision marks
+and bracketed draft notes such as `[TODO ...]`, `[WHY? ...]`, `[AUTHORS: ...]` out, each listed with its line in
+`readers/reading-copy.json`, outside every seat's folder), each seat's folder with the copy and its figures, one per
+chosen model (`skimmer@codex`), and each seat's brief in `readers/briefs/`, filled from the prompt and the answer
+format below. Read the removed list for scientific text taken out by mistake before starting the seats; write no
+reading-copy or brief script of your own.
 
 Each seat is a separate fresh agent, as
 [Independent readers and referees](../../manuscript-integrity-check/references/project-workflow.md#independent-readers-and-referees)
