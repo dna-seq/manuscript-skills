@@ -650,3 +650,19 @@ def test_a_finding_that_absorbed_a_map_finding_takes_the_next_on_its_passage(tmp
     inventory["findings"].append(merged)
     folded = collect.fold_argument_map(inventory)
     assert {"finding": causal["id"], "into": "PR-22", "words": 5} in folded
+
+
+def test_collect_proposes_merges_for_two_stages_on_one_passage(tmp_path: Path):
+    collect = _load("collect_merge_candidates", DASH / "scripts/collect.py")
+    base = {"severity": "minor", "summary": "s", "decision": False}
+    findings = [
+        {**base, "id": "IC-3", "quote": "Lipid accumulation drives this longevity in worms", "skills": ["manuscript-integrity-check"]},
+        {**base, "id": "PR-3", "severity": "major", "quote": "Lipid accumulation drives this longevity in worms",
+         "skills": ["manuscript-peer-review"]},
+        {**base, "id": "IC-4", "quote": "Lipid accumulation drives this longevity in worms", "skills": ["manuscript-integrity-check"]},
+        {**base, "id": "AM-1", "quote": "Lipid accumulation drives this longevity in worms", "skills": ["manuscript-argument-map"]},
+        {**base, "id": "RF-9", "quote": "An unrelated sentence about the reference list here", "skills": ["manuscript-reference-check"]},
+    ]
+    (group,) = collect.merge_candidates(findings)
+    assert (group["keep"], group["ids"]) == ("PR-3", ["IC-3", "IC-4"])
+    assert "manuscript-integrity-check and manuscript-peer-review" in group["why"]
