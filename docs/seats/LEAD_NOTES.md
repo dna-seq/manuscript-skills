@@ -186,6 +186,8 @@ file, and the kit's role `classes/lead/LEAD.md`.
   Actions read and write), so a release push pins itself; until then the lead starts the pin.
 
 - Say where panes and Doc postings are looked at.
-- 2026-12-13: next unattended, RM14's leftovers (start with R14, guard.py `--summary` reading "remains necessary to"
-  as a certainty claim), then RM13's 6, 10, 13, 8's rest. The improve run's retro.yaml is outside this repository
-  (the run's own folder, named in this session's transcript); find it before building. Nothing edited yet.
+- 2026-12-13: 0.92.0 released (50e87f8, IBIMA pin read back), writers told (649753737). RM13 closed. RM14 left:
+  R12 (six rebuilds), R17's rest (a main-text pointer to a supplementary section as a citation; the run's other
+  supplementary files), R9 (a brief filler), R11 (figure remake, handover export). The improve run's retro is
+  under the just-dna-lite clone's docs/manuscript/v0.7/reviews/<run>/manuscript-retro/ (read only: it quotes the
+  paper). R18's "one year" flag came from the stage agent, not scan.py (which allows a year either way).
