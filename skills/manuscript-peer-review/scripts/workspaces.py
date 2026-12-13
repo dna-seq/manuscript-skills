@@ -302,6 +302,18 @@ def prepare(paper: Path, supplements: list[Path], folder: Optional[Path], extra:
     return Prepared(documents, files, left, scratch / "figures", names, warnings)
 
 
+BUILDS = "builds.json"  # WORK's record of each workspace built: its brief and the files it was given
+
+
+def record_build(work: Path, workspace: Path, brief: Path, files: list[str], **extra: Any) -> None:
+    """Append one workspace to WORK/builds.json, names relative to WORK, so `again` can rebuild it."""
+    path = work / BUILDS
+    builds = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+    builds.append({"workspace": workspace.relative_to(work).as_posix(), "brief": brief.relative_to(work).as_posix(),
+                   "files": files, **extra})
+    path.write_text(json.dumps(builds, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def next_free(path: Path) -> Path:
     """`path`, or path.2, path.3 ... when an earlier attempt is there: a workspace is never written over."""
     if not path.exists():
@@ -622,6 +634,7 @@ def seats(
                 brief.parent.mkdir(parents=True, exist_ok=True)
                 brief.write_text(fill_brief(s, prefixes[s], remits[s], s in questions, workspace, journals, design,
                                             listing), encoding="utf-8")
+                record_build(work, workspace, brief, listing, seat=s)
                 built.append({"seat": s, "workspace": str(workspace.resolve()), "brief": str(brief.resolve()),
                               "modules": modules.get(s, []), "files": listing})
             figures = len(re.findall(r"^- \*\*", (prepared.figures / "index.md").read_text(encoding="utf-8"), re.M))
@@ -888,6 +901,8 @@ def defender(
             brief.parent.mkdir(parents=True, exist_ok=True)
             brief.write_text(defender_brief(workspace, [*prepared.listing(), "findings-to-answer.json"]), encoding="utf-8")
             ids = work / f"defence-ids{attempt}.json"
+            record_build(work, workspace, brief, [*prepared.listing(), "findings-to-answer.json"], seat="defender",
+                         ids=ids.name)
             ids.write_text(json.dumps({"seed": seed, "findings": findings.name, "map": mapping,
                                        "dropped_before_defence": dropped, "replaced_ids": replaced},
                                       indent=2, ensure_ascii=False) + "\n",
@@ -901,6 +916,77 @@ def defender(
                            "replaced_ids": [f"{r['id']} ({r['original']}): {', '.join(r['named'])} → another concern"
                                             for r in replaced],
                            "warnings": prepared.warnings + warnings}, indent=2, ensure_ascii=False))
+
+
+@app.command()
+def again(
+    work: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="This skill's folder in the run")],
+    name: Annotated[str, typer.Argument(help="The workspace to build again: a seat's folder under WORK/seats "
+                                             "(skeptic, skeptic@codex, skeptic.2) or defender, defender.2")],
+) -> None:
+    """One seat's or the defender's workspace again, as SEAT.N, after a run that stopped (a usage limit): the files
+    the first build gave it, none the seat wrote, and its brief with the new folder; the defender's id map too."""
+    try:
+        source = work / name if name.startswith("defender") else work / "seats" / name
+        if not source.is_dir():
+            raise Refused(f"No workspace {source.relative_to(work).as_posix()} in {work}.")
+        builds = json.loads((work / BUILDS).read_text(encoding="utf-8")) if (work / BUILDS).is_file() else []
+        rel = source.relative_to(work).as_posix()
+        record = next((b for b in reversed(builds) if b["workspace"] == rel), None)
+        brief = work / (record["brief"] if record else f"briefs/{source.name}.md")
+        if not brief.is_file():
+            raise Refused(f"No brief for {rel}: expected {brief.relative_to(work).as_posix()}.")
+        warnings = []
+        if record:
+            given = [f for f in record["files"] if not f.startswith("figures/")]
+            given += ["figures"] if any(f.startswith("figures/") for f in record["files"]) else []
+        else:  # built before the record: what was there when its brief was written, nothing the seat wrote later
+            written = brief.stat().st_mtime + 1
+            given = sorted({p.relative_to(source).parts[0] if p.relative_to(source).parts[0] == "figures"
+                            else p.relative_to(source).as_posix()
+                            for p in source.rglob("*") if p.is_file() and p.stat().st_mtime <= written})
+            warnings.append(f"{rel} was built before builds.json: its files were taken as those older than its brief; "
+                            "check the list.")
+        missing = [f for f in given if not (source / f).exists()]
+        if missing:
+            raise Refused(f"{rel} lacks files its build gave it: {', '.join(missing)}; build it with the first command.")
+        base = re.sub(r"\.\d+$", "", source.name)
+        target = next_free(source.with_name(base))
+        target.mkdir(parents=True)
+        for f in given:
+            if (source / f).is_dir():
+                shutil.copytree(source / f, target / f)
+            else:
+                (target / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / f, target / f)
+        text = brief.read_text(encoding="utf-8")
+        forms = {str(source.resolve()): str(target.resolve()),  # as fill_brief and defender_brief write them
+                 source.resolve().as_posix(): target.resolve().as_posix()}
+        named = re.compile("|".join(re.escape(old) for old in sorted(forms, key=len, reverse=True)) + r"(?![\w.@-])")
+        if not named.search(text):
+            shutil.rmtree(target)
+            raise Refused(f"{brief.name} does not name {rel}'s folder, so its brief cannot be moved to the new one.")
+        text = named.sub(lambda m: forms[m.group(0)], text)  # one pass: the new name holds the old one
+        new_brief = brief.with_name(f"{target.name}.md")
+        new_brief.write_text(text, encoding="utf-8")
+        files = record["files"] if record else given
+        extra: dict[str, Any] = {"seat": record.get("seat") if record else seat_of(base), "again_from": rel}
+        out: dict[str, Any] = {}
+        if base == "defender":
+            ids_old = work / (record.get("ids") if record and record.get("ids") else
+                              f"defence-ids{source.name.removeprefix('defender')}.json")
+            if not ids_old.is_file():
+                raise Refused(f"No id map {ids_old.name} for {rel}: the defender's answers could not be read back.")
+            ids_new = work / f"defence-ids{target.name.removeprefix('defender')}.json"
+            shutil.copyfile(ids_old, ids_new)
+            extra["ids"] = ids_new.name
+            out["ids"] = str(ids_new.resolve())
+        record_build(work, target, new_brief, files, **extra)
+    except Refused as exc:
+        refuse(str(exc))
+        return
+    typer.echo(json.dumps({"workspace": str(target.resolve()), "brief": str(new_brief.resolve()), "from": rel,
+                           "files": files, **out, "warnings": warnings}, indent=2, ensure_ascii=False))
 
 
 def json_trouble(text: str, exc: ValueError) -> str:

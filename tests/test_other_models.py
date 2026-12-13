@@ -448,3 +448,20 @@ def test_a_seats_failed_shell_commands_are_read_from_the_event_stream() -> None:
     assert models.shell_commands("not json\n" + events) == {
         "run": 2, "failed": [{"command": "uv run x.py", "exit_code": 2, "last_line": "Error: no such file"}]}
     assert models.shell_commands('{"type": "result"}') is None
+
+
+def test_a_limited_referee_seat_is_told_the_one_command_that_builds_it_again(fakes, tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("FAKE_MODE", "limit")
+    work = tmp_path / "manuscript-peer-review"
+    workspace = work / "seats" / "skeptic"
+    workspace.mkdir(parents=True)
+    (workspace / "manuscript.md").write_text("A paper.", encoding="utf-8")
+    brief = work / "briefs" / "skeptic.md"
+    brief.parent.mkdir()
+    brief.write_text(f"Work only from the files in {workspace}.", encoding="utf-8")
+    (work / "builds.json").write_text(json.dumps([{"workspace": "seats/skeptic", "brief": "briefs/skeptic.md",
+                                                   "files": ["manuscript.md"]}]), encoding="utf-8")
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief)])
+    assert result.exit_code == 4, result.output
+    assert f"workspaces.py again {work} skeptic`" in result.output
+    assert models.again_command(tmp_path / "elsewhere") is None  # a reader's seat: no such record

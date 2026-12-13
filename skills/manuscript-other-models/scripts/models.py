@@ -529,9 +529,23 @@ def limit_advice(limit: dict[str, Any]) -> str:
     return ("The CLI stopped on the account's usage or rate limit"
             + (f"; it resets {limit['reset']}" if limit.get("reset") else "; it gave no reset time")
             + ". This is no fault of the seat: wait until the limit resets, then run the seat again in a fresh "
-            "workspace (build it with the command that built this one, which names the next free folder, e.g. "
-            "skeptic.2); this workspace keeps the attempt's record and is refused. Rerunning before then fails the "
-            "same way.")
+            "workspace (a referee's or the defender's: `workspaces.py again WORK SEAT`; another seat's: the command "
+            "that built this one, which names the next free folder, e.g. skeptic.2); this workspace keeps the "
+            "attempt's record and is refused. Rerunning before then fails the same way.")
+
+
+def again_command(workspace: Path) -> str | None:
+    """The one command that builds a peer-review seat's or the defender's workspace again, when this is one: its
+    work folder's builds.json lists it."""
+    work = workspace.parent.parent if workspace.parent.name == "seats" else workspace.parent
+    try:
+        builds = json.loads((work / "builds.json").read_text(encoding="utf-8"))
+        rel = workspace.resolve().relative_to(work.resolve()).as_posix()
+    except (OSError, ValueError):
+        return None
+    if not any(isinstance(b, dict) and b.get("workspace") == rel for b in builds):
+        return None
+    return (f"uv run --script ../manuscript-peer-review/scripts/workspaces.py again {work} {workspace.name}")
 
 
 def sign_in(key: str) -> dict[str, Any]:
@@ -895,10 +909,13 @@ def run(cli: str,
     lines.append(f"Record: {workspace / RECORD}")
     # One fixed last line to wait on ("exit" alone also appears in other lines).
     if record["status"] == "limited":
+        command = again_command(workspace)
         lines.append("Wait until the limit resets"
                      + (f" ({record['limit']['reset']})" if record["limit"].get("reset") else "")
-                     + ", then build a fresh workspace (the command that built this one names the next free "
-                       "folder, e.g. skeptic.2) and run the seat there.")
+                     + (f", then build a fresh workspace with `{command}` and run the seat there with the brief it "
+                        "prints." if command else
+                        ", then build a fresh workspace (the command that built this one names the next free "
+                        "folder, e.g. skeptic.2) and run the seat there."))
     lines.append(f"Seat finished: {record['status']} ({workspace.name})")
     emit(record, as_json, lines)
     raise typer.Exit(EXIT_CODES.get(record["status"], 1))

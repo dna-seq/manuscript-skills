@@ -329,6 +329,47 @@ def test_the_order_is_fixed_by_the_file_and_a_second_pass_is_numbered(project: P
     assert first["seed"] == second["seed"] and first["map"] == second["map"]
 
 
+def test_one_seat_or_the_defender_is_built_again_after_a_limit(project: Path, tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    code, out = seats(project, work, "--seat", "skeptic", "--seat", "practitioner")
+    assert code == 0, out
+    first = work / "seats" / "skeptic"
+    (first / "findings.json").write_text("{}", encoding="utf-8")  # what the stopped seat wrote stays behind
+    (first / "seat-run.json").write_text("{}", encoding="utf-8")
+    result = runner.invoke(workspaces.app, ["again", str(work), "skeptic"])
+    assert result.exit_code == 0, result.output
+    again = json.loads(result.stdout)
+    second = work / "seats" / "skeptic.2"
+    assert Path(again["workspace"]) == second.resolve() and again["from"] == "seats/skeptic"
+    assert not (second / "findings.json").exists() and not (second / "seat-run.json").exists()
+    assert (second / "venue.md").is_file() and (second / "figures" / "index.md").is_file()
+    assert sorted(p.relative_to(second).as_posix() for p in second.rglob("*") if p.is_file()
+                  and not p.parent.name == "figures") == \
+        sorted(p.relative_to(first).as_posix() for p in first.rglob("*") if p.is_file()
+               and p.parent.name != "figures" and p.name not in {"findings.json", "seat-run.json"})
+    brief = (work / "briefs" / "skeptic.2.md").read_text(encoding="utf-8")
+    assert str(second.resolve()) in brief and str(first.resolve()) + "/" not in brief
+    # A third attempt from the second, and the record says where each came from.
+    assert runner.invoke(workspaces.app, ["again", str(work), "skeptic.2"]).exit_code == 0
+    assert (work / "seats" / "skeptic.3").is_dir()
+    builds = json.loads((work / "builds.json").read_text(encoding="utf-8"))
+    assert [b["workspace"] for b in builds] == ["seats/skeptic", "seats/practitioner", "seats/skeptic.2", "seats/skeptic.3"]
+    assert builds[-1]["again_from"] == "seats/skeptic.2" and builds[-1]["seat"] == "skeptic"
+    # The defender, with its id map, so its answers are read back under the new attempt.
+    findings = tmp_path / "findings.merged.json"
+    findings.write_text(json.dumps(MERGED), encoding="utf-8")
+    assert defender(project, work, findings)[0] == 0
+    (work / "defender" / "defence.json").write_text("{}", encoding="utf-8")
+    result = runner.invoke(workspaces.app, ["again", str(work), "defender"])
+    assert result.exit_code == 0, result.output
+    assert (work / "defender.2" / "findings-to-answer.json").is_file()
+    assert not (work / "defender.2" / "defence.json").exists()
+    assert json.loads((work / "defence-ids.2.json").read_text()) == json.loads((work / "defence-ids.json").read_text())
+    assert str((work / "defender.2").resolve()) in (work / "briefs" / "defender.2.md").read_text(encoding="utf-8")
+    refused = runner.invoke(workspaces.app, ["again", str(work), "nobody"])
+    assert refused.exit_code == 1 and "No workspace seats/nobody" in refused.output
+
+
 def test_an_unknown_drop_is_refused(project: Path, tmp_path: Path) -> None:
     findings = tmp_path / "findings.merged.json"
     findings.write_text(json.dumps(MERGED), encoding="utf-8")
