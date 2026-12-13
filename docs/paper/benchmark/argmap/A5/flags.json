@@ -1,0 +1,149 @@
+{
+  "flags": [
+    {
+      "kind": "single-support",
+      "nodes": [
+        "C2",
+        "E6"
+      ],
+      "why": "Every line of evidence for this root claim passes through E6; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "C4",
+        "C15"
+      ],
+      "why": "Every line of evidence for this root claim passes through C15; if it falls, the claim has none."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C4",
+        "E10",
+        "E9"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "C8",
+        "C15"
+      ],
+      "why": "Every line of evidence for this root claim passes through C15; if it falls, the claim has none."
+    },
+    {
+      "kind": "causal-from-observation",
+      "nodes": [
+        "C8",
+        "E10",
+        "E9"
+      ],
+      "why": "A causal claim whose evidence all observes, and none manipulates, the factor it names."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "C10",
+        "E12"
+      ],
+      "why": "Every line of evidence for this root claim passes through E12; if it falls, the claim has none."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C16",
+        "R4"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C17",
+        "A1",
+        "R4"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C21",
+        "R5"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C25",
+        "E22",
+        "E23"
+      ],
+      "why": "The claim compares imatinib-resistant, imatinib-sensitive, but no evidence under it measured imatinib-sensitive."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "X1",
+        "C8"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "X2",
+        "C4"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "X2",
+        "C16"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E15",
+        "E16"
+      ],
+      "why": "'transcriptomic cohorts for nih risk' is given as 3 cohorts (E15) and as 4 cohorts (E16)."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E18",
+        "E19"
+      ],
+      "why": "'transcriptomic cohorts for metastasis' is given as 3 cohorts (E18) and as 4 cohorts (E19)."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "E30"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "E31"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "E32"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    }
+  ]
+}

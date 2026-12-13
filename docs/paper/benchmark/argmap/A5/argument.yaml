@@ -1,0 +1,409 @@
+paper: paper.md
+nodes:
+  # Roots: title, Abstract, Conclusion
+  - {id: C1, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quantity: {name: samples, value: "1,991", unit: samples},
+     quote: "dbGIST harmonizes data from 37 centers and 1,991 samples, including pathologically verified in-house cohorts",
+     text: "dbGIST brings together harmonized data from 37 centres and 1,991 samples, with verified in-house cohorts."}
+  - {id: C2, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "GIST-specific omics evidence remains scattered across small cohorts and is not represented as a dedicated disease project in major cancer genomics resources",
+     text: "GIST omics data are scattered and no major cancer genomics resource has a GIST project."}
+  - {id: C3, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "The platform supports cohort-level molecular-clinical association, survival, enrichment, immune-infiltration, drug-sensitivity, and single-cell analyses",
+     text: "The platform runs association, survival, enrichment, immune, drug and single-cell analyses per cohort."}
+  - {id: C4, kind: claim, root: true, type: causal, strength: plain, section: Abstract,
+     quote: "An optional LLM-assisted interface helps users navigate analyses and interpret outputs.",
+     text: "The LLM interface helps users navigate and interpret results."}
+  - {id: C5, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "Using MCM7 as a case study, dbGIST linked a resource-derived candidate to survival, risk features, metastatic or recurrent disease, imatinib-response phenotypes, proliferative cell states, and in vitro GIST-cell behavior.",
+     text: "In the MCM7 case study, dbGIST tied a candidate it derived to clinical features, cell states and cell-line behaviour."}
+  - {id: C6, kind: claim, root: true, type: descriptive, strength: plain, section: Abstract,
+     quote: "dbGIST therefore provides a traceable and interoperable resource for target exploration and precision oncology research in GIST.",
+     text: "dbGIST is a traceable, interoperable resource for GIST target exploration."}
+  - {id: C7, kind: claim, root: true, type: descriptive, strength: strong, section: Conclusion,
+     quote: "dbGIST establishes a GIST-focused multi-omics resource that integrates public and in-house cohorts with diagnostic verification, modality-aware preprocessing, curated clinical annotations",
+     text: "dbGIST is established as an integrated GIST resource with verified diagnoses and curated annotations."}
+  - {id: C8, kind: claim, root: true, type: causal, strength: plain, section: Conclusion,
+     quote: "the optional LLM-assisted layer improves navigation and interpretation without modifying the statistical backend",
+     text: "The LLM layer improves navigation and interpretation and does not touch the statistics."}
+  - {id: C9, kind: claim, root: true, type: descriptive, strength: strong, section: Conclusion,
+     quote: "The MCM7 case study demonstrates how dbGIST can connect cross-dataset evidence, multi-omics context, and experimental follow-up to generate testable target hypotheses.",
+     text: "The MCM7 case shows dbGIST can generate testable target hypotheses."}
+  - {id: C10, kind: claim, root: true, type: descriptive, strength: plain, section: Conclusion,
+     quote: "The platform supports both interactive web-based exploration and programmatic reuse through public APIs that expose selected derived analysis results",
+     text: "Results can be explored on the web and reused through public APIs."}
+
+  # 2.1.1 Data and sample type
+  - {id: C11, kind: claim, type: descriptive, strength: plain, section: "2.1.1",
+     quote: "This structure allows users to compare findings across cohorts while preserving the measurement scale and limitations of each source dataset.",
+     text: "Cohort-level organization lets users compare cohorts without losing each dataset's scale."}
+  - {id: E1, kind: evidence, section: "2.1.1", design: observation, system: public GIST datasets,
+     shown_in: "Supplementary Tables S1-S3",
+     quote: "Public datasets were screened for GIST eligibility, diagnostic support, data type, platform, and clinical annotation availability",
+     text: "Public datasets were screened against eligibility and annotation criteria."}
+  - {id: E2, kind: evidence, section: "2.1.1", design: observation, system: dbGIST collection,
+     shown_in: "Fig. 1A and 1B",
+     quantity: {name: samples, value: "1,991", unit: samples},
+     quote: "from 37 centers and 1,991 samples, including three in-house cohorts",
+     text: "The collection holds 1,991 samples from 37 centres, three cohorts in-house."}
+  - {id: E3, kind: evidence, section: "2.1.1", design: observation, system: dbGIST collection,
+     quote: "Clinical variables were manually curated into controlled labels for common GIST-relevant phenotypes",
+     text: "Clinical variables were hand-curated into controlled labels."}
+  - {id: E4, kind: evidence, section: "2.1.1", design: observation, system: dbGIST collection,
+     quote: "Transcriptomic and single-cell datasets were reprocessed from raw files where usable raw data were available",
+     text: "Transcriptomic and single-cell data were reprocessed from raw files where possible."}
+  - {id: C12, kind: claim, type: descriptive, strength: plain, section: "2.1.1",
+     quote: "providing both a resource-building component and an independent context for cross-dataset validation",
+     text: "The in-house cohorts add data and an independent validation context."}
+  - {id: E5, kind: evidence, section: Methods, design: observation, system: ZZU-GIST cohorts,
+     quote: "All included cases were pathologically confirmed as gastrointestinal stromal tumors by experienced pathologists",
+     text: "In-house cases were confirmed by pathologists."}
+  - {id: E6, kind: evidence, section: Methods, design: observation, system: TCGA,
+     quote: "we also screened TCGA soft tissue sarcoma and related disease categories for potential GIST cases, but no dedicated GIST cohort was identified",
+     text: "A TCGA screen found no dedicated GIST cohort."}
+  - {id: R1, kind: citation, section: Introduction,
+     quote: "GIST remains underrepresented in broad cancer reference resources such as The Cancer Genome Atlas (TCGA) and the International Cancer Genome Consortium (ICGC)",
+     text: "Cited work: GIST is underrepresented in TCGA and ICGC."}
+  - {id: R2, kind: citation, section: Introduction,
+     quote: "these resources remain dispersed across repositories, generated by different platforms, and accompanied by uneven clinical annotation",
+     text: "Cited work: existing GIST datasets are dispersed and unevenly annotated."}
+  - {id: C13, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "dbGIST addresses a long-standing gap created by the absence of a dedicated GIST cohort in broad cancer genomics consortia",
+     text: "dbGIST fills the gap left by consortia without a GIST cohort."}
+  - {id: C14, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "This design makes the scope and limits of harmonization explicit while preserving biological interpretability.",
+     text: "Within-cohort analysis keeps harmonization limits explicit."}
+  - {id: E7, kind: evidence, section: Methods, design: observation, system: dbGIST analyses,
+     quote: "inferential analyses in dbGIST are performed within individual datasets, and cross-cohort displays are used for comparative interpretation rather than for batch-corrected pooled inference",
+     text: "Statistics are per dataset; cross-cohort views are displays only."}
+  - {id: E8, kind: evidence, section: Methods, design: observation, system: dbGIST analyses,
+     quote: "Gene-wise Z-score transformation is therefore used only for visual comparability across cohorts",
+     text: "Z-scores are used only for display."}
+
+  # 2.1.2 LLM layer
+  - {id: C15, kind: claim, type: descriptive, strength: plain, section: "2.1.2",
+     quote: "This layer is intended to improve accessibility, but it does not alter preprocessing, statistical testing, or returned numerical results.",
+     text: "The LLM layer is meant to help access and leaves numbers untouched."}
+  - {id: E9, kind: evidence, section: "2.1.2", design: observation, system: dbGIST interface,
+     shown_in: "Fig. 2A-B",
+     quote: "The optional LLM-powered interpretation module can be enabled before an omics-specific analysis to support plain-language explanation of figures, module-specific guidance, and follow-up questions",
+     text: "The interface has an LLM module that explains figures and answers follow-up questions."}
+  - {id: E10, kind: evidence, section: Methods, design: observation, system: dbGIST analyses,
+     quote: "All numerical results were generated by predefined dbGIST analytical modules.",
+     text: "Numbers come from fixed analytical modules, not the LLM."}
+  - {id: C16, kind: claim, type: causal, strength: strong, section: Discussion,
+     quote: "The conversational AI assistant fundamentally transforms the user experience by automating the interpretation of analytical results",
+     text: "The AI assistant transforms the user experience by automating interpretation."}
+  - {id: C17, kind: claim, type: causal, strength: strong, section: Discussion,
+     quote: "This significantly lowers the barrier for clinicians and wet-lab researchers, empowering them to directly mine the integrated dataset for insights without relying on specialized bioinformatics support.",
+     text: "The assistant lets non-specialists mine the data without bioinformatics help."}
+  - {id: C18, kind: claim, type: general, strength: strong, section: Discussion,
+     quote: "we have established a scalable and transferable framework for building intelligent, domain-specific research platforms",
+     text: "The authors built a scalable, transferable framework for domain research platforms."}
+  - {id: C19, kind: claim, type: general, strength: hedged, section: Discussion,
+     quote: "This framework can potentially be adapted to other rare or understudied malignancies",
+     text: "The framework may transfer to other rare cancers."}
+  - {id: R3, kind: citation, section: Introduction,
+     quote: "an LLM-powered conversational layer can provide guided platform navigation, user-oriented question answering, module-specific instructions, and interpretation of analytical outputs generated by the platform, thereby substantially improving usability",
+     text: "Cited work: an LLM layer improves usability for non-bioinformaticians."}
+  - {id: R4, kind: citation, section: Discussion,
+     quote: "which we have successfully implemented to fundamentally transforms the user experience by automating the interpretation of analytical results",
+     text: "Cited (DeepSeek-R1): the LLM framework transforms the user experience."}
+  - {id: A1, kind: assumption, section: Discussion,
+     quote: "it provides real-time, dialogue-based troubleshooting, effectively guiding users with limited computational expertise through the analytical workflow",
+     text: "The assistant's guidance is effective for users with little computational skill."}
+  - {id: X1, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "The LLM layer is designed as an optional interpretation and navigation assistant; it does not modify the statistical backend and will require continued maintenance, monitoring, and literature updates.",
+     text: "Limitation: the LLM layer needs ongoing maintenance and monitoring."}
+  - {id: X2, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "should not be interpreted as systematic reviews or substitutes for manual literature verification",
+     text: "Limitation: the literature AI functions are no substitute for checking the literature."}
+  - {id: X3, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "Public GIST datasets remain uneven in sample size, platform coverage, clinical variables, and available raw data, and phosphoproteomic coverage is still more limited than transcriptomic or single-cell coverage.",
+     text: "Limitation: public datasets are uneven and phosphoproteomics is thin."}
+
+  # 2.1.3 modules and API
+  - {id: C20, kind: claim, type: descriptive, strength: plain, section: "2.1.3",
+     quote: "Each module operates on curated, precomputed data objects and returns cohort-aware outputs rather than LLM-generated statistics.",
+     text: "Modules return per-cohort outputs from precomputed data, not LLM statistics."}
+  - {id: E11, kind: evidence, section: "2.1.3", design: observation, system: dbGIST interface,
+     shown_in: "Fig. 1B",
+     quote: "The dbGIST platform provides eight core analytical modules",
+     text: "The platform has eight core analytical modules."}
+  - {id: E12, kind: evidence, section: Data availability, design: observation, system: dbGIST interface,
+     quote: "dbGIST also provides public API access to selected analysis results and the corresponding visualization-ready data",
+     text: "A public API exposes selected results and plot data."}
+  - {id: X4, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "Future versions of dbGIST will expand cohort coverage, improve API documentation",
+     text: "API documentation is still to be improved."}
+
+  # 2.2 case study framing
+  - {id: C21, kind: claim, type: descriptive, strength: plain, section: "2.2",
+     quote: "we selected MCM7 (Minichromosome Maintenance Complex Component 7), a key regulator of DNA replication initiation and cell cycle progression, as a representative query gene",
+     text: "MCM7, a known replication regulator, was chosen as the query gene."}
+  - {id: R5, kind: citation, section: "2.2",
+     quote: "a key regulator of DNA replication initiation and cell cycle progression",
+     text: "Cited work: MCM7 regulates replication initiation and the cell cycle."}
+  - {id: X5, kind: claim, type: descriptive, strength: plain, section: "2.2",
+     quote: "No recurrent genomic alteration or quantified phosphoproteomic event for MCM7 was detected in the current GIST resource",
+     text: "MCM7 has no genomic or phosphoproteomic signal in the resource."}
+
+  # 2.2.1 Clinical associations
+  - {id: C22, kind: claim, type: descriptive, strength: plain, section: "2.2.1",
+     quote: "these cohort-level findings nominate MCM7 as a clinically relevant, resource-derived candidate associated with risk, survival, metastatic status, and treatment-response phenotypes",
+     text: "Cohort findings make MCM7 a clinically relevant candidate."}
+  - {id: E13, kind: evidence, section: "2.2.1", design: observation, system: proteomics cohort,
+     about: [MCM7-high, MCM7-low], shown_in: "Fig. 3B",
+     quote: "high MCM7 expression was significantly associated with poorer overall survival (OS) and progression-free survival (PFS) (p = 0.011 and p = 0.0012, respectively)",
+     text: "High MCM7 protein went with worse OS and PFS in one proteomic cohort."}
+  - {id: E14, kind: evidence, section: Methods, design: observation, system: dbGIST analyses,
+     quote: "Survival associations are evaluated by Kaplan-Meier analysis with cutpoint-based dichotomization and log-rank testing",
+     text: "Survival uses a dichotomizing cutpoint and log-rank tests."}
+  - {id: C23, kind: claim, type: comparative, strength: plain, section: "2.2.1",
+     compares: [NIH high risk, NIH lower risk],
+     quote: "Transcriptomic and proteomic analyses further linked MCM7 expression to NIH risk classification",
+     text: "MCM7 tracks NIH risk class."}
+  - {id: E15, kind: evidence, section: "2.2.1", design: observation, system: "GSE136755, E-MTAB-373, GSE47911",
+     about: [NIH high risk, NIH lower risk], shown_in: "Fig. 3C",
+     quantity: {name: transcriptomic cohorts for NIH risk, value: "3", unit: cohorts},
+     quote: "Elevated MCM7 levels in high-risk patients were observed in three independent transcriptomic cohorts",
+     text: "MCM7 was higher in high-risk patients in three transcriptomic cohorts."}
+  - {id: E16, kind: evidence, section: "Figure 3", design: observation, system: transcriptomic cohorts,
+     about: [NIH high risk, NIH lower risk], shown_in: "Fig. 3C",
+     quantity: {name: transcriptomic cohorts for NIH risk, value: "4", unit: cohorts},
+     quote: "MCM7 expression across NIH risk groups in four independent transcriptomic cohorts",
+     text: "The figure shows MCM7 by NIH risk in four transcriptomic cohorts."}
+  - {id: E17, kind: evidence, section: "2.2.1", design: observation, system: ZZU-Cohort1,
+     about: [NIH high risk, NIH lower risk], shown_in: "Fig. 3D",
+     quote: "a finding corroborated in the in-house ZZU-Cohort1(p = 0.024)",
+     text: "The in-house proteomic cohort agreed."}
+  - {id: C24, kind: claim, type: comparative, strength: plain, section: "2.2.1",
+     compares: [metastatic or recurrent, non-metastatic],
+     quote: "MCM7 was also higher in metastatic or recurrent tumors than in non-metastatic cases",
+     text: "MCM7 is higher in metastatic or recurrent tumours."}
+  - {id: E18, kind: evidence, section: "2.2.1", design: observation, system: "GSE21315, GSE132542, E-MTAB-373",
+     about: [metastatic or recurrent, non-metastatic], shown_in: "Fig. 3E",
+     quantity: {name: transcriptomic cohorts for metastasis, value: "3", unit: cohorts},
+     quote: "across three transcriptomic datasets (GSE21315: p = 0.036; GSE132542: p = 6e-06; E-MTAB-373: p = 8.7e-07)",
+     text: "Three transcriptomic datasets show the metastasis difference."}
+  - {id: E19, kind: evidence, section: "Figure 3", design: observation, system: transcriptomic cohorts,
+     about: [primary, metastatic, recurrent/metastatic, non-metastatic], shown_in: "Fig. 3E",
+     quantity: {name: transcriptomic cohorts for metastasis, value: "4", unit: cohorts},
+     quote: "MCM7 expression across primary, metastatic, recurrent/metastatic, and non-metastatic comparison groups in four transcriptomic cohorts",
+     text: "The figure shows metastasis groups in four transcriptomic cohorts."}
+  - {id: E20, kind: evidence, section: "2.2.1", design: observation, system: two proteomic cohorts,
+     shown_in: "Fig. 3F",
+     quote: "Mitotic index showed a positive association with MCM7 expression",
+     text: "MCM7 rises with mitotic index in two cohorts."}
+  - {id: E21, kind: evidence, section: "2.2.1", design: observation, system: one transcriptomic cohort,
+     about: [malignant GIST, benign GIST], shown_in: "Fig. 3G",
+     quote: "MCM7 was upregulated in malignant histologic subtypes compared with benign GIST samples (p = 0.022)",
+     text: "MCM7 is higher in malignant than benign samples in one cohort."}
+  - {id: C25, kind: claim, type: comparative, strength: plain, section: "2.2.1",
+     compares: [imatinib-resistant, imatinib-sensitive],
+     quote: "MCM7 expression was elevated in resistant cases (p = 0.00034) and showed discriminatory performance for resistance (AUC = 0.87",
+     text: "MCM7 is higher in imatinib-resistant cases and discriminates resistance."}
+  - {id: E22, kind: evidence, section: "Figure 3", design: observation, system: GSE132542,
+     about: [imatinib-resistant, imatinib-naive], shown_in: "Fig. 3H",
+     quote: "ROC analysis for distinguishing imatinib-resistant from imatinib-naive cases in GSE132542",
+     text: "The ROC compares resistant with imatinib-naive cases in GSE132542."}
+  - {id: E23, kind: evidence, section: "2.2.1", design: observation, system: GSE51697 tumor-associated macrophages,
+     about: [macrophage imatinib response groups], shown_in: "Fig. 3I",
+     quote: "In a transcriptomic dataset derived from tumor-associated macrophages isolated from GIST tissues, MCM7 yielded an AUC of 1.0 in this cohort",
+     text: "In macrophages from GIST, MCM7 separated response groups with AUC 1.0."}
+
+  # 2.2.2 Single cell
+  - {id: C26, kind: claim, type: general, strength: plain, section: "2.2.2",
+     quote: "MCM7 was consistently enriched in proliferative cell clusters across all three cohorts",
+     text: "MCM7 marks proliferative clusters in all three single-cell cohorts."}
+  - {id: E24, kind: evidence, section: "2.2.2", design: observation, system: "GSE162115, GSE254762, ZZU-Cohort3",
+     shown_in: "Fig. 4B-C, E-F, H-I",
+     quantity: {name: single-cell cohorts, value: "3", unit: cohorts},
+     quote: "the GSE162115, GSE254762, and ZZU-Cohort3 yielded 31,870, 55,429, and 60,437 high-quality cells, respectively",
+     text: "Three single-cell cohorts after QC."}
+  - {id: E25, kind: evidence, section: "2.2.2", design: observation, system: single-cell cohorts,
+     quote: "These proliferative clusters included malignant cells and actively cycling T cells, both characterized by elevated proliferation markers such as MKI67.",
+     text: "The MCM7-high clusters are malignant and cycling T cells, MKI67-high."}
+  - {id: C27, kind: claim, type: descriptive, strength: plain, section: "2.2.2",
+     quote: "dbGIST further linked MCM7 expression in tumor cells to clinically relevant traits, including NIH risk grade, recurrence status, mitotic index, and imatinib resistance",
+     text: "MCM7 in tumour cells tracks risk, recurrence, mitoses and resistance."}
+  - {id: E26, kind: evidence, section: "Figure 4", design: observation, system: "GSE162115 (risk); GSE254762 (others)",
+     shown_in: "Fig. 4J-M",
+     quote: "MCM7 expression in tumor cells stratified by NIH risk in GSE162115 and by recurrence, mitotic count, and imatinib resistance in GSE254762",
+     text: "Each tumour-cell trait was tested in one single-cell cohort."}
+  - {id: C28, kind: claim, type: general, strength: strong, section: "2.2.2",
+     quote: "These results demonstrate that the single-cell module can connect gene-level expression patterns with cell states and clinical annotations across cohorts.",
+     text: "The single-cell module connects expression with cell states and clinical data across cohorts."}
+
+  # 2.2.3 Enrichment
+  - {id: C29, kind: claim, type: general, strength: plain, section: "2.2.3",
+     quote: "these transcriptomic and proteomic analyses support a reproducible proliferative signature associated with MCM7-high GIST samples",
+     text: "MCM7-high samples carry a reproducible proliferative signature."}
+  - {id: E27, kind: evidence, section: "2.2.3", design: observation, system: GSE136755,
+     shown_in: "Fig. 5B",
+     quote: "Interrogation of the transcriptomic dataset GSE136755 by Hallmark GSEA revealed enrichment of proliferation-associated pathways",
+     text: "GSEA in GSE136755 shows proliferation pathways in MCM7-high samples."}
+  - {id: E28, kind: evidence, section: "2.2.3", design: observation, system: transcriptomic cohort,
+     shown_in: "Fig. 5C-D",
+     quote: "Over-representation analysis of top MCM7-correlated genes further highlighted cell-cycle-related biological processes",
+     text: "Genes correlated with MCM7 are enriched for cell-cycle processes."}
+  - {id: E29, kind: evidence, section: "2.2.3", design: observation, system: proteomic cohort,
+     shown_in: "Fig. 5E-F",
+     quote: "GO biological-process analysis of MCM7-correlated proteins identified DNA replication as the most significantly enriched pathway",
+     text: "Proteins correlated with MCM7 are enriched for DNA replication."}
+
+  # 2.2.4 Immune and drugs
+  - {id: E30, kind: evidence, section: "2.2.4", design: observation, system: transcriptomic cohorts,
+     shown_in: "Fig. 6B",
+     quote: "analysis of MCM7 within the cancer-immunity cycle showed no strong association with antigen release or presentation steps",
+     text: "No strong link to antigen release or presentation."}
+  - {id: E31, kind: evidence, section: "2.2.4", design: observation, system: transcriptomic cohorts,
+     shown_in: "Fig. 6C",
+     quote: "higher MCM7 expression was inversely correlated with cytotoxic T-cell and natural-killer-cell infiltration",
+     text: "MCM7 correlates negatively with cytotoxic T and NK cell estimates."}
+  - {id: E32, kind: evidence, section: "2.2.4", design: observation, system: "GSE136755, GSE15966",
+     shown_in: "Fig. 6D",
+     quote: "dbGIST also identified a positive correlation between MCM7 and MEP (megakaryocyte-erythroid progenitor) cell abundance",
+     text: "MCM7 correlates with estimated MEP abundance."}
+  - {id: C30, kind: claim, type: descriptive, strength: hedged, section: "2.2.4",
+     quote: "nominating it as a candidate compound for further experimental evaluation in MCM7-high GIST contexts",
+     text: "C6-ceramide is a candidate compound for MCM7-high GIST."}
+  - {id: E33, kind: evidence, section: "2.2.4", design: observation, system: "GSE136755, GSE15966, E-MTAB-373, GSE225819",
+     shown_in: "Fig. 6F",
+     quote: "C6-ceramide showed a consistent negative correlation with MCM7 expression across multiple datasets",
+     text: "Predicted C6-ceramide response correlates negatively with MCM7 in four datasets."}
+  - {id: E34, kind: evidence, section: "2.2.4", design: observation, system: dbGIST analyses,
+     quote: "Drug-response analyses use pharmacogenomic prediction models trained on large public drug-screening resources",
+     text: "Drug responses are predicted by models trained on other screens."}
+
+  # 2.2.5 In vitro
+  - {id: C31, kind: claim, type: descriptive, strength: plain, section: "2.2.5",
+     quote: "supporting a link between MCM7 expression and proliferative activity",
+     text: "MCM7 expression goes with proliferation."}
+  - {id: E35, kind: evidence, section: "2.2.5", design: observation, system: patient cohorts,
+     shown_in: "Fig. 7A",
+     quote: "MCM7 showed a positive correlation with the established proliferation marker MKI67 (Ki-67)",
+     text: "MCM7 correlates with MKI67 across cohorts."}
+  - {id: E36, kind: evidence, section: "2.2.5", design: intervention, system: "GIST-T1, GIST-882",
+     about: [si-MCM7, control siRNA], shown_in: "Fig. 7B-E",
+     quote: "Western blot analysis confirmed efficient reduction of MCM7 protein in si-MCM7-transfected cells relative to controls",
+     text: "siRNA lowered MCM7 protein and mRNA."}
+  - {id: C32, kind: claim, type: causal, strength: plain, section: "2.2.5",
+     quote: "MCM7 knockdown impaired the proliferative capacity of both GIST-T1 and GIST-882 cells",
+     text: "Knocking down MCM7 reduces proliferation in two GIST lines."}
+  - {id: E37, kind: evidence, section: "2.2.5", design: intervention, system: "GIST-T1, GIST-882",
+     about: [si-MCM7, control siRNA], shown_in: "Fig. 7F, I",
+     quote: "CCK-8 proliferation assays after MCM7 knockdown in GIST-T1 and GIST-882 cells",
+     text: "CCK-8 assays after knockdown in both lines."}
+  - {id: C33, kind: claim, type: causal, strength: plain, section: "2.2.5",
+     quote: "Wound-healing assays further indicated reduced migratory potential after MCM7 depletion",
+     text: "Knocking down MCM7 reduces migration."}
+  - {id: E38, kind: evidence, section: "2.2.5", design: intervention, system: "GIST-T1, GIST-882",
+     about: [si-MCM7, control siRNA], shown_in: "Fig. 7G, H, J, K",
+     quote: "Representative wound-healing images at 0, 24, and 48 h",
+     text: "Wound-healing images and quantification after knockdown."}
+  - {id: C34, kind: claim, type: descriptive, strength: plain, section: "2.2.5",
+     quote: "These experiments provide biological support for the dbGIST-derived prioritization of MCM7",
+     text: "The cell experiments back the resource's prioritization of MCM7."}
+
+  # Discussion on the case study
+  - {id: C35, kind: claim, type: descriptive, strength: plain, section: Discussion,
+     quote: "Across transcriptomic, proteomic, clinical, and single-cell contexts, MCM7 was associated with high-risk features, imatinib response-related phenotypes, adverse survival, and proliferative cell states",
+     text: "MCM7 associates with risk, resistance, survival and proliferation across data types."}
+  - {id: C36, kind: claim, type: causal, strength: plain, section: Discussion,
+     quote: "Functional perturbation in GIST cell models further supported a role for MCM7 in tumor cell proliferation.",
+     text: "Perturbation supports a role of MCM7 in proliferation."}
+links:
+  # resource roots
+  - {from: E2, to: C1, type: supports, warrant: "The collection's counts are the samples and centres claimed."}
+  - {from: E5, to: C1, type: supports, warrant: "Pathologist confirmation is the verification of the in-house cohorts."}
+  - {from: E6, to: C2, type: supports, warrant: "The TCGA screen found no GIST project."}
+  - {from: R1, to: C2, type: supports, warrant: "Cited work says TCGA and ICGC underrepresent GIST."}
+  - {from: R2, to: C2, type: supports, warrant: "Cited work says GIST datasets are dispersed."}
+  - {from: C2, to: C13, type: supports, warrant: "The gap dbGIST addresses is the missing GIST project."}
+  - {from: C13, to: C6, type: supports, warrant: "Filling the gap makes dbGIST a resource for GIST research."}
+  - {from: C1, to: C7, type: supports, warrant: "The integrated collection is the resource established."}
+  - {from: E1, to: C7, type: supports, warrant: "Eligibility screening is the diagnostic verification."}
+  - {from: E3, to: C7, type: supports, warrant: "Curated labels are the curated clinical annotations."}
+  - {from: E4, to: C7, type: supports, warrant: "Reprocessing per modality is the modality-aware preprocessing."}
+  - {from: E1, to: C11, type: supports, warrant: "Per-dataset screening records keep each source's provenance."}
+  - {from: E7, to: C11, type: supports, warrant: "Within-dataset statistics preserve each dataset's scale."}
+  - {from: E7, to: C14, type: supports, warrant: "No pooled inference keeps harmonization limits explicit."}
+  - {from: E8, to: C14, type: supports, warrant: "Z-scores serve display only."}
+  - {from: C11, to: C6, type: supports, warrant: "Cohort-level provenance makes the resource traceable."}
+  - {from: C14, to: C7, type: supports, warrant: "The harmonization framework is the paper's central contribution to the resource."}
+  - {from: E5, to: C12, type: supports, warrant: "Pathologically confirmed in-house cases give an independent context."}
+  - {from: C12, to: C1, type: supports, warrant: "The in-house cohorts are part of the harmonized collection."}
+  - {from: X3, to: C1, type: attacks, answered_by: [C14]}
+  - {from: X3, to: C6, type: attacks, answered_by: [C14]}
+  # modules and API
+  - {from: E11, to: C20, type: supports, warrant: "The eight modules are what return cohort-aware outputs."}
+  - {from: E7, to: C20, type: supports, warrant: "Analyses run within datasets."}
+  - {from: C20, to: C3, type: supports, warrant: "The modules carry out the listed analyses per cohort."}
+  - {from: C3, to: C6, type: supports, warrant: "Analysis modules make the resource usable for target exploration."}
+  - {from: E12, to: C10, type: supports, warrant: "The API is the programmatic reuse claimed."}
+  - {from: C10, to: C6, type: supports, warrant: "Public APIs make the resource interoperable."}
+  - {from: X4, to: C10, type: qualifies}
+  # LLM layer
+  - {from: E9, to: C15, type: supports, warrant: "The interface's LLM module is the accessibility layer described."}
+  - {from: E10, to: C15, type: supports, warrant: "Fixed modules produce all numbers, so the LLM does not alter them."}
+  - {from: C15, to: C4, type: supports, warrant: "The layer's explanations and guidance are how it helps users."}
+  - {from: C15, to: C8, type: supports, warrant: "The layer aids access and leaves the backend unchanged."}
+  - {from: E10, to: C20, type: supports, warrant: "Outputs come from predefined modules, not the LLM."}
+  - {from: R3, to: C4, type: supports, warrant: "Cited work says LLM layers improve usability."}
+  - {from: R4, to: C16, type: supports, warrant: "The cited LLM underlies the framework said to transform the experience."}
+  - {from: A1, to: C17, type: supports, warrant: "Effective guidance of non-experts is what lowers the barrier."}
+  - {from: C16, to: C17, type: supports, warrant: "Automated interpretation is what lets non-specialists mine the data."}
+  - {from: C16, to: C8, type: supports, warrant: "Automated interpretation is the improvement in interpretation."}
+  - {from: C17, to: C8, type: supports, warrant: "A lower barrier is better navigation."}
+  - {from: C18, to: C19, type: supports, warrant: "A transferable framework can be adapted to other cancers."}
+  - {from: X1, to: C8, type: attacks, answered_by: []}
+  - {from: X2, to: C4, type: attacks, answered_by: []}
+  - {from: X2, to: C16, type: attacks, answered_by: []}
+  # case study
+  - {from: R5, to: C21, type: supports, warrant: "MCM7's known role is the reason given for choosing it."}
+  - {from: X5, to: C5, type: qualifies}
+  - {from: E13, to: C22, type: supports, warrant: "Survival association is one of the clinical links."}
+  - {from: E14, to: E13, type: qualifies}
+  - {from: E15, to: C23, type: supports, warrant: "Higher MCM7 in high-risk patients links it to NIH risk."}
+  - {from: E16, to: C23, type: supports, warrant: "The figure shows MCM7 across NIH risk groups."}
+  - {from: E17, to: C23, type: supports, warrant: "The proteomic cohort corroborates the risk link."}
+  - {from: E18, to: C24, type: supports, warrant: "Three datasets show higher MCM7 in metastatic or recurrent tumours."}
+  - {from: E19, to: C24, type: supports, warrant: "The figure shows MCM7 across metastasis groups."}
+  - {from: E20, to: C22, type: supports, warrant: "Mitotic index tracks MCM7, a risk feature."}
+  - {from: E21, to: C22, type: supports, warrant: "Malignant subtypes carry more MCM7."}
+  - {from: E22, to: C25, type: supports, warrant: "The ROC separates resistant cases."}
+  - {from: E23, to: C25, type: supports, warrant: "Macrophage MCM7 discriminates imatinib response."}
+  - {from: C23, to: C22, type: supports, warrant: "Risk is one of the phenotypes nominated."}
+  - {from: C24, to: C22, type: supports, warrant: "Metastatic status is one of the phenotypes nominated."}
+  - {from: C25, to: C22, type: supports, warrant: "Treatment response is one of the phenotypes nominated."}
+  - {from: C21, to: C22, type: supports, warrant: "The query gene chosen is the one the cohorts then nominate."}
+  - {from: E24, to: C26, type: supports, warrant: "The three cohorts are where MCM7 marks proliferative clusters."}
+  - {from: E25, to: C26, type: supports, warrant: "The enriched clusters carry proliferation markers."}
+  - {from: E26, to: C27, type: supports, warrant: "Tumour-cell MCM7 was stratified by the clinical traits."}
+  - {from: C26, to: C28, type: supports, warrant: "Cell-state enrichment is the module linking expression with cell states."}
+  - {from: C27, to: C28, type: supports, warrant: "Tumour-cell clinical links are the module linking expression with clinical annotation."}
+  - {from: E27, to: C29, type: supports, warrant: "Transcriptomic GSEA finds proliferation pathways."}
+  - {from: E28, to: C29, type: supports, warrant: "Correlated genes are cell-cycle related."}
+  - {from: E29, to: C29, type: supports, warrant: "Proteomic enrichment reinforces the transcriptomic findings."}
+  - {from: E33, to: C30, type: supports, warrant: "Consistent negative correlation nominates the compound."}
+  - {from: E34, to: E33, type: qualifies}
+  - {from: E35, to: C31, type: supports, warrant: "Correlation with MKI67 links MCM7 to proliferation."}
+  - {from: E36, to: C32, type: supports, warrant: "Knockdown was confirmed before the assays."}
+  - {from: E37, to: C32, type: supports, warrant: "CCK-8 measures the proliferation impaired."}
+  - {from: E36, to: C33, type: supports, warrant: "Knockdown was confirmed before the assays."}
+  - {from: E38, to: C33, type: supports, warrant: "Wound closure measures migration."}
+  - {from: C31, to: C34, type: supports, warrant: "The proliferation link motivated the test."}
+  - {from: C32, to: C34, type: supports, warrant: "Reduced proliferation supports the prioritization."}
+  - {from: C33, to: C34, type: supports, warrant: "Reduced migration supports the prioritization."}
+  - {from: C32, to: C36, type: supports, warrant: "Knockdown is the functional perturbation."}
+  - {from: C22, to: C35, type: supports, warrant: "Cohort-level clinical associations."}
+  - {from: C26, to: C35, type: supports, warrant: "Proliferative cell states in single-cell data."}
+  - {from: C29, to: C35, type: supports, warrant: "Proliferative signature across omics."}
+  - {from: C35, to: C5, type: supports, warrant: "The associations are the links the Abstract lists."}
+  - {from: C34, to: C5, type: supports, warrant: "The cell-line work is the in vitro behaviour linked."}
+  - {from: C36, to: C5, type: supports, warrant: "Perturbation ties MCM7 to cell behaviour."}
+  - {from: C35, to: C9, type: supports, warrant: "Cross-dataset evidence is half of what the case connects."}
+  - {from: C34, to: C9, type: supports, warrant: "Experimental follow-up turns the hypothesis testable."}
+  - {from: C28, to: C3, type: supports, warrant: "The single-cell module is one of the supported analyses."}
+  - {from: C9, to: C6, type: supports, warrant: "Generating testable hypotheses is target exploration."}

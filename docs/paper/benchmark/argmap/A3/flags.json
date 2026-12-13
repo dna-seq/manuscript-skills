@@ -1,0 +1,251 @@
+{
+  "flags": [
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R2",
+        "C15"
+      ],
+      "why": "Every line of evidence for this root claim passes through C15; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R3",
+        "C22"
+      ],
+      "why": "Every line of evidence for this root claim passes through C22; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R4",
+        "C26"
+      ],
+      "why": "Every line of evidence for this root claim passes through C26; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R5",
+        "C30"
+      ],
+      "why": "Every line of evidence for this root claim passes through C30; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R7",
+        "C5"
+      ],
+      "why": "Every line of evidence for this root claim passes through C5; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R8",
+        "C8"
+      ],
+      "why": "Every line of evidence for this root claim passes through C8; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R10",
+        "C39"
+      ],
+      "why": "Every line of evidence for this root claim passes through C39; if it falls, the claim has none."
+    },
+    {
+      "kind": "single-support",
+      "nodes": [
+        "R12",
+        "R11"
+      ],
+      "why": "Every line of evidence for this root claim passes through R11; if it falls, the claim has none."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C2",
+        "E10",
+        "E8"
+      ],
+      "why": "The claim compares Penumbria, Cellpose-SAM, StarDist-3D, but no evidence under it measured Cellpose-SAM."
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "C3"
+      ],
+      "why": "A novelty claim with no citation of the closest prior work under it."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C7",
+        "E10",
+        "E8"
+      ],
+      "why": "The claim compares Penumbria, Cellpose-SAM, StarDist-3D, but no evidence under it measured Cellpose-SAM."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C16",
+        "CT2"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C21",
+        "CT4"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C23",
+        "CT5",
+        "CT6"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "comparison-one-sided",
+      "nodes": [
+        "C25",
+        "E18"
+      ],
+      "why": "The claim compares FRN, InstanceNorm, BatchNorm, GroupNorm, but no evidence under it measured InstanceNorm, GroupNorm."
+    },
+    {
+      "kind": "novel-without-search",
+      "nodes": [
+        "C28"
+      ],
+      "why": "A novelty claim with no citation of the closest prior work under it."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C29",
+        "CT8"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "citation-only",
+      "nodes": [
+        "C32",
+        "CT9"
+      ],
+      "why": "Everything under this claim is other work or a stated assumption; the paper shows none of it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C19",
+        "R2"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C20",
+        "R1"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C20",
+        "R10"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "E23",
+        "C26"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "E23",
+        "C30"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "unanswered-attack",
+      "nodes": [
+        "C33",
+        "C30"
+      ],
+      "why": "The paper states this against the claim and does not answer it."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E21",
+        "R4"
+      ],
+      "why": "'aberration modes corrected' is given as defocus and tilt modes (R4) and as longitudinal shift, defocus, spherical aberration modes (E21)."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "C5",
+        "E5",
+        "R7"
+      ],
+      "why": "'largest map gain over second-best' is given as 38 % (R7, C5) and as 38.1 % (E5)."
+    },
+    {
+      "kind": "conflicting-quantity",
+      "nodes": [
+        "E26",
+        "E27",
+        "R9"
+      ],
+      "why": "'zebrafish labeled volumes' is given as 7 volumes (R9, E26) and as 6 volumes (E27)."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "C28"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "C37"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "C38"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    },
+    {
+      "kind": "unlinked",
+      "nodes": [
+        "E28"
+      ],
+      "why": "The paper states this but the map ties it to no claim."
+    }
+  ]
+}
