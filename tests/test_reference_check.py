@@ -1448,3 +1448,28 @@ def test_support_fetch_has_a_limit_on_the_clock_for_all_sources() -> None:
         assert not free.past_total() and free._left() is None
     finally:
         free.close()
+
+
+passages = _load("refcheck_passages", ROOT / "skills" / "manuscript-reference-check" / "scripts" / "passages.py")
+
+
+def test_passages_lists_and_picks_a_claims_sentences(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+    source = tmp_path / "src.txt"
+    source.write_text("Mice were housed in groups. Lifespan rose by 18% in treated mice. The effect held in females.\n\n"
+                      + "Unrelated filler sentence here. " * 400 + "\n\nA final remark on lifespan in mice.\n",
+                      encoding="utf-8")
+    claims = tmp_path / "claims.yaml"
+    claims.write_text("claims:\n- id: C1\n  location: Results\n  claim: Treatment raised mouse lifespan by 18% [3].\n"
+                      "  reference: '[3]'\n  source: src.txt\n", encoding="utf-8")
+    runner = CliRunner()
+    listed = runner.invoke(passages.app, ["list", str(claims), "--cache-dir", str(tmp_path / "cache")])
+    assert listed.exit_code == 0, listed.output
+    assert "[1] " in listed.output.splitlines()[2]  # the 18% sentence ranks first
+    picked = runner.invoke(passages.app, ["pick", str(claims), "C1=1,2", "--cache-dir", str(tmp_path / "cache")])
+    assert picked.exit_code == 0, picked.output
+    assert "Lifespan rose by 18% in treated mice. The effect held in females." in claims.read_text(encoding="utf-8")
+    far = runner.invoke(passages.app, ["pick", str(claims), "C1=1,403", "--cache-dir", str(tmp_path / "cache")])
+    assert far.exit_code == 2 and "words apart" in far.output
+    report = support.run(claims, online=False, cache_dir=tmp_path / "cache")
+    assert report.results[0].status == "quote_located"
