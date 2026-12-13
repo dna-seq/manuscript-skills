@@ -68,3 +68,39 @@ def test_the_title_of_a_cited_work_is_not_the_authors_claim() -> None:
     assert not _widened(after)
     claimed = PAPER.replace("on a workstation", "on a workstation, and it works universally")
     assert _widened(claimed)  # the same word in the body still counts
+
+
+def _proof(text: str) -> list:
+    return [r for r in guard._ladder(text, guard.EVIDENTIAL) if r[1] == "proof"]
+
+
+def test_unrealised_proof_word_states_what_is_open() -> None:
+    for open_ in ("Further work remains necessary to establish the broader reliability of the tool.",
+                  "A second cohort is needed to confirm the effect.",
+                  "The mechanism has yet to be established.",
+                  "Future studies should prove the link in patients."):
+        assert not _proof(open_), open_
+    assert _proof("These results establish the broader reliability of the tool.")
+    assert _proof("A second cohort confirmed the effect.")
+
+
+SUMMARY_PAPER = """# A local annotator
+
+## Abstract
+
+The annotator reports every variant of a genome with its evidence grade.
+
+## Results
+
+In this paper, a variant's evidence grade means the strongest study type behind its annotation, and the annotator reports every variant of a genome with that grade.
+
+## Conclusions
+
+The annotator reports every variant of a genome with its evidence grade, and it remains necessary to establish its broader reliability.
+"""
+
+
+def test_summary_ignores_this_paper_framing_and_open_proof() -> None:
+    report = guard.summary_check(SUMMARY_PAPER)
+    kinds = [(f["kind"], f["change"]) for f in report["findings"]]
+    assert not [k for k in kinds if k[0] in ("scope", "evidential")], kinds
