@@ -398,10 +398,25 @@ NAMING_NUMBER_RE = re.compile(
     re.IGNORECASE)
 
 
+# The paper's own work: "we found", "our 15 studies", "here", "in this study". A clause that says so and carries no
+# citation of its own reports the paper's numbers, which the cited source need not hold.
+OWN_WORK_RE = re.compile(r"\b(?:we|our|us|here|herein|this (?:study|paper|work|analysis|review|meta-analysis))\b",
+                         re.IGNORECASE)
+
+
+def own_clauses_out(claim: str) -> str:
+    """The claim without its clauses about the paper's own work that cite nothing (split at ';', ',' before a
+    conjunction, and sentence ends); a clause with a citation marker is the borrowed part and stays."""
+    clauses = re.split(r"(?<=[;.])\s+|,\s+(?=(?:and|but|while|whereas|which|where)\b)", claim)
+    kept = [c for c in clauses
+            if not (OWN_WORK_RE.search(c) and not any(rx.search(c) for rx in CITATION_MARKERS))]
+    return " ".join(kept) if kept else claim
+
+
 def check_numbers(claim: str, quote: str) -> NumberCheck:
     quote_values = {value for _, value in numbers_in(normalise(quote))}
     result = NumberCheck()
-    claim = NAMING_NUMBER_RE.sub(" ", strip_citations(claim))
+    claim = NAMING_NUMBER_RE.sub(" ", strip_citations(own_clauses_out(claim)))
     for raw, value in numbers_in(normalise(claim)):
         result.in_claim.append(raw)
         if value in quote_values:
