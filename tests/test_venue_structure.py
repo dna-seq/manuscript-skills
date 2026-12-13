@@ -51,3 +51,11 @@ def test_each_limit_says_what_it_counts_or_that_the_page_does_not(catalogue: Pat
     assert ("Calm Journal, 5000 words (recommended; excluding the Materials and methods, References, and Figure "
             "legends); Strict Journal, 4000 words (the page does not say what it counts)") in differ
     assert "They do not all count the same parts of the paper" in differ
+
+
+def test_an_unknown_venue_is_answered_with_the_nearest_keys_not_the_whole_catalogue():
+    from test_journal_0_19 import venues
+    known = {"wiley-jimd": {"name": "Journal of Inherited Metabolic Disease", "publisher": "Wiley"},
+             "elife": {"name": "eLife", "publisher": "eLife Sciences"}, "nar": {"name": "Nucleic Acids Research"}}
+    text = venues.unknown_venue("JIMD Reports (Wiley)", known)
+    assert "wiley-jimd" in text and "nar" not in text.split("Nearest keys:")[1].split(".")[0]
