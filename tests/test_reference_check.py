@@ -1507,3 +1507,27 @@ def test_fetch_only_takes_claims_without_a_location(tmp_path: Path) -> None:
     assert row["text"] and row["claims"] == ["C1"]
     with pytest.raises(support.ClaimsFileError):
         support.load_claims(claims)  # the check itself still needs each claim's place in the manuscript
+
+
+def test_a_supplement_given_by_its_link_is_downloaded_to_the_shared_cache_within_a_cap(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("MANUSCRIPT_SKILLS_CACHE", str(tmp_path / "shared"))
+    body = b"gene\tvalue\nTP53\t0.42\n"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("big.csv"):
+            return httpx.Response(200, headers={"content-length": str(300 * 1024 * 1024)}, content=b"x")
+        return httpx.Response(200, content=body)
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    fetch = support.Fetcher()
+    run_cache = tmp_path / "run" / "sources"
+    text, info = support.load_source("https://journal.example/suppl/table-s8.tsv?download=1", tmp_path, fetch, run_cache,
+                                     shared=False)
+    assert info.kind == "file_url" and info.scope == "full_text" and "TP53\t0.42" in text
+    kept = list((tmp_path / "shared" / "downloads").iterdir())
+    assert len(kept) == 1 and kept[0].suffix == ".tsv"  # the file in the shared cache, the text in the run
+    assert not any(p.suffix == ".tsv" for p in run_cache.rglob("*"))
+    text, info = support.load_source("https://journal.example/suppl/big.csv", tmp_path, fetch, run_cache, shared=False)
+    assert text is None and "over the 100 MB download cap" in info.reason and "never the run folder" in info.reason
+    assert len(list((tmp_path / "shared" / "downloads").iterdir())) == 1
