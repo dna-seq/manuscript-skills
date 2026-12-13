@@ -521,6 +521,12 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   only as runs.py prints it; three instructions rewritten (code claims only when the code can be read, an action with
   options names the choice, an items file may be written whole). Tests: `tests/test_argmap.py`,
   `tests/test_benchmark_runs.py`, `tests/test_project_runs.py`, `tests/test_retro.py`.
+- **More of the 0.88.0 reruns' defects (0.90.0, RM13).** `check_findings.py --adjudicated` joins findings that both
+  carry a report item or group only when it agrees (a shared passage no longer merges different points); a kept map
+  finding quotes the claim its second reading is about; `venues.py show` answers an unknown venue with its nearest
+  keys (`unknown_venue`); eLife's entry carries its Tools and Resources code rule; `scan.py` resolves an arXiv id arXiv
+  does not answer through its DOI's DataCite record. Tests: `tests/test_benchmark_runs.py`, `tests/test_argmap.py`,
+  `tests/test_venue_structure.py`, `tests/test_reference_check.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

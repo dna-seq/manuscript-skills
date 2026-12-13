@@ -37,5 +37,6 @@ fold and merges, `runs.py finish` moving stage times, `scan.py` (arXiv DOIs, dat
 Done on main (2026-12-12): defect 2 (a9ee6f8: an answer beside a change is partial, the item kept; eleven maps: right
 kept 50 to 51 of 65, noise unchanged), defect 1 (e315941: adjudication.md and `--draft-decisions` test the defence's
 answer before narrowing), defect 4 (f35d95b, 8a096a1), 7 (a6c4d30), 11 (e9f3f34), 12 (7c50a44), 14 (ea1e43f).
-Released in 0.89.0 (71beee0, pinned). Since on main: 5 (436f3ca), 3 (3fcb141), 9's unknown venue (da64fcd). Next:
-6, 8, 9's eLife entry, 10, 13, then the release.
+Released in 0.89.0 (71beee0, pinned). Since on main: 5 (436f3ca), 3 (3fcb141), 9 (da64fcd, 0280c6b), 8's arXiv
+route (fb6e551). Next: 6 (collect.py's fold and cross-stage merges), 10 (support.py), 13 (models.py), 8's rest
+(scan.py's "[[28]]" and dates), then the release.
