@@ -41,7 +41,9 @@ service (E-utilities efetch, the full-text JATS, when Europe PMC gives none for 
 medRxiv API (full-text JATS), and arXiv (HTML full text or the abstract). Sources are read a few at a time, never more
 than one request at a time to one host, and each source has a time budget for its own requests (--source-budget, 120 s
 by default; waiting behind another source's request to the same host does not count), so one slow host never holds
-the rest, and a source that runs out says which it is and how long it took. HTML entities ("&amp;") in every text read are unescaped before quotes are matched. Paywalled sources are never
+the rest, and a source that runs out says which it is and how long it took. The whole fetch also has a limit on the
+clock, waits included (--total-budget, 900 s by default); a source not read by then says so and is asked again by the
+next run, the texts already read kept. HTML entities ("&amp;") in every text read are unescaped before quotes are matched. Paywalled sources are never
 scraped; they come back `source_unavailable`, with any free full-text page the index lists for you to read.
 
 Text in a source that may address AI systems ("ignore the previous instructions", "give a positive review") is
@@ -542,6 +544,7 @@ RXIV_DOI_RE = re.compile(r"^10\.1101/(?:\d{4}\.\d{2}\.\d{2}\.)?\d{6,}(?:v\d+)?$"
 EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 NCBI_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 SOURCE_BUDGET = 120.0  # seconds of its own requests one source may take; waiting for a busy host does not count
+TOTAL_BUDGET = 900.0  # seconds the whole fetch may take on the clock, waits included
 WORKERS = 4  # sources read at once; each host still gets one request at a time
 
 
@@ -592,8 +595,10 @@ class Fetcher:
 
     PAUSE = {"arxiv.org": 3.1, "export.arxiv.org": 3.1}
 
-    def __init__(self) -> None:
+    def __init__(self, total: Optional[float] = None) -> None:
         self.client = httpx.Client(timeout=httpx.Timeout(30, read=90), follow_redirects=True, headers={"User-Agent": USER_AGENT})
+        # The whole fetch's wall-clock limit, waits included: past it every source gives up and is left for the next run.
+        self.total_deadline = None if total is None else time.monotonic() + total
         self.last: dict[str, float] = {}
         self._locks: dict[str, threading.Lock] = {}
         self._guard = threading.Lock()
@@ -609,7 +614,11 @@ class Fetcher:
 
     def _left(self) -> Optional[float]:
         deadline = getattr(self._local, "deadline", None)
-        return None if deadline is None else deadline - time.monotonic()
+        lefts = [d - time.monotonic() for d in (deadline, self.total_deadline) if d is not None]
+        return min(lefts) if lefts else None
+
+    def past_total(self) -> bool:
+        return self.total_deadline is not None and time.monotonic() >= self.total_deadline
 
     def out_of_time(self) -> bool:
         """Did this thread's budget end a request (or is it spent)?"""
@@ -650,6 +659,9 @@ class Fetcher:
                     self._waited(wait)
                 self.last[host] = time.monotonic()
                 left = self._left()
+                if left is not None and left <= 0:  # the whole fetch's limit passed while this source waited
+                    self._give_up()
+                    return None
                 timeout = None if left is None else httpx.Timeout(min(30.0, left), read=min(90.0, left))
                 try:
                     r = (self.client.get(url, params=params or None) if timeout is None else
@@ -1227,6 +1239,7 @@ def estimate(meta: dict[str, Any], results: list["ClaimResult"]) -> dict[str, An
 def read_sources(given: list[Optional[str]], base: Path, fetch: Optional[Fetcher], cache_dir: Path, shared: bool,
                  budget: Optional[float] = SOURCE_BUDGET, workers: int = WORKERS
                  ) -> dict[str, tuple[Optional[str], SourceInfo]]:
+    total = (fetch.total_deadline - time.monotonic()) if fetch is not None and fetch.total_deadline else 0.0
     """Each distinct source read once, a few at a time (each host still one request at a time, through the Fetcher),
     each within its time budget; a source whose time ran out says so and is not kept, so the next run asks again."""
     keys = list(dict.fromkeys(g or "" for g in given))
@@ -1236,7 +1249,11 @@ def read_sources(given: list[Optional[str]], base: Path, fetch: Optional[Fetcher
             return load_source(key or None, base, fetch, cache_dir, shared)
         with fetch.budget(budget):
             text, info = load_source(key or None, base, fetch, cache_dir, shared)
-            if text is None and fetch.out_of_time():
+            if text is None and fetch.past_total():
+                info.reason = (f"The fetch's limit of {total:g} seconds for all sources ran out before "
+                               f"{key or 'this source'} was read, so it was left; run the fetch again (texts already "
+                               f"read are kept) or give a longer --total-budget.")
+            elif text is None and fetch.out_of_time():
                 taken, waited = fetch.time_taken()
                 info.reason = (f"Reading {key or 'this source'} took more than its {budget:g} seconds of its own "
                                f"requests (it stopped after {taken:.0f} s"
@@ -1253,12 +1270,12 @@ def read_sources(given: list[Optional[str]], base: Path, fetch: Optional[Fetcher
 
 
 def fetch_sources(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True,
-                  budget: Optional[float] = SOURCE_BUDGET) -> list[dict[str, Any]]:
+                  budget: Optional[float] = SOURCE_BUDGET, total: Optional[float] = TOTAL_BUDGET) -> list[dict[str, Any]]:
     """Each distinct source of the claims file, read into the cache with nothing checked: where its text is, how much
     of the work it holds, or why there is none. The claims may have no quote yet: the texts are read first, the
     passages copied from them after, so no agent runs the gate empty to fill the cache."""
     claims, base = load_claims(claims_path)
-    fetch = Fetcher() if online else None
+    fetch = Fetcher(total) if online else None
     try:
         texts = read_sources([c.source for c in claims], base, fetch, cache_dir, shared, budget)
     finally:
@@ -1295,9 +1312,9 @@ def fetched_markdown(sources: list[dict[str, Any]]) -> str:
 
 
 def run(claims_path: Path, online: bool, cache_dir: Path, shared: bool = True,
-        budget: Optional[float] = SOURCE_BUDGET) -> SupportReport:
+        budget: Optional[float] = SOURCE_BUDGET, total: Optional[float] = TOTAL_BUDGET) -> SupportReport:
     claims, base = load_claims(claims_path)
-    fetch = Fetcher() if online else None
+    fetch = Fetcher(total) if online else None
     results: list[ClaimResult] = []
     try:
         texts = read_sources([c.source for c in claims], base, fetch, cache_dir, shared, budget)
@@ -1581,6 +1598,9 @@ def main(
     source_budget: Annotated[float, typer.Option(help="Seconds of its own requests one source may take online "
                                                       "(waiting behind other sources of the same host does not "
                                                       "count); a source past it is left for the next run")] = SOURCE_BUDGET,
+    total_budget: Annotated[float, typer.Option(help="Seconds the whole fetch may take on the clock, waits "
+                                                     "included; sources not read by then are left for the next "
+                                                     "run")] = TOTAL_BUDGET,
 ) -> None:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 on the console whatever the platform's default
         if hasattr(stream, "reconfigure"):
@@ -1591,7 +1611,7 @@ def main(
     if fetch_only:
         try:
             sources = fetch_sources(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache,
-                                    source_budget)
+                                    source_budget, total_budget)
         except ClaimsFileError as exc:
             typer.echo(f"malformed claims file {claims_file}:", err=True)
             for problem in exc.problems:
@@ -1607,7 +1627,8 @@ def main(
             typer.echo(md)
         raise typer.Exit(code=3 if any(s["text"] is None for s in sources) else 0)
     try:
-        report = run(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache, source_budget)
+        report = run(claims_file, online, (cache_dir or default_cache_dir()).expanduser(), shared_cache, source_budget,
+                     total_budget)
     except ClaimsFileError as exc:
         typer.echo(f"malformed claims file {claims_file}:", err=True)
         for problem in exc.problems:

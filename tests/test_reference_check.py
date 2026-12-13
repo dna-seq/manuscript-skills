@@ -1435,3 +1435,16 @@ def test_support_leaves_the_papers_own_counts_out_of_the_numbers_asked() -> None
     assert support.check_numbers("A 2.4-fold rise was reported [8]; our reanalysis found 31% and 87%.",
                                  "a 2.4-fold rise").missing == []
     assert support.check_numbers("We note that the cohort had 512 members [9].", "the cohort of 400").missing == ["512"]
+
+
+def test_support_fetch_has_a_limit_on_the_clock_for_all_sources() -> None:
+    fetch = support.Fetcher(total=0.0)
+    try:
+        assert fetch.past_total() and fetch.get("https://example.org/") is None and fetch.out_of_time()
+    finally:
+        fetch.close()
+    free = support.Fetcher()
+    try:
+        assert not free.past_total() and free._left() is None
+    finally:
+        free.close()
