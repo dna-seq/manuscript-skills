@@ -1537,3 +1537,17 @@ def test_reference_reading_of_a_named_tool_a_family_particle_and_an_identifier_p
     scan_ic._compare_authors(ref, "DataCite")
     assert (ref.author_check, ref.author_notes) == ("consistent", [])
     assert scan_ic._first_page("s13742-015-0047-8") is None and scan_ic._first_page("1063-1070") == "1063"
+
+
+def test_a_link_only_entry_is_a_web_source_not_an_unverified_reference(tmp_path: Path) -> None:
+    """A press release, a web page or software cited by its link has no DOI by nature: no 'carries no DOI' finding,
+    and no Crossref search for it; a journal article without a DOI still gets one."""
+    web = scan_ic.Reference(line=1, text="National Human Genome Research Institute (2021). The cost of sequencing a "
+                                         "human genome. https://www.genome.gov/sequencing-costs",
+                            url="https://www.genome.gov/sequencing-costs")
+    article = scan_ic.Reference(line=2, text="Smith, J. (2020). A study. Genetics, 12(3), 100-110. "
+                                             "https://example.org/a", url="https://example.org/a")
+    assert scan_ic._web_source(web) and not scan_ic._web_source(article)
+    web.status = article.status = "not_checked"
+    found = scan_ic._reference_findings([web, article])
+    assert [f.line for f in found if f.message == scan_ic.NO_IDENTIFIER] == [2]

@@ -2725,7 +2725,7 @@ def _resolve_one(client: httpx.Client, ref: Reference, search_unidentified: bool
         first, route = _resolve_pmid(client, ref), "pmid"
     elif ref.arxiv:
         _resolve_arxiv(client, ref)
-    elif search_unidentified:
+    elif search_unidentified and not _web_source(ref):
         _search_crossref(client, ref)
     if ref.doi and retraction_not_covered(ref):
         ref.retraction, ref.retraction_source = "not_covered", "DataCite software or data record"
@@ -3099,6 +3099,16 @@ def shortened_style(refs: list[Reference]) -> Optional[Finding]:
                        "; most styles that shorten a list write 'et al.' after the names kept." if not et_al else "."))
 
 
+def _web_source(ref: Reference) -> bool:
+    """An entry that gives a link and no DOI, PubMed ID or arXiv id, and no volume or page range: a web page, a press
+    release, software or a dataset. Such a work usually has no DOI, so lacking one is no defect and Crossref's
+    nearest record (a different text) is no candidate; the link is what readers follow, and what is checked."""
+    if not ref.url or ref.doi or ref.pmid or ref.arxiv or ref._cited:
+        return False
+    text = ENTRY_IDS_RE.sub(" ", INLINE_URL_RE.sub(" ", ref.text))
+    return not (ENTRY_VOLUME_RE.search(text) or ENTRY_RANGE_RE.search(text))
+
+
 def _reference_findings(refs: list[Reference], online: bool = False, unidentified: str = "strict") -> list[Finding]:
     """Findings per reference. `unidentified="strict"` (the default) never lets an entry with no identifier pass:
     a Crossref match is a candidate to confirm, at least minor; "lax" lets a close match fall to info."""
@@ -3119,7 +3129,9 @@ def _reference_findings(refs: list[Reference], online: bool = False, unidentifie
 
     for ref in refs:
         ident = _identifier_phrase(ref)
-        if ref.status == "unresolved":
+        if _web_source(ref):
+            pass  # a web page, software or a dataset with only its link: checked by its link (below), never by a DOI
+        elif ref.status == "unresolved":
             match = ref._title_match
             if match and match["strong"]:
                 add(ref, Severity.major,
