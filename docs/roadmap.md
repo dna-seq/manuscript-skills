@@ -31,3 +31,19 @@ after the last edit, and the texts for R9 and R21. Since on main (2026-12-13): R
 corrected version, each verified again), R17's rest (a main-text pointer to a supplementary section as a citation of
 its tables; the run's other supplementary files in the inventory), a script that fills the stage brief (R9), and R11's
 figure remake and handover export.
+
+## RM15 — a second whole improve run's defects (a 29,000-word paper, plugins 0.82.0 and 0.90.0)
+
+**State:** unattended (decided: retro fixes are the lead's, D9)
+**Owner:** lead
+
+A full manuscript-improve run of another seat's paper sent its retro (31 checked defects) on Anton's word. The issue
+quotes the unpublished paper, so it stays outside the repository with the lead; the defects are free to use. Already
+fixed before it arrived: R2 and R4 (0.91.0), R18's fetch-only list in part. Blocking or wrong-result first: R1
+(collect.py refuses an older figures record with a null limit count), R16 (support.py reads no PDF or spreadsheet
+source), R3 (questions on applied edits never reach the Word review), R25 and R27 (re-checks and whole-chain rebuilds,
+joined with RM14's R12). Then the time costs: R21 and R8 (brief and reading-copy fillers, joined with RM14's R9), R22
+(a paper kept as section files), R23 (panel stages split by hand), R26 (requested-claims written by hand), R9 (an
+edits builder), R6 (a seat rerun after a usage limit), R7 (figures the manuscript never links), R17 (source readers),
+R5 (a registered file appended to), R24 (a hand-off to a reused stage). False alarms: R10 to R15, R30. The rest: R19,
+R20, R28, R29, R31, and `retro.py issue` copying machine paths from failed-command evidence.
