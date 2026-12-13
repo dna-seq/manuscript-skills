@@ -387,3 +387,15 @@ def test_recurring_text_with_the_same_words_around_it_is_still_not_placed() -> N
         assert "do not tell them apart" in str(reason) or "occurs" in str(reason)
     else:  # placed: then it must have been placed where the edit was made
         assert document.previous() == original
+
+
+def test_a_question_recorded_on_an_applied_edit_is_a_comment_too() -> None:
+    """`runs.py apply --comment` puts a question on an applied edit; the Word review reads revision.json's comments,
+    so the question is listed there as a proposal's is."""
+    data = inventory()
+    data["changes"] = [change("PE.C1", "applied", "We use HuggingFace for data.", "We use Hugging Face for data.",
+                              comment="Is the data set named as its owners write it?")]
+    working = ORIGINAL.replace("HuggingFace", "Hugging Face")
+    _, record = revise.build(ORIGINAL, working, viz.Inventory.model_validate(data), {})
+    assert [(c["ids"], c["question"], c["placed"]) for c in record["comments"]] == [
+        (["PE.C1"], "Is the data set named as its owners write it?", True)]
