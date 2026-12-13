@@ -38,8 +38,11 @@ Done on main (2026-12-12): defect 2 (a9ee6f8: an answer beside a change is parti
 kept 50 to 51 of 65, noise unchanged), defect 1 (e315941: adjudication.md and `--draft-decisions` test the defence's
 answer before narrowing), defect 4 (f35d95b, 8a096a1), 7 (a6c4d30), 11 (e9f3f34), 12 (7c50a44), 14 (ea1e43f).
 Released in 0.89.0 (71beee0, pinned). Since on main: 5 (436f3ca), 3 (3fcb141), 9 (da64fcd, 0280c6b), 8's arXiv
-route (fb6e551). Next: 6 (collect.py's fold and cross-stage merges), 10 (support.py), 13 (models.py), 8's rest
-(scan.py's "[[28]]" and dates), then the release.
+route (fb6e551). Released in 0.90.0. Since on main (2026-12-13): 8's rest (178d207: a citation number is no current
+figure, each record's dates kept whole), 13 (9b5b267: a seat's failed shell commands in seat-run.json), 10 in part
+(90c0fcc: correlatives and performance matches, versions and identifiers, distant quote parts). Left: 6 (collect.py's
+fold and cross-stage merges); 10's rest (the paper's own counts read as borrowed numbers, a wall-clock limit on the
+fetch, `passages`/`quote` commands so passages are not copied by hand).
 
 ## RM14 — a whole improve run's defects (a co-authored paper, plugin 0.89.0)
 
@@ -47,7 +50,8 @@ route (fb6e551). Next: 6 (collect.py's fold and cross-stage merges), 10 (support
 **Owner:** lead
 
 The run's retro (21 defects) and one found after it. Released in 0.91.0: R1 to R8, R10, R13, R15, the ledger check
-after the last edit, and the texts for R9 and R21. Left: R12 (six rebuilds of the corrected version, each verified
-again), R14 (guard.py `--summary` reads "remains necessary to" as a certainty claim), R16 (comprehension.py wants a
-`--known-file` of spelled-out abbreviations), R17 to R20 (false alarms in figures.py, scan.py, number_check.py,
-check_availability.py), a script that fills the stage brief (R9), and R11's figure remake and handover export.
+after the last edit, and the texts for R9 and R21. Since on main (2026-12-13): R14 (1bf3451), R20 (34ea2fd), R19
+(487f904), R16 (f8a7479), R17 in part (f4e8112), R18 (10c9c50, e7e813a, 34dc47c). Left: R12 (six rebuilds of the
+corrected version, each verified again), R17's rest (a main-text pointer to a supplementary section as a citation of
+its tables; the run's other supplementary files in the inventory), a script that fills the stage brief (R9), and R11's
+figure remake and handover export.
