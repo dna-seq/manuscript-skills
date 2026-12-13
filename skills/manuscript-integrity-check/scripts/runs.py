@@ -1311,6 +1311,7 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
 
 
 STAGE_BRIEF = PLUGIN_ROOT / 'skills' / 'manuscript-improve' / 'references' / 'stage-brief.md'
+PANEL_PHASES = PLUGIN_ROOT / 'skills' / 'manuscript-improve' / 'references' / 'panel-phases.md'
 STAGE_CHECK = PLUGIN_ROOT / 'skills' / 'manuscript-dashboard' / 'scripts' / 'stage_check.py'
 BRIEF_FIELD = re.compile(r"\{([A-Z][A-Z_]*)(?::[^{}]*)?\}")
 GIVEN_FIELDS = ('PAPER', 'THIS_STAGE', 'READABLE')  # what only the coordinator knows
@@ -1328,6 +1329,15 @@ def stage_prefixes() -> dict[str, str]:
 def given_text(value: str) -> str:
     """A brief field as given: text, or @FILE for a file's text."""
     return Path(value[1:]).read_text(encoding='utf-8').strip() if value.startswith('@') else value.strip()
+
+
+def phase_plan(skill: str) -> list[str]:
+    """The phases panel-phases.md gives a panel skill's stage, each its text, in order."""
+    text = PANEL_PHASES.read_text(encoding='utf-8')
+    section = re.search(rf"^## {re.escape(skill)}\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not section:
+        return []
+    return [p.strip() for p in re.split(r"^### Phase \d+\n", section.group(1), flags=re.M)[1:]]
 
 
 def brief_fields(run: Path, data: dict[str, Any], skill: str, stage_name: str, agent: str) -> dict[str, str]:
@@ -1366,7 +1376,9 @@ def brief(run: Path, skill: Annotated[str, typer.Option('--skill')],
                                                                               "names (default: the skill's)")] = None,
           agent: Annotated[str, typer.Option('--agent', help="The editing agent's name for the marks")] = 'claude',
           settings_note: Annotated[str | None, typer.Option('--settings-note', help="The authors' answers to add "
-                                                                                    "under Settings")] = None) -> None:
+                                                                                    "under Settings")] = None,
+          phase: Annotated[int | None, typer.Option('--phase', help="For a panel stage: the phase of "
+                                                                    "panel-phases.md this call carries out")] = None) -> None:
     """Write a stage's brief from references/stage-brief.md with every mechanical field filled from the run (skill,
     finding prefix, plugin version and path, run, inputs, clean and working copies, code, settings), the three the
     coordinator gives added, as RUN/manuscript-improve/briefs/STAGE.md (the next attempt when one exists). Refuses a
@@ -1385,6 +1397,14 @@ def brief(run: Path, skill: Annotated[str, typer.Option('--skill')],
             raise typer.BadParameter(f"--{key.lower().replace('this_', '')} is empty.")
     if settings_note:
         fields['SETTINGS'] += '\n' + given_text(settings_note)
+    if phase is not None:
+        plan = phase_plan(skill)
+        if not 1 <= phase <= len(plan):
+            raise typer.BadParameter(f"{skill} has {len(plan)} phase(s) in panel-phases.md" +
+                                     ("" if plan else ": it runs as one call") + f"; --phase {phase} is none of them.")
+        fields['THIS_STAGE'] += (f"\n\n### This phase: {phase} of {len(plan)}\n\n{plan[phase - 1]}\n\nIn "
+                                 "your final message, give only what this phase returns.")
+        name = f"{name}-phase-{phase}"
     template = STAGE_BRIEF.read_text(encoding='utf-8').split('\n---\n', 1)[1].lstrip('\n')
     text = BRIEF_FIELD.sub(lambda m: fields.get(m.group(1), m.group(0)), template)
     if left := sorted({m.group(1) for m in BRIEF_FIELD.finditer(text)}):

@@ -719,3 +719,18 @@ def test_a_file_too_big_for_a_forge_is_kept_out_of_a_commit_of_the_run(manuscrip
     assert '/manuscript-reference-check/sources/supplement.zip\n' in text and text.startswith('# Written by runs.py')
     monkeypatch.setattr(runs, 'LARGE_FILE', 10 ** 9)
     assert runs.ignore_large(run) == [] and (run / '.gitignore').read_text(encoding='utf-8') == ''
+
+
+def test_a_panel_stage_is_briefed_one_phase_at_a_time_from_its_plan(manuscript: Path) -> None:
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript, 'manuscript-improve')
+    base = ['brief', str(run), '--skill', 'manuscript-peer-review', '--paper', 'Facts.', '--stage', 'Review it.',
+            '--readable', 'The manuscript.']
+    assert [len(runs.phase_plan(s)) for s in ('manuscript-peer-review', 'manuscript-story', 'manuscript-deslop')] == [3, 2, 0]
+    result = runner.invoke(runs.app, [*base, '--phase', '2'])
+    assert result.exit_code == 0, result.output
+    brief = Path(result.output.strip())
+    assert brief.name == 'peer-review-phase-2.md'
+    text = brief.read_text(encoding='utf-8')
+    assert '### This phase: 2 of 3' in text and 'workspaces.py defender' in text and 'Return:' in text
+    assert runner.invoke(runs.app, [*base, '--phase', '4']).exit_code != 0
