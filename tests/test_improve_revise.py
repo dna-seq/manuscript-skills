@@ -399,3 +399,18 @@ def test_a_question_recorded_on_an_applied_edit_is_a_comment_too() -> None:
     _, record = revise.build(ORIGINAL, working, viz.Inventory.model_validate(data), {})
     assert [(c["ids"], c["question"], c["placed"]) for c in record["comments"]] == [
         (["PE.C1"], "Is the data set named as its owners write it?", True)]
+
+
+def test_requested_claims_are_drafted_from_the_changes_confirmed_findings_asked_for() -> None:
+    data = inventory()
+    ev = [{"path": "review.md", "quote": "The review."}]
+    base = {"category": "Claims", "section": "1. Introduction", "severity": "major", "resolution": "open",
+            "quote": "The pipeline joins by rsID.", "skills": ["manuscript-improve"], "evidence": ev}
+    data["findings"] = [{**base, "id": "IC-3", "summary": "Joins by rsID.", "assessment": "confirmed"},
+                        {**base, "id": "IC-4", "summary": "A candidate.", "assessment": "candidate"}]
+    data["changes"] = [change("IC-C1", "applied", "The pipeline joins by rsID.",
+                              "The pipeline joins by position and genotype. It needs the build.", finding_ids=["IC-3"]),
+                       change("IC-C2", "applied", "We use HuggingFace for data.", "We use Hugging Face for data.",
+                              finding_ids=["IC-4"])]
+    drafted = revise.requested_claims(viz.Inventory.model_validate(data), ["IC-C1", "IC-C2"])
+    assert drafted == [{"passage": "The pipeline joins by position and genotype.", "finding": "IC-3", "change": "IC-C1"}]
