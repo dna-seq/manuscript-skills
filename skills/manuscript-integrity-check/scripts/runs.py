@@ -1158,6 +1158,9 @@ REFERENCES_HEADING = re.compile(r'^\s*#{1,6}\s.*\b(?:references|bibliography|lit
 WORD_TOKEN = re.compile(r"\w[\w'’-]*")
 
 
+WORDS_RULE = "words from the title to the references, headings and tables included, revision marks left out"
+
+
 def manuscript_words(path: Path) -> int | None:
     """The length of a manuscript's running text as editing changes it: the words of its clean text (without
     revision marks) from the start to the first references heading, title, headings and tables included, as
@@ -1202,7 +1205,8 @@ def length_line(data: dict[str, Any], lengths: dict[str, int]) -> str:
         began = start.get(name)
         delta = f" ({words - began:+,} since the run began)" if isinstance(began, int) else ""
         parts.append(f"{name} {words:,} words{delta}")
-    return "; ".join(parts)
+    # Every tool counts by its own rule; this one names its rule so a reader does not compare it with wc's.
+    return "; ".join(parts) + (" (" + WORDS_RULE + ")" if parts else "")
 
 
 @app.command('apply')
