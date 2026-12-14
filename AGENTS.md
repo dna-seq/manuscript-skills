@@ -576,6 +576,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   small edit to a candidate the original had as changed; `guard.py` reads a term renamed to the paragraph's own name
   as a renaming to confirm; `figures.py` reads a figure of a cited paper as no missing figure and units written in
   the cells; `number_check.py` needs a bare total label and reads schedule points as no design constants.
+- **The rest of the second improve run's defects (0.94.0, RM15).** `support.py --online` downloads a source given
+  as a direct link to a PDF, spreadsheet, CSV, TSV or text file into the shared cache's `downloads/` folder (never
+  the run's), refusing one over `--max-download` MB; every `runs.py` write keeps `RUN/.gitignore` listing the run's
+  files over 50 MB. `passages.py find CLAIMS ID TERM...` shows every sentence of a claim's source holding a term,
+  with its index for `pick`; the scan's per-reference table says how closely each title matches its record.
+  `references/panel-phases.md` gives peer review's three phases and the story stage's two, and `runs.py brief
+  --phase N` briefs one. manuscript-improve's `sections.py join FILE... --out PAPER.md` runs a paper kept as several
+  files as one (a boundary line before each part), and `split` writes each part back. `recheck.py check --inventory`
+  puts each introduced problem down to the stage whose change wrote it (`introduced_by_stage`), and `runs.py times
+  RUN` totals a run's time by stage and by step. Tests: `tests/test_reference_check.py`, `tests/test_project_runs.py`,
+  `tests/test_sections.py`, `tests/test_recheck.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
