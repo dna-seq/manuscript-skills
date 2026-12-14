@@ -220,3 +220,7 @@ file, and the kit's role `classes/lead/LEAD.md`.
   R25/R27 (a real run's numbers, Anton's word), RM15 R29's shared word counter (low).
 - 2026-12-14: R29's shared counter on main, unreleased (616f7cf, `runs.py words`). Unattended work is empty: RM14 R12
   and RM15 R25/R27 wait on the next writer's whole improve run (read its recheck.json and `runs.py times`).
+- 2026-12-14, evening: desk #166 acted on: the paper is a Google Doc in Drive "ManuscriptSkills" › v0.1, link
+  recorded as round 0.1 in docs/paper/.manuscript-skills.yaml (the connector works now). fancy-desk's manuscript
+  card built (606aac3) and released with `runs.py words` in 0.96.0 (3b23c16; suite 2957; IBIMA pin read back),
+  writers and fancy-desk told. Open: RM14 R12 with RM15 R25/R27, on the next writer's whole run.
