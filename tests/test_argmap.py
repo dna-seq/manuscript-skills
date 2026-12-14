@@ -57,21 +57,21 @@ def test_each_structural_flag_fires_on_its_case():
     kinds = _kinds(doc)
     one_sided = kinds["comparison-one-sided"][0]["why"]
     assert one_sided.endswith("measured hermaphrodite mutant.")  # "Male mutants" is the measured "male mutant"
-    assert kinds["general-from-one-system"][0]["nodes"][0] == "C3"
-    assert set(kinds["shallow"][0]["nodes"]) == {"C2", "C3"}
-    assert [f["nodes"] for f in kinds["unlinked"]] == [["E3"]]  # K4 answers an attack, so it is tied
+    assert kinds["general-from-one-system"][0]["nodes"][0] == "sex-determines-longevity"
+    assert set(kinds["shallow"][0]["nodes"]) == {"lipids-drive-longevity", "sex-determines-longevity"}
+    assert [f["nodes"] for f in kinds["unlinked"]] == [["ceiling-110-days"]]  # K4 answers an attack, so it is tied
     assert kinds["unlinked"][0]["severity"] == "info"
     assert "single-support" not in kinds  # C1 rests on the Results finding C4: a headline on its finding is no flag
     doc["nodes"][3]["section"] = "Discussion"
     assert "single-support" not in _kinds(doc)  # the headline in other words, in any section, is its own finding
     doc["nodes"][3]["quote"] = "Lipid stores set the pace of ageing"
-    assert [f["nodes"] for f in _kinds(doc)["single-support"]] == [["C1", "C4"]]  # never a root on one evidence
+    assert [f["nodes"] for f in _kinds(doc)["single-support"]] == [["males-live-fourfold-longer", "males-live-twice-as-long"]]  # never a root on one evidence
 
 
 def test_the_design_on_the_link_decides_a_causal_claim():
     doc = _map()
     flag = _kinds(doc)["causal-from-observation"][0]
-    assert flag["nodes"] == ["C2", "E2"] and flag["severity"] == "major"  # E2 is an intervention, not for C2
+    assert flag["nodes"] == ["lipids-drive-longevity", "males-hold-more-lipid"] and flag["severity"] == "major"  # E2 is an intervention, not for C2
     doc["links"][2].pop("design")
     assert "causal-from-observation" not in _kinds(doc)
 
@@ -85,7 +85,8 @@ def test_quantities_compare_as_numbers_with_units():
     assert not argmap.agree(m("18", "days"), m("19", "days"))
     assert argmap.agree(m("6", "volumes"), m("6", "days")) is None  # two families: compared as written
     flag = _kinds(_map())["conflicting-quantity"][0]
-    assert flag["severity"] == "major" and "fourfold (C1)" in flag["why"] and "2 fold (C4)" in flag["why"]
+    assert flag["severity"] == "major" and 'fourfold (the headline claim (Abstract): "Mutant males' in flag["why"]
+    assert '2 fold (the claim (Results): "Mutant males live twice' in flag["why"]
     doc = _map()
     doc["nodes"][3]["quantity"] = {"name": "male extension", "value": "408", "unit": "%"}
     assert "conflicting-quantity" not in _kinds(doc)
@@ -93,23 +94,23 @@ def test_quantities_compare_as_numbers_with_units():
 
 def test_several_statements_against_one_claim_are_one_flag():
     flags = _kinds(_map())["unanswered-attack"]
-    assert len(flags) == 1 and flags[0]["nodes"] == ["C1", "K2", "K3"] and flags[0]["node"] == "C1"
+    assert len(flags) == 1 and flags[0]["nodes"] == ["males-live-fourfold-longer", "double-mutant-late-survival", "double-mutant-hazard-ratio"] and flags[0]["node"] == "males-live-fourfold-longer"
     assert "Late survival was lower" in flags[0]["why"] and "hazard ratio" in flags[0]["why"]
 
 
 def test_caveats_are_not_read_as_claims():
     kinds = _kinds(_map())
     flagged = {x for group in kinds.values() for f in group for x in f["nodes"] if f["kind"] != "unanswered-attack"}
-    assert not flagged & {"K1", "K2", "K3", "K4"}
+    assert not flagged & {"housing-density", "double-mutant-late-survival", "double-mutant-hazard-ratio", "same-housing"}
 
 
 def test_evidence_reported_but_never_shown_is_flagged():
-    assert [f["nodes"] for f in _kinds(_map())["not-shown"]] == [["E4"]]
+    assert [f["nodes"] for f in _kinds(_map())["not-shown"]] == [["males-groom-less"]]
 
 
 def test_a_step_that_carries_claims_with_nothing_under_it_is_flagged():
     flag = _kinds(_map())["unsupported-intermediate"][0]
-    assert flag["nodes"] == ["C5", "C3"]
+    assert flag["nodes"] == ["male-lifespan-limit", "sex-determines-longevity"]
 
 
 @pytest.mark.parametrize("a, b, same", [("Male mutants", "male mutant", True), ("daf-2 males", "male daf-2 mutants", True),
@@ -139,7 +140,7 @@ def test_the_stage_writes_its_findings_and_the_map_for_the_dashboard(tmp_path: P
                "clean": [PAPER]}]
     assert check.problems(doc, "manuscript-argument-map", folder, inputs) == []
     drawn = json.loads((folder / "argument-map.json").read_text(encoding="utf-8"))
-    assert len(drawn["nodes"]) == 13 and drawn["links"][0] == {"source": "C4", "target": "C1", "type": "supports"}
+    assert len(drawn["nodes"]) == 13 and drawn["links"][0] == {"source": "males-live-twice-as-long", "target": "males-live-fourfold-longer", "type": "supports"}
     assert {fid for f in drawn["flags"] for fid in f["finding_ids"]} == {f["id"] for f in findings}
     assert drawn["shape"]["max_depth"] == 2
 
@@ -151,9 +152,10 @@ def test_a_quote_is_given_back_in_the_papers_own_words():
 
 def test_the_graph_draws_every_node_and_marks_attacks():
     doc = _map()
-    diagram = argmap.mermaid(doc, {"C2"})
-    assert diagram.startswith("flowchart BT") and "K2 --> C1" in diagram and "linkStyle 7 stroke:#c0392b" in diagram
-    assert "class C2 flagged" in diagram and 'K1>"' in diagram
+    diagram = argmap.mermaid(doc, {"lipids-drive-longevity"})
+    assert diagram.startswith("flowchart BT") and "n10 --> n0" in diagram and "linkStyle 7 stroke:#c0392b" in diagram
+    assert "class n1 flagged" in diagram and 'n9>"Caveat: Housing density' in diagram
+    assert 'n0["Headline claim: Mutant males live fourfold longer"]' in diagram
 
 
 # --- the dashboard's Argument map tab ------------------------------------------------------------------------
@@ -429,7 +431,9 @@ def test_many_flags_of_one_kind_under_one_root_are_one_finding():
     assert len([f for f in flags if f["kind"] == "causal-from-observation"]) == 5
     items = argmap.finding_items(doc, flags, paper)["findings"]
     grouped = [i for i in items if i["summary"].startswith("5 causal claims")]
-    assert len(grouped) == 1 and "C0" in grouped[0]["detail"] and "C4" in grouped[0]["detail"]
+    detail = grouped[0]["detail"]
+    assert len(grouped) == 1 and "factor 0 drives variation" in detail and "factor 4 drives variation" in detail
+    assert "C0" not in detail and 'under the headline claim "technical factors' in detail
     assert all(f["finding_ids"] == [grouped[0]["id"]] for f in flags if f["kind"] == "causal-from-observation")
     assert grouped[0]["quote"] == "factor 0 drives variation"
 
@@ -512,10 +516,25 @@ def test_the_graph_page_draws_one_diagram_per_root_claim(tmp_path: Path):
     out = tmp_path / "graph.html"
     assert argmap.main(["graph", str(FIX / "map.yaml"), "--html", str(out)]) == 0
     page = out.read_text(encoding="utf-8")
-    assert page.count("<pre class='mermaid'>") == 4  # C1, C2, C3, and the nodes under no root
-    assert "<h2>C1: Mutant males live fourfold longer</h2>" in page and "Under no root claim" in page
-    part = argmap.mermaid(_map(), set(), argmap.part_of(_map(), "C2"))
-    assert "E2" in part and "E1" not in part and "class C2 claim" in part
+    assert page.count("<pre class='mermaid'>") == 4  # the three headline claims, and the nodes under no root
+    assert "<h2>Headline claim: Mutant males live fourfold longer</h2>" in page and "Under no root claim" in page
+    part = argmap.mermaid(_map(), set(), argmap.part_of(_map(), "lipids-drive-longevity"))
+    assert "n6(" in part and "n5(" not in part and "class n1 claim" in part
+
+
+def test_a_node_is_named_in_words_and_shown_by_its_words():
+    doc = _map()
+    doc["nodes"][0]["id"] = "C1"
+    doc["links"] = [{**link, "to": "C1"} if link["to"] == "males-live-fourfold-longer" else link for link in doc["links"]]
+    assert any("name the node in words" in p for p in argmap.refusals(doc, PAPER))
+    for code in ("E5", "CT1", "K-3", "R", "pc"):
+        assert not argmap.word_id(code)
+    assert argmap.word_id("bin-width-causes-swap") and argmap.word_id("male-median-lifespan-408")
+    items = argmap.finding_items(_map(), argmap.check(_map(), PAPER), PAPER)["findings"]
+    texts = " ".join(f"{i['detail']} {' '.join(i.get('looked_in') or [])}" for i in items)
+    ids = {n["id"] for n in _map()["nodes"]}
+    assert not [x for x in ids if x in texts]  # a reader meets the node's kind, section and words, never its id
+    assert "the headline claim (Abstract)" in texts
 
 
 def test_the_procedure_and_the_scene_raise_no_structural_flags():

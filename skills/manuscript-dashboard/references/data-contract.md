@@ -231,8 +231,8 @@ passage another stage's finding quotes (eight words in a row, or the whole of a 
 folded into that finding: its skill and source join, its point is added to the detail, and the kept finding's
 severity and wording stay; its flag then opens the kept finding. The Argument map tab, shown only when a run has a
 map, draws it with the page's own code (no network): root claims at the top, the claims that carry them below,
-evidence at the bottom, shapes and colours by kind, attacks red, qualifiers dashed, flagged nodes ringed; a level of
-more than twelve nodes folds the evidence under each claim behind a count the reader unfolds. Evidence sits one level
+evidence at the bottom, shapes and colours by kind, attacks red, qualifiers dashed, flagged nodes ringed, each node shown by its own words and
+named by its kind, never by its id; a level of more than twelve nodes folds the evidence under each claim behind a count the reader unfolds. Evidence sits one level
 under the claim it carries, and each level's order is the one with the fewest crossings found by sweeping the
 neighbours' mean places up and down. A map of more than 40 nodes with several roots opens on the root with the
 largest part; a bar of buttons shows another root's part or the whole map, and opening a node of another part moves
