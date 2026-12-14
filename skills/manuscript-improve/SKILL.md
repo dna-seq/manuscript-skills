@@ -266,7 +266,8 @@ inventory, so the end of a run goes in this order:
    uv run --script scripts/recheck.py numbers --original ORIGINAL \
        --proposed RUN/manuscript-improve/revision/proposed<ext> --json RUN/manuscript-improve/recheck/numbers.json
    uv run --script scripts/recheck.py check RUN/manuscript-improve/recheck/answer.json \
-       --numbers RUN/manuscript-improve/recheck/numbers.json --out RUN/manuscript-improve/recheck.json
+       --numbers RUN/manuscript-improve/recheck/numbers.json --out RUN/manuscript-improve/recheck.json \
+       --inventory RUN/manuscript-dashboard/findings.json
    ```
 
    `prepare` writes the agent's folder: the reviewed text, the corrected version, the content changes between
@@ -279,7 +280,10 @@ inventory, so the end of a run goes in this order:
    contract (a quote not in the corrected version, a problem unanswered, a label the texts contradict):
    correct the quote from the text or mark the problem could not check; never ask the agent to judge again.
    It exits 3 when an edit made a problem worse, introduced one, or introduced a number, reference or
-   section-roles candidate: hold or reverse those edits as in step 6 and rebuild. Reversing an applied correction that a
+   section-roles candidate: hold or reverse those edits as in step 6 and rebuild. With `--inventory` it puts each
+   introduced problem down to the stage whose change wrote its passage, counted by stage and kind
+   (`introduced_by_stage`); name the largest group in the run's retro, since the check that would have caught it
+   belongs in that stage's own pass. Reversing an applied correction that a
    confirmed finding asked for would bring the error back: keep it, fix a slip it left (a tense, a missing
    abbreviation) with a recorded routine edit, and list what remains for the authors with the end-of-run
    items. Nothing here goes to the authors as a question.

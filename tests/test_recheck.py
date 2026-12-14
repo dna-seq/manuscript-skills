@@ -228,3 +228,15 @@ def test_a_correction_appended_as_clauses_counts_as_harder_to_read(tmp_path: Pat
     after.write_text(split, encoding="utf-8")
     CliRunner().invoke(recheck.app, ["numbers", "--original", str(before), "--proposed", str(after), "--json", str(out)])
     assert json.loads(out.read_text())["reading"]["introduced"] == []
+
+
+def test_each_introduced_problem_is_put_down_to_the_stage_whose_change_wrote_it(run: Path) -> None:
+    answer = _answer(run, new_problems=[{"origin": "introduced", "section": "Abstract", "quote": FIXED,
+                                         "problem": "The new wording names no group."}])
+    result = _check(run, answer, "--inventory", str(run / "findings.json"))
+    assert result.exit_code == 3, result.output
+    written = json.loads((run / "recheck.json").read_text(encoding="utf-8"))
+    assert written["introduced_by"] == [{"kind": "reader: introduced", "stage": "peer-review", "change": "PR-C1"}]
+    assert written["introduced_by_stage"] == [{"stage": "peer-review", "kind": "reader: introduced", "count": 1}]
+    assert "peer-review reader: introduced 1" in result.output
+    assert recheck.introduced_by([("x", "words nobody wrote here at all")], [])[0][0]["stage"] == "unattributed"
