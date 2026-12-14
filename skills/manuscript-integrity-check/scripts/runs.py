@@ -1435,6 +1435,46 @@ def _what_ran(argv: list[str]) -> str:
         else (script or Path(argv[0]).name if argv else '?')
 
 
+EFFORT = Path(__file__).resolve().parents[2] / 'manuscript-journal-select' / 'scripts' / 'effort.py'
+
+
+def counted(path: Path) -> list[dict[str, Any]]:
+    """Every length of a manuscript a stage may quote, each with its rule: the file as `wc -w` counts it, the running
+    text as this run's length line counts it, and the body, abstract, captions and tables as a journal's limits count
+    them (manuscript-journal-select's effort.py)."""
+    text = path.read_text(encoding='utf-8')
+    rows = [{'count': 'file', 'words': len(text.split()), 'rule': 'every whitespace-separated token of the file, markup '
+             'and references included, as wc -w counts it'},
+            {'count': 'running_text', 'words': manuscript_words(path), 'rule': WORDS_RULE + ' (the run\'s length line)'}]
+    if 'runs_effort' not in sys.modules:
+        spec = importlib.util.spec_from_file_location('runs_effort', EFFORT)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        sys.modules['runs_effort'] = module
+        spec.loader.exec_module(module)
+    m = sys.modules['runs_effort'].measure(path)
+    editor = 'as a journal\'s word limit counts it, printed words only (link targets and markup left out)'
+    rows += [{'count': 'body', 'words': m['body_words'], 'rule': 'the sections from the Introduction to the Conclusion, '
+              'without the title, abstract, captions, tables or back matter, ' + editor},
+             {'count': 'abstract', 'words': m['abstract_words'], 'rule': 'the Abstract, ' + editor},
+             {'count': 'captions', 'words': m['caption_words'], 'rule': 'figure and table captions in the body, ' + editor},
+             {'count': 'tables', 'words': m['table_words'], 'rule': 'the cells of the body\'s tables, ' + editor}]
+    return rows
+
+
+@app.command()
+def words(paper: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+          as_json: Annotated[bool, typer.Option('--json')] = False) -> None:
+    """A manuscript's lengths, one per counting rule, side by side: the one counter every stage quotes from, so that
+    two reports of one file's length name the same rule or say which each used."""
+    rows = counted(paper)
+    if as_json:
+        typer.echo(json.dumps({'file': paper.name, 'counts': rows}, indent=2, ensure_ascii=False))
+        return
+    typer.echo('\n'.join([f'Lengths of {paper.name}, by rule:'] + [
+        f"- {r['count']}: {'unknown' if r['words'] is None else format(r['words'], ',')} words ({r['rule']})" for r in rows]))
+
+
 @app.command()
 def times(run: Path, as_json: Annotated[bool, typer.Option('--json')] = False) -> None:
     """Where a run's time went: each stage's span, and the commands run through `exec`, totalled by step (script and

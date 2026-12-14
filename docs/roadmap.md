@@ -52,5 +52,5 @@ machine paths (51d711b), R28 (8ce0eff), R15 (68f973e), R10 (c9bf326), R30 (bb8ec
 labels (fb4d796; one shared counter is left), R7 (7e2800b), R6 (c0cca4b), R20 (90037c5), R9 (9b41461), R21 (02bbcd8), R8 (40eb4a8); released in 0.93.0. Since: R16's rest (2d6ab42 run-folder .gitignore,
 c5b5fd0 capped download of a source's file link), R17 (e315fda), R23 (21178be), R22 (835973f), the measurements R25 and R27 asked for first (de45b4c recheck.py's introduced problems by stage
 and kind, d5d2a5d runs.py times). Left: what those measurements show on the next whole run (a check added to the
-stage whose edits introduce most, an incremental rebuild if rebuilds dominate; joined with RM14 R12), and R29's
-shared word counter.
+stage whose edits introduce most, an incremental rebuild if rebuilds dominate; joined with RM14 R12). R29's
+shared counter is on main (`runs.py words`).

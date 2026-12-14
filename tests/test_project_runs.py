@@ -751,3 +751,20 @@ def test_times_says_where_a_runs_time_went_by_stage_and_by_step(manuscript: Path
     assert 'over 2 run(s)' in runner.invoke(runs.app, ['times', str(run)]).output
     assert runs._what_ran(['uv', 'run', '--script', 'scripts/revise.py', 'a.md']) == 'revise.py'
     assert runs._what_ran(['uv', 'run', '--script', '../x/collect.py', 'letters', 'R']) == 'collect.py letters'
+
+
+def test_words_gives_every_length_with_its_rule(tmp_path: Path) -> None:
+    """One counter for every stage: the file, the running text and the editor's counts, each naming its rule."""
+    paper = tmp_path / "paper.md"
+    paper.write_text("# A title here\n\n## Abstract\n\nFive words in the abstract.\n\n## Introduction\n\n"
+                     "Some [linked](https://example.org/a) words in the body.\n\n**Figure 1.** A caption.\n\n"
+                     "## References\n\n1. Doe J. A paper. 2020.\n", encoding="utf-8")
+    result = runner.invoke(runs.app, ['words', str(paper), '--json'])
+    assert result.exit_code == 0, result.output
+    got = {r['count']: r for r in json.loads(result.output)['counts']}
+    assert set(got) == {'file', 'running_text', 'body', 'abstract', 'captions', 'tables'}
+    assert got['file']['words'] == len(paper.read_text().split())
+    assert got['abstract']['words'] == 5 and got['body']['words'] == 6
+    assert got['running_text']['words'] < got['file']['words'] and all(r['rule'] for r in got.values())
+    shown = runner.invoke(runs.app, ['words', str(paper)]).output
+    assert shown.startswith('Lengths of paper.md, by rule:') and 'wc -w' in shown
