@@ -598,6 +598,15 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   its printed width (a raster never enlarged), `caption.md`, `drawn_by` with `--code`, a redrawn draft beside it with
   `--proposed`; a table as CSV; `README.md` opens with what to fix before sending. The figures skill's step 5 says how
   a figure is remade by the code that names it. Tests: `tests/test_argmap.py`, `tests/test_figures.py`.
+- **The manuscript card and one word counter (0.96.0).** `runs.py handover` writes `<stem>.card.json` beside the
+  manuscript (schema_version 1: the manuscript, title, the latest co-author round's `google_doc`, the run, the plugin
+  version, the handed-over dashboard and corrected version, `counts` and each open problem), which fancy-desk's page
+  of every project's manuscripts reads without the run folder being committed; `rounds.py record` and `push` refresh
+  its Doc link (`project.py doc_in_rounds`). Fields: `manuscript-dashboard/references/data-contract.md`, "The
+  manuscript card". `runs.py words PAPER` gives every length of a manuscript with its rule (the file as `wc -w`, the
+  running text as the run's length line, the body, abstract, captions and tables as a journal's limit counts them);
+  project-workflow.md says reports quote it and name the rule. Tests: `tests/test_project_runs.py`,
+  `tests/test_coauthors.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
