@@ -825,6 +825,36 @@ def find_figures(paper: Path, part: str = "main", folders: list[Path] | None = N
     return source, figures
 
 
+READABLE = {".md", ".markdown", ".qmd", ".rmd", ".tex"}
+REFERENCE_LISTS = {".bib", ".ris", ".enl", ".nbib"}
+
+
+def run_inputs(run: Path, paper: Path, given: list[Path]) -> tuple[list[Path], list[dict]]:
+    """The run's other inputs beside the paper and the supplements given: Markdown and LaTeX ones to read as
+    supplements, and the rest (spreadsheets, PDFs, Word files) to list as files the inventory cannot read.
+    Reference lists are no supplement. Each is read where the project keeps it, else from the run's copy."""
+    record = run / "run.json"
+    if not record.is_file():
+        raise typer.BadParameter(f"{run} holds no run.json: give the run folder runs.py start made.")
+    data = json.loads(record.read_text(encoding="utf-8"))
+    taken = {paper.resolve(), *(g.resolve() for g in given)}
+    taken_names = {paper.name, *(g.name for g in given)}
+    read, other = [], []
+    for source in data.get("inputs") or []:
+        original = Path(str(source.get("original") or ""))
+        path = original if original.is_file() else run / str(source.get("snapshot") or "")
+        if not path.is_file() or path.resolve() in taken or original.name in taken_names:
+            continue
+        suffix = original.suffix.lower()
+        if suffix in REFERENCE_LISTS:
+            continue
+        if suffix in READABLE:
+            read.append(path)
+        else:
+            other.append({"path": original.as_posix(), "format": suffix or "no extension"})
+    return read, other
+
+
 @app.command()
 def inventory(
     paper: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="The manuscript, Markdown or LaTeX")],
@@ -842,10 +872,16 @@ def inventory(
     max_rows: Annotated[int, typer.Option(help="Rows above which a main-text table is noted as long")] = 30,
     figures_dir: Annotated[list[Path] | None, typer.Option("--figures-dir", exists=True, file_okay=False,
                                                            help="A folder of figure images the text does not link, named by number (figure-3.png); repeatable. Default: beside the manuscript and its figures/ folder")] = None,
+    run: Annotated[Path | None, typer.Option("--run", exists=True, file_okay=False,
+                                             help="The run folder: every other Markdown or LaTeX input of the run is read as a supplement, and its other files (spreadsheets, PDFs) are listed as not read")] = None,
 ) -> None:
     """Find every figure and table in the paper and its supplement, render each figure as printed, measure it,
     measure each table, and list their citations."""
     refuse_existing(output_dir / "figures.json")
+    supplement, unread = list(supplement or []), []
+    if run is not None:
+        more, unread = run_inputs(run, paper, supplement)
+        supplement += more
     sources, items = [], []
     for path, part in [(paper, "main"), *((p, "supplement") for p in supplement or [])]:
         source, found = find_figures(path, part, figures_dir)
@@ -895,10 +931,14 @@ def inventory(
                              | ({"column": (folder / "column.png").relative_to(output_dir).as_posix()} if (folder / "column.png").is_file() else {}))
         records.append(record | {"printed_mm": width_mm, "files": files,
                                  "printed_width": "page (supplement)" if supp else "page (figure*)" if item.wide else "column"})
+    for other in unread:
+        notes.append({"check": "file", "figure": None,
+                      "note": f"{other['path']} is one of the run's supplementary files, a {other['format']} file this "
+                              "inventory does not read: open it and review its figures and tables by hand."})
     for leftover in output_dir.glob("*.from-eps.pdf"):
         leftover.unlink()
-    document = {"paper": str(paper), "supplements": [str(p) for p in supplement or []], "settings": settings,
-                "items": records, "findings": notes}
+    document = {"paper": str(paper), "supplements": [str(p) for p in supplement], "not_read": unread,
+                "settings": settings, "items": records, "findings": notes}
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "figures.json").write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output_dir / "figures.md").write_text(markdown(document), encoding="utf-8")
@@ -946,8 +986,10 @@ def markdown(document: dict) -> str:
             lines.append(f"- Cited {len(main_cites)} times in the main text" + (f", first in {main_cites[0]['section']} ({main_cites[0]['where']})" if main_cites else "")
                          + (f"; {len(body) - len(main_cites)} times in the supplement" if len(body) > len(main_cites) else ""))
             lines += [f"- Note: {n['note']}" for n in document["findings"] if n["figure"] == r["id"]] + [""]
-    if other := [n for n in document["findings"] if n["figure"] not in {r["id"] for r in document["items"]}]:
+    if other := [n for n in document["findings"] if n["figure"] is not None and n["figure"] not in {r["id"] for r in document["items"]}]:
         lines += ["## Citations of items that do not exist", ""] + [f"- {n['note']}" for n in other] + [""]
+    if unread := [n for n in document["findings"] if n["figure"] is None]:
+        lines += ["## Supplementary files not read", ""] + [f"- {n['note']}" for n in unread] + [""]
     return "\n".join(lines)
 
 

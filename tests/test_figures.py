@@ -351,6 +351,30 @@ def test_the_supplement_is_read_numbered_s_and_held_to_looser_minimums(tmp_path:
     assert "## Supplement" in (tmp_path / "out" / "figures.md").read_text()
 
 
+def test_the_runs_other_supplementary_files_are_read_or_listed(tmp_path: Path) -> None:
+    (tmp_path / "paper.md").write_text(TABLES)
+    (tmp_path / "supplement.md").write_text(SUPPLEMENT)
+    (tmp_path / "data.xlsx").write_bytes(b"PK")
+    (tmp_path / "refs.bib").write_text("@article{a, title={A}}")
+    png(tmp_path / "low.png", width=1500, height=900)
+    run = tmp_path / "RUN"
+    run.mkdir()
+    inputs = [{"original": (tmp_path / name).as_posix(), "snapshot": f"inputs/0{i}-{name}"}
+              for i, name in enumerate(("paper.md", "supplement.md", "data.xlsx", "refs.bib"), 1)]
+    (run / "run.json").write_text(json.dumps({"inputs": inputs}))
+    result = runner.invoke(figures.app, ["inventory", str(tmp_path / "paper.md"), "--run", str(run),
+                                         "--output-dir", str(tmp_path / "out")])
+    assert result.exit_code == 0, result.output
+    document = json.loads((tmp_path / "out" / "figures.json").read_text())
+    assert {r["id"] for r in document["items"] if r["part"] == "supplement"} == {"Table S1", "Figure S1"}
+    assert document["not_read"] == [{"path": (tmp_path / "data.xlsx").as_posix(), "format": ".xlsx"}]  # no .bib
+    page = (tmp_path / "out" / "figures.md").read_text()
+    assert "## Supplementary files not read" in page and "data.xlsx is one of the run's supplementary files" in page
+    again = runner.invoke(figures.app, ["inventory", str(tmp_path / "paper.md"), "--supplement", str(tmp_path / "supplement.md"),
+                                        "--run", str(run), "--output-dir", str(tmp_path / "out2")])
+    assert again.exit_code == 0 and len(json.loads((tmp_path / "out2" / "figures.json").read_text())["supplements"]) == 1
+
+
 def test_a_figure_supplement_is_an_item_of_its_own_and_its_citations_are_its_own(tmp_path: Path) -> None:
     """"Figure 3—figure supplement 1" is never Figure 3: not its caption, not its image, not a citation of it."""
     assert figures.caption_number("**Figure 3—figure supplement 1.** Two views.") == "3—figure supplement 1"

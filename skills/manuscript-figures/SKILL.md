@@ -53,11 +53,13 @@ millimetres: a 3,000-pixel plot looks sharp on screen while its labels print at 
 skill directory:
 
 ```bash
-uv run --script scripts/figures.py inventory PAPER.md --supplement SUPPLEMENT.md --output-dir RUN/manuscript-figures/figures \
+uv run --script scripts/figures.py inventory PAPER.md --run RUN --output-dir RUN/manuscript-figures/figures \
   --column-mm 85 --page-mm 178 --min-pt 6 --min-dpi 300
 ```
 
-It reads Markdown or LaTeX (following `\input`), the paper and each `--supplement` file, and finds every
+It reads Markdown or LaTeX (following `\input`), the paper and each `--supplement` file; with `--run`, every
+other Markdown or LaTeX input of the run too, and it lists the run's other supplementary files (a spreadsheet, a
+PDF) as not read, to review by hand. It finds every
 figure (its files, caption and label) and every table (a pipe table or a `table` environment, with its
 caption). For each figure it writes `sheet.png` (the printed size in colour, greyscale and two simulated
 red-green colour blindnesses) and `view.png` (300 dpi, for details), and measures text size and line
