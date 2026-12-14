@@ -444,15 +444,51 @@ def of_a_cited_work(text: str, at: int) -> bool:
     return closed >= 0 and CITED_WORK.search(text[opened + 1:closed]) is not None
 
 
-def citation_problems(items: list[Figure], cites: list[dict]) -> list[dict]:
+SECTION_POINTER = re.compile(r"\bSupplementary\s+(?P<kind>Section|Note|Text|Methods|Information|Results|Discussion)s?"
+                             r"(?:\s+(?P<num>S?\d+))?|\bSection\s+(?P<snum>S\d+)", re.I)
+SECTION_HEADING = {"markdown": re.compile(r"^(?P<level>#{1,6})\s+(?P<title>.+?)\s*#*\s*$", re.M),
+           "latex": re.compile(r"\\(?P<level>(?:sub)*section)\*?\{(?P<title>[^}]*)\}")}
+
+
+def pointed_items(sources: list[tuple["Source", str]], items: list[Figure]) -> set[str]:
+    """Supplementary items inside a section of the supplement that the main text points to ("Supplementary Section
+    S3", "Supplementary Note 2", "the Supplementary Methods"): a reader sent to the section finds them there."""
+    main = " ".join(source.text for source, part in sources if part == "main")
+    wanted = []
+    for m in SECTION_POINTER.finditer(main):
+        number = (m["num"] or m["snum"] or "").upper()
+        wanted.append((number.removeprefix("S"), "" if number else m["kind"].lower()))
+    pointed: set[str] = set()
+    for source, part in sources:
+        if part != "supplement" or not wanted:
+            continue
+        heads = [(h.start(), len(h["level"]) if source.kind == "markdown" else h["level"].count("sub") + 1, h["title"])
+                 for h in SECTION_HEADING["markdown" if source.kind == "markdown" else "latex"].finditer(source.text)]
+        for n, (start, level, title) in enumerate(heads):
+            words = title.lower()
+            hit = any((num and re.search(rf"(?:^|\b(?:section|note|text)\s+)s?{num}\b", words))
+                      or (word and word in words) for num, word in wanted)
+            if not hit:
+                continue
+            end = next((s for s, lv, _ in heads[n + 1:] if lv <= level), len(source.text))
+            pointed |= {f.id for f in items if f.part == "supplement" and f.source == source.path.name
+                        and start <= f.start < end}
+    return pointed
+
+
+def citation_problems(items: list[Figure], cites: list[dict], pointed: set[str] | None = None) -> list[dict]:
     """Items never cited, cited only in another caption, a main-text item first cited out of order, a
-    supplementary item the main text never points to, or an item cited but absent."""
+    supplementary item the main text never points to (to it, or to the supplement's section that holds it), or an
+    item cited but absent."""
+    pointed = pointed or set()
     body = [c for c in cites if c["exists"] and not c["in_caption_of"]]
     first: dict[str, dict] = {}
     for c in body:
         first.setdefault(c["id"], c)
     notes = []
     for item in items:
+        if item.id in pointed and (item.id not in first or first[item.id]["part"] != "main"):
+            continue  # the main text sends the reader to the section that holds it
         if item.id not in first:
             captions = sorted({c["in_caption_of"] for c in cites if c["id"] == item.id and c["in_caption_of"]})
             notes.append({"check": "citation", "figure": item.id, "note": f"{item.id} is cited only in the caption of {', '.join(captions)}, never in the text."
@@ -819,7 +855,7 @@ def inventory(
                 "supplement_min_pt": supplement_min_pt, "supplement_min_dpi": supplement_min_dpi, "table_pt": table_pt, "max_rows": max_rows}
     looser = settings | {"min_pt": supplement_min_pt, "min_dpi": supplement_min_dpi}
     cites = sorted((c for source, part in sources for c in citations(source, items, part)), key=lambda c: (c["part"] != "main", c["offset"]))
-    records, notes = [], citation_problems(items, cites)
+    records, notes = [], citation_problems(items, cites, pointed_items(sources, items))
     by_name = {source.path.name: source for source, _ in sources}
     for item in items:
         source = by_name[item.source]

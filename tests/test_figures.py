@@ -456,3 +456,18 @@ def test_figures_kept_beside_the_text_are_found_by_their_number(tmp_path: Path) 
     assert runner.invoke(figures.app, ["inventory", str(paper), "--output-dir", str(out)]).exit_code == 0
     assert any("Figure 1 is not linked from the manuscript; its image was read from figures/Figure_1.png" in n
                for n in notes_of(out))
+
+
+def test_a_main_text_pointer_to_a_supplementary_section_cites_the_tables_in_it(tmp_path: Path) -> None:
+    paper = tmp_path / "paper.md"
+    paper.write_text("# Paper\n\n## Results\n\nThe benchmarks are in Supplementary Note 2.\n", encoding="utf-8")
+    supplement = tmp_path / "supplement.md"
+    supplement.write_text("# Supplement\n\n## Supplementary Note 1. Data\n\nTable S1. Samples.\n\n| a | b |\n|---|---|\n"
+                          "| 1 | 2 |\n\n## Supplementary Note 2. Benchmarks\n\nTable S2. Times.\n\n| a | b |\n|---|---|\n"
+                          "| 1 | 2 |\n", encoding="utf-8")
+    out = tmp_path / "out"
+    result = runner.invoke(figures.app, ["inventory", str(paper), "--supplement", str(supplement), "--output-dir", str(out)])
+    assert result.exit_code == 0, result.output
+    notes = notes_of(out)
+    assert not any(n.startswith("Table S2") for n in notes)  # the reader is sent to Note 2, which holds it
+    assert any(n.startswith("Table S1") for n in notes)  # Note 1 is pointed to by nothing
