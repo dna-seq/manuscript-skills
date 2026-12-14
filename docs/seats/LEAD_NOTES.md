@@ -206,3 +206,8 @@ file, and the kit's role `classes/lead/LEAD.md`.
   and a run on a real paper waits for Anton's word: ask when the next writer's improve run is due, and read its
   recheck.json introduced_by_stage and runs.py times.
 - 2026-12-14: 0.94.0 released (ab88571, IBIMA pin read back), writers told. RM15 left: R25/R27 fixes after a run's numbers, R29's shared counter.
+- 2026-12-14: on main after 0.94.0, unreleased: 8ab9fae (figures.py: a main-text pointer to a supplementary section
+  cites its items; RM14 R17's section pointer) and 469cbb2 (argument map: word ids, check refuses codes like C12,
+  every reader-facing text names a node by kind, section and words; Anton's ask via fancy-desk, answered in
+  #agent-chat>argument map ids). Next release carries both; add the AGENTS.md entry then. Unattended next: RM14
+  R17's rest (the run's other supplementary files in the inventory), R11.
