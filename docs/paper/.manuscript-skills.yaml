@@ -13,7 +13,7 @@ coauthors:
     - draft.md=manuscript-skills paper (v{round})
   round_folder: v{round}
   rounds:
-    v0.1:
+    '0.1':
       base: 9e57d43
       released: '2026-12-14'
       docs:
