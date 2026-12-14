@@ -1381,3 +1381,19 @@ def test_replies_say_why_a_comment_gets_none(rounds: Path, capsys) -> None:
     assert plan["requests"] == []
     assert {i["id"]: i["status"] for i in plan["items"]} == {
         ann["id"]: "no why in the ledger: nothing to say", "C99": "its thread is not in this Doc"}
+
+
+def test_recording_a_rounds_doc_refreshes_the_manuscript_card(rounds: Path) -> None:
+    """A card a run handed over beside the manuscript takes the new round's Doc, so a page listing the manuscripts
+    links the Doc the co-authors comment on now."""
+    folder = rounds / "v0.5"
+    configure(folder, "--drive", "connector")
+    card = folder / "paper.card.json"
+    card.write_text(json.dumps({"schema_version": 1, "manuscript": "paper.md", "google_doc": None}), encoding="utf-8")
+    link = "https://docs.google.com/document/d/abc/edit"
+    done = rounds_cli("record", "0.5", "--doc", f"paper.md={link}", "--project", folder)
+    assert done.returncode == 0, done.stderr
+    assert json.loads(card.read_text())["google_doc"] == {"round": "0.5", "url": link}
+    assert json.loads(done.stdout)["cards"] == ["paper.card.json"]
+    again = rounds_cli("record", "0.5", "--doc", f"paper.md={link}", "--project", folder)
+    assert "cards" not in json.loads(again.stdout)  # nothing changed

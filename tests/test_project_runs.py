@@ -768,3 +768,35 @@ def test_words_gives_every_length_with_its_rule(tmp_path: Path) -> None:
     assert got['running_text']['words'] < got['file']['words'] and all(r['rule'] for r in got.values())
     shown = runner.invoke(runs.app, ['words', str(paper)]).output
     assert shown.startswith('Lengths of paper.md, by rule:') and 'wc -w' in shown
+
+
+def test_handover_writes_the_manuscripts_card_beside_it(manuscript: Path) -> None:
+    """A page that lists every project's manuscript reads one small file beside each: the draft, its latest Google
+    Doc, the run, and the open findings, so no run folder needs to be committed."""
+    import yaml
+
+    run = _finished_run(manuscript)
+    settings = manuscript.parent / '.manuscript-skills.yaml'
+    data = yaml.safe_load(settings.read_text())
+    data['coauthors'] = {'drive': 'connector', 'folder_id': 'FOLDER', 'round_folder': 'v{round}',
+                         'rounds': {'v0.9': {'docs': {'paper.md': 'https://docs.google.com/document/d/OLD/edit'}},
+                                    'v0.10': {'docs': {'paper.md': 'https://docs.google.com/document/d/NEW/edit'}}}}
+    settings.write_text(yaml.safe_dump(data))
+    finding = {'category': 'Claims', 'section': 'Abstract', 'summary': 'A claim without support.', 'severity': 'major',
+               'assessment': 'confirmed', 'resolution': 'open', 'decision': True}
+    (run / 'manuscript-dashboard/findings.json').write_text(json.dumps({
+        'schema_version': 2, 'title': 'Paper One', 'run_id': 'R1',
+        'findings': [finding | {'id': 'P1'}, finding | {'id': 'P2', 'assessment': 'dismissed'},
+                     finding | {'id': 'P3', 'severity': 'minor', 'decision': False, 'resolution': 'addressed'}],
+        'decisions': [{'id': 'D1'}, {'id': 'D2'}],
+        'todo': {'marks': [{'run_id': 'R1', 'id': 'D2', 'mark': 'approved'}, {'run_id': 'R0', 'id': 'D1', 'mark': 'approved'}]}}))
+    result = runner.invoke(runs.app, ['handover', str(run)])
+    assert result.exit_code == 0, result.output
+    got = json.loads((manuscript.parent / 'paper.card.json').read_text())
+    assert got['schema_version'] == 1 and got['manuscript'] == 'paper.md' and got['title'] == 'Paper One'
+    assert got['google_doc'] == {'round': 'v0.10', 'url': 'https://docs.google.com/document/d/NEW/edit'}
+    assert got['run'] == run.relative_to(manuscript.parent).as_posix() and got['dashboard'] == 'paper.dashboard.html'
+    assert got['counts'] == {'open': 1, 'by_severity': {'major': 1}, 'by_category': {'Claims': 1}, 'decisions_open': 2}
+    assert got['findings'] == [{'id': 'P1', 'category': 'Claims', 'section': 'Abstract', 'severity': 'major',
+                                'summary': 'A claim without support.', 'decision': True}]
+    assert str(manuscript.parent / 'paper.card.json') in result.output

@@ -79,6 +79,7 @@ import tempfile
 import time
 import zipfile
 from datetime import datetime, timezone
+from collections import Counter
 from fnmatch import fnmatch
 from enum import Enum
 from functools import wraps
@@ -1728,6 +1729,51 @@ def same(path: Path, sha: str) -> bool:
         return False
 
 
+CARD_SCHEMA = 1
+
+
+def latest_doc(folder: Path, manuscript: str) -> dict[str, str] | None:
+    """The Google Doc of the latest co-author round recorded in the nearest project file above the manuscript:
+    the Doc recorded under the manuscript's name, else the round's only Doc."""
+    for place in (folder, *folder.parents):
+        settings = place / projects.CONFIG
+        if settings.is_file():
+            try:
+                block = projects.read(settings).get('coauthors') or {}
+            except projects.ProjectError:
+                return None
+            return projects.doc_in_rounds(block, manuscript)
+    return None
+
+
+def card(run: Path, data: dict[str, Any], folder: Path, name: str, handed: list[Path]) -> dict[str, Any]:
+    """The manuscript's card: one small file beside it that a page listing every project's manuscript reads (the
+    draft, its Google Doc, the latest run and its open findings), so no run folder needs to be committed."""
+    manuscript = next((Path(s['original']).name for s in data.get('inputs', [])), f'{name}.md')
+    inventory = latest(run, INVENTORY)
+    found = json.loads(inventory.read_text(encoding='utf-8')) if inventory else {}
+    open_ = [f for f in found.get('findings', []) if f.get('assessment') != 'dismissed' and f.get('resolution', 'open') == 'open']
+    by = lambda key: dict(sorted(Counter(str(f.get(key) or 'unknown') for f in open_).items()))  # noqa: E731
+    named = {p.name for p in handed}
+    pick = lambda label: next((n for n in sorted(named) if n.startswith(f'{name}{label}')), None)  # noqa: E731
+    marks = {m.get('id') for m in ((found.get('todo') or {}).get('marks') or []) if m.get('run_id') == found.get('run_id')}
+    try:
+        where = Path(os.path.relpath(run, folder)).as_posix()
+    except ValueError:  # another drive on Windows
+        where = run.as_posix()
+    return {'schema_version': CARD_SCHEMA, 'kind': 'manuscript-skills card', 'manuscript': manuscript,
+            'title': found.get('title') or data.get('title') or manuscript,
+            'google_doc': latest_doc(folder, manuscript), 'run': where,
+            'plugin': (data.get('plugin') or {}).get('version'), 'updated_at': now(),
+            'dashboard': pick('.dashboard'), 'corrected': pick('.proposed'),
+            'counts': {'open': len(open_), 'by_severity': by('severity'), 'by_category': by('category'),
+                       'decisions_open': sum(1 for d in found.get('decisions', []) if d.get('id') not in marks)
+                       + sum(1 for f in open_ if f.get('decision') and f.get('id') not in marks)},
+            'findings': [{'id': f.get('id'), 'category': f.get('category'), 'section': f.get('section'),
+                          'severity': f.get('severity'), 'summary': f.get('summary'), 'decision': bool(f.get('decision'))}
+                         for f in open_]}
+
+
 def deliver(made: Path, folder: Path, name: str, label: str, replace: bool, stamp: str) -> tuple[Path, Path | None, bool]:
     """Copy a deliverable beside the manuscript as NAME + label + its own suffix, never over a different file the
     authors may have worked in unless replace: that file is kept, and this copy goes beside it under a dated name
@@ -1846,6 +1892,10 @@ def handover(run: Path,
         typer.echo('No dashboard, Word file or corrected version in this run to hand over; render them first, or '
                    'name a focused run\'s report with --report SKILL.', err=True)
         raise typer.Exit(1)
+    target = folder / f'{name}.card.json'  # replaced every run: a page reads it, nobody writes in it
+    write_beside(target, (json.dumps(card(run, data, folder, name, handed), indent=2, ensure_ascii=False) + '\n').encode('utf-8'),
+                 f'.{name}-')
+    handed.append(target)
     save(run, data)
     typer.echo(json.dumps({'handed_over': [p.as_posix() for p in handed], 'kept': kept}, indent=2, ensure_ascii=False))
     flags = {'docx': '--replace-docx', 'corrected': '--replace-proposed', 'corrected-supplement': '--replace-proposed'}
