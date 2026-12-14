@@ -205,3 +205,4 @@ file, and the kit's role `classes/lead/LEAD.md`.
 - 2026-12-14, night: R25/R27 measurements on main (de45b4c, d5d2a5d). Their fixes wait for a whole run's numbers,
   and a run on a real paper waits for Anton's word: ask when the next writer's improve run is due, and read its
   recheck.json introduced_by_stage and runs.py times.
+- 2026-12-14: 0.94.0 released (ab88571, IBIMA pin read back), writers told. RM15 left: R25/R27 fixes after a run's numbers, R29's shared counter.
