@@ -246,6 +246,29 @@ against the limit. Paths are relative to this stage's folder. Register the repor
 proposed drafts with `runs.py add`, each with `--name` set to that path (`--name figures/figure-3/view.png`,
 `--name proposed/figure-3.proposed.png`), and finish with `runs.py finish`.
 
+## 5. The files to submit
+
+Journals take each figure as a file of its own, and a supplementary table often as a spreadsheet. Once the
+text to submit exists (the corrected version in a whole run, else the manuscript), write them:
+
+```
+uv run --script scripts/figures.py export CORRECTED.md --into RUN/manuscript-figures/export --supplement SUPP.md --code CODE_DIR --proposed RUN/manuscript-figures/proposed --column-mm 89 --page-mm 183
+```
+
+It writes one folder per figure and table, under `main/` and `supplement/`: the figure's own files unchanged
+(the vector file is what to send where the journal takes PDF, SVG or EPS), a TIFF at its printed width (a drawn
+figure at `--dpi`, 600 by default; a raster converted at its own pixels, never enlarged), `caption.md`, and with
+`--code` the code files that name it (`drawn_by`); a table as CSV. With `--proposed`, a figure's redrawn draft
+folder is copied into its folder as `proposed/`, beside the authors' files, never in their place. `README.md`
+opens with what to fix before sending (a raster under the venue's resolution, a missing file, a table whose
+cells could not be read); `export.json` holds the same. Use the venue's widths and resolution, as in step 1.
+
+**Remaking a figure** for the export is running the code `drawn_by` names, after the changes the authors
+accepted, which needs their permission or a project instruction that allows it, as reading the code does
+(step 2): through `runs.py exec`, writing into `RUN/manuscript-figures/proposed/figure-N/`, then export again.
+A figure with no code is remade by the authors; say so in the report. Register the export folder's files with
+`runs.py add` and name `README.md` in the report.
+
 ## The panels see the figures
 
 Simulated referees and readers judge figures too, so their workspaces hold them:

@@ -495,3 +495,47 @@ def test_a_main_text_pointer_to_a_supplementary_section_cites_the_tables_in_it(t
     notes = notes_of(out)
     assert not any(n.startswith("Table S2") for n in notes)  # the reader is sent to Note 2, which holds it
     assert any(n.startswith("Table S1") for n in notes)  # Note 1 is pointed to by nothing
+
+
+def test_export_writes_one_folder_per_item_to_submit(tmp_path: Path) -> None:
+    """Each figure's own file unchanged, a TIFF at its printed width (never enlarged), its caption, the code that
+    names it and a redrawn draft beside it; each table as CSV; a raster under the venue's resolution is said."""
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page(width=300, height=150)
+    page.insert_text((20, 60), "Survival by group", fontsize=9)
+    doc.save(tmp_path / "survival_curves.pdf")
+    png(tmp_path / "low.png", width=600, height=300)
+    (tmp_path / "paper.md").write_text(
+        "# P\n\n## Results\n\nSee Figure 1, Figure 2 and Table 1.\n\n![](survival_curves.pdf)\n\n**Figure 1.** Survival.\n\n"
+        "![](low.png)\n\n**Figure 2.** A photo.\n\n**Table 1.** Counts.\n\n| Group | n |\n|---|---|\n| A | 4 |\n| B | 5 |\n",
+        encoding="utf-8")
+    code = tmp_path / "code"
+    code.mkdir()
+    (code / "plot.py").write_text("plt.savefig('survival_curves.pdf')\n")
+    (code / "other.py").write_text("print('nothing')\n")
+    proposed = tmp_path / "proposed" / "figure-1"
+    proposed.mkdir(parents=True)
+    (proposed / "plot.py").write_text("# redrawn\n")
+    out = tmp_path / "export"
+    result = runner.invoke(figures.app, ["export", str(tmp_path / "paper.md"), "--into", str(out), "--code", str(code),
+                                         "--proposed", str(tmp_path / "proposed")])
+    assert result.exit_code == 0, result.output
+    document = json.loads((out / "export.json").read_text())
+    one, two, table = document["items"]
+    assert one["folder"] == "main/figure-1" and one["drawn_by"] == [(code / "plot.py").as_posix()]
+    assert (out / "main" / "figure-1" / "figure-1.pdf").read_bytes() == (tmp_path / "survival_curves.pdf").read_bytes()
+    with Image.open(out / "main" / "figure-1" / "figure-1.tif") as image:
+        assert image.width == round(85 / 25.4 * 600) and round(image.info["dpi"][0]) == 600
+    assert one["proposed"] == ["proposed/plot.py"]
+    with Image.open(out / "main" / "figure-2" / "figure-2.tif") as image:
+        assert image.width == 600  # never enlarged
+    assert two["drawn_by"] == [] and two["files"][0]["tiff"][0]["dpi"] == 179
+    assert (out / "main" / "table-1" / "table-1.csv").read_text().splitlines() == ["Group,n", "A,4", "B,5"]
+    assert (out / "main" / "figure-2" / "caption.md").read_text().startswith("Figure 2\n\n**Figure 2.** A photo.")
+    readme = (out / "README.md").read_text()
+    assert "## Before you send them" in readme and "179 dpi printed 85 mm wide" in readme
+    assert "drawn by" in readme and "no code found that names it" in readme and "redrawn draft" in readme
+    again = runner.invoke(figures.app, ["export", str(tmp_path / "paper.md"), "--into", str(out)])
+    assert again.exit_code == 1  # an earlier export stays
