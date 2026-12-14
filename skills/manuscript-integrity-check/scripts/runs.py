@@ -1420,6 +1420,52 @@ def brief(run: Path, skill: Annotated[str, typer.Option('--skill')],
     typer.echo(out.resolve().as_posix())
 
 
+def _seconds(start: Any, end: Any) -> float | None:
+    try:
+        return (datetime.fromisoformat(str(end)) - datetime.fromisoformat(str(start))).total_seconds()
+    except (TypeError, ValueError):
+        return None
+
+
+def _what_ran(argv: list[str]) -> str:
+    """A command as its step: the script it ran (revise.py, collect.py), else the program."""
+    script = next((Path(a).name for a in argv if a.endswith('.py')), None)
+    sub = argv[argv.index(next(a for a in argv if a.endswith('.py'))) + 1] if script else ''
+    return f"{script} {sub}".strip() if sub and not sub.startswith('-') and '/' not in sub and '.' not in sub \
+        else (script or Path(argv[0]).name if argv else '?')
+
+
+@app.command()
+def times(run: Path, as_json: Annotated[bool, typer.Option('--json')] = False) -> None:
+    """Where a run's time went: each stage's span, and the commands run through `exec`, totalled by step (script and
+    subcommand) with how many times each ran, so a rebuild's cost is read from the record, not guessed."""
+    data = read(run)
+    stages, steps = [], {}
+    for name, entry in data['skills'].items():
+        span = _seconds(entry.get('started_at'), entry.get('finished_at'))
+        stages.append({'stage': name, 'seconds': span, 'status': entry.get('status')})
+        for stage, record in (entry.get('stages') or {}).items():
+            stages.append({'stage': f"{name} / {stage}", 'seconds': _seconds(record.get('started_at'),
+                                                                              record.get('finished_at')),
+                           'status': record.get('status')})
+        for command in entry.get('commands', []):
+            took = _seconds(command.get('recorded_at'), command.get('finished_at'))
+            step = steps.setdefault(_what_ran(command.get('argv') or []), {'runs': 0, 'seconds': 0.0, 'failed': 0})
+            step['runs'] += 1
+            step['seconds'] += took or 0.0
+            step['failed'] += bool(command.get('exit_code'))
+    ranked = sorted(({'step': k, **v} for k, v in steps.items()), key=lambda r: -r['seconds'])
+    if as_json:
+        typer.echo(json.dumps({'stages': stages, 'steps': ranked}, indent=2, ensure_ascii=False))
+        return
+    minutes = lambda x: 'open' if x is None else f"{x / 60:.1f} min"  # noqa: E731
+    lines = ['Stages (start to finish):'] + [f"- {s['stage']}: {minutes(s['seconds'])} ({s['status']})" for s in stages]
+    lines += ['', 'Commands run through exec, by step, longest first:']
+    lines += [f"- {r['step']}: {minutes(r['seconds'])} over {r['runs']} run(s)"
+              + (f", {r['failed']} failed" if r['failed'] else '') for r in ranked] or ['- none']
+    typer.echo('\n'.join(lines))
+
+
 @app.command()
 @serialized
 def shown(run: Path, skill: Annotated[str, typer.Option('--skill')],

@@ -734,3 +734,20 @@ def test_a_panel_stage_is_briefed_one_phase_at_a_time_from_its_plan(manuscript: 
     text = brief.read_text(encoding='utf-8')
     assert '### This phase: 2 of 3' in text and 'workspaces.py defender' in text and 'Return:' in text
     assert runner.invoke(runs.app, [*base, '--phase', '4']).exit_code != 0
+
+
+def test_times_says_where_a_runs_time_went_by_stage_and_by_step(manuscript: Path) -> None:
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    for _ in range(2):
+        done = runner.invoke(runs.app, ['exec', str(run), '--skill', 'manuscript-prose-edit', '--', sys.executable,
+                                        '-c', 'pass'])
+        assert done.exit_code == 0, done.output
+    result = runner.invoke(runs.app, ['times', str(run), '--json'])
+    assert result.exit_code == 0, result.output
+    got = json.loads(result.output)
+    assert got['stages'][0]['stage'] == 'manuscript-prose-edit'
+    assert got['steps'][0]['runs'] == 2 and got['steps'][0]['failed'] == 0
+    assert 'over 2 run(s)' in runner.invoke(runs.app, ['times', str(run)]).output
+    assert runs._what_ran(['uv', 'run', '--script', 'scripts/revise.py', 'a.md']) == 'revise.py'
+    assert runs._what_ran(['uv', 'run', '--script', '../x/collect.py', 'letters', 'R']) == 'collect.py letters'
