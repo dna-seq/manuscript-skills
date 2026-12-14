@@ -211,3 +211,7 @@ file, and the kit's role `classes/lead/LEAD.md`.
   every reader-facing text names a node by kind, section and words; Anton's ask via fancy-desk, answered in
   #agent-chat>argument map ids). Next release carries both; add the AGENTS.md entry then. Unattended next: RM14
   R17's rest (the run's other supplementary files in the inventory), R11.
+- 2026-12-14, later: also unreleased, 33bbe29 (`figures.py inventory --run`, RM14 R17's rest) and R11's
+  `figures.py export` (one folder per figure and table to submit: originals, TIFF at printed width, caption,
+  `drawn_by` code, redrawn draft beside; tables as CSV; figures SKILL step 5, remaking by the code it names).
+  RM14 left: R12 only, after a real run's numbers. The next release carries all four.

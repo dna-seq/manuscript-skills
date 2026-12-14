@@ -27,8 +27,9 @@ notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fab
 
 The run's retro (21 defects) and one found after it. Released in 0.91.0: R1 to R8, R10, R13, R15, the ledger check
 after the last edit, and the texts for R9 and R21. Since on main (2026-12-13): R14 (1bf3451), R20 (34ea2fd), R19
-(487f904), R16 (f8a7479), R17 in part (f4e8112), R18 (10c9c50, e7e813a, 34dc47c), R9 (02bbcd8, runs.py brief), R17's section pointer (8ab9fae), R17's rest (33bbe29, `figures.py inventory --run`). Left: R12 (six
-rebuilds of the corrected version, each verified again) and R11's figure remake and handover export.
+(487f904), R16 (f8a7479), R17 in part (f4e8112), R18 (10c9c50, e7e813a, 34dc47c), R9 (02bbcd8, runs.py brief), R17's section pointer (8ab9fae), R17's rest (33bbe29, `figures.py inventory --run`), R11 (`figures.py export`: the files to submit, and
+remaking a figure by the code that names it). Left: R12 (six rebuilds of the corrected version, each verified
+again), joined with RM15's R25/R27: it waits on a whole run's numbers.
 
 ## RM15 — a second whole improve run's defects (a 29,000-word paper, plugins 0.82.0 and 0.90.0)
 
