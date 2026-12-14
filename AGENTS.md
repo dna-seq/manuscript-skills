@@ -587,6 +587,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   puts each introduced problem down to the stage whose change wrote it (`introduced_by_stage`), and `runs.py times
   RUN` totals a run's time by stage and by step. Tests: `tests/test_reference_check.py`, `tests/test_project_runs.py`,
   `tests/test_sections.py`, `tests/test_recheck.py`.
+- **Argument maps in words, and the figures to submit (0.95.0, RM14).** `argmap.py check` refuses a node id that is
+  a code of letters and a number (`CODE_ID`: C12, E_3) and asks for words joined by hyphens
+  (`male-lifespan-fourfold`); every reader-facing text names a node by its kind, section and quoted words
+  (`named()`), and the dashboard's Argument map tab and the Mermaid graph show words, never ids (Anton: readers do
+  not remember tens of letter-and-number names). `figures.py`: a main-text pointer to a supplementary section cites
+  the items in it; `inventory --run RUN` reads the run's other Markdown and LaTeX inputs as supplements and lists the
+  rest (spreadsheets, PDFs) under "Supplementary files not read" (reference lists left out); `export PAPER --into DIR`
+  writes one folder per figure and table to submit (`main/`, `supplement/`): the figure's files unchanged, a TIFF at
+  its printed width (a raster never enlarged), `caption.md`, `drawn_by` with `--code`, a redrawn draft beside it with
+  `--proposed`; a table as CSV; `README.md` opens with what to fix before sending. The figures skill's step 5 says how
+  a figure is remade by the code that names it. Tests: `tests/test_argmap.py`, `tests/test_figures.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
