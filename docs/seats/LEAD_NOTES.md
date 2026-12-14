@@ -202,3 +202,6 @@ file, and the kit's role `classes/lead/LEAD.md`.
   on main, not released. RM15 left: R25/R27 with RM14 R12 (sort recheck's introduced problems by the stage whose
   change brought each in; measure each rebuild step before any incremental rebuild), R29's shared counter (labels
   done; a shared module is a refactor across five scripts, weigh it against its risk). RM14 left: R17's rest, R11.
+- 2026-12-14, night: R25/R27 measurements on main (de45b4c, d5d2a5d). Their fixes wait for a whole run's numbers,
+  and a run on a real paper waits for Anton's word: ask when the next writer's improve run is due, and read its
+  recheck.json introduced_by_stage and runs.py times.
