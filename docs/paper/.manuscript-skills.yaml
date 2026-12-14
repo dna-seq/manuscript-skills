@@ -12,3 +12,9 @@ coauthors:
     docs:
     - draft.md=manuscript-skills paper (v{round})
   round_folder: v{round}
+  rounds:
+    v0.1:
+      base: 9e57d43
+      released: '2026-12-14'
+      docs:
+        draft.md: https://docs.google.com/document/d/1zkxp52ha_nNZKLq3TUmd6JAX9IFcWWV9phKlGlq4-WY/edit
