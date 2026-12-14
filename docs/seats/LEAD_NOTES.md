@@ -218,3 +218,5 @@ file, and the kit's role `classes/lead/LEAD.md`.
 - 2026-12-14: 0.95.0 released (019ed54; suite 2954 passed; IBIMA pin read back at 019ed54), writers told in
   #agent-chat>manuscript-skills releases. Carries 8ab9fae, 469cbb2, 33bbe29, 4163f5a. Open: RM14 R12 with RM15
   R25/R27 (a real run's numbers, Anton's word), RM15 R29's shared word counter (low).
+- 2026-12-14: R29's shared counter on main, unreleased (616f7cf, `runs.py words`). Unattended work is empty: RM14 R12
+  and RM15 R25/R27 wait on the next writer's whole improve run (read its recheck.json and `runs.py times`).
