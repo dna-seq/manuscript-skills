@@ -22,7 +22,7 @@ notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fab
 
 ## RM14 — a whole improve run's defects (a co-authored paper, plugin 0.89.0)
 
-**State:** parked, until 2026-12-22: it needs the next whole improve run's numbers (its recheck.json and `runs.py times`); a run on the plugin's own paper asked of Anton in chat, 2026-12-15
+**State:** parked, until desk #215 answered: it needs the next whole improve run's numbers (its recheck.json and `runs.py times`); the desk asks whether to run on the plugin's own paper
 **Owner:** lead
 
 The run's retro (21 defects) and one found after it. Released in 0.91.0: R1 to R8, R10, R13, R15, the ledger check
@@ -33,7 +33,7 @@ again), joined with RM15's R25/R27: it waits on a whole run's numbers.
 
 ## RM15 — a second whole improve run's defects (a 29,000-word paper, plugins 0.82.0 and 0.90.0)
 
-**State:** parked, until 2026-12-22: it needs the next whole improve run's numbers (its recheck.json and `runs.py times`); a run on the plugin's own paper asked of Anton in chat, 2026-12-15
+**State:** parked, until desk #215 answered: it needs the next whole improve run's numbers (its recheck.json and `runs.py times`); the desk asks whether to run on the plugin's own paper
 **Owner:** lead
 
 A full manuscript-improve run of another seat's paper sent its retro (31 checked defects) on Anton's word. The issue
