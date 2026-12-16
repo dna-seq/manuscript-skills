@@ -224,3 +224,4 @@ file, and the kit's role `classes/lead/LEAD.md`.
   recorded as round 0.1 in docs/paper/.manuscript-skills.yaml (the connector works now). fancy-desk's manuscript
   card built (606aac3) and released with `runs.py words` in 0.96.0 (3b23c16; suite 2957; IBIMA pin read back),
   writers and fancy-desk told. Open: RM14 R12 with RM15 R25/R27, on the next writer's whole run.
+- 2026-12-16: the chat question (run improve on our own paper to measure RM14 R12, RM15 R25/R27) moved to desk #215 when Anton went away; default no run. RM14 and RM15 parked until it is answered. hd-drive closed ✅; hd-run open.
