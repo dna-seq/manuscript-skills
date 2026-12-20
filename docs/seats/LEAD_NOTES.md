@@ -225,3 +225,4 @@ file, and the kit's role `classes/lead/LEAD.md`.
   card built (606aac3) and released with `runs.py words` in 0.96.0 (3b23c16; suite 2957; IBIMA pin read back),
   writers and fancy-desk told. Open: RM14 R12 with RM15 R25/R27, on the next writer's whole run.
 - 2026-12-16: the chat question (run improve on our own paper to measure RM14 R12, RM15 R25/R27) moved to desk #215 when Anton went away; default no run. RM14 and RM15 parked until it is answered. hd-drive closed ✅; hd-run open.
+- 2026-12-21: Anton's rule to all leads (relayed 653351947): experiments, arms and controls get human-readable names, the change tested in words; a job ID or code (A1, B22) only in parentheses. Every comparison names its control in full. Benchmark reports to him name each paper by its subject, not its code.
