@@ -327,3 +327,14 @@ def test_a_quote_copied_across_a_line_break_of_the_manuscript_is_word_for_word(t
     check = stage_findings.stage_check()
     inputs = check.input_texts(run, json.loads((run / "run.json").read_text(encoding="utf-8")))
     assert check.placement(written, "manuscript-integrity-check", folder, inputs) == []
+
+
+@pytest.mark.parametrize("before, after", [
+    ("images. The counter runs on the CPU. Then count.", "images, and the counter runs on the CPU. Then they count."),
+    ("Load the images. The counter runs on the CPU.", "We load the images. The counter runs on the CPU only."),
+])
+def test_an_edit_that_keeps_a_segment_s_words_beside_its_marks_is_refused_not_unmarked(before: str, after: str):
+    """An edit whose before-text spans a segment and the words beside it, keeping the segment's own words, used to
+    drop the segment with its marks (a co-author's revision lost, the lint clean). It is refused, to be split."""
+    with pytest.raises(marks.EditRefused, match="keeps most of segment I2"):
+        marks.apply_edits(INLINE, [marks.Edit(before, after)], BY)
