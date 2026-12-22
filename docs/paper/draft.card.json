@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "kind": "manuscript-skills card",
+  "manuscript": "draft.md",
+  "title": "What the manuscript review found",
+  "google_doc": {
+    "round": "0.1",
+    "url": "https://docs.google.com/document/d/1zkxp52ha_nNZKLq3TUmd6JAX9IFcWWV9phKlGlq4-WY/edit"
+  },
+  "run": "reviews/20261222T174700Z-8ac2dde4",
+  "plugin": "0.96.0",
+  "updated_at": "2026-12-22T19:29:02.115297+00:00",
+  "dashboard": "draft.dashboard.html",
+  "corrected": "draft.proposed.md",
+  "counts": {
+    "open": 64,
+    "by_severity": {
+      "info": 3,
+      "major": 26,
+      "minor": 35
+    },
+    "by_category": {
+      "Claims and evidence": 7,
+      "Comprehension": 18,
+      "Ethics, privacy and scope": 4,
+      "Figures and tables": 3,
+      "Journal fit": 2,
+      "Methods and reproducibility": 8,
+      "References": 4,
+      "Reporting and availability": 3,
+      "Story and structure": 8,
+      "Submission package": 2,
+      "Text versus code": 2,
+      "Writing and clarity": 3
+    },
+    "decisions_open": 26
+  },
+  "findings": [
+    {
+      "id": "AM-1",
+      "category": "Claims and evidence",
+      "section": "Discussion",
+      "severity": "minor",
+      "summary": "A claim's only evidence is first given in the Discussion",
+      "decision": false
+    },
+    {
+      "id": "DS-4",
+      "category": "Writing and clarity",
+      "section": "Results, What a blind run caught on one draft",
+      "severity": "minor",
+      "summary": "\"What it missed was mostly for the reader\" does not say what the misses were.",
+      "decision": false
+    },
+    {
+      "id": "FG-1",
+      "category": "Figures and tables",
+      "section": "Results",
+      "severity": "major",
+      "summary": "Figures 1 to 5 and Tables 1 and 2 are cited in the Results but none exists yet.",
+      "decision": false
+    },
+    {
+      "id": "FG-4",
+      "category": "Figures and tables",
+      "section": "Retracted papers",
+      "severity": "info",
+      "summary": "Figure 5 shows four papers and eleven reasons, one partly met",
+      "decision": true
+    },
+    {
+      "id": "FG-6",
+      "category": "Figures and tables",
+      "section": "Discussion",
+      "severity": "info",
+      "summary": "The 25-capability comparison has a drawn picture, not fit to print as it stands",
+      "decision": true
+    },
+    {
+      "id": "IC-2",
+      "category": "Text versus code",
+      "section": "Results, Nineteen skills from draft to submission, tested without a model",
+      "severity": "major",
+      "summary": "The size counts (19 skills, scripts, tests) describe release 0.77.1; the plugin has 21 skills now.",
+      "decision": true
+    },
+    {
+      "id": "IC-16",
+      "category": "Claims and evidence",
+      "section": "Results and Discussion",
+      "severity": "major",
+      "summary": "Six analyses the claims need are still marked as missing.",
+      "decision": true
+    },
+    {
+      "id": "IC-17",
+      "category": "References",
+      "section": "Introduction",
+      "severity": "major",
+      "summary": "There is no reference list, and the Introduction's three [citation needed] markers (agent sessions, published evaluations of AI reviewing, the skill repositories) still wait for sources.",
+      "decision": false
+    },
+    {
+      "id": "IC-24",
+      "category": "Reporting and availability",
+      "section": "Back matter",
+      "severity": "major",
+      "summary": "The availability statement now covers the code; it does not yet point to the benchmark records the scores rest on.",
+      "decision": false
+    },
+    {
+      "id": "IC-26",
+      "category": "Submission package",
+      "section": "Front matter",
+      "severity": "minor",
+      "summary": "No authors, affiliations or declarations, and a drafting note at the top.",
+      "decision": false
+    },
+    {
+      "id": "IC-28",
+      "category": "Text versus code",
+      "section": "Methods",
+      "severity": "minor",
+      "summary": "That no test calls a model could not be confirmed.",
+      "decision": false
+    },
+    {
+      "id": "JA-1",
+      "category": "Submission package",
+      "section": "Methods",
+      "severity": "major",
+      "summary": "No AI-use statement, though AI agents drafted the paper and scored the benchmark.",
+      "decision": false
+    },
+    {
+      "id": "JA-3",
+      "category": "Reporting and availability",
+      "section": "Code availability",
+      "severity": "major",
+      "summary": "No archived copy with a DOI of the release the paper describes.",
+      "decision": false
+    },
+    {
+      "id": "JS-1",
+      "category": "Journal fit",
+      "section": "Introduction",
+      "severity": "minor",
+      "summary": "No venue or priorities stated; the ladders use the default order.",
+      "decision": true
+    },
+    {
+      "id": "JS-2",
+      "category": "Journal fit",
+      "section": "Discussion",
+      "severity": "major",
+      "summary": "No measured comparison with an existing AI reviewing tool, which eLife and PLOS ONE require.",
+      "decision": true
+    },
+    {
+      "id": "PR-1",
+      "category": "Claims and evidence",
+      "section": "Results, Papers with open peer review; Results, Retracted papers",
+      "severity": "major",
+      "summary": "No run of the same model without the plugin, so no catch can be credited to the skills.",
+      "decision": true
+    },
+    {
+      "id": "PR-2",
+      "category": "Methods and reproducibility",
+      "section": "Results, Papers with open peer review; Methods",
+      "severity": "major",
+      "summary": "One unblinded agent chose the papers, split the reviews into items and scored them.",
+      "decision": true
+    },
+    {
+      "id": "PR-3",
+      "category": "Claims and evidence",
+      "section": "Results, Scoring an AI reviewer without fooling ourselves; Discussion",
+      "severity": "major",
+      "summary": "Only recall is reported; the points a run raised that were wrong are never counted.",
+      "decision": true
+    },
+    {
+      "id": "PR-4",
+      "category": "Methods and reproducibility",
+      "section": "Methods; Results, Papers with open peer review",
+      "severity": "major",
+      "summary": "The candidate pools are now given (18 and 26), but not the rule that picked four of each.",
+      "decision": false
+    },
+    {
+      "id": "PR-6",
+      "category": "Methods and reproducibility",
+      "section": "Methods; Results, Papers the referees resisted; Discussion",
+      "severity": "major",
+      "summary": "Nothing shows that a run could not read the outcome on the web or before the notice.",
+      "decision": true
+    },
+    {
+      "id": "PR-7",
+      "category": "Claims and evidence",
+      "section": "Results, Retracted papers",
+      "severity": "major",
+      "summary": "Without papers that were not retracted, raising ethics questions shows no discrimination.",
+      "decision": true
+    },
+    {
+      "id": "PR-8",
+      "category": "Methods and reproducibility",
+      "section": "Methods; Results, Papers with open peer review",
+      "severity": "major",
+      "summary": "Models are not fully named and each configuration ran once, so variation is unknown.",
+      "decision": true
+    },
+    {
+      "id": "PR-9",
+      "category": "Claims and evidence",
+      "section": "Discussion; Methods",
+      "severity": "major",
+      "summary": "The claim guard, on which the Discussion rests safety, is never measured.",
+      "decision": true
+    },
+    {
+      "id": "PR-11",
+      "category": "Claims and evidence",
+      "section": "Discussion; Introduction",
+      "severity": "major",
+      "summary": "The capability comparison behind the novelty claim cannot be checked or repeated.",
+      "decision": false
+    },
+    {
+      "id": "PR-12",
+      "category": "Methods and reproducibility",
+      "section": "Discussion",
+      "severity": "minor",
+      "summary": "The Google Docs round trip and text that could steer the agent are untested.",
+      "decision": false
+    },
+    {
+      "id": "PR-15",
+      "category": "Methods and reproducibility",
+      "section": "Results, Nineteen skills; Results, A run can be replayed from its records",
+      "severity": "minor",
+      "summary": "Who did the independent forward testing, and at which version the tests pass, is unsaid.",
+      "decision": false
+    },
+    {
+      "id": "PF-1",
+      "category": "Ethics, privacy and scope",
+      "section": "Results, Retracted papers",
+      "severity": "major",
+      "summary": "The public repository keeps twelve unmarked copies of a case report retracted for lacking consent.",
+      "decision": true
+    },
+    {
+      "id": "PF-2",
+      "category": "Ethics, privacy and scope",
+      "section": "Methods",
+      "severity": "major",
+      "summary": "Republished benchmark texts carry no source or licence and sit under the repository's MIT licence.",
+      "decision": false
+    },
+    {
+      "id": "PF-3",
+      "category": "Ethics, privacy and scope",
+      "section": "Results, Scoring an AI reviewer without fooling ourselves",
+      "severity": "major",
+      "summary": "The paper calls the plugin an AI reviewer yet names only authors as users.",
+      "decision": true
+    },
+    {
+      "id": "PF-5",
+      "category": "Ethics, privacy and scope",
+      "section": "Results, What a blind run caught on one draft",
+      "severity": "minor",
+      "summary": "Co-authors' and a reviewer's comments are used as evaluation data; their agreement is not stated.",
+      "decision": true
+    },
+    {
+      "id": "PE-5",
+      "category": "Writing and clarity",
+      "section": "Results, Retracted papers",
+      "severity": "minor",
+      "summary": "B23 is scored \"partly\", not in the Methods' term \"in part\".",
+      "decision": false
+    },
+    {
+      "id": "RF-6",
+      "category": "References",
+      "section": "Methods",
+      "severity": "major",
+      "summary": "The eight benchmark papers are named only by code and never cited.",
+      "decision": false
+    },
+    {
+      "id": "RF-7",
+      "category": "References",
+      "section": "Results",
+      "severity": "minor",
+      "summary": "Paper 1 and Paper 2 are named without saying what they are or where.",
+      "decision": true
+    },
+    {
+      "id": "RF-12",
+      "category": "References",
+      "section": "Methods",
+      "severity": "info",
+      "summary": "Tools and models are named without versions or citations.",
+      "decision": false
+    },
+    {
+      "id": "RP-1",
+      "category": "Methods and reproducibility",
+      "section": "Results, Papers with open peer review",
+      "severity": "major",
+      "summary": "The benchmark folder holds 20 scored runs on the eight papers, reruns included; the text reports 12 with no rule for which run stands for a paper, so Figure 4 has none either.",
+      "decision": true
+    },
+    {
+      "id": "RP-3",
+      "category": "Methods and reproducibility",
+      "section": "Methods",
+      "severity": "major",
+      "summary": "The Methods do not say that some seats got a literature search without a date limit.",
+      "decision": false
+    },
+    {
+      "id": "RP-7",
+      "category": "Reporting and availability",
+      "section": "Results, Papers with open peer review",
+      "severity": "major",
+      "summary": "The papers the benchmark and the checks ran on are not identified.",
+      "decision": false
+    },
+    {
+      "id": "ST-1",
+      "category": "Story and structure",
+      "section": "Abstract",
+      "severity": "major",
+      "summary": "The draft has no Abstract, which every venue requires and readers look for first.",
+      "decision": false
+    },
+    {
+      "id": "ST-4",
+      "category": "Story and structure",
+      "section": "Results",
+      "severity": "minor",
+      "summary": "Per-paper score triplets and the plugin's size counts still crowd single sentences.",
+      "decision": true
+    },
+    {
+      "id": "ST-10",
+      "category": "Story and structure",
+      "section": "Results",
+      "severity": "minor",
+      "summary": "The Results open on a feature list and engineering before the title's question.",
+      "decision": true
+    },
+    {
+      "id": "ST-11",
+      "category": "Story and structure",
+      "section": "Discussion",
+      "severity": "minor",
+      "summary": "The paper ends on a limitation, then the Methods; nothing tells a reader what to do.",
+      "decision": false
+    },
+    {
+      "id": "ST-12",
+      "category": "Story and structure",
+      "section": "Results",
+      "severity": "minor",
+      "summary": "The paper never shows what a user gets from a run.",
+      "decision": true
+    },
+    {
+      "id": "ST-15",
+      "category": "Story and structure",
+      "section": "A run can be replayed from its records",
+      "severity": "minor",
+      "summary": "The replay section tells the project's history before the reason to believe the result.",
+      "decision": true
+    },
+    {
+      "id": "ST-16",
+      "category": "Story and structure",
+      "section": "Papers the referees resisted",
+      "severity": "minor",
+      "summary": "A Results section reports an experiment that has not been run.",
+      "decision": true
+    },
+    {
+      "id": "ST-17",
+      "category": "Writing and clarity",
+      "section": "Nineteen skills from draft to submission, tested without a model",
+      "severity": "minor",
+      "summary": "The package-validator sentence does not say why it is in the tests' paragraph.",
+      "decision": false
+    },
+    {
+      "id": "ST-18",
+      "category": "Story and structure",
+      "section": "Title",
+      "severity": "minor",
+      "summary": "The paper's direction is drafted from the text and waits for your confirmation.",
+      "decision": true
+    },
+    {
+      "id": "ST-32",
+      "category": "Comprehension",
+      "section": "Nineteen skills from draft to submission, tested without a model",
+      "severity": "minor",
+      "summary": "A sentence a co-author outside the field could not restate",
+      "decision": false
+    },
+    {
+      "id": "ST-33",
+      "category": "Comprehension",
+      "section": "Nineteen skills from draft to submission, tested without a model",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (agent host)",
+      "decision": false
+    },
+    {
+      "id": "ST-35",
+      "category": "Comprehension",
+      "section": "A run can be replayed from its records",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (contract error)",
+      "decision": false
+    },
+    {
+      "id": "ST-36",
+      "category": "Comprehension",
+      "section": "A run can be replayed from its records",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (marked manuscript)",
+      "decision": false
+    },
+    {
+      "id": "ST-37",
+      "category": "Comprehension",
+      "section": "A run can be replayed from its records",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (forward testing)",
+      "decision": false
+    },
+    {
+      "id": "ST-38",
+      "category": "Comprehension",
+      "section": "The checks find real problems in real drafts",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (pair recall)",
+      "decision": false
+    },
+    {
+      "id": "ST-39",
+      "category": "Comprehension",
+      "section": "The checks find real problems in real drafts",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (integrity check)",
+      "decision": false
+    },
+    {
+      "id": "ST-40",
+      "category": "Comprehension",
+      "section": "The checks find real problems in real drafts",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (clean control)",
+      "decision": false
+    },
+    {
+      "id": "ST-46",
+      "category": "Comprehension",
+      "section": "Scoring an AI reviewer without fooling ourselves",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (harness)",
+      "decision": false
+    },
+    {
+      "id": "ST-47",
+      "category": "Comprehension",
+      "section": "Scoring an AI reviewer without fooling ourselves",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (arm)",
+      "decision": false
+    },
+    {
+      "id": "ST-48",
+      "category": "Comprehension",
+      "section": "What a blind run caught on one draft",
+      "severity": "minor",
+      "summary": "A sentence a co-author outside the field could not restate",
+      "decision": false
+    },
+    {
+      "id": "ST-49",
+      "category": "Comprehension",
+      "section": "What a blind run caught on one draft",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (the human reviewer)",
+      "decision": false
+    },
+    {
+      "id": "ST-51",
+      "category": "Comprehension",
+      "section": "What a blind run caught on one draft",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (story stage)",
+      "decision": false
+    },
+    {
+      "id": "ST-56",
+      "category": "Comprehension",
+      "section": "Retracted papers",
+      "severity": "minor",
+      "summary": "A sentence a co-author outside the field could not restate",
+      "decision": false
+    },
+    {
+      "id": "ST-57",
+      "category": "Comprehension",
+      "section": "Methods",
+      "severity": "minor",
+      "summary": "A sentence a co-author outside the field could not restate",
+      "decision": false
+    },
+    {
+      "id": "ST-58",
+      "category": "Comprehension",
+      "section": "Methods",
+      "severity": "minor",
+      "summary": "A term the reader meets before the paper defines it (dashboard)",
+      "decision": false
+    },
+    {
+      "id": "ST-60",
+      "category": "Comprehension",
+      "section": "Methods",
+      "severity": "minor",
+      "summary": "A number given without its reason",
+      "decision": false
+    },
+    {
+      "id": "ST-61",
+      "category": "Comprehension",
+      "section": "Scoring an AI reviewer without fooling ourselves",
+      "severity": "major",
+      "summary": "Written for a narrower reader than the recorded audience",
+      "decision": false
+    }
+  ]
+}
