@@ -607,6 +607,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   running text as the run's length line, the body, abstract, captions and tables as a journal's limit counts them);
   project-workflow.md says reports quote it and name the rule. Tests: `tests/test_project_runs.py`,
   `tests/test_coauthors.py`.
+- **What the plugin paper's own improve run taught (0.97.0, RM16).** The first whole improve run on
+  `docs/paper/draft.md` (D14; its run folders stay out of git, since they hold the machine's paths). `dashboard.py`'s
+  `Recheck` reads `introduced_by` and `introduced_by_stage`; `recheck.py` puts a recorded edit (`story.C3`,
+  `improve.C12`) down to the stage named in its id. `models.py run` returns a worksheet the seat was given and must
+  fill (`--expect`); one left as given counts as not written, and any other file it changed is kept in
+  `seat-changed/`. `stage_check.holds` and the dashboard's evidence check read a line break in a quote as a space.
+  `runs.py`: `words` carries httpx, `brief` briefs the dashboard (no findings), the dashboard's rendered page is its
+  stage report, `finish` reads `complete` as completed, `times` lists each seat session from its `seat-run.json`.
+  `stage_findings.py answer` takes a proposal as a record. `comments.py` names the ledger's master relative to the
+  ledger. `guard.py` reads a number a summary part (a new Abstract) restates from the body as `restated_in_summary`,
+  a warning. Tests: the scripts' own test files.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
