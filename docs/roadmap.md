@@ -36,8 +36,8 @@ a line break in stage_check and the dashboard; the coordinator's edits count und
 `runs.py words` carries httpx; `runs.py brief` briefs the dashboard; the dashboard's page is its stage report;
 `stage_findings.py answer` takes a proposal as a record; `runs.py times` lists seat sessions; `finish --status
 complete` reads as completed; the co-authors' ledger names its master relative to itself; the claim guard reads a
-number a new Abstract restates from the body as no new number. Left, by cost in the log: the outside reader's fixes
-checked before the second re-check (the R12/R25/R27 check); an edits builder for the revise step (the coordinator's
+number a new Abstract restates from the body as no new number. Since on main: the outside reader's fixes are checked with `recheck.py numbers` before the second re-check
+(improve step 7). Left, by cost in the log: an edits builder for the revise step (the coordinator's
 helpers across six findings files); applied edits that name their findings (83 change links mapped by hand);
 `stage_findings.py` writing the `figures` and `story` objects; a brief and workspace builder for the argument map's
 mapper and second reader; scan.py counting `[citation needed]` markers and checking works named in prose with no

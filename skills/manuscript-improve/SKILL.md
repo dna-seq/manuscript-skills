@@ -318,8 +318,13 @@ inventory, so the end of a run goes in this order:
 
    registered with `runs.py add --role seat --seat outside-expert`. Fix each stop with a recorded routine edit (the
    definition brought to the first use, the sentence split, the reason the paper or its sources give), rebuilt with
-   the re-check's fixes; a reason only the authors know goes to them as the edit's `--comment`, never invented. No
-   second reading follows; what stays unfixed is listed with the end-of-run items. When nothing in the corrected
+   the re-check's fixes; a reason only the authors know goes to them as the edit's `--comment`, never invented. These
+   fixes are new sentences that no stage's own check has read, so check them before the second re-check: rebuild,
+   then run `uv run --script scripts/recheck.py numbers --original BEFORE --proposed AFTER --json
+   RUN/manuscript-improve/comprehension-fixes.json`, where BEFORE is the corrected version before the fixes and AFTER the
+   rebuilt one. Undo each fix it names as introducing a number, reference or section-roles candidate or a sentence
+   harder to read, or rewrite it until the comparison names none, and rebuild. No second reading follows; what stays
+   unfixed is listed with the end-of-run items. When nothing in the corrected
    version is new by two sentences, `prepare` exits 2 and the step is skipped, said in the stage's note.
 
    Then finish the spelling-out, which needs no one: `uv run --script ../manuscript-story/scripts/comprehension.py
