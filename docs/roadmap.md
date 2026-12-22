@@ -43,3 +43,18 @@ helpers across six findings files); applied edits that name their findings (83 c
 mapper and second reader; scan.py counting `[citation needed]` markers and checking works named in prose with no
 reference list; `effort.py` honouring `section_order: flexible`; venue facts saved outside the shipped catalogue,
 documented; `runs.py exec` printing its output's tail; hygiene.py reading third-party pages under a benchmark folder.
+
+## RM17 — the just-dna-lite paper's improve run (plugin 0.94.0, 2026-12-22)
+
+**State:** unattended (decided: retro fixes are the lead's, D9)
+**Owner:** lead
+
+just-dna-lite's writer sent five defects from its retro (23 defects; the full issue waits on Anton's word, since it
+quotes the unpublished paper). Fixed: revision marks dropped when an edit spanned a segment and the words beside it
+(d4b524c); the dashboard refusing `recheck.py --inventory`'s file and the second reader's worksheet never copied back
+(both in 0.97.0). Left: the story stage's outside reader hands its stops to prose-edit, which has already run, so
+they stay in the text (the order of stages, or the stops fixed where they are read); stage-brief rule 12 does not stop
+uv syncing the authors' project (`uv run --script -` on stdin, a relative script path after `cd`); `workspaces.py
+merge` lets other-model seats' ids collide with the host's; no brief template for the revise, assembly and finishing
+steps; under `edits: apply` the body grew by about 800 words at revise and the re-check judged the length findings
+worse.
