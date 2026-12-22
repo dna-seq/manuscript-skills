@@ -115,3 +115,12 @@ A4 and A5 checked against the points those runs still miss or catch partly. It m
 of them, the full suite passes, its flags stay under half noise, and the referees stay independent (the map's flags
 go to adjudication, never to a seat). Rejected: merging on the first result, which was measured against the older
 panel.
+
+## D14 — The lead runs manuscript-improve on the plugin paper itself, without asking (2026-12-22)
+
+Anton, in `#manuscript-skills > state`, after the lead asked on the desk whether to run it: "so why the fuck you cannot
+do iit yourself?" and "we have double quota for this two weekends, so I you can freely run manuscript improve when
+needed. Just as it takes 1 hour do not run it too often". The lead may start a full improve run on the plugin's own
+paper (`docs/paper/draft.md`, public) whenever a fix needs a whole run's numbers or a release needs checking. It does not ask
+first, and it does not run the workflow more often than the work needs. Runs on other seats' papers still need their
+owner's word. Rejected: asking on the desk before each run, which left the fixes waiting on him.
