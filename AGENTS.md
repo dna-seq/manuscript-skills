@@ -617,7 +617,9 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   stage report, `finish` reads `complete` as completed, `times` lists each seat session from its `seat-run.json`.
   `stage_findings.py answer` takes a proposal as a record. `comments.py` names the ledger's master relative to the
   ledger. `guard.py` reads a number a summary part (a new Abstract) restates from the body as `restated_in_summary`,
-  a warning. Tests: the scripts' own test files.
+  a warning. Tests: the scripts' own test files. 0.97.1: `rev_marks.apply_edits` refuses an edit that changes words
+  beside a segment while keeping most of the segment's own words (`_survives`), where it used to drop the segment
+  with its marks; such an edit is split at the segment. Tests: `tests/test_stage_agent_reports.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
