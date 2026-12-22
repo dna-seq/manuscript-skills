@@ -1,0 +1,15 @@
+# Co-authors' comments on this round, kept by manuscript-coauthors (comments.py).
+# status: open | addressed | partly | declined | not-on-point. now: the next round's passage that
+# answers it, verbatim. why: what was done and why, or why not. next: what could still be done.
+# gap: whether the run that produced this round had caught it (caught | partly | missed | introduced),
+# with that run's findings or applied edits, miss_reason, owner (the skill whose remit covers it) and
+# note; gap_run names the run (comments.py gaps).
+round: '0.1'
+master: ../draft.md
+sources:
+- doc: https://docs.google.com/document/d/1zkxp52ha_nNZKLq3TUmd6JAX9IFcWWV9phKlGlq4-WY/edit
+  file: manuscript-skills paper (v0.1).docx
+  pulled: '2026-12-22T17:49:11Z'
+  items: 0
+  new: 0
+items: []

@@ -1397,3 +1397,16 @@ def test_recording_a_rounds_doc_refreshes_the_manuscript_card(rounds: Path) -> N
     assert json.loads(done.stdout)["cards"] == ["paper.card.json"]
     again = rounds_cli("record", "0.5", "--doc", f"paper.md={link}", "--project", folder)
     assert "cards" not in json.loads(again.stdout)  # nothing changed
+
+
+def test_a_ledger_beside_a_paper_worked_in_place_names_it_from_its_own_folder(rounds: Path, capsys) -> None:
+    """A paper worked in place keeps its rounds' ledgers in v0.1/ beside it: the ledger records ../paper.md, never
+    the absolute path, so a committed ledger names no one's home folder."""
+    paper = rounds / "v0.5" / "paper.md"
+    flat = rounds / "flat.md"
+    flat.write_text(paper.read_text(encoding="utf-8"), encoding="utf-8")
+    ledger = rounds / "v0.9" / "comments.yaml"
+    ledger.parent.mkdir()
+    cli("import", export(rounds / "paper.docx"), "--ledger", ledger, "--master", flat)
+    capsys.readouterr()
+    assert ledger_of(ledger)["master"] == "../flat.md"

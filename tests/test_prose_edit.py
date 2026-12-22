@@ -1140,3 +1140,14 @@ def test_eval_cases_are_complete_and_their_files_exist(skill: str) -> None:
         assert case["rubric"] and case["fail_if"] and case["planted"], case["id"]
         for name in case["files"]:
             assert (ROOT / "evals" / name).is_file(), (case["id"], name)
+
+
+def test_a_new_abstract_that_restates_a_body_number_adds_no_number() -> None:
+    """A run that writes a missing Abstract restates the Results: a number the body gives is flagged to check, not
+    refused; a number the paper never gave still fails."""
+    before = "# T\n\n## Results\n\nThe tool counted 412 seeds in ten images.\n"
+    restated = "# T\n\n## Abstract\n\nThe tool counted 412 seeds.\n\n## Results\n\nThe tool counted 412 seeds in ten images.\n"
+    report = guard.compare(before, restated)
+    assert guard.exit_code(report) == 0
+    assert any(c.get("token_status") == "restated_in_summary" for c in report["sentence_changes"])
+    assert guard.exit_code(guard.compare(before, restated.replace("counted 412 seeds.", "counted 999 seeds."))) == 1

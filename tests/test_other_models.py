@@ -188,6 +188,24 @@ def test_a_seat_runs_in_a_throwaway_copy_and_only_its_new_files_come_back(
     assert record["status"] == "answered" and record["model"] == model and record["exit_code"] == 0
     assert record["returned"] == ["findings.json", "notes/criteria.md"] and record["changed_not_returned"] == ["paper.md"]
     assert record["workspace_path_in_brief_replaced"] == 1 and record["version"] == f"{cli} 9.9.9"
+    assert (workspace / "seat-changed/paper.md").read_text() == "tampered"  # kept apart, never lost with the copy
+
+
+def test_a_worksheet_the_seat_must_fill_comes_back_filled_and_one_left_empty_fails(fakes, tmp_path) -> None:
+    """A seat given a worksheet to fill in place (the argument map's second reading) returns it: a file it must
+    write (--expect) that it changed comes back over the given one; one it left as it was is not written."""
+    workspace, brief = seat(tmp_path)
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--expect", "paper.md"])
+    assert result.exit_code == 0, result.output
+    assert (workspace / "paper.md").read_text() == "tampered"
+    assert "paper.md" in json.loads((workspace / "seat-run.json").read_text())["returned"]
+    workspace2, brief2 = seat(tmp_path / "again")
+    (workspace2 / "sheet.yaml").write_text("answer: ''\n", encoding="utf-8")
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace2), "--brief", str(brief2),
+                                        "--expect", "sheet.yaml"])
+    record = json.loads((workspace2 / "seat-run.json").read_text())
+    assert record["status"] == "failed" and "sheet.yaml" in record["error"]
 
 
 def test_codex_without_a_model_is_recorded_with_its_configured_default(fakes, tmp_path) -> None:

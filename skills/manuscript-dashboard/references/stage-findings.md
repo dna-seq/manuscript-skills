@@ -116,7 +116,8 @@ proposal's evidence that cites `stage-report.md` cites the report this call writ
   unanswered one in the run. "Left to the story stage" in a report's prose, with no `owner`, is a hand-off nobody
   receives. A stage still writing puts the answers in its items file (`answers:`); a stage already written answers
   with `stage_findings.py answer --run RUN --skill SKILL --id PE-3 --answer done --record ST-4` (or an items file's
-  `answers:`), which writes its next findings.json with the answers added and its findings as they stand.
+  `answers:`), which writes its next findings.json with the answers added and its findings as they stand. A
+  `--record` names the stage's finding or its proposal (`ST-C4`) that carries the answer.
 - `stage` follows [Order the work by when it can be done](../../manuscript-integrity-check/references/author-priorities.md#order-the-work-by-when-it-can-be-done):
   `now` (the science and the evidence), `writing`, `journal` (depends on the chosen journal), `final`
   (archives, declarations, versions: before submission only).

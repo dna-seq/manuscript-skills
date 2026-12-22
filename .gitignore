@@ -7,3 +7,6 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 evals/plugin-eval-runs/
+
+# The plugin paper's improve runs: kept on the machine that ran them (they hold its paths)
+docs/paper/reviews/

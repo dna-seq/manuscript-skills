@@ -435,6 +435,9 @@ class Recheck(Record):
     round: Literal[1, 2] = 1
     since_sha256: str = ""
     carried_over: list[Identity] = Field(default_factory=list)
+    # recheck.py check --inventory: each introduced problem with the stage whose change wrote it, and the counts.
+    introduced_by: list[dict[str, Any]] = Field(default_factory=list)
+    introduced_by_stage: list[dict[str, Any]] = Field(default_factory=list)
 
 
 # A re-check verdict as the problem's resolution in the dashboard.
@@ -945,7 +948,9 @@ def verify_evidence(data: Inventory, base: Path) -> dict[str, str]:
             # under the path with "/", as runs.py validate names the run's records on every system
             contents[source.path] = raw.decode("utf-8").replace("\r\n", "\n")
             hashes[source.path.replace("\\", "/")] = hashlib.sha256(raw).hexdigest()
-        if not source.quote.strip() or source.quote not in contents[source.path]:
+        text = contents[source.path]
+        if not source.quote.strip() or (source.quote not in text  # a line break in either reads as a space
+                                        and " ".join(source.quote.split()) not in " ".join(text.split())):
             raise ValueError(f"Evidence quote absent from {source.path}: {source.quote[:80]!r}")
 
     for item in [*data.coverage, *data.findings, *data.changes]:

@@ -90,7 +90,13 @@ def test_no_committed_home_paths() -> None:
     archived = ROOT / "evals" / "results" / "2026-10-19-real-manuscripts"
     pattern = re.compile(r"(?:/home|/Users)/(?!user\b|me\b|you\b|name\b|USER\b|<)[A-Za-z][\w.-]+/")
     offenders = []
-    for path in ROOT.rglob("*"):
+    # What git would commit: tracked files and untracked ones it does not ignore (a run folder kept on the machine
+    # that ran it is ignored); every file when git cannot say.
+    listed = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard", "-z"],
+                            capture_output=True, text=True)
+    paths = ([ROOT / name for name in listed.stdout.split("\0") if name] if listed.returncode == 0
+             else list(ROOT.rglob("*")))
+    for path in paths:
         rel = path.relative_to(ROOT)
         if (not path.is_file() or rel.parts[0] in {".git", ".venv", ".pytest_cache", ".claude", ".worktrees", "tests"}  # .claude, .worktrees: local worktrees
                 or archived in path.parents

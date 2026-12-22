@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["typer>=0.12", "pyyaml>=6", "filelock>=3"]
+# dependencies = ["typer>=0.12", "pyyaml>=6", "filelock>=3", "httpx>=0.27"]  # httpx: `words` reads effort.py, whose venue module needs it
 # ///
 """Inspectable skill runs: source hashes, per-skill evidence, failures and delivery checks.
 
@@ -779,7 +779,10 @@ def problems(run: Path, data: dict[str, Any], final: bool = False) -> list[str]:
                 errors.append(f"Missing or changed evidence: {item['path']}")
         roles = [item['role'] for item in entry['artifacts']]
         # A reused stage's report is the earlier run's, named in its reason: none is saved in this run.
-        if entry['status'] in TERMINAL - {'not_run', 'reused'} and 'report' not in roles:
+        # The dashboard's rendered page is its report: it writes no other.
+        shown = name in ('manuscript-dashboard', 'manuscript-visualize') and any(
+            item['path'].endswith('.html') for item in entry['artifacts'])
+        if entry['status'] in TERMINAL - {'not_run', 'reused'} and 'report' not in roles and not shown:
             errors.append(f"{name}: no saved report")
         if entry['status'] in {'completed', 'partial'} and name not in NO_FINDINGS:
             if problem := findings_problem(run, data, name):  # the dashboard counts the run from these files
@@ -1390,12 +1393,18 @@ def brief(run: Path, skill: Annotated[str, typer.Option('--skill')],
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
         raise typer.BadParameter("--stage-name is a few letters and hyphens, such as prose-edit.")
     fields = brief_fields(run, data, skill, name, agent)
-    if not fields['PREFIX']:
+    quiet = skill in ('manuscript-dashboard', 'manuscript-visualize')  # an improve stage that writes no findings
+    if not fields['PREFIX'] and not quiet:
         raise typer.BadParameter(f"{skill} has no finding prefix in stage_check.py: it is no stage of a run.")
     for key, value in zip(GIVEN_FIELDS, (paper, stage, readable)):
         fields[key] = given_text(value)
         if not fields[key]:
             raise typer.BadParameter(f"--{key.lower().replace('this_', '')} is empty.")
+    if quiet:
+        fields['PREFIX'] = 'none'
+        fields['THIS_STAGE'] = (f"{skill} writes no findings.json and no proposals of its own: the rules below on "
+                                "findings, proposals and their ids do not apply to this stage. It finishes with a "
+                                "short stage-report.md that says what it did.\n\n" + fields['THIS_STAGE'])
     if settings_note:
         fields['SETTINGS'] += '\n' + given_text(settings_note)
     if phase is not None:
@@ -1478,8 +1487,9 @@ def words(paper: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
 
 @app.command()
 def times(run: Path, as_json: Annotated[bool, typer.Option('--json')] = False) -> None:
-    """Where a run's time went: each stage's span, and the commands run through `exec`, totalled by step (script and
-    subcommand) with how many times each ran, so a rebuild's cost is read from the record, not guessed."""
+    """Where a run's time went: each stage's span, the commands run through `exec`, totalled by step (script and
+    subcommand) with how many times each ran, and each seat session models.py ran (its seat-run.json), so a
+    rebuild's or a panel's cost is read from the record, not guessed."""
     data = read(run)
     stages, steps = [], {}
     for name, entry in data['skills'].items():
@@ -1496,14 +1506,26 @@ def times(run: Path, as_json: Annotated[bool, typer.Option('--json')] = False) -
             step['seconds'] += took or 0.0
             step['failed'] += bool(command.get('exit_code'))
     ranked = sorted(({'step': k, **v} for k, v in steps.items()), key=lambda r: -r['seconds'])
+    seats = []  # sessions models.py ran (referees, readers, the defender, re-checks): outside exec, timed in their record
+    for record in sorted(run.glob('manuscript-*/**/seat-run.json')):
+        try:
+            seat = json.loads(record.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if isinstance(seat, dict):
+            seats.append({'seat': record.parent.relative_to(run).as_posix(), 'seconds': seat.get('seconds'),
+                          'status': seat.get('status'), 'model': seat.get('model')})
+    seats.sort(key=lambda r: -(r['seconds'] or 0))
     if as_json:
-        typer.echo(json.dumps({'stages': stages, 'steps': ranked}, indent=2, ensure_ascii=False))
+        typer.echo(json.dumps({'stages': stages, 'steps': ranked, 'seats': seats}, indent=2, ensure_ascii=False))
         return
     minutes = lambda x: 'open' if x is None else f"{x / 60:.1f} min"  # noqa: E731
     lines = ['Stages (start to finish):'] + [f"- {s['stage']}: {minutes(s['seconds'])} ({s['status']})" for s in stages]
     lines += ['', 'Commands run through exec, by step, longest first:']
     lines += [f"- {r['step']}: {minutes(r['seconds'])} over {r['runs']} run(s)"
               + (f", {r['failed']} failed" if r['failed'] else '') for r in ranked] or ['- none']
+    lines += ['', 'Seat sessions (models.py run), longest first:']
+    lines += [f"- {r['seat']}: {minutes(r['seconds'])} ({r['status']}, {r['model']})" for r in seats] or ['- none']
     typer.echo('\n'.join(lines))
 
 
@@ -1530,6 +1552,7 @@ def finish(run: Path, skill: Annotated[str, typer.Option('--skill')],
 
     Records when the stage finished and, from its newest findings.json, how many findings, proposals and
     decisions for the authors it has."""
+    status = {'complete': 'completed', 'done': 'completed', 'skipped': 'not_run'}.get(status, status)
     if status not in TERMINAL:
         raise typer.BadParameter(f"Choose {', '.join(sorted(TERMINAL))}.")
     data = read(run)

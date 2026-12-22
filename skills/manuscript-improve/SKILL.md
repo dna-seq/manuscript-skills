@@ -284,7 +284,8 @@ inventory, so the end of a run goes in this order:
    introduced problem down to the stage whose change wrote its passage, counted by stage and kind
    (`introduced_by_stage`); name the largest group in the run's retro, since the check that would have caught it
    belongs in that stage's own pass; `../manuscript-integrity-check/scripts/runs.py times RUN` says how long each
-   stage and each step run through `exec` took (every rebuild's collect, revise and checks), for the same retro.
+   stage, each step run through `exec` and each seat session took (every rebuild's collect, revise and checks),
+   for the same retro. The coordinator's own edits count under `improve`.
    Reversing an applied correction that a
    confirmed finding asked for would bring the error back: keep it, fix a slip it left (a tense, a missing
    abbreviation) with a recorded routine edit, and list what remains for the authors with the end-of-run

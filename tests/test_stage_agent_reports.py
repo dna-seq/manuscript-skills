@@ -311,3 +311,19 @@ def test_the_guard_reads_a_ratio_and_a_number_before_a_comma_as_the_same_values(
     after = guard._items("On 22, the engine was faster by a factor of 181.", rx)
     assert before == after == {"181": 1, "22": 1}
     assert guard._items("It took 5 ms, then 5 s.", rx) == {"5 ms": 1, "5 s": 1}  # a unit that changes the value stays
+
+
+def test_a_quote_copied_across_a_line_break_of_the_manuscript_is_word_for_word(tmp_path: Path, monkeypatch):
+    """Markdown wraps its lines, and a quote written on one line from it reads the break as a space: stage_findings,
+    stage_check and the dashboard all accept it, as check_findings does."""
+    wrapped = PAPER.replace("in ten images, against 409", "in ten images,\nagainst 409")
+    paper, run = _run(tmp_path, monkeypatch, wrapped, "manuscript-integrity-check")
+    items = _write(tmp_path / "items.yaml", yaml.safe_dump({"findings": [
+        _finding(quote="counted 412 seeds in ten images, against 409 counted by hand")]}))
+    assert stage_findings.main([str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(paper)]) == 0
+    folder = run / "manuscript-integrity-check"
+    written = json.loads((folder / "findings.json").read_text(encoding="utf-8"))
+    check = stage_findings.stage_check()
+    inputs = check.input_texts(run, json.loads((run / "run.json").read_text(encoding="utf-8")))
+    assert check.placement(written, "manuscript-integrity-check", folder, inputs) == []

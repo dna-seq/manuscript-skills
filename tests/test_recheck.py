@@ -240,3 +240,15 @@ def test_each_introduced_problem_is_put_down_to_the_stage_whose_change_wrote_it(
     assert written["introduced_by_stage"] == [{"stage": "peer-review", "kind": "reader: introduced", "count": 1}]
     assert "peer-review reader: introduced 1" in result.output
     assert recheck.introduced_by([("x", "words nobody wrote here at all")], [])[0][0]["stage"] == "unattributed"
+    viz.Recheck.model_validate(written)  # the dashboard reads what --inventory writes
+
+
+def test_a_recorded_edit_is_put_down_to_the_stage_named_in_its_id() -> None:
+    """A run's own edits (runs.py change/apply) carry ids such as story.C3 and improve.C12, not a finding prefix:
+    each counts under its stage, and the coordinator's under improve, never as unattributed."""
+    changes = [{"id": "story.C3", "after": "The readers stopped at the new opening sentence."},
+               {"id": "improve.C12", "after": "Each fix was checked again by a fresh reader."}]
+    found, table = recheck.introduced_by([("reader: introduced", "stopped at the new opening sentence"),
+                                          ("reader: introduced", "checked again by a fresh reader")], changes)
+    assert [f["stage"] for f in found] == ["story", "improve"]
+    assert {row["stage"] for row in table} == {"story", "improve"}

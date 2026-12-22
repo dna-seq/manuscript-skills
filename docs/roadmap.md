@@ -29,7 +29,7 @@ The run's retro (21 defects) and one found after it. Released in 0.91.0: R1 to R
 after the last edit, and the texts for R9 and R21. Since on main (2026-12-13): R14 (1bf3451), R20 (34ea2fd), R19
 (487f904), R16 (f8a7479), R17 in part (f4e8112), R18 (10c9c50, e7e813a, 34dc47c), R9 (02bbcd8, runs.py brief), R17's section pointer (8ab9fae), R17's rest (33bbe29, `figures.py inventory --run`), R11 (`figures.py export`: the files to submit, and
 remaking a figure by the code that names it). Left: R12 (six rebuilds of the corrected version, each verified
-again), joined with RM15's R25/R27: it waits on a whole run's numbers.
+again), joined with RM15's R25/R27, measured on the plugin paper's own run (2026-12-22, RM16).
 
 ## RM15 — a second whole improve run's defects (a 29,000-word paper, plugins 0.82.0 and 0.90.0)
 
@@ -53,4 +53,27 @@ labels (fb4d796; one shared counter is left), R7 (7e2800b), R6 (c0cca4b), R20 (9
 c5b5fd0 capped download of a source's file link), R17 (e315fda), R23 (21178be), R22 (835973f), the measurements R25 and R27 asked for first (de45b4c recheck.py's introduced problems by stage
 and kind, d5d2a5d runs.py times). Left: what those measurements show on the next whole run (a check added to the
 stage whose edits introduce most, an incremental rebuild if rebuilds dominate; joined with RM14 R12). R29's
-shared counter is on main (`runs.py words`).
+shared counter is on main (`runs.py words`). The plugin paper's run (RM16) measured it: rebuilds took about 25 of
+its 100 minutes, less than the referee panel, so no incremental rebuild; the new problems came from a new Abstract
+(4) and from the coordinator's fixes of the outside reader's stops (6), so the check goes there.
+
+## RM16 — the plugin paper's own improve run (plugin 0.96.0, 2026-12-22)
+
+**State:** building, claimed by lead since 2026-12-22
+**Owner:** lead
+
+The first whole improve run on `docs/paper/draft.md` (D14), by a fresh agent with a struggle log (the run folder stays
+on the machine that ran it: it holds its paths). 109 problems, 36 major; the paper's edits are on main (8d3b33d).
+Fixed on main, not released: the dashboard reads `recheck.py --inventory`'s fields; a seat's filled worksheet
+(`--expect`) comes back and other changed files are kept in `seat-changed/`; finding and evidence quotes match across
+a line break in stage_check and the dashboard; the coordinator's edits count under `improve`, not unattributed;
+`runs.py words` carries httpx; `runs.py brief` briefs the dashboard; the dashboard's page is its stage report;
+`stage_findings.py answer` takes a proposal as a record; `runs.py times` lists seat sessions; `finish --status
+complete` reads as completed; the co-authors' ledger names its master relative to itself; the claim guard reads a
+number a new Abstract restates from the body as no new number. Left, by cost in the log: the outside reader's fixes
+checked before the second re-check (the R12/R25/R27 check); an edits builder for the revise step (the coordinator's
+helpers across six findings files); applied edits that name their findings (83 change links mapped by hand);
+`stage_findings.py` writing the `figures` and `story` objects; a brief and workspace builder for the argument map's
+mapper and second reader; scan.py counting `[citation needed]` markers and checking works named in prose with no
+reference list; `effort.py` honouring `section_order: flexible`; venue facts saved outside the shipped catalogue,
+documented; `runs.py exec` printing its output's tail; hygiene.py reading third-party pages under a benchmark folder.

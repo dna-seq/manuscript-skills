@@ -17,8 +17,9 @@ environment each CLI is started with, and seat-run.json names the ones removed, 
 Claude Code gets the file tools and no shell, Codex its workspace-write sandbox without network, Gemini its
 auto_edit mode. Reads are limited by the CLI only for Claude Code, which refuses a file outside the copy; Codex
 and Gemini limit writes, not reads, so for them the brief's instruction to read nothing else is the only read
-boundary. seat-run.json records which (read_isolation: enforced or instruction-only). When it ends, the files it created are copied back into WS; a file it was given
-and changed is reported and left as it was. Its last message is saved as WS/seat-answer.md, and
+boundary. seat-run.json records which (read_isolation: enforced or instruction-only). When it ends, the files it created are copied back into WS, and so is a file
+it was given and must fill (--expect, a worksheet); any other file it was given and changed is reported, left as it
+was, and the seat's version kept in WS/seat-changed/. Its last message is saved as WS/seat-answer.md, and
 WS/seat-run.json records the CLI and its version, the model, the exact command, the exit status, the
 duration, the files returned, where the prompt as sent, the CLI's output and its errors were saved, and,
 from a CLI whose event stream records them (Codex), the shell commands the seat ran and each that failed
@@ -84,6 +85,7 @@ import typer
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 
 RECORD, ANSWER = "seat-run.json", "seat-answer.md"
+CHANGED = "seat-changed"  # a file the seat was given and changed, kept here (the workspace keeps its own)
 
 
 def shell_commands(stdout_text: str) -> dict | None:
@@ -875,25 +877,33 @@ def run(cli: str,
             result["check"] = checked(cli, copy, prompt, check, model, effort, timeout, workspace,
                                       None if shared_state else parent / "codex-home")
         after = snapshot(copy)
-        returned, changed = [], []
+        returned, changed, kept = [], [], []
+        wanted = {Path(name).as_posix() for name in expect or []}
         for name, sha in after.items():
-            if name not in given:
+            if name not in given or (sha != given[name] and name in wanted):
+                # a new file, or a worksheet the seat was given to fill (one it must write, --expect)
                 target = workspace / name
-                if target.exists():  # never overwrite: report it instead
+                if target.exists() and name not in given:  # never overwrite: report it instead
                     changed.append(name)
                     continue
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(copy / name, target)
                 returned.append(name)
-            elif sha != given[name]:
+            elif sha != given[name]:  # kept apart, so the seat's version is never lost with the copy
                 changed.append(name)
+                target = workspace / CHANGED / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(copy / name, target)
+                kept.append((CHANGED + "/" + name))
         deleted = [name for name in given if name not in after]
     finally:
         shutil.rmtree(parent, ignore_errors=True)
     answer = result.pop("answer")
     if answer:
         (workspace / ANSWER).write_text(answer + "\n", encoding="utf-8")
-    missing = [name for name in expect or [] if not (workspace / name).is_file()]
+    # a file it must write that it was given and left as it was is not written (an unfilled worksheet)
+    missing = [name for name in expect or [] if not (workspace / name).is_file()
+               or (Path(name).as_posix() in given and Path(name).as_posix() not in returned)]
     unparsable = {name: problem for name in expect or [] if name not in missing
                   and (problem := json_problem(workspace / name)) is not None}
     if unparsable:
@@ -938,7 +948,7 @@ def run(cli: str,
         "workspace_path_in_brief_replaced": sum(text.count(given_path) for given_path in named),
         "prompt": "seat-run.prompt.md", "answer": ANSWER if answer else None,
         "stdout": "seat-run.stdout.txt", "stderr": "seat-run.stderr.txt",
-        "returned": returned, "changed_not_returned": changed, "deleted_in_copy": deleted}
+        "returned": returned, "changed_not_returned": changed, "changed_kept_in": kept, "deleted_in_copy": deleted}
     (workspace / RECORD).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     lines = [f"{info.name} ({record['model']}): {record['status']} in {record['seconds']} s"
              + (f". {record['error']}" if record["error"] else ""),
@@ -951,7 +961,8 @@ def run(cli: str,
     if returned:
         lines.append("Returned: " + ", ".join(returned))
     if changed:
-        lines.append("Changed in the copy and not returned (the workspace keeps its own): " + ", ".join(changed))
+        lines.append(f"Changed in the copy (the workspace keeps its own; the seat's versions are in {CHANGED}/): "
+                     + ", ".join(changed))
     if record.get("note"):
         lines.append(record["note"])
     for name, problem in (record.get("unparsable") or {}).items():

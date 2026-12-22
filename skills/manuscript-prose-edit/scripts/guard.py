@@ -1479,11 +1479,20 @@ def _token_findings(g: Group, bs: list[Sentence], as_: list[Sentence], tok_b: li
                       "from_other_file" if came_from and moved_in else
                       "from_elsewhere" if token in ctx["doc_b"][kind] else  # type: ignore[index]
                       "from_other_file" if came_from else "new")
-            found.append(_finding(kind, "added", "warning" if in_paragraph or came_from and status == "from_other_file"
+            # An Abstract or other summary restating a number the original's body gives adds no number: it is read
+            # against the body sentence by --summary, and here only flagged to check.
+            restated = (kind == "number" and status == "from_elsewhere" and g.after
+                        and all(_in_summary(as_[j].section) for j in g.after))
+            if restated:
+                status = "restated_in_summary"
+            found.append(_finding(kind, "added", "warning" if in_paragraph or restated or came_from
+                                  and status == "from_other_file"
                                   else "protected", g, bs, as_, added=[token], token=token, token_status=status,
                                   token_file=came_from if status == "from_other_file" else None,
                                   note={"new": "It is not in the original.", "from_elsewhere": "It appears "
                                         "elsewhere in the original, but not in this sentence or its paragraph.",
+                                        "restated_in_summary": "A summary restates it from the original's body; "
+                                        "check that it says what the body says (guard.py --summary).",
                                         "moved_within_paragraph": "It moved here from another sentence of the same "
                                         "paragraph.", "from_other_file": f"It came with text moved here from "
                                         f"{came_from}."}[status]))
@@ -2188,6 +2197,11 @@ def _title_sentence(text: str) -> Optional[Sentence]:
     return Sentence(body, text.count("\n", 0, found[1]) + 1, -1, "Title", _content_words(body), None)
 
 
+def _in_summary(section: str) -> bool:
+    """A sentence under an Abstract, Summary or Highlights heading (a part that restates the body)."""
+    return any(SUMMARY_PART.match(_heading_key(part)) for part in (section.split(" > ") if section else []))
+
+
 def _summary_part(s: Sentence, title: Optional[str], headed: bool) -> Optional[str]:
     """'title', 'abstract' or 'conclusions' for a sentence of a summary part, else None. In a paper with headings, the
     text before the first one (under the title) is its abstract."""
@@ -2468,6 +2482,14 @@ def compare(before_text: str, after_text: str, threshold: float = 0.5, *, revisi
                 added[item] -= n
                 if not added[item]:
                     del added[item]
+    # A number a summary part restates from the body (a new Abstract) is accounted for by its sentence's warning.
+    restated = Counter(str(c["token"]) for c in changes
+                       if c["kind"] == "number" and c.get("token_status") == "restated_in_summary")
+    added = protected["numbers"]["added"]
+    for item, n in (restated & Counter(added)).items():
+        added[item] -= n
+        if not added[item]:
+            del added[item]
     if allow_strengthening:
         for c in changes:
             if c["kind"] in CLAIM_KINDS and c["severity"] == "protected":
@@ -2765,6 +2787,8 @@ TOKEN_SENTENCES = {
     "new": ("{items} {is} new: {they} {is} not in the original.", "Remove {them} unless the authors supplied {them}."),
     "from_elsewhere": ("{items} {is} new to this sentence and its paragraph; {they} {appear} elsewhere in the "
                        "original.", "Check that {they} {belong} here."),
+    "restated_in_summary": ("{items} {is} restated in a summary part from the original's body.",
+                            "Check that the summary says what the body says (guard.py --summary)."),
     "moved_within_paragraph": ("{items} moved between sentences of the same paragraph.",
                                "Check that {they} still {belong} to the right claim."),
     "moved_within_section": ("{items} moved between two sentences of the same section that are about the same "

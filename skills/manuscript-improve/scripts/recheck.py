@@ -540,6 +540,16 @@ def _words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+(?:[.,][0-9]+)?", folded(text).lower())
 
 
+def change_stage(change_id: str, stages: dict[str, str]) -> str | None:
+    """The stage a change came from: a finding's prefix (PE-C3: prose-edit), or the stage named before a recorded
+    edit's number (story.C3: story; improve.C12: improve, the coordinator's own edits)."""
+    named = re.match(r"([a-z][a-z-]*)\.C\d+$", change_id)
+    if named:
+        return named.group(1).removeprefix("manuscript-")
+    prefix = re.match(r"[A-Z]+", change_id)
+    return stages.get(prefix.group(0)[:2], prefix.group(0)) if prefix else None
+
+
 def introduced_by(items: list[tuple[str, str]], changes: list[dict]) -> tuple[list[dict], list[dict]]:
     """Each introduced problem (its kind, the passage it quotes) with the stage whose change wrote that passage: the
     change whose after-text holds the passage, else the one sharing most of its words (half at least); and the
@@ -558,9 +568,8 @@ def introduced_by(items: list[tuple[str, str]], changes: list[dict]) -> tuple[li
                 overlap = sum(w in vocab for w in words) / len(words)
                 if overlap > share:
                     best, share = change, overlap
-        prefix = re.match(r"[A-Z]+", str(best.get("id", ""))) if best and share >= 0.5 else None
-        stage = stages.get(prefix.group(0)[:2], prefix.group(0)) if prefix else "unattributed"
-        out.append({"kind": kind, "stage": stage, "change": best.get("id") if prefix else None})
+        stage = change_stage(str(best.get("id", "")), stages) if best and share >= 0.5 else None
+        out.append({"kind": kind, "stage": stage or "unattributed", "change": best.get("id") if stage else None})
     counts: dict[tuple[str, str], int] = {}
     for item in out:
         counts[(item["stage"], item["kind"])] = counts.get((item["stage"], item["kind"]), 0) + 1

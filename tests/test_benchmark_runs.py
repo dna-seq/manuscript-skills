@@ -1053,6 +1053,10 @@ def test_b1_a_handoff_to_a_finished_stage_is_answered_into_its_next_findings_fil
         ("PR-8", "manuscript-peer-review", "done"), ("PR-9", "manuscript-peer-review", "declined")]
     assert not [h for h in stage_check.handoffs(run) if not h["answer"]]
     assert stage_check.main([str(run), "--skill", skill]) == 0
+    # A proposal of the stage carries an answer as well as a finding does.
+    written["changes"] = [{"id": "IC-C1", "kind": "Proposed edit", "status": "proposed"}]
+    (run / skill / "findings.3.json").write_text(json.dumps(written), encoding="utf-8")
+    assert stage_findings.main(base + ["--id", "PR-8", "--answer", "proposed", "--record", "IC-C1"]) == 0
 
 
 MISSED = """# Grammar in children

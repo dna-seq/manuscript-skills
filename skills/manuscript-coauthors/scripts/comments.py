@@ -90,6 +90,7 @@ import argparse
 import html
 import importlib.util
 import json
+import os
 import re
 import sys
 import zipfile
@@ -714,6 +715,15 @@ def next_number(ids: set[str], letter: str) -> int:
     return max(numbers, default=0) + 1
 
 
+def relative_to_ledger(where: Path, here: Path) -> str:
+    """The master's path as the ledger records it: from the ledger's folder (../paper.md for a round folder beside
+    the paper), so the committed ledger names no one's home folder; absolute only on another drive."""
+    try:
+        return Path(os.path.relpath(where, here)).as_posix()
+    except ValueError:  # Windows: another drive
+        return str(where)
+
+
 def merge(ledger_path: Path, found: list[Found], master: Master | None, round_name: str | None,
           doc: str | None, source_file: str | None, handles: dict[str, str] | None = None) -> dict[str, Any]:
     data = read_ledger(ledger_path)
@@ -726,7 +736,7 @@ def merge(ledger_path: Path, found: list[Found], master: Master | None, round_na
     if master is not None:
         where = Path(master.path).resolve()
         here = ledger_path.resolve().parent
-        own_master = where.relative_to(here).as_posix() if where.is_relative_to(here) else str(master.path)
+        own_master = relative_to_ledger(where, here)
         data.setdefault("master", own_master)  # the round's main master; a comment on another Doc names its own
         own_master = None if own_master == data["master"] else own_master
     by_key = {item.get("key"): item for item in data["items"]}

@@ -704,6 +704,11 @@ def test_a_stage_brief_is_written_with_every_mechanical_field_from_the_run(manus
     assert Path(runner.invoke(runs.app, args).output.strip()).name == 'reference-check.2.md'
     refused = runner.invoke(runs.app, [*args[:3], 'manuscript-write', *args[4:]])
     assert refused.exit_code != 0
+    # The dashboard is a stage of the run that writes no findings: it is briefed, told so.
+    made = runner.invoke(runs.app, [*args[:3], 'manuscript-dashboard', *args[4:]])
+    assert made.exit_code == 0, made.output
+    text = Path(made.output.strip()).read_text(encoding='utf-8')
+    assert 'writes no findings.json and no proposals of its own' in text and not re.search(r"\{[A-Z][A-Z_]*", text)
 
 
 def test_a_file_too_big_for_a_forge_is_kept_out_of_a_commit_of_the_run(manuscript: Path, monkeypatch) -> None:
@@ -751,6 +756,15 @@ def test_times_says_where_a_runs_time_went_by_stage_and_by_step(manuscript: Path
     assert 'over 2 run(s)' in runner.invoke(runs.app, ['times', str(run)]).output
     assert runs._what_ran(['uv', 'run', '--script', 'scripts/revise.py', 'a.md']) == 'revise.py'
     assert runs._what_ran(['uv', 'run', '--script', '../x/collect.py', 'letters', 'R']) == 'collect.py letters'
+    # A seat models.py ran is timed by its own record, outside exec: the panel's cost shows too.
+    seat = run / 'manuscript-peer-review' / 'seats' / 'skeptic'
+    seat.mkdir(parents=True)
+    (seat / 'seat-run.json').write_text(json.dumps({'seconds': 150.0, 'status': 'answered', 'model': 'm'}),
+                                        encoding='utf-8')
+    got = json.loads(runner.invoke(runs.app, ['times', str(run), '--json']).output)
+    assert got['seats'] == [{'seat': 'manuscript-peer-review/seats/skeptic', 'seconds': 150.0, 'status': 'answered',
+                             'model': 'm'}]
+    assert 'manuscript-peer-review/seats/skeptic: 2.5 min' in runner.invoke(runs.app, ['times', str(run)]).output
 
 
 def test_words_gives_every_length_with_its_rule(tmp_path: Path) -> None:
@@ -800,3 +814,15 @@ def test_handover_writes_the_manuscripts_card_beside_it(manuscript: Path) -> Non
     assert got['findings'] == [{'id': 'P1', 'category': 'Claims', 'section': 'Abstract', 'severity': 'major',
                                 'summary': 'A claim without support.', 'decision': True}]
     assert str(manuscript.parent / 'paper.card.json') in result.output
+
+
+def test_the_dashboard_stage_s_rendered_page_is_its_report(manuscript: Path, tmp_path: Path) -> None:
+    """The dashboard writes no stage report of its own: its rendered page stands for one, so finishing it needs no
+    stand-in report."""
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript, 'manuscript-improve')
+    page = tmp_path / 'paper.dashboard.html'
+    page.write_text('<html>the run</html>', encoding='utf-8')
+    assert add(run, page, 'other', 'manuscript-dashboard', '--name', 'paper.dashboard.html').exit_code == 0
+    runner.invoke(runs.app, ['finish', str(run), '--skill', 'manuscript-dashboard', '--status', 'completed'])
+    assert not any('manuscript-dashboard: no saved report' in p for p in runs.problems(run, runs.read(run)))

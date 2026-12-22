@@ -131,8 +131,9 @@ copy: Claude Code has its file tools and no shell, Codex its `workspace-write` s
 Gemini its `auto_edit` mode. Provider key variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`,
 `GOOGLE_API_KEY` and the like) are left out of the environment the CLI starts with, so it uses its own
 sign-in. When the session ends, the files it created are copied back into the workspace
-(`criteria.md`, `findings.json`, a reader's report); a file it was given and changed is reported and left
-as it was. Its last message is saved as `seat-answer.md`, which is the seat's answer when its brief asks for
+(`criteria.md`, `findings.json`, a reader's report), and so is a worksheet it was given to fill and must write
+(`--expect`); any other file it was given and changed is reported and left as it was, the seat's version kept in
+`seat-changed/`. A worksheet it must write and left as it was counts as not written. Its last message is saved as `seat-answer.md`, which is the seat's answer when its brief asks for
 an answer rather than a file. `seat-run.json` records the CLI and its version, the model, the exact
 command, the exit status, the duration, the files returned, where the prompt as sent, the CLI's output
 and its errors were saved, the shell commands a Codex seat ran and those that failed (`commands`), how far the seat was kept to its copy (`read_isolation`), and the sign-in

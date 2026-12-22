@@ -471,7 +471,8 @@ def answer(argv: list[str]) -> int:
         print("No answer given: pass --id and --answer, or an items file with an `answers:` list.", file=sys.stderr)
         return 2
     handed = [h for h in check.handoffs(args.run) if h["owner"] == args.skill and h["from"] != args.skill]
-    own = {str(r.get("id")) for r in doc.get("findings") or [] if isinstance(r, dict)}
+    # an answer's records are this stage's findings or its proposals (RP-C1), whichever carries the answer
+    own = {str(r.get("id")) for key in ("findings", "changes") for r in doc.get(key) or [] if isinstance(r, dict)}
     problems: list[str] = []
     answers = [a for a in doc.get("answers") or [] if isinstance(a, dict)]
     for n, item in enumerate(given, 1):
@@ -495,7 +496,8 @@ def answer(argv: list[str]) -> int:
             continue
         for record in item.get("records") or []:
             if str(record) not in own:
-                problems.append(f"answer {fid}: {record} is no finding of {args.skill}'s {current.name}")
+                problems.append(f"answer {fid}: {record} is no finding or proposal of {args.skill}'s "
+                                f"{current.name if current else 'findings'}")
         ordered = {k: item[k] for k in ("id", "from", "answer", "records", "why") if k in item}
         ordered.update({k: v for k, v in item.items() if k not in ordered})
         answers = [a for a in answers if not (a.get("id") == fid and a.get("from", item["from"]) == item["from"])]
