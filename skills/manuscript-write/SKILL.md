@@ -111,8 +111,9 @@ caption ending `[Analysis needed: ...]`, never left out. Then:
 uv run --script scripts/draft.py figures write/outline.yaml --root REPO
 ```
 
-It exits 1 while a figure has no script or no file, and names a file older than the results it is drawn from. Show
-each figure to the authors as an image before drafting around it. manuscript-figures reviews them as printed later.
+It exits 1 while a figure has no script or no file, and names a file older than the results it is drawn from. Where a
+published paper of the field compares methods in a figure, consider that figure redrawn from its published data
+with this paper's result placed on it (cited as adapted): readers see at once where the work stands. Show each figure to the authors as an image before drafting around it. manuscript-figures reviews them as printed later.
 
 ## 7. The draft
 

@@ -642,6 +642,14 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   year, and `--prose-works FILE` writes them with the text's identifiers and links as a list to complete and scan; an
   entry that opens with its identifier, or holds only the record's authors and an identifier, is read as untitled.
   Tests: `tests/test_argmap.py`, `tests/test_reference_check.py` and the scripts' own test files.
+- **manuscript-write draws the figures (0.99.1).** Anton, of a paper that cited five figures nobody drew: "figures
+  are often big part of the paper and whole story often goes behind it". The outline plans each figure or table a
+  paragraph names under `figures:` (`shows`, `from` results files, `script`, `file`); `draft.py outline` fails a
+  missing plan or a source that is no file; a step between the outline and the draft draws them from their `from`
+  files (and suggests a field's published comparison figure redrawn with the paper's result on it); `draft.py figures`
+  exits 1 while one has no script or no file and names one older than its results; `trace` fails a draft that cites
+  a figure the outline plans not or that is not drawn. First use: the plugin paper's own figures
+  (`docs/paper/figures/draw.py`). Tests: `tests/test_write.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
