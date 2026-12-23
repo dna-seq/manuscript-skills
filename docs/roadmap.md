@@ -36,3 +36,9 @@ fixture free of the paper's text, then the fix. In so far:
   connector plan (each file, its title, the folder) and records the links it gets back. (`rounds.py record --doc
   NAME=LINK` already records links: said in the reply.) `comments.py changelog` leaves Why empty for rows that answer
   no comment (127 of 141): fill it from the commits and findings that changed the row.
+- just-module-creator/lead (654364214), an improve run on a LaTeX paper: `collect.py` refused a change record on
+  `references.bib` (the agent unlinked it by hand): accept it or say why and what to do; the review `.docx` from a `.tex`
+  master carries the LaTeX source as text, so it reads as markup in Google Docs: render it (pandoc with citeproc, figures
+  as images, TikZ figures from the PDF build); the same for a round pushed to Drive from a `.tex` master. Their PDF build
+  (`uv run manuscript manuscript` picking a tectonic that cannot run on the cluster) is their project's command; check
+  whether any plugin script picks tectonic before taking it.
