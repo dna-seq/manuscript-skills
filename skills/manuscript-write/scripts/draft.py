@@ -5,6 +5,7 @@
 """Lock the outline of the chosen story, then check the draft written from it: every number traced, every gap marked.
 
     uv run --script draft.py outline FINDINGS.yaml STORIES.yaml OUTLINE.yaml --root REPO          # check and lock
+    uv run --script draft.py figures OUTLINE.yaml --root REPO                                     # each drawn?
     uv run --script draft.py trace DRAFT.md FINDINGS.yaml --root REPO --outline OUTLINE.yaml \
         --numbers NUMBERS.json                                                                   # exit 1 on a problem
 
@@ -13,9 +14,15 @@
 Results paragraph the `claims` it carries (row numbers of the story's matrix, from 1) and its `figure`. It fails on a
 missing section, a paragraph that says nothing or more than one sentence, a Results paragraph that carries no claim,
 a claim no paragraph carries, a claim row the story does not have, and a story `stories.yaml` lacks; a Results
-paragraph with no figure or table is listed, not failed. A paragraph carrying a claim the matrix marks "needs analysis"
+paragraph with no figure or table is listed, not failed. Each figure or table a paragraph names needs its plan under
+`figures:` (keyed by the name, "Figure 1"): what it `shows` in one sentence and the results files it is drawn `from`,
+each a file under REPO; a figure with no plan, or a plan naming a file that is not there, fails. A paragraph carrying a claim the matrix marks "needs analysis"
 is listed as a gap the draft must mark. On no problem it writes OUTLINE.lock.json beside the outline: the outline's
 digest, so the draft can show it was written from this outline.
+
+`figures` reads the outline's plans and says, for each, whether its drawing `script` and its `file` (the image, or
+for a table its CSV or Markdown) exist and whether the file is older than a file it is drawn from; exit 1 while one
+is not drawn, so the figures are made right after the outline, before the text that cites them.
 
 `trace` reads the draft and lists:
 - each number of the body (not a year, a reference list, a heading's numbering, a citation, a pointer such as
@@ -25,7 +32,9 @@ digest, so the draft can show it was written from this outline.
 - each gap: a bracket that opens `[Analysis needed:` (no digits inside, so the integrity check's placeholder scan
   reads it as an unfinished fill-in), with its line; and each paragraph the outline says carries a "needs analysis"
   claim but whose text has no gap marker, as a failure.
-- with --outline, an outline changed since it was locked: a failure (lock it again with `outline`).
+- with --outline, an outline changed since it was locked: a failure (lock it again with `outline`); and each figure
+  or table the body cites that the outline plans no figure for, or whose `file` is not there: a failure (a paper
+  that cites a figure nobody drew).
 With --numbers it writes NUMBERS.json: each traced number, its line, its sentence, the finding or file it came from.
 
 Exit codes: 0 no problem (written), 1 a problem, 2 a usage error.
@@ -70,6 +79,64 @@ def _lock_path(outline: Path) -> Path:
 def _sentences(text: str) -> int:
     protected = re.sub(r"\b(?:e\.g|i\.e|et al|vs|Fig|Figs|cf|approx|ca)\.", "x", text.strip())
     return len([s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", protected) if s.strip()])
+
+
+FIGURE_NAME = re.compile(r"\b(?:Supplementary\s+)?(Fig(?:ure)?s?\.?|Tables?)\s+(S?\d+)", re.IGNORECASE)
+
+
+def figure_key(name: str) -> str:
+    """One spelling for a figure's name: "Fig. 2", "figure 2" and "Figure 2" are "Figure 2"."""
+    m = FIGURE_NAME.search(str(name))
+    if not m:
+        return " ".join(str(name).split())
+    kind = "Table" if m.group(1).lower().startswith("table") else "Figure"
+    return f"{'Supplementary ' if m.group(0).lower().startswith('supplementary') else ''}{kind} {m.group(2).upper()}"
+
+
+def figure_plans(outline: dict) -> dict[str, dict]:
+    return {figure_key(k): (v if isinstance(v, dict) else {}) for k, v in (outline.get("figures") or {}).items()}
+
+
+def _sources(plan: dict) -> list[str]:
+    src = plan.get("from") or []
+    return [str(src)] if isinstance(src, str) else [str(x) for x in src]
+
+
+def plan_problems(outline: dict, root: Path | None) -> list[str]:
+    """Each figure a paragraph names has a plan: what it shows, and results files under the root it is drawn from."""
+    plans = figure_plans(outline)
+    problems: list[str] = []
+    named = []
+    for p in outline.get("paragraphs") or []:
+        if isinstance(p, dict) and p.get("figure"):
+            named += [figure_key(x) for x in re.split(r"\s*(?:,|;|\band\b)\s*", str(p["figure"])) if x.strip()]
+    for name in dict.fromkeys(named):
+        plan = plans.get(name)
+        if plan is None:
+            problems.append(f"{name}: no plan under figures: (what it shows, and the results files it is drawn from)")
+            continue
+        if not str(plan.get("shows") or "").strip():
+            problems.append(f"{name}: its plan says nothing under shows")
+        if not _sources(plan):
+            problems.append(f"{name}: its plan names no results file under from")
+        for src in _sources(plan):
+            if root is not None and not (root / src).is_file():
+                problems.append(f"{name}: draws from {src}, which is no file under the repository")
+    return problems
+
+
+def figure_states(outline: dict, root: Path) -> list[dict]:
+    """For each planned figure: its script and file, whether each exists, and whether the file is older than a source."""
+    out = []
+    for name, plan in figure_plans(outline).items():
+        script, file = plan.get("script"), plan.get("file")
+        has_script = bool(script) and (root / str(script)).is_file()
+        has_file = bool(file) and (root / str(file)).is_file()
+        stale = [s for s in _sources(plan) if has_file and (root / s).is_file()
+                 and (root / s).stat().st_mtime > (root / str(file)).stat().st_mtime]
+        out.append({"figure": name, "shows": plan.get("shows"), "script": script, "script_exists": has_script,
+                    "file": file, "file_exists": has_file, "older_than": stale})
+    return out
 
 
 def outline_problems(outline: dict, story: dict | None, story_id: str) -> tuple[list[str], list[str], list[str]]:
@@ -126,7 +193,7 @@ def outline(findings: Path, stories: Path, outline_file: Path = typer.Argument(.
     sid = str(data.get("story") or "")
     story = next((s for s in ss if str(s.get("id")) == sid), None)
     more, notes, gaps = outline_problems(data, story, sid)
-    problems += more
+    problems += more + plan_problems(data, root.resolve())
     for n in notes:
         typer.echo(f"note: {n}")
     for g in gaps:
@@ -233,6 +300,35 @@ def _paragraph_has_gap(text: str, says: str) -> bool | None:
 
 
 @app.command()
+def figures(outline_file: Path = typer.Argument(..., metavar="OUTLINE"), root: Path = typer.Option(..., "--root"),
+            json_out: Path | None = typer.Option(None, "--json")) -> None:
+    """Say which planned figures and tables are drawn: exit 1 while one has no script or no file."""
+    data = st._load(outline_file) or {}
+    root = root.resolve()
+    problems = plan_problems(data, root)
+    states = figure_states(data, root)
+    if json_out:
+        json_out.write_text(json.dumps(states, indent=2, ensure_ascii=False), encoding="utf-8")
+    for f in states:
+        state = ("drawn" if f["file_exists"] and f["script_exists"] else
+                 "no script" if f["file_exists"] else "not drawn")
+        typer.echo(f"{f['figure']}: {state}" + (f" ({f['file']})" if f["file_exists"] else "")
+                   + (f"; older than {', '.join(f['older_than'])}: draw it again" if f["older_than"] else ""))
+        if not f["script_exists"]:
+            problems.append(f"{f['figure']}: no drawing script" + (f" at {f['script']}" if f["script"] else
+                                                                  " (name it under script:)"))
+        if not f["file_exists"]:
+            problems.append(f"{f['figure']}: not drawn" + (f" ({f['file']} is not there)" if f["file"] else
+                                                          " (name its file under file:)"))
+    if not states and not problems:
+        typer.echo("The outline plans no figure or table.")
+    if problems:
+        for p in problems:
+            typer.echo(f"- {p}", err=True)
+        raise typer.Exit(1)
+
+
+@app.command()
 def trace(draft: Path, findings: Path, root: Path = typer.Option(..., "--root"),
           outline_file: Path | None = typer.Option(None, "--outline"),
           stories: Path | None = typer.Option(None, "--stories", help="Needed with --outline to find the gaps."),
@@ -251,6 +347,14 @@ def trace(draft: Path, findings: Path, root: Path = typer.Option(..., "--root"),
             problems.append(f"{outline_file} was never locked: run draft.py outline first")
         elif json.loads(lock.read_text(encoding="utf-8")).get("digest") != _digest(outline_file):
             problems.append(f"{outline_file} changed since it was locked: lock it again before drafting from it")
+        planned = {f["figure"]: f for f in figure_states(st._load(outline_file) or {}, root)}
+        cited = dict.fromkeys(figure_key(m.group(0)) for _, _, line in _body_lines(text)
+                              for m in FIGURE_NAME.finditer(line))
+        for name in cited:
+            if name not in planned:
+                problems.append(f"the draft cites {name}, which the outline plans no figure for")
+            elif not planned[name]["file_exists"]:
+                problems.append(f"the draft cites {name}, which is not drawn: run draft.py figures")
         if stories is not None:
             data = st._load(outline_file) or {}
             ss = st._items(st._load(stories), "stories")

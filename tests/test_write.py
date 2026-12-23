@@ -180,7 +180,13 @@ OUTLINE = {"story": "S1", "paragraphs": [
     {"section": "Results", "says": "The shield is not an artefact of matching.", "claims": [3]},
     {"section": "Discussion", "says": "Function constrains drift, which clocks built on random CpGs miss."},
     {"section": "Methods", "says": "Gaps are differences in standardised drift between matched sets."},
-]}
+], "figures": {
+    "Figure 1": {"shows": "The drift gap of essential promoters in blood and cortex.",
+                 "from": ["results/blood/gaps.csv", "results/cortex/gaps.csv"],
+                 "script": "figures/draw.py", "file": "figures/figure-1.png"},
+    "Figure 2": {"shows": "Drift against expression in blood.", "from": "results/expression.json",
+                 "script": "figures/draw.py", "file": "figures/figure-2.png"},
+}}
 
 DRAFT = """# Essential promoters are shielded from age-related drift
 
@@ -214,6 +220,11 @@ Gaps are differences in standardised drift between matched sets, with 1,000 perm
 def drafted(work: Path) -> Path:
     (work / "outline.yaml").write_text(yaml.safe_dump(OUTLINE, sort_keys=False), encoding="utf-8")
     (work / "draft.md").write_text(DRAFT, encoding="utf-8")
+    figures = work / "repo" / "figures"
+    figures.mkdir(exist_ok=True)
+    (figures / "draw.py").write_text("# draws both figures from the results\n", encoding="utf-8")
+    for n in (1, 2):
+        (figures / f"figure-{n}.png").write_bytes(b"\x89PNG")
     return work
 
 
@@ -287,3 +298,30 @@ def test_the_gap_marker_is_a_placeholder_for_the_integrity_scan():
     scan = _load("write_scan", ROOT / "skills" / "manuscript-integrity-check" / "scripts" / "scan.py")
     m = scan.BRACKET.search("The shield is not an artefact. [Analysis needed: a permuted matched null]")
     assert m and scan.COLON_INSTRUCTION.match(m.group(1))
+
+
+def test_every_figure_the_outline_names_has_a_plan_and_is_drawn_before_it_is_cited(drafted: Path):
+    """A paper cited five figures nobody drew: the outline plans each, figures says which are drawn, trace fails a
+    cited figure with no file."""
+    bare = {**OUTLINE, "figures": {"Figure 1": OUTLINE["figures"]["Figure 1"],
+                                   "Figure 2": {"shows": "", "from": "results/nothing.csv"}}}
+    (drafted / "outline.yaml").write_text(yaml.safe_dump(bare, sort_keys=False), encoding="utf-8")
+    result = _outline(drafted)
+    assert result.exit_code == 1
+    assert "Figure 2: its plan says nothing under shows" in result.output
+    assert "Figure 2: draws from results/nothing.csv, which is no file" in result.output
+    no_plan = {**OUTLINE, "figures": {"Fig. 1": OUTLINE["figures"]["Figure 1"]}}
+    assert "Figure 2: no plan under figures" in dr.plan_problems(no_plan, drafted / "repo")[0]
+    assert dr.plan_problems(no_plan, drafted / "repo")[1:] == []  # "Fig. 1" is Figure 1
+    (drafted / "outline.yaml").write_text(yaml.safe_dump(OUTLINE, sort_keys=False), encoding="utf-8")
+    assert _outline(drafted).exit_code == 0
+    figs = ["figures", str(drafted / "outline.yaml"), "--root", str(drafted / "repo")]
+    done = CliRunner().invoke(dr.app, figs)
+    assert done.exit_code == 0 and "Figure 1: drawn (figures/figure-1.png)" in done.output
+    (drafted / "repo" / "figures" / "figure-1.png").unlink()
+    missing = CliRunner().invoke(dr.app, figs)
+    assert missing.exit_code == 1 and "Figure 1: not drawn (figures/figure-1.png is not there)" in missing.output
+    traced = _trace(drafted)
+    assert traced.exit_code == 1 and "the draft cites Figure 1, which is not drawn" in traced.output
+    (drafted / "draft.md").write_text(DRAFT.replace("Figure 1", "Table 3"), encoding="utf-8")
+    assert "the draft cites Table 3, which the outline plans no figure for" in _trace(drafted).output
