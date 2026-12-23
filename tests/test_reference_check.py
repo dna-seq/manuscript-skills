@@ -1564,3 +1564,74 @@ def test_passages_find_shows_each_sentence_holding_a_term_with_its_index(tmp_pat
     assert "### '0.42': 1 sentence(s)" in found.output and "**[3] Table 8 lists 0.42 for TP53.**" in found.output
     assert "### 'TP5': 0 sentence(s)" in found.output  # a part of a word is no hit
     assert CliRunner().invoke(passages.app, ["find", str(claims), "C9", "x", "--cache-dir", str(tmp_path)]).exit_code == 2
+
+
+PROSE_ONLY = """# Introduction
+
+Smith et al. (2024) measured the effect, and Lee and Park (2021) found none. Earlier work agreed (see Ono, 2019;
+Wu et al., 2020). Clark, Martin & Mahowald (arXiv:2610.29162) describe the habit. In March (2024) a tool appeared;
+Table (2023) is no author. Smith et al. (2024) is named twice but listed once.
+"""
+
+
+def test_works_named_in_prose_are_listed_when_there_is_no_reference_list(tmp_path: Path) -> None:
+    paper = tmp_path / "paper.md"
+    paper.write_text(PROSE_ONLY, encoding="utf-8")
+    report = scan.check_references(paper, online=False, search_unidentified=False)
+    named = [(w.authors, w.year or w.id) for w in report.prose_works]
+    assert named == [("Smith et al.", "2024"), ("Lee and Park", "2021"), ("Ono", "2019"), ("Wu et al.", "2020"),
+                     ("Clark, Martin & Mahowald", "arXiv:2610.29162")]
+    (none,) = [f for f in report.findings if "No references heading" in f.message]
+    assert "It names 5 work(s) by author" in none.message and "--prose-works" in none.suggestion
+    out = tmp_path / "named.md"
+    result = CliRunner().invoke(scan.app, [str(paper), "--references-only", "--prose-works", str(out)])
+    assert result.exit_code == 0, result.output
+    listed = out.read_text(encoding="utf-8")
+    assert "## References" in listed and "1. Smith et al. (2024) [TITLE]." in listed
+    assert "Clark, Martin & Mahowald [TITLE] arXiv:2610.29162." in listed
+    # the list the authors complete is read by the scan as a reference list
+    assert len(scan.check_references(out, online=False, search_unidentified=False).references) == 5
+    # a paper with a reference list gets no such list
+    assert not scan.check_references(_manuscript(tmp_path, "Doe J. A study. 2024."), online=False,
+                                     search_unidentified=False).prose_works
+
+
+def test_an_entry_of_names_and_an_identifier_is_no_different_work(monkeypatch: pytest.MonkeyPatch) -> None:
+    feed = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2101.00001v1</id>'
+            "<title>Error bounds for deep networks</title><published>2021-01-01T00:00:00Z</published>"
+            "<author><name>Ada Lovelace</name></author><author><name>Charles Babbage</name></author></entry></feed>")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "export.arxiv.org":
+            return httpx.Response(200, text=feed)
+        return httpx.Response(404)
+
+    original = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(scan.time, "sleep", lambda _: None)
+    refs = [scan.Reference(line=1, text=text, arxiv="2101.00001") for text in (
+        "Lovelace & Babbage, arXiv:2101.00001.", "Lovelace & Babbage (2021). A census of birds in Norfolk. arXiv:2101.00001.")]
+    scan.resolve_references(refs, search_unidentified=False)
+    assert [r.status for r in refs] == ["resolved", "mismatch"]
+    assert refs[0].title_check == "no_title"
+
+
+def test_an_entry_that_opens_with_its_identifier_gives_no_title() -> None:
+    lead = scan.Reference(line=1, text="11. arXiv:2606.16322 (an evaluation the survey names). https://arxiv.org/abs/2606.16322")
+    titled = scan.Reference(line=1, text="Doe J. A census of birds. arXiv:2606.16322")
+    assert scan._names_only(lead) and not scan._names_only(titled)
+
+
+def test_the_list_of_named_works_carries_the_texts_identifiers(tmp_path: Path) -> None:
+    paper = tmp_path / "paper.md"
+    paper.write_text("# Introduction\n\nA survey (arXiv:2606.16322) and a tool, https://github.com/org/tool, came "
+                     "first; Smith et al. (2024) followed.\n", encoding="utf-8")
+    out = tmp_path / "named.md"
+    assert CliRunner().invoke(scan.app, [str(paper), "--references-only", "--prose-works", str(out)]).exit_code == 0
+    listed = out.read_text(encoding="utf-8")
+    assert "1. Smith et al. (2024) [TITLE]." in listed and "arXiv:2606.16322 [AUTHORS. TITLE]." in listed
+    assert "https://github.com/org/tool" in listed
+    bare = tmp_path / "bare.md"
+    bare.write_text("# Introduction\n\nThe first review tool did this.\n", encoding="utf-8")
+    assert CliRunner().invoke(scan.app, [str(bare), "--references-only", "--prose-works", str(out)]).exit_code == 0
+    assert "## References" in out.read_text(encoding="utf-8")
