@@ -193,6 +193,23 @@ def test_several_items_files_are_joined_in_order(tmp_path: Path):
     assert [f["id"] for f in doc["findings"]] == ["PR-1", "PR-2", "PR-3"]
 
 
+def test_a_stage_object_reaches_findings_json_from_the_items_file_or_a_file_of_its_own(tmp_path: Path, capsys):
+    items = _items("We explicitly hold out the same folds for validation and testing")
+    items["story"] = {"tests": [{"name": "The stake", "result": "pass"}]}
+    path = tmp_path / "items.yaml"
+    path.write_text(yaml.safe_dump(items), encoding="utf-8")
+    figures = tmp_path / "figures.json"
+    figures.write_text(json.dumps({"items": [{"id": "figure-1", "verdict": "keep"}]}), encoding="utf-8")
+    base = [str(path), "--run", str(tmp_path / "run"), "--skill", "manuscript-peer-review",
+            "--paper", str(RUN / "inputs/01-paper.md")]
+    assert stage_findings.main([*base, "--object", f"figures={figures}"]) == 0
+    doc = json.loads((tmp_path / "run/manuscript-peer-review/findings.json").read_text(encoding="utf-8"))
+    assert doc["story"] == items["story"] and doc["figures"] == {"items": [{"id": "figure-1", "verdict": "keep"}]}
+    assert stage_findings.main([*base, "--object", f"story={figures}"]) == 2  # given twice
+    assert stage_findings.main([*base, "--object", f"verdicts={figures}"]) == 2  # no such object
+    assert "given twice" in capsys.readouterr().err
+
+
 def test_a_summary_mostly_uncompared_is_said_so_with_its_strong_words(tmp_path: Path):
     paper = ("# Worms\n\n## Abstract\n\nWe demonstrate an unprecedented and extreme extension of male survival. "
              "These findings establish sex as a primary determinant of longevity.\n\n## Results\n\n"

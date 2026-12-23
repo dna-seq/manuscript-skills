@@ -1343,6 +1343,95 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
                            'segments_opened': list(done.opened), 'segments_removed': list(done.removed), 'records': [r.as_posix() for r in records]}, indent=2))
 
 
+BLOCK_START = re.compile(r"^\s*(?:#|\||[-*+] |\d+[.)] |```)")
+
+
+def _joined_addition(anchor: str, addition: str) -> str:
+    """An addition as `apply` takes it, the passage it follows before and after: a sentence joins its anchor's
+    paragraph, a block (a heading, a table, a list, several paragraphs) starts a paragraph of its own."""
+    addition = addition.strip()
+    block = "\n" in addition or BLOCK_START.match(addition)
+    return anchor + ("\n\n" if block else " ") + addition
+
+
+def _occurrences(text: str, passage: str) -> int:
+    """How often a before-text stands in the clean text: word for word, else across line breaks as apply finds it."""
+    found = text.count(passage)
+    if found:
+        return found
+    words = passage.split()
+    return len(re.findall(r"\s+".join(map(re.escape, words)), text)) if words else 0
+
+
+@app.command()
+def proposals(run: Path, out: Annotated[Path, typer.Option('--out', help="EDITS.json for the manuscript; a "
+                                                                          "supplement's go beside it, EDITS.NAME.json")],
+              skill: Annotated[list[str] | None, typer.Option('--skill', help="Only these stages' proposals "
+                                                                               "(repeatable; default every stage)")] = None) -> None:
+    """The review stages' proposals as the list `runs.py apply` takes, for the revise step: each stage's newest
+    findings.json, its `changes` with status proposed, as {before, after, reason, section, comment, finding_ids, id},
+    an addition as the passage its anchor names before and after. Left out and listed, for the coordinator to settle:
+    a proposal that asks the authors something (`comment`), one whose before-text the working copy holds not exactly
+    once (`unplaced`), one that changes the same passage as an earlier one (`competing`, the first kept), one with
+    neither a before-text nor an anchor. Prints a summary; writes nothing when no proposal is left."""
+    data = read(run)
+    marks = rev_marks()
+    texts: dict[str, str] = {}
+    for source in data['inputs']:
+        if source.get('remote'):
+            continue
+        path = working_file(data, source)
+        text = path.read_text(encoding='utf-8')
+        if '@rev' in text:
+            text = marks.strip_marks(text, marks.syntax_for(path))
+        texts[Path(source['original']).name] = text
+    main_name = next(iter(texts), '')
+    wanted = [skill_name(s) for s in skill or []]
+    lists: dict[str, list[dict]] = {}
+    asks, unplaced, competing, unusable, seen = [], [], [], [], {}
+    stages = set(data['skills']) | {d.name for d in run.iterdir() if d.is_dir() and d.name.startswith('manuscript-')}
+    for name in sorted(stages):
+        if wanted and name not in wanted:
+            continue
+        doc = newest_findings(run, data, name)
+        if isinstance(doc, str):
+            continue
+        for change in doc.get('changes') or []:
+            if not isinstance(change, dict) or change.get('status', 'proposed') != 'proposed':
+                continue
+            cid = str(change.get('id') or '?')
+            document = input_document(data, str(change['document'])) if change.get('document') else main_name
+            text = texts.get(document or '')
+            before, after, anchor = change.get('before'), change.get('after') or '', change.get('anchor')
+            if str(change.get('comment') or '').strip():
+                asks.append(cid)
+                continue
+            if text is None or not (before or anchor):
+                unusable.append(cid)
+                continue
+            passage = before or anchor
+            if _occurrences(text, passage) != 1:
+                unplaced.append(cid)
+                continue
+            if passage in seen:
+                competing.append([seen[passage], cid])
+                continue
+            seen[passage] = cid
+            item = {'id': cid, 'before': passage, 'after': after if before else _joined_addition(anchor, after),
+                    'reason': str(change.get('why') or change.get('summary') or 'A review stage proposed it.').strip(),
+                    'section': change.get('section') or None,
+                    'finding_ids': [str(i) for i in change.get('finding_ids') or []]}
+            lists.setdefault(document, []).append({k: v for k, v in item.items() if v not in (None, [])})
+    files = {}
+    for document, items in lists.items():
+        path = out if document == main_name else out.with_name(f"{out.stem}.{Path(document).stem}{out.suffix}")
+        path.write_text(json.dumps(items, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        files[document] = path.as_posix()
+    typer.echo(json.dumps({'files': files, 'edits': sum(map(len, lists.values())), 'asks_the_authors': asks,
+                           'unplaced': unplaced, 'competing': competing, 'unusable': unusable}, indent=2,
+                          ensure_ascii=False))
+
+
 STAGE_BRIEF = PLUGIN_ROOT / 'skills' / 'manuscript-improve' / 'references' / 'stage-brief.md'
 PANEL_PHASES = PLUGIN_ROOT / 'skills' / 'manuscript-improve' / 'references' / 'panel-phases.md'
 STAGE_CHECK = PLUGIN_ROOT / 'skills' / 'manuscript-dashboard' / 'scripts' / 'stage_check.py'

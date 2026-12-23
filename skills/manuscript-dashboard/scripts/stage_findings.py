@@ -56,6 +56,8 @@ ITEMS.yaml once, so no coordinator writes a generator of its own to keep the two
     not_checked: [{check: ..., why: ..., leaves_open: ...}]
     answers: [{id: PR-8, from: manuscript-peer-review, answer: done, records: [IC-2], why: ...}]  # hand-offs to it
     changes: []                          # proposals, as the contract writes them
+    story: {...}                         # a stage object the dashboard reads (story, figures, coauthors,
+                                         # argument_map), copied into findings.json as it is; or --object NAME=FILE
 
 Each finding's line in the report gives its summary, its severity, the quote as the manuscript reads it (or, for an
 absence, where the stage looked), the detail and the action. It writes RUN/SKILL/stage-report.md (HEAD, the heading,
@@ -90,6 +92,7 @@ STAGE_CHECK = Path(__file__).resolve().parent / "stage_check.py"
 STAGES = {"now": "Fix now: the science and the evidence", "writing": "Then the writing",
           "journal": "Once you have chosen the journal", "final": "Before submission, once the code is final"}
 SEVERITY = {"blocker": "Blocker", "major": "Major", "minor": "Minor", "info": "Optional", "unknown": "Could not be checked"}
+STAGE_OBJECTS = ("story", "figures", "coauthors", "argument_map")  # read by the dashboard beside the findings
 RECORD_FIELDS = ("id", "category", "section", "quote", "quoted_in", "looked_in", "summary", "detail", "action",
                  "severity", "stage", "confidence", "decision", "options", "owner")
 
@@ -307,7 +310,7 @@ def records(items: dict[str, Any], skill: str, report_name: str) -> dict[str, An
         record["evidence"] = [{"path": report_name, "quote": f["summary"].strip()},
                               *_to_report(f.get("evidence") or [], report_name)]
         doc["findings"].append(record)
-    for key in ("changes", "dismissed", "not_checked", "answers"):
+    for key in ("changes", "dismissed", "not_checked", "answers", *STAGE_OBJECTS):
         if items.get(key) is not None:
             doc[key] = items[key]
     doc["changes"] = [{**c, "evidence": _to_report(c["evidence"], report_name)}
@@ -541,9 +544,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--heading", default="## What to fix, in order")
     ap.add_argument("--supplement", type=Path, action="append", default=[],
                     help="A supplement findings may quote, when the run does not hold it as an input (repeatable)")
+    ap.add_argument("--object", action="append", default=[], metavar="NAME=FILE",
+                    help=f"A stage object the dashboard reads ({', '.join(STAGE_OBJECTS)}) from a JSON or YAML file, "
+                         "written into findings.json as it is (repeatable)")
     args = ap.parse_args(argv)
     try:
         items = joined([yaml.safe_load(path.read_text(encoding="utf-8")) or {} for path in args.items])
+        for given in args.object:
+            name, sep, file = given.partition("=")
+            if not sep or name not in STAGE_OBJECTS:
+                print(f"--object takes NAME=FILE, NAME one of {', '.join(STAGE_OBJECTS)}: {given!r}", file=sys.stderr)
+                return 2
+            if name in items:
+                print(f"{name} is given twice: in an items file and with --object", file=sys.stderr)
+                return 2
+            items[name] = yaml.safe_load(Path(file).read_text(encoding="utf-8"))  # YAML reads JSON too
+        if bad := [n for n in STAGE_OBJECTS if n in items and not isinstance(items[n], (dict, list))]:
+            print(f"{', '.join(bad)}: a stage object is a mapping or a list", file=sys.stderr)
+            return 2
         paper = args.paper.read_text(encoding="utf-8")
         head = args.head.read_text(encoding="utf-8") if args.head else ""
         tail = args.tail.read_text(encoding="utf-8") if args.tail else ""

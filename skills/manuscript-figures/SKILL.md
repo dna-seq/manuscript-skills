@@ -219,7 +219,8 @@ Beside it, `findings.json` follows [stage findings](../manuscript-dashboard/refe
 IDs `FG-1`, `FG-2`..., category "Figures and tables", the quote the caption or the citing sentence
 verbatim (an absence has `quote: null` and `looked_in`). It also gives a `figures` object, which the
 dashboard's Figures tab shows with each figure's image, main text first. Each item says its `kind`
-(`figure` or `table`) and its `part` (`main` or `supplement`); a table has no image:
+(`figure` or `table`) and its `part` (`main` or `supplement`); a table has no image. `stage_findings.py` writes it
+from a `figures:` key of the items file, or from a file of its own with `--object figures=FILE`:
 
 ```json
 "figures": {

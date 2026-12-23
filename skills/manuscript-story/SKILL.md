@@ -226,7 +226,8 @@ or an acceptance chance.
 
 Besides its findings and proposals, the stage's `findings.json` gives a `story` object, which the dashboard's
 Story tab shows: the direction, whether the authors confirmed it, any drift, every story test with its result,
-and the direction options.
+and the direction options. `stage_findings.py` writes it from a `story:` key of the items file, or from a file of
+its own with `--object story=FILE`.
 
 ```json
 "story": {

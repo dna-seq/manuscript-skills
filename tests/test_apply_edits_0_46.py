@@ -194,6 +194,43 @@ def test_an_applied_edit_names_the_findings_it_answers_and_collect_links_them(ru
     assert data["skills"]["manuscript-prose-edit"]["changes"][1]["finding_ids"] == ["PE-4"]
 
 
+def test_the_review_stages_proposals_become_the_list_apply_takes(run: Path) -> None:
+    folder = run / "manuscript-integrity-check"
+    folder.mkdir()
+    changes = [
+        {"id": "IC-C1", "status": "proposed", "section": "Introduction", "before": "We use HuggingFace for data",
+         "after": "We use Hugging Face for data", "why": "The product is two words.", "finding_ids": ["IC-2"]},
+        {"id": "IC-C2", "status": "proposed", "before": None, "anchor": "It is fast.",
+         "after": "It runs on a laptop."},
+        {"id": "IC-C3", "status": "proposed", "before": "teh", "after": "the", "why": "Typo."},  # four times
+        {"id": "IC-C4", "status": "proposed", "before": "Genomes are cheap.", "after": "Genomes cost [how much?].",
+         "why": "Say how cheap.", "comment": "What does a genome cost now?"},
+        {"id": "IC-C5", "status": "proposed", "before": "We use HuggingFace for data", "after": "We take data from HF",
+         "why": "Shorter."},
+        {"id": "IC-C6", "status": "proposed", "document": "paper-supplementary.md", "before": "lists 412",
+         "after": "lists the 412", "why": "Article."},
+        {"id": "IC-C7", "status": "applied", "before": "Fourth paragraph", "after": "The fourth paragraph"}]
+    (folder / "findings.json").write_text(json.dumps({"skill": "manuscript-integrity-check", "findings": [],
+                                                      "changes": changes}), encoding="utf-8")
+    out = run.parent / "edits.json"
+    result = runner.invoke(runs.app, ["proposals", str(run), "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    said = json.loads(result.output)
+    assert (said["edits"], said["asks_the_authors"], said["unplaced"], said["competing"]) == \
+        (3, ["IC-C4"], ["IC-C3"], [["IC-C1", "IC-C5"]])
+    items = json.loads(out.read_text(encoding="utf-8"))
+    assert [i["id"] for i in items] == ["IC-C1", "IC-C2"]
+    assert items[0]["finding_ids"] == ["IC-2"] and items[1]["after"] == "It is fast. It runs on a laptop."
+    supplement = json.loads(Path(said["files"]["paper-supplementary.md"]).read_text(encoding="utf-8"))
+    assert [i["id"] for i in supplement] == ["IC-C6"]
+    # the list goes straight into apply, marks and all
+    applied = runner.invoke(runs.app, ["apply", str(run), "--skill", "manuscript-improve", "--edits", str(out),
+                                       "--by", "claude"])
+    assert applied.exit_code == 0, applied.output
+    text = (run.parents[1] / "paper.md").read_text(encoding="utf-8")
+    assert "Hugging Face" in text and "It runs on a laptop." in text
+
+
 def test_runs_apply_to_the_supplement_names_it_and_a_refusal_leaves_everything(run: Path) -> None:
     supplement = run.parents[1] / "paper-supplementary.md"
     done = apply(run, [{"before": "lists 412", "after": "lists the 412", "reason": "Article."}],
