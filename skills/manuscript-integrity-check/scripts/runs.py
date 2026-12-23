@@ -1133,10 +1133,13 @@ def change(run: Path, skill: Annotated[str, typer.Option('--skill')],
            comment: Annotated[str, typer.Option(help="A question for the authors about this edit; never put it in the text")] = "",
            document: Annotated[str | None, typer.Option(
                help="The file the edit changes when it is not the manuscript: a supplement's file name, or its "
-                    "path as the project lists it")] = None) -> None:
+                    "path as the project lists it")] = None,
+           finding: Annotated[list[str] | None, typer.Option('--finding', help="The id of a finding this edit "
+                                                                               "answers (repeatable)")] = None) -> None:
     """Save exact consequential before/after text. Omit before for an addition, after for a deletion. An edit to
     another input than the manuscript (a supplement) names it with --document, so the dashboard replays it on that
-    file and the corrected version, built from the manuscript, leaves it alone."""
+    file and the corrected version, built from the manuscript, leaves it alone. --finding names the findings it
+    answers, which the dashboard links to it."""
     if before is None and after is None:
         raise typer.BadParameter('Supply before, after, or both.')
     data = read(run)
@@ -1148,9 +1151,21 @@ def change(run: Path, skill: Annotated[str, typer.Option('--skill')],
         typer.echo(REPORT_ONLY_EDIT, err=True)
         raise typer.Exit(2)
     path = record_change(run, data, skill, section, reason, before.read_text(encoding='utf-8') if before else None,
-                         after.read_text(encoding='utf-8') if after else None, comment, document, shown_in_chat)
+                         after.read_text(encoding='utf-8') if after else None, comment, document, shown_in_chat,
+                         finding_ids=finding_list(finding or []))
     save(run, data)
     typer.echo(str(path))
+
+
+def finding_list(ids: Any) -> list[str]:
+    """Finding ids as an edit names them: a list of ids such as IC-3 (a single string is one id)."""
+    ids = [ids] if isinstance(ids, str) else ids
+    if not isinstance(ids, list) or not all(isinstance(i, str) and FINDING_ID.fullmatch(i.strip()) for i in ids):
+        raise typer.BadParameter(f"finding ids are a list of ids such as IC-3 or PR-SK-2, not {ids!r}.")
+    return list(dict.fromkeys(i.strip() for i in ids))
+
+
+FINDING_ID = re.compile(r"[A-Z][A-Z0-9]*(?:-[A-Za-z0-9.]+)+")
 
 
 REPORT_ONLY_EDIT = ("This run is report only (edits: none): it changes no file, so there is no edit to record. Put "
@@ -1159,7 +1174,7 @@ REPORT_ONLY_EDIT = ("This run is report only (edits: none): it changes no file, 
 
 def record_change(run: Path, data: dict[str, Any], skill: str, section: str, reason: str, before: str | None,
                   after: str | None, comment: str = '', document: str | None = None, shown_in_chat: bool = False,
-                  exact: bool = False) -> Path:
+                  exact: bool = False, finding_ids: list[str] | None = None) -> Path:
     """Write one change record (before and after as clean text; None for an addition's before or a deletion's after)
     and list it in DATA; the caller saves. EXACT: before and after are the edit's own strings (runs.py apply), so a
     reader keeps their leading and trailing line breaks (a paragraph break the edit put in) instead of trimming the
@@ -1178,7 +1193,8 @@ def record_change(run: Path, data: dict[str, Any], skill: str, section: str, rea
     entry['changes'].append({'section': section, 'path': relative, 'sha256': digest(path), 'shown_in_chat': shown_in_chat,
                              'recorded_at': now(),
                              **({'document': document} if document and document != (names or [''])[0] else {}),
-                             **({'exact': True} if exact else {})})
+                             **({'exact': True} if exact else {}),
+                             **({'finding_ids': finding_ids} if finding_ids else {})})
     return path
 
 
@@ -1256,8 +1272,8 @@ def length_line(data: dict[str, Any], lengths: dict[str, int]) -> str:
 @serialized
 def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
                 edits: Annotated[Path, typer.Option(exists=True, dir_okay=False, help=(
-                    "EDITS.json: a list of {before, after, reason, section?, comment?, segment?}, clean text, in the "
-                    "order to apply them"))],
+                    "EDITS.json: a list of {before, after, reason, section?, comment?, segment?, finding_ids?}, clean "
+                    "text, in the order to apply them"))],
                 by: Annotated[str, typer.Option(help="Who wrote this pass, as the marks sign it: the agent's name "
                                                      "(claude), NAME or NAME:YYYY-MM-DD")],
                 document: Annotated[str | None, typer.Option(
@@ -1301,6 +1317,7 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
             and isinstance(i.get('reason'), str) and i['reason'].strip() for i in items):
         raise typer.BadParameter(f"{edits.name} holds a list of edits, each with a non-empty before, an after (empty "
                                  "deletes) and a reason.")
+    linked = [finding_list(i.get('finding_ids') or []) for i in items]  # refused before anything is written
     marks = rev_marks()
     try:
         entry = marks.parse_entry(by, datetime.now().astimezone().date())
@@ -1317,7 +1334,7 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
     target.write_bytes(done.text.encode('utf-8'))  # in place: the authors' file keeps its permissions
     records = [record_change(run, data, skill, item.get('section') or done.sections[n] or 'Whole manuscript',
                              item['reason'], done.edits[n].before, done.edits[n].after or None,
-                             item.get('comment') or '', document, exact=True)
+                             item.get('comment') or '', document, exact=True, finding_ids=linked[n])
                for n, item in enumerate(items)]
     save(run, data)
     spread = [f"edit {n + 1}: found across line breaks as {done.edits[n].before[:80]!r}" for n in done.spread]

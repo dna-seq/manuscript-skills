@@ -957,7 +957,7 @@ def recorded_changes(run: Path, data: dict, out_dir: Path, current: str, start: 
             order.append((change.get("recorded_at") or "", len(out)))
             out.append({"id": f"{skill.removeprefix('manuscript-')}.C{number}", "section": section,
                         "summary": summary, "why": reason.strip() if reason.strip() != summary else "", "comment": (comment or "").strip(),
-                        "finding_ids": [], "before": before, "after": after,
+                        "finding_ids": [str(i) for i in change.get("finding_ids") or []], "before": before, "after": after,
                         "document": document_of(change, section, before, after, documents, main_name),
                         "evidence": [{"path": relative(path, out_dir), "quote": reason.strip() or (after or before)[:200]}]})
     # By time only when every record has one; a run recorded before changes carried a time replays skill by skill.

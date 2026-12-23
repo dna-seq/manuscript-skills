@@ -38,9 +38,9 @@ a line break in stage_check and the dashboard; the coordinator's edits count und
 complete` reads as completed; the co-authors' ledger names its master relative to itself; the claim guard reads a
 number a new Abstract restates from the body as no new number. Since on main: the outside reader's fixes are checked with `recheck.py numbers` before the second re-check
 (improve step 7). Left, by cost in the log: an edits builder for the revise step (the coordinator's
-helpers across six findings files); applied edits that name their findings (83 change links mapped by hand);
+helpers across six findings files);
 `stage_findings.py` writing the `figures` and `story` objects; a brief and workspace builder for the argument map's
-mapper and second reader; scan.py checking works named in prose with no reference list; venue facts saved outside the shipped catalogue, documented. Done since 0.98.0: `effort.py` honours
+mapper and second reader; scan.py checking works named in prose with no reference list. Done since 0.98.0: applied edits name the findings they answer (`finding_ids`, `--finding`); venue facts a stage may not write into the plugin go to `venues.py save --user`; `effort.py` honours
 `section_order: flexible`, `runs.py exec` prints its output's tail, `hygiene.py --exclude` leaves out folders that are
 not uploaded, the reference scan counts `[citation needed]` markers, the readers' copy leaves them out, and the reference
 stage replaces one only with a source it read.

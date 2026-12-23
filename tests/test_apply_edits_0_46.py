@@ -170,6 +170,30 @@ def test_runs_apply_edits_marks_and_records_in_one_step_and_collect_replays_it(r
     assert [r["status"] for r in replayed] == ["applied", "applied"]
 
 
+def test_an_applied_edit_names_the_findings_it_answers_and_collect_links_them(run: Path) -> None:
+    paper = run.parents[1] / "paper.md"
+    bad = apply(run, [{"before": "a typo teh here", "after": "a typo the here", "reason": "Typo.",
+                       "finding_ids": ["not an id"]}])
+    assert bad.exit_code == 2 and paper.read_text(encoding="utf-8") == MARKED  # refused before anything is written
+    done = apply(run, [{"before": "a typo teh here", "after": "a typo the here", "reason": "Typo.",
+                        "finding_ids": ["PE-3", "PE-3", "IC-12"]}])
+    assert done.exit_code == 0, done.output
+    data = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    assert data["skills"]["manuscript-prose-edit"]["changes"][0]["finding_ids"] == ["PE-3", "IC-12"]
+    replayed = collect.recorded_changes(run, data, run, clean(paper.read_text(encoding="utf-8")), clean(MARKED))
+    assert replayed[0]["finding_ids"] == ["PE-3", "IC-12"]
+    before = run.parent / "before.txt"
+    before.write_text("Genomes are cheap.", encoding="utf-8")
+    after = run.parent / "after.txt"
+    after.write_text("Genomes cost little.", encoding="utf-8")
+    recorded = runner.invoke(runs.app, ["change", str(run), "--skill", "manuscript-prose-edit", "--section", "Intro",
+                                        "--reason", "Plainer.", "--before", str(before), "--after", str(after),
+                                        "--finding", "PE-4"])
+    assert recorded.exit_code == 0, recorded.output
+    data = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    assert data["skills"]["manuscript-prose-edit"]["changes"][1]["finding_ids"] == ["PE-4"]
+
+
 def test_runs_apply_to_the_supplement_names_it_and_a_refusal_leaves_everything(run: Path) -> None:
     supplement = run.parents[1] / "paper-supplementary.md"
     done = apply(run, [{"before": "lists 412", "after": "lists the 412", "reason": "Article."}],

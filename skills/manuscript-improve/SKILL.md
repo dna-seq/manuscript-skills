@@ -242,7 +242,8 @@ the whole improved paper to read, and can accept it in one step. It is built fro
 inventory, so the end of a run goes in this order:
 
 1. Every stage has recorded its applied edits (`runs.py change`, routine ones grouped per paragraph or
-   section), with any question for the authors in `--comment`, never in the text.
+   section), with any question for the authors in `--comment`, never in the text, and the findings each answers
+   (`--finding ID`, or `finding_ids` in `runs.py apply`'s list), which the dashboard links to it.
 2. Collect the draft inventory (`RUN/manuscript-dashboard/findings.draft.json`), once every finding a stage
    handed to another has its answer: `uv run --script ../manuscript-dashboard/scripts/stage_check.py RUN
    --handoffs` lists those that have none. For each, run the owning stage again, or answer it in a next attempt

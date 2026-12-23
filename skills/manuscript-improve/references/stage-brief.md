@@ -98,9 +98,10 @@ before the choice, the paper's stage of work}
   `after-{STAGE_NAME}.md`, with `-supplementary` beside them.
 - Apply your edits with `runs.py apply {RUN} --skill {SKILL} --edits EDITS.json --by {AGENT}` (an edit to the
   supplement: a second list with `--document {SUPPLEMENT_NAME}`). EDITS.json is a list of
-  `{"before": ..., "after": ..., "reason": ..., "comment": ...}`, clean text copied from the clean copy, one
-  item per consequential edit (routine fixes may share an item per paragraph); an addition is the passage it
-  follows, before and after. It finds each edit wherever the revision marks sit, marks it as
+  `{"before": ..., "after": ..., "reason": ..., "comment": ..., "finding_ids": [...]}`, clean text copied from the
+  clean copy, one item per consequential edit (routine fixes may share an item per paragraph); an addition is the
+  passage it follows, before and after. `finding_ids` names the findings the edit answers, yours or another stage's,
+  so the dashboard links them without anyone mapping them later. It finds each edit wherever the revision marks sit, marks it as
   [manuscript-revision-marks](../../manuscript-revision-marks/SKILL.md) says, records it and refuses the whole
   list, changing nothing, when one edit cannot be placed: lengthen a before-text that occurs twice, split an
   edit at a mark it would swallow. An edit a finding asked for may name the segment it opens (`"segment":
