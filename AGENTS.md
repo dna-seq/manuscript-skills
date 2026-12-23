@@ -663,6 +663,14 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   `draft.py trace` now gives an outline paragraph its heading's subsection, else its paragraph and the neighbours up to
   the next outline sentence's, when it looks for a gap marker (`outline_gaps`). First use: the plugin paper's figures
   (`docs/paper/figure-rounds/`). Tests: `tests/test_write.py`.
+  The same release carries the writers' first retrospectives (RM18): an evidence node's `system` may be a list and its
+  `spans` says how many systems one dataset covers, so `general-from-one-system` fires only on one named system;
+  `guard.py --summary` lists `numbers_unstated` (an Abstract or Conclusions number the rest of the text never gives);
+  `comments.py changelog --run RUN` fills Why from the run edit that wrote a row; `rounds.py push` says when this host
+  lacks rclone or its remote (`route_problem`, `--go` refused) and `--via connector` lists each file and title for the
+  Drive connector with the `record --doc` line; collect keeps an edit to a registered input it does not replay (a
+  `.bib`). Tests: `tests/test_argmap.py`, `tests/test_guard_only_summary.py`, `tests/test_coauthors.py`,
+  `tests/test_run_assembly_0_44.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

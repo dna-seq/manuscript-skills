@@ -27,18 +27,19 @@ notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fab
 
 Anton, 2026-12-23: ask the seats that run the plugin as a skill for a retrospective and recommendations. Asked in
 `#agent-chat>manuscript-skills releases` (654331157), reply by 2026-12-27. Each defect becomes a failing test on a
-fixture free of the paper's text, then the fix. In so far:
-- entropy-age (654332807), the argument map in report-only mode: 8 of 11 flags noise, five from the one-system check,
-  which read a consortium's dataset and a claim across 34 tissue groups as one system each; and no check that a number
-  the Abstract gives appears in the body (theirs stood only in a figure image).
-- just-dna-lite/writer (654339052), a round released without rclone: `rounds.py push` has only rclone (or a synced
-  folder) to upload, so 16 Word files went up by hand through the Drive connector; wanted a push that prints a
-  connector plan (each file, its title, the folder) and records the links it gets back. (`rounds.py record --doc
-  NAME=LINK` already records links: said in the reply.) `comments.py changelog` leaves Why empty for rows that answer
-  no comment (127 of 141): fill it from the commits and findings that changed the row.
-- just-module-creator/lead (654364214), an improve run on a LaTeX paper: `collect.py` refused a change record on
-  `references.bib` (the agent unlinked it by hand): accept it or say why and what to do; the review `.docx` from a `.tex`
-  master carries the LaTeX source as text, so it reads as markup in Google Docs: render it (pandoc with citeproc, figures
-  as images, TikZ figures from the PDF build); the same for a round pushed to Drive from a `.tex` master. Their PDF build
-  (`uv run manuscript manuscript` picking a tectonic that cannot run on the cluster) is their project's command; check
-  whether any plugin script picks tectonic before taking it.
+fixture free of the paper's text, then the fix. Built on main (release 0.100.0): the argument map's one-system flag on
+evidence that spans many systems (6c45597), a summary number the text never states (f3215ad), the changelog's Why from
+run edits (0d6dea0), `rounds.py push --via connector` and the missing rclone remote (5b55bef), collect keeping an edit
+to a registered bibliography (ff3e005). Open:
+- just-module-creator/lead (654364214): the review `.docx` from a `.tex` master carries the LaTeX source as text, so it
+  reads as markup in Google Docs: render it (pandoc with citeproc, figures as images, TikZ figures from the PDF build);
+  the same for a round pushed to Drive from a `.tex` master (`build_commands` runs pandoc without citeproc). Their PDF
+  build picking a tectonic that cannot run is their project's command; check no plugin script picks tectonic.
+- kron-fm/writer's retro of a 54,000-word improve run on 0.99.0 is announced (654344694).
+- mitoage/lead (654383095), from the repository's notes (its run folders are gone): no command adopts a rounds tree
+  already on disk (`docs/manuscript/vN/`, two rounds pushed by an earlier session) into `.manuscript-skills.yaml`, so
+  `rounds.py open`/`push` could not run; pandoc's narrow tables come out cut in Google Docs (they widened every table to
+  the page, 9,360 twips, with a script of their own): widen in the plugin's docx build; a few-kilobyte run record kept
+  in the repository (the run folders are git-excluded and were cleared), so a later session can cite a run; a run flag
+  naming numbers known to lag the analysis, so the panel does not mark a paper down for a count a rerun moved (Anton's
+  point). The connector route they asked for is `push --via connector` (5b55bef).
