@@ -4,7 +4,9 @@
 # ///
 """Check a paper's argument map (references/method.md), write its flags as the stage's findings, and draw it.
 
+    uv run --script argmap.py workspace mapper --paper PAPER.md --into DIR
     uv run --script argmap.py check MAP.yaml --paper PAPER.md [--json FLAGS.json] [--md FLAGS.md]
+    uv run --script argmap.py workspace reader --map MAP.yaml --paper PAPER.md --into DIR
     uv run --script argmap.py findings MAP.yaml --paper PAPER.md --run RUN
     uv run --script argmap.py tree MAP.yaml [--md TREE.md]
     uv run --script argmap.py graph MAP.yaml [--md GRAPH.md] [--html GRAPH.html]
@@ -44,6 +46,11 @@ ask about, each flag with the nodes it rests on (a sentence about future work su
   conclusion, or the map skipped its steps: check which);
 - uneven: one root claim holds most of the evidence while others rest on one leaf or none.
 
+`workspace` builds a fresh agent's folder: the mapper's (the paper as `paper.md`, references/method.md and a brief
+asking for `argument.yaml`) or the second reader's (the paper, the worksheet `reading.yaml` and a brief; never the
+map). Neither brief asks the agent to run a command: the coordinator checks what comes back. It prints the folder,
+the brief, the file to expect back and the next command, and never writes into a folder that holds anything.
+
 `findings` checks the map the same way and writes the stage's report and findings.json through
 manuscript-dashboard's stage_findings.py (prefix AM, category Claims and evidence, stage writing, never a decision;
 major for an unsupported root claim, a causal claim from observation at the root and a conflicting quantity, info
@@ -61,6 +68,7 @@ import argparse
 import importlib.util
 import json
 import re
+import shutil
 import statistics
 import sys
 import unicodedata
@@ -832,7 +840,7 @@ def _group_item(i: int, group: list[dict], nodes: dict, paper: str, root: str | 
     return item
 
 
-def map_record(doc: dict, flags: list[dict]) -> dict:
+def map_record(doc: dict, flags: list[dict], paper_name: str | None = None) -> dict:
     """What the dashboard's Argument map tab draws: the nodes, the links, the flags with their findings, the shape."""
     shape, _ = shape_line(doc)
     keep = ("id", "kind", "root", "type", "strength", "section", "quote", "text", "shown_in", "design", "system")
@@ -842,7 +850,7 @@ def map_record(doc: dict, flags: list[dict]) -> dict:
               **({"warrant": str(link["warrant"])} if link.get("warrant") else {}),
               **({"answered_by": [str(x) for x in link["answered_by"]]} if link.get("answered_by") else {})}
              for link in doc.get("links") or []]
-    return {"paper": str(doc.get("paper") or ""), "nodes": nodes, "links": links,
+    return {"paper": paper_name or str(doc.get("paper") or ""), "nodes": nodes, "links": links,
             "flags": [{k: f[k] for k in ("kind", "nodes", "node", "why", "severity", "finding_ids", "graph_only") if k in f}
                       for f in flags],
             "shape": shape}
@@ -941,9 +949,67 @@ def write_findings(doc: dict, paper_path: Path, run: Path, reading: Path | None 
     code = _stage_findings().main([str(items_path), "--run", str(run), "--skill", SKILL, "--paper", str(paper_path),
                                    "--heading", "## What the argument map asks"])
     if code == 0:
-        (folder / "argument-map.json").write_text(json.dumps(map_record(doc, flags), indent=2, ensure_ascii=False)
+        (folder / "argument-map.json").write_text(json.dumps(map_record(doc, flags, paper_path.name), indent=2, ensure_ascii=False)
                                                   + "\n", encoding="utf-8")
     return code
+
+
+# ---------- the fresh agents' folders ----------
+
+METHOD = Path(__file__).resolve().parents[1] / "references" / "method.md"
+
+MAPPER_BRIEF = """# Map this paper's argument
+
+You are mapping the argument of the paper in `paper.md`, in this folder.
+
+1. Read `method.md` whole: it says what a node and a link are, how nodes are named, and the file's form.
+2. Read `paper.md` whole.
+3. Write `argument.yaml` in this folder, beginning `paper: paper.md`. Every quote is copied word for word from
+   `paper.md`. Map what the paper offers, not what it should have offered.
+
+Run no command and write no other file: the coordinator checks the map when you are done and sends back anything
+the check refuses (a quote the paper lacks, an unknown node, an id that is a code such as C12).
+"""
+
+READER_BRIEF = """# Read these points again, from the paper
+
+`reading.yaml`, in this folder, lists points a structural check raised about the paper in `paper.md`. Most are
+noise. For each item, read the paper (you are not given the map, on purpose) and fill its four fields in
+`reading.yaml` itself, keeping its ids:
+
+- `claim`: the precise claim at stake, copied word for word from `paper.md`;
+- `undermined_by`: the passage (evidence, caveat, method) that undermines it, copied word for word;
+- `answered`: a passage elsewhere in the paper that answers the point, copied; empty when none;
+- `change`: what the authors should change, one sentence; empty when the answer settles the point.
+
+Leave all four empty when the item names no real problem. Of two items on one problem at one place, fill only one.
+Run no command and write no other file: the coordinator reads `reading.yaml` back.
+"""
+
+
+def build_workspace(role: str, paper_path: Path, into: Path, doc: dict | None = None) -> dict:
+    """A fresh agent's folder for the mapper or the second reader, and what the coordinator does with it."""
+    if into.exists() and any(into.iterdir()):
+        raise SystemExit(f"{into} already holds something; give a fresh folder ({into.name}.2).")
+    into.mkdir(parents=True, exist_ok=True)
+    paper = paper_path.read_text(encoding="utf-8")
+    (into / "paper.md").write_text(paper, encoding="utf-8")
+    here = into.resolve()
+    if role == "mapper":
+        shutil.copyfile(METHOD, into / "method.md")
+        (into / "brief.md").write_text(MAPPER_BRIEF, encoding="utf-8")
+        expect = "argument.yaml"
+        after = (f"uv run --script scripts/argmap.py check {here / expect} --paper {paper_path} --md FLAGS.md; "
+                 "the map's paper: field may stay paper.md, since --paper names the run's input")
+    else:
+        (into / "reading.yaml").write_text(reading_sheet(doc or {}, paper), encoding="utf-8")
+        (into / "brief.md").write_text(READER_BRIEF, encoding="utf-8")
+        expect = "reading.yaml"
+        after = (f"uv run --script scripts/argmap.py findings MAP.yaml --paper {paper_path} --run RUN "
+                 f"--reading {here / expect}")
+    return {"role": role, "workspace": str(here), "brief": str(here / "brief.md"), "expect": expect,
+            "run_with": f"models.py run CLI --workspace {here} --brief {here / 'brief.md'} --expect {expect}",
+            "then": after}
 
 
 # ---------- drawings ----------
@@ -1059,6 +1125,11 @@ def main(argv: list[str] | None = None) -> int:
     fi.add_argument("--run", type=Path, required=True)
     fi.add_argument("--reading", type=Path, help="The second reading (argmap.py reading): only the items it holds "
                                                   "become findings; the rest stay on the graph")
+    w = sub.add_parser("workspace", help="A fresh agent's folder and brief: the mapper's, or the second reader's")
+    w.add_argument("role", choices=("mapper", "reader"))
+    w.add_argument("--paper", type=Path, required=True)
+    w.add_argument("--into", type=Path, required=True)
+    w.add_argument("--map", type=Path, help="The checked map (the reader's worksheet is written from it)")
     rd = sub.add_parser("reading")
     rd.add_argument("map", type=Path)
     rd.add_argument("--paper", type=Path, required=True)
@@ -1071,6 +1142,15 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--md", type=Path)
     g.add_argument("--html", type=Path)
     args = ap.parse_args(argv)
+    if args.command == "workspace":
+        if args.role == "reader" and not args.map:
+            ap.error("workspace reader needs --map, the checked map its worksheet is written from")
+        doc = (yaml.safe_load(args.map.read_text(encoding="utf-8")) or {}) if args.map else None
+        if doc is not None and (problems := refusals(doc, args.paper.read_text(encoding="utf-8"))):
+            print("\n".join(problems))
+            return 2
+        print(json.dumps(build_workspace(args.role, args.paper, args.into, doc), indent=2, ensure_ascii=False))
+        return 0
     doc = yaml.safe_load(args.map.read_text(encoding="utf-8")) or {}
     if args.command == "graph":
         flagged = {x for f in check(doc) for x in f["nodes"]}
@@ -1105,7 +1185,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         args.json.write_text(json.dumps({"flags": flags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md = flags_markdown(flags, doc)
-    (args.md.write_text(md, encoding="utf-8") if args.md else print(md))
+    if args.md:
+        args.md.write_text(md, encoding="utf-8")
+        _, line = shape_line(doc)
+        print(f"{len(flags)} flag(s) written to {args.md}. {line}".strip())
+    else:
+        print(md)
     return 0
 
 

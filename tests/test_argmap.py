@@ -694,3 +694,46 @@ def test_collect_says_when_an_option_differs_from_the_last_collection(tmp_path: 
     (warning,) = collect.changed_options(tmp_path / "findings.2.json", now)
     assert "--version 'v0.3'" in warning and "findings.json with ''" in warning
     assert collect.changed_options(tmp_path / "findings.2.json", {"title": "T", "manuscript": {"version": ""}}) == []
+
+
+def test_the_mapper_and_the_second_reader_get_a_folder_and_a_brief(tmp_path: Path, capsys):
+    """Neither agent can be asked to run a command: each folder holds what it reads, a brief and the file it fills;
+    the reader never sees the map; a folder that holds anything is never written into."""
+    paper = tmp_path / "draft.md"
+    shutil.copy(FIX / "paper.md", paper)
+    mapper = tmp_path / "mapper"
+    assert argmap.main(["workspace", "mapper", "--paper", str(paper), "--into", str(mapper)]) == 0
+    told = json.loads(capsys.readouterr().out)
+    assert sorted(p.name for p in mapper.iterdir()) == ["brief.md", "method.md", "paper.md"]
+    assert told["expect"] == "argument.yaml" and "--expect argument.yaml" in told["run_with"]
+    brief = (mapper / "brief.md").read_text(encoding="utf-8")
+    assert "Run no command" in brief and "paper: paper.md" in brief
+    assert (mapper / "paper.md").read_text(encoding="utf-8") == PAPER
+    with pytest.raises(SystemExit):
+        argmap.main(["workspace", "mapper", "--paper", str(paper), "--into", str(mapper)])
+    reader = tmp_path / "reader"
+    assert argmap.main(["workspace", "reader", "--map", str(FIX / "map.yaml"), "--paper", str(paper),
+                        "--into", str(reader)]) == 0
+    told = json.loads(capsys.readouterr().out)
+    assert sorted(p.name for p in reader.iterdir()) == ["brief.md", "paper.md", "reading.yaml"]
+    assert told["expect"] == "reading.yaml" and "--reading" in told["then"]
+    assert yaml.safe_load((reader / "reading.yaml").read_text(encoding="utf-8"))["readings"]
+    with pytest.raises(SystemExit):
+        argmap.main(["workspace", "reader", "--paper", str(paper), "--into", str(tmp_path / "r2")])
+
+
+def test_the_dashboard_names_the_runs_paper_whatever_the_maps_paper_field_says(tmp_path: Path, capsys):
+    """A map written in a seat's folder says `paper: paper.md`; the run's record names the paper it was checked on."""
+    doc = _map()
+    doc["paper"] = "paper.md"
+    mapped = tmp_path / "argument.yaml"
+    mapped.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    paper = tmp_path / "draft.md"
+    shutil.copy(FIX / "paper.md", paper)
+    run = tmp_path / "RUN"
+    assert argmap.main(["findings", str(mapped), "--paper", str(paper), "--run", str(run)]) == 0
+    drawn = json.loads((run / "manuscript-argument-map" / "argument-map.json").read_text(encoding="utf-8"))
+    assert drawn["paper"] == "draft.md"
+    capsys.readouterr()
+    assert argmap.main(["check", str(mapped), "--paper", str(paper), "--md", str(tmp_path / "flags.md")]) == 0
+    assert "flag(s) written to" in capsys.readouterr().out
