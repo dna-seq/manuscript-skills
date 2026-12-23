@@ -25,7 +25,7 @@ It annotates a genome locally [TODO: say how fast]. <!-- ask Bob -->
 
 ## Results
 
-It is fast [WHY? compare with the cloud].
+It is fast [WHY? compare with the cloud]. Cloud tools are slow [citation needed].
 [AUTHORS: keep this paragraph short]
 
 Figure 1. The speed of the tool.
@@ -47,9 +47,9 @@ def test_the_panel_gets_one_reading_copy_its_figures_and_a_brief_per_seat_and_mo
         "skimmer@codex"]
     copy = (into / "skimmer" / "manuscript.md").read_text(encoding="utf-8")
     assert "It annotates a genome locally." in copy and "It is fast." in copy
-    for gone in ("@rev", "TODO", "WHY", "AUTHORS", "Bob"):
+    for gone in ("@rev", "TODO", "WHY", "AUTHORS", "Bob", "citation needed"):
         assert gone not in copy
-    assert out["removed"] == {"revision mark": 2, "comment": 1, "draft note": 3}
+    assert out["removed"] == {"revision mark": 2, "comment": 1, "draft note": 4}
     listed = json.loads((into / "reading-copy.json").read_text(encoding="utf-8"))["removed"]
     assert {"kind": "draft note", "line": 3, "text": "[TODO: say how fast]"} in listed
     assert (into / "skimmer@codex" / "figures" / "figure-1.png").is_file()

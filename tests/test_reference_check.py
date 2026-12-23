@@ -1377,6 +1377,22 @@ def test_a_word_exports_reference_list_is_read_whole(tmp_path: Path) -> None:
     assert not [f for f in report.findings if "No references heading" in f.message]
 
 
+def test_a_draft_without_references_has_its_citation_placeholders_counted(tmp_path: Path) -> None:
+    paper = tmp_path / "paper.md"
+    paper.write_text("# Introduction\n\nAgents summarise their work [citation needed].\n\n"
+                     "Evaluations compare comments with reviews [citation needed]. Others exist [ref?].\n",
+                     encoding="utf-8")
+    report = scan.check_references(paper, online=False, search_unidentified=False)
+    (count,) = [f for f in report.findings if f.check == "citation-placeholders"]
+    assert count.message.startswith("3 claim(s) carry a citation placeholder") and "line(s) 3, 5, 5" in count.message
+    (none,) = [f for f in report.findings if "No references heading" in f.message]
+    assert none.message.endswith("The text holds 3 citation placeholder(s) instead.")
+    # the full scan lists each marker on its own line, so it does not count them again
+    full = scan.scan(paper, online=False, search_unidentified=False)
+    assert not [f for f in full.findings if f.check == "citation-placeholders"]
+    assert len([f for f in full.findings if f.check == "placeholder"]) >= 2
+
+
 def test_a_doi_link_with_a_colon_is_its_doi_and_an_unparseable_link_is_unanswered() -> None:
     assert scan.classify_url("https://doi.org:10.1038/s41576-018-0004-3") == ("doi", "10.1038/s41576-018-0004-3")
 

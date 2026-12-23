@@ -19,7 +19,9 @@ under `apply` (the default) and `conservative`, registry-settled reference repai
 confirmed finding settles (a borrowed number corrected to the source, a citation replaced by a verified one, a
 claim narrowed by rewording to what the source says) are applied, shown before and after and recorded; `propose`
 makes each a proposal; `apply` also applies substantive improvements. Held decisions (new analyses, a fact only
-the authors have) stay theirs under every setting.
+the authors have) stay theirs under every setting. An authors' citation placeholder (`[citation needed]`) is replaced
+only by a source this stage read and found to support the sentence, as a proposal under every setting, the source
+named in its `why`; a candidate not yet read goes in the finding's action, and the marker stays.
 
 Apply the requested task across the whole paper unless the author specifies a narrower scope.
 Follow the shared [workflow controls](../manuscript-integrity-check/references/author-priorities.md#scope-iteration-and-review)

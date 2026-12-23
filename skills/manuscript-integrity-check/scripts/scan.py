@@ -761,6 +761,7 @@ def section_index(lines: list[str]) -> list[str]:
 # can be done"). A finding whose stage depends on more than its check sets it where it is made.
 CHECK_STAGE: dict[str, Stage] = {
     "numbers": Stage.now, "citations": Stage.now, "references": Stage.now, "validation": Stage.now,
+    "citation-placeholders": Stage.now,
     "chatbot-leftover": Stage.writing, "stock-phrase": Stage.writing, "tortured-phrase": Stage.writing,
     "first-person": Stage.writing, "overclaim": Stage.writing, "style": Stage.writing, "vocabulary": Stage.writing,
     "abstract": Stage.writing,
@@ -3766,10 +3767,24 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
         inline = [InlineId(line=n, kind=kind, id=ident, section=sections[n - 1] if n <= len(sections) else "")
                   for n, line in prose if n not in statements for kind, ident in _inline_ids(line)]
         findings += _undated_findings(prose)
+    markers = [(n, m.group(0)) for n, line in enumerate(_lines(raw), start=1)
+               for pattern in CITATION_PLACEHOLDERS for m in re.finditer(pattern, line, re.IGNORECASE)]
+    if markers:  # the claims the authors marked as still needing their source, counted where they stand
+        where = ", ".join(str(n) for n, _ in markers[:12]) + (", ..." if len(markers) > 12 else "")
+        findings.append(Finding(check="citation-placeholders", severity=Severity.major, line=markers[0][0],
+                                excerpt=markers[0][1], stage=Stage.now.value,
+                                message=f"{len(markers)} claim(s) carry a citation placeholder "
+                                        f"({markers[0][1]}), on line(s) {where}.",
+                                why="Each marks a claim whose source is not given yet; readers and referees cannot "
+                                    "check it.",
+                                suggestion="Find each claim's source and cite it, or reword the claim so that it "
+                                           "needs none; keep a marker until its source is in place."))
     if ref_start is None and not bibs:
         findings.append(Finding(check="references", severity=Severity.major, section=WHOLE_MANUSCRIPT,
                                 message="No references heading (References or Bibliography) was found, so the "
-                                        "references were not checked.",
+                                        "references were not checked." + (
+                                            f" The text holds {len(markers)} citation placeholder(s) instead."
+                                            if markers else ""),
                                 suggestion="Name the section 'References', or pass the .bib file separately."))
     elif not refs:
         findings.append(Finding(check="references", severity=Severity.major, section="References",
@@ -3849,7 +3864,8 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
 
     reference_report = check_references(path, online, search_unidentified, sections, unidentified, earlier)
     refs = reference_report.references
-    findings += reference_report.findings
+    # the full scan reports each citation placeholder on its own line already, so the count is the focused check's
+    findings += [f for f in reference_report.findings if f.check != "citation-placeholders"]
     if git:
         findings += _git_findings(path.resolve())
     if ai_marks:
