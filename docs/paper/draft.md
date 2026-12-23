@@ -255,4 +255,4 @@ referee raised were listed apart, confirmed against the paper where a check was 
 The plugin's source code is public at https://github.com/dna-seq/manuscript-skills under the MIT licence; the
 repository's README gives the commands that install it in Claude Code and Codex. The counts of skills, scripts and
 tests in the Results were measured at version 0.77.1 (commit 6762e17), and the benchmark runs used versions 0.77.1
-to 0.83.0, as each run's record states.
+to 0.83.0, and the reruns 0.86.0 and 0.88.0, as each run's record states.
