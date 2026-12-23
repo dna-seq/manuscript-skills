@@ -424,6 +424,32 @@ def test_widen_tables_sets_every_table_to_the_page_width(tmp_path: Path) -> None
     assert zipfile.ZipFile(docx).read("[Content_Types].xml") == b"<Types/>"
 
 
+def test_adopt_takes_in_a_rounds_tree_already_on_disk(tmp_path: Path) -> None:
+    """RM18 (mitoage): rounds kept under docs/manuscript/vN/ since November, and no command took them in, so
+    rounds.py open and push could not run there."""
+    root = tmp_path / "docs" / "manuscript"
+    for r in ("0.3", "0.4"):
+        (root / f"v{r}").mkdir(parents=True)
+        (root / f"v{r}" / "paper.md").write_text(MASTER, encoding="utf-8")
+    (root / "notes.md").write_text("notes\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for r in ("0.3", "0.4"):
+        subprocess.run(["git", "-C", str(tmp_path), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m",
+                        f"round {r}", "--allow-empty"], check=True)
+    done = rounds_cli("adopt", root, "--manuscript", "v0.4/paper.md", "--drive", "connector")
+    assert done.returncode == 0, done.stderr
+    report = json.loads(done.stdout)
+    assert report["rounds"] == ["0.3", "0.4"]
+    saved = projects.read(root / ".manuscript-skills.yaml")["coauthors"]
+    assert saved["drive"] == "connector" and set(saved["rounds"]) == {"0.3", "0.4"}
+    assert all(len(saved["rounds"][r]["base"]) >= 7 for r in ("0.3", "0.4"))
+    assert "rounds.py record 0.4 --doc" in report["next"]
+    assert rounds_cli("push", "0.5", "--project", root).returncode != 0  # no v0.5 yet: open it first
+    again = rounds_cli("adopt", root, "--manuscript", "v0.4/paper.md", "--drive", "connector")
+    assert again.returncode != 0 and "already" in again.stdout + again.stderr
+
+
 def test_open_copies_the_round_without_its_outputs_and_refuses_twice(rounds: Path) -> None:
     folder = rounds / "v0.5"
     configure(folder, "--drive", "connector")

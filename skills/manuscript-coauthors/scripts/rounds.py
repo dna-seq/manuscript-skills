@@ -511,6 +511,44 @@ def open_round(name: str, source: Annotated[str | None, typer.Option("--from", h
          "changelog": (new / f"changes-from-{project.pattern.format(round=source)}.md").as_posix(), **carry})
 
 
+@app.command()
+def adopt(root: Annotated[Path, typer.Argument(help="The folder that holds the round folders (v0.3/, v0.4/)")],
+          manuscript: Annotated[list[str], typer.Option("--manuscript", help="The master, as project.py takes it")],
+          drive: Annotated[str, typer.Option("--drive", help="How releases reach Drive: connector, rclone or folder")] = "connector",
+          round_folder: Annotated[str, typer.Option("--round-folder", help="Each round's folder name")] = "v{round}",
+          extra: Annotated[list[str] | None, typer.Option(
+              "--configure", help="A further project.py configure argument, e.g. --configure=--drive-remote=gdrive")] = None) -> None:
+    """Take in a tree of rounds kept by hand: write the project file at ROOT (project.py configure) and record each
+    round folder found there with the commit that first added it, so open, push and pull work from here on."""
+    root = root.expanduser().resolve()
+    p = projects()
+    target = root / p.CONFIG
+    if target.exists() and "coauthors" in (p.read(target) or {}):
+        raise Refused(f"{target} already holds co-author settings: record a round's links with rounds.py record.", 1)
+    pattern = re.escape(round_folder).replace(re.escape("{round}"), r"(?P<round>\d[\w.-]*)")
+    found = sorted(((m.group("round"), d) for d in root.iterdir() if d.is_dir() and (m := re.fullmatch(pattern, d.name))),
+                   key=lambda rd: [int(x) if x.isdigit() else x for x in re.split(r"[.-]", rd[0])])
+    if not found:
+        raise Refused(f"No round folder named like {round_folder} in {root}.", 1)
+    command = [sys.executable, str(SCRIPTS / "project.py"), "configure", str(root),
+               *[a for m in manuscript for a in ("--manuscript", m)], "--drive", drive, "--round-folder", round_folder,
+               *(extra or [])]
+    done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    if done.returncode != 0:
+        raise Refused(f"project.py configure refused: {(done.stderr or done.stdout).strip()}", done.returncode)
+    project = Project(root)
+    for name, folder in found:
+        first = git(root, "log", "--diff-filter=A", "--format=%h", "--reverse", "--", folder.name)
+        entry = project.rounds().setdefault(name, {})
+        if first:
+            entry.setdefault("base", first.split()[0])
+    project.save()
+    latest = found[-1][0]
+    say({"project_file": target.as_posix(), "rounds": [n for n, _ in found],
+         "next": f"record each released round's Doc links (rounds.py record {latest} --doc TITLE=LINK) and when it went "
+                 f"out (--released YYYY-MM-DD), then rounds.py open the next round."})
+
+
 @app.command("widen-tables", hidden=True)
 def widen_tables_command(docx: Path) -> None:
     """A built .docx with every table at the page's width (the release build's last step)."""

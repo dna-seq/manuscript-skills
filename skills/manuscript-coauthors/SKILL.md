@@ -384,6 +384,7 @@ co-authors, so each knows which wording nobody has put their name to yet.
 ## 7. Open the next round and release it
 
 ```bash
+uv run --script scripts/rounds.py adopt docs/manuscript --manuscript v0.6/paper.md  # rounds kept by hand: take them in
 uv run --script scripts/rounds.py open 0.7                 # copy v0.6/ to v0.7/, without its runs, build and comments
 uv run --script scripts/rounds.py sync 0.6 --into 0.7      # what was changed in the v0.6 Docs: carry it first (step 3)
 uv run --script scripts/rounds.py push 0.7                 # what would be built and uploaded
@@ -394,6 +395,9 @@ uv run --script scripts/rounds.py record 0.7               # the new Docs' links
 uv run --script scripts/rounds.py circulated 0.7           # the round went to the co-authors again, as of HEAD
 ```
 
+- `adopt` is for a project whose round folders were kept by hand, with no project file: it writes one at the folder
+  that holds them (`project.py configure`, `--drive connector` by default, `--configure=...` for more) and records each
+  round with the commit that first added its folder; then `record` gives each released round its Doc links and day.
 - `open` copies the released round, leaving behind its reviews, build, comments and dashboards, records the
   base commit, and lists the lines that still name the old round (the draft label) for you to change. It also
   reminds you that the old round's Docs may hold edits the new masters lack (step 3). The authors' To-do marks
