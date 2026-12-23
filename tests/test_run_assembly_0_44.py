@@ -108,8 +108,11 @@ def test_a_record_names_its_file_and_an_unknown_file_is_refused(tmp_path: Path) 
     documents = [("", "Alpha beta gamma.", "Alpha beta gamma."), ("sup.md", "Alpha beta gamma.", "Alpha beta gamma.")]
     assert collect.document_of({"document": "sup.md"}, "1. Introduction", "Alpha", "A", documents, "paper.md") == "sup.md"
     assert collect.document_of({"document": "paper.md"}, "S1", "Alpha", "A", documents, "paper.md") == ""
-    with pytest.raises(ValueError, match="not one of the run's inputs"):
+    with pytest.raises(ValueError, match="not one of the run's inputs.*register the file with runs.py add"):
         collect.document_of({"document": "other.md"}, "S1", "Alpha", "A", documents, "paper.md")
+    # RM18 (just-module-creator): a run input the replay does not read as text, a bibliography, is kept
+    assert collect.document_of({"document": "references.bib"}, "References", "@a{x,", "@a{y,", documents, "paper.md",
+                               {"paper.md", "references.bib"}) == "references.bib"
     # Without a name: the only file holding the text, else a Supplement section's supplement, else the manuscript.
     only = [("", "Alpha.", "Alpha."), ("sup.md", "Delta.", "Delta.")]
     assert collect.document_of({}, "1. Introduction", "Delta.", "Epsilon.", only, "paper.md") == "sup.md"

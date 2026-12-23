@@ -865,7 +865,7 @@ def ladder_gaps(run: Path, data: dict) -> list[dict]:
 
 
 def document_of(entry: dict, section: str, before: str | None, after: str | None,
-                documents: list[tuple[str, str, str]], main_name: str) -> str:
+                documents: list[tuple[str, str, str]], main_name: str, registered: set[str] = frozenset()) -> str:
     """The file a recorded change edited, by its name in `documents` ("" for the manuscript): the one runs.py change
     named; for a record from before changes named their file, the only file whose reviewed or revised text holds
     its before- or after-text, else, for a section named "Supplement ...", the supplement, else the manuscript.
@@ -876,9 +876,12 @@ def document_of(entry: dict, section: str, before: str | None, after: str | None
         if named not in names and named != main_name:  # a path as the project lists it names the file it ends in
             named = named.replace("\\", "/").rsplit("/", 1)[-1]
         named = "" if named == main_name else named
+        if named not in names and named in registered:
+            return named  # an input the replay does not read as text (references.bib): kept, not replayed
         if named not in names:
             raise ValueError(f"A change record names the file {named!r}, which is not one of the run's inputs "
-                             f"({', '.join(sorted(n or main_name for n in names))}).")
+                             f"({', '.join(sorted(n or main_name for n in names))}): register the file with runs.py "
+                             "add before recording an edit to it, or name the file the edit changed.")
         return named
     texts = [text for text in (before, after) if text]
     holding = [name for name, start, current in documents if any(t in start or t in current for t in texts)]
@@ -935,6 +938,7 @@ def recorded_changes(run: Path, data: dict, out_dir: Path, current: str, start: 
     every one of its changes that took is applied, including an edit a later stage edited again. Otherwise a change
     counts as applied only when the revised file holds its after-text and not its before-text."""
     documents = [("", start, current), *others]
+    registered = {Path(str(i.get("original") or "")).name for i in data.get("inputs") or []} - {""}
     out, order = [], []
     for skill, seat in data["skills"].items():
         for number, change in enumerate(seat["changes"], 1):
@@ -958,7 +962,7 @@ def recorded_changes(run: Path, data: dict, out_dir: Path, current: str, start: 
             out.append({"id": f"{skill.removeprefix('manuscript-')}.C{number}", "section": section,
                         "summary": summary, "why": reason.strip() if reason.strip() != summary else "", "comment": (comment or "").strip(),
                         "finding_ids": [str(i) for i in change.get("finding_ids") or []], "before": before, "after": after,
-                        "document": document_of(change, section, before, after, documents, main_name),
+                        "document": document_of(change, section, before, after, documents, main_name, registered),
                         "evidence": [{"path": relative(path, out_dir), "quote": reason.strip() or (after or before)[:200]}]})
     # By time only when every record has one; a run recorded before changes carried a time replays skill by skill.
     if all(time for time, _ in order):
@@ -977,6 +981,10 @@ def recorded_changes(run: Path, data: dict, out_dir: Path, current: str, start: 
                 applied = (after is None or after in end) and (before is None or before not in end)
             out[index].update(kind="Applied edit" if applied else "Recorded change, not in the revision",
                               status="applied" if applied else "proposed")
+    replayed_names = {name for name, _, _ in documents}
+    for item in out:  # an edit to an input the replay does not read (a .bib): as the stage recorded it, made
+        if item["document"] not in replayed_names:
+            item.update(kind="Applied edit", status="applied")
     # Listed in the order they replayed, so revise.py, which undoes the applied edits newest first, meets each
     # edit's after-text before a later edit changed it.
     return [out[index] for index in [*took, *(i for i in range(len(out)) if i not in took)]]
