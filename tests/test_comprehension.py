@@ -149,6 +149,19 @@ def test_check_writes_comprehension_findings(tmp_path: Path) -> None:
     assert data["on_passages_the_run_wrote"] == [f"ST-{n}" for n in range(5, 10)]
 
 
+def test_stops_read_after_the_prose_stage_are_handed_to_no_one(tmp_path: Path) -> None:
+    # In an improve run the story stage comes after the prose stage, so a hand-off to it would never be answered.
+    _, folder = _prepared(tmp_path)
+    stops = [{"quote": "The run keeps a cache on disk.", "section": "P1", "problem": "could-not-restate",
+              "why": f"Which run? ({n})"} for n in range(5)]
+    answer = _answer(folder, stops, ["2. Methods", "3. Results", "P1"])
+    out = tmp_path / "comprehension.json"
+    result = runner.invoke(cp.app, ["check", str(answer), "--out", str(out), "--owner", "none"])
+    assert result.exit_code == 0, result.output
+    findings = json.loads(out.read_text(encoding="utf-8"))["findings"]
+    assert len(findings) == 6 and not any("owner" in f for f in findings)
+
+
 def test_check_refuses_a_skipped_section_a_bad_quote_or_kind(tmp_path: Path) -> None:
     _, folder = _prepared(tmp_path)
     answer = _answer(folder, [

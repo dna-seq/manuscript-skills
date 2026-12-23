@@ -41,7 +41,7 @@ is.
 
 ### Phase 2
 
-Every reader has answered. Check the outside reader's answer (`comprehension.py check`), put the panel's answers
-together, run the story tests, compare with other papers, edit the story and pass the three gates (Steps 2 to 5),
-then write the findings and report, check and finish the stage. Return: the stage's final message as the brief
-asks.
+Every reader has answered. Check the outside reader's answer (`comprehension.py check --owner none`, since the prose
+stage has run, and the stops are this stage's to fix), put the panel's answers together, run the story tests, compare
+with other papers, edit the story, fixing each stop, and pass the three gates (Steps 2 to 5), then write the findings
+and report, check and finish the stage. Return: the stage's final message as the brief asks.

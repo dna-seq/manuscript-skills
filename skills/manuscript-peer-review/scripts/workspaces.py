@@ -1013,13 +1013,17 @@ def merge(
 ) -> None:
     """The seats' findings.json files as one, WORK/findings.merged.json: each finding and strength with its `seat`,
     each seat's `report` in `reports`, the seat named without a retry's attempt suffix or a model suffix (the folder
-    skeptic.2 or skeptic@codex is the seat skeptic). Ids are kept as written; one without its seat's prefix is listed, to renumber."""
+    skeptic.2 or skeptic@codex is the seat skeptic). Ids are kept as written, except one an earlier seat in the list
+    already used (the same seat on another model writes the same SK-1): it takes its prefix's next free number, keeps
+    `original_id` and `from_workspace`, and that seat's own references to it are rewritten. One without its seat's
+    prefix is listed, to renumber."""
     out = work / "findings.merged.json"
     if out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")
         return
     merged: dict = {"findings": [], "strengths": [], "reports": []}
-    summary, unprefixed, missing = {}, [], []
+    summary, unprefixed, missing, renumbered = {}, [], [], []
+    taken: set[str] = set()
     for name in seats:
         path = work / "seats" / name / "findings.json"
         if not path.is_file():
@@ -1032,6 +1036,8 @@ def merge(
             return
         data = {"findings": data} if isinstance(data, list) else data
         seat = seat_of(name)
+        moved = free_ids(data, taken, name)
+        renumbered += [{"workspace": name, "from": old, "to": new} for old, new in moved.items()]
         for f in data.get("findings") or []:
             f["seat"] = seat_of(str(f.get("seat") or seat))
             if not re.match(r"[A-Z]{2}[A-Z]?-\d+$", str(f.get("id") or "")):
@@ -1049,8 +1055,46 @@ def merge(
         refuse(f"No findings.json for: {', '.join(missing)} (looked in {work / 'seats'}).")
         return
     out.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    typer.echo(json.dumps({"merged": str(out.resolve()), "seats": summary, "ids_without_prefix": unprefixed},
-                          indent=2, ensure_ascii=False))
+    typer.echo(json.dumps({"merged": str(out.resolve()), "seats": summary, "ids_without_prefix": unprefixed,
+                           "renumbered": renumbered}, indent=2, ensure_ascii=False))
+
+
+def free_ids(data: dict, taken: set[str], workspace: str) -> dict[str, str]:
+    """Give each finding or strength of one seat whose id an earlier seat took the next free number of its prefix,
+    in place, and rewrite the seat's own references to it (any field of its findings, strengths or report naming the
+    old id exactly). Adds the seat's ids to `taken`; returns old id to new id."""
+    records = [r for key in ("findings", "strengths") for r in data.get(key) or [] if isinstance(r, dict)]
+    own = {str(r.get("id")) for r in records if r.get("id")}
+    moved: dict[str, str] = {}
+    for r in records:
+        old = str(r.get("id") or "")
+        if not old or old not in taken or old in moved:
+            continue
+        m = re.match(r"(.*?)(\d+)$", old)
+        stem, n = (m.group(1), int(m.group(2))) if m else (old + "-", 1)
+        while f"{stem}{n}" in taken or f"{stem}{n}" in own:
+            n += 1
+        moved[old] = f"{stem}{n}"
+        taken.add(moved[old])
+    def swap(value: Any) -> Any:
+        if isinstance(value, str):
+            return moved.get(value, value)
+        if isinstance(value, list):
+            return [swap(v) for v in value]
+        if isinstance(value, dict):
+            return {k: swap(v) for k, v in value.items()}
+        return value
+    if moved and isinstance(data.get("report"), dict):
+        data["report"] = swap(data["report"])
+    for r in records:
+        old = str(r.get("id") or "")
+        for key, value in list(r.items()):
+            if key != "id":
+                r[key] = swap(value)
+        if old in moved:
+            r.update({"id": moved[old], "original_id": old, "from_workspace": workspace})
+    taken.update(str(r.get("id")) for r in records if r.get("id"))
+    return moved
 
 
 CHECK_FINDINGS_PY = Path(__file__).resolve().parent / "check_findings.py"

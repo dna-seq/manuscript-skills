@@ -9,8 +9,10 @@ folder. Always run a script with `uv run --script PATH`. A PATH that does not ex
 the plugin's folder and try to change its `.venv` (under Codex, installed read-only, it fails with "failed to remove
 directory .../.venv/lib"); that error means a wrong path, never something to fix in uv. `runs.py exec` refuses
 such a command before it runs and names the path meant. Python of your own (a check, a count) runs the same way,
-as a script with its dependencies inline, or with uv's `--no-project`; plain `python` or `--with` through uv inside
-the authors' project first syncs that project's environment and can reinstall its packages. The scripts run the same
+as a script file that opens with its dependencies inline (`# /// script`), or with uv's `--no-project`. Inside the
+authors' project every other form first syncs that project's environment and can reinstall its packages: plain
+`python`, `--with`, `--script -` given text with no inline block, and `--script` with a path that names no file (a
+relative path after `cd`). The scripts run the same
 on Linux, macOS and Windows (`uv run --script`, paths with either slash); shell lines in these skills are
 written for a POSIX shell, so in PowerShell write a variable as `$V = "..."` and a line continuation as a
 backtick.

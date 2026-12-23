@@ -16,7 +16,7 @@ gives that reading its material and holds it to its contract:
     uv run --script comprehension.py prepare PAPER.md --into RUN/manuscript-story/comprehension \\
         [--section 2 --section 3 --section 4] [--original ORIGINAL.md] [--passages-only]
     uv run --script comprehension.py check RUN/manuscript-story/comprehension/answer.json \\
-        --out RUN/manuscript-story/comprehension.json [--prefix ST] [--start 1]
+        --out RUN/manuscript-story/comprehension.json [--prefix ST] [--start 1] [--owner none]
 
 `scan` is a list-only parse pass over the whole body: abbreviations used before they are spelled out or never
 spelled out (the Abstract counted on its own, as journals count it), dense sentences (reader_metrics' `dense`) and
@@ -40,7 +40,8 @@ a word of their heading; by default every Methods- and Results-like section), `p
 
 `check` reads the reader's `answer.json`, refuses one that skipped a section or passage, quotes words the paper does
 not hold or names a problem outside the list, and writes the items as draft findings of category Comprehension
-(`minor`, no decision, owned by manuscript-prose-edit), with a `major` finding for a section with five or more.
+(`minor`, no decision, handed to manuscript-prose-edit), with a `major` finding for a section with five or more.
+`--owner none` hands them to no one, for a stage that fixes the stops itself because the prose stage has run.
 
 Exit codes: 0 done (`scan` without `--check` and `passages` always, as they only list), 1 an answer that breaks the
 contract or, for `scan --check`, an abbreviation left, 2 a usage error.
@@ -443,8 +444,14 @@ def contract(answer: dict, manifest: dict, paper: str) -> list[str]:
     return problems
 
 
-def findings(items: list[dict], manifest: dict, prefix: str, start: int, evidence: str) -> list[dict]:
-    """Draft records for the stage's findings.json; `evidence` is the answer's path from the stage folder."""
+def findings(items: list[dict], manifest: dict, prefix: str, start: int, evidence: str,
+             owner: str = "manuscript-prose-edit") -> list[dict]:
+    """Draft records for the stage's findings.json; `evidence` is the answer's path from the stage folder.
+
+    `owner` is the stage the stops are handed to; an empty one hands them to no one, so the stage that wrote them
+    fixes them.
+    """
+    handed = {"owner": owner} if owner else {}
     out = []
     by_section: dict[str, list[str]] = {}
     by_quote: dict[str, str] = {}
@@ -455,7 +462,7 @@ def findings(items: list[dict], manifest: dict, prefix: str, start: int, evidenc
         out.append({"id": fid, "category": "Comprehension", "section": section, "quote": item["quote"],
                     "summary": SUMMARIES[item["problem"]] + term, "detail": item["why"],
                     "action": ACTIONS[item["problem"]], "severity": "minor", "stage": "now",
-                    "confidence": "confirmed", "decision": False, "owner": "manuscript-prose-edit",
+                    "confidence": "confirmed", "decision": False, **handed,
                     "evidence": [{"path": evidence, "quote": item["why"]}]})
         if manifest.get("passages"):  # a reading of the run's own new passages: the quote is in that text, not the inputs
             out[-1]["quoted_in"] = manifest["paper"]
@@ -468,15 +475,16 @@ def findings(items: list[dict], manifest: dict, prefix: str, start: int, evidenc
                         "summary": "Written for a narrower reader than the recorded audience",
                         "detail": f"A reader outside the field stopped {len(ids)} times in this section ({', '.join(ids)}).",
                         "action": "Fix each stop listed; the section reads for its audience once they are gone.",
-                        "severity": "major", "stage": "now", "confidence": "confirmed", "decision": False,
-                        "owner": "manuscript-prose-edit",
+                        "severity": "major", "stage": "now", "confidence": "confirmed", "decision": False, **handed,
                         "evidence": [{"path": evidence, "quote": by_quote[ids[0]]}]})
     return out
 
 
 @app.command()
 def check(answer_path: Path, out: Path = typer.Option(...), prefix: str = typer.Option("ST"),
-          start: int = typer.Option(1, help="The number of the first finding id.")) -> None:
+          start: int = typer.Option(1, help="The number of the first finding id."),
+          owner: str = typer.Option("manuscript-prose-edit", help="The stage the stops are handed to; 'none' when "
+                                    "this stage fixes them itself, as it must once the prose stage has run.")) -> None:
     """Hold the reader's answer to its contract and write it as draft Comprehension findings."""
     folder = answer_path.parent
     try:
@@ -498,7 +506,8 @@ def check(answer_path: Path, out: Path = typer.Option(...), prefix: str = typer.
         evidence = answer_path.resolve().relative_to(out.resolve().parent).as_posix()
     except ValueError:
         evidence = str(answer_path)
-    drafted = findings(answer["items"], manifest, prefix, start, evidence)
+    drafted = findings(answer["items"], manifest, prefix, start, evidence,
+                       "" if owner.strip().lower() in {"none", ""} else owner.strip())
     run_wrote = [f["id"] for f, item in zip(drafted, answer["items"]) if item.get("section") in manifest["passages"]]
     result = {"seat": answer.get("seat", "outside-expert"), "paper": manifest["paper"], "digest": manifest["digest"],
               "read": answer["read"], "stops": len(answer["items"]), "on_passages_the_run_wrote": run_wrote,
