@@ -507,3 +507,17 @@ def test_check_names_the_problems_a_reviewer_wrote_without_an_id(rounds: Path):
     assert _rounds(rounds, "start").exit_code == 0
     again = yaml.safe_load((rounds / "rounds" / "round-2" / "review.yaml").read_text(encoding="utf-8"))
     assert again["figures"]["Table 1"]["earlier"][0]["id"] == "R1-table-1-own-1"
+
+
+def test_a_figure_renamed_in_the_outline_after_a_round_does_not_block_the_next(rounds: Path):
+    assert _rounds(rounds, "start").exit_code == 0
+    _fill(rounds, 1, lambda f: [f["Figure 1"].update(verdict="change"),
+                                [p.update(severity="minor") for p in f["Figure 1"]["problems"]],
+                                f["Table 1"].update(verdict="keep")])
+    outline = yaml.safe_load((rounds / "outline.yaml").read_text(encoding="utf-8"))
+    outline["figures"]["Table 2"] = outline["figures"].pop("Table 1")
+    (rounds / "outline.yaml").write_text(yaml.safe_dump(outline), encoding="utf-8")
+    assert _rounds(rounds, "check").exit_code == 0
+    result = _rounds(rounds, "start")
+    assert result.exit_code == 0, result.output
+    assert "Table 2" in (rounds / "rounds" / "round-2" / "review.yaml").read_text(encoding="utf-8")

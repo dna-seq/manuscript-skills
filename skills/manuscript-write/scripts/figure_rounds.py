@@ -59,7 +59,8 @@ no file but `review.yaml`.
 
 For each figure and table in `review.yaml`, open `<its folder>/sheet.png` (as printed: colour, greyscale, as
 colour-blind readers see it) and `view.png` (details); a table is read in `sheet.md`. `printed/figures.md` (and `printed-page/` for page-wide figures) lists what
-was measured; a raster image's text size is not measured, so judge it on the sheet. Judge it as printed, against what its plan says it shows (the caption in `sheet.md`):
+was measured; a raster image's text size is not measured, so judge it on the sheet. Its citation counts read the
+sheet, which cites nothing: ignore them (the draft's citations are checked by `draft.py trace`). Judge it as printed, against what its plan says it shows (the caption in `sheet.md`):
 
 - does it make the one point its caption says, at a glance, and is that point visible in the data drawn?
 - can every label, tick and legend be read at the printed size; are axes named with units; is anything cut off?
@@ -207,7 +208,7 @@ def start(ctx: typer.Context, outline_file: Path = typer.Argument(..., metavar="
         raise typer.Exit(1)
     previous = rounds_of(into)
     n = int(previous[-1].name.split("-")[1]) + 1 if previous else 1
-    if previous and review_problems(_load(previous[-1] / "review.yaml"), plans):
+    if previous and review_problems(_load(previous[-1] / "review.yaml"), round_plans(previous[-1], plans)):
         typer.echo(f"{previous[-1] / 'review.yaml'} is not finished: its reviewer fills it and `check` passes it first")
         raise typer.Exit(1)
     here = into / f"round-{n}"
@@ -267,6 +268,15 @@ def start(ctx: typer.Context, outline_file: Path = typer.Argument(..., metavar="
     typer.echo(f"next: a fresh reviewer fills {here / 'review.yaml'} by {here / 'brief.md'}, then `check`")
 
 
+def round_plans(folder: Path, plans: dict[str, dict]) -> dict[str, dict]:
+    """The figures a round laid out (its round.json), which the outline may have renamed or dropped since."""
+    record = folder / "round.json"
+    if not record.is_file():
+        return plans
+    names = json.loads(record.read_text(encoding="utf-8")).get("files") or {}
+    return {k: plans.get(k, {}) for k in names}
+
+
 def name_problems(review: dict, n: int) -> bool:
     """Give each problem the reviewer wrote without an id one (R2-figure-1-own-1), so the next round can answer it."""
     changed = False
@@ -321,6 +331,7 @@ def check(outline_file: Path = typer.Argument(..., metavar="OUTLINE"), root: Pat
         typer.echo(f"no round under {into}: run start first")
         raise typer.Exit(1)
     last = rounds[-1]
+    plans = round_plans(last, plans)
     review = _load(last / "review.yaml")
     if name_problems(review, int(last.name.split("-")[1])):
         (last / "review.yaml").write_text(yaml.safe_dump(review, sort_keys=False, allow_unicode=True, width=120),
