@@ -35,6 +35,8 @@ tectonic that cannot start (90ee4c1). Answer each writer
 with the release (entropy-age 654332807, just-dna-lite/writer 654339052, just-module-creator 654364214, mitoage
 654383095; tell mitoage the manuscript card, `runs.py handover`'s `<stem>.card.json`, is the small run record kept
 beside the manuscript). Open:
-- mitoage: a run flag naming numbers known to lag the analysis, so the panel does not mark a paper down for a count a
-  rerun moved (Anton's point). Shape to choose: the authors' note a run's stages already read, or a project setting.
+- Built: mitoage's flag for numbers known to lag the analysis (Anton's point), as `STEM.lagging.yaml` beside the
+  manuscript (`manuscript-dashboard/scripts/lagging.py`), not a project setting: a lag belongs to one version's text,
+  and a listed passage the text no longer holds expires by itself. Collect names the problems on a listed number for
+  the adjudication to dismiss and shows each as a limitation; the referee seats never see it.
 - kron-fm/writer's retro of a 54,000-word improve run on 0.99.0 is announced (654344694).

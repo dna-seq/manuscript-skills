@@ -673,8 +673,11 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   widen-tables` (each table at the page width, columns to pandoc's 9,360 twips; Google Docs cut them), and the plan
   names TikZ pictures pandoc leaves out (`tikz_left_out`); `export_docx.latex_markdown` renders a LaTeX manuscript's
   Word review as text, not source; `rounds.py adopt ROOT --manuscript FILE` writes the project file for rounds kept by
-  hand and records each round's first commit. Tests: `tests/test_argmap.py`, `tests/test_guard_only_summary.py`,
-  `tests/test_coauthors.py`, `tests/test_run_assembly_0_44.py`, `tests/test_export_docx.py`.
+  hand and records each round's first commit; `manuscript-dashboard/scripts/lagging.py add PAPER --quote --why` lists in
+  `STEM.lagging.yaml` a number the authors know lags the analysis, and collect names the problems that quote it (its
+  output's `lagging`, for the adjudication to dismiss with the authors' reason) and shows it as a limitation; a passage
+  the text no longer holds is warned about. Tests: `tests/test_argmap.py`, `tests/test_guard_only_summary.py`,
+  `tests/test_coauthors.py`, `tests/test_run_assembly_0_44.py`, `tests/test_export_docx.py`, `tests/test_lagging_numbers.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

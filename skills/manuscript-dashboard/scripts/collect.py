@@ -17,7 +17,8 @@ findings.json (../references/stage-findings.md; the newest attempt, findings.2.j
 the check outputs as raw signal counts, the reader reports, the reviewers' recommendations, concerns,
 suggestions and strengths, journal selection's ladders, the co-authors' comments with how this release answers
 each (manuscript-coauthors), the paper's argument map (manuscript-argument-map's argument-map.json), the authors' to-do marks (STEM.todo.json beside the manuscript, which the dashboard's
-To-do tab saves; --todo names another), and the recorded before/after changes.
+To-do tab saves; --todo names another), the numbers the authors say lag the analysis (STEM.lagging.yaml beside it,
+lagging.py), and the recorded before/after changes.
 
 The marks carry over: every mark, from every run, goes into the inventory's `todo`, and the output lists, for each
 earlier mark, this run's problems and changes that say word for word what its item said (`todo.restated`), so the
@@ -62,6 +63,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # siblings import even under PYTHONSAFEPATH=1 (python -P)
 import dashboard as viz  # noqa: E402
+import lagging  # noqa: E402
 import stage_check  # noqa: E402
 
 # Every skill's and script's severity words, onto the one scale (stage-findings.md): `optional` is a
@@ -1238,6 +1240,14 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         except (KeyError, ValueError) as exc:
             typer.echo(f"The merge file could not be applied; nothing was written.\n{exc}", err=True)
             raise typer.Exit(1) from exc
+    lag_file = marks_path(data, manuscript_copy)
+    lag_file = lag_file.with_name(lag_file.name.removesuffix(".todo.json") + lagging.SUFFIX) if lag_file else None
+    try:
+        lag = lagging.report(lagging.read(lag_file) if lag_file else [], current, inventory["findings"])
+    except ValueError as exc:
+        typer.echo(f"The numbers the authors say lag the analysis do not read, so nothing was written.\n{exc}", err=True)
+        raise typer.Exit(1) from exc
+    inventory["limitations"] = inventory["limitations"] + [lagging.limitation(e) for e in lag if e["found"]]
     folded = fold_argument_map(inventory)
     link_concerns(inventory, mentions)
     link_figures(inventory)
@@ -1260,6 +1270,12 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
     for warning in warnings:
         typer.echo(f"Warning: {warning}", err=True)
     carried = {"todo": {"file": checked.todo.file, "marks": len(checked.todo.marks), "restated": restated(checked)}} if checked.todo else {}
+    if lag:  # the adjudication dismisses a problem resting on a listed number alone, with the authors' reason
+        carried["lagging"] = {"file": lag_file.name, "numbers": lag}
+        if gone := [e["quote"] for e in lag if not e["found"]]:
+            warnings.append(f"{lag_file.name} lists passages the manuscript no longer holds (refreshed?): "
+                            + "; ".join(gone) + ". Take each out with lagging.py remove.")
+            typer.echo(f"Warning: {warnings[-1]}", err=True)
     proposed = merge_candidates(inventory["findings"])
     if proposed:  # beside the inventory, in the merge file's shape: the adjudication copies what it agrees with
         candidates_file = out_dir / "merge-candidates.json"

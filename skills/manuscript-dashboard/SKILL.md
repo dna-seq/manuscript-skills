@@ -109,6 +109,9 @@ you agree with into `merge` and change only the exceptions.
 - **Confirm** a candidate only on evidence you add to it (a recomputation, the code, the source). A
   simulated reader's concern stays reader feedback; a style hit never becomes a scientific error.
 - **Dismiss** with a reason; dismissed flags stay listed and are never counted as problems.
+- **A number the authors say lags the analysis** (collect's `lagging`, from `STEM.lagging.yaml`; [below](#numbers-known-to-lag-the-analysis)): dismiss each problem it names that rests on that number alone (the count
+  disagrees with a table, a rerun or another section), with the authors' `why` as the reason. A problem that only
+  quotes the same sentence for another point (a claim, a missing interval) stays.
 - A finding is **addressed** only when an applied edit is linked to it and you checked the revision.
   A proposal does not address anything. Once the corrected version has its independent re-check
   (`recheck.json` beside the revision folder, from manuscript-improve's `recheck.py`), the page shows that
@@ -395,6 +398,25 @@ alternative the decision's action lists) and **Leave the text as it is** mark a 
 `STEM.todo.json` at once, as the tab would, an option's words in front of the mark's reason (`Chose: ... — `), and a decision marked there
 counts as answered in the pane. The corrected version's questions show their mark in the pane but are marked in
 the tab.
+
+### Numbers known to lag the analysis
+
+A paper is often written while its analysis still runs, and the authors know a count in the text is last week's.
+They list such numbers in `STEM.lagging.yaml` beside the manuscript, each with the passage that holds it, word for
+word, and why it lags, so the run does not mark the paper down for them:
+
+```bash
+uv run --script scripts/lagging.py add PAPER --quote "12,431 genes passed the filter" --why "the rerun of 20 December moved it"
+uv run --script scripts/lagging.py list PAPER     # whether the manuscript still holds each passage
+uv run --script scripts/lagging.py remove PAPER --quote "12,431 genes passed the filter"
+```
+
+`add` refuses a passage the manuscript does not hold exactly once, or one with no digit. The referee seats never
+see the file, since they read the paper alone. Collect reads it: its output's `lagging` names, for each listed
+number, the problems that quote it (by its passage, or by every number the passage gives) for the adjudication to
+dismiss with the authors' reason, and each number the text still holds is shown as a limitation of the run. A passage
+the text no longer holds was refreshed: collect warns, and `remove` takes it out. When the authors mention in
+conversation that a number lags, add it before collecting.
 
 ## 5. Check and deliver
 
