@@ -631,6 +631,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   confirmed finding says the paper is already too long, an addition a confirmed finding asks for comes with a cut of
   its size in the same section. Tests: `tests/test_comprehension.py`, `tests/test_pilot_0_78.py`,
   `tests/test_project_runs.py`.
+- **The rest of the plugin paper's improve run (0.99.0, RM16).** `runs.py exec` prints its output's tail;
+  `runs.py proposals` gathers the stages' proposals for the revise step; `stage_findings.py --object` writes the
+  `figures` and `story` objects; applied edits name the findings they answer (`finding_ids`, `--finding`); venue facts
+  a stage may not write into the plugin go to `venues.py save --user`; `effort.py` honours `section_order: flexible`;
+  `hygiene.py --exclude`; the reference scan counts `[citation needed]` markers, the readers' copy leaves them out, and
+  only a source the stage read replaces one. `argmap.py workspace mapper|reader` builds the mapper's and the second
+  reader's folders and briefs (no command asked of either; the reader never gets the map; `--paper` names the run's
+  paper in the dashboard's record). With no reference list, `scan.py` names the works the text cites by author and
+  year, and `--prose-works FILE` writes them with the text's identifiers and links as a list to complete and scan; an
+  entry that opens with its identifier, or holds only the record's authors and an identifier, is read as untitled.
+  Tests: `tests/test_argmap.py`, `tests/test_reference_check.py` and the scripts' own test files.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
