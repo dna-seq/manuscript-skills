@@ -31,3 +31,8 @@ fixture free of the paper's text, then the fix. In so far:
 - entropy-age (654332807), the argument map in report-only mode: 8 of 11 flags noise, five from the one-system check,
   which read a consortium's dataset and a claim across 34 tissue groups as one system each; and no check that a number
   the Abstract gives appears in the body (theirs stood only in a figure image).
+- just-dna-lite/writer (654339052), a round released without rclone: `rounds.py push` has only rclone (or a synced
+  folder) to upload, so 16 Word files went up by hand through the Drive connector; wanted a push that prints a
+  connector plan (each file, its title, the folder) and records the links it gets back. (`rounds.py record --doc
+  NAME=LINK` already records links: said in the reply.) `comments.py changelog` leaves Why empty for rows that answer
+  no comment (127 of 141): fill it from the commits and findings that changed the row.
