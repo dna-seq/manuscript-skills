@@ -30,11 +30,11 @@ Anton, 2026-12-23: ask the seats that run the plugin as a skill for a retrospect
 fixture free of the paper's text, then the fix. Built on main for 0.100.0: the argument map's spans (6c45597), summary
 numbers the text never states (f3215ad), the changelog's Why from run edits (0d6dea0), `push --via connector` and a
 missing rclone remote (5b55bef), collect keeping a .bib edit (ff3e005), a round's Doc build with citeproc, wide tables
-and TikZ named (b93734f), the Word review of a LaTeX paper (652b2c4), `rounds.py adopt` (e853ac9). Answer each writer
+and TikZ named (b93734f), the Word review of a LaTeX paper (652b2c4), `rounds.py adopt` (e853ac9), typeset.py on a
+tectonic that cannot start (90ee4c1). Answer each writer
 with the release (entropy-age 654332807, just-dna-lite/writer 654339052, just-module-creator 654364214, mitoage
 654383095; tell mitoage the manuscript card, `runs.py handover`'s `<stem>.card.json`, is the small run record kept
 beside the manuscript). Open:
 - mitoage: a run flag naming numbers known to lag the analysis, so the panel does not mark a paper down for a count a
   rerun moved (Anton's point). Shape to choose: the authors' note a run's stages already read, or a project setting.
-- just-module-creator: check whether any plugin script picks a tectonic that cannot run (their PDF build).
 - kron-fm/writer's retro of a 54,000-word improve run on 0.99.0 is announced (654344694).
