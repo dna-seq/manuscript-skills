@@ -10,7 +10,8 @@ Each field is filled once, with a value of its own kind: a path, a name, or pros
 short name inside file names (`prose-edit`, a few letters and hyphens, never a sentence); `{THIS_STAGE}` is the
 prose of the stage's own instructions under "This stage". `runs.py brief RUN --skill SKILL --paper ... --stage ...
 --readable ...` (manuscript-integrity-check) fills every field but those three from the run, the project settings
-and the plugin, and refuses a brief with a field left open. A panel stage is briefed once per phase with `--phase N`, which adds the
+and the plugin, and refuses a brief with a field left open. A step of the coordinator's own handed to an agent is
+briefed from this template too, with `--step` (`runs.py brief --help` lists them). A panel stage is briefed once per phase with `--phase N`, which adds the
 phase's text from [panel-phases.md](panel-phases.md) under "This stage".
 
 ---
@@ -107,7 +108,9 @@ before the choice, the paper's stage of work}
 - After the pass: the claim guard and the smell check on before and after, as your skill says, and fix what
   they list before you finish.
 - Keep the length: an addition no confirmed finding and no requirement every venue shares asks for comes with
-  a cut of about its size in the same section, or stays a proposal. `finish` records the paper's length after
+  a cut of about its size in the same section, or stays a proposal. When a confirmed finding says the paper is
+  already too long for the chosen journal or the ladder's tightest limit, an addition a confirmed finding asks
+  for comes with such a cut too, the correction kept. `finish` records the paper's length after
   your pass; give its change in your final message.
 
 ## This paper

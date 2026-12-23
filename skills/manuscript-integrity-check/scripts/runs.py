@@ -1319,6 +1319,19 @@ PANEL_PHASES = PLUGIN_ROOT / 'skills' / 'manuscript-improve' / 'references' / 'p
 STAGE_CHECK = PLUGIN_ROOT / 'skills' / 'manuscript-dashboard' / 'scripts' / 'stage_check.py'
 BRIEF_FIELD = re.compile(r"\{([A-Z][A-Z_]*)(?::[^{}]*)?\}")
 GIVEN_FIELDS = ('PAPER', 'THIS_STAGE', 'READABLE')  # what only the coordinator knows
+# The coordinator's own steps of an improve run, which it may hand to an agent: the part of manuscript-improve's
+# SKILL.md each carries out. The brief points at the skill's own text, never a paraphrase of it.
+COORDINATOR_STEPS = {
+    'revise': ("the revise step: apply the review stages' proposals to the working copy under the `edits` setting, "
+               "before the prose edit, as the \"Revise the paper\" row of the workflow table, \"One stage edits the "
+               "working copy at a time\" and \"Keep the length in view\" say"),
+    'assemble': "steps 1 to 4 of \"Build the corrected version\" (hand-offs answered, collect, adjudicate, collect again)",
+    'corrected': ("steps 5 and 6 of \"Build the corrected version\" (revision-choices.json, revise.py, the checks of "
+                  "the \"Verify the revision\" row), with the text after the list on the choices file and revise.py"),
+    'recheck': ("step 7 of \"Build the corrected version\": the independent re-check, the reading of the run's new "
+                "passages from outside the field and the spelling-out"),
+    'handover': "steps 8 and 9 of \"Build the corrected version\": the dashboard, the summary, validate and the handover",
+}
 
 
 def stage_prefixes() -> dict[str, str]:
@@ -1373,21 +1386,36 @@ def brief_fields(run: Path, data: dict[str, Any], skill: str, stage_name: str, a
 def brief(run: Path, skill: Annotated[str, typer.Option('--skill')],
           paper: Annotated[str, typer.Option('--paper', help="This paper: what every stage needs and no file says "
                                                              "(text, or @FILE)")],
-          stage: Annotated[str, typer.Option('--stage', help="This stage's own instructions (text, or @FILE)")],
           readable: Annotated[str, typer.Option('--readable', help="The files about the paper the stage may read "
                                                                    "(text, or @FILE)")],
+          stage: Annotated[str, typer.Option('--stage', help="This stage's own instructions (text, or @FILE); "
+                                                             "with --step, what to add to the step's part")] = '',
           stage_name: Annotated[str | None, typer.Option('--stage-name', help="The stage's short name in file "
                                                                               "names (default: the skill's)")] = None,
           agent: Annotated[str, typer.Option('--agent', help="The editing agent's name for the marks")] = 'claude',
           settings_note: Annotated[str | None, typer.Option('--settings-note', help="The authors' answers to add "
                                                                                     "under Settings")] = None,
           phase: Annotated[int | None, typer.Option('--phase', help="For a panel stage: the phase of "
-                                                                    "panel-phases.md this call carries out")] = None) -> None:
+                                                                    "panel-phases.md this call carries out")] = None,
+          step: Annotated[str | None, typer.Option('--step', help="One of the coordinator's own steps handed to an "
+                                                                  "agent: " + ', '.join(COORDINATOR_STEPS))] = None) -> None:
     """Write a stage's brief from references/stage-brief.md with every mechanical field filled from the run (skill,
     finding prefix, plugin version and path, run, inputs, clean and working copies, code, settings), the three the
     coordinator gives added, as RUN/manuscript-improve/briefs/STAGE.md (the next attempt when one exists). Refuses a
-    field left open. Prints the brief's path."""
+    field left open. Prints the brief's path. With --step, the brief is for one of manuscript-improve's own steps
+    (the skill is manuscript-improve, its task that step's part of the skill), and --stage only adds to it."""
     data = read(run)
+    if step is not None:
+        if step not in COORDINATOR_STEPS:
+            raise typer.BadParameter(f"--step is one of {', '.join(COORDINATOR_STEPS)}, not {step!r}.")
+        if phase is not None:
+            raise typer.BadParameter("--phase is for a panel stage; a coordinator's step runs as one call.")
+        skill, stage_name = 'manuscript-improve', stage_name or step
+        own = (f"This is not a review stage: it is the coordinator's {COORDINATOR_STEPS[step]}. Carry it out as "
+               f"`{(PLUGIN_ROOT / 'skills').as_posix()}/manuscript-improve/SKILL.md` says, reading its section "
+               "\"Finish with a reviewable result\" (or the part named) and the references it names, not the whole "
+               "skill. Record the step with `runs.py stage` as that text says, and return what it asks.")
+        stage = own + ('\n\n' + given_text(stage) if stage.strip() else '')
     skill = skill_name(skill)
     name = stage_name or skill.removeprefix('manuscript-')
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):

@@ -741,6 +741,23 @@ def test_a_panel_stage_is_briefed_one_phase_at_a_time_from_its_plan(manuscript: 
     assert runner.invoke(runs.app, [*base, '--phase', '4']).exit_code != 0
 
 
+def test_a_coordinator_step_handed_to_an_agent_gets_the_template_and_its_part_of_the_skill(manuscript: Path) -> None:
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript, 'manuscript-improve')
+    base = ['brief', str(run), '--paper', 'Facts.', '--readable', 'The manuscript.', '--skill', 'manuscript-improve']
+    result = runner.invoke(runs.app, [*base, '--step', 'corrected', '--stage', 'Hold JA-C3.'])
+    assert result.exit_code == 0, result.output
+    brief = Path(result.output.strip())
+    assert brief.name == 'corrected.md'
+    text = brief.read_text(encoding='utf-8')
+    # the template's rules travel with it, the uv rule among them, and the step's part is the skill's own text
+    assert '12. **Python of your own**' in text and 'steps 5 and 6 of "Build the corrected version"' in text
+    assert 'Hold JA-C3.' in text and 'finding and proposal prefix `IM`' in text
+    assert runner.invoke(runs.app, [*base, '--step', 'revise']).exit_code == 0  # --stage may be left out
+    for bad in (['--step', 'polish'], ['--step', 'recheck', '--phase', '1']):
+        assert runner.invoke(runs.app, [*base, *bad]).exit_code != 0
+
+
 def test_times_says_where_a_runs_time_went_by_stage_and_by_step(manuscript: Path) -> None:
     assert configure(manuscript).exit_code == 0
     run = start(manuscript)

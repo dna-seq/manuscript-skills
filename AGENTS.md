@@ -620,6 +620,17 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   a warning. Tests: the scripts' own test files. 0.97.1: `rev_marks.apply_edits` refuses an edit that changes words
   beside a segment while keeping most of the segment's own words (`_survives`), where it used to drop the segment
   with its marks; such an edit is split at the segment. Tests: `tests/test_stage_agent_reports.py`.
+- **The just-dna-lite paper's improve run (0.98.0, RM17).** The rest of its writer's defects. `comprehension.py
+  check --owner none` leaves the outside reader's stops with the stage that read them: in an improve run the story
+  stage reads after the prose stage, so a hand-off to it was never answered; story and improve now fix the stops
+  themselves. The stage brief's rule 12 and project-workflow.md name the two uv forms that sync the authors' project
+  (`--script -` on text with no inline block, a script path that names no file). `workspaces.py merge` gives an id an
+  earlier seat used (the same seat on another model) its prefix's next free number (`renumbered`, `original_id`,
+  the seat's own references rewritten). `runs.py brief --step revise|assemble|corrected|recheck|handover` briefs
+  a coordinator's own step from the stage template, its task that step's part of manuscript-improve's text. When a
+  confirmed finding says the paper is already too long, an addition a confirmed finding asks for comes with a cut of
+  its size in the same section. Tests: `tests/test_comprehension.py`, `tests/test_pilot_0_78.py`,
+  `tests/test_project_runs.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
