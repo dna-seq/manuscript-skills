@@ -1220,3 +1220,18 @@ findings:
     resisted-but-useful candidates, all surely known, were not run.
   about: benchmark, contamination
   was: benchmark contamination notes
+- id: F70
+  statement: A second fresh agent rereading each argument-map flag against the paper held back 94 of the 111 items an
+    independent judge called noise and kept 51 of the 65 it called right, on eleven maps; on the 0.88.0 reruns 1 of the
+    map's 32 findings was noise, against 41 of 87 on 0.86.0.
+  numbers:
+  - {value: '94', file: docs/paper/benchmark/second-reading.md, key: noise held back (Noise removed 94 of 111)}
+  - {value: '111', file: docs/paper/benchmark/second-reading.md, key: noise items (Noise removed 94 of 111)}
+  - {value: '51', file: docs/paper/benchmark/second-reading.md, key: right kept (Right kept 51 of 65)}
+  - {value: '65', file: docs/paper/benchmark/second-reading.md, key: right items (Right kept 51 of 65)}
+  - {value: '32', file: docs/paper/benchmark/rerun-088.md, key: map findings on 0.88.0 (32 (1, 3 %))}
+  - {value: '41', file: docs/paper/benchmark/rerun-088.md, key: noise on 0.86.0 (87 (41, 47 %))}
+  - {value: '87', file: docs/paper/benchmark/rerun-088.md, key: map findings on 0.86.0 (87 (41, 47 %))}
+  strength: Two fresh agents, blind to the runs and to each other; one judge's labels.
+  about: benchmark, argument map
+  was: second-reading.md, rerun-088.md

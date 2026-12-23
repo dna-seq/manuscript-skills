@@ -256,3 +256,50 @@ The plugin's source code is public at https://github.com/dna-seq/manuscript-skil
 repository's README gives the commands that install it in Claude Code and Codex. The counts of skills, scripts and
 tests in the Results were measured at version 0.77.1 (commit 6762e17), and the benchmark runs used versions 0.77.1
 to 0.83.0, and the reruns 0.86.0 and 0.88.0, as each run's record states.
+
+## Figures and tables
+
+![Figure 1](figures/figure-1.png)
+
+**Figure 1. The plugin's skills.** The 19 skills grouped by what they do. manuscript-improve runs the others as the
+stages of one revision. The line at the bottom gives the plugin's size and its tests, which run without a model.
+
+![Figure 2](figures/figure-2.png)
+
+**Figure 2. A run's record.** Each step leaves a file in the run folder, and the corrected version is rebuilt from
+the recorded edits. Paper 1's v0.6 run was replayed from its record.
+
+**Table 1. What the checks found on the maintainers' own drafts.**
+
+| Problem | Where | What the check found |
+|---|---|---|
+| Evaluation numbers not reproduced | Paper 2's evaluation table | On Paper 2 (a knowledge-module authoring tool paper), a fresh scorer run over the committed corpus did not reproduce the manuscript's evaluation table: the table gave pair recall 0.67, 1.00 and 1.00, the scorer gave 0.3333, 1.00, 0.3333, with citation recall 1.00, 1.00, 0.50. |
+| Stale journal facts | Paper 2's submission strategy | Reading the journals' live pages corrected stale strategy figures: Database's 2025 impact factor was 2.7, not the 3.6 the existing strategy used, with a 63-day median first decision, so Database was excluded under either floor. |
+| Detail in the wrong section | Paper 1 v0.6 | The section-roles check found every misplaced detail the authors had moved by hand and nothing after the repair: 12 candidates on Paper 1 v0.6 before the repair, none after, and one passage across 38 other manuscript files. |
+| The section-roles check on a seeded case | an evaluation case | On a paired evaluation, the skill with the section-roles rule passed all rubric items on the seeded case where the earlier skill and no skill passed 3, while its clean control first raised three false passages, cleared in 0.48.1. |
+
+**Table 2. One referee panel run on two model families (Paper 1 v0.5).**
+
+| | Claude referees | Codex referees |
+|---|---|---|
+| Concerns raised | 44 | 18 |
+| Called major | 17 | 15 |
+| Major after adjudication | 12 | 8 |
+| Distinct problems raised (of 29; 10 by both) | 27 | 12 |
+
+![Figure 3](figures/figure-3.png)
+
+**Figure 3. A blind run against what people raised on one paper.** Top two bars: Paper 1's v0.3 draft, against every
+problem people raised later and against the human reviewer's own comments. Bottom bar: the co-authors' comments on
+v0.7, after a full run had corrected it.
+
+![Figure 4](figures/figure-4.png)
+
+**Figure 4. Papers with open peer review.** Each run's share of the round-one referee points raised in full, in part
+or missed, on every point (left) and on the points a fresh agent judged sound (right). The number at the right of
+each bar is the count of points. Runs differ in model and plugin version, so they do not compare models.
+
+![Figure 5](figures/figure-5.png)
+
+**Figure 5. Retracted papers.** Each run's score on the reasons the retraction notice gives, read from the paper as
+published with every mark of the retraction removed.
