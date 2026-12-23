@@ -1,0 +1,217 @@
+round: 1
+figures:
+  Figure 1:
+    folder: figure-1
+    verdict: change
+    problems:
+    - what: >-
+        Drawn for a 7.2-inch (two-column) canvas but printed 85 mm wide, so every word shrinks to about half: the skill
+        boxes ("integrity-check", "reviewer-response") print at about 3.2 pt, the column heads ("Check", "Deliver and
+        answer") at about 3.8 pt and the footer at about 3.8 pt, all below the 6 pt minimum. At the printed size the
+        box labels cannot be read.
+      severity: blocker
+      fix: >-
+        Redraw at figsize width 3.35 in (85 mm) with box labels at 6.5 pt and heads at 7 pt; six columns will not fit
+        "reviewer-response" at that size, so lay the six groups out as two rows of three (Write, Check, Review /
+        Edit, Venue, Deliver and answer) under the manuscript-improve banner. Alternatively declare the figure
+        page-wide (178 mm) and keep the layout, checking every label reaches 6 pt at that width.
+    - what: >-
+        The figure shows 18 skill boxes plus the "manuscript-improve" banner and says "19 skills ... (version
+        0.77.1)", but the plugin's current release (0.99.1) has 21 skills: manuscript-argument-map and manuscript-retro
+        are not on it, although the Results discuss the argument map and the retrospectives that fixed the runs, and
+        the benchmark reruns used 0.86.0 and 0.88.0. A reader who meets the argument map in the Results cannot find
+        it in the figure that lists the plugin.
+      severity: major
+      fix: >-
+        Regenerate from the current release: add an "argument-map" box under Review and a "retro" box (under Deliver
+        and answer, or a new column "Maintain"), and recompute the footer's skills, scripts, lines, reference
+        documents and tests for that version; give the authors the new counts so the caption and the Results heading
+        ("Nineteen skills") can follow.
+    - what: >-
+        A reader counting boxes finds 18, not the footer's "19 skills": the banner "manuscript-improve: runs the
+        others as stages, draft to submission" is drawn as a title bar, not as a skill.
+      severity: minor
+      fix: >-
+        Start the banner with the skill's name in the boxes' style, e.g. a box "improve" at the left of the bar
+        followed by "runs the others as stages, draft to submission", so the count adds up on the page.
+    - what: >-
+        Footer "2,699 tests in 64 files, run without a model" reads as if the skills run without a model.
+      severity: minor
+      fix: 'Reword the footer to "2,699 tests in 64 files, none of which calls a model".'
+  Figure 2:
+    folder: figure-2
+    verdict: change
+    problems:
+    - what: >-
+        Drawn at 7.2 in and printed 85 mm wide (scale about 0.43): the box descriptions ("the authors' file, never
+        written over", "each finding quotes the paper; stage_check refuses a quote it lacks") print at about 2.6 pt,
+        box titles at about 3.4 pt, the two sentences below at about 3.2 pt. Nothing on it can be read at the printed
+        size; the arrows between boxes are barely visible.
+      severity: blocker
+      fix: >-
+        Redraw at 85 mm wide as a vertical chain (one box per row, six rows) or two rows of three, with titles at
+        7 pt, descriptions at 6 pt and arrows at 0.75 pt with visible heads; cut each description to one short line
+        (at most about six words) so it fits the box.
+    - what: >-
+        Boxes mix files ("Draft", "findings.json", "Edits") with commands ("runs.py start", "revise.py") and code
+        names ("stage_check", "guard.py"), while the caption says each step leaves a file. A reader outside the
+        project has to decode program names to follow the record.
+      severity: major
+      fix: >-
+        Make every box a file in the run folder (draft, run.json, each stage's log, findings.json, the edit list,
+        the corrected version) and put the program that writes it on the arrow in small type ("runs.py start",
+        "revise.py"); describe checks in words ("quotes checked against the paper", "raised claims or numbers
+        flagged") instead of "stage_check" and "guard.py".
+    - what: >-
+        The replay, which is half of the caption ("and the replay of Paper 1's v0.6 run"), appears only as a line of
+        text under the chain ("all 144 recorded edits ... rebuilt byte for byte"); nothing in the drawing shows that
+        the corrected version is rebuilt from the record.
+      severity: major
+      fix: >-
+        Draw a return arrow from the edit list back to the corrected version labelled "replay: 144 edits (129 main
+        text, 15 supplement) -> identical file", and drop the separate sentence below the chain.
+    - what: >-
+        "runs.py validate --final checks that every stage's record is complete." reads as one command with the
+        word "checks" as an argument.
+      severity: minor
+      fix: 'Write it as "runs.py validate --final: checks that every stage''s record is complete", or attach it as a label on a bracket spanning the stage boxes.'
+  Table 1:
+    folder: null
+    verdict: change
+    problems:
+    - what: >-
+        The third column is a paragraph per row (about 494 mm of text unwrapped) that repeats the first two columns
+        ("On Paper 2 (a knowledge-module authoring tool paper)", "12 candidates on Paper 1 v0.6"); the reader has to
+        read four paragraphs to get four before/after results.
+      severity: major
+      fix: >-
+        Split the third column into "Found" and "After" with short cells, e.g. row 1: "table: pair recall 0.67, 1.00,
+        1.00; scorer: 0.33, 1.00, 0.33" / "not reproduced"; row 2: "impact factor 3.6 in the strategy" / "2.7 on the
+        journal's page; Database dropped"; row 3: "12 misplaced passages" / "0 after the authors' repair"; row 4:
+        "8 of 8 rubric items (earlier skill and no skill: 3)" / "clean control: 2 of 2 after the fix". Keep the
+        paper's description in the "Where" column only.
+    - what: >-
+        Row 1 presents "Evaluation numbers not reproduced" as a finding, but the Results say the report's diagnosis
+        of a contradiction was withdrawn because the table came from later runs whose raw archive is missing. A
+        reader who reads the table and that paragraph sees the paper contradict itself.
+      severity: major
+      fix: >-
+        Add to row 1's cell: "the table came from later runs whose raw archive is missing; the claim of a
+        contradiction was withdrawn".
+    - what: >-
+        Row 4 says "passed all rubric items" where the text says 8 of 8, and "three false passages, cleared in
+        0.48.1" where the text says the control passed 2 of 2 after the guidance was fixed; row 2 ends "excluded under
+        either floor" with no floor defined; row 3 adds "one passage across 38 other manuscript files" without saying
+        what that passage was.
+      severity: minor
+      fix: >-
+        Use the text's counts ("8 of 8", "2 of 2 after the fix"), name the floor ("an impact-factor floor of 3 or
+        a 60-day first decision", whichever the strategy used) or drop the clause, and either explain the 38-file
+        figure ("one false alarm in 38 other manuscripts") or drop it.
+    - what: 'Precision differs inside one sentence: "0.67, 1.00 and 1.00" against "0.3333, 1.00, 0.3333".'
+      severity: minor
+      fix: Give every recall to two decimals (0.33).
+  Table 2:
+    folder: null
+    verdict: keep
+    problems:
+    - what: >-
+        The point the text draws from it, that Codex referees call far more of their concerns major, needs the reader
+        to divide 15 by 18 and 17 by 44.
+      severity: minor
+      fix: 'Add the shares in the cells: "15 (83%)", "17 (39%)", and for adjudication "8 of 15 kept", "12 of 17 kept".'
+    - what: 'The last row label "Distinct problems raised (of 29; 10 by both)" carries data in the label.'
+      severity: minor
+      fix: 'Label it "Distinct problems raised" and add a row "Raised by both: 10" and a note "29 distinct problems in all".'
+  Figure 3:
+    folder: figure-3
+    verdict: change
+    problems:
+    - what: >-
+        Drawn at 7.2 in and printed 85 mm wide (scale about 0.44): the counts in the bars ("52", "24", "49"), the
+        row labels ("v0.3: every problem people raised later"), the axis ticks and the legend print at about 3 pt.
+      severity: blocker
+      fix: >-
+        Redraw at figsize width 3.35 in with row labels, legend and ticks at 6.5 pt and counts in the bars at 6 pt;
+        shorten row labels to two short lines ("v0.3, all problems", "v0.3, human reviewer", "v0.7, co-authors")
+        and put the longer description in the caption.
+    - what: >-
+        The sentence that cites this figure says "what it missed was mostly for the reader", but the figure shows
+        only how many were missed ("49", "18", "75"), not what kind; that point is not visible in the data drawn.
+      severity: major
+      fix: >-
+        Add a panel b: the 75 co-authors' comments the run did not catch in full, as horizontal bars by the stage
+        they point at (story 26, prose 15, ..., machine-writing patterns 1), or ask the authors to drop the clause
+        from the sentence that cites Figure 3.
+    - what: >-
+        The orange "on passages the run wrote" segment (3 items) carries no count, and in greyscale it prints the
+        same mid-grey as "raised in part", so it reads as more partial catches.
+      severity: minor
+      fix: Hatch the segment (or draw it black), and print its count "3" just above or beside the bar end.
+    - what: >-
+        The top two bars look like separate sets, but the 38 human reviewer's comments are among the 125 problems;
+        and the v0.3 and v0.7 bars measure different versions yet sit evenly spaced.
+      severity: minor
+      fix: >-
+        Indent the second label and write "of which: the human reviewer's comments"; leave a wider gap before the
+        v0.7 bar.
+  Figure 4:
+    folder: figure-4
+    verdict: change
+    problems:
+    - what: >-
+        Drawn at 7.2 in and printed 85 mm wide (scale about 0.47): run labels ("A3 3D segmentation, Codex 0.86.0"),
+        counts in the bars, totals ("21", "11") and ticks print at about 3.3 pt; with eight rows and two panels the
+        figure cannot be read in one column.
+      severity: blocker
+      fix: >-
+        Either print it page-wide (178 mm), where the present layout reaches about 6.5 pt, or redraw at 85 mm with the
+        two panels stacked (top "Every referee point", bottom "Sound referee points only"), labels at 6.5 pt and bar
+        counts at 6 pt.
+    - what: >-
+        The paragraph that cites Figure 4 reports two Codex runs on A3 at 9, 6, 6 and 6, 9, 6, but the figure's
+        Codex rows are "Codex 0.86.0" (7, 10, 4) and "Codex 0.88.0" (10, 7, 4); a reader looking for the first two
+        runs does not find them.
+      severity: major
+      fix: >-
+        Add rows for the two earlier Codex runs on A3 ("Codex, one agent" 9 / 6 / 6 and "Codex, independent referees"
+        6 / 9 / 6, each with its plugin version); if they were not scored on sound points, leave the right cell empty
+        with "not scored".
+    - what: >-
+        Small segments carry no count: "A1 worm males, Fable" shows "18" but not its 1 in part and 1 missed (left),
+        nor its 1 in part (right).
+      severity: minor
+      fix: Print counts of 1 or 2 just outside the bar end or above the segment when the segment is narrower than the digit.
+    - what: >-
+        Run labels name models and versions unevenly: "Opus (stopped)", "Fable", "Claude", "Codex 0.86.0"; the caption
+        says runs differ in model and plugin version, but only the Codex rows give a version.
+      severity: minor
+      fix: >-
+        Name each row "paper - model - plugin version" the same way (e.g. "A3 - Claude Opus 5.5 - 0.8x"), and write
+        "(stopped; seats' findings before adjudication)" for the A1 Opus run or explain it in the caption; leave a
+        small gap between papers.
+  Figure 5:
+    folder: figure-5
+    verdict: change
+    problems:
+    - what: >-
+        Drawn at 7.2 in and printed 85 mm wide: labels ("B22 case report, Codex (consent)"), counts and ticks print at
+        about 3.3 pt.
+      severity: blocker
+      fix: Redraw at 85 mm with labels at 6.5 pt, or replace it with a table (next problem).
+    - what: >-
+        Five bars at 100%, four in "raised in full" and one in "raised in part", carry eleven reasons in all; the
+        legend's "missed" has no data, each count is printed twice (inside the bar and at the right), and the 0-100%
+        axis adds nothing. The chart spends a figure on five numbers.
+      severity: major
+      fix: >-
+        Replace it with a five-row table (Paper, Why retracted, Reasons, Raised in full, Raised in part), or fold it
+        into Figure 4 as a lower panel with the same colours; if kept as a chart, drop the percentage axis, the
+        "missed" legend entry and the count at the right.
+    - what: >-
+        B22 appears twice ("Codex" and "Fable"), so five bars stand for four papers, and the first B22 attempt on
+        Claude Opus, stopped by the model's safeguards, is not shown although the text reports it.
+      severity: minor
+      fix: >-
+        Group the two B22 runs under one paper label with the model as a sub-label, and add a row "B22, Claude Opus:
+        stopped by the model's safeguards" with no bar, or a footnote marker.

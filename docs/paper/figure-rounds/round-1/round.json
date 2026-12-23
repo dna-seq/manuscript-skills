@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "files": {
+    "Figure 1": {
+      "file": "docs/paper/figures/figure-1.png",
+      "sha256": "45d32ca9a0718685e7bb572c85791c1790d98b3f3b0eda72344f33c04b2b91e8"
+    },
+    "Figure 2": {
+      "file": "docs/paper/figures/figure-2.png",
+      "sha256": "765bbc30205c79e7a4b15cb2e2bddd83f92f37f2bd47df989622203c4a4eec14"
+    },
+    "Table 1": {
+      "file": "docs/paper/figures/table-1.md",
+      "sha256": "d3ac1554722955bf061d851a6532784e7a03b0da5d82281b38ae7dda68aa568e"
+    },
+    "Table 2": {
+      "file": "docs/paper/figures/table-2.md",
+      "sha256": "c488559f127e6a69dd61c362d28b313232fe96ad7bc35188fe9a2da94ab50b58"
+    },
+    "Figure 3": {
+      "file": "docs/paper/figures/figure-3.png",
+      "sha256": "2a083389b53e70431e56d938c407259c64b81c449663b496c0a3dd9abcd467dd"
+    },
+    "Figure 4": {
+      "file": "docs/paper/figures/figure-4.png",
+      "sha256": "3646897db602d3a5afb833e49ede37323cccb46c9fe504d2f3c8454722732a91"
+    },
+    "Figure 5": {
+      "file": "docs/paper/figures/figure-5.png",
+      "sha256": "fa6f0b45dd10d3f3375cc1d64812de9bb8d128a82266f4ec0631ce3c9b0639fc"
+    }
+  }
+}

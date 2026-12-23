@@ -1037,37 +1037,37 @@ findings:
   about: landscape
   was: FC22
 - id: F62
-  statement: The plugin holds 19 skills, 49 scripts of 45677 lines and 57 reference documents, tested by 2699 tests in 64
-    files.
+  statement: The plugin holds 21 skills, 57 scripts of 54855 lines and 59 reference documents, tested by 2994 tests in
+    72 files.
   numbers:
-  - value: '19'
+  - value: '21'
     file: docs/paper/measures.json
     key: skills
-  - value: '49'
-    file: docs/paper/measures.json
-    key: scripts
-  - value: '45677'
-    file: docs/paper/measures.json
-    key: script lines
   - value: '57'
     file: docs/paper/measures.json
+    key: scripts
+  - value: '54855'
+    file: docs/paper/measures.json
+    key: script lines
+  - value: '59'
+    file: docs/paper/measures.json
     key: reference documents
-  - value: '2699'
+  - value: '2994'
     file: docs/paper/measures.json
     key: tests collected
-  - value: '64'
+  - value: '72'
     file: docs/paper/measures.json
     key: test files
   strength: counted from the repository at one commit by docs/paper/measure.py
   about: size
   was: measure
 - id: F63
-  statement: It was built in 241 commits, 103 of them releases, between 2026-10-15 and 2026-12-04.
+  statement: It was built in 551 commits, 127 of them releases, between 2026-10-15 and 2026-12-23.
   numbers:
-  - value: '241'
+  - value: '551'
     file: docs/paper/measures.json
     key: commits
-  - value: '103'
+  - value: '127'
     file: docs/paper/measures.json
     key: release commits
   strength: git history, counted by docs/paper/measure.py

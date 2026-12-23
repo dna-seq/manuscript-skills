@@ -1,0 +1,63 @@
+{
+  "state": "done",
+  "rounds": [
+    {
+      "round": 1,
+      "verdicts": {
+        "Figure 1": "change",
+        "Figure 2": "change",
+        "Table 1": "change",
+        "Table 2": "keep",
+        "Figure 3": "change",
+        "Figure 4": "change",
+        "Figure 5": "change"
+      },
+      "problems": {
+        "blocker": 5,
+        "major": 8,
+        "minor": 12,
+        "none": 0
+      },
+      "open": 13
+    },
+    {
+      "round": 2,
+      "verdicts": {
+        "Figure 1": "keep",
+        "Figure 2": "keep",
+        "Table 1": "keep",
+        "Table 2": "keep",
+        "Figure 3": "change",
+        "Figure 4": "keep",
+        "Table 3": "keep"
+      },
+      "problems": {
+        "blocker": 0,
+        "major": 1,
+        "minor": 10,
+        "none": 0
+      },
+      "open": 1
+    },
+    {
+      "round": 3,
+      "verdicts": {
+        "Figure 1": "keep",
+        "Figure 2": "keep",
+        "Table 1": "keep",
+        "Table 2": "keep",
+        "Figure 3": "keep",
+        "Figure 4": "keep",
+        "Table 3": "keep"
+      },
+      "problems": {
+        "blocker": 0,
+        "major": 0,
+        "minor": 8,
+        "none": 0
+      },
+      "open": 0
+    }
+  ],
+  "open": []
+}

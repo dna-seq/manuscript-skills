@@ -1,0 +1,94 @@
+round: 3
+figures:
+  Figure 1:
+    folder: printed-page/figure-1
+    verdict: keep
+    problems: []
+  Figure 2:
+    folder: printed-page/figure-2
+    verdict: keep
+    problems:
+    - id: R3-figure-2-own-1
+      what: In the "edit list" box the line "text before and after;" and "raised claims flagged" run to both edges of the
+        box with no margin, so at 178 mm the text looks cut by the box outline; the other boxes keep a margin.
+      severity: minor
+      fix: Break the edit list's description into three lines ("text before and after;" / "raised claims" / "flagged")
+        or widen all six boxes by about 1.5 mm, so every description keeps the same inner margin.
+    - id: R3-figure-2-own-2
+      what: The program names ("runs.py start", "each stage", "the stage's findings", "edits recorded", "revise.py") sit at
+        the height of the box tops, level with the box titles, so they read as headers of the boxes rather than labels of
+        the arrows between them, which the caption says they are.
+      severity: minor
+      fix: Lower each program label to sit just above its arrow at the boxes' mid-height (or put it in the gap with a
+        smaller font), so each label touches the arrow it names.
+  Table 1:
+    folder: null
+    verdict: keep
+    problems:
+    - id: R3-table-1-own-1
+      what: The table gives the fresh scorer's recall as "0.33, 1.00, 0.33" while the paragraph citing Table 1 gives
+        "0.3333, 1.00 and 0.3333"; a reader sees two precisions for the same numbers.
+      severity: minor
+      fix: Use one precision in both places (two decimals, 0.33, 1.00 and 0.33, as the printed table's 0.67 has).
+  Table 2:
+    folder: null
+    verdict: keep
+    problems:
+    - id: R3-table-2-own-1
+      what: The row "Raised by both | 10 | 10" repeats one number in both columns, and the total of 29 distinct problems
+        that the text leads with is only in a note under the table.
+      severity: minor
+      fix: 'Replace the "Raised by both" row with "Distinct problems, both families: 29 (10 raised by both)" as a last row
+        spanning the two columns, and drop the note.'
+  Figure 3:
+    folder: printed/figure-3
+    verdict: keep
+    problems:
+    - id: R3-figure-3-own-1
+      what: Panel b's title "78 of the 92" names a 92 that appears nowhere in panel a, whose v0.7 row shows 12, 14, 75
+        and an unlabelled hatched sliver of 3; a reader must add 14 + 75 + 3 to find it.
+      severity: minor
+      fix: Print "3" beside the hatched sliver in panel a's v0.7 row and title panel b "b  The skill each points at, of the
+        92 v0.7 comments not caught in full (14 in part + 75 missed + 3 on the run's passages)", or put that sum in the
+        x-axis label.
+    - id: R3-figure-3-own-2
+      what: In panel b the two-line label "no skill (wording, the authors' call)" almost touches "deslop" above it, so the
+        last two labels crowd together at 85 mm.
+      severity: minor
+      fix: Leave an extra half row of space before the "no skill" bar (it is a different kind of bar) or shorten its label
+        to "no skill (wording, authors' call)" on one line.
+    earlier:
+    - id: R2-figure-3-own-1
+      what: Panel b's bars add up to 78 ("story 26" ... "deslop 1"), but its axis says "co-authors' comments not caught in
+        full", which panel a puts at 92 (14 in part + 75 missed + 3 on passages the run wrote); the text speaks of "those
+        75 missed comments, 48 fell in a skill's remit". A reader checking panel b against panel a or the text finds three
+        totals and cannot reconcile them; the 14 that point at no skill are not shown.
+      severity: major
+      fix: 'Title panel b "b  The skill each miss points at (v0.7): 78 of the 92 not caught in full" and add a last bar "no
+        skill (wording, authors'' choice) 14" in a lighter hatch, so the bars sum to the 92 of panel a; ask the authors to
+        state the same 78 / 92 in the sentence that cites Figure 3.'
+      status: fixed
+      why: 'Panel b now ends with a dotted "no skill (wording, the authors'' call) 14" bar, the bars sum to 92 and the
+        title says "78 of the 92"; the caption states 78 and 14. The Results paragraph still also gives "48 of 75 missed"
+        beside the figure''s 78 of 92, a text matter for the authors, not the drawing.'
+  Figure 4:
+    folder: printed-page/figure-4
+    verdict: keep
+    problems:
+    - id: R3-figure-4-own-1
+      what: The row labels name runs inconsistently, by model family ("Claude", "Codex"), by model ("Opus", "Fable") and by
+        set-up or release ("one agent", "own referees", "0.86.0", "0.88.0"); a reader cannot tell what separates the five
+        A3 rows, or that only the last two carry a plugin version, while the text's point that fixes raised A3's score
+        rests on comparing them.
+      severity: minor
+      fix: Give every row the same three parts, model and plugin version and set-up where it differs, e.g. "A3, Claude Opus,
+        0.8x", "A3, Codex, 0.8x, one agent", "A3, Codex, 0.86.0", and draw a thin rule or small gap between papers.
+  Table 3:
+    folder: null
+    verdict: keep
+    problems:
+    - id: R3-table-3-own-1
+      what: B1 and B22 carry a short description ("language test", "case report") but B21 and B23 show only the reason
+        ("ethics and consent", "ethics approval"), so two rows say less about the paper than the others.
+      severity: minor
+      fix: Add a two- or three-word description of what B21 and B23 report, as for B1 and B22.

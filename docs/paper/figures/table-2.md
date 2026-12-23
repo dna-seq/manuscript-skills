@@ -3,6 +3,9 @@
 | | Claude referees | Codex referees |
 |---|---|---|
 | Concerns raised | 44 | 18 |
-| Called major | 17 | 15 |
-| Major after adjudication | 12 | 8 |
-| Distinct problems raised (of 29; 10 by both) | 27 | 12 |
+| Called major | 17 (39%) | 15 (83%) |
+| Major after adjudication | 12 of 17 | 8 of 15 |
+| Distinct problems raised | 27 | 12 |
+| Raised by both | 10 | 10 |
+
+29 distinct problems in all.

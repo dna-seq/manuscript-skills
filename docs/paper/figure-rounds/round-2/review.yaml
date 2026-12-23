@@ -1,0 +1,216 @@
+round: 2
+figures:
+  Figure 1:
+    folder: printed-page/figure-1
+    verdict: keep
+    problems:
+    - id: R2-figure-1-own-1
+      what: The boxes drop the "manuscript-" prefix ("write", "retro", "improve") while the text and caption name the skills
+        in full ("manuscript-improve"); a reader matching the Results to the figure has to guess the rule.
+      severity: minor
+      fix: 'Add to the caption: "Each skill''s name is shown without its manuscript- prefix."'
+    earlier:
+    - id: null
+      what: 'Drawn for a 7.2-inch (two-column) canvas but printed 85 mm wide, so every word shrinks to about half: the skill
+        boxes ("integrity-check", "reviewer-response") print at about 3.2 pt, the column heads ("Check", "Deliver and answer")
+        at about 3.8 pt and the footer at about 3.8 pt, all below the 6 pt minimum. At the printed size the box labels cannot
+        be read.'
+      severity: blocker
+      fix: Redraw at figsize width 3.35 in (85 mm) with box labels at 6.5 pt and heads at 7 pt; six columns will not fit "reviewer-response"
+        at that size, so lay the six groups out as two rows of three (Write, Check, Review / Edit, Venue, Deliver and answer)
+        under the manuscript-improve banner. Alternatively declare the figure page-wide (178 mm) and keep the layout, checking
+        every label reaches 6 pt at that width.
+      status: fixed
+      why: ''
+    - id: null
+      what: 'The figure shows 18 skill boxes plus the "manuscript-improve" banner and says "19 skills ... (version 0.77.1)",
+        but the plugin''s current release (0.99.1) has 21 skills: manuscript-argument-map and manuscript-retro are not on
+        it, although the Results discuss the argument map and the retrospectives that fixed the runs, and the benchmark reruns
+        used 0.86.0 and 0.88.0. A reader who meets the argument map in the Results cannot find it in the figure that lists
+        the plugin.'
+      severity: major
+      fix: 'Regenerate from the current release: add an "argument-map" box under Review and a "retro" box (under Deliver and
+        answer, or a new column "Maintain"), and recompute the footer''s skills, scripts, lines, reference documents and tests
+        for that version; give the authors the new counts so the caption and the Results heading ("Nineteen skills") can follow.'
+      status: fixed
+      why: ''
+  Figure 2:
+    folder: printed-page/figure-2
+    verdict: keep
+    problems:
+    - id: R2-figure-2-own-1
+      what: The orange replay arc starts at "draft.md" and ends at "corrected version" but never touches "edit list", although
+        its label says "the draft and all 144 recorded edits"; the drawing shows the edits as no input to the replay.
+      severity: minor
+      fix: Start a second orange branch at the bottom of "edit list" that joins the arc before its head, so both inputs feed
+        the replay.
+    - id: R2-figure-2-own-2
+      what: In "edit list" the description "text before and after; raised claims flagged" runs into both box edges, the only
+        box whose text touches its border.
+      severity: minor
+      fix: Break it into three lines ("text before and after;" / "raised claims" / "flagged") or widen the boxes by about
+        5 %.
+    - id: R2-figure-2-own-3
+      what: 'The grey line "runs.py validate --final: every stage''s record is complete" under the replay is not explained
+        by the caption and is the one remaining program name with flags.'
+      severity: minor
+      fix: 'Either say in the caption that a final check confirms every stage''s record is complete, or replace the line with
+        "a final check: every stage''s record is complete".'
+    earlier:
+    - id: null
+      what: 'Drawn at 7.2 in and printed 85 mm wide (scale about 0.43): the box descriptions ("the authors'' file, never written
+        over", "each finding quotes the paper; stage_check refuses a quote it lacks") print at about 2.6 pt, box titles at
+        about 3.4 pt, the two sentences below at about 3.2 pt. Nothing on it can be read at the printed size; the arrows between
+        boxes are barely visible.'
+      severity: blocker
+      fix: Redraw at 85 mm wide as a vertical chain (one box per row, six rows) or two rows of three, with titles at 7 pt,
+        descriptions at 6 pt and arrows at 0.75 pt with visible heads; cut each description to one short line (at most about
+        six words) so it fits the box.
+      status: fixed
+      why: ''
+    - id: null
+      what: Boxes mix files ("Draft", "findings.json", "Edits") with commands ("runs.py start", "revise.py") and code names
+        ("stage_check", "guard.py"), while the caption says each step leaves a file. A reader outside the project has to decode
+        program names to follow the record.
+      severity: major
+      fix: Make every box a file in the run folder (draft, run.json, each stage's log, findings.json, the edit list, the corrected
+        version) and put the program that writes it on the arrow in small type ("runs.py start", "revise.py"); describe checks
+        in words ("quotes checked against the paper", "raised claims or numbers flagged") instead of "stage_check" and "guard.py".
+      status: fixed
+      why: ''
+    - id: null
+      what: The replay, which is half of the caption ("and the replay of Paper 1's v0.6 run"), appears only as a line of text
+        under the chain ("all 144 recorded edits ... rebuilt byte for byte"); nothing in the drawing shows that the corrected
+        version is rebuilt from the record.
+      severity: major
+      fix: 'Draw a return arrow from the edit list back to the corrected version labelled "replay: 144 edits (129 main text,
+        15 supplement) -> identical file", and drop the separate sentence below the chain.'
+      status: fixed
+      why: ''
+  Table 1:
+    folder: null
+    verdict: keep
+    problems:
+    - id: R2-table-1-own-1
+      what: Row 4 ("The section-roles check", "a seeded evaluation case") is neither a problem nor on the maintainers' own
+        drafts, which the caption promises; its "After" cell "its clean control's false passages cleared in 0.48.1" does not
+        say what the text says ("passed 2 of 2 once the guidance was fixed").
+      severity: minor
+      fix: 'Retitle the caption "What the checks found on the maintainers'' drafts and one seeded case", and write row 4''s
+        After cell as "clean control: false alarms at first, 2 of 2 after the fix (0.48.1)".'
+    - id: R2-table-1-own-2
+      what: Row 3's "1 passage flagged in 38 other manuscripts" appears nowhere in the text, so the reader cannot tell whether
+        it is a false alarm rate or a catch.
+      severity: minor
+      fix: Write "1 false alarm in 38 other manuscripts" if that is what it is, and add the clause to the paragraph that cites
+        Table 1; else drop it.
+    earlier:
+    - id: null
+      what: The third column is a paragraph per row (about 494 mm of text unwrapped) that repeats the first two columns ("On
+        Paper 2 (a knowledge-module authoring tool paper)", "12 candidates on Paper 1 v0.6"); the reader has to read four
+        paragraphs to get four before/after results.
+      severity: major
+      fix: 'Split the third column into "Found" and "After" with short cells, e.g. row 1: "table: pair recall 0.67, 1.00,
+        1.00; scorer: 0.33, 1.00, 0.33" / "not reproduced"; row 2: "impact factor 3.6 in the strategy" / "2.7 on the journal''s
+        page; Database dropped"; row 3: "12 misplaced passages" / "0 after the authors'' repair"; row 4: "8 of 8 rubric items
+        (earlier skill and no skill: 3)" / "clean control: 2 of 2 after the fix". Keep the paper''s description in the "Where"
+        column only.'
+      status: fixed
+      why: ''
+    - id: null
+      what: Row 1 presents "Evaluation numbers not reproduced" as a finding, but the Results say the report's diagnosis of
+        a contradiction was withdrawn because the table came from later runs whose raw archive is missing. A reader who reads
+        the table and that paragraph sees the paper contradict itself.
+      severity: major
+      fix: 'Add to row 1''s cell: "the table came from later runs whose raw archive is missing; the claim of a contradiction
+        was withdrawn".'
+      status: fixed
+      why: ''
+  Table 2:
+    folder: null
+    verdict: keep
+    problems:
+    - id: R2-table-2-own-1
+      what: '"Raised by both | 10 | 10" repeats one number in both columns, and the total of 29 distinct problems sits in
+        a line under the table rather than in it.'
+      severity: minor
+      fix: 'Replace the last row by "Raised by both: 10 of the 29 distinct problems" as a single row spanning both columns
+        (or a table footnote), and drop the separate "29 distinct problems in all." line.'
+  Figure 3:
+    folder: printed/figure-3
+    verdict: change
+    problems:
+    - id: R2-figure-3-own-1
+      what: Panel b's bars add up to 78 ("story 26" ... "deslop 1"), but its axis says "co-authors' comments not caught in
+        full", which panel a puts at 92 (14 in part + 75 missed + 3 on passages the run wrote); the text speaks of "those
+        75 missed comments, 48 fell in a skill's remit". A reader checking panel b against panel a or the text finds three
+        totals and cannot reconcile them; the 14 that point at no skill are not shown.
+      severity: major
+      fix: 'Title panel b "b  The skill each miss points at (v0.7): 78 of the 92 not caught in full" and add a last bar "no
+        skill (wording, authors'' choice) 14" in a lighter hatch, so the bars sum to the 92 of panel a; ask the authors to
+        state the same 78 / 92 in the sentence that cites Figure 3.'
+    - id: R2-figure-3-own-2
+      what: Panel b's bars use the light grey that panel a's legend defines as "missed", though they also count comments raised
+        in part and comments on passages the run wrote.
+      severity: minor
+      fix: Draw panel b's bars in a neutral outline-only or mid-grey not used in panel a's legend.
+    earlier:
+    - id: null
+      what: 'Drawn at 7.2 in and printed 85 mm wide (scale about 0.44): the counts in the bars ("52", "24", "49"), the row
+        labels ("v0.3: every problem people raised later"), the axis ticks and the legend print at about 3 pt.'
+      severity: blocker
+      fix: Redraw at figsize width 3.35 in with row labels, legend and ticks at 6.5 pt and counts in the bars at 6 pt; shorten
+        row labels to two short lines ("v0.3, all problems", "v0.3, human reviewer", "v0.7, co-authors") and put the longer
+        description in the caption.
+      status: fixed
+      why: ''
+    - id: null
+      what: The sentence that cites this figure says "what it missed was mostly for the reader", but the figure shows only
+        how many were missed ("49", "18", "75"), not what kind; that point is not visible in the data drawn.
+      severity: major
+      fix: 'Add a panel b: the 75 co-authors'' comments the run did not catch in full, as horizontal bars by the stage they
+        point at (story 26, prose 15, ..., machine-writing patterns 1), or ask the authors to drop the clause from the sentence
+        that cites Figure 3.'
+      status: fixed
+      why: ''
+  Figure 4:
+    folder: printed-page/figure-4
+    verdict: keep
+    problems:
+    - id: R2-figure-4-own-1
+      what: Ten rows of four papers run without a break, and only some labels carry a plugin version ("Codex 0.86.0", "Codex
+        0.88.0" but not "Codex, one agent", "Codex, own referees" or the Claude rows); a reader looking for the seven A3 rows
+        or comparing versions has to read every label.
+      severity: minor
+      fix: Leave a gap (about half a bar) between papers, and give every row its plugin version in the same form ("A3, Codex
+        0.8x, one agent").
+    earlier:
+    - id: null
+      what: 'Drawn at 7.2 in and printed 85 mm wide (scale about 0.47): run labels ("A3 3D segmentation, Codex 0.86.0"), counts
+        in the bars, totals ("21", "11") and ticks print at about 3.3 pt; with eight rows and two panels the figure cannot
+        be read in one column.'
+      severity: blocker
+      fix: Either print it page-wide (178 mm), where the present layout reaches about 6.5 pt, or redraw at 85 mm with the
+        two panels stacked (top "Every referee point", bottom "Sound referee points only"), labels at 6.5 pt and bar counts
+        at 6 pt.
+      status: fixed
+      why: ''
+    - id: null
+      what: The paragraph that cites Figure 4 reports two Codex runs on A3 at 9, 6, 6 and 6, 9, 6, but the figure's Codex
+        rows are "Codex 0.86.0" (7, 10, 4) and "Codex 0.88.0" (10, 7, 4); a reader looking for the first two runs does not
+        find them.
+      severity: major
+      fix: Add rows for the two earlier Codex runs on A3 ("Codex, one agent" 9 / 6 / 6 and "Codex, independent referees" 6
+        / 9 / 6, each with its plugin version); if they were not scored on sound points, leave the right cell empty with "not
+        scored".
+      status: fixed
+      why: ''
+  Table 3:
+    folder: null
+    verdict: keep
+    problems:
+    - id: R2-table-3-own-1
+      what: B1 and B22 carry a description of the paper ("language test", "case report") but B21 and B23 do not ("B21 (ethics
+        and consent)", "B23 (ethics approval)").
+      severity: minor
+      fix: Add a two-word description of the paper to B21 and B23 as for the others, or drop the descriptions from all rows.

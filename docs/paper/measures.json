@@ -1,8 +1,9 @@
 {
-  "commit": "6762e17",
-  "version": "0.77.1",
-  "skills": 19,
+  "commit": "36cd504",
+  "version": "0.99.1",
+  "skills": 21,
   "skill_names": [
+    "manuscript-argument-map",
     "manuscript-coauthors",
     "manuscript-dashboard",
     "manuscript-deslop",
@@ -18,19 +19,20 @@
     "manuscript-prose-edit",
     "manuscript-reference-check",
     "manuscript-reporting-check",
+    "manuscript-retro",
     "manuscript-reviewer-response",
     "manuscript-revision-marks",
     "manuscript-story",
     "manuscript-write"
   ],
-  "scripts": 49,
-  "script_lines": 45677,
-  "reference_documents": 57,
-  "test_files": 64,
-  "tests_collected": 2699,
-  "eval_cases_files": 18,
-  "commits": 241,
-  "release_commits": 103,
+  "scripts": 57,
+  "script_lines": 54855,
+  "reference_documents": 59,
+  "test_files": 72,
+  "tests_collected": 2994,
+  "eval_cases_files": 20,
+  "commits": 551,
+  "release_commits": 127,
   "first_commit": "2026-10-15",
-  "last_commit": "2026-12-04"
+  "last_commit": "2026-12-23"
 }

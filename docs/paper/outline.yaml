@@ -9,7 +9,7 @@ paragraphs:
   - section: Introduction
     says: We present manuscript-skills, an open plugin whose runs are recorded and replayable, and score it on recent papers whose reviews and retraction reasons are public.
   - section: Results
-    heading: Nineteen skills from draft to submission, tested without a model
+    heading: Twenty-one skills from draft to submission, tested without a model
     says: The plugin covers the path from draft to submission in 19 skills, tested deterministically.
     claims: [1]
     figure: Figure 1
@@ -45,7 +45,7 @@ paragraphs:
     heading: Retracted papers
     says: On retracted papers, the run flags the problem the retraction notice gives as its reason.
     claims: [8]
-    figure: Figure 5
+    figure: Table 3
   - section: Results
     heading: Papers the referees resisted
     says: On papers referees resisted that later proved useful, the run does not repeat the referees' rejection.
@@ -70,12 +70,14 @@ paragraphs:
     says: Benchmark papers postdate the model's training, are read blind without their reviews, and each run is scored item by item against the public reviews or notice.
 figures:
   Figure 1:
-    shows: The 19 skills by what they do, run as stages by manuscript-improve, with the plugin's size and tests.
+    shows: The skills by what they do, run as stages by manuscript-improve, with the plugin's size and tests.
+    width: page
     from: [docs/paper/measures.json]
     script: docs/paper/figures/draw.py
     file: docs/paper/figures/figure-1.png
   Figure 2:
     shows: A run's record from the draft to the corrected version, and the replay of Paper 1's v0.6 run.
+    width: page
     from: [docs/paper/findings.yaml]
     script: docs/paper/figures/draw.py
     file: docs/paper/figures/figure-2.png
@@ -90,17 +92,18 @@ figures:
     script: docs/paper/figures/draw.py
     file: docs/paper/figures/table-2.md
   Figure 3:
-    shows: What a blind run caught of the problems people raised on Paper 1's drafts.
-    from: [docs/paper/findings.yaml]
+    shows: What a blind run caught of the problems people raised on Paper 1's drafts, and the skill each co-author's miss points at.
+    from: [docs/paper/findings.yaml, docs/coauthor-gaps-2026-11.md]
     script: docs/paper/figures/draw.py
     file: docs/paper/figures/figure-3.png
   Figure 4:
     shows: Each open-review run's score on every referee point and on the sound ones.
+    width: page
     from: [docs/paper/benchmark/sound-points.md]
     script: docs/paper/figures/draw.py
     file: docs/paper/figures/figure-4.png
-  Figure 5:
+  Table 3:
     shows: Each retracted paper's score on the reasons its notice gives.
     from: [docs/paper/benchmark/B1/score.md, docs/paper/benchmark/B21-codex/score.md, docs/paper/benchmark/B22-codex/score.md, docs/paper/benchmark/B22-fable/score.md, docs/paper/benchmark/B23-codex/score.md]
     script: docs/paper/figures/draw.py
-    file: docs/paper/figures/figure-5.png
+    file: docs/paper/figures/table-3.md
