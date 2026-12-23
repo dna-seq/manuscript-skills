@@ -737,3 +737,26 @@ def test_the_dashboard_names_the_runs_paper_whatever_the_maps_paper_field_says(t
     capsys.readouterr()
     assert argmap.main(["check", str(mapped), "--paper", str(paper), "--md", str(tmp_path / "flags.md")]) == 0
     assert "flag(s) written to" in capsys.readouterr().out
+
+
+def test_evidence_that_spans_many_systems_or_names_none_is_no_one_system_flag():
+    """A consortium's dataset across many tissues is one node but many systems; evidence naming no system is unknown."""
+    def general_flags(edit) -> list:
+        doc = _map()
+        for n in doc["nodes"]:
+            if n["id"] in ("male-median-lifespan-408", "males-hold-more-lipid", "males-groom-less"):
+                edit(n)
+        return _kinds(doc).get("general-from-one-system", [])
+
+    assert general_flags(lambda n: None)  # every line in e1370: one system
+    assert not general_flags(lambda n: n.update(spans="34 tissue groups"))
+    assert not general_flags(lambda n: n.update(system=["e1370", "e1368"]))
+    assert not general_flags(lambda n: n.pop("system"))  # nothing named: not known to be one
+    assert general_flags(lambda n: n.update(spans="one tissue"))  # a span of one is still one
+
+
+def test_systems_and_spans_reach_the_dashboard_as_one_line():
+    n = {"system": ["GTEx", "TCGA"], "spans": "34 tissue groups"}
+    assert argmap.shown_system(n) == "GTEx, TCGA (34 tissue groups)"
+    assert argmap.shown_system({"spans": "twelve cohorts"}) == "twelve cohorts"
+    assert argmap.span_count({"spans": "twelve cohorts"}) == 12 and argmap.span_count({"spans": "1,200 donors"}) == 1200

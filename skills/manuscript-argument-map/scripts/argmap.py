@@ -32,7 +32,8 @@ ask about, each flag with the nodes it rests on (a sentence about future work su
   "supports the hypothesis", is a guess and not flagged);
 - comparison-one-sided: a comparative claim whose evidence never measured one of the groups it compares (names
   matched loosely: case, plurals, hyphens, word order, a name whose words all occur in the other);
-- general-from-one-system: a general claim whose evidence comes from one model, strain, dataset or cohort;
+- general-from-one-system: a general claim whose evidence comes from one model, strain, dataset or cohort (evidence
+  naming no system is not counted as one; a node whose `spans` names several, "34 tissue groups", is several);
 - stronger-than-support: a strongly worded claim whose supporting claims are all hedged;
 - novel-without-search: a novelty claim supported by no citation;
 - not-shown: evidence the paper reports and never shows (`shown_in: none`);
@@ -259,6 +260,40 @@ def number_word(text: str) -> float | None:
     if len(parts) == 2 and NUMBER_WORDS[parts[0]] in (20, 30, 40, 50, 60, 70, 80, 90) and NUMBER_WORDS[parts[1]] < 10:
         return float(NUMBER_WORDS[parts[0]] + NUMBER_WORDS[parts[1]])
     return float(NUMBER_WORDS[parts[0]]) if len(parts) == 1 else None
+
+
+def systems_of(node: dict) -> list[str]:
+    """The systems an evidence node names: `system` as one name or a list."""
+    value = node.get("system")
+    if isinstance(value, list):
+        return [str(v) for v in value if str(v).strip()]
+    return [str(value)] if value and str(value).strip() else []
+
+
+def shown_system(node: dict) -> str:
+    """The node's systems as the dashboard shows them: "e1370, e1368", "GTEx (34 tissue groups)"."""
+    names = ", ".join(systems_of(node))
+    span = str(node.get("spans") or "").strip()
+    return f"{names} ({span})" if names and span else names or span
+
+
+def span_count(node: dict) -> float:
+    """How many systems an evidence node's `spans` says it covers ("34 tissue groups", "twelve cohorts"); 0 if none."""
+    text = str(node.get("spans") or "").strip().lower()
+    if not text:
+        return 0
+    digits = re.match(r"(\d[\d,]*)", text)
+    if digits:
+        return float(digits.group(1).replace(",", ""))
+    words = []
+    for w in re.split(r"[\s-]+", text):
+        if w in NUMBER_WORDS:
+            words.append(w)
+        elif words:
+            break
+    return number_word(" ".join(words)) or 0
+
+
 FOLD = {"fold", "x", "×", "times", "-fold"}
 PERCENT = {"%", "percent", "per cent", "pct"}
 NUMBER = re.compile(r"[-+]?\d[\d,]*(?:\.(\d+))?")
@@ -542,8 +577,10 @@ def check(doc: dict, paper: str | None = None) -> list[dict]:
                      f"The claim compares {', '.join(n['compares'])}, but no evidence under it measured "
                      f"{', '.join(missing)}.")
         if n.get("type") == "general" and evidence:
-            systems = {norm(nodes[x]["system"]) for x in evidence if nodes[x].get("system")}
-            if len(systems) <= 1:
+            systems = {norm(s) for x in evidence for s in systems_of(nodes[x])}
+            # evidence naming no system is unknown, not one; a node that spans several (a consortium's dataset
+            # across 34 tissue groups) is several
+            if len(systems) == 1 and not any(span_count(nodes[x]) > 1 for x in evidence):
                 flag("general-from-one-system", [nid, *evidence],
                      f"A general claim whose evidence comes from one system ({', '.join(systems) or 'unnamed'}).")
         if n.get("strength") == "strong":
@@ -843,9 +880,9 @@ def _group_item(i: int, group: list[dict], nodes: dict, paper: str, root: str | 
 def map_record(doc: dict, flags: list[dict], paper_name: str | None = None) -> dict:
     """What the dashboard's Argument map tab draws: the nodes, the links, the flags with their findings, the shape."""
     shape, _ = shape_line(doc)
-    keep = ("id", "kind", "root", "type", "strength", "section", "quote", "text", "shown_in", "design", "system")
+    keep = ("id", "kind", "root", "type", "strength", "section", "quote", "text", "shown_in", "design")
     nodes = [{k: (bool(n[k]) if k == "root" else str(n[k])) for k in keep if n.get(k) is not None}
-             for n in doc.get("nodes") or []]
+             | ({"system": shown_system(n)} if shown_system(n) else {}) for n in doc.get("nodes") or []]
     links = [{"source": link["from"], "target": link["to"], "type": link["type"],
               **({"warrant": str(link["warrant"])} if link.get("warrant") else {}),
               **({"answered_by": [str(x) for x in link["answered_by"]]} if link.get("answered_by") else {})}
