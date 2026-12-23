@@ -234,6 +234,11 @@ def test_real_failed_command_survives_a_successful_rerun(manuscript: Path) -> No
     assert 'actual failure' in (run / entry['commands'][0]['outputs'][0]).read_text()
     assert 'command_failure' in (run / 'manuscript-prose-edit/README.md').read_text()
     assert len(entry['artifacts']) == 4
+    # the result is read from exec's own output, never by opening the saved file
+    assert 'actual failure' in bad.output and bad.output.strip().splitlines()[-1].startswith('Exit 4')
+    many = runner.invoke(runs.app, ['exec', str(run), '--skill', 'manuscript-prose-edit', '--tail', '2', '--',
+                                    sys.executable, '-c', "print('\\n'.join(map(str, range(9))))"])
+    assert '--- output (last 2 of 9 lines' in many.output and '\n7\n8\n' in many.output and '\n6\n' not in many.output
 
 
 def test_a_nonexistent_command_is_retained_as_failure(manuscript: Path) -> None:

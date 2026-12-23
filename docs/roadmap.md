@@ -41,5 +41,6 @@ number a new Abstract restates from the body as no new number. Since on main: th
 helpers across six findings files); applied edits that name their findings (83 change links mapped by hand);
 `stage_findings.py` writing the `figures` and `story` objects; a brief and workspace builder for the argument map's
 mapper and second reader; scan.py counting `[citation needed]` markers and checking works named in prose with no
-reference list; `effort.py` honouring `section_order: flexible`; venue facts saved outside the shipped catalogue,
-documented; `runs.py exec` printing its output's tail; hygiene.py reading third-party pages under a benchmark folder.
+reference list; venue facts saved outside the shipped catalogue, documented. Done since 0.98.0: `effort.py` honours
+`section_order: flexible`, `runs.py exec` prints its output's tail, `hygiene.py --exclude` leaves out folders that are
+not uploaded.

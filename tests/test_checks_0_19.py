@@ -267,6 +267,18 @@ def test_revision_marks_in_an_upload_file_are_reported_once_per_file(tmp_path: P
     assert runner.invoke(hy.app, [str(md), "--final"]).exit_code == 1
 
 
+def test_pages_kept_beside_the_paper_that_are_not_uploaded_can_be_left_out(tmp_path: Path) -> None:
+    _write(tmp_path, "# Paper\n\nA sentence.\n", "paper.md")
+    (tmp_path / "benchmark" / "A1").mkdir(parents=True)
+    _write(tmp_path / "benchmark" / "A1", "% api_key = 'abcd1234efgh5678'\nThird-party text.\n", "page.tex")
+    assert runner.invoke(hy.app, [str(tmp_path)]).exit_code == 1  # read whole, the third-party page fails it
+    report = hy.check_package([tmp_path], exclude=["benchmark"])
+    assert not report.findings and report.files == {"markdown": 1}
+    assert [(n.location, n.reason) for n in report.not_assessed] == [
+        ("benchmark", "1 file(s) left out with --exclude: not part of the upload")]
+    assert runner.invoke(hy.app, [str(tmp_path), "--exclude", "benchmark/*"]).exit_code == 0
+
+
 def test_a_leaked_key_fails_the_package_check_at_any_stage(tmp_path: Path) -> None:
     path = _write(tmp_path, "% api_key = 'abcd1234efgh5678'\n\\section{Intro}\nText.\n", "paper.tex")
     assert runner.invoke(hy.app, [str(path)]).exit_code == 1

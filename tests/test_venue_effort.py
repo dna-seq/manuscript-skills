@@ -237,6 +237,12 @@ def test_the_body_sections_against_the_structure_a_venue_sets(required: list[str
         assert words in got["change"]
 
 
+def test_a_venue_that_takes_its_sections_in_any_order_asks_no_reordering() -> None:
+    v = venue(required_sections=["Introduction", "Results", "Methods", "Discussion"], section_order="flexible")
+    got = row(effort.estimate(measured(), v, {}, []), "structure")
+    assert got["size"] == "none" and "reorder" not in got["change"] and "any order" in got["limit"]
+
+
 def test_sections_to_add_are_matched_on_their_words() -> None:
     v = venue(required_sections=["Data Availability Statement", "Limitations of the study", "Introduction"])
     got = row(effort.estimate(measured(), v, {}, []), "sections")

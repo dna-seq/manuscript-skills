@@ -1012,8 +1012,13 @@ def missing_script(argv: list[str], working: Path) -> str | None:
 
 
 @app.command('exec', context_settings={'allow_extra_args': True, 'ignore_unknown_options': True})
-def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('--skill')], cwd: Path | None = None) -> None:
+def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('--skill')], cwd: Path | None = None,
+            tail: Annotated[int, typer.Option('--tail', help="Lines of the command's output and errors to print "
+                                                             "after it (0: none)")] = 20) -> None:
     """Capture a real command: exec RUN --skill NAME -- PROGRAM ARGS. Preserve failures and return its exit code.
+
+    The last --tail lines of what the command printed, and of its errors, are printed after it with the files that
+    hold them whole, so its result is read without opening the saved output.
 
     The command runs where exec was called, so relative paths mean what they mean to the caller; --cwd
     runs it elsewhere. The directory is recorded with the attempt. The run's lock is held only while the attempt is
@@ -1074,6 +1079,13 @@ def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('-
         if code:
             entry['issues'].append({'kind': 'command_failure', 'message': f"Command attempt {number} exited {code}; inspect its saved stdout/stderr.", 'recorded_at': now()})
         save(run, data)
+    for label, path in (('output', stdout_path), ('errors', stderr_path)):
+        lines = path.read_text(encoding='utf-8', errors='replace').splitlines() if tail > 0 else []
+        if lines:
+            shown = lines[-tail:]
+            head = f"last {len(shown)} of {len(lines)} lines" if len(lines) > len(shown) else f"{len(lines)} lines"
+            typer.echo(f"--- {label} ({head}; whole: {path}) ---")
+            typer.echo('\n'.join(shown))
     typer.echo(f"Exit {code}; outputs: {run / skill / 'commands'}")
     raise typer.Exit(code if 0 <= code <= 255 else 1)
 

@@ -167,7 +167,8 @@ artifacts. For the documented two-seat quick pass, use `seat` artifacts named `d
 Preserve reader/referee task briefs and the reading copy. Register reusable checks as `check`
 and source/edited comparisons as `comparison`. Preserve blocked sources, disagreements, failed commands,
 their interpretation and any later resolution. `exec` records attempt metadata before launch and streams stdout/stderr directly to durable files;
-it records the true exit code on completion. Interrupted attempts keep their partial output and unknown exit status; it never treats a zero exit code as scientific validation. Retain a failed attempt when rerunning
+it records the true exit code on completion, and prints the last 20 lines of the output and of the errors (`--tail N`,
+before the `--`) with the files that hold them whole: read the result there, without opening the files. Interrupted attempts keep their partial output and unknown exit status; it never treats a zero exit code as scientific validation. Retain a failed attempt when rerunning
 successfully. Evidence cannot be silently overwritten; register the next attempt under a new filename.
 
 ### Progress records
