@@ -368,3 +368,22 @@ def test_the_draft_never_takes_the_submission_pdf_and_out_is_always_a_pdf(T):
     (T.dir / "paper.draft.pdf").write_bytes(b"%PDF a hand-made draft")
     assert T.ts("pdf", src, "--draft").returncode == 2
     assert (T.dir / "paper.draft.pdf").read_bytes() == b"%PDF a hand-made draft"
+
+
+CANNOT_START = """import sys
+sys.stderr.write("tectonic: /lib64/libc.so.6: version `GLIBC_2.38' not found (required by tectonic)\\n")
+sys.exit(1)
+"""
+
+
+@pytestmark_posix
+def test_a_tectonic_that_cannot_start_on_this_host_could_not_run_and_names_the_install(T):
+    """RM18 (just-module-creator): a pip tectonic built for a newer glibc read as the document failing to build."""
+    src, pdf = T.dir / "paper.md", T.dir / "paper.pdf"
+    src.write_text(CLEAN, encoding="utf-8")
+    broken = T.fake / "glibc.py"
+    broken.write_text(CANNOT_START, encoding="utf-8")
+    wrapper(T.bin / "tectonic", broken)
+    r = T.ts("pdf", src, "--cap", "8")
+    assert r.returncode == 3 and "cannot start on this host" in r.stderr, r.stderr
+    assert "pixi global install tectonic" in r.stderr and "TYPESET_TECTONIC" in r.stderr
