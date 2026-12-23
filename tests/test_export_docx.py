@@ -299,3 +299,29 @@ def test_the_changes_workbook_adds_the_co_authors_comments_only_when_the_run_tra
     assert rows[1][-1] == ("Partly caught (in a skill's remit, not looked at); integrity-check; IC-1; "
                            "The build was never asked for.")
     assert rows[2][-1] in ("", None)  # not judged
+
+
+def test_a_latex_manuscript_reaches_word_as_text_not_source():
+    """RM18 (just-module-creator): the review .docx of a LaTeX paper showed its markup in Google Docs."""
+    tex = r"""\documentclass{article}
+\usepackage{graphicx}
+\begin{document}
+\maketitle
+\begin{abstract}
+We find 40\% fewer errors~\cite{smith2020,lee2021}. % a note to ourselves
+\end{abstract}
+\section{Results}\label{sec:res}
+The \emph{new} method is \textbf{faster} (Figure~\ref{fig:a}).
+\begin{itemize}
+\item one
+\end{itemize}
+\begin{figure}\includegraphics[width=\linewidth]{fig1.pdf}\caption{The speed.}\end{figure}
+\begin{tikzpicture}\draw (0,0)--(1,1);\end{tikzpicture}
+\bibliography{refs}
+\end{document}
+"""
+    md = export.latex_markdown(tex)
+    assert "## Abstract" in md and "We find 40% fewer errors [smith2020; lee2021]." in md
+    assert "## Results" in md and "The *new* method is **faster** (Figure fig:a)." in md
+    assert "- one" in md and "![](fig1.pdf)" in md and "The speed." in md and "TikZ figure" in md
+    assert "\\" not in md and "documentclass" not in md and "a note to ourselves" not in md
