@@ -42,7 +42,9 @@ figures:                 # one plan per figure or table a paragraph names
 - **Each figure is planned in the outline and drawn before the text.** A figure carries the story at least as much
   as the paragraph that cites it; one sentence of what it shows, the results files it comes from, the script that
   draws it from them and the file it writes. `draft.py figures` says which are drawn, and `trace` fails a draft that
-  cites one that is not.
+  cites one that is not. Drawn, they are reviewed as printed in rounds (`figure_rounds.py start`, a fresh reviewer's
+  worksheet, `check`), redrawn until no blocker or major problem is left or the last round hands the rest to the
+  authors.
 - **One sentence per paragraph.** If its point needs two, it is two paragraphs.
 
 `draft.py outline FINDINGS STORIES OUTLINE --root REPO` checks it and writes `outline.lock.json`. Show the authors the

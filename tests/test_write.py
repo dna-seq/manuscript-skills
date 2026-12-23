@@ -289,6 +289,36 @@ def test_a_missing_gap_marker_and_a_changed_outline_fail(drafted: Path):
     assert "changed since it was locked" in _trace(drafted).output
 
 
+def test_a_gap_marker_later_in_the_paragraphs_an_outline_sentence_grew_into_counts(drafted: Path):
+    """A drafted claim often grows into several paragraphs, with the gap at the end of the last one."""
+    assert _outline(drafted).exit_code == 0
+    grown = DRAFT.replace(
+        "The shield is not an artefact of matching. [Analysis needed: a permuted matched null for the essential set]",
+        "The shield is not an artefact of matching.\n\nWe have not yet run a null that keeps the matching and permutes"
+        " which genes count. [Analysis needed: a permuted matched null for the essential set]")
+    (drafted / "draft.md").write_text(grown, encoding="utf-8")
+    assert "outline paragraph 4" not in _trace(drafted).output
+    # a marker under the next heading belongs to another outline sentence and does not count
+    moved = DRAFT.replace(" [Analysis needed: a permuted matched null for the essential set]", "").replace(
+        "which clocks built on random CpGs miss.",
+        "which clocks built on random CpGs miss. [Analysis needed: a permuted matched null for the essential set]")
+    (drafted / "draft.md").write_text(moved, encoding="utf-8")
+    assert "no [Analysis needed: ...] marker" in _trace(drafted).output
+
+
+def test_an_outline_heading_names_the_draft_subsection_that_carries_its_gap(drafted: Path):
+    outline = {**OUTLINE, "paragraphs": [dict(p) for p in OUTLINE["paragraphs"]]}
+    outline["paragraphs"][3]["heading"] = "Matching"
+    (drafted / "outline.yaml").write_text(yaml.safe_dump(outline), encoding="utf-8")
+    assert _outline(drafted).exit_code == 0
+    sub = DRAFT.replace(
+        "The shield is not an artefact of matching. [Analysis needed: a permuted matched null for the essential set]",
+        "### Matching\n\nMatched sets were drawn by CpG density alone.\n\nIts null is open."
+        " [Analysis needed: a permuted matched null for the essential set]")
+    (drafted / "draft.md").write_text(sub, encoding="utf-8")
+    assert "outline paragraph 4" not in _trace(drafted).output
+
+
 def test_a_draft_from_an_outline_never_locked_fails(drafted: Path):
     result = _trace(drafted)
     assert result.exit_code == 1 and "was never locked" in result.output
@@ -325,3 +355,155 @@ def test_every_figure_the_outline_names_has_a_plan_and_is_drawn_before_it_is_cit
     assert traced.exit_code == 1 and "the draft cites Figure 1, which is not drawn" in traced.output
     (drafted / "draft.md").write_text(DRAFT.replace("Figure 1", "Table 3"), encoding="utf-8")
     assert "the draft cites Table 3, which the outline plans no figure for" in _trace(drafted).output
+
+
+# ---------- figure rounds: drawn, reviewed as printed, drawn again ----------
+
+fr = _load("write_figure_rounds", SCRIPTS / "figure_rounds.py")
+figmod = _load("figures_for_rounds", ROOT / "skills" / "manuscript-figures" / "scripts" / "figures.py")
+
+
+def _inventory_in_process(sheet: Path, out: Path, extra: list[str]):
+    result = CliRunner().invoke(figmod.app, ["inventory", str(sheet), "--output-dir", str(out), *extra])
+    return type("Done", (), {"returncode": result.exit_code, "stdout": result.output, "stderr": ""})()
+
+
+def _png(path: Path, width: int, shade: int = 0) -> None:
+    from PIL import Image, ImageDraw
+    image = Image.new("RGB", (width, width * 2 // 3), "white")
+    ImageDraw.Draw(image).rectangle([width // 8, width // 8, width // 2, width // 2], fill=(shade, 80, 160))
+    image.save(path)
+
+
+@pytest.fixture
+def rounds(tmp_path: Path, monkeypatch) -> Path:
+    monkeypatch.setattr(fr, "run_inventory", _inventory_in_process)
+    repo = tmp_path / "repo"
+    (repo / "figures").mkdir(parents=True)
+    (repo / "results").mkdir()
+    (repo / "results" / "gaps.csv").write_text("tissue,gap\nblood,0.41\ncortex,0.29\n", encoding="utf-8")
+    (repo / "figures" / "draw.py").write_text("# draws\n", encoding="utf-8")
+    _png(repo / "figures" / "figure-1.png", 200)  # 200 px across an 85 mm column: 60 dpi, measured as too coarse
+    (repo / "figures" / "table-1.csv").write_text("tissue,gap\nblood,0.41\n", encoding="utf-8")
+    outline = {"story": "S1", "paragraphs": [], "figures": {
+        "Figure 1": {"shows": "The drift gap in blood and cortex.", "from": "results/gaps.csv",
+                     "script": "figures/draw.py", "file": "figures/figure-1.png"},
+        "Table 1": {"shows": "The gaps.", "from": "results/gaps.csv", "script": "figures/draw.py",
+                    "file": "figures/table-1.csv"}}}
+    (tmp_path / "outline.yaml").write_text(yaml.safe_dump(outline), encoding="utf-8")
+    return tmp_path
+
+
+def _rounds(work: Path, command: str, *extra: str):
+    return CliRunner().invoke(fr.app, [command, str(work / "outline.yaml"), "--root", str(work / "repo"),
+                                       "--into", str(work / "rounds"), *extra])
+
+
+def _fill(work: Path, n: int, edit) -> None:
+    path = work / "rounds" / f"round-{n}" / "review.yaml"
+    review = yaml.safe_load(path.read_text(encoding="utf-8"))
+    edit(review["figures"])
+    path.write_text(yaml.safe_dump(review, sort_keys=False), encoding="utf-8")
+
+
+def test_a_round_lays_out_the_planned_figures_measures_them_and_writes_the_worksheet(rounds: Path):
+    result = _rounds(rounds, "start")
+    assert result.exit_code == 0, result.output
+    here = rounds / "rounds" / "round-1"
+    assert "![Figure 1. The drift gap in blood and cortex.](" in (here / "sheet.md").read_text(encoding="utf-8")
+    assert "| blood | 0.41 |" in (here / "sheet.md").read_text(encoding="utf-8")
+    assert (here / "printed" / "figure-1" / "sheet.png").is_file() and (here / "brief.md").is_file()
+    review = yaml.safe_load((here / "review.yaml").read_text(encoding="utf-8"))
+    measured = review["figures"]["Figure 1"]["problems"]
+    assert any("dpi" in p["what"] for p in measured) and all(p["source"] == "measured" for p in measured)
+    assert not any("cited" in p["what"] for e in review["figures"].values() for p in e["problems"])
+    assert json.loads((here / "round.json").read_text())["files"]["Figure 1"]["sha256"]
+    assert "is not finished" in _rounds(rounds, "start").output  # round 1 unreviewed
+
+
+def test_rounds_go_on_until_nothing_major_is_left(rounds: Path):
+    assert _rounds(rounds, "start").exit_code == 0
+    unfilled = _rounds(rounds, "check")
+    assert unfilled.exit_code == 1 and "verdict must be one of" in unfilled.output and "severity must be" in unfilled.output
+
+    def first(figs):
+        figs["Figure 1"]["verdict"] = "change"
+        for p in figs["Figure 1"]["problems"]:
+            p.update(severity="major", fix="draw at 1,200 px across, cropped")
+        figs["Figure 1"]["problems"].append({"id": "own-1", "what": "the cortex bar has no label", "severity": "major"})
+        figs["Table 1"]["verdict"] = "keep"
+    _fill(rounds, 1, first)
+    assert "own-1: a major problem needs a fix" in _rounds(rounds, "check").output
+    _fill(rounds, 1, lambda f: f["Figure 1"]["problems"][-1].update(fix="label the cortex bar"))
+    again = _rounds(rounds, "check")
+    assert again.exit_code == 1 and "draw again" in again.output and "label the cortex bar" in again.output
+
+    assert _rounds(rounds, "start").exit_code == 0  # nothing redrawn
+    review = yaml.safe_load((rounds / "rounds" / "round-2" / "review.yaml").read_text(encoding="utf-8"))
+    assert {e["id"] for e in review["figures"]["Figure 1"]["earlier"]} == {"R1-figure-1-1", "R1-figure-1-2", "own-1"}
+
+    def second(figs):
+        figs["Figure 1"]["verdict"] = "keep"
+        for p in figs["Figure 1"]["problems"]:
+            p.update(severity="none", why="checked by eye")
+        for e in figs["Figure 1"]["earlier"]:
+            e["status"] = "fixed"
+        figs["Table 1"]["verdict"] = "keep"
+    _fill(rounds, 2, second)
+    unchanged = _rounds(rounds, "check")
+    assert unchanged.exit_code == 1 and "file is unchanged since" in unchanged.output
+
+    shutil.rmtree(rounds / "rounds" / "round-2")
+    _png(rounds / "repo" / "figures" / "figure-1.png", 1200, shade=40)
+    assert _rounds(rounds, "start").exit_code == 0
+    _fill(rounds, 2, second)
+    done = _rounds(rounds, "check")
+    assert done.exit_code == 0 and "done" in done.output, done.output
+    summary = json.loads((rounds / "rounds" / "rounds.json").read_text())
+    assert summary["state"] == "done" and [r["round"] for r in summary["rounds"]] == [1, 2]
+
+
+def test_the_last_allowed_round_stops_and_hands_the_rest_to_the_authors(rounds: Path):
+    assert _rounds(rounds, "start").exit_code == 0
+
+    def still(figs):
+        figs["Figure 1"]["verdict"] = "change"
+        for p in figs["Figure 1"]["problems"]:
+            p.update(severity="blocker", fix="redraw it larger")
+        figs["Table 1"]["verdict"] = "keep"
+    _fill(rounds, 1, still)
+    stopped = _rounds(rounds, "check", "--max-rounds", "1")
+    assert stopped.exit_code == 2 and "stop:" in stopped.output and "redraw it larger" in stopped.output
+
+
+def test_a_page_wide_plan_is_measured_at_the_page_and_a_vector_twin_in_place_of_its_raster(rounds: Path):
+    outline = yaml.safe_load((rounds / "outline.yaml").read_text(encoding="utf-8"))
+    outline["figures"]["Figure 1"]["width"] = "page"
+    (rounds / "outline.yaml").write_text(yaml.safe_dump(outline), encoding="utf-8")
+    from PIL import Image
+    Image.open(rounds / "repo" / "figures" / "figure-1.png").save(rounds / "repo" / "figures" / "figure-1.pdf")
+    assert _rounds(rounds, "start").exit_code == 0
+    here = rounds / "rounds" / "round-1"
+    assert "figure-1.pdf" in (here / "sheet-page.md").read_text(encoding="utf-8")
+    assert "Figure 1" not in (here / "sheet.md").read_text(encoding="utf-8")
+    assert (here / "printed-page" / "figure-1" / "sheet.png").is_file()
+    review = yaml.safe_load((here / "review.yaml").read_text(encoding="utf-8"))
+    assert review["figures"]["Figure 1"]["folder"] == "printed-page/figure-1"
+    assert "prints 178 ×" in " ".join(p["what"] for p in review["figures"]["Figure 1"]["problems"])
+
+
+def test_check_names_the_problems_a_reviewer_wrote_without_an_id(rounds: Path):
+    assert _rounds(rounds, "start").exit_code == 0
+
+    def fill(figs):
+        figs["Figure 1"]["verdict"] = "change"
+        for p in figs["Figure 1"]["problems"]:
+            p.update(severity="minor")
+        figs["Table 1"].update(verdict="change", problems=[{"what": "no units", "severity": "major", "fix": "add mm"}])
+    _fill(rounds, 1, fill)
+    assert _rounds(rounds, "check").exit_code == 1
+    review = yaml.safe_load((rounds / "rounds" / "round-1" / "review.yaml").read_text(encoding="utf-8"))
+    assert review["figures"]["Table 1"]["problems"][0]["id"] == "R1-table-1-own-1"
+    assert _rounds(rounds, "start").exit_code == 0
+    again = yaml.safe_load((rounds / "rounds" / "round-2" / "review.yaml").read_text(encoding="utf-8"))
+    assert again["figures"]["Table 1"]["earlier"][0]["id"] == "R1-table-1-own-1"

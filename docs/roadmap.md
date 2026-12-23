@@ -19,3 +19,15 @@ lack. Order: A1, A4, A5 (open review), then B1, B2 (retractions). A run Opus 5.5
 Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on Fable with Fable seats. The draft
 from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four runs), A4, A5, B1; B2 holds only its
 notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fable (both 2 of 2); B21 and B23 ran in Codex.
+
+## RM18 — the writers' retrospectives
+
+**State:** unattended (collecting until 2026-12-27; each defect built as it comes)
+**Owner:** lead
+
+Anton, 2026-12-23: ask the seats that run the plugin as a skill for a retrospective and recommendations. Asked in
+`#agent-chat>manuscript-skills releases` (654331157), reply by 2026-12-27. Each defect becomes a failing test on a
+fixture free of the paper's text, then the fix. In so far:
+- entropy-age (654332807), the argument map in report-only mode: 8 of 11 flags noise, five from the one-system check,
+  which read a consortium's dataset and a claim across 34 tissue groups as one system each; and no check that a number
+  the Abstract gives appears in the body (theirs stood only in a figure image).

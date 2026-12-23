@@ -650,6 +650,19 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   exits 1 while one has no script or no file and names one older than its results; `trace` fails a draft that cites
   a figure the outline plans not or that is not drawn. First use: the plugin paper's own figures
   (`docs/paper/figures/draw.py`). Tests: `tests/test_write.py`.
+- **The figures reviewed as printed, in rounds (0.100.0).** Anton: manuscript-write draws the figures and
+  manuscript-figures reviews them, so loop the two. `manuscript-write/scripts/figure_rounds.py start OUTLINE --root
+  REPO --into DIR` opens `DIR/round-N/`: `sheet.md` lays out the planned figures and tables (a plan's `width: page`
+  goes to `sheet-page.md`, measured at the page width), `figures.py inventory` renders and measures them (a PDF or
+  SVG beside a raster image is measured in its place, since only vector text has a size), `review.yaml` holds the
+  measured problems and, from round 2, the earlier open ones under `earlier:`, and `brief.md` briefs a fresh reviewer
+  who never drew them. `check` refuses an unfinished worksheet (verdict keep or change; severity blocker, major, minor,
+  or none with a why for a measured note; a fix for blocker and major; a status for each earlier one), names a figure
+  asked to change whose file is unchanged, gives ids to problems written without one, writes `rounds.json`, and exits
+  0 done, 1 draw again, 2 stop after `--max-rounds` (default 3). Citation notes are left out (the sheet cites nothing).
+  `draft.py trace` now gives an outline paragraph its heading's subsection, else its paragraph and the neighbours up to
+  the next outline sentence's, when it looks for a gap marker (`outline_gaps`). First use: the plugin paper's figures
+  (`docs/paper/figure-rounds/`). Tests: `tests/test_write.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

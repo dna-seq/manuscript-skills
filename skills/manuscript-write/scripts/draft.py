@@ -6,6 +6,7 @@
 
     uv run --script draft.py outline FINDINGS.yaml STORIES.yaml OUTLINE.yaml --root REPO          # check and lock
     uv run --script draft.py figures OUTLINE.yaml --root REPO                                     # each drawn?
+    (then figure_rounds.py: the drawn figures reviewed as printed, in rounds, until nothing major is left)
     uv run --script draft.py trace DRAFT.md FINDINGS.yaml --root REPO --outline OUTLINE.yaml \
         --numbers NUMBERS.json                                                                   # exit 1 on a problem
 
@@ -283,20 +284,67 @@ def trace_draft(text: str, findings: list[dict], root: Path) -> dict[str, list[d
     return {"traced": traced, "untraced": untraced, "by_hand": by_hand, "gaps": gaps}
 
 
-def _paragraph_has_gap(text: str, says: str) -> bool | None:
-    """Whether the draft paragraph closest to an outline sentence carries a gap marker (None: no paragraph found)."""
+def _draft_blocks(text: str) -> list[tuple[str, str]]:
+    """The draft as ("h", heading) and ("p", paragraph) blocks, in order; a heading line ends a paragraph."""
+    blocks, para = [], []
+    for line in text.splitlines():
+        heading = re.match(r"^#{1,6}\s+(.*\S)", line)
+        if heading or not line.strip():
+            if para:
+                blocks.append(("p", "\n".join(para)))
+                para = []
+            if heading:
+                blocks.append(("h", heading.group(1).strip()))
+        else:
+            para.append(line)
+    if para:
+        blocks.append(("p", "\n".join(para)))
+    return blocks
+
+
+def _anchor(blocks: list[tuple[str, str]], says: str) -> int | None:
+    """The block of the paragraph closest to an outline sentence (half its longer words at least), or None."""
     want = set(re.findall(r"[a-z]{4,}", says.lower()))
     best, best_score = None, 0.0
-    for para in re.split(r"\n\s*\n", text):
+    for i, (kind, para) in enumerate(blocks):
         words = set(re.findall(r"[a-z]{4,}", para.lower()))
-        if not words or not want:
+        if kind != "p" or not words or not want:
             continue
         score = len(want & words) / len(want)
         if score > best_score:
-            best, best_score = para, score
-    if best is None or best_score < 0.5:
-        return None
-    return bool(GAP.search(best))
+            best, best_score = i, score
+    return best if best_score >= 0.5 else None
+
+
+def outline_gaps(text: str, paras: list[dict]) -> list[bool | None]:
+    """For each outline paragraph, whether the draft's part for it carries a gap marker (None: not in the draft).
+
+    A paragraph whose `heading` names a draft heading owns that subsection, to the next heading. Otherwise it owns
+    the draft paragraph closest to its sentence and the paragraphs around it, up to the next heading or the
+    paragraph another outline sentence is closest to: a drafted claim often grows into several paragraphs, with
+    its gap at the end of the last."""
+    blocks = _draft_blocks(text)
+    anchors = [_anchor(blocks, str(p.get("says") or "")) for p in paras]
+    out: list[bool | None] = []
+    for n, p in enumerate(paras):
+        want = re.sub(r"\W+", " ", str(p.get("heading") or "")).strip().lower()
+        start = next((i for i, (kind, h) in enumerate(blocks)
+                      if want and kind == "h" and re.sub(r"\W+", " ", h).strip().lower() == want), None)
+        if start is not None:
+            lo, hi = start + 1, next((i for i in range(start + 1, len(blocks)) if blocks[i][0] == "h"), len(blocks))
+        elif anchors[n] is None:
+            out.append(None)
+            continue
+        else:
+            a, others = anchors[n], {x for m, x in enumerate(anchors) if m != n and x is not None}
+            lo = a
+            while lo > 0 and blocks[lo - 1][0] == "p" and lo - 1 not in others:
+                lo -= 1
+            hi = a + 1
+            while hi < len(blocks) and blocks[hi][0] == "p" and hi not in others:
+                hi += 1
+        out.append(any(GAP.search(blocks[i][1]) for i in range(lo, hi) if blocks[i][0] == "p"))
+    return out
 
 
 @app.command()
@@ -363,10 +411,11 @@ def trace(draft: Path, findings: Path, root: Path = typer.Option(..., "--root"),
             _, _, gaps = outline_problems(data, story, sid)
             paras = [p for p in data.get("paragraphs") or [] if isinstance(p, dict)]
             matrix = (story or {}).get("matrix") or []
+            marked = outline_gaps(text, paras)
             for n, p in enumerate(paras, 1):
                 if any(isinstance(c, int) and 1 <= c <= len(matrix) and matrix[c - 1].get("status") == "needs analysis"
                        for c in p.get("claims") or []):
-                    has = _paragraph_has_gap(text, str(p.get("says") or ""))
+                    has = marked[n - 1]
                     if has is False:
                         problems.append(f"outline paragraph {n} carries a claim that needs an analysis, and its "
                                         "paragraph in the draft has no [Analysis needed: ...] marker")
