@@ -385,6 +385,7 @@ uv run --script scripts/rounds.py open 0.7                 # copy v0.6/ to v0.7/
 uv run --script scripts/rounds.py sync 0.6 --into 0.7      # what was changed in the v0.6 Docs: carry it first (step 3)
 uv run --script scripts/rounds.py push 0.7                 # what would be built and uploaded
 uv run --script scripts/rounds.py push 0.7 --go            # build the Docs and upload the release
+uv run --script scripts/rounds.py push 0.7 --go --via connector  # build; list each file and title for the connector
 uv run --script scripts/rounds.py record 0.7               # the new Docs' links, read back (rclone), or --doc NAME=LINK;
                                                            # a manuscript card beside a master takes the new link
 uv run --script scripts/rounds.py circulated 0.7           # the round went to the co-authors again, as of HEAD
@@ -396,6 +397,9 @@ uv run --script scripts/rounds.py circulated 0.7           # the round went to t
   (`STEM.todo.json`) go with it, listed under `todo_marks` with how many were copied; marks the authors save
   in the old round's dashboard afterwards stay in the old folder, and the new round's first run merges them
   (manuscript-improve's to-do stage, `todo.py merge`).
+- Where the project uploads by rclone and this host has no rclone or no such remote, `push` says so
+  (`route_problem`) and `--go` refuses; `--via connector` builds the release and lists each file with the title to
+  upload it as through the Drive connector, and the `record --doc TITLE=LINK` line for the links it gets back.
 - `push --go` first compares the previous round's Docs with that round as released and refuses while the new
   masters lack what was changed there, listing each passage. Without rclone it asks for a recorded `sync` into
   this round instead. `--unsynced-ok` releases anyway, for a change the authors chose to leave out.

@@ -375,6 +375,21 @@ def test_push_prints_the_rclone_commands_and_runs_nothing(rounds: Path) -> None:
     assert "--drive-root-folder-id 1AbCdEfGhIjKlMnOp --drive-import-formats docx" in upload
 
 
+def test_push_without_the_rclone_remote_says_so_and_takes_the_connector_route(rounds: Path, monkeypatch) -> None:
+    """RM18 (just-dna-lite): a project set to rclone on a host with no such remote could not release at all."""
+    monkeypatch.setenv("PATH", "")  # no rclone on this path
+    configure(rounds / "v0.5", "--drive", "rclone", "--drive-remote", "gdrive", "--drive-folder-id", "1AbCdEfGhIjKlMnOp",
+              "--release-doc", "paper.md=Paper (v{round})")
+    plan = json.loads(rounds_cli("push", "0.5", "--project", rounds / "v0.5").stdout)
+    assert "rclone is not installed" in plan["route_problem"] and "--via connector" in plan["route_problem"]
+    refused = rounds_cli("push", "0.5", "--go", "--project", rounds / "v0.5")
+    assert refused.returncode != 0 and "--via connector" in refused.stdout + refused.stderr
+    via = json.loads(rounds_cli("push", "0.5", "--via", "connector", "--project", rounds / "v0.5").stdout)
+    assert via["drive"] == "connector" and "route_problem" not in via
+    assert via["by_hand"] == [f"{(rounds / 'v0.5' / 'build' / 'paper.docx').as_posix()} as the Google Doc “Paper (v0.5)”"]
+    assert "rounds.py record 0.5 --doc" in via["note"]
+
+
 def test_open_copies_the_round_without_its_outputs_and_refuses_twice(rounds: Path) -> None:
     folder = rounds / "v0.5"
     configure(folder, "--drive", "connector")
@@ -446,6 +461,8 @@ import json, sys
 from pathlib import Path
 log = Path({log!r})
 log.write_text(log.read_text() + " ".join(sys.argv[1:]) + "\\n" if log.exists() else " ".join(sys.argv[1:]) + "\\n")
+if sys.argv[1] == "listremotes":
+    print("gdrive:      drive")
 if sys.argv[1] == "lsjson":
     entries = [{{"Path": "Paper (v0.5).docx", "Name": "Paper (v0.5).docx", "ID": "1DocDocDocDocDocDocDocDoc", "IsDir": False}},
                {{"Path": "Paper (v0.5).pdf", "Name": "Paper (v0.5).pdf", "ID": "1PdfPdfPdfPdfPdfPdfPdf", "IsDir": False}},

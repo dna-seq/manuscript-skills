@@ -343,6 +343,21 @@ def drive_remotes() -> list[str] | None:
             if ":" in line and line.split(":", 1)[1].split() == ["drive"]] if done.returncode == 0 else []
 
 
+def route_problem(project: Project, name: str) -> str | None:
+    """Why the project's rclone route cannot upload from this host, with the way that can; None when it can."""
+    remotes = drive_remotes()
+    wanted = project.block.get("remote") or ""
+    if remotes is None:
+        why = "rclone is not installed on this host"
+    elif wanted not in remotes:
+        why = (f"rclone has no Drive remote named {wanted} on this host"
+               + (f" (it has {', '.join(remotes)})" if remotes else ""))
+    else:
+        return None
+    return (f"{why}: release through the Drive connector with `rounds.py push {name} --via connector` (it lists each "
+            f"file and the title to upload it as, and the `rounds.py record` line for the links), {RCLONE_SETUP}.")
+
+
 def say(payload: dict[str, Any]) -> None:
     typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
 
@@ -416,9 +431,14 @@ def push(name: str, go: Annotated[bool, typer.Option("--go", help="Build and upl
          replace: Annotated[bool, typer.Option("--replace", help="Replace files already in the round's Drive folder")] = False,
          unsynced_ok: Annotated[bool, typer.Option(
              "--unsynced-ok", help="Release although the previous round's Docs hold changes these masters lack")] = False,
+         via: Annotated[str | None, typer.Option(
+             "--via", help="Upload this release another way than the project's setting: connector (print each file and "
+                           "its title for the Drive connector), folder or rclone")] = None,
          project_dir: ProjectOption = None) -> None:
     """Build the round's Docs and upload them, with its files, to the round's Drive folder. The previous round's Docs
-    are checked first: what was changed there after they went out must be in these masters (rounds.py sync)."""
+    are checked first: what was changed there after they went out must be in these masters (rounds.py sync). Where
+    the project's rclone remote is missing on this host, the plan says so and `--via connector` releases through the
+    Drive connector."""
     project = Project(project_dir)
     folder = project.folder(name)
     if not folder.is_dir():
@@ -428,7 +448,14 @@ def push(name: str, go: Annotated[bool, typer.Option("--go", help="Build and upl
         raise Refused("Nothing to release: save release docs and files with project.py configure --release-doc/--release-file.")
     if missing := [d.source.as_posix() for d in docs if not d.source.is_file()]:
         raise Refused(f"Missing: {', '.join(missing)}.")
-    drive = project.block["drive"]
+    if via not in (None, "connector", "folder", "rclone"):
+        raise Refused(f"--via {via}: use connector, folder or rclone.", 2)
+    if via == "folder" and not project.block.get("folder"):
+        raise Refused("--via folder needs the synced folder saved: project.py configure --drive folder --drive-path DIR.", 2)
+    drive = via or project.block["drive"]
+    problem = route_problem(project, name) if drive == "rclone" else None
+    if problem and go:
+        raise Refused(problem, 1)
     builds = build_commands(project, folder, docs)
     uploads: list[list[str]] = []
     existing: list[str] = []
@@ -456,10 +483,14 @@ def push(name: str, go: Annotated[bool, typer.Option("--go", help="Build and upl
             "upload": [shlex.join(c) for c in uploads], **({"not_found": unmatched} if unmatched else {})}
     if unsigned := sign_offs([d.source for d in docs if not d.office]):
         plan["no_sign_off"] = unsigned  # tell the co-authors which wording nobody has put their name to yet
+    if problem:
+        plan["route_problem"] = problem
     if drive == "connector":
         plan["by_hand"] = ([f"{d.upload.as_posix()} as the Google {'Sheet' if d.kind == 'xlsx' else 'Doc'} “{d.title}”"
                             for d in docs] + [f"{f.source.as_posix()} as {f.dest}" for f in files])
-        plan["note"] = "Upload these through the Drive connector or the Drive web page; then record the Doc links."
+        plan["note"] = (f"Upload these into the Drive folder {destination} through the Drive connector or the Drive web "
+                        f"page, then record each Doc's link: rounds.py record {name} --doc "
+                        + " --doc ".join(shlex.quote(f"{d.title}=LINK") for d in docs) + ".")
     if drive == "folder":
         plan["note"] = ("Drive for desktop uploads a .docx as a Word file unless its 'Convert uploads' setting is on; "
                         "open each in Google Docs (File > Save as Google Docs) before the co-authors comment.")
