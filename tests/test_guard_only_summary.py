@@ -218,3 +218,16 @@ def test_a_scope_the_summary_names_in_other_words_is_not_missing() -> None:
                            "Murine loss of Foo reduces tumour growth by 40%."))
     assert guard._scope_named("model:yeast", "Yeast complementation assays showed")
     assert not guard._scope_named("this-study", "this study")
+
+
+def test_a_number_the_abstract_gives_that_the_text_never_states_is_listed() -> None:
+    """RM18 (entropy-age): an Abstract percentage that stood only in a figure's image went unflagged."""
+    assert guard.summary_check(PAPER)["numbers_unstated"] == []  # 40% is in the Results
+    text = _edit("Loss of Foo reduces tumour growth by 40%.",
+                 "Loss of Foo reduces tumour growth by 40% (Figure 2) in 85% of tumours [3].")
+    report = guard.summary_check(text)
+    assert [u["number"] for u in report["numbers_unstated"]] == ["85"]  # the pointer and the citation are no values
+    assert report["summary"]["numbers_unstated"] == 1
+    assert "## Numbers the summary gives that the text never states" in guard.summary_markdown(report)
+    stated = _edit("The cohort was small.", "The cohort was small; 85% of tumours responded.", text)
+    assert guard.summary_check(stated)["numbers_unstated"] == []

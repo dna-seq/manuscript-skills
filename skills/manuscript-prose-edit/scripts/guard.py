@@ -121,7 +121,9 @@ as resting on no result, with the closest body sentence; it is listed, never fai
 an effect (no negation) whose closest body sentence, or a sentence of its paragraph sharing two of its words, gives a
 p above 0.05 or reads a result at a looser level ("a trend", "approached significance", "at the 90% level") is listed
 under `missed_threshold` as resting on a result that missed its threshold, with that body sentence; listed, never
-failed.
+failed. A number an Abstract or Conclusions sentence gives that the rest of the text never states (citations, pointers
+to figures and tables, and years aside) is listed under `numbers_unstated`: it may stand only in a figure's image;
+listed, never failed.
 
 Moved text (`--moved-to FILE`, once per file): a sentence of BEFORE found in FILE is moved, not deleted (alignment
 `moved_to_other_file`); one changed on the way is compared with its copy there (`after_file`, with `after_line` in
@@ -2302,6 +2304,45 @@ def _definition_only(s: Sentence, paragraph: list[Sentence]) -> bool:
     return len(words) <= DEFINITION_WORDS and not re.search(r"[.!?:][\"\u201d\u2019)*_]*$", s.text.strip())
 
 
+SUMMARY_NUMBER = re.compile(r"(?<![\w.,])[-−]?\d[\d,]*(?:\.\d+)?(?=\s?%|(?![\w]))")
+POINTER_NUMBER = re.compile(r"\b(?:Fig(?:ure)?s?\.?|Tables?|Boxe?s?|Supplementary\s+\w+|Section|Eq(?:uation)?\.?)"
+                            r"\s*S?\d+[a-z]?(?:\s*[-–,]\s*S?\d+[a-z]?)*", re.IGNORECASE)
+
+
+def _value_numbers(text: str) -> list[str]:
+    """The numbers a text states as values: citations, pointers to figures and tables, and years left out."""
+    for pattern in (LINK_CITES, CITE_NUMERIC, CITE_SUPERSCRIPT, CITE_PAREN, POINTER_NUMBER):
+        text = pattern.sub(" ", text)
+    out = []
+    for m in SUMMARY_NUMBER.finditer(text):
+        value = _norm_number(m.group(0)).lstrip("-")
+        if re.fullmatch(r"(?:19|20)\d{2}", value):
+            continue
+        out.append(value)
+    return out
+
+
+def summary_numbers_unstated(text: str, summary: list["Sentence"], title: str) -> list[dict[str, object]]:
+    """Each number an Abstract or Conclusions sentence gives that the rest of the text never states: it may stand only
+    in a figure's image, which no reader of the text can check it against."""
+    counts = Counter(_value_numbers(text))
+    in_summary: Counter = Counter()
+    for x in summary:
+        in_summary.update(_value_numbers(x.text))
+    out: list[dict[str, object]] = []
+    seen: set[str] = set()
+    for x in summary:
+        part = _summary_part(x, title, True) or ""
+        if part == "title":
+            continue
+        for value in _value_numbers(x.text):
+            if value in seen or counts[value] > in_summary[value]:
+                continue
+            seen.add(value)
+            out.append({"part": part, "section": x.section, "line": x.line, "number": value, "sentence": x.text})
+    return out
+
+
 def summary_check(text: str) -> dict[str, object]:
     """Each sentence of the title, the Abstract and the Conclusions against the body sentences closest to it: a claim
     stronger or more general than every one of them, or a scope, limit, null result or evidence status that the
@@ -2393,10 +2434,12 @@ def summary_check(text: str) -> dict[str, object]:
                              "body_sentence": shown.text if shown else None,
                              "removed": f["removed"], "added": f["added"], "strength_summary": f["strength_after"],
                              "strength_body": f["strength_before"]})
+    unstated = summary_numbers_unstated(text, [x for x in summary if x is not named], title)
     return {"mode": "summary", "title": title, "summary_sentences": len(summary), "body_sentences": len(body),
             "findings": findings, "unmatched": unmatched, "no_result": no_result, "missed_threshold": missed,
+            "numbers_unstated": unstated,
             "summary": {"findings": len(findings), "unmatched": len(unmatched), "no_result": len(no_result),
-                        "missed_threshold": len(missed),
+                        "missed_threshold": len(missed), "numbers_unstated": len(unstated),
                         "by_kind": dict(Counter(str(f["kind"]) for f in findings))}}
 
 
@@ -3132,6 +3175,14 @@ def summary_markdown(report: dict[str, object]) -> str:
             lines += [f"- In {_summary_place(u, title)}: {excerpt(u['sentence'])}",
                       f"  - The body, in {_section(body, title)} (line {u['body_line']}), with {', '.join(why)}: "
                       f"{excerpt(u['body_sentence'])}"]
+        lines.append("")
+    unstated: list[dict[str, object]] = report.get("numbers_unstated") or []  # type: ignore[assignment]
+    if unstated:
+        lines += ["## Numbers the summary gives that the text never states", "",
+                  "The rest of the paper's text never gives these numbers; one may stand only in a figure's image, where "
+                  "a reader of the text cannot check it. State each in the Results, or a caption or table, where it "
+                  "comes from.", ""]
+        lines += [f"- {u['number']}, in {_summary_place(u, title)}: {excerpt(str(u['sentence']))}" for u in unstated]
         lines.append("")
     if unmatched:
         lines += ["## Summary sentences with no close body sentence", "",
