@@ -343,12 +343,14 @@ as it was when this round opened) and the comments it answers:
 git show BASE:v0.5/paper.md > OLD.md
 git show LAST_CIRCULATED:v0.6/paper.md > SEEN.md      # when this round already went to the co-authors
 uv run --script scripts/comments.py changelog --base OLD.md --new v0.6/paper.md --seen SEEN.md \
-  --ledger v0.5/comments.yaml --base-name v0.5 --new-name v0.6 --seen-name "the 26 October draft"
+  --ledger v0.5/comments.yaml --run RUN --base-name v0.5 --new-name v0.6 --seen-name "the 26 October draft"
 ```
 
 The base is `rounds.<round>.base` and the last circulated commit the last entry of `rounds.<round>.circulated`
 (`rounds.py show`). Every row whose segment answers a comment gets its Why: who asked, what, and the ledger's
-`why`. The rest follow manuscript-revision-marks' "Changelog between rounds": Why from the record or left for
+`why`. With `--run RUN` (each run that revised this round; repeat), a row no comment answers takes its Why from the
+run's recorded edit that wrote it: the stage's reason, the stage and the findings it answers. The rest follow
+manuscript-revision-marks' "Changelog between rounds": Why from the record or left for
 the authors, every row kept, and the changelog **extended** on each iteration of the round, never rewritten.
 `--out FILE.md` writes the table; `--out FILE.xlsx` writes a real workbook (the table on a Changes sheet, the
 record behind each row on its own), which a release uploads as a Google Sheet.

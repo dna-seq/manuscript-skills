@@ -310,6 +310,24 @@ def test_the_changelog_takes_why_from_the_comment_a_segment_answers(rounds: Path
     assert row.rstrip().endswith("| New since then |")
 
 
+def test_the_changelog_takes_why_from_the_run_edit_that_wrote_a_row(rounds: Path, capsys) -> None:
+    """RM18 (just-dna-lite): Why was empty for every row that answers no comment, 127 of 141."""
+    new = rounds / "new.md"
+    new.write_text(MASTER.replace("with old words in this sentence", "with plain words"), encoding="utf-8")
+    run = rounds / "run"
+    (run / "manuscript-prose-edit" / "changes").mkdir(parents=True)
+    (run / "manuscript-prose-edit" / "changes" / "0001.md").write_text(
+        "# Introduction\n\nReason: Shorter, same claim.\n\n## Before\n\nThe platform annotates variants with old "
+        "words in this sentence.\n\n## After\n\nThe platform annotates variants with plain words.\n", encoding="utf-8")
+    (run / "run.json").write_text(json.dumps({"skills": {"manuscript-prose-edit": {"changes": [
+        {"section": "Introduction", "path": "manuscript-prose-edit/changes/0001.md", "finding_ids": ["PE-3"]}]}}}),
+        encoding="utf-8")
+    capsys.readouterr()
+    assert cli("changelog", "--base", rounds / "v0.5" / "paper.md", "--new", new, "--run", run) == 0
+    row = next(line for line in capsys.readouterr().out.splitlines() if "plain words" in line and line.startswith("|"))
+    assert "Shorter, same claim. (manuscript-prose-edit, PE-3)" in row
+
+
 # --- rounds.py: the settings and the Drive ---------------------------------------------------------------
 
 
