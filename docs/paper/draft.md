@@ -123,6 +123,24 @@ the points those questions ask about.
 A3, a 3D segmentation tool, was hardest: the Claude run matched 8 of 21 in full, 4 in part and missed 9. Two Codex runs gave 9, 6 and 6 (in full, in part and missed; one agent reading as each referee in turn) and 6, 9 and 6 (independent referees). On every paper
 the runs raised in full or in part the main points of the eLife Assessment, the short evaluation eLife publishes with the reviews.
 
+Not every referee point is right, and the scores rise when only the sound ones are counted. A fresh agent, given
+each paper and its reviews but none of the runs or their scores, judged each referee item sound, a matter of
+opinion, or mistaken. On A3 it set aside 10 of the 21 items, and on sound items alone the Claude run matched 8 of 11
+in full, 1 in part and missed 2. On A1 two items were set aside, on A5 four, and on A4 none.
+
+Fixing what the runs' own records showed raised the hardest score. After each run, a retrospective listed where its
+agent had struggled, with the evidence for each defect, and the fixes went into the next release. Run again blind in
+Codex on release 0.88.0, A3 matched 10 items in full, 7 in part and missed 4; on release 0.86.0 it had matched 7, 10
+and 4. A4 held at 11, 3 and 0, and B22 kept both retraction reasons. One A4 point was lost at adjudication: the
+defender "answered" it with the paper's own recommendation, which is the other side of the referee's point, and the
+concern was narrowed away. The instruction that allowed this was rewritten for the next release.
+
+An argument map of the paper, read for its structure, added little to the referees, and most of its flags were
+noise. On eight papers its flags caught no referee point in full that the panels had missed, and two in part. A
+second fresh agent now rereads each flag against the paper, and only the flags it holds become findings. On eleven
+maps, that reader held back 94 of the 111 items an independent judge called noise and kept 51 of the 65 the judge
+called right. On the 0.88.0 reruns, 1 of the map's 32 findings was noise; on 0.86.0, 41 of 87 had been.
+
 This is the evidence of four papers, each
 scored by one judge: the lead agent (Claude), who chose the papers and was not blind to the runs. The same judge split
 the referee reports into the items scored. The runs on one paper differ in model, plugin version and panel, so they do not compare
