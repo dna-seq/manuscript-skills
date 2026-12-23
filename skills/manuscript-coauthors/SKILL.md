@@ -44,7 +44,10 @@ Drive link in the project's README, an rclone remote from `rclone listremotes`, 
 - the shared folder's link, and for rclone the remote's name;
 - how the round folders are named (`v{round}` by default), the same in the repository and on Drive;
 - the project's own .docx build, if it has one (`{file}` stands for the master); without one, pandoc builds
-  the Doc from the clean copy, which loses table borders and column widths;
+  the Doc from the clean copy (with `--citeproc` and the bibliography a LaTeX master names, or a Markdown master's
+  front matter), and `rounds.py widen-tables` sets every table to the page's width, which Google Docs otherwise
+  cuts; table borders are still lost, and a LaTeX master's TikZ pictures, which pandoc cannot draw, are named in the
+  push's plan (`tikz_left_out`) to put in as images;
 - what a release uploads: the Docs (`PATH=Title`, with `{round}` and `{previous}`: a master is built to .docx
   first, a .docx or .xlsx such as the changes workbook goes up as it is and becomes a Doc or a Sheet), and the
   files that go up as they are (`PATTERN=DEST`: PDFs, data, scans; a DEST ending in `/` is a subfolder of the

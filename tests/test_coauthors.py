@@ -369,7 +369,8 @@ def test_push_prints_the_rclone_commands_and_runs_nothing(rounds: Path) -> None:
     assert done.returncode == 0, done.stderr
     plan = json.loads(done.stdout)
     assert plan["dry_run"] and plan["destination"] == "v0.5"
-    assert plan["build"] == [f"pandoc {rounds / 'v0.5' / 'paper.md'} -o {rounds / 'v0.5' / 'build' / 'paper.docx'}"]
+    assert plan["build"][0] == f"pandoc {rounds / 'v0.5' / 'paper.md'} -o {rounds / 'v0.5' / 'build' / 'paper.docx'}"
+    assert plan["build"][1].endswith(f"rounds.py widen-tables {rounds / 'v0.5' / 'build' / 'paper.docx'}")
     [upload] = plan["upload"]
     assert "rclone copyto" in upload and "'gdrive:v0.5/Paper (v0.5).docx'" in upload
     assert "--drive-root-folder-id 1AbCdEfGhIjKlMnOp --drive-import-formats docx" in upload
@@ -388,6 +389,39 @@ def test_push_without_the_rclone_remote_says_so_and_takes_the_connector_route(ro
     assert via["drive"] == "connector" and "route_problem" not in via
     assert via["by_hand"] == [f"{(rounds / 'v0.5' / 'build' / 'paper.docx').as_posix()} as the Google Doc “Paper (v0.5)”"]
     assert "rounds.py record 0.5 --doc" in via["note"]
+
+
+def test_a_latex_master_is_built_with_its_bibliography_and_its_tikz_figures_are_named(rounds: Path) -> None:
+    """RM18 (just-module-creator): a .tex master reached Google Docs with its citations unresolved and its TikZ
+    figures gone."""
+    folder = rounds / "v0.5"
+    (folder / "paper.tex").write_text("\\documentclass{article}\\begin{document}Text \\cite{a}.\n"
+                                      "\\begin{tikzpicture}\\draw (0,0)--(1,1);\\end{tikzpicture}\n"
+                                      "\\bibliography{refs,missing}\\end{document}\n", encoding="utf-8")
+    (folder / "refs.bib").write_text("@article{a, title={A}, year={2020}}\n", encoding="utf-8")
+    configure(folder, "--drive", "connector", "--release-doc", "paper.tex=Paper (v{round})")
+    plan = json.loads(rounds_cli("push", "0.5", "--project", folder).stdout)
+    assert f"--citeproc --bibliography {folder / 'refs.bib'} -o" in plan["build"][0]
+    assert plan["tikz_left_out"]["figures"] == {"paper.tex": 1}
+
+
+def test_widen_tables_sets_every_table_to_the_page_width(tmp_path: Path) -> None:
+    """RM18 (mitoage): Google Docs keeps pandoc's narrow tables, and they came out cut."""
+    import zipfile
+    docx = tmp_path / "paper.docx"
+    body = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+            '<w:tbl><w:tblPr><w:tblStyle w:val="Table"/><w:tblW w:w="0" w:type="auto"/></w:tblPr></w:tbl>'
+            '<w:tbl><w:tblPr><w:tblLayout w:type="fixed"/></w:tblPr>'
+            '<w:tblGrid><w:gridCol w:w="1000"/><w:gridCol w:w="3000"/></w:tblGrid></w:tbl></w:body></w:document>')
+    with zipfile.ZipFile(docx, "w") as z:
+        z.writestr("[Content_Types].xml", "<Types/>")
+        z.writestr("word/document.xml", body)
+    assert rounds_py.widen_tables(docx) == 2
+    xml = zipfile.ZipFile(docx).read("word/document.xml").decode()
+    assert xml.count('<w:tblW w:w="5000" w:type="pct"/>') == 2 and 'w:type="auto"' not in xml
+    assert 'w:type="fixed"' not in xml and '<w:tblStyle w:val="Table"/><w:tblW w:w="5000"' in xml  # schema order
+    assert '<w:gridCol w:w="2340"/><w:gridCol w:w="7020"/>' in xml  # in proportion, to the 9,360-twip text width
+    assert zipfile.ZipFile(docx).read("[Content_Types].xml") == b"<Types/>"
 
 
 def test_open_copies_the_round_without_its_outputs_and_refuses_twice(rounds: Path) -> None:

@@ -223,8 +223,93 @@ def build_commands(project: Project, folder: Path, docs: list[Doc]) -> list[list
             out.append(shlex.split(fill(project.block["build"], file=relative, stem=doc.source.stem)))
         else:
             clean = doc.source.with_name(f"{doc.source.stem}.clean{doc.source.suffix}")
-            out.append(["pandoc", str(clean if clean.exists() else doc.source), "-o", str(built(doc.source))])
+            source = clean if clean.exists() else doc.source
+            bibs = bibliographies(doc.source)
+            extra = (["--resource-path", str(doc.source.parent)] if doc.source.parent != folder else [])
+            extra += ["--citeproc", *[a for b in bibs for a in ("--bibliography", str(b))]] if bibs or \
+                front_bibliography(doc.source) else []
+            out.append(["pandoc", str(source), *extra, "-o", str(built(doc.source))])
+            out.append([sys.executable, str(Path(__file__).resolve()), "widen-tables", str(built(doc.source))])
     return out
+
+
+BIB_COMMAND = re.compile(r"\\(?:bibliography|addbibresource)\s*(?:\[[^\]]*\])?\{([^}]*)\}")
+TIKZ = re.compile(r"\\begin\{tikzpicture\}")
+
+
+def bibliographies(master: Path) -> list[Path]:
+    """The bibliography files a LaTeX master names (\\bibliography{refs}, \\addbibresource{refs.bib}) that exist."""
+    if master.suffix.lower() != ".tex" or not master.is_file():
+        return []
+    found = []
+    for group in BIB_COMMAND.findall(master.read_text(encoding="utf-8", errors="replace")):
+        for name in (n.strip() for n in group.split(",") if n.strip()):
+            path = master.parent / (name if name.lower().endswith(".bib") else f"{name}.bib")
+            if path.is_file() and path not in found:
+                found.append(path)
+    return found
+
+
+def front_bibliography(master: Path) -> bool:
+    """Whether a Markdown master's front matter names a bibliography, which pandoc reads only with --citeproc."""
+    if master.suffix.lower() == ".tex" or not master.is_file():
+        return False
+    text = master.read_text(encoding="utf-8", errors="replace")
+    head = re.match(r"---\n(.*?)\n(?:---|\.\.\.)\n", text, re.S)
+    return bool(head and re.search(r"^bibliography\s*:", head.group(1), re.M))
+
+
+def tikz_figures(master: Path) -> int:
+    """How many TikZ pictures a LaTeX master draws: pandoc leaves each out of the .docx."""
+    if master.suffix.lower() != ".tex" or not master.is_file():
+        return 0
+    return len(TIKZ.findall(master.read_text(encoding="utf-8", errors="replace")))
+
+
+WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+TEXT_TWIPS = 9360  # pandoc's page: 8.5 inches less two 1-inch margins
+
+
+def widen_tables(docx: Path) -> int:
+    """Set every table of a .docx to the page's width (w:tblW 100 %, a fixed layout dropped): Google Docs keeps the narrow widths
+    pandoc writes, and the tables come out cut. Returns how many tables it set."""
+    import zipfile
+    with zipfile.ZipFile(docx) as archive:
+        parts = {i.filename: archive.read(i.filename) for i in archive.infolist()}
+        infos = archive.infolist()
+    xml = parts["word/document.xml"].decode("utf-8")
+    count = 0
+
+    after = ("jc", "tblCellSpacing", "tblInd", "tblBorders", "shd", "tblLayout", "tblCellMar", "tblLook",
+             "tblCaption", "tblDescription")  # the schema's order: w:tblW goes before these
+
+    def fix(m: re.Match) -> str:
+        nonlocal count
+        count += 1
+        props = re.sub(r"<w:tblW\b[^>]*/>", "", m.group(1))
+        props = re.sub(r'<w:tblLayout\b[^>]*w:type="fixed"[^>]*/>', "", props)  # fixed widths would win
+        width = '<w:tblW w:w="5000" w:type="pct"/>'
+        at = re.search(r"<w:(?:%s)\b" % "|".join(after), props)
+        props = props[:at.start()] + width + props[at.start():] if at else props + width
+        return f"<w:tblPr>{props}</w:tblPr>"
+
+    xml = re.sub(r"<w:tblPr>(.*?)</w:tblPr>", fix, xml, flags=re.S)
+
+    def grid(m: re.Match) -> str:  # the columns in proportion, summing to the text width
+        widths = [int(w) for w in re.findall(r'<w:gridCol w:w="(\d+)"', m.group(0))]
+        if not widths or not sum(widths):
+            return m.group(0)
+        scaled = [round(w * TEXT_TWIPS / sum(widths)) for w in widths]
+        return "<w:tblGrid>" + "".join(f'<w:gridCol w:w="{w}"/>' for w in scaled) + "</w:tblGrid>"
+
+    xml = re.sub(r"<w:tblGrid>.*?</w:tblGrid>", grid, xml, flags=re.S)
+    parts["word/document.xml"] = xml.encode("utf-8")
+    tmp = docx.with_suffix(".widened.docx")
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as out:
+        for info in infos:
+            out.writestr(info, parts[info.filename])
+    tmp.replace(docx)
+    return count
 
 
 def remote(project: Project, name: str, file: str = "") -> list[str]:
@@ -426,6 +511,12 @@ def open_round(name: str, source: Annotated[str | None, typer.Option("--from", h
          "changelog": (new / f"changes-from-{project.pattern.format(round=source)}.md").as_posix(), **carry})
 
 
+@app.command("widen-tables", hidden=True)
+def widen_tables_command(docx: Path) -> None:
+    """A built .docx with every table at the page's width (the release build's last step)."""
+    say({"docx": docx.as_posix(), "tables": widen_tables(docx)})
+
+
 @app.command()
 def push(name: str, go: Annotated[bool, typer.Option("--go", help="Build and upload; without it, only print")] = False,
          replace: Annotated[bool, typer.Option("--replace", help="Replace files already in the round's Drive folder")] = False,
@@ -481,6 +572,11 @@ def push(name: str, go: Annotated[bool, typer.Option("--go", help="Build and upl
             uploads.append(["copy", str(file.source), str(target / file.dest)])
     plan = {"round": name, "drive": drive, "destination": destination, "build": [shlex.join(c) for c in builds],
             "upload": [shlex.join(c) for c in uploads], **({"not_found": unmatched} if unmatched else {})}
+    if tikz := {d.source.name: n for d in docs if not d.office and not project.block.get("build")
+                and (n := tikz_figures(d.source))}:
+        plan["tikz_left_out"] = {"figures": tikz, "note": "pandoc cannot draw TikZ pictures, so the Doc would lack "
+                                 "them: export each from the PDF build as an image, put it in the master with "
+                                 "\\includegraphics, or save a build command (project.py configure --release-build)."}
     if unsigned := sign_offs([d.source for d in docs if not d.office]):
         plan["no_sign_off"] = unsigned  # tell the co-authors which wording nobody has put their name to yet
     if problem:
