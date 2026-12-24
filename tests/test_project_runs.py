@@ -780,7 +780,8 @@ def test_a_panel_stage_is_briefed_one_phase_at_a_time_from_its_plan(manuscript: 
     run = start(manuscript, 'manuscript-improve')
     base = ['brief', str(run), '--skill', 'manuscript-peer-review', '--paper', 'Facts.', '--stage', 'Review it.',
             '--readable', 'The manuscript.']
-    assert [len(runs.phase_plan(s)) for s in ('manuscript-peer-review', 'manuscript-story', 'manuscript-deslop')] == [3, 2, 0]
+    assert [len(runs.phase_plan(s)) for s in ('manuscript-peer-review', 'manuscript-story', 'manuscript-deslop',
+                                              'manuscript-reference-check', 'manuscript-integrity-check')] == [3, 2, 2, 2, 0]
     result = runner.invoke(runs.app, [*base, '--phase', '2'])
     assert result.exit_code == 0, result.output
     brief = Path(result.output.strip())
