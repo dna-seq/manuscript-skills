@@ -532,6 +532,28 @@ def user_catalogue() -> Path:
     return settings.config_dir() / "venues.yaml"
 
 
+def other_user_catalogues() -> list[Path]:
+    """The user's venue catalogues this session does not write: one a session with another XDG_CONFIG_HOME saved
+    (a seat started with its own configuration folder writes `~/.config-NAME/manuscript-skills/venues.yaml`, a plain
+    session `~/.config/...`), which a later run would otherwise never read. None when $MANUSCRIPT_SKILLS_CONFIG
+    names the folder: then the person chose the one catalogue."""
+    if os.environ.get("MANUSCRIPT_SKILLS_CONFIG") or sys.platform.startswith("win") or sys.platform == "darwin":
+        return []
+    own = user_catalogue()
+    home = Path(os.environ.get("HOME") or Path.home())
+    found = []
+    for path in sorted(home.glob(".config*/manuscript-skills/venues.yaml")):
+        try:
+            if path.is_file() and path.resolve() != own.resolve():
+                found.append(path)
+        except OSError:
+            continue
+    return found
+
+
+_SAID_OTHERS: set[str] = set()
+
+
 def repository_checkout(root: Optional[Path] = None) -> bool:
     """Whether this copy of the plugin is its own git checkout, whose shipped catalogue a run edits and the
     maintainers commit, rather than an installed copy in a plugin cache, which an update replaces."""
@@ -568,15 +590,25 @@ def merged_catalogue() -> tuple[date, dict[str, dict[str, Any]]]:
     checked = raw["checked"]
     venues = {key: _stamp(entry or {}, _as_date(checked), "catalogue") for key, entry in raw["venues"].items()}
     user = user_catalogue()
-    own = _read_layer(user) if user.is_file() and user.resolve() != VENUES_YAML.resolve() else None
-    for key, entry in ((own or {}).get("venues") or {}).items():
-        entry = entry or {}
-        if key not in venues and not entry.get("name"):
-            typer.echo(f"WARNING: your venue catalogue describes {key!r}, which the plugin's catalogue does not "
-                       "know; give it a name to add it. Left out.", err=True)
-            continue
-        stamped = _stamp(entry, _as_date(own.get("checked")), "user")
-        venues[key] = _lay(venues[key], stamped)[0] if key in venues else stamped
+    layers = [(other, _read_layer(other)) for other in other_user_catalogues()]
+    layers.append((user, _read_layer(user) if user.is_file() and user.resolve() != VENUES_YAML.resolve() else None))
+    for path, own in layers:
+        changed = []
+        for key, entry in ((own or {}).get("venues") or {}).items():
+            entry = entry or {}
+            if key not in venues and not entry.get("name"):
+                typer.echo(f"WARNING: the venue catalogue {path} describes {key!r}, which the plugin's catalogue "
+                           "does not know; give it a name to add it. Left out.", err=True)
+                continue
+            stamped = _stamp(entry, _as_date(own.get("checked")), "user")
+            venues[key], won = _lay(venues[key], stamped) if key in venues else (stamped, {"new"})
+            if won:
+                changed.append(key)
+        if path != user and changed and str(path) not in _SAID_OTHERS:
+            _SAID_OTHERS.add(str(path))
+            typer.echo(f"NOTE: read venue facts also from {path}, which a session with another configuration folder "
+                       f"(XDG_CONFIG_HOME) saved; they are newer than the rest for {', '.join(sorted(changed))}. "
+                       f"Copy them into this session's catalogue with `venues.py save {path}`.", err=True)
     return checked, venues
 
 
@@ -2587,6 +2619,9 @@ def where() -> None:
     """The catalogue a run writes the venue facts it reads into, and why that one."""
     target = fact_target()
     typer.echo(str(target))
+    for other in other_user_catalogues():
+        typer.echo(f"Also read, never written: {other} (saved by a session with another XDG_CONFIG_HOME; "
+                   f"`venues.py save {other}` copies its facts into yours).")
     if target == VENUES_YAML:
         typer.echo("This is the plugin's own repository checkout: write venue facts into its shipped catalogue, "
                    "above, in place (keep its comments), each with `source` and `checked`.")

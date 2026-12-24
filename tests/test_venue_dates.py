@@ -373,3 +373,31 @@ def test_an_unverified_impact_factor_passes_the_floor_but_ranks_below_verified_o
     code, out, _ = _run("ladder", "--only", "big", "--only", "calm", "--priority", "reach")
     assert "9.0 (not verified: a third-party figure without its year)" in out
     assert "placed below the verified ones at the step for reach (journal impact factor): Big Journal." in out
+
+
+def test_a_catalogue_saved_under_another_configuration_folder_is_read_and_named(shipped: Path, tmp_path: Path,
+                                                                                 monkeypatch: pytest.MonkeyPatch) -> None:
+    """RM19 R12: a run read journals' rules a month earlier in a session whose XDG_CONFIG_HOME differed (a seat's own
+    folder), saved them to that folder's catalogue, and the next run, in a plain session, never saw them."""
+    home = tmp_path / "home"
+    monkeypatch.delenv("MANUSCRIPT_SKILLS_CONFIG")
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(home / ".config"))
+    monkeypatch.setattr(venues.sys, "platform", "linux")
+    monkeypatch.setattr(venues, "_SAID_OTHERS", set())
+    earlier = home / ".config-seat" / "manuscript-skills" / "venues.yaml"
+    earlier.parent.mkdir(parents=True)
+    earlier.write_text(yaml.safe_dump({"venues": {"calm": {"limits": {"body_words": 3000}, "provenance": {
+        "limits": {"checked": date(2026, 11, 20), "source": "https://calm.example/guide"}}}}}), encoding="utf-8")
+    assert venues.user_catalogue() == home / ".config" / "manuscript-skills" / "venues.yaml"
+    assert venues.other_user_catalogues() == [earlier]
+    code, out, err = _run("show", "calm")
+    assert code == 0, err
+    _, resolved = venues.load_venues()
+    assert resolved["calm"]["limits"]["body_words"] == 3000
+    assert str(earlier) in err and "venues.py save" in err
+    code, out, _ = _run("where")
+    assert f"Also read, never written: {earlier}" in out
+    # The person who names one folder chose one catalogue.
+    monkeypatch.setenv("MANUSCRIPT_SKILLS_CONFIG", str(tmp_path / "chosen"))
+    assert venues.other_user_catalogues() == []
