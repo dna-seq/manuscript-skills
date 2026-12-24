@@ -101,9 +101,15 @@ since the merge file it was given (`merge_candidates.new`); extend the adjudicat
   "decisions": [{"id": "D1", "summary": "Narrow the speed claim or rerun the benchmark", "finding_ids": ["IC-3"],
                  "options": ["Narrow the speed claim to the tested machine", "Rerun the benchmark on the three machines"]}],
   "change_links": [{"change": "prose-edit.C1", "finding_ids": ["IC-2"]}],
-  "addressed": ["IC-2"]
+  "addressed": ["IC-2"],
+  "keep_apart": [{"ids": ["IC-1", "FG-1"], "why": "Two problems that share a sentence."}]
 }
 ```
+
+`keep_apart` names a candidate group you decided not to merge, so a later collection does not count it as new.
+collect checks the whole file before applying it and lists every problem at once (an id that is no finding, an
+id in two groups, an update or dismissal of a record merged away, a dismissal without its why); fix them in one
+pass, never with a builder of your own.
 
 - **Merge** records that describe one underlying problem, keeping every skill and source ID. Do not
   merge two problems that share a sentence, and do not split one problem into its symptoms. The merged

@@ -1033,6 +1033,79 @@ def clean_texts(run: Path, data: dict, snapshot: Path, original: Path, current: 
             original.name)
 
 
+MERGE_KEYS = ("merge", "update", "dismiss", "decisions", "change_links", "addressed", "keep_apart")
+
+
+def merge_unknown_keys(merges: object) -> list[str]:
+    """Keys a merge file holds that collect does not read: said, never refused (the file may carry notes)."""
+    return [k for k in merges if k not in MERGE_KEYS] if isinstance(merges, dict) else []
+
+
+def merge_problems(merges: object, finding_ids: set[str], change_ids: set[str]) -> list[str]:
+    """Every problem of a merge file at once, before anything is applied: a long adjudication was refused one fault
+    at a time (a missing field, an id merged twice, an update of a record merged away), and agents wrote builders to
+    check it first."""
+    if not isinstance(merges, dict):
+        return ["The merge file holds an object with " + ", ".join(MERGE_KEYS) + "."]
+    out: list[str] = []
+    for n, k in enumerate(merges.get("keep_apart") or [], 1):  # candidate groups the adjudication keeps apart
+        if not isinstance(k, dict) or not isinstance(k.get("ids"), list) or not str(k.get("why") or "").strip():
+            out.append(f"keep_apart {n}: needs `ids` and `why`")
+        else:
+            out += [f"keep_apart {n}: {fid} is no finding of this run" for fid in k["ids"] if fid not in finding_ids]
+    gone: dict[str, str] = {}  # an id merged away or dismissed: what became of it
+    seen: dict[str, int] = {}
+    for n, m in enumerate(merges.get("merge") or [], 1):
+        where = f"merge {n}"
+        if not isinstance(m, dict) or not isinstance(m.get("keep"), str) or not isinstance(m.get("ids"), list) or not m["ids"]:
+            out.append(f"{where}: needs `keep` (an id) and `ids` (the ids merged into it)")
+            continue
+        for fid in [m["keep"], *m["ids"]]:
+            if fid not in finding_ids:
+                out.append(f"{where}: {fid} is no finding of this run")
+            elif fid in seen:
+                out.append(f"{where}: {fid} is already in merge {seen[fid]}; put each id in one group")
+            else:
+                seen[fid] = n
+        if m["keep"] in m["ids"]:
+            out.append(f"{where}: {m['keep']} is both kept and merged")
+        gone.update({fid: f"merged into {m['keep']}" for fid in m["ids"] if fid != m["keep"]})
+    for n, u in enumerate(merges.get("update") or [], 1):
+        fid = u.get("id") if isinstance(u, dict) else None
+        if not fid:
+            out.append(f"update {n}: needs `id`")
+            continue
+        if fid not in finding_ids:
+            out.append(f"update {n}: {fid} is no finding of this run")
+        elif fid in gone:
+            out.append(f"update {n}: {fid} was {gone[fid]}; update that record")
+        for e in u.get("evidence") or []:
+            if not isinstance(e, dict) or not e.get("path") or not e.get("quote"):
+                out.append(f"update {n} ({fid}): each evidence entry has `path` and `quote`")
+    for n, d in enumerate(merges.get("dismiss") or [], 1):
+        fid = d.get("id") if isinstance(d, dict) else None
+        if not fid or not str(d.get("why") or "").strip():
+            out.append(f"dismiss {n}: needs `id` and `why`")
+            continue
+        if fid not in finding_ids:
+            out.append(f"dismiss {n}: {fid} is no finding of this run")
+        elif fid in gone:
+            out.append(f"dismiss {n}: {fid} was {gone[fid]}")
+        else:
+            gone[fid] = "dismissed"
+    for fid in merges.get("addressed") or []:
+        if fid not in finding_ids:
+            out.append(f"addressed: {fid} is no finding of this run")
+        elif fid in gone:
+            out.append(f"addressed: {fid} was {gone[fid]}")
+    for n, link in enumerate(merges.get("change_links") or [], 1):
+        if not isinstance(link, dict) or "change" not in link or not isinstance(link.get("finding_ids"), list):
+            out.append(f"change_links {n}: needs `change` and `finding_ids`")
+        elif change_ids and link["change"] not in change_ids:
+            out.append(f"change_links {n}: {link['change']} is no change of this run")
+    return out
+
+
 def apply_merges(inventory: dict, merges: dict, out_dir: Path, base: Path) -> None:
     """Merge duplicates, apply verified corrections, dismiss flags, link edits and mark what the revision addressed."""
     findings = {f["id"]: f for f in inventory["findings"]}
@@ -1261,9 +1334,24 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         "todo": carried_marks,
     }
     mentions = concern_mentions(inventory["findings"])
+    merge_note = ""
     if merge:
         try:
-            apply_merges(inventory, json.loads(merge.read_text(encoding="utf-8")), out_dir, merge.resolve().parent)
+            given = json.loads(merge.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            typer.echo(f"The merge file is not valid JSON ({exc}); nothing was written.", err=True)
+            raise typer.Exit(1) from exc
+        if unread := merge_unknown_keys(given):
+            merge_note = (f"The merge file holds key(s) collect does not read: {', '.join(unread)} (it reads "
+                          f"{', '.join(MERGE_KEYS)}).")
+            typer.echo(f"Warning: {merge_note}", err=True)
+        if problems := merge_problems(given, {f["id"] for f in inventory["findings"]},
+                                      {c["id"] for c in inventory["changes"]}):
+            typer.echo(f"The merge file could not be applied; nothing was written. Its {len(problems)} problem(s):\n"
+                       + "\n".join(f"- {p}" for p in problems), err=True)
+            raise typer.Exit(1)
+        try:
+            apply_merges(inventory, given, out_dir, merge.resolve().parent)
         except (KeyError, ValueError) as exc:
             typer.echo(f"The merge file could not be applied; nothing was written.\n{exc}", err=True)
             raise typer.Exit(1) from exc
@@ -1294,6 +1382,8 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
     output.write_text(json.dumps(checked.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = viz.summarize(checked)
     warnings = warnings_for(output, merge) + changed_options(output, inventory)
+    if merge_note:
+        warnings.append(merge_note)
     for warning in warnings:
         typer.echo(f"Warning: {warning}", err=True)
     carried = {"todo": {"file": checked.todo.file, "marks": len(checked.todo.marks), "restated": restated(checked)}} if checked.todo else {}

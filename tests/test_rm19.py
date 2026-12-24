@@ -136,3 +136,24 @@ def test_r20_a_good_items_file_passes_the_check_and_still_nothing_is_written(tmp
     assert code == 0, out
     assert json.loads(out)["note"] == "nothing was written"
     assert sorted(p.name for p in (run / "manuscript-integrity-check").iterdir()) == before
+
+
+def test_a_merge_file_s_problems_are_listed_all_at_once() -> None:
+    """RM19 R21 (rest): a long adjudication was refused one fault at a time, so agents wrote builders to check it."""
+    merges = {"merge": [{"keep": "IC-1", "ids": ["PR-2"]}, {"keep": "PR-2", "ids": ["ST-9"]}, {"keep": "IC-3"}],
+              "update": [{"id": "PR-2", "severity": "major"}, {"id": "IC-1", "evidence": [{"path": "x"}]}],
+              "dismiss": [{"id": "IC-3"}, {"id": "FG-1", "why": "a false alarm"}],
+              "addressed": ["FG-1"], "change_links": [{"change": "prose-edit.C9", "finding_ids": []}],
+              "notes": []}
+    problems = collect.merge_problems(merges, {"IC-1", "PR-2", "IC-3", "FG-1"}, {"prose-edit.C1"})
+    assert collect.merge_unknown_keys(merges) == ["notes"]  # said as a warning, never refused
+    assert problems == [
+        "merge 2: PR-2 is already in merge 1; put each id in one group",
+        "merge 2: ST-9 is no finding of this run",
+        "merge 3: needs `keep` (an id) and `ids` (the ids merged into it)",
+        "update 1: PR-2 was merged into IC-1; update that record",
+        "update 2 (IC-1): each evidence entry has `path` and `quote`",
+        "dismiss 1: needs `id` and `why`",
+        "addressed: FG-1 was dismissed",
+        "change_links 1: prose-edit.C9 is no change of this run"]
+    assert collect.merge_problems({"merge": [{"keep": "IC-1", "ids": ["PR-2"]}]}, {"IC-1", "PR-2"}, set()) == []
