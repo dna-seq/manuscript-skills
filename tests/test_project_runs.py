@@ -968,3 +968,24 @@ def test_an_edit_may_name_its_passage_by_line(manuscript: Path) -> None:
     refused = runner.invoke(runs.app, ['apply', str(run), '--skill', 'manuscript-prose-edit', '--edits', str(edits),
                                        '--by', 'claude'])
     assert refused.exit_code != 0 and 'not a line or range' in ' '.join(refused.output.split())
+
+
+def test_a_file_a_stage_writes_outside_the_run_is_recorded_with_its_digest(manuscript: Path, tmp_path: Path) -> None:
+    """RM19 R12 (rest): venue facts a stage saved to the user's catalogue left no trace in the run, and the next
+    run could not tell where the reading went."""
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript, 'manuscript-journal-select')
+    catalogue = tmp_path / 'global' / 'venues.yaml'
+    catalogue.parent.mkdir(parents=True, exist_ok=True)
+    catalogue.write_text('venues: {}\n', encoding='utf-8')
+    result = runner.invoke(runs.app, ['wrote', str(run), '--skill', 'manuscript-journal-select', '--file',
+                                      str(catalogue), '--why', 'venue facts read in this run'])
+    assert result.exit_code == 0, (result.output, result.exception)
+    (item,) = runs.read(run)['skills']['manuscript-journal-select']['written_outside']
+    assert item['path'] == catalogue.resolve().as_posix() and len(item['sha256']) == 64
+    assert 'Written outside the run' in (run / 'manuscript-journal-select' / 'README.md').read_text(encoding='utf-8')
+    inside = run / 'note.txt'
+    inside.write_text('x', encoding='utf-8')
+    refused = runner.invoke(runs.app, ['wrote', str(run), '--skill', 'manuscript-journal-select', '--file',
+                                       str(inside), '--why', 'w'])
+    assert refused.exit_code != 0 and 'inside the run folder' in ' '.join(refused.output.split())

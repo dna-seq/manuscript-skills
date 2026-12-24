@@ -2689,6 +2689,8 @@ def save(
     os.replace(tmp.name, target)
     count = sum(len(e["provenance"]) for e in stamped.values())
     typer.echo(f"Saved {count} facts about {len(stamped)} venues to {target}.")
+    typer.echo("In a run, record where they went: uv run --script ../manuscript-integrity-check/scripts/runs.py "
+               f"wrote RUN --skill SKILL --file {target} --why \"venue facts read in this run\"")
 
 
 def _fold(name: str) -> str:

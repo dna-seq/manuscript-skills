@@ -406,6 +406,8 @@ def save(run: Path, data: dict[str, Any]) -> None:
         for number, command in enumerate(seat['commands'], 1):
             links = ', '.join(link(name, p, Path(p).name) for p in command['outputs'])
             lines.extend(['', f"- Command {command.get('attempt', number)}: {command.get('state', 'finished')}, exit {command['exit_code']}; {links}"])
+        for item in seat.get('written_outside') or []:
+            lines.extend(["", f"- Written outside the run: `{item['path']}` ({item['why']})."])
         for change in seat["changes"]:
             lines.extend(["", f"- Change: {link(name, change['path'], change['section'])}; "
                           f"shown in chat: {change['shown_in_chat']} (agent attestation)."])
@@ -1156,6 +1158,33 @@ def issue(run: Path, skill: Annotated[str, typer.Option('--skill')],
     data = read(run)
     ensure_skill(data, skill)['issues'].append({'kind': kind, 'message': message, 'recorded_at': now()})
     save(run, data)
+
+
+@app.command()
+@serialized
+def wrote(run: Path, skill: Annotated[str, typer.Option('--skill')],
+          file: Annotated[Path, typer.Option('--file', exists=True, dir_okay=False,
+                                             help="The file the stage wrote outside the run folder")],
+          why: Annotated[str, typer.Option('--why', help="What it holds and why it lives there")]) -> None:
+    """Record a file a stage wrote outside the run folder (the user's venue catalogue, a project setting, a file
+    beside the manuscript): its path, its digest as written and why, so the run says what it changed elsewhere and
+    a later run can find where a reading went. Recorded again, the same file gets a new entry with its new digest."""
+    run = run.resolve()
+    data = read(run)
+    path = file.resolve()
+    try:
+        path.relative_to(run)
+    except ValueError:
+        pass
+    else:
+        raise typer.BadParameter(f"{file} is inside the run folder; register it with `runs.py add`.")
+    if not why.strip():
+        raise typer.BadParameter("Say what the file holds and why it lives outside the run (--why).")
+    entry = ensure_skill(data, skill)
+    entry.setdefault('written_outside', []).append({'path': path.as_posix(), 'sha256': digest(path),
+                                                    'why': ' '.join(why.split()), 'recorded_at': now()})
+    save(run, data)
+    typer.echo(path.as_posix())
 
 
 @app.command()
