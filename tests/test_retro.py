@@ -173,7 +173,7 @@ def test_codex_exec_events_give_the_same_signals_as_a_claude_transcript(tmp_path
     assert any("stream disconnected" in e for e in errors)
     assert len(errors) == 3, errors
     # A script the agent wrote by a shell redirect or a patch, never one under the plugin's skills/.
-    assert wrote == ["the agent wrote decide.py", "the agent wrote link.py"]
+    assert wrote == ["the agent wrote decide.py (1 line)", "the agent wrote link.py"]
 
 
 def test_a_busy_refusal_is_the_line_runs_py_prints_not_its_words_in_source():
@@ -213,3 +213,19 @@ def test_an_issue_prints_what_raised_a_signal_never_the_run_text_it_quoted(tmp_p
     assert "manuscript-deslop: style_profile.py: a flag the stage dismissed" in text
     assert "a command that failed (guard.py)" in text and "132 lines in the run folder" in text
     assert "notes.md:12: the agent noted a busy run" in text
+
+
+def test_scripts_a_claude_code_agent_wrote_through_the_shell_are_counted_with_their_length(tmp_path: Path):
+    """RM19 R13: `cat > x.py <<EOF` in a Bash call is a helper script, as a Write is."""
+    body = "\n".join(f"print({n})" for n in range(12))
+    calls = [{"type": "tool_use", "id": "a", "name": "Bash",
+              "input": {"command": f"cat > work/build_items.py <<'PY'\n{body}\nPY\nuv run python work/build_items.py"}},
+             {"type": "tool_use", "id": "b", "name": "Write",
+              "input": {"file_path": "work/fix1.py", "content": "a = 1\nb = 2\n"}},
+             {"type": "tool_use", "id": "c", "name": "Bash", "input": {"command": "cat > work/build_items.py <<'PY'\nx\nPY"}}]
+    transcript = tmp_path / "agent.jsonl"
+    transcript.write_text(json.dumps({"type": "assistant", "message": {"content": calls}}) + "\n", encoding="utf-8")
+    out = retro.Signals()
+    retro.from_transcript(transcript, out)
+    scripts = {s["evidence"] for s in out.items if s["kind"] == "helper_script"}
+    assert scripts == {"the agent wrote build_items.py (12 lines)", "the agent wrote fix1.py (2 lines)"}

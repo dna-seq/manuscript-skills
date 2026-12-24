@@ -182,7 +182,7 @@ def _blocks(entry: dict) -> list[dict]:
     return content if isinstance(content, list) else []
 
 
-# A script written by a shell redirect (`cat >$T/decide.py <<PY`, `tee x.sh`): Codex agents write files this way.
+# A script written by a shell redirect (`cat >$T/decide.py <<PY`, `tee x.sh`), as Codex and Claude Code agents do.
 REDIRECTED_SCRIPT = re.compile(r"(?:>{1,2}|\btee(?:\s+-a)?)\s*[\"']?([^\s\"'<>|;&()]+\.(?:py|sh|ps1|js|ts|[rR]))(?![\w.])")
 SHELL_WRAP = re.compile(r"^\S*(?:bash|sh|zsh)\s+-l?c\s+(['\"])(?P<body>.*)\1$", re.DOTALL)
 
@@ -193,10 +193,26 @@ def _unwrapped(command: str) -> str:
     return (m.group("body") if m else command).strip()
 
 
-def _wrote_script(path: Path, target: str, how: str, written: set[str], out: Signals) -> None:
+# A heredoc's body: `cat > x.py <<'PY' ... PY`.
+HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n(.*?)\n\s*\1\b", re.DOTALL)
+
+
+def _wrote_script(path: Path, target: str, how: str, written: set[str], out: Signals, lines: int | None = None) -> None:
+    """A script the agent wrote, once per file, with its length when it is known: a ten-line look at a file reads
+    apart from a three-hundred-line generator."""
     if "/skills/" not in target and target not in written:
         written.add(target)
-        out.add("helper_script", f"{path.name}: {how}", f"the agent wrote {Path(target).name}", file=private(target))
+        size = f" ({lines} line{'' if lines == 1 else 's'})" if lines else ""
+        out.add("helper_script", f"{path.name}: {how}", f"the agent wrote {Path(target).name}{size}",
+                file=private(target), **({"lines": lines} if lines else {}))
+
+
+def _shell_scripts(command: str, path: Path, written: set[str], out: Signals) -> None:
+    """Scripts a shell command wrote by a redirect or tee, with the heredoc's length when it gives one."""
+    bodies = [m.group(2) for m in HEREDOC.finditer(command)]
+    for n, m in enumerate(REDIRECTED_SCRIPT.finditer(command)):
+        lines = len(bodies[n].splitlines()) if n < len(bodies) else None
+        _wrote_script(path, m.group(1), "shell", written, out, lines)
 
 
 # runs.py's refusal as it prints it, at a line's start; the words inside source code or a search's output are not one.
@@ -226,8 +242,7 @@ def _codex_event(entry: dict, path: Path, state: dict, out: Signals) -> None:
         return
     state["open"].pop(item.get("id"), None)
     state["seen"][command] = state["seen"].get(command, 0) + 1
-    for m in REDIRECTED_SCRIPT.finditer(command):
-        _wrote_script(path, m.group(1), "shell", state["written"], out)
+    _shell_scripts(command, path, state["written"], out)
     text = str(item.get("aggregated_output") or "")
     shown = _last_step(command)
     if BUSY.search(text):
@@ -267,10 +282,13 @@ def from_transcript(path: Path, out: Signals) -> None:
                 calls[b.get("id", "")] = b
                 inp = b.get("input") or {}
                 if b.get("name") in ("Write", "Edit") and Path(str(inp.get("file_path", ""))).suffix in SCRIPT_SUFFIXES:
-                    _wrote_script(path, str(inp.get("file_path")), str(b.get("name")), written, out)
+                    content = inp.get("content") if b.get("name") == "Write" else None
+                    _wrote_script(path, str(inp.get("file_path")), str(b.get("name")), written, out,
+                                  len(str(content).splitlines()) if content else None)
                 if b.get("name") == "Bash":
                     cmd = str(inp.get("command", "")).strip()
                     seen_commands[cmd] = seen_commands.get(cmd, 0) + 1
+                    _shell_scripts(cmd, path, written, out)  # Claude Code agents write scripts through the shell too
             elif b.get("type") == "tool_result":
                 text = b.get("content")
                 if isinstance(text, list):
