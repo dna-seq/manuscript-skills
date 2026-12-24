@@ -381,7 +381,9 @@ that each completed or partial stage has a `findings.json` with a `findings` lis
 `manuscript-improve` it checks the adjudicated inventory (`manuscript-dashboard/findings*.json`), the
 corrected version (`manuscript-improve/revision*/proposed*`), the dashboard and its Word file; a missing one
 is acceptable only when manuscript-dashboard or manuscript-improve was finished `partial`, `blocked` or
-`not_run` with the reason.
+`not_run` with the reason. An edit is shown when the chat showed it (`runs.py shown`) or the rendered dashboard
+does; with the authors away and no dashboard, a run finished that way still validates, and its output lists the
+edits nobody has seen under `not_shown`, with the reason, for the summary to name.
 
 The deliverables the authors open go beside the manuscript through `runs.py handover RUN`: the newest
 dashboard as `<stem>.dashboard.html`, its Word version as `<stem>.review.docx` and the corrected version as

@@ -722,8 +722,21 @@ def stale_recheck(run: Path, data: dict[str, Any]) -> str | None:
             "read), or record why not: runs.py stage RUN --name recheck --status partial --reason ...")
 
 
-def problems(run: Path, data: dict[str, Any], final: bool = False) -> list[str]:
+def unrendered_reason(data: dict[str, Any]) -> str | None:
+    """Why the run has no dashboard to show its edits in: the reason of manuscript-dashboard or manuscript-improve
+    finished partial, blocked or not run, else None."""
+    for name in ('manuscript-dashboard', 'manuscript-improve'):
+        entry = data['skills'].get(name) or {}
+        if entry.get('status') in {'partial', 'blocked', 'not_run'} and entry.get('reason'):
+            return f"{name} was finished {entry['status']}: {entry['reason']}"
+    return None
+
+
+def problems(run: Path, data: dict[str, Any], final: bool = False, warnings: list[str] | None = None) -> list[str]:
+    """What keeps the run from validating. With `warnings`, an edit no chat and no dashboard showed is listed there,
+    not as a problem, when the run says why it has no dashboard (unrendered_reason)."""
     errors = []
+    unrendered = unrendered_reason(data) if final and warnings is not None else None
     packed = archived(run, data)
     if data.get('packed') and not packed:
         errors.append(f"Missing or unreadable evidence archive: {data['packed']['archive']}")
@@ -813,8 +826,9 @@ def problems(run: Path, data: dict[str, Any], final: bool = False) -> list[str]:
             if stored(path) != change['sha256']:
                 errors.append(f"Missing or changed before/after: {change['path']}")
             if final and not change['shown_in_chat'] and (change['path'], change['sha256']) not in in_dashboard:
-                errors.append(f"{name}: consequential change neither acknowledged as shown in chat nor shown in the "
-                              f"rendered dashboard: {change['section']}")
+                message = (f"{name}: consequential change neither acknowledged as shown in chat nor shown in the "
+                           f"rendered dashboard: {change['section']}")
+                (warnings if unrendered else errors).append(message)
     if final and 'manuscript-improve' in data['skills']:
         errors.extend(improvement_problems(run, data))
     return errors
@@ -1795,10 +1809,13 @@ def resume(run: Path) -> None:
 def validate(run: Path, final: bool = False) -> None:
     """Check evidence and final handover. Scientific correctness and actual chat delivery still need review."""
     data = read(run)
-    errors = problems(run, data, final)
+    warnings: list[str] = []
+    errors = problems(run, data, final, warnings)
     complete = all(s['status'] in {'completed', 'reused'} for s in data['skills'].values())
     report = {'valid': not errors, 'workflow_complete': complete and not errors, 'problems': errors,
               'index': str(run.resolve() / 'README.md')}
+    if warnings:  # no dashboard to show them in, and the run says why: they wait for the authors under that reason
+        report['not_shown'] = {'reason': unrendered_reason(data), 'changes': warnings}
     if final and (dashboard_only := shown_in_dashboard(run, data)):
         report['shown_in_dashboard'] = dashboard_only  # not in chat: the authors see these in the dashboard
     typer.echo(json.dumps(report, indent=2))

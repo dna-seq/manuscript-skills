@@ -289,6 +289,33 @@ def test_unshown_change_blocks_handover_and_source_edit_is_detected(manuscript: 
     assert runner.invoke(runs.app, ['validate', str(run), '--final']).exit_code == 0
 
 
+def test_a_run_whose_dashboard_could_not_render_ends_with_its_edits_listed_not_shown(manuscript: Path) -> None:
+    """RM19 R3: with the authors away and no dashboard, a run finished blocked with its reason still has an end
+    state: the edits nobody saw are listed under that reason, not counted as problems."""
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    after = manuscript.parent / 'after.txt'
+    after.write_text('Proposed paragraph.')
+    assert add(run, after, 'report', 'manuscript-prose-edit', '--name', 'report.md').exit_code == 0
+    write_findings(run)
+    manuscript.write_text(manuscript.read_text() + '\nAdded paragraph.\n')
+    assert runner.invoke(runs.app, ['change', str(run), '--skill', 'manuscript-prose-edit', '--section', 'Abstract',
+                                    '--reason', 'Clearer.', '--after', str(after)]).exit_code == 0
+    assert finish(run).exit_code == 0
+    assert runner.invoke(runs.app, ['validate', str(run), '--final']).exit_code == 1  # no reason given yet
+    note = manuscript.parent / 'blocked.md'
+    note.write_text('The renderer refused the inventory.')
+    assert add(run, note, 'report', 'manuscript-dashboard', '--name', 'stage-report.md').exit_code == 0
+    blocked = finish(run, 'manuscript-dashboard', 'blocked', '--reason', 'The renderer refused the inventory.')
+    assert blocked.exit_code == 0, blocked.output
+    result = runner.invoke(runs.app, ['validate', str(run), '--final'])
+    assert result.exit_code == 0, result.output
+    report = json.loads(result.output)
+    assert report['workflow_complete'] is False
+    assert report['not_shown']['reason'].startswith('manuscript-dashboard was finished blocked: The renderer')
+    assert len(report['not_shown']['changes']) == 1
+
+
 def test_an_edit_the_authors_were_away_for_passes_when_the_dashboard_shows_it(manuscript: Path) -> None:
     """An unattended run: no edit could be shown in chat, so the rendered dashboard, which shows each recorded edit
     as a diff, is where the authors see it; validate --final lists it instead of failing, and never attests it."""
