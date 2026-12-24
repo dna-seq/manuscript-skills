@@ -154,6 +154,11 @@ long references by section (their headings first, then the section it needs); an
 paths of the data and code a stage may check, so that no agent searches the filesystem for them (one such
 search stalled a run for ten minutes). When the coordinator finds it cannot start agents, the first progress
 update says so and that the run will cost several times more, and the run goes on.
+A stage agent runs on the session's model unless the project names another. When a model's safeguards stop an
+agent (a refusal or a flag on the paper's subject, not a usage limit), record it with `runs.py issue RUN --skill
+SKILL --kind model-refusal --message ...`, start the stage again at once on another model with the same brief,
+reusing the checks it registered, and run the rest of the run's agents on that model; name each stage's model in
+its stage report.
 
 **Keep the length in view.** The run records the manuscript's length when it starts and after each stage
 that edits (`runs.py finish`, and `stage --name revise`): the words of the running text up to the references,
