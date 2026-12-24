@@ -43,7 +43,7 @@ beside the manuscript). Open:
 
 ## RM19 — a long improve run's 46 defects (kron-fm/writer, 0.99.0)
 
-**State:** built in 0.101.0: R1 to R7, R13, R17, R22, R26, R28, R40, R42, R44, R45; on main for the next release: R24, R27, R29 (another work's items; units and a stray cell still open), R30, R31 (derived data; a host's identifier form still open), R32; the rest unattended (from 2026-12-24)
+**State:** built in 0.101.0: R1 to R7, R13, R17, R22, R26, R28, R40, R42, R44, R45. On main for 0.102.0: R8, R9, R10, R11, R14, R15, R16, R18, R20, R21 (apply --dry-run), R23, R24, R27, R29 (another work's items), R30, R31 (derived data), R32, R33, R34, R35, R36, R37, R41, R43 (the instruction), R46. Left, unattended: R12 (venue readings lost between runs), R19 (`runs.py renumber`), R25 (guard reads claim words with their grammar; `reviewed: not a claim change`), R38 and R39 (retro signals: attempts by design, stable ids, any plugin file as owner, coordinator steps' times), and the residuals: R6 (refuse an issue line holding a manuscript sentence), R16 (seat record written at start), R21 (a passage by line or sentence number, `revise.py --check`, the merge file in candidates' shape), R22 (the paper's exact text written into the result), R29 (units in headers and captions, a stray extra cell), R31 (a host's identifier forms), R43 (`sections.py split --from-run`) (from 2026-12-24)
 **Owner:** lead
 
 An eleven-hour improve run on a long Markdown paper, with every stage on a delegated agent and the panels on two
