@@ -114,3 +114,35 @@ def test_a_renaming_to_the_paragraphs_own_term_is_to_confirm_not_to_revert() -> 
     assert guard.exit_code(report) == 0
     lost = guard.compare(before, before.replace("120 GPU-hours on one node", "a day on one node"))
     assert lost["renamed"] == [] and guard.exit_code(lost) == 1
+
+
+MARKDOWN_WITH_MATHS = """# A model of growth
+
+## Results
+
+The model fits 92% of the series (95% CI 88% to 95%), and the residual is small.
+
+$$
+\\begin{aligned}
+y_t &= \\alpha + \\beta x_t \\\\
+\\epsilon_t &\\sim N(0, \\sigma^2)
+\\end{aligned}
+$$
+
+Growth slowed by 12% after the change, and 40% of the firms reported it.
+"""
+
+
+def test_markdown_with_a_latex_environment_in_its_maths_is_read_as_markdown(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+    assert not guard._is_latex(MARKDOWN_WITH_MATHS)
+    assert guard._is_latex("\\documentclass{article}\n\\begin{document}\n50% here\n\\end{document}\n")
+    assert guard._is_latex("\\section{Results}\nWe found 12\\% more, as in \\cite{smith}.\n")  # a LaTeX section file
+    before, after = tmp_path / "a.md", tmp_path / "b.md"
+    before.write_text(MARKDOWN_WITH_MATHS, encoding="utf-8")
+    after.write_text(MARKDOWN_WITH_MATHS.replace("small", "modest"), encoding="utf-8")
+    result = CliRunner().invoke(guard.app, [str(before), str(after)])
+    assert result.output.startswith("Read as Markdown.") and result.exit_code == 0, result.output
+    assert "40%" not in result.output and "12%" not in result.output  # no percentage reads as removed
+    forced = CliRunner().invoke(guard.app, [str(before), str(after), "--format", "latex"])
+    assert forced.output.startswith("Read as LaTeX.")

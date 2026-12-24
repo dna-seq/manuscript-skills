@@ -207,8 +207,25 @@ WATCHED: dict[str, re.Pattern[str]] = {
 }
 
 
+# The format a run was told to read (--format), else None: decided from the text.
+FORMAT: str | None = None
+LATEX_DOCUMENT = re.compile(r"\\documentclass|\\begin\{document\}")
+# Mathematics and code, where Markdown holds LaTeX commands too: $$\begin{aligned} ... $$, $x$, \[ ... \], `\cite`.
+MATH_OR_CODE = re.compile(r"\$\$.*?\$\$|\\\[.*?\\\]|(?<!\\)\$[^$\n]+\$|^```.*?^```|`[^`\n]+`",
+                          re.DOTALL | re.MULTILINE)
+MARKDOWN_HEADING = re.compile(r"^#{1,6}\s+\S", re.MULTILINE)
+
+
 def _is_latex(text: str) -> bool:
-    return bool(LATEX_SIGNS.search(text))
+    """LaTeX when told so, or when the text is a LaTeX document; Markdown with mathematics (an aligned environment
+    inside $$, a pandoc citation) stays Markdown: it has Markdown headings, or its LaTeX commands sit in maths or code."""
+    if FORMAT is not None:
+        return FORMAT == "latex"
+    if LATEX_DOCUMENT.search(text):
+        return True
+    if MARKDOWN_HEADING.search(text):
+        return False
+    return bool(LATEX_SIGNS.search(MATH_OR_CODE.sub(" ", text)))
 
 
 def _prose(text: str, latex: bool | None = None) -> str:
@@ -3238,7 +3255,14 @@ def main(
         "--summary", help="Check one manuscript: a sentence of the title, the Abstract or the Conclusions that claims "
         "more than the body sentences closest to it, or leaves out a scope, limit or null result the closest one "
         "states, fails")] = False,
+    text_format: Annotated[str, typer.Option(
+        "--format", help="auto (the default: LaTeX for a LaTeX document, else Markdown with its maths), markdown or "
+        "latex. The report's first line says which was read")] = "auto",
 ) -> None:
+    global FORMAT
+    if text_format not in ("auto", "markdown", "latex"):
+        raise typer.BadParameter("--format is auto, markdown or latex.")
+    FORMAT = None if text_format == "auto" else text_format
     if summary:
         if (after is not None or against or revision or only or moved_to or moved_from or relocated or relocated_in
                 or authorised):
@@ -3277,7 +3301,8 @@ def main(
                          authorised=requests, relocated_in=scope, only=only)
     except ValueError as exc:
         raise typer.BadParameter(str(exc)) from exc
-    markdown = to_markdown(report)
+    report["format"] = "latex" if _is_latex(before_text) or _is_latex(after_text) else "markdown"
+    markdown = f"Read as {'LaTeX' if report['format'] == 'latex' else 'Markdown'}.\n\n" + to_markdown(report)
     if json_out:
         json_out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     if md_out:
