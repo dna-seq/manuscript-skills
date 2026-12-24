@@ -1723,6 +1723,31 @@ def shown(run: Path, skill: Annotated[str, typer.Option('--skill')],
 
 @app.command()
 @serialized
+def amend(run: Path, skill: Annotated[str, typer.Option('--skill')], number: Annotated[int, typer.Option('--number')],
+          reason: Annotated[str, typer.Option('--reason', help="The corrected reason")] = '',
+          comment: Annotated[str | None, typer.Option(help="The corrected question for the authors ('' removes it)")] = None,
+          why: Annotated[str, typer.Option('--why', help="What was wrong in the first wording")] = '') -> None:
+    """Correct a recorded change's reason or question, the text edit left as it is: a count off by one, a wrong
+    finding named. The change file keeps the first wording (its hash is the record's); each amendment is listed under
+    the record's `amended` with when and why, and the dashboard and the workbook show the newest wording."""
+    if not reason.strip() and comment is None:
+        raise typer.BadParameter('Give the corrected --reason, --comment, or both.')
+    if not why.strip():
+        raise typer.BadParameter('Say what was wrong in the first wording (--why).')
+    data = read(run)
+    changes = ensure_skill(data, skill)['changes']
+    if not 1 <= number <= len(changes):
+        raise typer.BadParameter(f'No change {number} in {skill}; it has {len(changes)}.')
+    change_record = changes[number - 1]
+    change_record.setdefault('amended', []).append({
+        'at': now(), 'why': why.strip(), **({'reason': reason.strip()} if reason.strip() else {}),
+        **({'comment': comment.strip()} if comment is not None else {})})
+    save(run, data)
+    typer.echo(json.dumps({'skill': skill, 'number': number, 'amendments': change_record['amended']}, indent=2))
+
+
+@app.command()
+@serialized
 def finish(run: Path, skill: Annotated[str, typer.Option('--skill')],
            status: Annotated[str, typer.Option('--status')], reason: str = '', routine_only_reason: str = '',
            review_mode: str | None = None) -> None:

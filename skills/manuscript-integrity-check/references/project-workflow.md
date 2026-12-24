@@ -349,7 +349,9 @@ Show exact consequential before/after text, the section and a reason promptly in
 additions and deletions. Save it as well with `runs.py change RUN --skill SKILL --section SECTION
 --reason REASON --before BEFORE_FILE --after AFTER_FILE --shown-in-chat`. The reason is one to three
 sentences, what was wrong and why the new wording fixes it, its first a short title: the dashboard shows the
-first as the edit's summary and the whole as its reasoning. Omit `--before` for an addition,
+first as the edit's summary and the whole as its reasoning. A reason or question recorded wrong (a count off by
+one) is corrected with `runs.py amend RUN --skill SKILL --number N --reason ... --why ...`, never by rewriting the
+record: the first wording stays in it, and the dashboard shows the newest. Omit `--before` for an addition,
 `--after` for a deletion. Before and after are clean text (a manuscript that keeps revision marks without
 them, as `rev_marks.py strip` writes it): collect replays the records on clean copies. An edit to another
 input than the manuscript names it with `--document FILE` (a supplement's file name as the run took it in),

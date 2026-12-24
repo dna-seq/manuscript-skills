@@ -966,7 +966,13 @@ def recorded_changes(run: Path, data: dict, out_dir: Path, current: str, start: 
             trim = (lambda text: text) if change.get("exact") else (lambda text: text.strip("\n"))
             before = None if before.strip() == "(No previous block.)" else trim(before)
             after = None if after.strip() == "(Block removed.)" else trim(after)
-            # The recorded reason is the edit's reasoning; its first sentence is the summary.
+            # The recorded reason is the edit's reasoning; its first sentence is the summary. An amendment
+            # (runs.py amend) gives the newest wording; the file, and so the evidence, keep the first.
+            recorded, shown = reason, reason
+            for amendment in change.get("amended") or []:
+                shown = amendment.get("reason", shown)
+                comment = amendment.get("comment", comment)
+            reason = shown
             first = re.match(r"(.+?[.!?])(?:\s|$)", reason.strip())
             summary = first.group(1) if first else reason.strip()
             order.append((change.get("recorded_at") or "", len(out)))
@@ -974,7 +980,7 @@ def recorded_changes(run: Path, data: dict, out_dir: Path, current: str, start: 
                         "summary": summary, "why": reason.strip() if reason.strip() != summary else "", "comment": (comment or "").strip(),
                         "finding_ids": [str(i) for i in change.get("finding_ids") or []], "before": before, "after": after,
                         "document": document_of(change, section, before, after, documents, main_name, registered),
-                        "evidence": [{"path": relative(path, out_dir), "quote": reason.strip() or (after or before)[:200]}]})
+                        "evidence": [{"path": relative(path, out_dir), "quote": recorded.strip() or (after or before)[:200]}]})
     # By time only when every record has one; a run recorded before changes carried a time replays skill by skill.
     if all(time for time, _ in order):
         order.sort(key=lambda item: item[0])

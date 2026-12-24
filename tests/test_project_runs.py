@@ -915,3 +915,22 @@ def test_a_check_that_exits_1_to_list_what_it_found_is_recorded_as_listed_not_fa
     assert [bool(c.get('listed')) for c in commands] == [True, False, True]
     issues = runs.read(run)['skills']['manuscript-integrity-check']['issues']
     assert sum(i['kind'] == 'command_failure' for i in issues) == 1
+
+
+def test_a_recorded_change_s_reason_is_amended_and_the_first_wording_kept(manuscript: Path) -> None:
+    """RM19 R14: three change records carried a reader count off by one, and nothing could correct them."""
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    after = manuscript.parent / 'after.txt'
+    after.write_text('Proposed paragraph.')
+    assert runner.invoke(runs.app, ['change', str(run), '--skill', 'manuscript-story', '--section', 'Abstract',
+                                    '--reason', 'Three readers stopped here.', '--after', str(after)]).exit_code == 0
+    assert runner.invoke(runs.app, ['amend', str(run), '--skill', 'manuscript-story', '--number', '1',
+                                    '--reason', 'Two readers stopped here.']).exit_code != 0  # no --why
+    result = runner.invoke(runs.app, ['amend', str(run), '--skill', 'manuscript-story', '--number', '1',
+                                      '--reason', 'Two readers stopped here.', '--why', 'The count was off by one.'])
+    assert result.exit_code == 0, result.output
+    record = runs.read(run)['skills']['manuscript-story']['changes'][0]
+    assert record['amended'][0]['reason'] == 'Two readers stopped here.' and record['amended'][0]['why']
+    assert 'Reason: Three readers stopped here.' in (run / record['path']).read_text()  # the file keeps the first
+    assert not any('manuscript-story' in p and 'amended' in p for p in runs.problems(run, runs.read(run)))

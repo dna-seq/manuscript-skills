@@ -82,3 +82,23 @@ def test_r7_merge_candidates_sit_beside_their_inventory_and_are_never_written_ov
     again = runner.invoke(collect.app, [str(run), "--output", str(out / "findings.2.json")])
     assert again.exit_code == 1 and "merge-candidates.2.json exists" in again.output
     assert not (out / "findings.2.json").exists()
+
+
+def test_r14_the_dashboard_shows_an_amended_reason_and_keeps_the_first_as_evidence(tmp_path: Path) -> None:
+    run = two_stage_run(tmp_path)
+    data = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    changes = run / "manuscript-integrity-check" / "changes"
+    changes.mkdir()
+    (changes / "0001.md").write_text("# Results\n\nReason: Three readers stopped here.\n\n## Before\n\nThe score rose by "
+                                     "0.42.\n\n## After\n\nThe score rose by 0.42 points.\n", encoding="utf-8")
+    data["skills"]["manuscript-integrity-check"]["changes"] = [{
+        "section": "Results", "path": "manuscript-integrity-check/changes/0001.md", "sha256": "0" * 64,
+        "shown_in_chat": False, "recorded_at": "2026-12-24T01:00:00+00:00",
+        "amended": [{"at": "2026-12-24T02:00:00+00:00", "why": "Off by one.", "reason": "Two readers stopped here."}]}]
+    (run / "run.json").write_text(json.dumps(data), encoding="utf-8")
+    out = run / "manuscript-dashboard" / "findings.draft.json"
+    result = runner.invoke(collect.app, [str(run), "--output", str(out)])
+    assert result.exit_code == 0, result.output
+    (change,) = json.loads(out.read_text(encoding="utf-8"))["changes"]
+    assert change["summary"] == "Two readers stopped here."
+    assert change["evidence"][0]["quote"] == "Three readers stopped here."
