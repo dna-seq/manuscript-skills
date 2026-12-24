@@ -952,3 +952,19 @@ def test_a_recorded_change_s_reason_is_amended_and_the_first_wording_kept(manusc
     assert record['amended'][0]['reason'] == 'Two readers stopped here.' and record['amended'][0]['why']
     assert 'Reason: Three readers stopped here.' in (run / record['path']).read_text()  # the file keeps the first
     assert not any('manuscript-story' in p and 'amended' in p for p in runs.problems(run, runs.read(run)))
+
+
+def test_an_edit_may_name_its_passage_by_line(manuscript: Path) -> None:
+    """RM19 R21 (rest): a passage copied by hand into a long edit list missed by a character; its line number cannot."""
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    edits = manuscript.parent / 'edits.json'
+    edits.write_text(json.dumps([{'lines': '5', 'after': 'Analysis on the local machine.', 'reason': 'Clearer.'}]))
+    result = runner.invoke(runs.app, ['apply', str(run), '--skill', 'manuscript-prose-edit', '--edits', str(edits),
+                                      '--by', 'claude'])
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert 'Analysis on the local machine.' in manuscript.read_text()
+    edits.write_text(json.dumps([{'lines': '40-41', 'after': 'x', 'reason': 'r'}]))
+    refused = runner.invoke(runs.app, ['apply', str(run), '--skill', 'manuscript-prose-edit', '--edits', str(edits),
+                                       '--by', 'claude'])
+    assert refused.exit_code != 0 and 'not a line or range' in ' '.join(refused.output.split())

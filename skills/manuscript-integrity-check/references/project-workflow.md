@@ -231,7 +231,9 @@ same five steps before `finish`:
    it finds each in the clean text, written on one line or wrapped as the file wraps it, since a before-text that
    occurs once across the file's line breaks is placed there and listed under `across_line_breaks`, so no script of
    your own is needed to match it; it marks it when the manuscript keeps revision marks, writes the record and
-   refuses the whole list, changing nothing, when one edit cannot be placed), or with `runs.py change` for an
+   refuses the whole list, changing nothing, when one edit cannot be placed; `--dry-run` reports every edit it
+   would refuse at once, and an edit may give `lines: "12-14"`, the file's lines with its marks left out, in place
+   of copying its before-text), or with `runs.py change` for an
    edit made another way: one record per consequential edit, shown in the
    chat; routine edits may share one record per paragraph or section, whose before and after are the whole
    paragraph or section and whose reason names the kind of fix. Never attest `--shown-in-chat` for a change

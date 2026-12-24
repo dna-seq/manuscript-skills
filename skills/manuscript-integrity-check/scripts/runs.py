@@ -1306,7 +1306,8 @@ def length_line(data: dict[str, Any], lengths: dict[str, int]) -> str:
 def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
                 edits: Annotated[Path, typer.Option(exists=True, dir_okay=False, help=(
                     "EDITS.json: a list of {before, after, reason, section?, comment?, segment?, finding_ids?}, clean "
-                    "text, in the order to apply them"))],
+                    "text, in the order to apply them; `lines` (\"12\" or \"12-14\", in the file with its marks left "
+                    "out) may stand in for before"))],
                 by: Annotated[str, typer.Option(help="Who wrote this pass, as the marks sign it: the agent's name "
                                                      "(claude), NAME or NAME:YYYY-MM-DD")],
                 document: Annotated[str | None, typer.Option(
@@ -1349,6 +1350,12 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
         items = json.loads(edits.read_text(encoding='utf-8'))
     except json.JSONDecodeError as exc:
         raise typer.BadParameter(f"{edits.name} is not valid JSON ({exc})") from exc
+    if isinstance(items, list):
+        try:
+            items = by_lines(items, rev_marks().strip_marks(target.read_text(encoding='utf-8'),
+                                                            rev_marks().syntax_for(target)))
+        except ValueError as exc:
+            raise typer.BadParameter(f"{edits.name}: {exc}") from exc
     if not isinstance(items, list) or not items or not all(
             isinstance(i, dict) and isinstance(i.get('before'), str) and i['before'] and isinstance(i.get('after'), str)
             and isinstance(i.get('reason'), str) and i['reason'].strip() for i in items):
@@ -1397,6 +1404,29 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
     typer.echo(json.dumps({'file': target.as_posix(), 'applied': len(items), 'across_line_breaks': spread,
                            'segments_bumped': list(done.bumped),
                            'segments_opened': list(done.opened), 'segments_removed': list(done.removed), 'records': [r.as_posix() for r in records]}, indent=2))
+
+
+LINES = re.compile(r"^\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*$")
+
+
+def by_lines(items: list, clean: str) -> list:
+    """Edits that name their passage by line (`lines`: "12" or "12-14", counted from 1 in the file with its revision
+    marks left out) in place of a before-text get those lines' text as their before; an edit that gives both is
+    refused, as is a line the file does not have."""
+    lines = clean.split('\n')
+    out = []
+    for n, item in enumerate(items, 1):
+        if not isinstance(item, dict) or item.get('lines') in (None, ''):
+            out.append(item)
+            continue
+        if item.get('before'):
+            raise ValueError(f"edit {n} gives both lines and a before-text; give one")
+        m = LINES.match(str(item['lines']))
+        first, last = (int(m[1]), int(m[2] or m[1])) if m else (0, 0)
+        if not m or first < 1 or last < first or last > len(lines):
+            raise ValueError(f"edit {n}: lines {item['lines']!r} is not a line or range of lines 1 to {len(lines)}")
+        out.append({k: v for k, v in item.items() if k != 'lines'} | {'before': '\n'.join(lines[first - 1:last])})
+    return out
 
 
 BLOCK_START = re.compile(r"^\s*(?:#|\||[-*+] |\d+[.)] |```)")
