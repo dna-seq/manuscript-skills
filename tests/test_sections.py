@@ -48,3 +48,42 @@ def test_latex_parts_get_comment_boundaries(tmp_path: Path) -> None:
     assert runner.invoke(sections.app, ["join", str(a), "--out", str(joined)]).exit_code == 0
     assert joined.read_text(encoding="utf-8").startswith("% @file a.tex\n\\section{A}")
     assert json.loads(runner.invoke(sections.app, ["split", str(joined)]).output)["changed"] == []
+
+
+def test_a_run_on_an_assembled_manuscript_carries_its_recorded_edits_into_the_section_files(tmp_path: Path) -> None:
+    """RM19 R43 (rest): a project whose own script assembles the paper ran on the assembled file, and the run's edits
+    had to be carried back into the section files by hand."""
+    intro, results = tmp_path / "intro.md", tmp_path / "results.md"
+    intro.write_text("# Introduction\n\nWe study mice. It is very important.\n", encoding="utf-8")
+    results.write_text("# Results\n\nThe effect was large. The effect was large.\n\nTable 2 shows sites.\n",
+                       encoding="utf-8")
+    run = tmp_path / "run"
+    changes = run / "manuscript-prose-edit" / "changes"
+    changes.mkdir(parents=True)
+    records = [("Introduction", " It is very important.", ""),          # carried (a deletion)
+               ("Results", "The effect was large.", "The effect was 2.1-fold."),  # in two places: left
+               ("Results", None, "A new paragraph."),                    # an addition: left
+               ("Results", "Table 2 shows sites.", "Table 1 shows sites."),  # carried
+               ("Results", "Table 9 shows sites.", "Table 1 shows sites.")]  # its after-text stands already
+    entries = []
+    for n, (section, before, after) in enumerate(records, 1):
+        path = changes / f"{n:04d}.md"
+        path.write_text(f"# {section}\n\nReason: r.\n\n## Before\n\n"
+                        + (before if before is not None else "(No previous block.)\n") + "\n\n## After\n\n"
+                        + (after if after is not None and after != "" else ("" if after == "" else "(Block removed.)\n")),
+                        encoding="utf-8")
+        entries.append({"section": section, "path": path.relative_to(run).as_posix(), "exact": True,
+                        "recorded_at": f"2026-12-24T10:0{n}:00+00:00"})
+    (run / "run.json").write_text(json.dumps({"inputs": [], "skills": {"manuscript-prose-edit": {"changes": entries}}}),
+                                  encoding="utf-8")
+    checked = runner.invoke(sections.app, ["carry", str(run), str(intro), str(results), "--check"])
+    assert checked.exit_code == 1 and json.loads(checked.output)["written"] is False
+    assert "important" in intro.read_text(encoding="utf-8")
+    result = runner.invoke(sections.app, ["carry", str(run), str(intro), str(results)])
+    report = json.loads(result.output)
+    assert [c["id"] for c in report["carried"]] == ["prose-edit.C1", "prose-edit.C4"]
+    assert [a["id"] for a in report["already"]] == ["prose-edit.C5"]
+    assert {l["id"]: l["why"].split(":")[0] for l in report["left"]} == {
+        "prose-edit.C2": "its before-text is in 2 places (results.md)", "prose-edit.C3": "an addition"}
+    assert intro.read_text(encoding="utf-8") == "# Introduction\n\nWe study mice.\n"
+    assert "Table 1 shows sites." in results.read_text(encoding="utf-8")
