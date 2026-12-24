@@ -419,6 +419,10 @@ class RecheckProblem(Record):
     section: str = ""
     quote: Text
     problem: Text
+    # A second re-check keeps the first's unsolved new problems apart from its own; a quote the rebuilt version no
+    # longer holds is not the text's.
+    found_by: Literal["", "first re-check", "second re-check"] = ""
+    quote_stands: bool = True
 
 
 class Recheck(Record):
@@ -1688,7 +1692,9 @@ def render(source: Path, output_dir: Path, revision: Path | None = None) -> dict
             recheck = checked.model_dump(mode="json") | {"current": checked.proposed_sha256 == corrected["proposed_sha256"]}
             summary["recheck"] = {"verdicts": {v: sum(c.verdict == v for c in checked.concerns)
                                                for v in ("fully", "partly", "not", "worse", "unchecked")},
-                                  "introduced": sum(p.origin == "introduced" for p in checked.new_problems),
+                                  "introduced": sum(p.origin == "introduced" and p.found_by != "first re-check"
+                                                    for p in checked.new_problems),
+                                  "carried_from_first": sum(p.found_by == "first re-check" for p in checked.new_problems),
                                   "missed": sum(p.origin == "missed" for p in checked.new_problems),
                                   "current": recheck["current"]}
         if claims:

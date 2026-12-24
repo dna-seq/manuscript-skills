@@ -228,6 +228,30 @@ def test_a_fix_that_makes_things_worse_in_the_second_re_check_ends_the_re_checks
     assert done.exit_code == 3 and "there is no third" in done.output
     kept = json.loads((run / "recheck.2.json").read_text(encoding="utf-8"))["new_problems"]
     assert [p["problem"] for p in kept] == ["Contributes is vague."]  # not solved, so it stays
+    # RM19 R17: it is the first re-check's, and its quote is gone from the rebuilt text, so it is not shown as the text's.
+    assert (kept[0]["found_by"], kept[0]["quote_stands"]) == ("first re-check", False)
+    viz.Recheck.model_validate(json.loads((run / "recheck.2.json").read_text(encoding="utf-8")))
+
+
+def test_a_second_re_check_leaves_out_problems_the_first_never_judged_unless_asked(run: Path) -> None:
+    """RM19 R17: findings the inventory gained after the first re-check (the outside reader's on the run's passages)
+    were given to the second reader, who was meant to read only what the fixes changed."""
+    first_pass(run)
+    data = json.loads((run / "findings.2.json").read_text(encoding="utf-8"))
+    data["findings"].append(finding("IM-1", "Methods", "We enrolled 412 participants at two sites."))
+    (run / "findings.3.json").write_text(json.dumps(data), encoding="utf-8")
+    common = ["prepare", "--inventory", str(run / "findings.3.json"), "--revision", str(run / "revision.2"),
+              "--original", str(run / "original.md"), "--since", str(run / "recheck.json"), "--previous",
+              str(run / "revision")]
+    narrow = runner.invoke(recheck.app, [*common, "--into", str(run / "recheck.2")])
+    assert narrow.exit_code == 0, narrow.output
+    out = json.loads(narrow.output)
+    assert out["sources"] == {"judged_worse": 1, "passage_changed": 0, "introduced_by_first": 1, "never_judged": 0,
+                              "never_judged_left_out": 1}
+    assert "IM-1" not in [c["id"] for c in json.loads((run / "recheck.2/concerns.json").read_text(encoding="utf-8"))]
+    wide = runner.invoke(recheck.app, [*common, "--into", str(run / "recheck.2b"), "--include-unjudged"])
+    assert "IM-1" in [c["id"] for c in json.loads((run / "recheck.2b/concerns.json").read_text(encoding="utf-8"))]
+    assert json.loads(wide.output)["sources"]["never_judged"] == 1
 
 
 # --- runs.py: the gate and the handover -------------------------------------------------------------------------

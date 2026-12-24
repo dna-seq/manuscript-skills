@@ -269,6 +269,8 @@ def prepare(
         "The first re-check's result (recheck.json): prepare the second, narrow re-check of the fixes made after it"))] = None,
     previous: Annotated[Optional[Path], typer.Option(exists=True, file_okay=False, help=(
         "With --since: the revise.py folder the first re-check read"))] = None,
+    include_unjudged: Annotated[bool, typer.Option("--include-unjudged", help=(
+        "With --since: also give the second re-check the problems the first never judged"))] = False,
 ) -> None:
     """Write the re-check agent's folder: both texts, the content changes, the confirmed problems and its brief. With
     --since, the second re-check's folder: the version the first re-check read and the rebuilt one, what the fixes
@@ -280,7 +282,7 @@ def prepare(
                                  "folder it read.")
     data = json.loads(inventory.read_text(encoding="utf-8"))
     proposed, proposed_sup = corrected_file(revision), supplement_file(revision)
-    first = None
+    first, sources = None, None
     if since is not None and previous is not None:
         first = json.loads(since.read_text(encoding="utf-8"))
         if first.get("round", 1) >= 2:
@@ -291,7 +293,7 @@ def prepare(
                                      "first re-check read.")
         new_text = proposed.read_text(encoding="utf-8") + (
             "\n\n" + proposed_sup.read_text(encoding="utf-8") if proposed_sup else "")
-        concerns = again(concerns_of(data), first, new_text)
+        concerns, sources = again(concerns_of(data), first, new_text, include_unjudged)
     else:
         before, before_sup = original, supplement_original
         concerns = concerns_of(data)
@@ -327,28 +329,39 @@ def prepare(
     (into / "brief.md").write_text(brief, encoding="utf-8")
     typer.echo(json.dumps({"folder": str(into.resolve()), "round": 2 if first else 1, "concerns": len(concerns),
                            "changes": len(changes), "supplement": supplement,
-                           "brief": str((into / "brief.md").resolve())}, indent=2))
+                           "brief": str((into / "brief.md").resolve()), **({"sources": sources} if sources else {})},
+                          indent=2))
 
 
-def again(concerns: list[dict], first: dict, new_text: str) -> list[dict]:
+def again(concerns: list[dict], first: dict, new_text: str, unjudged: bool = False) -> tuple[list[dict], dict]:
     """The problems a second re-check judges: each the first found made worse, each it judged (not unchecked) whose
-    quoted passage the fixes changed, each it did not judge, and each new problem it found introduced (as `new-N`).
-    The rest keep the first re-check's verdict, whose quote still stands in the rebuilt version."""
+    quoted passage the fixes changed, and each new problem it found introduced (as `new-N`); with `unjudged`, also
+    each problem the first never judged (one the inventory gained after it, such as the outside reader's on the run's
+    passages). The rest keep the first re-check's verdict, whose quote still stands in the rebuilt version. Returns
+    the problems and how many came from each source."""
     verdicts = {c["id"]: c for c in first.get("concerns", [])}
     text = folded(new_text)
     out = []
+    counts = {"judged_worse": 0, "passage_changed": 0, "introduced_by_first": 0, "never_judged": 0,
+              "never_judged_left_out": 0}
     for concern in concerns:
         seen = verdicts.get(concern["id"])
         if seen is None:
-            out.append(concern)
+            if unjudged:
+                out.append(concern)
+                counts["never_judged"] += 1
+            else:
+                counts["never_judged_left_out"] += 1
         elif seen["verdict"] == "worse" or (seen["verdict"] != "unchecked" and seen.get("quote")
                                             and folded(seen["quote"]) not in text):
             out.append(concern | {"earlier_verdict": seen["verdict"], "earlier_quote": seen.get("quote", "")})
+            counts["judged_worse" if seen["verdict"] == "worse" else "passage_changed"] += 1
     for n, problem in enumerate(first.get("new_problems", []), 1):
         if problem.get("origin") == "introduced":
             out.append({"id": f"new-{n}", "section": problem.get("section", ""), "quote": problem.get("quote"),
                         "problem": problem.get("problem", ""), "settled_by": "", "raised_by": ["re-check"]})
-    return out
+            counts["introduced_by_first"] += 1
+    return out, counts
 
 
 LINE_WORDS = re.compile(r"\(?\b(?:on )?lines? \d+(?:\s*(?:and|to|[-–])\s*\d+)?\)?", re.IGNORECASE)
@@ -492,7 +505,7 @@ def check(
               "numbers": {k: compared[k] for k in CHECKS if k in compared}}
     if (folder / "since.json").is_file():
         result = merged(result, json.loads((folder / "since.json").read_text(encoding="utf-8")),
-                        {a.id: a.verdict for a in answer.concerns})
+                        {a.id: a.verdict for a in answer.concerns}, corrected)
     table: list[dict] = []
     if inventory:
         changes = json.loads(inventory.read_text(encoding="utf-8")).get("changes") or []
@@ -582,15 +595,23 @@ def introduced_by(items: list[tuple[str, str]], changes: list[dict]) -> tuple[li
 QUOTED = re.compile(r"\"([^\"]{12,})\"")
 
 
-def merged(result: dict, first: dict, verdicts: dict[str, str]) -> dict:
+def merged(result: dict, first: dict, verdicts: dict[str, str], corrected: str = "") -> dict:
     """The second re-check as the dashboard shows it: its verdicts where it judged again, the first re-check's
-    elsewhere (`carried_over`), the first's new problems that the fixes did not solve, and its own."""
+    elsewhere (`carried_over`), the first's new problems that the fixes did not solve, and its own. Each new problem
+    says which re-check found it (`found_by`); one of the first's whose quote the rebuilt version no longer holds is
+    kept without its quote (`quote_stands: false`), never shown as the text's."""
     judged = {c["id"] for c in result["concerns"]}
     carried = [c for c in first.get("concerns", []) if c["id"] not in judged]
-    kept = [p for n, p in enumerate(first.get("new_problems", []), 1)
-            if p.get("origin") != "introduced" or verdicts.get(f"new-{n}") != "fully"]
+    text = folded(corrected)
+    kept = []
+    for n, p in enumerate(first.get("new_problems", []), 1):
+        if p.get("origin") == "introduced" and verdicts.get(f"new-{n}") == "fully":
+            continue
+        stands = not corrected or folded(p.get("quote") or "") in text
+        kept.append(p | {"found_by": "first re-check", "quote_stands": stands})
+    own = [p | {"found_by": "second re-check"} for p in result["new_problems"]]
     return result | {"round": 2, "since_sha256": first["proposed_sha256"], "carried_over": [c["id"] for c in carried],
-                     "concerns": result["concerns"] + carried, "new_problems": kept + result["new_problems"]}
+                     "concerns": result["concerns"] + carried, "new_problems": kept + own}
 
 
 if __name__ == "__main__":
