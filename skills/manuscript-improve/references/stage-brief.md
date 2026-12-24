@@ -105,7 +105,8 @@ before the choice, the paper's stage of work}
   [manuscript-revision-marks](../../manuscript-revision-marks/SKILL.md) says, records it and refuses the whole
   list, changing nothing, when one edit cannot be placed: lengthen a before-text that occurs twice, split an
   edit at a mark it would swallow. An edit a finding asked for may name the segment it opens (`"segment":
-  "IC3"`, an id the project's ledger accepts). Write no edit script of your own.
+  "IC3"`, an id the project's ledger accepts). Write no edit script of your own: `runs.py apply ... --dry-run`
+  places every edit of a list and reports all it would refuse at once, writing nothing.
 - After the pass: the claim guard and the smell check on before and after, as your skill says, and the
   comparison the re-check runs later, on the stage's clean copies before and after your edits:
   `uv run --script {PLUGIN}/manuscript-improve/scripts/recheck.py numbers --original BEFORE --proposed AFTER --json

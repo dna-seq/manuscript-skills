@@ -1311,8 +1311,12 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
                                                      "(claude), NAME or NAME:YYYY-MM-DD")],
                 document: Annotated[str | None, typer.Option(
                     help="The input the edits change when it is not the manuscript: a supplement's file name, or its "
-                         "path as the project lists it")] = None) -> None:
+                         "path as the project lists it")] = None,
+                dry_run: Annotated[bool, typer.Option('--dry-run', help="Place every edit and report all that would "
+                                                      "be refused, writing and recording nothing")] = False) -> None:
     """Apply a stage's edits to the working copy and record each with its change record, in one step, all or none.
+    With --dry-run, each edit is placed on its own and then the list as a whole, and every refusal is reported at
+    once, so a long list is corrected in one pass instead of one refusal at a time.
 
     Each edit is a clean before-text, found once in the clean text however the revision marks sit around it (else
     once word for word across its line breaks, reported under `across_line_breaks`), and its
@@ -1356,6 +1360,25 @@ def apply_edits(run: Path, skill: Annotated[str, typer.Option('--skill')],
         entry = marks.parse_entry(by, datetime.now().astimezone().date())
     except ValueError as exc:
         raise typer.BadParameter(f"--by: {exc}") from exc
+    if dry_run:
+        text, syntax = target.read_text(encoding='utf-8'), marks.syntax_for(target)
+        refused = []
+        for n, i in enumerate(items, 1):
+            try:
+                marks.apply_edits(text, [marks.Edit(i['before'], i['after'], i.get('segment'))], entry, syntax)
+            except (marks.EditRefused, marks.MarkErrors) as exc:
+                refused.append({'edit': n, 'before': i['before'][:80], 'why': str(exc)})
+        whole = 'applies'
+        if not refused:
+            try:
+                marks.apply_edits(text, [marks.Edit(i['before'], i['after'], i.get('segment')) for i in items], entry,
+                                  syntax)
+            except (marks.EditRefused, marks.MarkErrors) as exc:
+                whole = str(exc)  # each edit places alone, but they collide: an overlap or one edit undoing another
+        typer.echo(json.dumps({'file': target.as_posix(), 'edits': len(items), 'refused': refused,
+                               'whole_list': whole if not refused else 'not tried: correct the refused edits first',
+                               'note': 'nothing was applied or recorded'}, indent=2, ensure_ascii=False))
+        raise typer.Exit(1 if refused or whole != 'applies' else 0)
     try:
         done = marks.apply_edits(target.read_text(encoding='utf-8'),
                                  [marks.Edit(i['before'], i['after'], i.get('segment')) for i in items], entry,

@@ -165,6 +165,27 @@ def test_runs_apply_makes_and_records_an_edit_that_empties_a_segment(tmp_path: P
     assert "The counter" not in paper.read_text(encoding="utf-8")
 
 
+def test_apply_dry_run_reports_every_refused_edit_at_once_and_writes_nothing(tmp_path: Path, monkeypatch):
+    """RM19 R21: a long edit list was refused one miss at a time, so agents wrote builders to check it first."""
+    paper, run = _run(tmp_path, monkeypatch, INLINE, "manuscript-prose-edit")
+    before = paper.read_text(encoding="utf-8")
+    edits = _write(tmp_path / "edits.json", json.dumps([
+        {"before": "The counter runs on the CPU.", "after": "The counter runs on a CPU.", "reason": "Article."},
+        {"before": "A sentence the paper lacks.", "after": "x", "reason": "Missing."},
+        {"before": "Another sentence it lacks.", "after": "y", "reason": "Missing too."}]))
+    result = runner.invoke(runs.app, ["apply", str(run), "--skill", "manuscript-prose-edit", "--edits", str(edits),
+                                      "--by", "claude", "--dry-run"])
+    assert result.exit_code == 1
+    report = json.loads(result.output)
+    assert [r["edit"] for r in report["refused"]] == [2, 3]
+    assert paper.read_text(encoding="utf-8") == before
+    assert not runs.read(run)["skills"].get("manuscript-prose-edit", {}).get("changes")
+    good = _write(tmp_path / "good.json", json.dumps([json.loads(edits.read_text())[0]]))
+    ok = runner.invoke(runs.app, ["apply", str(run), "--skill", "manuscript-prose-edit", "--edits", str(good),
+                                  "--by", "claude", "--dry-run"])
+    assert ok.exit_code == 0 and json.loads(ok.output)["whole_list"] == "applies"
+
+
 # 4. The skeptic's answers never write over a claims file the run registered.
 
 def test_skeptic_apply_writes_the_next_attempt_beside_a_registered_claims_file(tmp_path: Path):
