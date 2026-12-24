@@ -252,3 +252,48 @@ def test_a_recorded_edit_is_put_down_to_the_stage_named_in_its_id() -> None:
                                           ("reader: introduced", "checked again by a fresh reader")], changes)
     assert [f["stage"] for f in found] == ["story", "improve"]
     assert {row["stage"] for row in table} == {"story", "improve"}
+
+
+def _merge_after_recheck(run: Path, sources: list[dict]) -> Path:
+    """The adjudication merges PR-2 into PR-1 after the re-check judged both; the corrected version is rebuilt."""
+    inventory = _inventory()
+    inventory["findings"] = [f for f in inventory["findings"] if f["id"] != "PR-2"]
+    inventory["findings"][0]["sources"] = sources
+    (run / "findings.json").write_text(json.dumps(inventory), encoding="utf-8")
+    result = CliRunner().invoke(revise.app, [str(run / "original.md"), str(run / "working.md"), str(run / "findings.json"),
+                                             "--output-dir", str(run / "revision.2")])
+    assert result.exit_code == 0, result.output
+    return run / "revision.2"
+
+
+def test_a_problem_merged_after_the_recheck_takes_the_worse_verdict_into_its_record(run: Path) -> None:
+    answer = _answer(run, concerns=[{"id": "PR-1", "verdict": "fully", "quote": FIXED, "why": "Fixed."},
+                                    {"id": "PR-2", "verdict": "not", "quote": "We enrolled 412 participants at two sites.",
+                                     "why": "The sites are still not named."}])
+    assert _check(run, answer).exit_code == 0
+    revision = _merge_after_recheck(run, [{"skill": "manuscript-peer-review", "id": "PR-2"}])
+    summary = viz.render(run / "findings.json", run / "dashboard", revision=revision)
+    assert summary["recheck"]["verdicts"]["not"] == 1 and summary["recheck"]["verdicts"]["fully"] == 0
+    page = (run / "dashboard" / "manuscript-dashboard.html").read_text(encoding="utf-8")
+    start = page.index('<script type="application/json" id="inventory">') + len('<script type="application/json" id="inventory">')
+    pr1 = {f["id"]: f for f in json.loads(page[start:page.index("</script>", start)])["inventory"]["findings"]}["PR-1"]
+    assert pr1["resolution"] == "open" and "judged as PR-2, since merged into PR-1" in pr1["recheck"]["why"]
+
+
+def test_a_recheck_id_no_record_holds_is_refused_with_the_way_out(run: Path) -> None:
+    assert _check(run, _answer(run)).exit_code == 0
+    revision = _merge_after_recheck(run, [])
+    with pytest.raises(ValueError, match="neither as a record nor among a record's merged sources: \\['PR-2'\\]"):
+        viz.render(run / "findings.json", run / "dashboard", revision=revision)
+
+
+def test_the_dashboard_reads_the_newest_list_of_requested_claim_changes(run: Path) -> None:
+    (run / "requested-claims.yaml").write_text("[]\n", encoding="utf-8")
+    (run / "requested-claims.2.yaml").write_text('- passage: "suggests that Foo contributes"\n  finding: PR-1\n',
+                                                 encoding="utf-8")
+    viz.render(run / "findings.json", run / "dashboard", revision=run / "revision")
+    page = (run / "dashboard" / "manuscript-dashboard.html").read_text(encoding="utf-8")
+    start = page.index('<script type="application/json" id="inventory">') + len('<script type="application/json" id="inventory">')
+    claims = json.loads(page[start:page.index("</script>", start)])["claims"]
+    assert claims["requested_file"] == "requested-claims.2.yaml"
+    assert any(m["asked_by"] == ["PR-1"] for m in claims["moves"] if m["to"] < m["from"])

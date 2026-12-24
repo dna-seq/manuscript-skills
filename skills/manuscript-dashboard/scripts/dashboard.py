@@ -442,6 +442,28 @@ class Recheck(Record):
 
 # A re-check verdict as the problem's resolution in the dashboard.
 RESOLVED_AS = {"fully": "addressed", "partly": "partly", "not": "open", "worse": "worse", "unchecked": "unknown"}
+# When an adjudication merges two re-checked problems after the re-check, the merged record takes the worse verdict.
+VERDICT_RANK = {"fully": 0, "unchecked": 1, "partly": 2, "not": 3, "worse": 4}
+
+
+def fold_recheck(concerns: list[RecheckConcern], findings: list[Finding]) -> tuple[list[RecheckConcern], list[str]]:
+    """The re-check's verdicts under the inventory's records: a verdict on a problem that a later adjudication merged
+    into another record counts for that record (found by its `sources`), and a record judged more than once keeps
+    the worse verdict. Returns the verdicts and the ids no record holds."""
+    ids = {f.id for f in findings}
+    merged_into = {s.id: f.id for f in findings for s in f.sources if s.id not in ids}
+    kept: dict[str, RecheckConcern] = {}
+    unknown = []
+    for c in concerns:
+        target = c.id if c.id in ids else merged_into.get(c.id)
+        if target is None:
+            unknown.append(c.id)
+            continue
+        if target != c.id:
+            c = c.model_copy(update={"id": target, "why": f"{c.why} (judged as {c.id}, since merged into {target})"})
+        if target not in kept or VERDICT_RANK[c.verdict] > VERDICT_RANK[kept[target].verdict]:
+            kept[target] = c
+    return list(kept.values()), sorted(unknown)
 
 
 class AiAspect(Record):
@@ -1648,12 +1670,20 @@ def render(source: Path, output_dir: Path, revision: Path | None = None) -> dict
         summary["revision"] |= {"questions": len(corrected["comments"]), "notes_in_text": len(corrected["notes_in_text"]),
                                 "notes_in_working_copy": len(corrected.get("notes_in_working_copy") or [])}
         if versions[0][0] == "original":  # the claim ladder compares the reviewed text with the corrected one
-            claims = claim_movements(versions[0][2], proposed, revision.parent / "requested-claims.yaml")
+            requested = newest_attempt(revision.parent / "requested-claims.yaml", folder=False)
+            claims = claim_movements(versions[0][2], proposed, requested)
+            if claims and requested is not None:
+                claims["requested_file"] = requested.name
         found = newest_attempt(revision.parent / "recheck.json", folder=False)
         if found is not None:
             checked = Recheck.model_validate_json(found.read_text(encoding="utf-8"))
-            if unknown := {c.id for c in checked.concerns} - {f.id for f in data.findings}:
-                raise ValueError(f"The re-check names problems this inventory does not have: {sorted(unknown)}")
+            folded, unknown = fold_recheck(checked.concerns, data.findings)
+            if unknown:
+                raise ValueError(f"The re-check ({found.name}) names problems this inventory has neither as a record nor "
+                                 f"among a record's merged sources: {unknown}. Collect again with the merges that keep "
+                                 "them (each as a record or in a record's sources), or re-check this inventory's "
+                                 "corrected version with recheck.py.")
+            checked = checked.model_copy(update={"concerns": folded})
             # A re-check reads one build; edits held or reversed after it make a later build, which it predates.
             recheck = checked.model_dump(mode="json") | {"current": checked.proposed_sha256 == corrected["proposed_sha256"]}
             summary["recheck"] = {"verdicts": {v: sum(c.verdict == v for c in checked.concerns)
