@@ -20,7 +20,7 @@ and Gemini limit writes, not reads, so for them the brief's instruction to read 
 boundary. seat-run.json records which (read_isolation: enforced or instruction-only). When it ends, the files it created are copied back into WS, and so is a file
 it was given and must fill (--expect, a worksheet); any other file it was given and changed is reported, left as it
 was, and the seat's version kept in WS/seat-changed/. Its last message is saved as WS/seat-answer.md, and
-WS/seat-run.json records the CLI and its version, the model, the exact command, the exit status, the
+WS/seat-run.json (written as status `running`, with models.py's pid and machine, when the session starts) records the CLI and its version, the model, the exact command, the exit status, the
 duration, the files returned, where the prompt as sent, the CLI's output and its errors were saved, and,
 from a CLI whose event stream records them (Codex), the shell commands the seat ran and each that failed
 (`commands`: run, failed with command, exit code and last output line), also said before "Seat finished".
@@ -69,6 +69,7 @@ import re
 import shlex
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -157,6 +158,20 @@ READS = {"enforced": "reads limited to the copy by the CLI",
 
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def still_running(record: dict) -> bool:
+    """Whether the models.py a `running` record names is alive: on this machine by its pid; on another machine it
+    cannot be seen, so it counts as running."""
+    if record.get("machine") != socket.gethostname():
+        return bool(record.get("machine"))
+    try:
+        os.kill(int(record.get("pid") or 0), 0)
+    except ProcessLookupError:
+        return False
+    except (PermissionError, OSError, ValueError, OverflowError):
+        return True
+    return bool(record.get("pid"))
 
 
 def host() -> str | None:
@@ -886,9 +901,20 @@ def run(cli: str,
         raise typer.BadParameter(f"{workspace} is not a folder.")
     if (workspace / RECORD).exists():
         try:
-            earlier = json.loads((workspace / RECORD).read_text(encoding="utf-8")).get("status")
+            prior = json.loads((workspace / RECORD).read_text(encoding="utf-8"))
+            earlier = prior.get("status")
         except (OSError, ValueError, AttributeError):
-            earlier = None
+            prior, earlier = {}, None
+        if earlier == "running":
+            if still_running(prior):
+                raise typer.BadParameter(
+                    f"A seat is running in {workspace} now (models.py pid {prior.get('pid')} on this machine, since "
+                    f"{prior.get('started_at')}); wait for it, or prepare a fresh workspace for another attempt.")
+            raise typer.BadParameter(
+                f"A seat started in {workspace} at {prior.get('started_at')} and never finished: the models.py that "
+                f"ran it ({prior.get('machine')}, pid {prior.get('pid')}) stopped before it recorded an end, and none "
+                "of the seat's files came back. Build the seat again in a fresh workspace (`workspaces.py again WORK "
+                "SEAT`, or the command that built this one) and run there.")
         raise typer.BadParameter(
             f"A seat already ran in {workspace} ({RECORD}, status {earlier or 'unknown'}); prepare a fresh workspace "
             "for each seat, model and attempt (the command that built this one names the next free folder, e.g. "
@@ -908,6 +934,13 @@ def run(cli: str,
         for given_path, copy_path in named.items():
             prompt = prompt.replace(given_path, copy_path)
         (workspace / "seat-run.prompt.md").write_text(prompt, encoding="utf-8")
+        # Written before the session starts, so a seat that is still running, or whose models.py was killed, is seen
+        # (runs.py times, a second run in the same workspace); the end replaces it with the whole record.
+        (workspace / RECORD).write_text(json.dumps(
+            {"cli": cli, "name": info.name, "model": model, "effort": effort, "status": "running",
+             "started_at": now(), "pid": os.getpid(), "machine": socket.gethostname(),
+             "workspace": str(workspace), "brief": str(brief.resolve()), "prompt": "seat-run.prompt.md"},
+            indent=2) + "\n", encoding="utf-8")
         result = session(cli, copy, prompt, model, effort, timeout,
                          workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt",
                          None if shared_state else parent / "codex-home", idle)

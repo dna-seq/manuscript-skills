@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
+import socket
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -531,3 +534,31 @@ def test_a_seat_whose_files_fail_the_check_is_asked_once_to_fix_them(fakes, tmp_
     result = runner.invoke(models.app, ["run", "claude", "--workspace", str(other), "--brief", str(other_brief),
                                         "--check", f"{sys.executable} {tmp_path / 'pass.py'}"])
     assert result.exit_code == 0 and "Check: passed" in result.output and len(calls(fakes)) == 3
+
+
+def test_a_seat_record_says_running_from_the_start_and_a_killed_run_is_named(fakes, tmp_path, monkeypatch) -> None:
+    """RM19 R16: seat-run.json was written only at the end, so a seat still running, or one whose models.py was
+    killed, left nothing to read, and a second run in the same workspace started over it."""
+    workspace, brief = seat(tmp_path)
+    seen: list[dict] = []
+    real = models.session
+
+    def watched(*args, **kwargs):
+        seen.append(json.loads((workspace / models.RECORD).read_text(encoding="utf-8")))
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(models, "session", watched)
+    result = runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief)])
+    assert result.exit_code == 0, result.output
+    assert seen[0]["status"] == "running" and seen[0]["pid"] == os.getpid() and seen[0]["started_at"]
+    assert json.loads((workspace / models.RECORD).read_text(encoding="utf-8"))["status"] == "answered"
+    other, brief2 = seat(tmp_path, "ws2")
+    record = {"status": "running", "pid": os.getpid(), "machine": socket.gethostname(), "started_at": "2026-12-24T10:00:00+00:00"}
+    (other / models.RECORD).write_text(json.dumps(record), encoding="utf-8")
+    busy = runner.invoke(models.app, ["run", "claude", "--workspace", str(other), "--brief", str(brief2)])
+    assert busy.exit_code != 0 and "is running in" in busy.output
+    dead = subprocess.Popen([sys.executable, "-c", "pass"])
+    dead.wait()
+    (other / models.RECORD).write_text(json.dumps(record | {"pid": dead.pid}), encoding="utf-8")
+    gone = runner.invoke(models.app, ["run", "claude", "--workspace", str(other), "--brief", str(brief2)])
+    assert gone.exit_code != 0 and "never finished" in " ".join(gone.output.split())

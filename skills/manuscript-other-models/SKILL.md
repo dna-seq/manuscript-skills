@@ -101,7 +101,8 @@ Prepare each seat's workspace and brief exactly as its skill says for a seat on 
 the same reading copy, figures and files, never a folder another seat has worked in. For referee seats,
 manuscript-peer-review's `scripts/workspaces.py seats` with `--suffix @codex` (the model's name) does it:
 `seats/skeptic@codex/` and `briefs/skeptic@codex.md`. The script refuses a
-workspace a seat already ran in (it holds `seat-run.json`), but it cannot tell a host seat's files from the
+workspace a seat already ran in (it holds `seat-run.json`, written as `running` when the seat starts: it says
+whether that seat runs still or was stopped before its end), but it cannot tell a host seat's files from the
 authors'. The brief is the skill's template, filled the same way, saved outside the workspace
 (`briefs/skeptic@codex.md`). It names the seat without its model ("You are the skeptic"): the seat need
 not know other models read the paper, and the coordinator adds `@codex` when merging (Step 6). It names
