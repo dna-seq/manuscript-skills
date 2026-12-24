@@ -2038,6 +2038,15 @@ def _names_own_data(sentence: str, values: list[str], links: bool) -> bool:
     return bool(located and tied)
 
 
+# Data the authors derived from named public sources (summary tables computed from an archive's files, a re-annotated
+# public cohort, a filtered copy of a public image set): they need a location and a licence, not an accession.
+DERIVED_FROM_PUBLIC = re.compile(
+    r"\b(?:deriv|comput|calculat|re-?annotat|filter|process|aggregat|summari[sz]|extract|compil|harmoni[sz]|curat)\w*\b"
+    r"[^.]{0,160}?\b(?:from|of)\b[^.]{0,120}?\b(?:public(?:ly)?|open|GEO|ENCODE|TCGA|GTEx|UK Biobank|gnomAD|"
+    r"1000 Genomes|SRA|ENA|ArrayExpress|PRIDE|PDB|Zenodo|figshare|Hugging ?Face|Kaggle|archive|database|repository|"
+    r"portal|catalogu?e)", re.IGNORECASE)
+
+
 def _own_data_finding(lines: list[str], skip: list[bool], statements: list[Statement], identifiers: list[Identifier],
                       sections: list[str], tables: list[bool]) -> list[Finding]:
     """Data the paper says it produced, with no repository or accession named for them: a statement that lists only
@@ -2072,6 +2081,19 @@ def _own_data_finding(lines: list[str], skip: list[bool], statements: list[State
                    "apply norms, reference values or cut-offs that are not published.")
         suggestion = ("Publish what is offered: a table of the values (by age, sex or group, with their n) in the paper "
                       "or the supplement, or the dataset in a repository with its DOI; or stop offering them.")
+    elif all(DERIVED_FROM_PUBLIC.search(t) for _, t, _ in own):
+        title = "Data the paper derived from public sources have no stated location"
+        message = ("The paper derives data of its own from public sources (“" + cue + "”), but no availability "
+                   "statement says where the derived files are or under which licence"
+                   + (", and no statement exists" if not statements else "") + ". An archive accession is asked "
+                   "only of data a study generates; derived copies need a location and a licence.")
+        suggestion = ("Say where the derived files are (a repository with its DOI, or the code that rebuilds them "
+                      "from the named sources) and under which licence, and name each source with its version.")
+        return [Finding(check="own-data-unlocated", severity=Severity.optional, stage=Stage.writing, line=line_no,
+                        excerpt=sentence[:120], section=sections[line_no - 1],
+                        quote=_plain(_trim(sentence, sentence.find(cue), len(cue))), span=_plain(cue), title=title,
+                        message=message + (" It says so also in " + "; ".join(more) + "." if more else ""),
+                        suggestion=suggestion)]
     else:
         title = "Data the paper produced itself have no repository or accession"
         message = ("The paper says it produced data of its own, but no availability statement names a repository, "

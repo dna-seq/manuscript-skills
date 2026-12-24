@@ -1746,3 +1746,24 @@ Figure 1. The design. Three cohorts trained the model. A fourth tested it. Nothi
     assert "C1" not in hits and "A5" not in hits and "C16" not in hits
     assert doc["metrics"]["semicolons_per_1000_words"] == 0
     assert not any("NOTE" in p["text"] for p in doc["paragraphs"])
+
+
+def test_data_derived_from_public_sources_need_a_location_and_a_licence_not_an_accession(tmp_path: Path):
+    """RM19 R31: copies the authors derived from public data were read as newly produced experimental data."""
+    paper = tmp_path / "paper.md"
+    paper.write_text("""# Paper
+
+## Abstract
+
+We release a new dataset of tissue expression summaries computed from the public GTEx files.
+
+## Methods
+
+The dataset generated in this study holds per-tissue medians computed from the public GTEx v8 files.
+
+## Data availability
+
+GTEx v8 is available from the GTEx portal.
+""", encoding="utf-8")
+    found = [f for f in availability.check(paper).findings if f.check == "own-data-unlocated"]
+    assert found and found[0].severity == "optional" and "location and a licence" in found[0].message
