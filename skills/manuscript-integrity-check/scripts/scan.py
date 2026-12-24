@@ -836,24 +836,39 @@ def _table_entries(lines: list[str], first: int) -> list[tuple[int, str]]:
     return out
 
 
+# A horizontal rule ends a reference list, and what a reference has that a working note seldom does: a year, an
+# identifier or a link, "et al.".
+RULE_LINE = re.compile(r"^(?:-\s*){3,}$|^(?:\*\s*){3,}$|^(?:_\s*){3,}$")
+# A year as a reference writes it ("(2019)", ", 2019.", "Nature. 2019;12"), not as a note mentions it ("Jones 2021").
+LOOKS_LIKE_ENTRY = re.compile(r"\((?:1[89]|20)\d{2}[a-z]?\)|[,.]\s*(?:1[89]|20)\d{2}[a-z]?\s*[.;,:)]|"
+                              r"\b10\.\d{4,9}/|https?://|\barXiv\b|\bet al\b|\bdoi\b|\bPMID\b", re.IGNORECASE)
+
+
 def _list_entries(lines: list[str], start: int, further: bool) -> list[tuple[int, str]]:
     """Each non-empty line after a list's label, up to the next heading, is one entry. A list also ends at a table
     or a paragraph opening with a bold run-in heading ("**S8. Software repositories.**"), as a supplement's
     sections often do, and a further list at any bold label; a lead-in ending in a colon ("Software without a
     paper:") and a comment line (a revision mark) are not entries."""
     entries: list[tuple[int, str]] = []
+    pending: list[tuple[int, str]] = []  # lines that do not look like a reference, held until the next one that does
     for i in range(start, len(lines)):
         line = lines[i].strip()
         if line.startswith("|") and not entries:
             return _table_entries(lines, i)  # the list itself is a table: one entry per row
-        if (HEADING.match(line) or line.startswith("|") or RUN_IN_HEADING.match(line)
+        if (HEADING.match(line) or line.startswith("|") or RUN_IN_HEADING.match(line) or RULE_LINE.match(line)
                 or (further and line.startswith("**"))):
             break
         if (len(line) < 25 or (line.startswith("*(") and line.endswith(")*")) or line.endswith(":")
                 or (line.startswith("<!--") and line.endswith("-->"))):
             continue
-        entries.append((i + 1, line))
-    return entries
+        if entries and not LOOKS_LIKE_ENTRY.search(line):
+            pending.append((i + 1, line))
+            if len(pending) >= 2:  # two lines in a row that are no references: the list ended before them
+                return entries
+            continue
+        entries += pending + [(i + 1, line)]
+        pending = []
+    return entries + pending if len(pending) < 2 else entries
 
 
 def _reference_lists(lines: list[str], start: Optional[int]) -> list[tuple[int, int, str, list[tuple[int, str]]]]:
@@ -3860,6 +3875,26 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
                         "instead of “doi.org/”, so " + ("they open" if many > 1 else "it opens") + " nothing.",
                 why="Readers and the journal's reference checks follow the links.",
                 suggestion=f"Replace “doi.org:” with “doi.org/” in every link, for example https://doi.org/{first.group(1)}."))
+        # What follows the last list up to the next heading (working notes appended after the References) is
+        # neither a reference nor a citation: said once, and left out of both.
+        after = set()
+        if lists:
+            last = max(end for _, end, _, _ in lists)
+            for i in range(last + 1, len(lines) + 1):
+                here = lines[i - 1].strip()
+                if HEADING.match(here) or RUN_IN_HEADING.match(here) or here.startswith("|"):
+                    break  # a supplement's next section: its citations are read
+                if lines[i - 1].strip():
+                    after.add(i)
+        if after:
+            first_after = min(after)
+            findings.append(Finding(check="references", severity=Severity.info, line=first_after,
+                                    excerpt=lines[first_after - 1].strip()[:80], stage=Stage.writing.value,
+                                    message=f"{len(after)} line(s) after the reference list, before any heading, are "
+                                            "no references; the scan read them neither as entries nor as citations.",
+                                    why="Working notes left after the References reach the journal with the paper.",
+                                    suggestion="Remove the notes before submission, or give them a heading of their own."))
+            in_lists |= after
         # Citations are read everywhere outside the lists: the body, and a supplement after the main list.
         cited_text = [(i, line) for i, line in enumerate(lines, start=1) if i not in in_lists]
         findings += _citation_consistency(cited_text, refs)

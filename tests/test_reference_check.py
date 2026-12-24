@@ -1635,3 +1635,27 @@ def test_the_list_of_named_works_carries_the_texts_identifiers(tmp_path: Path) -
     bare.write_text("# Introduction\n\nThe first review tool did this.\n", encoding="utf-8")
     assert CliRunner().invoke(scan.app, [str(bare), "--references-only", "--prose-works", str(out)]).exit_code == 0
     assert "## References" in out.read_text(encoding="utf-8")
+
+
+def test_working_notes_after_the_references_are_neither_entries_nor_citations(tmp_path: Path) -> None:
+    """RM19 R28: lines of notes appended after the reference list were read as entries and as citations."""
+    paper = tmp_path / "paper.md"
+    paper.write_text("""# Paper
+
+## Results
+
+Our tool runs fast (Smith, 2019).
+
+## References
+
+Smith, J. (2019). A fast tool. *Journal of Tools*, 3, 1-10. https://doi.org/10.1000/xyz1
+
+Check again whether the cohort section should name Jones 2021 here.
+Ask the co-authors about the benchmark wording, and about Tool 2000 in the methods.
+Remember to update the figure numbers before sending.
+""", encoding="utf-8")
+    report = scan.check_references(paper, online=False, search_unidentified=False)
+    assert len(report.references) == 1
+    assert not [f for f in report.findings if f.check == "citations"]
+    (note,) = [f for f in report.findings if "after the reference list" in f.message]
+    assert note.severity.value == "info" and "3 line(s)" in note.message
