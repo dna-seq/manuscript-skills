@@ -863,7 +863,8 @@ def validation_fit(v: dict[str, Any], study: Optional[str] = None, available: Op
     """Whether the venue takes the paper under its recorded rules only: a journal's validation requirements, a
     preprint server's screening rules. Unknown is not permission or an author veto.
 
-    A rule list is read as the venue's complete rules for every kind of paper: `[]` (read, none stated) and a list
+    A rule list is read as the venue's complete rules for every kind of paper: `[]` (read, none stated, with the page
+    and date it was read on in `provenance`; without them it fits nothing and is "unknown") and a list
     none of whose rules covers this design both fit, with the page they were read on. A screening rule that
     declines the paper or sends it to another server (`outcome`, `redirect_to`) is "Depends" unless it is
     `required` and the design is stated, which makes it "Does not fit". Returns a status code (go, conditional,
@@ -876,6 +877,11 @@ def validation_fit(v: dict[str, Any], study: Optional[str] = None, available: Op
     field, rules, words = venue_rules(v)
     if rules is None:
         return "unknown", f"Its {words} have not been researched."
+    if not rules and not _read_on(v, field):
+        # An empty list with no page and no date behind it is a list nobody filled (a catalogue saved before its
+        # rules were read, a reading lost on the way), never a reading that found none: no fit rests on it.
+        return "unknown", (f"Its {words} are recorded as none, but no page or date says where they were read; read "
+                           "them and record the page (`venues.py save` with the provenance).")
     if not rules:
         return "go", f"Its pages{_read_on(v, field)} state no {words[:-1]} for any kind of paper."
     applicable = [r for r in rules if study is None or set(kinds) & set(r.get("applies_to", []))]

@@ -401,3 +401,14 @@ def test_a_catalogue_saved_under_another_configuration_folder_is_read_and_named(
     # The person who names one folder chose one catalogue.
     monkeypatch.setenv("MANUSCRIPT_SKILLS_CONFIG", str(tmp_path / "chosen"))
     assert venues.other_user_catalogues() == []
+
+
+def test_an_empty_rule_list_with_no_page_behind_it_fits_nothing() -> None:
+    """RM19 R12 (rest): a catalogue saved before its rules were read held `validation_requirements: []`, and the
+    ladder sorted the journal as fitting on rules nobody had read."""
+    unread = {"kind": "journal", "validation_requirements": []}
+    assert venues.validation_fit(unread, "public-data", {"none"})[0] == "unknown"
+    read = unread | {"provenance": {"validation_requirements": {"checked": "2026-12-20",
+                                                                "source": "https://example.org/guide"}}}
+    status, reason = venues.validation_fit(read, "public-data", {"none"})
+    assert status == "go" and "read on 2026-12-20" in reason
