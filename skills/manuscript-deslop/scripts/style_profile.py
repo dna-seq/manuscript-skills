@@ -123,6 +123,20 @@ def load_kobak() -> set[str]:
         return {row["word"] for row in csv.DictReader(fh) if float(row["r"]) >= 2.0}
 
 
+# A bracketed working note of the authors ("[NOTE: check with the co-authors]", "[TODO ...]", any bracket of four
+# words or more that is no link, citation or footnote), and a caption's paragraph: text no editing stage edits.
+AUTHOR_NOTE = re.compile(r"\[(?![@^\d])(?=[^\]\n]*[A-Za-z])(?:[A-Z]{2,}\s*:[^\]]*|[^\]\n]*?(?:\S+\s+){3,}[^\]\n]*)\]"
+                         r"(?![(\[:])")
+CAPTION = re.compile(r"^(?:\*\*|_)?(?:Supplementary\s+)?(?:Figure|Fig\.|Table|Box)\s+S?\d+", re.IGNORECASE)
+# "three doses, not ten" and "0.42, not 0.61" set a number against a number: a correction, not the turn the smell is.
+NUMBER_CONTRAST = re.compile(r"\d[^,;]*,\s*not\s+(?:\S+\s+){0,2}?\S*\d|\b(?:one|two|three|four|five|six|seven|"
+                             r"eight|nine|ten|twelve|hundred|thousand)\b[^,;]*,\s*not\s+(?:\S+\s+){0,1}?\S*(?:\d|one|two|"
+                             r"three|four|five|six|seven|eight|nine|ten|twelve)\b", re.IGNORECASE)
+# "for the first time" among the authors' own runs, visits or measurements orders them in time; it claims no priority.
+OWN_SEQUENCE = re.compile(r"\b(?:run|visit|round|session|time point|measurement|iteration|sampling|batch)s?\b",
+                          re.IGNORECASE)
+
+
 def clean(text: str, latex: bool, report: bool = False) -> str:
     """Prose a reader sees, with line breaks kept so paragraph line numbers stay right.
 
@@ -136,6 +150,7 @@ def clean(text: str, latex: bool, report: bool = False) -> str:
         return "“" + " ".join(["q"] * max(len(WORD.findall(m.group(0))), 1)) + "”" + blank(m)
 
     text = HTML_COMMENT.sub(blank, text)
+    text = AUTHOR_NOTE.sub(blank, text)  # the authors' bracketed working notes: no stage edits them
     if report:
         text = BLOCKQUOTE.sub("", text)
         text = QUOTED_SPAN.sub(neutral, text)
@@ -160,6 +175,7 @@ def paragraph_blocks(text: str) -> list[tuple[int, str, Optional[int]]]:
     lists = 0
     in_list: Optional[int] = None
     block_list: Optional[int] = None
+    in_caption = False
 
     def flush() -> None:
         nonlocal block
@@ -174,8 +190,12 @@ def paragraph_blocks(text: str) -> list[tuple[int, str, Optional[int]]]:
             continue
         if REFERENCES_HEADING.match(stripped):
             break
-        skip = (in_code or not stripped or HEADING.match(stripped) or stripped.startswith(("|", "![", "<", "\\begin",
-                                                                                              "\\end", "\\item[")))
+        if not block and CAPTION.match(stripped):
+            in_caption = True  # a caption's paragraph, to its blank line
+        elif not stripped:
+            in_caption = False
+        skip = (in_code or in_caption or not stripped or HEADING.match(stripped)
+                or stripped.startswith(("|", "![", "<", "\\begin", "\\end", "\\item[")))
         if skip:
             flush()
             if stripped and not stripped.startswith(("\\begin", "\\end")) or in_code:
@@ -309,6 +329,10 @@ def profile_text(text: str, latex: bool, smells: dict[str, dict[str, Any]], koba
                     for m in rx.finditer(target):
                         if smell["scope"] == "start" and m.start() != 0:
                             continue
+                        if sid == "C1" and NUMBER_CONTRAST.search(target[max(0, m.start() - 30):m.end() + 15]):
+                            continue
+                        if sid == "A5" and OWN_SEQUENCE.search(sent):
+                            continue
                         if any(m.start() < end and start < m.end() for start, end in spans):
                             continue
                         spans.append((m.start(), m.end()))
@@ -347,7 +371,8 @@ def profile_text(text: str, latex: bool, smells: dict[str, dict[str, Any]], koba
         "connector_starts_per_100_sentences": round(100 * connectors / max(len(lengths), 1), 1),
         "llm_vocabulary_per_1000_words": round(1000 * sum(1 for w in words if w in kobak) / n, 2),
         "em_dashes_per_1000_words": round(1000 * body.count("—") / n, 2),
-        "semicolons_per_1000_words": round(1000 * body.count(";") / n, 2),
+        # outside brackets: "(95% CI 0.2; 0.6)" is notation, not a semicolon of the prose
+        "semicolons_per_1000_words": round(1000 * re.sub(r"\([^()]*\)|\[[^\[\]]*\]", "", body).count(";") / n, 2),
         "smells_per_1000_words": round(1000 * sum(totals.values()) / n, 2),
         "anchors_per_100_words": round(100 * sum(p["anchors"] for p in para_reports) / n, 2),
         "lexical_diversity_mtld": mtld(words),

@@ -1723,3 +1723,26 @@ We trained each model for 300 epochs. Reads with a mapping quality below 20 were
     said = " ".join(_constants(tmp_path, paper))
     assert "Twelve of 20" not in said and "40,000 steps" not in said and "above 30x" not in said
     assert "300 epochs" in said and "below 20" in said
+
+
+def test_style_profile_counts_no_pattern_in_notes_captions_or_number_contrasts():
+    """RM19 R27: counted turns stood in the authors' bracketed notes, a caption, an interval's notation and a
+    number set against a number; a phrase ordering the authors' own runs read as a priority claim."""
+    smells, kobak = style_profile.load_smells(), style_profile.load_kobak()
+    text = """# Paper
+
+## Results
+
+The model was trained on three cohorts and tested on a fourth one that it had never seen before training.
+[NOTE: check with the co-authors whether this is the real point, not the cohort size, before we send it]
+We gave three doses, not ten, to each of the animals in the treated group over the whole period of the study.
+For the first time in this run, the loss fell below the baseline on every held-out batch we had prepared.
+The effect was 0.42 (95% CI 0.21; 0.63) in the held-out cohort and 0.39 in the training cohorts overall.
+
+Figure 1. The design. Three cohorts trained the model. A fourth tested it. Nothing else was used here.
+"""
+    doc = style_profile.profile_text(text, False, smells, kobak)
+    hits = {sid for p in doc["paragraphs"] for sid in p["hits"]}
+    assert "C1" not in hits and "A5" not in hits and "C16" not in hits
+    assert doc["metrics"]["semicolons_per_1000_words"] == 0
+    assert not any("NOTE" in p["text"] for p in doc["paragraphs"])
