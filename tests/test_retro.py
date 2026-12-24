@@ -229,3 +229,14 @@ def test_scripts_a_claude_code_agent_wrote_through_the_shell_are_counted_with_th
     retro.from_transcript(transcript, out)
     scripts = {s["evidence"] for s in out.items if s["kind"] == "helper_script"}
     assert scripts == {"the agent wrote build_items.py (12 lines)", "the agent wrote fix1.py (2 lines)"}
+
+
+def test_any_plugin_file_may_own_a_defect_and_one_reason_may_set_several_signals_aside():
+    """RM19 R39: a fault of the progress pane (under hooks/) had no owner, and every signal needed its own entry."""
+    signals = [{"id": f"G{n}", "kind": "retried_workspace", "where": "x", "evidence": "y"} for n in (1, 2, 3)]
+    data = {"defects": [{"id": "R1", "kind": "failed", "cost": "time", "owner": "hooks/progress/model.ts",
+                         "what": "w", "fix": "f", "evidence": ["G1"]}],
+            "not_defects": [{"signals": ["G2", "G3"], "why": "Attempts the skill asks for."}]}
+    assert retro.problems_of(data, signals, ROOT) == []
+    data["defects"][0]["owner"] = "../outside.py"
+    assert any("owner" in p for p in retro.problems_of(data, signals, ROOT))

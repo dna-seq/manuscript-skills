@@ -68,12 +68,13 @@ defects:
     kind: blocked            # blocked, failed, false-alarm, missed, manual-work, unclear-instruction,
                              # misleading-instruction, slow, other
     cost: blocks the run     # blocks the run, wrong result, time, confusion
-    owner: manuscript-integrity-check   # a skill, or a script: skills/manuscript-integrity-check/scripts/runs.py
+    owner: manuscript-integrity-check   # a skill, or any plugin file: skills/.../runs.py, hooks/progress/model.ts
     what: runs.py exec held the run's lock for the whole of a nine-minute online scan; three other commands gave up.
     evidence: [G18, G19, G30, {quote: "Run is busy", file: RUN/manuscript-integrity-check/run-log.md}]
     fix: Hold the lock only while the attempt is numbered and while its result is recorded.
 not_defects:
   - {signal: G5, why: "Crossref does not index these conference papers; the dismissal is right and the scan says so."}
+  - {signals: [G7, G8, G9], why: "Numbered attempts the skill asks for: a check run again after each round of edits."}
 ```
 
 - **The issue never prints a signal's own text.** A cited signal shows only what raised it (its kind, where, and for a command its scripts), since a flag's reason, a command's output or a log line can hold the paper's sentences. To say more about one, give it a line of your own, `{signal: G7, say: "..."}`, or quote a file with `{quote, file}` (whitespace is folded when it is matched).

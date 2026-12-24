@@ -361,7 +361,8 @@ def collect(run: Annotated[Path, typer.Argument(exists=True, file_okay=False, he
 def _owner_ok(owner: str) -> bool:
     if owner in SKILLS:
         return True
-    return (PLUGIN / owner).is_file() and owner.startswith("skills/")
+    # Any file of the plugin: a skill's script, or the progress pane and its tools under hooks/.
+    return ".." not in Path(owner).parts and (PLUGIN / owner).is_file()
 
 
 def problems_of(retro: dict, signals: list[dict], root: Path) -> list[str]:
@@ -411,12 +412,15 @@ def problems_of(retro: dict, signals: list[dict], root: Path) -> list[str]:
                 problems.append(f"{where}: each evidence entry is a signal id, {{signal, say}} or {{quote, file}}")
         problems += _instruction_problems(d, where)
     for nd in retro.get("not_defects") or []:
-        sid = str(nd.get("signal") if isinstance(nd, dict) else nd)
-        if sid not in ids:
-            problems.append(f"not_defects: {sid} is no signal")
+        # One entry may set several signals aside with one reason: {signals: [G3, G4], why: ...}.
+        sids = ([str(x) for x in nd.get("signals") or []] if isinstance(nd, dict) and nd.get("signals")
+                else [str(nd.get("signal") if isinstance(nd, dict) else nd)])
+        for sid in sids:
+            if sid not in ids:
+                problems.append(f"not_defects: {sid} is no signal")
+            cited.add(sid)
         if not isinstance(nd, dict) or not str(nd.get("why") or "").strip():
-            problems.append(f"not_defects: {sid} needs a why")
-        cited.add(sid)
+            problems.append(f"not_defects: {', '.join(sids)} needs a why")
     for s in signals:
         if s["id"] not in cited and s["kind"] != "stage_time":
             problems.append(f"{s['id']} ({s['kind']}, {s['where']}) is accounted for nowhere: cite it in a defect or "
