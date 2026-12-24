@@ -146,3 +146,19 @@ def test_markdown_with_a_latex_environment_in_its_maths_is_read_as_markdown(tmp_
     assert "40%" not in result.output and "12%" not in result.output  # no percentage reads as removed
     forced = CliRunner().invoke(guard.app, [str(before), str(after), "--format", "latex"])
     assert forced.output.startswith("Read as LaTeX.")
+
+
+def test_a_number_written_another_way_is_the_same_number(tmp_path: Path) -> None:
+    """RM19 R24: a count written out in place of its thousands suffix, a hyphen for a space before a unit, a space
+    before a percent sign: the guard exited 1 on each, run after run."""
+    from typer.testing import CliRunner
+    before = "# T\n\n## Results\n\nWe sequenced 20k reads of 50-kb fragments, and 5 % failed.\n"
+    after = "# T\n\n## Results\n\nWe sequenced 20,000 reads of 50 kb fragments, and 5% failed.\n"
+    a, b = tmp_path / "a.md", tmp_path / "b.md"
+    a.write_text(before, encoding="utf-8")
+    b.write_text(after, encoding="utf-8")
+    report = guard.compare(before, after)
+    assert not report["protected"].get("numbers")
+    assert CliRunner().invoke(guard.app, [str(a), str(b)]).exit_code == 0
+    changed = guard.compare(before, after.replace("20,000", "21,000"))
+    assert changed["protected"]["numbers"]["added"] == {"21,000": 1}
