@@ -86,7 +86,10 @@ and `finding_ids` (manuscript-dashboard's format) is read as it is; its `comment
 is not an id. A claim change whose sentence contains an entry's passage, or lies inside it, is matched: it gets
 `authorised_by` (the ids), and a widened claim is authorised. Numbers, citations and identifiers are never
 authorised this way. Entries that matched no change are listed (`authorisations.unused`): their edit may not
-have landed. Every claim change gets `authorised_by` when the file is given, empty when nothing matched.
+have landed. Every claim change gets `authorised_by` when the file is given, empty when nothing matched. An entry
+with `reviewed: not a claim change` and a `reason` in place of what asked for it records a false reading of the
+guard's (a claim word that, read in its sentence, claims nothing): the change it matches no longer fails, carries
+`reviewed` with the reason, and is reported as reviewed, never as a request (`authorisations.reviewed` counts them).
 
 Revision mode (`--revision`): for an original and a revised manuscript where content changes are expected.
 Lists every change of the kinds above with section and line, in the same fields, and exits 0, except with
@@ -773,6 +776,50 @@ def _not_clearly_modifier(text: str, start: int, end: int) -> bool:
                         re.IGNORECASE)
 
 
+# A claim word read with its grammar (RM19 R25): a participle before its noun ("the shown samples", "the predicted
+# value"), a word inside a definition ("the predicted value is defined as"), and a cause named as a noun ("the second
+# cause of death") make no claim.
+DETERMINER_BEFORE = re.compile(r"\b(?:the|a|an|these|those|this|our|their|its|each|every|all|any|such|no)\s+"
+                               r"(?:[\w-]+\s+)?$", re.IGNORECASE)
+NOT_A_NOUN = re.compile(r"\s+(?:that|to|by|in|on|at|for|with|as|of|and|or|than|be|is|are|was|were|has|have|had|"
+                        r"here|there|below|above|previously|earlier|later|again|also|only|before|after|from|"
+                        r"under|over|between|across|among|when|where|whether|if|it|them|this|these)\b|\s*[^\w\s]",
+                        re.IGNORECASE)
+DEFINITION = re.compile(r"\b(?:(?:is|are|was|were) defined (?:as|by)|we define|defined here as|denotes?|"
+                        r"refers? to|stands? for|is called|are called|termed)\b", re.IGNORECASE)
+CAUSE_NOUN = re.compile(r"\b(?:first|second|third|fourth|fifth|\d+(?:st|nd|rd|th)|leading|main|major|primary|"
+                        r"principal|common|commonest|top|underlying|frequent|single|root)\s+(?:[\w-]+\s+)?$",
+                        re.IGNORECASE)
+
+
+def _not_attributive(text: str, start: int, end: int) -> bool:
+    """'the shown samples', 'a predicted value': a participle before its noun describes the noun, it claims nothing."""
+    word = text[start:end].lower()
+    if not re.search(r"(?:n|ed)$", word) or not DETERMINER_BEFORE.search(text[max(0, start - 40):start]):
+        return True
+    return bool(NOT_A_NOUN.match(text[end:end + 30]) or not re.match(r"\s+[A-Za-z]", text[end:end + 3]))
+
+
+def _not_defined(text: str, start: int, end: int) -> bool:
+    """'The predicted value is defined as ...': a word inside a definition names a quantity, it claims nothing."""
+    clause = re.split(r"[.;:!?]", text[max(0, start - 60):start])[-1] + re.split(r"[.;:!?]", text[end:end + 80])[0]
+    return not DEFINITION.search(clause)
+
+
+def _not_a_cause_noun(text: str, start: int, end: int) -> bool:
+    """'the second cause of death', 'a leading cause of disability': a ranked cause names a category, not a claim
+    that something causes it."""
+    if not re.match(r"causes?\b", text[start:end], re.IGNORECASE) or not re.match(r"\s+of\b", text[end:end + 5]):
+        return True
+    return not (CAUSE_NOUN.search(text[max(0, start - 40):start])
+                or re.match(r"\s+of\s+(?:death|mortality|disability|morbidity|hospitali[sz]ation|admission|failure)\b",
+                            text[end:end + 30], re.IGNORECASE))
+
+
+def _grammar(*checks: Filter) -> Filter:
+    return lambda text, start, end: all(check(text, start, end) for check in checks)
+
+
 @dataclass(frozen=True)
 class Rung:
     level: int
@@ -794,7 +841,7 @@ CAUSAL: tuple[Rung, ...] = (
         r"\blinked (?:[\w-]+ ){1,4}?(?:to|with)\b|\blinks? between\b|\bco-?occur(?:s|red|ring)? with\b|"
         r"\benriched (?:in|for|among)\b")),
     Rung(2, "prediction", _rx(r"\bpredict(?:s|ed|ing)?\b|\bpredictive (?:of|for)\b|\bpredictors? of\b|"
-                              r"\bprognostic (?:for|of)\b|\bforecasts?\b")),
+                              r"\bprognostic (?:for|of)\b|\bforecasts?\b"), _grammar(_not_attributive, _not_defined)),
     Rung(3, "contribution", _rx(
         r"\bcontribut(?:es|ed|ing|e|ion|ions) (?:\w+ ){0,3}?to\b|\bplay(?:s|ed|ing)? an? (?:[\w-]+ ){0,2}?role in\b|"
         r"\b(?:is|are|was|were|be|been) involved in\b|\bparticipat(?:es|ed|e) in\b|\bmodulat(?:es|ed|e)\b|"
@@ -809,7 +856,7 @@ CAUSAL: tuple[Rung, ...] = (
     Rung(5, "causation", _rx(
         r"\bcaus(?:es|ed|ing|e|al|ally|ative|ation)\b|\bdriv(?:es|en|ing|e)\b|\bdrove\b|\bdrivers? of\b|"
         r"\bdetermined by\b|\bdetermines\b|\b(?:is|are|was|were) (?:\w+ )?responsible for\b|\bunderl(?:ies|ie|ay)\b|"
-        r"\bmediat(?:es|ed|e|ing)\b"), _not_a_device),
+        r"\bmediat(?:es|ed|e|ing)\b"), _grammar(_not_a_device, _not_a_cause_noun, _not_defined)),
 )
 CAUSAL_PLAIN = 4
 
@@ -826,7 +873,8 @@ EVIDENTIAL: tuple[Rung, ...] = (
         r"(?:hypothes[ie]s|conclusions?|notion|idea|view|interpretation|claim|model|role|link)\b|"
         r"\b(?:provides?|provided|is|are|was|were|offers?) (?:\w+ )?evidence (?:for|that|of)\b")),
     Rung(3, "demonstration", _rx(r"\bshow(?:s|ed|n|ing)?\b|\bdemonstrat(?:es|ed|e|ing)\b|\breveal(?:s|ed|ing)?\b|"
-                                 r"\b(?:find|finds|found) that\b"), _not_descriptive),
+                                 r"\b(?:find|finds|found) that\b"),
+         _grammar(_not_descriptive, _not_attributive, _not_defined, _asserted)),
     Rung(4, "proof", _rx(r"\bprov(?:es|ed|en|e|ing)\b|\bproof (?:of|that)\b|\bestablish(?:es|ed|ing)?\b|"
                          r"\bconfirm(?:s|ed|ing)?\b|\bguarantee(?:s|d)?\b"),
          lambda text, start, end: _not_procedural(text, start, end) and _asserted(text, start, end)),
@@ -843,9 +891,9 @@ GENERALITY: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"platform|pipeline|system|model|software|assay|test|solution|database|benchmark|application)\b|\bfirst-ever\b|"
         r"\bnovel\b|\bunprecedented\b|\bpioneering\b|\bgroundbreaking\b|\bstate-of-the-art\b")),
     ("generality", _rx(
-        r"\balways\b|\binvariably\b|\buniversal(?:ly)?\b|\bin (?:all|every) (?:[\w-]+ ){0,1}?(?:cases?|settings?|"
+        r"\balways\b|\binvariably\b|\buniversal(?:ly)?\b|\bin (?:all|every) (?!\d)(?:[\w-]+ ){0,1}?(?:cases?|settings?|"
         r"populations?|patients|individuals|samples|species|tissues|conditions|contexts?|cohorts?)\b|"
-        r"\bacross all\b|\bregardless of\b|\birrespective of\b|\bgenerali[sz]able\b|"
+        r"\bacross all\b(?!\s+\d)|\bregardless of\b|\birrespective of\b|\bgenerali[sz]able\b|"
         r"\bbroadly applicable\b|\bin any (?:[\w-]+ )?(?:setting|population|"
         r"species|tissue|genome|context)\b")),
 )
@@ -1433,10 +1481,31 @@ DECLARATION_CUES = _rx(
     r"\bcontributed equally\b|\bauthors? (?:read|approved|have read)\b")
 
 
+# An attribution a data provider prescribes ("Data were obtained from the X Project, which is funded by Y"): its
+# subject is the provider or its data, not this work, so it declares nothing of the authors' (RM19 R25).
+PROVIDER_SUBJECT = _rx(
+    r"\b(?:data|samples?|resources?|genotypes?|datasets?|images?|records?|specimens?|cell lines?)\b[^.]{0,80}?"
+    r"\b(?:obtained|provided|generated|downloaded|accessed|made available|came|were from|was from|derive[ds]?)\b|"
+    r"\b(?:project|consortium|biobank|database|resource|initiative|programm?e|repository|atlas|portal|cohort)\b"
+    r"[^.]{0,40}?\b(?:is|was|were|are|has been|have been)\s+(?:\w+\s+)?(?:funded|supported|sponsored)\b")
+OWN_SUBJECT = _rx(r"\b(?:this|the present|the current|our) (?:work|study|research|project|paper|analysis)\b|\bwe\b|"
+                  r"\bour\b|\bthe authors?\b|\b[A-Z]\.(?:\s?[A-Z]\.)+")
+FUNDING_HEADING = _rx(r"^\s*(?:[A-Z]?[\d.]+\s+)?(?:funding|financial (?:support|disclosure))")
+
+
+def _attribution(s: Sentence) -> bool:
+    """A provider's prescribed attribution: about the provider or its data, never about this work or its authors,
+    and outside a Funding section."""
+    return bool(PROVIDER_SUBJECT.search(s.text) and not OWN_SUBJECT.search(s.text)
+                and not any(FUNDING_HEADING.match(h) for h in s.section.split(" > ")))
+
+
 def _declares(s: Sentence) -> bool:
     """A sentence under a declarations heading (Competing interests, Consent, Ethics, Funding, Author contributions,
     Acknowledgements), or one with a cue phrase of consent, ethics approval, competing interests, funding or
-    authorship."""
+    authorship; never a data provider's prescribed attribution."""
+    if _attribution(s):
+        return False
     return bool(any(DECLARATION_HEADING.match(h) for h in s.section.split(" > ")) or DECLARATION_CUES.search(s.text))
 
 
@@ -2071,6 +2140,9 @@ def _folded(text: str) -> str:
     return " ".join(text.lower().split())
 
 
+REVIEWED = "not a claim change"
+
+
 def parse_authorisations(data: object) -> list[dict[str, object]]:
     """The requested claim changes from a loaded YAML or JSON document: a list of entries, or a mapping with the
     list under `authorised` (or `changes`, for change records). Each entry gives `passages` (folded), `findings`
@@ -2090,6 +2162,13 @@ def parse_authorisations(data: object) -> list[dict[str, object]]:
         if not passages:
             raise ValueError(f"entry {n} needs a passage: at least three words in a row, copied exactly from the "
                              "sentence")
+        if raw.get("reviewed") is not None:
+            if str(raw["reviewed"]).strip().lower() != REVIEWED or not str(raw.get("reason") or "").strip():
+                raise ValueError(f"entry {n}: `reviewed` says `{REVIEWED}` and comes with a `reason` (why the guard's "
+                                 "reading is no claim change)")
+            entries.append({"passages": passages, "shown": given[0], "findings": [], "kinds": [
+                str(k) for k in raw.get("kinds") or []], "reviewed": str(raw["reason"]).strip()})
+            continue
         by = next((raw[k] for k in ("finding", "findings", "finding_ids", "id") if raw.get(k)), None)
         if by is None and raw.get("comment"):
             # A referee comment id ("R2.4") asked for it; a change record's `comment` is a question, never an id.
@@ -2121,6 +2200,12 @@ def authorise(changes: list[dict[str, object]], entries: list[dict[str, object]]
                 continue
             if any(p in t or (len(t.split()) >= 3 and t in p) for p in e["passages"] for t in texts):  # type: ignore[union-attr]
                 used[n] = True
+                if e.get("reviewed"):
+                    # A false reading recorded as one: it no longer fails, and is never shown as a request.
+                    c["reviewed"] = e["reviewed"]
+                    if c["severity"] == "protected":
+                        c["authorised"] = True
+                    continue
                 c["authorised_by"] += [f for f in e["findings"] if f not in c["authorised_by"]]  # type: ignore[operator, union-attr]
                 if c["severity"] == "protected":
                     c["authorised"] = True
@@ -2607,7 +2692,8 @@ def compare(before_text: str, after_text: str, threshold: float = 0.5, *, revisi
             report["relocated_in"] = {"passages": len(relocated_in)}
     if authorised is not None:  # likewise only with the requests
         report["authorisations"] = {"entries": len(authorised), "unused": [
-            {"findings": e["findings"], "passage": e["shown"]} for e in unused]}
+            {"findings": e["findings"], "passage": e["shown"]} for e in unused],
+            "reviewed": sum(1 for c in changes if c.get("reviewed") and not c.get("authorised_by"))}
         report["summary"]["unrequested"] = len(unrequested(report))  # type: ignore[index]
     return report
 
@@ -2830,6 +2916,8 @@ def describe(c: dict[str, object]) -> str:
 
 
 def _action(c: dict[str, object], revision: bool) -> str:
+    if c.get("reviewed") and not c.get("authorised_by"):
+        return f"Reviewed: not a claim change ({c['reviewed']})."
     by = c.get("authorised_by")
     if by:
         return f"Asked for by {_listed([str(x) for x in by])}; it is listed so that the authors see it."  # type: ignore[union-attr]
