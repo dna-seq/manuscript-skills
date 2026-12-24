@@ -129,8 +129,12 @@ DEFENDER_FIELDS = ("location", "kind", "quote", "looked_in", "source", "concern"
 ORIGINAL_ID = re.compile(r"\b[A-Z]{2}[A-Z]?-\d+\b")
 # Words that would tell the defender whose finding it is; ordinary words that name a seat ("figures",
 # "reproducibility", "genomics") are left out, since concerns use them in their own sense.
-WHOSE = re.compile(r"\b(?:skeptic|champion|practitioner|reviewer 2|[a-z]+-(?:novelty|statistics|methods|editor|clinical|systems))\b",
-                   re.I)
+# A seat as the panel names it: its id (evidence-statistics, skeptic@codex), "the skeptic", "the skeptic referee",
+# "reviewer 2". A seat whose name is an ordinary noun, used as one ("a practitioner would ask", "practitioners",
+# "a champion of the method"), is not named by it.
+WHOSE = re.compile(r"\b(?:the\s+(?:skeptic|champion|practitioner)\b(?!s)|(?:skeptic|champion|practitioner)"
+                   r"(?:\s+(?:referee|seat|reviewer)\b|@\w+)|reviewer 2\b|"
+                   r"[a-z]+-(?:novelty|statistics|methods|editor|clinical|systems)\b)", re.I)
 
 
 class Refused(Exception):
@@ -1336,6 +1340,18 @@ def named_terms(text: str) -> list[str]:
     return out
 
 
+_STOP = {"the", "and", "that", "this", "with", "from", "which", "their", "there", "would", "should", "could", "about",
+         "into", "than", "then", "them", "they", "what", "when", "where", "whether", "also", "each", "only", "such",
+         "these", "those", "have", "been", "were", "will", "more", "most", "some", "other", "show", "shows", "please",
+         "authors", "paper", "manuscript"}
+
+
+def covered(ask: str, said: str) -> float:
+    """The share of an ask's content words (four letters or more, not common words) that the item's text holds."""
+    words = {w for w in re.findall(r"[a-z][a-z0-9-]{3,}", str(ask).lower()) if w not in _STOP}
+    return sum(1 for w in words if w in said) / len(words) if words else 1.0
+
+
 def asks_left_out(items: list[Any], findings: dict[str, dict]) -> list[str]:
     """Members whose own ask names a specific (a mode, a tool, a dataset, a table) that the item merging them never
     names, in its summary, detail or action: keep that ask under the item's action."""
@@ -1352,9 +1368,11 @@ def asks_left_out(items: list[Any], findings: dict[str, dict]) -> list[str]:
             ask = f.get("original_change_my_mind") or f.get("change_my_mind") or ""
             missing = [t for t in named_terms(ask) if not re.search(r"(?<![a-z0-9])" + re.escape(t.lower())
                                                                     + r"(?![a-z0-9])", said)]
-            if missing:
+            if missing and covered(ask, said) < 0.6:  # an ask whose content the item mostly says is not left out
+                action = " ".join(str(item.get("action") or "").split())[:160]
                 out.append(f"{fid} (item {item.get('id')}): its own ask names {', '.join(missing)}, which the item "
-                           f"does not: \"{' '.join(str(ask).split())[:160]}\"; keep it under the item's action")
+                           f"does not. Ask: \"{' '.join(str(ask).split())[:160]}\" Item's action: \"{action}\"; "
+                           "keep the ask under the action, or say why it is covered")
     return out
 
 

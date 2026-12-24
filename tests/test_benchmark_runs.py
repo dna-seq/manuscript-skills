@@ -1767,3 +1767,16 @@ GTEx v8 is available from the GTEx portal.
 """, encoding="utf-8")
     found = [f for f in availability.check(paper).findings if f.check == "own-data-unlocated"]
     assert found and found[0].severity == "optional" and "location and a licence" in found[0].message
+
+
+def test_an_ask_the_item_mostly_says_is_not_left_out_and_a_seat_noun_names_no_seat():
+    """RM19 R32: 40 asks were listed as left out for a capitalised statistic or model name the item's action
+    covered in other words; a seat's name used as an ordinary noun was read as naming the seat."""
+    findings = {"SK-1": {"change_my_mind": "Report the Bonferroni-corrected p-values for every tissue comparison."},
+                "EV-2": {"change_my_mind": "Rerun the analysis with DESeq2 instead of the t-test."}}
+    items = [{"id": "I1", "merges": ["SK-1", "EV-2"], "summary": "Multiple comparisons",
+              "action": "Correct the p-values for every tissue comparison and report them."}]
+    left = workspaces.asks_left_out(items, findings)
+    assert len(left) == 1 and left[0].startswith("EV-2") and "Item's action:" in left[0]
+    assert not workspaces.WHOSE.findall("A practitioner would ask for the dose; practitioners use it daily.")
+    assert workspaces.WHOSE.findall("As the skeptic noted, coverage is thin.") == ["the skeptic"]
