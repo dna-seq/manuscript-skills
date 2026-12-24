@@ -859,10 +859,32 @@ def test_handover_writes_the_manuscripts_card_beside_it(manuscript: Path) -> Non
     assert got['schema_version'] == 1 and got['manuscript'] == 'paper.md' and got['title'] == 'Paper One'
     assert got['google_doc'] == {'round': 'v0.10', 'url': 'https://docs.google.com/document/d/NEW/edit'}
     assert got['run'] == run.relative_to(manuscript.parent).as_posix() and got['dashboard'] == 'paper.dashboard.html'
-    assert got['counts'] == {'open': 1, 'by_severity': {'major': 1}, 'by_category': {'Claims': 1}, 'decisions_open': 2}
+    assert got['counts'] == {'open': 1, 'open_rule': 'confirmed or candidate problems left open; no re-check ran',
+                             'by_severity': {'major': 1}, 'by_category': {'Claims': 1}, 'decisions_open': 2}
     assert got['findings'] == [{'id': 'P1', 'category': 'Claims', 'section': 'Abstract', 'severity': 'major',
                                 'summary': 'A claim without support.', 'decision': True}]
     assert str(manuscript.parent / 'paper.card.json') in result.output
+
+
+def test_the_card_counts_after_the_recheck_and_takes_the_manuscripts_title(manuscript: Path) -> None:
+    """RM19 R45: the card and the dashboard of one run gave two open counts, and the card carried collect's default
+    title."""
+    run = _finished_run(manuscript)
+    finding = {'category': 'Claims', 'section': 'Abstract', 'summary': 'A claim.', 'severity': 'major',
+               'assessment': 'confirmed', 'resolution': 'open'}
+    (run / 'manuscript-dashboard/findings.json').write_text(json.dumps({
+        'schema_version': 2, 'title': 'What the manuscript review found', 'run_id': 'R1',
+        'manuscript': {'title': 'Foo and tumour growth'},
+        'findings': [finding | {'id': 'P1'}, finding | {'id': 'P2', 'sources': [{'skill': 'x', 'id': 'P9'}]},
+                     finding | {'id': 'P3'}]}))
+    (run / 'manuscript-improve').mkdir(exist_ok=True)
+    (run / 'manuscript-improve/recheck.json').write_text(json.dumps({'concerns': [
+        {'id': 'P1', 'verdict': 'fully'}, {'id': 'P9', 'verdict': 'fully'}, {'id': 'P3', 'verdict': 'partly'}]}))
+    assert runner.invoke(runs.app, ['handover', str(run)]).exit_code == 0
+    got = json.loads((manuscript.parent / 'paper.card.json').read_text())
+    assert got['title'] == 'Foo and tumour growth'
+    assert got['counts']['open'] == 1 and 'recheck.json' in got['counts']['open_rule']  # P2 merged P9, found fixed
+    assert [f['id'] for f in got['findings']] == ['P3']
 
 
 def test_the_dashboard_stage_s_rendered_page_is_its_report(manuscript: Path, tmp_path: Path) -> None:

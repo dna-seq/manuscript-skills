@@ -1932,6 +1932,17 @@ def latest_doc(folder: Path, manuscript: str) -> dict[str, str] | None:
     return None
 
 
+DEFAULT_INVENTORY_TITLE = 'What the manuscript review found'  # collect.py's title when none is given
+
+
+def card_title(found: dict[str, Any], data: dict[str, Any], manuscript: str) -> str:
+    """The card's title: one given to collect, else the manuscript's own title, never collect's default."""
+    given = found.get('title')
+    if given and given != DEFAULT_INVENTORY_TITLE:
+        return given
+    return (found.get('manuscript') or {}).get('title') or data.get('title') or manuscript
+
+
 def card(run: Path, data: dict[str, Any], folder: Path, name: str, handed: list[Path]) -> dict[str, Any]:
     """The manuscript's card: one small file beside it that a page listing every project's manuscript reads (the
     draft, its Google Doc, the latest run and its open findings), so no run folder needs to be committed."""
@@ -1939,6 +1950,19 @@ def card(run: Path, data: dict[str, Any], folder: Path, name: str, handed: list[
     inventory = latest(run, INVENTORY)
     found = json.loads(inventory.read_text(encoding='utf-8')) if inventory else {}
     open_ = [f for f in found.get('findings', []) if f.get('assessment') != 'dismissed' and f.get('resolution', 'open') == 'open']
+    # Counted as the dashboard counts them: after the newest re-check, a problem it found fixed is no longer open.
+    recheck = latest(run, 'manuscript-improve/recheck*.json')
+    fixed: set[str] = set()
+    if recheck is not None:
+        try:
+            verdicts = json.loads(recheck.read_text(encoding='utf-8')).get('concerns') or []
+        except ValueError:
+            verdicts = []
+        merged_into = {s.get('id'): f.get('id') for f in found.get('findings', []) for s in f.get('sources') or []}
+        fixed = {merged_into.get(v.get('id'), v.get('id')) for v in verdicts if v.get('verdict') == 'fully'}
+        open_ = [f for f in open_ if f.get('id') not in fixed]
+    rule = (f'confirmed or candidate problems left open, less those the re-check ({recheck.name}) found fixed'
+            if recheck is not None else 'confirmed or candidate problems left open; no re-check ran')
     by = lambda key: dict(sorted(Counter(str(f.get(key) or 'unknown') for f in open_).items()))  # noqa: E731
     named = {p.name for p in handed}
     pick = lambda label: next((n for n in sorted(named) if n.startswith(f'{name}{label}')), None)  # noqa: E731
@@ -1948,11 +1972,11 @@ def card(run: Path, data: dict[str, Any], folder: Path, name: str, handed: list[
     except ValueError:  # another drive on Windows
         where = run.as_posix()
     return {'schema_version': CARD_SCHEMA, 'kind': 'manuscript-skills card', 'manuscript': manuscript,
-            'title': found.get('title') or data.get('title') or manuscript,
+            'title': card_title(found, data, manuscript),
             'google_doc': latest_doc(folder, manuscript), 'run': where,
             'plugin': (data.get('plugin') or {}).get('version'), 'updated_at': now(),
             'dashboard': pick('.dashboard'), 'corrected': pick('.proposed'),
-            'counts': {'open': len(open_), 'by_severity': by('severity'), 'by_category': by('category'),
+            'counts': {'open': len(open_), 'open_rule': rule, 'by_severity': by('severity'), 'by_category': by('category'),
                        'decisions_open': sum(1 for d in found.get('decisions', []) if d.get('id') not in marks)
                        + sum(1 for f in open_ if f.get('decision') and f.get('id') not in marks)},
             'findings': [{'id': f.get('id'), 'category': f.get('category'), 'section': f.get('section'),
