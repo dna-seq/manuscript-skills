@@ -1836,6 +1836,22 @@ NAMED_ARCHIVES: list[tuple[str, str, set[str], tuple[str, ...]]] = [  # pattern,
 ]
 
 
+# The form a host gives its records in, with no link: a statement that names the host and gives one names the record
+# (a package's install line, a repository's owner/name). Nothing is looked up; the finding is only not raised.
+REPO_NAME = r"(?<![\w/.-])(?!and/or\b)[A-Za-z0-9][\w.-]{0,38}/[A-Za-z0-9][\w.-]{0,99}(?![\w/])"
+HOST_FORMS: dict[str, re.Pattern] = {
+    "GitHub": re.compile(rf"\bGitHub\b[^.;]{{0,60}}?{REPO_NAME}|\bgithub:[\w.-]+/[\w.-]+", re.I),
+    "GitLab": re.compile(rf"\bGitLab\b[^.;]{{0,60}}?{REPO_NAME}|\bgitlab:[\w.-]+/[\w.-]+", re.I),
+    "PyPI": re.compile(r"\b(?:pip|uv\s+pip|pipx|uv\s+tool)\s+install\s+[`'\"]?[A-Za-z0-9][\w.\[\]-]*|"
+                       r"\bpypi:[\w.-]+|\bPyPI\b[^.;]{0,30}?\b(?:package|as)\s+[`'\"]?[a-z0-9][\w.-]+", re.I),
+    "CRAN": re.compile(r"install\.packages\(\s*[\"'][\w.]+|\bCRAN\b[^.;]{0,30}?\bpackage\s+[`'\"]?[A-Za-z][\w.]+"),
+    "Bioconductor": re.compile(r"BiocManager::install\(\s*[\"'][\w.]+|\bBioconductor\b[^.;]{0,30}?\bpackage\s+"
+                               r"[`'\"]?[A-Za-z][\w.]+"),
+    "Bioconda": re.compile(r"(?:-c\s+bioconda|bioconda::)\s*[\w.-]+|\bBioconda\b[^.;]{0,30}?\b(?:package|recipe)\s+"
+                           r"[`'\"]?[a-z0-9][\w.-]+", re.I),
+}
+
+
 ABSENT_BEFORE = re.compile(
     r"(?:\b(?:not|never|no longer)\s+(?:yet\s+|been\s+|available\s+|released\s+|published\s+|deposited\s+|"
     r"listed\s+|distributed\s+){0,3}(?:on|in|to|at|via|through|from)\s+(?:the\s+)?|\bno\s+|"
@@ -1861,6 +1877,9 @@ def _unidentified_archives(statements: list[Statement], lines: list[str], identi
             where = next((n for n in range(s.start, s.end + 1) if re.search(pattern, lines[n - 1])), None)
             if where is None or kinds & archive_kinds or any(h in u.lower() for u in s.links for h in hosts):
                 continue
+            form = HOST_FORMS.get(label)
+            if form and any(form.search(lines[n - 1]) for n in range(s.start, s.end + 1)):
+                continue  # the host's own name for the record: "pip install scorer", "GitHub (lab/scorer)"
             m = re.search(pattern, lines[where - 1])
             if any(_named_as_absent(lines[where - 1], a.start(), a.end())
                    for a in re.finditer(pattern, lines[where - 1])):

@@ -1172,3 +1172,17 @@ def test_design_notes_send_the_authors_to_no_file_of_these_skills() -> None:
         for internal in ("scripts/", "references/", ".md", "../", ".py"):
             assert internal not in note, (key, internal)
         assert not re.search(r"\bdoi 10\.", note), key  # a DOI is given as https://doi.org/...
+
+
+@pytest.mark.parametrize("sentence,raised", [
+    ("The tool is on PyPI (`pip install scorer-tool`).", False),
+    ("The code is on GitHub (lab-name/scorer, MIT licence).", False),
+    ("The package is on CRAN: install.packages(\"scorer\").", False),
+    ("It installs from Bioconda: conda install -c bioconda scorer.", False),
+    ("The code is on GitHub and/or in the supplement.", True),
+    ("The tool is on PyPI.", True),
+])
+def test_a_host_s_own_identifier_form_names_the_record(tmp_path: Path, sentence: str, raised: bool) -> None:
+    """RM19 R31 (rest): a package's install line or a repository's owner/name, with no link, was read as no record."""
+    report = ca.check(_write(tmp_path, f"# T\n\n## Code availability\n\n{sentence}\n"))
+    assert bool(_checks(report, "archive-unidentified")) is raised
