@@ -297,3 +297,35 @@ def test_the_dashboard_reads_the_newest_list_of_requested_claim_changes(run: Pat
     claims = json.loads(page[start:page.index("</script>", start)])["claims"]
     assert claims["requested_file"] == "requested-claims.2.yaml"
     assert any(m["asked_by"] == ["PR-1"] for m in claims["moves"] if m["to"] < m["from"])
+
+
+def test_a_reworded_or_split_candidate_with_the_same_numbers_is_not_introduced() -> None:
+    """RM19 R9: a reworded heading and each half of a split sentence counted as new candidates."""
+    before = {"numbers": [{"check": "constant", "section": "methods", "message": "a design constant with no stated "
+                           "reason: “trained for 300 epochs with 12 seeds”"}], "references": [], "placement": [],
+              "reading": []}
+    after = {"numbers": [{"check": "constant", "section": "methods", "message": "a design constant with no stated "
+                          "reason: “we trained it for 300 epochs”"},
+                         {"check": "constant", "section": "methods", "message": "a design constant with no stated "
+                          "reason: “a new cut-off of 0.7”"}], "references": [], "placement": [], "reading": []}
+    found = recheck.compare_candidates(before, after)["numbers"]
+    assert [c["message"].endswith("a new cut-off of 0.7”") for c in found["introduced"]] == [True]
+    assert found["same_content"] == 1
+
+
+def test_check_sets_aside_a_candidate_with_its_reason(run: Path) -> None:
+    numbers = run / "recheck" / "numbers.json"
+    corrected = run / "revision" / "proposed.md"
+    assert CliRunner().invoke(recheck.app, ["numbers", "--original", str(run / "original.md"), "--proposed",
+                                            str(corrected), "--json", str(numbers)]).exit_code == 0
+    data = json.loads(numbers.read_text(encoding="utf-8"))
+    data["numbers"]["introduced"] = [{"check": "ledger", "severity": "minor", "section": "methods",
+                                      "message": "412 participants given once more"}]
+    numbers.write_text(json.dumps(data), encoding="utf-8")
+    rules = run / "dismiss.yaml"
+    rules.write_text("- contains: 412 participants\n  why: The count is repeated, not changed.\n", encoding="utf-8")
+    result = _check(run, _answer(run), "--numbers", str(numbers), "--dismiss", str(rules))
+    assert result.exit_code == 0, result.output
+    written = json.loads((run / "recheck.json").read_text(encoding="utf-8"))
+    assert written["numbers"]["numbers"]["introduced"] == []
+    assert written["numbers"]["set_aside"][0]["why"] == "The count is repeated, not changed."

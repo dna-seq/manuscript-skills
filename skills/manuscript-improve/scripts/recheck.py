@@ -391,12 +391,35 @@ def _candidates(path: Path, online: bool) -> dict[str, list[dict]]:
                           for c in placed]}
 
 
+CANDIDATE_NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
+QUOTED_PART = re.compile(r"[\"“]([^\"”]{8,})[\"”]")
+
+
+def _content(f: dict) -> frozenset[str]:
+    """The numbers a candidate is about, from the passage it quotes (else its message), commas out: what stays when
+    its sentence is reworded, split or joined."""
+    message = str(f.get("message", ""))
+    quoted = " ".join(QUOTED_PART.findall(message)) or LINE_WORDS.sub("", message)
+    return frozenset(n.replace(",", "") for n in CANDIDATE_NUMBER.findall(quoted))
+
+
 def compare_candidates(before: dict[str, list[dict]], after: dict[str, list[dict]]) -> dict[str, dict]:
+    """Candidates of each check that the edits introduced and resolved. A candidate is matched by its wording, and
+    then by its content: one whose numbers a candidate of the original already held in the same section (a heading
+    reworded, a count repeated in a reworded sentence, each half of a split sentence) is no new one."""
     out = {}
+    held: dict[str, list[frozenset[str]]] = {}
+    for kind in CHECKS:
+        for f in before.get(kind, []):
+            if c := _content(f):
+                held.setdefault(str(f.get("section") or ""), []).append(c)
     for kind in (k for k in CHECKS if k in before and k in after):  # reading compares the two texts itself
         b, a = {_key(f): f for f in before[kind]}, {_key(f): f for f in after[kind]}
-        out[kind] = {"introduced": [a[k] for k in a if k not in b], "resolved": [b[k] for k in b if k not in a],
-                     "unchanged": sum(1 for k in a if k in b)}
+        new = [a[k] for k in a if k not in b]
+        introduced = [f for f in new if not ((c := _content(f)) and any(c <= old for old in
+                                                                          held.get(str(f.get("section") or ""), [])))]
+        out[kind] = {"introduced": introduced, "resolved": [b[k] for k in b if k not in a],
+                     "unchanged": sum(1 for k in a if k in b), "same_content": len(new) - len(introduced)}
     return out
 
 
@@ -473,6 +496,9 @@ def check(
     model: Annotated[str, typer.Option(help="The model that read it, as CLI/MODEL, when it ran on another")] = "",
     inventory: Annotated[Optional[Path], typer.Option(exists=True, dir_okay=False, help="The adjudicated inventory, "
                                                       "to say which stage's change brought in each introduced problem")] = None,
+    dismiss: Annotated[Optional[Path], typer.Option("--dismiss", exists=True, dir_okay=False, help=(
+        "YAML list of check candidates set aside, each {check, contains, why}: words of its message and the reason; "
+        "listed in the result, never counted as introduced"))] = None,
 ) -> None:
     """Hold the agent's answer to the contract and write the re-check the dashboard shows."""
     folder = workspace or answer_path.parent
@@ -497,12 +523,35 @@ def check(
         typer.echo("The number and reference comparison was made on another corrected version; run `numbers` on this "
                    "one.", err=True)
         raise typer.Exit(1)
+    set_aside: list[dict] = []
+    if dismiss is not None and compared:
+        import yaml
+        rules = yaml.safe_load(dismiss.read_text(encoding="utf-8")) or []
+        if not isinstance(rules, list) or not all(isinstance(r, dict) and r.get("contains") and str(r.get("why") or
+                                                                                                    "").strip()
+                                                  for r in rules):
+            typer.echo(f"{dismiss.name}: each entry needs `contains` (words of the candidate's message) and `why`.",
+                       err=True)
+            raise typer.Exit(1)
+        for kind in CHECKS:
+            kept = []
+            for c in compared.get(kind, {}).get("introduced", []):
+                rule = next((r for r in rules if (not r.get("check") or r["check"] in (kind, c.get("check")))
+                             and str(r["contains"]) in str(c.get("message", ""))), None)
+                if rule is None:
+                    kept.append(c)
+                else:
+                    set_aside.append({**c, "kind": kind, "why": str(rule["why"]).strip()})
+            if kind in compared:
+                compared[kind]["introduced"] = kept
     judged = [{**a.model_dump(), "section": by_id[a.id].get("section", ""),
                "summary": by_id[a.id].get("problem", "")[:300], "raised_by": by_id[a.id].get("raised_by", [])}
               for a in answer.concerns if not a.id.startswith("new-")]
     result = {"schema_version": 1, "proposed_sha256": digest(main_text), "isolation": isolation, "model": model,
               "concerns": judged, "new_problems": [p.model_dump() for p in answer.new_problems],
               "numbers": {k: compared[k] for k in CHECKS if k in compared}}
+    if set_aside:
+        result["numbers"]["set_aside"] = set_aside
     if (folder / "since.json").is_file():
         result = merged(result, json.loads((folder / "since.json").read_text(encoding="utf-8")),
                         {a.id: a.verdict for a in answer.concerns}, corrected)

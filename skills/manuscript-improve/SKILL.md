@@ -316,7 +316,10 @@ inventory, so the end of a run goes in this order:
        --inventory RUN/manuscript-dashboard/findings.N.json
    ```
 
-   (`findings.N.json` is the newest inventory, the one collected after the outside reading.) `prepare` writes the
+   (`findings.N.json` is the newest inventory, the one collected after the outside reading.) `numbers` matches a
+   candidate by its numbers as well as its words, so a reworded or split sentence that keeps the original's numbers
+   in its section is no new candidate (`same_content`); a candidate read and kept goes in a YAML list given to
+   `check --dismiss` (`{contains, why}`), listed in the result under `set_aside`, never reworded away. `prepare` writes the
    agent's folder: the reviewed text, the corrected version, the content changes between
    them, each confirmed problem with its quote, what would settle it and who raised it, and `brief.md`, its
    whole prompt. No change reasons, summaries or adjudication go in. Start the agent as
