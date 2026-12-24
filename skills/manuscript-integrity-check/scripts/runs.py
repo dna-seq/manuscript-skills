@@ -1419,6 +1419,100 @@ def _occurrences(text: str, passage: str) -> int:
     return len(re.findall(r"\s+".join(map(re.escape, words)), text)) if words else 0
 
 
+NUMBERING = Path(__file__).resolve().parents[2] / 'manuscript-figures' / 'scripts' / 'numbering.py'
+
+
+def numbering() -> Any:
+    """manuscript-figures' numbering.py (stdlib only): the renumbering plan."""
+    if 'runs_numbering' not in sys.modules:
+        spec = importlib.util.spec_from_file_location('runs_numbering', NUMBERING)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        sys.modules['runs_numbering'] = module
+        spec.loader.exec_module(module)
+    return sys.modules['runs_numbering']
+
+
+@app.command()
+@serialized
+def renumber(run: Path, skill: Annotated[str, typer.Option('--skill')],
+             kind: Annotated[str, typer.Option('--kind', help="table, figure, equation or section")],
+             by: Annotated[str, typer.Option(help="Who wrote this pass, as the marks sign it (claude, NAME)")],
+             order: Annotated[str | None, typer.Option(help="mention: by first mention (tables' and figures' "
+                                                           "default); position: as they stand (sections', equations')")] = None,
+             mapping: Annotated[str | None, typer.Option('--map', help="OLD=NEW pairs instead of an order: 3=2,2=3,S4=S1")] = None,
+             document: Annotated[str | None, typer.Option(help="The input to renumber when it is not the manuscript")] = None,
+             finding: Annotated[list[str] | None, typer.Option('--finding', help="The finding this answers (repeat)")] = None,
+             dry_run: Annotated[bool, typer.Option('--dry-run', help="Print the plan and place its edits, writing "
+                                                   "and recording nothing")] = False) -> None:
+    """Renumber the manuscript's tables, figures, equations or sections in one operation: the mapping per series
+    (main, S, Extended Data), every caption, heading and mention rewritten, and each changed paragraph recorded as an
+    edit with the same reason. Run it once, in the revise step, after every other proposal is applied, so no later
+    edit brings an old number back. Mentions of another work's item stay as they are (`cited_work`); a mention it
+    cannot decide (a number nothing captions, a range that would no longer be one) is left and listed (`undecided`).
+    The plan is kept as RUN/SKILL/renumber-KIND.json."""
+    data = read(run)
+    names = [Path(source['original']).name for source in data['inputs']]
+    named = input_document(data, document) or document if document else None
+    source = next((s for s in data['inputs'] if Path(s['original']).name == named), None) if named \
+        else (data['inputs'][0] if data['inputs'] else None)
+    if source is None or source.get('remote'):
+        raise typer.BadParameter(f"--document names one of the run's local inputs: {', '.join(names) or 'none'}."
+                                 if document else "The run has no local manuscript to renumber.")
+    target = working_file(data, source)
+    marks, engine = rev_marks(), numbering()
+    text = target.read_text(encoding='utf-8')
+    if '@rev' in text:
+        text = marks.strip_marks(text, marks.syntax_for(target))
+    try:
+        planned = engine.plan(text, kind, order, engine.parse_map(mapping)).as_dict()
+    except ValueError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(2) from exc
+    summary = {'file': target.as_posix(), 'kind': kind, 'series': planned['series'], 'in_order': planned['in_order'],
+               'cited_work': planned['cited_work'], 'undecided': planned['undecided']}
+    if not planned['edits']:
+        typer.echo(json.dumps({**summary, 'applied': 0, 'note': 'nothing to renumber'}, indent=2, ensure_ascii=False))
+        return
+    for item in planned['edits']:
+        if finding:
+            item['finding_ids'] = list(finding)
+    folder = within(run, skill)
+    folder.mkdir(parents=True, exist_ok=True)
+    edits_file = folder / f"renumber-{kind}.edits.json"
+    if dry_run:
+        import tempfile
+        with tempfile.TemporaryDirectory() as scratch:
+            edits_file = Path(scratch) / edits_file.name
+            edits_file.write_text(json.dumps(planned['edits'], ensure_ascii=False), encoding='utf-8')
+            _apply_quietly(summary, run, skill, edits_file, by, named, True)
+        return
+    edits_file.write_text(json.dumps(planned['edits'], indent=2, ensure_ascii=False), encoding='utf-8')
+    (folder / f"renumber-{kind}.json").write_text(json.dumps(planned, indent=2, ensure_ascii=False), encoding='utf-8')
+    _apply_quietly(summary, run, skill, edits_file, by, named, False)
+
+
+def _apply_quietly(summary: dict, run: Path, skill: str, edits_file: Path, by: str, document: str | None,
+                   dry_run: bool) -> None:
+    """`apply` on the plan's edits, its report folded into the plan's summary: one JSON for the call."""
+    import contextlib
+    import io
+    said = io.StringIO()
+    code = 0
+    try:
+        with contextlib.redirect_stdout(said):
+            apply_edits.__wrapped__(run, skill, edits=edits_file, by=by, document=document, dry_run=dry_run)
+    except typer.Exit as exc:
+        code = exc.exit_code
+    try:
+        applied = json.loads(said.getvalue() or '{}')
+    except json.JSONDecodeError:
+        applied = {'output': said.getvalue()}
+    typer.echo(json.dumps({**summary, ('placed' if dry_run else 'applied'): applied}, indent=2, ensure_ascii=False))
+    if code:
+        raise typer.Exit(code)
+
+
 @app.command()
 def proposals(run: Path, out: Annotated[Path, typer.Option('--out', help="EDITS.json for the manuscript; a "
                                                                           "supplement's go beside it, EDITS.NAME.json")],
