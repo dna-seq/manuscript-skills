@@ -240,3 +240,64 @@ def test_any_plugin_file_may_own_a_defect_and_one_reason_may_set_several_signals
     assert retro.problems_of(data, signals, ROOT) == []
     data["defects"][0]["owner"] = "../outside.py"
     assert any("owner" in p for p in retro.problems_of(data, signals, ROOT))
+
+
+def _tiny_run(tmp_path: Path) -> Path:
+    """A run folder with a stage whose findings came in three attempts, the dashboard's merged inventory, two
+    numbered workspaces (one after recorded work, one not) and a coordinator step under improve."""
+    import os
+    run = tmp_path / "run"
+    stage, dash, improve = run / "manuscript-figures", run / "manuscript-dashboard", run / "manuscript-improve"
+    for folder in (stage, dash, improve):
+        folder.mkdir(parents=True)
+    flag = lambda why: {"dismissed": [{"check": "figures.py", "message": "a flag", "reason": why}]}  # noqa: E731
+    (stage / "findings.json").write_text(json.dumps({}), encoding="utf-8")
+    (stage / "findings.2.json").write_text(json.dumps(flag("old")), encoding="utf-8")
+    (stage / "findings.3.json").write_text(json.dumps(flag("newest")), encoding="utf-8")
+    (dash / "findings.json").write_text(json.dumps(flag("merged copy")), encoding="utf-8")
+    for name, at in (("seat.md", 1000), ("seat.2.md", 2000), ("brief.md", 1000), ("brief.2.md", 3000)):
+        (improve / name).write_text(name, encoding="utf-8")
+        os.utime(improve / name, (at + 1_800_000_000, at + 1_800_000_000))
+    from datetime import datetime, timezone
+    stamp = datetime.fromtimestamp(1_800_000_000 + 2500, timezone.utc).isoformat()
+    (run / "run.json").write_text(json.dumps({"plugin": {"version": "9.9.9"}, "skills": {
+        "manuscript-figures": {}, "manuscript-dashboard": {},
+        "manuscript-improve": {"changes": [{"recorded_at": stamp}], "stages": {"revise": {
+            "started_at": "2026-12-24T10:00:00+00:00", "finished_at": "2026-12-24T11:30:00+00:00",
+            "status": "completed"}}}}}), encoding="utf-8")
+    return run
+
+
+def test_signals_keep_their_ids_and_read_each_stage_s_last_word(tmp_path: Path):
+    """RM19 R38, R39: ids that moved on every collection; flags read from the first attempt and from the dashboard;
+    attempts the skills ask for counted as workspaces built again; no time for the coordinator's steps."""
+    run = _tiny_run(tmp_path)
+    items = tmp_path / "points.md"
+    items.write_text("- The re-check took two hours\n- Not sure what this was\n", encoding="utf-8")
+    first, second = (runner.invoke(retro.app, ["collect", str(run), "--out", str(tmp_path / f"s{n}.json"),
+                                               "--items", str(items)]) for n in (1, 2))
+    assert first.exit_code == 0, first.output
+    a, b = (json.loads((tmp_path / f"s{n}.json").read_text(encoding="utf-8"))["signals"] for n in (1, 2))
+    assert [s["id"] for s in a] == [s["id"] for s in b]
+    assert all(s["id"].startswith(s["kind"].replace("_", "-") + "-") for s in a)
+    dismissed = [s for s in a if s["kind"] == "dismissed"]
+    assert len(dismissed) == 1 and "newest" in dismissed[0]["evidence"]
+    assert [s["where"] for s in a if s["kind"] == "retried_workspace" and "improve" in s["where"]] == [
+        "manuscript-improve/seat.2.md"]  # brief.2.md came after a recorded edit
+    assert [s["attempts"] for s in a if s["kind"] == "attempts_by_design"] == [1]
+    assert any(s["where"] == "manuscript-improve / revise" and s["minutes"] == 90.0 for s in a)
+    points = [s for s in a if s["kind"] == "agent_point"]
+    assert [p["evidence"] for p in points] == ["The re-check took two hours", "Not sure what this was"]
+    need = [s for s in a if s["kind"] not in ("stage_time", "attempts_by_design")]
+    data = {"not_defects": [{"signals": [s["id"] for s in need if s["kind"] != "agent_point"], "why": "fine"},
+                            {"signal": points[0]["id"], "why": "expected"}],
+            "not_classified": [{"signal": points[1]["id"]}]}
+    assert retro.problems_of(data, a, tmp_path) == [f"not_classified: {points[1]['id']} needs a reason (why it could "
+                                                    "not be classified)"]
+    data["not_classified"][0]["reason"] = "the note names no step"
+    assert retro.problems_of(data, a, tmp_path) == []
+
+
+def test_a_compound_command_names_its_last_step():
+    assert retro._last_step("cd /x && uv run a.py && ls missing/") == "… last step: ls missing/"
+    assert retro._last_step("uv run a.py") == "uv run a.py"

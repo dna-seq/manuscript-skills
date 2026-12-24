@@ -9,30 +9,39 @@
     retro.py issue RETRO.yaml --signals SIGNALS.json --out ISSUE.md
 
 `collect` reads what the run left and, when given, the session's transcript (Claude Code's JSON lines, or the events
-of Codex's `exec --json`) and a plain log the agent kept. Each signal has an id (G1, G2, ...), a kind, where it was seen and its evidence:
+of Codex's `exec --json`) and a plain log the agent kept. Each signal has an id that stays the same when the run is
+collected again (its kind and a short hash of where it was seen, `dismissed-3f2a1c`), a kind, where it was seen and
+its evidence:
 
 - failed_command   a command the run recorded with a non-zero exit, with the first lines of its error output
 - interrupted      a command the run recorded as started and never finished
 - run_issue        an issue the run recorded (other than a command's failure, which is failed_command)
 - repeated_check   a stage's check written more than once (check.json, check.2.json ...): a contract it failed
-- retried_workspace a workspace or brief built again (defender.2, SEAT.2)
+- retried_workspace a workspace or brief built again (defender.2, SEAT.2) with nothing recorded between the attempts
+- attempts_by_design numbered attempts with an edit, answer or command recorded between them, as the skills ask
+                   (a check run again after edits, the second re-check): one line per stage, with the count
 - helper_script    a script inside the run folder, or one the agent wrote during the session: work our scripts
                    left to it
-- dismissed        a flag a script raised and the stage dismissed, with the stage's reason: a false alarm
-- stage_time       how long each stage took, from its begin to its finish
+- dismissed        a flag a script raised and the stage dismissed, with the stage's reason: a false alarm (read
+                   from each stage's newest findings attempt; never the dashboard's merged inventory)
+- stage_time       how long each stage took, from its begin to its finish, and each coordinator step (revise,
+                   corrected, recheck) recorded under a stage
+- agent_point      a point from the agent's own list (`--items FILE`, one a line or a YAML list)
 - tool_error       a tool call that failed in the transcript, with its command and the error's first lines
 - busy             a command refused because another held the run ("Run is busy")
 - log_line         a line of the agent's own log that names a struggle, a miss, a workaround or a false positive
 
 It judges nothing. The agent reads the signals and writes RETRO.yaml: each defect with its kind, owner (a skill, or
 a script under skills/), what happened, the signals and quotes that show it, its cost and the fix; every signal is
-cited by a defect or listed in `not_defects` with why. `check` refuses a defect with no evidence, an owner that is
+cited by a defect or listed in `not_defects` with why (one entry may list several signals under one why), or, for a
+point that could not be classified, in `not_classified` with the reason. `check` refuses a defect with no evidence, an owner that is
 not one of the plugin's skills or scripts, a quote its file does not hold, or a signal accounted for nowhere.
 `issue` writes the defects as one issue for the plugin's repository, grouped by owner, with no machine paths.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import getpass
 import re
@@ -117,8 +126,16 @@ class Signals:
         self.items: list[dict[str, Any]] = []
 
     def add(self, kind: str, where: str, evidence: str, **extra: Any) -> None:
-        self.items.append({"id": f"G{len(self.items) + 1}", "kind": kind, "where": private(where),
-                           "evidence": private(evidence), **extra})
+        # An id that does not move when the run is collected again: its kind and a hash of where it was seen (and of
+        # its evidence, which tells apart two signals seen in one place).
+        where, evidence = private(where), private(evidence)
+        base = f"{kind.replace('_', '-')}-" + hashlib.sha1(f"{kind}\0{where}\0{evidence}".encode("utf-8")).hexdigest()[:6]
+        sid, n = base, 1
+        taken = {i["id"] for i in self.items}
+        while sid in taken:
+            n += 1
+            sid = f"{base}-{n}"
+        self.items.append({"id": sid, "kind": kind, "where": where, "evidence": evidence, **extra})
 
 
 def from_run(run: Path, out: Signals) -> dict:
@@ -141,6 +158,12 @@ def from_run(run: Path, out: Signals) -> dict:
         if start and end:
             out.add("stage_time", skill, f"{round((end - start).total_seconds() / 60, 1)} minutes, "
                     f"status {entry.get('status')}", skill=skill, minutes=round((end - start).total_seconds() / 60, 1))
+        for step, sub in sorted((entry.get("stages") or {}).items()):  # the coordinator's own steps
+            a, b = _when((sub or {}).get("started_at")), _when((sub or {}).get("finished_at"))
+            if a and b:
+                minutes = round((b - a).total_seconds() / 60, 1)
+                out.add("stage_time", f"{skill} / {step}", f"{minutes} minutes, status {sub.get('status')}",
+                        skill=skill, minutes=minutes)
         folder = run / skill
         if folder.is_dir():
             checks = sorted(p.name for p in folder.glob("check*.json"))
@@ -152,14 +175,23 @@ def from_run(run: Path, out: Signals) -> dict:
                 if len(names) > 1:
                     out.add("repeated_check", f"{skill}/{stem}", f"{len(names)} attempts: {', '.join(names)}",
                             skill=skill, attempts=len(names))
+            by_design = []
             for p in sorted([*folder.glob("*"), *folder.glob("briefs/*")]):
                 m = NUMBERED.match(p.name)
                 if m and (p.parent / ((m.group("stem")) + (m.group("ext") or ""))).exists() and not p.name.startswith("check") \
                         and not _only_adds_answers(p, m):
-                    out.add("retried_workspace", f"{skill}/{p.relative_to(folder).as_posix()}",
-                            f"built again beside {m.group('stem')}{m.group('ext') or ''}", skill=skill)
-            findings = folder / "findings.json"
-            if findings.is_file():
+                    if _work_between(record, _previous_attempt(p, m), p):
+                        by_design.append(p.relative_to(folder).as_posix())
+                    else:
+                        out.add("retried_workspace", f"{skill}/{p.relative_to(folder).as_posix()}",
+                                f"built again beside {m.group('stem')}{m.group('ext') or ''}, nothing recorded between",
+                                skill=skill)
+            if by_design:
+                out.add("attempts_by_design", skill, f"{len(by_design)} numbered attempts with an edit, answer or "
+                        f"command recorded since the one before: {', '.join(by_design[:12])}"
+                        + (" ..." if len(by_design) > 12 else ""), skill=skill, attempts=len(by_design))
+            findings = _newest_attempt(folder / "findings.json")
+            if skill != "manuscript-dashboard" and findings.is_file():  # the merged inventory repeats the stages' flags
                 try:
                     data = json.loads(findings.read_text(encoding="utf-8"))
                 except ValueError:
@@ -175,6 +207,36 @@ def from_run(run: Path, out: Signals) -> dict:
                     f"{sum(1 for _ in p.open(encoding='utf-8', errors='replace'))} lines in the run folder")
     plugin = record.get("plugin") or {}
     return {"version": plugin.get("version"), "commit": plugin.get("commit")}
+
+
+def _previous_attempt(path: Path, m: re.Match) -> Path:
+    n = int(m.group("n"))
+    ext = m.group("ext") or ""
+    return path.parent / (f"{m.group('stem')}.{n - 1}{ext}" if n > 2 else f"{m.group('stem')}{ext}")
+
+
+def _newest_attempt(path: Path) -> Path:
+    """findings.json, or its newest numbered attempt (findings.3.json), which holds the stage's last word."""
+    numbered = [(int(m.group("n")), p) for p in path.parent.glob(f"{path.stem}.*{path.suffix}")
+                if (m := NUMBERED.match(p.name)) and m.group("stem") == path.stem and (m.group("ext") or "") == path.suffix]
+    return max(numbered)[1] if numbered else path
+
+
+def _work_between(record: dict, before: Path, after: Path) -> bool:
+    """Whether the run recorded an edit, an answer or a command between two attempts' writes: then the later one is
+    an attempt the skills ask for (a check after a round of edits), not a workspace built again for nothing."""
+    try:
+        lo, hi = before.stat().st_mtime, after.stat().st_mtime
+    except OSError:
+        return False
+    if hi <= lo:
+        return False
+    for entry in (record.get("skills") or {}).values():
+        for item in [*(entry.get("changes") or []), *(entry.get("commands") or []), *(entry.get("artifacts") or [])]:
+            when = _when(item.get("recorded_at") or item.get("finished_at"))
+            if when and lo < when.timestamp() < hi:
+                return True
+    return False
 
 
 def _blocks(entry: dict) -> list[dict]:
@@ -257,8 +319,11 @@ def _codex_event(entry: dict, path: Path, state: dict, out: Signals) -> None:
 def _last_step(command: str, width: int = 160) -> str:
     """The step a long shell script ended on (its last line that does something), not the preamble it opens with."""
     lines = [l.strip() for l in command.splitlines() if l.strip() and not l.strip().startswith("#")]
-    shown = " ".join(command.split()) if len(lines) <= 1 else "… " + lines[-1]
-    return shown[:width]
+    if len(lines) <= 1:
+        steps = [x.strip() for x in re.split(r"\s*(?:&&|\|\||;)\s*", " ".join(command.split())) if x.strip()]
+        # A compound command: the step it ended on is the one that failed or printed last.
+        return (" ".join(command.split()) if len(steps) <= 1 else f"… last step: {steps[-1]}")[:width]
+    return ("… " + lines[-1])[:width]
 
 
 def from_transcript(path: Path, out: Signals) -> None:
@@ -299,14 +364,33 @@ def from_transcript(path: Path, out: Signals) -> None:
                 if BUSY.search(text):
                     out.add("busy", f"{path.name}: {call.get('name', 'tool')}", f"{command[:160]} → {first_lines(text, 1)}")
                 elif str(b.get("is_error")).lower() == "true":
-                    out.add("tool_error", f"{path.name}: {call.get('name', 'tool')}",
-                            f"{command[:160]} → {first_lines(text)}")
+                    shown = _last_step(command) if call.get("name") == "Bash" else command[:160]
+                    out.add("tool_error", f"{path.name}: {call.get('name', 'tool')}", f"{shown} → {first_lines(text)}")
     for command in codex["open"].values():
         out.add("tool_error", f"{path.name}: command", f"{' '.join(command.split())[:160]} → never finished")
     seen_commands = {c: seen_commands.get(c, 0) + codex["seen"].get(c, 0) for c in {*seen_commands, *codex["seen"]}}
     for cmd, n in seen_commands.items():
         if n >= 3 and "until" not in cmd and "sleep" not in cmd:
             out.add("tool_error", f"{path.name}: Bash repeated", f"the same command {n} times: {cmd[:160]}", repeats=n)
+
+
+def from_items(path: Path, out: Signals) -> None:
+    """The agent's own list of points (a YAML list of strings or of {point, where}, else one point a line), one signal
+    each, so a point that is no defect, or that could not be classified, has a place in RETRO.yaml."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError:
+        data = None
+    if isinstance(data, dict):
+        data = data.get("items") or data.get("points")
+    if not isinstance(data, list):
+        data = [line.strip().lstrip("-*0123456789.) ").strip() for line in text.splitlines()]
+    for n, item in enumerate((x for x in data if x), 1):
+        point = item.get("point") or item.get("what") or "" if isinstance(item, dict) else str(item)
+        where = item.get("where") if isinstance(item, dict) and item.get("where") else f"{path.name} item {n}"
+        if str(point).strip():
+            out.add("agent_point", str(where), str(point).strip()[:300])
 
 
 def from_log(path: Path, out: Signals) -> None:
@@ -337,6 +421,8 @@ def collect(run: Annotated[Path, typer.Argument(exists=True, file_okay=False, he
                                                                      help="A session transcript: Claude Code's JSON lines or Codex's exec --json events")] = None,
             log: Annotated[Optional[Path], typer.Option("--log", exists=True, dir_okay=False,
                                                         help="A plain log the agent kept")] = None,
+            items: Annotated[Optional[Path], typer.Option("--items", exists=True, dir_okay=False,
+                                                          help="The agent's own list of points, one signal each")] = None,
             md: Annotated[Optional[Path], typer.Option("--md")] = None) -> None:
     """Gather the signals of a run, its transcripts and its log."""
     if not (run / "run.json").is_file():
@@ -347,6 +433,8 @@ def collect(run: Annotated[Path, typer.Argument(exists=True, file_okay=False, he
         from_transcript(t, signals)
     if log:
         from_log(log, signals)
+    if items:
+        from_items(items, signals)
     result = {"run": run.name, "plugin": plugin, "signals": signals.items}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -385,7 +473,7 @@ def problems_of(retro: dict, signals: list[dict], root: Path) -> list[str]:
             problems.append(f"{where}: cost is one of {', '.join(COSTS)}")
         owner = str(d.get("owner") or "")
         if not _owner_ok(owner):
-            problems.append(f"{where}: owner '{owner}' is neither one of the plugin's skills nor a script under skills/")
+            problems.append(f"{where}: owner '{owner}' is neither one of the plugin's skills nor a file of the plugin")
         for field in ("what", "fix"):
             if not str(d.get(field) or "").strip():
                 problems.append(f"{where}: needs `{field}`")
@@ -421,8 +509,17 @@ def problems_of(retro: dict, signals: list[dict], root: Path) -> list[str]:
             cited.add(sid)
         if not isinstance(nd, dict) or not str(nd.get("why") or "").strip():
             problems.append(f"not_defects: {', '.join(sids)} needs a why")
+    for nc in retro.get("not_classified") or []:
+        sids = ([str(x) for x in nc.get("signals") or []] if isinstance(nc, dict) and nc.get("signals")
+                else [str(nc.get("signal") if isinstance(nc, dict) else nc)])
+        for sid in sids:
+            if sid not in ids:
+                problems.append(f"not_classified: {sid} is no signal")
+            cited.add(sid)
+        if not isinstance(nc, dict) or not str(nc.get("reason") or nc.get("why") or "").strip():
+            problems.append(f"not_classified: {', '.join(sids)} needs a reason (why it could not be classified)")
     for s in signals:
-        if s["id"] not in cited and s["kind"] != "stage_time":
+        if s["id"] not in cited and s["kind"] not in ("stage_time", "attempts_by_design"):
             problems.append(f"{s['id']} ({s['kind']}, {s['where']}) is accounted for nowhere: cite it in a defect or "
                             "list it in not_defects with why")
     return problems
@@ -467,11 +564,11 @@ def check(retro: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
 # run's text (a dismissed flag's message and reason, a command's output, a run issue's words, a log line), which
 # may hold the paper's sentences or the authors' notes: the issue names only what raised them, unless the defect
 # gives that signal a line of its own ({signal, say}) or quotes it ({quote, file}).
-NAMES_ONLY = {"stage_time", "repeated_check", "retried_workspace", "helper_script"}
+NAMES_ONLY = {"stage_time", "repeated_check", "retried_workspace", "helper_script", "attempts_by_design"}
 SAYS = {"dismissed": "a flag the stage dismissed", "run_issue": "an issue the run recorded",
         "tool_error": "a tool call that failed", "busy": "a command refused while the run was busy",
         "log_line": "a line of the agent's log", "interrupted": "a command that never finished",
-        "failed_command": "a command that failed"}
+        "failed_command": "a command that failed", "agent_point": "a point of the agent's own list"}
 
 
 def mask_runs(text: str) -> str:

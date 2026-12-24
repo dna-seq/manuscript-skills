@@ -49,8 +49,12 @@ uv run --script scripts/retro.py collect RUN --transcript SESSION.jsonl --log RU
     --out RUN/manuscript-retro/signals.json --md RUN/manuscript-retro/signals.md
 ```
 
-Each signal has an id (G1, G2 ...), a kind, where it was seen and its evidence. The kinds are listed in the
-script's help. `stage_time` is context, never a defect by itself. For a defect about time (rebuilds, repeated
+Each signal has an id that stays the same when the run is collected again (its kind and a short hash,
+`dismissed-3f2a1c`), a kind, where it was seen and its evidence; the examples below write G5 for short. The kinds are
+listed in the script's help. Add your own list of points with `--items POINTS.md` (one a line, or a YAML list): each
+becomes an `agent_point` signal, so a point that is no defect, or that you could not classify, has its place.
+`stage_time` (each stage, and each coordinator step such as revise or recheck) and `attempts_by_design` (numbered
+attempts with recorded work between them, counted once per stage) are context, never a defect by themselves. For a defect about time (rebuilds, repeated
 checks), `uv run --script ../manuscript-integrity-check/scripts/runs.py times RUN` gives each stage's span and the
 commands run through `exec` totalled by step, and each seat session's time from its `seat-run.json`, and an
 improve run's `recheck.json` (`introduced_by_stage`) which
@@ -75,6 +79,8 @@ defects:
 not_defects:
   - {signal: G5, why: "Crossref does not index these conference papers; the dismissal is right and the scan says so."}
   - {signals: [G7, G8, G9], why: "Numbered attempts the skill asks for: a check run again after each round of edits."}
+not_classified:
+  - {signal: G12, reason: "The agent's note names no step or file to look at."}
 ```
 
 - **The issue never prints a signal's own text.** A cited signal shows only what raised it (its kind, where, and for a command its scripts), since a flag's reason, a command's output or a log line can hold the paper's sentences. To say more about one, give it a line of your own, `{signal: G7, say: "..."}`, or quote a file with `{quote, file}` (whitespace is folded when it is matched).
