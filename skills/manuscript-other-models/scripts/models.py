@@ -868,7 +868,8 @@ def run(cli: str,
         effort: Annotated[str | None, typer.Option()] = None,
         timeout: Annotated[float, typer.Option(help="Seconds before the session is stopped")] = 3600,
         idle: Annotated[float, typer.Option(help="Seconds with no output and no file written before a session is "
-                                                 "stopped as hung and started once more (0: never)")] = 600,
+                                                 "stopped as hung and started once more (0: never). Claude Code prints "
+                                                 "nothing until it ends, so keep it above one model call")] = 1800,
         shared_state: Annotated[bool, typer.Option("--shared-state", help="Codex: use the authors' Codex home as "
                                                    "its state directory, not one of its own")] = False,
         expect: Annotated[list[str] | None, typer.Option("--expect", help="A file the seat must write (repeat): a "
