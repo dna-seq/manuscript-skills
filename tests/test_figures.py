@@ -569,3 +569,22 @@ def test_another_works_figures_and_tables_are_not_this_papers(tmp_path: Path) ->
     assert result.exit_code == 0, result.output
     notes = notes_of(tmp_path / "out")
     assert not any("does not exist" in n for n in notes), notes
+
+
+def test_a_unit_in_any_brackets_or_in_the_caption_counts_and_a_stray_cell_is_named() -> None:
+    """RM19 R29 (rest): "Age (years)", "Latency [ms]" and a caption's "Times are in seconds" were read as no unit,
+    and a row with one cell more than its header was counted as empty cells."""
+    settings = {"table_pt": 8, "column_mm": 85, "page_mm": 170, "max_rows": 30}
+    rows = [["Group", "Age (years)", "Latency [ms]", "Time", "Weight (mean)"],
+            ["A", "41.25", "12.5", "3.75", "7.5"], ["B", "38.5", "14.25", "2.5", "8.25"]]
+    table = figures.Figure("1", 1, 0, 0, kind="table", cells=rows, columns=5, rows=2,
+                           caption="Latencies per group. Times are in seconds.")
+    _, notes = figures.table_notes(table, settings)
+    units = [n for n in notes if "unit" in n]
+    assert units == ["column “Weight (mean)” holds measured values, and neither its header nor its cells name a unit"]
+    table.caption = "Latencies per group."
+    assert any("“Time”" in n for n in figures.table_notes(table, settings)[1])
+    table.cells = [rows[0], rows[1] + ["stray"], rows[2]]
+    _, notes = figures.table_notes(table, settings)
+    assert any(n.startswith("row 1 has more cells than the header's 5") for n in notes)
+    assert not any("empty" in n for n in notes)

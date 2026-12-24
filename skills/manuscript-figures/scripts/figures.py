@@ -547,6 +547,15 @@ NUMBER = re.compile(r"^[~≈<>±+−-]?\s*\d[\d,]*(?:\.(\d+))?\s*(?:[%×x]|[a-zA
 
 # A unit after a comma or a slash at the header's end: "Time, s", "Memory, GB", "Speed / reads s-1".
 HEADER_UNIT = re.compile(r"[,/]\s*[A-Za-zµ°%][\w°µ/·^⁻¹²³-]{0,8}\s*$")
+# A unit in brackets at the header's end, whatever the unit: "Age (years)", "Latency [ms]", "Dose (mg/kg)". Words that
+# say which statistic a column gives are no unit: "Age (mean)", "Score (SD)".
+BRACKET_UNIT = re.compile(r"[(\[]\s*(?!(?:mean|median|sd|se|sem|iqr|range|ci|95\s*%\s*ci|total|all|n\b)[\s)\]])"
+                          r"[A-Za-zµ°%][\w°µ/·^⁻¹²³ .-]{0,14}[)\]]\s*$", re.I)
+# A caption that states the unit for the table, or for a column it names: "Times are in seconds", "all values in
+# ms", "Memory in GB".
+CAPTION_UNIT = re.compile(r"\b(?:(?P<column>[\w -]{2,30}?)\s+(?:is|are|was|were)?\s*(?:given|shown|reported|expressed|measured)?\s*"
+                          r"in|in\s+units\s+of|units?:)\s+(?:[µu]?s|ms|seconds?|minutes?|hours?|days?|years?|[KMGT]i?B|"
+                          r"bytes|bp|kb|Mb|mm|cm|m|kg|g|mg|ml|°C|%|percent|fold)\b", re.I)
 CELL_UNIT = re.compile(r"%|×|\d\s*(?:[µu]?s|ms|min|h|MB|GB|TB|kB|KB|[KMGT]iB|bp|kb|Mb|Gb|mm|cm|kg|mg|ml|x|°C|[KMB])\b")
 
 
@@ -585,6 +594,18 @@ def table_notes(item: Figure, settings: dict) -> tuple[dict, list[str]]:
         notes.append(f"needs about {wrapped:.0f} mm at {settings['table_pt']:g} pt even with every column wrapped, wider than the page "
                      f"({settings['page_mm']:g} mm): split it, turn it, or move part of it to the supplement")
     header, body = cells[0], cells[1:]
+    stray = [n for n, r in enumerate(body, 1) if len(r) > len(header) and any(r[len(header):])]
+    if stray:
+        notes.append(f"row{'s' if len(stray) > 1 else ''} {', '.join(map(str, stray[:5]))} "
+                     f"{'have' if len(stray) > 1 else 'has'} more cells than the header's {len(header)}: a stray cell "
+                     "or a missing column heading")
+    stated = [m for m in CAPTION_UNIT.finditer(item.caption or "")]
+    whole_unit = any(not m["column"] or re.search(r"\b(?:all|values|numbers|entries)\b", m["column"], re.I)
+                     for m in stated)
+
+    def caption_names(name: str) -> bool:
+        stems = lambda text: {w.lower().rstrip("s") for w in re.findall(r"[A-Za-z]{3,}", text)}  # noqa: E731
+        return whole_unit or any(stems(name) & stems(m["column"] or "") for m in stated)
     # A group-heading row (one filled cell, the rest empty: "Generation I") heads the rows under it; its blanks are
     # no missing values.
     body = [r for r in body if not (len(r) > 1 and sum(bool(c) for c in r) == 1 and r[0] and not NUMBER.match(r[0]))]
@@ -595,9 +616,10 @@ def table_notes(item: Figure, settings: dict) -> tuple[dict, list[str]]:
             places = sorted({len(n.group(1) or "") for n in numbers if n and "." in n.group(0)})
             if len(places) > 1:
                 notes.append(f"column “{name}” gives numbers to {', '.join(map(str, places))} decimal places")
-            if not UNIT.search(name) and not HEADER_UNIT.search(name) and measured(values):
+            if not UNIT.search(name) and not HEADER_UNIT.search(name) and not BRACKET_UNIT.search(name) \
+                    and not caption_names(name) and measured(values):
                 notes.append(f"column “{name}” holds measured values, and neither its header nor its cells name a unit")
-    empty = sum(1 for r in body for i in range(width) if i >= len(r) or not r[i] or r[i] in {"-", "–", "—"})
+    empty = sum(1 for r in body for i in range(len(header)) if i >= len(r) or not r[i] or r[i] in {"-", "–", "—"})
     if empty:
         notes.append(f"has {empty} empty or dashed cells: say whether each means zero, not measured or not applicable")
     if item.part == "main" and item.rows > settings["max_rows"]:
