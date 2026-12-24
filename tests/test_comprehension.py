@@ -343,3 +343,16 @@ def test_a_reader_of_the_passages_alone_is_told_the_terms_the_paper_defines_else
     assert result.exit_code == 0, result.output
     text = (tmp_path / "r" / "passages.md").read_text(encoding="utf-8")
     assert "## Defined elsewhere in the paper" in text and "- ATAC: We used the assay" in text
+
+
+def test_a_quote_matched_across_dashes_and_line_breaks_is_written_in_the_paper_s_own_words() -> None:
+    """RM19 R22 (rest): a reader's quote matched only after folding went into findings.json as the reader wrote it,
+    and later checks, which read the paper as it is, did not find it."""
+    paper = "We fit a **dose–response** curve to the\nsix strains, and the fit held (Figure 2).\n"
+    quote = 'a dose-response curve to the six strains'
+    assert cp.verbatim(quote, paper) == "a **dose–response** curve to the\nsix strains,"
+    assert cp.verbatim("not in the paper at all", paper) == "not in the paper at all"
+    manifest = {"passage_sections": {}, "passages": []}
+    item = {"quote": quote, "problem": "cannot-parse", "why": "unclear", "section": "Results"}
+    (record,) = cp.findings([item], manifest, "ST", 1, "answer.json", paper=paper)
+    assert record["quote"] in paper

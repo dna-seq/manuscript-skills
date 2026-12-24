@@ -160,6 +160,28 @@ def fold(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+def verbatim(quote: str, paper: str) -> str:
+    """The paper's own words for a reader's quote that matched only after `fold` (another dash, plain quotes, a
+    line break, emphasis dropped): the span of the paper from the word the quote starts in to the word it ends in.
+    The findings carry it, so every later check finds the quote in the paper as it is. The quote as given when no
+    span is found."""
+    want = fold(quote).split()
+    if not want:
+        return quote
+    words = [(m.start(), m.end(), fold(m.group(0))) for m in re.finditer(r"\S+", paper)]
+    words = [w for w in words if w[2]]
+    n = len(want)
+    for i in range(len(words) - n + 1):
+        got = [w[2] for w in words[i:i + n]]
+        if n == 1:
+            ok = want[0] in got[0]
+        else:
+            ok = (got[0].endswith(want[0]) and got[-1].startswith(want[-1]) and got[1:-1] == want[1:-1])
+        if ok:
+            return paper[words[i][0]:words[i + n - 1][1]]
+    return quote
+
+
 def _acronyms(sentence: str):
     for m in rm.ACRONYM.finditer(sentence):
         word = m.group(0)
@@ -494,7 +516,7 @@ def contract(answer: dict, manifest: dict, paper: str) -> list[str]:
 
 
 def findings(items: list[dict], manifest: dict, prefix: str, start: int, evidence: str,
-             owner: str = "manuscript-prose-edit") -> list[dict]:
+             owner: str = "manuscript-prose-edit", paper: str | None = None) -> list[dict]:
     """Draft records for the stage's findings.json; `evidence` is the answer's path from the stage folder.
 
     `owner` is the stage the stops are handed to; an empty one hands them to no one, so the stage that wrote them
@@ -508,7 +530,8 @@ def findings(items: list[dict], manifest: dict, prefix: str, start: int, evidenc
         section = manifest["passage_sections"].get(item.get("section"), item.get("section") or "")
         fid = f"{prefix}-{start + len(out)}"
         term = f" ({item['term']})" if item.get("term") else ""
-        out.append({"id": fid, "category": "Comprehension", "section": section, "quote": item["quote"],
+        out.append({"id": fid, "category": "Comprehension", "section": section,
+                    "quote": verbatim(item["quote"], paper) if paper else item["quote"],
                     "summary": SUMMARIES[item["problem"]] + term, "detail": item["why"],
                     "action": ACTIONS[item["problem"]], "severity": "minor", "stage": "now",
                     "confidence": "confirmed", "decision": False, **handed,
@@ -559,7 +582,7 @@ def check(answer_path: Path, out: Path = typer.Option(...), prefix: str = typer.
     except ValueError:
         evidence = str(answer_path)
     drafted = findings(answer["items"], manifest, prefix, start, evidence,
-                       "" if owner.strip().lower() in {"none", ""} else owner.strip())
+                       "" if owner.strip().lower() in {"none", ""} else owner.strip(), paper)
     run_wrote = [f["id"] for f, item in zip(drafted, answer["items"]) if item.get("section") in manifest["passages"]]
     result = {"seat": answer.get("seat", "outside-expert"), "paper": manifest["paper"], "digest": manifest["digest"],
               "read": answer["read"], "stops": len(answer["items"]), "on_passages_the_run_wrote": run_wrote,
