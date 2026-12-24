@@ -164,6 +164,11 @@ def _drop_citations(text: str) -> str:
     return re.sub(r"\[\d+(?:[,–-]\s*\d+)*\]", " ", text)                     # [3], [3-5]
 
 
+# A list item's marker: a dash, star or plus followed by a space. A sign before a number on a wrapped line ("-0.42
+# (95% CI -0.61 to -0.23)", "+2 charge", "+/- strand") is no marker and stays.
+LIST_MARKER = re.compile(r"^[-*+]\s+")
+
+
 def parse(text: str) -> list[Section]:
     """Split a Markdown or LaTeX manuscript into sections with their kind, body paragraphs and captions."""
     latex = bool(re.search(r"\\(?:section|begin\{document\}|documentclass)\b", text))
@@ -224,7 +229,7 @@ def parse(text: str) -> list[Section]:
         if not latex and (stripped.startswith("|") or stripped.startswith("![")):
             flush()
             continue
-        para.append(stripped.lstrip("> ").lstrip("-*+ ") if not latex else stripped)
+        para.append(LIST_MARKER.sub("", stripped.lstrip("> ")) if not latex else stripped)
     flush()
     if not seen_body:  # no recognisable Abstract or Introduction: measure everything that is not back matter
         for s in sections:

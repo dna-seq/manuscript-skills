@@ -389,6 +389,19 @@ Write your answer as `answer.json` in this folder:
 """
 
 
+SIGNED_NUMBER = re.compile(r"(?<![\w.])([-+\u2212]?)(\d+(?:,\d{3})*(?:\.\d+)?)")
+
+
+def numbers_changed(copy: str, source: str) -> list[str]:
+    """Numbers of a reader's copy the paper never gives with that sign: a sign lost or gained in the copy."""
+    signed = {(sign.replace("\u2212", "-"), n) for sign, n in SIGNED_NUMBER.findall(source)}
+    out = []
+    for sign, n in SIGNED_NUMBER.findall(copy):
+        if (sign.replace("\u2212", "-"), n) not in signed and f"{sign}{n}" not in out:
+            out.append(f"{sign}{n}")
+    return out
+
+
 @app.command()
 def prepare(paper: Path, into: Path = typer.Option(...),
             section: list[str] = typer.Option([], help="A section by its number (2, 3.1) or a word of its heading."),
@@ -404,12 +417,16 @@ def prepare(paper: Path, into: Path = typer.Option(...),
     if not picked and not found:
         typer.echo("comprehension: nothing to read: no section matched and no passage is new", err=True)
         raise typer.Exit(2)
+    body = [f"{'#' * max(s.level, 1)} {_heading(s)}\n\n" + "\n\n".join(s.text) for s in picked]
+    parts = [f"## {p['id']} ({p['section']})\n\n{p['paragraph']}" for p in found]
+    if changed := numbers_changed("\n\n".join(body + parts), text):
+        typer.echo("comprehension: the reader's copy would give numbers the paper does not: "
+                   + "; ".join(changed[:5]) + ". Nothing was written.", err=True)
+        raise typer.Exit(2)
     into.mkdir(parents=True, exist_ok=True)
     if picked:
-        body = [f"{'#' * max(s.level, 1)} {_heading(s)}\n\n" + "\n\n".join(s.text) for s in picked]
         (into / "reading.md").write_text("\n\n".join(body) + "\n", encoding="utf-8")
     if found:
-        parts = [f"## {p['id']} ({p['section']})\n\n{p['paragraph']}" for p in found]
         (into / "passages.md").write_text("# Passages\n\n" + "\n\n".join(parts) + "\n", encoding="utf-8")
     what = " and ".join(x for x in ("`reading.md`" if picked else "", "each passage of `passages.md`" if found else "") if x)
     ids = "".join(f', "{p["id"]}"' for p in found[:2]) + (", ..." if len(found) > 2 else "")

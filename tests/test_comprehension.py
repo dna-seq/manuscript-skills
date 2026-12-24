@@ -264,3 +264,42 @@ def test_scan_leaves_names_out_and_reads_a_known_file(tmp_path: Path) -> None:
     paper.write_text(NAMES_PAPER, encoding="utf-8")
     result = CliRunner().invoke(cp.app, ["scan", str(paper), "--known-file", str(known), "--check"])
     assert result.exit_code == 0, result.output
+
+
+SIGNED = """# Paper
+
+## Abstract
+
+Short.
+
+## Results
+
+- The first item of a list.
+* A second item.
+
+The fold change was
+-0.42 (95% CI -0.61 to -0.23), the effect size
++0.8, the temperature
+-4 degrees and the strand
++/- as annotated.
+"""
+
+
+def test_a_wrapped_line_that_opens_with_a_signed_number_keeps_its_sign(tmp_path: Path) -> None:
+    rm = sys.modules[cp.rm.__name__]
+    results = next(s for s in rm.parse(SIGNED) if s.kind == "results")
+    text = "\n".join(results.text)
+    assert "was -0.42 (95% CI -0.61" in text and "size +0.8" in text and "temperature -4 degrees" in text
+    assert "strand +/- as" in text
+    assert "The first item of a list." in text and "- The first" not in text and "* A second" not in text
+    paper = tmp_path / "paper.md"
+    paper.write_text(SIGNED, encoding="utf-8")
+    result = CliRunner().invoke(cp.app, ["prepare", str(paper), "--into", str(tmp_path / "reader")])
+    assert result.exit_code == 0, result.output
+    assert "-0.42" in (tmp_path / "reader" / "reading.md").read_text(encoding="utf-8")
+
+
+def test_a_copy_whose_numbers_differ_from_the_paper_is_refused() -> None:
+    assert cp.numbers_changed("ran from 0.42 to 0.61", "ran from -0.42 to 0.61") == ["0.42"]
+    assert cp.numbers_changed("a −0.5 change", "a -0.5 change") == []  # a minus sign is the same sign
+    assert cp.numbers_changed("in 2026, 12 runs", "In 2026 we made 12 runs.") == []
