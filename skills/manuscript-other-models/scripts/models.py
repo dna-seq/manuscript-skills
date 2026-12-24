@@ -108,7 +108,7 @@ def shell_commands(stdout_text: str) -> dict | None:
             failed.append({"command": str(item.get("command") or ""), "exit_code": code,
                            "last_line": output[-1][:300] if output else ""})
     return {"run": run, "failed": failed} if run else None
-EXIT_CODES = {"answered": 0, "failed": 1, "timeout": 3, "limited": 4}
+EXIT_CODES = {"answered": 0, "failed": 1, "timeout": 3, "limited": 4, "stalled": 5}
 MODEL_NAME = re.compile(r"[\w.:@/\[\]-]+")
 PING = "Reply with the single word READY and nothing else."
 WINDOWS = os.name == "nt"
@@ -623,8 +623,42 @@ def stop(process: subprocess.Popen) -> None:
             continue
 
 
+def activity(paths: list[Path], copy: Path) -> tuple[int, float]:
+    """What a running seat has done so far: the bytes its streams hold, and the newest change to a file of its copy."""
+    size = sum(p.stat().st_size for p in paths if p.is_file())
+    newest = 0.0
+    for item in copy.rglob("*"):
+        try:
+            newest = max(newest, item.stat().st_mtime)
+        except OSError:
+            continue
+    return size, newest
+
+
+def wait_or_stall(process: subprocess.Popen, timeout: float, idle: float, streams: list[Path], copy: Path) -> str:
+    """Wait for the session: 'done', 'timeout' after TIMEOUT seconds, or 'stalled' when neither its output nor any file
+    of its copy changed for IDLE seconds (0: never)."""
+    started = last_seen = time.monotonic()
+    seen = activity(streams, copy)
+    step = min(15.0, idle / 4) if idle else 15.0
+    while True:
+        left = timeout - (time.monotonic() - started)
+        if left <= 0:
+            return "timeout"
+        try:
+            process.wait(timeout=min(step, left))
+            return "done"
+        except subprocess.TimeoutExpired:
+            pass
+        now_seen = activity(streams, copy)
+        if now_seen != seen:
+            seen, last_seen = now_seen, time.monotonic()
+        elif idle and time.monotonic() - last_seen >= idle:
+            return "stalled"
+
+
 def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | None, timeout: float,
-            stdout_path: Path, stderr_path: Path, state_dir: Path | None = None) -> dict[str, Any]:
+            stdout_path: Path, stderr_path: Path, state_dir: Path | None = None, idle: float = 0) -> dict[str, Any]:
     """Start one fresh session of the CLI in COPY with PROMPT on stdin and wait for it, at most TIMEOUT seconds. For
     Codex, STATE_DIR (outside the workspace) becomes its own CODEX_HOME with a copy of the sign-in."""
     build, read = ADAPTERS[key]
@@ -648,12 +682,10 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
             process.stdin.close()
         except (BrokenPipeError, OSError):
             pass
-        try:
-            process.wait(timeout=timeout)
-            timed_out = False
-        except subprocess.TimeoutExpired:
+        ended = wait_or_stall(process, timeout, idle, [stdout_path, stderr_path], copy)
+        timed_out, stalled = ended == "timeout", ended == "stalled"
+        if timed_out or stalled:
             stop(process)
-            timed_out = True
     record |= {"finished_at": now(), "seconds": round(time.monotonic() - started, 1),
                "exit_code": process.returncode}
     stdout_text = stdout_path.read_text(encoding="utf-8", errors="replace")
@@ -663,7 +695,10 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
     if state is not None and (note := return_sign_in(state_dir)):
         record["codex_state"]["note"] = note
     tail = error_tail(stderr_text)
-    if timed_out:
+    if stalled:
+        status, error = "stalled", (f"No output and no file written for {idle:g} seconds; the session was stopped as "
+                                    "hung.")
+    elif timed_out:
         status, error = "timeout", f"No answer within {timeout:g} seconds; the session was stopped."
     elif outcome.answer and process.returncode == 0:
         status, error = "answered", ""
@@ -832,6 +867,8 @@ def run(cli: str,
         model: Annotated[str | None, typer.Option()] = None,
         effort: Annotated[str | None, typer.Option()] = None,
         timeout: Annotated[float, typer.Option(help="Seconds before the session is stopped")] = 3600,
+        idle: Annotated[float, typer.Option(help="Seconds with no output and no file written before a session is "
+                                                 "stopped as hung and started once more (0: never)")] = 600,
         shared_state: Annotated[bool, typer.Option("--shared-state", help="Codex: use the authors' Codex home as "
                                                    "its state directory, not one of its own")] = False,
         expect: Annotated[list[str] | None, typer.Option("--expect", help="A file the seat must write (repeat): a "
@@ -872,7 +909,15 @@ def run(cli: str,
         (workspace / "seat-run.prompt.md").write_text(prompt, encoding="utf-8")
         result = session(cli, copy, prompt, model, effort, timeout,
                          workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt",
-                         None if shared_state else parent / "codex-home")
+                         None if shared_state else parent / "codex-home", idle)
+        if result["status"] == "stalled":  # a hung session (a host's stall): one fresh start in a fresh copy
+            shutil.rmtree(copy, ignore_errors=True)
+            shutil.copytree(workspace, copy, ignore=shutil.ignore_patterns("seat-run.*"))
+            first = {k: result[k] for k in ("started_at", "seconds", "error")}
+            result = session(cli, copy, prompt, model, effort, timeout,
+                             workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt",
+                             None if shared_state else parent / "codex-home", idle)
+            result["restarted_after_stall"] = first
         if check and result["status"] == "answered":
             result["check"] = checked(cli, copy, prompt, check, model, effort, timeout, workspace,
                                       None if shared_state else parent / "codex-home")

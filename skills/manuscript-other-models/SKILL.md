@@ -113,6 +113,9 @@ uv run --script scripts/models.py run codex --workspace WS --brief BRIEF --model
     --expect criteria.md --expect findings.json
 ```
 
+A session that writes no output and no file for `--idle` seconds (600 by default; 0 turns it off) is stopped as
+hung and started once more in a fresh copy; a second stall ends with status `stalled` (exit 5), the first one's time
+and error kept under `restarted_after_stall`. `--timeout` still bounds the whole session.
 `--expect` names the files the seat must write; a session that answers but returns none of them has failed,
 and the record says why (a referee whose own sandbox could not start answers in words and writes nothing).
 `--check COMMAND` (repeatable) checks what the seat wrote, run from the current folder with `{workspace}` standing

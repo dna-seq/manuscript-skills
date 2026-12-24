@@ -239,6 +239,19 @@ def test_a_session_past_its_timeout_is_stopped(fakes, tmp_path, monkeypatch) -> 
     assert json.loads((workspace / "seat-run.json").read_text())["status"] == "timeout"
 
 
+def test_a_hung_session_is_stopped_after_its_idle_limit_and_started_once_more(fakes, tmp_path, monkeypatch) -> None:
+    """RM19 R16: three seats produced nothing for 66 minutes and only the hour's timeout would have stopped them."""
+    monkeypatch.setenv("FAKE_MODE", "sleep")
+    workspace, brief = seat(tmp_path)
+    started = time.monotonic()
+    result = runner.invoke(models.app, ["run", "codex", "--workspace", str(workspace), "--brief", str(brief),
+                                        "--idle", "1", "--timeout", "120"])
+    assert result.exit_code == 5 and time.monotonic() - started < 40, result.output
+    record = json.loads((workspace / "seat-run.json").read_text())
+    assert record["status"] == "stalled" and "hung" in record["error"]
+    assert record["restarted_after_stall"]["error"].startswith("No output and no file written for 1 seconds")
+
+
 def test_a_used_workspace_and_bad_arguments_are_refused_before_anything_runs(fakes, tmp_path, monkeypatch) -> None:
     workspace, brief = seat(tmp_path)
     assert runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief)]).exit_code == 0
