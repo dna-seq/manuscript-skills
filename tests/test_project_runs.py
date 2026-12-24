@@ -897,3 +897,21 @@ def test_the_dashboard_stage_s_rendered_page_is_its_report(manuscript: Path, tmp
     assert add(run, page, 'other', 'manuscript-dashboard', '--name', 'paper.dashboard.html').exit_code == 0
     runner.invoke(runs.app, ['finish', str(run), '--skill', 'manuscript-dashboard', '--status', 'completed'])
     assert not any('manuscript-dashboard: no saved report' in p for p in runs.problems(run, runs.read(run)))
+
+
+def test_a_check_that_exits_1_to_list_what_it_found_is_recorded_as_listed_not_failed(manuscript: Path, tmp_path: Path) -> None:
+    """RM19 R40: number_check.py's exit 1 means it listed candidates; times and the retrospective counted it failed."""
+    assert configure(manuscript).exit_code == 0
+    run = start(manuscript)
+    check = tmp_path / 'number_check.py'
+    check.write_text('import sys\nprint("2 candidates")\nsys.exit(1)\n')
+    other = tmp_path / 'mine.py'
+    other.write_text('import sys\nsys.exit(1)\n')
+    for script, extra in ((check, []), (other, []), (other, ['--listed', '1'])):
+        result = runner.invoke(runs.app, ['exec', str(run), '--skill', 'manuscript-integrity-check', *extra, '--',
+                                          sys.executable, str(script)])
+        assert result.exit_code == 1
+    commands = runs.read(run)['skills']['manuscript-integrity-check']['commands']
+    assert [bool(c.get('listed')) for c in commands] == [True, False, True]
+    issues = runs.read(run)['skills']['manuscript-integrity-check']['issues']
+    assert sum(i['kind'] == 'command_failure' for i in issues) == 1

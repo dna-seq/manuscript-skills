@@ -128,7 +128,7 @@ def from_run(run: Path, out: Signals) -> dict:
             argv = " ".join(map(str, c.get("argv") or []))
             if c.get("state") == "interrupted" or (c.get("state") == "running" and c.get("exit_code") is None):
                 out.add("interrupted", f"{skill} command {c.get('attempt')}", argv[:200], skill=skill)
-            elif c.get("exit_code"):
+            elif c.get("exit_code") and not c.get("listed"):  # a check that listed what it found did not fail
                 texts = {rel.rsplit(".", 2)[-2]: (run / rel).read_text(encoding="utf-8", errors="replace")
                          for rel in c.get("outputs") or [] if (run / rel).is_file()}
                 err = texts.get("stderr", "").strip() or texts.get("stdout", "")[-1200:]

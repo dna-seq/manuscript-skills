@@ -1028,7 +1028,10 @@ def missing_script(argv: list[str], working: Path) -> str | None:
 @app.command('exec', context_settings={'allow_extra_args': True, 'ignore_unknown_options': True})
 def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('--skill')], cwd: Path | None = None,
             tail: Annotated[int, typer.Option('--tail', help="Lines of the command's output and errors to print "
-                                                             "after it (0: none)")] = 20) -> None:
+                                                             "after it (0: none)")] = 20,
+            listed: Annotated[list[int] | None, typer.Option(
+                '--listed', help="An exit code that means the command listed what it found, not that it failed "
+                "(repeatable); the plugin's own checks are known without it")] = None) -> None:
     """Capture a real command: exec RUN --skill NAME -- PROGRAM ARGS. Preserve failures and return its exit code.
 
     The last --tail lines of what the command printed, and of its errors, are printed after it with the files that
@@ -1090,7 +1093,9 @@ def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('-
         for output in (stdout_path, stderr_path):
             artifact(run, data, skill, output, 'check', f'commands/{output.name}', allow_empty=True)
         command.update(state='finished', exit_code=code, finished_at=now())
-        if code:
+        if code and code in listing_codes(ctx.args, listed):
+            command['listed'] = True  # it listed what it found: read the output; it did not fail
+        elif code:
             entry['issues'].append({'kind': 'command_failure', 'message': f"Command attempt {number} exited {code}; inspect its saved stdout/stderr.", 'recorded_at': now()})
         save(run, data)
     for label, path in (('output', stdout_path), ('errors', stderr_path)):
@@ -1102,6 +1107,20 @@ def execute(ctx: typer.Context, run: Path, skill: Annotated[str, typer.Option('-
             typer.echo('\n'.join(shown))
     typer.echo(f"Exit {code}; outputs: {run / skill / 'commands'}")
     raise typer.Exit(code if 0 <= code <= 255 else 1)
+
+
+# The plugin's checks whose exit code says they listed what they found (candidates, findings, differences), not that
+# they failed: counted as failures by nothing.
+LISTING_EXIT = {'number_check.py': {1}, 'check_availability.py': {1}, 'support.py': {1}, 'guard.py': {1},
+                'reader_metrics.py': {1}, 'comprehension.py': {1}, 'recheck.py': {3}}
+
+
+def listing_codes(argv: list[str], given: list[int] | None) -> set[int]:
+    """The exit codes that mean this command listed what it found: --listed, and the plugin check it runs."""
+    codes = set(given or [])
+    for token in argv:
+        codes |= LISTING_EXIT.get(Path(str(token)).name, set())
+    return codes
 
 
 @app.command()
@@ -1664,7 +1683,7 @@ def times(run: Path, as_json: Annotated[bool, typer.Option('--json')] = False) -
             step = steps.setdefault(_what_ran(command.get('argv') or []), {'runs': 0, 'seconds': 0.0, 'failed': 0})
             step['runs'] += 1
             step['seconds'] += took or 0.0
-            step['failed'] += bool(command.get('exit_code'))
+            step['failed'] += bool(command.get('exit_code')) and not command.get('listed')
     ranked = sorted(({'step': k, **v} for k, v in steps.items()), key=lambda r: -r['seconds'])
     seats = []  # sessions models.py ran (referees, readers, the defender, re-checks): outside exec, timed in their record
     for record in sorted(run.glob('manuscript-*/**/seat-run.json')):

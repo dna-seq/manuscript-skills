@@ -154,6 +154,10 @@ uv run --script scripts/runs.py exec RUN --skill manuscript-story -- uv run --sc
 uv run --script scripts/runs.py issue RUN --skill manuscript-story --kind contradiction --message 'Explain the actual disagreement and its consequence.'
 ```
 
+A check that exits 1 (3 for `recheck.py`) to say it listed what it found (`number_check.py`, `check_availability.py`,
+`support.py`, `guard.py`, `reader_metrics.py`, `comprehension.py`) is recorded by `exec` as `listed`, not as a failure;
+for another such command, pass `--listed CODE`. Read what it listed; write no note that it did not fail.
+
 An issue of kind `setup` is something the authors could set up for a better run, such as a connector to enable or
 a token to add: record it in one sentence that says what is missing and how to enable it in this host, and go on.
 The progress pane lists it under "For a better run (nothing waits for this)" and toasts it when it appears, and
