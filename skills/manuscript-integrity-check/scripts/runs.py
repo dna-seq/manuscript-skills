@@ -1427,9 +1427,11 @@ def proposals(run: Path, out: Annotated[Path, typer.Option('--out', help="EDITS.
     """The review stages' proposals as the list `runs.py apply` takes, for the revise step: each stage's newest
     findings.json, its `changes` with status proposed, as {before, after, reason, section, comment, finding_ids, id},
     an addition as the passage its anchor names before and after. Left out and listed, for the coordinator to settle:
-    a proposal that asks the authors something (`comment`), one whose before-text the working copy holds not exactly
-    once (`unplaced`), one that changes the same passage as an earlier one (`competing`, the first kept), one with
-    neither a before-text nor an anchor. Prints a summary; writes nothing when no proposal is left."""
+    a proposal that asks the authors something (`question`, or a `comment` that is a question; a plain note travels
+    with the edit), one whose before-text the working copy holds not exactly once (`unplaced`), one whose passage
+    overlaps an earlier one's (`competing`, the first kept), one with neither a before-text nor an anchor, and one
+    that `needs` a proposal left out (`held_with_what_they_need`). Prints a summary; writes nothing when no proposal
+    is left."""
     data = read(run)
     marks = rev_marks()
     texts: dict[str, str] = {}
@@ -1445,6 +1447,8 @@ def proposals(run: Path, out: Annotated[Path, typer.Option('--out', help="EDITS.
     wanted = [skill_name(s) for s in skill or []]
     lists: dict[str, list[dict]] = {}
     asks, unplaced, competing, unusable, seen = [], [], [], [], {}
+    spans: dict[str, list[tuple[int, int, str]]] = {}  # each document's placed passages, to find overlaps
+    needs: dict[str, list[str]] = {}
     stages = set(data['skills']) | {d.name for d in run.iterdir() if d.is_dir() and d.name.startswith('manuscript-')}
     for name in sorted(stages):
         if wanted and name not in wanted:
@@ -1456,10 +1460,14 @@ def proposals(run: Path, out: Annotated[Path, typer.Option('--out', help="EDITS.
             if not isinstance(change, dict) or change.get('status', 'proposed') != 'proposed':
                 continue
             cid = str(change.get('id') or '?')
+            if change.get('needs'):
+                needs[cid] = [str(n) for n in change['needs']]
             document = input_document(data, str(change['document'])) if change.get('document') else main_name
             text = texts.get(document or '')
             before, after, anchor = change.get('before'), change.get('after') or '', change.get('anchor')
-            if str(change.get('comment') or '').strip():
+            note = str(change.get('comment') or '').strip()
+            # A question for the authors holds the proposal; a note travels with the edit as its comment.
+            if str(change.get('question') or '').strip() or note.endswith('?'):
                 asks.append(cid)
                 continue
             if text is None or not (before or anchor):
@@ -1472,20 +1480,41 @@ def proposals(run: Path, out: Annotated[Path, typer.Option('--out', help="EDITS.
             if passage in seen:
                 competing.append([seen[passage], cid])
                 continue
+            at = text.find(passage)
+            if at >= 0:
+                hit = next((other for a, b, other in spans.get(document, []) if a < at + len(passage) and at < b), None)
+                if hit is not None:  # the passages overlap: apply, all or none, would refuse the second
+                    competing.append([hit, cid])
+                    continue
+                spans.setdefault(document, []).append((at, at + len(passage), cid))
             seen[passage] = cid
             item = {'id': cid, 'before': passage, 'after': after if before else _joined_addition(anchor, after),
                     'reason': str(change.get('why') or change.get('summary') or 'A review stage proposed it.').strip(),
-                    'section': change.get('section') or None,
+                    'section': change.get('section') or None, 'comment': note or None,
                     'finding_ids': [str(i) for i in change.get('finding_ids') or []]}
             lists.setdefault(document, []).append({k: v for k, v in item.items() if v not in (None, [])})
+    # A proposal that needs another (a figure's citation and its legend, a definition and its uses) goes only with it.
+    passing = {item['id'] for items in lists.values() for item in items}
+    held_with: list[list[str]] = []
+    changed = True
+    while changed:
+        changed = False
+        for cid, wanted_ids in needs.items():
+            missing = [n for n in wanted_ids if n not in passing]
+            if cid in passing and missing:
+                passing.discard(cid)
+                held_with.append([cid, *missing])
+                changed = True
+    lists = {d: [i for i in items if i['id'] in passing] for d, items in lists.items()}
+    lists = {d: items for d, items in lists.items() if items}
     files = {}
     for document, items in lists.items():
         path = out if document == main_name else out.with_name(f"{out.stem}.{Path(document).stem}{out.suffix}")
         path.write_text(json.dumps(items, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         files[document] = path.as_posix()
     typer.echo(json.dumps({'files': files, 'edits': sum(map(len, lists.values())), 'asks_the_authors': asks,
-                           'unplaced': unplaced, 'competing': competing, 'unusable': unusable}, indent=2,
-                          ensure_ascii=False))
+                           'unplaced': unplaced, 'competing': competing, 'unusable': unusable,
+                           'held_with_what_they_need': held_with}, indent=2, ensure_ascii=False))
 
 
 STAGE_BRIEF = PLUGIN_ROOT / 'skills' / 'manuscript-improve' / 'references' / 'stage-brief.md'

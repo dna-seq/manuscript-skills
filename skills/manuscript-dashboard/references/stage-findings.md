@@ -158,8 +158,11 @@ proposal's evidence that cites `stage-report.md` cites the report this call writ
   and the Methods give 6,138,868, so the Abstract now quotes the measured count"). The `summary` is a title;
   the dashboard shows `why` beside every edit, and an edit with neither `why` nor a linked finding says so.
   Its evidence quote is the report's sentence that gives the reason, not a heading.
-- A question the authors must answer about a proposal goes in its `comment` ("add the postal code"), and
-  the proposal reads complete without the answer. Never a placeholder in `after`: `[AUTHORS: ...]`, `[TODO]`,
+- A question the authors must answer about a proposal goes in its `question` (or a `comment` ending in a
+  question mark): `runs.py proposals` holds such a proposal for them, while a plain `comment` is a note that travels
+  with the edit. A proposal that depends on another (a figure's citation and its legend, a definition and its later
+  uses, a reference entry and its citation) names it in `needs: [FG-C2]`, and the two pass or are held together. The
+  proposal reads complete without the answer. Never a placeholder in `after`: `[AUTHORS: ...]`, `[TODO]`,
   `XX` or a stand-in value could reach a submission
   ([author priorities](../../manuscript-integrity-check/references/author-priorities.md#questions-for-the-authors-are-comments-never-text)).
 - Categories, in these words: References; Claims and evidence; Numbers and statistics; Methods and

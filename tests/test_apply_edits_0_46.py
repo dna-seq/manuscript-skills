@@ -231,6 +231,31 @@ def test_the_review_stages_proposals_become_the_list_apply_takes(run: Path) -> N
     assert "Hugging Face" in text and "It runs on a laptop." in text
 
 
+def test_proposals_that_overlap_compete_a_note_travels_and_a_needed_proposal_ties_its_dependant(run: Path) -> None:
+    """RM19 R18: overlapping proposals both passed and apply refused the list; every comment held its proposal, a
+    plain note too; a citation passed while the legend it needs was held."""
+    folder = run / "manuscript-integrity-check"
+    folder.mkdir()
+    changes = [
+        {"id": "IC-C1", "status": "proposed", "before": "We use HuggingFace for data", "after": "We use Hugging Face "
+         "for data", "why": "Two words.", "comment": "The product page spells it so."},
+        {"id": "IC-C2", "status": "proposed", "before": "HuggingFace for data", "after": "HF for data", "why": "Short."},
+        {"id": "IC-C3", "status": "proposed", "before": "Genomes are cheap.", "after": "Genomes are cheap (Figure 9).",
+         "why": "Point to the figure.", "needs": ["IC-C4"]},
+        {"id": "IC-C4", "status": "proposed", "before": "Genomes are cheap.", "after": "x", "why": "Competes.",
+         "question": "Which figure should this point to?"}]
+    (folder / "findings.json").write_text(json.dumps({"skill": "manuscript-integrity-check", "findings": [],
+                                                      "changes": changes}), encoding="utf-8")
+    out = run.parent / "edits.json"
+    result = runner.invoke(runs.app, ["proposals", str(run), "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    said = json.loads(result.output)
+    assert said["competing"] == [["IC-C1", "IC-C2"]] and said["asks_the_authors"] == ["IC-C4"]
+    assert said["held_with_what_they_need"] == [["IC-C3", "IC-C4"]]
+    items = json.loads(out.read_text(encoding="utf-8"))
+    assert [i["id"] for i in items] == ["IC-C1"] and items[0]["comment"] == "The product page spells it so."
+
+
 def test_runs_apply_to_the_supplement_names_it_and_a_refusal_leaves_everything(run: Path) -> None:
     supplement = run.parents[1] / "paper-supplementary.md"
     done = apply(run, [{"before": "lists 412", "after": "lists the 412", "reason": "Article."}],

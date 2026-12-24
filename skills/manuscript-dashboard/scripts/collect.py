@@ -212,9 +212,14 @@ def stage_records(run: Path, out_dir: Path, snapshot: Path) -> dict[str, list]:
             # Keep the change contract's fields; anything else a skill added (the journal it is for) joins the summary.
             # A field written as null is left out, so it takes its default: a null comment means no question.
             known = {k: record[k] for k in CHANGE_FIELDS if record.get(k) is not None}
+            if str(record.get("question") or "").strip():  # the dashboard's comment is the question for the authors
+                known["comment"] = " ".join(x for x in (str(record["question"]).strip(), known.get("comment", "")) if x)
+            if record.get("needs"):
+                known["summary"] = f"{known.get('summary', '')} (goes with {', '.join(map(str, record['needs']))})".strip()
             if known.get("document"):  # the project's path for a supplement (supplementary/x.md) is its file name here
                 known["document"] = stage_check.input_named(known["document"], originals) or known["document"]
-            extra = [f"{k.replace('_', ' ')}: {v}" for k, v in record.items() if k not in CHANGE_FIELDS and v not in (None, "", False, [])]
+            extra = [f"{k.replace('_', ' ')}: {v}" for k, v in record.items()
+                     if k not in (*CHANGE_FIELDS, "question", "needs") and v not in (None, "", False, [])]
             if extra:
                 known["summary"] = f"{known.get('summary', '')} ({'; '.join(map(str, extra))})".strip()
             found["changes"].append({**known, "evidence": rebase(record.get("evidence") or [])})
