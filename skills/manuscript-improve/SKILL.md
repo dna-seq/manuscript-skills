@@ -176,7 +176,9 @@ so the authors can follow a run of several hours without asking. Start the run w
 and one `--plan` for each stage it means to run, in order, with your own steps among them (`revise` before the
 prose edit; `corrected`, `recheck` and `handover` at the end); when you choose the stages only after reading
 the paper, give the plan with `runs.py begin RUN --skill manuscript-improve --plan ...`. Run
-`runs.py begin RUN --skill SKILL` as each stage starts, before you brief its agent, and record your own steps
+`runs.py begin RUN --skill SKILL` when the stage's agent starts, not when its brief is written: `runs.py brief`
+records nothing, so the next stage's brief may be written while the one before is still running, and the stage's
+time then holds no wait. Record your own steps
 with `runs.py stage RUN --name revise|corrected|recheck|handover --status running`, then `completed` (or
 `partial`, `blocked` or `not_run` with `--reason`). A report-only run records `revise`, `corrected` and
 `recheck` as `not_run` with the reason, and a planned stage the run leaves out is finished `not_run` with its
