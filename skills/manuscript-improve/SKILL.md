@@ -340,9 +340,10 @@ inventory, so the end of a run goes in this order:
    named in the stage's note, or written once into a file the project keeps, passed with `--known-file`. Spelling out only the Abstract's first use is not enough: readers of the body ask for
    the rest.
 8. Render the dashboard and the Word file from the same attempts.
-9. Write the summary, run the smell check on it and register it; `finish` every stage, run
-   `validate --final`, then `runs.py handover` (between `stage --name handover --status running` and
-   `completed`) and, when `keep` is `results`, `pack`.
+9. Write the summary, naming the handed-over files as `runs.py handover RUN --dry-run` prints them (a dated
+   name when an earlier copy lies beside the manuscript), run the smell check on it and register it; `finish` every
+   stage, run `validate --final`, then `runs.py handover` the same day (between `stage --name handover --status
+   running` and `completed`) and, when `keep` is `results`, `pack`.
 
 Write `RUN/manuscript-improve/revision-choices.json`: for each group of competing proposals, the one you
 recommend (`prefer`); the proposals to hold back with the reason (`hold`: a held decision such as a

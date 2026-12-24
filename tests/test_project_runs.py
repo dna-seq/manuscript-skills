@@ -674,6 +674,23 @@ def test_handover_puts_the_dashboard_and_word_file_beside_the_manuscript(manuscr
     assert not list(manuscript.parent.glob('.paper-*'))  # no temporary copy left behind
 
 
+def test_handover_dry_run_names_the_files_it_would_write_and_writes_none(manuscript: Path) -> None:
+    """RM19 R46: the summary names the handed-over files before the handover, and an earlier Word file beside the
+    manuscript gives this run's copy a dated name."""
+    run = _finished_run(manuscript)
+    (run / 'manuscript-dashboard/manuscript-review.docx').write_bytes(b'this run')
+    (manuscript.parent / 'paper.review.docx').write_bytes(b'the authors commented here')
+    before = sorted(p.name for p in manuscript.parent.iterdir())
+    result = runner.invoke(runs.app, ['handover', str(run), '--dry-run'])
+    assert result.exit_code == 0, result.output
+    planned = [Path(p).name for p in json.loads(result.output)['would_hand_over']]
+    assert 'paper.dashboard.html' in planned and 'paper.card.json' in planned
+    assert any(n.startswith('paper.review.') and n != 'paper.review.docx' for n in planned)  # the dated copy
+    assert sorted(p.name for p in manuscript.parent.iterdir()) == before
+    done = runner.invoke(runs.app, ['handover', str(run)])
+    assert [Path(p).name for p in json.loads(done.output[:done.output.rindex('}') + 1])['handed_over']] == planned
+
+
 def test_handover_without_a_dashboard_says_so(manuscript: Path) -> None:
     assert configure(manuscript).exit_code == 0
     result = runner.invoke(runs.app, ['handover', str(start(manuscript))])

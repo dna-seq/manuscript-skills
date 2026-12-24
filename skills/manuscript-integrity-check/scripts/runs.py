@@ -2028,6 +2028,21 @@ def card(run: Path, data: dict[str, Any], folder: Path, name: str, handed: list[
                          for f in open_]}
 
 
+def planned_name(made: Path, folder: Path, name: str, label: str, replace: bool, stamp: str) -> Path:
+    """The name deliver would give this copy, writing nothing (handover --dry-run)."""
+    sha, extension = hashlib.sha256(made.read_bytes()).hexdigest(), made.suffix
+    target = folder / f'{name}{label}{extension}'
+    if not target.exists() or replace or same(target, sha):
+        return target
+    earlier = sorted(folder.glob(f'{glob.escape(name + label)}.*{glob.escape(extension)}'))
+    if found := next((path for path in earlier if same(path, sha)), None):
+        return found
+    for number in itertools.count(1):
+        dated = folder / f'{name}{label}.{stamp}{"" if number == 1 else f"-{number}"}{extension}'
+        if not dated.exists():
+            return dated
+
+
 def deliver(made: Path, folder: Path, name: str, label: str, replace: bool, stamp: str) -> tuple[Path, Path | None, bool]:
     """Copy a deliverable beside the manuscript as NAME + label + its own suffix, never over a different file the
     authors may have worked in unless replace: that file is kept, and this copy goes beside it under a dated name
@@ -2100,7 +2115,9 @@ def handover(run: Path,
              replace: Annotated[bool, typer.Option(help="Replace every existing, different copy (Word file, corrected "
                                                    "version, report) instead of writing dated copies")] = False,
              to: Annotated[Path | None, typer.Option(help="The folder to hand over to; default: the manuscript's")] = None,
-             stem: Annotated[str | None, typer.Option(help="The file-name stem; default: the manuscript's")] = None) -> None:
+             stem: Annotated[str | None, typer.Option(help="The file-name stem; default: the manuscript's")] = None,
+             dry_run: Annotated[bool, typer.Option('--dry-run', help="Print the names the handover would write, "
+                                                   "writing nothing: the summary names them before it is registered")] = False) -> None:
     """Copy the newest dashboard, its Word version, the changes workbook and the corrected version beside the
     manuscript, as STEM.dashboard.html, STEM.review.docx, STEM.changes.xlsx and STEM.proposed<suffix>, and with
     --report a focused run's report.
@@ -2130,6 +2147,13 @@ def handover(run: Path,
         record = json.loads((supplement.parent / 'revision.json').read_text(encoding='utf-8')).get('supplement') or {}
         stems['corrected-supplement'] = Path(record.get('document') or f'{name}-supplementary').stem
         wanted.append(('corrected-supplement', supplement, '.proposed', replace or replace_proposed))
+    if dry_run:
+        planned = [planned_name(made, folder, stems.get(kind, name), label, replaces, stamp).as_posix()
+                   for kind, made, label, replaces in wanted if made is not None]
+        typer.echo(json.dumps({'would_hand_over': planned + [(folder / f'{name}.card.json').as_posix()],
+                               'note': 'nothing was written; a dated name holds for today only'}, indent=2,
+                              ensure_ascii=False))
+        return
     handed, kept = [], []
     for kind, made, label, replaces in wanted:
         if made is None:
