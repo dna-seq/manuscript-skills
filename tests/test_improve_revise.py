@@ -414,3 +414,17 @@ def test_requested_claims_are_drafted_from_the_changes_confirmed_findings_asked_
                               finding_ids=["IC-4"])]
     drafted = revise.requested_claims(viz.Inventory.model_validate(data), ["IC-C1", "IC-C2"])
     assert drafted == [{"passage": "The pipeline joins by position and genotype.", "finding": "IC-3", "change": "IC-C1"}]
+
+
+def test_check_lists_every_change_it_could_not_place_and_writes_nothing(run: Path) -> None:
+    """RM19 R21 (rest): a long list was refused one miss at a time, so agents wrote builders to check it first."""
+    args = [str(run / "original.md"), str(run / "working.md"), str(run / "findings.json"),
+            "--choices", str(run / "choices.json"), "--check"]
+    result = CliRunner().invoke(revise.app, args)
+    assert result.exit_code == 1, result.output
+    report = json.loads(result.output)
+    assert report["not_placed"] == [{"id": "RF-C1", "why": "its passage is not in the working copy"}]
+    assert report["counts"]["held"] == 1 and report["counts"]["proposed_in_this_version"] == 4
+    assert sorted(p.name for p in run.iterdir()) == ["choices.json", "findings.json", "original.md", "review.md",
+                                                     "working.md"]
+    assert CliRunner().invoke(revise.app, args[:3]).exit_code != 0  # neither --output-dir nor --check

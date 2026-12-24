@@ -409,6 +409,10 @@ uv run --script scripts/revise.py ORIGINAL WORKING RUN/manuscript-dashboard/find
   [--supplement-original SUPPLEMENT_ORIGINAL --supplement-working SUPPLEMENT_WORKING]
 ```
 
+With `--check` in place of `--output-dir` it writes nothing and lists, all at once, every change it could not
+place and every one held (exit 1 while one is not placed): fix the choices file in one pass, never by a
+script of your own.
+
 A change to the supplement names it (`document`), and the manuscript's corrected version leaves it alone. With
 the supplement's clean texts, revise.py builds the supplement's corrected version from its own changes by the
 same rules and choices (`supplement-proposed<ext>`, `supplement-revised<ext>`, `supplement-changes.md`, and
