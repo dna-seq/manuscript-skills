@@ -442,6 +442,15 @@ def fold_argument_map(inventory: dict) -> list[dict]:
     return folded
 
 
+def candidates_path(output: Path) -> Path:
+    """The merge candidates beside an inventory, named after it: findings.draft.json's are merge-candidates.draft.json,
+    findings.2.json's merge-candidates.2.json; another name's, merge-candidates.<its stem>.json."""
+    name = output.name
+    if name.startswith("findings."):
+        return output.with_name("merge-candidates." + name[len("findings."):])
+    return output.with_name(f"merge-candidates.{output.stem}.json")
+
+
 def merge_candidates(findings: list[dict]) -> list[dict]:
     """Findings of different stages that quote one passage, grouped (in the merge file's shape): a proposal for the
     adjudication, never applied by itself. The one kept is the most severe, then the first by ID; an argument-map
@@ -1178,6 +1187,13 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
     if output.exists():
         typer.echo(f"{output.name} exists; write the next attempt as {viz.next_attempt(output, folder=False).name}.", err=True)
         raise typer.Exit(1)
+    # The merge candidates sit beside the inventory they belong to, named after it (candidates_path). Like every
+    # output, an existing one is never written over.
+    candidates_file = candidates_path(output)
+    if candidates_file.exists():
+        typer.echo(f"{candidates_file.name} exists beside {output.name}; write this inventory as the next attempt, "
+                   f"{viz.next_attempt(output, folder=False).name}.", err=True)
+        raise typer.Exit(1)
     data = json.loads((run / "run.json").read_text(encoding="utf-8"))
     if manuscript_copy is not None:
         snapshot = manuscript_copy.resolve()
@@ -1278,9 +1294,16 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
             typer.echo(f"Warning: {warnings[-1]}", err=True)
     proposed = merge_candidates(inventory["findings"])
     if proposed:  # beside the inventory, in the merge file's shape: the adjudication copies what it agrees with
-        candidates_file = out_dir / "merge-candidates.json"
         candidates_file.write_text(json.dumps({"merge": proposed}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        carried["merge_candidates"] = {"file": str(candidates_file), "groups": len(proposed)}
+        named = merge.read_text(encoding="utf-8") if merge is not None and merge.is_file() else ""
+        new = [g for g in proposed if not all(re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", named)
+                                             for i in [g["keep"], *g["ids"]])]
+        carried["merge_candidates"] = {"file": str(candidates_file), "groups": len(proposed), "new": len(new)}
+        if new:
+            warnings.append(f"{len(new)} group(s) in {candidates_file.name} are new since the merge file given "
+                            f"({', '.join(g['keep'] for g in new[:8])}): extend the adjudication before this "
+                            "inventory is used.")
+            typer.echo(f"Warning: {warnings[-1]}", err=True)
     typer.echo(json.dumps({"output": str(output.resolve()), "counts": summary["counts"], "signals": summary["signals"],
                            "benchmark": summary["benchmark"], **carried, **({"folded": folded} if folded else {}),
                            **({"warnings": warnings} if warnings else {})}, indent=2))

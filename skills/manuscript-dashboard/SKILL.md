@@ -88,8 +88,10 @@ findings by hand, or record why it has none. A missing file never means the skil
 
 Read the draft against the reports. Collect never decides what is the same problem or what holds;
 write those decisions in `RUN/manuscript-dashboard/merges.json`. Collect proposes merges for findings of different
-stages that quote one passage, in this file's shape, in `merge-candidates.json` beside the draft: copy the groups
-you agree with into `merge` and change only the exceptions.
+stages that quote one passage, in this file's shape, beside the draft and named after it
+(`merge-candidates.draft.json` for `findings.draft.json`, `merge-candidates.2.json` for `findings.2.json`): copy the
+groups you agree with into `merge` and change only the exceptions. A later collection says how many groups are new
+since the merge file it was given (`merge_candidates.new`); extend the adjudication before using that inventory.
 
 ```json
 {
