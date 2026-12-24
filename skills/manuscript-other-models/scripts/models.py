@@ -940,6 +940,13 @@ def run(cli: str,
                               if (workspace / "seat-run.stdout.txt").is_file() else "")
     if commands is not None:
         result["commands"] = commands
+    # An empty stream leaves no file: runs.py add registers no empty evidence, and the record says the stream was empty.
+    streams = {}
+    for key in ("stdout", "stderr"):
+        stream = workspace / f"seat-run.{key}.txt"
+        if stream.is_file() and stream.stat().st_size == 0:
+            stream.unlink()
+        streams[key] = stream.name if stream.is_file() else None
     record = {"cli": cli, "name": info.name, "family": info.family, "version": version(cli), "host": host()} | result | {
         "read_isolation": info.read_isolation, "write_isolation": ("by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)"
                             if cli == "codex" and inside_codex() else "enforced"),
@@ -947,7 +954,7 @@ def run(cli: str,
         "workspace": str(workspace), "brief": str(brief.resolve()),
         "workspace_path_in_brief_replaced": sum(text.count(given_path) for given_path in named),
         "prompt": "seat-run.prompt.md", "answer": ANSWER if answer else None,
-        "stdout": "seat-run.stdout.txt", "stderr": "seat-run.stderr.txt",
+        "stdout": streams["stdout"], "stderr": streams["stderr"],  # None: the stream was empty, and no file is kept
         "returned": returned, "changed_not_returned": changed, "changed_kept_in": kept, "deleted_in_copy": deleted}
     (workspace / RECORD).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     lines = [f"{info.name} ({record['model']}): {record['status']} in {record['seconds']} s"
