@@ -219,6 +219,21 @@ def abbreviations(sections, latex: bool) -> list[dict]:
     return out
 
 
+
+def definitions(sections, latex: bool) -> dict[str, str]:
+    """Each abbreviation the paper spells out, with the sentence that does it first: what a reader of the run's
+    passages alone has to be told it already knows."""
+    out: dict[str, str] = {}
+    for s in sections:
+        if s.kind == "back":
+            continue
+        for paragraph in _paragraphs(s, latex):
+            for sentence in rm._sentences(rm._clean(paragraph, latex)):
+                for acr, defines in _acronyms(sentence):
+                    if defines:
+                        out.setdefault(acr, sentence.strip())
+    return out
+
 # A name, not an abbreviation of words: a reader looks it up and never expects it spelled out. A tool or resource
 # followed by its citation or version ("PLINK2 [12]", "BWA v0.7.17"), a format followed by "file" or "format",
 # and a symbol mixing capitals and digits, as genes, variants and builds are written (BRCA1, CYP2D6, GRCh38).
@@ -437,7 +452,14 @@ def prepare(paper: Path, into: Path = typer.Option(...),
     if picked:
         (into / "reading.md").write_text("\n\n".join(body) + "\n", encoding="utf-8")
     if found:
-        (into / "passages.md").write_text("# Passages\n\n" + "\n\n".join(parts) + "\n", encoding="utf-8")
+        known = ""
+        if passages_only:  # the reader sees no text before the passages: name what the paper defines elsewhere
+            defined = definitions(rm.parse(text), text.lstrip().startswith("\\"))
+            if defined:
+                known = ("\n\n## Defined elsewhere in the paper\n\nThe paper spells these out before or around the "
+                         "passages; count them as known:\n\n" + "\n".join(f"- {term}: {sentence}"
+                                                                     for term, sentence in sorted(defined.items())))
+        (into / "passages.md").write_text("# Passages\n\n" + "\n\n".join(parts) + known + "\n", encoding="utf-8")
     what = " and ".join(x for x in ("`reading.md`" if picked else "", "each passage of `passages.md`" if found else "") if x)
     ids = "".join(f', "{p["id"]}"' for p in found[:2]) + (", ..." if len(found) > 2 else "")
     (into / "brief.md").write_text(BRIEF.format(what=what, and_passages=", and every passage id of `passages.md`"

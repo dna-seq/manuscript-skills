@@ -328,3 +328,18 @@ def test_the_outside_readers_findings_are_written_as_a_stage_findings_file_for_c
     assert [f["id"] for f in written] == ["IM-1"]
     again = runner.invoke(cp.app, args[:3] + [str(tmp_path / "c2.json")] + args[4:])
     assert again.exit_code == 1 and "findings.2.json" in again.output  # never written over
+
+
+def test_a_reader_of_the_passages_alone_is_told_the_terms_the_paper_defines_elsewhere(tmp_path: Path) -> None:
+    """RM19 R23: nine stops were terms the paper defines before the passages the reader alone was given."""
+    original = "# P\n\n## Methods\n\nWe used the assay for transposase-accessible chromatin (ATAC) on all samples.\n\n" \
+               "## Results\n\nThe peaks were few.\n"
+    corrected = original.replace("The peaks were few.", "The peaks were few. ATAC signal fell in old samples. It fell "
+                                 "most in the liver.")
+    (tmp_path / "o.md").write_text(original, encoding="utf-8")
+    (tmp_path / "c.md").write_text(corrected, encoding="utf-8")
+    result = runner.invoke(cp.app, ["prepare", str(tmp_path / "c.md"), "--into", str(tmp_path / "r"), "--original",
+                                    str(tmp_path / "o.md"), "--passages-only"])
+    assert result.exit_code == 0, result.output
+    text = (tmp_path / "r" / "passages.md").read_text(encoding="utf-8")
+    assert "## Defined elsewhere in the paper" in text and "- ATAC: We used the assay" in text
