@@ -7,7 +7,8 @@ refuses a finished stage without it. `scripts/collect.py` merges these into one 
 problem two skills found is counted once and nothing a skill recorded is dropped. The report stays the
 authors' document; this file is the same findings in a form a script can count. Six skills write none:
 manuscript-dashboard (it reads them), manuscript-improve (its findings are the dashboard's adjudicated
-inventory), manuscript-other-models (its seats report into the panel that ran them, whose `not_checked` lists
+inventory, save the outside reader's on the passages the run wrote, which `comprehension.py check --findings`
+writes to `RUN/manuscript-improve/findings.json` for collect to read), manuscript-other-models (its seats report into the panel that ran them, whose `not_checked` lists
 a seat that failed) manuscript-mark-people (it writes a people list) and manuscript-write (it writes a claim plan, before
 there is a draft to review) and manuscript-retro (it judges a run of the plugin, not the paper).
 

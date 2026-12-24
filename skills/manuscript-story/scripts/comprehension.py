@@ -511,7 +511,10 @@ def findings(items: list[dict], manifest: dict, prefix: str, start: int, evidenc
 def check(answer_path: Path, out: Path = typer.Option(...), prefix: str = typer.Option("ST"),
           start: int = typer.Option(1, help="The number of the first finding id."),
           owner: str = typer.Option("manuscript-prose-edit", help="The stage the stops are handed to; 'none' when "
-                                    "this stage fixes them itself, as it must once the prose stage has run.")) -> None:
+                                    "this stage fixes them itself, as it must once the prose stage has run."),
+          findings_file: Path | None = typer.Option(None, "--findings", help="Also write the drafted findings as a "
+                                                    "stage's findings.json (improve's IM findings go to "
+                                                    "RUN/manuscript-improve/findings.json, which collect reads)")) -> None:
     """Hold the reader's answer to its contract and write it as draft Comprehension findings."""
     folder = answer_path.parent
     try:
@@ -539,8 +542,16 @@ def check(answer_path: Path, out: Path = typer.Option(...), prefix: str = typer.
     result = {"seat": answer.get("seat", "outside-expert"), "paper": manifest["paper"], "digest": manifest["digest"],
               "read": answer["read"], "stops": len(answer["items"]), "on_passages_the_run_wrote": run_wrote,
               "findings": drafted}
+    if findings_file is not None and findings_file.exists():
+        typer.echo(f"comprehension: {findings_file} exists; write this attempt to the next name "
+                   f"({findings_file.stem}.2{findings_file.suffix})", err=True)
+        raise typer.Exit(1)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    typer.echo(f"{out}: {result['stops']} stops, {len(drafted)} findings")
+    if findings_file is not None:
+        findings_file.parent.mkdir(parents=True, exist_ok=True)
+        findings_file.write_text(json.dumps({"findings": drafted}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    typer.echo(f"{out}: {result['stops']} stops, {len(drafted)} findings"
+               + (f"; written as stage findings to {findings_file}" if findings_file is not None else ""))
 
 
 if __name__ == "__main__":

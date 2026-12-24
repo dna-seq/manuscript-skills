@@ -311,3 +311,20 @@ def test_a_quote_that_differs_only_in_dashes_spaces_or_escapes_is_the_paper_s(tm
     assert cp.fold("The effect was -0.42 at 10 kb, in NC_000001 - a small one.") == cp.fold(paper)
     rc = sys.modules.get("recheck") or _load("recheck_r22", ROOT / "skills" / "manuscript-improve" / "scripts" / "recheck.py")
     assert rc.folded("The effect was -0.42 at 10 kb, in NC_000001 - a small one.") == rc.folded(paper)
+
+
+def test_the_outside_readers_findings_are_written_as_a_stage_findings_file_for_collect(tmp_path: Path) -> None:
+    """RM19 R8: improve's outside reader wrote its IM findings where nothing carried them into the inventory."""
+    _, folder = _prepared(tmp_path)
+    stops = [{"quote": "The run keeps a cache on disk.", "section": "P1", "problem": "could-not-restate",
+              "why": "Which run?"}]
+    answer = _answer(folder, stops, ["2. Methods", "3. Results", "P1"])
+    stage = tmp_path / "manuscript-improve" / "findings.json"
+    args = ["check", str(answer), "--out", str(tmp_path / "comprehension.json"), "--prefix", "IM", "--owner", "none",
+            "--findings", str(stage)]
+    result = runner.invoke(cp.app, args)
+    assert result.exit_code == 0, result.output
+    written = json.loads(stage.read_text(encoding="utf-8"))["findings"]
+    assert [f["id"] for f in written] == ["IM-1"]
+    again = runner.invoke(cp.app, args[:3] + [str(tmp_path / "c2.json")] + args[4:])
+    assert again.exit_code == 1 and "findings.2.json" in again.output  # never written over

@@ -265,24 +265,59 @@ inventory, so the end of a run goes in this order:
    holding the proposal or recording the reverse change; when a change was recorded, collect again as
    `findings.2.json` and rebuild into `revision.2`. Then `stage --name corrected --status completed`; a
    rebuild after the re-check sets it `running` again.
-7. Re-check it independently, between `stage --name recheck --status running` and `completed`. The stages' own agents are the ones most inclined to see their fixes as
+7. Read the run's passages from outside the field, then re-check it independently, between `stage --name recheck
+   --status running` and `completed`.
+
+   First, the passages the run wrote are read from outside the field. The re-check asks whether an
+   edit is accurate, not whether a reader can follow it, and a passage written for the simulated referees can be
+   accurate and still lose a co-author outside the sub-field. A fresh agent,
+   the story stage's scientist from outside the field, reads each paragraph of the corrected version with two or
+   more new sentences (from this skill's folder):
+
+   ```bash
+   uv run --script ../manuscript-story/scripts/comprehension.py prepare RUN/manuscript-improve/revision/proposed<ext> \
+       --original ORIGINAL --passages-only --into RUN/manuscript-improve/comprehension
+   uv run --script ../manuscript-story/scripts/comprehension.py check RUN/manuscript-improve/comprehension/answer.json \
+       --out RUN/manuscript-improve/comprehension.json --prefix IM --start N --owner none \
+       --findings RUN/manuscript-improve/findings.json
+   ```
+
+   registered with `runs.py add --role seat --seat outside-expert`; register the findings file too. Collect
+   again with the merge file extended (merge each `IM` finding with an earlier finding on the same passage, as
+   collect's `merge_candidates.new` lists them) before anything reads the inventory, so no problem counts twice and
+   the re-check judges each once. Fix each stop with a recorded routine edit (the
+   definition brought to the first use, the sentence split, the reason the paper or its sources give), and
+   rebuild; a reason only the authors know goes to them as the edit's `--comment`, never invented. These
+   fixes are new sentences that no stage's own check has read, so check them before the re-check: rebuild, then
+   run `uv run --script scripts/recheck.py numbers --original BEFORE --proposed AFTER --json
+   RUN/manuscript-improve/comprehension-fixes.json`, where BEFORE is the corrected version before the fixes and AFTER the
+   rebuilt one. Undo each fix it names as introducing a number, reference or section-roles candidate or a sentence
+   harder to read, or rewrite it until the comparison names none, and rebuild. The first re-check, below, then reads
+   these fixes with every other edit, from the new inventory, and the second reads only the first's fixes. When
+   nothing in the corrected version is new by two sentences, `prepare` exits 2 and the step is skipped, said in the
+   stage's note.
+
+
+
+   The stages' own agents are the ones most inclined to see their fixes as
    done, so one fresh agent that took no part in the review or the edits reads each confirmed problem against
    the corrected version, and the number, reference and section-roles checks run again on it, with a reading
    check: a sentence the edits made dense (over 35 words, two subordinate clauses or a parenthesis mid-clause,
    new or longer than before) counts as harder to read, so as worse (from this skill's folder):
 
    ```bash
-   uv run --script scripts/recheck.py prepare --inventory RUN/manuscript-dashboard/findings.json \
+   uv run --script scripts/recheck.py prepare --inventory RUN/manuscript-dashboard/findings.N.json \
        --revision RUN/manuscript-improve/revision --original ORIGINAL --into RUN/manuscript-improve/recheck \
        [--supplement-original SUPPLEMENT_ORIGINAL]
    uv run --script scripts/recheck.py numbers --original ORIGINAL \
        --proposed RUN/manuscript-improve/revision/proposed<ext> --json RUN/manuscript-improve/recheck/numbers.json
    uv run --script scripts/recheck.py check RUN/manuscript-improve/recheck/answer.json \
        --numbers RUN/manuscript-improve/recheck/numbers.json --out RUN/manuscript-improve/recheck.json \
-       --inventory RUN/manuscript-dashboard/findings.json
+       --inventory RUN/manuscript-dashboard/findings.N.json
    ```
 
-   `prepare` writes the agent's folder: the reviewed text, the corrected version, the content changes between
+   (`findings.N.json` is the newest inventory, the one collected after the outside reading.) `prepare` writes the
+   agent's folder: the reviewed text, the corrected version, the content changes between
    them, each confirmed problem with its quote, what would settle it and who raised it, and `brief.md`, its
    whole prompt. No change reasons, summaries or adjudication go in. Start the agent as
    [Independent readers and referees](../manuscript-integrity-check/references/project-workflow.md#independent-readers-and-referees)
@@ -314,30 +349,6 @@ inventory, so the end of a run goes in this order:
    `runs.py validate --final` refuses a handover whose newest re-check read another build than the corrected
    version unless that reason is recorded. The dashboard reads the newest `recheck*.json` beside the revision
    folder.
-
-   Within the same stage, the passages the run wrote are read from outside the field. The re-check asks whether an
-   edit is accurate, not whether a reader can follow it, and a passage written for the simulated referees can be
-   accurate and still lose a co-author outside the sub-field. A fresh agent,
-   the story stage's scientist from outside the field, reads each paragraph of the corrected version with two or
-   more new sentences (from this skill's folder):
-
-   ```bash
-   uv run --script ../manuscript-story/scripts/comprehension.py prepare RUN/manuscript-improve/revision/proposed<ext> \
-       --original ORIGINAL --passages-only --into RUN/manuscript-improve/comprehension
-   uv run --script ../manuscript-story/scripts/comprehension.py check RUN/manuscript-improve/comprehension/answer.json \
-       --out RUN/manuscript-improve/comprehension.json --prefix IM --start N --owner none
-   ```
-
-   registered with `runs.py add --role seat --seat outside-expert`. Fix each stop with a recorded routine edit (the
-   definition brought to the first use, the sentence split, the reason the paper or its sources give), rebuilt with
-   the re-check's fixes; a reason only the authors know goes to them as the edit's `--comment`, never invented. These
-   fixes are new sentences that no stage's own check has read, so check them before the second re-check: rebuild,
-   then run `uv run --script scripts/recheck.py numbers --original BEFORE --proposed AFTER --json
-   RUN/manuscript-improve/comprehension-fixes.json`, where BEFORE is the corrected version before the fixes and AFTER the
-   rebuilt one. Undo each fix it names as introducing a number, reference or section-roles candidate or a sentence
-   harder to read, or rewrite it until the comparison names none, and rebuild. No second reading follows; what stays
-   unfixed is listed with the end-of-run items. When nothing in the corrected
-   version is new by two sentences, `prepare` exits 2 and the step is skipped, said in the stage's note.
 
    Then finish the spelling-out, which needs no one: `uv run --script ../manuscript-story/scripts/comprehension.py
    scan RUN/manuscript-improve/revision/proposed<ext> --before ORIGINAL --check` lists each abbreviation the corrected
