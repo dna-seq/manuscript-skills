@@ -375,6 +375,22 @@ def test_the_runs_other_supplementary_files_are_read_or_listed(tmp_path: Path) -
     assert again.exit_code == 0 and len(json.loads((tmp_path / "out2" / "figures.json").read_text())["supplements"]) == 1
 
 
+def test_a_working_copy_given_as_the_paper_is_not_read_again_as_a_supplement(tmp_path: Path) -> None:
+    """RM19 R30: with the stage's working copy as the paper, --run read the manuscript itself as a supplement and
+    listed every table twice."""
+    (tmp_path / "paper.md").write_text(TABLES)
+    stage = tmp_path / "RUN" / "manuscript-figures"
+    stage.mkdir(parents=True)
+    (stage / "working.md").write_text(TABLES.replace("\n\n", "\n\nEdited line.\n\n", 1))
+    (tmp_path / "RUN" / "run.json").write_text(json.dumps({"inputs": [
+        {"original": (tmp_path / "paper.md").as_posix(), "snapshot": "inputs/01-paper.md"}]}))
+    result = runner.invoke(figures.app, ["inventory", str(stage / "working.md"), "--run", str(tmp_path / "RUN"),
+                                         "--output-dir", str(tmp_path / "out")])
+    assert result.exit_code == 0, result.output
+    document = json.loads((tmp_path / "out" / "figures.json").read_text())
+    assert not [r for r in document["items"] if r["part"] == "supplement"] and document["supplements"] == []
+
+
 def test_a_figure_supplement_is_an_item_of_its_own_and_its_citations_are_its_own(tmp_path: Path) -> None:
     """"Figure 3—figure supplement 1" is never Figure 3: not its caption, not its image, not a citation of it."""
     assert figures.caption_number("**Figure 3—figure supplement 1.** Two views.") == "3—figure supplement 1"
@@ -539,3 +555,17 @@ def test_export_writes_one_folder_per_item_to_submit(tmp_path: Path) -> None:
     assert "drawn by" in readme and "no code found that names it" in readme and "redrawn draft" in readme
     again = runner.invoke(figures.app, ["export", str(tmp_path / "paper.md"), "--into", str(out)])
     assert again.exit_code == 1  # an earlier export stays
+
+
+def test_another_works_figures_and_tables_are_not_this_papers(tmp_path: Path) -> None:
+    """RM19 R29: a cited paper's figure named in the Introduction, and a cited work's supplementary table in notes
+    after the References, were listed as this paper's missing items."""
+    text = ("# Paper\n\n## Introduction\n\nThe curve in Fig. 3 of Smith et al. motivated us, as did their Table 2.\n\n"
+            "## Results\n\nFigure 1 shows the result.\n\n![Figure 1. The result.](low.png)\n\n## References\n\n"
+            "Smith, J. (2020). A paper. *J*, 1, 1.\n\nCompare with Supplementary Table 7 when we revise.\n")
+    (tmp_path / "paper.md").write_text(text)
+    png(tmp_path / "low.png", width=1500, height=900)
+    result = runner.invoke(figures.app, ["inventory", str(tmp_path / "paper.md"), "--output-dir", str(tmp_path / "out")])
+    assert result.exit_code == 0, result.output
+    notes = notes_of(tmp_path / "out")
+    assert not any("does not exist" in n for n in notes), notes

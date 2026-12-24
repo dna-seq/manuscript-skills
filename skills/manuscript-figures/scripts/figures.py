@@ -440,8 +440,27 @@ def citations(source: Source, items: list[Figure], part: str = "main") -> list[d
 CITED_WORK = re.compile(r"\bet\s+al\b|[A-Z][A-Za-z-]+,?\s+(?:19|20)\d{2}[a-z]?\b|\[\d+(?:[,–-]\s*\d+)*\]|\[@")
 
 
+# Another work's item named in the sentence: "Fig. 3 of Smith et al.", "Table 2 in ref. 14", "their Table 2",
+# "Smith et al.'s Figure 4", and anything after the reference list (notes, a cited work's supplementary table).
+OF_WORK_AFTER = re.compile(r"^[\s\dA-Za-z]{0,6}?\s+(?:of|in|from)\s+(?:the\s+)?(?:[A-Z][\w-]+(?:\s+(?:et al\.?|and\s+[A-Z]"
+                           r"[\w-]+))?|refs?\.|reference|\[\d|\[@|\\cite)")
+OF_WORK_BEFORE = re.compile(r"(?:\btheir|\bits|\bthe authors'|\b[A-Z][\w-]+(?:\s+et al\.?)?'s?)\s+"
+                            r"(?:Supplementary\s+|Extended Data\s+)?$")
+REFERENCES_START = re.compile(r"^(?:#{1,6}\s*)?\**(?:References|Bibliography|Literature cited)\**\s*$|\\begin\{thebibliography\}|"
+                              r"\\bibliography\{", re.I | re.M)
+
+
 def of_a_cited_work(text: str, at: int) -> bool:
-    """Whether the mention at `at` sits in one pair of brackets with a citation: another paper's figure or table."""
+    """Whether the mention at `at` is another paper's figure or table: in one pair of brackets with a citation, named
+    as that work's ("Fig. 3 of Smith et al.", "their Table 2"), or after the reference list."""
+    refs = REFERENCES_START.search(text)
+    if refs is not None and at > refs.start():
+        return True
+    if OF_WORK_BEFORE.search(text[max(0, at - 40):at]):
+        return True
+    end = re.match(r"(?:Fig(?:ure)?s?\.?|Tables?|Box(?:es)?)\s*S?\d+[A-Za-z]?", text[at:at + 30], re.I)
+    if end and OF_WORK_AFTER.match(text[at + end.end():at + end.end() + 60]):
+        return True
     opened = text.rfind("(", max(0, at - 120), at)
     if opened < 0 or text.find(")", opened, at) >= 0:
         return False
@@ -834,6 +853,18 @@ READABLE = {".md", ".markdown", ".qmd", ".rmd", ".tex"}
 REFERENCE_LISTS = {".bib", ".ris", ".enl", ".nbib"}
 
 
+def lines_of(path: Path) -> set[str]:
+    try:
+        return {" ".join(l.split()) for l in path.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()}
+    except OSError:
+        return set()
+
+
+def mostly_same(a: set[str], b: set[str]) -> bool:
+    """Two texts that share most of their lines: one document, edited a little."""
+    return bool(a and b) and len(a & b) / len(a | b) >= 0.6
+
+
 def run_inputs(run: Path, paper: Path, given: list[Path]) -> tuple[list[Path], list[dict]]:
     """The run's other inputs beside the paper and the supplements given: Markdown and LaTeX ones to read as
     supplements, and the rest (spreadsheets, PDFs, Word files) to list as files the inventory cannot read.
@@ -844,12 +875,15 @@ def run_inputs(run: Path, paper: Path, given: list[Path]) -> tuple[list[Path], l
     data = json.loads(record.read_text(encoding="utf-8"))
     taken = {paper.resolve(), *(g.resolve() for g in given)}
     taken_names = {paper.name, *(g.name for g in given)}
+    texts = [lines_of(p) for p in (paper, *given)]
     read, other = [], []
     for source in data.get("inputs") or []:
         original = Path(str(source.get("original") or ""))
         path = original if original.is_file() else run / str(source.get("snapshot") or "")
         if not path.is_file() or path.resolve() in taken or original.name in taken_names:
             continue
+        if original.suffix.lower() in READABLE and any(mostly_same(lines_of(path), t) for t in texts):
+            continue  # the manuscript itself, read under another name (a working copy given as the paper)
         suffix = original.suffix.lower()
         if suffix in REFERENCE_LISTS:
             continue
