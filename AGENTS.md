@@ -678,6 +678,24 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   output's `lagging`, for the adjudication to dismiss with the authors' reason) and shows it as a limitation; a passage
   the text no longer holds is warned about. Tests: `tests/test_argmap.py`, `tests/test_guard_only_summary.py`,
   `tests/test_coauthors.py`, `tests/test_run_assembly_0_44.py`, `tests/test_export_docx.py`, `tests/test_lagging_numbers.py`.
+- **A long improve run's defects, first part (0.101.0, RM19).** From kron-fm/writer's retrospective of an eleven-hour
+  run on 0.99.0. Stops: `workspaces.py merge` keeps a second model's seat as `SEAT@CLI` and gives its ids the CLI's
+  letter (`SK-1` becomes `SKX-1`; `seat_and_model`, `model_ids`); the renderer counts a re-check verdict under the
+  record that merged it, the worse verdict kept (`fold_recheck`), and reads the newest `requested-claims*.yaml`;
+  `validate --final` lists unseen edits under `not_shown` when the dashboard or improve stage was finished partial,
+  blocked or not run with its reason. Wrong results: reader_metrics strips a list marker only before a space, and
+  `comprehension.py prepare` refuses a copy whose signed numbers differ (`numbers_changed`); guard.py reads Markdown
+  with LaTeX maths as Markdown (`_is_latex`, `--format`, "Read as ..." first line); collect names the merge
+  candidates after their inventory (`candidates_path`), refuses an existing one and counts groups new since the
+  merge file; `retro.py issue` prints what raised a signal, never its text (`public_line`, `{signal, say}`), and
+  counts shell-written scripts in Claude Code transcripts with their length; the second re-check leaves out problems
+  the first never judged (`--include-unjudged`, `sources`) and marks the first's carried problems (`found_by`,
+  `quote_stands`); the card counts open problems after the re-check (`open_rule`) and takes the manuscript's title.
+  False alarms and records: number_check's settings need a sentence that sets them, columns of correlations are not
+  summed; scan.py ends a reference list at a rule or at lines that are no references, and notes after it are read
+  as neither; readers' quotes match across dashes, spaces and escapes; `exec` records a listing check's exit as
+  `listed` (`LISTING_EXIT`, `--listed`); models.py keeps no empty stream file. Tests: `tests/test_rm19.py` and the
+  scripts' own test files.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

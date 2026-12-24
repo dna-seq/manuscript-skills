@@ -43,7 +43,7 @@ beside the manuscript). Open:
 
 ## RM19 — a long improve run's 46 defects (kron-fm/writer, 0.99.0)
 
-**State:** urgent for the run-blocking and wrong-result ones, unattended for the rest (from 2026-12-24)
+**State:** built in 0.101.0: R1 to R7, R13, R17, R22, R26, R28, R40, R42, R44, R45; the rest unattended (from 2026-12-24)
 **Owner:** lead
 
 An eleven-hour improve run on a long Markdown paper, with every stage on a delegated agent and the panels on two
