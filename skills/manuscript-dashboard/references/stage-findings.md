@@ -63,7 +63,9 @@ never write a generator of your own for this. Build the items file one finding a
 ITEMS.yaml --skill SKILL --paper PAPER.md --id ... --summary ... --detail ... --action ... --quote ... --severity ...
 --stage ...` (`--looked-in` for an absence, `--decision --option ...`, `--merge`, `--owner`, `--category`,
 `--section`): each finding is checked as it is added and refused on the spot, so a long list is many short commands.
-Several items files written whole (`items-1.yaml items-2.yaml ...`, read in order) work too. The report's other prose goes in the head
+Several items files written whole (`items-1.yaml items-2.yaml ...`, read in order) work too; `stage_findings.py
+check` with the same arguments runs every refusal on them (proposals, dismissed and unchecked items included) and
+writes nothing, so a file written whole is checked as often as needed before the one write. The report's other prose goes in the head
 and the tail. A finding about a supplement quotes the supplement: the run's text inputs are all quotable (`add` reads
 them with `--run RUN`, or name the file with `--supplement SUPP.md`), so `quote: null` is only for an absence. A
 proposal's evidence that cites `stage-report.md` cites the report this call writes, whichever attempt it is.

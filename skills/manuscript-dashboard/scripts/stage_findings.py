@@ -6,12 +6,17 @@
 
     uv run --script stage_findings.py ITEMS.yaml [MORE.yaml ...] --run RUN --skill SKILL --paper PAPER.md \\
         [--head HEAD.md] [--tail TAIL.md] [--heading "## Part 2: what to fix, in order"] [--supplement SUPP.md ...]
+    uv run --script stage_findings.py check ITEMS.yaml [MORE.yaml ...] --run RUN --skill SKILL --paper PAPER.md
     uv run --script stage_findings.py add ITEMS.yaml --skill SKILL --paper PAPER.md --id PR-1 --summary "..." \\
         --detail "..." --action "..." --quote "verbatim words" --severity major --stage now \\
         [--category ...] [--section ...] [--looked-in WHERE ...] [--decision --option A --option B] [--merge EV-1] \\
         [--owner manuscript-integrity-check] [--confidence ...]
     uv run --script stage_findings.py answer [ANSWERS.yaml] --run RUN --skill SKILL \
         [--id PR-8 --answer done|proposed|declined [--from manuscript-peer-review] [--record IC-2 ...] [--why "..."]]
+
+`check` runs every refusal the write runs (quotes, before-texts, proposals, dismissed and unchecked items, the
+report's evidence) on items files written whole, and writes nothing: exit 0 with the files it would write, or 1 with
+every problem at once.
 
 `answer` answers the findings other stages handed to SKILL (`owner: SKILL`) once SKILL has written its findings:
 it copies the stage's newest findings.json to the next one (findings.2.json, ...) with the answers added to its
@@ -231,7 +236,7 @@ def _where(f: dict[str, Any]) -> str:
 
 def _line(f: dict[str, Any], bullet: str) -> list[str]:
     text = (f"{bullet} **{f['summary'].strip()}** ({SEVERITY[f['severity']]}) {_where(f)}{_detail(f)} "
-            f"{str(f['action']).strip()}")
+            f"{str(f.get('action') or '').strip()}")  # a missing action is refused with the rest, never a crash
     if f.get("owner"):
         text += f" ({f['owner']} takes it.)"
     if f.get("decision"):
@@ -534,6 +539,9 @@ def main(argv: list[str] | None = None) -> int:
         return add(argv[1:])
     if argv and argv[0] == "answer":
         return answer(argv[1:])
+    dry = bool(argv) and argv[0] == "check"  # every refusal, nothing written
+    if dry:
+        argv = argv[1:]
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("items", type=Path, nargs="+")
     ap.add_argument("--run", type=Path, required=True)
@@ -591,6 +599,11 @@ def main(argv: list[str] | None = None) -> int:
     if found:
         print("\n".join(dict.fromkeys(found)))
         return 1
+    if dry:
+        print(json.dumps({"checked": [str(p) for p in args.items], "problems": 0,
+                          "would_write": [str(report_path), str(findings_path)], "note": "nothing was written"},
+                         indent=2, ensure_ascii=False))
+        return 0
     folder.mkdir(parents=True, exist_ok=True)
     report_path.write_text(text, encoding="utf-8")
     doc = records(items, args.skill, report_path.name)

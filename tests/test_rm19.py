@@ -102,3 +102,37 @@ def test_r14_the_dashboard_shows_an_amended_reason_and_keeps_the_first_as_eviden
     (change,) = json.loads(out.read_text(encoding="utf-8"))["changes"]
     assert change["summary"] == "Two readers stopped here."
     assert change["evidence"][0]["quote"] == "Three readers stopped here."
+
+
+STAGE_FINDINGS = SCRIPTS / "stage_findings.py"
+
+
+def test_r20_stage_findings_check_runs_every_refusal_and_writes_nothing(tmp_path: Path) -> None:
+    stage_findings = load("stage_findings", STAGE_FINDINGS)
+    run = two_stage_run(tmp_path)
+    items = tmp_path / "items.yaml"
+    items.write_text("findings:\n  - id: IC-9\n    summary: A count disagrees\n    quote: 12,431 genes passed the "
+                     "filter\n    severity: major\n    stage: now\n    section: Results\n  - id: IC-10\n    summary: "
+                     "A quote the paper lacks\n    quote: words the manuscript never holds\n    severity: minor\n"
+                     "    stage: writing\n    section: Results\n", encoding="utf-8")
+    args = ["check", str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+            "--paper", str(tmp_path / "paper.md")]
+    before = sorted(p.name for p in (run / "manuscript-integrity-check").iterdir())
+    assert stage_findings.main(args) == 1
+    assert sorted(p.name for p in (run / "manuscript-integrity-check").iterdir()) == before
+
+
+def test_r20_a_good_items_file_passes_the_check_and_still_nothing_is_written(tmp_path: Path, capsys) -> None:
+    stage_findings = load("stage_findings", STAGE_FINDINGS)
+    run = two_stage_run(tmp_path)
+    items = tmp_path / "items.yaml"
+    items.write_text("findings:\n  - id: IC-9\n    summary: A count disagrees\n    detail: The table gives another.\n"
+                     "    action: Give one count.\n    quote: 12,431 genes passed the filter\n    severity: major\n"
+                     "    stage: now\n    section: Results\n", encoding="utf-8")
+    before = sorted(p.name for p in (run / "manuscript-integrity-check").iterdir())
+    code = stage_findings.main(["check", str(items), "--run", str(run), "--skill", "manuscript-integrity-check",
+                                "--paper", str(tmp_path / "paper.md")])
+    out = capsys.readouterr().out
+    assert code == 0, out
+    assert json.loads(out)["note"] == "nothing was written"
+    assert sorted(p.name for p in (run / "manuscript-integrity-check").iterdir()) == before
