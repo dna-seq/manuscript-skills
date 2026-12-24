@@ -106,8 +106,12 @@ before the choice, the paper's stage of work}
   list, changing nothing, when one edit cannot be placed: lengthen a before-text that occurs twice, split an
   edit at a mark it would swallow. An edit a finding asked for may name the segment it opens (`"segment":
   "IC3"`, an id the project's ledger accepts). Write no edit script of your own.
-- After the pass: the claim guard and the smell check on before and after, as your skill says, and fix what
-  they list before you finish.
+- After the pass: the claim guard and the smell check on before and after, as your skill says, and the
+  comparison the re-check runs later, on the stage's clean copies before and after your edits:
+  `uv run --script {PLUGIN}/manuscript-improve/scripts/recheck.py numbers --original BEFORE --proposed AFTER --json
+  numbers-check.json` (numbers, references, results placed in the Methods, sentences harder to read) and
+  `uv run --script {PLUGIN}/manuscript-integrity-check/scripts/section_roles.py AFTER --before BEFORE`. Fix what
+  they list before you finish: the re-check finds the rest only after the corrected version is built.
 - Keep the length: an addition no confirmed finding and no requirement every venue shares asks for comes with
   a cut of about its size in the same section, or stays a proposal. When a confirmed finding says the paper is
   already too long for the chosen journal or the ladder's tightest limit, an addition a confirmed finding asks
