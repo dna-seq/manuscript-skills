@@ -1618,3 +1618,13 @@ def test_total_rows_need_a_bare_label_and_schedule_points_are_no_constants(tmp_p
                      "We trained for 200000 steps.\n", encoding="utf-8")
     found = [f.message for f in nc.run(paper).findings if f.check == "constant"]
     assert found == ["A design constant with no stated reason: “200000 steps”"], found
+
+
+def test_a_column_of_correlations_or_rates_is_never_summed(tmp_path: Path) -> None:
+    """RM19 R26: per-group correlations, and doses by arm, were summed against a total row."""
+    corr = ("Table 2. Correlations by group.\n\n| Group | r |\n|---|---|\n| A | 0.41 |\n| B | 0.38 |\n| C | 0.55 |\n"
+            "| All | 0.45 |\n")
+    assert not _of(_numbers(tmp_path, corr), "table-total")
+    dose = ("Table 3. Doses by arm.\n\n| Arm | Dose (mg) |\n|---|---|\n| A | 10 |\n| B | 20 |\n| C | 40 |\n"
+            "| Total | 40 |\n")
+    assert not _of(_numbers(tmp_path, dose), "table-total")

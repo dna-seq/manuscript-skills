@@ -1709,3 +1709,17 @@ def test_a_handoff_to_a_reused_stage_is_answered_into_a_findings_file_of_its_own
     written = json.loads((run / skill / "findings.json").read_text(encoding="utf-8"))
     assert written["findings"] == [] and written["reused_from"] == "reused from the run of 24 November"
     assert written["answers"][0]["id"] == "PR-32"
+
+
+def test_a_count_a_run_length_or_a_measured_value_is_no_setting_unless_the_sentence_sets_it(tmp_path: Path):
+    """RM19 R26: 103 of 113 flagged settings were counts, run lengths and measured values."""
+    paper = """# A study
+
+## Methods
+
+Twelve of 20 runs converged, and the longest run reached 40,000 steps. Coverage was above 30x in every sample.
+We trained each model for 300 epochs. Reads with a mapping quality below 20 were removed.
+"""
+    said = " ".join(_constants(tmp_path, paper))
+    assert "Twelve of 20" not in said and "40,000 steps" not in said and "above 30x" not in said
+    assert "300 epochs" in said and "below 20" in said
