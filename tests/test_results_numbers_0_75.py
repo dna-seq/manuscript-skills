@@ -177,3 +177,17 @@ def test_a_methods_subsection_named_like_a_result_stays_methods(tmp_path: Path):
     assert kinds["Matched comparison"] == "methods"
     assert kinds["Pipeline design"] == "results"
     assert all(d["section"] != "Matched comparison" for d in rm.profile(paper)["dense_paragraphs"])
+
+
+def test_with_versions_the_gate_fails_only_when_an_edit_puts_more_words_in_dense_paragraphs(tmp_path: Path):
+    """RM19 R33: a split that leaves each half dense raised the count the gate read, though splitting is its fix."""
+    original, same, worse = tmp_path / "o.md", tmp_path / "s.md", tmp_path / "w.md"
+    original.write_text(DENSE, encoding="utf-8")
+    same.write_text(DENSE, encoding="utf-8")
+    worse.write_text(DENSE.replace("possibly because that cohort was younger.",
+                                   "possibly because that cohort was younger and was sampled in a different season "
+                                   "by a different team."), encoding="utf-8")
+    assert rm.crowded_words(rm.profile(worse)) > rm.crowded_words(rm.profile(original))
+    assert CliRunner().invoke(rm.app, [str(original), str(same), "--check"]).exit_code == 0
+    assert CliRunner().invoke(rm.app, [str(original), str(worse), "--check"]).exit_code == 1
+    assert CliRunner().invoke(rm.app, [str(original), "--check"]).exit_code == 1  # one file: the old rule
