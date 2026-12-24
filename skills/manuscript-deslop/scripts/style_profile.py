@@ -124,7 +124,8 @@ def load_kobak() -> set[str]:
 
 
 # A bracketed working note of the authors ("[NOTE: check with the co-authors]", "[TODO ...]", any bracket of four
-# words or more that is no link, citation or footnote), and a caption's paragraph: text no editing stage edits.
+# words or more that is no link, citation or footnote): text no editing stage edits. A caption's paragraph is
+# profiled, but its short statements are no declarative chain.
 AUTHOR_NOTE = re.compile(r"\[(?![@^\d])(?=[^\]\n]*[A-Za-z])(?:[A-Z]{2,}\s*:[^\]]*|[^\]\n]*?(?:\S+\s+){3,}[^\]\n]*)\]"
                          r"(?![(\[:])")
 CAPTION = re.compile(r"^(?:\*\*|_)?(?:Supplementary\s+)?(?:Figure|Fig\.|Table|Box)\s+S?\d+", re.IGNORECASE)
@@ -175,7 +176,6 @@ def paragraph_blocks(text: str) -> list[tuple[int, str, Optional[int]]]:
     lists = 0
     in_list: Optional[int] = None
     block_list: Optional[int] = None
-    in_caption = False
 
     def flush() -> None:
         nonlocal block
@@ -190,11 +190,7 @@ def paragraph_blocks(text: str) -> list[tuple[int, str, Optional[int]]]:
             continue
         if REFERENCES_HEADING.match(stripped):
             break
-        if not block and CAPTION.match(stripped):
-            in_caption = True  # a caption's paragraph, to its blank line
-        elif not stripped:
-            in_caption = False
-        skip = (in_code or in_caption or not stripped or HEADING.match(stripped)
+        skip = (in_code or not stripped or HEADING.match(stripped)
                 or stripped.startswith(("|", "![", "<", "\\begin", "\\end", "\\item[")))
         if skip:
             flush()
@@ -337,7 +333,7 @@ def profile_text(text: str, latex: bool, smells: dict[str, dict[str, Any]], koba
                             continue
                         spans.append((m.start(), m.end()))
                         hits.setdefault(sid, []).append(m.group(0).strip())
-        chain = declarative_chain(sents)
+        chain = None if CAPTION.match(para) else declarative_chain(sents)  # a caption lists conditions so by convention
         if chain:
             hits["C16"] = chain
         words = WORD.findall(para)
