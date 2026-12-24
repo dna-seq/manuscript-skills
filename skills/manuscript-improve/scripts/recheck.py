@@ -200,7 +200,9 @@ def folded(text: str) -> str:
     whitespace set aside; the words and their order stay."""
     text = unicodedata.normalize("NFKC", text)
     text = text.translate(str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-",
-                                         "—": "-", "−": "-", " ": " "}))
+                                         "—": "-", "−": "-", " ": " ", "\u2010": "-", "\u2011": "-",
+                                         "\u2012": "-", "\u2015": "-"}))
+    text = re.sub(r"\\(?=[^A-Za-z0-9\s])", "", text)  # a Markdown or LaTeX escape: \_ \% \*
     text = re.sub(r"[*_`]+", "", text)
     return " ".join(text.split())
 

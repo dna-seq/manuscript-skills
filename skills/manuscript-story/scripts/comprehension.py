@@ -53,6 +53,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import unicodedata
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -143,10 +144,19 @@ def _plain(paragraph: str, latex: bool) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# Characters a reader's quote may give another way without changing a word: hyphens, dashes and the minus sign
+# as one; typographic quotes as plain ones. NFKC turns the kinds of space into a plain one.
+FOLDED = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2015": "-",
+                        "\u2212": "-", "“": '"', "”": '"', "’": "'", "‘": "'"})
+
+
 def fold(text: str) -> str:
-    """Whitespace and Markdown emphasis set aside, for matching a reader's quote against the paper."""
+    """Whitespace, Markdown emphasis, escapes, dashes and kinds of space set aside, for matching a reader's quote
+    against the paper."""
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
-    text = re.sub(r"[*_`]+", "", text).replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'")
+    text = unicodedata.normalize("NFKC", text).translate(FOLDED)
+    text = re.sub(r"\\(?=[^A-Za-z0-9\s])", "", text)  # a Markdown or LaTeX escape: \_ \% \*
+    text = re.sub(r"[*_`]+", "", text)
     return re.sub(r"\s+", " ", text).strip().lower()
 
 

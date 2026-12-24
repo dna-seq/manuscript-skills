@@ -303,3 +303,11 @@ def test_a_copy_whose_numbers_differ_from_the_paper_is_refused() -> None:
     assert cp.numbers_changed("ran from 0.42 to 0.61", "ran from -0.42 to 0.61") == ["0.42"]
     assert cp.numbers_changed("a −0.5 change", "a -0.5 change") == []  # a minus sign is the same sign
     assert cp.numbers_changed("in 2026, 12 runs", "In 2026 we made 12 runs.") == []
+
+
+def test_a_quote_that_differs_only_in_dashes_spaces_or_escapes_is_the_paper_s(tmp_path: Path) -> None:
+    """RM19 R22: a minus sign for a hyphen, a non-breaking space or an escape changes no word."""
+    paper = "The effect was −0.42 at 10 kb, in NC\\_000001 — a small one."
+    assert cp.fold("The effect was -0.42 at 10 kb, in NC_000001 - a small one.") == cp.fold(paper)
+    rc = sys.modules.get("recheck") or _load("recheck_r22", ROOT / "skills" / "manuscript-improve" / "scripts" / "recheck.py")
+    assert rc.folded("The effect was -0.42 at 10 kb, in NC_000001 - a small one.") == rc.folded(paper)
