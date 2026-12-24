@@ -135,7 +135,12 @@ manuscript: `uv run --script scripts/sections.py join FILE ... --out PAPER.md` w
 (comments and revision marks included), with a boundary line before each (`<!-- @file sections/02-methods.md -->`);
 configure and run the joined file, keep its boundary lines, and at the end `scripts/sections.py split PAPER.md`
 writes each part back to its own file (`--check` first lists the files that would change). Write no join or merge
-script of your own.
+script of your own. A project whose own script assembles the manuscript (numbering, generated tables, includes
+`join` cannot reproduce) runs on the assembled file: record at the start, with `runs.py issue RUN --skill
+manuscript-improve --kind setup --message ...`, what the assembly does that `join` does not and that the run's edits
+will be in the assembled file only; say it again in the summary, with the change records (`RUN/*/changes/`, each
+edit's before and after) as the list to carry back into the section files, since assembling again would overwrite
+them.
 
 **Brief each stage from the template.** A stage another agent carries out gets [the stage brief](references/stage-brief.md) with its fields filled in: the paths, the resolved settings, the stage's prefix and the paper's facts. Write it with `uv run --script ../manuscript-integrity-check/scripts/runs.py brief RUN --skill SKILL --paper @PAPER-FACTS.md --stage @THIS-STAGE.md --readable TEXT`, which fills every other field from the run and the plugin, writes `RUN/manuscript-improve/briefs/STAGE.md` and refuses a field left open; you write only the paper's facts, the stage's own instructions and what it may read. A stage that runs a panel or a seat of its own (peer review, the story stage, the reference check's skeptic, the prose edit's and the deslop stage's critics) goes in the phases of [panel-phases.md](references/panel-phases.md), one call each, briefed with `--phase N`: start what a phase returns, then brief the next; such a stage finishes only in its last phase, never partial while its seat runs. Never write a stage's rules in your own words; a paraphrase of the contracts is how a run's records stop meeting them. A step of your own that you hand to an agent (the revise step, the assembly, the corrected version, the re-check, the handover) is briefed the same way with `--step revise|assemble|corrected|recheck|handover` in place of `--skill`'s stage: the template's rules and that step's part of this skill, `--stage` adding only what this run needs; never a brief written by hand.
 
