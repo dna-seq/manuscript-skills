@@ -473,7 +473,7 @@ def test_software_and_data_records_are_left_out_of_the_retraction_check():
     assert not scan.retraction_not_covered(paper)
 
 
-def test_a_retried_seats_folder_names_its_seat_without_the_attempt_or_model(tmp_path: Path):
+def test_a_retried_seats_folder_names_its_seat_without_the_attempt_and_keeps_its_model(tmp_path: Path):
     import json
     from typer.testing import CliRunner
     for folder, seat_written in (("skeptic.2", None), ("evidence-statistics@codex.3", "evidence-statistics@codex"),
@@ -487,8 +487,10 @@ def test_a_retried_seats_folder_names_its_seat_without_the_attempt_or_model(tmp_
                                                  "champion.2@codex"])
     assert result.exit_code == 0, result.output
     merged = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))
-    assert [f["seat"] for f in merged["findings"]] == ["skeptic", "evidence-statistics", "champion"]
-    assert [r["seat"] for r in merged["reports"]] == ["skeptic", "evidence-statistics", "champion"]
+    # The model stays, as manuscript-other-models asks (RM19 R1); only a retry's attempt comes off.
+    assert [f["seat"] for f in merged["findings"]] == ["skeptic", "evidence-statistics@codex", "champion@codex"]
+    assert [r["seat"] for r in merged["reports"]] == ["skeptic", "evidence-statistics@codex", "champion@codex"]
+    assert [f["id"] for f in merged["findings"]] == ["SK-1", "SKX-1", "SKX-2"]
     assert workspaces.seat_of("custom:ux-1") == "custom:ux-1"
 
 
