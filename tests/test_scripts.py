@@ -1435,6 +1435,23 @@ def test_watch_a_stub_page_falls_through_to_the_next_route(monkeypatch: pytest.M
     assert failed.html is None and failed.reason.startswith("the plain download got a page too short")
 
 
+def test_watch_fetch_saves_any_page_as_served_and_as_text(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """RM19 R35: the policy-fit stage wrote its own 93-line fetcher for a provider's terms."""
+    from typer.testing import CliRunner
+    monkeypatch.setattr(watch, "fetch_httpx", lambda url: watch.Fetched("httpx", html=_page(), status=200))
+    result = CliRunner().invoke(watch.app, ["fetch", "https://example.org/terms", "--into", str(tmp_path / "terms"),
+                                            "--routes", "httpx"])
+    assert result.exit_code == 0, result.output
+    record = json.loads((tmp_path / "terms" / "fetch.json").read_text(encoding="utf-8"))
+    assert record["result"] == "read" and record["route"] == "httpx" and record["readable"] is True
+    assert (tmp_path / "terms" / "page.html").read_text(encoding="utf-8") == _page()
+    assert (tmp_path / "terms" / "page.md").read_text(encoding="utf-8").strip()
+    monkeypatch.setattr(watch, "fetch_httpx", lambda url: watch.Fetched("httpx", reason="refused", status=403))
+    failed = CliRunner().invoke(watch.app, ["fetch", "https://example.org/x", "--into", str(tmp_path / "x"),
+                                            "--routes", "httpx"])
+    assert failed.exit_code == 1 and json.loads((tmp_path / "x" / "fetch.json").read_text())["result"] == "not read"
+
+
 def _minimal_pdf(lines: list[str]) -> bytes:
     """A one-page PDF with these lines of Helvetica text; offsets in the xref table are computed, not guessed."""
     ops = "BT /F1 10 Tf 40 760 Td 14 TL " + " ".join(f"({l}) Tj T*" for l in lines) + " ET"
