@@ -215,6 +215,34 @@ def test_an_issue_prints_what_raised_a_signal_never_the_run_text_it_quoted(tmp_p
     assert "notes.md:12: the agent noted a busy run" in text
 
 
+def test_an_issue_refuses_the_manuscript_s_own_sentences_in_the_agent_s_words(tmp_path: Path):
+    """RM19 R6 (rest): a defect's `what`, `fix`, `say` or quote may copy the paper's sentence into a public issue."""
+    run = tmp_path / "run"
+    (run / "inputs").mkdir(parents=True)
+    (run / "inputs" / "01-paper.md").write_text(
+        "# Results\n\nIn the treated cohort, the loss of the receptor halved the growth of every graft we measured.\n",
+        encoding="utf-8")
+    (run / "run.json").write_text(json.dumps({"inputs": [{"snapshot": "inputs/01-paper.md"}], "skills": {}}),
+                                  encoding="utf-8")
+    folder = run / "manuscript-retro"
+    folder.mkdir()
+    signals = [{"id": "G1", "kind": "log_line", "where": "notes.md:3", "evidence": "x"}]
+    (folder / "signals.json").write_text(json.dumps({"signals": signals}), encoding="utf-8")
+    leaked = {"id": "R1", "kind": "false-alarm", "cost": "time", "owner": "manuscript-deslop",
+              "what": "It flagged 'the loss of the receptor halved the growth of every graft' as a smell.",
+              "fix": "Count less.", "evidence": [{"signal": "G1", "say": "a Results sentence was flagged"}]}
+    (folder / "retro.yaml").write_text(yaml.safe_dump({"defects": [leaked]}), encoding="utf-8")
+    args = ["issue", str(folder / "retro.yaml"), "--signals", str(folder / "signals.json"),
+            "--out", str(folder / "issue.md"), "--root", str(ROOT)]
+    refused = runner.invoke(retro.app, args)
+    assert refused.exit_code == 1 and "R1 what repeats the manuscript's words" in refused.output
+    assert not (folder / "issue.md").exists()
+    leaked["what"] = "It flagged a Results sentence about a receptor as a smell (one of the receptor's names)."
+    (folder / "retro.yaml").write_text(yaml.safe_dump({"defects": [leaked]}), encoding="utf-8")
+    result = runner.invoke(retro.app, args)
+    assert result.exit_code == 0, result.output
+
+
 def test_scripts_a_claude_code_agent_wrote_through_the_shell_are_counted_with_their_length(tmp_path: Path):
     """RM19 R13: `cat > x.py <<EOF` in a Bash call is a helper script, as a Write is."""
     body = "\n".join(f"print({n})" for n in range(12))

@@ -129,7 +129,7 @@ uv run --script scripts/retro.py issue RUN/manuscript-retro/retro.yaml --signals
     --out RUN/manuscript-retro/issue.md
 ```
 
-It groups the defects by owner, quotes each one's evidence, and carries no machine paths. Show it to the user before
+It groups the defects by owner, quotes each one's evidence, and carries no machine paths. It refuses any of your own words (the summary, a `what`, a `fix`, a `say`, a quote) that repeat eight words in a row of the manuscript the run read (`--run`, by default the folder above the signals'; `--paper` for another file): describe the passage instead. Show it to the user before
 anything is sent: it quotes their run, and sending it is theirs to decide (the plugin's issues are at its
 repository's GitHub page, named in `.claude-plugin/plugin.json`).
 

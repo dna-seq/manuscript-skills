@@ -590,14 +590,79 @@ def public_line(signal: dict) -> str:
     return f"{where}: {said}"
 
 
+PAPER_RUN = 8  # this many words in a row from the manuscript is its sentence, not a description of a defect
+WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)?")
+PAPER_SUFFIXES = (".md", ".markdown", ".tex", ".txt", ".qmd", ".rmd")
+
+
+def _words(text: str) -> list[str]:
+    return [w.lower() for w in WORD.findall(text)]
+
+
+def run_inputs(run: Path) -> list[Path]:
+    """The manuscript files the run read: run.json's `inputs` snapshots (text formats only)."""
+    try:
+        data = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    files = [run / str(i.get("snapshot") or "") for i in data.get("inputs") or [] if isinstance(i, dict)]
+    return [f for f in files if f.is_file() and f.suffix.lower() in PAPER_SUFFIXES]
+
+
+def paper_text_problems(retro: dict, papers: list[Path], run_of: int = PAPER_RUN) -> list[str]:
+    """Each field the issue prints from the agent's own words (the summary, a defect's what and fix, a signal's
+    `say`, a quote) that repeats `run_of` or more words in a row of the manuscript. The issue goes to a public
+    tracker; the paper's sentences may be unpublished. The instruction quote is the plugin's own text, never read."""
+    grams: set[tuple[str, ...]] = set()
+    for p in papers:
+        w = _words(p.read_text(encoding="utf-8", errors="replace"))
+        grams.update(tuple(w[i:i + run_of]) for i in range(len(w) - run_of + 1))
+    if not grams:
+        return []
+
+    def holds(text: str) -> str | None:
+        w = _words(text)
+        for i in range(len(w) - run_of + 1):
+            if tuple(w[i:i + run_of]) in grams:
+                return " ".join(w[i:i + run_of])
+        return None
+
+    fields: list[tuple[str, str]] = [("summary", str(retro.get("summary") or ""))]
+    for n, d in enumerate(retro.get("defects") or [], 1):
+        did = str(d.get("id") or f"defect {n}")
+        fields += [(f"{did} what", str(d.get("what") or "")), (f"{did} fix", str(d.get("fix") or ""))]
+        for e in d.get("evidence") or []:
+            if isinstance(e, dict) and e.get("say"):
+                fields.append((f"{did} say on {e.get('signal')}", str(e["say"])))
+            elif isinstance(e, dict) and e.get("quote"):
+                fields.append((f"{did} quote from {Path(str(e.get('file') or '')).name}", str(e["quote"])))
+    problems = []
+    for name, text in fields:
+        if found := holds(text):
+            problems.append(f"{name} repeats the manuscript's words (\"{found[:60]}…\"): describe the passage "
+                            "(its section, what kind of sentence) instead of quoting it")
+    return problems
+
+
 @app.command()
 def issue(retro: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
           signals: Annotated[Path, typer.Option("--signals", exists=True, dir_okay=False)],
           out: Annotated[Path, typer.Option("--out")],
-          root: Annotated[Path, typer.Option("--root")] = Path(".")) -> None:
-    """The defects as one issue for the plugin's repository, grouped by owner, with no machine paths."""
+          root: Annotated[Path, typer.Option("--root")] = Path("."),
+          run: Annotated[Optional[Path], typer.Option(
+              "--run", exists=True, file_okay=False,
+              help="The run folder, to refuse the manuscript's sentences (default: the folder above the signals' "
+                   "folder when it holds run.json)")] = None,
+          paper: Annotated[Optional[list[Path]], typer.Option(
+              "--paper", exists=True, dir_okay=False, help="A manuscript file to check against; repeat")] = None) -> None:
+    """The defects as one issue for the plugin's repository, grouped by owner, with no machine paths and none of the
+    manuscript's sentences."""
     data, items, ran = _load(retro, signals)
     problems = problems_of(data, items, root)
+    if run is None and (signals.resolve().parent.parent / "run.json").is_file():
+        run = signals.resolve().parent.parent
+    papers = [*(run_inputs(run) if run else []), *(paper or [])]
+    problems += paper_text_problems(data, papers)
     if problems:
         typer.echo("Run `check` first; it finds:\n" + "\n".join(f"- {p}" for p in problems), err=True)
         raise typer.Exit(1)
