@@ -378,14 +378,19 @@ def problems_of(retro: dict, signals: list[dict], root: Path) -> list[str]:
                 if e not in ids:
                     problems.append(f"{where}: cites {e}, which is no signal")
                 cited.add(e)
+            elif isinstance(e, dict) and e.get("signal") and str(e.get("say") or "").strip():
+                if str(e["signal"]) not in ids:
+                    problems.append(f"{where}: cites {e['signal']}, which is no signal")
+                cited.add(str(e["signal"]))
             elif isinstance(e, dict) and e.get("quote") and e.get("file"):
                 f = (root / str(e["file"])) if not Path(str(e["file"])).is_absolute() else Path(str(e["file"]))
                 if not f.is_file():
                     problems.append(f"{where}: {e['file']} does not exist")
-                elif str(e["quote"]) not in f.read_text(encoding="utf-8", errors="replace"):
+                elif " ".join(str(e["quote"]).split()) not in " ".join(
+                        f.read_text(encoding="utf-8", errors="replace").split()):  # notes are wrapped
                     problems.append(f"{where}: the quote is not in {e['file']}: {str(e['quote'])[:80]}")
             else:
-                problems.append(f"{where}: each evidence entry is a signal id or {{quote, file}}")
+                problems.append(f"{where}: each evidence entry is a signal id, {{signal, say}} or {{quote, file}}")
         problems += _instruction_problems(d, where)
     for nd in retro.get("not_defects") or []:
         sid = str(nd.get("signal") if isinstance(nd, dict) else nd)
@@ -436,6 +441,36 @@ def check(retro: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
     raise typer.Exit(1 if problems else 0)
 
 
+# What a signal's own line may say in an issue: these kinds carry only names, counts and times. The others carry the
+# run's text (a dismissed flag's message and reason, a command's output, a run issue's words, a log line), which
+# may hold the paper's sentences or the authors' notes: the issue names only what raised them, unless the defect
+# gives that signal a line of its own ({signal, say}) or quotes it ({quote, file}).
+NAMES_ONLY = {"stage_time", "repeated_check", "retried_workspace", "helper_script"}
+SAYS = {"dismissed": "a flag the stage dismissed", "run_issue": "an issue the run recorded",
+        "tool_error": "a tool call that failed", "busy": "a command refused while the run was busy",
+        "log_line": "a line of the agent's log", "interrupted": "a command that never finished",
+        "failed_command": "a command that failed"}
+
+
+def mask_runs(text: str) -> str:
+    """A run's path, or a project's folder after a masked root, as RUN/... or <path>: no project name stays."""
+    text = re.sub(r"(?:<data>|<path>|~)(?:/[^\s\"'/]+)+/(?=\d{8}T\d{6}Z)", "", text)
+    return re.sub(r"(?:<data>|<path>|~)(?:/[^\s\"'/]+)+", "<path>", text)
+
+
+def public_line(signal: dict) -> str:
+    """A cited signal as an issue may print it: its kind, where it was seen, and for a command the scripts it ran
+    with their exit code; never the text it quoted."""
+    where = mask_runs(str(signal["where"]))
+    if signal["kind"] in NAMES_ONLY:
+        return f"{where}: {mask_runs(str(signal['evidence']))}"
+    said = SAYS.get(signal["kind"], signal["kind"].replace("_", " "))
+    if signal["kind"] in ("failed_command", "interrupted"):
+        scripts = sorted({Path(t).name for t in str(signal["evidence"]).split() if t.endswith((".py", ".sh"))})
+        said += f" ({', '.join(scripts)})" if scripts else ""
+    return f"{where}: {said}"
+
+
 @app.command()
 def issue(retro: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
           signals: Annotated[Path, typer.Option("--signals", exists=True, dir_okay=False)],
@@ -466,7 +501,9 @@ def issue(retro: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
                 lines.append(f"  - The instruction it followed, {ins.get('file')}: \"{str(ins['quote']).strip()}\"")
             for e in d.get("evidence") or []:
                 if isinstance(e, str) and e in by_id:
-                    lines.append(f"  - {by_id[e]['where']}: {by_id[e]['evidence']}")
+                    lines.append(f"  - {public_line(by_id[e])}")
+                elif isinstance(e, dict) and e.get("signal") in by_id:
+                    lines.append(f"  - {mask_runs(by_id[e['signal']]['where'])}: {private(str(e['say']).strip())}")
                 elif isinstance(e, dict):
                     lines.append(f"  - {Path(str(e['file'])).name}: “{private(str(e['quote']))[:240]}”")
         lines.append("")

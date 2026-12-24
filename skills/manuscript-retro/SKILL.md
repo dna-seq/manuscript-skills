@@ -76,6 +76,7 @@ not_defects:
   - {signal: G5, why: "Crossref does not index these conference papers; the dismissal is right and the scan says so."}
 ```
 
+- **The issue never prints a signal's own text.** A cited signal shows only what raised it (its kind, where, and for a command its scripts), since a flag's reason, a command's output or a log line can hold the paper's sentences. To say more about one, give it a line of your own, `{signal: G7, say: "..."}`, or quote a file with `{quote, file}` (whitespace is folded when it is matched).
 - **One defect per cause**, not per signal: three refusals from one lock are one defect citing three signals.
 - **The owner is where the fix goes**: the script whose code is wrong, or the skill whose instructions misled the
   agent. A fault in the host (a tool the host refused, a network that hung) is `not_defects`, said so.

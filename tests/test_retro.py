@@ -186,3 +186,30 @@ def test_private_hides_other_mounts_and_the_account_name(monkeypatch) -> None:
     text = retro.private("cd /scratch/ab1234/run && ls /mnt/lab/paper/run; ssh ab1234@host; /var/folders/x/y/T/z")
     assert "ab1234" not in text and "/scratch/" not in text and "/mnt/lab" not in text and "/var/folders" not in text
     assert retro.private("uses the abc tool") == "uses the abc tool"
+
+
+def test_an_issue_prints_what_raised_a_signal_never_the_run_text_it_quoted(tmp_path: Path):
+    """RM19 R6: a dismissed flag's reason, a command's output and a log line may hold the paper's sentences."""
+    signals = [{"id": "G1", "kind": "dismissed", "where": "manuscript-deslop: style_profile.py",
+                "evidence": "In mice, loss of Foo halved tumour growth — dismissed: the authors' note says so"},
+               {"id": "G2", "kind": "failed_command", "where": "manuscript-prose-edit command 3 (exit 1)",
+                "evidence": "uv run --script <data>/secret-project/skills/guard.py before.md after.md"},
+               {"id": "G3", "kind": "helper_script", "where": "manuscript-figures/work/renumber.py",
+                "evidence": "132 lines in the run folder"},
+               {"id": "G4", "kind": "log_line", "where": "notes.md:12", "evidence": "Foo drives growth in 412 mice"}]
+    (tmp_path / "signals.json").write_text(json.dumps({"run": {"version": "0.99.0"}, "signals": signals}),
+                                           encoding="utf-8")
+    data = {"summary": "A run.", "defects": [
+        {"id": "R1", "kind": "false-alarm", "cost": "time", "owner": "manuscript-deslop", "what": "A false count.",
+         "fix": "Count less.", "evidence": ["G1", "G2", "G3", {"signal": "G4", "say": "the agent noted a busy run"}]}]}
+    (tmp_path / "retro.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    assert retro.problems_of(data, signals, ROOT) == []
+    out = tmp_path / "issue.md"
+    result = runner.invoke(retro.app, ["issue", str(tmp_path / "retro.yaml"), "--signals", str(tmp_path / "signals.json"),
+                                       "--out", str(out), "--root", str(ROOT)])
+    assert result.exit_code == 0, result.output
+    text = out.read_text(encoding="utf-8")
+    assert "Foo" not in text and "secret-project" not in text and "412" not in text
+    assert "manuscript-deslop: style_profile.py: a flag the stage dismissed" in text
+    assert "a command that failed (guard.py)" in text and "132 lines in the run folder" in text
+    assert "notes.md:12: the agent noted a busy run" in text
