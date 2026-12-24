@@ -39,4 +39,33 @@ beside the manuscript). Open:
   manuscript (`manuscript-dashboard/scripts/lagging.py`), not a project setting: a lag belongs to one version's text,
   and a listed passage the text no longer holds expires by itself. Collect names the problems on a listed number for
   the adjudication to dismiss and shows each as a limitation; the referee seats never see it.
-- kron-fm/writer's retro of a 54,000-word improve run on 0.99.0 is announced (654344694).
+- kron-fm/writer's retro came on 2026-12-24 (654491128): 46 defects, filed as RM19.
+
+## RM19 — a long improve run's 46 defects (kron-fm/writer, 0.99.0)
+
+**State:** urgent for the run-blocking and wrong-result ones, unattended for the rest (from 2026-12-24)
+**Owner:** lead
+
+An eleven-hour improve run on a long Markdown paper, with every stage on a delegated agent and the panels on two
+models. Its defects, in order:
+- Runs that stopped: R1, where `workspaces.py merge` names a second model's seat without `@CLI` and renumbers only
+  the ids that collide; R2, where the renderer refuses re-check ids that sit in a merged record's sources; R3, where
+  `validate --final` has no end state when the dashboard was finished partial or blocked.
+- Wrong results: R4, where reader_metrics strips a leading sign from a wrapped line; R5, where guard.py reads Markdown
+  with `\begin{aligned}` as LaTeX; R6, where retro.py `issue` prints the run's text; R7, where collect writes
+  `merge-candidates.json` over the registered file; R8 and R15, where the outside reader's IM findings have no route
+  into the inventory and no adjudication; R9, where `recheck.py numbers` names a candidate by its wording and has no
+  dismiss; R10, where the run's last fixes go unread; R11, where the editing stages skip the numbers and placement
+  comparison; R12, where venue readings are lost between runs; R13, where shell-written scripts are not counted in
+  Claude Code transcripts; R14, a change record that cannot be amended; R17, where `prepare --since` gives the second
+  reader findings never judged; R44, where the dashboard reads the first requested-claims attempt; R45, the card's
+  count and title.
+- False alarms: R24 and R25 (guard numbers by spelling, claim words without grammar), R26 (number_check), R27
+  (style_profile), R28 (scan.py after the references), R29 and R30 (figures.py), R31 (check_availability), R32
+  (workspaces), R33 (the dense-paragraph gate that a split raises), R38 (retro signals).
+- Work by hand: R16 (idle limit for seats), R18 (proposals that overlap, notes, needs), R19 (`runs.py renumber`), R20
+  (`stage_findings.py add-change`, `check`), R21 (apply `--dry-run`, passages by line, `revise.py --check`, the merge
+  file's shape), R22 and R23 (comprehension quotes folded, terms defined earlier), R35 (`policy_watch.py fetch URL`),
+  R36, R37, R41, R43, R46 (instructions: seat stages' phases, a model refusal, begin time, projects assembled by
+  their own script, `handover --dry-run`), R39 and R40 (retro ids, the exit codes of checks that list), R42 (empty
+  stream files).

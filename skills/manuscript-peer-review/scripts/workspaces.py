@@ -1012,11 +1012,12 @@ def merge(
     replace: Annotated[bool, typer.Option("--replace", help="Write over an existing findings.merged.json")] = False,
 ) -> None:
     """The seats' findings.json files as one, WORK/findings.merged.json: each finding and strength with its `seat`,
-    each seat's `report` in `reports`, the seat named without a retry's attempt suffix or a model suffix (the folder
-    skeptic.2 or skeptic@codex is the seat skeptic). Ids are kept as written, except one an earlier seat in the list
-    already used (the same seat on another model writes the same SK-1): it takes its prefix's next free number, keeps
-    `original_id` and `from_workspace`, and that seat's own references to it are rewritten. One without its seat's
-    prefix is listed, to renumber."""
+    each seat's `report` in `reports`. A retry's attempt suffix comes off (the folder skeptic.2 is the seat skeptic);
+    a model suffix stays, as manuscript-other-models asks: skeptic@codex's records name the seat skeptic@codex, and
+    its ids take the CLI's letter (C Claude Code, X Codex, G Gemini; another CLI its first letter), SK-1 becoming
+    SKX-1. An id an earlier seat in the list already used takes its prefix's next free number. Either way the record
+    keeps `original_id` and `from_workspace`, and that seat's own references to it are rewritten. One without its
+    seat's prefix is listed, to renumber."""
     out = work / "findings.merged.json"
     if out.exists() and not replace:
         refuse(f"{out} exists; pass --replace to write over it.")
@@ -1035,20 +1036,24 @@ def merge(
             refuse(f"{path} is not JSON: {json_trouble(path.read_text(encoding='utf-8', errors='replace'), exc)}")
             return
         data = {"findings": data} if isinstance(data, list) else data
-        seat = seat_of(name)
-        moved = free_ids(data, taken, name)
+        seat, model = seat_and_model(name)
+        moved = model_ids(data, model, name) if model else {}
+        renamed = free_ids(data, taken, name)
+        moved = {old: renamed.get(new, new) for old, new in moved.items()} | {
+            old: new for old, new in renamed.items() if old not in moved.values()}
         renumbered += [{"workspace": name, "from": old, "to": new} for old, new in moved.items()]
+        named = (lambda given: f"{seat_of(given)}@{model}") if model else seat_of
         for f in data.get("findings") or []:
-            f["seat"] = seat_of(str(f.get("seat") or seat))
+            f["seat"] = named(str(f.get("seat") or seat))
             if not re.match(r"[A-Z]{2}[A-Z]?-\d+$", str(f.get("id") or "")):
                 unprefixed.append(f"{name}: {f.get('id')}")
             merged["findings"].append(f)
         for st in data.get("strengths") or []:
-            st["seat"] = seat_of(str(st.get("seat") or seat))
+            st["seat"] = named(str(st.get("seat") or seat))
             merged["strengths"].append(st)
         report = data.get("report")
         if report:
-            merged["reports"].append({**report, "seat": seat_of(str(report.get("seat") or seat))})
+            merged["reports"].append({**report, "seat": named(str(report.get("seat") or seat))})
         summary[name] = {"findings": len(data.get("findings") or []), "strengths": len(data.get("strengths") or []),
                          "report": bool(report)}
     if missing:
@@ -1057,6 +1062,54 @@ def merge(
     out.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     typer.echo(json.dumps({"merged": str(out.resolve()), "seats": summary, "ids_without_prefix": unprefixed,
                            "renumbered": renumbered}, indent=2, ensure_ascii=False))
+
+
+CLI_LETTER = {"claude": "C", "codex": "X", "gemini": "G"}
+ATTEMPT = re.compile(r"(?:\.\d+)+$")
+
+
+def seat_and_model(workspace: str) -> tuple[str, str]:
+    """A workspace's seat without its model or attempt, and the model it ran on ('' for the host):
+    skeptic@codex.2 gives ("skeptic", "codex")."""
+    bare = ATTEMPT.sub("", workspace.strip())
+    seat, _, model = bare.partition("@")
+    return seat_of(seat), model.lower()
+
+
+def model_ids(data: dict, model: str, workspace: str) -> dict[str, str]:
+    """Add the CLI's letter to each id of a seat run on another model, in place (SK-1 becomes SKX-1), rewriting the
+    seat's own references; returns old id to new id."""
+    letter = CLI_LETTER.get(model, model[:1].upper())
+    records = [r for key in ("findings", "strengths") for r in data.get(key) or [] if isinstance(r, dict)]
+    moved = {}
+    for r in records:
+        m = re.match(r"([A-Z]{2})-(\d+)$", str(r.get("id") or ""))
+        if m:
+            moved[m.group(0)] = f"{m.group(1)}{letter}-{m.group(2)}"
+    rewrite(data, records, moved, workspace)
+    return moved
+
+
+def rewrite(data: dict, records: list[dict], moved: dict[str, str], workspace: str) -> None:
+    """Rename ids as `moved` says in one seat's records and in every field that names one, its report's included."""
+    def swap(value: Any) -> Any:
+        if isinstance(value, str):
+            return moved.get(value, value)
+        if isinstance(value, list):
+            return [swap(v) for v in value]
+        if isinstance(value, dict):
+            return {k: swap(v) for k, v in value.items()}
+        return value
+    if moved and isinstance(data.get("report"), dict):
+        data["report"] = swap(data["report"])
+    for r in records:
+        old = str(r.get("id") or "")
+        for key, value in list(r.items()):
+            if key != "id":
+                r[key] = swap(value)
+        if old in moved:
+            r.update({"id": moved[old], "from_workspace": workspace})
+            r.setdefault("original_id", old)
 
 
 def free_ids(data: dict, taken: set[str], workspace: str) -> dict[str, str]:
@@ -1076,23 +1129,7 @@ def free_ids(data: dict, taken: set[str], workspace: str) -> dict[str, str]:
             n += 1
         moved[old] = f"{stem}{n}"
         taken.add(moved[old])
-    def swap(value: Any) -> Any:
-        if isinstance(value, str):
-            return moved.get(value, value)
-        if isinstance(value, list):
-            return [swap(v) for v in value]
-        if isinstance(value, dict):
-            return {k: swap(v) for k, v in value.items()}
-        return value
-    if moved and isinstance(data.get("report"), dict):
-        data["report"] = swap(data["report"])
-    for r in records:
-        old = str(r.get("id") or "")
-        for key, value in list(r.items()):
-            if key != "id":
-                r[key] = swap(value)
-        if old in moved:
-            r.update({"id": moved[old], "original_id": old, "from_workspace": workspace})
+    rewrite(data, records, moved, workspace)
     taken.update(str(r.get("id")) for r in records if r.get("id"))
     return moved
 

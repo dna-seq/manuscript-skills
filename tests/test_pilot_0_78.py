@@ -103,32 +103,51 @@ def test_the_seats_findings_merge_into_one_file(tmp_path: Path):
     result = runner.invoke(workspaces.app, ["merge", str(tmp_path), "skeptic", "champion", "evidence-statistics@codex"])
     assert result.exit_code == 0, result.output
     merged = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))
-    assert [f["seat"] for f in merged["findings"]] == ["skeptic", "champion", "evidence-statistics"]
-    assert [r["seat"] for r in merged["reports"]] == ["skeptic", "champion", "evidence-statistics"]
+    assert [f["seat"] for f in merged["findings"]] == ["skeptic", "champion", "evidence-statistics@codex"]
+    assert [r["seat"] for r in merged["reports"]] == ["skeptic", "champion", "evidence-statistics@codex"]
     assert json.loads(result.output)["ids_without_prefix"] == ["evidence-statistics@codex: 7"]
     again = runner.invoke(workspaces.app, ["merge", str(tmp_path), "skeptic"])
     assert again.exit_code != 0  # never written over without --replace
 
 
-def test_the_same_seat_on_another_model_gets_ids_of_its_own(tmp_path: Path):
+def test_the_same_seat_on_another_model_keeps_its_model_and_takes_the_cli_letter(tmp_path: Path):
     findings = [{"id": "SK-1", "concern": "a"}, {"id": "SK-2", "concern": "b", "related": ["SK-1"]}]
-    for seat in ("skeptic", "skeptic@codex"):
+    for seat in ("skeptic", "skeptic@codex", "skeptic@codex.2"):
         folder = tmp_path / "seats" / seat
         folder.mkdir(parents=True)
         (folder / "findings.json").write_text(json.dumps({"findings": findings, "report": {
-            "recommendations": [{"venue": "eLife", "rests_on": ["SK-2"]}]}}), encoding="utf-8")
-    result = runner.invoke(workspaces.app, ["merge", str(tmp_path), "skeptic", "skeptic@codex"])
+            "seat": "skeptic", "recommendations": [{"venue": "eLife", "rests_on": ["SK-2"]}]}}), encoding="utf-8")
+    result = runner.invoke(workspaces.app, ["merge", str(tmp_path), "skeptic", "skeptic@codex", "skeptic@codex.2"])
     assert result.exit_code == 0, result.output
-    merged = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))["findings"]
-    assert [f["id"] for f in merged] == ["SK-1", "SK-2", "SK-3", "SK-4"]
-    assert merged[3]["related"] == ["SK-3"]  # the seat's own reference follows its finding
+    data = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))
+    merged = data["findings"]
+    assert [f["id"] for f in merged] == ["SK-1", "SK-2", "SKX-1", "SKX-2", "SKX-3", "SKX-4"]
+    assert [f["seat"] for f in merged] == ["skeptic"] * 2 + ["skeptic@codex"] * 4
+    assert merged[3]["related"] == ["SKX-1"] and merged[5]["related"] == ["SKX-3"]  # references follow
     assert (merged[2]["original_id"], merged[2]["from_workspace"]) == ("SK-1", "skeptic@codex")
+    assert merged[4]["original_id"] == "SK-1"
     assert "original_id" not in merged[0]
-    reports = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))["reports"]
-    assert [r["recommendations"][0]["rests_on"] for r in reports] == [["SK-2"], ["SK-4"]]
-    assert json.loads(result.output)["renumbered"] == [
-        {"workspace": "skeptic@codex", "from": "SK-1", "to": "SK-3"},
-        {"workspace": "skeptic@codex", "from": "SK-2", "to": "SK-4"}]
+    assert [r["recommendations"][0]["rests_on"] for r in data["reports"]] == [["SK-2"], ["SKX-2"], ["SKX-4"]]
+    assert [r["seat"] for r in data["reports"]] == ["skeptic", "skeptic@codex", "skeptic@codex"]
+    assert json.loads(result.output)["renumbered"][:2] == [
+        {"workspace": "skeptic@codex", "from": "SK-1", "to": "SKX-1"},
+        {"workspace": "skeptic@codex", "from": "SK-2", "to": "SKX-2"}]
+
+
+def test_a_panel_on_two_models_merges_into_six_reports_with_ids_of_their_own(tmp_path: Path):
+    """Three seats on the host and the same three on Codex: the merged file names six reports, none twice."""
+    seats = {"skeptic": "SK", "practitioner": "FP", "evidence-statistics": "EV"}
+    for name, prefix in seats.items():
+        for workspace in (name, f"{name}@codex"):
+            folder = tmp_path / "seats" / workspace
+            folder.mkdir(parents=True)
+            (folder / "findings.json").write_text(json.dumps({"findings": [{"id": f"{prefix}-1", "seat": name}],
+                                                             "report": {"seat": name}}), encoding="utf-8")
+    result = runner.invoke(workspaces.app, ["merge", str(tmp_path), *[w for n in seats for w in (n, f"{n}@codex")]])
+    assert result.exit_code == 0, result.output
+    data = json.loads((tmp_path / "findings.merged.json").read_text(encoding="utf-8"))
+    assert len({r["seat"] for r in data["reports"]}) == 6
+    assert len({f["id"] for f in data["findings"]}) == 6
 
 
 def test_an_empty_data_statement_is_current_when_the_abstract_offers_the_data():

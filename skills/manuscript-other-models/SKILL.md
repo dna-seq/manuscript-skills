@@ -191,7 +191,7 @@ read every seat.
 
 ## Step 6: merge and report
 
-- **Merge as the skill says.** Set `seat` to `SEAT@CLI` on every finding, strength and report from a seat on
+- **Merge as the skill says** (`workspaces.py merge` does all of this from the workspace names). Set `seat` to `SEAT@CLI` on every finding, strength and report from a seat on
   another model, and add the CLI's letter to its ids' prefix (C Claude Code, X Codex, G Gemini: the
   skeptic's `SK-3` on the host, `SKX-3` on Codex), so the copies of a seat cannot collide and the dashboard
   still links them (two or three capitals, a hyphen and a number); update the ids each recommendation rests
