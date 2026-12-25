@@ -696,6 +696,29 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   as neither; readers' quotes match across dashes, spaces and escapes; `exec` records a listing check's exit as
   `listed` (`LISTING_EXIT`, `--listed`); models.py keeps no empty stream file. Tests: `tests/test_rm19.py` and the
   scripts' own test files.
+- **A long improve run's defects, second part (0.102.0, RM19).** The rest of kron-fm/writer's 46 defects. Order of the
+  run: the outside reading, its fixes and the collection come before the first re-check, and `comprehension.py check
+  --findings` writes its `IM` findings where collect reads them; stops the story stage leaves have an owner; the editing
+  stages run the re-check's number and placement comparison on their own edits; panel-phases.md gives phases to the
+  reference skeptic and the prose and deslop critics; a stage begins when its agent starts; a stage a model's safeguards
+  stop runs again on another model. Lists checked whole before anything is written: `runs.py apply --dry-run` (and an
+  edit's passage by `lines`), `stage_findings.py check`, `revise.py --check`, `collect.py`'s `merge_problems` (with
+  `keep_apart`), `runs.py handover --dry-run`. Records: `runs.py amend` corrects a change's reason or question, `runs.py
+  wrote` records a file written outside the run, `models.py --idle` (1800 s) stops a hung seat and starts it once more,
+  and `seat-run.json` says `running` from the start. `runs.py renumber RUN --kind table|figure|equation|section`
+  (manuscript-figures' `numbering.py`) renumbers in one operation, last in the revise step; `runs.py proposals` finds
+  overlapping passages, holds only questions and follows `needs`; `sections.py carry RUN FILE...` takes a run's edits on
+  an assembled manuscript back into the section files; `policy_watch.py fetch` saves any page as served and as text.
+  `venues.py` reads a catalogue saved under another `~/.config*` folder and says so, and an empty rule list with no page
+  behind it fits nothing. False alarms gone: `guard.py` compares numbers by value and reads a claim word with its
+  grammar, and `requested-claims.yaml` takes `reviewed: not a claim change`; `recheck.py numbers` matches candidates by
+  content, with `check --dismiss`; `reader_metrics.py --check` on versions fails only when more words stand in dense
+  Results paragraphs; `style_profile.py`, `figures.py` (another work's items, units in brackets or the caption, a stray
+  cell), `check_availability.py` (derived data, a host's own identifier forms) and `workspaces.py`'s left-out asks.
+  A reader of the passages alone gets the terms the paper defines, and a reader's quote is written in the paper's words.
+  `retro.py`: signal ids that stay put (`dismissed-3f2a1c`), attempts by design, `--items`, `not_classified`, any plugin
+  file as owner, and `issue` refuses eight of the manuscript's words in a row. Tests: `tests/test_rm19.py` and the
+  scripts' own test files.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from
