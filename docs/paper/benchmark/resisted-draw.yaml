@@ -1,0 +1,121 @@
+seed: 20261226
+pairs:
+- useful:
+    doi: 10.12688/f1000research.3720.1
+    title: Cytoplasmic nanojunctions between lysosomes and sarcoplasmic reticulum are required for specific calcium signaling
+    year: 2014
+    cited_by: 51
+    percentile: 0.9575
+    field: Biochemistry, Genetics and Molecular Biology
+    kind: Research Article
+    verdicts:
+    - reject
+    - approve
+    - approve
+  little_used:
+    doi: 10.12688/f1000research.7234.1
+    title: Evaluation of immunologic response of salivary sIg-A in pediatric tuberculosis patients to antigen Ag38-rec of
+      Mycobacterium tuberculosis Indonesian strain
+    year: 2015
+    cited_by: 1
+    percentile: 0
+    field: Medicine
+    kind: Research Article
+    verdicts:
+    - reject
+- useful:
+    doi: 10.12688/f1000research.9611.1
+    title: Revisiting inconsistency in large pharmacogenomic studies
+    year: 2016
+    cited_by: 110
+    percentile: 0.9668
+    field: Pharmacology, Toxicology and Pharmaceutics
+    kind: Research Article
+    verdicts:
+    - approve
+    - approve-with-reservations
+    - reject
+  little_used:
+    doi: 10.12688/f1000research.13609.1
+    title: Effects of umbilical cord- and adipose-derived stem cell secretomes on ALDH1A3 expression and autocrine TGF-β1
+      signaling in human breast cancer stem cells
+    year: 2018
+    cited_by: 7
+    percentile: 0.4048
+    field: Biochemistry, Genetics and Molecular Biology
+    kind: Research Article
+    verdicts:
+    - reject
+    - approve-with-reservations
+- useful:
+    doi: 10.12688/f1000research.12417.1
+    title: 'Gender differences in the prevalence of nonalcoholic fatty liver disease in the Northeast of Thailand: A population-based
+      cross-sectional study'
+    year: 2017
+    cited_by: 95
+    percentile: 0.9045
+    field: Medicine
+    kind: Research Article
+    verdicts:
+    - approve
+    - approve
+    - reject
+  little_used:
+    doi: 10.12688/f1000research.15514.1
+    title: 'Characteristics and management of ventricular shunt infections in children, 2000-2015: a single centre retrospective
+      chart review'
+    year: 2018
+    cited_by: 0
+    percentile: 0
+    field: Medicine
+    kind: Research Article
+    verdicts:
+    - reject
+- useful:
+    doi: 10.12688/f1000research.27097.1
+    title: 'Impact evaluation of national nutrition policies to address obesity through implementation of sin taxes in Gulf
+      Cooperation Council countries: Bahrain, Saudi Arabia, Oman, United Arab Emirates, Kuwait and Qatar'
+    year: 2020
+    cited_by: 40
+    percentile: 0.9525
+    field: Medicine
+    kind: Research Article
+    verdicts:
+    - reject
+    - approve
+  little_used:
+    doi: 10.12688/f1000research.21884.1
+    title: 'The National Heart, Lung, and Blood Institute data: analyzing published articles that used BioLINCC open access
+      data'
+    year: 2020
+    cited_by: 3
+    percentile: 0.4926
+    field: Computer Science
+    kind: Research Article
+    verdicts:
+    - reject
+    - reject
+    - approve-with-reservations
+- useful:
+    doi: 10.12688/f1000research.10531.1
+    title: 'Blockchain protocols in clinical trials: Transparency and traceability of consent'
+    year: 2017
+    cited_by: 242
+    percentile: 0.9954
+    field: Computer Science
+    kind: Method Article
+    verdicts:
+    - reject
+    - approve
+  little_used:
+    doi: 10.12688/f1000research.22823.1
+    title: 'PRESa2i: incremental decision trees for prediction of Adenosine to Inosine RNA editing sites'
+    year: 2020
+    cited_by: 9
+    percentile: 0.3937
+    field: Biochemistry, Genetics and Molecular Biology
+    kind: Method Article
+    verdicts:
+    - approve-with-reservations
+    - reject
+    - reject

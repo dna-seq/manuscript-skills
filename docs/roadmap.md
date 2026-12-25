@@ -30,7 +30,8 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   has a revised version at eLife (checked 2026-12-25), so this needs new papers: A7 (mitochondrial DNA variants and
   telomere length) and A8 (gene expression programs in long-lived mutants) have one. Asked of Anton 2026-12-25; no run starts without his yes.
 - More retracted papers, with reasons in images, data or an analysis the text does not show.
-- Papers referees resisted that proved useful; choosing them and the usefulness measure comes first.
+- Papers referees resisted that proved useful: the measure is fixed and five pairs are drawn
+  (`docs/paper/benchmark/resisted.md`). Left: ten runs, for which Anton is asked first.
 - The same runs on papers whose outcome the model surely knows.
 - Use by authors outside the maintainers. It depends on others, so the ETA does not wait for it: with none by then, the
   paper states it as a limitation.

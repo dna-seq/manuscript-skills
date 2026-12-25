@@ -178,10 +178,14 @@ papers, one judge who was not blind, and runs on three different models. [Analys
 
 On papers referees resisted that later proved useful, we cannot yet say whether the run repeats the referees'
 rejection. The question matters because a reviewer that only finds faults would turn away good work as readily as
-bad. The candidates we collected all needed decades to prove useful, so every one is surely known to the model, and none
-meets the rule that the outcome postdate its training. Among them is a paper on insulin antibodies rejected before its
+bad. The famous cases needed decades to prove useful, so the model surely knows every one, and their reports are not
+public. Among them is a paper on insulin antibodies rejected before its
 authors' work won a Nobel Prize (Berson et al., 1956, https://doi.org/10.1172/jci103262; Yalow, Nobel Lecture, 1977,
-https://www.nobelprize.org/uploads/2018/06/yalow-lecture.pdf). No such paper has been run. [Analysis needed: a set of papers with harsh public reports that later became widely used, with a usefulness measure fixed in advance, run blind and scored for whether the run recommends rejection]
+https://www.nobelprize.org/uploads/2018/06/yalow-lecture.pdf). We therefore fixed a rule
+before searching F1000Research, which prints every version with its referees' verdicts: a paper whose first version a
+referee did not approve, and which is now among the most cited of its field, type and year. Five such papers were drawn by
+a fixed seed, each paired with a paper rejected in the same way and little cited since (`benchmark/resisted.md`). These
+papers also predate the model's training, so what it knew of each has to be recorded. No such paper has been run. [Analysis needed: the plugin run blind on the five pairs, scored for whether it recommends rejecting the useful papers as often as the others]
 
 ### What the models knew of the papers
 

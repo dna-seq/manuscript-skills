@@ -1,0 +1,441 @@
+searched: '2026-12-26'
+groups:
+  useful:
+    asked: 382
+    unread:
+      HTTP 404: 17
+    right_kind: 191
+    with_verdicts: 187
+    rejected: 8
+    papers:
+    - doi: 10.12688/f1000research.10531.1
+      title: 'Blockchain protocols in clinical trials: Transparency and traceability of consent'
+      year: 2017
+      cited_by: 242
+      percentile: 0.9954
+      field: Computer Science
+      kind: Method Article
+      verdicts:
+      - reject
+      - approve
+    - doi: 10.12688/f1000research.12417.1
+      title: 'Gender differences in the prevalence of nonalcoholic fatty liver disease in the Northeast of Thailand: A population-based
+        cross-sectional study'
+      year: 2017
+      cited_by: 95
+      percentile: 0.9045
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - approve
+      - approve
+      - reject
+    - doi: 10.12688/f1000research.12448.1
+      title: Evaluation of Trichoderma spp., Pseudomonas fluorescence and Bacillus subtilis for biological control of Ralstonia
+        wilt of tomato
+      year: 2017
+      cited_by: 86
+      percentile: 0.9211
+      field: Agricultural and Biological Sciences
+      kind: Research Article
+      verdicts:
+      - approve
+      - reject
+    - doi: 10.12688/f1000research.27097.1
+      title: 'Impact evaluation of national nutrition policies to address obesity through implementation of sin taxes in Gulf
+        Cooperation Council countries: Bahrain, Saudi Arabia, Oman, United Arab Emirates, Kuwait and Qatar'
+      year: 2020
+      cited_by: 40
+      percentile: 0.9525
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve
+    - doi: 10.12688/f1000research.3720.1
+      title: Cytoplasmic nanojunctions between lysosomes and sarcoplasmic reticulum are required for specific calcium signaling
+      year: 2014
+      cited_by: 51
+      percentile: 0.9575
+      field: Biochemistry, Genetics and Molecular Biology
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve
+      - approve
+    - doi: 10.12688/f1000research.52652.1
+      title: 'Prevalence of urinary tract infections and antibiogram of uropathogens isolated from children under five attending
+        Bagamoyo District Hospital in Tanzania: A cross-sectional study'
+      year: 2021
+      cited_by: 25
+      percentile: 0.9296
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+    - doi: 10.12688/f1000research.9227.1
+      title: NG-Tax, a highly accurate and validated pipeline for analysis of 16S rRNA amplicons from complex biomes
+      year: 2016
+      cited_by: 248
+      percentile: 0.9818
+      field: Biochemistry, Genetics and Molecular Biology
+      kind: Research Article
+      verdicts:
+      - approve-with-reservations
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.9611.1
+      title: Revisiting inconsistency in large pharmacogenomic studies
+      year: 2016
+      cited_by: 110
+      percentile: 0.9668
+      field: Pharmacology, Toxicology and Pharmaceutics
+      kind: Research Article
+      verdicts:
+      - approve
+      - approve-with-reservations
+      - reject
+  little_used:
+    asked: 213
+    unread:
+      HTTP 404: 7
+    right_kind: 100
+    with_verdicts: 96
+    rejected: 31
+    papers:
+    - doi: 10.12688/f1000research.10723.1
+      title: Prenatal brain MRI samples for development of automatic segmentation, target- recognition and machine-learning
+        algorithms to detect anatomical structures
+      year: 2017
+      cited_by: 1
+      percentile: 0.3949
+      field: Computer Science
+      kind: Data Note
+      verdicts:
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.13609.1
+      title: Effects of umbilical cord- and adipose-derived stem cell secretomes on ALDH1A3 expression and autocrine TGF-β1
+        signaling in human breast cancer stem cells
+      year: 2018
+      cited_by: 7
+      percentile: 0.4048
+      field: Biochemistry, Genetics and Molecular Biology
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.15166.1
+      title: The inhibition of checkpoint activation by telomeres does not involve exclusion of dimethylation of histone H4
+        lysine 20 (H4K20me2)
+      year: 2018
+      cited_by: 3
+      percentile: 0.3203
+      field: Biochemistry, Genetics and Molecular Biology
+      kind: Research Note
+      verdicts:
+      - approve
+      - reject
+    - doi: 10.12688/f1000research.15514.1
+      title: 'Characteristics and management of ventricular shunt infections in children, 2000-2015: a single centre retrospective
+        chart review'
+      year: 2018
+      cited_by: 0
+      percentile: 0
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+    - doi: 10.12688/f1000research.16337.1
+      title: 'Apoptosis inducing effects of chlorhexidine and essential oil mouthwashes on BHK-21 fibroblast cell line: An
+        in vitro study'
+      year: 2018
+      cited_by: 3
+      percentile: 0
+      field: Dentistry
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve
+    - doi: 10.12688/f1000research.16453.1
+      title: 'DataViz: visualization of high-dimensional data in virtual reality'
+      year: 2018
+      cited_by: 1
+      percentile: 0
+      field: Computer Science
+      kind: Software Tool Article
+      verdicts:
+      - reject
+    - doi: 10.12688/f1000research.17693.1
+      title: Massive open online courses on biomedical informatics
+      year: 2019
+      cited_by: 0
+      percentile: 0
+      field: Computer Science
+      kind: Research Note
+      verdicts:
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.18435.1
+      title: 'Interaction of N-3-oxododecanoyl homoserine lactone with transcriptional regulator LasR of Pseudomonas aeruginosa:
+        Insights from molecular docking and dynamics simulations'
+      year: 2019
+      cited_by: 8
+      percentile: 0.4305
+      field: Biochemistry, Genetics and Molecular Biology
+      kind: Research Article
+      verdicts:
+      - approve-with-reservations
+      - approve
+      - reject
+    - doi: 10.12688/f1000research.18705.1
+      title: Analysis of correlation-based biomolecular networks from different omics data by fitting stochastic block models
+      year: 2019
+      cited_by: 4
+      percentile: 0.2531
+      field: Biochemistry, Genetics and Molecular Biology
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve-with-reservations
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.21884.1
+      title: 'The National Heart, Lung, and Blood Institute data: analyzing published articles that used BioLINCC open access
+        data'
+      year: 2020
+      cited_by: 3
+      percentile: 0.4926
+      field: Computer Science
+      kind: Research Article
+      verdicts:
+      - reject
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.22823.1
+      title: 'PRESa2i: incremental decision trees for prediction of Adenosine to Inosine RNA editing sites'
+      year: 2020
+      cited_by: 9
+      percentile: 0.3937
+      field: Biochemistry, Genetics and Molecular Biology
+      kind: Method Article
+      verdicts:
+      - approve-with-reservations
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.24485.1
+      title: 'Preserving the endothelial glycocalyx in patients undergoing cardiopulmonary bypass: a prospective randomised
+        interventional pilot study of lidocaine and doxycycline (LiDEG trial)'
+      year: 2020
+      cited_by: 0
+      percentile: 0
+      field: Medicine
+      kind: Study Protocol
+      verdicts:
+      - approve-with-reservations
+      - approve-with-reservations
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.26571.1
+      title: 'Clinical trial of a rehabilitation device based on electrical stimulation for patients with obstructive sleep
+        apnoea (OSA): a study protocol'
+      year: 2021
+      cited_by: 1
+      percentile: 0.2999
+      field: Medicine
+      kind: Study Protocol
+      verdicts:
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.27729.1
+      title: 'The experience of adherence among hemodialysis patients undergoing therapeutic regimen: a qualitative study'
+      year: 2020
+      cited_by: 4
+      percentile: 0.3947
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - approve
+      - reject
+    - doi: 10.12688/f1000research.27766.1
+      title: 'Clustering of childhood cancer in Colombia: a nationwide study'
+      year: 2021
+      cited_by: 4
+      percentile: 0.3834
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve-with-reservations
+      - approve-with-reservations
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.50813.1
+      title: 'Salivary biomarkers associated with the progression of disease in people living with HIV: A scoping review protocol'
+      year: 2021
+      cited_by: 2
+      percentile: 0.3747
+      field: Dentistry
+      kind: Study Protocol
+      verdicts:
+      - approve-with-reservations
+      - reject
+      - approve
+    - doi: 10.12688/f1000research.52210.1
+      title: 'Uropathogens and their antimicrobial susceptibility pattern: A retrospective study in a district level hospital
+        in Western Nepal'
+      year: 2021
+      cited_by: 0
+      percentile: 0
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve-with-reservations
+      - approve-with-reservations
+      - reject
+    - doi: 10.12688/f1000research.52374.1
+      title: Factors Predicting Hospital Readmission among Thais with Post Myocardial Infarction
+      year: 2021
+      cited_by: 1
+      percentile: 0.3487
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.53683.1
+      title: Killer immunoglobulin-like receptor (KIR) genes are associated with the risk of episodes of high-level and detectable
+        viremia among HIV controllers
+      year: 2021
+      cited_by: 1
+      percentile: 0.2279
+      field: Immunology and Microbiology
+      kind: Research Article
+      verdicts:
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.53822.1
+      title: A Randomized Control Trial to Test Effect of Cash Incentives and Training on Active Casefinding for Tuberculosis
+        among Community Health Workers in Nigeria
+      year: 2021
+      cited_by: 2
+      percentile: 0
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.55470.1
+      title: Green Tea and Decaffeinated Light Roasted Green Coffee Extract Combination Improved Cardiac Insulin Resistance
+        through Free Fatty Acids and Adiponectin/FAS Pathway Amelioration in Metabolic Syndrome Rat Model
+      year: 2021
+      cited_by: 4
+      percentile: 0.4601
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.58446.1
+      title: One Ringgit and five Ringgit Malaysian banknotes reader using backlight mechanism and image processing techniques
+      year: 2021
+      cited_by: 1
+      percentile: 0
+      field: Computer Science
+      kind: Research Article
+      verdicts:
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.7234.1
+      title: Evaluation of immunologic response of salivary sIg-A in pediatric tuberculosis patients to antigen Ag38-rec of
+        Mycobacterium tuberculosis Indonesian strain
+      year: 2015
+      cited_by: 1
+      percentile: 0
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+    - doi: 10.12688/f1000research.72843.1
+      title: An empirical study on Resource Description Framework reification for trustworthiness in knowledge graphs
+      year: 2021
+      cited_by: 7
+      percentile: 0.4285
+      field: Computer Science
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve
+    - doi: 10.12688/f1000research.72896.1
+      title: Prediction of the Effects of Synonymous Variants on SARS-CoV-2 Genome
+      year: 2021
+      cited_by: 5
+      percentile: 0.4914
+      field: Medicine
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve-with-reservations
+      - reject
+    - doi: 10.12688/f1000research.72900.1
+      title: 'Immersive virtual classroom as an education tool for color barrier-free presentations: a pilot study'
+      year: 2021
+      cited_by: 2
+      percentile: 0.3465
+      field: Computer Science
+      kind: Method Article
+      verdicts:
+      - reject
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.72970.1
+      title: Motion and Geometric Feature Analysis for Real-time Automatic Micro-expression Recognition Systems
+      year: 2021
+      cited_by: 1
+      percentile: 0
+      field: Computer Science
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.73018.1
+      title: 'AQUA: an Advanced QUery Architecture for the SPARC Portal'
+      year: 2021
+      cited_by: 1
+      percentile: 0.4247
+      field: Computer Science
+      kind: Software Tool Article
+      verdicts:
+      - approve-with-reservations
+      - reject
+    - doi: 10.12688/f1000research.73255.1
+      title: 'Evaluation of electrocardiogram: numerical vs. image data for emotion recognition system'
+      year: 2021
+      cited_by: 8
+      percentile: 0.4787
+      field: Computer Science
+      kind: Research Article
+      verdicts:
+      - approve-with-reservations
+      - reject
+      - approve-with-reservations
+    - doi: 10.12688/f1000research.73480.1
+      title: Reducing the Complexity of Casual Representation in Bayesian Belief Network
+      year: 2021
+      cited_by: 0
+      percentile: 0
+      field: Computer Science
+      kind: Research Article
+      verdicts:
+      - reject
+      - reject
+    - doi: 10.12688/f1000research.73581.1
+      title: Performance Analysis of Simulated Annealing and Genetic Algorithm on Systems of Linear Equations
+      year: 2021
+      cited_by: 3
+      percentile: 0
+      field: Computer Science
+      kind: Research Article
+      verdicts:
+      - reject
+      - approve
