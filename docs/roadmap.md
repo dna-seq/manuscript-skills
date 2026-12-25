@@ -6,7 +6,7 @@ heading `## RM<n> — <title>` with its state and its owner under it, which the 
 
 ## RM8 — the benchmark runs for the paper
 
-**State:** building (D8, 2026-12-10)
+**State:** building (D8, 2026-12-10; ETA 2027-01-10)
 **Owner:** lead
 
 The paper's story is S5 (Anton, desk #157): the plugin, with a benchmark as its evaluation. Claims 7 to 10 of
@@ -20,9 +20,22 @@ Fable 5.2 (D12): A1's benchmark run waits for A4 to finish, then runs fresh on F
 from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four runs), A4, A5, B1; B2 holds only its
 notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fable (both 2 of 2); B21 and B23 ran in Codex.
 
+The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each marked `[Analysis needed: ...]` there:
+- The time and tokens of one full run and of each single skill, read from the run records where they hold them (next:
+  it needs no new run).
+- A second judge, blind to which run wrote which finding, on the same referee points.
+- More open-review papers, and whether a revised version answers what the run raised.
+- More retracted papers, with reasons in images, data or an analysis the text does not show.
+- Papers referees resisted that proved useful; choosing them and the usefulness measure comes first.
+- The same runs on papers whose outcome the model surely knows.
+- Use by authors outside the maintainers. It depends on others, so the ETA does not wait for it: with none by then, the
+  paper states it as a limitation.
+
+The ETA is an estimate, to be moved when the first of the new runs gives a rate.
+
 ## RM18 — the writers' retrospectives
 
-**State:** unattended (collecting until 2026-12-27; each defect built as it comes)
+**State:** unattended (collecting until 2026-12-27; each defect built as it comes; ETA 2026-12-28)
 **Owner:** lead
 
 Anton, 2026-12-23: ask the seats that run the plugin as a skill for a retrospective and recommendations. Asked in
