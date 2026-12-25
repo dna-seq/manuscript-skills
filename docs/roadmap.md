@@ -26,7 +26,9 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   second round against the first.
 - A blind judge of another model family, or a person, on the same referee points. A blind Claude judge is done and
   stricter than the first (`docs/paper/benchmark/second-judge.md`); Codex had no credits on 2026-12-25.
-- More open-review papers, and whether a revised version answers what the run raised.
+- More open-review papers, and whether a revised version answers what the run raised. None of the four papers run so far
+  has a revised version at eLife (checked 2026-12-25), so this needs new papers: A7 (mitochondrial DNA variants and
+  telomere length) and A8 (gene expression programs in long-lived mutants) have one. Asked of Anton 2026-12-25; no run starts without his yes.
 - More retracted papers, with reasons in images, data or an analysis the text does not show.
 - Papers referees resisted that proved useful; choosing them and the usefulness measure comes first.
 - The same runs on papers whose outcome the model surely knows.
