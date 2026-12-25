@@ -42,6 +42,8 @@ stories:
     where: another paper
   - finding: F71
     where: another paper
+  - finding: F72
+    where: another paper
   - finding: F1
     where: supplement
   - finding: F2
@@ -242,6 +244,8 @@ stories:
     where: another paper
   - finding: F71
     where: another paper
+  - finding: F72
+    where: another paper
   - finding: F3
     where: supplement
   - finding: F5
@@ -420,6 +424,7 @@ stories:
   - F69
   - F70
   - F71
+  - F72
   left_out:
   - finding: F1
     where: supplement
@@ -640,6 +645,7 @@ stories:
   - F69
   - F70
   - F71
+  - F72
   left_out:
   - finding: F3
     where: supplement

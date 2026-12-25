@@ -24,7 +24,8 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
 - Cost: the time of a whole run and of the benchmark reviews, and what their sessions cost, are measured
   (`docs/paper/benchmark/cost.md`). Left: the leading agent's own tokens, each skill alone on one fixed paper, and a
   second round against the first.
-- A second judge, blind to which run wrote which finding, on the same referee points.
+- A blind judge of another model family, or a person, on the same referee points. A blind Claude judge is done and
+  stricter than the first (`docs/paper/benchmark/second-judge.md`); Codex had no credits on 2026-12-25.
 - More open-review papers, and whether a revised version answers what the run raised.
 - More retracted papers, with reasons in images, data or an analysis the text does not show.
 - Papers referees resisted that proved useful; choosing them and the usefulness measure comes first.

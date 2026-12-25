@@ -1,0 +1,33 @@
+A1/A:
+  run: A1-fable
+  findings: 48
+A1/B:
+  run: A1
+  findings: 43
+A3/A:
+  run: A3-088
+  findings: 65
+A3/B:
+  run: A3-086
+  findings: 93
+A3/C:
+  run: A3-codex
+  findings: 35
+A3/D:
+  run: A3
+  findings: 46
+A3/E:
+  run: A3-codex-4
+  findings: 47
+A4/A:
+  run: A4-086
+  findings: 60
+A4/B:
+  run: A4
+  findings: 48
+A4/C:
+  run: A4-088
+  findings: 75
+A5/A:
+  run: A5
+  findings: 57

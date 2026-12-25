@@ -1,0 +1,77 @@
+A:
+  R1.1:
+    verdict: 'partly'
+    findings: [30, 39]
+    reason: 'The report asks for a second siRNA or rescue and notes that the only demonstration is one gene, but it never raises the lack of in vivo work or asks for a second gene to show the approach generalises.'
+  R1.2:
+    verdict: 'full'
+    findings: [6, 33]
+    reason: 'Both findings challenge the AUC of 1.0 from macrophages of very few tumours, ask for n and a confidence interval, and call it exploratory.'
+  R1.3:
+    verdict: 'full'
+    findings: [3, 34]
+    reason: 'The findings raise small cohorts, p-values without effect sizes or intervals, and no correction for the genes, cohorts and phenotypes tested.'
+  R1.4:
+    verdict: 'full'
+    findings: [16, 41]
+    reason: 'The findings say the C6-ceramide result is a correlation with sensitivities predicted by an unnamed cell-line model and should not single it out as a candidate.'
+  R1.5:
+    verdict: 'full'
+    findings: [14, 37]
+    reason: 'The findings say the LLM layer has no evaluation, error rate or user study and that "fundamentally transforms the user experience" has no evidence.'
+  R2.1:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks how omics layers, pages and modules relate; finding 47 mentions module counts only in its summary and deals with cohort names.'
+  R2.2:
+    verdict: 'full'
+    findings: [24, 27]
+    reason: 'Finding 24 asks for a versioning and maintenance plan with a version number for the release described, and finding 27 asks for a tagged, archived release.'
+  R2.3:
+    verdict: 'full'
+    findings: [19, 46]
+    reason: 'The findings ask for the API address, endpoint list, input and output schema, what each endpoint returns and an example call.'
+  R2.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks whether the full processed matrices used by the platform can be downloaded; the data findings concern repository accessions for the in-house cohorts.'
+  R2.5:
+    verdict: 'full'
+    findings: [3, 34]
+    reason: 'Finding 3 asks for each clinical comparison to state whether the p-value is adjusted, and finding 34 asks for adjusted p-values in a table.'
+  R2.6:
+    verdict: 'full'
+    findings: [5, 6, 32, 33]
+    reason: 'The findings ask for n per group in both ROC analyses and an interval for the AUC of 1.0, and say the results do not show prediction of resistance and should be called exploratory.'
+  R2.7:
+    verdict: 'full'
+    findings: [8, 28]
+    reason: 'Both findings say MCM7 is a replication gene expressed in cycling cells and that the case study should be narrowed to MCM7 tracking proliferation.'
+  R2.8:
+    verdict: 'full'
+    findings: [16, 41]
+    reason: 'Finding 16 says the response measure and its sign are not given and asks whether a lower value means more sensitive, and finding 41 repeats the sign convention.'
+  R2.9:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks for the marker genes behind the cell-type labels; the single-cell findings concern patient-level tests, processing parameters and doublets.'
+  R2.10:
+    verdict: 'full'
+    findings: [10, 11, 39]
+    reason: 'The findings ask for siRNA sequences, biological replicates, the statistical tests, how wound widths were normalised and which time points were quantified.'
+  R2.11:
+    verdict: 'full'
+    findings: [9, 38]
+    reason: 'Both findings say slower wound closure may reflect reduced proliferation and ask for a proliferation block or the wording "reduced wound closure".'
+  R2.12:
+    verdict: 'full'
+    findings: [14, 20, 37, 51, 55]
+    reason: 'The findings ask for the "transforms" and "lowers the barrier" claims to be narrowed to a description of what the assistant does.'
+  R3.1:
+    verdict: 'partly'
+    findings: [12, 49]
+    reason: 'The findings ask for repository deposit of the raw and processed in-house data only, not of the harmonised matrices for the whole resource independently of the web site.'
+  R3.2:
+    verdict: 'partly'
+    findings: [14, 37]
+    reason: 'The findings ask for the model, prompt and what it is given as input, but not which tools it has or whether it can run code or trigger modules.'

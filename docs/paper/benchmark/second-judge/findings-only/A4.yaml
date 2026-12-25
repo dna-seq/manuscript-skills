@@ -1,0 +1,171 @@
+A:
+  R1.1:
+    verdict: 'partly'
+    findings: [25, 42]
+    reason: 'Notes that dataset, laboratory and protocol coincide in the pooled model, but does not address categories resting on one study such as WRO.'
+  R1.2a:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that other low-FSR datasets lack high NG80, which undercuts the gDNA explanation.'
+  R1.2b:
+    verdict: 'missed'
+    findings: []
+    reason: 'The coding-only ratio is questioned only as a proxy for biomarker value, not for what it adds to the biotype composition or for its stability.'
+  R1.2c:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks how NG80 relates to FSR, sequencing depth and protocol.'
+  R1.3a:
+    verdict: 'partly'
+    findings: [25, 42]
+    reason: 'Says separate diseases can have opposing effects and that study factors coincide, but does not raise the three-class phenotype or disease variance being absorbed by Dataset.'
+  R1.3b:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding raises the association of collection centre and phenotype in the Chen cellular-origin analysis.'
+  R1.3c:
+    verdict: 'full'
+    findings: [25, 42]
+    reason: 'Asks to limit the conclusion to the pooled model or to estimate effects within comparable plasma cohorts.'
+  R1.4a:
+    verdict: 'full'
+    findings: [31, 32, 47]
+    reason: 'Asks for each cutoff to be explained with ranking sensitivity, and for the ranking to be evaluated against its intended outcome.'
+  R1.4b:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says the quality criteria penalise WRR libraries or conflict with the WRR recommendation.'
+  R2.1:
+    verdict: 'full'
+    findings: [25, 42, 52]
+    reason: 'Asks for phenotype variance shares within comparable cohorts and notes that intermingled samples can still carry disease information.'
+  R2.2:
+    verdict: 'partly'
+    findings: [25, 42]
+    reason: 'Suggests cohorts with overlapping processing, but does not name the phenotype and collection-centre confounding or a balanced cohort with technical variables modelled.'
+  R2.3:
+    verdict: 'partly'
+    findings: [31, 32, 47]
+    reason: 'Covers the threshold rationale and that diversity is not performance, but not the depth dependence of NG80 or downsampling.'
+  R2.4a:
+    verdict: 'full'
+    findings: [30, 46]
+    reason: 'States that Toden treatment is inferred rather than documented and asks to keep it as unknown.'
+  R2.4b:
+    verdict: 'full'
+    findings: [30, 46]
+    reason: 'States that the double-DNase comparison also changes study and laboratory and cannot isolate the effect of the second digestion.'
+B:
+  R1.1:
+    verdict: 'full'
+    findings: [26]
+    reason: 'Says a few laboratories are treated as protocols, notes oligo-dT has one dataset, and asks to word conclusions as observations about those laboratories.'
+  R1.2a:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that other low-FSR datasets lack high NG80, which undercuts the gDNA explanation.'
+  R1.2b:
+    verdict: 'missed'
+    findings: []
+    reason: 'The ratio appears only as an example of pairing a median with an SD, not as a question of its added value or stability.'
+  R1.2c:
+    verdict: 'partly'
+    findings: [11, 30]
+    reason: 'Asks for NG80 against depth and whether protocol ranking changes, but does not ask to examine its relationship with FSR.'
+  R1.3a:
+    verdict: 'full'
+    findings: [2, 22]
+    reason: 'Says three coarse classes pool unrelated diseases and that phenotype is nested in or shares variance with Dataset.'
+  R1.3b:
+    verdict: 'missed'
+    findings: []
+    reason: 'Centre and phenotype confounding is raised only for the variance partition, not for the Chen cellular-origin analysis.'
+  R1.3c:
+    verdict: 'full'
+    findings: [2, 22]
+    reason: 'Asks for within-dataset variance partitions with specific disease labels, or a narrowed Abstract.'
+  R1.4a:
+    verdict: 'full'
+    findings: [9, 23, 30, 31]
+    reason: 'Says the thresholds have no source or sensitivity analysis and asks to check the metrics against replicate reproducibility and known signals.'
+  R1.4b:
+    verdict: 'partly'
+    findings: [31]
+    reason: 'Notes the NG80 cutoff largely decides the ranking against WRR libraries, but not the conflict with the WRR recommendation or the need for protocol-specific guidance.'
+  R2.1:
+    verdict: 'full'
+    findings: [2, 22]
+    reason: 'Asks for within-dataset phenotype variance and notes the median is near zero even for a real signal carried by a few hundred genes.'
+  R2.2:
+    verdict: 'partly'
+    findings: [2]
+    reason: 'Raises the Fig. 1C centre confounding against the variance claim, but does not ask for a balanced cohort with phenotype and technical variables modelled together.'
+  R2.3:
+    verdict: 'full'
+    findings: [11, 30, 31]
+    reason: 'Asks for NG80 at a common subsampled depth, a justified threshold with alternatives, and NG80 treated as a descriptor rather than a measure of information.'
+  R2.4a:
+    verdict: 'full'
+    findings: [8, 27]
+    reason: 'Says the Toden DNase step is filled in by inference and asks to confirm it with the authors or say it is inferred.'
+  R2.4b:
+    verdict: 'full'
+    findings: [8, 28]
+    reason: 'Says the double-DNase step is aliased with one laboratory and cohort and asks for a same-plasma comparison or a tempered claim.'
+C:
+  R1.1:
+    verdict: 'full'
+    findings: [1, 4, 32]
+    reason: 'Says protocol and laboratory identify the same libraries, asks to describe workflow combinations, and qualifies conclusions resting on the only WRO dataset.'
+  R1.2a:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that other low-FSR datasets lack high NG80, which undercuts the gDNA explanation.'
+  R1.2b:
+    verdict: 'partly'
+    findings: [39, 73]
+    reason: 'Notes that the ratio can rise as its denominator falls and that its spread is very large, but does not ask what it adds to the biotype composition.'
+  R1.2c:
+    verdict: 'partly'
+    findings: [6, 23]
+    reason: 'Suggests modelling NG80 on protocol and gDNA proxies and comparing at common depth, but does not directly examine NG80 against sequencing depth.'
+  R1.3a:
+    verdict: 'partly'
+    findings: [16, 33]
+    reason: 'Says the pooled model can obscure signals in a disease subset, but does not raise the three-class phenotype or its absorption by Dataset.'
+  R1.3b:
+    verdict: 'partly'
+    findings: [45]
+    reason: 'Mentions site imbalance in Chen within the cellular-origin analysis, but does not spell out the association with phenotype or its consequence.'
+  R1.3c:
+    verdict: 'full'
+    findings: [16, 33]
+    reason: 'Asks to compare within informative plasma datasets or limit the conclusion to the pooled description.'
+  R1.4a:
+    verdict: 'full'
+    findings: [20, 37, 40]
+    reason: 'Asks for reasons for both thresholds and sensitivity of the ranking, and notes there is no independent endpoint.'
+  R1.4b:
+    verdict: 'partly'
+    findings: [23, 39]
+    reason: 'Says the score compares protocols with different target sets, but not that it penalises WRR or conflicts with the WRR recommendation.'
+  R2.1:
+    verdict: 'full'
+    findings: [16, 33, 47]
+    reason: 'Asks for within-study disease effects with numerical variance shares and notes that a mixed plot cannot exclude a smaller disease signature.'
+  R2.2:
+    verdict: 'partly'
+    findings: [33, 47]
+    reason: 'Mentions site imbalance and points to within-site contrasts such as Moufarrej, but does not ask to model phenotype and technical variables together there.'
+  R2.3:
+    verdict: 'full'
+    findings: [20, 23, 37, 39, 40]
+    reason: 'Asks for comparison at equal depth, justified thresholds with nearby alternatives, and NG80 read as concentration rather than quality or biomarker value.'
+  R2.4a:
+    verdict: 'full'
+    findings: [19, 38]
+    reason: 'Says Toden treatment is unreported and asks to keep it distinct from confirmed use.'
+  R2.4b:
+    verdict: 'full'
+    findings: [19, 38]
+    reason: 'Says the comparison of bundled workflows does not isolate a digestion effect and asks for an extra DNase step on matched samples or a tempered claim.'

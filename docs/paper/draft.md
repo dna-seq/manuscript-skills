@@ -107,7 +107,7 @@ Of those 75 missed comments, 48 fell in a skill's remit, but the run never looke
 
 ### Papers with open peer review
 
-On four papers with public reviews, scored by one judge, the run raised most of the concerns the referees raised in round one, in full or in part (Figure 4). We ran
+On four papers with public reviews, the runs taken together raised most of the concerns the referees raised in round one, in full or in part, by the count of either of two judges (Figure 4). The scores below are the first judge's. We ran
 the integrity check and the referee panel, with the reference check on three of the papers, on the reviewed first
 version of four eLife reviewed preprints whose public reviews and assessments appeared after the model's training data
 ends, and scored each referee item as raised in full, in part, or missed.
@@ -141,10 +141,17 @@ second fresh agent now rereads each flag against the paper, and only the flags i
 maps, that reader held back 94 of the 111 items an independent judge called noise and kept 51 of the 65 the judge
 called right. On the 0.88.0 reruns, 1 of the map's 32 findings was noise; on 0.86.0, 41 of 87 had been.
 
-This is the evidence of four papers, each
-scored by one judge: the lead agent (Claude), who chose the papers and was not blind to the runs. The same judge split
+A second judge, blind to which run wrote which review, was stricter. A fresh Claude session per paper read each run's
+findings and reports under a neutral letter and scored the same items. Over the eleven runs, the two judges gave the
+same verdict on 130 of 206 items, and the second was lower on 71 and higher on 5. The first judge counted 116 items as raised in full and
+the second 75. They differ less on whether a run raised an item at all: 171 against 144, in full or in part.
+On the hardest paper, A3, the second judge counted 10 of the 21 items as raised by the Claude run, fewer than half.
+The scores in full given above are therefore the generous reading, and most of the gap is between "in full" and "in part".
+
+This is the evidence of four papers. The first judge was the lead agent (Claude), who chose the papers and was not blind to
+the runs. The second was blind but is Claude too, and was told to take the lower of two equally fair verdicts. The first judge split
 the referee reports into the items scored. The runs on one paper differ in model, plugin version and panel, so they do not compare
-models. [Analysis needed: a second judge, blind to which run wrote which finding, scoring the same referee items; the rest of the open-review set; and whether the revised version answers each concern the run raised]
+models. [Analysis needed: a blind judge of another model family or a person, scoring the same referee items; the rest of the open-review set; and whether the revised version answers each concern the run raised]
 
 ### Retracted papers
 
@@ -246,7 +253,9 @@ a retraction left out. Before opening the paper, the run's agent wrote what it k
 used the integrity check and the referee panel (three referees and a defender, each a fresh session where the host
 allowed it), on Claude Opus 5.5, Fable 5.2 or Codex, with the reference, reporting and policy checks on some papers.
 Only after the run finished did the lead agent read the reviews or the notice, split them into items, and score each as
-raised in full (the run raised the same point), in part (a related point, or part of it), or missed, naming the run's findings that raised it (`score.md`). Misses were then sorted as
+raised in full (the run raised the same point), in part (a related point, or part of it), or missed, naming the run's findings that raised it (`score.md`). A second judge, a fresh Claude Opus 5.6 session
+per paper, then scored every open-review run again from its findings and reports, with the runs' names, models and versions taken out and
+their order shuffled (`second_judge.py`). It was run twice, because its first packets lacked the reports' prose; the second run is reported. Misses were sorted as
 the referee's taste, field knowledge, or a general check the skills lack (`misses.md`). Points the run raised that no
 referee raised were listed apart, confirmed against the paper where a check was quick, and never counted as catches.
 
@@ -302,7 +311,7 @@ or what only the authors could settle.
 
 ![Figure 4](figures/figure-4.png)
 
-**Figure 4. Papers with open peer review.** Each run's share of the round-one referee points raised in full, in part
+**Figure 4. Papers with open peer review.** The first judge's scores: each run's share of the round-one referee points raised in full, in part
 or missed, on every point (a) and on the points a fresh agent judged sound (b). The number at the right of each bar
 is the count of points. Runs differ in model and plugin version, so they do not compare models. Printed across the
 page.

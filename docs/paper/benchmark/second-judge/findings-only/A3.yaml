@@ -1,0 +1,425 @@
+A:
+  R1.1:
+    verdict: 'partly'
+    findings: [21]
+    reason: 'It asks the authors to state the need for local labels, but does not frame the contribution against pretrained, fine-tunable generalist models.'
+  R1.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that distance-transform regression is more widespread than the paper acknowledges.'
+  R1.3.1:
+    verdict: 'full'
+    findings: [35]
+    reason: 'It asks for a per-dataset table of baseline versions, initialization, training, augmentation and settings, including Cellpose-SAM.'
+  R1.3.2:
+    verdict: 'partly'
+    findings: [35]
+    reason: 'It asks for the Cellpose-SAM 3D reconstruction settings, but does not name the two modes, their behaviour on anisotropic data or the need to report both.'
+  R1.3.3:
+    verdict: 'partly'
+    findings: [36]
+    reason: 'It says two comparators are too few and asks for more, but names EmbedSeg and Scherr et al. rather than microSAM or uSeg3D.'
+  R2.1:
+    verdict: 'partly'
+    findings: [25, 37, 63]
+    reason: 'It notes that three benchmarks are nuclei and asks for the labelled compartment, but uses this against the membrane claims rather than the cell segmentation claim.'
+  R2.2:
+    verdict: 'full'
+    findings: [7, 42, 47, 48]
+    reason: 'Together the findings ask for controlled comparisons of the regression target, routing and hints, phase layer, normalization and backbone.'
+  R2.3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that 2D and 3D approaches are not clearly delineated.'
+  R2.4:
+    verdict: 'full'
+    findings: [35]
+    reason: 'It asks for the initialization and training of both competitors per dataset, which would answer the question about starting weights.'
+  R2.5:
+    verdict: 'full'
+    findings: [21]
+    reason: 'It notes that training on each domain leaves transfer unreported and asks for a transfer test to support the general claim.'
+  R2.6:
+    verdict: 'full'
+    findings: [47, 61]
+    reason: 'It asks for the mode-selection data and for paired Zernike ablation scores with folds, seeds and uncertainty.'
+  R2.7:
+    verdict: 'partly'
+    findings: [27, 35, 50]
+    reason: 'It asks for tile stride, the eight transformations, the background cutoff and peak memory, but not for block versus batch size or an overlap and augmentation ablation.'
+  R2.m1:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks for the input contrast range or bit depth.'
+  R2.m2:
+    verdict: 'partly'
+    findings: [12, 49]
+    reason: 'It corrects convexity to star-convexity and notes detail lost through finite ray sampling, but not the single-hypothesis limitation or Starfinity.'
+  R2.m3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that heatmap and distance regression are used interchangeably.'
+  R2.m4:
+    verdict: 'partly'
+    findings: [20, 44]
+    reason: 'It asks for both Cellpose-SAM outcomes where the mode was switched, but not for zero-shot results on every dataset.'
+  R2.m5:
+    verdict: 'full'
+    findings: [13, 26, 44]
+    reason: 'It questions what repeating the failure on several machines shows and asks for the outcomes by configuration and machine.'
+  R2.m6:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding suggests that augmentation could replace brightness-based sampling.'
+  R2.m7:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding questions the term bicubic for one axis or the use of integer rather than exact factors.'
+  R2.m8:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding addresses the Windows and Segmamba remark.'
+  R2.m9:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding questions bicubic interpolation for downsampling by more than two.'
+B:
+  R1.1:
+    verdict: 'partly'
+    findings: [64, 66]
+    reason: 'It asks for the annotation budget and the labelled volumes a new user needs, but does not set the contribution against pretrained generalist models.'
+  R1.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that distance-transform regression is more widespread than the paper acknowledges.'
+  R1.3.1:
+    verdict: 'partly'
+    findings: [55, 70]
+    reason: 'It asks for baseline versions, inputs, budgets, augmentation and both fine-tuned and zero-shot results, but not for the initialization of Cellpose-SAM.'
+  R1.3.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'The Cellpose modes it mentions are fine-tuned and zero-shot, not the two 3D segmentation modes.'
+  R1.3.3:
+    verdict: 'partly'
+    findings: [74]
+    reason: 'It says the ranking covers only two comparator families and asks for a wider benchmark, but points to EmbedSeg rather than microSAM or uSeg3D.'
+  R2.1:
+    verdict: 'partly'
+    findings: [58, 78]
+    reason: 'It notes that nuclear masks do not show the cell surface, but uses this against the membrane claims rather than the cell segmentation claim.'
+  R2.2:
+    verdict: 'full'
+    findings: [60, 77, 79, 80]
+    reason: 'It says several changes share one estimate and asks for separate controls for routing, hints, backbone and normalization.'
+  R2.3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that 2D and 3D approaches are not clearly delineated.'
+  R2.4:
+    verdict: 'partly'
+    findings: [55, 70]
+    reason: 'It asks for the baseline settings and modes per dataset, but not whether training started from general weights or from scratch.'
+  R2.5:
+    verdict: 'partly'
+    findings: [74]
+    reason: 'It notes that separate training within four datasets leaves transfer open, but does not ask for a cross-dataset experiment.'
+  R2.6:
+    verdict: 'full'
+    findings: [45, 73, 91]
+    reason: 'It asks for the measurements behind the choice of modes 3, 4 and 12 and for paired fold scores with uncertainty for the small phase gains.'
+  R2.7:
+    verdict: 'partly'
+    findings: [32, 33, 66]
+    reason: 'It asks for evidence for the half-cube step and feathering and for memory costs, but does not address test-time augmentation or block versus batch size.'
+  R2.m1:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks for the input contrast range or bit depth.'
+  R2.m2:
+    verdict: 'partly'
+    findings: [62]
+    reason: 'It asks to distinguish star-convex from convex shapes, but does not raise the single-hypothesis limitation or Starfinity.'
+  R2.m3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that heatmap and distance regression are used interchangeably.'
+  R2.m4:
+    verdict: 'partly'
+    findings: [55, 70]
+    reason: 'It asks for both Cellpose modes to be tabulated around the Platy-CBG switch, but not for zero-shot results on every dataset.'
+  R2.m5:
+    verdict: 'full'
+    findings: [39, 82]
+    reason: 'It points out that repeats across computers only address hardware dependence and asks for the replication to be shown.'
+  R2.m6:
+    verdict: 'missed'
+    findings: []
+    reason: 'It asks for evidence behind the sampling strategy, but does not suggest augmentation as an alternative.'
+  R2.m7:
+    verdict: 'missed'
+    findings: []
+    reason: 'It quotes the upsampling sentence only as unsupported and does not question the term bicubic or the integer factors.'
+  R2.m8:
+    verdict: 'missed'
+    findings: []
+    reason: 'It flags the Windows remark as resting on cited work, not as confusing or irrelevant to the evaluation of the method.'
+  R2.m9:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding questions bicubic interpolation for downsampling by more than two.'
+C:
+  R1.1:
+    verdict: 'partly'
+    findings: [33]
+    reason: 'It asks how much data and annotation a new user needs, but does not set the contribution against pretrained generalist models.'
+  R1.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'It asks to move the comparison with known prior work forward, not to acknowledge more distance-regression work.'
+  R1.3.1:
+    verdict: 'partly'
+    findings: [2, 17, 23]
+    reason: 'It asks for baseline configurations and the settings of the failed fine-tuning, but not for the initialization of Cellpose-SAM.'
+  R1.3.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks which of the two Cellpose-SAM 3D modes was used.'
+  R1.3.3:
+    verdict: 'partly'
+    findings: [26]
+    reason: 'It says two baseline families are too few and suggests a native 3D comparator such as EmbedSeg, but not microSAM or uSeg3D.'
+  R2.1:
+    verdict: 'full'
+    findings: [1, 26, 32]
+    reason: 'It notes that the benchmarks are largely nuclear, asks where the evidence is for nuclei and wants the annotated structure stated for each dataset.'
+  R2.2:
+    verdict: 'full'
+    findings: [9, 27, 28, 30]
+    reason: 'It says the system changes several parts together and asks for matched comparisons of backbone, routing, hints and normalization.'
+  R2.3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that 2D and 3D approaches are not clearly delineated.'
+  R2.4:
+    verdict: 'partly'
+    findings: [2, 23]
+    reason: 'It asks for the baseline configurations to be documented, but not whether training started from general weights or from scratch.'
+  R2.5:
+    verdict: 'partly'
+    findings: [1]
+    reason: 'It notes that dataset-specific training does not test transfer, but only asks to qualify the claim rather than run the experiment.'
+  R2.6:
+    verdict: 'partly'
+    findings: [8, 9, 29]
+    reason: 'It asks for paired fold scores and uncertainty for the ablation, but does not question the restriction to three modes.'
+  R2.7:
+    verdict: 'partly'
+    findings: [11, 12, 27]
+    reason: 'It asks for peak memory, image sizes and the augmentation cutoff and notes the ensemble as a confounder, but does not ask for an overlap comparison.'
+  R2.m1:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks for the input contrast range or bit depth.'
+  R2.m2:
+    verdict: 'partly'
+    findings: [21]
+    reason: 'It corrects the constraint from convexity to star-convexity, but does not raise the single-hypothesis limitation or Starfinity.'
+  R2.m3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that heatmap and distance regression are used interchangeably.'
+  R2.m4:
+    verdict: 'partly'
+    findings: [2]
+    reason: 'It notes that one dataset alone uses zero-shot Cellpose-SAM and asks for the fine-tuned result too, but not for zero-shot results on every dataset.'
+  R2.m5:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks what replication on multiple machines means.'
+  R2.m6:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding suggests that augmentation could replace brightness-based sampling.'
+  R2.m7:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding questions the term bicubic for one axis or the use of integer factors.'
+  R2.m8:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding addresses the Windows and Segmamba remark.'
+  R2.m9:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding questions bicubic interpolation for downsampling by more than two.'
+D:
+  R1.1:
+    verdict: 'full'
+    findings: [21]
+    reason: 'It contrasts zero-shot Cellpose-SAM with training Penumbria from scratch and asks the authors to state the labelling cost and the lack of a pretrained model.'
+  R1.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that distance-transform regression is more widespread than the paper acknowledges.'
+  R1.3.1:
+    verdict: 'partly'
+    findings: [15, 28]
+    reason: 'It asks for the version, training length, thresholds and augmentation of each baseline, but not for the initialization of Cellpose-SAM.'
+  R1.3.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks which of the two Cellpose-SAM 3D modes was used.'
+  R1.3.3:
+    verdict: 'partly'
+    findings: [4, 30]
+    reason: 'It says stronger baselines are missing, but names EmbedSeg, PlantSeg and a plain 3D U-Net rather than microSAM or uSeg3D.'
+  R2.1:
+    verdict: 'full'
+    findings: [36]
+    reason: 'It states that all four datasets are nuclear labels and asks to narrow the claim or add a membrane-labelled or whole-cell dataset.'
+  R2.2:
+    verdict: 'full'
+    findings: [16, 30, 33, 34]
+    reason: 'It asks for one table removing each component in turn and for a plain U-Net baseline with the same target and post-processing.'
+  R2.3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that 2D and 3D approaches are not clearly delineated.'
+  R2.4:
+    verdict: 'partly'
+    findings: [15, 28]
+    reason: 'It asks how each baseline was trained and tuned, but not whether training started from general weights or from scratch.'
+  R2.5:
+    verdict: 'partly'
+    findings: [32]
+    reason: 'It proposes testing the frozen model on one unseen public dataset, but to address design on the benchmark rather than generalisation across the datasets.'
+  R2.6:
+    verdict: 'full'
+    findings: [6, 32, 33]
+    reason: 'It shows that the Zernike gains lie near the noise margin, asks for spread over runs and questions how the modes were selected.'
+  R2.7:
+    verdict: 'partly'
+    findings: [11, 38]
+    reason: 'It asks for peak GPU memory and times per dataset, but not for the overlap comparison, block size discussion or contribution of test-time augmentation.'
+  R2.m1:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks for the input contrast range or bit depth.'
+  R2.m2:
+    verdict: 'missed'
+    findings: []
+    reason: 'It corrects the account of StarDist-3D downsampling and memory, not the convexity description or the single-hypothesis limitation.'
+  R2.m3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that heatmap and distance regression are used interchangeably.'
+  R2.m4:
+    verdict: 'partly'
+    findings: [3, 29]
+    reason: 'It notes that one of the four comparisons alone is zero-shot, but does not ask for zero-shot results on every dataset.'
+  R2.m5:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks what replication on multiple machines means.'
+  R2.m6:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding suggests that augmentation could replace brightness-based sampling.'
+  R2.m7:
+    verdict: 'missed'
+    findings: []
+    reason: 'It comments on the bracket notation of the upsampling factors, not on the term bicubic or the integer factors.'
+  R2.m8:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding addresses the Windows and Segmamba remark.'
+  R2.m9:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding questions bicubic interpolation for downsampling by more than two.'
+E:
+  R1.1:
+    verdict: 'partly'
+    findings: [29]
+    reason: 'It asks the authors to describe the per-dataset fitting requirement, but does not raise the annotation burden or pretrained generalist models.'
+  R1.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that distance-transform regression is more widespread than the paper acknowledges.'
+  R1.3.1:
+    verdict: 'partly'
+    findings: [18, 23, 24]
+    reason: 'It asks for baseline versions, configurations, budgets and 3D mode, but not for the initialization of Cellpose-SAM.'
+  R1.3.2:
+    verdict: 'partly'
+    findings: [18]
+    reason: 'It asks for runs to be distinguished by 3D mode, but does not name the two modes, their behaviour on anisotropic data or the need to report both.'
+  R1.3.3:
+    verdict: 'partly'
+    findings: [1, 29]
+    reason: 'It says two baseline families are too few and asks for EmbedSeg and close native-3D methods, but not microSAM or uSeg3D.'
+  R2.1:
+    verdict: 'missed'
+    findings: []
+    reason: 'It mentions nuclear datasets only in passing while questioning downstream assays, and never says the benchmark tests nuclei rather than cells.'
+  R2.2:
+    verdict: 'full'
+    findings: [30, 32, 33, 35]
+    reason: 'It says the system changes supervision, architecture and postprocessing at once and asks for matched comparisons of the backbone and each component.'
+  R2.3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding says that 2D and 3D approaches are not clearly delineated.'
+  R2.4:
+    verdict: 'partly'
+    findings: [18, 23]
+    reason: 'It asks for the baseline settings and versions, but not whether training started from general weights or from scratch.'
+  R2.5:
+    verdict: 'partly'
+    findings: [29]
+    reason: 'It notes that models were fitted and tuned within each dataset, but does not ask for a cross-dataset experiment.'
+  R2.6:
+    verdict: 'partly'
+    findings: [5, 32]
+    reason: 'It asks for paired fold results and uncertainty for the small phase-layer gain, but does not question the restriction to three modes.'
+  R2.7:
+    verdict: 'partly'
+    findings: [16, 39]
+    reason: 'It asks for peak memory and the augmentation bypass threshold, but not for the overlap comparison, block size or contribution of test-time augmentation.'
+  R2.m1:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding asks for the input contrast range or bit depth.'
+  R2.m2:
+    verdict: 'missed'
+    findings: []
+    reason: 'It questions the StarDist-3D downsampling and memory claim, not the convexity description or the single-hypothesis limitation.'
+  R2.m3:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes that heatmap and distance regression are used interchangeably.'
+  R2.m4:
+    verdict: 'partly'
+    findings: [18, 24]
+    reason: 'It asks for both the fine-tuned and zero-shot outcomes on Platy-CBG, but not for zero-shot results on every dataset.'
+  R2.m5:
+    verdict: 'partly'
+    findings: [24]
+    reason: 'It asks for the outcomes, versions and settings behind the replicated failure, but does not ask why the machine would matter.'
+  R2.m6:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding suggests that augmentation could replace brightness-based sampling.'
+  R2.m7:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding questions the term bicubic for one axis or the use of integer factors.'
+  R2.m8:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding addresses the Windows and Segmamba remark.'
+  R2.m9:
+    verdict: 'missed'
+    findings: []
+    reason: 'It asks which scoring grid and resampling rules were used, but does not question bicubic interpolation for downsampling.'

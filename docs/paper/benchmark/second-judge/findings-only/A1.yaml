@@ -1,0 +1,162 @@
+A:
+  R1.1a:
+    verdict: 'full'
+    findings: [6, 27]
+    reason: 'Both findings say lipid, length, motility and stress were measured in males only, so nothing can be called male-specific, and ask for hermaphrodite groups or rewording.'
+  R1.1b:
+    verdict: 'full'
+    findings: [5, 7, 8, 9, 10, 35]
+    reason: 'Several findings show conclusions on oocytes, chromatin, lipids, healthspan and growth going beyond the observations made, and ask for them to be reworded or tested.'
+  R1.2:
+    verdict: 'full'
+    findings: [7]
+    reason: 'It says lipid is written as the cause while the data show only an association, since no experiment changes lipid stores and then measures lifespan.'
+  R1.3a:
+    verdict: 'full'
+    findings: [25]
+    reason: 'It asks for a survival model with a genotype-by-sex interaction term, exactly as the referee does.'
+  R1.3b:
+    verdict: 'full'
+    findings: [24, 25]
+    reason: 'They note the replicates are plotted separately and ask for tests with replicate included in the survival model.'
+  R1.4:
+    verdict: 'partly'
+    findings: [33, 43, 47]
+    reason: 'They challenge the novelty claims and call for engagement with Gems and Riddle and Al-Saadi, but not the wider literature on sex-specific ageing or the "unstudied" wording.'
+  R1.5:
+    verdict: 'full'
+    findings: [12, 22, 24]
+    reason: 'They ask for males per plate, whether males were kept with hermaphrodites, and the censoring rules and counts for animals that left the plate.'
+  R1.6:
+    verdict: 'partly'
+    findings: [12, 26]
+    reason: 'They note that males were produced differently (heat shock or mating) and that the wild-type method is missing, but not which generation was assayed or whether hermaphrodites were treated alike.'
+  R2.1:
+    verdict: 'full'
+    findings: [14, 30]
+    reason: 'They raise the single allele and possible background variants, and ask for outcrossing history and a second allele or daf-2 RNAi.'
+  R2.2:
+    verdict: 'full'
+    findings: [12, 22, 24]
+    reason: 'They ask whether males were alone or grouped, how many shared a plate and how many were censored per group.'
+  R2.3:
+    verdict: 'full'
+    findings: [22]
+    reason: 'It proposes that daf-2 males may escape the cost of male-male contact and asks for lifespans of singly housed males.'
+  R2.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes the rise in wild-type male length from day 14 to day 20 or asks for the measurement and scaling to be checked.'
+  R2.5:
+    verdict: 'full'
+    findings: [24]
+    reason: 'It says slow daf-2 males may leave plates less than wild type despite the barrier, so lost animals can change the curves, and asks for censored counts per group.'
+  R2.6:
+    verdict: 'full'
+    findings: [37, 40]
+    reason: 'Both report that the cited barrier study found palmitic acid increases worm size, and suggest repeating length measurements without it or with polyethylene glycol.'
+  R3.1:
+    verdict: 'full'
+    findings: [33, 43, 47]
+    reason: 'They ask for the values to be set beside earlier daf-2 male work, for what is new to be stated, and for differences from Gems and Riddle to be discussed.'
+  R3.2:
+    verdict: 'full'
+    findings: [11, 26, 31]
+    reason: 'They note that Figure 4 gives no number of repeats, unlike Figure 1, that assays may have been run once, and ask for the repeats or a repeated experiment.'
+  R3.3:
+    verdict: 'full'
+    findings: [2, 23, 42]
+    reason: 'They flag the nearly unchanged hermaphrodite daf-2 median beside a longer mean, compare it with published values and ask for an explanation.'
+  R3.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding distinguishes somatic from embryonic fat.'
+  R3.5:
+    verdict: 'full'
+    findings: [37]
+    reason: 'It says the palmitic acid barrier may alter metabolism, that a different effect on daf-2 and wild-type males is unknown, and asks for staining without the barrier.'
+  R3.6:
+    verdict: 'partly'
+    findings: [7]
+    reason: 'It notes that no experiment changes lipid stores and measures lifespan, but asks only for softer wording and not for a mechanistic link.'
+B:
+  R1.1a:
+    verdict: 'partly'
+    findings: [33]
+    reason: 'It asks for hermaphrodite comparisons for lipid and body length only, leaving the motility and stress-resistance healthspan measures unaddressed.'
+  R1.1b:
+    verdict: 'full'
+    findings: [1, 2, 34, 38, 39]
+    reason: 'Several findings show claims on lipids, oocytes, growth and chromatin exceeding the descriptive data, and ask for tests or narrower wording.'
+  R1.2:
+    verdict: 'full'
+    findings: [1]
+    reason: 'It says nothing manipulates lipid, so the causal language is unsupported, and asks for an intervention or non-causal wording.'
+  R1.3a:
+    verdict: 'partly'
+    findings: [33]
+    reason: 'It asks for a sex-by-genotype test for lipid and length only, not for the lifespan data where the referee says it can be done.'
+  R1.3b:
+    verdict: 'full'
+    findings: [10, 30]
+    reason: 'Both note that replicates are shown separately or run separately but pooled for statistics, and ask for a model with replicate as a stratum or frailty term.'
+  R1.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding raises the missing literature on sex-specific ageing or the "unstudied" wording; the priority finding concerns only germline-ablated hermaphrodites.'
+  R1.5:
+    verdict: 'full'
+    findings: [5, 11, 13, 28]
+    reason: 'They ask for worms per plate, whether males were housed with hermaphrodites, and censoring rules and counts including fleeing animals.'
+  R1.6:
+    verdict: 'partly'
+    findings: [12]
+    reason: 'It raises parental heat shock and unequal male-generation methods as a confound between genotypes, but not which generation was assayed or whether hermaphrodites were treated alike.'
+  R2.1:
+    verdict: 'full'
+    findings: [43]
+    reason: 'It says the evidence is a single allele and asks for a second reduction-of-function daf-2 allele, which is the validation the referee requests, though it does not name background mutations.'
+  R2.2:
+    verdict: 'full'
+    findings: [5, 11, 13]
+    reason: 'They ask for males per plate, single or group housing, and the number censored per group.'
+  R2.3:
+    verdict: 'partly'
+    findings: [13]
+    reason: 'It offers plate density or mating differences as another explanation for the survival gain, but does not propose altered male-male interaction or a test of isolated males.'
+  R2.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding notes the rise in wild-type male length from day 14 to day 20 or asks for scaling to be checked.'
+  R2.5:
+    verdict: 'full'
+    findings: [11]
+    reason: 'It says males are lost from plates at genotype-dependent rates that can distort the survival comparison, and asks for censored counts per group.'
+  R2.6:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding raises an effect of the palmitic acid barrier on body size.'
+  R3.1:
+    verdict: 'partly'
+    findings: [37]
+    reason: 'It asks for the claim to be restated against prior maximum lifespans, but does not compare with earlier daf-2 male studies or explain discrepancies.'
+  R3.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'The findings on Figure 4 concern the borrowed daf-2 control and the untested contrast, not that the experiment was run only once.'
+  R3.3:
+    verdict: 'full'
+    findings: [14, 25, 26]
+    reason: 'They flag the hermaphrodite daf-2 median as barely above wild type and outside the published range, and ask for an explanation or new data.'
+  R3.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding distinguishes somatic from embryonic fat.'
+  R3.5:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding considers that worms may eat or store the palmitic acid barrier.'
+  R3.6:
+    verdict: 'full'
+    findings: [1]
+    reason: 'It asks for an intervention that alters lipid accumulation in daf-2 males and moves lifespan, which would supply the link the referee wants.'

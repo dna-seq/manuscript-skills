@@ -1250,3 +1250,21 @@ findings:
     before its stages closed, is left out.
   about: cost
   was: cost.md
+- id: F72
+  statement: A second judge, blind to which run wrote which review, gave the first judge's verdict on 130 of 206 referee
+    items over eleven runs, was lower on 71 and higher on 5, and counted 75 items raised in full against 116, and 144
+    raised in full or in part against 171.
+  numbers:
+  - {value: '130', file: docs/paper/benchmark/second-judge.md, key: "same verdict (All points)"}
+  - {value: '206', file: docs/paper/benchmark/second-judge.md, key: "items scored by both (All points)"}
+  - {value: '71', file: docs/paper/benchmark/second-judge.md, key: "second judge lower (All points)"}
+  - {value: '5', file: docs/paper/benchmark/second-judge.md, key: "second judge higher (All points)"}
+  - {value: '116', file: docs/paper/benchmark/second-judge.md, key: "in full, first judge (All points)"}
+  - {value: '75', file: docs/paper/benchmark/second-judge.md, key: "in full, second judge (All points)"}
+  - {value: '171', file: docs/paper/benchmark/second-judge.md, key: "raised, first judge (All points)"}
+  - {value: '144', file: docs/paper/benchmark/second-judge.md, key: "raised, second judge (All points)"}
+  - {value: '10', file: docs/paper/benchmark/second-judge.md, key: "A3 raised in full or in part, second judge (3 / 7 / 11)"}
+  strength: The second judge is Claude, as the first is, was told to take the lower of two fair verdicts, and was run a
+    second time after its first packets proved to lack the reports' prose; the same items, split by the first judge.
+  about: benchmark, second judge
+  was: second-judge.md

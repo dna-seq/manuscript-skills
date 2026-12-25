@@ -1,0 +1,77 @@
+A:
+  R1.1:
+    verdict: 'partly'
+    findings: [30, 39, 10]
+    reason: 'It asks for a rescue or second siRNA and notes that the only demonstration is one gene, but never raises the lack of in vivo work and asks for a known-biology benchmark rather than a second candidate gene.'
+  R1.2:
+    verdict: 'full'
+    findings: [6, 33]
+    reason: 'It says the AUC of 1.0 in macrophages comes from very few samples with no n or confidence interval and is likely a small-sample artefact.'
+  R1.3:
+    verdict: 'full'
+    findings: [3, 34, 17]
+    reason: 'It objects to small cohorts and to p-values without effect sizes, intervals or correction for the genes, cohorts and phenotypes tested.'
+  R1.4:
+    verdict: 'full'
+    findings: [16, 41]
+    reason: 'It says the C6-ceramide result is a correlation with sensitivities predicted by an unnamed cell-line model and should not be read as nominating a candidate.'
+  R1.5:
+    verdict: 'full'
+    findings: [14, 37]
+    reason: 'It says the assistant has no accuracy evaluation or user study and that "fundamentally transforms the user experience" has no evidence.'
+  R2.1:
+    verdict: 'missed'
+    findings: []
+    reason: 'Nothing asks how the omics layers, pages and analytical modules relate; the naming finding (47) details only inconsistent cohort names.'
+  R2.2:
+    verdict: 'full'
+    findings: [24, 15, 27]
+    reason: 'It asks for a versioning plan with a version number for the release the paper describes, and for a tagged release.'
+  R2.3:
+    verdict: 'full'
+    findings: [19, 46]
+    reason: 'It asks for the API address, endpoint list, input and output schema, what each endpoint returns and an example call.'
+  R2.4:
+    verdict: 'full'
+    findings: ['prose']
+    reason: 'The simulated Referee 3 (major concern 6) says the precomputed data objects are not stated to be downloadable, which is the clarification the referee wants.'
+  R2.5:
+    verdict: 'full'
+    findings: [3, 34]
+    reason: 'It asks that each clinical-association p-value be reported with whether it is adjusted.'
+  R2.6:
+    verdict: 'full'
+    findings: [5, 6, 32, 33]
+    reason: 'It asks for group sizes for the ROC analyses and a confidence interval for the AUC of 1.0, and for the results to be called exploratory rather than discriminatory.'
+  R2.7:
+    verdict: 'full'
+    findings: [8, 28]
+    reason: 'It says MCM7 is a replication gene expressed in cycling cells and asks that the case study be narrowed to MCM7 tracking proliferation.'
+  R2.8:
+    verdict: 'full'
+    findings: [16, 41]
+    reason: 'It says the response measure and its sign are not given and asks whether a lower value means more sensitive.'
+  R2.9:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding or passage asks for the marker genes behind the cell-type labels; the single-cell remarks concern QC parameters, doublets and the unit of testing.'
+  R2.10:
+    verdict: 'full'
+    findings: [10, 11, 39]
+    reason: 'It asks for siRNA sequences, biological replicates, the test per panel, wound-width normalisation and which time points were quantified.'
+  R2.11:
+    verdict: 'full'
+    findings: [9, 38]
+    reason: 'It says slower wound closure may reflect reduced proliferation, with no proliferation block stated, and asks to drop the migration wording or control for it.'
+  R2.12:
+    verdict: 'full'
+    findings: [14, 20, 37, 51]
+    reason: 'It asks that the claims of transforming the user experience and lowering the barrier be narrowed to a described feature.'
+  R3.1:
+    verdict: 'partly'
+    findings: [12, 49, 'prose']
+    reason: 'It asks for repository deposit of the in-house raw and processed data and notes that precomputed objects are not stated to be downloadable, but not for deposit of the full harmonised matrices independently of the site.'
+  R3.2:
+    verdict: 'partly'
+    findings: [14, 37]
+    reason: 'It asks for the model, prompt and what the assistant is given (image or result table), but not which tools it has or whether it can run code or trigger modules.'

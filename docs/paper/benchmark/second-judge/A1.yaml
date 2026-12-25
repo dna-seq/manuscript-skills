@@ -1,0 +1,162 @@
+A:
+  R1.1a:
+    verdict: 'full'
+    findings: [6, 27, prose]
+    reason: 'It says lipid, length, thrashing and peroxide assays were done in males only, so nothing can be called male-specific without hermaphrodite groups.'
+  R1.1b:
+    verdict: 'full'
+    findings: [5, 7, 8, 9, 10, 14, prose]
+    reason: 'It shows claim by claim that the conclusions (mechanism, healthspan, growth, lipid cause, sex in general) go beyond the experiments done.'
+  R1.2:
+    verdict: 'full'
+    findings: [7, prose]
+    reason: 'It says lipid accumulation is written as the cause while only an association is shown, since nothing changes lipid stores and then measures lifespan.'
+  R1.3a:
+    verdict: 'full'
+    findings: [25, prose]
+    reason: 'It asks for a survival model with a genotype-by-sex interaction term on the lifespan data.'
+  R1.3b:
+    verdict: 'full'
+    findings: [24, 25, prose]
+    reason: 'It notes replicates are plotted separately but pooled in the statistics and asks for one model that includes replicate.'
+  R1.4:
+    verdict: 'partly'
+    findings: [33, 43, 47, prose]
+    reason: 'It asks for engagement with Gems and Riddle and Al-Saadi and disputes the novelty claims, but not the wider literature on sex-specific worm ageing or the "unstudied" wording.'
+  R1.5:
+    verdict: 'full'
+    findings: [12, 22, 24, prose]
+    reason: 'It asks for animals per plate, whether males were kept with hermaphrodites, and how plate-leavers were censored and counted.'
+  R1.6:
+    verdict: 'partly'
+    findings: [12, 26, prose]
+    reason: 'It notes heat shock was used for some male lines and mating for others, but not which generation was assayed or that hermaphrodites were not treated alike.'
+  R2.1:
+    verdict: 'full'
+    findings: [14, 30, prose]
+    reason: 'It raises the single allele and the unreported outcrossing, and asks for a second allele or daf-2 RNAi in males.'
+  R2.2:
+    verdict: 'full'
+    findings: [12, 22, 24, prose]
+    reason: 'It asks whether males were single or grouped, how many shared a plate and how many were censored per group.'
+  R2.3:
+    verdict: 'full'
+    findings: [22, prose]
+    reason: 'It proposes that daf-2 males may escape the cost of male-male contact and asks for lifespans of singly housed males.'
+  R2.4:
+    verdict: 'partly'
+    findings: [prose]
+    reason: 'The prose notes that body length was measured by a method the Methods do not describe, but the unexpected rise in wild-type length from day 14 to 20 is not noticed.'
+  R2.5:
+    verdict: 'full'
+    findings: [24, prose]
+    reason: 'It says slow daf-2 males leave plates less than wild type, so loss can differ by genotype despite the barrier, and asks for censored counts per group.'
+  R2.6:
+    verdict: 'full'
+    findings: [37, 40, prose]
+    reason: 'It reports that the cited barrier study found palmitic acid increases worm size and asks for length measured without it or with polyethylene glycol.'
+  R3.1:
+    verdict: 'full'
+    findings: [1, 33, 43, 47, prose]
+    reason: 'It asks the authors to set their values beside earlier daf-2 male work, say what is new and discuss the differences.'
+  R3.2:
+    verdict: 'full'
+    findings: [11, 26, prose]
+    reason: 'It notes that the daf-16 experiment gives no number of repeats, unlike Figure 1, and asks for that number and for the experiment to be repeated.'
+  R3.3:
+    verdict: 'full'
+    findings: [2, 23, 42, prose]
+    reason: 'It flags the hermaphrodite daf-2 median equal to wild type, compares it with published values and asks for an explanation.'
+  R3.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'Nothing distinguishes somatic from embryonic fat.'
+  R3.5:
+    verdict: 'full'
+    findings: [37, 40, prose]
+    reason: 'It says the palmitic acid barrier may alter metabolism and confound lipid staining, that a genotype difference is unknown, and asks for staining without it.'
+  R3.6:
+    verdict: 'partly'
+    findings: [7, 39, prose]
+    reason: 'It says no experiment links lipid stores to lifespan, but asks only for softer wording and not for a mechanistic link.'
+B:
+  R1.1a:
+    verdict: 'partly'
+    findings: [33]
+    reason: 'It says male-specific needs hermaphrodite data, but only for lipid staining and body length, leaving the motility and stress measures out.'
+  R1.1b:
+    verdict: 'full'
+    findings: [1, 2, 34, 35, 39, 43]
+    reason: 'It calls the data descriptive and shows for several claims that the conclusions exceed the experiments done.'
+  R1.2:
+    verdict: 'full'
+    findings: [1]
+    reason: 'It says nothing manipulates lipid accumulation, so the causal language is unsupported, and asks for an intervention or narrower wording.'
+  R1.3a:
+    verdict: 'partly'
+    findings: [33]
+    reason: 'It asks for a sex-by-genotype test on lipid and length only, not on the lifespan data where the referee wants it.'
+  R1.3b:
+    verdict: 'full'
+    findings: [10, 30]
+    reason: 'It notes replicates are shown separately but pooled in the statistics and asks for a model with replicate as a stratum or frailty term.'
+  R1.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'It disputes a priority claim using the paper''s own hermaphrodite citation, but never says prior work on sex-specific ageing is unengaged or that "unstudied" is wrong.'
+  R1.5:
+    verdict: 'full'
+    findings: [5, 11, 13, 28]
+    reason: 'It asks for males per plate, whether they were housed with hermaphrodites, and the censoring rule for animals that fled.'
+  R1.6:
+    verdict: 'partly'
+    findings: [12]
+    reason: 'It raises parental heat shock as a confound between male genotypes, but not which generation was assayed or the untreated hermaphrodites.'
+  R2.1:
+    verdict: 'full'
+    findings: [43]
+    reason: 'It says the evidence is one allele and asks for a second daf-2 allele showing the same sex asymmetry, which would also address background effects.'
+  R2.2:
+    verdict: 'full'
+    findings: [5, 11, 13]
+    reason: 'It asks whether males were housed singly or in groups, how many per plate and how many were censored per group.'
+  R2.3:
+    verdict: 'partly'
+    findings: [13, 28]
+    reason: 'It offers unmatched density or mating as an alternative explanation, but not altered male-male interaction in daf-2 males or a test of isolated males.'
+  R2.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'Its body-length finding is about thin evidence for a growth claim, not the unexpected wild-type rise or a check of the measurement and scaling.'
+  R2.5:
+    verdict: 'full'
+    findings: [11]
+    reason: 'It says males are lost from plates at genotype-dependent rates that can bias survival and asks for censored counts per group.'
+  R2.6:
+    verdict: 'missed'
+    findings: []
+    reason: 'It quotes the palmitic acid barrier sentence only for housing and never raises an effect on body size.'
+  R3.1:
+    verdict: 'partly'
+    findings: [37]
+    reason: 'It asks for the claim to be restated as what is new with prior lifespans named, but does not compare with earlier daf-2 male work or explain discrepancies.'
+  R3.2:
+    verdict: 'missed'
+    findings: []
+    reason: 'Its findings on the daf-16 experiment concern the missing contemporaneous daf-2 group and test, not that the experiment was run once.'
+  R3.3:
+    verdict: 'full'
+    findings: [14, 25, 26]
+    reason: 'It flags the near wild-type hermaphrodite daf-2 median as atypical against published e1370 values and asks for an explanation.'
+  R3.4:
+    verdict: 'missed'
+    findings: []
+    reason: 'Nothing distinguishes somatic from embryonic fat.'
+  R3.5:
+    verdict: 'missed'
+    findings: []
+    reason: 'No finding considers that the fatty-acid barrier could be eaten or stored differently by genotype.'
+  R3.6:
+    verdict: 'full'
+    findings: [1]
+    reason: 'It asks for an intervention that alters lipid accumulation in daf-2 males and moves lifespan, which would link the lipid to longevity.'
