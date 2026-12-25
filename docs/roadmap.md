@@ -39,33 +39,4 @@ beside the manuscript). Open:
   manuscript (`manuscript-dashboard/scripts/lagging.py`), not a project setting: a lag belongs to one version's text,
   and a listed passage the text no longer holds expires by itself. Collect names the problems on a listed number for
   the adjudication to dismiss and shows each as a limitation; the referee seats never see it.
-- kron-fm/writer's retro came on 2026-12-24 (654491128): 46 defects, filed as RM19.
-
-## RM19 — a long improve run's 46 defects (kron-fm/writer, 0.99.0)
-
-**State:** done in 0.102.0, residuals: none. Built in 0.101.0: R1 to R7, R13, R17, R22, R26, R28, R40, R42, R44, R45. In 0.102.0: R8, R9, R10, R11, R12 (where the readings went: a catalogue saved under another XDG_CONFIG_HOME, now read and named; an empty rule list with no page behind it fits nothing; `runs.py wrote` records a file a stage wrote outside the run), R14, R15, R16 (and seat-run.json written as `running` at the start), R18, R19 (`runs.py renumber`, `numbering.py plan`), R20, R21 (apply --dry-run; `revise.py --check` lists every change not placed at once; an edit's passage by `lines`; collect lists every problem of a merge file at once, `keep_apart`), R22 (a quote matched after folding is written in the paper's own words), R23, R24, R25 (claim words read with their grammar, provider attributions, `reviewed: not a claim change`), R27, R29 (another work's items; a unit in any brackets or stated in the caption, a stray cell named), R30, R31 (derived data; a host's own identifier forms: an install line, owner/name), R32, R33, R34, R35, R36, R37, R38 (dismissed flags from each stage's newest attempt, never the dashboard; attempts by design counted once; a compound command's last step), R6 (rest: `issue` refuses eight of the manuscript's words in a row in the agent's own text), R39 (stable signal ids, `--items`, `not_classified`, any plugin file as owner, coordinator steps' times), R41, R43 (the instruction, and `sections.py carry RUN FILE...`), R46. R21's passage by sentence number canceled: an agent reads a file's line numbers, never its sentence numbers, and `lines` covers the case.
-**Owner:** lead
-
-An eleven-hour improve run on a long Markdown paper, with every stage on a delegated agent and the panels on two
-models. Its defects, in order:
-- Runs that stopped: R1, where `workspaces.py merge` names a second model's seat without `@CLI` and renumbers only
-  the ids that collide; R2, where the renderer refuses re-check ids that sit in a merged record's sources; R3, where
-  `validate --final` has no end state when the dashboard was finished partial or blocked.
-- Wrong results: R4, where reader_metrics strips a leading sign from a wrapped line; R5, where guard.py reads Markdown
-  with `\begin{aligned}` as LaTeX; R6, where retro.py `issue` prints the run's text; R7, where collect writes
-  `merge-candidates.json` over the registered file; R8 and R15, where the outside reader's IM findings have no route
-  into the inventory and no adjudication; R9, where `recheck.py numbers` names a candidate by its wording and has no
-  dismiss; R10, where the run's last fixes go unread; R11, where the editing stages skip the numbers and placement
-  comparison; R12, where venue readings are lost between runs; R13, where shell-written scripts are not counted in
-  Claude Code transcripts; R14, a change record that cannot be amended; R17, where `prepare --since` gives the second
-  reader findings never judged; R44, where the dashboard reads the first requested-claims attempt; R45, the card's
-  count and title.
-- False alarms: R24 and R25 (guard numbers by spelling, claim words without grammar), R26 (number_check), R27
-  (style_profile), R28 (scan.py after the references), R29 and R30 (figures.py), R31 (check_availability), R32
-  (workspaces), R33 (the dense-paragraph gate that a split raises), R38 (retro signals).
-- Work by hand: R16 (idle limit for seats), R18 (proposals that overlap, notes, needs), R19 (`runs.py renumber`), R20
-  (`stage_findings.py add-change`, `check`), R21 (apply `--dry-run`, passages by line, `revise.py --check`, the merge
-  file's shape), R22 and R23 (comprehension quotes folded, terms defined earlier), R35 (`policy_watch.py fetch URL`),
-  R36, R37, R41, R43, R46 (instructions: seat stages' phases, a model refusal, begin time, projects assembled by
-  their own script, `handover --dry-run`), R39 and R40 (retro ids, the exit codes of checks that list), R42 (empty
-  stream files).
+- kron-fm/writer's retro came on 2026-12-24 (654491128): 46 defects, all built in 0.101.0 and 0.102.0 (as RM19, now closed).
