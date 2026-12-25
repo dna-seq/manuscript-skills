@@ -21,8 +21,9 @@ from the locked outline follows. Done 2026-12-10: A1 (Fable), A3 (Codex, four ru
 notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fable (both 2 of 2); B21 and B23 ran in Codex.
 
 The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each marked `[Analysis needed: ...]` there:
-- The time and tokens of one full run and of each single skill, read from the run records where they hold them (next:
-  it needs no new run).
+- Cost: the time of a whole run and of the benchmark reviews, and what their sessions cost, are measured
+  (`docs/paper/benchmark/cost.md`). Left: the leading agent's own tokens, each skill alone on one fixed paper, and a
+  second round against the first.
 - A second judge, blind to which run wrote which finding, on the same referee points.
 - More open-review papers, and whether a revised version answers what the run raised.
 - More retracted papers, with reasons in images, data or an analysis the text does not show.

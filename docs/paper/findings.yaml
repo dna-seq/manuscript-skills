@@ -1235,3 +1235,18 @@ findings:
   strength: Two fresh agents, blind to the runs and to each other; one judge's labels.
   about: benchmark, argument map
   was: second-reading.md, rerun-088.md
+- id: F71
+  statement: A whole improve run on a draft of this paper took 102 minutes from its first stage to its last; six blind
+    benchmark reviews with Claude referees took 19 to 41 minutes, and the sessions each started cost 4.15 to 8.01 US
+    dollars by Claude Code's estimate, the leading agent's own use not recorded.
+  numbers:
+  - {value: '102', file: docs/paper/benchmark/cost.md, key: "span of the whole improve run (plugin paper, whole improve run)"}
+  - {value: '19', file: docs/paper/benchmark/cost.md, key: "shortest span with Claude referees (B1)"}
+  - {value: '41', file: docs/paper/benchmark/cost.md, key: "longest span with Claude referees (A5)"}
+  - {value: '4.15', file: docs/paper/benchmark/cost.md, key: "cheapest sessions (B1)"}
+  - {value: '8.01', file: docs/paper/benchmark/cost.md, key: "dearest sessions (A5)"}
+  strength: One whole run; the six reviews differ in paper, model, plugin version and stages run, and three of A5's
+    sessions failed; the leading agent's tokens are in no record, so each cost is a lower bound. A1's first run, stopped
+    before its stages closed, is left out.
+  about: cost
+  was: cost.md

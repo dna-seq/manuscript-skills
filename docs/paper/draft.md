@@ -210,7 +210,7 @@ Each round with co-authors starts a new run on a new version. Later rounds can r
 42 of the 47 works the reference check read for the later version had already been fetched for the earlier one, and
 all 34 links and identifiers both versions cite gave the same result when checked online. The plugin therefore caches what it reads. It does not cache what it
 concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what
-the code does, one of them a missed problem. [Analysis needed: the time and tokens of one full run and of each single skill on a fixed paper, and of a second round against the first]
+the code does, one of them a missed problem. The one whole run timed from first stage to last, on a draft of this paper, took 102 minutes. Six blind reviews of benchmark papers whose referees were Claude sessions took 19 to 41 minutes each. The separate sessions a review started, its referees among them, cost 4.15 to 8.01 US dollars by Claude Code's own estimate. The agent that led each run is not in that sum, because no record holds its use. [Analysis needed: the same measures with the leading agent's tokens included, for each single skill on one fixed paper, and for a second round against the first]
 
 Its use beyond the maintainers' own papers is not yet shown. Every run reported here was made by the maintainers or their agents, on their own drafts or on benchmark papers they chose. [Analysis needed: papers, runs, time and tokens from authors outside the maintainers who installed the plugin and ran it on their own paper]
 
