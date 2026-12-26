@@ -41,7 +41,7 @@ The ETA is an estimate, to be moved when the first of the new runs gives a rate.
 
 ## RM18 — the writers' retrospectives
 
-**State:** unattended (collecting until 2026-12-27; each defect built as it comes; ETA 2026-12-28)
+**State:** waits until 2026-12-28 (last day for retrospectives is 2026-12-27; five in, every defect built and released by 0.102.0; closes on 2026-12-28 if none is open)
 **Owner:** lead
 
 Anton, 2026-12-23: ask the seats that run the plugin as a skill for a retrospective and recommendations. Asked in
