@@ -124,3 +124,11 @@ needed. Just as it takes 1 hour do not run it too often". The lead may start a f
 paper (`docs/paper/draft.md`, public) whenever a fix needs a whole run's numbers or a release needs checking. It does not ask
 first, and it does not run the workflow more often than the work needs. Runs on other seats' papers still need their
 owner's word. Rejected: asking on the desk before each run, which left the fixes waiting on him.
+
+## D15 — Two more benchmark papers, both with a revised version, run after the weekly reset (2026-12-26)
+
+Asked in `#manuscript-skills > human decisions` whether to run the plugin on two more eLife papers (A7, mitochondrial DNA
+variants and telomere length; A8, gene expression programs in long-lived mutants), with the options yes now, yes after
+Monday, or no, and "after Monday" as the lead's pick, Anton: "Ok". Read as the lead's pick: both run after the weekly quota
+resets on Monday 2026-12-28 at 10:00. The ten papers referees rejected (`docs/paper/benchmark/resisted.md`) were not in that
+question and still wait for his word. Rejected: running now, at 80 % of the week's quota.

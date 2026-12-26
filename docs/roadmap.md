@@ -28,7 +28,8 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   stricter than the first (`docs/paper/benchmark/second-judge.md`); Codex had no credits on 2026-12-25.
 - More open-review papers, and whether a revised version answers what the run raised. None of the four papers run so far
   has a revised version at eLife (checked 2026-12-25), so this needs new papers: A7 (mitochondrial DNA variants and
-  telomere length) and A8 (gene expression programs in long-lived mutants) have one. Asked of Anton 2026-12-25; no run starts without his yes.
+  telomere length) and A8 (gene expression programs in long-lived mutants) have one. Anton agreed (D15): both
+  run after Monday 2026-12-28 10:00.
 - More retracted papers, with reasons in images, data or an analysis the text does not show.
 - Papers referees resisted that proved useful: the measure is fixed and five pairs are drawn
   (`docs/paper/benchmark/resisted.md`). Left: ten runs, for which Anton is asked first.
