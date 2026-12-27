@@ -1268,3 +1268,19 @@ findings:
     second time after its first packets proved to lack the reports' prose; the same items, split by the first judge.
   about: benchmark, second judge
   was: second-judge.md
+- id: F73
+  statement: A blind judge of another model family, Codex, gave the blind Claude judge's verdict on 172 of 206 referee
+    items over eleven runs; it counted 58 items raised in full and 145 in full or in part, and it did not clearly favour
+    the six runs made in Codex (75 of their items raised, against 72 by the Claude judge).
+  numbers:
+  - {value: '172', file: docs/paper/benchmark/second-judge-codex.md, key: "same verdict (the two blind judges)"}
+  - {value: '206', file: docs/paper/benchmark/second-judge-codex.md, key: "items scored by both"}
+  - {value: '58', file: docs/paper/benchmark/second-judge-codex.md, key: "in full, Codex (All points)"}
+  - {value: '145', file: docs/paper/benchmark/second-judge-codex.md, key: "raised, Codex (All points)"}
+  - {value: '9', file: docs/paper/benchmark/second-judge-codex.md, key: "A3 raised in full or in part, Codex (2 / 7 / 12)"}
+  - {value: '75', file: docs/paper/benchmark/second-judge-codex.md, key: "raised on the six runs made in Codex, Codex judge"}
+  - {value: '72', file: docs/paper/benchmark/second-judge-codex.md, key: "raised on the six runs made in Codex, Claude judge"}
+  strength: The same packets and brief as the Claude judge, with the same rule to take the lower of two fair verdicts, so
+    the two are not independent of the brief; the items were split by the first judge; no person has scored them.
+  about: benchmark, second judge
+  was: second-judge-codex.md

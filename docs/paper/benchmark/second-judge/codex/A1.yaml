@@ -1,0 +1,162 @@
+A:
+  R1.1a:
+    verdict: full
+    findings: [6, 27, prose]
+    reason: 'The report identifies the missing parallel hermaphrodite measurements for lipid staining, body length, motility and stress resistance and asks for those comparisons before claiming male specificity.'
+  R1.1b:
+    verdict: partly
+    findings: [5, 7, 8, 9, 10, 18, prose]
+    reason: 'The report identifies several conclusions that go beyond descriptive or indirect evidence, while leaving the referee’s request for a clear, testable goal shared by the Introduction and Discussion unanswered.'
+  R1.2:
+    verdict: full
+    findings: [7, prose]
+    reason: 'The report calls the lipid–lifespan relationship an association, identifies the missing intervention on lipid stores and asks the authors to withdraw the causal wording.'
+  R1.3a:
+    verdict: full
+    findings: [25, prose]
+    reason: 'The report explains why pairwise lifespan comparisons cannot establish a sex difference in the mutation’s effect and calls for a genotype-by-sex term in the survival model.'
+  R1.3b:
+    verdict: full
+    findings: [24, 25, prose]
+    reason: 'The report flags that the separately plotted replicates are pooled for inference and calls for a single survival model that accounts for replicate.'
+  R1.4:
+    verdict: partly
+    findings: [1, 33, 43, 47, prose]
+    reason: 'The report challenges the novelty claims and requests engagement with Gems and Riddle and Al-Saadi and colleagues, while leaving the broader worm sex-difference literature and the Introduction’s use of ‘unstudied’ unaddressed.'
+  R1.5:
+    verdict: full
+    findings: [12, 22, 24, prose]
+    reason: 'The report asks how many males shared each plate, whether they were housed with hermaphrodites and how plate-leavers were censored.'
+  R1.6:
+    verdict: partly
+    findings: [26, prose]
+    reason: 'The report identifies the difference between heat-shocked and mating-derived male lines and calls for matched male production, while leaving the assayed generation and matching treatment of hermaphrodites unanswered.'
+  R2.1:
+    verdict: full
+    findings: [14, 30, prose]
+    reason: 'The report flags the sole allele and unmatched strain backgrounds and asks for the outcrossing history and validation with another allele or RNA interference.'
+  R2.2:
+    verdict: full
+    findings: [12, 22, 24, prose]
+    reason: 'The report asks whether males were kept singly or in groups, how many were on each plate and how many animals per group were censored, including those that left the plate.'
+  R2.3:
+    verdict: full
+    findings: [22, prose]
+    reason: 'The report proposes that reduced male–male contact could account for part of the mutant advantage and calls for lifespan assays with individually housed males of both genotypes.'
+  R2.4:
+    verdict: partly
+    findings: [prose]
+    reason: 'The prose flags that the body-length measurement method is undescribed, while leaving the day-14 to day-20 rise in wild-type males and the image-scaling check unaddressed.'
+  R2.5:
+    verdict: partly
+    findings: [24, prose]
+    reason: 'The report raises the possibility of genotype-dependent plate loss under the shared barrier and asks for censoring counts, leaving comparable barrier effectiveness in the male groups unverified.'
+  R2.6:
+    verdict: full
+    findings: [37, 40, prose]
+    reason: 'The report identifies the cited palmitic acid effect on worm size and proposes repeating the length measurements without palmitic acid or with a polyethylene glycol barrier.'
+  R3.1:
+    verdict: full
+    findings: [1, 22, 33, 43, 47, prose]
+    reason: 'The report frames the result as extending earlier male daf-2 work and asks for a quantitative comparison that considers differences in alleles and housing.'
+  R3.2:
+    verdict: full
+    findings: [11, 26, 31, prose]
+    reason: 'The report flags that Figure 4 gives no independent replication count and calls for another epistasis run with the relevant genotypes assayed together.'
+  R3.3:
+    verdict: full
+    findings: [2, 23, 42, prose]
+    reason: 'The report singles out the 14.5-day versus 14-day median, contrasts it with the published extension and asks the authors to explain the discrepancy.'
+  R3.4:
+    verdict: missed
+    findings: []
+    reason: 'The lipid assessment concerns whole-animal staining and its quantification without distinguishing somatic from embryonic fat.'
+  R3.5:
+    verdict: partly
+    findings: [37, 40, prose]
+    reason: 'The report flags the palmitic acid ring as a possible confound for lipid staining and proposes a barrier control, while leaving genotype-specific ingestion or storage of the barrier itself unexamined.'
+  R3.6:
+    verdict: partly
+    findings: [7, prose]
+    reason: 'The report identifies the missing lipid perturbation and recommends qualifying the association, leaving the requested mechanistic test open.'
+B:
+  R1.1a:
+    verdict: partly
+    findings: [33]
+    reason: 'The report calls for parallel hermaphrodite lipid and body-length measurements to support male specificity, leaving motility and oxidative-stress resistance without the same comparison.'
+  R1.1b:
+    verdict: partly
+    findings: [1, 4, 34, 38, 39]
+    reason: 'The report flags causal and mechanistic conclusions that exceed the measured outcomes, while leaving the referee’s request for an explicit, consistent and testable study goal unanswered.'
+  R1.2:
+    verdict: full
+    findings: [1]
+    reason: 'The report identifies the lipid data as descriptive and calls for either manipulating lipid accumulation and measuring lifespan or rewriting the claim as an association.'
+  R1.3a:
+    verdict: partly
+    findings: [33]
+    reason: 'The report calls for a sex-by-genotype interaction for the lipid and length assays, leaving the requested interaction test on the existing lifespan data unaddressed.'
+  R1.3b:
+    verdict: full
+    findings: [10, 30]
+    reason: 'The report identifies the mismatch between separately plotted replicates and pooled statistics and asks for a survival model with replicate as a stratum or frailty term.'
+  R1.4:
+    verdict: missed
+    findings: []
+    reason: 'The report’s novelty objection concerns comparable survival in germline-ablated hermaphrodites and leaves the literature on sex-specific ageing and the Introduction’s characterization of that field unaddressed.'
+  R1.5:
+    verdict: full
+    findings: [5, 11, 13, 28]
+    reason: 'The report asks for plate density, whether males were housed with hermaphrodites and the rules and counts for censoring animals lost from plates.'
+  R1.6:
+    verdict: partly
+    findings: [12]
+    reason: 'The report recognizes the potential carryover from heat shock and asks for matched male-generation procedures, while leaving the exact generation and treatment of hermaphrodites unanswered.'
+  R2.1:
+    verdict: partly
+    findings: [43]
+    reason: 'The report flags the single allele and proposes a second one to test generality, while leaving pre-existing background mutations in the tested strains unexamined.'
+  R2.2:
+    verdict: full
+    findings: [5, 11, 13]
+    reason: 'The report asks whether males were housed singly or in groups, how many were on each plate and how many animals were censored, including losses from fleeing.'
+  R2.3:
+    verdict: partly
+    findings: [13, 28]
+    reason: 'The report raises density and mating conditions as alternative explanations for male survival and asks for matched housing or a density analysis, leaving the isolated-male experiment unaddressed.'
+  R2.4:
+    verdict: missed
+    findings: []
+    reason: 'The report questions the inference of sustained growth from the length data, leaving the specific late rise in wild-type males and possible image-scaling errors unaddressed.'
+  R2.5:
+    verdict: partly
+    findings: [11]
+    reason: 'The report flags genotype-dependent plate loss and asks for censoring counts and a sensitivity analysis, while leaving the performance of the palmitic acid barrier in the male groups untested.'
+  R2.6:
+    verdict: missed
+    findings: []
+    reason: 'The report mentions the barrier in connection with housing and plate loss, leaving its effect on body length and a comparison with an alternative barrier unaddressed.'
+  R3.1:
+    verdict: missed
+    findings: []
+    reason: 'The report challenges the priority claim using earlier germline-ablated hermaphrodites, leaving comparisons with earlier daf-2 male lifespan studies unaddressed.'
+  R3.2:
+    verdict: missed
+    findings: []
+    reason: 'The epistasis findings concern the historical daf-2 control and the missing direct contrast, leaving the number of independent epistasis runs unaddressed.'
+  R3.3:
+    verdict: full
+    findings: [14, 25, 26]
+    reason: 'The report flags the near-wild-type hermaphrodite median as atypical and asks for an explanation or comparison with the published e1370 range under comparable conditions.'
+  R3.4:
+    verdict: missed
+    findings: []
+    reason: 'The report discusses whole-animal staining and quantification without asking whether the signal comes from somatic or embryonic fat.'
+  R3.5:
+    verdict: missed
+    findings: []
+    reason: 'The report considers other explanations for the lipid staining difference and leaves possible genotype-dependent ingestion or storage of the palmitic acid barrier unaddressed.'
+  R3.6:
+    verdict: full
+    findings: [1]
+    reason: 'The report proposes altering lipid accumulation in daf-2 males and testing whether the intervention changes their lifespan.'

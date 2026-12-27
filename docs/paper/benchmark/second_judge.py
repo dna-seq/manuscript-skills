@@ -6,6 +6,7 @@
 
     uv run --script second_judge.py packets DIR --reviews REVIEWS_DIR
     uv run --script second_judge.py score [--out second-judge.md]
+    uv run --script second_judge.py score --judge codex
 
 `packets` writes one folder per paper under DIR: the paper, its public reviews (REVIEWS_DIR/<PAPER>.md, from
 epp_to_md.py), the referee points of `<PAPER>/score.md` (id and short text, no score), and each run's findings as
@@ -16,6 +17,8 @@ models and versions taken out. Both are given because the first judge counted a 
 
 `score` reads `second-judge/<PAPER>.yaml` (the filled verdicts) and the first judge's own table of each run, and gives
 both counts and their agreement: the share of points given the same verdict, and Cohen's kappa with linear weights.
+`--judge codex` reads `second-judge/codex/<PAPER>.yaml`, the same packets judged by another model family, and adds how
+far the two blind judges agree with each other.
 """
 
 from __future__ import annotations
@@ -128,7 +131,7 @@ def packets(into: Path, reviews: Path) -> int:
     return 0
 
 
-NOTES = """The judge was a fresh Claude Opus 5.6 session per paper (2026-12-25), with no network and nothing but its folder. It is
+NOTES = {"": """The judge was a fresh Claude Opus 5.6 session per paper (2026-12-25), with no network and nothing but its folder. It is
 not of another model family: Codex, the first choice, had no credits. The first judge, the lead agent, was Claude too.
 
 It was run twice. The first packets held the findings only and gave the same verdict on 122 of 206 points (59 %), with
@@ -138,7 +141,17 @@ above is that second run. The two runs of the judge read the same findings, so t
 
 The brief tells the judge to take the lower of two equally fair verdicts; the first judge had no such rule, which can
 account for part of the difference. A report's length and headings may still tell a careful reader that two reports
-came from different versions; the judge was told not to guess."""
+came from different versions; the judge was told not to guess.""",
+         "codex": """The judge was a fresh Codex session per paper (gpt-6.2-sol, high reasoning effort, 2026-12-27), of another model family
+than the first judge and the first blind judge, both Claude. It was given the same packets as the Claude judge's second
+run and the same brief, so it too was told to take the lower of two equally fair verdicts. Its sandbox let it write only
+in its folder and gave its commands no network; its event log shows no command that read a file outside that folder.
+Six of the eleven runs were made in Codex, its own family (A3-codex, A3-codex-4, A3-086, A3-088, A4-086, A4-088), and
+the packets did not say which. On those six the Codex judge counts 75 points as raised in full or in part and the Claude
+judge 72; on the five runs made in Claude, 70 and 72. In full it is the lower of the two on both groups: 19 against 26,
+and 39 against 49. Neither judge clearly favours its own family.
+
+The two blind judges were given the same points, split by the first judge, and neither saw the other's verdicts."""}
 
 
 def kappa(pairs: list[tuple[str, str]]) -> float:
@@ -153,12 +166,19 @@ def first_judge(run: str) -> dict[str, str]:
     return dict(count(HERE / run / "score.md")[0]["cells"])
 
 
-def score(out: Path) -> int:
+def verdict(cell: dict | None) -> str | None:
+    return (cell or {}).get("verdict")
+
+
+def score(out: Path, judge: str = "") -> int:
+    kept = KEPT / judge
+    between: list[tuple[str, str]] = []
     key = yaml.safe_load((KEPT / "key.yaml").read_text(encoding="utf-8"))
     rows, every, sound, problems = [], [], [], []
     for name, value in key.items():
         paper, letter = name.split("/")
-        verdicts = yaml.safe_load((KEPT / f"{paper}.yaml").read_text(encoding="utf-8"))[letter]
+        verdicts = yaml.safe_load((kept / f"{paper}.yaml").read_text(encoding="utf-8"))[letter]
+        claude = yaml.safe_load((KEPT / f"{paper}.yaml").read_text(encoding="utf-8"))[letter]
         first, judged = first_judge(value["run"]), judgements(paper)
         pairs = []
         for point, was in first.items():
@@ -171,13 +191,15 @@ def score(out: Path) -> int:
                     c != "prose" and not 1 <= int(c) <= value["findings"] for c in cited):
                 problems.append(f"{name} {point}: {now} on findings {cited}")
             pairs.append((was, now))
+            if judge:
+                between.append((verdict(claude.get(point)), now))
             if (judged.get(point) or {}).get("judgement") == "sound":
                 sound.append((was, now))
         every += pairs
         tally = [" / ".join(str(sum(p[side] == o for p in pairs)) for o in OUTCOMES) for side in (0, 1)]
         rows.append((value["run"], tally[0], tally[1], sum(a == b for a, b in pairs), len(pairs)))
     at = {o: i for i, o in enumerate(OUTCOMES)}
-    lines = ["# A second, blind judge of the benchmark scores", "",
+    lines = [f"# {'A blind judge of another model family' if judge else 'A second, blind judge of the benchmark scores'}", "",
              "Full / partly / missed per run. Written by `second_judge.py`; the packets, the brief and which report was "
              "which run are described there and in `second-judge/`.", "",
              "| Run | First judge | Second judge | Same verdict |", "|---|---|---|---|"]
@@ -191,7 +213,13 @@ def score(out: Path) -> int:
                      f"{kappa(pairs):.2f}. Raised in full or in part: {sum(a != 'missed' for a, _ in pairs)} by the "
                      f"first judge, {sum(b != 'missed' for _, b in pairs)} by the second; in full: "
                      f"{sum(a == 'full' for a, _ in pairs)} and {sum(b == 'full' for _, b in pairs)}.")
-    lines += ["", NOTES]
+    if judge:
+        same = sum(a == b for a, b in between)
+        lower = sum(at[b] > at[a] for a, b in between)
+        lines.append(f"- The two blind judges, Claude and {judge.capitalize()}: the same verdict on {same} of "
+                     f"{len(between)} ({100 * same / len(between):.0f} %), {judge.capitalize()} lower on {lower} and "
+                     f"higher on {len(between) - same - lower}; weighted kappa {kappa(between):.2f}.")
+    lines += ["", NOTES[judge]]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines + [""] + [f"PROBLEM {p}" for p in problems]))
     return 1 if problems else 0
@@ -204,9 +232,11 @@ def main() -> int:
     p.add_argument("into", type=Path)
     p.add_argument("--reviews", type=Path, required=True)
     s = commands.add_parser("score")
-    s.add_argument("--out", type=Path, default=HERE / "second-judge.md")
+    s.add_argument("--out", type=Path, help="default: second-judge.md, or second-judge-JUDGE.md")
+    s.add_argument("--judge", default="", choices=[n for n in NOTES if n], help="another judge's verdicts")
     args = parser.parse_args()
-    return packets(args.into, args.reviews) if args.command == "packets" else score(args.out)
+    return packets(args.into, args.reviews) if args.command == "packets" else score(
+        args.out or HERE / f"second-judge{'-' * bool(args.judge)}{args.judge}.md", args.judge)
 
 
 if __name__ == "__main__":

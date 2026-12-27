@@ -1,0 +1,171 @@
+A:
+  R1.1:
+    verdict: partly
+    findings: [25, 42, "prose"]
+    reason: "The report flags overlap among protocol, study, laboratory and specimen and asks for sensitivity checks, leaving the single-study limitation for WRO unaddressed."
+  R1.2a:
+    verdict: partly
+    findings: [10]
+    reason: "Finding 10 questions the causal attribution of high library diversity to gDNA and highlights Block and Sun, leaving the low-FSR counterexamples in Wang and Giráldez unexamined."
+  R1.2b:
+    verdict: partly
+    findings: [32, "prose"]
+    reason: "The report flags the changed denominator and asks for absolute coding breadth alongside the ratio, leaving its added value over the biotype plot and its stability in WRR unresolved."
+  R1.2c:
+    verdict: partly
+    findings: [10]
+    reason: "Finding 10 questions the interpretation of NG80 in relation to gDNA proxies and library preparation but leaves its relationship with sequencing depth unexamined."
+  R1.3a:
+    verdict: partly
+    findings: [42, "prose"]
+    reason: "The report explains how a common phenotype effect can mask opposing disease-specific shifts but leaves open whether the Dataset term absorbs disease variation."
+  R1.3b:
+    verdict: full
+    findings: ["prose"]
+    reason: "The statistical referee explicitly identifies site–phenotype overlap in the Chen cellular-origin result and asks for a within-site contrast before separating their effects."
+  R1.3c:
+    verdict: full
+    findings: [25, 42]
+    reason: "The report calls for within-study phenotype estimates in comparable plasma cohorts or limiting the conclusion to the pooled analysis."
+  R1.4a:
+    verdict: full
+    findings: [31, 47, "prose"]
+    reason: "The report asks for the rationale and sensitivity of the Figure 6 cutoffs and proposes assessing the ranking against reproducible marker recovery."
+  R1.4b:
+    verdict: partly
+    findings: [31, 45]
+    reason: "The report flags workflow effects on FSR and FER and asks how the Figure 6 ranking changes with the rule, leaving its penalty for exploratory WRR libraries unaddressed."
+  R2.1:
+    verdict: partly
+    findings: [22, 25, 42]
+    reason: "The report calls for within-study estimates and recognizes a possible biological signal in Zhu, leaving the relevance of a signal with low global variance implicit."
+  R2.2:
+    verdict: partly
+    findings: [42, "prose"]
+    reason: "The report recognizes site–phenotype overlap and asks for estimates in cohorts with overlapping processing, leaving a joint within-cohort variance analysis in balanced Moufarrej samples unspecified."
+  R2.3:
+    verdict: partly
+    findings: [31, 32, 47]
+    reason: "The report questions the justification for the 1,000 cutoff and the use of evenness as a marker of performance, leaving NG80 itself untested at a common mapped-fragment depth."
+  R2.4a:
+    verdict: full
+    findings: [30, 46]
+    reason: "The report identifies Toden’s DNase treatment as an inference from a shared workflow and asks that its status remain unknown."
+  R2.4b:
+    verdict: full
+    findings: [30, 46, "prose"]
+    reason: "The report says the double-DNase comparison changes study, laboratory and other processing steps and proposes a matched comparison that changes only the digestion regimen."
+B:
+  R1.1:
+    verdict: full
+    findings: [26, "prose"]
+    reason: "The report identifies the overlap between protocol and laboratory, singles out the one oligo-dT dataset and asks that conclusions be tied to the workflows and laboratories observed."
+  R1.2a:
+    verdict: missed
+    findings: []
+    reason: "The report notes that gDNA can yield high NG80 but leaves the attribution in Block and Sun and the contrasting low-FSR datasets unchallenged."
+  R1.2b:
+    verdict: partly
+    findings: [10]
+    reason: "Finding 10 asks for a more informative summary of the large spread of NP80/NG80, leaving its stability and added value over the biotype composition unresolved."
+  R1.2c:
+    verdict: partly
+    findings: [11, 30]
+    reason: "The report asks for NG80 against mapped depth by dataset and for depth-matched comparisons of protocol rankings, leaving NG80’s relationship with FSR untested."
+  R1.3a:
+    verdict: full
+    findings: [2, 22]
+    reason: "The report identifies the three broad phenotype classes and explains how pooling unlike diseases and confounding phenotype with Dataset can suppress the estimated phenotype contribution."
+  R1.3b:
+    verdict: missed
+    findings: []
+    reason: "The report discusses centre–phenotype confounding in the pooled variance model and leaves the interpretation of the Chen cellular-origin analysis unchallenged."
+  R1.3c:
+    verdict: full
+    findings: [2, 22]
+    reason: "The report asks for within-dataset variance partitions using each study’s disease labels or for a conclusion restricted to the pooled analysis."
+  R1.4a:
+    verdict: full
+    findings: [23, 30, 31]
+    reason: "The report asks for the source and sensitivity of the Figure 6 cutoffs and challenges the benchmark to demonstrate reproducibility or recovery of known biological signals."
+  R1.4b:
+    verdict: partly
+    findings: [23, 30, 31]
+    reason: "The report links noncoding RNA abundance to low NG80 and shows that the cutoff disadvantages WRR, leaving the conflict with recommended exploratory uses unresolved."
+  R2.1:
+    verdict: full
+    findings: [2, 22]
+    reason: "The report calls for variance estimates in each eligible study, which includes Zhu, and explicitly explains how a near-zero genome-wide median can coexist with a real disease signal in a subset of genes."
+  R2.2:
+    verdict: partly
+    findings: [2, "prose"]
+    reason: "The report links Figure 1C centre–phenotype confounding to the pooled estimate and recognizes Moufarrej’s balance in the prose, leaving a joint variance analysis in an unconfounded cohort unspecified."
+  R2.3:
+    verdict: full
+    findings: [11, 30, 31]
+    reason: "The report asks for NG80 to be examined against mapped depth and recomputed at a common depth, calls for testing the 1,000 cutoff, and distinguishes read diversity from independently validated performance."
+  R2.4a:
+    verdict: full
+    findings: [8, 27]
+    reason: "The report identifies the Toden DNase step as unreported and asks that it be described as inferred or confirmed with the study authors."
+  R2.4b:
+    verdict: full
+    findings: [8, 28]
+    reason: "The report identifies the one double-DNase workflow as confounded with laboratory, kit, cohort and centrifugation and asks for a single-versus-double comparison on the same plasma."
+C:
+  R1.1:
+    verdict: full
+    findings: [1, 4, 32, 59]
+    reason: "The report explains why a study term cannot separate protocol from laboratory when the contrasts are absent and explicitly limits what can be inferred from the single WRO dataset."
+  R1.2a:
+    verdict: partly
+    findings: [6]
+    reason: "Finding 6 treats gDNA and protocol as possible correlates of NG80 and calls for modelling the metric directly, leaving the discordant low-FSR datasets unexamined."
+  R1.2b:
+    verdict: partly
+    findings: [5, 39, 73]
+    reason: "The report flags the ratio’s sensitivity to its denominator and the wide spread in WRR and asks for subclass comparisons and distribution summaries, leaving its added value over the biotype plot unresolved."
+  R1.2c:
+    verdict: partly
+    findings: [6, 23]
+    reason: "The report proposes relating NG80 to gDNA proxies and protocol and doing a depth-matched comparison, leaving the relationship between NG80 and sequencing depth itself unquantified."
+  R1.3a:
+    verdict: missed
+    findings: []
+    reason: "The report questions the pooled sample mix and expression-derived predictors, leaving both the three-class phenotype coding and absorption of disease-specific variation by Dataset unaddressed."
+  R1.3b:
+    verdict: full
+    findings: [45, "prose"]
+    reason: "The cellular-origin discussion identifies site imbalance in Chen and calls for contrasts with overlap that estimate phenotype and centre effects separately."
+  R1.3c:
+    verdict: full
+    findings: [16, 33]
+    reason: "The report asks for phenotype estimates within comparable plasma studies or for the conclusion to describe only the pooled fit."
+  R1.4a:
+    verdict: full
+    findings: [20, 37, 40, "prose"]
+    reason: "The report asks for the Figure 6 cutoff rationale and sensitivity and proposes testing whether NG80 predicts replication of a defined biological signal."
+  R1.4b:
+    verdict: partly
+    findings: [18, 37, 39, "prose"]
+    reason: "The report recognizes that capture affects the proxies and that the score compares workflows with different targets, leaving the specific conflict between WRR pass rates and its exploratory recommendation unresolved."
+  R2.1:
+    verdict: partly
+    findings: [16, 33, 34, 47, "prose"]
+    reason: "The report calls for within-study disease estimates and treats Zhu as a plausible biological signal but addresses clinical relevance chiefly through the limits of visual clustering and batch correction."
+  R2.2:
+    verdict: full
+    findings: [24, 33, 45, 47, "prose"]
+    reason: "The report calls for within-study comparisons where phenotype and processing vary independently, proposes estimating centre and phenotype effects where there is overlap, and identifies balanced Moufarrej as a setting for such contrasts."
+  R2.3:
+    verdict: partly
+    findings: [20, 23, 37, 40]
+    reason: "The report distinguishes NG80 from biomarker performance and questions the 1,000 cutoff, but its depth-matched comparison stops short of testing NG80 against depth or downsampling mapped fragments."
+  R2.4a:
+    verdict: full
+    findings: [2, 19, 38]
+    reason: "The report identifies Toden’s DNase status as unreported and asks that unconfirmed treatment be distinguished from documented use or absence."
+  R2.4b:
+    verdict: full
+    findings: [19, 38]
+    reason: "The report explains that the cross-study workflow comparison cannot isolate the effect of a second digestion and proposes a matched single-versus-double test."

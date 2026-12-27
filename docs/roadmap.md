@@ -24,8 +24,9 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
 - Cost: the time of a whole run and of the benchmark reviews, and what their sessions cost, are measured
   (`docs/paper/benchmark/cost.md`). Left: the leading agent's own tokens, each skill alone on one fixed paper, and a
   second round against the first.
-- A blind judge of another model family, or a person, on the same referee points. A blind Claude judge is done and
-  stricter than the first (`docs/paper/benchmark/second-judge.md`); Codex had no credits on 2026-12-25.
+- A person, blind to the runs, on the same referee points. Two blind judges of different model families are done, Claude
+  and Codex (2026-12-27): both stricter than the first, and they agree with each other on 172 of 206 points
+  (`docs/paper/benchmark/second-judge.md`, `second-judge-codex.md`).
 - More open-review papers, and whether a revised version answers what the run raised. None of the four papers run so far
   has a revised version at eLife (checked 2026-12-25), so this needs new papers: A7 (mitochondrial DNA variants and
   telomere length) and A8 (gene expression programs in long-lived mutants) have one. Anton agreed (D15): both

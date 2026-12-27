@@ -107,7 +107,7 @@ Of those 75 missed comments, 48 fell in a skill's remit, but the run never looke
 
 ### Papers with open peer review
 
-On four papers with public reviews, the runs taken together raised most of the concerns the referees raised in round one, in full or in part, by the count of either of two judges (Figure 4). The scores below are the first judge's. We ran
+On four papers with public reviews, the runs taken together raised most of the concerns the referees raised in round one, in full or in part, by the count of each of three judges (Figure 4). The scores below are the first judge's. We ran
 the integrity check and the referee panel, with the reference check on three of the papers, on the reviewed first
 version of four eLife reviewed preprints whose public reviews and assessments appeared after the model's training data
 ends, and scored each referee item as raised in full, in part, or missed.
@@ -146,12 +146,20 @@ findings and reports under a neutral letter and scored the same items. Over the 
 same verdict on 130 of 206 items, and the second was lower on 71 and higher on 5. The first judge counted 116 items as raised in full and
 the second 75. They differ less on whether a run raised an item at all: 171 against 144, in full or in part.
 On the hardest paper, A3, the second judge counted 10 of the 21 items as raised by the Claude run, fewer than half.
+
+A third judge, from another model family, mostly agreed with the second. A fresh Codex session per paper scored the same
+reviews under the same instructions and gave the second judge's verdict on 172 of 206 items. It counted 58 items as
+raised in full, half of the first judge's 116, and 145 in full or in part. On A3 it counted 9 of the 21 items as raised by
+the Claude run. Six of the eleven runs were made in Codex, and it did not clearly favour them: it counted 75 of their items as
+raised, and the second judge 72.
+
 The scores in full given above are therefore the generous reading, and most of the gap is between "in full" and "in part".
 
 This is the evidence of four papers. The first judge was the lead agent (Claude), who chose the papers and was not blind to
-the runs. The second was blind but is Claude too, and was told to take the lower of two equally fair verdicts. The first judge split
+the runs. The other two were blind, but both were told to take the lower of two equally fair verdicts, which can account for part of
+their strictness and of their agreement. No person has scored the items. The first judge split
 the referee reports into the items scored. The runs on one paper differ in model, plugin version and panel, so they do not compare
-models. [Analysis needed: a blind judge of another model family or a person, scoring the same referee items; the rest of the open-review set; and whether the revised version answers each concern the run raised]
+models. [Analysis needed: a person, blind to the runs, scoring the same referee items; the rest of the open-review set; and whether the revised version answers each concern the run raised]
 
 ### Retracted papers
 
@@ -259,7 +267,7 @@ allowed it), on Claude Opus 5.5, Fable 5.2 or Codex, with the reference, reporti
 Only after the run finished did the lead agent read the reviews or the notice, split them into items, and score each as
 raised in full (the run raised the same point), in part (a related point, or part of it), or missed, naming the run's findings that raised it (`score.md`). A second judge, a fresh Claude Opus 5.6 session
 per paper, then scored every open-review run again from its findings and reports, with the runs' names, models and versions taken out and
-their order shuffled (`second_judge.py`). It was run twice, because its first packets lacked the reports' prose; the second run is reported. Misses were sorted as
+their order shuffled (`second_judge.py`). It was run twice, because its first packets lacked the reports' prose; the second run is reported. A third judge, a fresh Codex session per paper (gpt-6.2-sol), scored the same packets under the same brief (`second-judge-codex.md`). Misses were sorted as
 the referee's taste, field knowledge, or a general check the skills lack (`misses.md`). Points the run raised that no
 referee raised were listed apart, confirmed against the paper where a check was quick, and never counted as catches.
 

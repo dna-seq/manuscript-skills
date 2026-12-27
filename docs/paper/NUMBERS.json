@@ -917,596 +917,659 @@
     "from": "F39"
   },
   {
+    "value": "172",
+    "line": 151,
+    "section": "Results",
+    "sentence": "reviews under the same instructions and gave the second judge's verdict on 172 of 206 items. It counted 58 items as",
+    "from": "F73"
+  },
+  {
+    "value": "206",
+    "line": 151,
+    "section": "Results",
+    "sentence": "reviews under the same instructions and gave the second judge's verdict on 172 of 206 items. It counted 58 items as",
+    "from": "F72"
+  },
+  {
+    "value": "58",
+    "line": 151,
+    "section": "Results",
+    "sentence": "reviews under the same instructions and gave the second judge's verdict on 172 of 206 items. It counted 58 items as",
+    "from": "F73"
+  },
+  {
+    "value": "116",
+    "line": 152,
+    "section": "Results",
+    "sentence": "raised in full, half of the first judge's 116, and 145 in full or in part. On A3 it counted 9 of the 21 items as raised by",
+    "from": "F72"
+  },
+  {
+    "value": "145",
+    "line": 152,
+    "section": "Results",
+    "sentence": "raised in full, half of the first judge's 116, and 145 in full or in part. On A3 it counted 9 of the 21 items as raised by",
+    "from": "F73"
+  },
+  {
+    "value": "9",
+    "line": 152,
+    "section": "Results",
+    "sentence": "raised in full, half of the first judge's 116, and 145 in full or in part. On A3 it counted 9 of the 21 items as raised by",
+    "from": "F33"
+  },
+  {
+    "value": "21",
+    "line": 152,
+    "section": "Results",
+    "sentence": "raised in full, half of the first judge's 116, and 145 in full or in part. On A3 it counted 9 of the 21 items as raised by",
+    "from": "F39"
+  },
+  {
+    "value": "75",
+    "line": 153,
+    "section": "Results",
+    "sentence": "the Claude run. Six of the eleven runs were made in Codex, and it did not clearly favour them: it counted 75 of their items as",
+    "from": "F40"
+  },
+  {
+    "value": "72",
+    "line": 154,
+    "section": "Results",
+    "sentence": "raised, and the second judge 72.",
+    "from": "F34"
+  },
+  {
     "value": "6",
-    "line": 164,
+    "line": 172,
     "section": "Results",
     "sentence": "all 6 reasons in full from the paper's own numbers; all three referees found the inflated degrees of freedom",
     "from": "F12"
   },
   {
     "value": "5.2",
-    "line": 168,
+    "line": 176,
     "section": "Results",
     "sentence": "written consent, the run raised both reasons in full on Codex and again on Fable 5.2; the first attempt, on Claude",
     "from": "F25"
   },
   {
     "value": "25",
-    "line": 215,
+    "line": 223,
     "section": "Discussion",
     "sentence": "The plugin also differs from the skill collections people use. We compared it on 25 capabilities with Claude Science (https://claude.com/product/claude-science) and",
     "from": "F61"
   },
   {
     "value": "1",
-    "line": 220,
+    "line": 228,
     "section": "Discussion",
     "sentence": "Each round with co-authors starts a new run on a new version. Later rounds can reuse most of what the earlier round read, while its verdicts, what each check concluded, are never reused. Between two versions of Paper 1,",
     "from": "F2"
   },
   {
     "value": "42",
-    "line": 221,
+    "line": 229,
     "section": "Discussion",
     "sentence": "42 of the 47 works the reference check read for the later version had already been fetched for the earlier one, and",
     "from": "F33"
   },
   {
     "value": "47",
-    "line": 221,
+    "line": 229,
     "section": "Discussion",
     "sentence": "42 of the 47 works the reference check read for the later version had already been fetched for the earlier one, and",
     "from": "F53"
   },
   {
     "value": "34",
-    "line": 222,
+    "line": 230,
     "section": "Discussion",
     "sentence": "all 34 links and identifiers both versions cite gave the same result when checked online. The plugin therefore caches what it reads. It does not cache what it",
     "from": "F53"
   },
   {
     "value": "2",
-    "line": 223,
+    "line": 231,
     "section": "Discussion",
     "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
     "from": "F12"
   },
   {
     "value": "17",
-    "line": 223,
+    "line": 231,
     "section": "Discussion",
     "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
     "from": "F7"
   },
   {
     "value": "1",
-    "line": 223,
+    "line": 231,
     "section": "Discussion",
     "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
     "from": "F2"
   },
   {
     "value": "9",
-    "line": 223,
+    "line": 231,
     "section": "Discussion",
     "sentence": "concluded: reusing verdicts would have carried forward 2 of 17 contested reference verdicts and 1 of 9 verdicts on what",
     "from": "F33"
   },
   {
     "value": "102",
-    "line": 224,
+    "line": 232,
     "section": "Discussion",
     "sentence": "the code does, one of them a missed problem. The one whole run timed from first stage to last, on a draft of this paper, took 102 minutes. Six blind reviews of benchmark papers whose referees were Claude sessions took 19 to 41 minutes each. The separate sessions a review started, its referees among ",
     "from": "F71"
   },
   {
     "value": "19",
-    "line": 224,
+    "line": 232,
     "section": "Discussion",
     "sentence": "the code does, one of them a missed problem. The one whole run timed from first stage to last, on a draft of this paper, took 102 minutes. Six blind reviews of benchmark papers whose referees were Claude sessions took 19 to 41 minutes each. The separate sessions a review started, its referees among ",
     "from": "F22"
   },
   {
     "value": "41",
-    "line": 224,
+    "line": 232,
     "section": "Discussion",
     "sentence": "the code does, one of them a missed problem. The one whole run timed from first stage to last, on a draft of this paper, took 102 minutes. Six blind reviews of benchmark papers whose referees were Claude sessions took 19 to 41 minutes each. The separate sessions a review started, its referees among ",
     "from": "F70"
   },
   {
     "value": "4.15",
-    "line": 224,
+    "line": 232,
     "section": "Discussion",
     "sentence": "the code does, one of them a missed problem. The one whole run timed from first stage to last, on a draft of this paper, took 102 minutes. Six blind reviews of benchmark papers whose referees were Claude sessions took 19 to 41 minutes each. The separate sessions a review started, its referees among ",
     "from": "F71"
   },
   {
     "value": "8.01",
-    "line": 224,
+    "line": 232,
     "section": "Discussion",
     "sentence": "the code does, one of them a missed problem. The one whole run timed from first stage to last, on a draft of this paper, took 102 minutes. Six blind reviews of benchmark papers whose referees were Claude sessions took 19 to 41 minutes each. The separate sessions a review started, its referees among ",
     "from": "F71"
   },
   {
     "value": "9",
-    "line": 228,
+    "line": 236,
     "section": "Discussion",
     "sentence": "Newer field knowledge is what it misses most. On the open-review papers, the judge sorted each miss by what catching it would take: of the 9 misses on A3, 3 were",
     "from": "F33"
   },
   {
     "value": "3",
-    "line": 228,
+    "line": 236,
     "section": "Discussion",
     "sentence": "Newer field knowledge is what it misses most. On the open-review papers, the judge sorted each miss by what catching it would take: of the 9 misses on A3, 3 were",
     "from": "F13"
   },
   {
     "value": "4",
-    "line": 229,
+    "line": 237,
     "section": "Discussion",
     "sentence": "the referee's taste, 4 needed knowledge of the field's current tools and 2 were general checks the skills lacked. On",
     "from": "F13"
   },
   {
     "value": "2",
-    "line": 229,
+    "line": 237,
     "section": "Discussion",
     "sentence": "the referee's taste, 4 needed knowledge of the field's current tools and 2 were general checks the skills lacked. On",
     "from": "F12"
   },
   {
     "value": "4",
-    "line": 230,
+    "line": 238,
     "section": "Discussion",
     "sentence": "A1's first run, 4 of 9 missed or partial items needed field knowledge; on A4, all 3 missed or partial items were missing",
     "from": "F13"
   },
   {
     "value": "9",
-    "line": 230,
+    "line": 238,
     "section": "Discussion",
     "sentence": "A1's first run, 4 of 9 missed or partial items needed field knowledge; on A4, all 3 missed or partial items were missing",
     "from": "F33"
   },
   {
     "value": "3",
-    "line": 230,
+    "line": 238,
     "section": "Discussion",
     "sentence": "A1's first run, 4 of 9 missed or partial items needed field knowledge; on A4, all 3 missed or partial items were missing",
     "from": "F13"
   },
   {
     "value": "18",
-    "line": 251,
+    "line": 259,
     "section": "Methods",
     "sentence": "item against the public reviews or notice. The candidates, 18 eLife reviewed preprints and 26 retracted papers, were collected on 2026-12-08, and four of each",
     "from": "F22"
   },
   {
     "value": "26",
-    "line": 251,
+    "line": 259,
     "section": "Methods",
     "sentence": "item against the public reviews or notice. The candidates, 18 eLife reviewed preprints and 26 retracted papers, were collected on 2026-12-08, and four of each",
     "from": "F22"
   },
   {
     "value": "5.5",
-    "line": 258,
+    "line": 266,
     "section": "Methods",
     "sentence": "allowed it), on Claude Opus 5.5, Fable 5.2 or Codex, with the reference, reporting and policy checks on some papers.",
     "from": "F66"
   },
   {
     "value": "5.2",
-    "line": 258,
+    "line": 266,
     "section": "Methods",
     "sentence": "allowed it), on Claude Opus 5.5, Fable 5.2 or Codex, with the reference, reporting and policy checks on some papers.",
     "from": "F25"
   },
   {
     "value": "5.6",
-    "line": 260,
+    "line": 268,
     "section": "Methods",
     "sentence": "raised in full (the run raised the same point), in part (a related point, or part of it), or missed, naming the run's findings that raised it (`score.md`). A second judge, a fresh Claude Opus 5.6 session",
     "from": "docs/cacheability.md"
   },
   {
     "value": "1",
-    "line": 285,
+    "line": 293,
     "section": "Methods",
     "sentence": "edits alone, as Paper 1's v0.6 run was. Printed across the page.",
     "from": "F2"
   },
   {
     "value": "2",
-    "line": 291,
+    "line": 299,
     "section": "Methods",
     "sentence": "| Evaluation numbers | Paper 2's evaluation table | pair recall printed as 0.67, 1.00, 1.00; a fresh scorer gave 0.33, 1.00, 0.33 | the table came from later runs whose raw archive is missing; the claim of a contradiction was withdrawn |",
     "from": "F12"
   },
   {
     "value": "0.67",
-    "line": 291,
+    "line": 299,
     "section": "Methods",
     "sentence": "| Evaluation numbers | Paper 2's evaluation table | pair recall printed as 0.67, 1.00, 1.00; a fresh scorer gave 0.33, 1.00, 0.33 | the table came from later runs whose raw archive is missing; the claim of a contradiction was withdrawn |",
     "from": "F10"
   },
   {
     "value": "1.00",
-    "line": 291,
+    "line": 299,
     "section": "Methods",
     "sentence": "| Evaluation numbers | Paper 2's evaluation table | pair recall printed as 0.67, 1.00, 1.00; a fresh scorer gave 0.33, 1.00, 0.33 | the table came from later runs whose raw archive is missing; the claim of a contradiction was withdrawn |",
     "from": "F2"
   },
   {
     "value": "1.00",
-    "line": 291,
+    "line": 299,
     "section": "Methods",
     "sentence": "| Evaluation numbers | Paper 2's evaluation table | pair recall printed as 0.67, 1.00, 1.00; a fresh scorer gave 0.33, 1.00, 0.33 | the table came from later runs whose raw archive is missing; the claim of a contradiction was withdrawn |",
     "from": "F2"
   },
   {
     "value": "0.33",
-    "line": 291,
+    "line": 299,
     "section": "Methods",
     "sentence": "| Evaluation numbers | Paper 2's evaluation table | pair recall printed as 0.67, 1.00, 1.00; a fresh scorer gave 0.33, 1.00, 0.33 | the table came from later runs whose raw archive is missing; the claim of a contradiction was withdrawn |",
     "from": "F10"
   },
   {
     "value": "1.00",
-    "line": 291,
+    "line": 299,
     "section": "Methods",
     "sentence": "| Evaluation numbers | Paper 2's evaluation table | pair recall printed as 0.67, 1.00, 1.00; a fresh scorer gave 0.33, 1.00, 0.33 | the table came from later runs whose raw archive is missing; the claim of a contradiction was withdrawn |",
     "from": "F2"
   },
   {
     "value": "0.33",
-    "line": 291,
+    "line": 299,
     "section": "Methods",
     "sentence": "| Evaluation numbers | Paper 2's evaluation table | pair recall printed as 0.67, 1.00, 1.00; a fresh scorer gave 0.33, 1.00, 0.33 | the table came from later runs whose raw archive is missing; the claim of a contradiction was withdrawn |",
     "from": "F10"
   },
   {
     "value": "2",
-    "line": 292,
+    "line": 300,
     "section": "Methods",
     "sentence": "| Stale journal facts | Paper 2's submission strategy | Database's impact factor given as 3.6 | 2.7 on the journal's page, 63-day first decision; Database dropped |",
     "from": "F12"
   },
   {
     "value": "3.6",
-    "line": 292,
+    "line": 300,
     "section": "Methods",
     "sentence": "| Stale journal facts | Paper 2's submission strategy | Database's impact factor given as 3.6 | 2.7 on the journal's page, 63-day first decision; Database dropped |",
     "from": "F13"
   },
   {
     "value": "2.7",
-    "line": 292,
+    "line": 300,
     "section": "Methods",
     "sentence": "| Stale journal facts | Paper 2's submission strategy | Database's impact factor given as 3.6 | 2.7 on the journal's page, 63-day first decision; Database dropped |",
     "from": "F13"
   },
   {
     "value": "63",
-    "line": 292,
+    "line": 300,
     "section": "Methods",
     "sentence": "| Stale journal facts | Paper 2's submission strategy | Database's impact factor given as 3.6 | 2.7 on the journal's page, 63-day first decision; Database dropped |",
     "from": "F13"
   },
   {
     "value": "1",
-    "line": 293,
+    "line": 301,
     "section": "Methods",
     "sentence": "| Detail in the wrong section | Paper 1 v0.6 | 12 misplaced passages, the ones the authors had moved by hand | none after the authors' repair |",
     "from": "F2"
   },
   {
     "value": "12",
-    "line": 293,
+    "line": 301,
     "section": "Methods",
     "sentence": "| Detail in the wrong section | Paper 1 v0.6 | 12 misplaced passages, the ones the authors had moved by hand | none after the authors' repair |",
     "from": "F22"
   },
   {
     "value": "8",
-    "line": 294,
+    "line": 302,
     "section": "Methods",
     "sentence": "| The section-roles check | a seeded evaluation case | 8 of 8 rubric items (earlier skill and no skill: 3) | its clean control's false passages cleared in 0.48.1 |",
     "from": "F22"
   },
   {
     "value": "8",
-    "line": 294,
+    "line": 302,
     "section": "Methods",
     "sentence": "| The section-roles check | a seeded evaluation case | 8 of 8 rubric items (earlier skill and no skill: 3) | its clean control's false passages cleared in 0.48.1 |",
     "from": "F22"
   },
   {
     "value": "3",
-    "line": 294,
+    "line": 302,
     "section": "Methods",
     "sentence": "| The section-roles check | a seeded evaluation case | 8 of 8 rubric items (earlier skill and no skill: 3) | its clean control's false passages cleared in 0.48.1 |",
     "from": "F13"
   },
   {
     "value": "1",
-    "line": 296,
+    "line": 304,
     "section": "Methods",
     "sentence": "**Table 2. One referee panel run on two model families (Paper 1 v0.5).**",
     "from": "F2"
   },
   {
     "value": "44",
-    "line": 300,
+    "line": 308,
     "section": "Methods",
     "sentence": "| Concerns raised | 44 | 18 |",
     "from": "F27"
   },
   {
     "value": "18",
-    "line": 300,
+    "line": 308,
     "section": "Methods",
     "sentence": "| Concerns raised | 44 | 18 |",
     "from": "F22"
   },
   {
     "value": "17",
-    "line": 301,
+    "line": 309,
     "section": "Methods",
     "sentence": "| Called major | 17 (39%) | 15 (83%) |",
     "from": "F7"
   },
   {
     "value": "39%",
-    "line": 301,
+    "line": 309,
     "section": "Methods",
     "sentence": "| Called major | 17 (39%) | 15 (83%) |",
     "from": "F24"
   },
   {
     "value": "15",
-    "line": 301,
+    "line": 309,
     "section": "Methods",
     "sentence": "| Called major | 17 (39%) | 15 (83%) |",
     "from": "F7"
   },
   {
     "value": "83%",
-    "line": 301,
+    "line": 309,
     "section": "Methods",
     "sentence": "| Called major | 17 (39%) | 15 (83%) |",
     "from": "docs/paper/benchmark/B22-fable/score.md"
   },
   {
     "value": "12",
-    "line": 302,
+    "line": 310,
     "section": "Methods",
     "sentence": "| Major after adjudication | 12 of 17 | 8 of 15 |",
     "from": "F22"
   },
   {
     "value": "17",
-    "line": 302,
+    "line": 310,
     "section": "Methods",
     "sentence": "| Major after adjudication | 12 of 17 | 8 of 15 |",
     "from": "F7"
   },
   {
     "value": "8",
-    "line": 302,
+    "line": 310,
     "section": "Methods",
     "sentence": "| Major after adjudication | 12 of 17 | 8 of 15 |",
     "from": "F22"
   },
   {
     "value": "15",
-    "line": 302,
+    "line": 310,
     "section": "Methods",
     "sentence": "| Major after adjudication | 12 of 17 | 8 of 15 |",
     "from": "F7"
   },
   {
     "value": "27",
-    "line": 303,
+    "line": 311,
     "section": "Methods",
     "sentence": "| Distinct problems raised | 27 | 12 |",
     "from": "F26"
   },
   {
     "value": "12",
-    "line": 303,
+    "line": 311,
     "section": "Methods",
     "sentence": "| Distinct problems raised | 27 | 12 |",
     "from": "F22"
   },
   {
     "value": "10",
-    "line": 304,
+    "line": 312,
     "section": "Methods",
     "sentence": "| Raised by both | 10 | 10 |",
     "from": "F25"
   },
   {
     "value": "10",
-    "line": 304,
+    "line": 312,
     "section": "Methods",
     "sentence": "| Raised by both | 10 | 10 |",
     "from": "F25"
   },
   {
     "value": "29",
-    "line": 306,
+    "line": 314,
     "section": "Methods",
     "sentence": "29 distinct problems in all.",
     "from": "F26"
   },
   {
     "value": "1",
-    "line": 310,
+    "line": 318,
     "section": "Methods",
     "sentence": "**Figure 3. A blind run against what people raised on one paper.** (a) Paper 1's v0.3 draft against every problem",
     "from": "F2"
   },
   {
     "value": "92",
-    "line": 312,
+    "line": 320,
     "section": "Methods",
     "sentence": "run had corrected it (hatched: comments on passages the run had written). (b) The 92 v0.7 comments the run did not catch",
     "from": "docs/skill-landscape-2026-10.md"
   },
   {
     "value": "78",
-    "line": 313,
+    "line": 321,
     "section": "Methods",
     "sentence": "in full (in part, missed, or on its own passages): 78 fall in a skill's remit, the other 14 are wording preferences",
     "from": "docs/paper/benchmark/second-reading.md"
   },
   {
     "value": "14",
-    "line": 313,
+    "line": 321,
     "section": "Methods",
     "sentence": "in full (in part, missed, or on its own passages): 78 fall in a skill's remit, the other 14 are wording preferences",
     "from": "F7"
   },
   {
     "value": "6",
-    "line": 327,
+    "line": 335,
     "section": "Methods",
     "sentence": "| B1 language test (statistics) | Claude | 6 | 6 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "6",
-    "line": 327,
+    "line": 335,
     "section": "Methods",
     "sentence": "| B1 language test (statistics) | Claude | 6 | 6 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "0",
-    "line": 327,
+    "line": 335,
     "section": "Methods",
     "sentence": "| B1 language test (statistics) | Claude | 6 | 6 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "0",
-    "line": 327,
+    "line": 335,
     "section": "Methods",
     "sentence": "| B1 language test (statistics) | Claude | 6 | 6 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "2",
-    "line": 328,
+    "line": 336,
     "section": "Methods",
     "sentence": "| B21 (ethics and consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "2",
-    "line": 328,
+    "line": 336,
     "section": "Methods",
     "sentence": "| B21 (ethics and consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "0",
-    "line": 328,
+    "line": 336,
     "section": "Methods",
     "sentence": "| B21 (ethics and consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "0",
-    "line": 328,
+    "line": 336,
     "section": "Methods",
     "sentence": "| B21 (ethics and consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "2",
-    "line": 329,
+    "line": 337,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "2",
-    "line": 329,
+    "line": 337,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "0",
-    "line": 329,
+    "line": 337,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "0",
-    "line": 329,
+    "line": 337,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Codex | 2 | 2 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "2",
-    "line": 330,
+    "line": 338,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Fable | 2 | 2 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "2",
-    "line": 330,
+    "line": 338,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Fable | 2 | 2 | 0 | 0 |",
     "from": "F12"
   },
   {
     "value": "0",
-    "line": 330,
+    "line": 338,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Fable | 2 | 2 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "0",
-    "line": 330,
+    "line": 338,
     "section": "Methods",
     "sentence": "| B22 case report (consent) | Fable | 2 | 2 | 0 | 0 |",
     "from": "F1"
   },
   {
     "value": "1",
-    "line": 331,
+    "line": 339,
     "section": "Methods",
     "sentence": "| B23 (ethics approval) | Codex | 1 | 0 | 1 | 0 |",
     "from": "F2"
   },
   {
     "value": "0",
-    "line": 331,
+    "line": 339,
     "section": "Methods",
     "sentence": "| B23 (ethics approval) | Codex | 1 | 0 | 1 | 0 |",
     "from": "F1"
   },
   {
     "value": "1",
-    "line": 331,
+    "line": 339,
     "section": "Methods",
     "sentence": "| B23 (ethics approval) | Codex | 1 | 0 | 1 | 0 |",
     "from": "F2"
   },
   {
     "value": "0",
-    "line": 331,
+    "line": 339,
     "section": "Methods",
     "sentence": "| B23 (ethics approval) | Codex | 1 | 0 | 1 | 0 |",
     "from": "F1"
