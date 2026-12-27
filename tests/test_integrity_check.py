@@ -22,6 +22,7 @@ from types import ModuleType
 
 import httpx
 import pytest
+import yaml
 from typer.testing import CliRunner
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1185,7 +1186,11 @@ def _under(md: str) -> dict[str, str]:
 
 
 def test_the_report_groups_findings_by_when_they_can_be_done(tmp_path: Path) -> None:
-    report = scan_ic.scan(_staged(tmp_path), online=False, search_unidentified=False, venue="genome-research")
+    catalogue = Path(__file__).resolve().parents[1] / "skills/manuscript-integrity-check/references/venues.yaml"
+    venues = yaml.safe_load(catalogue.read_text(encoding="utf-8"))["venues"]
+    unread = next(k for k, v in venues.items() if "limits" in v and v["limits"] is None and "inherits" not in v
+                  and "kind" not in v)  # any journal whose limits nobody has read
+    report = scan_ic.scan(_staged(tmp_path), online=False, search_unidentified=False, venue=unread)
     md = scan_ic.to_markdown(report)
     headings = [h for h in re.findall(r"^## .+$", md, flags=re.MULTILINE) if h in STAGE_HEADINGS]
     assert headings == STAGE_HEADINGS  # every stage present here, in the order the authors work

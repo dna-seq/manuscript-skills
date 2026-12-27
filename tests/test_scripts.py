@@ -320,7 +320,11 @@ def test_bioinformatics_recommends_its_abstract_length() -> None:
 
 
 def test_unrecorded_venue_limits_are_not_assessed_not_passed() -> None:
-    found = [f for f in scan._venue_findings([], 99999, 9999, "genome-research", "zenodo") if f.check == "venue"]
+    catalogue = SKILLS / "manuscript-integrity-check" / "references" / "venues.yaml"
+    venues = yaml.safe_load(catalogue.read_text(encoding="utf-8"))["venues"]
+    unread = next(k for k, v in venues.items() if "limits" in v and v["limits"] is None and "inherits" not in v
+                  and "kind" not in v)  # any journal whose limits nobody has read
+    found = [f for f in scan._venue_findings([], 99999, 9999, unread, "zenodo") if f.check == "venue"]
     assert len(found) == 1 and found[0].severity == scan.Severity.info and "not checked" in found[0].message
 
 
