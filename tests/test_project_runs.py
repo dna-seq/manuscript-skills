@@ -369,7 +369,8 @@ def test_evidence_paths_cannot_escape_or_overwrite_an_attempt(manuscript: Path) 
     assert (run/'manuscript-prose-edit/report.md').read_text() == 'Evidence'
 
 
-def test_concurrent_writer_fails_without_touching_manifest(manuscript: Path) -> None:
+def test_concurrent_writer_fails_without_touching_manifest(manuscript: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(runs, 'LOCK_WAIT', 1)  # the refusal, without the full minute's wait
     assert configure(manuscript).exit_code == 0
     run = start(manuscript)
     before = (run/'run.json').read_bytes()

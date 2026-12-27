@@ -31,7 +31,9 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   has a revised version at eLife (checked 2026-12-25), so this needs new papers: A7 (mitochondrial DNA variants and
   telomere length) and A8 (gene expression programs in long-lived mutants) have one. Anton agreed (D15): both
   run after Monday 2026-12-28 10:00.
-- More retracted papers, with reasons in images, data or an analysis the text does not show.
+- More retracted papers, with reasons in images, data or an analysis the text does not show. Three are ready as
+  blind texts, not yet run: B13 (brown fat in ageing; wrong source data), B11 (drought trends; an error in the code) and
+  B24 (sarcoma proteomics; repeated images). They run after A7 and A8.
 - Papers referees resisted that proved useful: the measure is fixed and five pairs are drawn
   (`docs/paper/benchmark/resisted.md`). Left: ten runs, for which Anton is asked first.
 - The same runs on papers whose outcome the model surely knows.

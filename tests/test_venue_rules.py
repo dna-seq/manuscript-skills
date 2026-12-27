@@ -130,13 +130,14 @@ def test_the_ladder_says_it_is_not_finished_while_a_rule_was_never_read(catalogu
 
 
 def test_stale_and_common_list_the_rules_nobody_read(catalogue: Path) -> None:
-    code, out, _ = _run("stale", "unread", "open", "blank", "--format", "csv")
+    on = ("--on", "2026-11-01")  # the fixture was read on 2026-10-28: later, its AI policy is stale too
+    code, out, _ = _run("stale", "unread", "open", "blank", *on, "--format", "csv")
     rows = list(csv.DictReader(io.StringIO(out)))
     assert code == 0
     assert {(r["key"], r["field"]) for r in rows} == {("unread", "validation_requirements"),
                                                      ("blank", "screening_rules")}
     assert {r["source"] for r in rows} == {"https://unread.example/guidelines", "https://blank.example/help"}
-    code, out, _ = _run("stale", "unread")
+    code, out, _ = _run("stale", "unread", *on)
     assert "never read" in out and "https://unread.example/guidelines" in out
     code, out, _ = _run("common", "open", "unread", "blank")
     gaps = out.split("## Not researched yet", 1)[1]

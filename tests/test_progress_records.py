@@ -297,7 +297,9 @@ def test_a_run_from_before_the_progress_records_still_validates_and_takes_them(m
     ['wait', '--question', 'Which journal?'],
     ['resume'],
 ])
-def test_the_progress_commands_wait_for_the_active_writer(manuscript: Path, command: list[str]) -> None:
+def test_the_progress_commands_wait_for_the_active_writer(manuscript: Path, command: list[str],
+                                                         monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(runs, 'LOCK_WAIT', 1)  # the refusal, without the full minute's wait
     run = start(manuscript, '--skill', 'manuscript-improve')
     before = (run / 'run.json').read_text(encoding='utf-8')
     with runs.FileLock(run / '.writer.lock'):
