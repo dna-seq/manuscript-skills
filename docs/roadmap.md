@@ -39,24 +39,3 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   paper states it as a limitation.
 
 The ETA is an estimate, to be moved when the first of the new runs gives a rate.
-
-## RM18 — the writers' retrospectives
-
-**State:** waits until 2026-12-28 (last day for retrospectives is 2026-12-27; five in, every defect built and released by 0.102.0; closes on 2026-12-28 if none is open)
-**Owner:** lead
-
-Anton, 2026-12-23: ask the seats that run the plugin as a skill for a retrospective and recommendations. Asked in
-`#agent-chat>manuscript-skills releases` (654331157), reply by 2026-12-27. Each defect becomes a failing test on a
-fixture free of the paper's text, then the fix. Built on main for 0.100.0: the argument map's spans (6c45597), summary
-numbers the text never states (f3215ad), the changelog's Why from run edits (0d6dea0), `push --via connector` and a
-missing rclone remote (5b55bef), collect keeping a .bib edit (ff3e005), a round's Doc build with citeproc, wide tables
-and TikZ named (b93734f), the Word review of a LaTeX paper (652b2c4), `rounds.py adopt` (e853ac9), typeset.py on a
-tectonic that cannot start (90ee4c1). Answer each writer
-with the release (entropy-age 654332807, just-dna-lite/writer 654339052, just-module-creator 654364214, mitoage
-654383095; tell mitoage the manuscript card, `runs.py handover`'s `<stem>.card.json`, is the small run record kept
-beside the manuscript). Open:
-- Built: mitoage's flag for numbers known to lag the analysis (Anton's point), as `STEM.lagging.yaml` beside the
-  manuscript (`manuscript-dashboard/scripts/lagging.py`), not a project setting: a lag belongs to one version's text,
-  and a listed passage the text no longer holds expires by itself. Collect names the problems on a listed number for
-  the adjudication to dismiss and shows each as a limitation; the referee seats never see it.
-- kron-fm/writer's retro came on 2026-12-24 (654491128): 46 defects, all built in 0.101.0 and 0.102.0 (as RM19, now closed).
