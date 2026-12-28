@@ -49,8 +49,10 @@ ask about, each flag with the nodes it rests on (a sentence about future work su
 
 `workspace` builds a fresh agent's folder: the mapper's (the paper as `paper.md`, references/method.md and a brief
 asking for `argument.yaml`) or the second reader's (the paper, the worksheet `reading.yaml` and a brief; never the
-map). Neither brief asks the agent to run a command: the coordinator checks what comes back. It prints the folder,
-the brief, the file to expect back and the next command, and never writes into a folder that holds anything.
+map). Neither brief asks the agent to run the plugin's scripts: the coordinator checks what comes back. Both say that
+shell commands may read and write the folder's files, since some CLIs have no other way to open a file. It prints
+the folder, the brief, the file to expect back and the next command, and never writes into a folder that holds
+anything.
 
 `findings` checks the map the same way and writes the stage's report and findings.json through
 manuscript-dashboard's stage_findings.py (prefix AM, category Claims and evidence, stage writing, never a decision;
@@ -1004,8 +1006,9 @@ You are mapping the argument of the paper in `paper.md`, in this folder.
 3. Write `argument.yaml` in this folder, beginning `paper: paper.md`. Every quote is copied word for word from
    `paper.md`. Map what the paper offers, not what it should have offered.
 
-Run no command and write no other file: the coordinator checks the map when you are done and sends back anything
-the check refuses (a quote the paper lacks, an unknown node, an id that is a code such as C12).
+Read and write the files here with whatever your tool gives you, plain shell commands such as `cat` and `sed`
+included. Run no check of your own and write no other file: the coordinator checks the map when you are done and
+sends back anything the check refuses (a quote the paper lacks, an unknown node, an id that is a code such as C12).
 """
 
 READER_BRIEF = """# Read these points again, from the paper
@@ -1020,7 +1023,9 @@ noise. For each item, read the paper (you are not given the map, on purpose) and
 - `change`: what the authors should change, one sentence; empty when the answer settles the point.
 
 Leave all four empty when the item names no real problem. Of two items on one problem at one place, fill only one.
-Run no command and write no other file: the coordinator reads `reading.yaml` back.
+
+Read and write the files here with whatever your tool gives you, plain shell commands such as `cat` and `sed`
+included. Write no other file: the coordinator reads `reading.yaml` back.
 """
 
 

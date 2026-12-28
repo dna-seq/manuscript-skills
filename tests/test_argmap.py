@@ -707,7 +707,10 @@ def test_the_mapper_and_the_second_reader_get_a_folder_and_a_brief(tmp_path: Pat
     assert sorted(p.name for p in mapper.iterdir()) == ["brief.md", "method.md", "paper.md"]
     assert told["expect"] == "argument.yaml" and "--expect argument.yaml" in told["run_with"]
     brief = (mapper / "brief.md").read_text(encoding="utf-8")
-    assert "Run no command" in brief and "paper: paper.md" in brief
+    assert "paper: paper.md" in brief
+    # A CLI that opens files only through a shell (Codex) must not be told to run no command: it then reads nothing.
+    for text in (argmap.MAPPER_BRIEF, argmap.READER_BRIEF):
+        assert "Run no command" not in text and "shell commands such as `cat`" in " ".join(text.split())
     assert (mapper / "paper.md").read_text(encoding="utf-8") == PAPER
     with pytest.raises(SystemExit):
         argmap.main(["workspace", "mapper", "--paper", str(paper), "--into", str(mapper)])

@@ -27,7 +27,7 @@ coordinator reads them beside the referees' findings at adjudication, so the ref
    offer. When a fresh agent maps it (a seat through manuscript-other-models' `models.py run`), build its folder
    and brief with `uv run --script scripts/argmap.py workspace mapper --paper PAPER.md --into
    RUN/manuscript-argument-map/mapper` and run it with the `--expect argument.yaml` it prints: the brief asks for
-   no command, so check what comes back yourself (step 2), and copy it into the run's folder. Its `paper:
+   no check, so check what comes back yourself (step 2), and copy it into the run's folder. Its `paper:
    paper.md` may stay; `--paper` names the run's input.
 2. **Check it** from this skill's folder:
 
@@ -59,8 +59,9 @@ coordinator reads them beside the referees' findings at adjudication, so the ref
    uv run --script scripts/argmap.py findings RUN/manuscript-argument-map/argument.yaml --paper PAPER.md --run RUN --reading RUN/manuscript-argument-map/reading.yaml
    ```
 
-   An item becomes a finding only when its reading quotes the claim and what undermines it, finds no answer, and
-   names the change, which becomes its action; every other flag stays on the graph (`graph_only`, with why), linked
+   An item becomes a finding only when its reading quotes the claim and what undermines it and names the change,
+   which becomes its action. An item with an answer and no change is settled by the paper and is none; one with an
+   answer and a change is answered in part, and its finding quotes that answer; every other flag stays on the graph (`graph_only`, with why), linked
    to no finding. A reading that misses an item or quotes words the paper lacks is refused.
    Each flag the reading keeps is one finding (`AM-1`, ...), quoting the paper's node, category Claims and evidence, stage
    writing, never a decision: major for a root claim with no evidence, a causal root claim resting on observation,
