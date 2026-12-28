@@ -238,7 +238,8 @@ you can ask for selected sections or one stage at a time instead.
 - Reference and availability checks look up public identifiers online: DOIs, PMIDs, accessions,
   package names and links in the text. A reference without a working identifier is searched in Crossref
   by its own text, and a resolved reference's record is read from Europe PMC as a second source. Nothing
-  else from the manuscript is sent.
+  else from the manuscript is sent. A link in the text is opened at its own site; if your draft holds private
+  links, ask for the check with `--no-links`, which looks up the reference list only.
 - Journal requirements are read from the journals' own pages. To see where named colleagues publish, journal
   selection sends their names to OpenAlex, and only on request.
 - AI-text detector checks run only when you ask. The default detector runs on your computer; a hosted
