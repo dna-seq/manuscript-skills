@@ -54,7 +54,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 from enum import Enum
 from pathlib import Path
-from typing import Annotated, Callable, Optional
+from typing import Annotated, Any, Callable, Optional
 
 import httpx
 import typer
@@ -129,7 +129,8 @@ class Reference(BaseModel):
     other_ids: list[str] = []  # further identifiers the entry carries ("doi:10...", "pmid:123"), each checked too
     cited_title: Optional[str] = None  # the title as cited, when the entry has a title field (BibTeX)
     # Strictly normalised cited title against the record's: same | differs (a fuzzy match that is not exact) |
-    # no_title (a BibTeX entry with no title field) | not_compared
+    # no_title (an entry that gives no title) | not_compared (no record was read). A plain entry has no title field:
+    # its words are compared with the record's title: same | close (some words differ) | differs (another work)
     title_check: str = "not_compared"
     other_id_checks: list[dict[str, Optional[str]]] = []  # one per other_ids: id, state, title, why, same_work
     url_status: Optional[str] = None  # the url field's answer: "ok HTTP 200", "dead HTTP 404", "blocked ...", "unknown ..."
@@ -220,6 +221,7 @@ class ReferenceReport(BaseModel):
     inline_ids: list[InlineId] = []
     prose_works: list[ProseWork] = []  # works named in the text when there is no reference list
     unanswered: list[str] = []  # the online lookups that got no answer, to ask again with --retry-unanswered
+    service_times: list[dict[str, Any]] = []  # per service: requests, seconds, the longest one
 
 
 class Report(BaseModel):
@@ -235,6 +237,7 @@ class Report(BaseModel):
     inline_ids: list[InlineId] = []
     prose_works: list[ProseWork] = []
     unanswered: list[str] = []  # the online lookups that got no answer, to ask again with --retry-unanswered
+    service_times: list[dict[str, Any]] = []  # per service: requests, seconds, the longest one
 
 
 # --------------------------------------------------------------------------------------------------
@@ -1913,6 +1916,25 @@ API_HOSTS = {"api.crossref.org", "api.datacite.org", "export.arxiv.org", "www.eb
              "www.medrxiv.org", "www.biorxiv.org", "arxiv.org"}
 _ASKED: dict[tuple, Optional[httpx.Response]] = {}
 _LAST_ASK: dict[str, float] = {}
+_WAITED: dict[str, list[float]] = {}  # per service: requests, seconds spent on them (its waits included), the longest
+
+
+def _took(url: str, since: float) -> None:
+    """One request's time, waits and retries included, under its service."""
+    seconds = time.monotonic() - since
+    with _LOCKS_GUARD:
+        spent = _WAITED.setdefault(_host(url), [0, 0.0, 0.0])
+        spent[0] += 1
+        spent[1] += seconds
+        spent[2] = max(spent[2], seconds)
+
+
+def service_times() -> list[dict[str, Any]]:
+    """Where the online lookups' time went, the slowest service first, so a slow scan says which one it waited for."""
+    return [{"service": host, "requests": int(n), "seconds": round(total, 1), "longest": round(longest, 1)}
+            for host, (n, total, longest) in sorted(_WAITED.items(), key=lambda x: -x[1][1])]
+
+
 _HOST_LOCKS: dict[str, threading.Lock] = {}
 _LOCKS_GUARD = threading.Lock()
 LOOKUP_WORKERS = 6  # references looked up at once; each service still answers one request at a time
@@ -1967,6 +1989,7 @@ def _get(client: httpx.Client, url: str, accept: Optional[str] = None, follow: b
     with _host_lock(url):  # the service's wait, a 429's included, holds back this thread's next request to it
         if key in _ASKED:
             return _ASKED[key]
+        since = time.monotonic()
         for attempt in range(3):
             _space(url)
             try:
@@ -1980,6 +2003,7 @@ def _get(client: httpx.Client, url: str, accept: Optional[str] = None, follow: b
                 r = None
                 continue
             break
+        _took(url, since)
         _ASKED[key] = r
     return r
 
@@ -1989,11 +2013,13 @@ def _head(client: httpx.Client, url: str, follow: bool = False) -> Optional[http
     if key not in _ASKED:
         with _host_lock(url):
             if key not in _ASKED:
+                since = time.monotonic()
                 _space(url)
                 try:
                     _ASKED[key] = client.head(url, follow_redirects=follow)
                 except (httpx.HTTPError, httpx.InvalidURL, ValueError):
                     _ASKED[key] = None
+                _took(url, since)
     return _ASKED[key]
 
 
@@ -2851,6 +2877,9 @@ def _resolve_one(client: httpx.Client, ref: Reference, search_unidentified: bool
         elif ref.cited_title and ref.status in ("resolved", "retracted", "concern"):
             same = _strict_title(ref.cited_title) == _strict_title(ref.resolved_title)
             ref.title_check = "same" if same else "differs"
+        elif not ref.cited_title:  # a plain entry: the record's title was looked for in its words
+            ref.title_check = ("same" if ref.title_similarity >= TITLE_MATCH else
+                               "close" if ref.title_similarity >= 0.6 else "differs")
         if ref.status in ("resolved", "retracted", "concern") and ref.resolved_authors and names_authors:
             _compare_authors(ref, _record_source(ref))
         if ref.first_author_found is False and ref.status in ("resolved", "retracted", "concern") \
@@ -3409,7 +3438,7 @@ def _reference_findings(refs: list[Reference], online: bool = False, unidentifie
                             "Cite the published version after confirming it still reports what you cite. ")
                            + "Keep the preprint only if you need content the published version dropped.",
                 stage=Stage.journal, repair="agreed" if settled else "", kind="published version" if settled else "")
-        if ref.title_check == "differs" and ref.status not in ("unresolved", "mismatch"):
+        if ref.title_check == "differs" and ref.cited_title and ref.status not in ("unresolved", "mismatch"):
             a, b = _strict_title(ref.cited_title or ""), _strict_title(ref.resolved_title or "")
             tail = (" One is the other with a subtitle added or dropped." if a.startswith(b + " ")
                     or b.startswith(a + " ") else "")
@@ -3811,6 +3840,7 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
                      earlier: Optional[dict] = None) -> ReferenceReport:
     """Identity and citation consistency only, shared by focused checks and full audits."""
     _ASKED.clear()  # one run, one cache: never an answer from an earlier run in the same process
+    _WAITED.clear()
     raw = path.read_text(encoding="utf-8")
     text = _strip_comments(raw)
     lines = _lines(text)
@@ -3972,7 +4002,8 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
     order = {s: i for i, s in enumerate(Severity)}
     findings.sort(key=lambda f: (order[f.severity], f.line or 0))
     return ReferenceReport(path=str(path), online=online, findings=findings, references=refs, inline_ids=inline,
-                           prose_works=works, unanswered=unanswered_lookups(refs, inline) if online else [])
+                           prose_works=works, unanswered=unanswered_lookups(refs, inline) if online else [],
+                           service_times=service_times() if online else [])
 
 
 def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[str] = None,
@@ -4086,7 +4117,8 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
     findings.sort(key=lambda f: (order[f.severity], f.line or 0))
     return Report(path=str(path), words=n_words, abstract_words=abstract_words, findings=findings, references=refs,
                   vocabulary_per_1000_words=densities, top_vocabulary=top, ing_tails=ing_tails, final=final,
-                  inline_ids=reference_report.inline_ids, prose_works=reference_report.prose_works, unanswered=reference_report.unanswered)
+                  inline_ids=reference_report.inline_ids, prose_works=reference_report.prose_works, unanswered=reference_report.unanswered,
+                  service_times=reference_report.service_times)
 
 
 def ref_unanswered(ref: Reference) -> list[str]:

@@ -235,12 +235,10 @@ def _where(f: dict[str, Any]) -> str:
 
 
 def _line(f: dict[str, Any], bullet: str) -> list[str]:
-    text = (f"{bullet} **{f['summary'].strip()}** ({SEVERITY[f['severity']]}) {_where(f)}{_detail(f)} "
+    text = (f"{bullet} **{f['summary'].strip()}** ({SEVERITY[f['severity']]}{'; your choice' if f.get('decision') else ''}) {_where(f)}{_detail(f)} "
             f"{str(f.get('action') or '').strip()}")  # a missing action is refused with the rest, never a crash
     if f.get("owner"):
         text += f" ({f['owner']} takes it.)"
-    if f.get("decision"):
-        text += " This choice is yours."
     lines = [text]
     for k, option in enumerate(f.get("options") or [], 1):
         lines.append(f"   {k}. {option}")
@@ -584,6 +582,10 @@ def main(argv: list[str] | None = None) -> int:
         print(exc, file=sys.stderr)
         return 2
     found = problems_of(items, args.skill, texts)
+    held = "\n".join([texts, stage_check().quoted_elsewhere(args.run)]) if head or tail else ""
+    for given, part in ((args.head, head), (args.tail, tail)):  # a report's hand-written parts: listed, never refused
+        for line in stage_check().quotes_missing(part, held) if given else []:
+            print(f"{given.name}: {line}", file=sys.stderr)
     folder = args.run / args.skill
     suffix = free_attempt(folder) if folder.is_dir() else ""
     report_path, findings_path = folder / f"stage-report{suffix}.md", folder / f"findings{suffix}.json"

@@ -282,3 +282,162 @@ def test_the_calculators_are_commands() -> None:
     got = CliRunner().invoke(numbers.calculators, ["p-table", "1/11", "2/26", "3/13", "--p", "0.153"])
     assert got.exit_code == 0 and "<- fits the printed p" in got.output
     assert CliRunner().invoke(numbers.calculators, ["p-table", "5/3", "1/2"]).exit_code == 2
+
+
+# ---------- what cost the agents time ----------
+
+style = _load("rm20_style", "manuscript-deslop/scripts/style_profile.py")
+stage_check = _load("rm20_stage_check", "manuscript-dashboard/scripts/stage_check.py")
+stage_findings = _load("rm20_stage_findings", "manuscript-dashboard/scripts/stage_findings.py")
+workspaces = _load("rm20_workspaces", "manuscript-peer-review/scripts/workspaces.py")
+sample = _load("rm20_sample", "manuscript-reference-check/scripts/sample_claims.py")
+support = _load("rm20_support", "manuscript-reference-check/scripts/support.py")
+argmap = _load("rm20_argmap", "manuscript-argument-map/scripts/argmap.py")
+
+
+def test_a_sentence_of_numbers_is_as_long_as_it_reads() -> None:
+    sums = ["The table gives 12, 15, 18 and 21, which sum to 66, not 70.",
+            "The text gives 0.42 (0.31 to 0.55) at n = 14 and 0.61 at n = 18.",
+            "The two groups of 24 and 31 plants give 55, against 58 in Methods.",
+            "The rate of 3.5 per 100 at 12 h becomes 7.1 per 100 at 24 h."]
+    assert style.declarative_chain(sums) is None
+    assert style.declarative_chain(["Maps matter.", "Data talk.", "Speed wins.", "Trust grows slowly."])
+
+
+def test_a_decision_is_said_in_the_label_and_adds_no_sentence() -> None:
+    line = "\n".join(stage_findings._line({"id": "IC-1", "severity": "major", "summary": "The sample is unclear.",
+                                           "action": "State it.", "decision": True}, "-"))
+    assert "(Major; your choice)" in line and "This choice is yours" not in line
+
+
+def test_a_report_quotation_no_source_holds_is_listed_with_the_nearest_passage(tmp_path: Path) -> None:
+    source = "We grew the plants for twelve days under *constant* light. Roots were weighed at harvest."
+    report = ("The paper says “We grew the plants for twelve days under constant light,” as it should.\n"
+              "It also says “grew the plants for twenty days under constant light”.\n"
+              "Replace it with “plants were grown for twelve days”.\n")
+    found = stage_check.quotes_missing(report, source)
+    assert len(found) == 2
+    assert found[0].startswith("line 2") and "Nearest passage" in found[0] and "twelve days" in found[0]
+    assert "suggested wording" in found[1]
+    (tmp_path / "r.md").write_text(report, encoding="utf-8")
+    (tmp_path / "s.md").write_text(source, encoding="utf-8")
+    assert stage_check.main(["quotes", str(tmp_path / "r.md"), "--source", str(tmp_path / "s.md")]) == 1
+    (tmp_path / "r.md").write_text(report.splitlines()[0], encoding="utf-8")
+    assert stage_check.main(["quotes", str(tmp_path / "r.md"), "--source", str(tmp_path / "s.md")]) == 0
+
+
+def test_an_ask_names_no_specific_by_the_papers_vocabulary_or_a_cited_author() -> None:
+    paper = ("# T\n\n## Results\n\n" + "The WT plants grew. " * 12 + "We used Cellfinder once.\n\n"
+             "## References\n\n1. Marlow J, Quist P. (2019). Roots. J Bot.\n")
+    items = [{"id": "PR-1", "merges": ["SK-1"], "summary": "Controls unclear", "action": "Describe each control."}]
+    ask = "Compare with WT as Marlow did, run Cellfinder on the raw images and add a ResNet-50 baseline."
+    left = workspaces.asks_left_out(items, {"SK-1": {"change_my_mind": ask}}, paper)
+    assert len(left) == 1
+    named = left[0].split("which the item")[0]
+    assert "ResNet-50" in named and "Cellfinder" in named and "WT" not in named and "Marlow" not in named
+    # Singular and plural are one name.
+    items[0]["action"] = "Add the GPU timing."
+    assert workspaces.asks_left_out(items, {"SK-1": {"change_my_mind": "Report all GPUs used."}}, paper) == []
+
+
+def test_an_items_quote_is_checked_at_the_adjudication() -> None:
+    paper = "Growth was higher in shade."
+    said = workspaces.quote_problems([{"id": "PR-1", "quote": "in shade"}, {"id": "PR-2", "quote": "growth fell in shade"},
+                                      {"id": "PR-3", "quote": "higher in shade"}, {"id": "PR-4"}], paper)
+    assert len(said) == 2 and "PR-1" in said[0] and "three words" in said[0] and "PR-2" in said[1]
+
+
+CITING = """# T
+
+## Introduction
+
+Roots grow toward water [1]. Shoots grow toward light in many species [1, 2].
+
+## References
+
+1. Marlow J (2019). Roots. J Bot. https://doi.org/10.1000/roots
+2. Quist P (2020). Shoots. J Bot. https://doi.org/10.1000/shoots
+"""
+
+
+def test_the_sampled_claims_carry_their_sources(tmp_path: Path) -> None:
+    import yaml
+    paper, out = tmp_path / "paper.md", tmp_path / "claims.yaml"
+    paper.write_text(CITING, encoding="utf-8")
+    result = CliRunner().invoke(sample.app, [str(paper), "--all", "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    one, two = yaml.safe_load(out.read_text(encoding="utf-8"))["claims"]
+    assert one["source"] == "doi:10.1000/roots" and "sources" not in one
+    assert two["sources"] == {"[1]": "doi:10.1000/roots", "[2]": "doi:10.1000/shoots"} and "source" not in two
+    two["source"] = "[2]"  # the marker whose passage is quoted
+    out.write_text(yaml.safe_dump({"claims": [one, two]}), encoding="utf-8")
+    claims, _ = support.load_claims(out)
+    assert [c.source for c in claims] == ["doi:10.1000/roots", "doi:10.1000/shoots"]
+
+
+@pytest.mark.parametrize("claim, quote", [
+    ("Similar outcomes have been observed in offspring of aged mothers [8].", "Defects rose with maternal age."),
+    ("We observed similar increases in height [2].", "Height increased in every line."),
+    ("Fertiliser reduces root growth [3].", "Whether fertiliser increases root growth is controversial."),
+    ("Early shading is sufficient to increase height [4].",
+     "Early shading extended height, while late shading failed to increase height."),
+])
+def test_wording_that_states_no_opposite_direction_is_not_flagged(claim: str, quote: str) -> None:
+    assert support.polarity_mismatch(claim, quote) == []
+
+
+def test_a_real_opposite_direction_still_is() -> None:
+    assert support.polarity_mismatch("Shading increases height [4].", "Shading decreased height.")
+    assert support.polarity_mismatch("Height was similar in both groups [4].", "Height increased with shade.")
+
+
+def test_the_summary_counts_every_flag_and_the_exit_says_which(tmp_path: Path) -> None:
+    (tmp_path / "s.txt").write_text("Shading decreased height in 14 plants of the second trial that year.", encoding="utf-8")
+    claims = tmp_path / "claims.json"
+    claims.write_text(json.dumps([{"id": "C1", "location": "l", "reference": "[1]", "source": "s.txt",
+                                   "claim": "Shading increases height by 40% [1].",
+                                   "quote": "Shading decreased height in 14 plants of the second trial"}]), encoding="utf-8")
+    result = CliRunner().invoke(support.app, [str(claims), "--json", str(tmp_path / "o.json"),
+                                              "--cache-dir", str(tmp_path / "c")])
+    summary = json.loads((tmp_path / "o.json").read_text(encoding="utf-8"))["summary"]
+    assert summary["numbers_missing"] == 1 and summary["polarity_mismatch"] == 1
+    assert result.exit_code == 1 and "Exit 1 because of: C1" in result.output
+
+
+def test_background_on_a_citation_is_read_past_and_refused_on_a_root() -> None:
+    paper = "Roots grow. Marlow found it."
+    doc = {"nodes": [{"id": "marlow-found-it", "kind": "citation", "quote": "Marlow found it", "background": True},
+                     {"id": "roots-grow", "kind": "claim", "quote": "Roots grow", "root": True}], "links": []}
+    said = [p for p in argmap.refusals(doc, paper) if "background" in p]
+    assert said == []
+    doc["nodes"][1]["background"] = True
+    assert [p for p in argmap.refusals(doc, paper) if "background" in p]
+
+
+@pytest.mark.parametrize("title, check", [("Roots grow toward water in shade", "same"),
+                                          ("Roots grow toward water in light", "close")])
+def test_a_plain_entrys_title_is_compared(monkeypatch: pytest.MonkeyPatch, title: str, check: str) -> None:
+    ref = scan.Reference(line=1, text=f"1. Marlow J (2019). {title}. J Bot. https://doi.org/10.1000/roots",
+                         doi="10.1000/roots")
+
+    def resolve(_client: object, r: object) -> None:
+        r.status, r.resolved_title, r.resolved_first_author = "resolved", "Roots grow toward water in shade", "Marlow"
+
+    monkeypatch.setattr(scan, "_resolve_doi", resolve)
+    monkeypatch.setattr(scan, "_check_retraction", lambda *a: None)
+    scan._resolve_one(None, ref, False)
+    assert ref.title_check == check
+
+
+def test_the_scan_says_which_service_it_waited_for() -> None:
+    class Client:
+        def get(self, url: str, **_kw: object) -> object:
+            import httpx
+            return httpx.Response(200, json={})
+
+    scan._ASKED.clear()
+    scan._WAITED.clear()
+    scan._get(Client(), "https://api.crossref.org/works/x")
+    scan._get(Client(), "https://api.crossref.org/works/x")  # answered from the run's own cache
+    times = scan.service_times()
+    assert times[0]["service"] == "api.crossref.org" and times[0]["requests"] == 1

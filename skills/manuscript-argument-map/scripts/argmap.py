@@ -202,7 +202,9 @@ def refusals(doc: dict, paper: str) -> list[str]:
             out.append(f"{nid}: quantity needs a name and a value.")
         elif q is not None and q.get("parts") is not None and not (isinstance(q["parts"], list) and len(q["parts"]) >= 2):
             out.append(f"{nid}: a quantity's parts are a list of two or more other quantities' names.")
-        if n.get("background") and (n.get("kind") != "claim" or n.get("root")):
+        # On a citation it says nothing new (a citation is what others found) and is read past; elsewhere it would
+        # change the reading.
+        if n.get("background") and n.get("kind") != "citation" and (n.get("kind") != "claim" or n.get("root")):
             out.append(f"{nid}: background is for a claim that is no root (what the paper takes as known).")
     known = set(ids)
     for i, link in enumerate(doc.get("links") or [], 1):

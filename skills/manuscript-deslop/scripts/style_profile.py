@@ -98,13 +98,15 @@ LINK_RE = re.compile(r"\b(?:because|since|so|thus|therefore|hence|consequently|a
                      r"although|though|but|however|yet|instead|if|when|unless|until|after|before|then|so that|"
                      r"this means|that is|for example|for instance|in turn|in contrast|by contrast)\b", re.IGNORECASE)
 SHORT_SENTENCE_WORDS = 12
+# What a reader reads as a word in a sentence that gives a calculation: letters, a number, a bracketed citation.
+CHAIN_WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*|\[c\]|[-−]?\d+(?:[.,]\d+)*%?")
 
 
 def declarative_chain(sents: list[str]) -> Optional[list[str]]:
     """Four or more sentences, mostly short, with almost nothing linking them (llm-smells C16)."""
     if len(sents) < 4:
         return None
-    lengths = [len(WORD.findall(x)) for x in sents]
+    lengths = [len(CHAIN_WORD.findall(x)) for x in sents]
     short = sum(1 for n in lengths if n <= SHORT_SENTENCE_WORDS)
     links = sum(len(LINK_RE.findall(x)) for x in sents)
     if short / len(sents) >= 0.6 and links / len(sents) < 0.3:

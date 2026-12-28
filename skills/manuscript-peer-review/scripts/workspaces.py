@@ -1352,10 +1352,67 @@ def covered(ask: str, said: str) -> float:
     return sum(1 for w in words if w in said) / len(words) if words else 1.0
 
 
-def asks_left_out(items: list[Any], findings: dict[str, dict]) -> list[str]:
-    """Members whose own ask names a specific (a mode, a tool, a dataset, a table) that the item merging them never
-    names, in its summary, detail or action: keep that ask under the item's action."""
+OFTEN = 10  # a paper's own abbreviation, used this often, is its vocabulary and names no specific
+
+
+def _reference_split(paper: str) -> tuple[str, str]:
+    m = re.search(r"(?im)^#{1,6}\s*(?:\d+\.?\s*)?(?:references|bibliography|literature cited|works cited)\s*$"
+                  r"|\\begin\{thebibliography\}", paper)
+    return (paper[:m.start()], paper[m.start():]) if m else (paper, "")
+
+
+def context_term(term: str, body: str, references: str) -> bool:
+    """A named term that is no specific to keep: an abbreviation the paper uses throughout (RNAi, TL, WT), or an
+    author of its reference list, whom a referee names for context."""
+    stem = term[:-1] if len(term) > 2 and term.endswith("s") else term
+    capitals = sum(c.isupper() for c in stem)
+    if capitals >= 2 and len(stem) <= 6 and not any(c.isdigit() for c in stem):
+        return len(re.findall(rf"(?<![\w-]){re.escape(stem)}s?(?![\w])", body)) >= OFTEN
+    if capitals == 1 and stem[0].isupper() and stem.isalpha():  # "Ross JM", "Ross, J.", "Ivanova, Petrov (2021)"
+        author = re.search(rf"(?<![\w-]){re.escape(term)}(?:,?\s+[A-Z]{{1,3}}\b\.?|,\s+(?:et\b|[A-Z][\w'’-]+)[^.\n]{{0,80}}?"
+                           rf"\(?(?:19|20)\d{{2}}|\s*\((?:19|20)\d{{2}})", references)
+        prose = re.sub(r"\([^()]*\b(?:19|20)\d{2}[^()]*\)", " ", body)
+        return bool(author) and not re.search(rf"(?<![\w-]){re.escape(term)}(?!\s+(?:et\b|and\b|&)|['’]s)\b", prose)
+    return False
+
+
+def quote_problems(items: list[Any], paper: str) -> list[str]:
+    """The report's own rules for an item's quote, before the adjudication's last round: three words, in the paper."""
+    held = " ".join(paper.split())
     out = []
+    for item in items:
+        quote = str(item.get("quote") or "").strip() if isinstance(item, dict) else ""
+        if not quote:
+            continue
+        if len(quote.split()) < 3:
+            out.append(f"Item {item.get('id')}: its quote has fewer than three words (“{quote}”); quote enough to find "
+                       "the passage once.")
+        elif " ".join(quote.split()) not in held:
+            out.append(f"Item {item.get('id')}: its quote is not word for word in the manuscript: “{quote[:80]}”.")
+    return out
+
+
+def run_paper(work: Path) -> str:
+    """The manuscript's text, marks aside, from the run WORK belongs to; empty when WORK is in no run."""
+    try:
+        path = Path(__file__).resolve().parents[2] / "manuscript-dashboard" / "scripts" / "stage_check.py"
+        spec = importlib.util.spec_from_file_location("workspaces_stage_check", path)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        run = work.resolve().parent
+        inputs = module.input_texts(run, json.loads((run / "run.json").read_text(encoding="utf-8")))
+        return "\n".join(t for i in inputs for t in [*i["clean"], *i["marked"]])
+    except (OSError, ValueError, KeyError, IndexError):
+        return ""
+
+
+def asks_left_out(items: list[Any], findings: dict[str, dict], paper: str = "") -> list[str]:
+    """Members whose own ask names a specific (a mode, a tool, a dataset, a table) that the item merging them never
+    names, in its summary, detail or action: keep that ask under the item's action. With the paper's text, its
+    everyday abbreviations and its references' authors are context, not specifics."""
+    out = []
+    body, references = _reference_split(paper)
     for item in items:
         if not isinstance(item, dict):
             continue
@@ -1366,8 +1423,9 @@ def asks_left_out(items: list[Any], findings: dict[str, dict]) -> list[str]:
             if not f or f.get("route") == "dropped":
                 continue
             ask = f.get("original_change_my_mind") or f.get("change_my_mind") or ""
-            missing = [t for t in named_terms(ask) if not re.search(r"(?<![a-z0-9])" + re.escape(t.lower())
-                                                                    + r"(?![a-z0-9])", said)]
+            missing = [t for t in named_terms(ask) if not re.search(  # singular and plural are one name
+                r"(?<![a-z0-9])" + re.escape(t.lower().removesuffix("s") or t.lower()) + r"s?(?![a-z0-9])", said)
+                and not (paper and context_term(t, body, references))]
             if missing and covered(ask, said) < 0.6:  # an ask whose content the item mostly says is not left out
                 action = " ".join(str(item.get("action") or "").split())[:160]
                 out.append(f"{fid} (item {item.get('id')}): its own ask names {', '.join(missing)}, which the item "
@@ -1407,7 +1465,8 @@ def value_problems(where: str, fields: dict[str, Any]) -> list[str]:
 
 
 def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[str, str], answers: list[dict[str, Any]],
-                decisions: dict[str, Any], items: Optional[list[Any]] = None) -> tuple[dict[str, Any], dict[str, Any]]:
+                decisions: dict[str, Any], items: Optional[list[Any]] = None,
+                paper: str = "") -> tuple[dict[str, Any], dict[str, Any]]:
     """The merged findings with the defence on each, through the id map, and the coordinator's decisions applied:
     `groups` (NAME: {findings: [ids], severity, triage, stage, route, hand_to, placement, cost}) and `findings` (ID:
     any fields, `verdict` and `verdict_evidence` among them; a new `concern` on a partly answered finding keeps the
@@ -1446,7 +1505,7 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
     item_of: dict[str, str] = {}
     if items:
         groups, item_of, item_problems = item_groups(items, groups, findings)
-        problems += item_problems
+        problems += item_problems + (quote_problems(items, paper) if paper else [])
         for fid, iid in item_of.items():
             findings[fid]["report_item"] = iid
     for name, spec in groups.items():
@@ -1481,7 +1540,7 @@ def adjudicated(merged: dict[str, Any], mapping: dict[str, str], dropped: dict[s
                                 f"'{findings[fid].get('route')}' a group or decision gave it is not taken.")
             findings[fid]["route"] = "dropped"
     live = [f for fid, f in findings.items() if f.get("route") != "dropped"]
-    left = {"replaced_asks": replaced_asks(live), "asks_left_out": asks_left_out(items or [], findings),
+    left = {"replaced_asks": replaced_asks(live), "asks_left_out": asks_left_out(items or [], findings, paper),
             "to_judge": [fid for fid, f in findings.items() if f.get("route") != "dropped" and not f.get("verdict")],
             "to_narrow": [str(f.get("id")) for f in live if f.get("defence_outcome") == "partly answered"
                           and f.get("verdict") == "confirmed" and not f.get("narrowed")],
@@ -1618,7 +1677,7 @@ def adjudicate(
         return
     answers = answers.get("answers", []) if isinstance(answers, dict) else answers
     result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given,
-                                items)
+                                items, (paper.read_text(encoding="utf-8") if paper else run_paper(work)) if items else "")
     if reference is not None:
         if paper is None:
             refuse("--reference needs --paper, the manuscript both checks quote.")
