@@ -1,0 +1,166 @@
+{
+  "path": "paper.md",
+  "sha256": "41a28720c0634f8dca7d143c74e1669aa16fb386915ed6928998369706abee28",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 27,
+      "excerpt": "…g both a change in the amino acid sequence and an overall frequency of less than 10% in Mitomap database in the mtDNA coding regions o…",
+      "message": "A design constant with no stated reason: “overall frequency of less than 10%”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Results, Establishment of reference curves for TL using Flow-FISH",
+      "quote": "[...] showing both a change in the amino acid sequence and an overall frequency of less than 10% in Mitomap database in the mtDNA coding regions of the [...]",
+      "quote_span": [
+        62,
+        96
+      ],
+      "stage": "writing"
+    },
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 43,
+      "excerpt": "…genes from the NAD^+^ salvage pathway in cybrids (PD≥5 post-selection) from donors with either low (Cyb1…",
+      "message": "A design constant with no stated reason: “PD≥5”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+      "quote": "[...] of NAMPT and NAPRT1 genes from the NAD^+^ salvage pathway in cybrids (PD≥5 post-selection) from donors with either low (Cyb1 to 2) or normal (Cyb3 to [...]",
+      "quote_span": [
+        76,
+        80
+      ],
+      "stage": "writing"
+    }
+  ],
+  "checks": {
+    "ledger": {
+      "assessed": 1,
+      "consistent": 1,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "1 statement was skipped because it reports cited prior work",
+          "section": null
+        }
+      ]
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "1 p-value stands without a test statistic beside it, so it cannot be recomputed",
+          "section": null
+        }
+      ]
+    },
+    "constant": {
+      "assessed": 2,
+      "consistent": 0,
+      "candidates": 2,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "named-sample": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [],
+  "ledger": {
+    "donors": [
+      {
+        "key": "donors",
+        "value": "491",
+        "line": 27,
+        "section": "Results, Establishment of reference curves for TL using Flow-FISH",
+        "excerpt": "…in lymphocytes obtained from 491 healthy donors. The P50 curve…"
+      },
+      {
+        "key": "donors",
+        "value": "11",
+        "line": 61,
+        "section": "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres",
+        "excerpt": "…ariant was identified in 1 of 11 donors with lymphocyte TL bel…"
+      },
+      {
+        "key": "donors",
+        "value": "26",
+        "line": 61,
+        "section": "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres",
+        "excerpt": "…w the 50^th^ percentile, 2 of 26 donors with TL between the 50…"
+      },
+      {
+        "key": "donors",
+        "value": "13",
+        "line": 61,
+        "section": "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres",
+        "excerpt": "…90^th^ percentiles, and 3 of 13 donors with TL at or above th…"
+      },
+      {
+        "key": "donors",
+        "value": "49",
+        "line": 63,
+        "section": "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres",
+        "excerpt": "…his variant was absent in all 49 unrelated donors with varying…"
+      },
+      {
+        "key": "donors",
+        "value": "491",
+        "line": 85,
+        "section": "Materials and Methods, Human study participants",
+        "excerpt": "…were obtained from a total of 491 healthy donors. Cohort charac…"
+      }
+    ]
+  }
+}

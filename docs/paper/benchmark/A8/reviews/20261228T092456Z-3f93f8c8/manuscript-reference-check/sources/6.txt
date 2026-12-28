@@ -1,0 +1,29 @@
+<jats:p>
+                    Low caloric intake (caloric restriction) can lengthen the life span of a wide range of animals and possibly even of humans. To understand better how caloric restriction lengthens life span, we used genetic methods and criteria to investigate its mechanism of action in the nematode
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    . Mutations in many genes (
+                    <jats:italic>eat</jats:italic>
+                    genes) result in partial starvation of the worm by disrupting the function of the pharynx, the feeding organ. We found that most
+                    <jats:italic>eat</jats:italic>
+                    mutations significantly lengthen life span (by up to 50%). In
+                    <jats:italic>C. elegans,</jats:italic>
+                    mutations in a number of other genes that can extend life span have been found. Two genetically distinct mechanisms of life span extension are known: a mechanism involving genes that regulate dauer formation (
+                    <jats:italic>age-1, daf-2, daf-16</jats:italic>
+                    , and
+                    <jats:italic>daf-28</jats:italic>
+                    ) and a mechanism involving genes that affect the rate of development and behavior (
+                    <jats:italic>clk-1, clk-2, clk-3</jats:italic>
+                    , and
+                    <jats:italic>gro-1</jats:italic>
+                    ). We find that the long life of
+                    <jats:italic>eat-2</jats:italic>
+                    mutants does not require the activity of DAF-16 and that
+                    <jats:italic>eat-2; daf-2</jats:italic>
+                    double mutants live even longer than extremely long-lived
+                    <jats:italic>daf-2</jats:italic>
+                    mutants. These findings demonstrate that food restriction lengthens life span by a mechanism distinct from that of dauer-formation mutants. In contrast, we find that food restriction does not further increase the life span of long-lived
+                    <jats:italic>clk-1</jats:italic>
+                    mutants, suggesting that
+                    <jats:italic>clk-1</jats:italic>
+                    and caloric restriction affect similar processes.
+                  </jats:p>

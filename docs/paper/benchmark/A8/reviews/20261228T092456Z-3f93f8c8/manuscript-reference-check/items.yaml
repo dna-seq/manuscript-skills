@@ -1,0 +1,71 @@
+findings:
+- id: RF-1
+  category: References
+  section: Introduction, comparison with previous studies
+  quote: "As a result, it has not been possible to directly compare gene expression across a large panel of long-lived mutants, as it is unclear the extent to which differences observed would be due to differences in the experimental details or genuine differences between the strains."
+  severity: major
+  stage: now
+  summary: A cited study already compared gene expression across nine mutants.
+  detail: "The abstract of [Soo et al., reference 27](https://doi.org/10.1111/acel.13740) says “we directly compared lifespan extension, resistance to external stressors, and gene expression in a panel of nine long‐lived Caenorhabditis elegans mutants”. The Results cite that work for prior lifespans. Its scope conflicts with the broad gap claimed here. The abstract alone cannot establish sample identity."
+  action: "Compare panels, accessions, control samples and analyses explicitly. Credit earlier measurements and identify which grouping, contrast or perturbation is new. Limit the historical claim to the comparison that remained unresolved."
+  decision: true
+- id: RF-2
+  category: References
+  section: Introduction, shared mechanisms
+  quote: "Disruption of the AMPK gene *aak-2* decreases the long lifespan of *daf-2, clk-1, isp-1* and *glp-1* mutants ^[32], [33]^."
+  severity: major
+  stage: now
+  summary: The cited summary separates glp-1 from the other three backgrounds.
+  detail: "The summary of [Curtis et al., reference 33](https://doi.org/10.1111/j.1474-9726.2006.00205.x) reports dependence for daf-2, partial dependence for the mitochondrial mutants and says “aak‐2 was not required for lifespan extension in mutants lacking germline stem cells”. A reduction in absolute lifespan could still leave a mutant advantage. The two endpoints need separating."
+  action: "Identify the specific glp-1 contrast and its wild-type baseline if claiming absolute shortening. Otherwise restrict the list to supported backgrounds and state the exception for extension."
+- id: RF-3
+  category: References
+  section: Results, Figures 5–6 and S29
+  quote: "A heat map of the top 61 high confidence ATFS-1 target genes from Soo et al. *Micropublication Biology* 2021"
+  severity: major
+  stage: now
+  summary: The sources for two central target lists are ambiguous.
+  detail: "The reference list has no matching publication for the 61-gene set. [Reference 58](https://doi.org/10.26508/lsa.202101182) is a different journal entry. Figures 5 and S29 say “Tepper et al. Cell 2014” or its italicized equivalent, while [reference 38](https://doi.org/10.1016/j.cell.2013.07.006) dates the cited work to 2013."
+  action: "Trace both lists to the exact source table, version, identifiers and ranking rule. Include the selected genes and reconcile the caption citations after confirming which lists were used."
+  decision: true
+- id: RF-4
+  category: References
+  section: Discussion, lifespan prediction
+  quote: "Previous studies have reported genes that can act as predictors of lifespan ^[42], [43], [44], [45], [46]^."
+  severity: minor
+  stage: now
+  summary: The prediction examples measure different things.
+  detail: "The abstract of [Kinser et al., reference 46](https://doi.org/10.7554/eLife.65026) describes “22 microRNA promoter::GFP constructs”. That example concerns reporter expression in individuals. The next sentence cites [Traa et al., reference 49](https://doi.org/10.1007/s11357-024-01276-z), whose abstract says “knockdown of drp-1 during development is sufficient to extend daf-2 lifespan”. That experiment tests a particular intervention."
+  action: "Distinguish individual reporter prediction, developmental intervention in daf-2 and the current cross-strain correlation. Treat an early fixed aging trajectory as a hypothesis."
+- id: RF-5
+  category: References
+  section: Discussion, cellular resilience and translation
+  quote: "Previous work has demonstrated that decreasing translation is sufficient to extend lifespan ^[7], [8], [40]^."
+  severity: minor
+  stage: now
+  summary: Two broad pathway statements need their experimental context.
+  detail: "The [Hansen et al. summary, reference 8](https://doi.org/10.1111/j.1474-9726.2006.00267.x) specifies “reducing the levels of ribosomal proteins, ribosomal‐protein S6 kinase or translation‐initiation factors”. Those manipulations can have several effects. For the preceding statement about “various pathways of cellular resilience”, the [abstract of reference 53](https://doi.org/10.1073/pnas.1002575107) gives one example in insulin pathway mutants where “IRE-1 and XBP-1 promote lifespan extension”."
+  action: "Link each example to its background and manipulation, and distinguish effects of those interventions from sufficiency of a generic change in translation. Other citations in the bundles may support a broader account."
+- id: RF-6
+  category: References
+  section: Abstract and Introduction
+  quote: "Our previous work has shown that targeting aging pathways can be neuroprotective in animal models of neurodegenerative disease."
+  severity: minor
+  stage: writing
+  summary: The neuroprotection premise has no identifiable supporting study in the Introduction.
+  detail: "The Abstract attributes this result to previous work, but the Introduction moves directly to longevity genetics. Readers cannot check which disease model and outcome motivate the proposed application."
+  action: "Identify the relevant primary result in the Introduction and relate it to the present outcome, or shorten this part of the motivation."
+dismissed:
+- summary: "Apparent reversal in the developmental study"
+  source: support.py A22
+  why: "The negative clause concerns tissue-specific knockdown. The positive developmental result concerns a different contrast."
+- summary: "A possible conflict with the earlier lifespan ordering"
+  source: support.py A10
+  why: "The cited abstract confirms the earlier comparison but gives neither the detailed order nor the concentration. That leaves these details open."
+not_checked:
+- check: "Full support for 31 numbered citation sentences"
+  why: "The permitted records lack decisive passages. They cannot establish all strain lists, target membership, doses, prior rankings or experimental protocols."
+  leaves_open: "The remaining source claims, including the 25 µM comparison and effects by genotype, require primary tables or full text."
+- check: "The cited FastQC link"
+  why: "The scanner received no answer from http://www.bioinformatics.babraham.ac.uk/projects/fastqc/ on two attempts."
+  leaves_open: "The old link may still work. No failure of the software was established."

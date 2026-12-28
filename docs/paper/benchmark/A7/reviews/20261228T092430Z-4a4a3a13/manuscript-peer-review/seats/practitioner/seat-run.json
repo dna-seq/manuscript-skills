@@ -1,0 +1,86 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.180.0",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "danger-full-access",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-5tdblv37/last-message.txt",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=xhigh",
+    "-"
+  ],
+  "started_at": "2026-12-28T09:28:51+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-28T09:36:07+00:00",
+  "seconds": 436.6,
+  "exit_code": 0,
+  "status": "answered",
+  "error": "",
+  "session_id": "01a2bbfb-326d-7a30-a913-d7f946f35cce",
+  "model_requested": "gpt-6.3-astra",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 1427631,
+    "cached_input_tokens": 1369197,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16791,
+    "reasoning_output_tokens": 6144
+  },
+  "model": "codex/gpt-6.3-astra",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "check": {
+    "commands": [
+      "uv run --script /data/bench/codex-home-0102/plugins/cache/manuscript-skills/manuscript-skills/0.102.0/skills/manuscript-peer-review/scripts/check_findings.py {workspace}/findings.json {workspace}/manuscript.md"
+    ],
+    "first": [
+      {
+        "command": "uv run --script /data/bench/codex-home-0102/plugins/cache/manuscript-skills/manuscript-skills/0.102.0/skills/manuscript-peer-review/scripts/check_findings.py {workspace}/findings.json {workspace}/manuscript.md",
+        "exit_code": 0,
+        "output": "### 13. An uncertain concern raised by 1 of 1 simulated referee\n\nIt comes from finding FP-14, written by one simulated referee (practitioner; group G13).\nIn Figure 4D and Methods, Seahorse analyses, final substrate addition, the manuscript reads \"D. **Complex IV activity in 143B cells and in the cybrids. Values were normalized to CII activity.**\" (line 53).\nFinding FP-14 reports something missing from Figure 4D and Methods, Seahorse analyses, final substrate addition; the referee looked in Figure 4D legend, Results on Cyb3 and COX1 F63L, Seahorse analyses, permeabilized cell protocol and Figure S6 (not supplied).\nFinding FP-14 states the concern as follows. The stated protocol ends with TMPD and ascorbate after antimycin A. TMPD can consume oxygen by chemical oxidation, and the text does not say how this contribution was removed from the apparent CIV rate before division by CII.\n\n### 14. An uncertain concern raised by 1 of 1 simulated referee\n\nIt comes from finding FP-5, written by one simulated referee (practitioner; group G14).\nIn Figure 4B\u2013C and Methods, Mitochondrial superoxide assessment by EPR spectroscopy, the manuscript reads \"Mitochondrial superoxide production was measured by electron paramagnetic resonance ([24]) in clones #1 of all cybrids ([Fig 4B](#fig4)).\" (line 55).\nFinding FP-5 reports something missing from Figure 4B\u2013C and Methods, Mitochondrial superoxide assessment by EPR spectroscopy; the referee looked in Figure 4B\u2013C legend and Results on ROS and metabolic ratios, Mitochondrial superoxide assessment by EPR spectroscopy, MtDNA content quantification and Seahorse analyses and Detailed EPR protocol and Figures S2 and S5 (not supplied).\nFinding FP-5 states the concern as follows. PEG-SOD2 subtraction addresses the superoxide-sensitive component of Mito-TEMPO-H oxidation, but the amount of this targeted probe reaching mitochondria can vary with membrane potential and mitochondrial content. Comparable lactate/glucose and ATP/ADP ratios do not establish comparable probe loading, so a signal difference need not indicate a difference in superoxide production.\n\n### 15. An uncertain concern raised by 1 of 1 simulated referee\n\nIt comes from finding FP-12, written by one simulated referee (practitioner; group G15).\nIn Figure 4F and Results, screen for m.G9055>A, the manuscript reads \"The variant was identified in 1 of 11 donors with lymphocyte TL below the [...] individuals with lymphocyte TL at or above the 90^th^ percentile (p=0.153).\" (line 61).\nFinding FP-12 reports something missing from Figure 4F and Results, screen for m.G9055>A; the referee looked in Results, Establishment of reference curves for TL using Flow-FISH, Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres, Figure 4E\u2013F legend and Discussion on K1a, Human study participants and MtDNA subhaplogroup identification and Figure S7 and Table S1 (not supplied).\nFinding FP-12 states the concern as follows. The ancestry and recruitment mix of the 50 screened donors by telomere stratum is unclear. The manuscript itself gives MITOMAP frequencies of 5.4% overall and 32.7% in Ashkenazi Jews, so differences in ancestry composition could materially alter the carrier counts even among Europeans.\n\n### 16. An uncertain concern raised by 1 of 1 simulated referee\n\nIt comes from finding FP-16, written by one simulated referee (practitioner; group G16).\nIn Materials and Methods, Cell culture and treatments, compared with Generation of new 143B \u03c1^0^ clones, the manuscript reads \"143B \u03c1^0^ cells were grown in DMEM high glucose supplemented with 0.11 g/L [...] uridine (Sigma-Aldrich) and 1 % Penicillin/Streptomycin (Capricorn Scientific).\" (line 109).\nFinding FP-16 states the concern as follows. The maintenance dose reads \u201850 \u03c1g/mL\u2019 while newly depleted clones receive 50 \u00b5g/ml. Uridine supports survival of this recipient, so the unit matters for reproducing the baseline and the selection imposed at fusion.\n\n### 17. An uncertain concern raised by 1 of 1 simulated referee\n\nIt comes from finding FP-15, written by one simulated referee (practitioner; group G17).\nIn Materials and Methods, Telomerase repeat amplification protocol (TRAP) and droplet digital TRAP (ddTRAP), the manuscript reads \"[...] (200 mM Tris\u2013HCl, pH 8.3, 15 mM MgCl~2~, 2.5 mM each dNTPs, **200 mM TS primer ([Table S2](#supp1))**, and 0.4 mg/ml BSA), and extension reaction was performed by [...]\" (line 157).\nFinding FP-15 states the concern as follows. Taken literally, 200 mM TS in 50 \u00b5L is 10 \u00b5mol of primer per extension. Transferring 3.75 \u00b5L directly into 25 \u00b5L would carry about 30 mM TS into a PCR with just 50 nM fresh TS, making the stated recipe implausible.\n\n## Prior work named in findings\n\n- **FP-5** names Salimiaghdam N et al. Impacts of Bacteriostatic and Bactericidal Antibiotics on the Mitochondria of the Age-Related Macular Degeneration Cybrid Cell Lines. Biomolecules, 2022., https://doi.org/10.3390/biom12050675. Its identifier resolved to this work (checked by literature.md, supplied Europe PMC record and abstract excerpt).\n- **FP-11** names Gold NM et al. Involvement of Inheritance in Determining Telomere Length beyond Environmental and Lifestyle Factors. Aging and Disease, 2023., https://doi.org/10.14336/ad.2023.1023. Its identifier resolved to this work (checked by literature.md, supplied Europe PMC record and abstract excerpt).\n- **FP-12** names Ruiz-Pesini et al. An enhanced MITOMAP with a global mtDNA mutational phylogeny, 2007. Manuscript reference 10, absent from literature.md. The two percentages are quoted from the manuscript\u2019s database descriptions, not independently verified frequency estimates., https://doi.org/10.1093/nar/gkl927. Its identity is not confirmed, because the identifier could not be resolved.\n\ncheck_findings: passed: 17 of 17 findings pass."
+      }
+    ],
+    "passed": true
+  },
+  "commands": {
+    "run": 28,
+    "failed": []
+  },
+  "read_isolation": "instruction-only",
+  "write_isolation": "by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/seats/practitioner",
+  "brief": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/briefs/practitioner.md",
+  "workspace_path_in_brief_replaced": 1,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [
+    "criteria.md",
+    "findings.json"
+  ],
+  "changed_not_returned": [],
+  "changed_kept_in": [],
+  "deleted_in_copy": []
+}

@@ -1,0 +1,10 @@
+- id: RP-10
+  section: Methods, paraquat assay (195)
+  category: Reporting and availability
+  severity: minor
+  stage: now
+  quote: "4 mM Paraquat and 100 µL FUdR"
+  summary: The volume leaves the final FUdR exposure unclear.
+  detail: "The units specify the concentration of one compound and a volume of the other. The volume alone does not establish comparable exposure across groups."
+  action: "State the final FUdR concentration from the original record and whether wild type and each line received the same exposure (ARRIVE 9a)."
+  decision: true

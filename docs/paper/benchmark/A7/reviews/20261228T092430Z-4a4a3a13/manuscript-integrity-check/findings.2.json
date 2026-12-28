@@ -1,0 +1,286 @@
+{
+  "skill": "manuscript-integrity-check",
+  "findings": [
+    {
+      "id": "IC-1",
+      "category": "Claims and evidence",
+      "section": "Significance Statement",
+      "quote": "we show that single-nucleotide variants in the mitochondrial genome of healthy donors directly affect mitochondrial metabolism and reactive oxygen species production.",
+      "summary": "The transfer experiment cannot identify a causal nucleotide.",
+      "detail": "Results describes “functional mitochondria carrying donor-specific mtDNA variants”. Each donor contributes an entire linked mitochondrial genome and platelet material. A common recipient limits nuclear variation, and sequencing checks transfer, but multiple clones still share a donor. The study cannot isolate ATP6 A177T, COX1 F63L or ND1 T164A from their backgrounds.",
+      "action": "Keep the title and headline claims at the level of donor-associated differences after transfer into 143B cells. Single-variant attribution would need evidence separating the allele from the donor and other linked changes.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The transfer experiment cannot identify a causal nucleotide."
+        }
+      ]
+    },
+    {
+      "id": "IC-2",
+      "category": "Claims and evidence",
+      "section": "Abstract and Figure 3",
+      "quote": "supporting a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance",
+      "summary": "The proposed repair pathway is inferred from indirect measurements.",
+      "detail": "Results reports “a strong positive correlation between TL measured in the cybrids at the first passages and CI activity”. Figure 3 uses respiration relative to complex II in one clone after selection. Salvage gene expression and poly(ADP-ribose) staining under a degradation inhibitor do not measure the redox ratio or establish a requirement for PARP1. Figure 4 superoxide measurements do not establish an acute burst during fusion.",
+      "action": "Present the sequence from low complex I through redox change and impaired repair as a model. Retaining an essential mechanism would need time-matched evidence for those steps and a test of dependence on the proposed mediator.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The proposed repair pathway is inferred from indirect measurements."
+        }
+      ]
+    },
+    {
+      "id": "IC-3",
+      "category": "Claims and evidence",
+      "section": "Significance Statement and Figure 3D–F",
+      "quote": "an effect that is reversed by antioxidant treatment or NAD⁺ precursor supplementation.",
+      "summary": "The rescue experiment tests prevention during selection in one donor.",
+      "detail": "Figure 3D says treatments “were added at the time of the fusion and kept until clone isolation.” In Results, “Treatment with either NAC or NR alone showed intermediate phenotype”. Shortening was reported for 5/5 control clones and 1/8 combined-treatment clones (100% and 12.5%). Neither recovery of already shortened telomeres nor complete prevention follows. Differential survival or expansion could change the fraction recovered.",
+      "action": "Report the donor, timing, all four arm counts and continuous lengths, the basis for the 2.5 kb cutoff, and numbers recovered per independent fusion. Describe what was seen among selected clones. Reserve reversal for evidence of recovery after loss.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The rescue experiment tests prevention during selection in one donor."
+        }
+      ]
+    },
+    {
+      "id": "IC-4",
+      "category": "Numbers and statistics",
+      "section": "Figure 1C–D and Results, establishment of reference curves",
+      "quote": "TL in lymphocytes (left) or granulocytes (right) of eight selected donors.",
+      "summary": "The denominator changes between donor selection and the cybrid analysis.",
+      "detail": "Figure 1D also says eight. Results says “the seven donors belonged to distinct mitochondrial subhaplogroups” and the Discussion describes seven platelet donors. Cyb1 through Cyb7 account for seven. One person is unaccounted for if these are successive sets.",
+      "action": "Reconcile the panel labels with the selection record, showing which donors contributed each assay, whether one was excluded and why. Give the exact number of matched pairs for each correlation.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The denominator changes between donor selection and the cybrid analysis."
+        }
+      ]
+    },
+    {
+      "id": "IC-5",
+      "category": "Numbers and statistics",
+      "section": "Results, rare variants and Figure 4F",
+      "quote": "suggesting a trend toward higher frequency of the m.G9055>A (ATP6 A177T) variant among individuals with lymphocyte TL at or above the 90^th^ percentile (*p*=0.153).",
+      "summary": "The reported probability fits a pooled comparison.",
+      "detail": "The three strata contain 1/11, 2/26 and 3/13 carriers (6/50). Pearson’s chi-square across them is 2.056 with two degrees of freedom (P = 0.358). Pooling below P90 gives 3/37 versus 3/13, chi-square 2.041 with one degree of freedom (P = 0.153). The legend says only “Chi-square test.” Expected carrier counts in the three bins are 1.32, 3.12 and 1.56. A two-sided Fisher test for the pooled contrast gives P = 0.173.",
+      "action": "State the actual contrast, its timing, test statistic and degrees of freedom. Report an exact analysis and effect interval suited to the sparse counts. Treat the observed fractions as exploratory. Clarify why the separate ND1 screen covers 49 people.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The reported probability fits a pooled comparison."
+        }
+      ]
+    },
+    {
+      "id": "IC-6",
+      "category": "Claims and evidence",
+      "section": "Results, lymphocyte length and Figure 4",
+      "quote": "Together, these findings support a role for mitochondrial ROS in human TL regulation *in vivo*.",
+      "summary": "Donor length and superoxide were measured in different systems.",
+      "detail": "Although the Abstract distinguishes the two systems, the inference here rests on one recipient clone per selected donor. The 491-person series supplies reference centiles, while the much smaller paired series includes Cyb3 with unusually high superoxide. Donor exposure remains unknown.",
+      "action": "Keep the association within the matched series. Provide estimates and uncertainty with and without each donor, especially donor 3, and explain clone choice and adjustment to age 50. Discuss in vivo regulation as a hypothesis.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Donor length and superoxide were measured in different systems."
+        }
+      ]
+    },
+    {
+      "id": "IC-7",
+      "category": "Claims and evidence",
+      "section": "Discussion, maternal inheritance",
+      "quote": "low levels of mitochondrial ROS, combined with potent CI activity, may be key for a mtDNA-driven maternal inheritance of long telomeres.",
+      "summary": "Maternal resemblance cannot identify mitochondrial transmission of long telomeres.",
+      "detail": "Results reports “no association between these parameters” for donor length and complex I. Donor 1 has long telomeres despite low activity, donor 6 has no children, and donor 7 supplies one concordant lineage. Related people share more than mitochondrial DNA. No paternal comparison across independent families, embryonic measurements or replacement outcomes settle the proposed mechanism.",
+      "action": "Retain the family observations, null result and uncertainty together. Separate them from the cybrid shortening phenotype. Restrict claims about birth and mitochondrial replacement to questions for future study.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Maternal resemblance cannot identify mitochondrial transmission of long telomeres."
+        }
+      ]
+    },
+    {
+      "id": "IC-8",
+      "category": "Methods and reproducibility",
+      "section": "Methods, cell culture and droplet digital telomerase assay",
+      "quote": "200 mM TS primer",
+      "summary": "Two concentration units require a check against the laboratory records.",
+      "detail": "The extension step gives 200 mM, four million times the 50 nM TS concentration printed for the subsequent reaction. Even after transferring 3.75 µL into 25 µL, a 200 mM starting concentration would contribute 30 mM before accounting for consumption, 600,000 times the stated 50 nM addition. The culture recipe also prints “50 ρg/mL uridine”, whereas generation of new clones gives “50 µg/ml freshly added uridine”. The first prefix is ambiguous.",
+      "action": "Verify stock and final concentrations and the unit symbols against the original records and Table S2. Identify any intentional differences between protocols.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Two concentration units require a check against the laboratory records."
+        }
+      ]
+    },
+    {
+      "id": "IC-9",
+      "category": "Methods and reproducibility",
+      "section": "Figure 1D and Figure 3A,C",
+      "quote": "an overall frequency of less than 10% in Mitomap database",
+      "summary": "Explain how variant and passage thresholds were chosen.",
+      "detail": "The display excludes more common variants. Figure 3C uses “PD≥5 post-selection” and Figure 3A includes measurements “at PD 4-7 or PD 16-24 post-selection”. The cutoffs could change which variants appear relevant and whether early lengths are compared with later physiology.",
+      "action": "State how these rules and the P90 and P10 family cutoffs were chosen, distinguish display filters from selection rules, and show how conclusions change over the available passage ranges.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "Explain how variant and passage thresholds were chosen."
+        }
+      ]
+    },
+    {
+      "id": "IC-10",
+      "category": "Writing and clarity",
+      "section": "Abstract",
+      "quote": "introducing mitochondria from donor platelets with varying telomere lengths into mtDNA-depleted cells.",
+      "summary": "The abstract appears to assign the telomere measurements to platelets.",
+      "detail": "Figure 4C pairs lymphocyte length with a measurement in recipient cells, while the platelets supplied mitochondria.",
+      "action": "Identify the donor lymphocytes as the source of the paired blood measurement and the platelets as the source of mitochondria.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The abstract appears to assign the telomere measurements to platelets."
+        }
+      ]
+    },
+    {
+      "id": "IC-11",
+      "category": "Misplaced detail",
+      "section": "Discussion, K1a",
+      "quote": "respiration could not be restored in cells with oligomycin-inhibited ATP synthase",
+      "summary": "A result first stated in the Discussion needs its comparison in Results.",
+      "detail": "The Cyb6 response to FCCP is used to explain an ATP6 phenotype. Results cites Figure S4 for the overall metabolic shift without describing this comparison.",
+      "action": "Give the Cyb6 response and its comparator in Results alongside the reference to Figure S4. Leave the interpretation about energy demand in Discussion.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "A result first stated in the Discussion needs its comparison in Results."
+        }
+      ]
+    },
+    {
+      "id": "IC-12",
+      "category": "Journal fit",
+      "section": "Abstract",
+      "quote": "thereby highlighting potential therapeutic opportunities for mitochondrial replacement strategies.",
+      "summary": "The abstract exceeds the recorded suggestion by 13 words.",
+      "detail": "The printed-word count is 213. The [eLife guide](https://reviewer.elifesciences.org/author-guide/editorial-process), recorded on 15 November 2026, says “The abstract would normally be 150–200 words.” That is guidance.",
+      "action": "Shorten the speculative ending when revising the mechanism and use the space for the matched donor count.",
+      "severity": "info",
+      "stage": "journal",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The abstract exceeds the recorded suggestion by 13 words."
+        }
+      ]
+    },
+    {
+      "id": "IC-13",
+      "category": "Submission package",
+      "section": "Additional information",
+      "looked_in": [
+        "Additional information, Acknowledgements, Funding and the end matter"
+      ],
+      "summary": "The supplied text has no competing interests declaration.",
+      "detail": "The funding and contribution statements leave competing interests unspecified. The declaration may be in a separate submission field.",
+      "action": "Confirm the actual disclosures and their placement in the final submission. No live journal requirement was verified.",
+      "severity": "minor",
+      "stage": "final",
+      "quote": null,
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.2.md",
+          "quote": "The supplied text has no competing interests declaration."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The abstract’s inverse correlation allegedly omits the setting",
+      "why": "The sentence explicitly distinguishes donor blood and the resulting cybrids. The inference in Results needs qualification.",
+      "source": "guard.py"
+    },
+    {
+      "summary": "The body allegedly lacks the mouse result",
+      "why": "The Introduction cites the mouse experiment. Its stage and scope are addressed in the reference review.",
+      "source": "guard.py"
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Full numerical reproduction",
+      "why": "Only the text and legends were supplied. No plots, primary data or supplementary protocols were available to verify the correlations, clone distributions or image measurements."
+    },
+    {
+      "check": "Current eLife rules",
+      "why": "The blind review excluded live policy pages. Validation rules, figures, overlap, disclosures, the author list and submission forms require a final check."
+    },
+    {
+      "check": "Upload package",
+      "why": "The source showed no hidden prompts, secrets or private metadata. Run the file check again on the final images, supplement and upload files."
+    },
+    {
+      "check": "Two software website links",
+      "why": "Only bibliographic identifiers were allowed for the online identity scan. The WALTER and MITOMASTER links were excluded from that copy."
+    }
+  ],
+  "changes": []
+}

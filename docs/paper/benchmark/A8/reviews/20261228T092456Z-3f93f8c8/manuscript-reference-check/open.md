@@ -1,0 +1,5 @@
+# What the references establish
+
+The introduction needs to explain how this comparison differs from an earlier study already cited for lifespan data. A second issue concerns which mutants depend on a particular pathway. These affect interpretation even though all 65 numbered identifiers resolved.
+
+I reviewed all 39 sentences with numbered literature citations. The automatic list counted two internal figure links as citations, which I excluded. Crossref supplied abstract text for 26 references. I could judge eight of the 39 sentences from the permitted material. The final passage check counted three supported, five partly supported, zero rejected and 31 that could not be checked. For claims with several citations, these judgments concern the passages available for the named sources. A single abstract can illustrate a claim without settling what the whole group of citations supports. A separate Codex reader challenged six initially positive readings and narrowed four. The question of prior coverage below also draws on the earlier study's description of its scope.

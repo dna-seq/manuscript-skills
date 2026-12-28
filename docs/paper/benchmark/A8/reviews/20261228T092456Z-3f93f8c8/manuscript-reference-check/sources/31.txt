@@ -1,0 +1,6 @@
+<jats:title>Significance</jats:title>
+                  <jats:p>
+                    Signals from reproductive tissues and germ cells influence the lifespans of many organisms, including mammals. How germ cells, which give rise to the next generation, control the aging of the animal in which they reside is poorly understood. Counter-intuitively, we found that removing germ cells in
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    triggers the generation of two potentially toxic substances, reactive oxygen species and hydrogen sulfide, in nonreproductive somatic tissues. These substances, in turn, induce protective responses that slow aging.
+                  </jats:p>

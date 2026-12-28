@@ -1,0 +1,10 @@
+<jats:title>Abstract</jats:title>
+                  <jats:p>
+                    In comparative high-throughput sequencing assays, a fundamental task is the analysis of count data, such as read counts per gene in RNA-seq, for evidence of systematic changes across experimental conditions. Small replicate numbers, discreteness, large dynamic range and the presence of outliers require a suitable statistical approach. We present
+                    <jats:italic>DESeq2</jats:italic>
+                    , a method for differential analysis of count data, using shrinkage estimation for dispersions and fold changes to improve stability and interpretability of estimates. This enables a more quantitative analysis focused on the strength rather than the mere presence of differential expression. The
+                    <jats:italic>DESeq2</jats:italic>
+                    package is available at
+                    <jats:ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://www.bioconductor.org/packages/release/bioc/html/DESeq2.html">http://www.bioconductor.org/packages/release/bioc/html/DESeq2.html</jats:ext-link>
+                    .
+                  </jats:p>

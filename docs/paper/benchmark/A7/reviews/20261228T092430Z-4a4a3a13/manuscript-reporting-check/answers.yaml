@@ -1,0 +1,3 @@
+answers:
+- {id: PR-19, from: manuscript-peer-review, answer: proposed, records: [RP-2], why: "Report the transformation and paired inputs."}
+- {id: PR-22, from: manuscript-peer-review, answer: proposed, records: [RP-5], why: "Supply versioned variant reference, calling and confirmation details."}

@@ -1,0 +1,10 @@
+{
+  "out": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/literature.md",
+  "records": 18,
+  "not_searched": [
+    "oxidative damage telomeres PARP1 NAD repair"
+  ],
+  "until": "2025",
+  "until_from": "given with --until",
+  "left_out_as_later": 0
+}

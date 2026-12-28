@@ -1,0 +1,424 @@
+{
+  "findings": [
+    {
+      "id": "FP-1",
+      "seat": "practitioner",
+      "criterion": "C4",
+      "location": "Significance Statement, second sentence",
+      "quote": "Using a transmitochondrial cybrid approach, we show that single-nucleotide variants in the mitochondrial genome of healthy donors directly affect mitochondrial metabolism and reactive oxygen species production.",
+      "concern": "Each platelet preparation transfers a whole mitochondrial genome, with one donor per subhaplogroup in the seven cybrid comparisons. Sequencing confirms transfer, but every candidate base travels with the rest of that donor’s haplotype, including sites outside the annotated set of uncommon coding changes.",
+      "claim": "The Significance Statement’s direct attribution of metabolism and ROS phenotypes to single-nucleotide variants, with COX1 F63L and ATP6 A177T discussed elsewhere as candidates.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "State that cybrids carrying different donor mitochondrial genomes differed on the 143B nuclear background and describe the substitutions as candidates. A single-base claim would need a comparison that separates the allele from its linked background, such as otherwise matched mitochondrial genomes differing at that site.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: The unit varied in the transfer must be distinguished from the unit to which causality is assigned."
+    },
+    {
+      "id": "FP-2",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "location": "Figure 4B–C, EPR measurements and correlation with donor lymphocyte TL",
+      "quote": "Mitochondrial superoxide production measured by electron paramagnetic resonance and corrected for background using PEG-SOD2 in clone #1 from all cybrids. n measurements from 2 biological replicates with 3 technical replicates.",
+      "concern": "Replicate cultures and EPR readings of clone #1 give no estimate of variation between independently isolated clones bearing the same donor mtDNA. A clone-specific respiratory state acquired during selection could determine a donor’s position in Figure 4C, even though Figure 2A averages telomere lengths over four clones.",
+      "claim": "The inverse association in Figure 4C is interpreted as a property of the donors’ mitochondrial genomes.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Show how reproducible the EPR ordering is across independently isolated clones from the same donor, using the other Figure 2A clones if available. Average within donor for the human correlation and show the spread. Without such evidence, restrict the conclusion to the individual clones tested and leave donor-genome reproducibility open.",
+      "route": "author-required",
+      "cost": "new-data",
+      "norm_source": "own: Independent clone observations are needed specifically to separate the donor effect from the clone that represents that donor. Repeat measurements within that clone cannot do so."
+    },
+    {
+      "id": "FP-3",
+      "seat": "practitioner",
+      "criterion": "C3",
+      "kind": "absence",
+      "location": "Figures 1C–D and 4C, Results on donor selection and the lymphocyte correlation",
+      "looked_in": [
+        "Results, Establishment of reference curves for TL using Flow-FISH",
+        "Figure 1C–D legend",
+        "Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids",
+        "Figure 4B–C legend and Discussion, paragraph 2",
+        "Statistics and Data availability",
+        "Figures 1 and 4 images and Table S1 (not supplied)"
+      ],
+      "quote": "Strikingly, ROS levels in the cybrids inversely correlated with the age-adjusted TL measured by Flow-FISH in the corresponding donors’ lymphocytes ([Fig 4C](#fig4)).",
+      "concern": "Figure 1C–D describes eight selected donors and the Discussion describes seven used for cybrids. In such a small panel selected on telomere length, the inverse association could depend on the inclusion of one donor, particularly Cyb3 with its conspicuously high ROS, and its stability cannot be judged from the supplied text.",
+      "claim": "The Abstract’s inverse correlation between donor blood telomere length and cybrid ROS.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Account for the eighth donor and show the actual donor pairs for Figure 4C, the correlation estimate and its uncertainty, and estimates omitting each donor in turn. If one pair determines the direction, present that observation explicitly and limit inference to the selected panel.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: With seven deliberately selected donors, one observation can determine the biological interpretation of the entire correlation."
+    },
+    {
+      "id": "FP-4",
+      "seat": "practitioner",
+      "criterion": [
+        "C3",
+        "C5"
+      ],
+      "kind": "absence",
+      "location": "Figure 4A and 4C, transformation of lymphocyte telomere length to age 50",
+      "looked_in": [
+        "Figure 1A–C and Figure 4A,C legends",
+        "Materials and Methods, Flow-FISH and Statistics",
+        "Data availability",
+        "Table S1 and supporting text (not supplied)"
+      ],
+      "quote": "Correlation between lymphocyte TL (in kb, adjusted to 50 yo) and average mitochondrial superoxide production measured in cybrids from the corresponding donors.",
+      "concern": "The MedCalc reference intervals describe how telomere length varies with age, but the supplied methods do not specify how an individual measurement was adjusted to age 50. Preserving an absolute deviation from the median and preserving a centile give different kilobase values if the spread changes with age, potentially changing the association.",
+      "claim": "The age-adjusted human telomere comparisons with CI and ROS in Figure 4A,C.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "change_my_mind": "Give the transformation and the fitted reference values it uses, with age, measured TL and adjusted TL for the paired donors. If centile and absolute-deviation approaches materially change the result, say so.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Conversion to age-50 kilobases defines the human endpoint in both correlations."
+    },
+    {
+      "id": "FP-5",
+      "seat": "practitioner",
+      "criterion": [
+        "C2",
+        "C5"
+      ],
+      "kind": "absence",
+      "location": "Figure 4B–C and Methods, Mitochondrial superoxide assessment by EPR spectroscopy",
+      "looked_in": [
+        "Figure 4B–C legend and Results on ROS and metabolic ratios",
+        "Mitochondrial superoxide assessment by EPR spectroscopy",
+        "MtDNA content quantification and Seahorse analyses",
+        "Detailed EPR protocol and Figures S2 and S5 (not supplied)"
+      ],
+      "quote": "Mitochondrial superoxide production was measured by electron paramagnetic resonance ([24]) in clones #1 of all cybrids ([Fig 4B](#fig4)).",
+      "concern": "PEG-SOD2 subtraction addresses the superoxide-sensitive component of Mito-TEMPO-H oxidation, but the amount of this targeted probe reaching mitochondria can vary with membrane potential and mitochondrial content. Comparable lactate/glucose and ATP/ADP ratios do not establish comparable probe loading, so a signal difference need not indicate a difference in superoxide production.",
+      "claim": "Figure 4B–C interprets the EPR ordering as differences in mitochondrial superoxide production across cybrids.",
+      "consequence": "interpretation",
+      "severity": "uncertain",
+      "change_my_mind": "Specify the EPR denominator and show what checks on probe accumulation or on membrane potential and mitochondrial content support the comparison. If these cannot be assessed, describe the endpoint as the PEG-SOD2-sensitive EPR signal under the assay conditions and acknowledge the loading ambiguity.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: Mitochondrial function is itself varied here, so equivalent delivery of the reporter matters. As context, Salimiaghdam et al. (10.3390/biom12050675) measured potential separately and observed a decrease in K, U and J AMD cybrids after 24 h at 120 µg/mL ciprofloxacin. That treatment-specific result supplies no untreated 143B benchmark.",
+      "prior_work": [
+        {
+          "citation": "Salimiaghdam N et al. Impacts of Bacteriostatic and Bactericidal Antibiotics on the Mitochondria of the Age-Related Macular Degeneration Cybrid Cell Lines. Biomolecules, 2022.",
+          "identifier": "10.3390/biom12050675",
+          "status": "verified",
+          "checked_by": "literature.md, supplied Europe PMC record and abstract excerpt"
+        }
+      ]
+    },
+    {
+      "id": "FP-6",
+      "seat": "practitioner",
+      "criterion": [
+        "C1",
+        "C5"
+      ],
+      "location": "Figure 3A–B and Methods, Seahorse analyses",
+      "quote": "Values were normalized to the activity of complex II (CII) which is entirely nuclear-encoded.",
+      "concern": "Pyruvate/malate-supported oxygen consumption depends on substrate transport, NADH supply, downstream electron transfer and phosphorylation as well as CI. Nuclear encoding does not fix succinate-supported respiration across cybrids, so a low CI/CII ratio could also result from a larger denominator with unchanged CI-linked flux.",
+      "claim": "The Results heading attributes telomere shortening specifically to low complex I activity in Cyb1 and Cyb2.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Show the protein-normalized rates before and after rotenone and with succinate and antimycin for each line, explain the background corrections, and report the ratio as relative substrate-supported respiration. Localizing the defect to CI itself would require independent CI-specific activity evidence. The flux association alone is informative.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Both arms of this respiratory ratio can vary with mitochondrial state, and the measured rates are already part of the substrate sequence."
+    },
+    {
+      "id": "FP-7",
+      "seat": "practitioner",
+      "criterion": [
+        "C1",
+        "C2"
+      ],
+      "location": "Figures 2A and 3D–E, timing of treatment and clone recovery",
+      "quote": "5 mM N-acetyl-L-cysteine (NAC), 5 mM N-acetyl-L-alanine (NAA, control) and/or 3 mM nicotinamide riboside (NR) were added at the time of the fusion and kept until clone isolation.",
+      "concern": "All five NAA clones and one of eight NAC plus NR clones were classified as shortened after selection, using a 2.5 kb TRF cut-off. Because exposure spans fusion and outgrowth, preferential establishment of clones with longer starting telomeres could change this fraction without preventing telomere loss within a lineage.",
+      "claim": "The Abstract describes prevention of rapid shortening, and the Significance Statement describes reversal by either single agent.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Report continuous clone TRFs against the starting recipient and mock-subcloned distribution, the basis for 2.5 kb, and recovery and outgrowth by arm. For prevention, show a divergence before selection or in tracked lineages. Otherwise report the fraction of recovered donor #2 clones above threshold and the intermediate single-agent results. Reversal would require treatment after demonstrated loss.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Selection acts during the entire exposure and the reported outcome is conditional on successful clone isolation."
+    },
+    {
+      "id": "FP-8",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "kind": "absence",
+      "location": "Discussion, paragraph on oxidative damage, and Figures 3A–B and 4B",
+      "looked_in": [
+        "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+        "Figures 2A,D, 3A–B and 4B legends",
+        "Mitochondrial superoxide assessment by EPR spectroscopy and Seahorse analyses",
+        "Detailed cybrid formation protocol and Figure S4A–B (not supplied)"
+      ],
+      "quote": "n measurements from 2 biological replicates on clone #1 from all: at PD 4-7 or PD 16-24 post-selection.",
+      "concern": "The reported CI measurements are at PD 4–7 or 16–24 after selection, and the EPR comparison is between established clones. Neither comparison shows that ROS rose during fusion before telomere loss, and the conspicuously high ROS result is in Cyb3 while marked shortening occurs in Cyb1 and Cyb2.",
+      "claim": "The proposed acute oxidative episode during respiratory recovery accounts for rapid loss in low-CI cybrids.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Distinguish the hypothesized transient insult from differences between established lines. The early measurements alone could show how much of the CI–TL association predates later adaptation. To retain the temporal mechanism, provide evidence spanning respiratory recovery, oxidative stress and subsequent telomere loss in the same preparations.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: The model explicitly predicts an event before adaptation, which cannot be timed from surviving lines alone."
+    },
+    {
+      "id": "FP-9",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "kind": "absence",
+      "location": "Abstract and Figure 3C–E, proposed NAD⁺/NADH mechanism",
+      "looked_in": [
+        "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+        "Figure 3C–F legend",
+        "Results on lactate/glucose and ATP/ADP",
+        "Liquid chromatography-mass spectrometry analysis of metabolites",
+        "Supporting text and Figure S5 (not supplied)"
+      ],
+      "quote": "Supporting a lower CI activity in in Cyb1 and Cyb2 cybrids, we noticed a significant up-regulation of the NAD^+^ salvage pathway genes *NAMPT* and *NAPRT1*, likely reflecting a compensatory mechanism ([Fig 3C](#fig3)).",
+      "concern": "Expression of NAMPT and NAPRT1 and a response to nicotinamide riboside do not show that NAD⁺ became limiting for nuclear repair. CI oxidizes matrix NADH, and a change in that redox ratio need not produce a corresponding change in the nuclear NAD⁺ pool available to PARP1.",
+      "claim": "The Abstract and Discussion place NAD⁺/NADH imbalance between a CI deficit and impaired telomere repair.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Label NAD⁺ limitation as a hypothesis and report the transcript and supplementation results on their own terms. Retaining mediation would require evidence that low-CI lines lose available NAD⁺ during the relevant interval, that NR corrects it, and that this change reaches the nuclear repair compartment.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: The proposed mediator is a metabolite pool in a different compartment from the respiratory reaction."
+    },
+    {
+      "id": "FP-10",
+      "seat": "practitioner",
+      "criterion": "C2",
+      "location": "Figure 3F and Methods, Immunofluorescence and fluorescence in situ hybridization",
+      "quote": "The detection of telomeric parylation signals further supported a role for NAD^+^-dependent PARP1 activity in repairing oxidative damage at shortened telomeres during the process of cybrid formation ([Fig 3F](#fig3)).",
+      "concern": "Anti-poly(ADP-ribose) staining under PARG inhibition reports accumulated polymer at telomeres in clones already distinguished by their length. It identifies neither the responsible polymerase nor successful repair, and persistent damage in short-telomere clones could itself elicit the signal.",
+      "claim": "The Abstract and Discussion implicate sustained PARP1 activity in the protection associated with CI function and supplementation.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Describe the observed telomere-associated PAR signal and leave PARP1-dependent repair as a hypothesis. If necessity is central, show whether specifically disrupting PARP1 removes protection at comparable outgrowth, with a telomere damage or loss endpoint independent of PAR staining.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: Polymer accumulation is compatible with damage recognition or unresolved damage and cannot by itself establish the specific repair enzyme or the outcome."
+    },
+    {
+      "id": "FP-11",
+      "seat": "practitioner",
+      "criterion": "C6",
+      "location": "Figure 4E and Discussion, paragraph on maternal inheritance",
+      "quote": "TL of donor #7 (H1b1e), donor #1 (T2b4a), donor #6 (K1a4a1) and their relatives is shown as indicated in the legend.",
+      "concern": "Selection began with three women above P90, one with children near the median, one with no children and one with a long-telomere mother and daughter. Both parents’ telomere lengths can influence offspring TL (Gold et al., 10.14336/ad.2023.1023), and these selected pedigrees cannot separate the effects of mtDNA from shared nuclear determinants or parental TL.",
+      "claim": "The pedigrees and cybrid phenotypes support joint effects of low ROS and high CI on maternal transmission of long telomeres.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Describe the family observations as selected examples of concordance and discordance, and state that maternal transmission via mtDNA remains untested. Keep the two unrelated long-TL men separate from transmission evidence. A stronger inference would require informative family comparisons accounting for both parents’ TL, parental ages and nuclear inheritance.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: Sharing both nuclear and mitochondrial ancestry with a mother makes a maternal resemblance insufficient to identify its route of transmission.",
+      "prior_work": [
+        {
+          "citation": "Gold NM et al. Involvement of Inheritance in Determining Telomere Length beyond Environmental and Lifestyle Factors. Aging and Disease, 2023.",
+          "identifier": "10.14336/ad.2023.1023",
+          "status": "verified",
+          "checked_by": "literature.md, supplied Europe PMC record and abstract excerpt"
+        }
+      ]
+    },
+    {
+      "id": "FP-12",
+      "seat": "practitioner",
+      "criterion": [
+        "C3",
+        "C4"
+      ],
+      "kind": "absence",
+      "location": "Figure 4F and Results, screen for m.G9055>A",
+      "looked_in": [
+        "Results, Establishment of reference curves for TL using Flow-FISH",
+        "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres",
+        "Figure 4E–F legend and Discussion on K1a",
+        "Human study participants and MtDNA subhaplogroup identification",
+        "Figure S7 and Table S1 (not supplied)"
+      ],
+      "quote": "The variant was identified in 1 of 11 donors with lymphocyte TL below the 50^th^ percentile, 2 of 26 donors with TL between the 50^th^ and 90^th^ percentiles, and 3 of 13 donors with TL at or above the 90^th^ percentile ([Fig 4F](#fig4) and [Fig S7](#supp1)), suggesting a trend toward higher frequency of the m.G9055>A (ATP6 A177T) variant among individuals with lymphocyte TL at or above the 90^th^ percentile (*p*=0.153).",
+      "concern": "The ancestry and recruitment mix of the 50 screened donors by telomere stratum is unclear. The manuscript itself gives MITOMAP frequencies of 5.4% overall and 32.7% in Ashkenazi Jews, so differences in ancestry composition could materially alter the carrier counts even among Europeans.",
+      "claim": "The higher carrier fraction at or above P90 is offered as evidence for a link between ATP6 A177T and long lymphocyte telomeres.",
+      "consequence": "interpretation",
+      "severity": "uncertain",
+      "change_my_mind": "Explain selection into the three strata and compare ancestry and recruitment source by stratum, using a like-for-like comparison if possible. If these data are unavailable, report the counts as exploratory with population structure unresolved. Neither database percentage is an expected frequency for this selected sample.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: The paper reports marked population variation in the very allele being counted, and only six carriers contribute to the comparison.",
+      "prior_work": [
+        {
+          "citation": "Ruiz-Pesini et al. An enhanced MITOMAP with a global mtDNA mutational phylogeny, 2007. Manuscript reference 10, absent from literature.md. The two percentages are quoted from the manuscript’s database descriptions, not independently verified frequency estimates.",
+          "identifier": "10.1093/nar/gkl927",
+          "status": "unverified",
+          "checked_by": "Manuscript reference 10 only, outside the supplied literature search"
+        }
+      ]
+    },
+    {
+      "id": "FP-13",
+      "seat": "practitioner",
+      "criterion": "C5",
+      "location": "Figure 4F, legend and immediately associated Results on ATP6 A177T",
+      "quote": "Frequency of donors with the ATP6 A177T variant among n selected donors with lymphocyte TL in the indicated ranges (<P50, between P50 and <P90 and ≥P90). Chi-square test.",
+      "concern": "The reported p=0.153 matches a pooled comparison of 3/13 versus 3/37 (Pearson χ²=2.041, 1 df), whereas the three reported groups of 1/11, 2/26 and 3/13 give χ²=2.056, 2 df, p=0.358. Expected carrier counts in the three strata are only 1.32, 3.12 and 1.56, so a large-sample approximation is questionable.",
+      "claim": "The reported trend toward enrichment of ATP6 A177T in the highest telomere stratum.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Name the intended comparison and whether the P90 split was chosen before inspecting the counts. For that binary comparison the two-sided Fisher exact p is about 0.173. Report the fractions and uncertainty as an exploratory estimate, without inferring an ordered trend across strata.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The displayed table supports distinct tests with different biological questions, and sparse carrier counts allow a simple exact calculation."
+    },
+    {
+      "id": "FP-14",
+      "seat": "practitioner",
+      "criterion": [
+        "C1",
+        "C5"
+      ],
+      "kind": "absence",
+      "location": "Figure 4D and Methods, Seahorse analyses, final substrate addition",
+      "looked_in": [
+        "Figure 4D legend",
+        "Results on Cyb3 and COX1 F63L",
+        "Seahorse analyses, permeabilized cell protocol",
+        "Figure S6 (not supplied)"
+      ],
+      "quote": "Complex IV activity in 143B cells and in the cybrids. Values were normalized to CII activity.",
+      "concern": "The stated protocol ends with TMPD and ascorbate after antimycin A. TMPD can consume oxygen by chemical oxidation, and the text does not say how this contribution was removed from the apparent CIV rate before division by CII.",
+      "claim": "The lower CIV efficiency assigned to Cyb3 is the functional observation supporting the F63L explanation for its high ROS.",
+      "consequence": "support",
+      "severity": "uncertain",
+      "change_my_mind": "Give the chemical background or CIV-insensitive rate under the measurement conditions and show the corrected flux for Cyb3 and comparators. If no such control is available, describe the TMPD-supported OCR ratio and leave a CIV defect unresolved.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: An additive oxygen sink persists in this substrate system and need not cancel when each rate is divided by a different denominator."
+    },
+    {
+      "id": "FP-15",
+      "seat": "practitioner",
+      "criterion": "C5",
+      "location": "Materials and Methods, Telomerase repeat amplification protocol (TRAP) and droplet digital TRAP (ddTRAP)",
+      "quote": "200 mM TS primer ([Table S2](#supp1))",
+      "concern": "Taken literally, 200 mM TS in 50 µL is 10 µmol of primer per extension. Transferring 3.75 µL directly into 25 µL would carry about 30 mM TS into a PCR with just 50 nM fresh TS, making the stated recipe implausible.",
+      "claim": "The quantitative telomerase comparisons used to distinguish shortening from reduced extract activity in the cybrids.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "change_my_mind": "Check the laboratory recipe and specify the final extension concentration, any dilution before droplet PCR and the final TS concentration in that reaction. A units correction suffices if the actual assay was run as intended.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: The concentration carried between the two reported steps differs by a factor of 600,000 from the fresh primer concentration."
+    },
+    {
+      "id": "FP-16",
+      "seat": "practitioner",
+      "criterion": [
+        "C1",
+        "C5"
+      ],
+      "location": "Materials and Methods, Cell culture and treatments, compared with Generation of new 143B ρ^0^ clones",
+      "quote": "143B ρ^0^ cells were grown in DMEM high glucose supplemented with 0.11 g/L pyruvate (Thermo Fisher Scientific), 10 % FBS (Cytiva), 50 ρg/mL uridine (Sigma-Aldrich) and 1 % Penicillin/Streptomycin (Capricorn Scientific).",
+      "concern": "The maintenance dose reads ‘50 ρg/mL’ while newly depleted clones receive 50 µg/ml. Uridine supports survival of this recipient, so the unit matters for reproducing the baseline and the selection imposed at fusion.",
+      "claim": "Comparability of the recipient used for donor transfers and the independently depleted 143B controls.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "change_my_mind": "Confirm the actual maintenance and mock-subcloning concentration in unambiguous units and specify when the supplement was withdrawn during selection.",
+      "route": "author-required",
+      "cost": "text",
+      "norm_source": "own: Dependence on this supplement is explicit in the Discussion and bears directly on which cells survive."
+    },
+    {
+      "id": "FP-17",
+      "seat": "practitioner",
+      "criterion": "C6",
+      "location": "Abstract, last sentence, and Discussion, final paragraph",
+      "quote": "Collectively, these findings suggest that specific mtDNA variants may contribute to the maintenance of long telomeres in humans by enhancing mitochondrial fitness, thereby highlighting potential therapeutic opportunities for mitochondrial replacement strategies.",
+      "concern": "The relevant human observations are leukocyte lengths at sampling and responses of mtDNA-depleted, thymidine kinase 1-deficient osteosarcoma cells to repopulation. Neither measures telomere resetting after mitochondrial replacement in an embryo, and the paper itself reports no association of donor lymphocyte TL with cybrid CI activity.",
+      "claim": "The therapeutic implication for mitochondrial replacement in human reproduction.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Frame the embryo question as a direction for research and state that these data cannot guide selection of replacement mitochondria for telomere outcomes. That qualification is sufficient without an embryo experiment.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: The developmental window, cell type and intervention underlying the proposed benefit differ from those tested."
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "practitioner",
+      "location": "Materials and Methods, Flow-FISH",
+      "quote": "The average telomere length (TL) was measured in peripheral blood leucocytes by flow cytometry combined with FISH (Flow-FISH), using bovine thymocytes as reference as previously described ([12]). TL of bovine thymocytes was measured by telomere restriction fragment (TRF) analysis (see below).",
+      "note": "Measuring the reference material by TRF gives the fluorescence scale a physical anchor. Separate lymphocyte and granulocyte curves in 491 donors also reduce the influence of shifts in the balance of these two populations."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids, first paragraph",
+      "quote": "The presence of variants in cybrids was checked by sequencing and mtDNA content was evaluated by qPCR ([Fig S2](#supp1)).",
+      "note": "Testing transferred sequence and mtDNA abundance complements the use of a shared recipient nuclear background. These checks address donor identity and repopulation as separate experimental questions."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, comparison of 143B and independently depleted derivatives, Figure S3A citation",
+      "quote": "To rule out clonal artifacts, mtDNA depletion was independently repeated, and multiple ρ^0^ clones were isolated, all of which exhibited a consistent reduction in TL ([Fig S3A](#supp1)).",
+      "note": "Reproducing the direction of the baseline shift after a fresh depletion makes a peculiarity of the original recipient clone a less likely explanation."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Cyb6 and Cyb7, Figure S3E citation",
+      "quote": "Telomere elongation in these cybrids was accompanied by a reduced frequency of short telomeres, as assessed by TeSLA ([Fig S3E](#supp1)).",
+      "note": "TeSLA asks whether the shortest ends also change. This gives biological context to an increase in the mean TRF length, which could otherwise mask a persistent short tail."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, donor #2 fusion treatments, Figure 3D–E",
+      "quote": "Strikingly, while telomeres were shortened in all clones (5/5) selected from cybrids obtained in the presence of N-acetyl-L-alanine (NAA) used as control, only one out of the eight selected cybrids obtained in the presence of both NAC and NR showed telomere shortening ([Fig 3D-E](#fig3)).",
+      "note": "The NAA comparator, single-agent arms and combination in the same donor background make the difference in recovered clone phenotypes particularly informative. The explicit counts make its magnitude easy to judge."
+    },
+    {
+      "seat": "practitioner",
+      "location": "Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids, Figure 4A",
+      "quote": "However, analysis of age-adjusted lymphocyte TL *versus* CI activity revealed no association between these parameters ([Fig 4A](#fig4)).",
+      "note": "Reporting this null comparison alongside the inverse ROS relationship helps distinguish the phenotype of the recovering 143B cells from the telomere lengths of their platelet donors."
+    }
+  ],
+  "report": {
+    "seat": "practitioner",
+    "summary": "The authors built Flow-FISH reference curves from 491 people and used platelet donors with different lymphocyte telomere lengths to repopulate mtDNA-depleted 143B cells. The clearest intervention result comes from donor #2, for whom five of five control clones and one of eight clones recovered after combined antioxidant and nicotinamide riboside treatment were classified as having short telomeres. The reported inverse association between donor lymphocyte telomere length and cybrid superoxide is intriguing, but each donor is represented by a single clone in that assay. The experiments support differences among recovered cybrids while leaving the roles of individual substitutions, NAD⁺-dependent PARP1 repair and maternal transmission unresolved. I could check the text, legends and reported counts, but the figure images and linked supplement were unavailable for inspection.",
+    "recommendations": [
+      {
+        "venue": "eLife",
+        "recommendation": "major-revision",
+        "reason": "The donor comparison and treatment response merit a full account, but the authors need to establish how much the association depends on individual clones and donors and distinguish effects of selection from telomere protection. Reanalysis of the respiratory measurements and narrower claims about the causal variants, repair pathway and inheritance would preserve the value of the cellular observations.",
+        "rests_on": [
+          "FP-1",
+          "FP-2",
+          "FP-3",
+          "FP-6",
+          "FP-7",
+          "FP-8",
+          "FP-9",
+          "FP-10",
+          "FP-11"
+        ],
+        "fit": "The experimental link between mitochondrial function and telomere biology fits eLife’s general biology and aging scope. The recommendation uses the panel’s simulated scale."
+      }
+    ]
+  }
+}

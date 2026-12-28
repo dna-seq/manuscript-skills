@@ -1,0 +1,48 @@
+[
+  {
+    "workspace": "seats/evidence-statistics",
+    "brief": "briefs/evidence-statistics.md",
+    "files": [
+      "manuscript.md",
+      "figures/index.md",
+      "venue.md",
+      "finding-schema.md",
+      "domain-questions.md"
+    ],
+    "seat": "evidence-statistics"
+  },
+  {
+    "workspace": "seats/skeptic",
+    "brief": "briefs/skeptic.md",
+    "files": [
+      "manuscript.md",
+      "figures/index.md",
+      "venue.md",
+      "finding-schema.md"
+    ],
+    "seat": "skeptic"
+  },
+  {
+    "workspace": "seats/practitioner",
+    "brief": "briefs/practitioner.md",
+    "files": [
+      "manuscript.md",
+      "figures/index.md",
+      "venue.md",
+      "finding-schema.md",
+      "literature.md"
+    ],
+    "seat": "practitioner"
+  },
+  {
+    "workspace": "defender",
+    "brief": "briefs/defender.md",
+    "files": [
+      "manuscript.md",
+      "figures/index.md",
+      "findings-to-answer.json"
+    ],
+    "seat": "defender",
+    "ids": "defence-ids.json"
+  }
+]

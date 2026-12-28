@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "paper.md"
+  ],
+  "files": {
+    "markdown": 1
+  },
+  "findings": [],
+  "not_assessed": [],
+  "sha256": {
+    "paper.md": "e2b22acea19e036a51b4ec259b1065f4ce79bb8640b064752ab0f92659f99997"
+  }
+}

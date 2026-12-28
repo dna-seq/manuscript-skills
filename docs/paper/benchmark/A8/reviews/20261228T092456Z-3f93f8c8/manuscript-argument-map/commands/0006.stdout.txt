@@ -1,0 +1,8 @@
+{
+  "role": "reader",
+  "workspace": "reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/reader",
+  "brief": "reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/reader/brief.md",
+  "expect": "reading.yaml",
+  "run_with": "models.py run CLI --workspace reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/reader --brief reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/reader/brief.md --expect reading.yaml",
+  "then": "uv run --script scripts/argmap.py findings MAP.yaml --paper paper.md --run RUN --reading reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/reader/reading.yaml"
+}

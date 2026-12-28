@@ -1,0 +1,124 @@
+{
+  "path": "paper.md",
+  "sha256": "e2b22acea19e036a51b4ec259b1065f4ce79bb8640b064752ab0f92659f99997",
+  "alpha": 0.05,
+  "alpha_source": "default (none stated)",
+  "findings": [
+    {
+      "check": "constant",
+      "severity": "minor",
+      "line": 151,
+      "excerpt": "…mples, genes meeting a false discovery rate (FDR) cutoff of 0.01 were considered significant. When experiments spa…",
+      "message": "A design constant with no stated reason: “cutoff of 0.01”",
+      "arithmetic": "",
+      "suggestion": "Say where each one comes from: a citation, a calibration in the paper or the supplement, a convention, or that the authors chose it, with how much the results move when it changes. Only the authors know which; ask them, and never supply a reason.",
+      "section": "Materials and Methods, Differential gene expression and enrichment analysis",
+      "quote": "[...] and wild-type samples, genes meeting a false discovery rate (FDR) cutoff of 0.01 were considered significant. When experiments spanned two sequencing [...]",
+      "quote_span": [
+        72,
+        86
+      ],
+      "stage": "writing"
+    }
+  ],
+  "checks": {
+    "ledger": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "1 statement was skipped because it reports cited prior work",
+          "section": null
+        }
+      ]
+    },
+    "grim": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "grimmer": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "percent-of-n": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "table-total": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "sem-sd": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "statcheck": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": [
+        {
+          "line": null,
+          "excerpt": "",
+          "reason": "33 p-values stand without a test statistic beside them, so they cannot be recomputed",
+          "section": null
+        }
+      ]
+    },
+    "constant": {
+      "assessed": 1,
+      "consistent": 0,
+      "candidates": 1,
+      "not_informative": 0,
+      "not_assessed": []
+    },
+    "named-sample": {
+      "assessed": 0,
+      "consistent": 0,
+      "candidates": 0,
+      "not_informative": 0,
+      "not_assessed": []
+    }
+  },
+  "statistics": [],
+  "ledger": {
+    "adults": [
+      {
+        "key": "adults",
+        "value": "3",
+        "line": 187,
+        "section": "Materials and Methods, Bacterial pathogen stress assay",
+        "excerpt": "…om temperature overnight, day 3 adult worms, which had been g…"
+      }
+    ],
+    "animals": [
+      {
+        "key": "animals",
+        "value": "1",
+        "line": 199,
+        "section": "Materials and Methods, Anoxia assay",
+        "excerpt": "Day 1 adult animals were placed in…"
+      }
+    ]
+  }
+}

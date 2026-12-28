@@ -1,0 +1,11 @@
+<jats:p>
+                    The protein kinase Akt/protein kinase B (PKB) is implicated in insulin signaling in mammals and functions in a pathway that regulates longevity and stress resistance in
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    . We screened for long-lived mutants in nondividing yeast
+                    <jats:italic>Saccharomyces cerevisiae</jats:italic>
+                    and identified mutations in adenylate cyclase and
+                    <jats:italic>SCH9</jats:italic>
+                    , which is homologous to Akt/PKB, that increase resistance to oxidants and extend life-span by up to threefold. Stress-resistance transcription factors Msn2/Msn4 and protein kinase Rim15 were required for this life-span extension. These results indicate that longevity is associated with increased investment in maintenance and show that highly conserved genes play similar roles in life-span regulation in
+                    <jats:italic>S. cerevisiae</jats:italic>
+                    and higher eukaryotes.
+                  </jats:p>

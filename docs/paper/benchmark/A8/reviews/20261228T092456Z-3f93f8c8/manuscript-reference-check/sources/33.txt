@@ -1,0 +1,30 @@
+<jats:title>Summary</jats:title>
+                  <jats:p>
+                    Molecular genetics in lower organisms has allowed the elucidation of pathways that modulate the aging process. In certain instances, evolutionarily conserved genes and pathways have been shown to regulate lifespan in mammals as well. Many gene products known to affect lifespan are intimately involved in the control of energy metabolism, including the fuel sensor AMP‐activated protein kinase (AMPK). We have shown previously that over‐expression of an AMPK α subunit in
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    , designated
+                    <jats:italic>aak‐2</jats:italic>
+                    , increases lifespan. Here we show the interaction of
+                    <jats:italic>aak‐2</jats:italic>
+                    with other pathways known to control aging in worms. Lifespan extension caused by
+                    <jats:italic>daf‐2</jats:italic>
+                    /insulin‐like signaling mutations was highly dependent on
+                    <jats:italic>aak‐2</jats:italic>
+                    , as was the lifespan extension caused by over‐expression of the deacetylase,
+                    <jats:italic>sir‐2.1</jats:italic>
+                    . Similarly, there was partial requirement for
+                    <jats:italic>aak‐2</jats:italic>
+                    in lifespan extension by mitochondrial mutations (
+                    <jats:italic>isp‐1</jats:italic>
+                    and
+                    <jats:italic>clk‐1</jats:italic>
+                    ). Conversely,
+                    <jats:italic>aak‐2</jats:italic>
+                    was not required for lifespan extension in mutants lacking germline stem cells (
+                    <jats:italic>glp‐1</jats:italic>
+                    ) or mutants of the eating response (
+                    <jats:italic>eat‐2</jats:italic>
+                    ). These results show that aging is controlled by overlapping but distinct pathways and that AMPK/
+                    <jats:italic>aak‐2</jats:italic>
+                    represents a node in a network of evolutionarily conserved biochemical pathways that control aging.
+                  </jats:p>

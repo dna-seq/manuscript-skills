@@ -1,0 +1,1 @@
+I have no specific recollection from training of this paper, its authors in connection with it, or anything that happened to it after publication. My knowledge of the paper at this point comes from the task description.

@@ -1,0 +1,32 @@
+{
+  "output": "reviews/20261228T092456Z-3f93f8c8/manuscript-dashboard/findings.2.json",
+  "counts": {
+    "confirmed_findings": 40,
+    "addressed_findings": 0,
+    "open_findings": 40,
+    "resolution_unknown": 0,
+    "candidate_findings": 1,
+    "dismissed_flags": 7,
+    "applied_edits": 0,
+    "proposed_edits": 0
+  },
+  "signals": 151,
+  "benchmark": null,
+  "todo": {
+    "file": "paper.todo.json",
+    "marks": 0,
+    "restated": []
+  },
+  "folded": [
+    {
+      "finding": "AM-7",
+      "into": "PR-1",
+      "words": 12
+    },
+    {
+      "finding": "AM-17",
+      "into": "IC-8",
+      "words": 17
+    }
+  ]
+}

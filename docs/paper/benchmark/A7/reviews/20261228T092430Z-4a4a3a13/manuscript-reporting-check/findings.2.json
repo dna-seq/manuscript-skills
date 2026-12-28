@@ -1,0 +1,195 @@
+{
+  "skill": "manuscript-reporting-check",
+  "findings": [
+    {
+      "id": "RP-1",
+      "category": "Numbers and statistics",
+      "section": "Figure 4B",
+      "quote": "n measurements from 2 biological replicates with 3 technical replicates.",
+      "summary": "Replication is unclear at the level where conclusions are drawn.",
+      "detail": "Figure 4B measures one clone per donor. Figure 3A uses two biological replicates of clone 1 at different passage ranges. Figures 2D and 3F count 47–63 or 94–116 nuclei. None of those counts establishes independent donor or fusion replication. It is unclear which values entered each test.",
+      "action": "Give the independent n per comparison and the mapping from donor through fusion, clone and culture to technical readings or nuclei. State how repeated values were combined or modelled. If groups have only one independent unit, present those data descriptively.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Replication is unclear at the level where conclusions are drawn."
+        }
+      ]
+    },
+    {
+      "id": "RP-2",
+      "category": "Numbers and statistics",
+      "section": "Figure 4C",
+      "quote": "Correlation between lymphocyte TL (in kb, adjusted to 50 yo) and average mitochondrial superoxide production measured in cybrids from the corresponding donors.",
+      "summary": "Readers cannot reproduce the donor correlations or age adjustment.",
+      "detail": "The legends for Figures 3B and 4A,C omit the correlation statistic, interval and precise set of pairs. The MedCalc reference intervals do not specify how a measurement becomes a length at age 50. The reported null relationship with complex I needs the same precision as the positive findings.",
+      "action": "Give the age transformation, model settings, software version, donor-level pairs, correlation method, coefficient, interval and exact P for each plot. Identify the clones and passages paired across assays and show how sensitive the fit is to individual donors.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Readers cannot reproduce the donor correlations or age adjustment."
+        }
+      ]
+    },
+    {
+      "id": "RP-3",
+      "category": "Reporting and availability",
+      "section": "Results, establishment of reference curves",
+      "quote": "To this end, we selected individuals with long, average or short telomeres from our Flow-FISH curves",
+      "summary": "The selection process leaves the study populations unclear.",
+      "detail": "The 491 donors set reference curves. Selection within age and length groups, recruitment dates, exclusions, family recruitment and overlap with the separate screens or outside cohorts are unclear. European origin alone cannot rule out population differences.",
+      "action": "Give criteria, dates, sample-size rationale and numbers eligible, screened, excluded and analysed per cohort. Show age, sex, ancestry ascertainment and relatedness for analytic subsets, how missing values were handled and which comparisons were exploratory.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The selection process leaves the study populations unclear."
+        }
+      ]
+    },
+    {
+      "id": "RP-4",
+      "category": "Numbers and statistics",
+      "section": "Statistics",
+      "quote": "Normality of the data was always checked before statistical tests.",
+      "summary": "The stated tests do not identify the contrasts behind the conclusions.",
+      "detail": "Several legends define standard errors and omnibus tests. They do not specify how individual cybrid differences were established, how the two expression comparisons in Figure 3C were paired or grouped, or which tests shared an error correction. A normality check cannot establish independence.",
+      "action": "Link each difference to its test and comparison, giving the independent group sizes, effect and interval. Identify primary contrasts, post hoc procedures and multiplicity handling, or mark unadjusted analyses as exploratory.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The stated tests do not identify the contrasts behind the conclusions."
+        }
+      ]
+    },
+    {
+      "id": "RP-5",
+      "category": "Reporting and availability",
+      "section": "Methods, mitochondrial subhaplogroup identification",
+      "quote": "MtDNA subhaplogroups were identified using MITOMASTER tool",
+      "summary": "Variant identification and frequency estimates lack a reproducible reference.",
+      "detail": "Sanger sequencing and database names are given. Readers cannot trace the calls, sublineages or very low frequencies to a reference sequence, release, quality criterion or mixture detection limit.",
+      "action": "Specify reference accession and version, database date and denominators, calling and confirmation rules, attempted and successful calls, limits for mixed sequences, and how donor, clone and family samples were matched. Point to existing quality records where available.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Variant identification and frequency estimates lack a reproducible reference."
+        }
+      ]
+    },
+    {
+      "id": "RP-6",
+      "category": "Reporting and availability",
+      "section": "Methods, human study participants",
+      "quote": "For children below 18, left-over blood samples were obtained through the Cliniques universitaires Saint-Luc after screening for inclusion.",
+      "summary": "Clarify which approvals covered residual samples and family data.",
+      "detail": "The preceding sentence reports ethics committee approval and adult consent. It leaves the reference number and arrangements for minors and family or external samples unclear.",
+      "action": "Report the approval identifier if issued and specify the scope and actual consent or waiver arrangements. This is a question about documentation.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Clarify which approvals covered residual samples and family data."
+        }
+      ]
+    },
+    {
+      "id": "RP-7",
+      "category": "Methods and reproducibility",
+      "section": "Methods, cell culture and immunofluorescence",
+      "quote": "All cell lines were regularly checked for mycoplasma contamination.",
+      "summary": "Document the cell stock and scoring procedures.",
+      "detail": "The contamination check is useful. It leaves the source and authentication of the 143B stocks, antibody identifiers, image sampling, blinding and rules for excluding fields unclear.",
+      "action": "Give stock and reagent identifiers and describe how fields, thresholds and scoring were chosen, including whether scoring was blinded. Indicate where the lines or protocols can be obtained.",
+      "severity": "minor",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Document the cell stock and scoring procedures."
+        }
+      ]
+    },
+    {
+      "id": "RP-8",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "[Table S1](#supp1) contains the numerical data used to generate the Flow-FISH curves of [Figure 1A](#fig1) and [Figure 1B](#fig1).",
+      "summary": "The data statement covers only two panels.",
+      "detail": "The statement locates the curve inputs. It gives no access route for the remaining measurements, genotype and family summaries, clone selection records, images or analyses behind Figures 2–4.",
+      "action": "Map each figure to its supporting values and analysis files, with a controlled route or explicit restrictions for sensitive records. Check the fitted centiles or their calculation and the linked protocols in the final supplement.",
+      "severity": "major",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The data statement covers only two panels."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "The automatic check suggested there was no source for the curves",
+      "why": "Table S1 is named for the input values. The actual table and any fitted values were unavailable.",
+      "source": "check_availability.py"
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Supplement and figure contents",
+      "why": "Only legends and a relative link were supplied. Details may be present in the missing materials."
+    },
+    {
+      "check": "Journal form",
+      "why": "The blind review used the plugin’s dated catalogue. The live form and its current status remain unverified."
+    }
+  ],
+  "changes": [],
+  "answers": [
+    {
+      "id": "PR-19",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "RP-2"
+      ],
+      "why": "Report the transformation and paired inputs."
+    },
+    {
+      "id": "PR-22",
+      "from": "manuscript-peer-review",
+      "answer": "proposed",
+      "records": [
+        "RP-5"
+      ],
+      "why": "Supply versioned variant reference, calling and confirmation details."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# Do the title, Abstract and Conclusions claim more than the body?
+
+Two sentences of the summary claim more than the body or leave out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared 21 summary sentences with 462 body sentences (the Introduction and the back matter are neither). Three summary sentences have no close body sentence and are listed at the end. Seven summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Claims stronger than the body
+
+- In the Abstract (line 5): The relation it states is a plain statement of effect, and no body sentence about the same thing states it.
+  - The summary: “Our previous work has shown that targeting aging pathways can be neuroprotective in animal models of neurodegenerative disease.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+- In the Abstract (line 5): The relation it states is a plain statement of effect, and no body sentence about the same thing states it.
+  - The summary: “To advance our understanding of aging, we used a genomics approach to identify genes regulated by multiple lifespan-extending pathways.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+- In the Abstract (line 5): Its certainty is a plain assertion, and no body sentence about the same thing states it.
+  - The summary: “To advance our understanding of aging, we used a genomics approach to identify genes regulated by multiple lifespan-extending pathways.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+- In the Abstract (line 5): Its claim differs in strength from the body's and one of them is negated: read both.
+  - The summary: “Comparing gene expression across the entire panel of long-lived mutants revealed three distinct longevity groups that **could** be **clearly** distinguished by gene expression.”
+  - The body, in the Results, Long-lived genetic mutants segregate into three distinct longevity groups based on gene expression (line 51): “**Figure 4.** Long-lived mutants segregate into three distinct longevity groups based on gene expression.”
+- In the Abstract (line 5): The relation it states is a plain statement of effect, and no body sentence about the same thing states it.
+  - The summary: “Interestingly, two of these groups showed modulation of specific genetic pathways in opposite directions, suggesting that there are multiple alternative strategies to achieving long life.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+- In the Abstract (line 5): Its certainty is a suggestion, and no body sentence about the same thing states it.
+  - The summary: “Interestingly, two of these groups showed modulation of specific genetic pathways in opposite directions, **suggesting** that there are multiple alternative strategies to achieving long life.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+
+## Limits the body states that the summary leaves out
+
+- In the Discussion, Conclusions (line 125): It leaves out the limit the body states: “although”.
+  - The summary: “At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in…”
+  - The body, in the Results, Long-lived genetic mutants segregate into three distinct longevity groups based on gene expression (line 65): “This indicates that **although** group 1 and group 2 longevity mutants may modulate overlapping pathways to achieve long lifespan, in most cases these pathways are modulated in opposite directions.”
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the Abstract (line 5): “To advance our understanding of aging, we used a genomics approach to identify genes regulated by multiple lifespan-extending pathways.”
+  - The closest body sentence, in the Discussion (line 121): “This tool can be used by researchers studying aging to test hypotheses about specific genes or genetic pathways that may be contributing to longevity.”
+- In the Abstract (line 5): “Interestingly, two of these groups showed modulation of specific genetic pathways in opposite directions, suggesting that there are multiple alternative strategies to achieving long life.”
+  - The closest body sentence, in the Results, Long-lived genetic mutants segregate into three distinct longevity groups based on gene expression (line 53): “This suggests that group 1 and group 2 longevity mutants may be utilizing different strategies to live long, and that genetic pathways that affect longevity…”
+- In the Abstract (line 5): “Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and decrease age-onset disease.”
+  - The closest body sentence, in the Results, Long-lived genetic mutants segregate into three distinct longevity groups based on gene expression (line 61): “**Figure 6.** Group 1 longevity mutants exhibit upregulation of ATFS-1 target genes.”
+- In the Discussion, Conclusions (line 125): “We found that these mutants share many gene expression changes suggesting that they employ a number of common genetic pathways to promote longevity.”
+  - The closest body sentence, in the Results, Highly significant degree of overlap in differentially expressed genes between pairs of long-lived mutants (line 43): “Combined, these results suggest that there are common genetic pathways contributing to longevity shared across multiple long-lived mutants, but that some…”
+- In the Discussion, Conclusions (line 125): “This includes pathways involved in cellular resilience and innate immunity.”
+  - The closest body sentence, in the Results, Genes that are commonly upregulated in the majority of long-lived mutants are involved in innate immunity, defense and metabolism (line 71): “This is consistent with our previous work highlighting the contribution of innate immune signaling and pathways of cellular resilience to longevity ^[16], [17], [26], [27], [36]^.”
+- In the Discussion, Conclusions (line 125): “At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in…” Strong words: unique.
+  - The closest body sentence, in the Results, Long-lived genetic mutants segregate into three distinct longevity groups based on gene expression (line 65): “This indicates that although group 1 and group 2 longevity mutants may modulate overlapping pathways to achieve long lifespan, in most cases these pathways are modulated in opposite directions.”
+- In the Discussion, Conclusions (line 125): “Overall, this work demonstrates that there are both shared and unique pathways contributing to lifespan extension in genetic long-lived mutants.” Strong words: demonstrates, unique.
+  - The closest body sentence, in the Discussion (line 103): “Nonetheless, the fact that there are large numbers of genes that are differentially expressed in the same direction in multiple long-lived mutants suggests…”
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “While aging is the greatest risk factor for the development of neurodegenerative disease, the role of aging in these diseases is poorly understood.”
+- In the Abstract (line 5): “Based on these findings, we believe that by gaining insight into the aging process, that knowledge can be applied to identify novel therapeutic targets for neurodegenerative disease.” Strong words: novel.
+- In the Abstract (line 5): “We performed RNA sequencing on nine long-lived *C. elegans* mutants representing seven longevity pathways: insulin/IGF-1 signaling, dietary restriction,…”
+

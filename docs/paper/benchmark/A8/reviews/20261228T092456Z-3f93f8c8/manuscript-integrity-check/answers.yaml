@@ -1,0 +1,5 @@
+answers:
+- {id: PR-23, from: manuscript-peer-review, answer: done, records: [IC-1], why: "Conditional recomputation included. The test and n still need the paired inputs."}
+- {id: PR-24, from: manuscript-peer-review, answer: done, records: [IC-6], why: "Both the significance statements and the denominator require the original table."}
+- {id: PR-25, from: manuscript-peer-review, answer: done, records: [IC-9], why: "The accounting gap and required log are in the report."}
+- {id: PR-26, from: manuscript-peer-review, answer: done, records: [IC-12], why: "The different gene label requires confirmation against the scoring records."}

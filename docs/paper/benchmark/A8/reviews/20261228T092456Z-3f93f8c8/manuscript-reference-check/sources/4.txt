@@ -1,0 +1,15 @@
+<jats:p>
+                    The
+                    <jats:italic>Drosophila melanogaster</jats:italic>
+                    gene
+                    <jats:italic>chico</jats:italic>
+                    encodes an insulin receptor substrate that functions in an insulin/insulin-like growth factor (IGF) signaling pathway. In the nematode
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    , insulin/IGF signaling regulates adult longevity. We found that mutation of
+                    <jats:italic>chico</jats:italic>
+                    extends fruit fly median life-span by up to 48% in homozygotes and 36% in heterozygotes. Extension of life-span was not a result of impaired oogenesis in
+                    <jats:italic>chico</jats:italic>
+                    females, nor was it consistently correlated with increased stress resistance. The dwarf phenotype of
+                    <jats:italic>chico</jats:italic>
+                    homozygotes was also unnecessary for extension of life-span. The role of insulin/IGF signaling in regulating animal aging is therefore evolutionarily conserved.
+                  </jats:p>

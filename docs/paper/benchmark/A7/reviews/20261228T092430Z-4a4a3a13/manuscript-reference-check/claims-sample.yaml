@@ -1,0 +1,83 @@
+# A seeded random sample of the cited sentences the priority classes did not take. For each one,
+# locate the passage, fill quote and source, run support.py, then record outcome.
+sample:
+  manuscript: paper.md
+  manuscript_sha256: 41a28720c0634f8dca7d143c74e1669aa16fb386915ed6928998369706abee28
+  seed: 1101170464
+  cited_sentences: 65
+  by_priority: 40
+  population: 25
+  drawn: 10
+claims:
+- id: S1
+  location: paper.md:13 (Introduction)
+  claim: Accordingly, cohort studies established that shorter leucocyte telomere length
+    (TL) was associated with a higher risk of diseases affecting specific organs,
+    such as the lung or the liver, and an increased incidence of esophageal cancer,
+    as well as lymphoid and myeloid leukemia ([4]).
+  reference: '[4]'
+  priority: sample
+- id: S2
+  location: paper.md:93 (Materials and Methods, Flow-FISH)
+  claim: TL was evaluated in lymphocyte and granulocyte populations distinguished
+    by LDS751 staining of DNA as described ([12]).
+  reference: '[12]'
+  priority: sample
+- id: S3
+  location: paper.md:101 (Materials and Methods, MtDNA subhaplogroup identification)
+  claim: PCR reactions were performed on 20-50 ng total DNA using GoTaq® G2 DNA Polymerase
+    (Promega) and the primers provided in [Table S2](#supp1) so as to cover the entire
+    mtDNA sequence ([45]).
+  reference: '[45]'
+  priority: sample
+- id: S4
+  location: paper.md:105 (Materials and Methods, MtDNA content quantification)
+  claim: MtDNA content quantification was performed by qPCR on 60 ng of total DNA,
+    using KAPA SYBR FAST (Sigma-Aldrich) and primer sequences ([45]) provided in [Table
+    S2](#supp1).
+  reference: '[45]'
+  priority: sample
+- id: S5
+  location: paper.md:109 (Materials and Methods, Cell culture and treatments)
+  claim: For this, 100 µL of culture medium were heated at 95°C for 5 min before spinning
+    down. qPCR reactions were performed on 2 µL of the supernatant as described previously
+    ([46]) using primers listed in [Table S2](#supp1).
+  reference: '[46]'
+  priority: sample
+- id: S6
+  location: paper.md:121 (Materials and Methods, Generation of new 143B ρ^0^ clones)
+  claim: New 143B ρ^0^ clones were generated as previously described ([47]).
+  reference: '[47]'
+  priority: sample
+- id: S7
+  location: paper.md:129 (Materials and Methods, Seahorse analyses)
+  claim: Mitochondrial function parameters (*i.e.* basal and maximal respirations
+    and ATP production-linked OCR) were evaluated, with the XF Cell MitoStress Test
+    (Agilent), after sequential treatment with 1 µM oligomycin, 1 µM FCCP and 0.5
+    µM rotenone/antimycin A, as previously described ([51]).
+  reference: '[51]'
+  priority: sample
+- id: S8
+  location: paper.md:133 (Materials and Methods, Telomere restriction fragment (TRF)
+    length analysis)
+  claim: TRF analyses were performed as described previously ([53]) on 2-5 µg of RNAse-treated
+    genomic DNA digested with 20 U *Hinf*I and 20 U *Rsa*I and using [γ-^32^P] ATP-labelled
+    (TAACCC)~4~ probe.
+  reference: '[53]'
+  priority: sample
+- id: S9
+  location: paper.md:141 (Materials and Methods, Immunofluorescence and fluorescence
+    in situ hybridization)
+  claim: For telomeric FISH on metaphase spreads, cells were treated as described
+    previously ([55]) and telomeres were probed with 5’(TYE 563)GGGTtAGGGttAGgGTTAGGGttAGGGttAGGGtTA(TYE
+    563).
+  reference: '[55]'
+  priority: sample
+- id: S10
+  location: paper.md:149 (Materials and Methods, Dosage of extracellular glucose and
+    lactate)
+  claim: Glucose and lactate concentrations were measured in extracellular media by
+    using specific enzymatic assays and an ISCUSflex microdialysis analyzer (M Dialysis),
+    as previously described ([51]).
+  reference: '[51]'
+  priority: sample

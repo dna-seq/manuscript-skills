@@ -1,0 +1,58 @@
+{
+  "claims": "reviews/20261228T092456Z-3f93f8c8/manuscript-reference-check/claims.2.yaml",
+  "applied": [
+    {
+      "id": "A18",
+      "reading": "confirmed",
+      "skeptic": "confirmed"
+    },
+    {
+      "id": "A19",
+      "reading": "confirmed",
+      "skeptic": "confirmed"
+    },
+    {
+      "id": "A21",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A22",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A27",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A28",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "stricter": [
+    {
+      "id": "A21",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A22",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A27",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A28",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "next": "run support.py again on claims.2.yaml: it counts these claims at the skeptic's stricter outcome; register claims.2.yaml with runs.py add (the registered claims.yaml is left as it was)"
+}

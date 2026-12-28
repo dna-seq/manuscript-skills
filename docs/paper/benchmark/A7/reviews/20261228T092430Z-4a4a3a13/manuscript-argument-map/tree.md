@@ -1,0 +1,558 @@
+# Argument map
+
+`+` supports, `-` attacks, `~` qualifies.
+
+- [claim/causal/plain] Variation in human mitochondrial DNA affects telomere length.
+  - + [claim/causal/strong] The authors conclude that the mitochondrial genome transferred to 143B recipients can drive elongation or severe loss.
+    - + [evidence] Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels.
+    - + [evidence] TeSLA also found fewer short telomeres in Cyb6 and Cyb7.
+    - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+    - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+    - + [claim/descriptive/plain] The authors report seven selected donors with distinct mitochondrial lineages.
+      - + [evidence] The Figure 1D caption describes mitochondrial lineages for eight donors.
+      - + [evidence] The Discussion describes seven platelet donors with measured leukocyte telomeres and distinct lineages.
+    - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+  - + [claim/descriptive/strong] The authors conclude that mitochondrial genetics, redox balance and telomere maintenance are directly linked in human cells.
+    - + [claim/causal/plain] The Significance Statement says either treatment reverses the shortening.
+      - - [caveat] Each agent alone gave an intermediate result.
+      - + [evidence] All five control clones showed shortening.
+    - + [claim/causal/strong] The authors attribute changes in metabolism and ROS output directly to healthy donors’ mitochondrial variants.
+      - + [claim/descriptive/plain] Cybrids let the authors isolate the mitochondrial genome's contribution to ROS production.
+        - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+        - + [citation] Earlier work supports repopulating depleted cells with mitochondria bearing the donor genome.
+      - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+      - + [claim/descriptive/plain] Differences in the balance between respiration and glycolysis did not account for ROS differences.
+        - + [evidence] The cybrids had similar lactate-to-glucose and ATP-to-ADP ratios.
+      - + [evidence] Cyb3 stood out for high ROS production.
+      - + [evidence] Donor 3 carried a rare COX1 substitution near heme A associated with reduced complex IV efficiency.
+      - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+        - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+        - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+    - + [claim/causal/plain] Mitochondrial variants linked to low complex I activity rapidly shortened telomeres during cybrid formation.
+      - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+      - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+        - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+        - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+      - ~ [caveat] The rapid shortening result is specific to the metabolic transition during cybrid formation.
+      - + [claim/causal/hedged] Acute oxidative stress during the switch to respiration may amplify the effect of low complex I activity.
+        - + [claim/descriptive/plain] Metabolism shifts from glycolysis to oxidative phosphorylation as cybrids form.
+          - + [evidence] Replenishing mitochondria shifted the cells toward oxidative phosphorylation.
+        - + [assumption] The proposed mechanism assumes an increase in ROS during the metabolic transition.
+        - + [assumption] The authors assume that cells are especially vulnerable before they adapt.
+        - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+          - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+          - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+            - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+            - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+          - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+          - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+        - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+          - + [evidence] All five control clones showed shortening.
+          - + [evidence] One of eight clones exposed to both agents still showed shortening.
+          - ~ [caveat] Each agent alone gave an intermediate result.
+          - ~ [caveat] The rescue experiment used platelets from donor 2.
+    - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+      - + [evidence] All five control clones showed shortening.
+      - + [evidence] One of eight clones exposed to both agents still showed shortening.
+      - ~ [caveat] Each agent alone gave an intermediate result.
+      - ~ [caveat] The rescue experiment used platelets from donor 2.
+  - + [claim/causal/hedged] Some mitochondrial variants may help people maintain long telomeres by improving mitochondrial function.
+    - - [caveat] Earlier studies raised the disputed possibility that obesity shortens telomeres.
+    - + [claim/causal/hedged] Low ROS together with high complex I activity may favor maternal transmission of long telomeres.
+      - + [claim/causal/hedged] The authors implicate complex I activity in shaping human leukocyte telomere length.
+        - + [evidence] Donor 1 was at the 99th percentile, while both children were close to the median.
+        - + [evidence] Donors 6 and 7 showed high activity and signs of maternal inheritance, while donor 1 had low activity and children with ordinary lengths.
+        - + [citation] Prior work linked an ND2 variant in a complex I subunit to longevity in Japan.
+        - - [caveat] Donor lymphocyte length showed no association with cybrid complex I activity after age adjustment.
+        - - [caveat] The low-activity donors lacked short leukocyte telomeres, suggesting the culture conditions amplified the loss.
+      - + [claim/causal/hedged] Mitochondrial ROS may influence telomere length in people.
+        - + [claim/descriptive/plain] Donors with longer blood cell telomeres tended to yield cybrids with less mitochondrial ROS.
+          - + [evidence] The Figure 1C caption describes blood cell measurements for eight selected donors.
+          - ~ [caveat] The authors restricted the comparison to donors of European origin to avoid ancestry differences.
+          - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+          - + [evidence] Higher cybrid ROS accompanied shorter age-adjusted lymphocyte telomeres in the corresponding donor.
+        - + [claim/causal/strong] The authors attribute changes in metabolism and ROS output directly to healthy donors’ mitochondrial variants.
+          - + [claim/descriptive/plain] Cybrids let the authors isolate the mitochondrial genome's contribution to ROS production.
+            - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+            - + [citation] Earlier work supports repopulating depleted cells with mitochondria bearing the donor genome.
+          - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+          - + [claim/descriptive/plain] Differences in the balance between respiration and glycolysis did not account for ROS differences.
+            - + [evidence] The cybrids had similar lactate-to-glucose and ATP-to-ADP ratios.
+          - + [evidence] Cyb3 stood out for high ROS production.
+          - + [evidence] Donor 3 carried a rare COX1 substitution near heme A associated with reduced complex IV efficiency.
+          - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+            - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+            - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+        - + [claim/causal/plain] Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos.
+          - + [citation] Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length.
+          - + [citation] Offspring of old or obese female mice showed similar deficits.
+          - + [citation] Antioxidants largely restored telomere elongation in the mouse study.
+        - + [citation] An earlier human cell experiment linked mitochondrial dysfunction to telomere damage through ROS.
+      - + [claim/causal/hedged] Several mitochondrial variants may contribute to inherited telomere length.
+        - + [claim/descriptive/hedged] The authors suggest an association between K1a and inheritance of long telomeres.
+          - + [evidence] Donor 6 had 95th-percentile telomeres and belonged to the K1a lineage carrying ATP6 A177T.
+          - + [evidence] The mother of donor 6 had telomeres at the 90th percentile.
+          - ~ [caveat] Transmission from donor 6 to children could not be assessed.
+          - + [citation] Independent cohorts provided two men with exceptionally long telomeres.
+          - + [evidence] Both men carried K1a mitochondrial DNA.
+          - + [claim/comparative/hedged] The authors suggest that ATP6 A177T may be more frequent in the highest telomere length group.
+            - + [evidence] The ATP6 variant occurred in 1 of 11, 2 of 26 and 3 of 13 donors in successive length groups.
+            - - [caveat] The reported p value for the trend was 0.153.
+          - ~ [caveat] Testing whether A177T accounts for long telomeres in Ashkenazi centenarians remains future work.
+            - + [citation] The cited frequency of A177T in the Ashkenazi population is 32.7%.
+            - + [citation] Ashkenazi centenarians had longer blood cell telomeres than controls in a prior study.
+        - + [claim/descriptive/hedged] Long telomeres appeared to follow the H1b1e maternal lineage in donor 7’s family.
+          - + [evidence] The Figure 1C caption describes blood cell measurements for eight selected donors.
+          - + [evidence] Outside K1a, donor 7’s mother and daughter had telomeres at the 95th and near the 90th percentile.
+          - + [evidence] Her husband was just above the 10th percentile and her father near the median.
+          - + [evidence] Sequencing assigned the women in donor 7’s maternal line to H1b1e.
+        - + [evidence] The screen found no other carrier of donor 7’s ND1 variant among 49 unrelated donors.
+        - ~ [caveat] Whether ND1 T164A causes long telomeres remains unknown.
+        - ~ [caveat] The family analysis focused on three donors with unusually long lymphocyte telomeres.
+        - - [caveat] The authors see evidence against dominant maternal transmission in donor 1’s family.
+    - + [citation] Telomere length in the zygote predicts later length.
+    - + [claim/causal/hedged] Mitochondrial genes may affect telomere length at birth through mitochondrial function before birth.
+      - + [claim/causal/hedged] Mitochondrial function may affect telomere regulation in human embryos as it does in mice.
+        - + [claim/causal/plain] Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos.
+          - + [citation] Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length.
+          - + [citation] Offspring of old or obese female mice showed similar deficits.
+          - + [citation] Antioxidants largely restored telomere elongation in the mouse study.
+        - + [citation] Human prenatal stress exposure was associated with shorter telomeres in offspring.
+        - + [citation] Prior studies connect psychological stress to oxidative stress.
+        - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+        - + [citation] Telomerase resets telomere length as the morula becomes a blastocyst.
+      - + [assumption] The authors expect mitochondrial coding variants to alter electron transport, metabolism and ROS output.
+      - + [citation] Prior work found a stronger maternal contribution to telomere length in people and a similar trend in birds.
+      - + [assumption] Mothers transmit their mitochondrial genome to their children.
+      - + [claim/causal/hedged] Severe complex I mutations accompanied by high oxidative stress might impair prenatal telomere resetting.
+        - + [claim/causal/plain] Complex I maintains the NAD⁺/NADH balance needed for PARP1 to protect telomeres during acute oxidative stress.
+          - + [citation] Prior work connects complex I to NAD⁺ balance and NAD⁺-dependent PARP1 to repair of oxidatively damaged telomeres.
+          - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+            - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+            - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+              - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+              - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+            - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+            - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+          - + [claim/causal/hedged] NAD⁺-dependent PARP1 may repair oxidative damage to telomeres during cybrid formation.
+            - + [evidence] The authors detected PARylation at telomeres in their comparison of Cyb2 clones with and without shortening.
+            - + [citation] Repair of oxidized guanines in telomeres generates strand breaks that recruit PARP1.
+            - + [citation] In dividing cancer cells, unrepaired breaks can yield telomere loss and fusions.
+            - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+            - + [citation] Mice deficient in PARP showed telomere loss and unstable chromosomes.
+          - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+            - + [evidence] All five control clones showed shortening.
+            - + [evidence] One of eight clones exposed to both agents still showed shortening.
+            - ~ [caveat] Each agent alone gave an intermediate result.
+            - ~ [caveat] The rescue experiment used platelets from donor 2.
+          - + [citation] Other studies reported benefits of NAD⁺ supplementation in patient cells and telomerase-deficient mice.
+        - + [citation] The authors cite high oxidative stress in mitochondrial disease.
+        - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+    - + [claim/causal/hedged] The authors propose that K1a could lower ROS by limiting aerobic ATP production and thereby favor longevity.
+      - + [citation] Reduced aerobic ATP production was proposed to explain the absence of haplogroup K among Finnish elite endurance athletes.
+      - + [citation] A177T lies along the proton pore of ATP synthase.
+      - + [claim/descriptive/hedged] Cyb6 may have limited capacity to raise oxygen consumption when energy demand rises.
+        - + [evidence] FCCP failed to restore respiration in Cyb6 after ATP synthase inhibition.
+      - ~ [caveat] Whether K1a reduces ROS and how it might do so remain open.
+- [claim/causal/hedged] Mitochondrial genes may affect telomere length at birth through mitochondrial function before birth.
+  - + [claim/causal/hedged] Mitochondrial function may affect telomere regulation in human embryos as it does in mice.
+    - + [claim/causal/plain] Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos.
+      - + [citation] Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length.
+      - + [citation] Offspring of old or obese female mice showed similar deficits.
+      - + [citation] Antioxidants largely restored telomere elongation in the mouse study.
+    - + [citation] Human prenatal stress exposure was associated with shorter telomeres in offspring.
+    - + [citation] Prior studies connect psychological stress to oxidative stress.
+    - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+    - + [citation] Telomerase resets telomere length as the morula becomes a blastocyst.
+  - + [assumption] The authors expect mitochondrial coding variants to alter electron transport, metabolism and ROS output.
+  - + [citation] Prior work found a stronger maternal contribution to telomere length in people and a similar trend in birds.
+  - + [assumption] Mothers transmit their mitochondrial genome to their children.
+  - + [claim/causal/hedged] Severe complex I mutations accompanied by high oxidative stress might impair prenatal telomere resetting.
+    - + [claim/causal/plain] Complex I maintains the NAD⁺/NADH balance needed for PARP1 to protect telomeres during acute oxidative stress.
+      - + [citation] Prior work connects complex I to NAD⁺ balance and NAD⁺-dependent PARP1 to repair of oxidatively damaged telomeres.
+      - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+        - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+        - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+          - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+          - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+        - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+        - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+      - + [claim/causal/hedged] NAD⁺-dependent PARP1 may repair oxidative damage to telomeres during cybrid formation.
+        - + [evidence] The authors detected PARylation at telomeres in their comparison of Cyb2 clones with and without shortening.
+        - + [citation] Repair of oxidized guanines in telomeres generates strand breaks that recruit PARP1.
+        - + [citation] In dividing cancer cells, unrepaired breaks can yield telomere loss and fusions.
+        - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+        - + [citation] Mice deficient in PARP showed telomere loss and unstable chromosomes.
+      - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+        - + [evidence] All five control clones showed shortening.
+        - + [evidence] One of eight clones exposed to both agents still showed shortening.
+        - ~ [caveat] Each agent alone gave an intermediate result.
+        - ~ [caveat] The rescue experiment used platelets from donor 2.
+      - + [citation] Other studies reported benefits of NAD⁺ supplementation in patient cells and telomerase-deficient mice.
+    - + [citation] The authors cite high oxidative stress in mitochondrial disease.
+    - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+- [claim/descriptive/plain] Donors with longer blood cell telomeres tended to yield cybrids with less mitochondrial ROS.
+  - + [evidence] The Figure 1C caption describes blood cell measurements for eight selected donors.
+  - ~ [caveat] The authors restricted the comparison to donors of European origin to avoid ancestry differences.
+  - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+  - + [evidence] Higher cybrid ROS accompanied shorter age-adjusted lymphocyte telomeres in the corresponding donor.
+- [claim/descriptive/plain] Metabolism shifts from glycolysis to oxidative phosphorylation as cybrids form.
+  - + [evidence] Replenishing mitochondria shifted the cells toward oxidative phosphorylation.
+- [claim/causal/plain] Mitochondrial variants linked to low complex I activity rapidly shortened telomeres during cybrid formation.
+  - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+  - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+    - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+    - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+  - ~ [caveat] The rapid shortening result is specific to the metabolic transition during cybrid formation.
+  - + [claim/causal/hedged] Acute oxidative stress during the switch to respiration may amplify the effect of low complex I activity.
+    - + [claim/descriptive/plain] Metabolism shifts from glycolysis to oxidative phosphorylation as cybrids form.
+      - + [evidence] Replenishing mitochondria shifted the cells toward oxidative phosphorylation.
+    - + [assumption] The proposed mechanism assumes an increase in ROS during the metabolic transition.
+    - + [assumption] The authors assume that cells are especially vulnerable before they adapt.
+    - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+      - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+      - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+        - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+        - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+      - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+      - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+    - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+      - + [evidence] All five control clones showed shortening.
+      - + [evidence] One of eight clones exposed to both agents still showed shortening.
+      - ~ [caveat] Each agent alone gave an intermediate result.
+      - ~ [caveat] The rescue experiment used platelets from donor 2.
+- [claim/causal/hedged] The findings implicate mitochondrial metabolism in controlling telomere length.
+  - + [claim/causal/plain] Mitochondrial variants linked to low complex I activity rapidly shortened telomeres during cybrid formation.
+    - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+    - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+      - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+      - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+    - ~ [caveat] The rapid shortening result is specific to the metabolic transition during cybrid formation.
+    - + [claim/causal/hedged] Acute oxidative stress during the switch to respiration may amplify the effect of low complex I activity.
+      - + [claim/descriptive/plain] Metabolism shifts from glycolysis to oxidative phosphorylation as cybrids form.
+        - + [evidence] Replenishing mitochondria shifted the cells toward oxidative phosphorylation.
+      - + [assumption] The proposed mechanism assumes an increase in ROS during the metabolic transition.
+      - + [assumption] The authors assume that cells are especially vulnerable before they adapt.
+      - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+        - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+        - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+          - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+          - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+        - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+        - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+      - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+        - + [evidence] All five control clones showed shortening.
+        - + [evidence] One of eight clones exposed to both agents still showed shortening.
+        - ~ [caveat] Each agent alone gave an intermediate result.
+        - ~ [caveat] The rescue experiment used platelets from donor 2.
+  - + [claim/causal/plain] Complex I maintains the NAD⁺/NADH balance needed for PARP1 to protect telomeres during acute oxidative stress.
+    - + [citation] Prior work connects complex I to NAD⁺ balance and NAD⁺-dependent PARP1 to repair of oxidatively damaged telomeres.
+    - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+      - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+      - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+        - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+        - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+      - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+      - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+    - + [claim/causal/hedged] NAD⁺-dependent PARP1 may repair oxidative damage to telomeres during cybrid formation.
+      - + [evidence] The authors detected PARylation at telomeres in their comparison of Cyb2 clones with and without shortening.
+      - + [citation] Repair of oxidized guanines in telomeres generates strand breaks that recruit PARP1.
+      - + [citation] In dividing cancer cells, unrepaired breaks can yield telomere loss and fusions.
+      - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+      - + [citation] Mice deficient in PARP showed telomere loss and unstable chromosomes.
+    - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+      - + [evidence] All five control clones showed shortening.
+      - + [evidence] One of eight clones exposed to both agents still showed shortening.
+      - ~ [caveat] Each agent alone gave an intermediate result.
+      - ~ [caveat] The rescue experiment used platelets from donor 2.
+    - + [citation] Other studies reported benefits of NAD⁺ supplementation in patient cells and telomerase-deficient mice.
+- [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+  - + [evidence] All five control clones showed shortening.
+  - + [evidence] One of eight clones exposed to both agents still showed shortening.
+  - ~ [caveat] Each agent alone gave an intermediate result.
+  - ~ [caveat] The rescue experiment used platelets from donor 2.
+- [claim/causal/plain] Complex I maintains the NAD⁺/NADH balance needed for PARP1 to protect telomeres during acute oxidative stress.
+  - + [citation] Prior work connects complex I to NAD⁺ balance and NAD⁺-dependent PARP1 to repair of oxidatively damaged telomeres.
+  - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+    - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+    - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+      - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+      - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+    - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+    - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+  - + [claim/causal/hedged] NAD⁺-dependent PARP1 may repair oxidative damage to telomeres during cybrid formation.
+    - + [evidence] The authors detected PARylation at telomeres in their comparison of Cyb2 clones with and without shortening.
+    - + [citation] Repair of oxidized guanines in telomeres generates strand breaks that recruit PARP1.
+    - + [citation] In dividing cancer cells, unrepaired breaks can yield telomere loss and fusions.
+    - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+    - + [citation] Mice deficient in PARP showed telomere loss and unstable chromosomes.
+  - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+    - + [evidence] All five control clones showed shortening.
+    - + [evidence] One of eight clones exposed to both agents still showed shortening.
+    - ~ [caveat] Each agent alone gave an intermediate result.
+    - ~ [caveat] The rescue experiment used platelets from donor 2.
+  - + [citation] Other studies reported benefits of NAD⁺ supplementation in patient cells and telomerase-deficient mice.
+- [claim/causal/hedged] Some mitochondrial variants may help people maintain long telomeres by improving mitochondrial function.
+  - - [caveat] Earlier studies raised the disputed possibility that obesity shortens telomeres.
+  - + [claim/causal/hedged] Low ROS together with high complex I activity may favor maternal transmission of long telomeres.
+    - + [claim/causal/hedged] The authors implicate complex I activity in shaping human leukocyte telomere length.
+      - + [evidence] Donor 1 was at the 99th percentile, while both children were close to the median.
+      - + [evidence] Donors 6 and 7 showed high activity and signs of maternal inheritance, while donor 1 had low activity and children with ordinary lengths.
+      - + [citation] Prior work linked an ND2 variant in a complex I subunit to longevity in Japan.
+      - - [caveat] Donor lymphocyte length showed no association with cybrid complex I activity after age adjustment.
+      - - [caveat] The low-activity donors lacked short leukocyte telomeres, suggesting the culture conditions amplified the loss.
+    - + [claim/causal/hedged] Mitochondrial ROS may influence telomere length in people.
+      - + [claim/descriptive/plain] Donors with longer blood cell telomeres tended to yield cybrids with less mitochondrial ROS.
+        - + [evidence] The Figure 1C caption describes blood cell measurements for eight selected donors.
+        - ~ [caveat] The authors restricted the comparison to donors of European origin to avoid ancestry differences.
+        - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+        - + [evidence] Higher cybrid ROS accompanied shorter age-adjusted lymphocyte telomeres in the corresponding donor.
+      - + [claim/causal/strong] The authors attribute changes in metabolism and ROS output directly to healthy donors’ mitochondrial variants.
+        - + [claim/descriptive/plain] Cybrids let the authors isolate the mitochondrial genome's contribution to ROS production.
+          - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+          - + [citation] Earlier work supports repopulating depleted cells with mitochondria bearing the donor genome.
+        - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+        - + [claim/descriptive/plain] Differences in the balance between respiration and glycolysis did not account for ROS differences.
+          - + [evidence] The cybrids had similar lactate-to-glucose and ATP-to-ADP ratios.
+        - + [evidence] Cyb3 stood out for high ROS production.
+        - + [evidence] Donor 3 carried a rare COX1 substitution near heme A associated with reduced complex IV efficiency.
+        - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+          - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+          - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+      - + [claim/causal/plain] Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos.
+        - + [citation] Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length.
+        - + [citation] Offspring of old or obese female mice showed similar deficits.
+        - + [citation] Antioxidants largely restored telomere elongation in the mouse study.
+      - + [citation] An earlier human cell experiment linked mitochondrial dysfunction to telomere damage through ROS.
+    - + [claim/causal/hedged] Several mitochondrial variants may contribute to inherited telomere length.
+      - + [claim/descriptive/hedged] The authors suggest an association between K1a and inheritance of long telomeres.
+        - + [evidence] Donor 6 had 95th-percentile telomeres and belonged to the K1a lineage carrying ATP6 A177T.
+        - + [evidence] The mother of donor 6 had telomeres at the 90th percentile.
+        - ~ [caveat] Transmission from donor 6 to children could not be assessed.
+        - + [citation] Independent cohorts provided two men with exceptionally long telomeres.
+        - + [evidence] Both men carried K1a mitochondrial DNA.
+        - + [claim/comparative/hedged] The authors suggest that ATP6 A177T may be more frequent in the highest telomere length group.
+          - + [evidence] The ATP6 variant occurred in 1 of 11, 2 of 26 and 3 of 13 donors in successive length groups.
+          - - [caveat] The reported p value for the trend was 0.153.
+        - ~ [caveat] Testing whether A177T accounts for long telomeres in Ashkenazi centenarians remains future work.
+          - + [citation] The cited frequency of A177T in the Ashkenazi population is 32.7%.
+          - + [citation] Ashkenazi centenarians had longer blood cell telomeres than controls in a prior study.
+      - + [claim/descriptive/hedged] Long telomeres appeared to follow the H1b1e maternal lineage in donor 7’s family.
+        - + [evidence] The Figure 1C caption describes blood cell measurements for eight selected donors.
+        - + [evidence] Outside K1a, donor 7’s mother and daughter had telomeres at the 95th and near the 90th percentile.
+        - + [evidence] Her husband was just above the 10th percentile and her father near the median.
+        - + [evidence] Sequencing assigned the women in donor 7’s maternal line to H1b1e.
+      - + [evidence] The screen found no other carrier of donor 7’s ND1 variant among 49 unrelated donors.
+      - ~ [caveat] Whether ND1 T164A causes long telomeres remains unknown.
+      - ~ [caveat] The family analysis focused on three donors with unusually long lymphocyte telomeres.
+      - - [caveat] The authors see evidence against dominant maternal transmission in donor 1’s family.
+  - + [citation] Telomere length in the zygote predicts later length.
+  - + [claim/causal/hedged] Mitochondrial genes may affect telomere length at birth through mitochondrial function before birth.
+    - + [claim/causal/hedged] Mitochondrial function may affect telomere regulation in human embryos as it does in mice.
+      - + [claim/causal/plain] Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos.
+        - + [citation] Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length.
+        - + [citation] Offspring of old or obese female mice showed similar deficits.
+        - + [citation] Antioxidants largely restored telomere elongation in the mouse study.
+      - + [citation] Human prenatal stress exposure was associated with shorter telomeres in offspring.
+      - + [citation] Prior studies connect psychological stress to oxidative stress.
+      - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+      - + [citation] Telomerase resets telomere length as the morula becomes a blastocyst.
+    - + [assumption] The authors expect mitochondrial coding variants to alter electron transport, metabolism and ROS output.
+    - + [citation] Prior work found a stronger maternal contribution to telomere length in people and a similar trend in birds.
+    - + [assumption] Mothers transmit their mitochondrial genome to their children.
+    - + [claim/causal/hedged] Severe complex I mutations accompanied by high oxidative stress might impair prenatal telomere resetting.
+      - + [claim/causal/plain] Complex I maintains the NAD⁺/NADH balance needed for PARP1 to protect telomeres during acute oxidative stress.
+        - + [citation] Prior work connects complex I to NAD⁺ balance and NAD⁺-dependent PARP1 to repair of oxidatively damaged telomeres.
+        - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+          - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+          - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+            - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+            - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+          - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+          - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+        - + [claim/causal/hedged] NAD⁺-dependent PARP1 may repair oxidative damage to telomeres during cybrid formation.
+          - + [evidence] The authors detected PARylation at telomeres in their comparison of Cyb2 clones with and without shortening.
+          - + [citation] Repair of oxidized guanines in telomeres generates strand breaks that recruit PARP1.
+          - + [citation] In dividing cancer cells, unrepaired breaks can yield telomere loss and fusions.
+          - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+          - + [citation] Mice deficient in PARP showed telomere loss and unstable chromosomes.
+        - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+          - + [evidence] All five control clones showed shortening.
+          - + [evidence] One of eight clones exposed to both agents still showed shortening.
+          - ~ [caveat] Each agent alone gave an intermediate result.
+          - ~ [caveat] The rescue experiment used platelets from donor 2.
+        - + [citation] Other studies reported benefits of NAD⁺ supplementation in patient cells and telomerase-deficient mice.
+      - + [citation] The authors cite high oxidative stress in mitochondrial disease.
+      - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+  - + [claim/causal/hedged] The authors propose that K1a could lower ROS by limiting aerobic ATP production and thereby favor longevity.
+    - + [citation] Reduced aerobic ATP production was proposed to explain the absence of haplogroup K among Finnish elite endurance athletes.
+    - + [citation] A177T lies along the proton pore of ATP synthase.
+    - + [claim/descriptive/hedged] Cyb6 may have limited capacity to raise oxygen consumption when energy demand rises.
+      - + [evidence] FCCP failed to restore respiration in Cyb6 after ATP synthase inhibition.
+    - ~ [caveat] Whether K1a reduces ROS and how it might do so remain open.
+- [claim/descriptive/hedged] The authors see possible therapeutic uses for mitochondrial replacement.
+  - + [claim/descriptive/plain] The possible effect of donor mitochondria on elongation matters for three-parent IVF.
+    - + [claim/causal/hedged] Some mitochondrial genomes may help telomeres lengthen.
+      - + [claim/causal/strong] The authors conclude that the mitochondrial genome transferred to 143B recipients can drive elongation or severe loss.
+        - + [evidence] Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels.
+        - + [evidence] TeSLA also found fewer short telomeres in Cyb6 and Cyb7.
+        - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+        - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+        - + [claim/descriptive/plain] The authors report seven selected donors with distinct mitochondrial lineages.
+          - + [evidence] The Figure 1D caption describes mitochondrial lineages for eight donors.
+          - + [evidence] The Discussion describes seven platelet donors with measured leukocyte telomeres and distinct lineages.
+        - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+      - + [claim/causal/hedged] Mitochondria may help sustain telomerase activity.
+        - + [claim/descriptive/plain] Shortening after depletion coincided with lower telomerase activity despite preserved subunit expression.
+          - + [claim/comparative/plain] Mitochondrial DNA depletion left 143B cells with shorter telomeres than their parental cells.
+            - + [evidence] Southern blots showed shorter telomeres in the depleted line.
+            - - [caveat] The authors considered whether the shortening was peculiar to a clone.
+            - + [evidence] Multiple clones from an independent depletion all had shorter telomeres.
+          - + [evidence] Extracts from depleted cells showed reduced telomerase activity.
+          - + [evidence] The authors found no corresponding decrease in either telomerase transcript.
+        - + [evidence] Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels.
+      - ~ [caveat] Five donor genomes failed to restore telomere length.
+      - ~ [caveat] The mitochondrial mechanism and any additional contribution from nucleotide metabolism remain open.
+    - + [citation] Three-parent IVF uses donor eggs to avoid passing on mitochondrial disease.
+  - + [claim/causal/hedged] Some mitochondrial variants may help people maintain long telomeres by improving mitochondrial function.
+    - - [caveat] Earlier studies raised the disputed possibility that obesity shortens telomeres.
+    - + [claim/causal/hedged] Low ROS together with high complex I activity may favor maternal transmission of long telomeres.
+      - + [claim/causal/hedged] The authors implicate complex I activity in shaping human leukocyte telomere length.
+        - + [evidence] Donor 1 was at the 99th percentile, while both children were close to the median.
+        - + [evidence] Donors 6 and 7 showed high activity and signs of maternal inheritance, while donor 1 had low activity and children with ordinary lengths.
+        - + [citation] Prior work linked an ND2 variant in a complex I subunit to longevity in Japan.
+        - - [caveat] Donor lymphocyte length showed no association with cybrid complex I activity after age adjustment.
+        - - [caveat] The low-activity donors lacked short leukocyte telomeres, suggesting the culture conditions amplified the loss.
+      - + [claim/causal/hedged] Mitochondrial ROS may influence telomere length in people.
+        - + [claim/descriptive/plain] Donors with longer blood cell telomeres tended to yield cybrids with less mitochondrial ROS.
+          - + [evidence] The Figure 1C caption describes blood cell measurements for eight selected donors.
+          - ~ [caveat] The authors restricted the comparison to donors of European origin to avoid ancestry differences.
+          - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+          - + [evidence] Higher cybrid ROS accompanied shorter age-adjusted lymphocyte telomeres in the corresponding donor.
+        - + [claim/causal/strong] The authors attribute changes in metabolism and ROS output directly to healthy donors’ mitochondrial variants.
+          - + [claim/descriptive/plain] Cybrids let the authors isolate the mitochondrial genome's contribution to ROS production.
+            - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+            - + [citation] Earlier work supports repopulating depleted cells with mitochondria bearing the donor genome.
+          - + [evidence] Mitochondrial superoxide measurements varied across the first clones from different donors.
+          - + [claim/descriptive/plain] Differences in the balance between respiration and glycolysis did not account for ROS differences.
+            - + [evidence] The cybrids had similar lactate-to-glucose and ATP-to-ADP ratios.
+          - + [evidence] Cyb3 stood out for high ROS production.
+          - + [evidence] Donor 3 carried a rare COX1 substitution near heme A associated with reduced complex IV efficiency.
+          - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+            - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+            - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+        - + [claim/causal/plain] Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos.
+          - + [citation] Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length.
+          - + [citation] Offspring of old or obese female mice showed similar deficits.
+          - + [citation] Antioxidants largely restored telomere elongation in the mouse study.
+        - + [citation] An earlier human cell experiment linked mitochondrial dysfunction to telomere damage through ROS.
+      - + [claim/causal/hedged] Several mitochondrial variants may contribute to inherited telomere length.
+        - + [claim/descriptive/hedged] The authors suggest an association between K1a and inheritance of long telomeres.
+          - + [evidence] Donor 6 had 95th-percentile telomeres and belonged to the K1a lineage carrying ATP6 A177T.
+          - + [evidence] The mother of donor 6 had telomeres at the 90th percentile.
+          - ~ [caveat] Transmission from donor 6 to children could not be assessed.
+          - + [citation] Independent cohorts provided two men with exceptionally long telomeres.
+          - + [evidence] Both men carried K1a mitochondrial DNA.
+          - + [claim/comparative/hedged] The authors suggest that ATP6 A177T may be more frequent in the highest telomere length group.
+            - + [evidence] The ATP6 variant occurred in 1 of 11, 2 of 26 and 3 of 13 donors in successive length groups.
+            - - [caveat] The reported p value for the trend was 0.153.
+          - ~ [caveat] Testing whether A177T accounts for long telomeres in Ashkenazi centenarians remains future work.
+            - + [citation] The cited frequency of A177T in the Ashkenazi population is 32.7%.
+            - + [citation] Ashkenazi centenarians had longer blood cell telomeres than controls in a prior study.
+        - + [claim/descriptive/hedged] Long telomeres appeared to follow the H1b1e maternal lineage in donor 7’s family.
+          - + [evidence] The Figure 1C caption describes blood cell measurements for eight selected donors.
+          - + [evidence] Outside K1a, donor 7’s mother and daughter had telomeres at the 95th and near the 90th percentile.
+          - + [evidence] Her husband was just above the 10th percentile and her father near the median.
+          - + [evidence] Sequencing assigned the women in donor 7’s maternal line to H1b1e.
+        - + [evidence] The screen found no other carrier of donor 7’s ND1 variant among 49 unrelated donors.
+        - ~ [caveat] Whether ND1 T164A causes long telomeres remains unknown.
+        - ~ [caveat] The family analysis focused on three donors with unusually long lymphocyte telomeres.
+        - - [caveat] The authors see evidence against dominant maternal transmission in donor 1’s family.
+    - + [citation] Telomere length in the zygote predicts later length.
+    - + [claim/causal/hedged] Mitochondrial genes may affect telomere length at birth through mitochondrial function before birth.
+      - + [claim/causal/hedged] Mitochondrial function may affect telomere regulation in human embryos as it does in mice.
+        - + [claim/causal/plain] Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos.
+          - + [citation] Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length.
+          - + [citation] Offspring of old or obese female mice showed similar deficits.
+          - + [citation] Antioxidants largely restored telomere elongation in the mouse study.
+        - + [citation] Human prenatal stress exposure was associated with shorter telomeres in offspring.
+        - + [citation] Prior studies connect psychological stress to oxidative stress.
+        - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+        - + [citation] Telomerase resets telomere length as the morula becomes a blastocyst.
+      - + [assumption] The authors expect mitochondrial coding variants to alter electron transport, metabolism and ROS output.
+      - + [citation] Prior work found a stronger maternal contribution to telomere length in people and a similar trend in birds.
+      - + [assumption] Mothers transmit their mitochondrial genome to their children.
+      - + [claim/causal/hedged] Severe complex I mutations accompanied by high oxidative stress might impair prenatal telomere resetting.
+        - + [claim/causal/plain] Complex I maintains the NAD⁺/NADH balance needed for PARP1 to protect telomeres during acute oxidative stress.
+          - + [citation] Prior work connects complex I to NAD⁺ balance and NAD⁺-dependent PARP1 to repair of oxidatively damaged telomeres.
+          - + [claim/causal/plain] The authors attribute telomere loss in recipients to low complex I activity.
+            - + [evidence] Cybrids with higher complex I activity had longer telomeres at early passages.
+            - + [claim/comparative/plain] Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7.
+              - + [evidence] Complex I activity normalized to complex II was low in cybrids from donors 1 and 2.
+              - + [evidence] Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation.
+            - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+            - + [evidence] Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion.
+          - + [claim/causal/hedged] NAD⁺-dependent PARP1 may repair oxidative damage to telomeres during cybrid formation.
+            - + [evidence] The authors detected PARylation at telomeres in their comparison of Cyb2 clones with and without shortening.
+            - + [citation] Repair of oxidized guanines in telomeres generates strand breaks that recruit PARP1.
+            - + [citation] In dividing cancer cells, unrepaired breaks can yield telomere loss and fusions.
+            - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+            - + [citation] Mice deficient in PARP showed telomere loss and unstable chromosomes.
+          - + [claim/causal/plain] Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening.
+            - + [evidence] All five control clones showed shortening.
+            - + [evidence] One of eight clones exposed to both agents still showed shortening.
+            - ~ [caveat] Each agent alone gave an intermediate result.
+            - ~ [caveat] The rescue experiment used platelets from donor 2.
+          - + [citation] Other studies reported benefits of NAD⁺ supplementation in patient cells and telomerase-deficient mice.
+        - + [citation] The authors cite high oxidative stress in mitochondrial disease.
+        - + [citation] People with MELAS or LHON had shorter leukocyte telomeres at birth.
+    - + [claim/causal/hedged] The authors propose that K1a could lower ROS by limiting aerobic ATP production and thereby favor longevity.
+      - + [citation] Reduced aerobic ATP production was proposed to explain the absence of haplogroup K among Finnish elite endurance athletes.
+      - + [citation] A177T lies along the proton pore of ATP synthase.
+      - + [claim/descriptive/hedged] Cyb6 may have limited capacity to raise oxygen consumption when energy demand rises.
+        - + [evidence] FCCP failed to restore respiration in Cyb6 after ATP synthase inhibition.
+      - ~ [caveat] Whether K1a reduces ROS and how it might do so remain open.
+- [claim/causal/hedged] Some mitochondrial genomes may help telomeres lengthen.
+  - + [claim/causal/strong] The authors conclude that the mitochondrial genome transferred to 143B recipients can drive elongation or severe loss.
+    - + [evidence] Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels.
+    - + [evidence] TeSLA also found fewer short telomeres in Cyb6 and Cyb7.
+    - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+    - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+    - + [claim/descriptive/plain] The authors report seven selected donors with distinct mitochondrial lineages.
+      - + [evidence] The Figure 1D caption describes mitochondrial lineages for eight donors.
+      - + [evidence] The Discussion describes seven platelet donors with measured leukocyte telomeres and distinct lineages.
+    - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+  - + [claim/causal/hedged] Mitochondria may help sustain telomerase activity.
+    - + [claim/descriptive/plain] Shortening after depletion coincided with lower telomerase activity despite preserved subunit expression.
+      - + [claim/comparative/plain] Mitochondrial DNA depletion left 143B cells with shorter telomeres than their parental cells.
+        - + [evidence] Southern blots showed shorter telomeres in the depleted line.
+        - - [caveat] The authors considered whether the shortening was peculiar to a clone.
+        - + [evidence] Multiple clones from an independent depletion all had shorter telomeres.
+      - + [evidence] Extracts from depleted cells showed reduced telomerase activity.
+      - + [evidence] The authors found no corresponding decrease in either telomerase transcript.
+    - + [evidence] Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels.
+  - ~ [caveat] Five donor genomes failed to restore telomere length.
+  - ~ [caveat] The mitochondrial mechanism and any additional contribution from nucleotide metabolism remain open.
+- [claim/descriptive/plain] The possible effect of donor mitochondria on elongation matters for three-parent IVF.
+  - + [claim/causal/hedged] Some mitochondrial genomes may help telomeres lengthen.
+    - + [claim/causal/strong] The authors conclude that the mitochondrial genome transferred to 143B recipients can drive elongation or severe loss.
+      - + [evidence] Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels.
+      - + [evidence] TeSLA also found fewer short telomeres in Cyb6 and Cyb7.
+      - + [evidence] Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further.
+      - + [evidence] Telomere damage foci and chromosome end fusions accompanied post-transfer shortening.
+      - + [claim/descriptive/plain] The authors report seven selected donors with distinct mitochondrial lineages.
+        - + [evidence] The Figure 1D caption describes mitochondrial lineages for eight donors.
+        - + [evidence] The Discussion describes seven platelet donors with measured leukocyte telomeres and distinct lineages.
+      - + [assumption] The authors attribute the donor genetic contribution solely to mitochondria.
+    - + [claim/causal/hedged] Mitochondria may help sustain telomerase activity.
+      - + [claim/descriptive/plain] Shortening after depletion coincided with lower telomerase activity despite preserved subunit expression.
+        - + [claim/comparative/plain] Mitochondrial DNA depletion left 143B cells with shorter telomeres than their parental cells.
+          - + [evidence] Southern blots showed shorter telomeres in the depleted line.
+          - - [caveat] The authors considered whether the shortening was peculiar to a clone.
+          - + [evidence] Multiple clones from an independent depletion all had shorter telomeres.
+        - + [evidence] Extracts from depleted cells showed reduced telomerase activity.
+        - + [evidence] The authors found no corresponding decrease in either telomerase transcript.
+      - + [evidence] Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels.
+    - ~ [caveat] Five donor genomes failed to restore telomere length.
+    - ~ [caveat] The mitochondrial mechanism and any additional contribution from nucleotide metabolism remain open.
+  - + [citation] Three-parent IVF uses donor eggs to avoid passing on mitochondrial disease.

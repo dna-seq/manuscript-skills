@@ -1,0 +1,44 @@
+[
+  {
+    "id": "A18",
+    "outcome": "confirmed",
+    "quote": "Resistance to each of the examined types of stress had a significant, positive correlation with lifespan, with bacterial pathogen resistance showing the strongest relationship. Analysis of transcriptional changes indicated that all of the examined long‐lived mutants showed a significant upregulation of multiple stress response pathways. Interestingly, there was a very significant overlap between genes highly correlated with stress resistance and genes highly correlated with longevity, suggesting that the same genetic pathways drive both phenotypes. This was especially true for genes correlated with bacterial pathogen resistance, which showed an 84% overlap with genes correlated with lifespan. To further explore the relationship between innate immunity and longevity, we disrupted the p38‐mediated innate immune signaling pathway in each of the long‐lived mutants and found that this pathway is required for lifespan extension in eight of nine mutants.",
+    "where": "Abstract, sentences 4–8 (pass 1 searched “stress response”, pass 2 searched “required”).",
+    "note": "Disrupting p38 signaling showed that eight of nine long-lived C. elegans mutants needed it for lifespan extension. The broader evidence for cellular resilience comes from increased stress response activity and a positive correlation between stress resistance and lifespan."
+  },
+  {
+    "id": "A19",
+    "outcome": "confirmed",
+    "quote": "We have carried out a systematic lifespan analysis of conditions that inhibit protein synthesis. We find that reducing the levels of ribosomal proteins, ribosomal‐protein S6 kinase or translation‐initiation factors increases the lifespan of Caenorhabditis elegans .",
+    "where": "Summary, sentences 2–3 (pass 1 searched “protein synthesis”, pass 2 searched “ribosomal”).",
+    "note": "Reducing several different components of the translation machinery increased lifespan in C. elegans. These experiments support the claim that inhibiting translation can extend lifespan."
+  },
+  {
+    "id": "A21",
+    "outcome": "partial",
+    "quote": "As a test, we examined the relationship between future lifespan and the expression of 22 microRNA promoter::GFP constructs. Surprisingly, expression of nearly half of these reporters, well before death, could effectively predict lifespan. This indicates that prospectively long- vs. short-lived individuals have highly divergent patterns of transgene expression and transcriptional regulation. The gene-regulatory processes reported on by two of the most lifespan-predictive transgenes do not require DAF-16, the FOXO transcription factor that is a principal effector of insulin/insulin-like growth factor (IGF-1) signaling.",
+    "where": "Single paragraph, sentences 4–7 (pass 1 searched “predict”, pass 2 searched “transgene”).",
+    "note": "Expression of microRNA promoter::GFP reporter transgenes predicted future lifespan in individual worms. The study does not establish that the corresponding endogenous genes themselves predicted lifespan."
+  },
+  {
+    "id": "A22",
+    "outcome": "partial",
+    "quote": "Disruption of the mitochondrial fission gene drp-1 drastically increases the already long lifespan of daf-2 insulin/IGF-1 signaling (IIS) mutants. In this work, we determined the conditions required for drp-1 disruption to extend daf-2 longevity and explored the molecular mechanisms involved. We found that knockdown of drp-1 during development is sufficient to extend daf-2 lifespan, while tissue-specific knockdown of drp-1 in neurons, intestine or muscle failed to increase daf-2 longevity.",
+    "where": "Abstract, sentences 4–6 (pass 1 searched “development”, pass 2 searched “tissue”).",
+    "note": "Developmental drp-1 knockdown was sufficient to extend lifespan in already long-lived daf-2 mutants. This supports an early influence on lifespan in that genetic background, while the broader claim about setting an aging trajectory remains an inference."
+  },
+  {
+    "id": "A27",
+    "outcome": "partial",
+    "quote": "Ribonuclease inositol-requiring protein–1 (IRE-1), an endoribonuclease that mediates unconventional splicing, and its target, the XBP-1 transcription factor, are key mediators of the unfolded protein response. In this study, we show that in Caenorhabditis elegans insulin/IGF-1 pathway mutants, IRE-1 and XBP-1 promote lifespan extension and enhance resistance to ER stress. We show that these effects are not achieved simply by increasing the level of spliced xbp-1 mRNA and expression of XBP-1’s normal target genes. Instead, in insulin/IGF-1 pathway mutants, XBP-1 collaborates with DAF-16, a FOXO-transcription factor that is activated in these mutants, to enhance ER stress resistance and to activate new genes that promote longevity.",
+    "where": "Single paragraph, sentences 3–6 (pass 1 searched “lifespan”, pass 2 searched “unfolded”).",
+    "note": "The authors show that IRE-1 and XBP-1 promote longevity and ER stress resistance in C. elegans insulin/IGF-1 pathway mutants. Both mediate the same unfolded protein response, so this citation supplies one example of a resilience pathway."
+  },
+  {
+    "id": "A28",
+    "outcome": "partial",
+    "quote": "We have carried out a systematic lifespan analysis of conditions that inhibit protein synthesis. We find that reducing the levels of ribosomal proteins, ribosomal‐protein S6 kinase or translation‐initiation factors increases the lifespan of Caenorhabditis elegans . These perturbations, as well as inhibition of the nutrient sensor target of rapamycin (TOR), which is known to increase lifespan, all increase thermal‐stress resistance. Thus inhibiting translation may extend lifespan by shifting cells to physiological states that favor maintenance and repair. Interestingly, different types of translation inhibition lead to one of two mutually exclusive outputs, one that increases lifespan and stress resistance through the transcription factor DAF‐16/FOXO, and one that increases lifespan and stress resistance independently of DAF‐16. Our findings link TOR, but not sir‐2.1 , to the longevity response induced by dietary restriction (DR) in C. elegans , and they suggest that neither TOR inhibition nor DR extends lifespan simply by reducing protein synthesis.",
+    "where": "Summary, sentences 2–7 (pass 1 searched “protein synthesis”, pass 2 searched “initiation”).",
+    "note": "Several interventions that inhibit translation extended C. elegans lifespan, but the summary does not isolate reduced protein synthesis itself as sufficient apart from other effects of those interventions. The final caveat concerns how TOR inhibition and dietary restriction work."
+  }
+]

@@ -1,0 +1,351 @@
+claims:
+- id: A5
+  location: paper.md:15 (Introduction)
+  claim: Heritability estimates for human TL reach 82% ([6]).
+  reference: '[6]'
+  priority: borrowed-number
+  source: doi:10.1038/ejhg.2012.303
+- id: A6
+  location: paper.md:15 (Introduction)
+  claim: Consistently, TL in the zygote appears to play a key role in determining TL later in life ([5]), indicating that
+    it is largely established during early embryonic development.
+  reference: '[5]'
+  priority: load-bearing
+  source: sources/ref5.txt
+- id: A7
+  location: paper.md:15 (Introduction)
+  claim: Telomere length resetting during embryogenesis is a telomerase-dependent process that occurs at the morula-to-blastocyst
+    transition ([7]).
+  reference: '[7]'
+  priority: load-bearing
+  source: sources/ref7.txt
+  quote: In this study, we demonstrate a telomere elongation program at the transition from morula to blastocyst in mice and
+    cattle that establishes a specific telomere length set point during embryogenesis. We show that this process restores
+    telomeres in cloned embryos derived from fibroblasts, regardless of the telomere length of donor nuclei, and that telomere
+    elongation at this stage of embryogenesis is telomerase-dependent because it is abrogated in telomerase-deficient mice.
+- id: A8
+  location: paper.md:15 (Introduction)
+  claim: Recent findings in mice show that experimentally disrupting mitochondrial function in zygotes significantly impairs
+    telomere elongation between the 8-cell and blastocyst stages, ultimately leading to shorter telomeres in the offspring
+    ([8]).
+  reference: '[8]'
+  priority: load-bearing
+  source: sources/ref8.txt
+  quote: We now show that when mitochondrial activity is disrupted in mouse zygotes, via exposure to 20% O 2 or rotenone,
+    telomere elongation between the 8-cell and blastocyst stage is impaired, with shorter telomeres apparent in the pluripotent
+    Inner Cell Mass (ICM) and persisting after organogenesis. ... Using mitochondrially-targeted therapeutics (BGP-15, MitoQ,
+    SS-31, metformin) we demonstrate that it is possible to modulate the preimplantation telomere resetting process and restore
+    deficiencies in neonatal telomere length.
+- id: A9
+  location: paper.md:15 (Introduction)
+  claim: Similar outcomes have been observed in offspring from reproductively aged or obese female mice -two conditions known
+    to compromise oocyte mitochondrial integrity ([8]).
+  reference: '[8]'
+  priority: load-bearing
+  source: sources/ref8.txt
+  quote: Identical defects of elevated mtROS in zygotes followed by impaired telomere elongation, occurred with maternal obesity
+    or advanced age.
+- id: A10
+  location: paper.md:15 (Introduction)
+  claim: These individuals exhibit significantly shorter leukocyte telomeres at birth, likely reflecting impaired TL establishment
+    during early development ([9]).
+  reference: '[9]'
+  priority: load-bearing
+  source: doi:10.1093/hmg/6.6.905
+- id: A11
+  location: paper.md:17 (Introduction)
+  claim: While damaged mitochondria are associated with shorter TL in mouse embryos and may impair TL regulation in patients
+    with mitochondrial diseases ([9]), the impact of naturally occurring mitochondrial genome SNPs on TL remains largely unexplored.
+  reference: '[9]'
+  priority: load-bearing
+  source: doi:10.1093/hmg/6.6.905
+- id: A12
+  location: paper.md:17 (Introduction)
+  claim: With a total of 29 haplogroups and a myriad of subhaplogroups characterized by distinct variants compiled in the
+    Mitomap database ([10]), human mtDNA genomes display large heterogeneity.
+  reference: '[10]'
+  priority: borrowed-number
+  source: doi:10.1093/nar/gkl927
+- id: A13
+  location: paper.md:17 (Introduction)
+  claim: In line with the hypothesis that the mitochondrial genome may contribute to the observed stronger maternal influence
+    on TL at birth ([6],[11]) -given that mtDNA is maternally inherited-, we hypothesized that non-pathogenic variation in
+    the mtDNA sequence could affect TL.
+  reference: '[11]'
+  priority: load-bearing
+  source: sources/ref11.txt
+  quote: We have used whole genome sequencing data of 250 family trios from the Genome of the Netherlands project to perform
+    computational measurement of TL and a series of regression and genome-wide association analyses to reveal TL inheritance
+    patterns and associated genetic factors. Our results confirm that TL is a largely heritable trait, primarily with mother’s,
+    and, to a lesser extent, with father’s TL having the strongest influence on the offspring.
+- id: A17
+  location: paper.md:25 (Results, Establishment of reference curves for TL using Flow-FISH)
+  claim: Given previous evidence supporting a stronger maternal inheritance of TL in humans ([6],[11]), with similar trend
+    observed in birds ([16]), we sought to investigate the potential contribution of the human mitochondrial genome to TL
+    heterogeneity.
+  reference: '[11]'
+  priority: load-bearing
+  source: sources/ref11.txt
+  quote: Our results confirm that TL is a largely heritable trait, primarily with mother’s, and, to a lesser extent, with
+    father’s TL having the strongest influence on the offspring.
+- id: A18
+  location: paper.md:25 (Results, Establishment of reference curves for TL using Flow-FISH)
+  claim: All were of European origin, thus excluding a possible bias linked to African ethnic groups ([5]), and the seven
+    donors belonged to distinct mitochondrial subhaplogroups ([Fig 1D](#fig1)).
+  reference: '[5]'
+  priority: load-bearing
+  source: sources/ref5.txt
+- id: A19
+  location: paper.md:25 (Results, Establishment of reference curves for TL using Flow-FISH)
+  claim: 'Strikingly, donor #6, with lymphocyte telomeres at the 95^th^ percentile, turned out to belong to the K1a subhaplogroup
+    that encompasses the centenarian-enriched A177T variant (m.G9055>A) in the ATP6 subunit of ATP synthase (CV) ([17],[18])
+    with an allele frequency of 5.4% in Mitomap database ([Fig 1D](#fig1)).'
+  reference: '[17]'
+  priority: borrowed-number
+  source: doi:10.1159/000022041
+- id: A20
+  location: paper.md:31 (Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids)
+  claim: To evaluate the impact of distinct mitochondrial genomes on TL in human cells, we used a transmitochondrial cybrid
+    strategy in which mtDNA-depleted Rho^0^ (ρ^0^) cells are fused with donor platelets, thereby restoring functional mitochondria
+    carrying donor-specific mtDNA variants ([19]).
+  reference: '[19]'
+  priority: load-bearing
+  source: sources/ref19.txt
+  quote: Loss of either of these two metabolic requirements was used as a selectable marker for the repopulation of ρ 0 cells
+    with exogenous mitochondria by complementation. Transformants obtained with various mitochondrial donors exhibited a respiratory
+    phenotype that was in most cases distinct from that of the ρ 0 parent or the donor, indicating that the genotypes of the
+    mitochondrial and nuclear genomes as well as their specific interactions play a role in the respiratory competence of
+    a cell.
+- id: A21
+  location: paper.md:41 (Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells)
+  claim: Complex I (CI) plays a crucial role in regulating the NAD^+^/NADH balance and this is crucial for the activity of
+    NAD^+^-dependent poly (ADP-ribose) polymerase 1) (PARP1) repair enzyme, an enzyme required for the repair of telomeres
+    undergoing oxidative stress in cultured cells ([20]–[22]).
+  reference: '[20]'
+  priority: load-bearing
+  source: doi:10.1016/j.tibs.2006.11.006
+- id: A22
+  location: paper.md:55 (Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids)
+  claim: In mouse oocytes, impaired mitochondrial function, associated with elevated mitochondrial ROS production, adversely
+    affects telomere elongation ([8]).
+  reference: '[8]'
+  priority: load-bearing
+  source: sources/ref8.txt
+  quote: We now show that when mitochondrial activity is disrupted in mouse zygotes, via exposure to 20% O 2 or rotenone,
+    telomere elongation between the 8-cell and blastocyst stage is impaired, with shorter telomeres apparent in the pluripotent
+    Inner Cell Mass (ICM) and persisting after organogenesis. Identical defects of elevated mtROS in zygotes followed by impaired
+    telomere elongation, occurred with maternal obesity or advanced age.
+- id: A23
+  location: paper.md:55 (Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids)
+  claim: In human cells, experimentally induced mitochondrial dysfunction was also reported to lead to telomere damage through
+    the production of ROS ([23]).
+  reference: '[23]'
+  priority: load-bearing
+  source: sources/ref23.txt
+  quote: Targeted telomere analysis revealed fragile telomeres and telomere loss as well as 53BP1-positive telomere dysfunction-induced
+    foci (TIFs), indicating that DNA double-strand breaks occurred exclusively in telomeres as a direct consequence of mitochondrial
+    dysfunction. ... This profound sensitivity of telomeres through hydrogen peroxide induced by dysregulated mitochondria
+    reveals a crucial mechanism of telomere–mitochondria communication underlying the pathophysiological role of mitochondrial
+    ROS in human diseases.
+- id: A24
+  location: paper.md:55 (Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids)
+  claim: 'Mitochondrial superoxide production was measured by electron paramagnetic resonance ([24]) in clones #1 of all cybrids
+    ([Fig 4B](#fig4)).'
+  reference: '[24]'
+  priority: load-bearing
+  source: doi:10.1016/j.redox.2020.101852
+- id: A25
+  location: paper.md:61 (Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres)
+  claim: 'Donor #6 belongs to the K1a subhaplogroup Identified by the MitoAging project as one of the four mtDNA variants
+    significantly associated with longevity, with the A177T variant also showing protective effect against Parkinson’s disease
+    ([25]).'
+  reference: '[25]'
+  priority: load-bearing
+  source: doi:10.1016/j.mito.2022.06.008
+- id: A26
+  location: paper.md:61 (Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres)
+  claim: 'Although we could not assess TL in donor #6’s progeny, as she does not have children, the fact that her mother showed
+    telomeres at the 90^th^ percentile and that two European male donors, identified in independent cohorts ([26]) as having
+    telomeres at, respectively, the 97.5^th^ and above the 99^th^ percentile ([Fig 4E](#fig4)), were found to display K1a
+    mtDNA, support the notion that this subhaplogroup is associated with long telomere inheritance.'
+  reference: '[26]'
+  priority: load-bearing
+  source: doi:10.18632/aging.104097
+- id: A28
+  location: paper.md:69 (Discussion)
+  claim: Although aging is a major factor influencing TL, genetic variation also plays a key role and helps explain why TL
+    established in the zygote strongly influences TL throughout life ([5]).
+  reference: '[5]'
+  priority: load-bearing
+  source: sources/ref5.txt
+- id: A29
+  location: paper.md:71 (Discussion)
+  claim: A recent study in mice suggests that mitochondrial dysfunction impairs telomere elongation during embryonic development-a
+    defect that was largely reversed by antioxidant treatment, highlighting the harmful effect of ROS on TL regulation in
+    the embryo ([8]).
+  reference: '[8]'
+  priority: load-bearing
+  source: sources/ref8.txt
+  quote: Using mitochondrially-targeted therapeutics (BGP-15, MitoQ, SS-31, metformin) we demonstrate that it is possible
+    to modulate the preimplantation telomere resetting process and restore deficiencies in neonatal telomere length.
+- id: A30
+  location: paper.md:71 (Discussion)
+  claim: In humans, prenatal exposure to psychological stress has also been linked to shorter leukocyte TL in offspring ([27]).
+  reference: '[27]'
+  priority: load-bearing
+  source: sources/ref27.txt
+  quote: Prenatal stress exposure was a significant predictor of subsequent adult telomere length in the offspring (178-bp
+    difference between prenatal stress and CG; d = 0.41 SD units; P < 0.05). ... To the best of our knowledge, this study
+    provides the first evidence in humans of an association between prenatal stress exposure and subsequent shorter telomere
+    length.
+- id: A31
+  location: paper.md:71 (Discussion)
+  claim: Given the established connection between psychological and oxidative stress ([28],[29]), these findings point to
+    a similar influence of mitochondrial function on TL regulation during human embryogenesis.
+  reference: '[29]'
+  priority: load-bearing
+  source: doi:10.1016/j.redox.2021.102138
+- id: A32
+  location: paper.md:71 (Discussion)
+  claim: Building on these findings -and previous evidence suggesting stronger maternal inheritance of TL in humans ([6],[7])-we
+    hypothesized that the mitochondrial genome may influence human TL.
+  reference: '[7]'
+  priority: load-bearing
+  source: sources/ref7.txt
+  quote: In this study, we demonstrate a telomere elongation program at the transition from morula to blastocyst in mice and
+    cattle that establishes a specific telomere length set point during embryogenesis.
+- id: A33
+  location: paper.md:71 (Discussion)
+  claim: The Japanese m.C5178A longevity-associated variant in the *ND2* gene ([30]) further supports an important role for
+    CI in promoting mitochondrial fitness, and possibly TL regulation.
+  reference: '[30]'
+  priority: load-bearing
+  source: doi:10.1016/s0140-6736(05)78211-8
+- id: A34
+  location: paper.md:73 (Discussion)
+  claim: As a defective aerobic production of ATP, linked to the ATP6 A177T variant, was proposed to account for the lack
+    of mtDNA K haplogroup in Finnish elite endurance athletes ([31]), we hypothesize that, by reducing ATP aerobic production,
+    ROS production decreases, thus providing a possible explanation to this longevity-associated mtDNA ([32]).
+  reference: '[32]'
+  priority: load-bearing
+  source: sources/ref32.txt
+  quote: Whether mtDNA haplogroups are also associated with the status of being an elite endurance athlete is more controversial,
+    with differences between studies arising from the different ethnic backgrounds of the athletic cohorts (Caucasian of mixed
+    geographic origin, Asiatic, or East African).
+- id: A35
+  location: paper.md:73 (Discussion)
+  claim: This could be related to the location of the A177T variant in a crucial region of ATP6, along the proton pore ([33]).
+  reference: '[33]'
+  priority: load-bearing
+  source: doi:10.1002/humu.23723
+- id: A36
+  location: paper.md:73 (Discussion)
+  claim: Strikingly, 32.7% of the genetically homogeneous population of Ashkenazi Jews express the ATP6 A177T variant ([10]).
+  reference: '[10]'
+  priority: borrowed-number
+  source: doi:10.1093/nar/gkl927
+- id: A37
+  location: paper.md:73 (Discussion)
+  claim: As telomeres from Ashkenazy centenarians blood cells are longer than in control groups ([34]), it will be interesting
+    to test the link to the m.G9055>A variant encoding ATP6 A177T.
+  reference: '[34]'
+  priority: load-bearing
+  source: sources/ref34.txt
+  quote: Here, in a cohort of Ashkenazi Jewish centenarians, their offspring, and offspring-matched controls, we studied the
+    inheritance and maintenance of telomere length and variations in two major genes associated with telomerase enzyme activity,
+    hTERT and hTERC . We demonstrated that centenarians and their offspring maintain longer telomeres compared with controls
+    with advancing age and that longer telomeres are associated with protection from age-related diseases, better cognitive
+    function, and lipid profiles of healthy aging.
+- id: A38
+  location: paper.md:75 (Discussion)
+  claim: Experimentally induced mitochondrial dysfunction leads to telomere damage ([23]).
+  reference: '[23]'
+  priority: load-bearing
+  source: sources/ref23.txt
+  quote: Targeted telomere analysis revealed fragile telomeres and telomere loss as well as 53BP1-positive telomere dysfunction-induced
+    foci (TIFs), indicating that DNA double-strand breaks occurred exclusively in telomeres as a direct consequence of mitochondrial
+    dysfunction.
+- id: A39
+  location: paper.md:75 (Discussion)
+  claim: Mechanistically, the *TTAGGG* repeats of telomeres are exquisitely sensitive to 8-oxo-guanine formation, a lesion
+    recognized by the base excision repair pathway that, after removal of the oxidized base, generates single-strand breaks
+    eventually recruiting NAD+-dependent PARP1 repair enzyme ([21],[35]).
+  reference: '[21]'
+  priority: load-bearing
+  source: doi:10.1016/j.mad.2018.03.013
+- id: A40
+  location: paper.md:75 (Discussion)
+  claim: If left unrepaired in replicating cancer cells, these breaks can convert into double-strand breaks, resulting in
+    distal telomere loss and chromosomal fusions ([22]).
+  reference: '[22]'
+  priority: load-bearing
+  source: doi:10.1016/j.molcel.2019.04.024
+- id: A41
+  location: paper.md:75 (Discussion)
+  claim: In normal fibroblasts and epithelial cells, telomeric 8-oxoG lesions induced by a chemoptogenetic tool were sufficient
+    to activate p53-dependent senescence ([36]), highlighting the harmful effects of oxidative stress at telomeres on cellular
+    function.
+  reference: '[36]'
+  priority: load-bearing
+  source: sources/ref36.txt
+  quote: Here, we tested this model directly using a precision chemoptogenetic tool to produce the common lesion 8-oxo-guanine
+    (8oxoG) exclusively at telomeres in human fibroblasts and epithelial cells. A single induction of telomeric 8oxoG is sufficient
+    to trigger multiple hallmarks of p53-dependent senescence.
+- id: A42
+  location: paper.md:75 (Discussion)
+  claim: Although the observed telomere loss may be exacerbated by the *in vitro* oxidative stress conditions -since donors
+    with low CI activity did not show short leukocyte telomeres-our findings are consistent with reports that NAD⁺ supplementation
+    can alleviate telomere dysfunction in cells from dyskeratosis congenita patients ([37]) and improve hematopoietic function
+    and telomere integrity in Tert⁻/⁻ mice ([38]).
+  reference: '[38]'
+  priority: load-bearing
+  source: sources/ref38.txt
+  quote: Our results revealed that NR ameliorated body weight loss in Tert −/− mice and improved telomere integrity and telomere
+    dysfunction-induced systemic inflammation. NR supplementation also mitigated myeloid skewing of Tert −/− hematopoietic
+    stem cells.
+- id: A43
+  location: paper.md:75 (Discussion)
+  claim: Data are also consistent with the observation that mice lacking PARP display telomere shortening and chromosomal
+    instability ([39]).
+  reference: '[39]'
+  priority: load-bearing
+  source: doi:10.1038/12680
+- id: A44
+  location: paper.md:75 (Discussion)
+  claim: Together, these data bring support to the hypothesis that, when extremely pathogenic and associated with high oxidative
+    stress levels, such as in MELAS or LHON patients ([40]), mutations in CI may impair telomere length resetting *in utero*.
+  reference: '[40]'
+  priority: load-bearing
+  source: doi:10.1073/pnas.1218953109
+- id: A45
+  location: paper.md:77 (Discussion)
+  claim: Although this hypothesis requires further investigation, we propose that the shorter telomeres observed in 143B ρ^0^
+    cells may be linked to the emerging role of thymidine nucleotide metabolism in the regulation of human telomere length,
+    potentially through an allosteric effect of dTTP on telomerase activity ([41]–[43]).
+  reference: '[43]'
+  priority: load-bearing
+  source: doi:10.1038/s41588-023-01339-5
+- id: A46
+  location: paper.md:79 (Discussion)
+  claim: Altogether, our findings that certain mitochondrial genomes may support telomere elongation are relevant to three-parent
+    *in vitro* fertilization, a technique that uses donor eggs to prevent the transmission of mitochondrial diseases from
+    mother to child ([44]).
+  reference: '[44]'
+  priority: load-bearing
+  source: doi:10.1038/d41586-023-01585-x
+- id: A55
+  location: paper.md:125 (Materials and Methods, Mitochondrial superoxide assessment by EPR spectroscopy)
+  claim: To isolate the contribution of superoxide to the oxidation of the probe, PEG-SOD2 was used as a control as described
+    previously ([24],[48]–[50]).
+  reference: '[24]'
+  priority: load-bearing
+  source: doi:10.1016/j.redox.2020.101852
+- id: A64
+  location: paper.md:157 (Materials and Methods, Telomerase repeat amplification protocol (TRAP) and droplet digital TRAP
+    (ddTRAP))
+  claim: For ddTRAP ([58]), 500 ng of the lysis mixture were added to 50 µL of 1× TRAP buffer (200 mM Tris–HCl, pH 8.3, 15
+    mM MgCl~2~, 2.5 mM each dNTPs, 200 mM TS primer ([Table S2](#supp1)), and 0.4 mg/ml BSA), and extension reaction was performed
+    by incubating the mix at 25°C for 40 min, followed by deactivation at 95°C for 5 min.
+  reference: '[58]'
+  priority: borrowed-number
+  source: doi:10.1007/978-1-4939-7778-9_29

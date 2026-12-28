@@ -1,0 +1,5 @@
+Codex CLI (codex/gpt-6.3-astra): failed in 156.3 s. The session answered but wrote none of what it must (argument.yaml). Its error output ended: - To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`. | 2026-12-28T09:39:12.127734Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data | 2026-12-28T09:39:20.761808Z ERROR codex_core::tools::router: error=unknown MCP server 'filesystem' for the selected environment
+Isolation: writes limited to the copy by the CLI; reads only by the brief's instruction; the authors' own instructions, memory and plugins left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state).
+Answer: reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper/seat-answer.md
+Record: reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper/seat-run.json
+Seat finished: failed (mapper)

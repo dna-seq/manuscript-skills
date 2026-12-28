@@ -1,0 +1,500 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Discussion, paragraph beginning “At the same time” (also title, end of Introduction and Conclusions)",
+      "quote": "Moreover, the observation that many genes that are upregulated in group 1 longevity mutants are downregulated in group 2 longevity mutants, and vice versa, indicates that the same pathways can be modulated in opposite directions to increase lifespan.",
+      "concern": "This is the sentence most likely to draw a rejection because opposite target RNA changes in strains selected for long life could be compensatory responses to different mutations. Even the follow-up finds that knocking down genes induced in daf-2 can shorten life in eat-2 without a detectable decrease in daf-2.",
+      "claim": "The same pathways drive lifespan extension in opposite directions in the two groups. This is the weakest link between the expression survey and the title’s distinct aging strategies.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Describe opposing young-adult expression patterns in long-lived strains. Give the observed pattern and the mechanistic hypothesis one paragraph each, carrying the caveat in the next Discussion paragraph through to the title and conclusions. To retain causation, reverse one inferred pathway change in each of two representative strains, verify the reversal and test whether each intervention selectively erodes the mutant’s lifespan advantage over identically treated wild type.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: Only the stronger claim needs a perturbation that separates a cause of longer life from a response to the mutation.",
+      "group": "pathway-dependence"
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "kind": "absence",
+      "location": "Discussion, second paragraph and Methods, RNA sequencing through Heatmap generation",
+      "quote": "This research extends previous single mutant transcriptomic studies by analyzing a panel of long-lived mutants under the same experimental conditions in order to facilitate direct comparison by reducing technical variation.",
+      "looked_in": [
+        "Methods, Strains, RNA isolation, RNA sequencing and Bioinformatic Analysis, Read mapping and expression level estimation, Differential gene expression and enrichment analysis, Heatmap generation",
+        "Figures 1I, 4A–B and 5A–6A, legends",
+        "Figures S1–S9, S19–S25 and S28, legends only",
+        "Data availability and Additional files, Table S1 (linked spreadsheet not supplied)"
+      ],
+      "concern": "With three GEO series and 18 wild-type replicates in the target plots, the cross-strain split could follow processing series or choice of control. A common WBcel235 release 90 alignment, PCA and clustering by batch and background, and a batch term for two-batch comparisons are useful checks, but they do not establish that group and batch can be distinguished in the combined analysis.",
+      "claim": "The panel permits direct biological comparison across strains and the resulting expression groups represent strain differences.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Map libraries to genotype, series, collection and sequencing batch, developmental temperature and the wild-type samples used for each contrast. Figure 1I accounts for the temperature shift in lifespan assays. Identify the corresponding RNA control for glp-1 and show grouping of within-batch, temperature-matched mutant-minus-control effects, with series indicated. Restrict conclusions where batch and strain cannot be separated.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Series membership could predict the proposed classes even when every within-series differential expression test is sound."
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "kind": "absence",
+      "location": "Results, Figure 4A–B and Figure S28, whole heat map",
+      "quote": "Heatmaps comparing gene expression across all of the long-lived mutants reveal that the long-lived mutants cluster into three distinct longevity groups ([Figure 4A,B](#fig4); [Figure S28](#figs28)).",
+      "looked_in": [
+        "Results, Long-lived genetic mutants segregate into three distinct longevity groups based on gene expression",
+        "Figure 4A–B and Figure S28 legends",
+        "Methods, Heatmap generation, Weighted Venn diagrams and Statistical Analysis",
+        "Discussion, paragraph beginning “At the same time”"
+      ],
+      "concern": "Figure 4A describes two groups after excluding ife-2, and 4B describes overlap with both groups. S28 explicitly assigns ife-2 a third group, but the strain with the most changes could branch separately because of their magnitude, and the reported rlog transformation provides no criterion for three discrete classes.",
+      "claim": "The abstract’s three clearly distinguishable longevity groups, including a third group represented by ife-2 alone.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Give the input matrix for all nine strains, gene selection, scaling, distance, linkage and rule for cutting the tree. Check whether the partition persists under replicate resampling and a distance based on profile shape, comparing the evidence for two versus three groups. Alternatively describe two contrasting sets and a mixed ife-2 profile in this panel.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A separate branch for one high-amplitude strain need not define a discrete class."
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Results, Figure 4C–D, comparison of the opposing signatures",
+      "quote": "Interestingly, some groups of genes upregulated in group 1 were found to be downregulated in group 2, while some groups of genes downregulated in group 1 were found to be upregulated in group 2 ([Figure 4C,D](#fig4)). For example, of the 507 genes commonly upregulated in the group 1 mutants *daf-2, isp-1, nuo-6* and *glp-1,* 188 of these genes are downregulated in group 2 mutants *osm-5* and *eat-2,* while only 12 are also upregulated in group 2. Of the 498 genes that are commonly downregulated in the group 1 mutants *daf-2, isp-1, nuo-6* and *glp-1,* 258 of these genes are upregulated in group 2 mutants *osm-5* and *eat-2*, while only 2 are also downregulated in group 2.",
+      "concern": "The striking 188 versus 12 and 258 versus 2 comparisons use four of the six group 1 mutants, leaving out clk-1 and sod-2. The authors call this an example and point to a full-group list in Table S4, so the open question is how much of the apparent opposition survives including the other two strains.",
+      "claim": "The extent and generality of reciprocal expression across groups 1 and 2.",
+      "consequence": "scope",
+      "severity": "uncertain",
+      "change_my_mind": "State the four-strain selection rule and report the full six-by-two comparison, including the direction and size of effects in clk-1 and sod-2 for the same genes. Give the corresponding all-six counts from Table S4 if applicable, or limit the quantitative claim to the four named strains and label the comparison exploratory.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The four-strain intersection defines the denominator for both numerical contrasts. Table S4 is linked but unavailable in this copy."
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "kind": "absence",
+      "location": "Results, Figure 3 and Figure S27, pairwise overlap tests",
+      "quote": "To determine the significance of each overlap, we compared the observed number of overlapping genes to the number of overlapping genes expected if two similarly sized gene sets were selected completely at random. We found that all of the long-lived mutants show a statistically significant overlap with multiple other long-lived mutants for both upregulated ([Figure 3](#fig3); [Figure S26](#figs26)) and downregulated genes ([Figure S26](#figs26)**,S27**).",
+      "looked_in": [
+        "Results, Highly significant degree of overlap in differentially expressed genes between pairs of long-lived mutants",
+        "Methods, Differential gene expression and enrichment analysis, Overlap analysis and Overlap between gene sets",
+        "Figures 3, S26 and S27 legends",
+        "Additional files, Table S1 (linked spreadsheet not supplied)"
+      ],
+      "concern": "Uniform random lists need not reproduce the overlap of null differential-expression lists. Genotypes may share unusually detectable genes, and if a wild-type estimate is reused, an error in it moves both mutant contrasts in the same direction even in the absence of shared regulation.",
+      "claim": "The abstract’s statistically significant pairwise overlaps as evidence of shared regulation across long-lived mutants.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Identify the genes testable in each pair and which comparisons share controls. Check the observed overlaps against a null preserving list sizes, shared controls and batch, for example by reranking genes in joint within-batch permutations where labels are exchangeable. Report how many pairs survive adjustment across pairs and directions, or describe the counts as excess over a uniform-list baseline only.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The test of shared regulation should account for dependence created by the design. The 0.01 false discovery rate applies to the inputs."
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Results, Figure 2C–D, numerical examples of high correlations",
+      "quote": "Individual genes exhibited R-squared values as high as 0.901 (p=0.0004) for positively correlated genes ([Figure 2C](#fig2)) or 0.833 (p=0.0028) for negatively correlated genes ([Figure 2D](#fig2)).",
+      "concern": "Both reported p-values fit a two-sided Pearson test on ten points with r = 0.901 and −0.833 (p ≈ 0.00037 and 0.00277), which would give R² ≈ 0.812 and 0.694. Taking the printed numbers as R² instead gives p ≈ 0.000027 and 0.000229 for ten points, or 0.000092 and 0.000594 for the nine strains keyed in the legend.",
+      "claim": "The magnitude of the two largest reported single-gene associations, interpreted as 90.1% and 83.3% of lifespan variation explained.",
+      "consequence": "interpretation",
+      "severity": "uncertain",
+      "change_my_mind": "Show the paired strain values, say whether wild type and the temperature-shifted glp-1 are included, and give the test, n and signed r separately from R². These calculations use t² = (n − 2)R²/(1 − R²) with n − 2 degrees of freedom. A different stated model reproducing the numbers would also settle this.",
+      "route": "author-required",
+      "cost": "reanalysis"
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "kind": "absence",
+      "location": "Results, Figure 2A–B and Table S3, counts of correlated genes",
+      "quote": "Using this analysis, we found that there are 853 genes whose expression levels are positively correlated with longevity measured in absence of FUdR, and 1459 genes whose expression levels are positively correlated with longevity when FUdR is present ([Figure 2A](#fig2); Table S3).",
+      "looked_in": [
+        "Results, Magnitude of lifespan extension differs between long-lived mutants and Expression of specific single genes at young adulthood is highly correlated with longevity",
+        "Figure 2A–D legend",
+        "Methods, Lifespan, Differential gene expression and enrichment analysis and Statistical Analysis",
+        "Additional files, Table S3 (linked spreadsheet not supplied)"
+      ],
+      "concern": "The Results start from differentially expressed genes while Figure 2 describes a genome-wide search, without a stated correlation cutoff, test universe or multiplicity rule. A single extreme strain such as daf-2 can drive many correlated transcripts, and the differential-expression false discovery rate does not control this second search.",
+      "claim": "Hundreds of significant positive expression–lifespan associations and a large positive versus negative asymmetry.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Define the expression and lifespan summaries, the independent strain observations, eligible genes and calling rule. Report discoveries after controlling the correlation search and show how many and which directions persist on omitting daf-2, or with a strain-label permutation repeating the selection. If purely exploratory, label counts as such and give their thresholds.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The number of independent strain lifespans is small compared with the number of transcripts searched."
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "kind": "absence",
+      "location": "Discussion, second paragraph and Figure 2C–D",
+      "quote": "Combined, these results suggest that gene expression at young adulthood can be predictive of lifespan.",
+      "looked_in": [
+        "Results, Expression of specific single genes at young adulthood is highly correlated with longevity",
+        "Figure 2A–D legend",
+        "Discussion, second paragraph",
+        "Methods, Lifespan, RNA isolation and Statistical Analysis",
+        "Additional files, Table S3 (linked spreadsheet not supplied)"
+      ],
+      "concern": "The genes are selected and illustrated on the same panel, and the two lifespan conditions reuse genotypes and a common expression survey with similar lifespan rankings. Agreement with and without FUdR is informative about that condition change but supplies no held-out genotype or individual-level forecast.",
+      "claim": "The Discussion states “The expression of these genes can be used as a predictor of longevity.”",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Call this an association of strain-level young-adult expression with lifespan in the panel. To retain prediction for new genotypes, withhold whole genotypes across both conditions, perform all screening and fitting within each training set, and report held-out errors against a training-mean baseline with uncertainty.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: Prediction requires an outcome that played no part in selecting the predictor. No new cohort is needed for the association claim."
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "kind": "absence",
+      "location": "Results, transcription factor analysis and Figure S31, Venn diagram",
+      "quote": "Of those 33 transcription factors, 25 are modulated in opposite directions in group 1 and group 2 longevity mutants, while only 5 are modulated in the same direction.",
+      "looked_in": [
+        "Results, transcription factor inference and motif enrichment paragraphs",
+        "Figures 5B, 6B, S29–S31 legends",
+        "Methods, Differential gene expression and enrichment analysis through Statistical Analysis",
+        "Additional files, Table S5 (linked spreadsheet not supplied)"
+      ],
+      "concern": "Promoter motif enrichment supplies no sign of regulator activity by itself, and the text does not explain how the two methods and individual mutants yield one direction per group. S31 describes a three-group intersection where the Results discuss groups 1 and 2, and only 30 of 33 assignments are accounted for.",
+      "claim": "Most shared transcription factors are activated in one longevity group and repressed in the other, supporting opposite pathway activity.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Identify the factor and target resources, signed statistic, significance rule, group consensus rule and treatment of discordant calls. Show the per-mutant calls behind the 25 opposite and five concordant factors, specify the intersection and account for the remaining three. If direction cannot be assigned, retain motif or target enrichment and label activity as a hypothesis.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The direction of regulation is what gives this result its mechanistic force."
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Abstract and Results, Figure 7A–C and Figures S33–S34",
+      "quote": "There were 196 genes that were found to be significantly upregulated in six or more long-lived mutants. There were 362 genes that were found to be downregulated in five or more long-lived mutants. We performed Gene Ontology (GO) term and KEGG pathway enrichment on these sets of overlapping genes. Among the genes upregulated in seven or more long-lived mutants, there was an overrepresentation of genes involved in innate immunity, defense and metabolism ([Figure 7B](#fig7), [Figure S33](#figs33)).",
+      "concern": "The abstract links translation to 62 genes down in at least six mutants, whereas Figure 7C and Results describe enrichment for 362 down in at least five. For the upregulated set, Figure 7B specifies 196 in at least six, while Results attributes that enrichment to at least seven, a set the same paragraph describes as nearly empty.",
+      "claim": "The abstract’s functional signatures following the claim “Filtering for genes similarly modulated in at least six mutants identified 196 upregulated and 62 downregulated aging genes.”",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Identify the actual input list, cutoff, eligible background and adjusted enrichment results for each panel and align the abstract with them. Both downregulated counts could be correct for nested sets. If the six-mutant functional claim is retained, show enrichment on those 62 genes. Otherwise give the separate thresholds alongside their results.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Terms enriched among 362 genes could be driven entirely by genes outside the 62-gene subset."
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Results, RNAi screen heading and interpretation of the seven follow-up knockdowns",
+      "quote": "Individual genes that are modulated in the majority of long-lived mutants are required for lifespan extension and resistance to stress",
+      "concern": "All seven follow-up knockdowns shortened survival in wild type as well as nuo-6, consistent with a general fitness cost of depleting each gene. The authors acknowledge this in the Results, but separate within-strain survival tests establish neither selective loss of the mutant advantage nor the absence of a mutant-specific component.",
+      "claim": "The heading’s requirement for lifespan extension and the Discussion’s inference of no specific contribution to extended nuo-6 lifespan.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "State that seven knockdowns shortened life in both backgrounds and leave specificity open. To claim selective requirement, compare the nuo-6 advantage over wild type under each RNAi with that under empty vector in matched trials, reporting a genotype-by-treatment contrast and interval on a stated survival scale. To attribute the effect specifically to induction, show what happens when expression is brought back to the wild-type level.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: The effect of RNAi on the mutant’s extra lifespan is a difference between two treatment effects."
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Results, RNAi screen heading, final phrase on resistance to stress",
+      "quote": "required for lifespan extension and resistance to stress",
+      "concern": "The loss-of-function screen measures lifespan. The stress tests use overexpression strains, so a change in survival under a challenge cannot establish a requirement for the candidate gene in stress resistance.",
+      "claim": "Individual commonly modulated genes are required for resistance to stress.",
+      "consequence": "support",
+      "severity": "optional",
+      "change_my_mind": "Remove stress necessity from the RNAi heading and describe the specific overexpression phenotypes in their own section. Keeping a necessity claim would require reduced gene function during the corresponding stress assay with a matched control.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: The two directions of perturbation answer different questions about the stress phenotype."
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Conclusions, penultimate sentence and Methods, Targeted RNAi lifespan screen",
+      "quote": "While most individual differentially expressed genes do not exhibit a detectable effect on longevity, at least some of the differentially expressed genes can affect both lifespan and stress resistance individually.",
+      "concern": "The screen sampled available, growing clones from 196 recurrently upregulated genes, with each assigned to one of two backgrounds. It cannot estimate how often the thousands of differentially expressed genes affect lifespan, and the reported 52 plus 63 assignments account for 115 of the stated 116 clones.",
+      "claim": "Most individual differentially expressed genes lack a detectable effect on longevity.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Reconcile the screen denominator and give the number without a detected lifespan effect among the clones actually tested, by strain. Restrict the conclusion to those clone–strain tests, preserving the Discussion’s qualification about unmeasured knockdown.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Results, Figure 9B–D and Discussion, paragraph beginning “While our data identify”",
+      "quote": "Surprisingly, we found that RNAi targeting each of these genes did not decrease *daf-2* lifespan ([Figure 9B](#fig9)). In contrast, RNAi targeting C08F11.7 or *ugt-62* decreased the lifespan of both *eat-2* worms and *ife-2* worms, while RNAi targeting K05C4.9 significantly decreased *ife-2* lifespan and resulted in a trend towards decreased lifespan in *eat-2* worms ([Figure 9C,D](#fig9)).",
+      "concern": "The positive daf-16 control and sequence checks on hits do not establish comparable target depletion in each background, so weaker RNAi in daf-2 could mimic the surprising difference. Even on the reported tests, K05C4.9 in eat-2 is described as a trend in Results and as a negative result in Figure 9C.",
+      "claim": "Contrary to what might be expected, RNAi knockdown of these genes does not decrease the lifespan of the group 1 longevity mutant *daf-2* but does decrease the lifespan of the group 2 longevity mutant *eat-2*.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Name the two supported eat-2 decreases and state that no decrease was detected in daf-2. For a claim of differential biological dependence, verify depletion of these targets in both strains and compare treatment effects directly across genotypes.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "norm_source": "own: The inference depends on the named clones having comparable efficacy in the strains being contrasted."
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "kind": "absence",
+      "location": "Results, Figure 10A–C and E–G, single transgenic strains",
+      "quote": "In measuring the lifespan of these strains, we found that overexpression of C08F11.7 significantly increased lifespan ([Figure 10A](#fig10)), while *ugt-62* overexpression caused a small decrease in lifespan ([Figure 10B](#fig10)), and K05C4.9 overexpression decreased lifespan ([Figure 10C](#fig10)).",
+      "looked_in": [
+        "Methods, Strains, Lifespan and stress assays",
+        "Results, Overexpression of individual upregulated genes can increase stress resistance and lifespan",
+        "Figure 10A–I legend and genotypes",
+        "Discussion, RNAi follow-up and overexpression paragraph"
+      ],
+      "concern": "PHX6868 is the sole C08F11.7 single-gene line identified, and the manuscript reports no measurement of its expression increase. Repeating survival assays on the same line versus wild type leaves the effect of the sybIs6868 insertion, marker or linked background inseparable from the proposed gene effect.",
+      "claim": "The abstract’s sufficiency claim for upregulation of a shared gene to increase both lifespan and stress resistance in wild-type worms.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Report the increase in C08F11.7 expression and evidence isolating its effect, such as a matched insertion and marker control or independent expression lines with appropriate sibling controls. If those comparisons are unavailable, attribute the reported lifespan and stress phenotypes to the named transgenic line and present gene sufficiency as a hypothesis.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: A second way of varying the gene independently of this particular insertion would distinguish the two explanations. Repeating the assay alone cannot do so."
+    },
+    {
+      "id": "SK-16",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "kind": "absence",
+      "location": "Results, Figure 10D, double versus single overexpression",
+      "quote": "Overexpression of C08F11.7 and *ugt-62* combined increased lifespan to a greater extent than either gene alone.",
+      "looked_in": [
+        "Results, Overexpression of individual upregulated genes can increase stress resistance and lifespan",
+        "Figure 10A–D legend, sample sizes and test description",
+        "Methods, Lifespan and Statistical Analysis"
+      ],
+      "concern": "The legend names a log-rank test and pooled totals without identifying the direct double-versus-single contrasts or whether the strains were assayed together. Trial variation could give a larger apparent increase relative to wild type even if adding ugt-62 to the C08F11.7 line confers no benefit.",
+      "claim": "The double line outlives either single line even though ugt-62 alone slightly shortens life.",
+      "consequence": "support",
+      "severity": "uncertain",
+      "change_my_mind": "Report the direct double-versus-C08F11.7 and double-versus-ugt-62 differences with intervals across matched trials, particularly the former. If there are no comparable trials, limit the wording to the observed survival summaries in the respective experiments.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Comparisons with wild type alone cannot establish the ordering of two transgenic strains."
+    },
+    {
+      "id": "SK-17",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Figure 10G, oxidative stress legend versus Results and strain list",
+      "quote": "Resistance to oxidative stress (4 mM paraquat) was increased in C07F11.7 OE and *ugt-62* OE worms.",
+      "concern": "The legend assigns paraquat resistance to C07F11.7, whereas the Results, full genotype in the same legend and strain list identify C08F11.7. A typographical error is plausible, but the supplied text cannot establish which line generated this particular survival curve.",
+      "claim": "The lifespan-extending C08F11.7 line also survives paraquat longer.",
+      "consequence": "interpretation",
+      "severity": "uncertain",
+      "change_my_mind": "Check the paraquat plate records and curve labels against PHX6868/sybIs6868 and use the confirmed identifier throughout. If this was a different line, restrict the C08F11.7 stress claim to its verified challenges.",
+      "route": "author-required",
+      "cost": "text"
+    },
+    {
+      "id": "SK-18",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Figure S27, downregulated-gene overlap bars",
+      "quote": "*ife-2* and *daf-2* mutants exhibited a significant degree of overlap with all of the other long-lived mutants. The percentage shown above each bar indicates the number of overlapping genes as a percentage of the total number of upregulated genes for the strain indicated in the graph title on top of each graph.",
+      "concern": "S27 labels the intersections as downregulated genes but defines the denominator as the number of upregulated genes. Strain differences in the relative sizes of these lists could change which strain appears to share the largest fraction of its repressed genes.",
+      "claim": "The relative degree of overlap in downregulated genes across pairs of mutants.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Verify the denominator against the plotted counts. If it is the focal strain’s downregulated set, correct the legend. Otherwise report the fraction of that set shared with each partner and distinguish it from the Jaccard index.",
+      "route": "author-required",
+      "cost": "unknown"
+    },
+    {
+      "id": "SK-19",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Abstract, last sentence",
+      "quote": "Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and decrease age-onset disease.",
+      "concern": "The word “potential” signals a hypothesis, but the measured endpoints are worm lifespan and survival under selected stresses. The ugt-62 line itself shows why stress survival cannot stand in for generally healthier aging, since it fares better in some challenges while living slightly less long.",
+      "claim": "The proposed application of the shared genes to healthy aging and prevention of age-onset disease.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Keep disease as motivation and end with the named line and measured survival phenotypes. State that effects on age-related function and disease remain to be tested. No disease experiment is needed for this narrower claim.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim"
+    },
+    {
+      "id": "SK-20",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Discussion, opening paragraph and paragraphs on innate immunity and translation",
+      "quote": "Genes involved in metabolism, immunity, translation and stress resilience were found to be central regulators of longevity.",
+      "concern": "Enrichment identifies annotations that recur among changed transcripts, which could reflect altered feeding, growth or defense in the mutants. The candidate screen sampled upregulated genes only, so it cannot establish that the downregulated translation set regulates lifespan in this panel.",
+      "claim": "The profiling and screen established central regulators across four broad processes.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Give one idea per paragraph. Report enrichment separately from the phenotypes of selected lines, and distinguish the established roles of immunity and translation described by the authors from the proposed growth-to-defense interpretation of this panel.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "prior_work": [
+        {
+          "citation": "Soo, Traa, Rudich (2023), Genetic basis of enhanced stress resistance in long-lived mutants highlights key role of innate immunity in determining longevity, ref. 27",
+          "identifier": "10.1111/acel.13740",
+          "status": "unverified",
+          "checked_by": "skeptic, manuscript bibliography only"
+        },
+        {
+          "citation": "Pan et al. (2007), Inhibition of mRNA translation extends lifespan in Caenorhabditis elegans, ref. 40",
+          "identifier": "10.1111/j.1474-9726.2006.00266.x",
+          "status": "unverified",
+          "checked_by": "skeptic, manuscript bibliography only"
+        }
+      ]
+    },
+    {
+      "id": "SK-21",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Figure 6A–B, ATFS-1 target expression and reliance on the mitochondrial unfolded protein response",
+      "quote": "These results suggest that group 1 longevity mutants rely on the mitoUPR pathway to promote longevity while group 2 and group 3 mutants utilize other pathways.",
+      "concern": "The Results describe target induction in most of group 1 and cite requirement in nuo-6, isp-1, clk-1 and glp-1, yet the legend extends dependence to the entire group and assigns other pathways to the remainder. A whole-animal signature can reflect the abundance of target-expressing tissues, particularly with germline loss, and unchanged bulk expression can coexist with a functional requirement.",
+      "claim": "The target heat map separates strains that rely on the mitochondrial unfolded protein response for longevity from strains that use other pathways.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "State which mutants showed induction, and distinguish those observations from the particular strain dependencies attributed to earlier experiments. Leave dependence in the other strains open unless there is direct evidence of how disrupting the pathway changes their lifespan advantage over wild type.",
+      "route": "fixable-in-text",
+      "cost": "text",
+      "placement": "with-claim",
+      "group": "pathway-dependence"
+    },
+    {
+      "id": "SK-22",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "kind": "absence",
+      "location": "Figure S37, weighted mortality and Results, selection of candidates for Figure 8",
+      "quote": "To compare the results of the RNAi lifespan screen across trials, weighted mortality was calculated as (mortality – mortality of EV)/(mortality of *daf-16* RNAi – mortality of EV).",
+      "looked_in": [
+        "Results, targeted RNAi screen, selection of seven and then three genes",
+        "Methods, Targeted RNAi lifespan screen and Statistical Analysis",
+        "Figures S35–S38 and 8 legends"
+      ],
+      "concern": "The formula is given, but the scoring time or interval for mortality is unclear. The same survival curves can yield very different rankings across days, especially when mortality under daf-16 RNAi and empty vector is similar and the denominator approaches zero.",
+      "claim": "The reported strength and consistency of weighted mortality justified advancing three genes to overexpression.",
+      "consequence": "reproducibility",
+      "severity": "optional",
+      "change_my_mind": "Specify the mortality time point or summary of the curve, how it was aligned across trials and how small or zero control differences were handled. Give the trial values behind the selection or demonstrate that nearby scoring times yield the same choices.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: The ranking chosen from the RNAi screen determines which candidates supply the functional evidence."
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Introduction, paragraphs on earlier experiments and the question addressed",
+      "quote": "As a result, it has not been possible to directly compare gene expression across a large panel of long-lived mutants, as it is unclear the extent to which differences observed would be due to differences in the experimental details or genuine differences between the strains.",
+      "note": "The problem and the intended use of the panel are clear by the end of the Introduction. The authors explain why aging researchers cannot easily interpret a difference between two separate studies and pose a concrete question about shared and distinct pathways."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Figure 1A–I and Methods, Lifespan",
+      "quote": "The lifespan was performed in absence of FUdR as the RNA-seq samples would not be exposed to FUdR. Under these conditions, we confirmed that all nine strains lived significantly longer than wild-type worms ([Figure 1](#fig1)).",
+      "note": "Measuring adult survival under the no-FUdR condition used for RNA collection checks the phenotype relevant to this survey. The separate N2 temperature control and exclusion of glp-1 from the simple rank order respect a real design difference. Longevity in these mutants is presented as established in refs. 1 and 6–14, with earlier FUdR comparisons in Soo, Traa and Rudich (2023, 10.1111/acel.13740). The contribution here is confirmation under the profiling condition."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Methods, Read mapping and expression level estimation",
+      "quote": "Trimmed reads were aligned to the Ensembl build WBcel235 (release 90) of the *C.elegans* genome using STAR ^[60]^.",
+      "note": "The authors specify one genome build and annotation release for alignment, check read and alignment quality, and examine sample grouping by PCA and clustering. Figures S19–S25 describe comparisons with earlier profiles for seven mutants. These checks reduce concern about a gross reference or profile mismatch. No independent sample-genotype verification is reported in the supplied text."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Introduction, contribution paragraph and Results, Figures 3–4",
+      "quote": "We found that there is a highly significant degree of overlap between differentially expressed genes in most pairs of long-lived mutants. Examining gene expression across all nine long-lived mutants reveals three distinct longevity groups.",
+      "note": "The advance is wider scope and synthesis. Earlier mutant profiles are described in the manuscript for Cristina et al. (2009, 10.1371/journal.pgen.1000450) and Yee et al. (2014, 10.1016/j.cell.2014.02.055). Shared immunity is credited to studies including Soo et al. (2023, 10.1111/acel.13740). The nine-strain overlap pattern is the distinct result in the supplied record. All prior-work comparisons here use the manuscript’s account and identifiers, without independent verification."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Figure 4C–D and target comparisons in Figures 5–6",
+      "quote": "Of the 498 genes that are commonly downregulated in the group 1 mutants *daf-2, isp-1, nuo-6* and *glp-1,* 258 of these genes are upregulated in group 2 mutants *osm-5* and *eat-2*, while only 2 are also downregulated in group 2.",
+      "note": "Counting both directions makes the four-versus-two contrast informative even without a discrete taxonomy. The manuscript credits DAF-16 and ATFS-1 roles to Senchuk et al. (2018, 10.1371/journal.pgen.1007268) and Wu et al. (2018, 10.1186/s12915-018-0615-3), and uses target sets attributed to Tepper et al. (ref. 38) and Soo et al. (Figure 6B). The apparent new regularity is the reciprocal pattern across these particular mutants. Opposing routes to long life are a proposed explanation for it."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Figure 2A–B and Discussion, second paragraph",
+      "quote": "Of these, there were 753 genes in common.",
+      "note": "The overlap identifies candidates whose association recurs across two lifespan conditions. The Discussion credits earlier expression predictors, including Rea et al. (2005, 10.1038/ng1608) and Kong et al. (2024, 10.1038/s41467-024-53887-x). The extension in scope here is a comparison across mutant backgrounds and lifespan conditions, with strain as the unit of interpretation."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Figure 7A and Discussion, paragraphs on innate immunity and translation",
+      "quote": "We found that there were little or no genes that were differentially expressed in the same directions across seven or more long-lived mutants ([Figure 7A](#fig7), Table S7).",
+      "note": "Scarcity of concordant changes in seven or more mutants sets an informative limit on how broadly the pairwise overlaps extend at the chosen detection threshold. The functional themes build on immunity in Soo et al. (2023, 10.1111/acel.13740) and translation in Pan et al. (2007, 10.1111/j.1474-9726.2006.00266.x). The contribution is the cross-panel synthesis and the measured limit on recurrence."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Figures 8B–C and S38",
+      "quote": "We found that RNAi targeting all of these genes decreased lifespan in both *nuo-6* and wild-type worms ([Figure 8B,C](#fig8); [Figure S38](#figs38)).",
+      "note": "Testing wild type alongside nuo-6 is the first control needed to detect a general survival cost. It pays off for all seven selected knockdowns. The apparent new effects are those of these particular clone and background combinations, with a useful warning against inferring selective dependence from induction."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Figure 10A–C and E–I",
+      "quote": "In measuring the lifespan of these strains, we found that overexpression of C08F11.7 significantly increased lifespan ([Figure 10A](#fig10)), while *ugt-62* overexpression caused a small decrease in lifespan ([Figure 10B](#fig10)), and K05C4.9 overexpression decreased lifespan ([Figure 10C](#fig10)).",
+      "note": "Testing the other direction of perturbation yields a useful counterexample. ugt-62 knockdown and the ugt-62 transgenic line both show reduced lifespan even though the line survives some stresses better. Dissociation between stress resistance and longevity is established in the cited Dues et al. (2019, 10.1093/gerona/gly213). The specific single-line and double-line phenotypes, including longer survival of the C08F11.7 line, appear new within the supplied record."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Discussion, final paragraph before Conclusions",
+      "quote": "This tool can be used to look up the expression of a gene or genes of interest in one or more of the long-lived mutants that we studied.",
+      "note": "The authors identify a concrete use for the comparative data, inspecting the same genes across selected mutants. This is a practical extension of the panel. The manuscript makes no comparative performance claim for the viewer, whose operation was outside this file-only review."
+    }
+  ],
+  "report": {
+    "seat": "skeptic",
+    "summary": "The authors compare young-adult RNA profiles and lifespan across nine long-lived C. elegans mutants, then use RNA interference and transgenic strains to test selected genes. Their most interesting observation is that many transcripts change in opposite directions in two sets of long-lived strains. The evidence for a distinct third group depends on how the mixed ife-2 profile is classified, and the reported analyses leave the influence of sequencing series and controls unresolved. All seven follow-up knockdowns shortened life in wild type as well as nuo-6, illustrating why expression and survival differences alone cannot establish that opposing pathway changes cause lifespan extension. A comparative study of these signatures and candidate phenotypes would be valuable if the patterns survive reanalysis and the authors distinguish them from mechanistic and predictive hypotheses.",
+    "recommendations": [
+      {
+        "venue": "eLife",
+        "recommendation": "major-revision",
+        "reason": "The central comparison needs evidence that the expression groups and overlaps survive the choice of controls, processing batches and clustering method. A substantial Research Article remains feasible with analyses of the existing panel and narrower claims about pathway dependence, prediction and the effect of the C08F11.7 transgene.",
+        "rests_on": [
+          "SK-1",
+          "SK-2",
+          "SK-3",
+          "SK-5",
+          "SK-7",
+          "SK-8",
+          "SK-9",
+          "SK-10",
+          "SK-11",
+          "SK-15"
+        ],
+        "fit": "The comparison fits eLife’s genomics and aging scope. The supplied guidance specifies no separate validation requirement, so the case for revision turns on the evidence needed for the authors’ claims."
+      }
+    ]
+  }
+}

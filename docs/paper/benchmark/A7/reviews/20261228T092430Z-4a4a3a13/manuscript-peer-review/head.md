@@ -1,0 +1,68 @@
+# Simulated review of mitochondrial backgrounds and telomere length
+
+For the requested eLife Research Article, the methods referee recommends **major revision**, the skeptical reader **major revision** and the experimental biologist **major revision**. The strongest result is a difference in the proportion of short-telomere clones recovered after a combined intervention in one donor background. The most interesting link to human biology pairs lymphocyte length with superoxide measured in a different cell system. To retain that association, show how much each donor contributes. Identifying a causal nucleotide, establishing a repair mechanism or inferring inheritance would take further comparisons.
+
+On 28 December 2026 three fresh Codex sessions read the manuscript separately. The methods referee used genomics questions about variant attribution and human-data questions about sampling and analysis. A fourth session checked the anonymous concerns for answers. It found partial answers to 34 of 58 and complete answers to none. After checking each response, I confirmed 49 concerns and reduced the weight of nine. I also used the integrity, reporting and citation checks from the same day and read the separate argument map after the referees reported. The recommendations belong to the simulated referees, who shared one model. They do not predict an editorial decision.
+
+The local catalogue’s 15 November 2026 notes describe eLife’s [reviewed preprint model](https://elifesciences.org/inside-elife/7da92a51/the-elife-model-three-year-update) and [Research Article guidance](https://reviewer.elifesciences.org/author-guide/editorial-process). No reviewer form was available, so the panel used its own four recommendations. The desk check found no confirmed barrier. The suggested abstract range is 150–200 words and the printed-word count here is 213. The scientific requests below are the referees’ judgments. A five-referee panel or a second reading of reworded passages is available for a later review.
+
+## Part 1. The referees’ reports
+
+### Referee 1. Study design and statistical evidence
+
+**Major revision.** The cybrid comparisons could support a focused Research Article on mitochondrial backgrounds and telomere phenotypes. The main associations need reproducible donor-level analyses and the treatment comparison needs analysis at the level of independently treated cultures, with narrower conclusions about individual alleles, rescue, repair and inheritance. The defence located the clone counts and several donor links, leaving the independent comparisons and the complete paired set open.
+
+**Summary and strengths.** I see a useful two-part study. Flow-FISH in “491 healthy donors aged 7 days to 99 years old” (Results) places the platelet donors in context. The cell experiment checks transfer by sequencing and qPCR, repeats depletion and quantifies length on “four independent cybrid clones for each” (Figure 2A). The additional TeSLA result asks whether the shortest ends also change. I value the explicit negative donor comparison in Figure 4A.
+
+**Major concerns**
+
+1. The Significance Statement says single variants “directly affect mitochondrial metabolism”. Each transfer brings a linked genome into 143B. Keep attribution at that level unless a matched comparison isolates the base.
+2. Figure 1C shows “eight selected donors” while Results says “the seven donors belonged to distinct mitochondrial subhaplogroups”. Trace every donor into Figures 2–4 and explain selection or losses. For “adjusted to 50 yo” (Figure 4C), provide the calculation and coded pairs. Results singles out “Elevated levels of ROS” in Cyb3. Show correlation estimates and intervals, ranks and leave-one-out analyses, including the null CI comparison. The phrase “human TL regulation *in vivo*” goes beyond a correlation with recipient cells.
+3. Figure 4B gives “2 biological replicates with 3 technical replicates” in one clone. How were the preparations, batches and technical repeats handled? The Methods give a control (“PEG-SOD2 was used”) but I need the EPR calculation and the evidence for similar probe loading. Show the variation among independent clones or limit the association to those tested.
+4. Figure 2D reports “n=47-63 nuclei” and Figure 3C “n=3 biological replicates” across two and five lines. Base inference on cultures or lines, accounting for nested observations and multiple contrasts. For “restored telomerase activity” (Results), give independent lysate counts and intervals relative to both parental and depleted cells.
+5. Figure 3B pairs early length with “average ratios of CI/CII activity”. Show the component rates and matched passages. Results calls the staining evidence for “repairing oxidative damage” during fusion. The authors do propose a model elsewhere. Keep that qualification until timing, redox change and dependence on PARP1 are tested.
+6. In Figure 3, compounds were “added at the time of the fusion” and the endpoint was “average TL>2.5 kb”. Report the threshold basis, continuous lengths, colony recovery and independent treatment allocations. With single treatments showing “intermediate phenotype” (Results), I would emphasize the combination in donor #2. Recovery after prior loss was never demonstrated.
+7. For “additional unrelated donors” (Results), show who was screened in each group. The phrase “mtDNA-driven maternal inheritance” in the Discussion needs informative maternal and paternal comparisons, including parental lengths and ages. The authors themselves describe a family arguing against dominant transmission.
+
+**Minor concerns.** The “trend toward higher frequency” (Results) needs the exact comparison and uncertainty. Distinguish the Figure 2E observation “in Cyb1 cells at PD7” from foci in both lines. Explain the Figure 1D filter “less than 10%” and describe the calls verified in each clone. I would move “potential therapeutic opportunities” (Abstract) to a discussion of future research.
+
+**Questions for the authors.** Did supplementation in “ρ^0^culture medium” (Methods) affect the depleted baseline? What working concentrations did you use for “50 ρg/mL uridine” and “200 mM TS primer” (Methods)?
+
+### Referee 2. A skeptical reading of the causal claims
+
+**Major revision.** The cybrid comparisons could support a valuable Research Article on telomere biology and aging if the authors show how sensitive the donor association is to individual observations and distinguish treatment effects on recovered clones from reversal of telomere loss. The claims about individual variants, PARP1-dependent protection and inheritance require substantial narrowing or evidence that separates those explanations from the alternatives. The defence found explicit caution about individual candidates and parts of the proposed mechanism, which I would carry through to the headline claims.
+
+**Summary and strengths.** I see the main contribution in the link between selected donor measurements and the recipient-cell phenotype, and in the comparison within donor #2. The age curves, reference calibration and common recipient make those comparisons worth pursuing. Results reports that the donor CI analysis “revealed no association between these parameters”. Keeping that observation visible puts the positive association with superoxide in perspective.
+
+**Major concerns**
+
+1. The claim that “single-nucleotide variants in the mitochondrial genome of healthy donors directly affect mitochondrial metabolism” (Significance Statement) implies resolution the design cannot deliver. I suggest a title along the lines of *Telomere length varies among 143B cybrids carrying mitochondria from different platelet donors*.
+2. Figure 1C–D says “eight selected donors”. Account for the transition to seven. Figure 4B specifies “clone #1 from all cybrids”. Show whether independent clones preserve that ordering. For the “age-adjusted TL” relationship (Results), give the adjustment and omit each donor in turn. Make any dependence on Cyb3 explicit in the abstract.
+3. In Figure 3A, “Kruskal-Wallis test” alone does not identify which lines differ. Give the independent observations and line contrasts. Report both components of the “average ratios of CI/CII activity” (Figure 3B) alongside early lengths. A selective CI change before loss would test direction.
+4. The Discussion’s “accompanied by increased ROS production” needs a time course through fusion. I see an interesting hypothesis linking the [oxidative lesions](https://doi.org/10.1016/j.molcel.2019.04.024), [NAD interventions](https://doi.org/10.15252/embj.2019103420) and [polymerase phenotype](https://doi.org/10.1038/12680) described in the cited work. For a “critical role” (Abstract), show the redox change during recovery and whether protection requires PARP1.
+5. Compounds were “kept until clone isolation” (Figure 3D). Compare early fused populations and outgrowth by arm or give the final clone distributions. The claim “reversed by antioxidant treatment or NAD⁺ precursor supplementation” (Significance Statement) conflates the combination with either agent and assumes prior loss.
+6. The Discussion proposes a role for “low levels of mitochondrial ROS, combined with potent CI activity”. The negative donor CI comparison, pedigrees and mitochondrial mechanism need separate treatment. The [human trio study](https://doi.org/10.1038/s41598-019-55109-7) supports family resemblance. A respiratory modifier of transmission would require a family comparison testing that modifier. For “two European male donors” (Results), show the denominator and ancestry comparison before inferring enrichment.
+
+**Minor concerns.** The “trend toward higher frequency” (Results) depends on how the bins were compared. Figure 2E illustrates fusions “in Cyb1 cells at PD7”, so specify the evidence for Cyb2. The abstract’s “mitochondrial replacement strategies” can wait for the Discussion.
+
+**Questions for the authors.** Was the P90 split chosen before genotyping? Could preferential recovery alone explain the distribution in Figure 3E?
+
+### Referee 3. Mitochondrial function and telomere assays
+
+**Major revision.** The donor comparison and treatment response merit a full account, but the authors need to establish how much the association depends on individual clones and donors and distinguish effects of selection from telomere protection. Reanalysis of the respiratory measurements and narrower claims about the causal variants, repair pathway and inheritance would preserve the value of the cellular observations. The defence located the substrate sequence and protein normalization. My concern is what the resulting ratios measure.
+
+**Summary and strengths.** I find the contrast in donor #2 compelling as an observation about recovered clones. The NAA control and separate exposures help interpret it. The Results also document how “mtDNA content was evaluated by qPCR” and report a “reduced frequency of short telomeres” using TeSLA in Cyb6 and Cyb7. These checks complement the sequencing and average fragment lengths.
+
+**Major concerns**
+
+1. The Significance Statement says individual variants “directly affect mitochondrial metabolism”. Each cybrid carries a whole donor background. Treat the substitutions as candidates, including A177T and F63L.
+2. In Figure 4B, “clone #1” supplies the EPR measurements. Compare the other clones to estimate stability. Explain how the “PEG-SOD2” correction (Methods) and sample normalization address probe uptake and mitochondrial content. If uptake cannot be assessed, describe the PEG-SOD2-sensitive signal under these assay conditions.
+3. For Figure 4C, “adjusted to 50 yo” needs a transformation and fitted values. Account for “eight selected donors” (Figure 1C), give paired observations and report the interval and the estimate without each donor.
+4. “Values were normalized to the activity of complex II” (Figure 3A). Show component rates, including background corrections. Establish how much of the association is already present at the earlier of “PD 4-7 or PD 16-24 post-selection” (Figure 3A). To establish the sequence, follow respiratory recovery, oxidative stress and length in the same preparations through fusion.
+5. The compounds were “added at the time of the fusion” (Figure 3D). With one of eight combined-treatment clones short versus five of five controls, ask whether initial lengths or colony selection differ. Give matched starting and mock distributions, recovery and growth by arm and the rationale for 2.5 kb.
+6. The phrase “likely reflecting a compensatory mechanism” (Results) appropriately qualifies the salvage response. Establish that available NAD⁺ actually falls and is replenished where repair occurs before inferring mediation. The reported “telomeric parylation signals” (Results) under PARG inhibition could reflect persistent damage. A specific PARP1 intervention and separate telomere endpoint would test necessity.
+7. Figure 4E describes three donors “and their relatives”. Separate family observations from unrelated carriers. For the “1 of 11 donors” and other groups (Results), document recruitment and ancestry. The families leave biparental inheritance and shared exposures open.
+
+**Minor concerns.** Identify the contrast behind “Chi-square test” (Figure 4F). For “Complex IV activity” (Figure 4D), give the TMPD background. Check “200 mM TS primer” and “50 ρg/mL uridine” (Methods) against the recipes. The abstract’s “potential therapeutic opportunities” should remain a research question.
+
+**Questions for the authors.** Would alternative age adjustments change the association? Were uridine concentrations identical during depletion and maintenance, and when was uridine withdrawn?

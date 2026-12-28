@@ -1,0 +1,10 @@
+<jats:title>Summary</jats:title>
+                  <jats:p>
+                    Many conditions that shift cells from states of nutrient utilization and growth to states of cell maintenance extend lifespan. We have carried out a systematic lifespan analysis of conditions that inhibit protein synthesis. We find that reducing the levels of ribosomal proteins, ribosomal‐protein S6 kinase or translation‐initiation factors increases the lifespan of
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    . These perturbations, as well as inhibition of the nutrient sensor target of rapamycin (TOR), which is known to increase lifespan, all increase thermal‐stress resistance. Thus inhibiting translation may extend lifespan by shifting cells to physiological states that favor maintenance and repair. Interestingly, different types of translation inhibition lead to one of two mutually exclusive outputs, one that increases lifespan and stress resistance through the transcription factor DAF‐16/FOXO, and one that increases lifespan and stress resistance independently of DAF‐16. Our findings link TOR, but not
+                    <jats:italic>sir‐2.1</jats:italic>
+                    , to the longevity response induced by dietary restriction (DR) in
+                    <jats:italic>C. elegans</jats:italic>
+                    , and they suggest that neither TOR inhibition nor DR extends lifespan simply by reducing protein synthesis.
+                  </jats:p>

@@ -1,0 +1,17 @@
+<jats:p>
+                    The mitochondrial unfolded protein response (mitoUPR) is a stress response pathway that responds to mitochondrial insults by altering gene expression to recover mitochondrial homeostasis. The mitoUPR is mediated by the stress-activated transcription factor ATFS-1 (activating transcription factor associated with stress 1). Constitutive activation of ATFS-1 increases resistance to exogenous stressors but paradoxically decreases lifespan. In this work, we determined the optimal levels of expression of activated ATFS-1 with respect to lifespan and resistance to stress by treating constitutively active
+                    <jats:italic>atfs-1(et17</jats:italic>
+                    ) worms with different concentrations of RNA interference (RNAi) bacteria targeting
+                    <jats:italic>atfs-1</jats:italic>
+                    . We observed the maximum lifespan of
+                    <jats:italic>atfs-1(et17</jats:italic>
+                    ) worms at full-strength
+                    <jats:italic>atfs-1</jats:italic>
+                    RNAi, which was significantly longer than wild-type lifespan. Under the conditions of maximum lifespan,
+                    <jats:italic>atfs-1(et17</jats:italic>
+                    ) worms did not show enhanced resistance to stress, suggesting a trade-off between stress resistance and longevity. The maximum resistance to stress in
+                    <jats:italic>atfs-1(et17</jats:italic>
+                    ) worms occurred on empty vector. Under these conditions,
+                    <jats:italic>atfs-1(et17</jats:italic>
+                    ) worms are short-lived. This indicates that constitutive activation of ATFS-1 can increase lifespan or enhance resistance to stress but not both, at the same time. Overall, these results demonstrate that constitutively active ATFS-1 can extend lifespan when expressed at low levels and that this lifespan extension is not dependent on the ability of ATFS-1 to enhance resistance to stress.
+                  </jats:p>

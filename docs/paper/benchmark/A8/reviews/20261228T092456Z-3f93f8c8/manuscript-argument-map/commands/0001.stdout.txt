@@ -1,0 +1,8 @@
+{
+  "role": "mapper",
+  "workspace": "reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper",
+  "brief": "reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper/brief.md",
+  "expect": "argument.yaml",
+  "run_with": "models.py run CLI --workspace reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper --brief reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper/brief.md --expect argument.yaml",
+  "then": "uv run --script scripts/argmap.py check reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper/argument.yaml --paper paper.md --md FLAGS.md; the map's paper: field may stay paper.md, since --paper names the run's input"
+}

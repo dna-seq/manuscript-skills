@@ -1,0 +1,20 @@
+--- paper.md	2026-12-26 02:02:37.000000000 +0100
++++ reviews/20261228T092430Z-4a4a3a13/manuscript-integrity-check/scan-input.md	2026-12-28 10:24:53.000000000 +0100
+@@ -98,7 +98,7 @@
+ 
+ ### MtDNA subhaplogroup identification
+ 
+-PCR reactions were performed on 20-50 ng total DNA using GoTaq® G2 DNA Polymerase (Promega) and the primers provided in [Table S2](#supp1) so as to cover the entire mtDNA sequence ([45]). PCR program was as follows: 3 min at 95 °C followed by 40 cycles of 95 °C for 45 s, 47/50/55 °C for 45 s, and 72 °C for 1 min, with a final step at 72 °C for 5 min. PCR products were loaded on 1 % agarose gel (Eurogentec), stained with 0.5 µg/mL ethidium bromide (Sigma-Aldrich) and extracted from the gel using SmartPure Gel Kit (Eurogentec), according to the manufacturer’s instructions, followed by Sanger sequencing (Azenta/Genewiz). MtDNA subhaplogroups were identified using MITOMASTER tool on [mitomap.org](https://mitomap.org) website.
++PCR reactions were performed on 20-50 ng total DNA using GoTaq® G2 DNA Polymerase (Promega) and the primers provided in [Table S2](#supp1) so as to cover the entire mtDNA sequence ([45]). PCR program was as follows: 3 min at 95 °C followed by 40 cycles of 95 °C for 45 s, 47/50/55 °C for 45 s, and 72 °C for 1 min, with a final step at 72 °C for 5 min. PCR products were loaded on 1 % agarose gel (Eurogentec), stained with 0.5 µg/mL ethidium bromide (Sigma-Aldrich) and extracted from the gel using SmartPure Gel Kit (Eurogentec), according to the manufacturer’s instructions, followed by Sanger sequencing (Azenta/Genewiz). MtDNA subhaplogroups were identified using MITOMASTER tool on [mitomap.org](#site) website.
+ 
+ ### MtDNA content quantification
+ 
+@@ -130,7 +130,7 @@
+ 
+ ### Telomere restriction fragment (TRF) length analysis
+ 
+-TRF analyses were performed as described previously ([53]) on 2-5 µg of RNAse-treated genomic DNA digested with 20 U *Hinf*I and 20 U *Rsa*I and using [γ-^32^P] ATP-labelled (TAACCC)~4~ probe. Smart Ladder (Eurogentec) was run together with the samples, stained with ethidium bromide and imaged with a ruler. TRF were quantified using the online available WALTER (Web-based Analyser of the Length of Telomeres) software ([https://www.ceitec.eu/chromatin-molecular-complexes/rg51/tab?tabId=125#WALTER](https://www.ceitec.eu/chromatin-molecular-complexes/rg51/tab?tabId=125#WALTER)).
++TRF analyses were performed as described previously ([53]) on 2-5 µg of RNAse-treated genomic DNA digested with 20 U *Hinf*I and 20 U *Rsa*I and using [γ-^32^P] ATP-labelled (TAACCC)~4~ probe. Smart Ladder (Eurogentec) was run together with the samples, stained with ethidium bromide and imaged with a ruler. TRF were quantified using the online available WALTER (Web-based Analyser of the Length of Telomeres) software ([#software](#software)).
+ 
+ ### TeSLA analysis
+ 

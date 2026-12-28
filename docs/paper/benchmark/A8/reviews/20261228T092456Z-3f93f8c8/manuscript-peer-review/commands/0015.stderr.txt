@@ -1,0 +1,2 @@
+Warning: merges.json is beside this inventory but --merge was not given, so its merges, dismissals and decisions are not in findings.draft.json. Collect the adjudicated inventory with --merge merges.json (and --reference, when there is one).
+Warning: 11 group(s) in merge-candidates.draft.json are new since the merge file given (IC-1, IC-10, IC-11, IC-12, IC-13, IC-3, IC-4, IC-5): extend the adjudication before this inventory is used.

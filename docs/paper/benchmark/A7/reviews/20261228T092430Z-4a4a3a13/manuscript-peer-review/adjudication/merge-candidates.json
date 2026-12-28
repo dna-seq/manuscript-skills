@@ -1,0 +1,18 @@
+{
+  "merge": [
+    {
+      "keep": "IC-12",
+      "ids": [
+        "PR-16"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “thereby highlighting potential therapeutic opportunities for mitochondrial replacement strategies.”"
+    },
+    {
+      "keep": "PR-22",
+      "ids": [
+        "IC-9"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review and manuscript-reporting-check quote one passage: “an overall frequency of less than 10% in Mitomap database”"
+    }
+  ]
+}

@@ -27,10 +27,13 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
 - A person, blind to the runs, on the same referee points. Two blind judges of different model families are done, Claude
   and Codex (2026-12-27): both stricter than the first, and they agree with each other on 172 of 206 points
   (`docs/paper/benchmark/second-judge.md`, `second-judge-codex.md`).
-- More open-review papers, and whether a revised version answers what the run raised. None of the four papers run so far
-  has a revised version at eLife (checked 2026-12-25), so this needs new papers: A7 (mitochondrial DNA variants and
-  telomere length) and A8 (gene expression programs in long-lived mutants) have one. Anton agreed (D15): both
-  run after Monday 2026-12-28 10:00.
+- More open-review papers, and whether a revised version answers what the run raised. Two papers with a revised version ran
+  blind on 2026-12-28 (D15), plugin 0.102.0 in Codex. A8 (gene expression programs in long-lived mutants) is scored: its
+  version 1 had already been revised after Review Commons, so only two referee points were open, both partly caught; its
+  version 2 changes nothing the run alone raised (`docs/paper/benchmark/A8/`). A7 (mitochondrial DNA variants and telomere
+  length, 21 referee points) is run and not scored: a safeguard stopped the scoring agent, and redoing it on Fable waits
+  for Anton's go (asked in `human decisions`, 2026-12-28). Left: A7's score, and one or two papers whose version 1 no referee has
+  seen before.
 - More retracted papers, with reasons in images, data or an analysis the text does not show. Three are ready as
   blind texts, not yet run: B13 (brown fat in ageing; wrong source data), B11 (drought trends; an error in the code) and
   B24 (sarcoma proteomics; repeated images). They run after A7 and A8.
@@ -41,3 +44,38 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   paper states it as a limitation.
 
 The ETA is an estimate, to be moved when the first of the new runs gives a rate.
+
+## RM20 — the defects of the first two 0.102.0 benchmark runs
+
+**State:** unattended
+**Owner:** lead
+
+From the retrospectives of A7 and A8 (`docs/paper/benchmark/A7/retro/`, `A8/retro/`; R numbers there, A7 first). Two are fixed
+(af76c8a: the argument map's "Run no command" briefs, and its rule on partial answers). Each of the rest becomes a failing test
+on a fixture free of the paper's text, then a general fix (D9). In this order:
+
+Wrong results:
+1. `scan.py` checks length without the venue's `body_words_excludes` (R3/R3). One counter, `runs.py words --venue`, that scan uses.
+2. `number_check.py` misses counts written in words and "of these" parts that miss their total (R4/R4).
+3. `number_check.py` does not recompute a p-value beside an R² or beside counts per group (R5/R5).
+4. `reader_metrics.py` reads a Results heading that contains "reference" or "availability" as back matter (R6/-).
+5. `collect.py` loses an absorbed finding's quote, so a map finding comes back as a duplicate (-/R6).
+
+Time lost:
+6. `style_profile.py` C16 fails our own reports (R7/R7).
+7. `workspaces.py` `asks_left_out` lists everyday abbreviations, surnames and plurals (R8/R8; seen before in A4-088).
+8. `sample_claims.py` writes no identifier per citation (R9/R9).
+9. `stage_findings.py`: quotes in a report's hand-written head and tail are not checked (R10/R10).
+10. `support.py`: direction warnings that are wrong, and one hidden behind the exit code (R12/R12; no small input yet).
+11. `scan.py` reports titles as not compared though it compared them (-/R13).
+12. `argmap.py` refuses `background` on a citation (-/R15).
+13. `workspaces.py` accepts a two-word quote that `stage_findings.py` refuses later (R17/-).
+14. `scan.py --online` took 11 minutes in both runs and 2 on main (R18/R16): the cause is a guess, so log the wait per service first.
+
+Smaller: code rules asked of papers they do not fit (R11/R11), old-style DOIs with angle brackets unread (R13/-), values offered
+in a named table called unlocated (R14/-), cited background read as overclaim (R15/-), a late result with a figure pointer missed
+(R16/-), a range of figure links read as a citation (-/R14), failed seats that give the retrospective no signal (R21/R19), no switch
+to keep `scan.py --online` to the references (R19/R17), and no eLife referee form or MDAR items (R20/R18).
+
+From the longevity run's misses (`docs/paper/benchmark/A8/misses.md`): check a grouping against a dependence the paper reports
+across its groups; look at screen hits in the direction not followed; run `comprehension.py scan` in a review too.

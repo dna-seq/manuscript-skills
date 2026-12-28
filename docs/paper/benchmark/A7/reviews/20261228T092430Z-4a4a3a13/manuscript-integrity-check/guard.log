@@ -1,0 +1,55 @@
+Installed 13 packages in 952ms
+# Do the title, Abstract and Conclusions claim more than the body?
+
+Two sentences of the summary claim more than the body or leave out a limit the body states. Each is quoted below with the body sentence it was compared with: bring the summary down to what the body shows, or give it the qualifier the body has.
+
+It compared 14 summary sentences with 233 body sentences (the Introduction and the back matter are neither). Two summary sentences have no close body sentence and are listed at the end. Nine summary sentences rest on no result: the body sentences close to them lie outside the Results or report no measurement or finding.
+
+## Claims stronger than the body
+
+- In the Abstract (line 5): Its certainty is a plain assertion, and no body sentence about the same thing states it.
+  - The summary: “In mice, efficient mitochondrial function-characterized by low reactive oxygen species (ROS) production-is critical for telomere elongation during early embryogenesis.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+- In the Significance Statement (line 9): Its certainty is proof, and no body sentence about the same thing states it.
+  - The summary: “Together, these findings **establish** a direct link between mitochondrial genetics, redox homeostasis, and telomere maintenance in human cells.”
+  - The body: no sentence about the same thing states it; the body sentences it shares words with say less.
+
+## Limits the body states that the summary leaves out
+
+- In the Abstract (line 5): It leaves out the scope the body states: “in vivo”.
+  - The summary: “This revealed an inverse correlation between donor blood TL and mitochondrial ROS levels measured in the resulting cybrids.”
+  - The body, in the Discussion (line 71): “…that mitochondrial subhaplogroup affects mitochondrial function and suggesting a potential role for mtDNA variation in shaping leukocyte TL ***in vivo***.”
+- In the Abstract (line 5): It leaves out the scope the body states: “in recipient cells”.
+  - The summary: “Notably, this effect was prevented by antioxidant treatment and supplementation with NAD⁺ precursors, supporting a critical role for CI in sustaining PARP1…”
+  - The body, in the Discussion (line 75): “…activity triggered significant telomere shortening **in recipient cells** during early cybrid formation -a loss that was prevented by co-treatment with an…”
+
+## Summary sentences that rest on no result
+
+Every body sentence close to these lies outside the Results, or restates, describes or interprets without reporting a measurement or a finding. Show the result each claims in the Results, or say it as a description or an aim rather than a finding.
+
+- In the title (line 1): “Human mitochondrial DNA variants influence telomere length: evidence from a transmitochondrial cybrid model”
+  - The closest body sentence, in the Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids (line 37): “Together, these findings demonstrate that mitochondrial DNA sequence variation exerts a strong influence on telomere length in 143B ρ^0^ recipient cells,…”
+- In the Abstract (line 5): “Since mitochondrial DNA (mtDNA) encodes several subunits of the electron transport chain, it may influence TL at birth by regulating mitochondrial function *in utero*.”
+  - The closest body sentence, in the Discussion (line 71): “Building on these findings -and previous evidence suggesting stronger maternal inheritance of TL in humans ([6],[7])-we hypothesized that the mitochondrial genome may influence human TL.”
+- In the Abstract (line 5): “To explore the relationship between mtDNA and TL, we used a transmitochondrial cybrid approach, introducing mitochondria from donor platelets with varying telomere lengths into mtDNA-depleted cells.”
+  - The closest body sentence, in the Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids (line 31): “To evaluate the impact of distinct mitochondrial genomes on TL in human cells, we used a transmitochondrial cybrid strategy in which mtDNA-depleted Rho^0^…”
+- In the Abstract (line 5): “Under the specific conditions of cybrid formation, which involve a metabolic shift from glycolysis to oxidative phosphorylation, mtDNA variants associated with…”
+  - The closest body sentence, in the Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells (line 47): “Altogether, we propose that the *in vitro* process of cybrid formation exacerbates the impact of low CI activity on telomeres during the acute oxidative stress…”
+- In the Abstract (line 5): “Notably, this effect was prevented by antioxidant treatment and supplementation with NAD⁺ precursors, supporting a critical role for CI in sustaining PARP1…”
+  - The closest body sentence, in the Discussion (line 75): “Supporting the essential role of CI in maintaining PARP1 activity *via* regulation of the NAD⁺/NADH balance, mitochondrial platelets with low CI activity…”
+- In the Abstract (line 5): “Collectively, these findings suggest that specific mtDNA variants may contribute to the maintenance of long telomeres in humans by enhancing mitochondrial…”
+  - The closest body sentence, in the Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres (line 65): “Collectively, these findings support the idea that multiple mitochondrial genome SNPs may contribute to the inheritance of telomere length.”
+- In the Significance Statement (line 9): “Using a transmitochondrial cybrid approach, we show that single-nucleotide variants in the mitochondrial genome of healthy donors directly affect mitochondrial…”
+  - The closest body sentence, in the Discussion (line 71): “To investigate this, we employed a transmitochondrial cybrid model using platelets from seven donors with known leukocyte TL and distinct mitochondrial subhaplogroups.”
+- In the Significance Statement (line 9): “Mitochondrial DNA variants associated with reduced complex I activity promote telomere shortening during an i*n vitro* metabolic shift toward oxidative…”
+  - The closest body sentence, in the Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells (line 43): “**Figure 3.** Telomere shortening in cybrids from donor with low complex I activity is counteracted by antioxidant and NAD^+^ precursor.”
+- In the Significance Statement (line 9): “Together, these findings establish a direct link between mitochondrial genetics, redox homeostasis, and telomere maintenance in human cells.” Strong words: establish.
+  - The closest body sentence, in the Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids (line 55): “Together, these findings support a role for mitochondrial ROS in human TL regulation *in vivo*.”
+
+## Summary sentences with no close body sentence
+
+No sentence of the body shares enough words with these to be compared. Check that the body states each, or that it is background.
+
+- In the Abstract (line 5): “Telomere shortening is a hallmark of aging, yet telomere length (TL) varies considerably among individuals and is strongly influenced by inheritance.”
+- In the Significance Statement (line 9): “Telomere length at birth influences aging trajectories and disease risk later in life, yet the mechanisms governing this trait remain incompletely understood.”
+

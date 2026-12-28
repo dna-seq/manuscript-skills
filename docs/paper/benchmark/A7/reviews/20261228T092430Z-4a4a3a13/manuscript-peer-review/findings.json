@@ -1,0 +1,486 @@
+{
+  "skill": "manuscript-peer-review",
+  "findings": [
+    {
+      "id": "PR-1",
+      "category": "Claims and evidence",
+      "section": "Significance Statement",
+      "quote": "single-nucleotide variants in the mitochondrial genome of healthy donors directly affect mitochondrial metabolism",
+      "summary": "Each transfer changes a whole mitochondrial background.",
+      "detail": "All three referees agree with the integrity check (IC-1). The shared 143B nucleus helps isolate donor differences, but sequencing the transferred genomes cannot separate one base from its linked variants. (EV-1, SK-1, FP-1)",
+      "action": "Choose the level at which to attribute the effect.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe telomere length differences among selected 143B cybrids carrying different donor mitochondria. Call individual alleles candidates throughout, including in the title.",
+        "For a single-base claim, compare otherwise matched mitochondrial backgrounds differing at the candidate site."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Each transfer changes a whole mitochondrial background."
+        }
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "Claims and evidence",
+      "section": "Results and Figure 4C",
+      "quote": "ROS levels in the cybrids inversely correlated with the age-adjusted TL",
+      "summary": "The donor correlation could depend on one pair.",
+      "detail": "All three referees question the stability of this comparison. Cyb3 stands out, the donors were selected by length and the reference sample of 491 is much larger than the paired sample (reporting check RP-2). (EV-4, SK-4, FP-3)",
+      "action": "First reconcile the seven and eight donor counts. Then choose how strongly to report the inverse association.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the pattern in the selected pairs and acknowledge that its stability is unknown.",
+        "For Figure 4C, show one pair per donor, the aggregation rule, coefficient, interval, test and comparisons examined. Give a rank correlation and omit each donor in turn, especially #3. State in the abstract if one pair determines the direction. Give the CI estimate with uncertainty too."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The donor correlation could depend on one pair."
+        }
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "Claims and evidence",
+      "section": "Figures 2A, 3A and 4B",
+      "quote": "in clone #1 from all cybrids",
+      "summary": "A single clone provides the functional measurement for each donor.",
+      "detail": "All three referees distinguish the multiple clones used for length measurements from the two biological repeats on clone #1. Repeat wells cannot establish whether donor rankings persist across clones (reporting check RP-1). (EV-6, SK-2, FP-2, SK-14)",
+      "action": "Choose between a comparison of the tested clones and a reproducible donor effect.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the EPR and respiration comparisons as exploratory observations in the assayed clones. Specify clone selection, matched passages, cultures, fusion and assay batches, and biological and technical repeats.",
+        "Compare independent clones at similar passages, including the other Figure 2A clones if available. Show EPR variation and use a donor summary for the TL comparison. Show the planned line contrasts and correct for multiple comparisons, nesting repeat wells within cultures."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A single clone provides the functional measurement for each donor."
+        }
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "Claims and evidence",
+      "section": "Figure 3D–E",
+      "quote": "were added at the time of the fusion and kept until clone isolation.",
+      "summary": "Colony selection could change the fraction of short clones.",
+      "detail": "All three referees and the integrity check (IC-3) distinguish preservation within cells from differential outgrowth. Clones from one treated fusion may share an exposure, and the 2.5 kb threshold describes a final length. (EV-11, EV-12, EV-13, SK-8, FP-7)",
+      "action": "Choose the endpoint that the donor #2 comparison can support.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Show each clone’s TL and plot the TRFs against starting and mock-subcloned cells, the basis and timing of the cutoff and sensitivity to nearby cutoffs. Describe fractions above 2.5 kb among recovered clones. Give the recipient cell number, selection medium and timing, colony yields, picking rules and doublings by arm.",
+        "For prevention, track matched lineages or measure before selection. Map clones to collections and independent fusion cultures, estimate differences with uncertainty at the allocation level and test another low-CI background such as donor #1 for generality."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Colony selection could change the fraction of short clones."
+        }
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "Claims and evidence",
+      "section": "Abstract and Figure 3C–F",
+      "quote": "a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance",
+      "summary": "The proposed repair mechanism lacks a direct test of its two mediators.",
+      "detail": "All three referees and the integrity check (IC-2) find indirect support. Salvage transcripts and PAR staining under inhibited degradation leave both nuclear NAD⁺ availability and PARP1 dependence open. (EV-10, SK-7, FP-9, FP-10)",
+      "action": "Decide whether the pathway is a proposed explanation or a central mechanistic claim.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Present CI, NAD⁺/NADH and PARP1 as a model for the Cyb2 treatment contrast. Distinguish the cited PARP phenotype from a requirement for PARP1 here. Report transcripts, responses to supplementation and telomere-associated PAR separately.",
+        "To establish mediation, show early NAD⁺ changes, correction by NR and availability for nuclear repair. Test whether specifically disrupting PARP1 removes protection at comparable outgrowth using a damage or loss endpoint independent of PAR staining."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The proposed repair mechanism lacks a direct test of its two mediators."
+        }
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "Claims and evidence",
+      "section": "Results and Figure 3A–B",
+      "quote": "a strong positive correlation between TL measured in the cybrids at the first passages and CI activity",
+      "summary": "Post-selection measurements cannot date the proposed oxidative insult.",
+      "detail": "All three referees distinguish the respiratory transition from the hypothesized ROS pulse. The measurements span early and later passages and cannot establish the sequence during fusion. (EV-9, SK-6, FP-8)",
+      "action": "Decide whether to retain a temporal mechanism.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Match early TL and respiratory measurements by clone and passage, separating later adaptation. Retitle the Results section to describe the early association. Call acute oxidative stress a hypothesis.",
+        "For causation, follow respiration, superoxide and subsequent telomere loss in the same preparations across fusion with handling-matched controls. Test a selective change in CI before loss in a common background."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Post-selection measurements cannot date the proposed oxidative insult."
+        }
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "Claims and evidence",
+      "section": "Figure 3A–B and Methods",
+      "quote": "Values were normalized to the activity of complex II (CII)",
+      "summary": "A ratio can change through its denominator.",
+      "detail": "All three referees point out that nuclear encoding does not fix CII flux across lines. Substrate-supported oxygen consumption alone cannot localize a defect to CI. (EV-8, SK-5, FP-6)",
+      "action": "Choose how to interpret the respiratory comparison.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe relative substrate-supported respiration and report the matched early TL association with CI/CII.",
+        "For localization, show protein-normalized rates before and after rotenone, with succinate and antimycin, by line and passage. Explain background subtraction, test the numerator against TL and support the attribution with independent CI activity evidence."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "A ratio can change through its denominator."
+        }
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "Claims and evidence",
+      "section": "Discussion and Figure 4E",
+      "quote": "may be key for a mtDNA-driven maternal inheritance of long telomeres.",
+      "summary": "The families cannot distinguish mitochondrial transmission from other sources of resemblance.",
+      "detail": "All three referees agree with the integrity check (IC-7). Donor #1’s children are near the median, #6 has no children and #7 offers a compatible example. Figure 4A reports no donor CI association. Neither the two unrelated men nor the cited family correlations test the proposed joint mechanism. (EV-17, SK-10, FP-11)",
+      "action": "Choose the inference to draw from the pedigrees.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe concordance and discordance in each family, then present combined low ROS and high CI as a hypothesis. Keep the donor correlations and unrelated carriers separate.",
+        "To test transmission, compare maternal and paternal resemblance across informative families, accounting for parental TL, ages, sex, ascertainment and nuclear relatedness. Test whether respiration modifies that relationship."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The families cannot distinguish mitochondrial transmission from other sources of resemblance."
+        }
+      ]
+    },
+    {
+      "id": "PR-9",
+      "category": "Claims and evidence",
+      "section": "Results and Figure 3D–E",
+      "quote": "Treatment with either NAC or NR alone showed intermediate phenotype",
+      "summary": "The clearest contrast involves both agents present from fusion.",
+      "detail": "Referees 1 and 2 distinguish the combination from either agent and prevention from reversal (integrity check IC-3). The legend lists NAA + NR, which needs reconciling with “NR alone”. (EV-14, SK-9)",
+      "action": "Give all arm counts and direct contrasts with uncertainty for NAC versus NAA and NAA + NR versus NAA. Identify any NR-only arm. Highlight 1/8 versus 5/5 short clones for NAC + NR versus NAA. Reserve reversal for recovery after documented loss. Distinguish this donor observation from the antioxidant and NAD interventions discussed in connection with [Winstanley](https://doi.org/10.1038/s41467-025-57794-7), [Sun](https://doi.org/10.15252/embj.2019103420) and [Stock](https://doi.org/10.1007/s11357-023-00752-2).",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The clearest contrast involves both agents present from fusion."
+        }
+      ]
+    },
+    {
+      "id": "PR-10",
+      "category": "Claims and evidence",
+      "section": "Results and Figure 4B–C",
+      "quote": "support a role for mitochondrial ROS in human TL regulation *in vivo*",
+      "summary": "Superoxide and length were measured in different cells.",
+      "detail": "Referee 1 and the integrity check (IC-6) distinguish recipient cells from donor lymphocytes. Selection, donor nuclear background, environmental exposures and assay batches leave other explanations open. (EV-5)",
+      "action": "Give relevant selected-donor characteristics and sampling or assay clusters. Limit inference to covariation of these measurements. Keep regulation in vivo and at birth hypothetical.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Superoxide and length were measured in different cells."
+        }
+      ]
+    },
+    {
+      "id": "PR-11",
+      "category": "Claims and evidence",
+      "section": "Methods and Figure 4B",
+      "quote": "PEG-SOD2 was used as a control",
+      "summary": "Probe loading could affect the EPR comparison.",
+      "detail": "Referees 1 and 3 acknowledge the background control. The supplied text leaves open the denominator and comparability of mitochondrial probe accumulation. (EV-21, FP-5)",
+      "action": "Supply the referenced protocol and show the time window, units, paired subtraction and normalization for sample input. Explain checks on loading, membrane potential and mitochondrial content or identify the endpoint as the PEG-SOD2-sensitive EPR signal.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Probe loading could affect the EPR comparison."
+        }
+      ]
+    },
+    {
+      "id": "PR-12",
+      "category": "Claims and evidence",
+      "section": "Results and Figure 4E–F",
+      "quote": "screen additional unrelated donors with varying TL",
+      "summary": "The carrier comparison depends on who entered each group.",
+      "detail": "All three referees question the sampling frame. Database frequencies and two men selected for long telomeres provide no comparable denominator for K1a or ATP6 A177T. (EV-16, SK-11, FP-12)",
+      "action": "Choose the scope of the association claim.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Report the men as carriers and the screen as exploratory. Separate TL from the longevity associations attributed to [Ivanova](https://doi.org/10.1159/000022041), [Ross](https://doi.org/10.1016/s0531-5565(01)00094-8) and [MitoAging](https://doi.org/10.1016/j.mito.2022.06.008). Give numbers typed and selection by source and stratum, and any overlap with discovery cases and the 49-person ND1 screen.",
+        "For enrichment, compare within similar ancestry and recruitment groups and report the remaining uncertainty."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The carrier comparison depends on who entered each group."
+        }
+      ]
+    },
+    {
+      "id": "PR-13",
+      "category": "Claims and evidence",
+      "section": "Figures 2 and 3C",
+      "quote": "n=47-63 nuclei. Mean ± SEM. Kruskal-Wallis test.",
+      "summary": "The statistical unit changes across the assays.",
+      "detail": "Referee 1 asks which cultures supplied nuclei and lysates, and how three expression replicates represent two low-CI and five other lines. A nonsignificant comparison cannot establish equivalent telomerase activity (reporting checks RP-1 and RP-4). (EV-7, EV-19, EV-22)",
+      "action": "Choose the evidence for differences among lines.",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "options": [
+        "Describe the images, nucleus distributions, ddTRAP and transcript patterns without claiming equivalence or excluding a relevant decrease.",
+        "Show culture, clone and lysate counts, nested measurements and preparation-level contrasts with intervals against both baselines. Account for multiple tests and report line values, sample sizes and degrees of freedom for NAMPT and NAPRT1."
+      ],
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The statistical unit changes across the assays."
+        }
+      ]
+    },
+    {
+      "id": "PR-14",
+      "category": "Claims and evidence",
+      "section": "Methods and Discussion",
+      "quote": "kept throughout the cloning process",
+      "summary": "Medium and depletion history also differ at baseline.",
+      "detail": "Referee 1 credits the repeated depletion and subcloning. The depleted cells also received pyruvate and uridine, relevant to the authors’ nucleotide hypothesis in 143B cells. (EV-18)",
+      "action": "Specify media and passage histories and any comparisons with equivalently supplemented mtDNA-positive cells. Otherwise acknowledge this alternative and emphasize comparisons among cybrids.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Medium and depletion history also differ at baseline."
+        }
+      ]
+    },
+    {
+      "id": "PR-15",
+      "category": "Claims and evidence",
+      "section": "Figure 4 and Methods",
+      "quote": "Complex IV activity in 143B cells and in the cybrids.",
+      "summary": "The complex IV comparison needs a background rate.",
+      "detail": "Referee 3 asks whether chemical oxygen consumption contributes to the TMPD signal attributed to Cyb3. (FP-14)",
+      "action": "Give the chemical or CIV-insensitive rate and corrected flux for Cyb3 and comparators, or describe the TMPD-supported OCR ratio and leave a CIV defect open.",
+      "severity": "info",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The complex IV comparison needs a background rate."
+        }
+      ]
+    },
+    {
+      "id": "PR-16",
+      "category": "Claims and evidence",
+      "section": "Abstract and Discussion",
+      "quote": "highlighting potential therapeutic opportunities for mitochondrial replacement strategies.",
+      "summary": "The clinical implication goes beyond the endpoints.",
+      "detail": "All three referees recognize the conditional language. No embryo or mitochondrial replacement outcome was measured. (EV-26, SK-13, FP-17)",
+      "action": "End the abstract with the cybrid phenotype and selected donor association. Discuss embryonic resetting as a future question and explain that the study cannot guide mitochondrial donor selection or predict clinical benefit.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The clinical implication goes beyond the endpoints."
+        }
+      ]
+    },
+    {
+      "id": "PR-17",
+      "category": "Claims and evidence",
+      "section": "Results and Figure 2",
+      "quote": "Visualisation of telomere fusions (white arrowheads) in Cyb1 cells at PD7.",
+      "summary": "Separate damage foci from chromosome fusions.",
+      "detail": "Referees 1 and 2 read the Results as extending both observations to Cyb2. The legend identifies the illustrated fusion in Cyb1. (EV-23, SK-15)",
+      "action": "Attribute illustrated fusions to Cyb1 at PD7 and report damage foci separately. Give affected metaphases and independent preparations per line if extending the structural finding to Cyb2.",
+      "severity": "info",
+      "stage": "writing",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Separate damage foci from chromosome fusions."
+        }
+      ]
+    },
+    {
+      "id": "PR-18",
+      "category": "Claims and evidence",
+      "section": "Figure 1C–D and Discussion",
+      "quote": "eight selected donors",
+      "summary": "The number of paired donors needs confirmation.",
+      "detail": "Referees 1 and 2 flag the same seven versus eight discrepancy as the integrity check (IC-4). Referee 3 also needs this information for the sensitivity analysis. (EV-2, SK-3)",
+      "action": "Confirm the selection rule within each range, map donors to Figures 1–4, and give reasons and timing for exclusions or failed fusions. Correct the legend if the issue was a count error.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The number of paired donors needs confirmation."
+        }
+      ]
+    },
+    {
+      "id": "PR-19",
+      "category": "Claims and evidence",
+      "section": "Figure 4A and C",
+      "quote": "adjusted to 50 yo",
+      "summary": "Readers need the age adjustment used for both comparisons.",
+      "detail": "Referees 1 and 3 echo the reporting check (RP-2). A reference curve leaves open how each donor’s length was expressed at age 50. (EV-3, FP-4)",
+      "action": "Give the exact formula, model or lookup values and reference data. Supply coded age inputs and paired measured and adjusted lengths. State whether centile and absolute-deviation methods change the result.",
+      "severity": "major",
+      "stage": "now",
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Readers need the age adjustment used for both comparisons."
+        }
+      ]
+    },
+    {
+      "id": "PR-20",
+      "category": "Claims and evidence",
+      "section": "Results and Figure 4F",
+      "quote": "suggesting a trend toward higher frequency",
+      "summary": "Six carriers give an imprecise estimate.",
+      "detail": "All three referees agree with the integrity check (IC-5). Pearson’s test gives about 0.358 across three groups and 0.153 for 3/13 versus 3/37. The latter comparison gives a two-sided Fisher probability of about 0.173. (EV-15, SK-12, FP-13)",
+      "action": "Specify the intended contrast and when the P90 split was chosen. For the pooled comparison, report the sample odds ratio of 3.4 and exact 95% interval of about 0.38–28.76. Leave enrichment and any ordered trend unresolved.",
+      "severity": "info",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Six carriers give an imprecise estimate."
+        }
+      ]
+    },
+    {
+      "id": "PR-21",
+      "category": "Claims and evidence",
+      "section": "Methods, ddTRAP and cell culture",
+      "quote": "200 mM TS primer",
+      "summary": "Confirm two concentrations from the preparation records.",
+      "detail": "Referees 1 and 3 flag the primer and “50 ρg/mL uridine” (integrity check IC-8). The depletion recipe separately gives 50 µg/ml. Either ambiguity affects replication. (EV-20, FP-15, EV-24, FP-16)",
+      "action": "Give TS stock and final extension concentrations, dilution or cleanup and final droplet PCR concentration. Verify maintenance and mock-subcloning uridine units, any difference from depletion and timing of withdrawal during selection.",
+      "severity": "info",
+      "stage": "now",
+      "owner": "manuscript-integrity-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Confirm two concentrations from the preparation records."
+        }
+      ]
+    },
+    {
+      "id": "PR-22",
+      "category": "Claims and evidence",
+      "section": "Figure 1D and Methods",
+      "quote": "an overall frequency of less than 10% in Mitomap database",
+      "summary": "Distinguish the display filter from candidate selection.",
+      "detail": "Referee 1 and the reporting check (RP-5) point out that a frequency filter leaves the variant calling rule open. (EV-25)",
+      "action": "Give the reference sequence version, database date, calling criteria and a coded donor-to-clone table marking sites verified. Explain the 10% threshold and any separate candidate rule.",
+      "severity": "info",
+      "stage": "writing",
+      "owner": "manuscript-reporting-check",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Distinguish the display filter from candidate selection."
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Images, individual measurements and supplementary methods",
+      "why": "Only the manuscript and legends were supplied.",
+      "leaves_open": "Plots, image quality, biological replication, the EPR protocol and sensitivity of associations remain unverified."
+    },
+    {
+      "check": "Live venue requirements and the full literature",
+      "why": "This blind review used the local catalogue, cited DOI records and the panel’s topic search.",
+      "leaves_open": "Current rules, priority and the uninspected parts of cited works remain open."
+    },
+    {
+      "check": "Independent model families and robustness to rewriting",
+      "why": "All fresh sessions used the same Codex model, and the optional rewritten comparison was outside this run.",
+      "leaves_open": "Shared assumptions or ambiguous wording may influence several readers."
+    }
+  ],
+  "changes": []
+}

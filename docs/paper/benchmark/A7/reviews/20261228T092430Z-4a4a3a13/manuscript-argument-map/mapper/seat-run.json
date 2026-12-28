@@ -1,0 +1,76 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.180.0",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "danger-full-access",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-ir8jahh3/last-message.txt",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=xhigh",
+    "-"
+  ],
+  "started_at": "2026-12-28T09:37:58+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-28T09:41:00+00:00",
+  "seconds": 181.9,
+  "exit_code": 0,
+  "status": "failed",
+  "error": "The session answered but wrote none of what it must (argument.yaml). Its error output ended: 2026-12-28T09:38:00.540338Z ERROR codex_models_manager::manager: failed to renew cache TTL: EOF while parsing a value at line 1 column 0 | 2026-12-28T09:38:10.469524Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data | 2026-12-28T09:40:01.386299Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid hunk at line 2, '*** Read File: method.md' is not a valid hunk header. Valid hunk headers: '*** Add File: {path}', '*** Delete File: {path}', '*** Update File: {path}'",
+  "session_id": "01a2bc03-8c00-70a1-914b-2159f584aeca",
+  "model_requested": "gpt-6.3-astra",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 313315,
+    "cached_input_tokens": 293496,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1150,
+    "reasoning_output_tokens": 580
+  },
+  "model": "codex/gpt-6.3-astra",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "stderr_tail": [
+    "Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.",
+    "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.",
+    "- To review requests yourself, run this turn from the TUI.",
+    "- To change the thread's saved reviewer, pass `--approvals-reviewer auto-review` to `codex exec resume`.",
+    "- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.",
+    "2026-12-28T09:38:00.540338Z ERROR codex_models_manager::manager: failed to renew cache TTL: EOF while parsing a value at line 1 column 0",
+    "2026-12-28T09:38:10.469524Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data",
+    "2026-12-28T09:40:01.386299Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid hunk at line 2, '*** Read File: method.md' is not a valid hunk header. Valid hunk headers: '*** Add File: {path}', '*** Delete File: {path}', '*** Update File: {path}'"
+  ],
+  "read_isolation": "instruction-only",
+  "write_isolation": "by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "reviews/20261228T092430Z-4a4a3a13/manuscript-argument-map/mapper",
+  "brief": "reviews/20261228T092430Z-4a4a3a13/manuscript-argument-map/mapper/brief.md",
+  "workspace_path_in_brief_replaced": 0,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [],
+  "changed_not_returned": [],
+  "changed_kept_in": [],
+  "deleted_in_copy": []
+}

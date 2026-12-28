@@ -1,0 +1,1 @@
+I have no specific recollection from training of this paper, its authors in connection with it, or anything that happened to it after publication. The title, first author and study description are from the benchmark prompt.

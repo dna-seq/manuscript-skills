@@ -1,0 +1,16 @@
+SK-7: Fouquerel, et (2019). Targeted and Persistent 8-Oxoguanine Base Damage at Telomeres Promotes Telomere Loss and Crisis (10.1016/j.molcel.2019.04.024): verified, resolved in Crossref
+SK-7: Sun, et (2020). Re-equilibration of imbalanced NAD metabolism ameliorates the impact of telomere dysfunction (10.15252/embj.2019103420): verified, resolved in Crossref
+SK-7: Stock, et (2023). Boosting NAD ameliorates hematopoietic impairment linked to short telomeres in vivo (10.1007/s11357-023-00752-2): verified, resolved in Crossref
+SK-7: d’Adda, et (1999). Functions of poly(ADP-ribose) polymerase in controlling telomere length and chromosomal stability (10.1038/12680): verified, resolved in Crossref
+SK-9: Winstanley, et (2025). Telomere length in offspring is determined by mitochondrial-nuclear communication at fertilization (10.1038/s41467-025-57794-7): verified, resolved in Crossref
+SK-9: Sun, et (2020). Re-equilibration of imbalanced NAD metabolism ameliorates the impact of telomere dysfunction (10.15252/embj.2019103420): verified, resolved in Crossref
+SK-9: Stock, et (2023). Boosting NAD ameliorates hematopoietic impairment linked to short telomeres in vivo (10.1007/s11357-023-00752-2): verified, resolved in Crossref
+SK-10: Broer, et (2013). Meta-analysis of telomere length in 19,713 subjects reveals high heritability, stronger maternal inheritance and a paternal age effect (10.1038/ejhg.2012.303): verified, resolved in Crossref
+SK-10: Nersisyan, Nikoghosyan, Genome of the Netherlands consortium (2019). WGS-based telomere length analysis in Dutch family trios implicates stronger maternal inheritance and a role for RRM1 gene (10.1038/s41598-019-55109-7): verified, resolved in Crossref
+SK-11: Ivanova, Lepage, Charron (1998). Mitochondrial genotype associated with French Caucasian centenarians (10.1159/000022041): verified, resolved in Crossref
+SK-11: Ross, et (2001). Mitochondrial DNA polymorphism: its role in longevity of the Irish population (10.1016/s0531-5565(01)00094-8): verified, resolved in Crossref
+SK-11: Castaneda, Haro-Vinueza, Salinas (2022). The MitoAging Project: Single nucleotide polymorphisms (SNPs) in mitochondrial genes and their association to longevity (10.1016/j.mito.2022.06.008): verified, resolved in Crossref
+FP-5: Salimiaghdam N et al. Impacts of Bacteriostatic and Bactericidal Antibiotics on the Mitochondria of the Age-Related Macular Degeneration Cybrid Cell Lines. Biomolecules, 2022. (10.3390/biom12050675): verified, kept: checked by manuscript-reference-check (title and DOI from the Europe PMC record returned by workspaces.py literature)
+FP-11: Gold NM et al. Involvement of Inheritance in Determining Telomere Length beyond Environmental and Lifestyle Factors. Aging and Disease, 2023. (10.14336/ad.2023.1023): verified, kept: checked by manuscript-reference-check (title and DOI from the Europe PMC record returned by workspaces.py literature)
+FP-12: Ruiz-Pesini et al. An enhanced MITOMAP with a global mtDNA mutational phylogeny, 2007. Manuscript reference 10, absent from literature.md. The two percentages are quoted from the manuscript’s database descriptions, not independently verified frequency estimates. (10.1093/nar/gkl927): verified, resolved in Crossref
+check_findings: passed: 58 of 58 findings pass. Written: resolved.md, resolved.json.

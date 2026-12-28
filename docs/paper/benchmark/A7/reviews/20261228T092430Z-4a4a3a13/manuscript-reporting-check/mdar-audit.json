@@ -1,0 +1,200 @@
+[
+  {
+    "guideline": "MDAR 2021",
+    "n": "newly-created-materials",
+    "topic": "Materials: Newly created materials",
+    "text": "A materials availability statement saying how new materials can be obtained and any access limits.",
+    "state": "unclear",
+    "section": "Additional files",
+    "quote": "Supporting text",
+    "stage": "journal",
+    "note": "Access to new lines and any limits may be in the supplement."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "antibodies",
+    "topic": "Materials: Antibodies",
+    "text": "For commercial antibodies, supplier, catalogue number and RRID if one exists.",
+    "state": "partial",
+    "section": "Immunofluorescence",
+    "quote": "rabbit anti-53BP1 (Novus Biologicals)",
+    "stage": "journal",
+    "note": "Catalogue identifiers are unresolved."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "dna-and-rna-sequences",
+    "topic": "Materials: DNA and RNA sequences",
+    "text": "Short new sequences such as primers and probes given in the paper or deposited publicly.",
+    "state": "partial",
+    "section": "Flow-FISH",
+    "quote": "FITC-OO-CCCTAACCCTAACCCTAA",
+    "stage": "journal",
+    "note": "Table S2 with the primers was unavailable."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "cell-materials",
+    "topic": "Materials: Cell materials",
+    "text": "Cell lines: species, strain, accession or supplier/catalogue/clone or RRID; primary cultures: species, strain, donor sex, modification.",
+    "state": "partial",
+    "section": "Cell culture",
+    "quote": "All cell lines were regularly checked for mycoplasma contamination.",
+    "stage": "now",
+    "note": "Give cell provenance, identity testing and stock history."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "experimental-animals",
+    "topic": "Materials: Experimental animals",
+    "text": "Lab animals: species, strain, sex, age, modification, source ID or RRID; field animals: species, sex, age if possible.",
+    "state": "not applicable",
+    "section": "",
+    "quote": "",
+    "stage": "–",
+    "note": "No animal experiment."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "plants-and-microbes",
+    "topic": "Materials: Plants and microbes",
+    "text": "Species and strain (plus ecotype or cultivar), accession if any, and source or collection location.",
+    "state": "not applicable",
+    "section": "",
+    "quote": "",
+    "stage": "–",
+    "note": "No plant or microbial experiment."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "human-research-participants",
+    "topic": "Materials: Human research participants",
+    "text": "Participant age, sex, gender or ethnicity when gathered and privacy permits, or a note that they were not gathered.",
+    "state": "partial",
+    "section": "Human study participants",
+    "quote": "261 females and 230 males",
+    "stage": "journal",
+    "note": "Describe the selected subsets too."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "study-protocol",
+    "topic": "Design: Study protocol",
+    "text": "DOI of a preregistered protocol; for clinical trials, the registration number or DOI.",
+    "state": "unclear",
+    "section": "Additional files",
+    "quote": "Supporting text",
+    "stage": "journal",
+    "note": "No registration stated in main text. This is not a clinical trial."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "laboratory-protocol",
+    "topic": "Design: Laboratory protocol",
+    "text": "DOI or citation for detailed step-by-step protocols when available.",
+    "state": "partial",
+    "section": "Cybrid formation",
+    "quote": "A detailed protocol is provided as Supplementary information.",
+    "stage": "now",
+    "note": "Confirm accessible fusion, EPR and metabolite protocols."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "experimental-study-design",
+    "topic": "Design: Experimental study design (statistics details)",
+    "text": "For in vivo work, whether and how sample size, randomisation, blinding and inclusion/exclusion were handled, or not done.",
+    "state": "not applicable",
+    "section": "",
+    "quote": "",
+    "stage": "–",
+    "note": "No in vivo intervention. Check allocation and scoring for cell work separately."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "sample-definition-and-in-laboratory-replication",
+    "topic": "Design: Sample definition and in-laboratory replication",
+    "text": "How often each experiment was repeated in the lab, and whether replicates are technical or biological.",
+    "state": "partial",
+    "section": "Figure 4B",
+    "quote": "2 biological replicates with 3 technical replicates",
+    "stage": "now",
+    "note": "Relate readings to cultures, fusions, clones and donors."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "ethics",
+    "topic": "Design: Ethics",
+    "text": "Approving authority and reference number for human or animal work; permits for field or specimen samples, or why none.",
+    "state": "partial",
+    "section": "Human study participants",
+    "quote": "Protocols were approved by the CHEF institutional Ethics committee",
+    "stage": "journal",
+    "note": "Give approval reference and clarify coverage of residual samples."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "dual-use-research-of-concern",
+    "topic": "Design: Dual Use Research of Concern (DURC)",
+    "text": "Where DURC rules apply, the approving authority and approval reference.",
+    "state": "not applicable",
+    "section": "",
+    "quote": "",
+    "stage": "–",
+    "note": "No relevant work described."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "attrition",
+    "topic": "Analysis: Attrition",
+    "text": "Whether exclusion criteria were preset; any omitted samples or data points, whether attrition or deliberate, and why.",
+    "state": "unclear",
+    "section": "Figure 3E",
+    "quote": "independent clones",
+    "stage": "now",
+    "note": "Account for losses from fusion to selection in each arm."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "statistics",
+    "topic": "Analysis: Statistics",
+    "text": "Statistical tests used and why they were chosen.",
+    "state": "partial",
+    "section": "Statistics",
+    "quote": "Normality of the data was always checked before statistical tests.",
+    "stage": "now",
+    "note": "State the correlation methods, actual units and rationale."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "data-availability",
+    "topic": "Analysis: Data availability",
+    "text": "A data availability statement; accession, DOI or URL and licence for new data, and identifiers or citations for reused data.",
+    "state": "partial",
+    "section": "Data availability",
+    "quote": "contains the numerical data used to generate the Flow-FISH curves",
+    "stage": "final",
+    "note": "Extend coverage to other panels and access terms."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "code-availability",
+    "topic": "Analysis: Code availability",
+    "text": "An availability statement for essential new or reused code; accession, DOI or URL, licence and access restrictions.",
+    "state": "unclear",
+    "section": "Statistics",
+    "quote": "PRISM 8 software",
+    "stage": "final",
+    "note": "Specify how to obtain any custom analysis files if used."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "adherence-to-community-standards",
+    "topic": "Reporting: Adherence to community standards",
+    "text": "Which community reporting guidelines were followed, and whether a filled-in checklist such as CONSORT or ARRIVE accompanies the paper.",
+    "state": "unclear",
+    "section": "Additional files",
+    "quote": "Supporting text",
+    "stage": "journal",
+    "note": "Checklist status unknown."
+  }
+]

@@ -1,0 +1,756 @@
+paper: paper.md
+nodes:
+  # Claims in the title, Abstract and conclusion
+  - {id: mitochondrial-variants-influence-telomere-length, kind: claim, section: Title, root: true, type: causal, strength: plain,
+     quote: "Human mitochondrial DNA variants influence telomere length: evidence from a transmitochondrial cybrid model",
+     text: "Variation in human mitochondrial DNA affects telomere length."}
+  - {id: mitochondrial-genome-may-shape-length-at-birth, kind: claim, section: Abstract, root: true, type: causal, strength: hedged,
+     quote: "Since mitochondrial DNA (mtDNA) encodes several subunits of the electron transport chain, it may influence TL at birth by regulating mitochondrial function *in utero*.",
+     text: "Mitochondrial genes may affect telomere length at birth through mitochondrial function before birth."}
+  - {id: donor-blood-length-inversely-tracks-cybrid-ros, kind: claim, section: Abstract, root: true, type: descriptive, strength: plain,
+     quote: "This revealed an inverse correlation between donor blood TL and mitochondrial ROS levels measured in the resulting cybrids.",
+     text: "Donors with longer blood cell telomeres tended to yield cybrids with less mitochondrial ROS."}
+  - {id: cybrid-formation-shifts-metabolism, kind: claim, section: Abstract, root: true, type: descriptive, strength: plain,
+     quote: "which involve a metabolic shift from glycolysis to oxidative phosphorylation",
+     text: "Metabolism shifts from glycolysis to oxidative phosphorylation as cybrids form."}
+  - {id: low-complex-one-variants-trigger-rapid-shortening, kind: claim, section: Abstract, root: true, type: causal, strength: plain,
+     quote: "mtDNA variants associated with reduced complex I (CI) activity induced rapid telomere shortening",
+     text: "Mitochondrial variants linked to low complex I activity rapidly shortened telomeres during cybrid formation."}
+  - {id: mitochondrial-metabolism-regulates-length, kind: claim, section: Abstract, root: true, type: causal, strength: hedged,
+     quote: "further implicating mitochondrial metabolism in TL regulation",
+     text: "The findings implicate mitochondrial metabolism in controlling telomere length."}
+  - {id: antioxidant-and-precursor-prevent-shortening, kind: claim, section: Abstract, root: true, type: causal, strength: plain,
+     quote: "Notably, this effect was prevented by antioxidant treatment and supplementation with NAD⁺ precursors",
+     text: "Antioxidant treatment and NAD⁺ precursor supplementation protected telomeres from rapid shortening."}
+  - {id: complex-one-sustains-parp-repair, kind: claim, section: Abstract, root: true, type: causal, strength: plain,
+     quote: "supporting a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance to preserve telomere integrity under acute oxidative stress.",
+     text: "Complex I maintains the NAD⁺/NADH balance needed for PARP1 to protect telomeres during acute oxidative stress."}
+  - {id: variants-may-preserve-long-human-telomeres, kind: claim, section: Abstract, root: true, type: causal, strength: hedged,
+     quote: "Collectively, these findings suggest that specific mtDNA variants may contribute to the maintenance of long telomeres in humans by enhancing mitochondrial fitness",
+     text: "Some mitochondrial variants may help people maintain long telomeres by improving mitochondrial function."}
+  - {id: mitochondrial-replacement-may-offer-therapeutic-opportunities, kind: claim, section: Abstract, root: true, type: descriptive, strength: hedged,
+     quote: "thereby highlighting potential therapeutic opportunities for mitochondrial replacement strategies.",
+     text: "The authors see possible therapeutic uses for mitochondrial replacement."}
+  - {id: some-genomes-may-support-elongation, kind: claim, section: Discussion, root: true, type: causal, strength: hedged,
+     quote: "certain mitochondrial genomes may support telomere elongation",
+     text: "Some mitochondrial genomes may help telomeres lengthen."}
+  - {id: elongation-matters-for-three-parent-ivf, kind: claim, section: Discussion, root: true, type: descriptive, strength: plain,
+     quote: "Altogether, our findings that certain mitochondrial genomes may support telomere elongation are relevant to three-parent *in vitro* fertilization",
+     text: "The possible effect of donor mitochondria on elongation matters for three-parent IVF."}
+  - {id: donor-eggs-prevent-disease-transmission, kind: citation, section: Discussion,
+     quote: "a technique that uses donor eggs to prevent the transmission of mitochondrial diseases from mother to child ([44]).",
+     text: "Three-parent IVF uses donor eggs to avoid passing on mitochondrial disease."}
+  - {id: roles-of-mitochondria-and-nucleotides-open, kind: caveat, section: Discussion,
+     quote: "Future work will be necessary to investigate how mitochondrial activity may be involved and whether the nucleotide metabolism that recently emerged as an important regulator of telomerase activity may play additional role.",
+     text: "The mitochondrial mechanism and any additional contribution from nucleotide metabolism remain open."}
+
+  # Inheritance and embryonic telomere regulation
+  - {id: shortening-marks-aging, kind: claim, section: Abstract, background: true, type: descriptive, strength: plain,
+     quote: "Telomere shortening is a hallmark of aging",
+     text: "Shortening of telomeres accompanies aging."}
+  - {id: telomeres-shorten-as-cells-divide, kind: citation, section: Introduction,
+     quote: "With cell divisions, telomeres of normal somatic cells progressively shorten, a process that likely contributes to cellular aging and the development of various age-related pathologies ([2],[3]).",
+     text: "Earlier work links telomere loss during cell division to cellular aging."}
+  - {id: human-length-varies-and-is-heritable, kind: claim, section: Abstract, background: true, type: descriptive, strength: plain,
+     quote: "telomere length (TL) varies considerably among individuals and is strongly influenced by inheritance.",
+     text: "Telomere length varies widely and has a substantial inherited component."}
+  - {id: nuclear-variants-track-length, kind: citation, section: Introduction,
+     quote: "the identification of nuclear genomic SNPs associated with TL ([5])",
+     text: "Nuclear genetic variants have been associated with telomere length."}
+  - {id: heritability-estimates, kind: citation, section: Introduction,
+     quote: "Heritability estimates for human TL reach 82% ([6]).",
+     text: "Estimates of human telomere length heritability reach 82%."}
+  - {id: early-length-persists, kind: citation, section: Introduction,
+     quote: "TL in the zygote appears to play a key role in determining TL later in life ([5])",
+     text: "Telomere length in the zygote predicts later length."}
+  - {id: embryonic-resetting-requires-telomerase, kind: citation, section: Introduction,
+     quote: "Telomere length resetting during embryogenesis is a telomerase-dependent process that occurs at the morula-to-blastocyst transition ([7]).",
+     text: "Telomerase resets telomere length as the morula becomes a blastocyst."}
+  - {id: maternal-inheritance-is-stronger, kind: citation, section: Results, about: [maternal inheritance, paternal inheritance],
+     quote: "previous evidence supporting a stronger maternal inheritance of TL in humans ([6],[11]), with similar trend observed in birds ([16])",
+     text: "Prior work found a stronger maternal contribution to telomere length in people and a similar trend in birds."}
+  - {id: mitochondrial-genome-inherited-maternally, kind: assumption, section: Introduction,
+     quote: "given that mtDNA is maternally inherited",
+     text: "Mothers transmit their mitochondrial genome to their children."}
+  - {id: coding-variants-change-respiration-and-ros, kind: assumption, section: Introduction,
+     quote: "lead to distinct ETC properties that impact mitochondrial metabolism and ROS production.",
+     text: "The authors expect mitochondrial coding variants to alter electron transport, metabolism and ROS output."}
+  - {id: mouse-elongation-needs-efficient-mitochondria, kind: claim, section: Abstract, background: true, type: causal, strength: plain,
+     quote: "In mice, efficient mitochondrial function-characterized by low reactive oxygen species (ROS) production-is critical for telomere elongation during early embryogenesis.",
+     text: "Low ROS and efficient mitochondria are important for telomere elongation in early mouse embryos."}
+  - {id: disrupting-mouse-zygote-mitochondria, kind: citation, section: Introduction,
+     quote: "Recent findings in mice show that experimentally disrupting mitochondrial function in zygotes significantly impairs telomere elongation between the 8-cell and blastocyst stages, ultimately leading to shorter telomeres in the offspring ([8]).",
+     text: "Mitochondrial disruption in mouse zygotes reduced embryonic elongation and offspring telomere length."}
+  - {id: aged-or-obese-mouse-mothers, kind: citation, section: Introduction,
+     quote: "Similar outcomes have been observed in offspring from reproductively aged or obese female mice -two conditions known to compromise oocyte mitochondrial integrity ([8]).",
+     text: "Offspring of old or obese female mice showed similar deficits."}
+  - {id: mouse-antioxidant-rescue, kind: citation, section: Discussion,
+     quote: "a defect that was largely reversed by antioxidant treatment, highlighting the harmful effect of ROS on TL regulation in the embryo ([8]).",
+     text: "Antioxidants largely restored telomere elongation in the mouse study."}
+  - {id: mitochondrial-disease-and-short-telomeres-at-birth, kind: citation, section: Introduction, about: [MELAS, LHON],
+     quote: "These individuals exhibit significantly shorter leukocyte telomeres at birth, likely reflecting impaired TL establishment during early development ([9]).",
+     text: "People with MELAS or LHON had shorter leukocyte telomeres at birth."}
+  - {id: prenatal-stress-and-offspring-length, kind: citation, section: Discussion,
+     quote: "In humans, prenatal exposure to psychological stress has also been linked to shorter leukocyte TL in offspring ([27]).",
+     text: "Human prenatal stress exposure was associated with shorter telomeres in offspring."}
+  - {id: psychological-stress-and-oxidation, kind: citation, section: Discussion,
+     quote: "the established connection between psychological and oxidative stress ([28],[29])",
+     text: "Prior studies connect psychological stress to oxidative stress."}
+  - {id: mitochondrial-function-may-shape-human-embryonic-length, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "these findings point to a similar influence of mitochondrial function on TL regulation during human embryogenesis.",
+     text: "Mitochondrial function may affect telomere regulation in human embryos as it does in mice."}
+  - {id: natural-variation-understudied, kind: claim, background: true, section: Introduction, type: descriptive, strength: plain,
+     quote: "the impact of naturally occurring mitochondrial genome SNPs on TL remains largely unexplored.",
+     text: "Little was known about the effects of naturally occurring mitochondrial variants on telomere length."}
+
+  # Flow-FISH reference curves and the selected donors
+  - {id: belgian-reference-cohort, kind: claim, section: Results, type: descriptive, strength: plain,
+     quantity: {name: reference cohort size, value: "491", unit: donors, parts: [female reference donors, male reference donors]},
+     quote: "a cohort of 491 healthy donors aged 7 days to 99 years old.",
+     text: "The reference measurements cover 491 healthy donors from infancy to old age."}
+  - {id: female-donors-in-reference-cohort, kind: evidence, section: Materials and Methods, design: observation, system: Belgian reference cohort, about: [female donors], shown_in: "261 females",
+     quantity: {name: female reference donors, value: "261", unit: donors},
+     quote: "Cohort characteristics are as follows: 261 females",
+     text: "The cohort included 261 female donors."}
+  - {id: male-donors-in-reference-cohort, kind: evidence, section: Materials and Methods, design: observation, system: Belgian reference cohort, about: [male donors], shown_in: "230 males",
+     quantity: {name: male reference donors, value: "230", unit: donors},
+     quote: "and 230 males, median age of 26.3 y",
+     text: "The cohort included 230 male donors."}
+  - {id: lymphocyte-and-granulocyte-centiles, kind: evidence, section: Results, design: observation, system: Belgian reference cohort, spans: "491 healthy donors", about: [Belgian reference curves, Belgian lymphocytes, Belgian granulocytes], shown_in: "Figure 1A-B, Figure S1A and Table S1",
+     quantity: {name: reference cohort size, value: "491", unit: donors, parts: [female reference donors, male reference donors]},
+     quote: "The age-related reference interval and centiles were calculated after telomere length measurement by Flow-FISH in lymphocytes obtained from 491 healthy donors.",
+     text: "Figure 1 gives age-specific telomere length curves for lymphocytes and, in panel B, granulocytes."}
+  - {id: prior-reference-curves, kind: citation, section: Results, about: [previous reference curves],
+     quote: "those obtained previously ([13],[14]) ([Fig S1A](#supp1))",
+     text: "Two earlier studies supplied reference curves for comparison."}
+  - {id: reference-curves-agree, kind: claim, section: Results, type: comparative, strength: plain, compares: [Belgian reference curves, previous reference curves],
+     quote: "Percentile curves for TL in lymphocytes ([Fig 1A](#fig1)) and granulocytes ([Fig 1B](#fig1)) were comparable to those obtained previously ([13],[14]) ([Fig S1A](#supp1))",
+     text: "The Belgian telomere length curves resembled earlier reference curves."}
+  - {id: wide-variation-within-age, kind: claim, section: Results, type: descriptive, strength: plain,
+     quote: "showed large heterogeneity among individuals of similar age.",
+     text: "People of similar ages varied widely in leukocyte telomere length."}
+  - {id: obesity-as-possible-influence, kind: caveat, section: Results,
+     quote: "Although still controversial, obesity may negatively impact TL ([5],[15]).",
+     text: "Earlier studies raised the disputed possibility that obesity shortens telomeres."}
+  - {id: bmi-at-opposite-length-extremes, kind: evidence, section: Results, design: observation, system: Belgian reference cohort, about: [below fifth percentile, above ninetieth percentile], shown_in: Figure S1B,
+     quote: "In our cohort, average BMI was not statistically different between donors with telomeres below the 5^th^ or above the 90^th^ percentile ([Fig S1B](#supp1)).",
+     text: "Mean BMI did not differ significantly between the two telomere length extremes."}
+  - {id: selected-donors-have-distinct-lineages, kind: claim, section: Results, type: descriptive, strength: plain,
+     quote: "the seven donors belonged to distinct mitochondrial subhaplogroups ([Fig 1D](#fig1)).",
+     quantity: {name: selected donors, value: "seven", unit: donors},
+     text: "The authors report seven selected donors with distinct mitochondrial lineages."}
+  - {id: selected-blood-cell-lengths, kind: evidence, section: Results, design: observation, system: selected Belgian donors, spans: "eight selected donors", about: [long telomeres, average telomeres, short telomeres], shown_in: Figure 1C,
+     quantity: {name: selected donors, value: "eight", unit: donors},
+     quote: "TL in lymphocytes (left) or granulocytes (right) of eight selected donors.",
+     text: "The Figure 1C caption describes blood cell measurements for eight selected donors."}
+  - {id: selected-mitochondrial-lineages, kind: evidence, section: Results, design: observation, system: selected Belgian donors, spans: "eight selected donors", about: [donor subhaplogroups], shown_in: Figure 1D,
+     quantity: {name: selected donors, value: "eight", unit: donors},
+     quote: "Mitochondrial subhaplogroups of the eight selected donors",
+     text: "The Figure 1D caption describes mitochondrial lineages for eight donors."}
+  - {id: european-origin-of-donors, kind: caveat, section: Results,
+     quote: "All were of European origin, thus excluding a possible bias linked to African ethnic groups ([5])",
+     text: "The authors restricted the comparison to donors of European origin to avoid ancestry differences."}
+  - {id: platelet-donor-panel, kind: evidence, section: Discussion, design: observation, system: platelet donors, spans: "seven donors", about: [leukocyte telomere length, mitochondrial subhaplogroups], shown_in: "Figure 1C-D",
+     quantity: {name: selected donors, value: "seven", unit: donors},
+     quote: "platelets from seven donors with known leukocyte TL and distinct mitochondrial subhaplogroups.",
+     text: "The Discussion describes seven platelet donors with measured leukocyte telomeres and distinct lineages."}
+
+  # Depletion and transfer of mitochondria
+  - {id: donor-mitochondria-without-other-genes, kind: assumption, section: Results,
+     quote: "transmitochondrial cybrids receive the donors’ mitochondria but no other genetic information",
+     text: "The authors attribute the donor genetic contribution solely to mitochondria."}
+  - {id: platelet-transfer-restores-donor-mitochondria, kind: citation, section: Results,
+     quote: "thereby restoring functional mitochondria carrying donor-specific mtDNA variants ([19]).",
+     text: "Earlier work supports repopulating depleted cells with mitochondria bearing the donor genome."}
+  - {id: cybrids-isolate-mitochondrial-effects-on-ros, kind: claim, section: Results, type: descriptive, strength: plain,
+     quote: "this cellular model allows to specifically assess the impact of the mitochondrial genome on ROS production.",
+     text: "Cybrids let the authors isolate the mitochondrial genome's contribution to ROS production."}
+  - {id: depleted-cells-have-shorter-telomeres, kind: claim, section: Results, type: comparative, strength: plain, compares: [143B ρ^0^ cells, parental 143B cells],
+     quote: "telomeres in 143B ρ^0^ cells were shorter than in parental 143B cells",
+     text: "Mitochondrial DNA depletion left 143B cells with shorter telomeres than their parental cells."}
+  - {id: parental-and-depleted-telomere-blots, kind: evidence, section: Results, design: intervention, system: [parental 143B, 143B ρ^0^], about: [parental 143B cells, 143B ρ^0^ cells], shown_in: Figure 2A,
+     quote: "Southern blot analysis revealed that telomeres in 143B ρ^0^ cells were shorter than in parental 143B cells ([Fig 2A](#fig2)).",
+     text: "Southern blots showed shorter telomeres in the depleted line."}
+  - {id: possible-clonal-artifacts, kind: caveat, section: Results,
+     quote: "To rule out clonal artifacts",
+     text: "The authors considered whether the shortening was peculiar to a clone."}
+  - {id: independent-depletion-reproduces-shortening, kind: evidence, section: Results, design: intervention, system: 143B ρ^0^ clones, spans: "multiple ρ^0^ clones", about: [143B ρ^0^ cells, parental 143B cells], shown_in: Figure S3A,
+     quote: "mtDNA depletion was independently repeated, and multiple ρ^0^ clones were isolated, all of which exhibited a consistent reduction in TL ([Fig S3A](#supp1)).",
+     text: "Multiple clones from an independent depletion all had shorter telomeres."}
+  - {id: depletion-lowers-activity-without-transcript-loss, kind: claim, section: Discussion, type: descriptive, strength: plain,
+     quote: "This telomere shortening was associated with decreased telomerase activity, as measured by ddTRAP, but not with reduced expression of the telomerase subunits h*TERT* or h*TR*.",
+     text: "Shortening after depletion coincided with lower telomerase activity despite preserved subunit expression."}
+  - {id: telomerase-activity-in-depleted-extracts, kind: evidence, section: Results, design: intervention, system: [143B, 143B ρ^0^], about: [parental 143B cells, 143B ρ^0^ cells], shown_in: Figure S3C,
+     quote: "correlated with a reduction in telomerase activity measured *in vitro* using cell extracts ([Fig S3C](#supp1)).",
+     text: "Extracts from depleted cells showed reduced telomerase activity."}
+  - {id: depleted-cell-transcripts-preserved, kind: evidence, section: Results, design: intervention, system: [143B, 143B ρ^0^], about: [parental 143B cells, 143B ρ^0^ cells], shown_in: Figure S3B,
+     quote: "This telomere shortening was not associated with decreased expression of the telomerase subunits h*TR* or h*TERT* ([Fig S3B](#supp1))",
+     text: "The authors found no corresponding decrease in either telomerase transcript."}
+  - {id: mitochondrial-function-supports-telomerase, kind: claim, section: Results, type: causal, strength: hedged,
+     quote: "In line with a role for mitochondrial function in supporting telomerase activity",
+     text: "Mitochondria may help sustain telomerase activity."}
+  - {id: two-donors-restore-length-and-telomerase, kind: evidence, section: Results, design: intervention, system: [143B ρ^0^, Cyb6, Cyb7, parental 143B], about: [Cyb6, Cyb7, 143B ρ^0^ cells, parental 143B cells], shown_in: "Figure 2A-B and Figure S3D",
+     quote: "fusion of 143B ρ^0^ cells with platelets from donors #6 and #7 (Cyb6 and 7) restored telomerase activity and rescued TL in ρ^0^ cells to levels comparable to those of parental 143B cells",
+     text: "Platelets from donors 6 and 7 restored telomerase activity and telomere length to near parental levels."}
+  - {id: fewer-short-telomeres-after-rescue, kind: evidence, section: Results, design: intervention, system: [Cyb6, Cyb7], about: [Cyb6, Cyb7], shown_in: Figure S3E,
+     quote: "Telomere elongation in these cybrids was accompanied by a reduced frequency of short telomeres, as assessed by TeSLA ([Fig S3E](#supp1)).",
+     text: "TeSLA also found fewer short telomeres in Cyb6 and Cyb7."}
+  - {id: five-cybrids-lack-restoration, kind: caveat, section: Results,
+     quote: "Unexpectedly, TL was not restored in Cyb1-5 cybrids.",
+     text: "Five donor genomes failed to restore telomere length."}
+  - {id: two-donors-induce-further-loss, kind: evidence, section: Results, design: intervention, system: [143B ρ^0^, Cyb1, Cyb2], about: [Cyb1, Cyb2, 143B ρ^0^ cells], shown_in: "Figure 2A and Figure S3D",
+     quote: "fusion with platelets from donors #1 and #2 induced a marked and reproducible telomere shortening in ρ^0^ recipient cells",
+     text: "Platelets from donors 1 and 2 repeatedly shortened recipient telomeres further."}
+  - {id: post-fusion-telomerase-preserved, kind: evidence, section: Results, design: intervention, system: [Cyb1, Cyb2, 143B ρ^0^], about: [Cyb1, Cyb2, 143B ρ^0^ cells], shown_in: "Figure 2B-C",
+     quote: "This effect was not associated with reduced telomerase activity or decreased h*TR* or h*TERT* transcript levels",
+     text: "Neither lower telomerase activity nor a drop in its transcripts accompanied the loss after fusion."}
+  - {id: post-fusion-damage-and-fusions, kind: evidence, section: Results, design: intervention, system: [143B ρ^0^, 143B cybrids], about: [Cyb1, Cyb2, Cyb6, 143B ρ^0^ cells], shown_in: "Figure 2D-E",
+     quote: "pronounced telomeric damage and telomere fusions following fusion ([Fig 2B-E](#fig2)).",
+     text: "Telomere damage foci and chromosome end fusions accompanied post-transfer shortening."}
+  - {id: donor-genomes-produce-divergent-lengths, kind: claim, section: Results, type: causal, strength: strong,
+     quote: "Together, these findings demonstrate that mitochondrial DNA sequence variation exerts a strong influence on telomere length in 143B ρ^0^ recipient cells, ranging from telomere elongation to severe shortening.",
+     text: "The authors conclude that the mitochondrial genome transferred to 143B recipients can drive elongation or severe loss."}
+  - {id: impaired-pyrimidine-salvage, kind: assumption, section: Discussion,
+     quote: "143B osteosarcoma cells are deficient in thymidine kinase 1 and therefore lack an effective pyrimidine salvage pathway.",
+     text: "The authors take deficient thymidine salvage in 143B cells as a premise."}
+  - {id: depleted-cells-also-lose-thymidine-synthesis, kind: assumption, section: Discussion,
+     quote: "In the absence of oxidative phosphorylation, the *de novo* thymidine synthesis pathway is also compromised, rendering 143B ρ^0^ cells dependent on uridine supplementation for survival.",
+     text: "The proposed explanation also assumes that loss of respiration impairs new thymidine synthesis."}
+  - {id: nucleotide-regulation-of-telomerase, kind: citation, section: Discussion,
+     quote: "the emerging role of thymidine nucleotide metabolism in the regulation of human telomere length, potentially through an allosteric effect of dTTP on telomerase activity ([41]–[43]).",
+     text: "Prior work implicates thymidine nucleotides and possible regulation of telomerase by dTTP."}
+  - {id: thymidine-metabolism-may-explain-depletion-effect, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "we propose that the shorter telomeres observed in 143B ρ^0^ cells may be linked to the emerging role of thymidine nucleotide metabolism in the regulation of human telomere length",
+     text: "Impaired thymidine metabolism could account for shortening after mitochondrial depletion."}
+  - {id: thymidine-mechanism-unresolved, kind: caveat, section: Discussion,
+     quote: "Although this hypothesis requires further investigation",
+     text: "The thymidine explanation remains tentative."}
+
+  # Complex I, oxidative stress and rescue during cybrid formation
+  - {id: respiratory-transition-after-replenishment, kind: evidence, section: Results, design: intervention, system: 143B ρ^0^ recipients and cybrids, about: [glycolysis, OXPHOS], shown_in: "Figure S4A-B",
+     quote: "When mitochondria are replenished in ρ^0^ cells during the formation of transmitochondrial cybrids, a shift from glycolysis to OXPHOS occurs ([Fig S4A-B](#supp1))",
+     text: "Replenishing mitochondria shifted the cells toward oxidative phosphorylation."}
+  - {id: ros-rise-during-transition, kind: assumption, section: Discussion,
+     quote: "During the generation of transmitochondrial cybrids, cells undergo a metabolic shift from glycolysis to OXPHOS, accompanied by increased ROS production.",
+     text: "The proposed mechanism assumes an increase in ROS during the metabolic transition."}
+  - {id: early-vulnerability-to-stress, kind: assumption, section: Discussion,
+     quote: "Before cells adapt to this shift, oxidative stress can be particularly damaging.",
+     text: "The authors assume that cells are especially vulnerable before they adapt."}
+  - {id: complex-one-activity-low-in-two-cybrids, kind: claim, section: Results, type: comparative, strength: plain, compares: [Cyb1, Cyb2, Cyb3 to 7],
+     quote: "we found significantly lower CI activity in Cyb1 and Cyb2 cybrids",
+     text: "Cyb1 and Cyb2 had lower complex I activity than Cyb3 through Cyb7."}
+  - {id: complex-one-activity-assay, kind: evidence, section: Results, design: intervention, system: [143B, 143B cybrids], spans: "clone #1 from all", about: [143B, Cyb1, Cyb2, Cyb3 to 7], shown_in: Figure 3A,
+     quote: "significantly lower CI activity in Cyb1 and Cyb2 cybrids ([Fig 3A](#fig3))",
+     text: "Complex I activity normalized to complex II was low in cybrids from donors 1 and 2."}
+  - {id: nad-salvage-genes-upregulated, kind: evidence, section: Results, design: observation, system: 143B cybrids, spans: "low (Cyb1 to 2) or normal (Cyb3 to 7) CI activity", about: [Cyb1, Cyb2, Cyb3 to 7], shown_in: Figure 3C,
+     quote: "a significant up-regulation of the NAD^+^ salvage pathway genes *NAMPT* and *NAPRT1*, likely reflecting a compensatory mechanism ([Fig 3C](#fig3)).",
+     text: "Cyb1 and Cyb2 expressed more of two NAD⁺ salvage genes, which the authors interpret as possible compensation."}
+  - {id: early-length-tracks-complex-one, kind: evidence, section: Results, design: observation, system: 143B cybrids, spans: "seven donors", about: [early cybrid telomere length, CI activity], shown_in: Figure 3B,
+     quote: "a strong positive correlation between TL measured in the cybrids at the first passages and CI activity ([Fig 3B](#fig3)).",
+     text: "Cybrids with higher complex I activity had longer telomeres at early passages."}
+  - {id: low-complex-one-shortens-recipient-telomeres, kind: claim, section: Results, type: causal, strength: plain,
+     quote: "Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+     text: "The authors attribute telomere loss in recipients to low complex I activity."}
+  - {id: stress-amplifies-low-complex-one-effect, kind: claim, section: Results, type: causal, strength: hedged,
+     quote: "Altogether, we propose that the *in vitro* process of cybrid formation exacerbates the impact of low CI activity on telomeres during the acute oxidative stress linked to a metabolic shift from glycolysis to OXPHOS.",
+     text: "Acute oxidative stress during the switch to respiration may amplify the effect of low complex I activity."}
+  - {id: early-cybrid-conditions, kind: caveat, section: Abstract,
+     quote: "Under the specific conditions of cybrid formation",
+     text: "The rapid shortening result is specific to the metabolic transition during cybrid formation."}
+  - {id: control-clones-all-shorten, kind: evidence, section: Results, design: intervention, system: Cyb2, spans: "all clones (5/5)", about: [NAA control], shown_in: "Figure 3D-E",
+     quantity: {name: NAA control clone count, value: "5", unit: clones},
+     quote: "telomeres were shortened in all clones (5/5) selected from cybrids obtained in the presence of N-acetyl-L-alanine (NAA) used as control",
+     text: "All five control clones showed shortening."}
+  - {id: one-combination-clone-shortens, kind: evidence, section: Results, design: intervention, system: Cyb2, spans: "eight selected cybrids", about: [NAC and NR], shown_in: "Figure 3D-E",
+     quantity: {name: NAC and NR clone count, value: "eight", unit: clones},
+     quote: "only one out of the eight selected cybrids obtained in the presence of both NAC and NR showed telomere shortening ([Fig 3D-E](#fig3)).",
+     text: "One of eight clones exposed to both agents still showed shortening."}
+  - {id: either-agent-reverses-shortening, kind: claim, section: Significance Statement, type: causal, strength: plain,
+     quote: "an effect that is reversed by antioxidant treatment or NAD⁺ precursor supplementation.",
+     text: "The Significance Statement says either treatment reverses the shortening."}
+  - {id: single-agents-intermediate, kind: caveat, section: Results,
+     quote: "Treatment with either NAC or NR alone showed intermediate phenotype ([Fig 3D-E](#fig3)).",
+     text: "Each agent alone gave an intermediate result."}
+  - {id: rescue-tested-in-donor-two, kind: caveat, section: Results,
+     quote: "we repeated the fusion of donor #2’s platelets to 143B ρ^0^ cells in the presence of N-acetyl-L-cysteine (NAC) antioxidant and/or nicotinamide riboside (NR), a precursor of NAD^+^.",
+     text: "The rescue experiment used platelets from donor 2."}
+  - {id: known-complex-one-nad-and-parp-dependence, kind: citation, section: Results,
+     quote: "Complex I (CI) plays a crucial role in regulating the NAD^+^/NADH balance and this is crucial for the activity of NAD^+^-dependent poly (ADP-ribose) polymerase 1) (PARP1) repair enzyme, an enzyme required for the repair of telomeres undergoing oxidative stress in cultured cells ([20]–[22]).",
+     text: "Prior work connects complex I to NAD⁺ balance and NAD⁺-dependent PARP1 to repair of oxidatively damaged telomeres."}
+  - {id: oxidized-repeats-recruit-parp, kind: citation, section: Discussion,
+     quote: "the *TTAGGG* repeats of telomeres are exquisitely sensitive to 8-oxo-guanine formation, a lesion recognized by the base excision repair pathway that, after removal of the oxidized base, generates single-strand breaks eventually recruiting NAD+-dependent PARP1 repair enzyme ([21],[35]).",
+     text: "Repair of oxidized guanines in telomeres generates strand breaks that recruit PARP1."}
+  - {id: unrepaired-breaks-cause-loss-and-fusion, kind: citation, section: Discussion,
+     quote: "If left unrepaired in replicating cancer cells, these breaks can convert into double-strand breaks, resulting in distal telomere loss and chromosomal fusions ([22]).",
+     text: "In dividing cancer cells, unrepaired breaks can yield telomere loss and fusions."}
+  - {id: telomeric-parylation-detected, kind: evidence, section: Results, design: observation, system: Cyb2, about: [Cyb2 with shortening, Cyb2 without shortening], shown_in: Figure 3F,
+     quote: "The detection of telomeric parylation signals",
+     text: "The authors detected PARylation at telomeres in their comparison of Cyb2 clones with and without shortening."}
+  - {id: parp-may-repair-damage-during-fusion, kind: claim, section: Results, type: causal, strength: hedged,
+     quote: "further supported a role for NAD^+^-dependent PARP1 activity in repairing oxidative damage at shortened telomeres during the process of cybrid formation ([Fig 3F](#fig3)).",
+     text: "NAD⁺-dependent PARP1 may repair oxidative damage to telomeres during cybrid formation."}
+  - {id: nad-supplementation-in-other-systems, kind: citation, section: Discussion, about: [dyskeratosis congenita patient cells, Tert⁻/⁻ mice],
+     quote: "NAD⁺ supplementation can alleviate telomere dysfunction in cells from dyskeratosis congenita patients ([37]) and improve hematopoietic function and telomere integrity in Tert⁻/⁻ mice ([38]).",
+     text: "Other studies reported benefits of NAD⁺ supplementation in patient cells and telomerase-deficient mice."}
+  - {id: parp-deficient-mouse-instability, kind: citation, section: Discussion, about: [mice lacking PARP],
+     quote: "mice lacking PARP display telomere shortening and chromosomal instability ([39]).",
+     text: "Mice deficient in PARP showed telomere loss and unstable chromosomes."}
+  - {id: pathogenic-complex-one-may-impair-resetting, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "when extremely pathogenic and associated with high oxidative stress levels, such as in MELAS or LHON patients ([40]), mutations in CI may impair telomere length resetting *in utero*.",
+     text: "Severe complex I mutations accompanied by high oxidative stress might impair prenatal telomere resetting."}
+  - {id: high-stress-in-mitochondrial-disease, kind: citation, section: Discussion, about: [MELAS, LHON],
+     quote: "associated with high oxidative stress levels, such as in MELAS or LHON patients ([40])",
+     text: "The authors cite high oxidative stress in mitochondrial disease."}
+
+  # Donor blood measurements and cybrid ROS
+  - {id: donor-length-unrelated-to-complex-one, kind: caveat, section: Results,
+     quote: "However, analysis of age-adjusted lymphocyte TL *versus* CI activity revealed no association between these parameters ([Fig 4A](#fig4)).",
+     text: "Donor lymphocyte length showed no association with cybrid complex I activity after age adjustment."}
+  - {id: low-activity-donors-lack-short-telomeres, kind: caveat, section: Discussion,
+     quote: "the observed telomere loss may be exacerbated by the *in vitro* oxidative stress conditions -since donors with low CI activity did not show short leukocyte telomeres",
+     text: "The low-activity donors lacked short leukocyte telomeres, suggesting the culture conditions amplified the loss."}
+  - {id: superoxide-in-donor-cybrids, kind: evidence, section: Results, design: intervention, system: 143B cybrids, spans: "clones #1 of all cybrids", about: [Cyb1 to 7], shown_in: Figure 4B,
+     quote: "Differences in ROS levels across the cybrids",
+     text: "Mitochondrial superoxide measurements varied across the first clones from different donors."}
+  - {id: metabolic-ratios-similar, kind: evidence, section: Results, design: observation, system: 143B cybrids, spans: "seven donors", about: [Cyb1 to 7, lactate/glucose, ATP/ADP], shown_in: "Figure S5A-B",
+     quote: "the cybrids that were characterized by similar lactate/glucose and ATP/ADP ratios ([Fig S5A-B](#supp1)).",
+     text: "The cybrids had similar lactate-to-glucose and ATP-to-ADP ratios."}
+  - {id: fuel-use-does-not-explain-ros-differences, kind: claim, section: Results, type: descriptive, strength: plain,
+     quote: "Differences in ROS levels across the cybrids were not linked to distinct changes in oxidative *vs* glycolytic metabolism",
+     text: "Differences in the balance between respiration and glycolysis did not account for ROS differences."}
+  - {id: age-adjusted-lymphocyte-length-and-superoxide, kind: evidence, section: Results, design: observation, system: [platelet donors, matched 143B cybrids], spans: "seven donors", about: [age-adjusted lymphocyte TL, cybrid mitochondrial superoxide], shown_in: Figure 4C,
+     quote: "ROS levels in the cybrids inversely correlated with the age-adjusted TL measured by Flow-FISH in the corresponding donors’ lymphocytes ([Fig 4C](#fig4)).",
+     text: "Higher cybrid ROS accompanied shorter age-adjusted lymphocyte telomeres in the corresponding donor."}
+  - {id: high-ros-in-cybrid-three, kind: evidence, section: Results, design: intervention, system: Cyb3, about: [Cyb3], shown_in: Figure 4B,
+     quote: "Elevated levels of ROS were notably detected in Cyb3 cybrid.",
+     text: "Cyb3 stood out for high ROS production."}
+  - {id: rare-cox-variant-and-low-complex-four, kind: evidence, section: Results, design: observation, system: [donor 3, Cyb3], about: [COX1 F63L, Cyb3], shown_in: "Figure 4D and Figure S6",
+     quote: "The mtDNA from donor #3 harbors the extremely rare F63L variant (m.T6090>C; Mitomap frequency: 0.002%) in the COX1 subunit, located within a transmembrane helix in close proximity to the heme A group and associated with reduced CIV efficiency ([Fig 4D](#fig4) and [Fig S6](#supp1)).",
+     text: "Donor 3 carried a rare COX1 substitution near heme A associated with reduced complex IV efficiency."}
+  - {id: donor-variants-affect-metabolism-and-ros, kind: claim, section: Significance Statement, type: causal, strength: strong,
+     quote: "we show that single-nucleotide variants in the mitochondrial genome of healthy donors directly affect mitochondrial metabolism and reactive oxygen species production.",
+     text: "The authors attribute changes in metabolism and ROS output directly to healthy donors’ mitochondrial variants."}
+  - {id: induced-dysfunction-damages-human-telomeres, kind: citation, section: Results,
+     quote: "In human cells, experimentally induced mitochondrial dysfunction was also reported to lead to telomere damage through the production of ROS ([23]).",
+     text: "An earlier human cell experiment linked mitochondrial dysfunction to telomere damage through ROS."}
+  - {id: ros-may-regulate-length-in-people, kind: claim, section: Results, type: causal, strength: hedged,
+     quote: "Together, these findings support a role for mitochondrial ROS in human TL regulation *in vivo*.",
+     text: "Mitochondrial ROS may influence telomere length in people."}
+  - {id: genetics-redox-and-maintenance-linked, kind: claim, section: Significance Statement, type: descriptive, strength: strong,
+     quote: "Together, these findings establish a direct link between mitochondrial genetics, redox homeostasis, and telomere maintenance in human cells.",
+     text: "The authors conclude that mitochondrial genetics, redox balance and telomere maintenance are directly linked in human cells."}
+
+  # Family observations and variant screens
+  - {id: family-analysis-selected-long-telomeres, kind: caveat, section: Results,
+     quote: "We therefore focused on three individuals with lymphocyte TL above the 90th percentile: donors #1, #6, and #7 ([Fig 1C](#fig1)).",
+     text: "The family analysis focused on three donors with unusually long lymphocyte telomeres."}
+  - {id: donor-one-and-children-percentiles, kind: evidence, section: Results, design: observation, system: donor 1 family, about: [donor 1, children of donor 1], shown_in: Figure 4E,
+     quote: "Despite donor #1 exhibiting lymphocyte TL at the 99^th^ percentile, TL in lymphocytes from both of this donor’s children was close to the 50^th^ percentile or only slightly above",
+     text: "Donor 1 was at the 99th percentile, while both children were close to the median."}
+  - {id: donor-one-counterexample-to-maternal-transmission, kind: caveat, section: Results,
+     quote: "arguing against a dominant maternal inheritance of the exceptionally long telomeres observed in donor #1 ([Fig 4E](#fig4)).",
+     text: "The authors see evidence against dominant maternal transmission in donor 1’s family."}
+  - {id: donor-six-length-and-atp-variant, kind: evidence, section: Results, design: observation, system: donor 6, about: [donor 6, K1a, ATP6 A177T], shown_in: "Figure 1C-D",
+     quote: "donor #6, with lymphocyte telomeres at the 95^th^ percentile, turned out to belong to the K1a subhaplogroup that encompasses the centenarian-enriched A177T variant (m.G9055>A) in the ATP6 subunit of ATP synthase (CV)",
+     text: "Donor 6 had 95th-percentile telomeres and belonged to the K1a lineage carrying ATP6 A177T."}
+  - {id: donor-six-mother-long-telomeres, kind: evidence, section: Results, design: observation, system: donor 6 family, about: [mother of donor 6], shown_in: Figure 4E,
+     quote: "her mother showed telomeres at the 90^th^ percentile",
+     text: "The mother of donor 6 had telomeres at the 90th percentile."}
+  - {id: donor-six-has-no-offspring-data, kind: caveat, section: Results,
+     quote: "Although we could not assess TL in donor #6’s progeny, as she does not have children",
+     text: "Transmission from donor 6 to children could not be assessed."}
+  - {id: independent-cohort-long-telomeres, kind: citation, section: Results, about: [two European male donors],
+     quote: "two European male donors, identified in independent cohorts ([26]) as having telomeres at, respectively, the 97.5^th^ and above the 99^th^ percentile",
+     text: "Independent cohorts provided two men with exceptionally long telomeres."}
+  - {id: unrelated-men-carry-k-lineage, kind: evidence, section: Results, design: observation, system: independent European cohorts, spans: "two European male donors", about: [two European male donors, K1a], shown_in: Figure 4E,
+     quote: "were found to display K1a mtDNA",
+     text: "Both men carried K1a mitochondrial DNA."}
+  - {id: atp-variant-frequency-by-length, kind: evidence, section: Results, design: observation, system: unrelated donor screen, about: [below P50, P50 to below P90, at or above P90], shown_in: "Figure 4F and Figure S7",
+     quote: "The variant was identified in 1 of 11 donors with lymphocyte TL below the 50^th^ percentile, 2 of 26 donors with TL between the 50^th^ and 90^th^ percentiles, and 3 of 13 donors with TL at or above the 90^th^ percentile",
+     text: "The ATP6 variant occurred in 1 of 11, 2 of 26 and 3 of 13 donors in successive length groups."}
+  - {id: atp-variant-enrichment-trend, kind: claim, section: Results, type: comparative, strength: hedged, compares: [at or above P90, P50 to below P90, below P50],
+     quote: "suggesting a trend toward higher frequency of the m.G9055>A (ATP6 A177T) variant among individuals with lymphocyte TL at or above the 90^th^ percentile (*p*=0.153).",
+     text: "The authors suggest that ATP6 A177T may be more frequent in the highest telomere length group."}
+  - {id: atp-trend-test-result, kind: caveat, section: Results,
+     quote: "at or above the 90^th^ percentile (*p*=0.153).",
+     text: "The reported p value for the trend was 0.153."}
+  - {id: k-lineage-linked-to-long-telomere-inheritance, kind: claim, section: Results, type: descriptive, strength: hedged,
+     quote: "support the notion that this subhaplogroup is associated with long telomere inheritance.",
+     text: "The authors suggest an association between K1a and inheritance of long telomeres."}
+  - {id: donor-seven-maternal-line-lengths, kind: evidence, section: Results, design: observation, system: donor 7 family, about: [donor 7, mother of donor 7, daughter of donor 7], shown_in: Figure 4E,
+     quote: "Donor #7 does not belong to the K1a haplogroup; nevertheless, both her mother and her daughter exhibited telomere lengths at the 95^th^ and near the 90^th^ percentile, respectively ([Fig 4E](#fig4)).",
+     text: "Outside K1a, donor 7’s mother and daughter had telomeres at the 95th and near the 90th percentile."}
+  - {id: donor-seven-husband-and-father-lengths, kind: evidence, section: Results, design: observation, system: donor 7 family, about: [husband of donor 7, father of donor 7], shown_in: Figure 4E,
+     quote: "In contrast, the telomere lengths of her husband and her father were slightly above the 10^th^ and around the 50^th^ percentile, respectively ([Fig 4E](#fig4)).",
+     text: "Her husband was just above the 10th percentile and her father near the median."}
+  - {id: maternal-line-sequencing, kind: evidence, section: Results, design: observation, system: donor 7 family, about: [donor 7, mother of donor 7, daughter of donor 7], shown_in: none,
+     quote: "the H1b1e mtDNA subhaplogroup, identified through blood sequencing in these women",
+     text: "Sequencing assigned the women in donor 7’s maternal line to H1b1e."}
+  - {id: maternal-pattern-in-h-lineage, kind: claim, section: Results, type: descriptive, strength: hedged,
+     quote: "These findings pointed to a maternal inheritance pattern associated with the H1b1e mtDNA subhaplogroup",
+     text: "Long telomeres appeared to follow the H1b1e maternal lineage in donor 7’s family."}
+  - {id: rare-nd-variant-absent-from-screen, kind: evidence, section: Results, design: observation, system: unrelated donor screen for ND1 T164A, spans: "49 unrelated donors", about: [unrelated donors with varying telomere lengths], shown_in: "0 of 49 unrelated donors",
+     quote: "this variant was absent in all 49 unrelated donors with varying telomere lengths that we screened.",
+     text: "The screen found no other carrier of donor 7’s ND1 variant among 49 unrelated donors."}
+  - {id: nd-variant-causality-unresolved, kind: caveat, section: Results,
+     quote: "the causal link between the rare m.A3796>G variant in donor #7 (ND1 T164A, CI) and the long telomere phenotype remains to be determined",
+     text: "Whether ND1 T164A causes long telomeres remains unknown."}
+  - {id: multiple-variants-may-contribute-to-inheritance, kind: claim, section: Results, type: causal, strength: hedged,
+     quote: "Collectively, these findings support the idea that multiple mitochondrial genome SNPs may contribute to the inheritance of telomere length.",
+     text: "Several mitochondrial variants may contribute to inherited telomere length."}
+  - {id: complex-one-and-transmission-in-three-families, kind: evidence, section: Discussion, design: observation, system: [donor 1 family, donor 6 family, donor 7 family], spans: "three individuals with lymphocyte TL above the 90th percentile", about: [donor 1, donor 6, donor 7], shown_in: "Figure 3A and Figure 4E",
+     quote: "while donors #6 and #7, with signs of maternal inheritance of their long telomeres, both display mitochondria with high CI activity, donor #1, with long telomeres but low mtDNA-encoded CI activity, did not transmit her long telomeres to her progeny.",
+     text: "Donors 6 and 7 showed high activity and signs of maternal inheritance, while donor 1 had low activity and children with ordinary lengths."}
+  - {id: complex-one-may-influence-donor-length, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "Our findings further implicate CI activity in this process",
+     text: "The authors implicate complex I activity in shaping human leukocyte telomere length."}
+  - {id: low-ros-and-potent-complex-one-together, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "low levels of mitochondrial ROS, combined with potent CI activity, may be key for a mtDNA-driven maternal inheritance of long telomeres.",
+     text: "Low ROS together with high complex I activity may favor maternal transmission of long telomeres."}
+  - {id: japanese-complex-one-longevity-variant, kind: citation, section: Discussion,
+     quote: "The Japanese m.C5178A longevity-associated variant in the *ND2* gene ([30])",
+     text: "Prior work linked an ND2 variant in a complex I subunit to longevity in Japan."}
+
+  # Proposed explanation for the K1a findings
+  - {id: k-lineage-linked-to-longevity, kind: claim, section: Discussion, background: true, type: descriptive, strength: plain,
+     quote: "the centenarian-linked K1a mtDNA",
+     text: "Previous work linked the K1a lineage to longevity."}
+  - {id: centenarian-enrichment-of-atp-variant, kind: citation, section: Results,
+     quote: "the centenarian-enriched A177T variant (m.G9055>A) in the ATP6 subunit of ATP synthase (CV) ([17],[18])",
+     text: "Earlier studies found ATP6 A177T enriched in centenarians."}
+  - {id: mitoaging-longevity-association, kind: citation, section: Results,
+     quote: "the K1a subhaplogroup Identified by the MitoAging project as one of the four mtDNA variants significantly associated with longevity, with the A177T variant also showing protective effect against Parkinson’s disease ([25]).",
+     text: "MitoAging associated K1a with longevity and A177T with protection against Parkinson’s disease."}
+  - {id: endurance-athlete-atp-hypothesis, kind: citation, section: Discussion,
+     quote: "a defective aerobic production of ATP, linked to the ATP6 A177T variant, was proposed to account for the lack of mtDNA K haplogroup in Finnish elite endurance athletes ([31])",
+     text: "Reduced aerobic ATP production was proposed to explain the absence of haplogroup K among Finnish elite endurance athletes."}
+  - {id: impaired-respiration-recovery-in-cybrid-six, kind: evidence, section: Discussion, design: intervention, system: Cyb6, about: [Cyb6 with oligomycin and FCCP], shown_in: "Figure S4A-B",
+     quote: "Cyb6 cybrids showed a distinct response to FCCP uncoupling agent as, unexpectedly, respiration could not be restored in cells with oligomycin-inhibited ATP synthase",
+     text: "FCCP failed to restore respiration in Cyb6 after ATP synthase inhibition."}
+  - {id: cybrid-six-may-lack-respiratory-reserve, kind: claim, section: Discussion, type: descriptive, strength: hedged,
+     quote: "suggesting a defective ability in increasing oxygen consumption rate to face an energy demand increase ([Fig S4A-B](#supp1)).",
+     text: "Cyb6 may have limited capacity to raise oxygen consumption when energy demand rises."}
+  - {id: atp-variant-near-proton-pore, kind: citation, section: Discussion,
+     quote: "the location of the A177T variant in a crucial region of ATP6, along the proton pore ([33]).",
+     text: "A177T lies along the proton pore of ATP synthase."}
+  - {id: reduced-aerobic-atp-may-lower-ros, kind: claim, section: Discussion, type: causal, strength: hedged,
+     quote: "we hypothesize that, by reducing ATP aerobic production, ROS production decreases, thus providing a possible explanation to this longevity-associated mtDNA ([32]).",
+     text: "The authors propose that K1a could lower ROS by limiting aerobic ATP production and thereby favor longevity."}
+  - {id: k-lineage-ros-effect-open, kind: caveat, section: Discussion,
+     quote: "Whether and how the centenarian-linked K1a mtDNA contributes to reduced ROS levels awaits further investigation.",
+     text: "Whether K1a reduces ROS and how it might do so remain open."}
+  - {id: atp-variant-frequency-in-ashkenazi-population, kind: citation, section: Discussion, about: [Ashkenazi Jews],
+     quote: "32.7% of the genetically homogeneous population of Ashkenazi Jews express the ATP6 A177T variant ([10]).",
+     text: "The cited frequency of A177T in the Ashkenazi population is 32.7%."}
+  - {id: ashkenazi-centenarian-lengths, kind: citation, section: Discussion, about: [Ashkenazy centenarians, control groups],
+     quote: "telomeres from Ashkenazy centenarians blood cells are longer than in control groups ([34])",
+     text: "Ashkenazi centenarians had longer blood cell telomeres than controls in a prior study."}
+  - {id: ashkenazi-variant-link-untested, kind: caveat, section: Discussion,
+     quote: "it will be interesting to test the link to the m.G9055>A variant encoding ATP6 A177T.",
+     text: "Testing whether A177T accounts for long telomeres in Ashkenazi centenarians remains future work."}
+
+links:
+  # Inheritance and the prenatal hypothesis
+  - {from: telomeres-shorten-as-cells-divide, to: shortening-marks-aging, type: supports,
+     warrant: "Progressive loss during somatic cell division links shortening with cellular aging."}
+  - {from: nuclear-variants-track-length, to: human-length-varies-and-is-heritable, type: supports,
+     warrant: "Associations with inherited nuclear variants identify a genetic component of length differences."}
+  - {from: heritability-estimates, to: human-length-varies-and-is-heritable, type: supports,
+     warrant: "The high heritability estimate supports a substantial inherited contribution."}
+  - {from: maternal-inheritance-is-stronger, to: human-length-varies-and-is-heritable, type: supports,
+     warrant: "The parent-specific pattern is further evidence that telomere length runs in families."}
+  - {from: disrupting-mouse-zygote-mitochondria, to: mouse-elongation-needs-efficient-mitochondria, type: supports,
+     warrant: "Impairing mitochondria before embryonic elongation reduced the length attained by offspring."}
+  - {from: aged-or-obese-mouse-mothers, to: mouse-elongation-needs-efficient-mitochondria, type: supports,
+     warrant: "Two conditions that compromise oocyte mitochondria produced similar outcomes."}
+  - {from: mouse-antioxidant-rescue, to: mouse-elongation-needs-efficient-mitochondria, type: supports,
+     warrant: "Restoration by antioxidants implicates excess ROS in the mouse elongation defect."}
+  - {from: mouse-elongation-needs-efficient-mitochondria, to: mitochondrial-function-may-shape-human-embryonic-length, type: supports, design: observation,
+     warrant: "The mouse findings supply the proposed embryonic mechanism for humans."}
+  - {from: prenatal-stress-and-offspring-length, to: mitochondrial-function-may-shape-human-embryonic-length, type: supports, design: observation,
+     warrant: "The human association links exposure before birth with shorter offspring telomeres."}
+  - {from: psychological-stress-and-oxidation, to: mitochondrial-function-may-shape-human-embryonic-length, type: supports,
+     warrant: "Oxidative stress provides the suggested connection between prenatal psychological stress and the mouse mechanism."}
+  - {from: mitochondrial-disease-and-short-telomeres-at-birth, to: mitochondrial-function-may-shape-human-embryonic-length, type: supports, design: observation,
+     warrant: "Short telomeres already present at birth in mitochondrial disease point to an early developmental effect."}
+  - {from: embryonic-resetting-requires-telomerase, to: mitochondrial-function-may-shape-human-embryonic-length, type: supports,
+     warrant: "Embryonic resetting provides the time at which mitochondrial function could affect length."}
+  - {from: mitochondrial-function-may-shape-human-embryonic-length, to: mitochondrial-genome-may-shape-length-at-birth, type: supports, design: observation,
+     warrant: "A mitochondrial influence during embryogenesis provides a way for mitochondrial variants to affect length at birth."}
+  - {from: coding-variants-change-respiration-and-ros, to: mitochondrial-genome-may-shape-length-at-birth, type: supports,
+     warrant: "Mitochondrial respiratory genes provide a route from sequence variation to altered function before birth."}
+  - {from: maternal-inheritance-is-stronger, to: mitochondrial-genome-may-shape-length-at-birth, type: supports, design: observation,
+     warrant: "The stronger maternal contribution led the authors to consider a maternally transmitted determinant."}
+  - {from: mitochondrial-genome-inherited-maternally, to: mitochondrial-genome-may-shape-length-at-birth, type: supports,
+     warrant: "Transmission through mothers makes mitochondrial DNA a candidate for the maternal contribution."}
+  - {from: pathogenic-complex-one-may-impair-resetting, to: mitochondrial-genome-may-shape-length-at-birth, type: supports, design: observation,
+     warrant: "The proposed effect of severe complex I mutations is a specific example of the prenatal hypothesis."}
+
+  # Reference measurements and selection
+  - {from: female-donors-in-reference-cohort, to: belgian-reference-cohort, type: supports,
+     warrant: "The female count contributes to the reported size of the reference cohort."}
+  - {from: male-donors-in-reference-cohort, to: belgian-reference-cohort, type: supports,
+     warrant: "The male count completes the reference cohort total."}
+  - {from: belgian-reference-cohort, to: wide-variation-within-age, type: supports,
+     warrant: "The age range and size of the cohort allowed length distributions to be estimated by age."}
+  - {from: lymphocyte-and-granulocyte-centiles, to: wide-variation-within-age, type: supports,
+     warrant: "The spread of the measured centiles at a given age shows variation among peers."}
+  - {from: lymphocyte-and-granulocyte-centiles, to: reference-curves-agree, type: supports,
+     warrant: "The Belgian age-specific distributions supply the new curves compared in Figure S1A."}
+  - {from: prior-reference-curves, to: reference-curves-agree, type: supports,
+     warrant: "The earlier distributions provide the comparison for the Belgian curves."}
+  - {from: wide-variation-within-age, to: human-length-varies-and-is-heritable, type: supports,
+     warrant: "The Belgian curves illustrate the extent of variation even at similar ages."}
+  - {from: obesity-as-possible-influence, to: variants-may-preserve-long-human-telomeres, type: attacks, answered_by: [bmi-at-opposite-length-extremes]}
+  - {from: selected-mitochondrial-lineages, to: selected-donors-have-distinct-lineages, type: supports,
+     warrant: "The sequence assignments distinguish the selected mitochondrial lineages."}
+  - {from: platelet-donor-panel, to: selected-donors-have-distinct-lineages, type: supports,
+     warrant: "The Discussion identifies the platelet donors as carrying different mitochondrial subhaplogroups."}
+  - {from: selected-blood-cell-lengths, to: donor-blood-length-inversely-tracks-cybrid-ros, type: supports, design: observation,
+     warrant: "The selected donors’ leukocyte measurements supply the blood side of the paired analysis."}
+  - {from: european-origin-of-donors, to: donor-blood-length-inversely-tracks-cybrid-ros, type: qualifies}
+
+  # Depletion, mitochondrial transfer and telomerase
+  - {from: donor-mitochondria-without-other-genes, to: cybrids-isolate-mitochondrial-effects-on-ros, type: supports,
+     warrant: "Restricting transferred genetic material to mitochondria separates donor mitochondrial effects from donor nuclear effects."}
+  - {from: platelet-transfer-restores-donor-mitochondria, to: cybrids-isolate-mitochondrial-effects-on-ros, type: supports,
+     warrant: "The transfer model supplies functional mitochondria carrying the selected donor genome."}
+  - {from: parental-and-depleted-telomere-blots, to: depleted-cells-have-shorter-telomeres, type: supports,
+     warrant: "The parental and depleted restriction fragments directly show the length difference."}
+  - {from: possible-clonal-artifacts, to: depleted-cells-have-shorter-telomeres, type: attacks, answered_by: [independent-depletion-reproduces-shortening]}
+  - {from: independent-depletion-reproduces-shortening, to: depleted-cells-have-shorter-telomeres, type: supports,
+     warrant: "Recurrence across independently isolated clones argues against a clone-specific result."}
+  - {from: depleted-cells-have-shorter-telomeres, to: depletion-lowers-activity-without-transcript-loss, type: supports,
+     warrant: "The shortening after depletion is the length change compared with the telomerase measurements."}
+  - {from: telomerase-activity-in-depleted-extracts, to: depletion-lowers-activity-without-transcript-loss, type: supports,
+     warrant: "The extract assay shows that telomerase activity fell alongside length."}
+  - {from: depleted-cell-transcripts-preserved, to: depletion-lowers-activity-without-transcript-loss, type: supports,
+     warrant: "Preserved transcript levels separate the activity change from reduced subunit expression."}
+  - {from: depletion-lowers-activity-without-transcript-loss, to: mitochondrial-function-supports-telomerase, type: supports, design: intervention,
+     warrant: "Depleting mitochondrial DNA reduced telomerase activity while its subunit transcripts were maintained."}
+  - {from: two-donors-restore-length-and-telomerase, to: mitochondrial-function-supports-telomerase, type: supports,
+     warrant: "Restoring mitochondria from two donors recovered the enzyme activity lost after depletion."}
+  - {from: depletion-lowers-activity-without-transcript-loss, to: thymidine-metabolism-may-explain-depletion-effect, type: supports, design: observation,
+     warrant: "An activity change without a transcript change fits the proposed regulation of the enzyme by nucleotides."}
+  - {from: impaired-pyrimidine-salvage, to: thymidine-metabolism-may-explain-depletion-effect, type: supports,
+     warrant: "The 143B background already limits the salvage route for obtaining thymidine nucleotides."}
+  - {from: depleted-cells-also-lose-thymidine-synthesis, to: thymidine-metabolism-may-explain-depletion-effect, type: supports,
+     warrant: "Loss of respiration would compromise the remaining route to thymidine in these cells."}
+  - {from: nucleotide-regulation-of-telomerase, to: thymidine-metabolism-may-explain-depletion-effect, type: supports,
+     warrant: "Earlier work offers a way for altered dTTP supply to change telomerase activity."}
+  - {from: thymidine-mechanism-unresolved, to: thymidine-metabolism-may-explain-depletion-effect, type: qualifies}
+  - {from: two-donors-restore-length-and-telomerase, to: donor-genomes-produce-divergent-lengths, type: supports,
+     warrant: "Two donor genomes brought recipient telomeres back toward the parental length."}
+  - {from: fewer-short-telomeres-after-rescue, to: donor-genomes-produce-divergent-lengths, type: supports,
+     warrant: "TeSLA confirms that elongation in Cyb6 and Cyb7 also reduced the short end of the distribution."}
+  - {from: two-donors-induce-further-loss, to: donor-genomes-produce-divergent-lengths, type: supports,
+     warrant: "Other donor mitochondria shortened telomeres in the same recipient background."}
+  - {from: post-fusion-damage-and-fusions, to: donor-genomes-produce-divergent-lengths, type: supports,
+     warrant: "The severe shortening after particular transfers was accompanied by signs of lost telomere integrity."}
+  - {from: selected-donors-have-distinct-lineages, to: donor-genomes-produce-divergent-lengths, type: supports, design: observation,
+     warrant: "The different mitochondrial lineages provide the sequence variation compared in recipients."}
+  - {from: donor-mitochondria-without-other-genes, to: donor-genomes-produce-divergent-lengths, type: supports,
+     warrant: "The common recipient background lets the authors attribute divergent outcomes to the transferred mitochondrial genomes."}
+  - {from: donor-genomes-produce-divergent-lengths, to: some-genomes-may-support-elongation, type: supports, design: intervention,
+     warrant: "The elongation in recipients of two donor genomes supplies the positive cases for the conclusion."}
+  - {from: mitochondrial-function-supports-telomerase, to: some-genomes-may-support-elongation, type: supports, design: observation,
+     warrant: "The recovery of telomerase together with length suggests a route to elongation."}
+  - {from: five-cybrids-lack-restoration, to: some-genomes-may-support-elongation, type: qualifies}
+  - {from: donor-genomes-produce-divergent-lengths, to: mitochondrial-variants-influence-telomere-length, type: supports, design: intervention,
+     warrant: "Transferring different human mitochondrial genomes into the same recipient line produced opposite changes in length."}
+
+  # Complex I activity, stress and rescue
+  - {from: respiratory-transition-after-replenishment, to: cybrid-formation-shifts-metabolism, type: supports,
+     warrant: "The metabolic measurements show a shift toward respiration when mitochondria are restored."}
+  - {from: complex-one-activity-assay, to: complex-one-activity-low-in-two-cybrids, type: supports,
+     warrant: "Normalization to nuclear-encoded complex II identifies the low complex I activity of Cyb1 and Cyb2."}
+  - {from: nad-salvage-genes-upregulated, to: complex-one-activity-low-in-two-cybrids, type: supports,
+     warrant: "The authors interpret increased expression of NAD⁺ salvage genes as compensation for reduced activity."}
+  - {from: early-length-tracks-complex-one, to: low-complex-one-shortens-recipient-telomeres, type: supports, design: observation,
+     warrant: "The positive relationship across early cybrids ties lower complex I activity to shorter telomeres."}
+  - {from: complex-one-activity-low-in-two-cybrids, to: low-complex-one-shortens-recipient-telomeres, type: supports, design: observation,
+     warrant: "The two cybrids with severe shortening were the ones with reduced complex I activity."}
+  - {from: two-donors-induce-further-loss, to: low-complex-one-shortens-recipient-telomeres, type: supports, design: observation,
+     warrant: "The shortening phenotype occurred in recipients of the two donor genomes associated with low activity."}
+  - {from: post-fusion-telomerase-preserved, to: low-complex-one-shortens-recipient-telomeres, type: supports, design: observation,
+     warrant: "Preserved activity and expression argue against the telomerase deficit seen after depletion as the explanation for the additional loss."}
+  - {from: two-donors-induce-further-loss, to: low-complex-one-variants-trigger-rapid-shortening, type: supports, design: intervention,
+     warrant: "Platelet fusion with the implicated donor genomes reproducibly shortened recipient telomeres early after transfer."}
+  - {from: complex-one-activity-low-in-two-cybrids, to: low-complex-one-variants-trigger-rapid-shortening, type: supports,
+     warrant: "The enzyme assays identify the low-activity phenotype of the two transferred genomes."}
+  - {from: early-cybrid-conditions, to: low-complex-one-variants-trigger-rapid-shortening, type: qualifies}
+  - {from: control-clones-all-shorten, to: antioxidant-and-precursor-prevent-shortening, type: supports,
+     warrant: "Shortening in every control clone establishes the outcome of donor 2 fusion with the control compound."}
+  - {from: one-combination-clone-shortens, to: antioxidant-and-precursor-prevent-shortening, type: supports,
+     warrant: "Only one of eight clones shortened when both the antioxidant and precursor were present."}
+  - {from: single-agents-intermediate, to: antioxidant-and-precursor-prevent-shortening, type: qualifies}
+  - {from: single-agents-intermediate, to: either-agent-reverses-shortening, type: attacks, answered_by: []}
+  - {from: control-clones-all-shorten, to: either-agent-reverses-shortening, type: supports,
+     warrant: "Shortening in every control clone provides the baseline for the single-agent comparisons."}
+  - {from: either-agent-reverses-shortening, to: genetics-redox-and-maintenance-linked, type: supports, design: intervention,
+     warrant: "The authors use the responses to antioxidant or precursor treatment to link telomere maintenance to redox balance."}
+  - {from: rescue-tested-in-donor-two, to: antioxidant-and-precursor-prevent-shortening, type: qualifies}
+  - {from: cybrid-formation-shifts-metabolism, to: stress-amplifies-low-complex-one-effect, type: supports, design: observation,
+     warrant: "The switch to oxidative phosphorylation identifies the interval in which the authors propose extra stress."}
+  - {from: ros-rise-during-transition, to: stress-amplifies-low-complex-one-effect, type: supports,
+     warrant: "The proposed ROS increase supplies the oxidative challenge during adaptation."}
+  - {from: early-vulnerability-to-stress, to: stress-amplifies-low-complex-one-effect, type: supports,
+     warrant: "The proposed vulnerability explains why acute exposure during formation could magnify telomere loss."}
+  - {from: low-complex-one-shortens-recipient-telomeres, to: stress-amplifies-low-complex-one-effect, type: supports, design: observation,
+     warrant: "The link between low activity and short telomeres appears at the first passages after the switch."}
+  - {from: antioxidant-and-precursor-prevent-shortening, to: stress-amplifies-low-complex-one-effect, type: supports, design: intervention,
+     warrant: "Protection by an antioxidant and an NAD⁺ precursor implicates oxidative stress and NAD⁺ availability in the early loss."}
+  - {from: stress-amplifies-low-complex-one-effect, to: low-complex-one-variants-trigger-rapid-shortening, type: supports, design: observation,
+     warrant: "The proposed stress during adaptation explains the timing and severity of loss after these transfers."}
+  - {from: telomeric-parylation-detected, to: parp-may-repair-damage-during-fusion, type: supports, design: observation,
+     warrant: "PARylation at the affected chromosome ends is a local sign of the proposed repair activity."}
+  - {from: oxidized-repeats-recruit-parp, to: parp-may-repair-damage-during-fusion, type: supports,
+     warrant: "Base excision repair at oxidized telomeres produces the strand breaks that recruit PARP1."}
+  - {from: unrepaired-breaks-cause-loss-and-fusion, to: parp-may-repair-damage-during-fusion, type: supports,
+     warrant: "Known consequences of unrepaired breaks match the telomere loss and fusions in the recipients."}
+  - {from: post-fusion-damage-and-fusions, to: parp-may-repair-damage-during-fusion, type: supports, design: observation,
+     warrant: "The observed damage and fusions fit the proposed consequences of inadequate repair."}
+  - {from: parp-deficient-mouse-instability, to: parp-may-repair-damage-during-fusion, type: supports,
+     warrant: "The phenotype of PARP-deficient mice agrees with a protective role for PARP at telomeres."}
+  - {from: known-complex-one-nad-and-parp-dependence, to: complex-one-sustains-parp-repair, type: supports,
+     warrant: "Prior work supplies the biochemical connection from complex I through NAD⁺ availability to PARP1 repair."}
+  - {from: low-complex-one-shortens-recipient-telomeres, to: complex-one-sustains-parp-repair, type: supports, design: observation,
+     warrant: "The authors connect low complex I activity with failure to preserve telomeres during the oxidative transition."}
+  - {from: parp-may-repair-damage-during-fusion, to: complex-one-sustains-parp-repair, type: supports, design: observation,
+     warrant: "The proposed local repair reaction gives NAD⁺ balance a role in telomere protection."}
+  - {from: antioxidant-and-precursor-prevent-shortening, to: complex-one-sustains-parp-repair, type: supports, design: observation,
+     warrant: "Protection by targeting oxidative stress and NAD⁺ supply is consistent with the proposed complex I to PARP1 pathway."}
+  - {from: nad-supplementation-in-other-systems, to: complex-one-sustains-parp-repair, type: supports,
+     warrant: "The authors cite benefits of NAD⁺ in other telomere disorders as consistent with the proposed dependence on NAD⁺."}
+  - {from: low-complex-one-variants-trigger-rapid-shortening, to: mitochondrial-metabolism-regulates-length, type: supports, design: observation,
+     warrant: "The effect of transferring low-activity genomes during a metabolic shift implicates respiratory function in length control."}
+  - {from: complex-one-sustains-parp-repair, to: mitochondrial-metabolism-regulates-length, type: supports, design: observation,
+     warrant: "The proposed dependence of telomere repair on NAD⁺ balance connects mitochondrial metabolism to length maintenance."}
+  - {from: complex-one-sustains-parp-repair, to: pathogenic-complex-one-may-impair-resetting, type: supports, design: observation,
+     warrant: "The authors extend the proposed failure of oxidative repair to severe complex I defects during embryonic resetting."}
+  - {from: high-stress-in-mitochondrial-disease, to: pathogenic-complex-one-may-impair-resetting, type: supports,
+     warrant: "These disorders provide the high oxidative stress condition under which the authors propose a resetting defect."}
+  - {from: mitochondrial-disease-and-short-telomeres-at-birth, to: pathogenic-complex-one-may-impair-resetting, type: supports, design: observation,
+     warrant: "Short leukocyte telomeres at birth are compatible with impaired prenatal resetting."}
+
+  # Mitochondrial function, ROS and donor telomeres
+  - {from: superoxide-in-donor-cybrids, to: donor-blood-length-inversely-tracks-cybrid-ros, type: supports, design: observation,
+     warrant: "The superoxide measurements supply the mitochondrial side of the paired comparison."}
+  - {from: age-adjusted-lymphocyte-length-and-superoxide, to: donor-blood-length-inversely-tracks-cybrid-ros, type: supports,
+     warrant: "Matching cybrid ROS with donor lymphocyte length after age adjustment gives the reported inverse relationship."}
+  - {from: metabolic-ratios-similar, to: fuel-use-does-not-explain-ros-differences, type: supports,
+     warrant: "Similar metabolic ratios argue against a different balance of glycolytic and oxidative metabolism as the source of the ROS differences."}
+  - {from: cybrids-isolate-mitochondrial-effects-on-ros, to: donor-variants-affect-metabolism-and-ros, type: supports,
+     warrant: "The authors use the common nuclear background to assign differences in ROS production to donor mitochondria."}
+  - {from: superoxide-in-donor-cybrids, to: donor-variants-affect-metabolism-and-ros, type: supports,
+     warrant: "The measurements compare superoxide output after different donors supplied the mitochondria."}
+  - {from: fuel-use-does-not-explain-ros-differences, to: donor-variants-affect-metabolism-and-ros, type: supports, design: observation,
+     warrant: "The similarity of metabolic ratios narrows the proposed explanation for the ROS differences to properties of the transferred mitochondria."}
+  - {from: high-ros-in-cybrid-three, to: donor-variants-affect-metabolism-and-ros, type: supports,
+     warrant: "The transfer from donor 3 yielded a conspicuously high ROS phenotype."}
+  - {from: rare-cox-variant-and-low-complex-four, to: donor-variants-affect-metabolism-and-ros, type: supports, design: observation,
+     warrant: "Reduced complex IV efficiency and the rare COX1 variant in the high-ROS cybrid connect sequence variation with respiratory properties."}
+  - {from: complex-one-activity-low-in-two-cybrids, to: donor-variants-affect-metabolism-and-ros, type: supports,
+     warrant: "The complex I assays provide another respiratory phenotype that differed according to the donor genome."}
+  - {from: donor-blood-length-inversely-tracks-cybrid-ros, to: ros-may-regulate-length-in-people, type: supports, design: observation,
+     warrant: "Donors with longer telomeres supplied mitochondria that produced less ROS in the common recipient background."}
+  - {from: donor-variants-affect-metabolism-and-ros, to: ros-may-regulate-length-in-people, type: supports, design: observation,
+     warrant: "The effects on ROS suggest a way for inherited mitochondrial differences to influence donor telomeres."}
+  - {from: mouse-elongation-needs-efficient-mitochondria, to: ros-may-regulate-length-in-people, type: supports,
+     warrant: "The mouse work links elevated mitochondrial ROS to impaired telomere elongation."}
+  - {from: induced-dysfunction-damages-human-telomeres, to: ros-may-regulate-length-in-people, type: supports,
+     warrant: "Experimental ROS-mediated damage in human cells provides a mechanism for the donor association."}
+  - {from: donor-variants-affect-metabolism-and-ros, to: genetics-redox-and-maintenance-linked, type: supports,
+     warrant: "The transfer experiments link mitochondrial genotype with respiratory function and ROS."}
+  - {from: low-complex-one-variants-trigger-rapid-shortening, to: genetics-redox-and-maintenance-linked, type: supports,
+     warrant: "Shortening in recipients of particular genomes connects mitochondrial genotype to telomere maintenance."}
+  - {from: antioxidant-and-precursor-prevent-shortening, to: genetics-redox-and-maintenance-linked, type: supports,
+     warrant: "The treatment response links redox conditions to the observed telomere loss."}
+  - {from: genetics-redox-and-maintenance-linked, to: mitochondrial-variants-influence-telomere-length, type: supports,
+     warrant: "The combined transfer and rescue findings link variants to length through redox homeostasis in human cells."}
+
+  # Families, mitochondrial lineages and inheritance
+  - {from: donor-six-length-and-atp-variant, to: k-lineage-linked-to-long-telomere-inheritance, type: supports,
+     warrant: "The K1a donor had unusually long lymphocyte telomeres."}
+  - {from: donor-six-mother-long-telomeres, to: k-lineage-linked-to-long-telomere-inheritance, type: supports,
+     warrant: "Long telomeres in both mother and daughter fit a maternal pattern."}
+  - {from: donor-six-has-no-offspring-data, to: k-lineage-linked-to-long-telomere-inheritance, type: qualifies}
+  - {from: independent-cohort-long-telomeres, to: k-lineage-linked-to-long-telomere-inheritance, type: supports,
+     warrant: "The independent cohorts identified two additional people at the extreme upper end of the length distribution."}
+  - {from: unrelated-men-carry-k-lineage, to: k-lineage-linked-to-long-telomere-inheritance, type: supports,
+     warrant: "Both unrelated men with very long telomeres also carried the K1a lineage."}
+  - {from: atp-variant-frequency-by-length, to: atp-variant-enrichment-trend, type: supports,
+     warrant: "The observed fraction of carriers was highest in the group at or above the 90th percentile."}
+  - {from: atp-trend-test-result, to: atp-variant-enrichment-trend, type: attacks, answered_by: []}
+  - {from: atp-variant-enrichment-trend, to: k-lineage-linked-to-long-telomere-inheritance, type: supports,
+     warrant: "The screen suggests enrichment of the K1a-associated variant among additional donors with long telomeres."}
+  - {from: selected-blood-cell-lengths, to: maternal-pattern-in-h-lineage, type: supports,
+     warrant: "Donor 7’s own high lymphocyte percentile provides the middle generation of the family comparison."}
+  - {from: donor-seven-maternal-line-lengths, to: maternal-pattern-in-h-lineage, type: supports,
+     warrant: "Long telomeres in the mother and daughter extend the donor’s phenotype across the maternal line."}
+  - {from: donor-seven-husband-and-father-lengths, to: maternal-pattern-in-h-lineage, type: supports,
+     warrant: "The shorter telomeres of donor 7’s husband and father contrast with the long telomeres along the maternal line."}
+  - {from: maternal-line-sequencing, to: maternal-pattern-in-h-lineage, type: supports,
+     warrant: "The women sharing the long telomere phenotype carried the same mitochondrial subhaplogroup."}
+  - {from: k-lineage-linked-to-long-telomere-inheritance, to: multiple-variants-may-contribute-to-inheritance, type: supports, design: observation,
+     warrant: "The K1a observations provide one candidate lineage for transmission of long telomeres."}
+  - {from: maternal-pattern-in-h-lineage, to: multiple-variants-may-contribute-to-inheritance, type: supports, design: observation,
+     warrant: "A maternal pattern in a second lineage suggests that the phenomenon could involve more than one mitochondrial variant."}
+  - {from: rare-nd-variant-absent-from-screen, to: multiple-variants-may-contribute-to-inheritance, type: supports, design: observation,
+     warrant: "The screen identifies the ND1 change in the second family as a rare candidate distinct from ATP6 A177T."}
+  - {from: nd-variant-causality-unresolved, to: multiple-variants-may-contribute-to-inheritance, type: qualifies}
+  - {from: family-analysis-selected-long-telomeres, to: multiple-variants-may-contribute-to-inheritance, type: qualifies}
+  - {from: donor-one-counterexample-to-maternal-transmission, to: multiple-variants-may-contribute-to-inheritance, type: attacks, answered_by: [complex-one-and-transmission-in-three-families]}
+  - {from: donor-one-and-children-percentiles, to: complex-one-may-influence-donor-length, type: supports, design: observation,
+     warrant: "The children of the long-telomere donor with low complex I activity had lengths near the median."}
+  - {from: complex-one-and-transmission-in-three-families, to: complex-one-may-influence-donor-length, type: supports, design: observation,
+     warrant: "Signs of maternal transmission coincided with high complex I activity in the authors’ comparison of the three donors."}
+  - {from: japanese-complex-one-longevity-variant, to: complex-one-may-influence-donor-length, type: supports,
+     warrant: "The authors cite a longevity-associated complex I variant as further evidence of a role in mitochondrial fitness and possibly telomere regulation."}
+  - {from: donor-length-unrelated-to-complex-one, to: complex-one-may-influence-donor-length, type: attacks, answered_by: [complex-one-and-transmission-in-three-families]}
+  - {from: low-activity-donors-lack-short-telomeres, to: complex-one-may-influence-donor-length, type: attacks, answered_by: [stress-amplifies-low-complex-one-effect]}
+  - {from: complex-one-may-influence-donor-length, to: low-ros-and-potent-complex-one-together, type: supports, design: observation,
+     warrant: "The family comparison supplies the complex I component of the joint hypothesis."}
+  - {from: ros-may-regulate-length-in-people, to: low-ros-and-potent-complex-one-together, type: supports, design: observation,
+     warrant: "The inverse donor association supplies the low-ROS component of the hypothesis."}
+  - {from: multiple-variants-may-contribute-to-inheritance, to: low-ros-and-potent-complex-one-together, type: supports, design: observation,
+     warrant: "Evidence from different maternal lineages motivates a shared mitochondrial explanation."}
+  - {from: low-ros-and-potent-complex-one-together, to: variants-may-preserve-long-human-telomeres, type: supports, design: observation,
+     warrant: "The authors identify low ROS and effective complex I activity as features of mitochondria that could favor long telomeres."}
+  - {from: early-length-persists, to: variants-may-preserve-long-human-telomeres, type: supports,
+     warrant: "A lasting influence of zygotic telomere length would carry an early mitochondrial effect into later life."}
+  - {from: mitochondrial-genome-may-shape-length-at-birth, to: variants-may-preserve-long-human-telomeres, type: supports, design: observation,
+     warrant: "Effects on prenatal establishment of length could help explain long telomeres later in life."}
+  - {from: variants-may-preserve-long-human-telomeres, to: mitochondrial-variants-influence-telomere-length, type: supports, design: observation,
+     warrant: "The human association and inheritance hypotheses extend the cybrid findings to naturally occurring mitochondrial variation."}
+
+  # ATP6 and the proposed relevance to mitochondrial replacement
+  - {from: centenarian-enrichment-of-atp-variant, to: k-lineage-linked-to-longevity, type: supports,
+     warrant: "Earlier studies found a variant of this lineage enriched in centenarians."}
+  - {from: mitoaging-longevity-association, to: k-lineage-linked-to-longevity, type: supports,
+     warrant: "The MitoAging analysis identified K1a among the mitochondrial variants associated with longevity."}
+  - {from: endurance-athlete-atp-hypothesis, to: reduced-aerobic-atp-may-lower-ros, type: supports,
+     warrant: "The earlier proposal that A177T limits aerobic ATP production supplies the first step of the hypothesis."}
+  - {from: impaired-respiration-recovery-in-cybrid-six, to: cybrid-six-may-lack-respiratory-reserve, type: supports,
+     warrant: "Failure to restore respiration after uncoupling suggests a limited ability to increase oxygen consumption."}
+  - {from: atp-variant-near-proton-pore, to: reduced-aerobic-atp-may-lower-ros, type: supports,
+     warrant: "The position of A177T in ATP synthase suggests a structural basis for altered aerobic ATP production."}
+  - {from: cybrid-six-may-lack-respiratory-reserve, to: reduced-aerobic-atp-may-lower-ros, type: supports, design: observation,
+     warrant: "The Cyb6 respiratory response is consistent with the proposed limitation on aerobic ATP production."}
+  - {from: k-lineage-ros-effect-open, to: reduced-aerobic-atp-may-lower-ros, type: qualifies}
+  - {from: reduced-aerobic-atp-may-lower-ros, to: variants-may-preserve-long-human-telomeres, type: supports, design: observation,
+     warrant: "The authors offer K1a as a possible example of a mitochondrial genome that could limit ROS production."}
+  - {from: atp-variant-frequency-in-ashkenazi-population, to: ashkenazi-variant-link-untested, type: supports,
+     warrant: "A high reported carrier frequency motivates a test of the proposed association in this population."}
+  - {from: ashkenazi-centenarian-lengths, to: ashkenazi-variant-link-untested, type: supports,
+     warrant: "The cited centenarian length difference is the observation the authors propose to compare with genotype."}
+  - {from: ashkenazi-variant-link-untested, to: k-lineage-linked-to-long-telomere-inheritance, type: qualifies}
+  - {from: some-genomes-may-support-elongation, to: elongation-matters-for-three-parent-ivf, type: supports, design: observation,
+     warrant: "If mitochondrial genomes differ in their effects on elongation, the genome supplied by a donor egg could matter."}
+  - {from: donor-eggs-prevent-disease-transmission, to: elongation-matters-for-three-parent-ivf, type: supports,
+     warrant: "Three-parent IVF introduces donor mitochondria to prevent inherited mitochondrial disease."}
+  - {from: roles-of-mitochondria-and-nucleotides-open, to: some-genomes-may-support-elongation, type: qualifies}
+  - {from: elongation-matters-for-three-parent-ivf, to: mitochondrial-replacement-may-offer-therapeutic-opportunities, type: supports, design: observation,
+     warrant: "The authors identify three-parent IVF as a setting in which replacing mitochondria could have implications for telomere length."}
+  - {from: variants-may-preserve-long-human-telomeres, to: mitochondrial-replacement-may-offer-therapeutic-opportunities, type: supports, design: observation,
+     warrant: "A possible benefit of particular mitochondrial genomes for telomere maintenance motivates the proposed application."}

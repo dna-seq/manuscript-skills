@@ -1,0 +1,418 @@
+intro: "The fastest revision separates strain-level observations from hypotheses. The analyses below test whether the group differences survive the way strains were measured and selected. Referee 1 reviewed statistics, Referee 2 challenged the interpretation and Referee 3 reviewed the worm experiments. The numbered codes in parentheses identify each referee’s original point in the full record."
+findings:
+- id: PR-1
+  merges: [EV-11, SK-1, SK-20, SK-21, FP-11]
+  section: Conclusions and Figures 5–6
+  quote: "modulate the same genetic pathways in opposite directions to achieve long life"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: new-data
+  decision: true
+  summary: Opposing expression leaves the mechanism open.
+  detail: "All three referees distinguish DAF-16 and mitoUPR targets from dependence. The cited interventions concern particular strains. Shared immunity and translation signatures alone cannot establish a shift from growth to defense."
+  action: "Decide how far the mechanistic claim should reach."
+  options:
+  - "Name strains with induction, report prior dependence separately and make alternative strategies a hypothesis from title through Discussion."
+  - "For opposing causal roles, verify the reversal and show that reversing the proposed changes selectively reduces the survival advantage over matched wild type in the respective groups."
+- id: PR-2
+  merges: [EV-1, SK-2, FP-4, EV-2, FP-2]
+  section: Methods, differential expression
+  quote: "the model included a batch term"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: Study and temperature could separate strains before biology does.
+  detail: "All three referees need to know which contrasts the three series permit. Figure 1I supplies a survival control for glp-1, but the RNA comparator remains unclear."
+  action: "Identify the comparisons that can support a joint analysis."
+  options:
+  - "Map libraries, biological replicates, collection and sequencing batches, temperature and N2 reuse. Qualify inseparable contrasts as joint effects."
+  - "Use matched within-batch contrasts on common genes and repeat the groups, targets and correlations without glp-1. Show series, temperature-matched N2 and replicate subsets."
+- id: PR-3
+  merges: [EV-8, SK-3]
+  section: Results, Figure 4 and Figure S28
+  quote: "reveal that the long-lived mutants cluster into three distinct longevity groups"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: A mixed profile in one strain may explain the third group.
+  detail: "Figure 4A describes two groups among eight. Referees 1 and 2 could not recover how the separate rlog transformations led to the nine-strain matrix and three groups in S28."
+  action: "Define the matrix, feature selection, scaling, distance, linkage and cut."
+  options:
+  - "Describe two contrasting sets and the mixed ife-2 profile in this panel."
+  - "Compare two and three groups under replicate resampling, alternative features and distances sensitive to profile shape."
+- id: PR-4
+  merges: [EV-9, SK-4, FP-10]
+  section: Results, Figure 4C–D
+  quote: "of the 507 genes commonly upregulated"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: Four strains carry the quantitative argument for a six-strain group.
+  detail: "All three referees recognise the example is explicit. The four named strains account for the 188 and 258 reversals, leaving clk-1 and sod-2 outside the calculation."
+  action: "Explain the selection and specify the scope of the counts."
+  options:
+  - "Keep the counts explicitly exploratory and name the four strains."
+  - "Give the full six-by-two comparison using Table S4 if applicable, denominators, both directions and effect sizes for the omitted strains."
+- id: PR-5
+  merges: [SK-5, FP-5]
+  section: Abstract and Results, Figure 3
+  quote: "most pairs of long-lived mutants exhibited a significant overlap"
+  category: Numbers and statistics
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: Shared controls can inflate apparent agreement.
+  detail: "Referees 2 and 3 need a reference distribution that respects joint detectability, list sizes, batch and shared N2 estimates. Several partners per strain need not amount to most of 36 pairs."
+  action: "Report observed and expected counts, test tails and the number of significant pairs by direction."
+  options:
+  - "Describe intersections in jointly testable genes and qualify their significance."
+  - "Use disjoint controls where feasible or exchangeable within-batch permutations preserving control reuse. Adjust across pairs and directions."
+- id: PR-6
+  merges: [EV-10, SK-9, FP-9, EV-29]
+  section: Results, Figures 5–6 and S31
+  quote: "33 of the same transcription factors were implicated in group 1 and group 2 longevity mutants"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: A motif cannot supply the sign of a regulatory effect.
+  detail: "All three referees need the rule for combining signed calls across strains. Of 33 shared factors, three fall outside the 25 opposite and five concordant calls."
+  action: "Give the intersection, inference software, motif source, promoter window, background, cutoffs, target IDs, ranking and exclusions."
+  options:
+  - "Report unsigned enrichment where direction is uncertain."
+  - "Show per-strain signs and group consensus including conflicts, with a sensitivity check across eligible DAF-16 and ATFS-1 targets beyond the displayed ranks."
+- id: PR-7
+  merges: [EV-4, SK-7, FP-7]
+  section: Results, Figure 2A–B
+  quote: "853 genes whose expression levels are positively correlated"
+  category: Numbers and statistics
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: The number of selected genes depends on an unspecified screen.
+  detail: "All three referees distinguish differential expression from testing correlations across strains. Both FUdR analyses use the same genotypes."
+  action: "Give paired summaries, independent n, eligible genes, model, signs and threshold by condition."
+  options:
+  - "Describe the calls and their intersection as exploratory."
+  - "Report multiplicity-adjusted counts, influence of daf-2 and overlap after repeating selection with both lifespan labels permuted together across comparable strains."
+- id: PR-8
+  merges: [EV-5, SK-8, FP-8]
+  section: Discussion, lifespan
+  quote: "can be used as a predictor of longevity"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: The same strains supply discovery and apparent performance.
+  detail: "All three referees see a strain-level association. Individual prognosis and classification of treatments address different questions."
+  action: "Choose the intended prediction target."
+  options:
+  - "Describe the associations within the panel."
+  - "Hold out whole genotypes across both conditions, including daf-2. Select genes within training folds and compare errors to the training mean with uncertainty. Individual prognosis needs individual pairs."
+- id: PR-9
+  merges: [EV-13, SK-10, FP-12]
+  section: Results and Figure 7B
+  quote: "Among the genes upregulated in seven or more long-lived mutants"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: The functional interpretation needs the list actually tested.
+  detail: "All three referees distinguish nested counts from the unresolved choice of enrichment input. The Abstract’s 62 genes could be a subset of 362."
+  action: "Identify each Table S7 list, cutoff, justification, term counts, eligible background and adjusted results."
+  options:
+  - "Tie each conclusion to its tested list, including any result restricted to 362 genes."
+  - "For a common six-mutant claim, show enrichment on the 196 and 62 alongside results at five and seven."
+- id: PR-10
+  merges: [EV-18, SK-11, SK-14, FP-14, FP-15]
+  section: Results, Figures 8–9
+  quote: "decreased lifespan in both *nuo-6* and wild-type worms"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: Shortening in both backgrounds leaves selective dependence open.
+  detail: "All three referees note that two separate tests cannot measure a difference in treatment effects. A negative daf-2 result also depends on effective depletion."
+  action: "Decide whether the claim is about the observed response or preferential requirement."
+  options:
+  - "Name the affected backgrounds, preserve the two supported eat-2 decreases and qualify the null observations for the three finalists."
+  - "Estimate the change in the nuo-6 advantage over wild type relative to empty vector for all seven, with matched trial intervals on a stated scale. Compare the finalists across strains with evidence of comparable depletion. To attribute the effect to induction, distinguish a return to wild-type expression from stronger depletion."
+- id: PR-11
+  merges: [EV-24, SK-15, FP-18]
+  section: Abstract and Figure 10
+  quote: "Upregulation of at least some of these genes was sufficient"
+  category: Claims and evidence
+  severity: major
+  stage: now
+  cost: new-data
+  decision: true
+  summary: One transgenic line cannot isolate the effect of gene dosage.
+  detail: "All three referees note that the named constructs differ in promoter and marker. Only the C08F11.7 single line is reported to live longer."
+  action: "Decide which effect to claim."
+  options:
+  - "Report the named line’s lifespan and challenge outcomes, leaving sufficiency as a hypothesis."
+  - "Provide expression measurements and evidence separating the gene from background, insertion and marker effects, such as independent lines with matched controls."
+- id: PR-12
+  merges: [EV-15, EV-16, SK-22, FP-13]
+  section: Results and Figure S37
+  quote: "we calculated a weighted mortality score for each gene"
+  category: Numbers and statistics
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: The ranking could change with scoring time and control separation.
+  detail: "All three referees found the ratio. Its denominator shrinks when daf-16 and empty-vector mortality converge. The later explanation for choosing three does not explain the first seven."
+  action: "Show time origin, scoring window, censoring, control values, unscaled effects, scores, aggregation, ties and both selection rules by trial."
+  options:
+  - "Label the screen exploratory and identify independent retests and selected examples."
+  - "Report adjusted results across primary tests and compare ranks at nearby times and with direct survival contrasts, accounting for small or zero denominators."
+- id: PR-13
+  merges: [EV-21, EV-22, EV-23, FP-21]
+  section: Methods, lifespan and screen
+  quote: "For lifespan and survival analyses, a log-rank test was used."
+  category: Numbers and statistics
+  severity: major
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: Independence and survival time are unclear in the follow-up comparisons.
+  detail: "Referees 1 and 3 need the risk sets. Starting exposure as eggs leaves adult entry uncertain. Plate effects, shared controls and removals can change the intervals and ordering."
+  action: "Separate screen from confirmation animals, define entry and pre-adult losses and list removals by cause, time and arm."
+  options:
+  - "Give trial effects and intervals, identifying single runs and limiting adult claims to documented adult follow-up."
+  - "Account for plate, trial and reused controls in combined estimates. Where removals differ materially, compare censoring at removal with counting events as failures."
+- id: PR-14
+  merges: [EV-25, SK-16]
+  section: Figure 10D
+  quote: "to a greater extent than either gene alone"
+  category: Numbers and statistics
+  severity: unknown
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: The double line’s incremental benefit remains uncertain.
+  detail: "Referees 1 and 2 found no direct contrast with each single line. The legend does not establish that the lines were tested together."
+  action: "Identify the comparable trials."
+  options:
+  - "Report the observed ordering within the respective experiments."
+  - "Estimate both matched differences with trial-adjusted intervals, especially the contrast against C08F11.7."
+- id: PR-15
+  merges: [EV-12, EV-30]
+  section: Results, Figures S19–25 and aging
+  quote: "we observed a highly significant degree of overlap"
+  category: Numbers and statistics
+  severity: info
+  stage: now
+  cost: reanalysis
+  decision: true
+  summary: The reference lists determine what counts as concordance.
+  detail: "Referee 1 could not reconstruct the earlier lists or the age contrast. List direction and size affect expected agreement."
+  action: "Specify each source, contrast, extraction, mapping, duplicates and eligible universe."
+  options:
+  - "Report raw directional intersections and list sizes only."
+  - "Give adjusted tests and the four age-direction counts per strain against expectations preserving each directional total."
+- id: PR-16
+  merges: [EV-28]
+  section: Methods, RNA isolation
+  quote: "Briefly, pre-fertile young adult worms were washed"
+  category: Claims and evidence
+  severity: info
+  stage: writing
+  cost: text
+  route: fixable-in-text
+  placement: limitations
+  summary: Whole-worm proportions can change when a tissue is absent.
+  detail: "Referee 1 notes that germline deficiency could increase the relative somatic signal in glp-1."
+  action: "Limit interpretation to whole-animal abundance, specify the collection landmark and discuss tissue composition. A check excluding strongly tissue-specific transcripts could test sensitivity."
+- id: PR-17
+  merges: [EV-17, SK-13, FP-22]
+  section: Conclusions
+  quote: "most individual differentially expressed genes do not exhibit a detectable effect"
+  category: Claims and evidence
+  severity: info
+  stage: writing
+  cost: text
+  route: fixable-in-text
+  placement: with-claim
+  summary: The screen covers a selected subset.
+  detail: "All three referees find that the conclusion extends beyond the available clones and assigned backgrounds."
+  action: "After reconciling counts, report the fraction with and without a detected effect by strain, retaining uncertainty about knockdown and clone identity."
+- id: PR-18
+  merges: [EV-20, SK-12, FP-24]
+  section: Results, RNAi heading
+  quote: "required for lifespan extension and resistance to stress"
+  category: Claims and evidence
+  severity: info
+  stage: writing
+  cost: text
+  route: fixable-in-text
+  placement: with-claim
+  summary: The loss-of-function screen concerns lifespan.
+  detail: "All three referees found the stress outcomes in the overexpression section. Those outcomes cannot show a requirement."
+  action: "Name the survival screen in the heading and keep the stress phenotypes with the transgenic lines."
+- id: PR-19
+  merges: [EV-19, FP-16]
+  section: Discussion, Figure 9C
+  quote: "but does decrease the lifespan"
+  category: Claims and evidence
+  severity: info
+  stage: writing
+  cost: text
+  route: fixable-in-text
+  placement: with-claim
+  summary: The collective wording loses a reported exception.
+  detail: "Referees 1 and 3 found a trend for K05C4.9 in eat-2."
+  action: "Name C08F11.7 and ugt-62 as the supported decreases and give the inconclusive K05C4.9 estimate and interval separately."
+- id: PR-20
+  merges: [FP-17]
+  section: Methods, targeted screen
+  quote: "The resulting eggs were placed on RNAi plates"
+  category: Claims and evidence
+  severity: unknown
+  stage: writing
+  route: fixable-in-text
+  cost: text
+  placement: methods
+  summary: The dietary context may change between profiling and screening.
+  detail: "Referee 3 could not match the clone and empty-vector food to OP50. [Das and colleagues](https://doi.org/10.1038/s44318-025-00634-7) give a reason to consider diet."
+  action: "Identify the bacterial backgrounds. Report any existing expression comparison on control food or limit the survival inference to the screening diet."
+- id: PR-21
+  merges: [FP-19]
+  section: Figure 10F
+  quote: "enhanced resistance to bacterial pathogens"
+  category: Claims and evidence
+  severity: info
+  stage: writing
+  cost: text
+  route: fixable-in-text
+  placement: with-claim
+  summary: Survival under challenge leaves the source of the benefit uncertain.
+  detail: "Referee 3 distinguishes baseline longevity, exposure, tolerance and pathogen control."
+  action: "Report longer survival on PA14 and leave pathogen specificity open without a direct comparison to the baseline survival effect."
+- id: PR-22
+  merges: [SK-19]
+  section: Abstract
+  quote: "decrease age-onset disease"
+  category: Claims and evidence
+  severity: info
+  stage: writing
+  cost: text
+  route: fixable-in-text
+  placement: with-claim
+  summary: The measured outcomes stop at worm survival and stress.
+  detail: "Referee 2 recognises that the disease application is tentative."
+  action: "Keep disease as motivation and end with the named line and measured outcomes. Leave age-related function and disease for future tests."
+- id: PR-23
+  merges: [EV-3, SK-6, FP-1]
+  section: Figure 2C–D
+  quote: "R-squared values as high as 0.901"
+  category: Numbers and statistics
+  severity: unknown
+  stage: now
+  cost: reanalysis
+  decision: true
+  owner: manuscript-integrity-check
+  summary: The illustrative fits need verification against the paired observations.
+  detail: "All three referees question the inputs. The integrity review reproduces both p-values with ten pairs and signed r, although the legend lists nine colours and Results gives R²."
+  action: "Reconcile the statistics using study records."
+  options:
+  - "Identify the model, n, degrees of freedom, signed r, R², adjustments and paired scales if they reproduce the examples."
+  - "Recalculate from the strain values, including the [earlier series](https://doi.org/10.1111/acel.13740). Identify wild type and check matched relative extension by temperature and FUdR with and without glp-1."
+- id: PR-24
+  merges: [EV-7, FP-6, EV-31, SK-18]
+  section: Figure S27
+  quote: "Significantly downregulated genes (p<0.01) were compared between each pair of long-lived mutants."
+  category: Numbers and statistics
+  severity: info
+  stage: now
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+  owner: manuscript-integrity-check
+  summary: Figure S27 needs a worked pair.
+  detail: "All three referees question the percentage. The integrity review also identifies incompatible descriptions of the eat-2 and daf-2 result."
+  action: "Verify both downregulated set sizes, intersection, background and p-value. Reconcile calls and distinguish the focal percentage from the Jaccard union denominator."
+- id: PR-25
+  merges: [EV-14]
+  section: Methods, RNAi screen
+  quote: "leaving 116 clones"
+  category: Numbers and statistics
+  severity: info
+  stage: now
+  route: fixable-in-text
+  placement: methods
+  cost: text
+  owner: manuscript-integrity-check
+  summary: The strain counts total 115.
+  detail: "Referee 1 and the integrity review found one missing allocation in 52+63."
+  action: "Track all 196 through availability, growth, strain, first assay, exclusions, completion and retesting."
+- id: PR-26
+  merges: [SK-17, FP-23]
+  section: Figure 10G
+  quote: "C07F11.7 OE and *ugt-62* OE worms"
+  category: Claims and evidence
+  severity: unknown
+  stage: now
+  route: fixable-in-text
+  placement: with-claim
+  cost: text
+  owner: manuscript-integrity-check
+  summary: The assay and construct names differ.
+  detail: "Referees 2 and 3 and the integrity review distinguish C07F11.7 from C08F11.7."
+  action: "Match scoring sheets and curve labels to PHX6868/sybIs6868 and restrict the attribution to verified challenges."
+- id: PR-27
+  merges: [EV-26, FP-20]
+  section: Methods, paraquat
+  quote: "100 µL FUdR"
+  category: Reporting and availability
+  severity: info
+  stage: now
+  route: fixable-in-text
+  placement: methods
+  cost: text
+  owner: manuscript-reporting-check
+  summary: The reported volume leaves the exposure unknown.
+  detail: "Referees 1 and 3 raise a further methods question for the reporting review."
+  action: "Give the final FUdR concentration from the study record and state whether it was the same in all comparisons."
+- id: PR-28
+  merges: [EV-27]
+  section: Discussion, online tool
+  quote: "The tool is online for everyone to use"
+  category: Reporting and availability
+  severity: info
+  stage: final
+  route: fixable-in-text
+  placement: methods
+  cost: text
+  owner: manuscript-reporting-check
+  summary: The combined viewer output lacks a fixed reference.
+  detail: "Referee 1 and the reporting review could identify the series but could not trace a displayed comparison to a release."
+  action: "At release, identify archived matrices, sample metadata, statistics, mappings, settings and scripts or supply a versioned snapshot with a persistent identifier."
+dismissed:
+- summary: "Figure 3 does not itself claim a majority of pairs"
+  source: "Referee 1, overlap (EV-6)"
+  why: "It says multiple partners per mutant. The Abstract does say most pairs. The independent concern about the reference distribution remains in the review."
+- summary: "The Discussion does not assign opposite growth and defense allocations to the two groups"
+  source: "Referee 3, reproductive state (FP-3)"
+  why: "It proposes a shared shift. The separate concern about tissue composition in whole-worm RNA remains."
+not_checked:
+- check: "Plots, tables, analysis files and accessions"
+  why: "The local manuscript supplied legends and links only."
+  leaves_open: "Tables or source files might answer some questions and the plotted values and underlying analyses remain unverified."
+- check: "The current reviewer form, full source papers and a comprehensive priority search"
+  why: "The blind review used the plugin’s venue records, cited metadata and permitted topic search."
+  leaves_open: "Journal-specific questions, prior study details and exhaustive novelty remain uncertain."

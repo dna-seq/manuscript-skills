@@ -1,0 +1,181 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence; empty when the answer settles the point
+# An item becomes a finding with claim, undermined_by and change filled; an answer beside a change is a
+# partial one, named in the finding. Any other stays on the graph alone. Leave claim empty when the flag
+# names no real problem.
+readings:
+  AM-1:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Title): "Opposing Gene Expression Programs Define Distinct Aging Strategies": Every line of evidence for this root claim passes through distinct-groups-use-opposite-pathway-changes; if it falls, the claim has none. It rests on: the headline claim (Conclusions): "At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in [...]".
+    # quote: Opposing Gene Expression Programs Define Distinct Aging Strategies
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A headline claim has no evidence of the paper's own beneath it (major)
+    # Argument map, unsupported, on the headline claim (Abstract): "Based on these findings, we believe that by gaining insight into the aging process, that knowledge can be applied to [...]": No path of support leads from this root claim to the paper's own evidence.
+    # quote: Based on these findings, we believe that by gaining insight into the aging process, that knowledge can be applied to identify novel therapeutic targets for neurodegenerative disease
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Abstract): "Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and [...]": Every line of evidence for this root claim passes through individual-genes-affect-both-traits; if it falls, the claim has none. It rests on: the headline claim (Conclusions): "at least some of the differentially expressed genes can affect both lifespan and stress resistance individually.".
+    # quote: Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and decrease age-onset disease
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Abstract): "Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "overexpression of C08F11.7 significantly increased lifespan"; the evidence (Results): "the majority of RNAi clones did not affect *daf-2* lifespan but some RNAi clones were found that modestly increased or decreased longevity"; the evidence (Results): "Overexpression of C08F11.7 
+    # quote: Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and decrease age-onset disease
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Conclusions): "This includes pathways involved in cellular resilience and innate immunity.": Every line of evidence for this root claim passes through shared-increases-enrich-defense-and-metabolism; if it falls, the claim has none. It rests on: the headline claim (Abstract): "Upregulated genes were enriched in immunity, defense and metabolism".
+    # quote: This includes pathways involved in cellular resilience and innate immunity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Conclusions): "This includes pathways involved in cellular resilience and innate immunity.": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense [...]"; the evidence (Results): "Among the genes upregulated in seven or more long-lived mutants, there was an overrepresentation of genes involved in innate immuni
+    # quote: This includes pathways involved in cellular resilience and innate immunity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Conclusions): "At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "genes that are activated by DAF-16 (Class I target genes) are upregulated in most of the group 1 longevity mutants, but either unchanged or decreased in group [...]"; the evidence (Supplemental Figures): "Interestingly, in group 1 longevity mutants there were a greater nu
+    # quote: At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in some cases modulate the same genetic pathways in opposite directions to achieve long life
+    claim: |-
+      At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in some cases modulate the same genetic pathways in opposite directions to achieve long life.
+    undermined_by: |-
+      While our data identify several genes that are regulated in opposite directions in group 1 and group 2 longevity mutants, we do not yet know the extent to which each of these genes contribute to the longevity of group 1 and group 2 mutants.
+    answered: |-
+      We and others have also shown that the mitochondrial unfolded protein response (mitoUPR) is required for the extended longevity of group 1 longevity mutants *nuo-6, isp-1, clk-1* and *glp-1* ^[17], [28]^. As with the DAF-16 target genes, we found that mitoUPR target genes are upregulated in most of the group 1 longevity mutants, but downregulated or unchanged in group 2 longevity mutants ([Figure 6](#fig6)).
+    change: |-
+      Describe the opposing expression patterns as observations and present the idea that opposite changes in the same pathway extend lifespan in the two groups as a hypothesis.
+  AM-8:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Conclusions): "While most individual differentially expressed genes do not exhibit a detectable effect on longevity": Every line of evidence for this root claim passes through most-screened-knockdowns-show-no-effect; if it falls, the claim has none. It rests on: the claim (Discussion): "The majority of RNAi clones targeting commonly upregulated genes had no significant effect on longevity.".
+    # quote: While most individual differentially expressed genes do not exhibit a detectable effect on longevity
+    claim: |-
+      While most individual differentially expressed genes do not exhibit a detectable effect on longevity
+    undermined_by: |-
+      For the targeted RNAi lifespan screen, there were RNAi clones for 154 of the 196 genes upregulated in 6 or more long-lived mutants. We found that several of these clones did not grow after two attempts leaving 116 clones.
+    answered: |-
+      The majority of RNAi clones targeting commonly upregulated genes had no significant effect on longevity. This could be due to multiple reasons: (1) increased expression of the gene in long-lived mutants does not contribute to longevity; (2) increased expression of the gene contributes to longevity but the effect size is too small to detect when acting individually; (3) the level of knockdown achieved by the RNAi clone was not sufficient to inhibit gene function thereby resulting in no effect on longevity (we did not measure the level of knockdown achieved as we do not know what level of knockdown is need to affect function and it was unfeasible for this screen); or (4) the RNAi clone did not target the correct gene (the Ahringer RNAi library is known to have errors and we only confirmed the sequence of RNAi clones for positive hits).
+    change: |-
+      Limit the conclusion to the finding that most RNAi clones tested against commonly upregulated genes produced no detectable lifespan change in the mutant background screened.
+  AM-9:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Conclusions): "Overall, this work demonstrates that there are both shared and unique pathways contributing to lifespan extension in [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "genes that are activated by DAF-16 (Class I target genes) are upregulated in most of the group 1 longevity mutants, but either unchanged or decreased in group [...]"; the evidence (Supplemental Figures): "Interestingly, in group 1 longevity mutants there were a greater num
+    # quote: Overall, this work demonstrates that there are both shared and unique pathways contributing to lifespan extension in genetic long-lived mutants
+    claim: |-
+      Overall, this work demonstrates that there are both shared and unique pathways contributing to lifespan extension in genetic long-lived mutants.
+    undermined_by: |-
+      We found that RNAi targeting all of these genes decreased lifespan in both *nuo-6* and wild-type worms ([Figure 8B,C](#fig8); [Figure S38](#figs38)). This suggests that these genes are generally important for longevity and not specifically required for the extended longevity of *nuo-6* worms.
+    answered: |-
+      Disruption of *hif-1* does not affect the longevity of group 2 mutants, but does affect the lifespan of some group 1 mutants (*clk-1, isp-1, nuo-6*) but not others (*daf-2, glp-1*).
+    change: |-
+      Distinguish the shared and strain-specific expression patterns and individual gene effects established here from evidence in prior studies that particular pathways contribute to lifespan extension in specific mutants.
+  AM-10:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, on the claim (Discussion): "Genes involved in metabolism, immunity, translation and stress resilience were found to be central regulators of [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense [...]"; the evidence (Results): "Among the genes upregulated in seven or more long-lived mutants, there was an overrepresentation o
+    # quote: Genes involved in metabolism, immunity, translation and stress resilience were found to be central regulators of longevity
+    claim: |-
+      Genes involved in metabolism, immunity, translation and stress resilience were found to be central regulators of longevity.
+    undermined_by: |-
+      Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense response and innate immunity. **C.** Among the 362 genes that are downregulated in 5 or more long-lived mutants there was an enrichment for genes involved in translation, ribosome and gene expression.
+    answered: |-
+      Our group and others have previously demonstrated an important role for innate immune signaling in the extended longevity of long-lived mutants ^[25], [26]^. We and others have also shown that various pathways of cellular resilience promote longevity in long-lived mutants ^[16], [17], [27], [36], [48], [52], [53]^.
+
+      Genes that were found to be downregulated in multiple long-lived mutants were involved in translation and gene expression, anabolic processes that promote growth. Previous work has demonstrated that decreasing translation is sufficient to extend lifespan ^[7], [8], [40]^.
+    change: |-
+      Report which functions were enriched among upregulated and downregulated genes and reserve claims of regulatory importance for pathways with functional evidence.
+  AM-11:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the headline claim (Conclusions): "This includes pathways involved in cellular resilience and innate immunity.": The paper states this against the claim and does not answer it: the caveat (Discussion): "Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan [...]".
+    # quote: This includes pathways involved in cellular resilience and innate immunity
+    claim: |-
+      We found that these mutants share many gene expression changes suggesting that they employ a number of common genetic pathways to promote longevity. This includes pathways involved in cellular resilience and innate immunity.
+    undermined_by: |-
+      Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan in wild-type worms suggesting that at least in some mutants the effect on longevity may be non-specific ^[36]^.
+    answered: |-
+      For example, the p38-mediated innate immune signaling pathways is required for the extended longevity of *daf-2, clk-1, isp-1, nuo-6, ife-2, eat-2* and *osm-5* mutants ^[25], [26], [27]^. The mitochondrial unfolded protein response is needed for the long life of *clk-1, isp-1, nuo-6* and *glp-1* mutants ^[17], [28]^.
+    change: null
+  AM-12:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the headline claim (Conclusions): "At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into [...]": The paper states this against the claim and does not answer it: the caveat (Discussion): "Thus, at least some of the differences between the long-lived mutants may be due to normal variations in gene expression measurement."; the caveat (Discussion): "we do not yet know the extent to which each of these genes contribute to the longevity of group 1 and group 2 mutants."; the caveat (Discussion): "Cont
+    # quote: At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in some cases modulate the same genetic pathways in opposite directions to achieve long life
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the headline claim (Conclusions): "While most individual differentially expressed genes do not exhibit a detectable effect on longevity": The paper states this against the claim and does not answer it: the caveat (Discussion): "increased expression of the gene contributes to longevity but the effect size is too small to detect when acting individually"; the caveat (Discussion): "the level of knockdown achieved by the RNAi clone was not sufficient to inhibit gene function thereby resulting in no effect on longevity (we did not measure [...]"; the caveat (Disc
+    # quote: While most individual differentially expressed genes do not exhibit a detectable effect on longevity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-14:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the claim (Results): "suggesting that the pathways promoting longevity in this mutant are relatively unique compared to other long-lived [...]": The paper states this against the claim and does not answer it: the caveat (Discussion): "Thus, at least some of the differences between the long-lived mutants may be due to normal variations in gene expression measurement.".
+    # quote: suggesting that the pathways promoting longevity in this mutant are relatively unique compared to other long-lived mutants
+    claim: |-
+      *eat-2* mutants showed the least overlap with other long-lived mutants suggesting that the pathways promoting longevity in this mutant are relatively unique compared to other long-lived mutants.
+    undermined_by: |-
+      When we previously examined gene expression by RNA-seq in the same strain with the same experimental paradigm but at different times, we observed that there were significant differences in gene expression ^[51]^. Thus, at least some of the differences between the long-lived mutants may be due to normal variations in gene expression measurement.
+    answered: |-
+      When experiments spanned two sequencing batches, the model included a batch term to account for this source of variation.
+    change: |-
+      Limit Figure 3 to the low overlap of upregulated genes in *eat-2* and acknowledge that measurement variability or opposite regulation of shared pathways could reduce this overlap.
+  AM-15:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the claim (Results): "These results suggest that group 1 longevity mutants rely on the DAF-16 stress response pathway to promote longevity [...]": The paper states this against the claim and does not answer it: the caveat (Discussion): "Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan [...]".
+    # quote: These results suggest that group 1 longevity mutants rely on the DAF-16 stress response pathway to promote longevity while group 2 mutants utilize other pathways
+    claim: |-
+      These results suggest that group 1 longevity mutants rely on the DAF-16 stress response pathway to promote longevity while group 2 mutants utilize other pathways.
+    undermined_by: |-
+      Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan in wild-type worms suggesting that at least in some mutants the effect on longevity may be non-specific ^[36]^.
+    answered: |-
+      We and others have demonstrated that the FOXO transcription factor DAF-16 contributes to lifespan extension in *daf-2* worms, as well as other group 1 mutants including *nuo-6, isp-1, clk-1* and *glp-1* ^[1], [16], [37]^. In examining the expression of high confidence DAF-16 target genes ^[38]^, we found that genes that are activated by DAF-16 (Class I target genes) are upregulated in most of the group 1 longevity mutants, but either unchanged or decreased in group 2 mutants ([Figure 5](#fig5)).
+    change: |-
+      Describe the difference in DAF-16 target expression in Figure 5, identify the group 1 strains with functional evidence and leave open whether DAF-16 contributes to lifespan extension in group 2.
+  AM-16:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, on the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in [...]": 'minimum mutants for figure 7b enrichment' is given as seven mutants (the evidence (Results): "Among the genes upregulated in seven or more long-lived mutants, there was an [...]") and as 6 mutants (the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there [...]"), which differ by more than rounding. It rests on: the evidence (Results): "Among the genes upregul
+    # quote: Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense response and innate immunity
+    claim: |-
+      Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense response and innate immunity.
+    undermined_by: |-
+      Among the genes upregulated in seven or more long-lived mutants, there was an overrepresentation of genes involved in innate immunity, defense and metabolism ([Figure 7B](#fig7), [Figure S33](#figs33)).
+    answered: |-
+      There were 196 genes that were found to be significantly upregulated in six or more long-lived mutants. There were 362 genes that were found to be downregulated in five or more long-lived mutants. We performed Gene Ontology (GO) term and KEGG pathway enrichment on these sets of overlapping genes.
+    change: |-
+      Verify the input to Figure 7B and replace “seven or more” in the Results with “six or more” if the analysis used the stated 196-gene set.
+  AM-17:
+    # Stated parts do not add up to their stated total (major)
+    # Argument map, arithmetic, on the evidence (Supplemental Figures): "There were 33 transcription factors that were found to be significantly modulated in all three longevity groups.": 'transcription factors shared by all three groups' is given as 33 factors, but its parts 25 factors + 5 factors add up to 30. It rests on: the evidence (Supplemental Figures): "Of those 33 transcription factors, 25 are modulated in opposite directions in group 1 and group 2 longevity mutants"; the evidence (Supplemental Figures): "while only 5 are modulated in the same direction.".
+    # quote: There were 33 transcription factors that were found to be significantly modulated in all three longevity groups
+    claim: |-
+      There were 33 transcription factors that were found to be significantly modulated in all three longevity groups.
+    undermined_by: |-
+      Of those 33 transcription factors, 25 are modulated in opposite directions in group 1 and group 2 longevity mutants, while only 5 are modulated in the same direction.
+    answered: null
+    change: |-
+      Specify which groups define the set of 33 transcription factors and either explain how the remaining three were classified or correct the counts in the Results and Figure S31.

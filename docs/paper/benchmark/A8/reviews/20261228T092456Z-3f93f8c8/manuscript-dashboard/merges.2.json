@@ -1,0 +1,160 @@
+{
+  "merge": [
+    {
+      "keep": "PR-1",
+      "ids": [
+        "IC-4",
+        "AM-9",
+        "AM-10",
+        "AM-15"
+      ],
+      "detail": "The expression contrasts show neither exclusive DAF-16 dependence in group 1 nor its absence in group 2. Earlier strain-specific interventions and the phenotypes of selected lines cannot establish the broader claim that metabolism, immunity, translation and stress responses are central regulators across this panel. Distinguish the functional evidence by strain from enrichment and the proposed allocation model. (EV-11, SK-1, SK-20, SK-21, FP-11)"
+    },
+    {
+      "keep": "PR-2",
+      "ids": [
+        "IC-2",
+        "RP-1"
+      ],
+      "summary": "Batch and temperature may contribute to the separation of strains."
+    },
+    {
+      "keep": "PR-4",
+      "ids": [
+        "IC-3"
+      ]
+    },
+    {
+      "keep": "PR-6",
+      "ids": [
+        "RP-4"
+      ]
+    },
+    {
+      "keep": "PR-7",
+      "ids": [
+        "RP-2"
+      ]
+    },
+    {
+      "keep": "PR-8",
+      "ids": [
+        "IC-5"
+      ]
+    },
+    {
+      "keep": "PR-9",
+      "ids": [
+        "IC-7",
+        "AM-16"
+      ],
+      "detail": "Figure 7B assigns its functional result to 196 genes up in six or more, while Results says seven or more. The Abstract’s 62 downregulated genes at six could be a subset of 362 at five. The functional interpretation depends on which lists were analysed. (EV-13, SK-10, FP-12)"
+    },
+    {
+      "keep": "PR-12",
+      "ids": [
+        "RP-6"
+      ]
+    },
+    {
+      "keep": "PR-13",
+      "ids": [
+        "RP-5"
+      ]
+    },
+    {
+      "keep": "PR-14",
+      "ids": [
+        "IC-13"
+      ]
+    },
+    {
+      "keep": "IC-10",
+      "ids": [
+        "PR-17",
+        "PR-18",
+        "AM-8"
+      ]
+    },
+    {
+      "keep": "IC-11",
+      "ids": [
+        "PR-19"
+      ]
+    },
+    {
+      "keep": "IC-14",
+      "ids": [
+        "PR-22"
+      ]
+    },
+    {
+      "keep": "IC-1",
+      "ids": [
+        "PR-23"
+      ]
+    },
+    {
+      "keep": "IC-6",
+      "ids": [
+        "PR-24"
+      ]
+    },
+    {
+      "keep": "IC-9",
+      "ids": [
+        "PR-25"
+      ]
+    },
+    {
+      "keep": "IC-12",
+      "ids": [
+        "PR-26"
+      ]
+    },
+    {
+      "keep": "RP-10",
+      "ids": [
+        "PR-27"
+      ]
+    },
+    {
+      "keep": "RP-8",
+      "ids": [
+        "PR-28"
+      ]
+    }
+  ],
+  "keep_apart": [
+    {
+      "ids": [
+        "AM-14",
+        "PR-5"
+      ],
+      "why": "Low overlap and biological uniqueness are different questions. The panel asks how to estimate overlap, while the map challenges the interpretation in eat-2."
+    },
+    {
+      "ids": [
+        "IC-8",
+        "PR-6"
+      ],
+      "why": "Accounting for three remaining factors is separate from reconstructing a signed inference method."
+    },
+    {
+      "ids": [
+        "PR-11",
+        "RP-7"
+      ],
+      "why": "Phenotype attribution requires a comparison. The line description separately requires metadata."
+    }
+  ],
+  "update": [
+    {
+      "id": "AM-14",
+      "quote": "*eat-2* mutants showed the least overlap with other long-lived mutants suggesting that the pathways promoting longevity in this mutant are relatively unique compared to other long-lived mutants",
+      "section": "Figure 3",
+      "summary": "Low overlap in eat-2 does not establish a unique pathway.",
+      "detail": "The figure compares same-direction changes in upregulated genes. Technical variability or opposite regulation of shared pathways can also reduce the intersection."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "A8",
+    "outcome": "partial",
+    "quote": "We now show that when mitochondrial activity is disrupted in mouse zygotes, via exposure to 20% O 2 or rotenone, telomere elongation between the 8-cell and blastocyst stage is impaired, with shorter telomeres apparent in the pluripotent Inner Cell Mass (ICM) and persisting after organogenesis. Identical defects of elevated mtROS in zygotes followed by impaired telomere elongation, occurred with maternal obesity or advanced age. We further demonstrate that telomere elongation during ICM formation is controlled by mitochondrial-nuclear communication at fertilization. Using mitochondrially-targeted therapeutics (BGP-15, MitoQ, SS-31, metformin) we demonstrate that it is possible to modulate the preimplantation telomere resetting process and restore deficiencies in neonatal telomere length.",
+    "where": "sources/A8.txt, line 1, sentences 2–5",
+    "note": "The mouse experiment shows impaired elongation from the 8-cell stage to the blastocyst and shorter telomeres persisting after organogenesis. The abstract gives no test of significance for that impairment and does not specify which exposure groups had neonatal deficits."
+  },
+  {
+    "id": "A9",
+    "outcome": "partial",
+    "quote": "We now show that when mitochondrial activity is disrupted in mouse zygotes, via exposure to 20% O 2 or rotenone, telomere elongation between the 8-cell and blastocyst stage is impaired, with shorter telomeres apparent in the pluripotent Inner Cell Mass (ICM) and persisting after organogenesis. Identical defects of elevated mtROS in zygotes followed by impaired telomere elongation, occurred with maternal obesity or advanced age. We further demonstrate that telomere elongation during ICM formation is controlled by mitochondrial-nuclear communication at fertilization. Using mitochondrially-targeted therapeutics (BGP-15, MitoQ, SS-31, metformin) we demonstrate that it is possible to modulate the preimplantation telomere resetting process and restore deficiencies in neonatal telomere length.",
+    "where": "sources/A9.txt, line 1, sentences 2–5",
+    "note": "The authors report elevated mitochondrial ROS in zygotes and impaired telomere elongation with maternal obesity or advanced age. They do not report mitochondrial integrity in oocytes or separately establish shorter neonatal telomeres for either maternal group."
+  },
+  {
+    "id": "A17",
+    "outcome": "confirmed",
+    "quote": "We have used whole genome sequencing data of 250 family trios from the Genome of the Netherlands project to perform computational measurement of TL and a series of regression and genome-wide association analyses to reveal TL inheritance patterns and associated genetic factors. Our results confirm that TL is a largely heritable trait, primarily with mother’s, and, to a lesser extent, with father’s TL having the strongest influence on the offspring.",
+    "where": "sources/A17.txt, line 1, sentences 3–4",
+    "note": "In 250 Dutch family trios, maternal telomere length had a stronger influence on offspring telomere length than paternal length did. This supplies the human evidence cited at [11], while the bird comparison has its own citation."
+  },
+  {
+    "id": "A23",
+    "outcome": "partial",
+    "quote": "Light-mediated activation (660 nm) of the Mito-FAP–MG-2I complex led to a rapid loss of mitochondrial respiration, decreased electron transport chain complex activity, and mitochondrial fragmentation. Importantly, one round of singlet oxygen produced a persistent secondary wave of mitochondrial superoxide and hydrogen peroxide lasting for over 48 h after the initial insult. By following ROS intermediates, we were able to detect hydrogen peroxide in the nucleus through ratiometric analysis of the oxidation of nuclear cysteine residues. Despite mitochondrial DNA (mtDNA) damage and nuclear oxidative stress induced by dysfunctional mitochondria, there was a lack of gross nuclear DNA strand breaks and apoptosis. Targeted telomere analysis revealed fragile telomeres and telomere loss as well as 53BP1-positive telomere dysfunction-induced foci (TIFs), indicating that DNA double-strand breaks occurred exclusively in telomeres as a direct consequence of mitochondrial dysfunction. These telomere defects activated ataxia-telangiectasia mutated (ATM)-mediated DNA damage repair signaling. Furthermore, ATM inhibition exacerbated the Mito-FAP–induced mitochondrial dysfunction and sensitized cells to apoptotic cell death. This profound sensitivity of telomeres through hydrogen peroxide induced by dysregulated mitochondria reveals a crucial mechanism of telomere–mitochondria communication underlying the pathophysiological role of mitochondrial ROS in human diseases.",
+    "where": "sources/A23.txt, line 1, sentences 4–11",
+    "note": "The experiment links induced mitochondrial dysfunction to telomere damage through hydrogen peroxide. The authors discuss human diseases but do not identify the experimental cells as human."
+  },
+  {
+    "id": "A30",
+    "outcome": "partial",
+    "quote": "Leukocyte telomere length (LTL) is a predictor of age-related disease onset and mortality. The association in adults of psychosocial stress or stress biomarkers with LTL suggests telomere biology may represent a possible underlying mechanism linking stress and health outcomes. It is, however, unknown whether stress exposure in intrauterine life can produce variations in LTL, thereby potentially setting up a long-term trajectory for disease susceptibility. We, therefore, as a first step, tested the hypothesis that stress exposure during intrauterine life is associated with shorter telomeres in adult life after accounting for the effects of other factors on LTL. LTL was assessed in 94 healthy young adults. Forty-five subjects were offspring of mothers who had experienced a severe stressor in the index pregnancy (prenatal stress group; PSG), and 49 subjects were offspring of mothers who had a healthy, uneventful index pregnancy (comparison group; CG). Prenatal stress exposure was a significant predictor of subsequent adult telomere length in the offspring (178-bp difference between prenatal stress and CG; d = 0.41 SD units; P < 0.05). The effect was substantially unchanged after adjusting for potential confounders (subject characteristics, birth weight percentile, and early-life and concurrent stress level), and was more pronounced in women (295-bp difference; d = 0.68 SD units; P < 0.01). To the best of our knowledge, this study provides the first evidence in humans of an association between prenatal stress exposure and subsequent shorter telomere length.",
+    "where": "sources/A30.txt, line 1, sentences 1–9",
+    "note": "The study links a severe maternal stressor during pregnancy to shorter leukocyte telomeres in young adult offspring. The reference to psychosocial stress concerns prior research in adults, and the authors do not specify that the pregnancy stressor was psychological."
+  },
+  {
+    "id": "A37",
+    "outcome": "partial",
+    "quote": "Here, in a cohort of Ashkenazi Jewish centenarians, their offspring, and offspring-matched controls, we studied the inheritance and maintenance of telomere length and variations in two major genes associated with telomerase enzyme activity, hTERT and hTERC . We demonstrated that centenarians and their offspring maintain longer telomeres compared with controls with advancing age and that longer telomeres are associated with protection from age-related diseases, better cognitive function, and lipid profiles of healthy aging.",
+    "where": "sources/A37.txt, line 1, sentences 3–4",
+    "note": "Ashkenazi Jewish centenarians and their offspring maintained longer telomeres with advancing age than offspring-matched controls. The text does not identify the sampled cells as blood cells."
+  },
+  {
+    "id": "A38",
+    "outcome": "confirmed",
+    "quote": "Light-mediated activation (660 nm) of the Mito-FAP–MG-2I complex led to a rapid loss of mitochondrial respiration, decreased electron transport chain complex activity, and mitochondrial fragmentation. Importantly, one round of singlet oxygen produced a persistent secondary wave of mitochondrial superoxide and hydrogen peroxide lasting for over 48 h after the initial insult. By following ROS intermediates, we were able to detect hydrogen peroxide in the nucleus through ratiometric analysis of the oxidation of nuclear cysteine residues. Despite mitochondrial DNA (mtDNA) damage and nuclear oxidative stress induced by dysfunctional mitochondria, there was a lack of gross nuclear DNA strand breaks and apoptosis. Targeted telomere analysis revealed fragile telomeres and telomere loss as well as 53BP1-positive telomere dysfunction-induced foci (TIFs), indicating that DNA double-strand breaks occurred exclusively in telomeres as a direct consequence of mitochondrial dysfunction.",
+    "where": "sources/A38.txt, line 1, sentences 4–8",
+    "note": "Light activation disrupted mitochondrial function, and the authors directly attribute telomeric DNA breaks to that dysfunction. They also observed fragile telomeres and telomere loss."
+  },
+  {
+    "id": "A41",
+    "outcome": "partial",
+    "quote": "Here, we tested this model directly using a precision chemoptogenetic tool to produce the common lesion 8-oxo-guanine (8oxoG) exclusively at telomeres in human fibroblasts and epithelial cells. A single induction of telomeric 8oxoG is sufficient to trigger multiple hallmarks of p53-dependent senescence. Telomeric 8oxoG activates ATM and ATR signaling, and enriches for markers of telomere dysfunction in replicating, but not quiescent cells.",
+    "where": "sources/A41.txt, line 1, sentences 3–5",
+    "note": "Targeted 8oxoG induction in human fibroblasts and epithelial cells triggered multiple hallmarks of p53-dependent senescence. The authors do not identify the cells as normal and report increased telomere dysfunction markers only in replicating cells."
+  }
+]

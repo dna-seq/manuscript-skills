@@ -1,0 +1,81 @@
+{
+  "merge": [
+    {
+      "keep": "IC-1",
+      "ids": [
+        "PR-23"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “Individual genes exhibited R-squared values as high as 0.901 (p=0.0004)”"
+    },
+    {
+      "keep": "IC-10",
+      "ids": [
+        "PR-18"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “Individual genes that are modulated in the majority of long-lived mutants are required for lifespan extension and resist”"
+    },
+    {
+      "keep": "IC-11",
+      "ids": [
+        "PR-19"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “but does decrease the lifespan of the group 2 longevity mutant *eat-2*”"
+    },
+    {
+      "keep": "IC-12",
+      "ids": [
+        "PR-26"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “was increased in C07F11.7 OE and *ugt-62* OE worms”"
+    },
+    {
+      "keep": "IC-13",
+      "ids": [
+        "PR-14"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “increased lifespan to a greater extent than either gene alone”"
+    },
+    {
+      "keep": "IC-3",
+      "ids": [
+        "PR-4"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “of the 507 genes commonly upregulated in the group 1 mutants”"
+    },
+    {
+      "keep": "IC-4",
+      "ids": [
+        "PR-1"
+      ],
+      "why": "manuscript-argument-map and manuscript-integrity-check and manuscript-peer-review quote one passage: “modulate the same genetic pathways in opposite directions to achieve long life”"
+    },
+    {
+      "keep": "IC-5",
+      "ids": [
+        "PR-8"
+      ],
+      "why": "manuscript-integrity-check and manuscript-peer-review quote one passage: “The expression of these genes can be used as a predictor of longevity.”"
+    },
+    {
+      "keep": "PR-12",
+      "ids": [
+        "RP-6"
+      ],
+      "why": "manuscript-peer-review and manuscript-reporting-check quote one passage: “we calculated a weighted mortality score for each gene”"
+    },
+    {
+      "keep": "PR-13",
+      "ids": [
+        "RP-5"
+      ],
+      "why": "manuscript-peer-review and manuscript-reporting-check quote one passage: “For lifespan and survival analyses, a log-rank test was used.”"
+    },
+    {
+      "keep": "PR-2",
+      "ids": [
+        "RP-1"
+      ],
+      "why": "manuscript-peer-review and manuscript-reporting-check quote one passage: “the model included a batch term”"
+    }
+  ]
+}

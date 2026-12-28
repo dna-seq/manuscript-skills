@@ -1,0 +1,145 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence; empty when the answer settles the point
+# An item becomes a finding with claim, undermined_by and change filled; an answer beside a change is a
+# partial one, named in the finding. Any other stays on the graph alone. Leave claim empty when the flag
+# names no real problem.
+readings:
+  AM-1:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Title): "Opposing Gene Expression Programs Define Distinct Aging Strategies": Every line of evidence for this root claim passes through distinct-groups-use-opposite-pathway-changes; if it falls, the claim has none. It rests on: the headline claim (Conclusions): "At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in [...]".
+    # quote: Opposing Gene Expression Programs Define Distinct Aging Strategies
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A headline claim has no evidence of the paper's own beneath it (major)
+    # Argument map, unsupported, on the headline claim (Abstract): "Based on these findings, we believe that by gaining insight into the aging process, that knowledge can be applied to [...]": No path of support leads from this root claim to the paper's own evidence.
+    # quote: Based on these findings, we believe that by gaining insight into the aging process, that knowledge can be applied to identify novel therapeutic targets for neurodegenerative disease
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Abstract): "Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and [...]": Every line of evidence for this root claim passes through individual-genes-affect-both-traits; if it falls, the claim has none. It rests on: the headline claim (Conclusions): "at least some of the differentially expressed genes can affect both lifespan and stress resistance individually.".
+    # quote: Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and decrease age-onset disease
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-4:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Abstract): "Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "overexpression of C08F11.7 significantly increased lifespan"; the evidence (Results): "the majority of RNAi clones did not affect *daf-2* lifespan but some RNAi clones were found that modestly increased or decreased longevity"; the evidence (Results): "Overexpression of C08F11.7 
+    # quote: Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and decrease age-onset disease
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Conclusions): "This includes pathways involved in cellular resilience and innate immunity.": Every line of evidence for this root claim passes through shared-increases-enrich-defense-and-metabolism; if it falls, the claim has none. It rests on: the headline claim (Abstract): "Upregulated genes were enriched in immunity, defense and metabolism".
+    # quote: This includes pathways involved in cellular resilience and innate immunity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Conclusions): "This includes pathways involved in cellular resilience and innate immunity.": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense [...]"; the evidence (Results): "Among the genes upregulated in seven or more long-lived mutants, there was an overrepresentation of genes involved in innate immuni
+    # quote: This includes pathways involved in cellular resilience and innate immunity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-7:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Conclusions): "At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "genes that are activated by DAF-16 (Class I target genes) are upregulated in most of the group 1 longevity mutants, but either unchanged or decreased in group [...]"; the evidence (Supplemental Figures): "Interestingly, in group 1 longevity mutants there were a greater nu
+    # quote: At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in some cases modulate the same genetic pathways in opposite directions to achieve long life
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-8:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Conclusions): "While most individual differentially expressed genes do not exhibit a detectable effect on longevity": Every line of evidence for this root claim passes through most-screened-knockdowns-show-no-effect; if it falls, the claim has none. It rests on: the claim (Discussion): "The majority of RNAi clones targeting commonly upregulated genes had no significant effect on longevity.".
+    # quote: While most individual differentially expressed genes do not exhibit a detectable effect on longevity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-9:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Conclusions): "Overall, this work demonstrates that there are both shared and unique pathways contributing to lifespan extension in [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "genes that are activated by DAF-16 (Class I target genes) are upregulated in most of the group 1 longevity mutants, but either unchanged or decreased in group [...]"; the evidence (Supplemental Figures): "Interestingly, in group 1 longevity mutants there were a greater num
+    # quote: Overall, this work demonstrates that there are both shared and unique pathways contributing to lifespan extension in genetic long-lived mutants
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, on the claim (Discussion): "Genes involved in metabolism, immunity, translation and stress resilience were found to be central regulators of [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense [...]"; the evidence (Results): "Among the genes upregulated in seven or more long-lived mutants, there was an overrepresentation o
+    # quote: Genes involved in metabolism, immunity, translation and stress resilience were found to be central regulators of longevity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-11:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the headline claim (Conclusions): "This includes pathways involved in cellular resilience and innate immunity.": The paper states this against the claim and does not answer it: the caveat (Discussion): "Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan [...]".
+    # quote: This includes pathways involved in cellular resilience and innate immunity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-12:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the headline claim (Conclusions): "At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into [...]": The paper states this against the claim and does not answer it: the caveat (Discussion): "Thus, at least some of the differences between the long-lived mutants may be due to normal variations in gene expression measurement."; the caveat (Discussion): "we do not yet know the extent to which each of these genes contribute to the longevity of group 1 and group 2 mutants."; the caveat (Discussion): "Cont
+    # quote: At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in some cases modulate the same genetic pathways in opposite directions to achieve long life
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-13:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the headline claim (Conclusions): "While most individual differentially expressed genes do not exhibit a detectable effect on longevity": The paper states this against the claim and does not answer it: the caveat (Discussion): "increased expression of the gene contributes to longevity but the effect size is too small to detect when acting individually"; the caveat (Discussion): "the level of knockdown achieved by the RNAi clone was not sufficient to inhibit gene function thereby resulting in no effect on longevity (we did not measure [...]"; the caveat (Disc
+    # quote: While most individual differentially expressed genes do not exhibit a detectable effect on longevity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-14:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the claim (Results): "suggesting that the pathways promoting longevity in this mutant are relatively unique compared to other long-lived [...]": The paper states this against the claim and does not answer it: the caveat (Discussion): "Thus, at least some of the differences between the long-lived mutants may be due to normal variations in gene expression measurement.".
+    # quote: suggesting that the pathways promoting longevity in this mutant are relatively unique compared to other long-lived mutants
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-15:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the claim (Results): "These results suggest that group 1 longevity mutants rely on the DAF-16 stress response pathway to promote longevity [...]": The paper states this against the claim and does not answer it: the caveat (Discussion): "Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan [...]".
+    # quote: These results suggest that group 1 longevity mutants rely on the DAF-16 stress response pathway to promote longevity while group 2 mutants utilize other pathways
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-16:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, on the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in [...]": 'minimum mutants for figure 7b enrichment' is given as seven mutants (the evidence (Results): "Among the genes upregulated in seven or more long-lived mutants, there was an [...]") and as 6 mutants (the evidence (Results): "Among the 196 genes that are upregulated in 6 or more long-lived mutants there [...]"), which differ by more than rounding. It rests on: the evidence (Results): "Among the genes upregul
+    # quote: Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense response and innate immunity
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-17:
+    # Stated parts do not add up to their stated total (major)
+    # Argument map, arithmetic, on the evidence (Supplemental Figures): "There were 33 transcription factors that were found to be significantly modulated in all three longevity groups.": 'transcription factors shared by all three groups' is given as 33 factors, but its parts 25 factors + 5 factors add up to 30. It rests on: the evidence (Supplemental Figures): "Of those 33 transcription factors, 25 are modulated in opposite directions in group 1 and group 2 longevity mutants"; the evidence (Supplemental Figures): "while only 5 are modulated in the same direction.".
+    # quote: There were 33 transcription factors that were found to be significantly modulated in all three longevity groups
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null

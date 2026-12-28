@@ -1,0 +1,103 @@
+{
+  "merge": [
+    {
+      "keep": "PR-1",
+      "ids": [
+        "IC-1"
+      ]
+    },
+    {
+      "keep": "PR-3",
+      "ids": [
+        "RP-1"
+      ]
+    },
+    {
+      "keep": "PR-5",
+      "ids": [
+        "IC-2"
+      ]
+    },
+    {
+      "keep": "PR-8",
+      "ids": [
+        "IC-7"
+      ]
+    },
+    {
+      "keep": "PR-9",
+      "ids": [
+        "IC-3",
+        "AM-10"
+      ]
+    },
+    {
+      "keep": "PR-10",
+      "ids": [
+        "IC-6"
+      ]
+    },
+    {
+      "keep": "PR-13",
+      "ids": [
+        "RP-4"
+      ]
+    },
+    {
+      "keep": "PR-18",
+      "ids": [
+        "IC-4",
+        "AM-12"
+      ]
+    },
+    {
+      "keep": "PR-19",
+      "ids": [
+        "RP-2"
+      ],
+      "action": "Give the model settings, software version, fitted reference values and exact transformation. Show coded age inputs, measured and adjusted lengths and the effect of alternative adjustments. Report the method, estimate, interval and P for each plot and the sensitivity to each donor."
+    },
+    {
+      "keep": "PR-20",
+      "ids": [
+        "IC-5"
+      ]
+    },
+    {
+      "keep": "PR-21",
+      "ids": [
+        "IC-8"
+      ]
+    },
+    {
+      "keep": "PR-22",
+      "ids": [
+        "RP-5"
+      ],
+      "action": "Report the reference accession and version, database date and denominators, calling and mixed-sequence rules, attempted and successful calls, matched donor, clone and family IDs and per-site confirmation. Separate the 10% display cutoff from variant selection."
+    },
+    {
+      "keep": "PR-6",
+      "ids": [
+        "AM-6"
+      ],
+      "severity": "major"
+    }
+  ],
+  "keep_apart": [
+    {
+      "ids": [
+        "IC-9",
+        "PR-22"
+      ],
+      "why": "The display filter overlaps but the passage and family cutoffs require a distinct sensitivity analysis."
+    },
+    {
+      "ids": [
+        "IC-12",
+        "PR-16"
+      ],
+      "why": "Abstract length is journal guidance. Overinterpretation of therapy is a question of scope."
+    }
+  ]
+}

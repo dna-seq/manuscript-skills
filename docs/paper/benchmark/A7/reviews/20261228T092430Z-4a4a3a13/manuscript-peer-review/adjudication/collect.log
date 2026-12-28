@@ -1,0 +1,33 @@
+Installed 19 packages in 1.37s
+{
+  "output": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/adjudication/findings.json",
+  "counts": {
+    "confirmed_findings": 34,
+    "addressed_findings": 0,
+    "open_findings": 34,
+    "resolution_unknown": 0,
+    "candidate_findings": 3,
+    "dismissed_flags": 4,
+    "applied_edits": 0,
+    "proposed_edits": 0
+  },
+  "signals": 95,
+  "benchmark": null,
+  "todo": {
+    "file": "paper.todo.json",
+    "marks": 0,
+    "restated": []
+  },
+  "merge_candidates": {
+    "file": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/adjudication/merge-candidates.json",
+    "groups": 2,
+    "new": 0
+  },
+  "folded": [
+    {
+      "finding": "AM-3",
+      "into": "PR-5",
+      "words": 16
+    }
+  ]
+}

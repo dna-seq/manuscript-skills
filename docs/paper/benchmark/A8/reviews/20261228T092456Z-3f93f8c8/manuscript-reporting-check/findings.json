@@ -1,0 +1,201 @@
+{
+  "skill": "manuscript-reporting-check",
+  "findings": [
+    {
+      "id": "RP-1",
+      "category": "Reporting and availability",
+      "section": "Methods, differential expression and read mapping",
+      "quote": "When experiments spanned two sequencing batches, the model included a batch term to account for this source of variation.",
+      "summary": "Readers cannot match each strain to its controls and sequencing batches.",
+      "detail": "Three series are cited. Figures 5 and 6 report six biological replicates per mutant and 18 for wild type. The text does not say which controls enter each comparison, which were reused or how the 25°C developmental exception for glp-1 was handled in sequencing. A batch term can separate genotype from batch only when the design permits it.",
+      "action": "Give a sample key with original study, library, strain, temperature, independent preparation, pooling, batch and matched wild type. Identify new and reused samples and show each fitted contrast and the matrix used across strains (MINSEQE 1, 4 and 5).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Readers cannot match each strain to its controls and sequencing batches."
+        }
+      ]
+    },
+    {
+      "id": "RP-2",
+      "category": "Numbers and statistics",
+      "section": "Results, Figure 2 and Statistical Analysis",
+      "quote": "To do this, we compared the expression levels of each individual gene to their lifespan with and without FUdR.",
+      "summary": "The gene screen has no reproducible test or selection rule.",
+      "detail": "The legend gives nine strain colours. It does not specify the expression measure, lifespan statistic, observations, eligible genes, sidedness or selection threshold. The 1% false discovery rate applies to mutant versus wild type expression. Nothing connects it to these correlations. Figure 2 and the cited earlier lifespan study also need a clear link.",
+      "action": "Give the exact paired inputs, how the two lifespan series and glp-1 entered, the test, number screened, multiplicity adjustment and uncertainty in Table S3. Identify any exploratory rankings and report how much single strains influence the leading hits (ARRIVE 3c and 7a).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The gene screen has no reproducible test or selection rule."
+        }
+      ]
+    },
+    {
+      "id": "RP-3",
+      "category": "Numbers and statistics",
+      "section": "Methods, heatmaps and overlap analyses",
+      "quote": "The statistical significance of the overlaps was evaluated with a hypergeometric test.",
+      "summary": "Clustering and overlap calculations cannot be reconstructed from the stated transformation.",
+      "detail": "Methods describes separate regularized log transformations, then mentions a Jaccard index and Fisher’s exact test. A one-sided Fisher test can use the same hypergeometric tail. The test names alone do not identify the gene universe, the union denominator or the statistic shown as a percentage of one strain. There are 36 distinct pairs before separating directions.",
+      "action": "Specify the combined matrix, filtering, scaling, distances, linkage and group rule. Report the four cell counts, background, direction, tail, denominator and correction family per overlap, including comparisons with earlier studies. Separate descriptive percentages from tests (MDAR statistics).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Clustering and overlap calculations cannot be reconstructed from the stated transformation."
+        }
+      ]
+    },
+    {
+      "id": "RP-4",
+      "category": "Reporting and availability",
+      "section": "Results, transcription factors and aging comparison",
+      "quote": "After identifying which transcription factors were identified for each individual mutant (Table S5), we then compared the identified transcription factors across all nine mutants.",
+      "summary": "The analysis does not explain how a regulator acquired a direction.",
+      "detail": "The Results name motif enrichment and inference. A motif does not assign activation or repression on its own. Figures S31–34 and Tables S5–7 also depend on how aging and pathway lists were selected. Methods names a plotting tool without defining the tests.",
+      "action": "Identify the target sets, inference software, promoter range, aging contrast, source versions, gene universe, group consensus rule, handling of conflicts and adjusted significance for each analysis. Give effect sizes and list sizes alongside enrichment (MDAR statistics and MINSEQE 5).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The analysis does not explain how a regulator acquired a direction."
+        }
+      ]
+    },
+    {
+      "id": "RP-5",
+      "category": "Numbers and statistics",
+      "section": "Methods, Lifespan and Statistical Analysis",
+      "quote": "For lifespan and survival analyses, a log-rank test was used.",
+      "summary": "Total worms and significance symbols obscure variation between trials.",
+      "detail": "Figure 1 gives totals, Figure 9 reports two replicates and Figure 10 reports three lifespan trials. The text does not show how plates and trials entered the analysis, whether controls were shared or how removals and scoring intervals affected the risk sets. It gives no direct uncertainty for the double versus single line contrast.",
+      "action": "Report independent units, arm sizes, removals and censoring by trial, matching controls, time origin, scoring and pooling. Supply trial estimates and intervals, exact tests and corrections, including the direct double versus C08F11.7 comparison. State how animals were assigned and scored and how sample sizes were chosen (ARRIVE 1b–7b, 10).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Total worms and significance symbols obscure variation between trials."
+        }
+      ]
+    },
+    {
+      "id": "RP-6",
+      "category": "Numbers and statistics",
+      "section": "Results, targeted screen and Figure S37",
+      "quote": "In order to compare clones across the different lifespan trials, we calculated a weighted mortality score for each gene.",
+      "summary": "The mortality formula leaves the measurement time and hit rule open.",
+      "detail": "Figure S37 defines the ratio. Its denominator is the mortality difference between the positive and empty-vector controls. The ratio can change with scoring time and become unstable when the controls differ little. The two screening backgrounds and selective retests complicate comparisons.",
+      "action": "Give control and clone counts by time and trial, the score time or aggregation, handling of small denominators, assignment rule, replicate numbers, selection cutoffs and multiplicity treatment. Distinguish initial screens from independent repeats (ARRIVE 6a and 7a).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The mortality formula leaves the measurement time and hit rule open."
+        }
+      ]
+    },
+    {
+      "id": "RP-7",
+      "category": "Reporting and availability",
+      "section": "Methods, Strains and Figure 10",
+      "quote": "PHX6925, PHX6945 and PHX 6868 were generated by SunyBiotech.",
+      "summary": "The description of the transgenes stops at the single lines.",
+      "detail": "The single-line identifiers and different promoters are useful. The double line, its background, matched controls and measured expression levels are unclear. Readers cannot separate expression dosage from line-specific differences.",
+      "action": "Identify the double line and comparators, how the background and expression were verified and any independent lines. State the limits of attribution where those checks were unavailable (ARRIVE 8b and 9a).",
+      "severity": "major",
+      "stage": "now",
+      "decision": true,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The description of the transgenes stops at the single lines."
+        }
+      ]
+    },
+    {
+      "id": "RP-8",
+      "category": "Reporting and availability",
+      "section": "Data availability",
+      "quote": "All other data and strains generated in the current study are included with the manuscript or available from the corresponding author on request.",
+      "summary": "Readers cannot tell which data accompany the manuscript.",
+      "detail": "The three sequencing series and a viewer are identified. The text leaves the locations of processed matrices, scripts, survival and censoring records, scoring sheets and strain resources ambiguous. A strain request is distinct from access to analysis files.",
+      "action": "Map each figure to its data and code, versions and access conditions. Link the final tables and any release of the viewer, give a separate route for strains and explain any restrictions (MDAR data and code availability).",
+      "severity": "major",
+      "stage": "final",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Readers cannot tell which data accompany the manuscript."
+        }
+      ]
+    },
+    {
+      "id": "RP-9",
+      "category": "Reporting and availability",
+      "section": "Additional information",
+      "looked_in": [
+        "Acknowledgements",
+        "Funding",
+        "Additional information"
+      ],
+      "summary": "The supplied text lacks a competing interests declaration.",
+      "detail": "Funding and author roles are reported. The material provides no statement of financial or nonfinancial interests.",
+      "action": "Confirm the declaration with the authors and check whether it belongs in the manuscript or submission form (ARRIVE 21a).",
+      "severity": "minor",
+      "stage": "final",
+      "decision": true,
+      "quote": null,
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The supplied text lacks a competing interests declaration."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "A software rule for Tools and Resources might apply.",
+      "source": "check_availability.py",
+      "why": "The requested article type is Research Article. The viewer is ancillary, and tximport is cited software."
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Access to underlying sequencing and phenotype files",
+      "why": "The blind review excluded archive, web application and software visits. The spreadsheets and images were unavailable.",
+      "leaves_open": "The accessions, file contents and repeatability of the computations remain unverified."
+    },
+    {
+      "check": "The journal’s current reporting form",
+      "why": "The plugin lists an eLife form without its items and the review excluded live policy pages.",
+      "leaves_open": "No form or experimental requirement can be treated as binding here."
+    }
+  ],
+  "changes": []
+}

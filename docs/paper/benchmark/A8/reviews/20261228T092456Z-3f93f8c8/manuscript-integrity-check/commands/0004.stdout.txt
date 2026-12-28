@@ -1,0 +1,7 @@
+Lengths of paper.md, by rule:
+- file: 11,721 words (every whitespace-separated token of the file, markup and references included, as wc -w counts it)
+- running_text: 11,204 words (words from the title to the references, headings and tables included, revision marks left out (the run's length line))
+- body: 6,139 words (the sections from the Introduction to the Conclusion, without the title, abstract, captions, tables or back matter, as a journal's word limit counts it, printed words only (link targets and markup left out))
+- abstract: 297 words (the Abstract, as a journal's word limit counts it, printed words only (link targets and markup left out))
+- captions: 3,657 words (figure and table captions in the body, as a journal's word limit counts it, printed words only (link targets and markup left out))
+- tables: 0 words (the cells of the body's tables, as a journal's word limit counts it, printed words only (link targets and markup left out))

@@ -1,0 +1,52 @@
+partial|Abstract|we used a transmitochondrial cybrid approach|journal|Identify the observational component.
+partial|Abstract|This revealed an inverse correlation|now|Supply donor count and precision.
+present|Introduction|the impact of naturally occurring mitochondrial genome SNPs on TL remains largely unexplored|–|
+present|Introduction|we hypothesized that non-pathogenic variation in the mtDNA sequence could affect TL|–|
+partial|Results, families|This led us to screen additional unrelated donors|now|Separate discovery from follow-up.
+present|Introduction|We leveraged a transmitochondrial cybrid approach|–|
+partial|Results, curves|To establish reference curves for TL in Belgium|journal|Give dates and centres.
+partial|Human study participants|after screening for inclusion|now|Give screening criteria and sampling frames.
+partial|Results, curves|we selected individuals with long, average or short telomeres|now|Give eligibility, selection within strata and exclusions.
+not applicable|||–|No matched comparison described.
+partial|Figure 4A|in kb, adjusted to 50 yo|now|Define transformation and covariates.
+partial|Results, families|m.G9055>A variant|now|Name the reference sequence, notation and ancestry variables.
+partial|Flow-FISH|using bovine thymocytes as reference|now|Explain cross-cohort calibration.
+partial|MtDNA subhaplogroup identification|Sanger sequencing (Azenta/Genewiz)|now|Give calling rules, success, heteroplasmy criteria and batches.
+partial|Results, curves|All were of European origin|now|Selection and within-group structure remain open.
+unclear|Human study participants|healthy donors|journal|No medication information in supplied data.
+unclear|Human study participants|491 healthy donors|now|Sample size rationale unavailable.
+partial|Figure 4F|between P50 and <P90|now|Explain grouping and pooling.
+not applicable|||–|No donor treatment comparison reported.
+partial|Statistics|Details are provided in the Figure legends.|now|Correlation methods and covariate control unclear.
+partial|Statistics|PRISM 8 software|journal|Give MedCalc version, model options and database dates.
+partial|Figure 4F|Chi-square test.|now|Clarify exact comparison and strata.
+unclear|Statistics|Details are provided in the Figure legends.|now|State how missing values were handled.
+not applicable|||–|No matching, follow-up or survey weights described.
+unclear|Statistics|Details are provided in the Figure legends.|now|Sensitivity to donor omission is unknown.
+not applicable|||–|A diploid equilibrium test does not fit mitochondrial inheritance.
+partial|MtDNA subhaplogroup identification|identified using MITOMASTER tool|now|Give assignment rules and database release.
+partial|Results, curves|All were of European origin|now|Describe residual structure.
+unclear|Statistics|Details are provided in the Figure legends.|now|Report primary tests and multiplicity handling.
+partial|Results, families|additional unrelated donors|now|Document relatedness checks and sample overlap.
+partial|Results, curves|the seven donors belonged to distinct mitochondrial subhaplogroups|now|Explain eight in Figure 1 and n at each subsequent step.
+partial|Results, families|all 49 unrelated donors|now|Attempted and successful genotypes per locus are unclear.
+unclear|Human study participants|after screening for inclusion|now|Exclusion counts and reasons unavailable.
+unclear|Additional files|Supporting text|journal|No flow diagram supplied.
+partial|Human study participants|median age of 26.3 y|now|Describe subset ages and covariates.
+unclear|Figure 1D|Mitochondrial subhaplogroups|journal|Panel and tables unavailable.
+unclear|Human study participants|491 healthy donors|now|Missing counts by variable unknown.
+not applicable|||–|Cross-sectional measurements.
+partial|Results, families|3 of 13 donors|now|Report pair-level outcomes for donor comparisons.
+partial|Results, families|1 of 11 donors|now|Provide phenotype summaries by genotype.
+partial|Figure 4C|average mitochondrial superoxide production|now|Coefficients, intervals and adjustment details unavailable.
+present|Figure 4F|between P50 and <P90 and ≥P90|–|
+not applicable|||–|No prospective risks estimated.
+unclear|Statistics|Details are provided in the Figure legends.|now|Adjusted results unavailable.
+partial|Results, families|2 of 26 donors|now|Report sensitivity analyses if done.
+unclear|Figure 1D|overall frequency of less than 10%|now|Number of variants tested is unknown.
+partial|Additional files|Figures S1 to S7|final|Specify where complete association results are held.
+present|Discussion|we observed an inverse correlation between donor leukocyte TL and mitochondrial ROS levels|–|
+partial|Discussion|may be exacerbated by the *in vitro* oxidative stress conditions|now|Describe selection and imprecision.
+partial|Results, families|remains to be determined|now|Separate exploratory patterns and direct evidence.
+partial|Discussion|donors with low CI activity did not show short leukocyte telomeres|now|State population and model limits.
+partial|Acknowledgements|This work was supported by|journal|Give funders’ roles.

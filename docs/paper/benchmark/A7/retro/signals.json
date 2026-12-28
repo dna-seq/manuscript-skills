@@ -1,0 +1,266 @@
+{
+  "run": "20261228T092430Z-4a4a3a13",
+  "plugin": {
+    "version": "0.102.0",
+    "commit": null
+  },
+  "signals": [
+    {
+      "id": "stage-time-2b3fe7",
+      "kind": "stage_time",
+      "where": "manuscript-argument-map",
+      "evidence": "20.1 minutes, status completed",
+      "skill": "manuscript-argument-map",
+      "minutes": 20.1
+    },
+    {
+      "id": "stage-time-d58b49",
+      "kind": "stage_time",
+      "where": "manuscript-integrity-check",
+      "evidence": "15.1 minutes, status partial",
+      "skill": "manuscript-integrity-check",
+      "minutes": 15.1
+    },
+    {
+      "id": "attempts-by-design-3e11d5",
+      "kind": "attempts_by_design",
+      "where": "manuscript-integrity-check",
+      "evidence": "5 numbered attempts with an edit, answer or command recorded since the one before: findings.2.json, stage-check.2.log, stage-check.3.log, stage-report.2.md, style.2.log",
+      "skill": "manuscript-integrity-check",
+      "attempts": 5
+    },
+    {
+      "id": "dismissed-a8be1e",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: guard.py",
+      "evidence": "The abstract’s inverse correlation allegedly omits the setting — dismissed: The sentence explicitly distinguishes donor blood and the resulting cybrids. The inference in Results needs qualification.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "dismissed-0d02e8",
+      "kind": "dismissed",
+      "where": "manuscript-integrity-check: guard.py",
+      "evidence": "The body allegedly lacks the mouse result — dismissed: The Introduction cites the mouse experiment. Its stage and scope are addressed in the reference review.",
+      "skill": "manuscript-integrity-check"
+    },
+    {
+      "id": "stage-time-b16b83",
+      "kind": "stage_time",
+      "where": "manuscript-peer-review",
+      "evidence": "34.4 minutes, status completed",
+      "skill": "manuscript-peer-review",
+      "minutes": 34.4
+    },
+    {
+      "id": "retried-workspace-2a098b",
+      "kind": "retried_workspace",
+      "where": "manuscript-peer-review/render.1.log",
+      "evidence": "built again beside render.log, nothing recorded between",
+      "skill": "manuscript-peer-review"
+    },
+    {
+      "id": "attempts-by-design-5f9314",
+      "kind": "attempts_by_design",
+      "where": "manuscript-peer-review",
+      "evidence": "4 numbered attempts with an edit, answer or command recorded since the one before: findings.2.json, stage-check.2.log, stage-report.2.md, style.2.log",
+      "skill": "manuscript-peer-review",
+      "attempts": 4
+    },
+    {
+      "id": "stage-time-5170d9",
+      "kind": "stage_time",
+      "where": "manuscript-reference-check",
+      "evidence": "13.4 minutes, status partial",
+      "skill": "manuscript-reference-check",
+      "minutes": 13.4
+    },
+    {
+      "id": "dismissed-1c3026",
+      "kind": "dismissed",
+      "where": "manuscript-reference-check: support.py",
+      "evidence": "Two automated direction warnings — dismissed: Similar outcomes in mice refer to impaired elongation. Controversy about endurance associations says nothing about the direction of oxygen radical production. Neither warning establishes an opposite result.",
+      "skill": "manuscript-reference-check"
+    },
+    {
+      "id": "stage-time-1f3b3f",
+      "kind": "stage_time",
+      "where": "manuscript-reporting-check",
+      "evidence": "8.4 minutes, status partial",
+      "skill": "manuscript-reporting-check",
+      "minutes": 8.4
+    },
+    {
+      "id": "attempts-by-design-5c10e0",
+      "kind": "attempts_by_design",
+      "where": "manuscript-reporting-check",
+      "evidence": "2 numbered attempts with an edit, answer or command recorded since the one before: finish.2.log, stage-check.2.log",
+      "skill": "manuscript-reporting-check",
+      "attempts": 2
+    },
+    {
+      "id": "dismissed-42a08b",
+      "kind": "dismissed",
+      "where": "manuscript-reporting-check: check_availability.py",
+      "evidence": "The automatic check suggested there was no source for the curves — dismissed: Table S1 is named for the input values. The actual table and any fitted values were unavailable.",
+      "skill": "manuscript-reporting-check"
+    },
+    {
+      "id": "helper-script-9a89f0",
+      "kind": "helper_script",
+      "where": "manuscript-integrity-check/arithmetic.py",
+      "evidence": "20 lines in the run folder"
+    },
+    {
+      "id": "helper-script-dff2a8",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/adjudication/merge-plan.py",
+      "evidence": "14 lines in the run folder"
+    },
+    {
+      "id": "helper-script-2951a7",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/apply-decisions.py",
+      "evidence": "42 lines in the run folder"
+    },
+    {
+      "id": "helper-script-2cc092",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/carriers.py",
+      "evidence": "26 lines in the run folder"
+    },
+    {
+      "id": "helper-script-2fdec5",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/proof.py",
+      "evidence": "19 lines in the run folder"
+    },
+    {
+      "id": "helper-script-f7cc5c",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/ready.py",
+      "evidence": "18 lines in the run folder"
+    },
+    {
+      "id": "helper-script-b25d2b",
+      "kind": "helper_script",
+      "where": "manuscript-peer-review/topic-records.py",
+      "evidence": "21 lines in the run folder"
+    },
+    {
+      "id": "helper-script-fe7dba",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/doi-metadata.py",
+      "evidence": "20 lines in the run folder"
+    },
+    {
+      "id": "helper-script-e7b293",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/other-dois.py",
+      "evidence": "20 lines in the run folder"
+    },
+    {
+      "id": "helper-script-2da326",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/priority-set.py",
+      "evidence": "16 lines in the run folder"
+    },
+    {
+      "id": "helper-script-8d8833",
+      "kind": "helper_script",
+      "where": "manuscript-reference-check/rate.py",
+      "evidence": "18 lines in the run folder"
+    },
+    {
+      "id": "helper-script-8ce907",
+      "kind": "helper_script",
+      "where": "manuscript-reporting-check/audit.py",
+      "evidence": "20 lines in the run folder"
+    },
+    {
+      "id": "helper-script-c3368c",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote doi-metadata.py",
+      "file": "$L/doi-metadata.py"
+    },
+    {
+      "id": "helper-script-d25d41",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote other-dois.py",
+      "file": "$L/other-dois.py"
+    },
+    {
+      "id": "helper-script-4e9a09",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote arithmetic.py",
+      "file": "$F/arithmetic.py"
+    },
+    {
+      "id": "helper-script-d973d5",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote audit.py",
+      "file": "$Q/audit.py"
+    },
+    {
+      "id": "tool-error-ce3cee",
+      "kind": "tool_error",
+      "where": "A7-mtdna-telomere-events.jsonl: command (exit 1)",
+      "evidence": "… renderStage \"$ic\" && checkStage \"$ic\" \"\" → | Sentences | 122 | | | Average sentence length, in words | 14.2 | | findings.json meets the stage-findings contract."
+    },
+    {
+      "id": "helper-script-9a790d",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote topic-records.py",
+      "file": "$W/topic-records.py"
+    },
+    {
+      "id": "helper-script-a5474b",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote ready.py",
+      "file": "$W/ready.py"
+    },
+    {
+      "id": "tool-error-08fc07",
+      "kind": "tool_error",
+      "where": "A7-mtdna-telomere-events.jsonl: command (exit 1)",
+      "evidence": "… date; tail -22 run-log.md; ls \"$M\"; head -20 \"$M/map-check.log\" → mapper-build.log | mapper.log | head: cannot open '<data>/manuscript-bench/A7-mtdna-telomere/reviews/20261228T092430Z-4a4a3a13/manuscript-argument-map/map-check.log' for reading: No such file or directory"
+    },
+    {
+      "id": "helper-script-82e563",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote apply-decisions.py",
+      "file": "$W/apply-decisions.py"
+    },
+    {
+      "id": "tool-error-0ddec3",
+      "kind": "tool_error",
+      "where": "A7-mtdna-telomere-events.jsonl: command (exit 1)",
+      "evidence": "… reviewDecide final --decisions \\\"\"'$W/decisions.yaml\" --items \"$W/items.yaml\" --replace && checkPanel findings.adjudicated checked --adjudicated && renderStag → ] | check_findings: passed: 58 of 58 findings pass. Written: checked.md, checked.json. | finding PR-13: its quote has fewer than three words; quote enough to find the passage once"
+    },
+    {
+      "id": "helper-script-e0cee3",
+      "kind": "helper_script",
+      "where": "A7-mtdna-telomere-events.jsonl: shell",
+      "evidence": "the agent wrote merge-plan.py",
+      "file": "$W/adjudication/merge-plan.py"
+    },
+    {
+      "id": "log-line-b4baa0",
+      "kind": "log_line",
+      "where": "run-log.md:29",
+      "evidence": "10:26:15 guard.py --summary and number_check.py exit 1 listed candidates. Numbers missed seven/eight and could not test the printed p. Section roles missed FCCP result and classed first Results subsection as back matter. head claims-all.yaml read too early while sample_claims.py was running, retried"
+    },
+    {
+      "id": "log-line-39d339",
+      "kind": "log_line",
+      "where": "run-log.md:85",
+      "evidence": "10:37:23 scan.py returned 0 after 11m40s including startup. Read scan.json and scan.references.md. 60/61 auto-resolved. Crossref record matched the full angle-bracket DOI in entry 59 that the parser missed. Used runs.py words count over scanner estimate. No body limit violation. Generic code require"
+    }
+  ]
+}

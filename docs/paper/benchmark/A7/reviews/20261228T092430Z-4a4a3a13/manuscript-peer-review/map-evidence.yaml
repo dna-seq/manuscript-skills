@@ -1,0 +1,20 @@
+EV-10: &mechanism "The map’s abstract node reads “supporting a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance to preserve telomere integrity under acute oxidative stress.” The second reading confirms that staining and transcripts cannot establish mediator dependence (AM-3)."
+SK-7: *mechanism
+FP-9: *mechanism
+FP-10: *mechanism
+EV-9: &complex "The Results heading “Low complex I activity shortens the telomeres of ρ^0^ recipient cells” exceeds the design. Neither transfer nor the drug comparison isolates complex I activity (AM-6)."
+SK-5: *complex
+EV-8: *complex
+FP-6: *complex
+FP-8: *complex
+SK-6: *complex
+EV-11: &reversal "The map quotes “an effect that is reversed by antioxidant treatment or NAD⁺ precursor supplementation.” Timing and intermediate single-agent observations undermine reversal. The reader’s proposed prevention wording also goes beyond outcomes among selected clones (AM-10)."
+EV-12: *reversal
+EV-13: *reversal
+EV-14: *reversal
+FP-7: *reversal
+SK-8: *reversal
+SK-9: *reversal
+EV-2: &count "The map’s Discussion node reads “platelets from seven donors with known leukocyte TL and distinct mitochondrial subhaplogroups.” This supports the Results count while leaving Figure 1C–D’s eight donors unaccounted for (AM-12)."
+SK-3: *count
+FP-3: *count

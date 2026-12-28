@@ -1,0 +1,195 @@
+{
+  "path": "paper.md",
+  "online": false,
+  "final": true,
+  "venue": {
+    "key": "elife",
+    "name": "eLife",
+    "publisher": "eLife",
+    "url": "https://reviewer.elifesciences.org/author-guide/journal-policies",
+    "checked": "2026-10-15",
+    "rules": [
+      "Tools and Resources articles: relevant code conforms to the Open Source Definition (an OSI licence) and is deposited in an appropriate public repository"
+    ],
+    "wants_archive": false,
+    "wants_licence": true,
+    "request_refused": false,
+    "availability_years": null,
+    "in_abstract": false,
+    "reporting_checklist": false
+  },
+  "statements": [
+    {
+      "label": "Data availability",
+      "covers": [
+        "data"
+      ],
+      "start": 283,
+      "end": 286,
+      "names": [
+        "GSE110984",
+        "GSE179825",
+        "GSE93724"
+      ],
+      "links": [],
+      "in_article": false,
+      "request_route": true,
+      "not_applicable": false
+    }
+  ],
+  "identifiers": [
+    {
+      "kind": "geo",
+      "family": "GEO",
+      "role": "data",
+      "value": "GSE110984",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110984",
+      "line": 143,
+      "lines": [
+        143,
+        285
+      ],
+      "excerpt": "\u2026acc.cgi?acc=GSE93724) ^[16]^, GSE110984 [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?ac\u2026",
+      "section": "RNA sequencing and Bioinformatic Analysis",
+      "quote": "[...] ^[16]^, GSE110984 [...]",
+      "span": "GSE110984",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    },
+    {
+      "kind": "geo",
+      "family": "GEO",
+      "role": "data",
+      "value": "GSE179825",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179825",
+      "line": 143,
+      "lines": [
+        143,
+        285
+      ],
+      "excerpt": "\u2026ata is available on NCBI GEO: GSE179825 [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?ac\u2026",
+      "section": "RNA sequencing and Bioinformatic Analysis",
+      "quote": "RNA-seq data is available on NCBI GEO: GSE179825 [...]",
+      "span": "GSE179825",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    },
+    {
+      "kind": "geo",
+      "family": "GEO",
+      "role": "data",
+      "value": "GSE93724",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE93724",
+      "line": 143,
+      "lines": [
+        143,
+        285
+      ],
+      "excerpt": "\u2026?acc=GSE179825) ^[58], [59]^, GSE93724 [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc\u2026",
+      "section": "RNA sequencing and Bioinformatic Analysis",
+      "quote": "[...] ^[58], [59]^, GSE93724 [...]",
+      "span": "GSE93724",
+      "mentions": [],
+      "in_statement": true,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    },
+    {
+      "kind": "bioconductor",
+      "family": "Bioconductor",
+      "role": "package",
+      "value": "tximport",
+      "url": "https://bioconductor.org/packages/tximport/",
+      "line": 147,
+      "lines": [
+        147
+      ],
+      "excerpt": "\u2026to the gene-level using the R Bioconductor package tximport ^[62]^. Principal component an\u2026",
+      "section": "Read mapping and expression level estimation",
+      "quote": "[...] and then collapsed down to the gene-level using the R Bioconductor package tximport ^[62]^.",
+      "span": "tximport",
+      "mentions": [],
+      "in_statement": false,
+      "in_table": false,
+      "own": true,
+      "excluded": false,
+      "archives_code": true,
+      "version": null,
+      "well_formed": true,
+      "problem": "",
+      "suggested": "",
+      "state": "not_assessed",
+      "detail": "not looked up in this offline run",
+      "title": "",
+      "licence": "",
+      "flags": []
+    }
+  ],
+  "findings": [
+    {
+      "check": "request-only",
+      "severity": "major",
+      "line": 285,
+      "excerpt": "All other data and strains generated in the current study are included with the manuscript or available from the corresp",
+      "message": "Readers cannot obtain material that is only available from the authors, and the text does not say why it cannot be deposited.",
+      "suggestion": "Deposit it and give the accession or DOI; if it cannot be public, say why and route requests through a controlled-access archive or a data access committee.",
+      "rule": "",
+      "title": "Material is offered only on request, with no reason given",
+      "stage": "final",
+      "section": "Data availability",
+      "quote": "All other data and strains generated in the current study are included with the manuscript or available from the corresponding author on request.",
+      "span": "available from the corresponding author"
+    },
+    {
+      "check": "not-assessed",
+      "severity": "uncertain",
+      "line": null,
+      "excerpt": "",
+      "message": "This was an offline run, so no identifier was looked up: whether each one exists, and the licences and releases of the authors' code, are not assessed.",
+      "suggestion": "Run the check again with the online lookups, which need network access.",
+      "rule": "",
+      "title": "Nothing was looked up",
+      "stage": null,
+      "section": "",
+      "quote": "",
+      "span": ""
+    }
+  ]
+}

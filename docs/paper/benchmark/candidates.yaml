@@ -37,6 +37,8 @@ searched:
     query: "F1000Research, Review Commons, PLOS peer-review histories, GigaScience, PeerJ were not searched for set A (eLife alone gave enough); bioRxiv MCP tools have no keyword search and were not needed"
 
 open_review:
+  # Before choosing one: read whether version 1 already answers earlier referees (Review Commons, a journal's transfer; the
+  # reviews then say "comments on revised version"). Such a paper has few open points and does not measure recall (A8).
   # All from eLife's reviewed-preprint model: version 1 = the preprint version that was reviewed;
   # public reviews and an eLife assessment posted with the reviewed preprint; a revised version
   # (v2) carries the authors' response and updated reviews.
@@ -143,7 +145,7 @@ open_review:
     after_cutoff: true
     concerns: "limited advance on unknown ageing mechanisms (well-studied mutants); grouping of osm-5 and daf-2 needs justification"
     open_access: true
-    note: "2 referees; ageing transcriptomics; v2 and v3 exist with comments on the revised version"
+    note: "2 referees; ageing transcriptomics; v2 and v3 exist with comments on the revised version. Run on 2026-12-28 (A8/): version 1 had already been revised after Review Commons, so only two points were left open and the run says little about recall"
   - id: A9
     title: "Intersecting experimental evolution and CRISPR screens to identify novel toxin resistance loci"
     first_author: Marconcini

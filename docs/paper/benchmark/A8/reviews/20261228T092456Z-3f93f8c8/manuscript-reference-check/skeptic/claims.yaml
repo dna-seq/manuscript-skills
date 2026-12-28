@@ -1,0 +1,43 @@
+claims:
+- id: A18
+  claim: This is consistent with our previous work highlighting the contribution of innate immune signaling and
+    pathways of cellular resilience to longevity ^[16], [17], [26], [27], [36]^.
+  reference: 27 (of [16]; [17]; [26]; [27]; [36])
+  asked: confirm
+  source: sources/A18.txt
+  source_given: the whole source
+- id: A19
+  claim: This is consistent with existing work showing that decreasing translation can extend lifespan ^[7], [8],
+    [40]^.
+  reference: 8 (of [7]; [8]; [40])
+  asked: confirm
+  source: sources/A19.txt
+  source_given: the whole source
+- id: A21
+  claim: Previous studies have reported genes that can act as predictors of lifespan ^[42], [43], [44], [45], [46]^.
+  reference: 46 (of [42]; [43]; [44]; [45]; [46])
+  asked: confirm
+  source: sources/A21.txt
+  source_given: the whole source
+- id: A22
+  claim: This is consistent with research showing that changes during development or early adulthood are sufficient
+    to increase lifespan ^[47], [48], [49], [50]^ and suggest that an organism’s aging trajectory can be set early
+    in life.
+  reference: 49 (of [47]; [48]; [49]; [50])
+  asked: confirm
+  source: sources/A22.txt
+  source_given: the whole source
+- id: A27
+  claim: We and others have also shown that various pathways of cellular resilience promote longevity in long-lived
+    mutants ^[16], [17], [27], [36], [48], [52], [53]^.
+  reference: 53 (of [16]; [17]; [27]; [36]; [48]; [52]; [53])
+  asked: confirm
+  source: sources/A27.txt
+  source_given: the whole source
+- id: A28
+  claim: Previous work has demonstrated that decreasing translation is sufficient to extend lifespan ^[7], [8],
+    [40]^.
+  reference: 8 (of [7]; [8]; [40])
+  asked: confirm
+  source: sources/A28.txt
+  source_given: the whole source

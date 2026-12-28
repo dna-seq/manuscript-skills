@@ -1,0 +1,18 @@
+R²=0.901, reported p=0.0004, n=7: expected p=0.0010864, rounding range 0.0010725 to 0.0011003
+R²=0.901, reported p=0.0004, n=8: expected p=0.0003152, rounding range 0.0003104 to 0.0003201
+R²=0.901, reported p=0.0004, n=9: expected p=0.0000925, rounding range 0.0000908 to 0.0000942
+R²=0.901, reported p=0.0004, n=10: expected p=0.0000274, rounding range 0.0000268 to 0.0000279
+R²=0.833, reported p=0.0028, n=7: expected p=0.0041258, rounding range 0.0040942 to 0.0041577
+R²=0.833, reported p=0.0028, n=8: expected p=0.0015570, rounding range 0.0015427 to 0.0015713
+R²=0.833, reported p=0.0028, n=9: expected p=0.0005941, rounding range 0.0005877 to 0.0006005
+R²=0.833, reported p=0.0028, n=10: expected p=0.0002286, rounding range 0.0002258 to 0.0002314
+Fig 2 positive only without / only with / union 100 706 1559
+Fig 2 negative only without / only with / union 13 117 162
+Fig 4 fractions opposite / same 0.3708086785009862 0.023668639053254437 0.5180722891566265 0.004016064257028112
+Fig S31 unresolved 3
+Screen coverage, unavailable, lost, allocated, unallocated 0.5918367346938775 42 38 115 1
+Confirmation 7 Fig 1 strains 9 pair count 36
+IF r=0.901 (not R²), n=9: expected p=0.0009114, rounding range 0.0008958 to 0.0009271
+IF r=0.901 (not R²), n=10: expected p=0.0003724, rounding range 0.0003651 to 0.0003797
+IF r=0.833 (not R²), n=9: expected p=0.0053008, rounding range 0.0052482 to 0.0053538
+IF r=0.833 (not R²), n=10: expected p=0.0027672, rounding range 0.0027360 to 0.0027987

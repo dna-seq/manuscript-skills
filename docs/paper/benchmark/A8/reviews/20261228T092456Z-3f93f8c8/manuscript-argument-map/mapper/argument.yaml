@@ -1,0 +1,1831 @@
+paper: paper.md
+nodes:
+  - id: multiple-pathways-to-long-life
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Title
+    quote: "Multiple Molecular Pathways to Longevity"
+    text: "More than one molecular pathway can lead to long life."
+  - id: opposing-programs-define-aging-strategies
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Title
+    quote: "Opposing Gene Expression Programs Define Distinct Aging Strategies"
+    text: "Gene expression programs running in opposite directions distinguish different ways of aging."
+  - id: aging-and-neurodegeneration
+    kind: claim
+    background: true
+    type: descriptive
+    strength: plain
+    section: Abstract
+    quote: "While aging is the greatest risk factor for the development of neurodegenerative disease, the role of aging in these diseases is poorly understood."
+    text: "Aging is the leading risk factor for neurodegenerative disease, yet its role remains unclear."
+  - id: prior-neuroprotection-in-animals
+    kind: citation
+    background: true
+    section: Abstract
+    about: ["animal models of neurodegenerative disease"]
+    quote: "Our previous work has shown that targeting aging pathways can be neuroprotective in animal models of neurodegenerative disease."
+    text: "Earlier work by the authors found that intervening in aging pathways can protect neurons in animal models."
+  - id: aging-research-may-reveal-therapeutic-targets
+    kind: claim
+    root: true
+    type: descriptive
+    strength: hedged
+    section: Abstract
+    quote: "Based on these findings, we believe that by gaining insight into the aging process, that knowledge can be applied to identify novel therapeutic targets for neurodegenerative disease."
+    text: "Understanding aging may reveal new targets for treating neurodegenerative disease."
+  - id: worm-panel-covers-seven-pathways
+    kind: caveat
+    section: Abstract
+    quantity: {name: "mutants in expression panel", value: "nine", unit: "mutants"}
+    quote: "nine long-lived *C. elegans* mutants representing seven longevity pathways: insulin/IGF-1 signaling, dietary restriction, germline deficiency, impaired chemosensation, reduced translation, elevated mitochondrial ROS, and mild mitochondrial impairment."
+    text: "The comparison covers nine worm mutants from seven established longevity pathways."
+  - id: most-mutant-pairs-share-expression-changes
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Abstract
+    quote: "We found that most pairs of long-lived mutants exhibited a significant overlap in differentially expressed genes."
+    text: "Most mutant pairs shared more expression changes than expected by chance."
+  - id: expression-distinguishes-three-groups
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Abstract
+    quantity: {name: "longevity groups", value: "three", unit: "groups"}
+    quote: "Comparing gene expression across the entire panel of long-lived mutants revealed three distinct longevity groups that could be clearly distinguished by gene expression."
+    text: "Expression profiles divide the nine long-lived mutants into three distinct groups."
+  - id: two-groups-reverse-pathway-changes
+    kind: claim
+    root: true
+    type: comparative
+    strength: plain
+    section: Abstract
+    compares: ["group 1", "group 2"]
+    quote: "Interestingly, two of these groups showed modulation of specific genetic pathways in opposite directions"
+    text: "Groups 1 and 2 change the activity of particular pathways in opposite directions."
+  - id: alternative-longevity-strategies
+    kind: claim
+    root: true
+    type: descriptive
+    strength: hedged
+    section: Abstract
+    quote: "suggesting that there are multiple alternative strategies to achieving long life."
+    text: "The mutants may reach long life by several different strategies."
+  - id: shared-aging-gene-counts
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Abstract
+    quantity: {name: "genes upregulated in at least six mutants", value: "196", unit: "genes"}
+    quote: "Filtering for genes similarly modulated in at least six mutants identified 196 upregulated and 62 downregulated aging genes."
+    text: "At the six-mutant cutoff the authors report 196 genes with increased expression and 62 with decreased expression."
+  - id: shared-increases-enrich-defense-and-metabolism
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Abstract
+    quote: "Upregulated genes were enriched in immunity, defense and metabolism"
+    text: "Genes with increased expression disproportionately involved immunity, defense and metabolism."
+  - id: shared-decreases-involve-translation-and-expression
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Abstract
+    quote: "while many downregulated genes impacted translation and gene expression."
+    text: "Many genes with reduced expression were involved in translation and gene expression."
+  - id: single-genes-affect-lifespan
+    kind: claim
+    root: true
+    type: causal
+    strength: plain
+    section: Abstract
+    quote: "Using this approach, we identified several genes that affect lifespan individually."
+    text: "Changing the expression of one gene at a time altered lifespan for several genes."
+  - id: increased-expression-suffices-in-wild-type
+    kind: claim
+    root: true
+    type: causal
+    strength: plain
+    section: Abstract
+    quote: "Upregulation of at least some of these genes was sufficient to enhance stress resistance and extend lifespan in wild-type worms."
+    text: "Raising expression of some shared genes alone improved stress survival and lengthened life in wild-type worms."
+  - id: shared-genes-as-healthy-aging-targets
+    kind: claim
+    root: true
+    type: causal
+    strength: hedged
+    section: Abstract
+    quote: "Overall, the shared longevity genes identified in this work offer potential targets to promote healthy aging and decrease age-onset disease."
+    text: "The shared genes could be targets for improving health in later life and reducing age-related disease."
+  - id: mutants-share-many-expression-changes
+    kind: claim
+    root: true
+    type: descriptive
+    strength: plain
+    section: Conclusions
+    quote: "We found that these mutants share many gene expression changes"
+    text: "Many transcriptional changes recur among the long-lived strains."
+  - id: shared-pathways-may-promote-longevity
+    kind: claim
+    root: true
+    type: causal
+    strength: hedged
+    section: Conclusions
+    quote: "suggesting that they employ a number of common genetic pathways to promote longevity."
+    text: "Several genetic pathways may help extend life in multiple mutants."
+  - id: shared-resilience-and-immunity-pathways
+    kind: claim
+    root: true
+    type: causal
+    strength: plain
+    section: Conclusions
+    quote: "This includes pathways involved in cellular resilience and innate immunity."
+    text: "Cellular resilience and innate immunity are among the shared pathways that promote longevity."
+  - id: distinct-groups-use-opposite-pathway-changes
+    kind: claim
+    root: true
+    type: causal
+    strength: plain
+    section: Conclusions
+    quantity: {name: "longevity groups", value: "three", unit: "groups"}
+    quote: "At the same time, the long-lived mutants also show unique patterns of gene expression that separates the mutants into three distinct longevity groups that in some cases modulate the same genetic pathways in opposite directions to achieve long life."
+    text: "Three groups have distinctive profiles, and some extend life by regulating the same pathways in opposite directions."
+  - id: most-genes-lack-detectable-lifespan-effects
+    kind: claim
+    root: true
+    type: general
+    strength: plain
+    section: Conclusions
+    quote: "While most individual differentially expressed genes do not exhibit a detectable effect on longevity"
+    text: "For most differentially expressed genes, individual effects on lifespan were undetectable."
+  - id: individual-genes-affect-both-traits
+    kind: claim
+    root: true
+    type: causal
+    strength: plain
+    section: Conclusions
+    quote: "at least some of the differentially expressed genes can affect both lifespan and stress resistance individually."
+    text: "Some genes individually influence both longevity and survival under stress."
+  - id: shared-and-unique-pathways-extend-life
+    kind: claim
+    root: true
+    type: causal
+    strength: strong
+    section: Conclusions
+    quote: "Overall, this work demonstrates that there are both shared and unique pathways contributing to lifespan extension in genetic long-lived mutants."
+    text: "The authors conclude that both shared and distinctive pathways contribute to longer life in the mutants."
+  - id: previously-shared-mechanisms
+    kind: claim
+    background: true
+    type: general
+    strength: plain
+    section: Introduction
+    quote: "it has become clear that at least some mechanisms of lifespan extension are shared across multiple long-lived mutants."
+    text: "Earlier research implicated some of the same mechanisms in different long-lived mutants."
+  - id: prior-p38-requirement
+    kind: citation
+    section: Introduction
+    about: ["daf-2", "clk-1", "isp-1", "nuo-6", "ife-2", "eat-2", "osm-5"]
+    quote: "For example, the p38-mediated innate immune signaling pathways is required for the extended longevity of *daf-2, clk-1, isp-1, nuo-6, ife-2, eat-2* and *osm-5* mutants ^[25], [26], [27]^."
+    text: "Previous work found that seven mutants require p38 innate immune signaling for extended lifespan."
+  - id: prior-reactive-oxygen-effects
+    kind: citation
+    section: Introduction
+    about: ["sod-2", "clk-1", "isp-1", "nuo-6", "daf-2", "glp-1"]
+    quote: "An increase in reactive oxygen species contributes to the long lifespan of *sod-2, clk-1, isp-1, nuo-6, daf-2,* and *glp-1* mutants ^[14], [29], [30], [31]^."
+    text: "Increased reactive oxygen species previously contributed to longevity in six strains."
+  - id: prior-ampk-disruption
+    kind: citation
+    section: Introduction
+    about: ["daf-2", "clk-1", "isp-1", "glp-1"]
+    quote: "Disruption of the AMPK gene *aak-2* decreases the long lifespan of *daf-2, clk-1, isp-1* and *glp-1* mutants ^[32], [33]^."
+    text: "Earlier loss of AMPK activity shortened life in four mutant backgrounds."
+  - id: pathway-necessity-needs-context
+    kind: caveat
+    section: Introduction
+    quote: "However, it should be noted that the interpretation of these results is dependent on whether pathway disruption also decreases lifespan in wild-type worms and whether there is evidence of pathway activation ^[36]^."
+    text: "Interpreting a requirement depends on pathway activation and on the effect of disruption in wild type."
+  - id: lifespan-gains-vary-by-mutant
+    kind: claim
+    type: comparative
+    strength: plain
+    section: Results
+    compares: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2", "wild-type"]
+    quote: "Long-lived mutants exhibit significantly extended lifespans of varying magnitudes."
+    text: "All nine strains outlived wild type, with different gains across strains."
+  - id: all-nine-outlive-wild-type
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2", "wild-type"]
+    spans: "nine long-lived mutants"
+    about: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2", "wild-type", "no FUdR"]
+    shown_in: "Figure 1A–I"
+    quantity: {name: "mutants with significant lifespan extension without FUdR", value: "nine", unit: "strains"}
+    quote: "Under these conditions, we confirmed that all nine strains lived significantly longer than wild-type worms"
+    text: "Without FUdR, all nine strains significantly outlived their wild-type controls."
+  - id: daf-2-has-largest-lifespan-gain
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "sod-2", "osm-5", "eat-2", "ife-2", "wild-type"]
+    about: ["daf-2", "nuo-6", "isp-1", "clk-1", "sod-2", "osm-5", "eat-2", "ife-2", "wild-type"]
+    shown_in: "Figure 1A–H"
+    quote: "we found that *daf-2* worms had the greatest magnitude of lifespan extension followed by *osm-5, nuo-6, isp-1, ife-2, eat-2, sod-2* and *clk-1* worms"
+    text: "The largest increase was in daf-2, followed by osm-5, nuo-6, isp-1, ife-2, eat-2, sod-2 and clk-1."
+  - id: glp-1-developed-at-higher-temperature
+    kind: caveat
+    section: Results
+    quote: "*glp-1* worms were not included in this list as the lifespan was performed under different conditions in which worms are developed at 25°C until adulthood"
+    text: "The authors excluded glp-1 from the lifespan ordering because it developed at a different temperature."
+  - id: earlier-ranking-with-fudr
+    kind: citation
+    section: Results
+    about: ["daf-2", "nuo-6", "isp-1", "clk-1", "sod-2", "osm-5", "eat-2", "ife-2", "25 µM FUdR"]
+    quote: "When we previously quantified the lifespan of these strains using 25 µM FUdR, we observed similar increases in lifespan where *daf-2* worms lived the longest and *osm-5, isp-1* and *nuo-6* worms lived longer than *eat-2, sod-2, clk-1* and *ife-2* worms ^[27]^."
+    text: "The earlier FUdR experiment also placed daf-2 first and found similar broad differences among the other strains."
+  - id: expression-separates-mutants-from-wild-type
+    kind: claim
+    type: comparative
+    strength: strong
+    section: Results
+    compares: ["long-lived mutants", "wild-type"]
+    quote: "Principal component analysis (PCA) for each long-lived mutant demonstrated that all of the long-lived mutants could be clearly distinguished from wild-type worms based on gene expression"
+    text: "The authors found that gene expression clearly distinguished each mutant from wild type."
+  - id: many-changes-in-each-strain
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2", "wild-type"]
+    spans: "nine long-lived mutants"
+    about: ["long-lived mutants", "wild-type"]
+    shown_in: "Figures S1–S9 and Table S1"
+    quote: "We found that there are hundreds to thousands of differentially expressed genes in each of the long-lived mutant strains"
+    text: "Each strain differed from wild type at hundreds to thousands of genes."
+  - id: changes-in-both-directions
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2", "wild-type"]
+    spans: "nine long-lived mutants"
+    about: ["long-lived mutants", "wild-type"]
+    shown_in: "Figures S1–S9 and Table S1"
+    quote: "In all strains, we observed both significantly upregulated and significantly downregulated genes"
+    text: "Every strain had genes with increased expression and genes with decreased expression."
+  - id: overlap-with-published-profiles
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["clk-1", "isp-1", "nuo-6", "daf-2", "glp-1", "eat-2", "osm-5"]
+    about: ["current study", "previous gene expression studies"]
+    shown_in: "Figures S19–S25 and Table S2"
+    quote: "In each case, we observed a highly significant degree of overlap"
+    text: "The expression changes overlapped significantly with published results in every comparison made."
+  - id: young-adult-expression-correlates-with-lifespan
+    kind: claim
+    type: descriptive
+    strength: plain
+    section: Results
+    quote: "Expression of specific single genes at young adulthood is highly correlated with longevity"
+    text: "Expression of individual genes in young adults correlates closely with strain lifespan."
+  - id: positive-correlations-without-fudr
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["no FUdR"]
+    shown_in: "Figure 2A and Table S3"
+    quantity: {name: "positive lifespan correlations without FUdR", value: "853", unit: "genes"}
+    quote: "853 genes whose expression levels are positively correlated with longevity measured in absence of FUdR"
+    text: "Without FUdR, higher expression of 853 genes correlated with longer life."
+  - id: positive-correlations-with-fudr
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["25 µM FUdR"]
+    shown_in: "Figure 2A and Table S3"
+    quantity: {name: "positive lifespan correlations with FUdR", value: "1459", unit: "genes"}
+    quote: "1459 genes whose expression levels are positively correlated with longevity when FUdR is present"
+    text: "With FUdR, the authors found 1459 positive correlations."
+  - id: positive-correlations-in-both-conditions
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["no FUdR", "25 µM FUdR"]
+    shown_in: "Figure 2A and Table S3"
+    quantity: {name: "positive lifespan correlations in both conditions", value: "753", unit: "genes"}
+    quote: "Of these, there were 753 genes in common."
+    text: "For 753 genes the association was positive in both sets of lifespan measurements."
+  - id: negative-correlations-without-fudr
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["no FUdR"]
+    shown_in: "Figure 2B and Table S3"
+    quantity: {name: "negative lifespan correlations without FUdR", value: "45", unit: "genes"}
+    quote: "45 genes were negatively correlated with lifespan on plates containing no FUdR"
+    text: "Without FUdR, 45 genes had negative correlations."
+  - id: negative-correlations-with-fudr
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["25 µM FUdR"]
+    shown_in: "Figure 2B and Table S3"
+    quantity: {name: "negative lifespan correlations with FUdR", value: "149", unit: "genes"}
+    quote: "149 genes were negatively correlated with lifespan on plates with 25 µM FUdR."
+    text: "With FUdR, 149 genes had negative correlations."
+  - id: negative-correlations-in-both-conditions
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["no FUdR", "25 µM FUdR"]
+    shown_in: "Figure 2B and Table S3"
+    quantity: {name: "negative lifespan correlations in both conditions", value: "32", unit: "genes"}
+    quote: "There were 32 genes negatively correlated with lifespan under both conditions."
+    text: "For 32 genes the association was negative in both sets of measurements."
+  - id: largest-single-gene-correlations
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["positively correlated genes", "negatively correlated genes"]
+    shown_in: "Figure 2C,D"
+    quote: "Individual genes exhibited R-squared values as high as 0.901 (p=0.0004) for positively correlated genes ([Figure 2C](#fig2)) or 0.833 (p=0.0028) for negatively correlated genes ([Figure 2D](#fig2))."
+    text: "The largest R² values were 0.901 for a positive association and 0.833 for a negative one."
+  - id: early-expression-predicts-longevity
+    kind: claim
+    type: descriptive
+    strength: hedged
+    section: Results
+    quote: "Combined, this suggests that the expression level of individual genes at young adulthood can be predictive of lifespan."
+    text: "Single-gene expression in early adulthood may predict lifespan."
+  - id: published-predictors-of-lifespan
+    kind: citation
+    section: Discussion
+    quote: "Previous studies have reported genes that can act as predictors of lifespan ^[42], [43], [44], [45], [46]^."
+    text: "Other studies also reported individual genes predictive of lifespan."
+  - id: aging-trajectory-may-be-set-early
+    kind: claim
+    type: causal
+    strength: hedged
+    section: Discussion
+    quote: "suggest that an organism’s aging trajectory can be set early in life."
+    text: "Events early in life may set the later course of aging."
+  - id: prior-effects-of-early-changes
+    kind: citation
+    section: Discussion
+    quote: "changes during development or early adulthood are sufficient to increase lifespan ^[47], [48], [49], [50]^"
+    text: "Earlier research found that changes during development or young adulthood could prolong life."
+  - id: comparable-conditions-reduce-technical-variation
+    kind: assumption
+    section: Discussion
+    quote: "analyzing a panel of long-lived mutants under the same experimental conditions in order to facilitate direct comparison by reducing technical variation."
+    text: "The authors take common experimental conditions to reduce technical differences enough to compare the strains directly."
+  - id: each-mutant-overlaps-multiple-others
+    kind: claim
+    type: general
+    strength: plain
+    section: Results
+    quote: "We found that all of the long-lived mutants show a statistically significant overlap with multiple other long-lived mutants for both upregulated ([Figure 3](#fig3); [Figure S26](#figs26)) and downregulated genes ([Figure S26](#figs26)**,S27**)."
+    text: "Each mutant shared significant sets of increased and decreased transcripts with several other strains."
+  - id: upregulated-sets-overlap
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    shown_in: "Figure 3 and Figure S26A"
+    quote: "All of the long-lived mutants showed a significant degree of overlap with multiple other long-lived mutants"
+    text: "For increased transcripts each mutant shared more genes than expected by chance with several others."
+  - id: downregulated-sets-overlap
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    shown_in: "Figures S26B and S27"
+    quote: "For most long-lived mutants, there is a highly significant degree of overlap between genes that are significantly downregulated in each long-lived mutant."
+    text: "The pairwise comparisons of decreased transcripts yielded highly significant overlaps for most strains."
+  - id: eat-2-has-least-overlap
+    kind: claim
+    type: comparative
+    strength: plain
+    section: Results
+    compares: ["eat-2", "other long-lived mutants"]
+    quote: "*eat-2* mutants showed the least overlap with other long-lived mutants"
+    text: "Expression changes in eat-2 overlapped least with the rest of the panel."
+  - id: broad-daf-2-and-ife-2-overlap
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["daf-2", "ife-2", "eat-2", "other long-lived mutants"]
+    shown_in: "Figure 3 and Figures S26–S27"
+    quote: "While genes differentially expressed in *daf-2* and *ife-2* worms exhibited a significant overlap with genes differentially expressed in all other long-lived mutants, genes differentially expressed in *eat-2* worms showed relatively little overlap with other long-lived mutants"
+    text: "The daf-2 and ife-2 sets overlapped with every other strain, whereas eat-2 shared relatively few changes."
+  - id: eat-2-downregulated-overlap-limited
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["eat-2", "osm-5", "ife-2", "other long-lived mutants"]
+    shown_in: "Figure S27"
+    quote: "For *eat-2* worms, there was only a significant overlap with *osm-5* and *ife-2* mutants."
+    text: "Only osm-5 and ife-2 had significant overlap with the genes downregulated in eat-2."
+  - id: eat-2-may-use-distinct-pathways
+    kind: claim
+    type: comparative
+    strength: hedged
+    section: Results
+    compares: ["eat-2", "other long-lived mutants"]
+    quote: "suggesting that the pathways promoting longevity in this mutant are relatively unique compared to other long-lived mutants."
+    text: "The pathways prolonging life in eat-2 may be unusually distinct from those of other mutants."
+  - id: observed-overlap-may-be-low
+    kind: caveat
+    section: Discussion
+    quote: "The number of overlapping genes that we observed may be an underestimate of the actual number of overlapping genes."
+    text: "The measured overlap may fall short of the true overlap."
+  - id: repeat-profiles-vary
+    kind: citation
+    section: Discussion
+    about: ["same strain at different times"]
+    quote: "When we previously examined gene expression by RNA-seq in the same strain with the same experimental paradigm but at different times, we observed that there were significant differences in gene expression ^[51]^."
+    text: "Previous measurements of a single strain under the same protocol differed significantly over time."
+  - id: variation-may-explain-strain-differences
+    kind: caveat
+    section: Discussion
+    quote: "Thus, at least some of the differences between the long-lived mutants may be due to normal variations in gene expression measurement."
+    text: "Normal variation in expression measurements may explain some apparent differences between strains."
+  - id: eight-strain-heatmap
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2"]
+    spans: "eight of the nine-long lived mutants"
+    about: ["group 1", "group 2"]
+    shown_in: "Figure 4A"
+    quote: "A heat map comparing eight of the nine-long lived mutants indicates that the mutants cluster into two groups based on gene expression."
+    text: "Eight strains formed two clusters, with six strains in group 1 and two in group 2."
+  - id: group-two-shares-little-with-group-one
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2"]
+    shown_in: "Figure 4B"
+    quote: "The group 2 strains *eat-2* and *osm-5* show little overlap with group 1 strains."
+    text: "The group 2 strains eat-2 and osm-5 shared few expression changes with group 1."
+  - id: ife-2-overlaps-both-groups
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure 4B and Figure S28"
+    quote: "Finally, *ife-2* worms exhibit large numbers of both upregulated and downregulated genes which show partial overlap with both group 1 and group 2 genes."
+    text: "The many increases and decreases in ife-2 partly overlapped those of both other groups."
+  - id: full-panel-heatmap
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure S28"
+    quantity: {name: "longevity groups", value: "three", unit: "groups"}
+    quote: "Heat map demonstrates that long-lived mutants cluster into three groups by gene expression."
+    text: "The full heat map groups daf-2, nuo-6, glp-1, sod-2, clk-1 and isp-1 together, places eat-2 with osm-5, and puts ife-2 in its own cluster."
+  - id: many-gene-changes-reverse-between-groups
+    kind: claim
+    type: comparative
+    strength: plain
+    section: Results
+    compares: ["group 1", "group 2"]
+    quote: "Thus, for many genes group 1 and group 2 worms exhibit changes in gene expression in the opposite direction."
+    text: "Groups 1 and 2 have many genes whose expression rises in one group and falls in the other."
+  - id: group-one-increases-reverse
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "isp-1", "nuo-6", "glp-1", "osm-5", "eat-2"]
+    about: ["group 1", "group 2"]
+    shown_in: "Figure 4C,D and Table S4"
+    quote: "For example, of the 507 genes commonly upregulated in the group 1 mutants *daf-2, isp-1, nuo-6* and *glp-1,* 188 of these genes are downregulated in group 2 mutants *osm-5* and *eat-2,* while only 12 are also upregulated in group 2."
+    text: "Among 507 genes increased in four group 1 strains, 188 decreased and 12 increased in the two group 2 strains."
+  - id: group-one-decreases-reverse
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "isp-1", "nuo-6", "glp-1", "osm-5", "eat-2"]
+    about: ["group 1", "group 2"]
+    shown_in: "Figure 4C,D and Table S4"
+    quote: "Of the 498 genes that are commonly downregulated in the group 1 mutants *daf-2, isp-1, nuo-6* and *glp-1,* 258 of these genes are upregulated in group 2 mutants *osm-5* and *eat-2*, while only 2 are also downregulated in group 2."
+    text: "Among 498 genes decreased in four group 1 strains, 258 increased and two decreased in the two group 2 strains."
+  - id: group-one-may-rely-on-daf-16
+    kind: claim
+    type: causal
+    strength: hedged
+    section: Results
+    quote: "These results suggest that group 1 longevity mutants rely on the DAF-16 stress response pathway to promote longevity while group 2 mutants utilize other pathways."
+    text: "Group 1 may depend on DAF-16 for longevity while group 2 may use other mechanisms."
+  - id: prior-daf-16-requirement
+    kind: citation
+    section: Results
+    about: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1"]
+    quote: "We and others have demonstrated that the FOXO transcription factor DAF-16 contributes to lifespan extension in *daf-2* worms, as well as other group 1 mutants including *nuo-6, isp-1, clk-1* and *glp-1* ^[1], [16], [37]^."
+    text: "Previous work implicated DAF-16 in the longevity of several group 1 mutants."
+  - id: activated-daf-16-targets
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure 5A,B"
+    quote: "genes that are activated by DAF-16 (Class I target genes) are upregulated in most of the group 1 longevity mutants, but either unchanged or decreased in group 2 mutants"
+    text: "Class I DAF-16 targets rose in most group 1 strains and stayed unchanged or fell in group 2."
+  - id: daf-16-heatmap-includes-ife-2
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure 5B"
+    quote: "A heat map of the top 50 high confidence DAF-16 target genes from Tepper et al. *Cell* 2014 shows activation of the DAF-16 stress response pathway in group 1 and group 3 mutants but not in group 2 mutants."
+    text: "The DAF-16 heat map showed activation in groups 1 and 3, with no activation in group 2."
+  - id: repressed-daf-16-targets
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure S29"
+    quote: "genes that are repressed by DAF-16 (Class II DAF-16 target genes) were found to be downregulated in group 1 longevity mutants but not in group 2 or group 3 mutants"
+    text: "Only group 1 showed lower expression of the Class II genes repressed by DAF-16."
+  - id: group-one-may-rely-on-mitochondrial-stress-response
+    kind: claim
+    type: causal
+    strength: hedged
+    section: Results
+    quote: "These results suggest that group 1 longevity mutants rely on the mitoUPR pathway to promote longevity while group 2 and group 3 mutants utilize other pathways."
+    text: "The mitochondrial unfolded protein response may promote longevity in group 1 while the other groups use different pathways."
+  - id: prior-mitochondrial-response-requirement
+    kind: citation
+    section: Results
+    about: ["nuo-6", "isp-1", "clk-1", "glp-1"]
+    quote: "We and others have also shown that the mitochondrial unfolded protein response (mitoUPR) is required for the extended longevity of group 1 longevity mutants *nuo-6, isp-1, clk-1* and *glp-1* ^[17], [28]^."
+    text: "Earlier studies found that four group 1 mutants require the mitochondrial unfolded protein response for long life."
+  - id: atfs-1-targets-by-group
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure 6A,B"
+    quote: "ATFS-1 target genes are upregulated in group 1 mutants but either unchanged or downregulated in group 2 and group 3 mutants."
+    text: "The ATFS-1 targets rose in group 1 and were stable or lower in groups 2 and 3."
+  - id: pqm-1-targets-in-group-two
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure S30 and Table S4"
+    quote: "Interestingly, among the genes that were specifically upregulated in group 2 longevity mutants were the PQM-1 target genes *F55G11.2* and *fat-7.*"
+    text: "The PQM-1 targets F55G11.2 and fat-7 were among the genes increased specifically in group 2."
+  - id: overlapping-pathways-mostly-change-in-opposition
+    kind: claim
+    type: comparative
+    strength: plain
+    section: Results
+    compares: ["group 1", "group 2"]
+    quote: "This indicates that although group 1 and group 2 longevity mutants may modulate overlapping pathways to achieve long lifespan, in most cases these pathways are modulated in opposite directions."
+    text: "Most shared regulatory pathways inferred for groups 1 and 2 change in opposite directions."
+  - id: shared-transcription-factors
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure S31 and Table S5"
+    quantity: {name: "transcription factors shared by all three groups", value: "33", unit: "factors", parts: ["shared factors modulated in opposite directions", "shared factors modulated in the same direction"]}
+    quote: "There were 33 transcription factors that were found to be significantly modulated in all three longevity groups."
+    text: "The supplemental figure identifies 33 transcription factors shared across all three longevity groups."
+  - id: transcription-factors-with-opposite-directions
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2"]
+    shown_in: "Figure S31"
+    quantity: {name: "shared factors modulated in opposite directions", value: "25", unit: "factors"}
+    quote: "Of those 33 transcription factors, 25 are modulated in opposite directions in group 1 and group 2 longevity mutants"
+    text: "The inferred activity of 25 shared factors changed in opposite directions between groups 1 and 2."
+  - id: transcription-factors-with-matching-directions
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2"]
+    shown_in: "Figure S31"
+    quantity: {name: "shared factors modulated in the same direction", value: "5", unit: "factors"}
+    quote: "while only 5 are modulated in the same direction."
+    text: "Only five shared factors changed in the same direction in groups 1 and 2."
+  - id: ife-2-regulators-most-resemble-group-one
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["ife-2", "group 1", "group 2"]
+    shown_in: "Figure S31"
+    quote: "The direction of transcription factor modulation in *ife-2* worms is most similar to group 1 longevity mutants."
+    text: "The inferred directions of changes in transcription factor activity in ife-2 most closely resemble group 1."
+  - id: groups-differ-in-resemblance-to-aging
+    kind: claim
+    type: comparative
+    strength: plain
+    section: Results
+    compares: ["group 1", "group 2"]
+    quote: "group 1 longevity mutants exhibited a greater number of transcriptional changes that were in the same direction as genes that are modulated during aging, while group 2 longevity mutants exhibit a greater number of changes that are in the opposite direction as genes that are modulated during aging"
+    text: "Group 1 changes more often followed age-related changes, while group 2 changes more often reversed them."
+  - id: age-related-expression-comparison
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "aging"]
+    shown_in: "Figure S32 and Table S6"
+    quote: "Interestingly, in group 1 longevity mutants there were a greater number of genes modulated in the same direction as genes that are differentially expressed with age, while in group 2 longevity mutants there were a greater number of genes modulated in the opposite direction as genes that are differentially expressed with age."
+    text: "The counts of matching and opposing changes favored different directions in the two groups."
+  - id: group-two-reverses-age-related-decreases
+    kind: evidence
+    section: Supplemental Figures
+    design: observation
+    system: ["eat-2", "osm-5"]
+    about: ["group 2", "aging"]
+    shown_in: "Figure S32"
+    quote: "This was primarily due to genes that are downregulated during aging being upregulated in group 2 longevity mutants."
+    text: "Genes that decline with age but increase in group 2 accounted for much of the difference."
+  - id: ife-2-has-balanced-aging-changes
+    kind: evidence
+    section: Results
+    design: observation
+    system: "ife-2"
+    about: ["group 3", "aging"]
+    shown_in: "Figure S32 and Table S6"
+    quote: "*ife-2* mutants (group 3) exhibited a similar number of differentially expressed genes that were in the same direction and opposite direction as genes that are modulated during aging."
+    text: "In ife-2, similar numbers of changes matched and opposed aging."
+  - id: every-mutant-has-both-aging-directions
+    kind: caveat
+    section: Supplemental Figures
+    quote: "there were genes that were modulated in the same direction as changes that take place during aging (e.g. upregulated in long-lived mutant and upregulated during aging or downregulated in long-lived mutant and downregulated during aging) and genes that were modulated in opposite directions"
+    text: "Every strain had some changes in each direction relative to aging."
+  - id: opposed-genes-contribution-unknown
+    kind: caveat
+    section: Discussion
+    quote: "we do not yet know the extent to which each of these genes contribute to the longevity of group 1 and group 2 mutants."
+    text: "The contribution of each oppositely regulated gene to either group’s longevity remains unknown."
+  - id: resilience-disruption-also-shortens-wild-type-life
+    kind: caveat
+    section: Discussion
+    about: ["group 1", "group 2", "wild-type"]
+    quote: "Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan in wild-type worms suggesting that at least in some mutants the effect on longevity may be non-specific ^[36]^."
+    text: "Disruptions that shorten life in both groups can do the same in wild type, so the effects may be nonspecific."
+  - id: hif-1-dependence-varies
+    kind: citation
+    section: Discussion
+    about: ["group 1", "group 2", "clk-1", "isp-1", "nuo-6", "daf-2", "glp-1"]
+    quote: "Disruption of *hif-1* does not affect the longevity of group 2 mutants, but does affect the lifespan of some group 1 mutants (*clk-1, isp-1, nuo-6*) but not others (*daf-2, glp-1*)."
+    text: "The authors report effects of hif-1 disruption in some group 1 strains and none in group 2."
+  - id: coexistence-of-strategies-unknown
+    kind: caveat
+    section: Discussion
+    quote: "It is also unclear whether the longevity strategies utilized by group 1 and group 2 longevity mutants can operate simultaneously or whether they are mutually exclusive."
+    text: "Whether the two strategies can work together remains unresolved."
+  - id: few-genes-shared-by-seven-strains
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["seven or more long-lived mutants"]
+    shown_in: "Figure 7A and Table S7"
+    quote: "Comparing differentially expressed genes across the panel of long-lived mutants revealed that very few genes are commonly regulated across seven or more strains."
+    text: "Very few genes changed in the same direction in at least seven strains."
+  - id: increased-expression-in-six-or-more
+    kind: claim
+    type: descriptive
+    strength: plain
+    section: Results
+    quantity: {name: "genes upregulated in at least six mutants", value: "196", unit: "genes"}
+    quote: "There were 196 genes that were found to be significantly upregulated in six or more long-lived mutants."
+    text: "The authors report significant induction of 196 genes in at least six strains."
+  - id: decreased-expression-in-five-or-more
+    kind: claim
+    type: descriptive
+    strength: plain
+    section: Results
+    quantity: {name: "genes downregulated in at least five mutants", value: "362", unit: "genes"}
+    quote: "There were 362 genes that were found to be downregulated in five or more long-lived mutants."
+    text: "The five-strain cutoff yielded 362 genes with decreased expression."
+  - id: defense-enrichment-in-results
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["genes upregulated in seven or more long-lived mutants"]
+    shown_in: "Figure 7B and Figure S33"
+    quantity: {name: "minimum mutants for Figure 7B enrichment", value: "seven", unit: "mutants"}
+    quote: "Among the genes upregulated in seven or more long-lived mutants, there was an overrepresentation of genes involved in innate immunity, defense and metabolism"
+    text: "The Results report enrichment for immunity, defense and metabolism in genes increased in at least seven mutants."
+  - id: defense-enrichment-in-figure
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["genes upregulated in six or more long-lived mutants"]
+    shown_in: "Figure 7A,B and Table S7"
+    quantity: {name: "minimum mutants for Figure 7B enrichment", value: "6", unit: "mutants"}
+    quote: "Among the 196 genes that are upregulated in 6 or more long-lived mutants there was an enrichment for genes involved in various metabolic processes, defense response and innate immunity."
+    text: "Figure 7B reports enrichment for metabolic and immune defense functions among the 196 genes increased in at least six mutants."
+  - id: translation-enrichment-in-figure
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["genes downregulated in five or more long-lived mutants"]
+    shown_in: "Figure 7A,C and Table S7"
+    quantity: {name: "genes downregulated in at least five mutants", value: "362", unit: "genes"}
+    quote: "Among the 362 genes that are downregulated in 5 or more long-lived mutants there was an enrichment for genes involved in translation, ribosome and gene expression."
+    text: "Translation, ribosomal functions and gene expression were enriched among 362 genes decreased in at least five strains."
+  - id: reduced-metabolic-and-ribosomal-transcripts
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["genes downregulated in five or more long-lived mutants"]
+    shown_in: "Figure 7C and Figure S34"
+    quote: "Genes downregulated in five or more long-lived mutants included genes involved in translation, gene expression, ribosome function and metabolism"
+    text: "The set with decreased expression also included metabolic genes alongside ribosome and translation genes."
+  - id: previous-resilience-pathways
+    kind: citation
+    section: Discussion
+    quote: "We and others have also shown that various pathways of cellular resilience promote longevity in long-lived mutants ^[16], [17], [27], [36], [48], [52], [53]^."
+    text: "Previous studies found that cellular resilience pathways promote survival in long-lived mutants."
+  - id: less-translation-extends-life
+    kind: citation
+    section: Discussion
+    quote: "Previous work has demonstrated that decreasing translation is sufficient to extend lifespan ^[7], [8], [40]^."
+    text: "Prior studies showed that reducing protein synthesis can itself extend lifespan."
+  - id: shift-from-growth-to-defense
+    kind: claim
+    type: causal
+    strength: hedged
+    section: Discussion
+    quote: "Together, these patterns support a model in which long-lived animals alter their metabolism to shift the balance from growth and biosynthesis toward defense and repair."
+    text: "The authors propose a metabolic shift from building and growing toward defense and repair."
+  - id: metabolism-immunity-translation-and-stress-regulate-longevity
+    kind: claim
+    type: causal
+    strength: plain
+    section: Discussion
+    quote: "Genes involved in metabolism, immunity, translation and stress resilience were found to be central regulators of longevity."
+    text: "The authors identify metabolic, immune, translation and stress response genes as key regulators of lifespan."
+  - id: screen-covers-available-growing-clones
+    kind: caveat
+    section: Results
+    quantity: {name: "RNAi clones tested", value: "116", unit: "clones", parts: ["RNAi clones tested in daf-2", "RNAi clones tested in nuo-6"]}
+    quote: "Of these 196 genes, we tested 116 RNAi clones which were (1) in the Ahringer RNAi library; and (2) grew after one or two attempts."
+    text: "Screening covered 116 clones from the 196 commonly upregulated genes, limited by library availability and growth."
+  - id: daf-2-screen-coverage
+    kind: caveat
+    section: Materials and Methods
+    quantity: {name: "RNAi clones tested in daf-2", value: "52", unit: "clones"}
+    quote: "52 of these clones were tested in *daf-2* mutants"
+    text: "The daf-2 screen covered 52 clones."
+  - id: nuo-6-screen-coverage
+    kind: caveat
+    section: Materials and Methods
+    quantity: {name: "RNAi clones tested in nuo-6", value: "63", unit: "clones"}
+    quote: "63 were tested in *nuo-6* mutants."
+    text: "The nuo-6 screen covered 63 clones."
+  - id: daf-2-screen-effects
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "daf-2"
+    about: ["daf-2", "RNAi against commonly upregulated genes", "empty vector", "daf-16 RNAi"]
+    shown_in: "Figures S35 and S37"
+    quote: "the majority of RNAi clones did not affect *daf-2* lifespan but some RNAi clones were found that modestly increased or decreased longevity"
+    text: "Most knockdowns in daf-2 had no detectable effect, with modest changes in either direction among the others."
+  - id: nuo-6-screen-effects
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "nuo-6"
+    about: ["nuo-6", "RNAi against commonly upregulated genes", "empty vector", "daf-16 RNAi"]
+    shown_in: "Figures S36 and S37"
+    quote: "most of the RNAi clones targeting commonly upregulated genes in *nuo-6* mutants had no effect on lifespan, but that there were clones that both increased and decreased *nuo-6* longevity"
+    text: "Most knockdowns in nuo-6 produced no detectable effect, and some lengthened or shortened life."
+  - id: screen-effects-smaller-than-daf-16
+    kind: caveat
+    section: Results
+    quote: "For those RNAi clones that decreased lifespan, the magnitude of decrease was always much less than *daf-16* RNAi."
+    text: "The reductions in daf-2 lifespan were much smaller than with the positive control."
+  - id: most-screened-knockdowns-show-no-effect
+    kind: claim
+    type: descriptive
+    strength: plain
+    section: Discussion
+    quote: "The majority of RNAi clones targeting commonly upregulated genes had no significant effect on longevity."
+    text: "Most clones directed at commonly increased transcripts produced no significant lifespan change."
+  - id: knockdowns-can-shorten-or-lengthen-life
+    kind: claim
+    type: causal
+    strength: plain
+    section: Discussion
+    quote: "Among the RNAi clones that significantly affected the longevity of *daf-2* or *nuo-6* worms, some clones increased lifespan and some decreased lifespan."
+    text: "Individual knockdowns could either shorten or prolong life in the two screening strains."
+  - id: induction-may-not-contribute
+    kind: caveat
+    section: Discussion
+    quote: "increased expression of the gene in long-lived mutants does not contribute to longevity"
+    text: "One explanation for a null result is that increasing expression has no role in longevity."
+  - id: individual-effects-may-be-too-small
+    kind: caveat
+    section: Discussion
+    quote: "increased expression of the gene contributes to longevity but the effect size is too small to detect when acting individually"
+    text: "A real contribution may be too small to detect for a single gene."
+  - id: insufficient-knockdown-not-measured
+    kind: caveat
+    section: Discussion
+    quote: "the level of knockdown achieved by the RNAi clone was not sufficient to inhibit gene function thereby resulting in no effect on longevity (we did not measure the level of knockdown achieved as we do not know what level of knockdown is need to affect function and it was unfeasible for this screen)"
+    text: "The authors did not measure knockdown and suggest that residual activity could conceal effects."
+  - id: incorrect-rnai-targets
+    kind: caveat
+    section: Discussion
+    quote: "the RNAi clone did not target the correct gene (the Ahringer RNAi library is known to have errors and we only confirmed the sequence of RNAi clones for positive hits)."
+    text: "Library errors could give the wrong target, and sequence checks covered only positive hits."
+  - id: genes-required-for-longevity-and-stress-resistance
+    kind: claim
+    type: causal
+    strength: plain
+    section: Results
+    quote: "Individual genes that are modulated in the majority of long-lived mutants are required for lifespan extension and resistance to stress"
+    text: "The authors describe some commonly regulated genes as necessary for lifespan extension and resistance to stress."
+  - id: shortening-suggests-genes-are-required
+    kind: claim
+    type: causal
+    strength: hedged
+    section: Discussion
+    quote: "this suggests that these genes are required for the longevity of these long-lived mutants."
+    text: "The authors infer that the genes whose knockdown shortened life may be required for the mutants’ longevity."
+  - id: three-confirmed-knockdowns-in-nuo-6
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "nuo-6"
+    about: ["nuo-6", "C08F11.7 RNAi", "ugt-62 RNAi", "K05C4.9 RNAi", "empty vector"]
+    shown_in: "Figure 8B"
+    quote: "We confirmed that these genes decrease lifespan in *nuo-6* worms."
+    text: "RNAi against C08F11.7, ugt-62 or K05C4.9 shortened life in nuo-6."
+  - id: three-confirmed-knockdowns-in-wild-type
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "wild-type"
+    about: ["wild-type", "C08F11.7 RNAi", "ugt-62 RNAi", "K05C4.9 RNAi", "empty vector"]
+    shown_in: "Figure 8C"
+    quote: "Knocking down these genes was also found to decreased wild-type lifespan."
+    text: "Each of the three knockdowns shortened wild-type lifespan as well."
+  - id: four-additional-knockdowns-in-both-strains
+    kind: evidence
+    section: Supplemental Figures
+    design: intervention
+    system: ["nuo-6", "wild-type"]
+    about: ["nuo-6", "wild-type", "DC2.5 RNAi", "C05B5.5 RNAi", "T07C4.5 RNAi", "W03B1.7 RNAi"]
+    shown_in: "Figure S38"
+    quantity: {name: "additional confirmed RNAi genes", value: "four", unit: "genes"}
+    quote: "All four RNAi clones were found to decrease lifespan in both *nuo-6* and wild-type worms."
+    text: "The other four clones shortened life in both genetic backgrounds."
+  - id: seven-knockdowns-shorten-both-lifespans
+    kind: claim
+    type: causal
+    strength: plain
+    section: Discussion
+    quantity: {name: "confirmed RNAi genes", value: "seven", unit: "genes", parts: ["genes characterized further", "additional confirmed RNAi genes"]}
+    quote: "We found that RNAi clones targeting each of the seven genes (C08F11.7, *ugt-62*, K05C4.9, DC2.5, C05B5.5, T07C4.5 and W03B1.7) significantly decreased both *nuo-6* and wild-type lifespan."
+    text: "Knocking down each of the seven selected genes shortened lifespan in nuo-6 and wild type."
+  - id: inconsistent-mortality-effects
+    kind: caveat
+    section: Results
+    quote: "C05B5.5 and T07C4.5 were ruled out because they had an inconsistent impact on weighted mortality."
+    text: "The effects of C05B5.5 and T07C4.5 on weighted mortality varied between tests."
+  - id: weak-mortality-effect
+    kind: caveat
+    section: Results
+    quote: "W03B1.7 was ruled out because it did not have a strong enough effect on weighted mortality."
+    text: "The mortality effect of W03B1.7 was too small for further characterization."
+  - id: seven-genes-support-general-longevity
+    kind: claim
+    type: comparative
+    strength: hedged
+    section: Results
+    compares: ["nuo-6", "wild-type"]
+    quote: "This suggests that these genes are generally important for longevity and not specifically required for the extended longevity of *nuo-6* worms."
+    text: "The seven genes may promote longevity generally, with effects extending beyond nuo-6."
+  - id: three-genes-induced-in-group-one
+    kind: evidence
+    section: Results
+    design: observation
+    system: ["daf-2", "nuo-6", "isp-1", "clk-1", "glp-1", "sod-2", "osm-5", "eat-2", "ife-2"]
+    spans: "nine long-lived mutants"
+    about: ["group 1", "group 2", "group 3"]
+    shown_in: "Figure 9A"
+    quantity: {name: "genes characterized further", value: "three", unit: "genes"}
+    quote: "We found that all three of these genes are upregulated in group 1 longevity mutants but not in group 2 or group 3"
+    text: "C08F11.7, ugt-62 and K05C4.9 showed increased expression only in group 1."
+  - id: three-knockdowns-spare-daf-2-lifespan
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "daf-2"
+    about: ["group 1", "daf-2", "C08F11.7 RNAi", "ugt-62 RNAi", "K05C4.9 RNAi", "empty vector"]
+    shown_in: "Figure 9B"
+    quote: "Knockdown of C08F11.7, *ugt-62* or K05C4.9 did not decrease the longevity of group 1 *daf-2* mutants."
+    text: "None of the three knockdowns shortened life in daf-2."
+  - id: two-knockdowns-shorten-eat-2-life
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "eat-2"
+    about: ["group 2", "eat-2", "C08F11.7 RNAi", "ugt-62 RNAi", "K05C4.9 RNAi", "empty vector"]
+    shown_in: "Figure 9C"
+    quote: "Knockdown of C08F11.7 or *ugt-62* but not K05C4.9 decreased lifespan in group 2 *eat-2* mutants."
+    text: "C08F11.7 and ugt-62 knockdown shortened life in eat-2, while K05C4.9 knockdown showed no significant reduction."
+  - id: three-knockdowns-shorten-ife-2-life
+    kind: evidence
+    section: Results
+    design: intervention
+    system: "ife-2"
+    about: ["group 3", "ife-2", "C08F11.7 RNAi", "ugt-62 RNAi", "K05C4.9 RNAi", "empty vector"]
+    shown_in: "Figure 9D"
+    quote: "Knockdown of C08F11.7, *ugt-62* or K05C4.9 decreased the longevity of group 3 *ife-2* mutants."
+    text: "Targeting any one of the three genes reduced lifespan in the group 3 strain ife-2."
+  - id: k05c4-9-trend-in-eat-2
+    kind: caveat
+    section: Results
+    quote: "RNAi targeting K05C4.9 significantly decreased *ife-2* lifespan and resulted in a trend towards decreased lifespan in *eat-2* worms"
+    text: "For K05C4.9 the decrease in eat-2 was only a trend."
+  - id: three-genes-affect-lifespan-beyond-group-one
+    kind: claim
+    type: comparative
+    strength: hedged
+    section: Results
+    compares: ["group 1", "group 2", "group 3"]
+    quote: "Combined, this suggests that C08F11.7, *ugt-62,* and K05C4.9 are generally affecting longevity and not specifically important for group 1 mutants."
+    text: "The three genes may influence longevity beyond the group in which their expression increased."
+  - id: knockdown-effects-defy-expression-pattern
+    kind: caveat
+    section: Discussion
+    quote: "Contrary to what might be expected, RNAi knockdown of these genes does not decrease the lifespan of the group 1 longevity mutant *daf-2* but does decrease the lifespan of the group 2 longevity mutant *eat-2*."
+    text: "The authors note that the knockdown effects in daf-2 and eat-2 run counter to expectations based on expression."
+  - id: c08f11-7-overexpression-extends-life
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["PHX6868", "N2"]
+    about: ["C08F11.7 OE", "wild-type"]
+    shown_in: "Figure 10A"
+    quote: "overexpression of C08F11.7 significantly increased lifespan"
+    text: "Increasing C08F11.7 expression significantly extended wild-type lifespan."
+  - id: ugt-62-overexpression-shortens-life
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["PHX6945", "N2"]
+    about: ["ugt-62 OE", "wild-type"]
+    shown_in: "Figure 10B"
+    quote: "while *ugt-62* overexpression caused a small decrease in lifespan"
+    text: "Increasing ugt-62 expression alone slightly shortened lifespan."
+  - id: k05c4-9-overexpression-shortens-life
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["PHX6925", "N2"]
+    about: ["K05C4.9 OE", "wild-type"]
+    shown_in: "Figure 10C"
+    quote: "and K05C4.9 overexpression decreased lifespan"
+    text: "Increasing K05C4.9 expression shortened lifespan."
+  - id: double-overexpression-survival
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["C08F11.7 and ugt-62 OE", "C08F11.7 OE", "ugt-62 OE", "N2"]
+    about: ["C08F11.7 and ugt-62 OE", "C08F11.7 OE", "ugt-62 OE", "wild-type"]
+    shown_in: "Figure 10D"
+    quote: "Overexpression of C08F11.7 and *ugt-62* combined increased lifespan to a greater extent than either gene alone."
+    text: "Worms expressing both genes at high levels outlived either single overexpression strain."
+  - id: adding-ugt-62-increases-c08f11-7-benefit
+    kind: claim
+    type: comparative
+    strength: plain
+    section: Results
+    compares: ["C08F11.7 and ugt-62 OE", "C08F11.7 OE"]
+    quote: "Interestingly, worms overexpressing both C08F11.7 and *ugt-62* together exhibited a larger increase in lifespan than C08F11.7 overexpression worms alone"
+    text: "Adding ugt-62 overexpression increased the longevity benefit of C08F11.7 overexpression."
+  - id: heat-survival-by-transgene
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["PHX6868", "PHX6945", "PHX6925", "N2"]
+    about: ["C08F11.7 OE", "ugt-62 OE", "K05C4.9 OE", "wild-type"]
+    shown_in: "Figure 10E"
+    quote: "We found that both C08F11.7 OE and *ugt-62* OE worms have increased resistance to heat stress (35°C) compared to wild-type worms, while heat stress resistance was unaffected by overexpression of K05C4.9"
+    text: "C08F11.7 and ugt-62 increased heat survival, while K05C4.9 had no effect."
+  - id: pathogen-survival-by-transgene
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["PHX6868", "PHX6945", "N2"]
+    about: ["C08F11.7 OE", "ugt-62 OE", "wild-type"]
+    shown_in: "Figure 10F"
+    quote: "we found that C08F11.7 OE worms exhibit increased survival when exposed to *P. aeruginosa* strain PA14, while *ugt-62* OE worms survive as long as wild-type worms"
+    text: "C08F11.7 increased survival under bacterial challenge, while ugt-62 gave wild-type survival."
+  - id: oxidative-stress-survival-by-transgene
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["PHX6868", "PHX6945", "N2"]
+    about: ["C08F11.7 OE", "ugt-62 OE", "wild-type"]
+    shown_in: "Figure 10G"
+    quote: "Overexpression of C08F11.7 or *ugt-62* both resulted in increased resistance to oxidative stress"
+    text: "The Results report increased resistance to oxidative stress with either C08F11.7 or ugt-62 overexpression."
+  - id: oxidative-survival-in-figure-caption
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["C07F11.7 OE", "ugt-62 OE"]
+    about: ["C07F11.7 OE", "ugt-62 OE"]
+    shown_in: "Figure 10G"
+    quote: "Resistance to oxidative stress (4 mM paraquat) was increased in C07F11.7 OE and *ugt-62* OE worms."
+    text: "The Figure 10G caption names C07F11.7 and ugt-62 as the overexpression strains with improved oxidative stress survival."
+  - id: no-osmotic-or-anoxia-benefit
+    kind: evidence
+    section: Results
+    design: intervention
+    system: ["PHX6868", "PHX6945", "PHX6925", "N2"]
+    about: ["C08F11.7 OE", "ugt-62 OE", "K05C4.9 OE", "wild-type"]
+    shown_in: "Figure 10H,I"
+    quote: "In contrast, none of the overexpression strains exhibited increased survival when exposed to osmotic stress (450 mM NaCl, 500 mM NaCl; [Figure 10H](#fig10)) or anoxia (72 hours; [Figure 10I](#fig10))."
+    text: "No overexpression strain survived osmotic stress or anoxia better than controls."
+  - id: c08f11-7-improves-survival-and-lifespan
+    kind: claim
+    type: causal
+    strength: plain
+    section: Results
+    quote: "overexpression of C08F11.7 increases both stress resistance and lifespan"
+    text: "Increasing C08F11.7 extended life and protected against several stresses."
+  - id: ugt-62-improves-stress-resistance
+    kind: claim
+    type: causal
+    strength: plain
+    section: Results
+    quote: "while overexpression of *ugt-62* increases resistance to stress."
+    text: "Higher ugt-62 expression increased resistance to heat and oxidative stress."
+  - id: induction-does-not-always-promote-longevity
+    kind: claim
+    type: causal
+    strength: plain
+    section: Discussion
+    quote: "This indicates that not all genes that are upregulated in long-lived mutants are acting to promote longevity."
+    text: "A gene can be upregulated in a long-lived mutant without promoting longevity."
+  - id: k05c4-9-levels-may-need-tight-regulation
+    kind: claim
+    type: causal
+    strength: hedged
+    section: Discussion
+    quote: "In the case of K05C4.9, increasing or decreasing its levels reduces longevity suggesting that its levels need to be tightly regulated to achieve a normal lifespan."
+    text: "Normal lifespan may require K05C4.9 expression to stay within a narrow range."
+  - id: additional-healthspan-outcomes-remain
+    kind: caveat
+    section: Discussion
+    quote: "In future work it would be interesting to examine additional healthspan parameters in these strains ^[54]^."
+    text: "The authors leave further measures of healthy lifespan for future work."
+links:
+  - from: alternative-longevity-strategies
+    to: multiple-pathways-to-long-life
+    type: supports
+    warrant: "The alternative strategies inferred from the expression patterns point to more than one route to longevity."
+  - from: shared-and-unique-pathways-extend-life
+    to: multiple-pathways-to-long-life
+    type: supports
+    warrant: "The conclusion attributes extended lifespan to several shared and distinct molecular mechanisms."
+  - from: distinct-groups-use-opposite-pathway-changes
+    to: opposing-programs-define-aging-strategies
+    type: supports
+    warrant: "The two groups exemplify different longevity strategies distinguished by reciprocal regulation."
+  - from: aging-and-neurodegeneration
+    to: aging-research-may-reveal-therapeutic-targets
+    type: supports
+    warrant: "The close association of aging with disease motivates the authors’ interest in aging pathways as potential targets."
+  - from: prior-neuroprotection-in-animals
+    to: aging-research-may-reveal-therapeutic-targets
+    type: supports
+    warrant: "Protection in earlier animal studies is the authors’ reason for expecting therapeutic leads from aging research."
+  - from: each-mutant-overlaps-multiple-others
+    to: most-mutant-pairs-share-expression-changes
+    type: supports
+    warrant: "The authors base their summary of pairwise sharing on significant overlaps in each direction across the panel."
+  - from: eat-2-has-least-overlap
+    to: most-mutant-pairs-share-expression-changes
+    type: qualifies
+  - from: observed-overlap-may-be-low
+    to: most-mutant-pairs-share-expression-changes
+    type: qualifies
+  - from: variation-may-explain-strain-differences
+    to: most-mutant-pairs-share-expression-changes
+    type: qualifies
+  - from: eight-strain-heatmap
+    to: expression-distinguishes-three-groups
+    type: supports
+    warrant: "The heat map for the eight strains apart from ife-2 resolves the six-member and two-member clusters."
+  - from: group-two-shares-little-with-group-one
+    to: expression-distinguishes-three-groups
+    type: supports
+    warrant: "Low overlap between the first two groups reinforces their separation."
+  - from: ife-2-overlaps-both-groups
+    to: expression-distinguishes-three-groups
+    type: supports
+    warrant: "The ife-2 pattern combines features of the two larger clusters."
+  - from: full-panel-heatmap
+    to: expression-distinguishes-three-groups
+    type: supports
+    warrant: "The heat map including ife-2 resolves all three groups."
+  - from: groups-differ-in-resemblance-to-aging
+    to: expression-distinguishes-three-groups
+    type: supports
+    warrant: "Groups 1 and 2 also differ in how their transcriptional changes relate to aging."
+  - from: ife-2-has-balanced-aging-changes
+    to: expression-distinguishes-three-groups
+    type: supports
+    warrant: "Group 3 shows a balance between directions that distinguishes it from the other groups."
+  - from: comparable-conditions-reduce-technical-variation
+    to: expression-distinguishes-three-groups
+    type: supports
+    warrant: "The authors rely on the common experimental setting to reduce technical variation when comparing the profiles."
+  - from: ife-2-regulators-most-resemble-group-one
+    to: expression-distinguishes-three-groups
+    type: qualifies
+  - from: glp-1-developed-at-higher-temperature
+    to: expression-distinguishes-three-groups
+    type: qualifies
+  - from: many-gene-changes-reverse-between-groups
+    to: two-groups-reverse-pathway-changes
+    type: supports
+    design: observation
+    warrant: "The reciprocal changes led the authors to examine pathways showing opposing regulation."
+  - from: activated-daf-16-targets
+    to: two-groups-reverse-pathway-changes
+    type: supports
+    warrant: "Some DAF-16 targets that rose in group 1 fell in group 2."
+  - from: atfs-1-targets-by-group
+    to: two-groups-reverse-pathway-changes
+    type: supports
+    warrant: "The mitochondrial response supplies another example of induction in group 1 and decreases or little change in group 2."
+  - from: pqm-1-targets-in-group-two
+    to: two-groups-reverse-pathway-changes
+    type: supports
+    warrant: "PQM-1 targets exemplify the converse pattern of increased expression in group 2."
+  - from: overlapping-pathways-mostly-change-in-opposition
+    to: two-groups-reverse-pathway-changes
+    type: supports
+    warrant: "The inferred directions of shared regulators extend the target-gene examples to a broader set of pathways."
+  - from: expression-distinguishes-three-groups
+    to: alternative-longevity-strategies
+    type: supports
+    design: observation
+    warrant: "The clustering places long-lived strains in several different expression groups."
+  - from: two-groups-reverse-pathway-changes
+    to: alternative-longevity-strategies
+    type: supports
+    design: observation
+    warrant: "Even changes with opposite signs occur in strains that live unusually long."
+  - from: lifespan-gains-vary-by-mutant
+    to: alternative-longevity-strategies
+    type: supports
+    design: observation
+    warrant: "The survival data establish that the strains with divergent expression patterns all achieve long life."
+  - from: eat-2-may-use-distinct-pathways
+    to: alternative-longevity-strategies
+    type: supports
+    design: observation
+    warrant: "The distinctive eat-2 profile provides an example of a possible alternative route to long life."
+  - from: coexistence-of-strategies-unknown
+    to: alternative-longevity-strategies
+    type: qualifies
+  - from: increased-expression-in-six-or-more
+    to: shared-aging-gene-counts
+    type: supports
+    warrant: "The six-strain intersection supplies the count of commonly upregulated genes."
+  - from: defense-enrichment-in-results
+    to: shared-increases-enrich-defense-and-metabolism
+    type: supports
+    warrant: "The reported functional analysis finds more immune, defense and metabolic genes than expected."
+  - from: defense-enrichment-in-figure
+    to: shared-increases-enrich-defense-and-metabolism
+    type: supports
+    warrant: "The caption attributes the same enriched functions to the 196 genes in the six-mutant set."
+  - from: translation-enrichment-in-figure
+    to: shared-decreases-involve-translation-and-expression
+    type: supports
+    warrant: "The enrichment analysis links the common decreases to translation, ribosomes and gene expression."
+  - from: reduced-metabolic-and-ribosomal-transcripts
+    to: shared-decreases-involve-translation-and-expression
+    type: supports
+    warrant: "The reported functions of the decreased transcripts include translation and gene expression as well as metabolism."
+  - from: decreased-expression-in-five-or-more
+    to: shared-decreases-involve-translation-and-expression
+    type: qualifies
+  - from: knockdowns-can-shorten-or-lengthen-life
+    to: single-genes-affect-lifespan
+    type: supports
+    warrant: "Lifespan changed when the authors targeted individual commonly upregulated genes."
+  - from: seven-knockdowns-shorten-both-lifespans
+    to: single-genes-affect-lifespan
+    type: supports
+    warrant: "The confirmation experiments reproduced the lifespan effects of seven individual knockdowns."
+  - from: three-genes-affect-lifespan-beyond-group-one
+    to: single-genes-affect-lifespan
+    type: supports
+    warrant: "Experiments in additional strains show that the three genes can individually influence survival."
+  - from: adding-ugt-62-increases-c08f11-7-benefit
+    to: increased-expression-suffices-in-wild-type
+    type: supports
+    warrant: "The pair of transgenes extended lifespan still further in a wild-type background."
+  - from: c08f11-7-improves-survival-and-lifespan
+    to: increased-expression-suffices-in-wild-type
+    type: supports
+    warrant: "C08F11.7 alone improved both outcomes in a wild-type background."
+  - from: induction-does-not-always-promote-longevity
+    to: increased-expression-suffices-in-wild-type
+    type: qualifies
+  - from: aging-research-may-reveal-therapeutic-targets
+    to: shared-genes-as-healthy-aging-targets
+    type: supports
+    design: observation
+    warrant: "The authors apply their rationale for targeting aging pathways to the shared genes they identified."
+  - from: individual-genes-affect-both-traits
+    to: shared-genes-as-healthy-aging-targets
+    type: supports
+    design: observation
+    warrant: "The authors propose genes that influence both longevity and stress survival as candidates for improving later health."
+  - from: additional-healthspan-outcomes-remain
+    to: shared-genes-as-healthy-aging-targets
+    type: qualifies
+  - from: most-mutant-pairs-share-expression-changes
+    to: mutants-share-many-expression-changes
+    type: supports
+    warrant: "Significant pairwise overlap shows that expression changes recur in different mutant backgrounds."
+  - from: shared-aging-gene-counts
+    to: mutants-share-many-expression-changes
+    type: supports
+    warrant: "The filter identifies changes in the same direction in at least six strains at once."
+  - from: few-genes-shared-by-seven-strains
+    to: mutants-share-many-expression-changes
+    type: qualifies
+  - from: mutants-share-many-expression-changes
+    to: shared-pathways-may-promote-longevity
+    type: supports
+    design: observation
+    warrant: "The authors infer common mechanisms from repeated changes in the same direction in long-lived worms."
+  - from: shared-resilience-and-immunity-pathways
+    to: shared-pathways-may-promote-longevity
+    type: supports
+    warrant: "The authors identify resilience and innate immunity as examples of mechanisms shared across mutants."
+  - from: previously-shared-mechanisms
+    to: shared-pathways-may-promote-longevity
+    type: supports
+    warrant: "Earlier genetic studies give precedents for the shared mechanisms inferred from this panel."
+  - from: metabolism-immunity-translation-and-stress-regulate-longevity
+    to: shared-pathways-may-promote-longevity
+    type: supports
+    design: observation
+    warrant: "The authors identify recurrent functions that could promote lifespan extension in different strains."
+  - from: shared-increases-enrich-defense-and-metabolism
+    to: shared-resilience-and-immunity-pathways
+    type: supports
+    design: observation
+    warrant: "Enrichment of immune and defense genes across mutants implicates shared protective pathways."
+  - from: prior-p38-requirement
+    to: shared-resilience-and-immunity-pathways
+    type: supports
+    warrant: "A requirement for p38 signaling in seven mutants links an innate immune pathway to extended survival across different backgrounds."
+  - from: previous-resilience-pathways
+    to: shared-resilience-and-immunity-pathways
+    type: supports
+    warrant: "Earlier studies implicated several resilience pathways in longevity."
+  - from: resilience-disruption-also-shortens-wild-type-life
+    to: shared-resilience-and-immunity-pathways
+    type: attacks
+    answered_by: []
+  - from: expression-distinguishes-three-groups
+    to: distinct-groups-use-opposite-pathway-changes
+    type: supports
+    design: observation
+    warrant: "The clusters identify the distinct sets of mutants whose pathways the authors compare."
+  - from: two-groups-reverse-pathway-changes
+    to: distinct-groups-use-opposite-pathway-changes
+    type: supports
+    design: observation
+    warrant: "The authors interpret reversed pathway profiles in long-lived groups as different ways of extending lifespan."
+  - from: group-one-may-rely-on-daf-16
+    to: distinct-groups-use-opposite-pathway-changes
+    type: supports
+    design: observation
+    warrant: "The authors identify DAF-16 as a pathway whose targets distinguish the longevity strategies."
+  - from: group-one-may-rely-on-mitochondrial-stress-response
+    to: distinct-groups-use-opposite-pathway-changes
+    type: supports
+    design: observation
+    warrant: "The authors infer different reliance on mitochondrial stress signaling from the group-specific profiles."
+  - from: variation-may-explain-strain-differences
+    to: distinct-groups-use-opposite-pathway-changes
+    type: attacks
+    answered_by: []
+  - from: opposed-genes-contribution-unknown
+    to: distinct-groups-use-opposite-pathway-changes
+    type: attacks
+    answered_by: []
+  - from: knockdown-effects-defy-expression-pattern
+    to: distinct-groups-use-opposite-pathway-changes
+    type: attacks
+    answered_by: []
+  - from: repeat-profiles-vary
+    to: distinct-groups-use-opposite-pathway-changes
+    type: attacks
+    answered_by: []
+  - from: most-screened-knockdowns-show-no-effect
+    to: most-genes-lack-detectable-lifespan-effects
+    type: supports
+    warrant: "The authors generalize from the predominance of null results among individually targeted genes."
+  - from: individual-effects-may-be-too-small
+    to: most-genes-lack-detectable-lifespan-effects
+    type: attacks
+    answered_by: []
+  - from: insufficient-knockdown-not-measured
+    to: most-genes-lack-detectable-lifespan-effects
+    type: attacks
+    answered_by: []
+  - from: incorrect-rnai-targets
+    to: most-genes-lack-detectable-lifespan-effects
+    type: attacks
+    answered_by: []
+  - from: screen-covers-available-growing-clones
+    to: most-genes-lack-detectable-lifespan-effects
+    type: qualifies
+  - from: increased-expression-suffices-in-wild-type
+    to: individual-genes-affect-both-traits
+    type: supports
+    warrant: "Improving both outcomes by raising expression of an individual gene shows that one gene can affect both traits."
+  - from: genes-required-for-longevity-and-stress-resistance
+    to: individual-genes-affect-both-traits
+    type: supports
+    warrant: "The claimed requirements identify individual genes as contributors to lifespan and stress survival."
+  - from: ugt-62-improves-stress-resistance
+    to: individual-genes-affect-both-traits
+    type: supports
+    warrant: "The ugt-62 intervention altered resistance to heat and oxidative stress."
+  - from: ugt-62-overexpression-shortens-life
+    to: individual-genes-affect-both-traits
+    type: supports
+    warrant: "The same ugt-62 intervention also altered lifespan, with a small decrease."
+  - from: shared-pathways-may-promote-longevity
+    to: shared-and-unique-pathways-extend-life
+    type: supports
+    warrant: "Mechanisms implicated in several mutants supply the shared component of the conclusion."
+  - from: distinct-groups-use-opposite-pathway-changes
+    to: shared-and-unique-pathways-extend-life
+    type: supports
+    warrant: "Group-specific patterns and opposite regulation supply the distinct component of the conclusion."
+  - from: hif-1-dependence-varies
+    to: shared-and-unique-pathways-extend-life
+    type: supports
+    warrant: "The cited loss of hif-1 affected only a subset of mutants, illustrating variation in pathway requirements."
+  - from: worm-panel-covers-seven-pathways
+    to: shared-and-unique-pathways-extend-life
+    type: qualifies
+  - from: prior-p38-requirement
+    to: previously-shared-mechanisms
+    type: supports
+    warrant: "The same immune pathway was required in mutants from several different longevity pathways."
+  - from: prior-reactive-oxygen-effects
+    to: previously-shared-mechanisms
+    type: supports
+    warrant: "Increased reactive oxygen species were implicated across several genetic backgrounds."
+  - from: prior-ampk-disruption
+    to: previously-shared-mechanisms
+    type: supports
+    warrant: "Disrupting a single AMPK gene reduced longevity in several mutants."
+  - from: prior-daf-16-requirement
+    to: previously-shared-mechanisms
+    type: supports
+    warrant: "Several mutant backgrounds depend on the same FOXO transcription factor."
+  - from: prior-mitochondrial-response-requirement
+    to: previously-shared-mechanisms
+    type: supports
+    warrant: "Several mutant strains share a requirement for the mitochondrial stress response."
+  - from: pathway-necessity-needs-context
+    to: previously-shared-mechanisms
+    type: qualifies
+  - from: all-nine-outlive-wild-type
+    to: lifespan-gains-vary-by-mutant
+    type: supports
+    warrant: "Survival exceeded wild-type survival for each strain in the absence of FUdR."
+  - from: daf-2-has-largest-lifespan-gain
+    to: lifespan-gains-vary-by-mutant
+    type: supports
+    warrant: "The ordered gains show how the size of the lifespan increase varied across the comparable strains."
+  - from: earlier-ranking-with-fudr
+    to: lifespan-gains-vary-by-mutant
+    type: supports
+    warrant: "The earlier lifespan measurements with FUdR yielded a similar ordering."
+  - from: glp-1-developed-at-higher-temperature
+    to: lifespan-gains-vary-by-mutant
+    type: qualifies
+  - from: many-changes-in-each-strain
+    to: expression-separates-mutants-from-wild-type
+    type: supports
+    warrant: "Hundreds to thousands of genes per strain distinguish mutant and wild-type profiles."
+  - from: changes-in-both-directions
+    to: expression-separates-mutants-from-wild-type
+    type: supports
+    warrant: "Every mutant differed from wild type through both increases and decreases in expression."
+  - from: overlap-with-published-profiles
+    to: expression-separates-mutants-from-wild-type
+    type: supports
+    warrant: "Independent expression studies identified many of the same changes in the strains compared."
+  - from: positive-correlations-without-fudr
+    to: young-adult-expression-correlates-with-lifespan
+    type: supports
+    warrant: "Hundreds of transcripts tracked longer life in the untreated lifespan assay."
+  - from: positive-correlations-with-fudr
+    to: young-adult-expression-correlates-with-lifespan
+    type: supports
+    warrant: "Positive associations were also numerous when lifespan was measured with FUdR."
+  - from: positive-correlations-in-both-conditions
+    to: young-adult-expression-correlates-with-lifespan
+    type: supports
+    warrant: "Many positive associations persisted across the two lifespan conditions."
+  - from: negative-correlations-without-fudr
+    to: young-adult-expression-correlates-with-lifespan
+    type: supports
+    warrant: "A smaller set tracked shorter lifespan in the assay without FUdR."
+  - from: negative-correlations-with-fudr
+    to: young-adult-expression-correlates-with-lifespan
+    type: supports
+    warrant: "Negative associations were also observed with FUdR."
+  - from: negative-correlations-in-both-conditions
+    to: young-adult-expression-correlates-with-lifespan
+    type: supports
+    warrant: "A subset of the inverse associations recurred under both conditions."
+  - from: largest-single-gene-correlations
+    to: young-adult-expression-correlates-with-lifespan
+    type: supports
+    warrant: "The high R² values illustrate the strength of the associations in either direction."
+  - from: young-adult-expression-correlates-with-lifespan
+    to: early-expression-predicts-longevity
+    type: supports
+    design: observation
+    warrant: "The authors use the close associations across strains to infer predictive value for young-adult expression."
+  - from: published-predictors-of-lifespan
+    to: early-expression-predicts-longevity
+    type: supports
+    warrant: "Previously reported predictors give precedent for using expression to anticipate lifespan."
+  - from: early-expression-predicts-longevity
+    to: aging-trajectory-may-be-set-early
+    type: supports
+    design: observation
+    warrant: "The association with lifespan is already evident in young adults."
+  - from: prior-effects-of-early-changes
+    to: aging-trajectory-may-be-set-early
+    type: supports
+    warrant: "Prior studies show that changes early in life can have lasting effects on survival."
+  - from: upregulated-sets-overlap
+    to: each-mutant-overlaps-multiple-others
+    type: supports
+    warrant: "Shared increases exceeded expectations for random sets of the same sizes."
+  - from: downregulated-sets-overlap
+    to: each-mutant-overlaps-multiple-others
+    type: supports
+    warrant: "The comparisons of decreased transcripts also yielded widespread overlap."
+  - from: comparable-conditions-reduce-technical-variation
+    to: each-mutant-overlaps-multiple-others
+    type: supports
+    warrant: "The authors use shared conditions as a basis for comparing expression changes directly across strains."
+  - from: broad-daf-2-and-ife-2-overlap
+    to: eat-2-has-least-overlap
+    type: supports
+    warrant: "The two strains with overlap across the whole panel provide the contrast with eat-2."
+  - from: eat-2-downregulated-overlap-limited
+    to: eat-2-has-least-overlap
+    type: supports
+    warrant: "The restricted set of partners for decreased transcripts illustrates how little eat-2 shares with other strains."
+  - from: eat-2-has-least-overlap
+    to: eat-2-may-use-distinct-pathways
+    type: supports
+    design: observation
+    warrant: "The authors interpret the smaller shared set as a sign of relatively distinctive longevity mechanisms."
+  - from: variation-may-explain-strain-differences
+    to: eat-2-may-use-distinct-pathways
+    type: attacks
+    answered_by: []
+  - from: group-one-increases-reverse
+    to: many-gene-changes-reverse-between-groups
+    type: supports
+    warrant: "Group 1 increases coincided with far more decreases than increases in group 2."
+  - from: group-one-decreases-reverse
+    to: many-gene-changes-reverse-between-groups
+    type: supports
+    warrant: "The reverse comparison also yielded far more opposite changes than matching ones."
+  - from: prior-daf-16-requirement
+    to: group-one-may-rely-on-daf-16
+    type: supports
+    warrant: "Earlier studies connect DAF-16 function to survival in group 1 strains."
+  - from: activated-daf-16-targets
+    to: group-one-may-rely-on-daf-16
+    type: supports
+    design: observation
+    warrant: "Induction of genes activated by DAF-16 is characteristic of group 1 relative to group 2."
+  - from: daf-16-heatmap-includes-ife-2
+    to: group-one-may-rely-on-daf-16
+    type: supports
+    design: observation
+    warrant: "The target heat map separates group 2 from the groups with evidence of DAF-16 activation."
+  - from: repressed-daf-16-targets
+    to: group-one-may-rely-on-daf-16
+    type: supports
+    design: observation
+    warrant: "Lower expression of the genes DAF-16 represses provides a second indication of its activation in group 1."
+  - from: resilience-disruption-also-shortens-wild-type-life
+    to: group-one-may-rely-on-daf-16
+    type: attacks
+    answered_by: []
+  - from: prior-mitochondrial-response-requirement
+    to: group-one-may-rely-on-mitochondrial-stress-response
+    type: supports
+    warrant: "Previous work connected the mitochondrial response to lifespan extension in several members of group 1."
+  - from: atfs-1-targets-by-group
+    to: group-one-may-rely-on-mitochondrial-stress-response
+    type: supports
+    design: observation
+    warrant: "The target profile indicates mitochondrial stress pathway activation in group 1 alone."
+  - from: shared-transcription-factors
+    to: overlapping-pathways-mostly-change-in-opposition
+    type: supports
+    warrant: "The common transcription factors identify the set whose inferred directions can be compared."
+  - from: transcription-factors-with-opposite-directions
+    to: overlapping-pathways-mostly-change-in-opposition
+    type: supports
+    warrant: "Opposite regulation was inferred for most of the shared factors."
+  - from: transcription-factors-with-matching-directions
+    to: overlapping-pathways-mostly-change-in-opposition
+    type: supports
+    warrant: "The number of factors changing together was much smaller."
+  - from: age-related-expression-comparison
+    to: groups-differ-in-resemblance-to-aging
+    type: supports
+    warrant: "The counts show which direction predominated in each group relative to the aging profile."
+  - from: group-two-reverses-age-related-decreases
+    to: groups-differ-in-resemblance-to-aging
+    type: supports
+    warrant: "A large contribution to the difference came from genes that increase in group 2 but decline with age."
+  - from: every-mutant-has-both-aging-directions
+    to: groups-differ-in-resemblance-to-aging
+    type: qualifies
+  - from: defense-enrichment-in-figure
+    to: increased-expression-in-six-or-more
+    type: supports
+    warrant: "Figure 7B identifies the size and six-mutant threshold of the set used for enrichment."
+  - from: translation-enrichment-in-figure
+    to: decreased-expression-in-five-or-more
+    type: supports
+    warrant: "The Figure 7C caption gives both the number of decreased transcripts and the five-mutant cutoff."
+  - from: shared-increases-enrich-defense-and-metabolism
+    to: shift-from-growth-to-defense
+    type: supports
+    design: observation
+    warrant: "The increased transcripts point to greater investment in defense and altered metabolism."
+  - from: shared-decreases-involve-translation-and-expression
+    to: shift-from-growth-to-defense
+    type: supports
+    design: observation
+    warrant: "The authors associate reduced translation and gene expression with reduced investment in growth."
+  - from: less-translation-extends-life
+    to: shift-from-growth-to-defense
+    type: supports
+    warrant: "Earlier work links a reduction in a growth-related process to longer survival."
+  - from: shift-from-growth-to-defense
+    to: metabolism-immunity-translation-and-stress-regulate-longevity
+    type: supports
+    design: observation
+    warrant: "The proposed shift connects metabolic and biosynthetic changes with investment in protective functions."
+  - from: shared-resilience-and-immunity-pathways
+    to: metabolism-immunity-translation-and-stress-regulate-longevity
+    type: supports
+    warrant: "The shared pathways provide examples of immune and stress responses implicated in longevity."
+  - from: less-translation-extends-life
+    to: metabolism-immunity-translation-and-stress-regulate-longevity
+    type: supports
+    warrant: "The reported lifespan benefit of lowering translation supplies functional precedent for the translation component."
+  - from: daf-2-screen-effects
+    to: most-screened-knockdowns-show-no-effect
+    type: supports
+    warrant: "Most clones tested in daf-2 produced no detectable change in lifespan."
+  - from: nuo-6-screen-effects
+    to: most-screened-knockdowns-show-no-effect
+    type: supports
+    warrant: "The same pattern of predominantly null results occurred in nuo-6."
+  - from: daf-2-screen-coverage
+    to: most-screened-knockdowns-show-no-effect
+    type: qualifies
+  - from: nuo-6-screen-coverage
+    to: most-screened-knockdowns-show-no-effect
+    type: qualifies
+  - from: induction-may-not-contribute
+    to: most-screened-knockdowns-show-no-effect
+    type: qualifies
+  - from: daf-2-screen-effects
+    to: knockdowns-can-shorten-or-lengthen-life
+    type: supports
+    warrant: "Some daf-2 clones produced small changes in each direction."
+  - from: nuo-6-screen-effects
+    to: knockdowns-can-shorten-or-lengthen-life
+    type: supports
+    warrant: "In nuo-6 some clones increased lifespan and others decreased it."
+  - from: screen-effects-smaller-than-daf-16
+    to: knockdowns-can-shorten-or-lengthen-life
+    type: qualifies
+  - from: shortening-suggests-genes-are-required
+    to: genes-required-for-longevity-and-stress-resistance
+    type: supports
+    warrant: "The authors take shortened lifespan after knockdown as evidence for the longevity requirement."
+  - from: three-knockdowns-spare-daf-2-lifespan
+    to: genes-required-for-longevity-and-stress-resistance
+    type: attacks
+    answered_by: ["three-genes-affect-lifespan-beyond-group-one"]
+  - from: pathway-necessity-needs-context
+    to: genes-required-for-longevity-and-stress-resistance
+    type: qualifies
+  - from: knockdowns-can-shorten-or-lengthen-life
+    to: shortening-suggests-genes-are-required
+    type: supports
+    warrant: "The clones that reduced lifespan implicated their targets in maintaining long life."
+  - from: three-confirmed-knockdowns-in-wild-type
+    to: shortening-suggests-genes-are-required
+    type: attacks
+    answered_by: ["seven-genes-support-general-longevity"]
+  - from: four-additional-knockdowns-in-both-strains
+    to: shortening-suggests-genes-are-required
+    type: attacks
+    answered_by: ["seven-genes-support-general-longevity"]
+  - from: three-confirmed-knockdowns-in-nuo-6
+    to: seven-knockdowns-shorten-both-lifespans
+    type: supports
+    warrant: "The three genes selected for detailed study shortened survival upon retesting in nuo-6."
+  - from: three-confirmed-knockdowns-in-wild-type
+    to: seven-knockdowns-shorten-both-lifespans
+    type: supports
+    warrant: "The same three interventions shortened survival in the wild-type comparison."
+  - from: four-additional-knockdowns-in-both-strains
+    to: seven-knockdowns-shorten-both-lifespans
+    type: supports
+    warrant: "Repeat testing of the other four clones gave the same result in both backgrounds."
+  - from: inconsistent-mortality-effects
+    to: seven-knockdowns-shorten-both-lifespans
+    type: qualifies
+  - from: weak-mortality-effect
+    to: seven-knockdowns-shorten-both-lifespans
+    type: qualifies
+  - from: seven-knockdowns-shorten-both-lifespans
+    to: seven-genes-support-general-longevity
+    type: supports
+    warrant: "Shorter life in wild type as well as nuo-6 points to a role in lifespan in both backgrounds."
+  - from: three-genes-induced-in-group-one
+    to: three-genes-affect-lifespan-beyond-group-one
+    type: supports
+    design: observation
+    warrant: "The expression pattern establishes that the genes were induced only in group 1, providing the context for the knockdown results."
+  - from: three-knockdowns-spare-daf-2-lifespan
+    to: three-genes-affect-lifespan-beyond-group-one
+    type: supports
+    warrant: "The group 1 strain daf-2 retained its longevity after each knockdown."
+  - from: two-knockdowns-shorten-eat-2-life
+    to: three-genes-affect-lifespan-beyond-group-one
+    type: supports
+    warrant: "Two targets mattered for survival in a group 2 strain despite their lack of induction there."
+  - from: three-knockdowns-shorten-ife-2-life
+    to: three-genes-affect-lifespan-beyond-group-one
+    type: supports
+    warrant: "All three interventions affected lifespan in the group 3 strain."
+  - from: k05c4-9-trend-in-eat-2
+    to: three-genes-affect-lifespan-beyond-group-one
+    type: qualifies
+  - from: double-overexpression-survival
+    to: adding-ugt-62-increases-c08f11-7-benefit
+    type: supports
+    warrant: "The paired and single overexpression lifespans show a greater gain with both genes together."
+  - from: c08f11-7-overexpression-extends-life
+    to: c08f11-7-improves-survival-and-lifespan
+    type: supports
+    warrant: "The single C08F11.7 overexpression strain lived significantly longer."
+  - from: heat-survival-by-transgene
+    to: c08f11-7-improves-survival-and-lifespan
+    type: supports
+    warrant: "C08F11.7 overexpression improved thermotolerance."
+  - from: pathogen-survival-by-transgene
+    to: c08f11-7-improves-survival-and-lifespan
+    type: supports
+    warrant: "C08F11.7 overexpression improved survival during bacterial exposure."
+  - from: oxidative-stress-survival-by-transgene
+    to: c08f11-7-improves-survival-and-lifespan
+    type: supports
+    warrant: "The Results report that C08F11.7 overexpression improved oxidative stress survival."
+  - from: no-osmotic-or-anoxia-benefit
+    to: c08f11-7-improves-survival-and-lifespan
+    type: qualifies
+  - from: heat-survival-by-transgene
+    to: ugt-62-improves-stress-resistance
+    type: supports
+    warrant: "The ugt-62 strain survived heat better than wild type."
+  - from: oxidative-survival-in-figure-caption
+    to: ugt-62-improves-stress-resistance
+    type: supports
+    warrant: "Figure 10G reports greater oxidative stress resistance in the ugt-62 strain."
+  - from: pathogen-survival-by-transgene
+    to: ugt-62-improves-stress-resistance
+    type: qualifies
+  - from: no-osmotic-or-anoxia-benefit
+    to: ugt-62-improves-stress-resistance
+    type: qualifies
+  - from: k05c4-9-overexpression-shortens-life
+    to: induction-does-not-always-promote-longevity
+    type: supports
+    warrant: "K05C4.9 was upregulated in long-lived strains, yet raising its expression shortened life."
+  - from: ugt-62-overexpression-shortens-life
+    to: induction-does-not-always-promote-longevity
+    type: supports
+    warrant: "Increasing ugt-62 alone also produced a small decrease in lifespan."
+  - from: k05c4-9-levels-may-need-tight-regulation
+    to: induction-does-not-always-promote-longevity
+    type: qualifies
+  - from: three-confirmed-knockdowns-in-wild-type
+    to: k05c4-9-levels-may-need-tight-regulation
+    type: supports
+    warrant: "Reducing K05C4.9 shortened wild-type survival."
+  - from: k05c4-9-overexpression-shortens-life
+    to: k05c4-9-levels-may-need-tight-regulation
+    type: supports
+    warrant: "Raising K05C4.9 also shortened survival."

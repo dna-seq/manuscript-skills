@@ -1,0 +1,9 @@
+<jats:p>
+                    Although limiting energy availability extends lifespan in many organisms, it is not understood how lifespan is coupled to energy levels. We find that the AMP:ATP ratio, a measure of energy levels, increases with age in
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    and can be used to predict life expectancy. The
+                    <jats:italic>C. elegans</jats:italic>
+                    AMP-activated protein kinase α subunit AAK-2 is activated by AMP and functions to extend lifespan. In addition, either an environmental stressor that increases the AMP:ATP ratio or mutations that lower insulin-like signaling extend lifespan in an
+                    <jats:italic>aak-2</jats:italic>
+                    -dependent manner. Thus, AAK-2 is a sensor that couples lifespan to information about energy levels and insulin-like signals.
+                  </jats:p>

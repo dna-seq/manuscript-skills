@@ -1,0 +1,7 @@
+Cohort: 491 Treatment: shortened, NAA 1.0 NAC+NR 0.125 (complement 0.875 )
+4F carriers/denominator: 6 50 proportions: [0.09090909090909091, 0.07692307692307693, 0.23076923076923078]
+[11, 26, 13] [1, 2, 3] expected positives [1.3199999999999998, 3.12, 1.56] Pearson 2.055520237338419 df 2 p 0.3578075100282815
+two-sided conditional exact p 0.4469721283518033
+[37, 13] [3, 3] expected positives [4.4399999999999995, 1.56] Pearson 2.041202041202041 df 1 p 0.15308863113564453
+two-sided conditional exact p 0.17291529007532708
+TS printed molar ratio, separate steps: 4000000.0

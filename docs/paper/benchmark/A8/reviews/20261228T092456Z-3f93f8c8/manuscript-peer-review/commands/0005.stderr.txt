@@ -1,0 +1,8 @@
+SK-20: Soo, Traa, Rudich (2023), Genetic basis of enhanced stress resistance in long-lived mutants highlights key role of innate immunity in determining longevity, ref. 27 (10.1111/acel.13740): verified, resolved in Crossref
+SK-20: Pan et al. (2007), Inhibition of mRNA translation extends lifespan in Caenorhabditis elegans, ref. 40 (10.1111/j.1474-9726.2006.00266.x): verified, resolved in Crossref
+FP-1: Kenyon et al. (1993), A C. elegans mutant that lives twice as long as wild type, manuscript ref. 1 (10.1038/366461a0): verified, resolved in Crossref
+FP-2: Wu QY et al. (2025), Histone deacetylase HDA-5 regulates lipid metabolism through H4K5 and H4K8 acetylation in Caenorhabditis elegans (10.1016/j.jbc.2025.110893): verified, resolved in Crossref
+FP-3: Kaushik N et al. (2025), Temporal transcriptomic profiling reveals distinct age-associated gene expression signatures in gonads under reduced insulin/IGF-1 signaling in Caenorhabditis elegans (10.1186/s12964-025-02510-7): verified, resolved in Crossref
+FP-8: Kong et al. (2024), ELO-6 expression predicts longevity in isogenic populations of Caenorhabditis elegans, manuscript ref. 44 (10.1038/s41467-024-53887-x): verified, resolved in Crossref
+FP-8: Lee SJ et al. (2025), T-CLASS: An Online Tool for the Identification and Classification of Aging and Senescence Using Transcriptome Data, manuscript ref. 55 (10.1111/acel.70193): verified, resolved in Crossref
+FP-17: Das P et al. (2025), Iron-deplete diet enhances Caenorhabditis elegans lifespan via oxidative stress response pathways (10.1038/s44318-025-00634-7): verified, resolved in Crossref

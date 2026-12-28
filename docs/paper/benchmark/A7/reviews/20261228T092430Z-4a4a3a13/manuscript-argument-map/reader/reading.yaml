@@ -1,0 +1,105 @@
+# A second reading of the argument map's flags. For each item, read the paper (not the map) and fill:
+#   claim: the precise claim at stake, copied from the paper
+#   undermined_by: the passage (evidence, caveat, method) that undermines it, copied from the paper
+#   answered: a passage elsewhere in the paper that answers the point, copied; leave empty when none
+#   change: what the authors should change, one sentence; empty when the answer settles the point
+# An item becomes a finding with claim, undermined_by and change filled; an answer beside a change is a
+# partial one, named in the finding. Any other stays on the graph alone. Leave claim empty when the flag
+# names no real problem.
+readings:
+  AM-1:
+    # Every line of evidence for a headline claim passes through one result (minor)
+    # Argument map, single-support, on the headline claim (Abstract): "Since mitochondrial DNA (mtDNA) encodes several subunits of the electron transport chain, it may influence TL at birth [...]": Every line of evidence for this root claim passes through pathogenic-complex-one-may-impair-resetting; if it falls, the claim has none. It rests on: the claim (Discussion): "when extremely pathogenic and associated with high oxidative stress levels, such as in MELAS or LHON patients ([40]), mutations in CI may impair telomere [...]".
+    # quote: Since mitochondrial DNA (mtDNA) encodes several subunits of the electron transport chain, it may influence TL at birth by regulating mitochondrial function *in utero
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-2:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Abstract): "further implicating mitochondrial metabolism in TL regulation": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "significantly lower CI activity in Cyb1 and Cyb2 cybrids ([Fig 3A](#fig3))"; the evidence (Results): "telomeres were shortened in all clones (5/5) selected from cybrids obtained in the presence of N-acetyl-L-alanine (NAA) used as control"; the evidence (Results): "a strong positive correlation between TL measured in the cybrids at the 
+    # quote: further implicating mitochondrial metabolism in TL regulation
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-3:
+    # A causal claim rests on observation only; nothing manipulated the factor (major)
+    # Argument map, causal-from-observation, on the headline claim (Abstract): "supporting a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance to preserve [...]": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "significantly lower CI activity in Cyb1 and Cyb2 cybrids ([Fig 3A](#fig3))"; the evidence (Results): "telomeres were shortened in all clones (5/5) selected from cybrids obtained in the presence of N-acetyl-L-alanine (NAA) used as control"; the evidence (Results): "a strong
+    # quote: supporting a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance to preserve telomere integrity under acute oxidative stress
+    claim: "supporting a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance to preserve telomere integrity under acute oxidative stress."
+    undermined_by: "Supporting a lower CI activity in in Cyb1 and Cyb2 cybrids, we noticed a significant up-regulation of the NAD^+^ salvage pathway genes *NAMPT* and *NAPRT1*, likely reflecting a compensatory mechanism ([Fig 3C](#fig3))."
+    answered: "The detection of telomeric parylation signals further supported a role for NAD^+^-dependent PARP1 activity in repairing oxidative damage at shortened telomeres during the process of cybrid formation ([Fig 3F](#fig3))."
+    change: "Present the proposed mechanism as a hypothesis because salvage gene expression does not measure the NAD⁺/NADH ratio and telomeric parylation does not establish that protection requires PARP1."
+  AM-4:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, on the claim (Discussion): "these findings point to a similar influence of mitochondrial function on TL regulation during human embryogenesis.": Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: the citation (Introduction): "Similar outcomes have been observed in offspring from reproductively aged or obese female mice -two conditions known to compromise oocyte mitochondrial [...]"; the citation (Introduction): "Recent findings in mice show that experimentally disrupting mitochondrial function in zygotes signi
+    # quote: these findings point to a similar influence of mitochondrial function on TL regulation during human embryogenesis
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-5:
+    # A claim rests only on cited work or stated assumptions (minor)
+    # Argument map, citation-only, on the claim (Results): "this cellular model allows to specifically assess the impact of the mitochondrial genome on ROS production.": Everything under this claim is other work or a stated assumption; the paper shows none of it. It rests on: the assumption (Results): "transmitochondrial cybrids receive the donors’ mitochondria but no other genetic information"; the citation (Results): "thereby restoring functional mitochondria carrying donor-specific mtDNA variants ([19]).".
+    # quote: this cellular model allows to specifically assess the impact of the mitochondrial genome on ROS production
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-6:
+    # A causal claim rests on observation only; nothing manipulated the factor (minor)
+    # Argument map, causal-from-observation, on the claim (Results): "Low complex I activity shortens the telomeres of ρ^0^ recipient cells": A causal claim whose evidence all observes, and none manipulates, the factor it names. It rests on: the evidence (Results): "significantly lower CI activity in Cyb1 and Cyb2 cybrids ([Fig 3A](#fig3))"; the evidence (Results): "a strong positive correlation between TL measured in the cybrids at the first passages and CI activity ([Fig 3B](#fig3))."; the evidence (Results): "a significant up-regulation of the NAD^+^ salvage pathway genes *NAMPT* and *NAPRT1*, li
+    # quote: Low complex I activity shortens the telomeres of ρ^0^ recipient cells
+    claim: "Low complex I activity shortens the telomeres of ρ^0^ recipient cells"
+    undermined_by: "Consistent with this, we found significantly lower CI activity in Cyb1 and Cyb2 cybrids ([Fig 3A](#fig3)) and a strong positive correlation between TL measured in the cybrids at the first passages and CI activity ([Fig 3B](#fig3))."
+    answered: "Strikingly, while telomeres were shortened in all clones (5/5) selected from cybrids obtained in the presence of N-acetyl-L-alanine (NAA) used as control, only one out of the eight selected cybrids obtained in the presence of both NAC and NR showed telomere shortening ([Fig 3D-E](#fig3))."
+    change: "Retitle the section “Lower complex I activity correlates with shorter telomeres in early cybrids” because neither the transfer of whole mitochondrial genomes nor the NAC and NR treatments isolated the effect of CI activity on telomere length."
+  AM-7:
+    # A claim's only evidence is first given in the Discussion (minor)
+    # Argument map, discussion-only, on the claim (Discussion): "suggesting a defective ability in increasing oxygen consumption rate to face an energy demand increase ([Fig [...]": The only evidence for this claim is first stated in the Discussion. It rests on: the evidence (Discussion): "Cyb6 cybrids showed a distinct response to FCCP uncoupling agent as, unexpectedly, respiration could not be restored in cells with oligomycin-inhibited ATP [...]".
+    # quote: suggesting a defective ability in increasing oxygen consumption rate to face an energy demand increase ([Fig S4A-B](#supp1))
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-8:
+    # A claim's only evidence is first given in the Discussion (minor)
+    # Argument map, discussion-only, on the claim (Discussion): "we hypothesize that, by reducing ATP aerobic production, ROS production decreases, thus providing a possible [...]": The only evidence for this claim is first stated in the Discussion. It rests on: the evidence (Discussion): "Cyb6 cybrids showed a distinct response to FCCP uncoupling agent as, unexpectedly, respiration could not be restored in cells with oligomycin-inhibited ATP [...]".
+    # quote: we hypothesize that, by reducing ATP aerobic production, ROS production decreases, thus providing a possible explanation to this longevity-associated mtDNA ([32])
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-9:
+    # Evidence the paper reports but never shows (minor)
+    # Argument map, not-shown, on the evidence (Results): "the H1b1e mtDNA subhaplogroup, identified through blood sequencing in these women": The paper reports this measurement but shows no figure, table or number for it.
+    # quote: the H1b1e mtDNA subhaplogroup, identified through blood sequencing in these women
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-10:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the claim (Significance Statement): "an effect that is reversed by antioxidant treatment or NAD⁺ precursor supplementation.": The paper states this against the claim and does not answer it: the caveat (Results): "Treatment with either NAC or NR alone showed intermediate phenotype ([Fig 3D-E](#fig3)).".
+    # quote: an effect that is reversed by antioxidant treatment or NAD⁺ precursor supplementation
+    claim: "an effect that is reversed by antioxidant treatment or NAD⁺ precursor supplementation."
+    undermined_by: "Treatment with either NAC or NR alone showed intermediate phenotype ([Fig 3D-E](#fig3))."
+    answered: "a loss that was prevented by co-treatment with an antioxidant and an NAD⁺ precursor."
+    change: "State that NAC plus NR given from the time of fusion prevented shortening in seven of eight cybrid clones from donor #2, that each agent alone gave intermediate results, and that the study did not test reversal of existing shortening."
+  AM-11:
+    # The paper raises a point against its own claim and leaves it unanswered (minor)
+    # Argument map, unanswered-attack, on the claim (Results): "suggesting a trend toward higher frequency of the m.G9055>A (ATP6 A177T) variant among individuals with lymphocyte TL [...]": The paper states this against the claim and does not answer it: the caveat (Results): "at or above the 90^th^ percentile (*p*=0.153).".
+    # quote: suggesting a trend toward higher frequency of the m.G9055>A (ATP6 A177T) variant among individuals with lymphocyte TL at or above the 90^th^ percentile (*p*=0.153)
+    claim: null
+    undermined_by: null
+    answered: null
+    change: null
+  AM-12:
+    # One quantity is given two different values (major)
+    # Argument map, conflicting-quantity, on the evidence (Discussion): "platelets from seven donors with known leukocyte TL and distinct mitochondrial subhaplogroups.": 'selected donors' is given as seven donors (the claim (Results): "the seven donors belonged to distinct mitochondrial subhaplogroups ([Fig [...]"; the evidence (Discussion): "platelets from seven donors with known leukocyte TL and distinct mitochondrial [...]") and as eight donors (the evidence (Results): "TL in lymphocytes (left) or granulocytes (right) of eight selected donors."; the evidence (Results): "Mitochondrial subhaplogrou
+    # quote: platelets from seven donors with known leukocyte TL and distinct mitochondrial subhaplogroups
+    claim: "the seven donors belonged to distinct mitochondrial subhaplogroups ([Fig 1D](#fig1))."
+    undermined_by: "**C.** TL in lymphocytes (left) or granulocytes (right) of eight selected donors. **D.** Mitochondrial subhaplogroups of the eight selected donors with an overview of the variants showing both a change in the amino acid sequence and an overall frequency of less than 10% in Mitomap database in the mtDNA coding regions of the donors."
+    answered: "To investigate this, we employed a transmitochondrial cybrid model using platelets from seven donors with known leukocyte TL and distinct mitochondrial subhaplogroups."
+    change: "Reconcile the Results and Figure 1C–D by correcting the donor count or explaining why only seven of the eight selected donors contributed platelets for cybrid formation."

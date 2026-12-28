@@ -1,0 +1,8 @@
+C1. The introduction leaves the biological question or its stakes unclear, or the claimed advance depends on priority that the paper's account of earlier work cannot sustain.
+C2. The human comparison cannot distinguish the reported association from selection, differences in who was measured, confounding or reverse causation at the level claimed.
+C3. A genetic result or its attribution to a specific variant, gene or pathway could be explained by population structure, linked variation, allele assignment or an unsuitable genetic comparison.
+C4. The in vitro contrast cannot distinguish the proposed mechanism from background differences, nonspecific perturbation effects or a change in what the assay measures.
+C5. An unexpectedly strong pattern could arise from a technical or analytical artefact such as sample misidentification, incompatible references or condition-specific processing, with no check that discriminates between them.
+C6. The claimed strength, selectivity or reproducibility of an effect depends on treating dependent measurements as independent, selective testing or an unsupported comparison between groups.
+C7. The title, abstract or conclusions change the outcome, infer a causal link across experiments or generalise beyond the people and experimental conditions that the data can address.
+C1: nothing to raise. Checked the title, Abstract, Significance Statement, Introduction paragraphs 1–4, Results on H1b1e, Discussion and references. The motivation and healthy-donor question are explicit. No headline depends on absolute priority. The separate H1b1e longevity statement remains unverified.

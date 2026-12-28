@@ -1,0 +1,11 @@
+{
+  "checked": [
+    "reviews/20261228T092430Z-4a4a3a13/manuscript-integrity-check/items.yaml"
+  ],
+  "problems": 0,
+  "would_write": [
+    "reviews/20261228T092430Z-4a4a3a13/manuscript-integrity-check/stage-report.md",
+    "reviews/20261228T092430Z-4a4a3a13/manuscript-integrity-check/findings.json"
+  ],
+  "note": "nothing was written"
+}

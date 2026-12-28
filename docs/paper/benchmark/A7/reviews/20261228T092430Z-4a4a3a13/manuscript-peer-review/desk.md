@@ -1,0 +1,1 @@
+The design falls within the recorded fields. All four headings appear in the suggested order. The plugin counts 213 abstract words and 4,890 body words even with Methods retained. Only the abstract exceeds a recommendation (by 13 words). No confirmed desk barrier. Unverified requirements and missing materials are separate from the referee assessment.

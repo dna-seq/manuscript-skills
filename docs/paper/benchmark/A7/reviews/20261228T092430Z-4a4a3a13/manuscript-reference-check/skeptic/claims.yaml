@@ -1,0 +1,59 @@
+claims:
+- id: A8
+  claim: Recent findings in mice show that experimentally disrupting mitochondrial function in zygotes significantly
+    impairs telomere elongation between the 8-cell and blastocyst stages, ultimately leading to shorter telomeres
+    in the offspring ([8]).
+  reference: '[8]'
+  asked: confirm
+  source: sources/A8.txt
+  source_given: the whole source
+- id: A9
+  claim: Similar outcomes have been observed in offspring from reproductively aged or obese female mice -two conditions
+    known to compromise oocyte mitochondrial integrity ([8]).
+  reference: '[8]'
+  asked: confirm
+  source: sources/A9.txt
+  source_given: the whole source
+- id: A17
+  claim: Given previous evidence supporting a stronger maternal inheritance of TL in humans ([6],[11]), with similar
+    trend observed in birds ([16]), we sought to investigate the potential contribution of the human mitochondrial
+    genome to TL heterogeneity.
+  reference: '[11]'
+  asked: confirm
+  source: sources/A17.txt
+  source_given: the whole source
+- id: A23
+  claim: In human cells, experimentally induced mitochondrial dysfunction was also reported to lead to telomere
+    damage through the production of ROS ([23]).
+  reference: '[23]'
+  asked: confirm
+  source: sources/A23.txt
+  source_given: the whole source
+- id: A30
+  claim: In humans, prenatal exposure to psychological stress has also been linked to shorter leukocyte TL in offspring
+    ([27]).
+  reference: '[27]'
+  asked: confirm
+  source: sources/A30.txt
+  source_given: the whole source
+- id: A37
+  claim: As telomeres from Ashkenazy centenarians blood cells are longer than in control groups ([34]), it will
+    be interesting to test the link to the m.G9055>A variant encoding ATP6 A177T.
+  reference: '[34]'
+  asked: confirm
+  source: sources/A37.txt
+  source_given: the whole source
+- id: A38
+  claim: Experimentally induced mitochondrial dysfunction leads to telomere damage ([23]).
+  reference: '[23]'
+  asked: confirm
+  source: sources/A38.txt
+  source_given: the whole source
+- id: A41
+  claim: In normal fibroblasts and epithelial cells, telomeric 8-oxoG lesions induced by a chemoptogenetic tool
+    were sufficient to activate p53-dependent senescence ([36]), highlighting the harmful effects of oxidative stress
+    at telomeres on cellular function.
+  reference: '[36]'
+  asked: confirm
+  source: sources/A41.txt
+  source_given: the whole source

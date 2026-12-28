@@ -1,0 +1,75 @@
+{
+  "cli": "codex",
+  "name": "Codex CLI",
+  "family": "OpenAI",
+  "version": "codex-cli 0.180.0",
+  "host": "codex",
+  "command": [
+    "~/.local/bin/codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-s",
+    "danger-full-access",
+    "--json",
+    "-o",
+    "/tmp/manuscript-seat-last-67r5d1ex/last-message.txt",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=xhigh",
+    "-"
+  ],
+  "started_at": "2026-12-28T09:38:58+00:00",
+  "codex_state": {
+    "state": "a directory of its own beside the copy, deleted after the session",
+    "sign_in_copied": [
+      "auth.json"
+    ]
+  },
+  "finished_at": "2026-12-28T09:41:34+00:00",
+  "seconds": 156.3,
+  "exit_code": 0,
+  "status": "failed",
+  "error": "The session answered but wrote none of what it must (argument.yaml). Its error output ended: - To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`. | 2026-12-28T09:39:12.127734Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data | 2026-12-28T09:39:20.761808Z ERROR codex_core::tools::router: error=unknown MCP server 'filesystem' for the selected environment",
+  "session_id": "01a2bc04-756f-74c2-809c-12545ca04a76",
+  "model_requested": "gpt-6.3-astra",
+  "models_reported": [],
+  "usage": {
+    "input_tokens": 313646,
+    "cached_input_tokens": 293754,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1020,
+    "reasoning_output_tokens": 447
+  },
+  "model": "codex/gpt-6.3-astra",
+  "sign_in": {
+    "route": "the CLI's own sign-in",
+    "credential_variables_removed": [],
+    "route_settings_kept": []
+  },
+  "stderr_tail": [
+    "Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.",
+    "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.",
+    "- To review requests yourself, run this turn from the TUI.",
+    "- To change the thread's saved reviewer, pass `--approvals-reviewer auto-review` to `codex exec resume`.",
+    "- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.",
+    "2026-12-28T09:39:12.127734Z ERROR codex_core::tools::router: error=unable to process image: invalid or unsupported image data",
+    "2026-12-28T09:39:20.761808Z ERROR codex_core::tools::router: error=unknown MCP server 'filesystem' for the selected environment"
+  ],
+  "read_isolation": "instruction-only",
+  "write_isolation": "by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)",
+  "standing_instructions": "left out: no project folder above the copy (no AGENTS.md), no user config (not its plugins, skills or MCP servers), and a state directory of its own holding only the sign-in (so not the user's AGENTS.md in CODEX_HOME either, unless --shared-state)",
+  "workspace": "reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper",
+  "brief": "reviews/20261228T092456Z-3f93f8c8/manuscript-argument-map/mapper/brief.md",
+  "workspace_path_in_brief_replaced": 0,
+  "prompt": "seat-run.prompt.md",
+  "answer": "seat-answer.md",
+  "stdout": "seat-run.stdout.txt",
+  "stderr": "seat-run.stderr.txt",
+  "returned": [],
+  "changed_not_returned": [],
+  "changed_kept_in": [],
+  "deleted_in_copy": []
+}

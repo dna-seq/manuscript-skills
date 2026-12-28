@@ -1,0 +1,11 @@
+<jats:p>
+                    The
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    transcription factor HSF-1, which regulates the heat-shock response, also influences aging. Reducing
+                    <jats:italic>hsf-1</jats:italic>
+                    activity accelerates tissue aging and shortens life-span, and we show that
+                    <jats:italic>hsf-1</jats:italic>
+                    overexpression extends lifespan. We find that HSF-1, like the transcription factor DAF-16, is required for
+                    <jats:italic>daf-2</jats:italic>
+                    –insulin/IGF-1 receptor mutations to extend life-span. Our findings suggest this is because HSF-1 and DAF-16 together activate expression of specific genes, including genes encoding small heat-shock proteins, which in turn promote longevity. The small heat-shock proteins also delay the onset of polyglutamine-expansion protein aggregation, suggesting that these proteins couple the normal aging process to this type of age-related disease.
+                  </jats:p>

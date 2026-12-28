@@ -1,0 +1,134 @@
+{
+  "skill": "manuscript-reference-check",
+  "findings": [
+    {
+      "id": "RF-1",
+      "category": "References",
+      "section": "Introduction, maternal influence",
+      "quote": "the observed stronger maternal influence on TL at birth ([6],[11])",
+      "summary": "The cited family comparison needs an age qualification.",
+      "detail": "The abstract for the [Dutch trios](https://doi.org/10.1038/s41598-019-55109-7) reports “primarily with mother’s, and, to a lesser extent, with father’s TL having the strongest influence on the offspring.” That supports the family comparison. The abstract does not identify a measurement at birth. I could not verify the timing from [reference 6](https://doi.org/10.1038/ejhg.2012.303).",
+      "action": "Point to the newborn measurements or limit the comparison to offspring at the ages studied. Preserve the distinction between maternal resemblance and its proposed mitochondrial explanation.",
+      "severity": "major",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited family comparison needs an age qualification."
+        }
+      ]
+    },
+    {
+      "id": "RF-2",
+      "category": "References",
+      "section": "Discussion, maternal inheritance",
+      "quote": "previous evidence suggesting stronger maternal inheritance of TL in humans ([6],[7])",
+      "summary": "Check the second citation for stronger maternal inheritance in humans.",
+      "detail": "The [embryo study](https://doi.org/10.1073/pnas.0402400101) reports “a telomere elongation program at the transition from morula to blastocyst in mice and cattle” and describes telomerase dependence in mice. This partly supports the Introduction’s resetting sentence. It gives no human parental comparison in the abstract. The Introduction pairs reference 6 with 11 for that comparison.",
+      "action": "Specify species for the resetting result. Check whether the Discussion intended to cite the [human trios](https://doi.org/10.1038/s41598-019-55109-7) at this point.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Check the second citation for stronger maternal inheritance in humans."
+        }
+      ]
+    },
+    {
+      "id": "RF-3",
+      "category": "References",
+      "section": "Results, lymphocyte length and reactive oxygen species",
+      "quote": "In mouse oocytes, impaired mitochondrial function, associated with elevated mitochondrial ROS production, adversely affects telomere elongation ([8]).",
+      "summary": "The mouse evidence changes developmental stage in the retelling.",
+      "detail": "The [mouse abstract](https://doi.org/10.1038/s41467-025-57794-7) says “elevated mtROS in zygotes followed by impaired telomere elongation” and “persisting after organogenesis.” It supports an embryonic effect. It does not settle the oocyte attribution, statistical significance or separate offspring endpoints for aged and obese mothers in the Introduction.",
+      "action": "Match the cell stage to each observation and cite the relevant results for each exposure, or keep the conclusion to what was measured in zygotes and embryos.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The mouse evidence changes developmental stage in the retelling."
+        }
+      ]
+    },
+    {
+      "id": "RF-4",
+      "category": "References",
+      "section": "Results, superoxide and Discussion, oxidative lesions",
+      "quote": "In human cells, experimentally induced mitochondrial dysfunction was also reported to lead to telomere damage through the production of ROS ([23]).",
+      "summary": "Two cell descriptions need confirmation in the cited methods.",
+      "detail": "The [mitochondrial damage abstract](https://doi.org/10.1073/pnas.1910574116) reports “fragile telomeres and telomere loss” without identifying cell species there. For “In normal fibroblasts and epithelial cells” the [lesion abstract](https://doi.org/10.1038/s41594-022-00790-y) identifies “human fibroblasts and epithelial cells” and p53-dependent senescence, leaving normal status open.",
+      "action": "Verify the cell sources in both papers before retaining those qualifiers. The damage and senescence findings can be discussed separately.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Two cell descriptions need confirmation in the cited methods."
+        }
+      ]
+    },
+    {
+      "id": "RF-5",
+      "category": "References",
+      "section": "Discussion, prenatal stress",
+      "quote": "In humans, prenatal exposure to psychological stress has also been linked to shorter leukocyte TL in offspring ([27]).",
+      "summary": "Specify the exposure and when offspring were assessed.",
+      "detail": "The [prenatal stress abstract](https://doi.org/10.1073/pnas.1107759108) describes “a severe stressor in the index pregnancy” and “94 healthy young adults.” This partly supports the sentence. The abstract leaves the stressor classification open and supplies no direct measurement of mitochondrial function during embryogenesis.",
+      "action": "State the age at measurement and verify the stressor definition. Keep the mitochondrial explanation separate from the human association.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "confirmed",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "Specify the exposure and when offspring were assessed."
+        }
+      ]
+    },
+    {
+      "id": "RF-6",
+      "category": "References",
+      "section": "Discussion, centenarians",
+      "quote": "As telomeres from Ashkenazy centenarians blood cells are longer than in control groups ([34])",
+      "summary": "The cited centenarian abstract leaves the tissue unspecified.",
+      "detail": "The [cohort abstract](https://doi.org/10.1073/pnas.0906191106) reports that “centenarians and their offspring maintain longer telomeres compared with controls with advancing age.” The abstract supports the comparison and describes nuclear telomerase genes. The blood source requires the Methods.",
+      "action": "Verify the tissue or omit that qualifier. Keep the proposed mitochondrial association as a question.",
+      "severity": "minor",
+      "stage": "now",
+      "confidence": "candidate",
+      "decision": false,
+      "evidence": [
+        {
+          "path": "stage-report.md",
+          "quote": "The cited centenarian abstract leaves the tissue unspecified."
+        }
+      ]
+    }
+  ],
+  "dismissed": [
+    {
+      "summary": "Two automated direction warnings",
+      "why": "Similar outcomes in mice refer to impaired elongation. Controversy about endurance associations says nothing about the direction of oxygen radical production. Neither warning establishes an opposite result.",
+      "source": "support.py"
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "Source passages beyond Crossref abstracts",
+      "why": "The blind protocol excluded general full-text retrieval. Thirty-eight sentences remained unresolved, including all ten sampled sentences.",
+      "leaves_open": "The 82% heritability estimate, newborn measurements in respiratory disease, 29 haplogroups, population frequencies, the Parkinson’s claim and several laboratory methods need the cited passages."
+    }
+  ],
+  "changes": []
+}

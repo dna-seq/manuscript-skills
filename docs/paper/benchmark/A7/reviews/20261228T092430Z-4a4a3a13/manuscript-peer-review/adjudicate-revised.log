@@ -1,0 +1,39 @@
+{
+  "adjudicated": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/defender/defence.json",
+  "replaced_asks": [],
+  "asks_left_out": [
+    "FP-7 (item PR-4): its own ask names TRFs, which the item does not. Ask: \"Report continuous clone TRFs against the starting recipient and mock-subcloned distribution, the basis for 2.5 kb, and recovery and outgrowth by arm. For preven\" Item's action: \"Choose the endpoint that the donor #2 comparison can support.\"; keep the ask under the action, or say why it is covered"
+  ],
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 34,
+    "not answered": 24
+  },
+  "reread_with_reference": [],
+  "read_with_map": [
+    "EV-10",
+    "EV-12",
+    "EV-14",
+    "EV-15",
+    "EV-2",
+    "EV-25",
+    "EV-9",
+    "FP-10",
+    "FP-12",
+    "FP-9",
+    "SK-12",
+    "SK-3",
+    "SK-7",
+    "SK-9"
+  ]
+}

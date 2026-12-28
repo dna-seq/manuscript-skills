@@ -1,0 +1,4 @@
+answers:
+- {id: PR-18, from: manuscript-peer-review, answer: proposed, records: [IC-4], why: "Reconcile every donor with original records before interpreting the paired analysis."}
+- {id: PR-20, from: manuscript-peer-review, answer: proposed, records: [IC-5], why: "Two contrasts were recalculated and the actual contrast needs confirmation."}
+- {id: PR-21, from: manuscript-peer-review, answer: proposed, records: [IC-8], why: "Both regimens need verification against preparation records."}

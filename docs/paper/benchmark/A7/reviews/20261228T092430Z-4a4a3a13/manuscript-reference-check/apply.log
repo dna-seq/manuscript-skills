@@ -1,0 +1,78 @@
+{
+  "claims": "reviews/20261228T092430Z-4a4a3a13/manuscript-reference-check/claims.yaml",
+  "applied": [
+    {
+      "id": "A8",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A9",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A17",
+      "reading": "confirmed",
+      "skeptic": "confirmed"
+    },
+    {
+      "id": "A23",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A30",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A37",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A38",
+      "reading": "confirmed",
+      "skeptic": "confirmed"
+    },
+    {
+      "id": "A41",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "stricter": [
+    {
+      "id": "A8",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A9",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A23",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A30",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A37",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    },
+    {
+      "id": "A41",
+      "reading": "confirmed",
+      "skeptic": "partial"
+    }
+  ],
+  "next": "run support.py again on claims.yaml: it counts these claims at the skeptic's stricter outcome"
+}

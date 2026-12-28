@@ -1,0 +1,7 @@
+## What this review did not have
+
+The package contains 48 legends, with no figure images or Tables S1–7 to inspect. Reviewers could not rerun code, inspect accessions, verify viewer results or audit individual survival records. A separate figure inspection would require the panels. The practitioner had 39 topic-search records. All eight prior-work identifiers resolved, but that does not verify each paper’s detailed methods. The [reference review](../manuscript-reference-check/stage-report.md) gives the limits of source coverage.
+
+All referees and the defender ran in fresh Codex sessions using the same model, gpt-6.3-astra. The launcher restricted returned files and used separate copies. Read isolation depended on the briefs. No referee needed a coordinator substitute. The independent map was used only during adjudication. The [comparison of its eight findings](map-review.md) explains why the suggestion about unique pathways in eat-2 stands separately. Its first session could not read local files under the no-command instruction, so a new session received the same method and paper inline. A different model family would add three further readings plus a defence pass.
+
+The [adjudicated record](findings.adjudicated.json) preserves each request, its evidence and the response. The [reporting review](../manuscript-reporting-check/README.md) lists the separate checks of study reporting and access.

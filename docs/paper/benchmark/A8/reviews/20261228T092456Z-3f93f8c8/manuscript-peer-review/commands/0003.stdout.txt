@@ -1,0 +1,22 @@
+{
+  "merged": "reviews/20261228T092456Z-3f93f8c8/manuscript-peer-review/findings.merged.json",
+  "seats": {
+    "evidence-statistics": {
+      "findings": 31,
+      "strengths": 8,
+      "report": true
+    },
+    "skeptic": {
+      "findings": 22,
+      "strengths": 10,
+      "report": true
+    },
+    "practitioner": {
+      "findings": 24,
+      "strengths": 8,
+      "report": true
+    }
+  },
+  "ids_without_prefix": [],
+  "renumbered": []
+}

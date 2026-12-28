@@ -1,0 +1,386 @@
+claims:
+- id: A1
+  location: paper.md:11 (Introduction)
+  claim: Starting first with *C. elegans,* it has been shown in each of these organisms
+    that mutations in a single gene can extend lifespan ^[1], [2], [3], [4], [5]^.
+  reference: '[1]; [2]; [3]; [4]; [5]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1038/366461a0
+- id: A2
+  location: paper.md:13 (Introduction)
+  claim: 'Among the established pathways of longevity are: decreased insulin/IGF-1
+    signaling (*daf-2* mutants) ^[1]^; dietary restriction (*eat-2* mutants) ^[6]^;
+    decreased translation (*ife-2* mutants) ^[7], [8]^, germline ablation (*glp-1*
+    mutants) ^[9]^; mild impairment of mitochondrial function (*clk-1, isp-1, nuo-6*
+    mutants) ^[10], [11], [12]^; decreased chemosensation (*osm-5* mutants) ^[13]^;
+    and increased mitochondrial superoxide (*sod-2* mutants) ^[14]^.'
+  reference: '[1]; [6]; [7]; [8]; [9]; [10]; [11]; [12]; [13]; [14]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1038/366461a0
+- id: A3
+  location: paper.md:15 (Introduction)
+  claim: In order to gain insight into the molecular mechanisms by which these genetic
+    mutations increase lifespan, we and others have examined gene expression using
+    either microarrays or RNA sequencing (RNA-seq) ^[15], [16], [17], [18], [19],
+    [20], [21], [22], [23], [24], [25]^.
+  reference: '[15]; [16]; [17]; [18]; [19]; [20]; [21]; [22]; [23]; [24]; [25]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1016/j.freeradbiomed.2017.04.004
+- id: A4
+  location: paper.md:17 (Introduction)
+  claim: For example, the p38-mediated innate immune signaling pathways is required
+    for the extended longevity of *daf-2, clk-1, isp-1, nuo-6, ife-2, eat-2* and *osm-5*
+    mutants ^[25], [26], [27]^.
+  reference: '[25]; [26]; [27]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1016/j.cmet.2019.02.013
+- id: A5
+  location: paper.md:17 (Introduction)
+  claim: The mitochondrial unfolded protein response is needed for the long life of
+    *clk-1, isp-1, nuo-6* and *glp-1* mutants ^[17], [28]^.
+  reference: '[17]; [28]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1186/s12915-018-0615-3
+- id: A6
+  location: paper.md:17 (Introduction)
+  claim: An increase in reactive oxygen species contributes to the long lifespan of
+    *sod-2, clk-1, isp-1, nuo-6, daf-2,* and *glp-1* mutants ^[14], [29], [30], [31]^.
+  reference: '[14]; [29]; [30]; [31]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1371/journal.pgen.1000361
+- id: A7
+  location: paper.md:17 (Introduction)
+  claim: Disruption of the AMPK gene *aak-2* decreases the long lifespan of *daf-2,
+    clk-1, isp-1* and *glp-1* mutants ^[32], [33]^.
+  reference: 33 (of [32]; [33])
+  priority: load-bearing
+  outcome: partial
+  source: sources/33.abstract.txt
+  quote: Conversely, aak‐2 was not required for lifespan extension in mutants lacking
+    germline stem cells ( glp‐1 ) or mutants of the eating response ( eat‐2 ).
+- id: A8
+  location: paper.md:17 (Introduction)
+  claim: Decreasing the levels of the FOXO transcription factor DAF-16 reduces the
+    long lifespan of several long-lived mutants ^[1], [6], [8], [13], [16], [34],
+    [35]^.
+  reference: '[1]; [6]; [8]; [13]; [16]; [34]; [35]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1038/366461a0
+- id: A9
+  location: paper.md:17 (Introduction)
+  claim: However, it should be noted that the interpretation of these results is dependent
+    on whether pathway disruption also decreases lifespan in wild-type worms and whether
+    there is evidence of pathway activation ^[36]^.
+  reference: '[36]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1016/j.arr.2023.101941
+- id: A10
+  location: paper.md:25 (Results, Magnitude of lifespan extension differs between
+    long-lived mutants)
+  claim: When we previously quantified the lifespan of these strains using 25 µM FUdR,
+    we observed similar increases in lifespan where *daf-2* worms lived the longest
+    and *osm-5, isp-1* and *nuo-6* worms lived longer than *eat-2, sod-2, clk-1* and
+    *ife-2* worms ^[27]^.
+  reference: 27 (of [27])
+  priority: load-bearing
+  outcome: blocked
+  source: sources/27.abstract.txt
+  quote: To better understand the molecular mechanisms underlying this relationship,
+    we directly compared lifespan extension, resistance to external stressors, and
+    gene expression in a panel of nine long‐lived Caenorhabditis elegans mutants from
+    different pathways of lifespan extension.
+- id: A13
+  location: paper.md:55 (Results, Long-lived genetic mutants segregate into three
+    distinct longevity groups based on gene expression)
+  claim: We and others have demonstrated that the FOXO transcription factor DAF-16
+    contributes to lifespan extension in *daf-2* worms, as well as other group 1 mutants
+    including *nuo-6, isp-1, clk-1* and *glp-1* ^[1], [16], [37]^.
+  reference: '[1]; [16]; [37]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1038/366461a0
+- id: A14
+  location: paper.md:55 (Results, Long-lived genetic mutants segregate into three
+    distinct longevity groups based on gene expression)
+  claim: In examining the expression of high confidence DAF-16 target genes ^[38]^,
+    we found that genes that are activated by DAF-16 (Class I target genes) are upregulated
+    in most of the group 1 longevity mutants, but either unchanged or decreased in
+    group 2 mutants ([Figure 5](#fig5)).
+  reference: '[38]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1016/j.cell.2013.07.006
+- id: A15
+  location: paper.md:59 (Results, Long-lived genetic mutants segregate into three
+    distinct longevity groups based on gene expression)
+  claim: We and others have also shown that the mitochondrial unfolded protein response
+    (mitoUPR) is required for the extended longevity of group 1 longevity mutants
+    *nuo-6, isp-1, clk-1* and *glp-1* ^[17], [28]^.
+  reference: '[17]; [28]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1186/s12915-018-0615-3
+- id: A16
+  location: paper.md:59 (Results, Long-lived genetic mutants segregate into three
+    distinct longevity groups based on gene expression)
+  claim: This included the PQM-1 target genes *F55G11.2* and *fat-7* ^[38]^.
+  reference: '[38]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1016/j.cell.2013.07.006
+- id: A17
+  location: paper.md:67 (Results, Long-lived genetic mutants segregate into three
+    distinct longevity groups based on gene expression)
+  claim: Previous research has shown that aging is associated with widespread changes
+    in gene expression^[39]^.
+  reference: '[39]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1016/j.mocell.2024.100047
+- id: A18
+  location: paper.md:71 (Results, Genes that are commonly upregulated in the majority
+    of long-lived mutants are involved in innate immunity, defense and metabolism)
+  claim: This is consistent with our previous work highlighting the contribution of
+    innate immune signaling and pathways of cellular resilience to longevity ^[16],
+    [17], [26], [27], [36]^.
+  reference: 27 (of [16]; [17]; [26]; [27]; [36])
+  priority: load-bearing
+  outcome: confirmed
+  source: sources/27.abstract.txt
+  quote: To further explore the relationship between innate immunity and longevity,
+    we disrupted the p38‐mediated innate immune signaling pathway in each of the long‐lived
+    mutants and found that this pathway is required for lifespan extension in eight
+    of nine mutants.
+- id: A19
+  location: paper.md:71 (Results, Genes that are commonly upregulated in the majority
+    of long-lived mutants are involved in innate immunity, defense and metabolism)
+  claim: This is consistent with existing work showing that decreasing translation
+    can extend lifespan ^[7], [8], [40]^.
+  reference: 8 (of [7]; [8]; [40])
+  priority: load-bearing
+  outcome: confirmed
+  source: sources/8.abstract.txt
+  quote: We find that reducing the levels of ribosomal proteins, ribosomal‐protein
+    S6 kinase or translation‐initiation factors increases the lifespan of Caenorhabditis
+    elegans .
+- id: A20
+  location: paper.md:95 (Results, Overexpression of individual upregulated genes can
+    increase stress resistance and lifespan)
+  claim: Next, we decided to determine the extent to which overexpression of these
+    three genes could enhance resistance to stress ^[41]^.
+  reference: '[41]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1016/j.mocell.2025.100232
+- id: A21
+  location: paper.md:101 (Discussion)
+  claim: Previous studies have reported genes that can act as predictors of lifespan
+    ^[42], [43], [44], [45], [46]^.
+  reference: 46 (of [42]; [43]; [44]; [45]; [46])
+  priority: load-bearing
+  outcome: confirmed
+  source: sources/46.abstract.txt
+  quote: As a test, we examined the relationship between future lifespan and the expression
+    of 22 microRNA promoter::GFP constructs. Surprisingly, expression of nearly half
+    of these reporters, well before death, could effectively predict lifespan.
+- id: A22
+  location: paper.md:101 (Discussion)
+  claim: This is consistent with research showing that changes during development
+    or early adulthood are sufficient to increase lifespan ^[47], [48], [49], [50]^
+    and suggest that an organism’s aging trajectory can be set early in life.
+  reference: 49 (of [47]; [48]; [49]; [50])
+  priority: load-bearing
+  outcome: confirmed
+  source: sources/49.abstract.txt
+  quote: We found that knockdown of drp-1 during development is sufficient to extend
+    daf-2 lifespan, while tissue-specific knockdown of drp-1 in neurons, intestine
+    or muscle failed to increase daf-2 longevity.
+- id: A23
+  location: paper.md:103 (Discussion)
+  claim: When we previously examined gene expression by RNA-seq in the same strain
+    with the same experimental paradigm but at different times, we observed that there
+    were significant differences in gene expression ^[51]^.
+  reference: 51 (of [51])
+  priority: load-bearing
+  outcome: blocked
+  source: sources/51.abstract.txt
+  quote: We found that sequencing a pooled RNA sample could effectively identify genes
+    that were found to be significantly upregulated in the two individually sequenced
+    RNA-seq experiments.
+- id: A24
+  location: paper.md:105 (Discussion)
+  claim: The group 1 longevity mutants (*daf-2, glp-1, clk-1, isp-1, nuo-6, sod-2*)
+    exhibit activation of DAF-16 and ATFS-1 target genes and the loss of these transcription
+    factors has been shown to decrease their longevity ^[1], [16], [35]^.
+  reference: '[1]; [16]; [35]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1038/366461a0
+- id: A25
+  location: paper.md:109 (Discussion)
+  claim: Disruption of *daf-16, sek-1, skn-1, hsf-1, ire-1* and *trx-1* can decrease
+    lifespan in both group 1 and group 2 longevity mutants, but also decreases lifespan
+    in wild-type worms suggesting that at least in some mutants the effect on longevity
+    may be non-specific ^[36]^.
+  reference: '[36]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1016/j.arr.2023.101941
+- id: A26
+  location: paper.md:113 (Discussion)
+  claim: Our group and others have previously demonstrated an important role for innate
+    immune signaling in the extended longevity of long-lived mutants ^[25], [26]^.
+  reference: '[25]; [26]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1016/j.cmet.2019.02.013
+- id: A27
+  location: paper.md:113 (Discussion)
+  claim: We and others have also shown that various pathways of cellular resilience
+    promote longevity in long-lived mutants ^[16], [17], [27], [36], [48], [52], [53]^.
+  reference: 53 (of [16]; [17]; [27]; [36]; [48]; [52]; [53])
+  priority: load-bearing
+  outcome: confirmed
+  source: sources/53.abstract.txt
+  quote: In this study, we show that in Caenorhabditis elegans insulin/IGF-1 pathway
+    mutants, IRE-1 and XBP-1 promote lifespan extension and enhance resistance to
+    ER stress.
+- id: A28
+  location: paper.md:115 (Discussion)
+  claim: Previous work has demonstrated that decreasing translation is sufficient
+    to extend lifespan ^[7], [8], [40]^.
+  reference: 8 (of [7]; [8]; [40])
+  priority: load-bearing
+  outcome: confirmed
+  source: sources/8.abstract.txt
+  quote: We find that reducing the levels of ribosomal proteins, ribosomal‐protein
+    S6 kinase or translation‐initiation factors increases the lifespan of Caenorhabditis
+    elegans .
+- id: A29
+  location: paper.md:119 (Discussion)
+  claim: In future work it would be interesting to examine additional healthspan parameters
+    in these strains ^[54]^.
+  reference: '[54]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1016/j.mocell.2025.100233
+- id: A30
+  location: paper.md:121 (Discussion)
+  claim: In addition to the online tool we generated for viewing our RNA-seq data,
+    there are a number of excellent online tools that can be used to further analyse
+    the data we generated in order to gain further insights into the aging process
+    ^[55]^.
+  reference: '[55]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1111/acel.70193
+- id: A31
+  location: paper.md:135 (Materials and Methods, Lifespan)
+  claim: In cases where FUdR was utilized, we used a low concentration of 25 µM, which
+    we have previously shown not to affect wild-type lifespan and have minimal effects
+    on other genotypes ^[56]^.
+  reference: '[56]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1016/j.mad.2011.08.006
+- id: A32
+  location: paper.md:139 (Materials and Methods, RNA isolation)
+  claim: RNA was isolated using TRIZOL as described previously ^[57]^.
+  reference: '[57]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1016/j.nbd.2016.08.008
+- id: A33
+  location: paper.md:143 (Materials and Methods, RNA sequencing and Bioinformatic
+    Analysis)
+  claim: Library preparation and RNA sequencing was performed as previously described
+    ^[15]^.
+  reference: '[15]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1016/j.freeradbiomed.2017.04.004
+- id: A34
+  location: paper.md:143 (Materials and Methods, RNA sequencing and Bioinformatic
+    Analysis)
+  claim: 'RNA-seq data is available on NCBI GEO: GSE179825 [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179825](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179825)
+    ^[58], [59]^, GSE93724 [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE93724](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE93724)
+    ^[16]^, GSE110984 [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110984](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110984)
+    ^[17]^ and was analyzed by the Harvard School of Public Health Bioinformatics
+    core for this paper as previously described ^[26], [58]^.'
+  reference: '[16]; [17]; [26]; [58]; [59]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1371/journal.pgen.1007268
+- id: A35
+  location: paper.md:147 (Materials and Methods, Read mapping and expression level
+    estimation)
+  claim: Trimmed reads were aligned to the Ensembl build WBcel235 (release 90) of
+    the *C.elegans* genome using STAR ^[60]^.
+  reference: '[60]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1093/bioinformatics/bts635
+- id: A36
+  location: paper.md:147 (Materials and Methods, Read mapping and expression level
+    estimation)
+  claim: Transcript abundances were quantified with Salmon ^[61]^ to identify transcript-level
+    abundance estimates and then collapsed down to the gene-level using the R Bioconductor
+    package tximport ^[62]^.
+  reference: '[61]; [62]'
+  priority: other
+  outcome: blocked
+  source: doi:10.1038/nmeth.4197
+- id: A37
+  location: paper.md:151 (Materials and Methods, Differential gene expression and
+    enrichment analysis)
+  claim: Gene-level differential expression was assessed with the DESeq2 package in
+    R ^[63]^.
+  reference: 63 (of [63])
+  priority: other
+  outcome: confirmed
+  source: sources/63.abstract.txt
+  quote: We present DESeq2 , a method for differential analysis of count data, using
+    shrinkage estimation for dispersions and fold changes to improve stability and
+    interpretability of estimates.
+- id: A38
+  location: paper.md:159 (Materials and Methods, Heatmap generation)
+  claim: For each dataset involving a long-lived mutant versus wild-type, raw counts
+    were transformed using DESeq2’s regularized log (rlog) method ^[63]^, which stabilizes
+    variance across the expression range and enhances unbiased clustering.
+  reference: '[63]'
+  priority: load-bearing
+  outcome: blocked
+  source: doi:10.1186/s13059-014-0550-8
+- id: A39
+  location: paper.md:187 (Materials and Methods, Bacterial pathogen stress assay)
+  claim: Resistance to bacterial pathogens was assessed by exposure to *P. aeruginosa*
+    strain PA14 using a modified slow kill assay as we have done previously ^[26],
+    [59]^.
+  reference: '[26]; [59]'
+  priority: other
+  outcome: blocked
+  source: doi:10.15252/embr.202152964
+- id: A40
+  location: paper.md:191 (Materials and Methods, Osmotic stress assay)
+  claim: Worms at day 1 of adulthood were placed in 450 mM and 500 mM NaCl NGM plates
+    seeded with 200 µL 5x OP50 bacteria^[64]^.
+  reference: '[64]'
+  priority: other
+  outcome: blocked
+  source: doi:10.18632/aging.100939
+- id: A41
+  location: paper.md:195 (Materials and Methods, Paraquat assay)
+  claim: To assess chronic oxidative stress resistance, day 1 adult worms were placed
+    in NGM plates with 4 mM Paraquat and 100 µL FUdR, prepared 3 days before the experiment^[65]^.
+  reference: '[65]'
+  priority: other
+  outcome: blocked
+  source: doi:10.21769/bioprotoc.2086

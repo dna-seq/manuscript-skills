@@ -1,0 +1,6 @@
+<jats:title>Significance</jats:title>
+                  <jats:p>
+                    Reactive oxygen species (ROS) have long been thought to cause aging and considered to be toxic byproducts generated during mitochondrial respiration. Surprisingly, recent studies show that modestly increased ROS levels lengthen lifespan, at least in the roundworm
+                    <jats:italic>Caenorhabditis elegans</jats:italic>
+                    . It was unclear how the levels of potentially toxic ROS are regulated and how ROS promote longevity. Here we demonstrate that ROS activate two proteins, AMP-activated kinase (AMPK) and hypoxia-inducible factor 1 (HIF-1), to promote longevity by increasing immunity. Further, we find that internal ROS levels are reduced by AMPK while being amplified by HIF-1 when animals are stimulated to have higher ROS levels. Thus, balancing ROS at optimal levels appears to be crucial for organismal health and longevity.
+                  </jats:p>

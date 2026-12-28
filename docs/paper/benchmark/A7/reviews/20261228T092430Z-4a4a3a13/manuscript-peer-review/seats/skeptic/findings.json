@@ -1,0 +1,451 @@
+{
+  "findings": [
+    {
+      "id": "SK-1",
+      "seat": "skeptic",
+      "criterion": "C3",
+      "location": "Significance Statement, sentence 2, and Introduction, final paragraph",
+      "quote": "Using a transmitochondrial cybrid approach, we show that single-nucleotide variants in the mitochondrial genome of healthy donors directly affect mitochondrial metabolism and reactive oxygen species production.",
+      "concern": "The authors selected donors by telomere length (TL) and transferred entire platelet mitochondrial genomes, with a different subhaplogroup for each of the seven donors. A common recipient and sequence confirmation help identify the donor background, but every linked substitution travels with the proposed causal allele, including COX1 F63L in the high-superoxide Cyb3 line.",
+      "claim": "The title and Significance Statement attribute the differences to human mtDNA variants, and the Introduction says that variants associated with long or short TL were identified and tested directly.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "A narrower title would be “Telomere length varies among 143B cybrids carrying mitochondria from different platelet donors.” The apparent new effect in the supplied account is the range of post-selection TL across these donor backgrounds. Call individual alleles candidates. A direct single-nucleotide claim would require a comparison separating an allele from linked changes, such as otherwise matched mitochondrial genomes differing at that site.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: The unit transferred determines which genetic effects the experiment can isolate."
+    },
+    {
+      "id": "SK-2",
+      "seat": "skeptic",
+      "criterion": [
+        "C5",
+        "C6"
+      ],
+      "location": "Figure 4B–C and Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids",
+      "quote": "Mitochondrial superoxide production measured by electron paramagnetic resonance and corrected for background using PEG-SOD2 in clone #1 from all cybrids. n measurements from 2 biological replicates with 3 technical replicates.",
+      "concern": "PEG-SOD2 subtraction addresses the source of the probe signal, but the two biological replicates and technical repeats all concern clone #1 for each donor. I found no comparison across clones or independent fusion batches for EPR in the supplied account, so a clone-specific redox state or a donor-specific preparation could account for the apparent donor effect.",
+      "claim": "The inference from Figure 4B–C that a donor's mitochondrial genome determines the superoxide phenotype correlated with lymphocyte TL.",
+      "consequence": "validity",
+      "severity": "major",
+      "change_my_mind": "Show whether the donor ordering persists in independently derived clones assayed together at comparable passages, reporting the fusion and assay batches. Use one summary per donor for the TL comparison. If only clone #1 was assayed, describe this as an exploratory correlation with the particular lines tested and leave donor-level reproducibility open.",
+      "route": "author-required",
+      "cost": "unknown",
+      "norm_source": "own: Repeated EPR readings on one line cannot estimate variation between independently derived lines from the same donor.",
+      "kind": "absence",
+      "looked_in": [
+        "Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids",
+        "Results and Figure 4B–C legend on cybrid superoxide",
+        "Methods, Cybrid formation and Mitochondrial superoxide assessment by EPR spectroscopy",
+        "Supplementary protocols (not supplied)"
+      ]
+    },
+    {
+      "id": "SK-3",
+      "seat": "skeptic",
+      "criterion": "C5",
+      "location": "Figure 1C–D, Results, Establishment of reference curves for TL using Flow-FISH, and Discussion, paragraph 2",
+      "quote": "TL in lymphocytes (left) or granulocytes (right) of eight selected donors.",
+      "concern": "Both panels name eight selected donors, while the Results describe seven distinct donors and the Discussion specifies seven platelet donors. An eighth person could have been profiled only, but the distinction matters for determining which donor–cybrid pairs enter Figure 4C.",
+      "claim": "Composition of the selected sample underlying the donor TL–cybrid superoxide association.",
+      "consequence": "reproducibility",
+      "severity": "uncertain",
+      "change_my_mind": "Reconcile the counts and map each Figure 1 donor to inclusion in Figures 2–4. If one did not enter the cybrid series, give the reason and when that decision was made. A corrected legend suffices if this was a counting error.",
+      "route": "fixable-in-text",
+      "placement": "methods",
+      "cost": "text"
+    },
+    {
+      "id": "SK-4",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C6"
+      ],
+      "kind": "absence",
+      "location": "Figure 4C and Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids",
+      "quote": "Strikingly, ROS levels in the cybrids inversely correlated with the age-adjusted TL measured by Flow-FISH in the corresponding donors’ lymphocytes ([Fig 4C](#fig4)). Elevated levels of ROS were notably detected in Cyb3 cybrid.",
+      "looked_in": [
+        "Results, Establishment of reference curves for TL using Flow-FISH",
+        "Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids",
+        "Figure 4A–C legend (images unavailable)",
+        "Materials and Methods, Flow-FISH and Statistics",
+        "Data availability (Table S1 is described as curve data and was not supplied)"
+      ],
+      "concern": "The reference curves use 491 donors, but the correlation involves a series described as seven donors selected across the TL range, where the unusually high Cyb3 signal could dominate the result. I could not recover the paired values, the transformation to age 50 or the sensitivity of the association to individual donors from the supplied text and legend.",
+      "claim": "The abstract's inverse association between donor blood TL and cybrid ROS and the inference of human TL regulation in vivo.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Give the paired lymphocyte TL and mean superoxide values, explain the age correction, and report a donor-level correlation with uncertainty and its range on leaving out each donor, especially #3. If one pair determines the direction, say so in the abstract. Even a stable association here concerns selected donors and measures superoxide in recipient cells, leaving donor nuclear and environmental determinants of lymphocyte TL unresolved.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A single extreme value can dominate a correlation in seven pairs. The relevant sensitivity check is possible with these data."
+    },
+    {
+      "id": "SK-5",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells, Figure 3A–B and Methods, Seahorse analyses",
+      "quote": "Correlation between TL in the cybrids at early PDs and average ratios of CI/CII activity.",
+      "concern": "The evidence for low complex I (CI) activity during fusion is a ratio of respiratory rates in clone #1 measured at 4–7 or 16–24 population doublings after selection. Greater succinate-supported respiration can lower that ratio even with unchanged CI-supported respiration, and both rates can reflect adaptation after selection.",
+      "claim": "Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "Show the protein-normalized CI- and CII-supported rates separately by line and passage and compare the early measurements with matched TL. Describe any association as one between early TL and post-selection respiration. To retain a causal claim, show that selectively changing CI function in a matched background before the loss changes TL under the same fusion conditions.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: Nuclear encoding of CII does not fix its activity across lines. The component rates and their timing determine what the ratio can establish."
+    },
+    {
+      "id": "SK-6",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "kind": "absence",
+      "location": "Discussion, paragraph 4, statement about ROS during the metabolic shift",
+      "quote": "During the generation of transmitochondrial cybrids, cells undergo a metabolic shift from glycolysis to OXPHOS, accompanied by increased ROS production. Before cells adapt to this shift, oxidative stress can be particularly damaging.",
+      "looked_in": [
+        "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+        "Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids",
+        "Figures 3A–F and 4B legends",
+        "Methods, Cybrid formation, Mitochondrial superoxide assessment by EPR spectroscopy and Seahorse analyses",
+        "Discussion, paragraph 4",
+        "Figure S4A–B and detailed supplementary protocols referenced but unavailable"
+      ],
+      "concern": "The text cites a respiratory shift and reports superoxide differences among established clones. Neither comparison demonstrates a transient rise in ROS in the fusing cells before TL diverges, and sensitivity to an antioxidant does not establish when oxidative stress occurred.",
+      "claim": "The abstract and Discussion place telomere loss under acute oxidative stress generated by the transition to oxidative phosphorylation.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Separate the respiratory transition from the hypothesized oxidative pulse. A time course comparing superoxide before and during the transition with a handling-matched control and showing the rise before TL loss would support that sequence. Otherwise describe acute oxidative stress as a possible explanation.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: Between-line differences after isolation cannot establish a within-line change during fusion."
+    },
+    {
+      "id": "SK-7",
+      "seat": "skeptic",
+      "criterion": [
+        "C4",
+        "C7"
+      ],
+      "kind": "absence",
+      "location": "Abstract, penultimate sentence, and Discussion, paragraph 4",
+      "quote": "Notably, this effect was prevented by antioxidant treatment and supplementation with NAD⁺ precursors, supporting a critical role for CI in sustaining PARP1 activity through maintenance of the NAD⁺/NADH balance to preserve telomere integrity under acute oxidative stress.",
+      "looked_in": [
+        "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+        "Figure 3C–F legend",
+        "Methods, Immunofluorescence and fluorescence in situ hybridization and Liquid chromatography-mass spectrometry analysis of metabolites",
+        "Results on lactate/glucose and ATP/ADP ratios",
+        "Discussion, paragraph 4",
+        "Supplementary figures and metabolic protocol (not supplied)"
+      ],
+      "concern": "I would quote this sentence in a rejection letter because calling CI critical for sustaining PARP1 goes beyond the evidence for the proposed mediator. Salvage gene expression does not measure NAD⁺/NADH, and telomeric poly(ADP-ribose) detected under PARG inhibition in clones grouped by TL could mark a response to existing damage without showing that PARP1 mediated protection.",
+      "claim": "The critical CI–NAD⁺/NADH–PARP1 mechanism in the abstract and the essential role attributed to CI in the Discussion.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Present the pathway as a proposed explanation for the Cyb2 treatment contrast. The manuscript already describes oxidative telomere injury (Fouquerel et al., ref. 22), effects of NAD interventions (Sun et al. and Stock et al., refs. 37–38) and a PARP phenotype (d’Adda et al., ref. 39). The potentially new synthesis is their coupling to CI during cybrid formation. To establish mediation, show the predicted early NAD⁺/NADH change and test whether the protection depends on PARP1 in matched treated and control cells.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "prior_work": [
+        {
+          "citation": "Fouquerel, et (2019). Targeted and Persistent 8-Oxoguanine Base Damage at Telomeres Promotes Telomere Loss and Crisis",
+          "identifier": "10.1016/j.molcel.2019.04.024",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "Sun, et (2020). Re-equilibration of imbalanced NAD metabolism ameliorates the impact of telomere dysfunction",
+          "identifier": "10.15252/embj.2019103420",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "Stock, et (2023). Boosting NAD ameliorates hematopoietic impairment linked to short telomeres in vivo",
+          "identifier": "10.1007/s11357-023-00752-2",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "d’Adda, et (1999). Functions of poly(ADP-ribose) polymerase in controlling telomere length and chromosomal stability",
+          "identifier": "10.1038/12680",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        }
+      ],
+      "norm_source": "own: The proposed mediator must distinguish PARP1-dependent protection from a general metabolic effect of supplementation or PAR accumulation following injury."
+    },
+    {
+      "id": "SK-8",
+      "seat": "skeptic",
+      "criterion": "C4",
+      "location": "Figures 2A and 3D–E, Results on the repeat fusion with donor #2",
+      "quote": "5 mM N-acetyl-L-cysteine (NAC), 5 mM N-acetyl-L-alanine (NAA, control) and/or 3 mM nicotinamide riboside (NR) were added at the time of the fusion and kept until clone isolation. **E.** TL was measured in the following numbers of independent clones: 5 (NAA), 7 (NAC), 8 (NAC + NR or NAA + NR) and the percentage of clones with average TL>2.5 kb was calculated.",
+      "concern": "The comparison is between recovered colonies, with drugs present throughout selection and an endpoint defined by mean TL above 2.5 kb. Preferential recovery or faster expansion of cells with longer starting telomeres could change this fraction without preserving telomeres within a lineage, even with four clones per donor in Figure 2A and the striking 5/5 versus 1/8 contrast in Figure 3.",
+      "claim": "The claim that fusion causes rapid telomere loss in recipient cells and that combined treatment prevents that loss.",
+      "consequence": "interpretation",
+      "severity": "major",
+      "change_my_mind": "First compare TL in matched starting and early fused populations before colony selection, and report colony recovery and growth by arm if available. A trajectory within comparable lineages would distinguish preservation from preferential recovery. Otherwise report the continuous clone TL values and the fraction crossing the threshold as post-selection outcomes, leaving both explanations open.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: The measured fraction is conditional on surviving clone isolation, which takes place under the intervention.",
+      "group": "treatment-through-clone-selection"
+    },
+    {
+      "id": "SK-9",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Significance Statement, sentence 4, compared with Results on the repeat fusion with donor #2",
+      "quote": "Mitochondrial DNA variants associated with reduced complex I activity promote telomere shortening during an i*n vitro* metabolic shift toward oxidative phosphorylation, an effect that is reversed by antioxidant treatment or NAD⁺ precursor supplementation.",
+      "concern": "Figure 3D–E describes drugs added at fusion, before documented shortening, and the Results describe each single agent as intermediate. The strongest contrast involved combined NAC and NR in a repeat fusion with donor #2, so the statement changes both the timing and the effective regimen.",
+      "claim": "Reversal of telomere shortening by either antioxidant or NAD⁺ precursor alone.",
+      "consequence": "scope",
+      "severity": "major",
+      "change_my_mind": "Report that 1 of 8 clones recovered with NAC plus NR met the shortening criterion compared with 5 of 5 with NAA after fusion with donor #2. The single agents gave intermediate results. Reserve reversal for recovery after documented loss. The apparent advance is the combined treatment observation in this cybrid setting, extending the antioxidant and NAD interventions the Discussion attributes to Winstanley, Sun and Stock.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "prior_work": [
+        {
+          "citation": "Winstanley, et (2025). Telomere length in offspring is determined by mitochondrial-nuclear communication at fertilization",
+          "identifier": "10.1038/s41467-025-57794-7",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "Sun, et (2020). Re-equilibration of imbalanced NAD metabolism ameliorates the impact of telomere dysfunction",
+          "identifier": "10.15252/embj.2019103420",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "Stock, et (2023). Boosting NAD ameliorates hematopoietic impairment linked to short telomeres in vivo",
+          "identifier": "10.1007/s11357-023-00752-2",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        }
+      ],
+      "group": "treatment-through-clone-selection"
+    },
+    {
+      "id": "SK-10",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C3",
+        "C7"
+      ],
+      "location": "Discussion, paragraph 2, synthesis of the donor and family results",
+      "quote": "In summary, our data indicate that low levels of mitochondrial ROS, combined with potent CI activity, may be key for a mtDNA-driven maternal inheritance of long telomeres.",
+      "concern": "Of three probands selected above P90, #1 has two children near the median, #6 has no offspring and #7 has a concordant maternal line that could also reflect nuclear inheritance or shared exposures. Figure 4A reports no donor TL association with CI, and comparing the three pedigrees does not test whether CI modifies transmission at low ROS.",
+      "claim": "The proposed joint role of low ROS and high CI in mtDNA-driven transmission of long telomeres.",
+      "consequence": "support",
+      "severity": "major",
+      "change_my_mind": "Give each idea its own paragraph. Report the donor correlation and the null CI result together, describe the pedigrees separately, then label the joint mechanism a hypothesis. Stronger maternal resemblance is established in the manuscript’s account of Broer et al. and Nersisyan et al. The proposed mtDNA explanation is the potential advance. Evidence for it would require comparing maternal and paternal resemblance across informative families while accounting for nuclear relatedness and testing the proposed respiratory modifier.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "prior_work": [
+        {
+          "citation": "Broer, et (2013). Meta-analysis of telomere length in 19,713 subjects reveals high heritability, stronger maternal inheritance and a paternal age effect",
+          "identifier": "10.1038/ejhg.2012.303",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "Nersisyan, Nikoghosyan, Genome of the Netherlands consortium (2019). WGS-based telomere length analysis in Dutch family trios implicates stronger maternal inheritance and a role for RRM1 gene",
+          "identifier": "10.1038/s41598-019-55109-7",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        }
+      ],
+      "norm_source": "own: The measurements must distinguish a mitochondrial modifier of transmission from ordinary family resemblance and selection on extreme TL."
+    },
+    {
+      "id": "SK-11",
+      "seat": "skeptic",
+      "criterion": [
+        "C2",
+        "C3"
+      ],
+      "location": "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres, Figure 4E–F",
+      "quote": "Although we could not assess TL in donor #6’s progeny, as she does not have children, the fact that her mother showed telomeres at the 90^th^ percentile and that two European male donors, identified in independent cohorts ([26]) as having telomeres at, respectively, the 97.5^th^ and above the 99^th^ percentile ([Fig 4E](#fig4)), were found to display K1a mtDNA, support the notion that this subhaplogroup is associated with long telomere inheritance.",
+      "concern": "The two unrelated K1a carriers have very long TL, but the supplied account gives no denominator or sampling scheme for those independent cohorts. The separate screen estimates A177T frequency by TL stratum, which cannot establish inheritance of long TL in K1a families.",
+      "claim": "The claim that the two additional K1a observations support an association with long telomere inheritance.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Describe the men as carriers with high TL and the screen as exploratory. The manuscript attributes a longevity association to Ivanova, Ross and the MitoAging project. Linking K1a to lymphocyte TL would be a different association. To claim enrichment, report the numbers typed, how participants were selected and carrier frequencies in groups with similar ancestry.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "prior_work": [
+        {
+          "citation": "Ivanova, Lepage, Charron (1998). Mitochondrial genotype associated with French Caucasian centenarians",
+          "identifier": "10.1159/000022041",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "Ross, et (2001). Mitochondrial DNA polymorphism: its role in longevity of the Irish population",
+          "identifier": "10.1016/s0531-5565(01)00094-8",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        },
+        {
+          "citation": "Castaneda, Haro-Vinueza, Salinas (2022). The MitoAging Project: Single nucleotide polymorphisms (SNPs) in mitochondrial genes and their association to longevity",
+          "identifier": "10.1016/j.mito.2022.06.008",
+          "status": "unverified",
+          "checked_by": "skeptic (manuscript bibliography only, no external lookup)"
+        }
+      ],
+      "norm_source": "own: An enrichment claim depends on the denominator and comparison population, and a cross-sectional genotype screen cannot measure transmission.",
+      "kind": "absence",
+      "looked_in": [
+        "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres",
+        "Figure 4E–F legend",
+        "Methods, Human study participants and MtDNA subhaplogroup identification",
+        "Figure S7 and Table S1 (not supplied)"
+      ]
+    },
+    {
+      "id": "SK-12",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "location": "Figure 4F and Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres",
+      "quote": "The variant was identified in 1 of 11 donors with lymphocyte TL below the 50^th^ percentile, 2 of 26 donors with TL between the 50^th^ and 90^th^ percentiles, and 3 of 13 donors with TL at or above the 90^th^ percentile ([Fig 4F](#fig4) and [Fig S7](#supp1)), suggesting a trend toward higher frequency of the m.G9055>A (ATP6 A177T) variant among individuals with lymphocyte TL at or above the 90^th^ percentile (*p*=0.153).",
+      "concern": "The legend lists three TL strata and a chi-square test. I reproduce p = 0.153 for an uncorrected Pearson comparison of ≥P90 against the pooled lower strata (3/13 versus 3/37), whereas the three-stratum Pearson test gives p = 0.358 and the middle stratum has a slightly lower frequency than the first.",
+      "claim": "The reported trend toward higher ATP6 A177T frequency at or above P90.",
+      "consequence": "interpretation",
+      "severity": "optional",
+      "change_my_mind": "Specify the contrast and whether the P90 split was chosen before inspecting genotypes. If it was the pooled comparison, call it a descriptive difference and give the effect with uncertainty. With six carriers, the two-sided Fisher exact p-value for that split is about 0.173. Neither calculation provides firm evidence of enrichment.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text",
+      "norm_source": "own: The displayed counts imply different tests depending on pooling, and the pooled null expectation is only 1.56 carriers in the upper group."
+    },
+    {
+      "id": "SK-13",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Abstract, last sentence, and Discussion, final paragraph",
+      "quote": "Collectively, these findings suggest that specific mtDNA variants may contribute to the maintenance of long telomeres in humans by enhancing mitochondrial fitness, thereby highlighting potential therapeutic opportunities for mitochondrial replacement strategies.",
+      "concern": "The conclusion moves from post-selection TL in a thymidine kinase-deficient osteosarcoma recipient and cross-sectional lymphocyte TL to maintenance of long telomeres in humans and potential benefit from mitochondrial replacement. These observations cannot distinguish the TL set at birth from later attrition or show what replacement does in an embryo, even if the donor correlation holds.",
+      "claim": "Implications for human telomere maintenance and therapeutic mitochondrial replacement in the abstract and three-parent IVF in the conclusion.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "End the abstract with the selected-donor association and the cybrid phenotype. Keep embryonic resetting and mitochondrial replacement as future questions in the Discussion, specifying that the human study measured neither an embryo outcome nor a response to replacement. No clinical or embryo study is needed for the narrower contribution.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text"
+    },
+    {
+      "id": "SK-14",
+      "seat": "skeptic",
+      "criterion": "C6",
+      "kind": "absence",
+      "location": "Figure 3A, Results on lower CI activity in Cyb1 and Cyb2, and Methods, Statistics",
+      "quote": "n measurements from 2 biological replicates on clone #1 from all: at PD 4-7 or PD 16-24 post-selection. Mean ± SEM. Kruskal-Wallis test. ns: p>0.05.",
+      "looked_in": [
+        "Figure 3A legend (image unavailable)",
+        "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells",
+        "Methods, Seahorse analyses and Statistics"
+      ],
+      "concern": "The legend distinguishes measurements from two biological replicates, but I cannot tell which observations entered the Kruskal-Wallis test or which contrasts establish lower activity in both Cyb1 and Cyb2. Counting wells from the same preparation separately could make the differences look more precise than the biological replication permits.",
+      "claim": "The reported significantly lower CI activity of Cyb1 and Cyb2 that defines the low-CI group.",
+      "consequence": "support",
+      "severity": "uncertain",
+      "change_my_mind": "Identify the independent observations and the comparisons made after the omnibus test. Show biological replicate values with repeat wells averaged or modelled within preparation. If the contrasts cannot be supported at that level, describe the line differences without a significance claim.",
+      "route": "author-required",
+      "cost": "reanalysis",
+      "norm_source": "own: A difference somewhere among the lines does not identify which two lines are low, and repeated wells share a preparation."
+    },
+    {
+      "id": "SK-15",
+      "seat": "skeptic",
+      "criterion": "C7",
+      "location": "Figure 2D–E and Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids, paragraph on Cyb1 and Cyb2",
+      "quote": "Visualisation of telomere fusions (white arrowheads) in Cyb1 cells at PD7. 143B ρ^0^ and Cyb6 cells are shown as controls.",
+      "concern": "The Results discuss Cyb1 and Cyb2 together and then associate shortening with chromosome end fusions. The legend identifies fusion images only for Cyb1 at PD7, and the dysfunction foci counted in panel D do not themselves establish end fusions in Cyb2.",
+      "claim": "The extent of the evidence for chromosome end fusion in the two lines showing pronounced shortening.",
+      "consequence": "scope",
+      "severity": "optional",
+      "change_my_mind": "Specify that fusions were visualised in Cyb1 at PD7 and describe the damage foci separately. If the same structural endpoint was observed in Cyb2, point to that evidence.",
+      "route": "fixable-in-text",
+      "placement": "with-claim",
+      "cost": "text"
+    }
+  ],
+  "strengths": [
+    {
+      "seat": "skeptic",
+      "location": "Introduction, paragraphs 1–3",
+      "quote": "While damaged mitochondria are associated with shorter TL in mouse embryos and may impair TL regulation in patients with mitochondrial diseases ([9]), the impact of naturally occurring mitochondrial genome SNPs on TL remains largely unexplored.",
+      "note": "The Introduction explains why variation in leukocyte TL matters for disease risk and asks whether naturally occurring variation in healthy donors extends the mitochondrial effects it describes in mouse embryos and in respiratory chain disorders. Those starting points are attributed to Winstanley et al. (10.1038/s41467-025-57794-7) and Oexle and Zwirner (10.1093/hmg/6.6.905). The proposed extension is clear by the end of the Introduction. These and other historical comparisons use only the manuscript’s account. External priority is unverified."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Establishment of reference curves for TL using Flow-FISH, Figure 1A–B, and Methods, Flow-FISH",
+      "quote": "To establish reference curves for TL in Belgium, we applied the gold standard Flow-FISH approach ([12]) on leukocytes isolated from a cohort of 491 healthy donors aged 7 days to 99 years old.",
+      "note": "The age range, separate lymphocyte and granulocyte curves and bovine reference calibrated by TRF give the reader a basis for interpreting donor percentiles. The contribution here is local reference data in a Belgian cohort. The authors identify an established assay (Baerlocher et al., 10.1038/nprot.2006.263) and comparable curves (Alder et al., 10.1073/pnas.0804280105 and Aubert et al., 10.1371/journal.pgen.1002696)."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids, paragraph 1",
+      "quote": "The presence of variants in cybrids was checked by sequencing and mtDNA content was evaluated by qPCR ([Fig S2](#supp1)).",
+      "note": "The common 143B recipient limits differences in donor nuclear background. Sequencing the transferred variants provides a check on donor identity and mtDNA qPCR addresses repopulation. These are relevant checks against a line mix-up or failed transfer. Figure S2 was unavailable for inspection."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids, paragraph 1, and Figure 2A",
+      "quote": "To rule out clonal artifacts, mtDNA depletion was independently repeated, and multiple ρ^0^ clones were isolated, all of which exhibited a consistent reduction in TL ([Fig S3A](#supp1)).",
+      "note": "Repeating depletion across clones addresses an unusual founding clone as an explanation for the shorter ρ⁰ baseline. Figure 2A separately reports four independent cybrid clones per donor. That is a useful safeguard for the main TL contrast."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Distinct mitochondrial genomes differently modulate TL in transmitochondrial cybrids, Figure 2A–C and cited Figure S3E",
+      "quote": "Telomere elongation in these cybrids was accompanied by a reduced frequency of short telomeres, as assessed by TeSLA ([Fig S3E](#supp1)).",
+      "note": "The reported TeSLA result for Cyb6 and Cyb7 asks whether the short end of the distribution agrees with the average TRF result. The potentially new phenotype is the range from short to near-parental TL in donor-derived cybrids. The paper credits mitochondrial repopulation to King and Attardi (10.1126/science.2814477) and describes telomere injury after induced mitochondrial dysfunction in Qian et al. (10.1073/pnas.1910574116)."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Low complex I activity shortens the telomeres of ρ^0^ recipient cells, Figure 3D–E",
+      "quote": "Strikingly, while telomeres were shortened in all clones (5/5) selected from cybrids obtained in the presence of N-acetyl-L-alanine (NAA) used as control, only one out of the eight selected cybrids obtained in the presence of both NAC and NR showed telomere shortening ([Fig 3D-E](#fig3)).",
+      "note": "The repeat fusion holds donor identity fixed, includes the NAA control and separates single and combined exposures. The explicit clone counts make the magnitude of the combined treatment contrast assessable even without the image."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Lymphocyte TL inversely correlates with ROS levels in transmitochondrial cybrids, Figure 4A–C",
+      "quote": "However, analysis of age-adjusted lymphocyte TL *versus* CI activity revealed no association between these parameters ([Fig 4A](#fig4)).",
+      "note": "Reporting the null CI association makes clear that the respiratory measure tracking early cybrid TL does not also track donor TL in this series. The distinctive new association in the supplied account pairs donor lymphocyte TL with superoxide measured in corresponding cybrids. That cross-system observation extends the experimental injury question attributed to Qian et al. (10.1073/pnas.1910574116)."
+    },
+    {
+      "seat": "skeptic",
+      "location": "Results, Rare mtDNA variants may account for the maternal inheritance of long telomeres, donor #7",
+      "quote": "While the causal link between the rare m.A3796>G variant in donor #7 (ND1 T164A, CI) and the long telomere phenotype remains to be determined, this variant was absent in all 49 unrelated donors with varying telomere lengths that we screened.",
+      "note": "This passage appropriately leaves ND1 T164A causality open. Absence from the 49 other donors documents rarity in that screen and supplies no independent carrier to test the TL association. A possible H1b1e explanation for this family’s TL is distinct from the separate, unverified statement that H1b1e was “not previously linked to longevity”."
+    }
+  ],
+  "report": {
+    "seat": "skeptic",
+    "summary": "The authors ask whether naturally occurring variation in human mitochondrial DNA helps explain differences in telomere length. They use reference curves from 491 people to select platelet donors, then compare telomeres and mitochondrial function in 143B cybrids. The most interesting observations are the inverse association between donor lymphocyte telomere length and cybrid superoxide, and the lower fraction of short-telomere clones recovered with combined antioxidant and nicotinamide riboside treatment in one donor’s repeat fusion. Whole mitochondrial genomes, measurements after clone selection and three selected families leave the causal variants, the proposed complex I–NAD⁺–PARP1 mechanism and maternal transmission unresolved. I could assess the text and figure legends, but the figure images and linked supplement were unavailable for inspection.",
+    "recommendations": [
+      {
+        "venue": "eLife",
+        "recommendation": "major-revision",
+        "reason": "The cybrid comparisons could support a valuable Research Article on telomere biology and aging if the authors show how sensitive the donor association is to individual observations and distinguish treatment effects on recovered clones from reversal of telomere loss. The claims about individual variants, PARP1-dependent protection and inheritance require substantial narrowing or evidence that separates those explanations from the alternatives.",
+        "rests_on": [
+          "SK-1",
+          "SK-2",
+          "SK-4",
+          "SK-5",
+          "SK-6",
+          "SK-7",
+          "SK-8",
+          "SK-9",
+          "SK-10"
+        ]
+      }
+    ]
+  }
+}

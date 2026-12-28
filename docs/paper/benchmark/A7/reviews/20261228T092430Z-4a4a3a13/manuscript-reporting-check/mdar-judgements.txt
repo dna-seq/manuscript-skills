@@ -1,0 +1,18 @@
+unclear|Additional files|Supporting text|journal|Access to new lines and any limits may be in the supplement.
+partial|Immunofluorescence|rabbit anti-53BP1 (Novus Biologicals)|journal|Catalogue identifiers are unresolved.
+partial|Flow-FISH|FITC-OO-CCCTAACCCTAACCCTAA|journal|Table S2 with the primers was unavailable.
+partial|Cell culture|All cell lines were regularly checked for mycoplasma contamination.|now|Give cell provenance, identity testing and stock history.
+not applicable|||–|No animal experiment.
+not applicable|||–|No plant or microbial experiment.
+partial|Human study participants|261 females and 230 males|journal|Describe the selected subsets too.
+unclear|Additional files|Supporting text|journal|No registration stated in main text. This is not a clinical trial.
+partial|Cybrid formation|A detailed protocol is provided as Supplementary information.|now|Confirm accessible fusion, EPR and metabolite protocols.
+not applicable|||–|No in vivo intervention. Check allocation and scoring for cell work separately.
+partial|Figure 4B|2 biological replicates with 3 technical replicates|now|Relate readings to cultures, fusions, clones and donors.
+partial|Human study participants|Protocols were approved by the CHEF institutional Ethics committee|journal|Give approval reference and clarify coverage of residual samples.
+not applicable|||–|No relevant work described.
+unclear|Figure 3E|independent clones|now|Account for losses from fusion to selection in each arm.
+partial|Statistics|Normality of the data was always checked before statistical tests.|now|State the correlation methods, actual units and rationale.
+partial|Data availability|contains the numerical data used to generate the Flow-FISH curves|final|Extend coverage to other panels and access terms.
+unclear|Statistics|PRISM 8 software|final|Specify how to obtain any custom analysis files if used.
+unclear|Additional files|Supporting text|journal|Checklist status unknown.

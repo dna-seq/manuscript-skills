@@ -1,0 +1,110 @@
+[
+  {
+    "guideline": "MDAR 2021",
+    "n": "newly-created-materials",
+    "topic": "Materials: Newly created materials",
+    "text": "A materials availability statement saying how new materials can be obtained and any access limits."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "antibodies",
+    "topic": "Materials: Antibodies",
+    "text": "For commercial antibodies, supplier, catalogue number and RRID if one exists."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "dna-and-rna-sequences",
+    "topic": "Materials: DNA and RNA sequences",
+    "text": "Short new sequences such as primers and probes given in the paper or deposited publicly."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "cell-materials",
+    "topic": "Materials: Cell materials",
+    "text": "Cell lines: species, strain, accession or supplier/catalogue/clone or RRID; primary cultures: species, strain, donor sex, modification."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "experimental-animals",
+    "topic": "Materials: Experimental animals",
+    "text": "Lab animals: species, strain, sex, age, modification, source ID or RRID; field animals: species, sex, age if possible."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "plants-and-microbes",
+    "topic": "Materials: Plants and microbes",
+    "text": "Species and strain (plus ecotype or cultivar), accession if any, and source or collection location."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "human-research-participants",
+    "topic": "Materials: Human research participants",
+    "text": "Participant age, sex, gender or ethnicity when gathered and privacy permits, or a note that they were not gathered."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "study-protocol",
+    "topic": "Design: Study protocol",
+    "text": "DOI of a preregistered protocol; for clinical trials, the registration number or DOI."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "laboratory-protocol",
+    "topic": "Design: Laboratory protocol",
+    "text": "DOI or citation for detailed step-by-step protocols when available."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "experimental-study-design",
+    "topic": "Design: Experimental study design (statistics details)",
+    "text": "For in vivo work, whether and how sample size, randomisation, blinding and inclusion/exclusion were handled, or not done."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "sample-definition-and-in-laboratory-replication",
+    "topic": "Design: Sample definition and in-laboratory replication",
+    "text": "How often each experiment was repeated in the lab, and whether replicates are technical or biological."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "ethics",
+    "topic": "Design: Ethics",
+    "text": "Approving authority and reference number for human or animal work; permits for field or specimen samples, or why none."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "dual-use-research-of-concern",
+    "topic": "Design: Dual Use Research of Concern (DURC)",
+    "text": "Where DURC rules apply, the approving authority and approval reference."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "attrition",
+    "topic": "Analysis: Attrition",
+    "text": "Whether exclusion criteria were preset; any omitted samples or data points, whether attrition or deliberate, and why."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "statistics",
+    "topic": "Analysis: Statistics",
+    "text": "Statistical tests used and why they were chosen."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "data-availability",
+    "topic": "Analysis: Data availability",
+    "text": "A data availability statement; accession, DOI or URL and licence for new data, and identifiers or citations for reused data."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "code-availability",
+    "topic": "Analysis: Code availability",
+    "text": "An availability statement for essential new or reused code; accession, DOI or URL, licence and access restrictions."
+  },
+  {
+    "guideline": "MDAR 2021",
+    "n": "adherence-to-community-standards",
+    "topic": "Reporting: Adherence to community standards",
+    "text": "Which community reporting guidelines were followed, and whether a filled-in checklist such as CONSORT or ARRIVE accompanies the paper."
+  }
+]

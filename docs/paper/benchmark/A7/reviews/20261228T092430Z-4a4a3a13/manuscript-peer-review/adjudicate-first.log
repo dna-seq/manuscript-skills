@@ -1,0 +1,47 @@
+{
+  "adjudicated": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/findings.adjudicated.json",
+  "ids": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/defence-ids.json",
+  "defence_file": "reviews/20261228T092430Z-4a4a3a13/manuscript-peer-review/defender/defence.json",
+  "replaced_asks": [],
+  "asks_left_out": [
+    "FP-3 (item PR-2): its own ask names 4C, which the item does not. Ask: \"Account for the eighth donor and show the actual donor pairs for Figure 4C, the correlation estimate and its uncertainty, and estimates omitting each donor in t\" Item's action: \"Choose how strongly to report the inverse association after reconciling the donors.\"; keep the ask under the action, or say why it is covered",
+    "SK-2 (item PR-3): its own ask names TL, which the item does not. Ask: \"Show whether the donor ordering persists in independently derived clones assayed together at comparable passages, reporting the fusion and assay batches. Use on\" Item's action: \"Choose between a comparison of the tested clones and a reproducible donor effect.\"; keep the ask under the action, or say why it is covered",
+    "FP-2 (item PR-3): its own ask names 2A, which the item does not. Ask: \"Show how reproducible the EPR ordering is across independently isolated clones from the same donor, using the other Figure 2A clones if available. Average withi\" Item's action: \"Choose between a comparison of the tested clones and a reproducible donor effect.\"; keep the ask under the action, or say why it is covered",
+    "EV-11 (item PR-4): its own ask names TL, which the item does not. Ask: \"Supply the fusion and selection protocol with starting material, selection timing and medium, clone yields, picking rules and population doublings at measuremen\" Item's action: \"Choose the endpoint that the donor #2 comparison can support.\"; keep the ask under the action, or say why it is covered",
+    "EV-13 (item PR-4): its own ask names TL, which the item does not. Ask: \"Give the origin and timing of the cutoff choice, plot continuous clone TL against the matched starting or mock-cloned recipient distribution and check whether t\" Item's action: \"Choose the endpoint that the donor #2 comparison can support.\"; keep the ask under the action, or say why it is covered",
+    "SK-8 (item PR-4): its own ask names TL, which the item does not. Ask: \"First compare TL in matched starting and early fused populations before colony selection, and report colony recovery and growth by arm if available. A trajector\" Item's action: \"Choose the endpoint that the donor #2 comparison can support.\"; keep the ask under the action, or say why it is covered",
+    "SK-7 (item PR-5): its own ask names Cyb2, PARP, which the item does not. Ask: \"Present the pathway as a proposed explanation for the Cyb2 treatment contrast. The manuscript already describes oxidative telomere injury (Fouquerel et al., ref\" Item's action: \"Decide whether the pathway is a proposed explanation or a central mechanistic claim.\"; keep the ask under the action, or say why it is covered",
+    "SK-9 (item PR-9): its own ask names NAD, Winstanley, Sun, Stock, which the item does not. Ask: \"Report that 1 of 8 clones recovered with NAC plus NR met the shortening criterion compared with 5 of 5 with NAA after fusion with donor #2. The single agents ga\" Item's action: \"Give all arm counts and direct contrasts with uncertainty for NAC versus NAA and NAA + NR versus NAA. Identify any NR-only arm. Highlight 1/8 versus 5/5 short c\"; keep the ask under the action, or say why it is covered",
+    "SK-11 (item PR-12): its own ask names Ivanova, Ross, MitoAging, which the item does not. Ask: \"Describe the men as carriers with high TL and the screen as exploratory. The manuscript attributes a longevity association to Ivanova, Ross and the MitoAging pr\" Item's action: \"Choose the scope of the association claim.\"; keep the ask under the action, or say why it is covered"
+  ],
+  "to_judge": [],
+  "to_narrow": [],
+  "ungrouped": [],
+  "unanswered": [],
+  "problems": [],
+  "dropped_before_defence": [],
+  "kept_dropped": [],
+  "defence": {
+    "premise not supported": 0,
+    "answered": 0,
+    "partly answered": 34,
+    "not answered": 24
+  },
+  "reread_with_reference": [],
+  "read_with_map": [
+    "EV-10",
+    "EV-12",
+    "EV-14",
+    "EV-15",
+    "EV-2",
+    "EV-25",
+    "EV-9",
+    "FP-10",
+    "FP-12",
+    "FP-9",
+    "SK-12",
+    "SK-3",
+    "SK-7",
+    "SK-9"
+  ]
+}
