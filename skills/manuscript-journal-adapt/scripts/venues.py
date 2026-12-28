@@ -1761,8 +1761,8 @@ def show(
     limit_quotes = [f"  - On {LIMIT_WORDS.get(k, k.replace('_', ' '))}, the page says: {_quoted(q)}"
                     for k, q in (v.get("limit_quotes") or {}).items() if q]
     origin = v.get("quoted_from")
-    origin_line = ([f"The page's words above are quoted from the Internet Archive's copy of {origin['copy_date']}, "
-                    f"{origin['source']}, read on {origin['checked']}"
+    copy = f"the Internet Archive's copy of {origin['copy_date']}, " if origin and origin.get("copy_date") else ""
+    origin_line = ([f"The page's words above are quoted from {copy}{origin['source']}, read on {origin['checked']}"
                     + (f": {origin['note']}." if origin.get("note") else ".")]
                    if origin else [])
 

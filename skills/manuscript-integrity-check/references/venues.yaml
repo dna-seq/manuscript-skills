@@ -86,8 +86,9 @@
 #                  every other venue's version can carry at no cost (alt text, a dataset citation), which
 #                  venues.py common lists under "Adapt now" even when only this venue states it
 #   quoted_from:   the copy of the page that limit_quotes and submission_rules quote, when it is not the live
-#                  page read on `checked`: {source (an Internet Archive URL), copy_date (the capture), checked
-#                  (when it was read), note (why that copy)}
+#                  page read on `checked`: {source (an Internet Archive URL, or the page itself when someone else
+#                  read it), copy_date (the capture; absent for the page itself), checked (when it was read), note
+#                  (why that copy, or who read the page)}
 #   scope:         the journal's own words on what it publishes, for a cover letter's "why this journal" and a
 #                  presubmission inquiry (manuscript-journal-adapt/scripts/letter.py): {quote (its scope, verbatim),
 #                  article_types ({the journal's name for a type: what its page says of it, verbatim}), presubmission
@@ -3276,7 +3277,14 @@ venues:
     fields: [general]
     article_types: [research, database, data, review]
     oa: full
-    limits: {abstract_words: null, body_words: 7000, over_limit_return: null}
+    limits: {abstract_words: 150, body_words: 7000, over_limit_return: null}
+    limit_quotes:
+      abstract_words: ["The summary is a single paragraph of no more than 150 words, which should include:"]
+    quoted_from:
+      source: https://www.cell.com/cell-reports/information-for-authors/revise-manuscript
+      checked: 2026-12-19
+      note: read and quoted by Journal Atlas (https://github.com/dna-seq/manuscript-skills/issues/8), not by us, since the
+        page refuses our readers; Cell Reports Methods and Cell Genomics state the same limit in the same words
     software_article: false
     fit_note: Resources must "provide new biological insight as a demonstration of utility of the resource"
 

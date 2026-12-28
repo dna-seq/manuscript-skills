@@ -59,3 +59,20 @@ def test_an_unknown_venue_is_answered_with_the_nearest_keys_not_the_whole_catalo
              "elife": {"name": "eLife", "publisher": "eLife Sciences"}, "nar": {"name": "Nucleic Acids Research"}}
     text = venues.unknown_venue("JIMD Reports (Wiley)", known)
     assert "wiley-jimd" in text and "nar" not in text.split("Nearest keys:")[1].split(".")[0]
+
+
+def test_every_quoted_page_in_the_catalogue_is_shown_with_where_its_words_come_from(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # A page another reader quoted has no archive capture date; `show` once failed on it.
+    import yaml
+    from test_journal_0_19 import _run, venues
+    monkeypatch.setattr(venues, "user_catalogue", lambda: tmp_path / "none.yaml")  # the shipped catalogue alone
+    monkeypatch.setattr(venues, "other_user_catalogues", lambda: [])
+    shipped = yaml.safe_load(venues.VENUES_YAML.read_text(encoding="utf-8"))["venues"]
+    quoted = {k: v["quoted_from"] for k, v in shipped.items() if v.get("quoted_from")}
+    assert any(not o.get("copy_date") for o in quoted.values())
+    for key, origin in quoted.items():
+        code, out, err = _run("show", key)
+        assert code == 0, f"{key}: {err}"
+        assert f"{origin['source']}, read on {origin['checked']}" in out
+        assert ("Internet Archive's copy of" in out) == bool(origin.get("copy_date")), key
