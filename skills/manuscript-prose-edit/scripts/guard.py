@@ -1114,7 +1114,8 @@ def _rung_names(markers: list[tuple[int, str, str]]) -> str:
 
 CITE_TEX = re.compile(r"\\[a-zA-Z]*cite[a-zA-Z]*\*?(?:\[[^\]]*\]){0,2}\{([^}]+)\}")
 CITE_PANDOC = re.compile(r"(?<![\w.])@([A-Za-z][\w:.#$%&+?<>~/-]*[\w])")
-CITE_NUMERIC = re.compile(r"\[(\d+(?:\s*[-–—,]\s*\d+)*)\]")
+CITE_NUMERIC = re.compile(r"\[(\d+(?:\s*[-–—,]\s*\d+)*)\]"  # a number linked to a figure or section is no citation
+                          r"(?!\(#(?:fig|tab|tbl|sec|eq|supp|vid|box|app|mov|scheme|s\d))", re.IGNORECASE)
 
 # A bracketed list of numbers is a citation unless it reads as values: a number repeated or a 0 (no reference is
 # numbered 0), a list after ":", "=" or "×", an interval ("the range [1, 10]"), or a bracket inside another that is
@@ -2459,6 +2460,9 @@ def summary_numbers_unstated(text: str, summary: list["Sentence"], title: str) -
     return out
 
 
+OWN_RESULT = re.compile(r"\b(?:we|our|here|this study|this paper|this work)\b", re.IGNORECASE)
+
+
 def summary_check(text: str) -> dict[str, object]:
     """Each sentence of the title, the Abstract and the Conclusions against the body sentences closest to it: a claim
     stronger or more general than every one of them, or a scope, limit, null result or evidence status that the
@@ -2486,7 +2490,11 @@ def summary_check(text: str) -> dict[str, object]:
     missed: list[dict[str, object]] = []
     has_results = any(RESULTS_PART.match(_heading_key(_top_section(b, title) or "")) for b in body)
     pair = Group([0], [0], "changed")
-    stems = {id(x): frozenset(_stem(w) for w in x.words) for x in summary + body}  # "tumours" meets "tumour"
+    # What the Introduction states with a citation: a summary sentence closest to one of these is background.
+    known = [x for x in claims if re.match(r"(?:introduction|background)\b", _heading_key(_top_section(x, title) or ""))
+             and sentence_tokens(x.text)["citation"]]
+    stems = {id(x): frozenset(_stem(w) for w in x.words) for x in summary + body + known}  # "tumours" meets "tumour"
+    background: list[dict[str, object]] = []
     for x in summary:
         part = _summary_part(x, title, headed) or ""
         sx = stems[id(x)]
@@ -2494,6 +2502,11 @@ def summary_check(text: str) -> dict[str, object]:
                          if len(_letter_words(sx & stems[id(b)])) >= SUMMARY_SHARED), key=lambda t: (-t[0], t[1]))
         matches = [b for d, _, b in scored if d >= SUMMARY_SIMILARITY][:SUMMARY_MATCHES]
         close = bool(scored) and scored[0][0] >= SUMMARY_CLOSE
+        cited = max(((_dice(sx, stems[id(k)]), k.line) for k in known), default=(0.0, 0))
+        if part != "title" and cited[0] >= SUMMARY_CLOSE and cited[0] > (scored[0][0] if scored else 0.0) \
+                and not OWN_RESULT.search(x.text):
+            background.append({"part": part, "line": x.line, "sentence": x.text, "introduction_line": cited[1]})
+            continue
         if not matches:
             unmatched.append({"part": part, "section": x.section, "line": x.line, "sentence": x.text,
                               "strong_words": _strong_words(x.text)})
@@ -2553,7 +2566,7 @@ def summary_check(text: str) -> dict[str, object]:
     unstated = summary_numbers_unstated(text, [x for x in summary if x is not named], title)
     return {"mode": "summary", "title": title, "summary_sentences": len(summary), "body_sentences": len(body),
             "findings": findings, "unmatched": unmatched, "no_result": no_result, "missed_threshold": missed,
-            "numbers_unstated": unstated,
+            "numbers_unstated": unstated, "background": background,
             "summary": {"findings": len(findings), "unmatched": len(unmatched), "no_result": len(no_result),
                         "missed_threshold": len(missed), "numbers_unstated": len(unstated),
                         "by_kind": dict(Counter(str(f["kind"]) for f in findings))}}

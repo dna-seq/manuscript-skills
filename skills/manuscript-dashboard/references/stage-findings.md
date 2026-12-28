@@ -50,7 +50,8 @@ numbers matching the text) is no dismissed flag: say it in the stage report's ac
 collect needs (a change's `kind` and its evidence as a list of `{path, quote}`), the prefix, each evidence
 quote in its file, each finding's `quote` in the manuscript (a revision mark inside it is named), and each
 proposal's before-text once in its file. Run it yourself before finishing:
-`uv run --script ../manuscript-dashboard/scripts/stage_check.py RUN --skill SKILL`. Fix a refused record in
+`uv run --script ../manuscript-dashboard/scripts/stage_check.py RUN --skill SKILL`. For the quotations in a report's own
+prose, `stage_check.py quotes REPORT.md --run RUN [--source FILE]` lists each one no source holds. Fix a refused record in
 the next attempt (`findings.2.json`), never in a registered file.
 
 Write each finding once: `uv run --script ../manuscript-dashboard/scripts/stage_findings.py ITEMS.yaml --run RUN

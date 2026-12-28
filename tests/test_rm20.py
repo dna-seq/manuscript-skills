@@ -441,3 +441,134 @@ def test_the_scan_says_which_service_it_waited_for() -> None:
     scan._get(Client(), "https://api.crossref.org/works/x")  # answered from the run's own cache
     times = scan.service_times()
     assert times[0]["service"] == "api.crossref.org" and times[0]["requests"] == 1
+
+
+# ---------- the smaller defects ----------
+
+guard = _load("rm20_guard", "manuscript-prose-edit/scripts/guard.py")
+availability = _load("rm20_availability", "manuscript-reporting-check/scripts/check_availability.py")
+retro = _load("rm20_retro", "manuscript-retro/scripts/retro.py")
+guidelines = _load("rm20_guidelines", "manuscript-reporting-check/scripts/guidelines.py")
+
+
+@pytest.mark.parametrize("doi", ["10.1002/(SICI)1000-0001(19960229)15:4<361::AID-ABC168>3.0.CO;2-4",
+                                 "10.1016/(ABC)1000-0001", "10.1016/s0031-8914(34)80259-5"])
+def test_an_old_style_doi_is_read_whole(doi: str) -> None:
+    assert scan.DOI_RE.search(f"Roots. J Bot. https://doi.org/{doi}.").group(1).rstrip(".") == doi
+
+
+def test_no_code_statement_is_asked_for_only_of_a_paper_with_code() -> None:
+    def code(text: str) -> list:
+        return [f.severity.value for f in scan._declaration_findings(text) if "Code or software" in f.message]
+    assert code("we grew plants and weighed roots.") == ["info"]
+    assert code("images were read with custom python scripts.") == ["major"]
+
+
+def test_a_range_of_figure_links_is_no_citation() -> None:
+    line = "Growth rose ([Figures S1](#figs1)-[9](#figs9)), as before [[3]](#ref3) and [4]."
+    assert set(scan.numbered_citations([(1, line)])) == {3, 4}
+    assert set(guard.sentence_tokens(line)["citation"]) == {"[3]", "[4]"}
+
+
+def test_no_links_opens_no_link_of_the_text(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                            capsys: pytest.CaptureFixture[str]) -> None:
+    paper = tmp_path / "p.md"
+    paper.write_text(CITING.replace("water [1].", "water [1] (https://example.org/private)."), encoding="utf-8")
+    asked: list = []
+    monkeypatch.setattr(scan, "resolve_references", lambda refs, s: None)
+    monkeypatch.setattr(scan, "resolve_inline", asked.extend)
+    report = scan.check_references(paper, True, False, open_links=False)
+    assert asked == [] and report.unanswered == [] and "2 references" in capsys.readouterr().err
+    scan.check_references(paper, True, False)
+    assert [i.id for i in asked] == ["https://example.org/private"] and "--no-links" in capsys.readouterr().err
+
+
+def test_a_late_result_with_a_figure_the_results_never_cite_is_listed() -> None:
+    paper = """# T
+
+## Abstract
+
+We grew roots.
+
+## Results
+
+Roots grew in shade (Figure 1).
+
+## Discussion
+
+Removing the shade restored growth (Supplementary Figure 4). Roots grew in shade (Figure 1b).
+We propose a model of growth (Figure 5).
+"""
+    late = [c for c in roles.check(paper).candidates if c.direction == "result-only-late"]
+    assert len(late) == 1 and "Removing the shade" in late[0].quote
+
+
+def test_values_a_statement_locates_in_a_table_are_located(tmp_path: Path) -> None:
+    text = """# T
+
+## Results
+
+We provide reference curves for root length by age.
+
+## Data availability
+
+{}
+"""
+
+    def unlocated(statement: str) -> bool:
+        paper = tmp_path / "p.md"
+        paper.write_text(text.format(statement), encoding="utf-8")
+        out = tmp_path / "o.json"
+        CliRunner().invoke(availability.app, [str(paper), "--json", str(out)])
+        return "own-data-unlocated" in out.read_text(encoding="utf-8")
+
+    assert not unlocated("The reference curves are given in Supplementary Table S1.")
+    assert unlocated("Images are given in Supplementary Table S1.")
+
+
+def test_cited_background_in_the_abstract_is_no_overclaim() -> None:
+    paper = """# Shade and roots
+
+## Abstract
+
+Chronic shade causes root loss in adult barley plants. We measured root length in wheat.
+
+## Introduction
+
+Chronic shade causes root loss in adult barley plants [4]. Wheat was never tested.
+
+## Results
+
+Root length in wheat was associated with shade in adult plants. Root loss in wheat plants was correlated with shade.
+"""
+    report = guard.summary_check(paper)
+    assert [b["sentence"] for b in report["background"]] == ["Chronic shade causes root loss in adult barley plants."]
+    assert not [f for f in report["findings"] if "barley" in f["sentence"]]
+    uncited = guard.summary_check(paper.replace(" [4]", ""))
+    assert uncited["background"] == [] and [f for f in uncited["findings"] if "barley" in f["sentence"]]
+
+
+def test_a_failed_seat_is_a_signal_and_a_numbered_log_is_none(tmp_path: Path) -> None:
+    stage = tmp_path / "manuscript-argument-map"
+    (stage / "mapper").mkdir(parents=True)
+    (stage / "mapper" / "seat-run.json").write_text(json.dumps(
+        {"status": "failed", "seconds": 156.3, "error": "It wrote none of its files."}), encoding="utf-8")
+    (stage / "reader").mkdir()
+    (stage / "reader" / "seat-run.json").write_text('{"status": "answered"}', encoding="utf-8")
+    for name in ("render.log", "render.1.log"):
+        (stage / name).write_text("x", encoding="utf-8")
+    (tmp_path / "run.json").write_text(json.dumps({"skills": {"manuscript-argument-map": {"status": "completed"}}}),
+                                       encoding="utf-8")
+    out = retro.Signals()
+    retro.from_run(tmp_path, out)
+    kinds = [(s["kind"], s["where"]) for s in out.items]
+    assert ("seat_failed", "manuscript-argument-map/mapper") in kinds
+    assert [k for k, _ in kinds].count("seat_failed") == 1 and "retried_workspace" not in [k for k, _ in kinds]
+
+
+def test_elife_has_its_referee_questions_and_the_items_its_checklist_rests_on() -> None:
+    import yaml
+    venues = yaml.safe_load((SKILLS / "manuscript-integrity-check/references/venues.yaml").read_text(encoding="utf-8"))
+    form = venues["venues"]["elife"]["reviewer_form"]
+    assert len(form["questions"]) == 5 and "recommendations" not in form
+    assert len(guidelines.audit_rows("elife-mdar-checklist")) > 10

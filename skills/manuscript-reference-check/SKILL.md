@@ -117,7 +117,8 @@ Follow [claim-support.md](references/claim-support.md). In short:
    supported. To check every cited sentence instead (a short paper, or the authors ask for all), list them with
    `sample_claims.py PAPER.md [--claims claims.yaml] --all --out RUN/manuscript-reference-check/claims-all.yaml`
    (`--count` for the numbers only); never draw a sample the size of the whole. A range ("[14]–[17]", "[14-17]")
-   counts as every reference it spans.
+   counts as every reference it spans. Each entry carries the cited work's identifier as `source`, or, where the
+   sentence cites several, `sources` by marker: set `source: "[27]"` to the one whose passage you quote.
 2. **Locate the passage** in the source's full text and write a claims file (claim, location, reference,
    the verbatim passage, the source's text file or identifier). To read the texts before the passages are
    written, list the claims with their sources and no `quote`, and run `support.py claims.yaml --online

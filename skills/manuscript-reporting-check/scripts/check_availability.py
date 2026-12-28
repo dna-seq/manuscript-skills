@@ -2073,6 +2073,17 @@ def _own_data_finding(lines: list[str], skip: list[bool], statements: list[State
     reader no way to the paper's own data."""
     sentences = _sentences(lines, skip, tables)
     own = own_data_sentences(sentences, statements)
+    # Offered values whose table an availability statement names ("The reference curves are in Table S1") are located.
+    stated = [t for n, t in sentences if IN_PAPER.search(t) and any(s.start <= n <= s.end for s in statements)]
+
+    def located(cue: str) -> bool:
+        thing = re.search(OFFERED_VALUES, cue, re.IGNORECASE)
+        if not thing:
+            return False
+        head = re.escape(thing.group(0).split()[-1].lower().removesuffix("s"))
+        return any(re.search(rf"\b{head}s?\b", t, re.IGNORECASE) for t in stated)
+
+    own = [o for o in own if not (OFFERED.search(o[2]) and located(o[2]))]
     if not own:
         return []
     values = [x.value for x in identifiers if x.role in ("data", "archive")]
@@ -2526,6 +2537,11 @@ def _venue_markdown(v: VenueRules) -> list[str]:
     unasked = [w for w, flag in wants if not flag]
     if parts and unasked:
         sentence += f" They do not mention {_listed(unasked, 'or')}."
+    # A rule that opens by naming an article type binds that type only; the summary must not ask it of every paper.
+    bound = sorted({m.group(1) for r in v.rules if (m := re.match(r"([A-Z][\w ,&-]*? (?:articles?|papers?|notes?|reports?)):", r))})
+    if bound and parts:
+        sentence += (f" {_listed(bound)} {'has' if len(bound) == 1 and not bound[0].endswith('s') else 'have'} rules of "
+                     "their own above, which bind no other article type.")
     return out + ["", sentence, ""]
 
 

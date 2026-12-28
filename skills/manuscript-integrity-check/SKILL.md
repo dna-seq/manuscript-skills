@@ -144,7 +144,10 @@ counted under "Corrected, or ready to apply", never listed as a problem; it is a
 (Crossref and Europe PMC, say), otherwise kept as a suggested repair. `--venue KEY` checks length limits;
 `--git` only when the authors ask. With `--online`, unidentified reference entries are searched by their text
 (`--search-unidentified`, on by default); that sends bibliographic strings, not the manuscript, to Crossref.
-Turn it off with `--no-search-unidentified` only when the authors ask. It finds chatbot leftovers, placeholders (also in HTML comments), missing
+Turn it off with `--no-search-unidentified` only when the authors ask. It also opens each link written in the text
+(a viewer, an accession); `--no-links` keeps the lookups to the reference list, for a draft whose links are private.
+Run `uv run --script ../manuscript-story/scripts/comprehension.py scan PAPER.md` beside it for abbreviations never spelled out,
+and give them as one minor finding. The scan finds chatbot leftovers, placeholders (also in HTML comments), missing
 declarations, AI mentions without a disclosure, citation mismatches, overclaim words, stock and tortured phrases,
 vocabulary densities, percentages that disagree with their counts and Abstract figures that never reappear (a
 missing software archive is only a hint for `manuscript-reporting-check`). It reads Markdown, LaTeX (with the

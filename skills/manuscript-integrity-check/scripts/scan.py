@@ -563,7 +563,10 @@ MODEL_VERSION = re.compile(
 # A DOI may hold a balanced pair of brackets (10.1016/s0031-8914(34)80259-5, Physica 1934): cut at "(",
 # a correct DOI reads as unresolvable. A bracket that closes one opened before the DOI still ends it.
 DOI_BODY = r"[^\s\"<>()\],;]+(?:\([^\s()\"<>]*\)[^\s\"<>()\],;]*)*"
-DOI_RE = re.compile(rf"\b(10\.\d{{4,9}}/{DOI_BODY})", re.IGNORECASE)
+# An older DOI may open with a bracket, and Wiley's SICI form holds angle brackets and ends in a check character:
+# 10.1002/(SICI)1097-0258(19960229)15:4<361::AID-SIM168>3.0.CO;2-4.
+SICI_DOI = r"\(SICI\)[^\s\"]+?3\.0\.[A-Z]{2};2-[\w#]"
+DOI_RE = re.compile(rf"\b(10\.\d{{4,9}}/(?:{SICI_DOI}|(?:\([^\s()\"<>]*\))?{DOI_BODY}))", re.IGNORECASE)
 PMID_RE = re.compile(r"\bPMID:?\s*(\d{1,9})\b", re.IGNORECASE)
 # New-style ids (2101.00001), and old-style ones (hep-th/9901001, math.GT/0309136) after "arXiv:".
 ARXIV_RE = re.compile(r"\barXiv\W{0,3}(\d{4}\.\d{4,5})(?:v\d+)?\b|arxiv\.org/abs/(\d{4}\.\d{4,5})|"
@@ -584,7 +587,9 @@ NOT_AUTHORS = {"january", "february", "march", "april", "may", "june", "july", "
                "november", "december", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov",
                "dec", "spring", "summer", "autumn", "fall", "winter"}
 PAREN_GROUP_RE = re.compile(r"\(([^()]*?(?:19|20)\d{2}[a-z]?[^()]*)\)")
-NUMERIC_CITE_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
+# A number linked to a figure, table or section of the paper ("[Figures S1](#figs1)-[9](#figs9)") is no citation.
+NUMERIC_CITE_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]"
+                             r"(?!\(#(?:fig|tab|tbl|sec|eq|supp|vid|box|app|mov|scheme|s\d))", re.IGNORECASE)
 
 
 # A bracketed list of numbers is a citation unless it reads as values: a number repeated or a 0 (no reference is
@@ -1214,10 +1219,25 @@ def _cite_key_findings(tex_lines: list[str], keys: set[str]) -> list[Finding]:
     return out
 
 
+# Words that say the authors wrote code: their own tool, custom scripts, a repository of theirs.
+OWN_CODE = re.compile(r"\b(?:custom|in-house|home-?made|bespoke)\s+(?:\w+\s+){0,3}(?:scripts?|code|software|pipelines?|macros?|"
+                      r"programs?)\b|\bour\s+(?:\w+\s+){0,3}(?:scripts?|code|software|pipelines?|packages?|tools?|library|"
+                      r"algorithms?|web ?server)\b|\bwe\s+(?:\w+\s+)?(?:developed|implemented|wrote|built|present|introduce|release|"
+                      r"trained)\s+(?:[\w-]+\s+){0,5}?(?:scripts?|code|software|pipelines?|packages?|library|algorithms?|"
+                      r"databases?|web ?servers?|neural networks?|classifiers?)\b|\bsource code\b|\banalysis scripts?\b|"
+                      r"github\.com|gitlab|bitbucket|\b(?:scripts?|code) (?:written|developed)\b")
+
+
 def _declaration_findings(text_lower: str) -> list[Finding]:
     out: list[Finding] = []
     for label, patterns, severity in DECLARATIONS:
         if not any(re.search(p, text_lower) for p in patterns):
+            if label.startswith("Code") and not OWN_CODE.search(text_lower):
+                out.append(Finding(check="declarations", severity=Severity.info, section=WHOLE_MANUSCRIPT,
+                                   message=f"No '{label}' statement was found, and the text names no code or software "
+                                           "of the authors' own.",
+                                   suggestion="Add one only if analysis scripts were written for the study."))
+                continue
             out.append(Finding(check="declarations", severity=severity, section=WHOLE_MANUSCRIPT,
                                message=f"No '{label}' statement was found in the manuscript.",
                                why="Most journals require one.",
@@ -3730,6 +3750,20 @@ def _undated(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
     return hits
 
 
+def _who_is_asked(refs: list[Reference], inline: list[InlineId], search_unidentified: bool) -> str:
+    """One line before an online scan's requests: what is asked of whom."""
+    urls = [i for i in inline if i.kind == "url"]
+    unnamed = sum(not (r.doi or r.pmid or r.arxiv) for r in refs)
+    parts = [f"the identifiers of {len(refs) - unnamed} references at Crossref, DataCite, Europe PMC, PubMed and arXiv"]
+    if unnamed:
+        parts.append(f"{unnamed} without one " + ("by their text at Crossref" if search_unidentified else "not at all"))
+    if len(inline) > len(urls):
+        parts.append(f"{len(inline) - len(urls)} identifiers in the text")
+    if urls:
+        parts.append(f"{len(urls)} links in the text, each opened at its own site")
+    return "Looking up " + "; ".join(parts) + (". --no-links leaves the text's links and identifiers out." if inline else ".")
+
+
 def resolve_inline(items: list[InlineId]) -> None:
     """Resolve each identifier in the text once; a URL by its status only."""
     with httpx.Client(timeout=20, headers={"User-Agent": USER_AGENT}) as client:
@@ -3837,7 +3871,7 @@ def prose_works_markdown(works: list[ProseWork], paper: str, inline: Optional[li
 
 def check_references(path: Path, online: bool, search_unidentified: bool,
                      sections: Optional[list[str]] = None, unidentified: str = "strict",
-                     earlier: Optional[dict] = None) -> ReferenceReport:
+                     earlier: Optional[dict] = None, open_links: bool = True) -> ReferenceReport:
     """Identity and citation consistency only, shared by focused checks and full audits."""
     _ASKED.clear()  # one run, one cache: never an answer from an earlier run in the same process
     _WAITED.clear()
@@ -3991,6 +4025,12 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
                                 message="No bibliography entries could be read, so the references were not checked.",
                                 suggestion="Check how the bibliography is written, and read the entries by hand."))
     to_ask, inline_to_ask = carry_answers(refs, inline, earlier) if earlier else (refs, inline)
+    if online and not open_links:  # --no-links: the reference list's identifiers only, no page of the text opened
+        inline_to_ask = []
+        for ref in to_ask:
+            ref.url = None
+    if online:
+        typer.echo(_who_is_asked(to_ask, inline_to_ask, search_unidentified), err=True)
     if online and to_ask:
         resolve_references(to_ask, search_unidentified)
     findings += _reference_findings(refs, online, unidentified)
@@ -4007,7 +4047,8 @@ def check_references(path: Path, online: bool, search_unidentified: bool,
 
 
 def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[str] = None,
-         git: bool = False, final: bool = False, unidentified: str = "strict", earlier: Optional[dict] = None) -> Report:
+         git: bool = False, final: bool = False, unidentified: str = "strict", earlier: Optional[dict] = None,
+         open_links: bool = True) -> Report:
     VOCAB_SOURCES.update({"kobak2025_r>=2": _kobak_words(), "juzek_ward2025": JUZEK_WARD,
                           "wikipedia_aivocab": WIKIPEDIA_AIVOCAB})
     raw = path.read_text(encoding="utf-8")
@@ -4063,7 +4104,7 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
     findings += _abstract_metric_dump(lines)
     findings += _percentages(body_lines)
 
-    reference_report = check_references(path, online, search_unidentified, sections, unidentified, earlier)
+    reference_report = check_references(path, online, search_unidentified, sections, unidentified, earlier, open_links)
     refs = reference_report.references
     # the full scan reports each citation placeholder on its own line already, so the count is the focused check's
     findings += [f for f in reference_report.findings if f.check != "citation-placeholders"]
@@ -4648,6 +4689,10 @@ def main(
     prose_works_out: Annotated[Optional[Path], typer.Option("--prose-works", help="When the paper has no reference "
                                                              "list: write the works its text names (authors and year) "
                                                              "here as a list to complete with titles and scan")] = None,
+    links: Annotated[bool, typer.Option("--links/--no-links", help="With --online, also look up the identifiers and "
+                                                                    "open the links written in the text; --no-links "
+                                                                    "asks for the reference list's identifiers only "
+                                                                    "(a link in a draft can be private)")] = True,
     retry_unanswered: Annotated[Optional[Path], typer.Option(exists=True, dir_okay=False,
                                 help="An earlier run's --json: keep every answer it got and, with --online, ask "
                                      "again only for the lookups that got none")] = None,
@@ -4674,14 +4719,15 @@ def main(
     if references_only:
         if venue or git:
             raise typer.BadParameter("--references-only cannot be combined with --venue or --git")
-        report = check_references(path, online, search_unidentified, unidentified=unidentified, earlier=earlier)
+        report = check_references(path, online, search_unidentified, unidentified=unidentified, earlier=earlier,
+                                  open_links=links)
         md = references_to_markdown(report, companion.name if companion else None)
         counted = report.findings
     else:
         known = yaml.safe_load(VENUES_YAML.read_text(encoding="utf-8"))["venues"]
         if venue and venue not in known:
             raise typer.BadParameter(f"unknown venue {venue!r}; known: {', '.join(sorted(known))}")
-        report = scan(path, online, search_unidentified, venue, git, final, unidentified, earlier)
+        report = scan(path, online, search_unidentified, venue, git, final, unidentified, earlier, links)
         md = to_markdown(report, companion.name if companion else None)
         counted = counted_findings(report.findings, final)
     if json_out:

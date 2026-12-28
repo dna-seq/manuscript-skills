@@ -719,6 +719,24 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   `retro.py`: signal ids that stay put (`dismissed-3f2a1c`), attempts by design, `--items`, `not_classified`, any plugin
   file as owner, and `issue` refuses eight of the manuscript's words in a row. Tests: `tests/test_rm19.py` and the
   scripts' own test files.
+- **What two more blind benchmark runs taught (0.103.0, RM20).** From the retrospectives of two runs on eLife reviewed
+  preprints (`docs/paper/benchmark/A7/`, `A8/`). Wrong results: length is counted by the venue's own rule everywhere
+  (`effort.counted_body`, used by `scan.py`; `runs.py words --venue KEY`); `reader_metrics.section_kind` keeps a Results
+  heading that holds "reference" or "availability" in the Results; a merge keeps the quotes it replaced
+  (`absorbed_quotes`), so a map finding folds into it; `number_check.py` lists a group counted two ways (words and
+  "of these" included; `group-size`), parts that miss their total (`parts`), an R² whose p fits r, a p that fits the
+  pooled groups only, and calculates `p-r` and `p-table`. Time lost: `style_profile.py` counts numbers as words;
+  `stage_findings.py` says "your choice" in a decision's label; `asks_left_out` leaves out the paper's own abbreviations
+  and its references' authors; `sample_claims.py` writes each citation's identifier (`source`, or `sources` by marker,
+  of which `source: "[27]"` names one); `stage_check.py quotes FILE --run RUN` lists a report's quotations that no input
+  or fetched source holds, with the nearest passage, and `stage_findings.py` runs it on `--head` and `--tail`; `support.py`
+  counts every flag, names those behind exit 1, and flags no direction on "similar outcomes" or a disputed question;
+  `scan.py` compares a plain entry's title (`same`, `close`, `differs`), reads SICI DOIs, records `service_times`, says
+  what it will ask of whom, and `--no-links` keeps the lookups to the reference list; a missing code statement is
+  `info` for a paper with no code; `section_roles.py` lists a Discussion result whose figure the Results never cite;
+  `guard.py --summary` sets cited background apart (`background`); `retro.py` has `seat_failed`. eLife has its referee
+  questions and the MDAR items. The evidence seat asks about groupings the paper's own mechanism crosses and hits in the
+  direction not followed. Tests: `tests/test_rm20.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

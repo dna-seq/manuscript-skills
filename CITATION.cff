@@ -15,8 +15,8 @@ authors:
 repository-code: "https://github.com/dna-seq/manuscript-skills"
 url: "https://github.com/dna-seq/manuscript-skills"
 license: MIT
-version: 0.102.1
-date-released: 2026-12-27
+version: 0.103.0
+date-released: 2026-12-28
 keywords:
   - scientific writing
   - manuscript

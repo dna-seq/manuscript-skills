@@ -886,6 +886,22 @@ venues:
     penalties: []
     extra_burden: [no AI-generated striking images]
     reviewer_ai: allowed
+    reviewer_form:
+      questions:
+        - "A summary of what the authors were trying to achieve."
+        - "An account of the major strengths and weaknesses of the methods and results."
+        - "An appraisal of whether the authors achieved their aims, and whether the results support their conclusions."
+        - "A discussion of the likely impact of the work on the field, and the utility of the methods and data to the community."
+        - "Any additional context you think would help readers interpret or understand the significance of the work."
+      guidance:
+        - "There is no accept/reject decision after peer review"
+        - "Address the entire paper, not just individual points or sections."
+        - "Suggestions for improved or additional experiments, data or analyses."
+        - "Recommendations for improving the writing and presentation."
+        - "Minor corrections to the text and figures."
+      note: "Three parts: an Assessment of a few sentences, the Public Review (the questions above) and the Recommendations for the authors (the last three lines of guidance), which the Public Review leaves out. No recommendation to accept or reject is asked. The Assessment rates the significance of the findings (landmark, fundamental, important, valuable, useful) and the strength of the evidence (exceptional, compelling, convincing, solid, incomplete, inadequate)."
+      source: https://elife-rp.msubmit.net/cgi-bin/main.plex?form_type=display_rev_instructions
+      checked: 2026-12-28
     # Research Articles (Tools and Resources follow their format), read 2026-11-15 on the editorial-process page.
     limits: {abstract_words: 200, abstract_words_kind: recommended, body_words: 5000, body_words_kind: recommended,
              body_words_excludes: [methods], body_words_counts: "the main text, excluding the Materials and methods, References, and Figure legends",

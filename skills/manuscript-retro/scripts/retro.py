@@ -20,6 +20,7 @@ its evidence:
 - retried_workspace a workspace or brief built again (defender.2, SEAT.2) with nothing recorded between the attempts
 - attempts_by_design numbered attempts with an edit, answer or command recorded between them, as the skills ask
                    (a check run again after edits, the second re-check): one line per stage, with the count
+- seat_failed      a seat's session on another CLI that did not answer (its seat-run.json: failed, limited, stopped)
 - helper_script    a script inside the run folder, or one the agent wrote during the session: work our scripts
                    left to it
 - dismissed        a flag a script raised and the stage dismissed, with the stage's reason: a false alarm (read
@@ -182,7 +183,7 @@ def from_run(run: Path, out: Signals) -> dict:
                         and not _only_adds_answers(p, m):
                     if _work_between(record, _previous_attempt(p, m), p):
                         by_design.append(p.relative_to(folder).as_posix())
-                    else:
+                    elif p.suffix.lower() not in (".log", ".txt"):  # a numbered log is a command's output, no workspace
                         out.add("retried_workspace", f"{skill}/{p.relative_to(folder).as_posix()}",
                                 f"built again beside {m.group('stem')}{m.group('ext') or ''}, nothing recorded between",
                                 skill=skill)
@@ -201,6 +202,16 @@ def from_run(run: Path, out: Signals) -> dict:
                     why = d.get("reason") or d.get("why") or d.get("dismissed_because") or ""
                     out.add("dismissed", f"{skill}: {d.get('check') or d.get('source') or d.get('id') or 'flag'}",
                             f"{str(what)[:220]} — dismissed: {str(why)[:220]}", skill=skill)
+    for p in sorted(run.rglob("seat-run*.json")):
+        try:
+            seat = json.loads(p.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if isinstance(seat, dict) and seat.get("status") not in (None, "answered"):
+            where = p.parent.relative_to(run)
+            took = f" after {round(float(seat['seconds']))} s" if str(seat.get("seconds") or "").replace(".", "", 1).isdigit() else ""
+            out.add("seat_failed", where.as_posix(), f"{seat['status']}{took}: {first_lines(str(seat.get('error') or ''))}",
+                    skill=where.parts[0] if where.parts else "")
     for p in sorted(run.rglob("*")):
         if p.is_file() and p.suffix in SCRIPT_SUFFIXES and "inputs" not in p.relative_to(run).parts:
             out.add("helper_script", p.relative_to(run).as_posix(),
@@ -567,7 +578,7 @@ def check(retro: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
 NAMES_ONLY = {"stage_time", "repeated_check", "retried_workspace", "helper_script", "attempts_by_design"}
 SAYS = {"dismissed": "a flag the stage dismissed", "run_issue": "an issue the run recorded",
         "tool_error": "a tool call that failed", "busy": "a command refused while the run was busy",
-        "log_line": "a line of the agent's log", "interrupted": "a command that never finished",
+        "log_line": "a line of the agent's log", "seat_failed": "a seat's session that did not answer", "interrupted": "a command that never finished",
         "failed_command": "a command that failed", "agent_point": "a point of the agent's own list"}
 
 
