@@ -217,10 +217,10 @@ def blocks(text: str) -> tuple[list[Block], list[dict[str, str]]]:
             flush()
             level = len(md.group(1)) if md else {"section": 1, "subsection": 2, "subsubsection": 3}[tex.group(1)]
             heading = _plain((md or tex).group(2))
-            own = RM._kind(heading)
             while stack and stack[-1][0] >= level:
                 stack.pop()
             parent = stack[-1][1] if stack else None
+            own = RM.section_kind(heading, parent)
             if not seen_body and own in RM.BODY_START:
                 seen_body = True
             if not seen_body:

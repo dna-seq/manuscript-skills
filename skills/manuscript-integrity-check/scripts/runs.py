@@ -1832,10 +1832,10 @@ def _what_ran(argv: list[str]) -> str:
 EFFORT = Path(__file__).resolve().parents[2] / 'manuscript-journal-select' / 'scripts' / 'effort.py'
 
 
-def counted(path: Path) -> list[dict[str, Any]]:
+def counted(path: Path, venue: str | None = None) -> list[dict[str, Any]]:
     """Every length of a manuscript a stage may quote, each with its rule: the file as `wc -w` counts it, the running
     text as this run's length line counts it, and the body, abstract, captions and tables as a journal's limits count
-    them (manuscript-journal-select's effort.py)."""
+    them (manuscript-journal-select's effort.py); with a venue, the body as that venue's own limit counts it."""
     text = path.read_text(encoding='utf-8')
     rows = [{'count': 'file', 'words': len(text.split()), 'rule': 'every whitespace-separated token of the file, markup '
              'and references included, as wc -w counts it'},
@@ -1853,15 +1853,30 @@ def counted(path: Path) -> list[dict[str, Any]]:
              {'count': 'abstract', 'words': m['abstract_words'], 'rule': 'the Abstract, ' + editor},
              {'count': 'captions', 'words': m['caption_words'], 'rule': 'figure and table captions in the body, ' + editor},
              {'count': 'tables', 'words': m['table_words'], 'rule': 'the cells of the body\'s tables, ' + editor}]
+    if venue:
+        effort = sys.modules['runs_effort']
+        _, entries = effort.venues.load_venues()
+        if venue not in entries:
+            raise typer.BadParameter(f'no venue {venue} in the catalogue (venues.py list)', param_hint='--venue')
+        entry = entries[venue]
+        limits = entry.get('limits') or {}
+        n, rule = effort.counted_body(m, limits)
+        limit = limits.get('body_words')
+        says = f"{limit:,} words" + (', recommended' if limits.get('body_words_kind') == 'recommended' else '') \
+            if limit else 'none stated' if 'body_words' in (limits.get('none_stated') or []) else 'not recorded'
+        rows.append({'count': 'venue', 'words': n, 'rule': f"the body as {entry.get('name') or venue} counts it: {rule}; "
+                                                           f"its limit: {says}"})
     return rows
 
 
 @app.command()
 def words(paper: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+          venue: Annotated[str | None, typer.Option(help="A venue key: adds the body as that venue's limit counts it, "
+                                                    "the sections it leaves out left out")] = None,
           as_json: Annotated[bool, typer.Option('--json')] = False) -> None:
     """A manuscript's lengths, one per counting rule, side by side: the one counter every stage quotes from, so that
     two reports of one file's length name the same rule or say which each used."""
-    rows = counted(paper)
+    rows = counted(paper, venue)
     if as_json:
         typer.echo(json.dumps({'file': paper.name, 'counts': rows}, indent=2, ensure_ascii=False))
         return

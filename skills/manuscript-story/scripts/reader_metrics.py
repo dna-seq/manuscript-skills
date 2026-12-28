@@ -48,7 +48,7 @@ app = typer.Typer(add_completion=False, help=__doc__.split("\n\n")[0])
 
 # Section kinds, matched on the heading text in this order; the first match wins.
 KINDS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("back", re.compile(r"\b(references?|bibliography|acknowledg\w*|funding|contribution|competing|conflicts? of "
+    ("back", re.compile(r"\b(references?|bibliography|acknowledg\w*|funding|contributions?|competing|conflicts? of "
                         r"interest|availability|declarations?|ethics|author information|abbreviations|"
                         r"use of ai|supplementary (information|material|data)|appendix)\b", re.IGNORECASE)),
     ("abstract", re.compile(r"^(abstract|summary)\b", re.IGNORECASE)),
@@ -62,6 +62,18 @@ KINDS: tuple[tuple[str, re.Pattern[str]], ...] = (
                            r"pipeline|approach)\b", re.IGNORECASE)),
 )
 BODY_START = {"abstract", "introduction"}
+# A heading that is a back-matter section's name, not one that only holds such a word ("Reference curves for growth",
+# "Data availability of old maps drives use"): nothing but these words, a list's or an appendix's title.
+BACK_TITLE = re.compile(
+    r"^(?:(?:(?:literature|cited|main|supplementary|additional)\s+)?references?(?:\s+(?:cited|list))?|bibliography|"
+    r"appendi(?:x|ces)\b.*|(?:(?:acknowledg\w*|funding|financial|support|sources?|credit|contributions?|"
+    r"contributors?|contributorship|competing|conflicts?|interests?|disclosures?|availability|accessibility|"
+    r"declarations?|ethics|ethical|approvals?|considerations?|compliance|consent|participate|publication|authors?|"
+    r"authorship|information|abbreviations?|list|glossary|used|use|ai|artificial|intelligence|generative|assisted|"
+    r"tools?|technologies|writing|process|supplementary|supplemental|supporting|materials?|data|datasets?|code|"
+    r"software|resources?|requirements|statements?|notes?|details|animal|human|of|and|the|to|for|in|on|s|or)"
+    r"(?:[\s,;:/&'’().-]+|$))+)$", re.IGNORECASE)
+BODY_KINDS = frozenset({"introduction", "results", "methods", "discussion", "limitations", "conclusion"})
 
 NEGATION = re.compile(r"\b(?:not|no|nor|never|neither|cannot|without)\b|n't\b", re.IGNORECASE)
 LIMITING = re.compile(r"\b(?:only|merely|solely|albeit|although|though|even if|despite|in spite of|however|"
@@ -139,6 +151,17 @@ def _kind(heading: str) -> str | None:
     return None
 
 
+def section_kind(heading: str, parent: str | None) -> str | None:
+    """A heading's kind where it stands. A subsection of a body section is back matter only when its heading is a
+    back-matter section's name; one that merely holds such a word ("Establishment of reference curves") is read
+    without it and otherwise keeps its section's kind."""
+    own = _kind(heading)
+    if own != "back" or parent not in BODY_KINDS:
+        return own
+    plain = re.sub(r"^(?:\d+(?:\.\d+)*\.?|[SA]\d+\.?)\s*", "", re.sub(r"[*_`#]", "", heading).strip())
+    return own if BACK_TITLE.match(plain.rstrip(" .:")) else parent
+
+
 def _strip_markdown(text: str) -> str:
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)(\{[^}]*\})?", " ", text)          # images
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)                   # links keep their text
@@ -203,10 +226,10 @@ def parse(text: str) -> list[Section]:
             flush()
             level = len(md.group(1)) if md else {"section": 1, "subsection": 2, "subsubsection": 3}[tex.group(1)]
             heading = (md or tex).group(2)
-            own = _kind(heading)
             while stack and stack[-1].level >= level:
                 stack.pop()
             parent = stack[-1].kind if stack else None
+            own = section_kind(heading, parent)
             if not seen_body:
                 if own in BODY_START:
                     seen_body = True

@@ -1728,8 +1728,30 @@ def _counted_parts(parts: list[tuple[str, int]]) -> str:
     return f" By part, the words after each label are: {listing}."
 
 
+EFFORT_PY = Path(__file__).resolve().parents[2] / "manuscript-journal-select" / "scripts" / "effort.py"
+
+
+def _venue_body(path: Path, venue: Optional[str]) -> Optional[tuple[int, str]]:
+    """The body's words as the venue's limit counts them, with the rule (manuscript-journal-select's counter, which
+    `runs.py words` quotes too); None when no body limit is recorded or the paper's sections cannot be told apart."""
+    limits = load_venue_limits().get(venue or "") or {}
+    if limits.get("body_words") is None:
+        return None
+    if "_scan_effort" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("_scan_effort", EFFORT_PY)
+        if spec is None or spec.loader is None:
+            return None
+        module = importlib.util.module_from_spec(spec)
+        sys.modules["_scan_effort"] = module
+        spec.loader.exec_module(module)
+    effort = sys.modules["_scan_effort"]
+    measured = effort.measure(path)
+    return effort.counted_body(measured, limits) if measured["body_words"] else None
+
+
 def _venue_findings(lines: list[str], body_words: int, abstract_words: Optional[int], venue: Optional[str],
-                    text_lower: str, abstract_parts: Optional[list[tuple[str, int]]] = None) -> list[Finding]:
+                    text_lower: str, abstract_parts: Optional[list[tuple[str, int]]] = None,
+                    counts: Optional[str] = None) -> list[Finding]:
     out: list[Finding] = []
     if not ARCHIVE_RE.search(text_lower):
         # A cheap offline hint only: manuscript-reporting-check owns availability (what the venue requires,
@@ -1756,7 +1778,8 @@ def _venue_findings(lines: list[str], body_words: int, abstract_words: Optional[
     if limits:
         abstract_max, body_max = limits.get("abstract_words"), limits.get("body_words")
         returned_at = limits.get("over_limit_return")
-        body_rule = (" The count runs from the start of the file to the reference list and includes the title, "
+        body_rule = f" The count covers {counts}." if counts else (
+                     " The count runs from the start of the file to the reference list and includes the title, "
                      "headings, tables and back matter, so it is approximate.")
         if body_max is None and "body_words" in (limits.get("none_stated") or []):
             pass  # the guidelines were read and set no body length
@@ -4036,8 +4059,9 @@ def scan(path: Path, online: bool, search_unidentified: bool, venue: Optional[st
                         if first_tail else tail)
     span = _abstract_span(lines)
     abstract_words = _count_words("\n".join(lines[span[0]:span[1]])) if span else None
-    findings += _venue_findings(lines, n_words, abstract_words, venue, text_lower,
-                                _abstract_parts(lines[span[0]:span[1]]) if span else None)
+    body_count, count_rule = _venue_body(path, venue) or (n_words, None)
+    findings += _venue_findings(lines, body_count, abstract_words, venue, text_lower,
+                                _abstract_parts(lines[span[0]:span[1]]) if span else None, count_rule)
     if densities["kobak2025_r>=2"] > 3.0:
         findings.append(Finding(check="vocabulary", severity=Severity.minor, section=WHOLE_MANUSCRIPT,
                                 message=f"Words whose use in papers rose sharply after chat assistants appeared "

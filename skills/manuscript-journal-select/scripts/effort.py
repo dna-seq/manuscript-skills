@@ -137,6 +137,20 @@ def _references(raw: str, latex: bool) -> Optional[int]:
     return entries
 
 
+def counted_body(m: dict[str, Any], limits: dict[str, Any]) -> tuple[int, str]:
+    """The body's words as a venue's limit counts them, with the rule: a limit that leaves some sections out
+    (`limits.body_words_excludes: [methods]`) counts the rest only."""
+    excluded = [str(k) for k in limits.get("body_words_excludes") or []]
+    words = sum(p["words"] for p in m.get("parts") or [] if p["kind"] not in excluded) if excluded else m["body_words"]
+    rule = "the Introduction to the Conclusion, without the title, abstract, captions, tables or back matter"
+    if excluded:
+        rule += f", {venues._and(excluded)} not counted ({m['body_words']:,} words with them)"
+    if scope := limits.get("body_words_counts"):
+        rule += ("; the journal does not state what its limit counts" if scope == "not_stated"
+                 else f"; the journal counts: {scope}")
+    return words, rule
+
+
 def measure(path: Path) -> dict[str, Any]:
     """What an editor counts in the manuscript, with the main sections' headings and kinds."""
     raw = path.read_text(encoding="utf-8")
@@ -295,7 +309,7 @@ def estimate(m: dict[str, Any], v: dict[str, Any], entry: dict[str, Any], design
     # A limit that leaves some sections out (`limits.body_words_excludes: [methods]`) counts the rest only.
     excluded = [str(k) for k in limits.get("body_words_excludes") or []]
     body, cut_words = m["body_words"], 0
-    counted = sum(p["words"] for p in m.get("parts") or [] if p["kind"] not in excluded) if excluded else body
+    counted, _ = counted_body(m, limits)
     have = (f"{counted:,} words outside the {venues._and(excluded)} ({body:,} with them)" if excluded
             else f"{body:,} words")
     if n := limits.get("body_words"):

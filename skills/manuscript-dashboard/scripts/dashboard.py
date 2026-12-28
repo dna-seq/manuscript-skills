@@ -205,6 +205,8 @@ class Finding(Record):
     evidence: Annotated[list[Evidence], Field(min_length=1)]
     stage: Literal["now", "writing", "journal", "final", "unknown"] = "unknown"
     quote: str | None = None
+    # the passages of the findings merged into this one, where they differ from its own
+    absorbed_quotes: list[Text] = Field(default_factory=list)
     detail: str = ""
     action: str = ""
     decision: bool = False

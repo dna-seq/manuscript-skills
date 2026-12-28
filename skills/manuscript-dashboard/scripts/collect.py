@@ -47,6 +47,7 @@ No output is overwritten: an existing one is refused, and the message names the 
 """
 from __future__ import annotations
 
+import copy
 import csv
 import hashlib
 import importlib.util
@@ -410,6 +411,30 @@ def same_passage(a: str | None, b: str | None) -> int:
     return run if run >= SAME_PASSAGE or (run == min(len(wa), len(wb)) and run >= 5) else 0
 
 
+def passages(finding: dict) -> list[str]:
+    """Every passage a finding stands on: its own quote and those of the findings merged into it."""
+    return [q for q in [finding.get("quote"), *(finding.get("absorbed_quotes") or [])] if q]
+
+
+def shared_passage(a: dict, b: dict) -> int:
+    """same_passage over every passage the two findings stand on: the longest run of words they share."""
+    return max((same_passage(x, y) for x in passages(a) for y in passages(b)), default=0)
+
+
+def fold_targets(inventory: dict) -> dict[str, str]:
+    """Where each argument-map finding would fold, the inventory left as it is."""
+    return {f["finding"]: f["into"] for f in fold_argument_map(copy.deepcopy(
+        {k: inventory.get(k) or [] for k in ("findings", "decisions", "changes")}))}
+
+
+def lost_folds(before: dict[str, str], inventory: dict) -> list[str]:
+    """Map findings that folded before the adjudication and stand as records of their own after it."""
+    left = [f"{f['id']} (before: into {before[f['id']]})" for f in inventory["findings"] if f["id"] in before]
+    return [f"The adjudication left {len(left)} argument-map finding(s) without the finding they folded into: "
+            f"{', '.join(left)}. Merge each into the record that now makes its point, or keep it as a problem of its "
+            "own."] if left else []
+
+
 def fold_argument_map(inventory: dict) -> list[dict]:
     """An argument-map finding on the passage another stage's finding quotes is that finding's point seen again, or
     a second point about the same words: either way the authors read it once. It folds into the other finding (the
@@ -421,7 +446,7 @@ def fold_argument_map(inventory: dict) -> list[dict]:
     others = [f for f in inventory["findings"] if f["skills"] != [MAP_SKILL]]
     folded, alias = [], {}
     for record in [f for f in inventory["findings"] if f["skills"] == [MAP_SKILL]]:
-        scored = [(same_passage(record.get("quote"), o.get("quote")), o) for o in others]
+        scored = [(shared_passage(record, o), o) for o in others]
         scored = [(n, o) for n, o in scored if n]
         if not scored:
             continue
@@ -472,7 +497,7 @@ def merge_candidates(findings: list[dict]) -> list[dict]:
     for i, a in enumerate(pool):
         for j in range(i + 1, len(pool)):
             b = pool[j]
-            if not set(a["skills"]) & set(b["skills"]) and same_passage(a.get("quote"), b.get("quote")):
+            if not set(a["skills"]) & set(b["skills"]) and shared_passage(a, b):
                 parent[root(j)] = root(i)
     groups: dict[int, list[dict]] = {}
     for i, f in enumerate(pool):
@@ -1121,9 +1146,11 @@ def apply_merges(inventory: dict, merges: dict, out_dir: Path, base: Path) -> No
     alias: dict[str, str] = {}
     for merge in merges.get("merge", []):
         keep = findings[merge["keep"]]
+        held = passages(keep)
         for other_id in merge["ids"]:
             alias[other_id] = merge["keep"]
             other = findings.pop(other_id)
+            held += passages(other)
             keep["skills"] = sorted(set(keep["skills"]) | set(other["skills"]))
             keep["evidence"] += [e for e in other["evidence"] if e not in keep["evidence"]]
             keep["sources"] += [s for s in other["sources"] if s not in keep["sources"]]
@@ -1140,6 +1167,8 @@ def apply_merges(inventory: dict, merges: dict, out_dir: Path, base: Path) -> No
                     "options"):
             if key in merge:
                 keep[key] = merge[key]
+        # A passage the kept record no longer quotes still finds its duplicates (the argument map's, the next merges').
+        keep["absorbed_quotes"] = [q for q in dict.fromkeys(held) if q != keep.get("quote")]
     for update in merges.get("update", []):
         record = findings[update["id"]]
         for key, value in update.items():
@@ -1334,7 +1363,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         "todo": carried_marks,
     }
     mentions = concern_mentions(inventory["findings"])
-    merge_note = ""
+    merge_note, folds_before = "", {}
     if merge:
         try:
             given = json.loads(merge.read_text(encoding="utf-8"))
@@ -1350,6 +1379,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
             typer.echo(f"The merge file could not be applied; nothing was written. Its {len(problems)} problem(s):\n"
                        + "\n".join(f"- {p}" for p in problems), err=True)
             raise typer.Exit(1)
+        folds_before = fold_targets(inventory)
         try:
             apply_merges(inventory, given, out_dir, merge.resolve().parent)
         except (KeyError, ValueError) as exc:
@@ -1364,6 +1394,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         raise typer.Exit(1) from exc
     inventory["limitations"] = inventory["limitations"] + [lagging.limitation(e) for e in lag if e["found"]]
     folded = fold_argument_map(inventory)
+    unfolded = lost_folds(folds_before, inventory)
     link_concerns(inventory, mentions)
     link_figures(inventory)
     link_coauthors(inventory)
@@ -1381,7 +1412,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
         raise typer.Exit(1) from exc
     output.write_text(json.dumps(checked.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = viz.summarize(checked)
-    warnings = warnings_for(output, merge) + changed_options(output, inventory)
+    warnings = warnings_for(output, merge) + changed_options(output, inventory) + unfolded
     if merge_note:
         warnings.append(merge_note)
     for warning in warnings:
