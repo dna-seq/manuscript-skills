@@ -761,6 +761,9 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   refused by a rule lets its session go on, one refused for want of an approval ends it without an answer. Its web
   search cannot be denied: `AGY_NOTE` forbids it and `web_searches` counts it. Tried with real seats on an invented
   text (agy 1.6.5). Tests: `tests/test_rm21_left.py`.
+- **An estimate outside its own interval (0.105.0).** `number_check.py`'s `interval` check lists "OR 1.20 (95% CI 0.78 to
+  0.88)" in a sentence, one table cell or two neighbouring columns, allowing for rounding, a percentage beside a ratio
+  and a sign the words carry. Tests: `tests/test_interval.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

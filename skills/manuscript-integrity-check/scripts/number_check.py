@@ -4,7 +4,7 @@
 # ///
 """Deterministic number and statistics checks for a manuscript (Markdown, LaTeX or plain text).
 
-Four checks. Each reports candidates for the authors to verify, with the arithmetic shown:
+Five checks. Each reports candidates for the authors to verify, with the arithmetic shown:
 
 1. **Number ledger.** A named quantity stated with values that disagree between sections: a sample size
    ("412 participants", "patients (n = 412)", a table header "All participants (n = 421)") or a headline
@@ -27,6 +27,8 @@ Four checks. Each reports candidates for the authors to verify, with the arithme
 4. **Table arithmetic.** A column total, in a "Total" row or in a sentence that cites the table ("across 19
    versions"), against the sum of the column's cells, allowing for their rounding; and a "mean ± SEM" column
    against its SD column divided by the square root of the row's n.
+5. **Estimates and intervals.** An estimate printed outside its own confidence or credible interval ("OR 1.20, 95% CI
+   0.78 to 0.88"), in a sentence, one table cell or two neighbouring columns, allowing for rounding.
 
 A calculator cannot know whether a number is exact or rounded, which data are integers, or which n a mean
 was computed over. Every finding is a candidate, never a verdict. A statement that looks like a test
@@ -76,7 +78,7 @@ class Severity(str, Enum):  # the same tiers as scan.py; this script never emits
 
 class Finding(BaseModel):
     check: str  # ledger | grim | grimmer | percent-of-n | table-percent | table-total | sem-sd | statcheck | constant | named-sample
-    #          | group-size | parts
+    #          | group-size | parts | interval
     severity: Severity
     line: Optional[int] = None
     excerpt: str = ""
@@ -2368,6 +2370,92 @@ def check_constants(doc: Document, summary: CheckSummary) -> list[Finding]:
     return out
 
 
+# An estimate and its interval: "OR 1.20 (95% CI 0.78 to 0.88)", "2.4 (0.9 to 1.6; 95% CI)".
+_SIGNED = rf"[-+]?(?:\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|{NUM})"
+_BOUNDS = (rf"(?P<lo>{_SIGNED})\s*(?P<lo_pct>%)?\s*(?:to|–|—|-|,(?=\s)|;)\s*(?P<hi>{_SIGNED})(?![\d.]*\d)\s*(?P<hi_pct>%)?"
+           r"(?!\s*(?:×|x\s*10|[eE][-+]?\d))")
+_LEVEL = r"(?:\d\d(?:\.\d+)?\s*%\s*)"
+_CI = rf"(?:{_LEVEL}?(?:CIs?|CrIs?|HDI|(?:confidence|credible|credibility)\s+intervals?)\b)"
+_ESTIMATE = rf"(?<![\w.,/^–-])(?P<est>{_SIGNED})(?![\d,.]*\d)\s*(?P<est_pct>%)?(?P<unit>(?:\s+[^\W\d]+){{0,2}})"
+ESTIMATE_CI = (re.compile(rf"{_ESTIMATE}\s*[,;:]?\s*[(\[]?\s*{_CI}\s*[:=,]?\s*(?:of\s+)?[(\[]?\s*{_BOUNDS}"),
+               re.compile(rf"{_ESTIMATE}\s*[(\[]\s*{_BOUNDS}\s*[,;]\s*{_CI}"))
+CELL_ESTIMATE = re.compile(rf"^\W{{0,3}}(?P<est>{_SIGNED})\s*(?P<est_pct>%)?\W{{0,3}}[(\[]\s*{_BOUNDS}\s*[)\]]")
+CELL_BOUNDS = re.compile(rf"^[(\[]?\s*{_BOUNDS}\s*[)\]]?\W{{0,3}}$")
+ESTIMATE_CELL = re.compile(rf"^(?P<est>{_SIGNED})\s*(?P<est_pct>%)?\W{{0,3}}$")
+# The number before the interval is another one: a second value, a test's p or n, an age, a figure's number.
+NOT_ESTIMATE = re.compile(r"(?:\b(?:to|and|(?-i:or)|vs\.?|versus|than|over|under|above|below|aged?|[pPnN]|df|fig(?:ure|s?\.)?|table|"
+                          r"section|equation|day|week|month|year)|[<>≤≥–—±×/]|\b[pPnN]\s*[=<>≤≥])\s*$", re.IGNORECASE)
+NO_ESTIMATE_COLUMN = re.compile(r"^\W*(?:p\b|q\b|n\b|no\b|number\b|events?\b|cases?\b|df\b|z\b|t\b|FDR)|p.?value", re.IGNORECASE)
+
+
+def interval_fault(m: re.Match[str], bounds: re.Match[str]) -> Optional[str]:
+    """What is wrong when the estimate lies outside its interval beyond rounding, read in every way that would fit: a
+    percentage beside a proportion or a ratio, a fall whose sign the words carry."""
+    value = float(m.group("est").replace(",", ""))
+    lo, hi = sorted(float(bounds.group(k).replace(",", "")) for k in ("lo", "hi"))
+    slack = max(_half_ulp(bounds.group("lo")), _half_ulp(bounds.group("hi")))
+    readings = [(value, _half_ulp(m.group("est"))), (-value, _half_ulp(m.group("est")))]
+    in_percent = bool(m.group("est_pct"))
+    if in_percent != bool(bounds.group("lo_pct") or bounds.group("hi_pct")):
+        scale = 0.01 if in_percent else 100
+        half = _half_ulp(m.group("est")) * scale
+        readings += [(value * scale, half), (-value * scale, half)]
+        if in_percent:
+            readings += [(1 - value * scale, half), (1 + value * scale, half)]
+    if any(lo - slack - half - 1e-9 <= v <= hi + slack + half + 1e-9 for v, half in readings):
+        return None
+    return f"{m.group('est')} is {'below' if value < lo else 'above'} the interval's {'lower' if value < lo else 'upper'} " \
+           f"bound, {bounds.group('lo') if value < lo else bounds.group('hi')}"
+
+
+def check_intervals(doc: Document, summary: CheckSummary) -> list[Finding]:
+    """An estimate printed outside its own confidence or credible interval, in a sentence or a table."""
+    findings: list[Finding] = []
+
+    def judge(unit: Unit, est: re.Match[str], bounds: re.Match[str], start: int, end: int) -> None:
+        summary.assessed += 1
+        fault = interval_fault(est, bounds)
+        if not fault:
+            summary.consistent += 1
+            return
+        summary.candidates += 1
+        findings.append(_placed(Finding(
+            check="interval", severity=Severity.major, line=unit.line_at(start), excerpt=_excerpt(unit.text, start, end),
+            message="an estimate lies outside its own interval.", arithmetic=fault + ".",
+            suggestion="Compare both with the analysis output: one of the three numbers is wrong, or the interval belongs "
+                       "to another quantity, which the text then has to name."), unit, start, end))
+
+    for unit in doc.units:
+        if unit.section in UNCHECKED:
+            continue
+        if unit.kind == "row":
+            header = unit.table.header if unit.table else []
+            if unit.cells == header:
+                continue
+            for j, cell in enumerate(unit.cells):
+                if j >= len(header) or not re.search(_CI, header[j]):
+                    continue
+                at = _cell_offset(unit, j)
+                whole, bounds = CELL_ESTIMATE.match(cell), CELL_BOUNDS.match(cell)
+                if whole:
+                    judge(unit, whole, whole, at + whole.start("est"), at + whole.end())
+                elif bounds and j and not NO_ESTIMATE_COLUMN.search(header[j - 1]):
+                    before = ESTIMATE_CELL.match(unit.cells[j - 1])
+                    if before:
+                        judge(unit, before, bounds, _cell_offset(unit, j - 1), at + len(cell))
+            continue
+        for offset, sentence in sentences(unit):
+            taken = -1
+            for m in sorted((m for rx in ESTIMATE_CI for m in rx.finditer(sentence)), key=lambda m: m.start()):
+                if m.start() < taken or NOT_ESTIMATE.search(sentence[:m.start()]):
+                    continue
+                if m.group("unit") and "." not in m.group("est"):
+                    continue  # a whole number with a noun after it is a count or an age as often as an estimate
+                taken = m.end()
+                judge(unit, m, m, offset + m.start("est"), offset + m.end())
+    return findings
+
+
 def run(path: Path, alpha: Optional[float] = None, assume_integer: bool = False) -> NumbersReport:
     doc = parse(path)
     found_alpha, alpha_source = find_alpha(doc.text)
@@ -2376,7 +2464,8 @@ def run(path: Path, alpha: Optional[float] = None, assume_integer: bool = False)
     else:
         alpha_source = "--alpha"
     checks = {name: CheckSummary() for name in ("ledger", "grim", "grimmer", "percent-of-n", "table-total", "sem-sd",
-                                                "statcheck", "constant", "named-sample", "group-size", "parts")}
+                                                "statcheck", "constant", "named-sample", "group-size", "parts",
+                                                "interval")}
     statistics: list[StatResult] = []
     findings, ledger = check_ledger(doc, checks["ledger"])
     findings += check_grim(doc, assume_integer, checks["grim"], checks["grimmer"], checks["percent-of-n"])
@@ -2388,6 +2477,7 @@ def run(path: Path, alpha: Optional[float] = None, assume_integer: bool = False)
     listed = {f.message.split("'")[1] for f in findings if f.check == "ledger" and f.message.count("'") >= 2}
     findings += check_group_sizes(doc, checks["group-size"], listed)
     findings += check_parts(doc, checks["parts"])
+    findings += check_intervals(doc, checks["interval"])
     for more, read in (check_r_squared(doc, checks["statcheck"]), check_group_p(doc, checks["statcheck"])):
         findings += more
         lone_p = max(0, lone_p - read)
@@ -2421,7 +2511,8 @@ CHECK_TITLES = {"ledger": "The same quantity stated with different values",
                 "constant": "Design constants and where each comes from",
                 "named-sample": "A named sample given two sizes",
                 "group-size": "A group counted two ways",
-                "parts": "Parts that do not add up to their total"}
+                "parts": "Parts that do not add up to their total",
+                "interval": "An estimate against its own interval"}
 def _alpha_source(source: str) -> str:
     several = re.search(r"states several: ([^;)]+)", source)
     if several:

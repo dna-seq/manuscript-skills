@@ -20,6 +20,7 @@ batch of questions. Never call a candidate an error, fabrication or misconduct.
 | GRIMMER | `number_check.py` | an SD against its mean and n |
 | Group counted two ways | `number_check.py` | a small group in words or digits ("the seven donors", "eight selected donors") across sections |
 | Parts of a total | `number_check.py` | "Of these 33, 25 ... and 5 ..." against the total |
+| Estimate outside its interval | `number_check.py` | an estimate against the confidence or credible interval printed beside it |
 | Statcheck | `number_check.py` | a p-value against its test statistic and df, against an R² (one predictor), or against "k of n" per group |
 | Table column totals | `number_check.py` | a "Total" row, or a total stated in a sentence that cites the table, against the column's sum |
 | SEM in a table | `number_check.py` | a "mean ± SEM" column against the row's SD column divided by √n |
