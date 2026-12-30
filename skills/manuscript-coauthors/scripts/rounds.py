@@ -457,18 +457,64 @@ def show(project_dir: ProjectOption = None) -> None:
     say({"project_file": project.path.as_posix(), "rounds_folder": project.root.as_posix(), **project.block})
 
 
+def files_in(folder: Path, commit: str) -> list[str]:
+    """The files COMMIT holds in FOLDER (which may be gone from the disk), relative to the folder above it."""
+    above = folder.parent
+    if git(above, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}") is None:
+        raise Refused(f"--restore-previous {commit} names no commit of the repository that holds {above}.")
+    listed = git(above, "ls-tree", "-r", "-z", "--name-only", commit, "--", folder.name) or ""
+    names = [n for n in listed.split("\0") if n]
+    if not names:
+        raise Refused(f"The commit {commit} holds no {folder.name}/ in {above}.")
+    return names
+
+
+def restore(folder: Path, commit: str, names: list[str], left: list[str]) -> dict[str, Any]:
+    """Put NAMES of FOLDER back as COMMIT has them, through git so that modes and line ends are its own. A file edited
+    since that the new round did not take (one of LEFT, a run's output) is kept: its edit is nowhere else."""
+    above = folder.parent
+    outputs = [f"{folder.name}/{name}" for name in left]
+    kept, back = [], []
+    for name in names:
+        path = above / name
+        if path.is_file():
+            now_, then = git(above, "hash-object", "--", name), git(above, "rev-parse", f"{commit}:./{name}")
+            if now_ and then and now_.strip() == then.strip():
+                continue
+            if any(name == o or name.startswith(o + "/") for o in outputs):
+                kept.append(name)
+                continue
+        back.append(name)
+    if back:
+        done = subprocess.run(["git", "restore", f"--source={commit}", "--worktree", "--pathspec-from-file=-",
+                               "--pathspec-file-nul"], cwd=above, input="\0".join(f":(literal){n}" for n in back),
+                              capture_output=True, text=True, encoding="utf-8", check=False)
+        if done.returncode:
+            raise Refused(f"git could not restore {folder.name}/ from {commit}: {done.stderr.strip()}")
+    return {"restored": back, "kept_as_it_is": kept}
+
+
 @app.command("open")
 def open_round(name: str, source: Annotated[str | None, typer.Option("--from", help="The round to copy (default: the latest before it)")] = None,
+               restore_previous: Annotated[str | None, typer.Option(
+                   "--restore-previous", metavar="COMMIT", help="Put the previous round's folder back as COMMIT has it "
+                   "(the commit the co-authors got), also after its files were moved to the new round with git mv")] = None,
                project_dir: ProjectOption = None) -> None:
-    """Make the next round's folder: a copy of the released round without its run outputs and comments."""
+    """Make the next round's folder: a copy of the released round without its run outputs and comments. With
+    --restore-previous, for a project that moves its files on (git mv v0.6 v0.7), the moved folder is taken as it is
+    and the old one is put back from the commit."""
     project = Project(project_dir)
     source = source or project.previous(name)
     if source is None:
         raise Refused(f"No round before {name} to copy; give --from.")
     old, new = project.folder(source), project.folder(name)
-    if not old.is_dir():
-        raise Refused(f"{old} does not exist.")
-    if new.exists():
+    sent = files_in(old, restore_previous) if restore_previous else []
+    moved = bool(restore_previous) and new.is_dir() and not old.exists()  # its files went on with git mv
+    if not moved and not old.is_dir():
+        raise Refused(f"{old} does not exist." + ("" if restore_previous else
+                      " Were its files moved to the new round (git mv)? Then name the commit that holds them: "
+                      "--restore-previous COMMIT." if new.is_dir() else ""))
+    if new.exists() and not moved:
         raise Refused(f"{new} exists already; nothing was copied.", 1)
     left: list[str] = []
 
@@ -477,10 +523,19 @@ def open_round(name: str, source: Annotated[str | None, typer.Option("--from", h
         left.extend(Path(folder, n).relative_to(old).as_posix() for n in skip)
         return skip
 
-    shutil.copytree(old, new, ignore=ignore)
+    if not moved:
+        shutil.copytree(old, new, ignore=ignore)
     p = projects()
-    base = git(old, "rev-parse", "--short", "HEAD")
-    project.rounds()[name] = {"base": base} if base else {}
+    restored: dict[str, Any] = {}
+    if restore_previous:
+        restored = restore(old, restore_previous, sent, left)
+        if moved:  # the old round's run outputs came along: said, never deleted
+            restored["moved_along"] = sorted(n.name for n in new.iterdir()
+                                             if any(fnmatch.fnmatch(n.name, pattern) for pattern in LEFT_BEHIND))
+        base = git(project.root, "rev-parse", "--short", f"{restore_previous}^{{commit}}")
+    else:
+        base = git(old, "rev-parse", "--short", "HEAD")
+    project.rounds()[name] = (project.rounds().get(name) or {} if moved else {}) | ({"base": base} if base else {})
     target = new / p.CONFIG if (new / p.CONFIG).exists() else project.path
     if target == project.path:  # one project file above the rounds: its manuscripts move to the new round
         prefix = project.pattern.format(round=source) + "/"
@@ -508,7 +563,7 @@ def open_round(name: str, source: Annotated[str | None, typer.Option("--from", h
             marks.append({"file": copied.as_posix(), "copied_marks": count, "previous": (old / copied.name).as_posix()})
     say({"opened": new.as_posix(), "from": old.as_posix(), "base": base, "left_behind": left,
          "project_file": target.as_posix(), "mentions_of_the_old_round": labels[:20], "todo_marks": marks,
-         "changelog": (new / f"changes-from-{project.pattern.format(round=source)}.md").as_posix(), **carry})
+         "changelog": (new / f"changes-from-{project.pattern.format(round=source)}.md").as_posix(), **restored, **carry})
 
 
 @app.command()

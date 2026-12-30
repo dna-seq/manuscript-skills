@@ -4,7 +4,7 @@
 # dependencies = ["typer>=0.12"]
 # ///
 """Run one simulated referee, reader, critic or skeptic on another AI model, through a command-line agent the
-authors already use (Claude Code, Codex CLI, Gemini CLI) and its own sign-in, not an API key: provider key
+authors already use (Claude Code, Codex CLI, Gemini CLI, Antigravity's agy) and its own sign-in, not an API key: provider key
 variables (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, GOOGLE_API_KEY and the like) are removed from the
 environment each CLI is started with, and seat-run.json names the ones removed, never their values.
 
@@ -17,7 +17,10 @@ environment each CLI is started with, and seat-run.json names the ones removed, 
 Claude Code gets the file tools and no shell, Codex its workspace-write sandbox without network, Gemini its
 auto_edit mode. Reads are limited by the CLI only for Claude Code, which refuses a file outside the copy; Codex
 and Gemini limit writes, not reads, so for them the brief's instruction to read nothing else is the only read
-boundary. seat-run.json records which (read_isolation: enforced or instruction-only). When it ends, the files it created are copied back into WS, and so is a file
+boundary. Antigravity by itself limits neither, so its session is given deny rules for every folder that stood beside
+the copy when it started, and for the shell; its web search cannot be switched off, so the prompt forbids it and
+seat-run.json counts any (`web_searches`). seat-run.json records which (read_isolation: enforced, deny-rules or
+instruction-only). When it ends, the files it created are copied back into WS, and so is a file
 it was given and must fill (--expect, a worksheet); any other file it was given and changed is reported, left as it
 was, and the seat's version kept in WS/seat-changed/. Its last message is saved as WS/seat-answer.md, and
 WS/seat-run.json (written as status `running`, with models.py's pid and machine, when the session starts) records the CLI and its version, the model, the exact command, the exit status, the
@@ -153,8 +156,14 @@ CLIS = {
                      "user's AGENTS.md in CODEX_HOME either, unless --shared-state)")),
     "gemini": Cli("gemini", "Gemini CLI", "Google", ("GEMINI_CLI",), (), "a Gemini model id, e.g. gemini-2.5-pro",
                   instructions="partly: no project folder above the copy, but the user's own GEMINI.md still loads"),
+    "agy": Cli("agy", "Antigravity CLI", "Google", ("ANTIGRAVITY_CONVERSATION_ID",),
+               ("low", "medium", "high", "xhigh", "max"),
+               "a model id that `agy models` lists, e.g. gemini-4-carbon-high (a claude-* model there is Anthropic's)",
+               "deny-rules", "partly: no project folder above the copy, but the user's own Antigravity settings and "
+               "plugins still load, and Antigravity keeps the session in its own history"),
 }
 READS = {"enforced": "reads limited to the copy by the CLI",
+         "deny-rules": "reads and writes refused by deny rules in every folder that stood beside the copy at the start",
          "instruction-only": "writes limited to the copy by the CLI; reads only by the brief's instruction"}
 
 
@@ -177,12 +186,17 @@ def still_running(record: dict) -> bool:
 
 
 def host() -> str | None:
-    """The CLI this command runs inside. Codex and Gemini are checked first: a session started from Claude Code
-    inherits CLAUDECODE, so the innermost host is the one whose own variable is set."""
-    for key in ("codex", "gemini", "claude"):
+    """The CLI this command runs inside. Claude Code is checked last: a session started from it inherits CLAUDECODE,
+    so the innermost host is the one whose own variable is set."""
+    for key in ("codex", "gemini", "agy", "claude"):
         if any(os.environ.get(var) for var in CLIS[key].host_env):
             return key
     return None
+
+
+def family_of(key: str, model: str | None) -> str:
+    """The family of the model a seat ran on: Antigravity also serves Anthropic's models."""
+    return "Anthropic" if key == "agy" and (model or "").lower().startswith("claude") else CLIS[key].family
 
 
 def version(binary: str) -> str:
@@ -467,10 +481,78 @@ def gemini_read(stdout: str, stderr: str, last: Path) -> Outcome:
     return out
 
 
+AGY_NOTE = """
+Use your file tools only: shell commands are refused here, and do not search or open the web, since this work must rest
+on the files you were given.
+"""
+
+
+def agy_argv(model: str | None, effort: str | None, last: Path) -> list[str]:
+    # accept-edits approves its file edits; the prompt comes on stdin. Its settings file (deny rules) is written by
+    # `session`, which knows the copy.
+    return (["agy", "--mode", "accept-edits", "--output-format", "stream-json", "--disable-slash-commands",
+             "--settings", str(last.parent / "settings.json")]
+            + (["--model", model] if model else []) + (["--effort", effort] if effort else []))
+
+
+def beside(copy: Path) -> list[Path]:
+    """Every folder and file that is not on the way to COPY, each named as high up as can be: together all of the disk
+    outside it, as it stands now."""
+    way = {copy, *copy.parents, copy.resolve(), *copy.resolve().parents}
+    out = []
+    for folder in way - {copy, copy.resolve()}:
+        try:
+            out += [entry for entry in folder.iterdir() if entry not in way]
+        except OSError:  # not readable by the user, so not by the seat either
+            continue
+    return sorted(out)
+
+
+def agy_settings(copy: Path) -> dict[str, Any]:
+    """One session's deny rules: agy reads and writes anywhere otherwise. A denied folder covers what is under it, and a
+    denial wins over an allowance. A command refused by a rule lets the session go on; one refused because nobody can
+    approve it ends the session without an answer."""
+    return {"permissions": {"deny": ["command(*)", "mcp(*)", "read_url(*)",
+                                     *(f"{tool}({path})" for path in beside(copy) for tool in ("read_file", "write_file"))]}}
+
+
+def agy_read(stdout: str, stderr: str, last: Path) -> Outcome:
+    events = events_of(stdout)
+    start = next((e["init"] for e in events if isinstance(e.get("init"), dict)), {})
+    # its stream wraps the result in an event; an error before the session starts comes bare
+    data = next((e.get("result") or e for e in reversed(events) if isinstance(e.get("result"), dict) or "status" in e), None)
+    if data is None:
+        return Outcome(error="Antigravity ended before it gave an answer: " + (stderr.strip() or stdout.strip())[:300])
+    out = Outcome(session=str(data.get("conversation_id") or ""), usage=data.get("usage") or {},
+                  models=[str(start["model"])] if start.get("model") else [])
+    answer = str(data.get("response") or "").strip()
+    if data.get("status") != "SUCCESS" or data.get("error"):
+        out.error = str(data.get("error") or f"Antigravity ended with status {data.get('status')}.").splitlines()[0]
+    elif not answer and (denied := [str(d.get("action")) for d in data.get("denied_actions") or [] if isinstance(d, dict)]):
+        out.error = f"Antigravity ended without an answer because a tool was refused ({', '.join(denied)})."
+    out.answer = "" if out.error else answer
+    return out
+
+
+def web_searches(stdout: str) -> int:
+    """How often an Antigravity seat searched the web, from its events."""
+    steps = [e["step_update"] for e in events_of(stdout) if isinstance(e.get("step_update"), dict)]
+    return sum(s.get("tool_name") == "search_web" and s.get("state") == "DONE" for s in steps)
+
+
+def limit_text(key: str, stdout: str) -> str:
+    """What of a CLI's output may say that the account's limit was reached: never the model's own words where its events
+    tell the two apart."""
+    if key == "agy":
+        return agy_read(stdout, "", Path()).error
+    return service_lines(stdout) if key == "claude" else stdout
+
+
 ADAPTERS: dict[str, tuple[Callable[[str | None, str | None, Path], list[str]], Callable[[str, str, Path], Outcome]]] = {
     "claude": (claude_argv, claude_read),
     "codex": (codex_argv, codex_read),
     "gemini": (gemini_argv, gemini_read),
+    "agy": (agy_argv, agy_read),
 }
 
 
@@ -480,6 +562,8 @@ def environment(key: str, state_dir: Path | None = None) -> dict[str, str]:
     env = {name: value for name, value in os.environ.items() if name.upper() not in CREDENTIALS}
     if key == "claude":
         env.pop("CLAUDECODE", None)  # Claude Code refuses to start inside a variable it set for its own session
+    if key == "agy":
+        env.pop("ANTIGRAVITY_CONVERSATION_ID", None)  # the outer session's, when run from inside Antigravity
     if key == "codex" and state_dir is not None:
         env["CODEX_HOME"] = str(state_dir)
         env["TMPDIR"] = str(state_dir / "tmp")  # its sockets and scratch files in a private folder, mode 0700
@@ -760,6 +844,8 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
     effort = effort or (codex_effort() if key == "codex" else None)
     argv = build(model or configured, effort, last)
     argv[0] = shutil.which(argv[0]) or argv[0]
+    if key == "agy":
+        (last.parent / "settings.json").write_text(json.dumps(agy_settings(copy)), encoding="utf-8")
     state = private_codex_home(state_dir) if key == "codex" and state_dir is not None else None
     started = time.monotonic()
     record: dict[str, Any] = {"command": argv, "started_at": now()}
@@ -809,7 +895,7 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
             error = f"{cause} ({error})"
         if tail and not (outcome.error and outcome.error in stderr_text):
             error += " Its error output ended: " + " | ".join(tail[-3:])
-        if limit := usage_limit(outcome.error, stderr_text, service_lines(stdout_text) if key == "claude" else stdout_text):
+        if limit := usage_limit(outcome.error, stderr_text, limit_text(key, stdout_text)):
             status, error = "limited", f"{limit_advice(limit)} The CLI said: {limit['line']}"
             record["limit"] = limit
     if status != "answered" and tail:
@@ -902,7 +988,7 @@ def detect(as_json: Annotated[bool, typer.Option("--json")] = False) -> None:
                      "escalated permissions (Codex asks you to approve), or the other CLI cannot reach its model.")
     result = {"host": current, "host_family": CLIS[current].family if current else None, "clis": clis, "notes": notes}
     lines = [f"Host: {CLIS[current].name} ({CLIS[current].family})" if current else
-             "Host: not recognised (no Claude Code, Codex or Gemini CLI session variable set)"]
+             "Host: not recognised (no Claude Code, Codex, Gemini CLI or Antigravity session variable set)"]
     for e in clis:
         if not e["installed"]:
             lines.append(f"- {e['cli']}: not installed")
@@ -1019,6 +1105,8 @@ def run(cli: str,
         prompt = text
         for given_path, copy_path in named.items():
             prompt = prompt.replace(given_path, copy_path)
+        if cli == "agy":
+            prompt = prompt.rstrip("\n") + "\n" + AGY_NOTE
         (workspace / "seat-run.prompt.md").write_text(prompt, encoding="utf-8")
         # Written before the session starts, so a seat that is still running, or whose models.py was killed, is seen
         # (runs.py times, a second run in the same workspace); the end replaces it with the whole record.
@@ -1098,7 +1186,7 @@ def run(cli: str,
                    "error": (f"The session answered but wrote none of what it must ({', '.join(missing)})."
                              + (f" {cause}" if cause else "")
                              + (" Its error output ended: " + " | ".join(tail[-3:]) if tail and not cause else ""))}
-        if limit := usage_limit(answer, stderr_text, service_lines(stdout_text) if cli == "claude" else stdout_text):
+        if limit := usage_limit("" if cli == "agy" else answer, stderr_text, limit_text(cli, stdout_text)):
             result |= {"status": "limited", "limit": limit,
                        "error": f"{limit_advice(limit)} The CLI said: {limit['line']}"}
         if tail:
@@ -1107,6 +1195,10 @@ def run(cli: str,
                               if (workspace / "seat-run.stdout.txt").is_file() else "")
     if commands is not None:
         result["commands"] = commands
+    searched = web_searches((workspace / "seat-run.stdout.txt").read_text(encoding="utf-8", errors="replace")) \
+        if cli == "agy" and (workspace / "seat-run.stdout.txt").is_file() else 0
+    if searched:
+        result["web_searches"] = searched
     # An empty stream leaves no file: runs.py add registers no empty evidence, and the record says the stream was empty.
     streams = {}
     for key in ("stdout", "stderr"):
@@ -1114,9 +1206,10 @@ def run(cli: str,
         if stream.is_file() and stream.stat().st_size == 0:
             stream.unlink()
         streams[key] = stream.name if stream.is_file() else None
-    record = {"cli": cli, "name": info.name, "family": info.family, "version": version(cli), "host": host()} | result | {
+    record = {"cli": cli, "name": info.name, "family": family_of(cli, model), "version": version(cli), "host": host()} | result | {
         "read_isolation": info.read_isolation, "write_isolation": ("by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)"
-                            if cli == "codex" and inside_codex() else "enforced"),
+                            if cli == "codex" and inside_codex() else
+                            "by deny rules over every folder that stood beside the copy at the start" if cli == "agy" else "enforced"),
         "standing_instructions": info.instructions,
         "workspace": str(workspace), "brief": str(brief.resolve()),
         "workspace_path_in_brief_replaced": sum(text.count(given_path) for given_path in named),
@@ -1146,6 +1239,9 @@ def run(cli: str,
         lines.append(f"Shell commands: {commands['run']} run, {len(failed)} failed"
                      + (": " + "; ".join(f"{f['command'][:80]} (exit {f['exit_code']})" for f in failed[:3])
                         + (f"; {len(failed) - 3} more in the record" if len(failed) > 3 else "") if failed else ""))
+    if searched:
+        lines.append(f"It searched the web {'once' if searched == 1 else f'{searched} times'}, although its prompt forbade "
+                     "it: its findings may rest on more than the files it was given, and its queries left this machine.")
     if record.get("check"):
         verdict = record["check"]
         lines.append("Check: " + ("passed" if verdict["passed"] and "fix" not in verdict else

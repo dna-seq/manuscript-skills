@@ -386,6 +386,7 @@ co-authors, so each knows which wording nobody has put their name to yet.
 ```bash
 uv run --script scripts/rounds.py adopt docs/manuscript --manuscript v0.6/paper.md  # rounds kept by hand: take them in
 uv run --script scripts/rounds.py open 0.7                 # copy v0.6/ to v0.7/, without its runs, build and comments
+uv run --script scripts/rounds.py open 0.7 --restore-previous COMMIT  # after git mv v0.6 v0.7: put v0.6/ back as sent
 uv run --script scripts/rounds.py sync 0.6 --into 0.7      # what was changed in the v0.6 Docs: carry it first (step 3)
 uv run --script scripts/rounds.py push 0.7                 # what would be built and uploaded
 uv run --script scripts/rounds.py push 0.7 --go            # build the Docs and upload the release
@@ -404,6 +405,11 @@ uv run --script scripts/rounds.py circulated 0.7           # the round went to t
   (`STEM.todo.json`) go with it, listed under `todo_marks` with how many were copied; marks the authors save
   in the old round's dashboard afterwards stay in the old folder, and the new round's first run merges them
   (manuscript-improve's to-do stage, `todo.py merge`).
+- `open --restore-previous COMMIT` is for a project that moves its files on with `git mv v0.6 v0.7`: it takes the moved
+  folder as the new round and puts the old one back as COMMIT has it (the commit the co-authors got), which becomes the
+  new round's base. The old round's run outputs that came along are listed (`moved_along`), never deleted. Before the
+  move it works as well: the copy is made first, then the old folder is put back, except a run output edited since
+  (`kept_as_it_is`).
 - Where the project uploads by rclone and this host has no rclone or no such remote, `push` says so
   (`route_problem`) and `--go` refuses; `--via connector` builds the release and lists each file with the title to
   upload it as through the Drive connector, and the `record --doc TITLE=LINK` line for the links it gets back.

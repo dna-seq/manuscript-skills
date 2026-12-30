@@ -415,11 +415,21 @@ def fill_brief(seat: str, prefix: str, remit: str, modules: bool, workspace: Pat
     return text + f"\nThe files in your workspace: {listing}.\n"
 
 
+def base_seat(seat: str) -> str:
+    """The seat a journal's own panel seat stands for: skeptic for skeptic:nar; a custom seat is its own."""
+    name, _, journal = seat.partition(":")
+    return seat if name == "custom" or not re.fullmatch(r"[\w-]+", journal) else name
+
+
 def remit_for(seat: str, seats: list[str], given: dict[str, str], also: dict[str, list[str]]) -> str:
     remits = seat_remits()
+    full, seat = seat, base_seat(seat)
+    given = {seat: given[full]} if full in given else {}
+    also = {seat: also.get(full, [])}
+    seats = [base_seat(s) for s in seats]
     if seat not in remits and seat not in given:
-        raise Refused(f"The seat {seat} has no remit of its own in references/seats.md; give one with "
-                      f"--remit {seat}=TEXT (or {seat}=@FILE).")
+        raise Refused(f"The seat {full} has no remit of its own in references/seats.md; give one with "
+                      f"--remit {full}=TEXT (or {full}=@FILE).")
     extra = list(also.get(seat, []))
     main = next((s for s in seats if s not in {"skeptic", "champion", "practitioner"}), None)
     if seat == main and "reproducibility" not in seats and seat != "reproducibility":
@@ -603,7 +613,8 @@ def seats(
         extra: dict[str, list[str]] = {}
         for k, v in pairs(also, "--also").items():
             extra.setdefault(k, []).extend(s.strip() for s in v.split(",") if s.strip())
-        prefixes = {**seat_prefixes(), **pairs(prefix, "--prefix")}
+        own = seat_prefixes()
+        prefixes = {**own, **{s: own[base_seat(s)] for s in panel if base_seat(s) in own}, **pairs(prefix, "--prefix")}
         reading = {k: Path(v) for k, v in pairs(literature, "--literature").items()}
         if missing := [str(v) for v in reading.values() if not v.is_file()]:
             raise Refused(f"--literature names no file: {', '.join(missing)}")
@@ -613,7 +624,8 @@ def seats(
         for s in panel:
             if s not in prefixes:
                 raise Refused(f"No prefix for the seat {s}: a custom seat is custom:NAME with --prefix {s}=XY, and the "
-                              f"seats are {', '.join(sorted(seat_prefixes()))}.")
+                              f"seats are {', '.join(sorted(own))}, each also for one journal's own panel "
+                              "(skeptic:nar).")
         journals = [(k.strip(), (v.strip() or None) if sep else None)
                     for k, sep, v in (j.partition("=") for j in journal)]
         remits = {s: remit_for(s, panel, given, extra) for s in panel}
@@ -1071,7 +1083,7 @@ def merge(
     """The seats' findings.json files as one, WORK/findings.merged.json: each finding and strength with its `seat`,
     each seat's `report` in `reports`. A retry's attempt suffix comes off (the folder skeptic.2 is the seat skeptic);
     a model suffix stays, as manuscript-other-models asks: skeptic@codex's records name the seat skeptic@codex, and
-    its ids take the CLI's letter (C Claude Code, X Codex, G Gemini; another CLI its first letter), SK-1 becoming
+    its ids take the CLI's letter (C Claude Code, X Codex, G Gemini, A Antigravity; another CLI its first letter), SK-1 becoming
     SKX-1. An id an earlier seat in the list already used takes its prefix's next free number. Either way the record
     keeps `original_id` and `from_workspace`, and that seat's own references to it are rewritten. One without its
     seat's prefix is listed, to renumber."""
@@ -1082,6 +1094,9 @@ def merge(
     merged: dict = {"findings": [], "strengths": [], "reports": []}
     summary, unprefixed, missing, renumbered = {}, [], [], []
     taken: set[str] = set()
+    # A folder's name has no colon (skeptic-nar): the build's record says which seat it is (skeptic:nar).
+    built = {Path(b["workspace"]).name: str(b["seat"]) for b in
+             (json.loads((work / BUILDS).read_text(encoding="utf-8")) if (work / BUILDS).is_file() else []) if b.get("seat")}
     for name in seats:
         path = work / "seats" / name / "findings.json"
         if not path.is_file():
@@ -1094,6 +1109,7 @@ def merge(
             return
         data = {"findings": data} if isinstance(data, list) else data
         seat, model = seat_and_model(name)
+        seat = built.get(name, seat)
         moved = model_ids(data, model, name) if model else {}
         renamed = free_ids(data, taken, name)
         moved = {old: renamed.get(new, new) for old, new in moved.items()} | {
@@ -1121,7 +1137,7 @@ def merge(
                            "renumbered": renumbered}, indent=2, ensure_ascii=False))
 
 
-CLI_LETTER = {"claude": "C", "codex": "X", "gemini": "G"}
+CLI_LETTER = {"claude": "C", "codex": "X", "gemini": "G", "agy": "A"}
 ATTEMPT = re.compile(r"(?:\.\d+)+$")
 
 

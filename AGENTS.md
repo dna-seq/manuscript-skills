@@ -750,6 +750,16 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   refuses a manuscript with revision marks that has no clean copy, naming the command. `guard.py` reports a `reviewed`
   entry that matches nothing (it crashed). A round takes `folder` (`rounds.py record --folder`), and `--doc` sets the
   release day; the Journals tab also reads letters in `letters/`. Tests: `tests/test_rm21.py`.
+- **Rounds moved with git mv, a seat per journal, Antigravity (0.105.0, RM21).** `rounds.py open NAME --restore-previous
+  COMMIT` takes a round whose files went on with `git mv` as the new one and puts the old folder back as COMMIT has it
+  (`files_in`, `restore`, through git; a run output edited since is kept), which becomes the base. A seat may name its
+  journal, `skeptic:nar` (`base_seat`): its own remit, prefix and default additions; `merge` reads which seat a folder is
+  from `builds.json`; the dashboard says "Skeptic for Nucleic Acids Research". `models.py` runs Antigravity's `agy`:
+  it reads and writes anywhere by itself, so `agy_settings` denies the shell and every folder beside the copy (`beside`;
+  a denied folder covers what is under it, a denial wins over an allowance; `read_isolation: deny-rules`). A command
+  refused by a rule lets its session go on, one refused for want of an approval ends it without an answer. Its web
+  search cannot be denied: `AGY_NOTE` forbids it and `web_searches` counts it. Tried with real seats on an invented
+  text (agy 1.6.5). Tests: `tests/test_rm21_left.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

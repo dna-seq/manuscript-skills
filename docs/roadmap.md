@@ -44,17 +44,3 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   paper states it as a limitation.
 
 The ETA is an estimate, to be moved when the first of the new runs gives a rate.
-
-## RM21 — what is left of a 25-hour improve run's defects
-
-**State:** unattended
-**Owner:** lead
-
-From just-dna-lite/writer's retrospective of 2026-12-29 (message 656502388). Nine of its twelve items are in 0.104.0. Left:
-
-1. `rounds.py open` does not cover a project that moves its files to the new round with `git mv` and then restores the old
-   folder: `--restore-previous COMMIT`.
-2. With a panel per journal, a seat's name takes the journal only as `custom:NAME`; `skeptic:nar` would keep the seat's own
-   remit and prefix. It touches the seat names in `workspaces.py`, `check_findings.py` and the dashboard.
-3. Antigravity's `agy` (Google) as a fourth CLI of `models.py`: it has `--mode accept-edits` and `--output-format
-   stream-json`; headless it denies shell commands, so the brief must ask for file tools only. Needs a real seat to test.
