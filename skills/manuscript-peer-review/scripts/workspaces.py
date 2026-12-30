@@ -922,14 +922,47 @@ def defender(
                            "warnings": prepared.warnings + warnings}, indent=2, ensure_ascii=False))
 
 
+def complete_answers(folder: Path, asked: set[str]) -> list[dict[str, Any]]:
+    """Each complete answer a stopped defender left in FOLDER, to a concern it was asked, once: from its defence.json
+    or the copy a stalled session left, read object by object, since a file cut off in the middle does not parse."""
+    outcomes = check_findings().DEFENCE_OUTCOMES
+    best: dict[str, dict[str, Any]] = {}
+    for path in (folder / "defence.json", folder / "seat-partial" / "defence.json"):
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        found: dict[str, dict[str, Any]] = {}
+        at = text.find("[")
+        while (at := text.find("{", at + 1)) >= 0:
+            try:
+                answer, end = json.JSONDecoder().raw_decode(text, at)
+            except ValueError:
+                continue
+            at = end - 1
+            if str(answer.get("id")) in asked and answer.get("outcome") in outcomes:
+                found[str(answer["id"])] = answer
+        best = max(best, found, key=len)
+    return list(best.values())
+
+
+def kept_answers(work: Path, attempt: str) -> list[dict[str, Any]]:
+    """The answers `again --keep-answers` carried into this attempt of the defender from the ones before it."""
+    path = work / f"defence-kept{attempt}.json"
+    return json.loads(path.read_text(encoding="utf-8"))["answers"] if path.is_file() else []
+
+
 @app.command()
 def again(
     work: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="This skill's folder in the run")],
     name: Annotated[str, typer.Argument(help="The workspace to build again: a seat's folder under WORK/seats "
                                              "(skeptic, skeptic@codex, skeptic.2) or defender, defender.2")],
+    keep_answers: Annotated[bool, typer.Option("--keep-answers", help="The defender only: keep each complete answer "
+                                               "the stopped attempt wrote (a cut-off file too) and give the new one "
+                                               "the concerns still open")] = False,
 ) -> None:
     """One seat's or the defender's workspace again, as SEAT.N, after a run that stopped (a usage limit): the files
-    the first build gave it, none the seat wrote, and its brief with the new folder; the defender's id map too."""
+    the first build gave it, none the seat wrote, and its brief with the new folder; the defender's id map too, and
+    with --keep-answers only the concerns it had not answered."""
     try:
         source = work / name if name.startswith("defender") else work / "seats" / name
         if not source.is_dir():
@@ -955,6 +988,20 @@ def again(
         if missing:
             raise Refused(f"{rel} lacks files its build gave it: {', '.join(missing)}; build it with the first command.")
         base = re.sub(r"\.\d+$", "", source.name)
+        kept: list[dict[str, Any]] = []
+        asked: dict[str, Any] = {}
+        if keep_answers:
+            if base != "defender":
+                raise Refused("--keep-answers is for the defender: a referee's reading starts again whole.")
+            asked = json.loads((source / "findings-to-answer.json").read_text(encoding="utf-8"))
+            written = complete_answers(source, {str(f["id"]) for f in asked["findings"]})
+            if not written:
+                raise Refused(f"{rel} holds no complete answer to keep; build it again without --keep-answers.")
+            asked["findings"] = [f for f in asked["findings"] if str(f["id"]) not in {str(a["id"]) for a in written}]
+            if not asked["findings"]:
+                raise Refused(f"{rel} answers every concern it was given: adjudicate it as it is.")
+            earlier = kept_answers(work, source.name.removeprefix("defender"))
+            kept = earlier + written
         target = next_free(source.with_name(base))
         target.mkdir(parents=True)
         for f in given:
@@ -985,6 +1032,12 @@ def again(
             shutil.copyfile(ids_old, ids_new)
             extra["ids"] = ids_new.name
             out["ids"] = str(ids_new.resolve())
+        if kept:
+            (target / "findings-to-answer.json").write_text(json.dumps(asked, indent=2, ensure_ascii=False) + "\n",
+                                                            encoding="utf-8")
+            (work / f"defence-kept{target.name.removeprefix('defender')}.json").write_text(
+                json.dumps({"answers": kept}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            out |= {"answers_kept": len(kept), "findings_to_answer": len(asked["findings"])}
         record_build(work, target, new_brief, files, **extra)
     except Refused as exc:
         refuse(str(exc))
@@ -1676,6 +1729,7 @@ def adjudicate(
         refuse(str(exc))
         return
     answers = answers.get("answers", []) if isinstance(answers, dict) else answers
+    answers = kept_answers(work, attempt) + answers
     result, left = adjudicated(merged, idmap.get("map") or {}, idmap.get("dropped_before_defence") or {}, answers, given,
                                 items, (paper.read_text(encoding="utf-8") if paper else run_paper(work)) if items else "")
     if reference is not None:

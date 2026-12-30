@@ -864,20 +864,24 @@ LETTER = re.compile(r"^(?P<kind>cover-letter|presubmission-inquiry)\.(?P<venue>[
 
 
 def letters(run: Path) -> list[dict]:
-    """The letters manuscript-journal-adapt's letter.py wrote beside its report: each venue's cover letter or
-    presubmission inquiry with its text, gaps and problems; one that does not parse is left out."""
-    folder = run / "manuscript-journal-adapt"
-    out = []
-    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+    """The letters manuscript-journal-adapt's letter.py wrote beside its report, or in its letters/ folder: each venue's
+    cover letter or presubmission inquiry with its text, gaps and problems; one that does not parse is left out, and
+    of two of one name the one beside the report is read."""
+    stage = run / "manuscript-journal-adapt"
+    out: list[dict] = []
+    seen: set[str] = set()
+    for path in [*sorted(stage.glob("*.json")), *sorted((stage / "letters").rglob("*.json"))]:
         m = LETTER.match(path.name)
-        if not m or m["venue"].endswith(".claims"):
+        if not m or m["venue"].endswith(".claims") or path.name in seen:
             continue
+        folder = path.parent
         try:
             doc = json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError):
             continue
         if not isinstance(doc, dict) or not doc.get("venue"):
             continue
+        seen.add(path.name)
         letter = folder / str(doc.get("letter") or f"{path.stem}.md")
         claims = folder / f"{path.stem}.claims.md"
         out.append({"kind": "inquiry" if doc.get("kind") == "inquiry" else "cover", "venue": str(doc["venue"]),

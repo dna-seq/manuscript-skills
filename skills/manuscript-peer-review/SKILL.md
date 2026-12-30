@@ -211,7 +211,7 @@ the whole paper).
   background where the host reports each one's completion (a coordinator running other stages meanwhile). Never merge, adjudicate or end the workflow while a seat is still running. Retry a seat that fails to start (for example at a concurrency
   limit). A seat that ends `limited` (exit 4) stopped on the account's usage or rate limit,
   not on anything in its brief: wait until the reset time `models.py` prints, then run that seat again in a
-  fresh workspace (`SEAT.2`, from the `workspaces.py again` command `models.py` prints); never read it as the seat's failure, and never retry before the reset. Before merging, check that each seat's `findings.json` exists, parses and ends with its
+  fresh workspace (`SEAT.2`, from the `workspaces.py again` command `models.py` prints); never read it as the seat's failure, and never retry before the reset. One that ends `stalled`, `timeout` or `failed` goes the same way, with the same command. A defender that stopped part of the way is built again with `--keep-answers`: its complete answers are kept, the new attempt gets the concerns still open, and `adjudicate` reads both. Before merging, check that each seat's `findings.json` exists, parses and ends with its
   `report`; ask a seat that left the report out again (below), and never write one for it.
 - **Other models, when chosen, start now.** When the authors asked for more than one model, or the
   project saves `other_models`, start every seat on each chosen model as well, in the same message as

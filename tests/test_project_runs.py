@@ -197,6 +197,7 @@ def test_unique_runs_snapshots_reports_and_detectable_tampering(manuscript: Path
     write_findings(run)
     assert finish(run).exit_code == 0
     assert runner.invoke(runs.app, ['validate', str(run), '--final']).exit_code == 0
+    (run / 'manuscript-prose-edit/report.md').chmod(0o644)  # a registered file is read-only
     (run / 'manuscript-prose-edit/report.md').write_text('Silently replaced')
     result = runner.invoke(runs.app, ['validate', str(run), '--final'])
     assert result.exit_code == 1 and 'changed evidence' in result.output
@@ -719,6 +720,7 @@ def test_a_registered_file_written_on_afterwards_is_said_at_the_stages_next_comm
     notes.write_text("First notes.\n", encoding="utf-8")
     assert add(run, notes, 'other').exit_code == 0
     registered = run / 'manuscript-prose-edit' / 'finish-notes.md'
+    registered.chmod(0o644)  # a registered file is read-only
     registered.write_text("First notes.\nAppended later.\n", encoding="utf-8")
     other = manuscript.parent / "other.md"
     other.write_text("x\n", encoding="utf-8")

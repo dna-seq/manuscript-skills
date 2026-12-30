@@ -70,6 +70,7 @@ import shlex
 import shutil
 import signal
 import socket
+import stat
 import subprocess
 import sys
 import tempfile
@@ -86,6 +87,7 @@ import typer
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 
 RECORD, ANSWER = "seat-run.json", "seat-answer.md"
+PARTIAL = "seat-partial"  # what a session that stalled had written, kept before the second start
 CHANGED = "seat-changed"  # a file the seat was given and changed, kept here (the workspace keeps its own)
 
 
@@ -307,22 +309,79 @@ def claude_argv(model: str | None, effort: str | None, last: Path) -> list[str]:
     # in print mode. No MCP servers, skills or saved session.
     # No user settings: the authors' CLAUDE.md, hooks and plugins stay out of a seat (their sign-in does not live
     # there). Name the model: the user's default lives in those settings.
-    argv = ["claude", "-p", "--output-format", "json", "--tools", "Read,Glob,Grep,Write,Edit",
+    # Events, not one JSON object at the end: a session waiting on the account's limit prints nothing in the second
+    # form, and looks the same as one that hangs.
+    argv = ["claude", "-p", "--output-format", "stream-json", "--verbose", "--tools", "Read,Glob,Grep,Write,Edit",
             "--permission-mode", "acceptEdits", "--strict-mcp-config", "--disable-slash-commands",
             "--no-session-persistence", "--setting-sources", "project,local"]
     return argv + (["--model", model] if model else []) + (["--effort", effort] if effort else [])
 
 
-def claude_read(stdout: str, stderr: str, last: Path) -> Outcome:
-    data: Any = None
-    for text in (stdout.strip(), (stdout.strip().splitlines() or [""])[-1]):
+def events_of(stdout: str) -> list[dict[str, Any]]:
+    """The JSON events of a CLI's output, one a line; other lines are left out."""
+    out = []
+    for line in stdout.splitlines():
         try:
-            data = json.loads(text)
-            break
-        except json.JSONDecodeError:
+            event = json.loads(line)
+        except ValueError:
             continue
-    if not isinstance(data, dict):
-        return Outcome(error="Claude Code did not return JSON: " + stdout.strip()[:300])
+        if isinstance(event, dict):
+            out.append(event)
+    return out
+
+
+def service_lines(stdout: str) -> str:
+    """A Claude Code stream without what the model wrote and read: only the service's and the client's own words, so a
+    paper that mentions "HTTP 429" is not read as a usage limit."""
+    kept = []
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            event = None
+        if isinstance(event, dict) and (
+                event.get("type") in ("user", "stream_event") or (event.get("type") == "assistant" and not event.get("error"))
+                or (event.get("type") == "result" and not event.get("is_error"))):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+def held_by_limit(stdout: str) -> dict[str, Any] | None:
+    """The usage or rate limit a session was waiting on when its events ended, as `usage_limit` gives it: a refused
+    `rate_limit_event`, a retry after a 429, or an error event in the limit's words, with no answer of the model
+    after it. None when it was not waiting on one."""
+    held: dict[str, Any] | None = None
+    reset = None
+    for event in events_of(stdout):
+        kind = event.get("type")
+        if kind == "rate_limit_event":
+            info = event.get("rate_limit_info") or {}
+            if isinstance(info.get("resetsAt"), (int, float)):
+                reset = datetime.fromtimestamp(info["resetsAt"]).astimezone().strftime("%Y-%m-%d %H:%M %Z")
+            if info.get("status") == "rejected":
+                window = str(info.get("rateLimitType") or "usage").replace("_", " ")
+                held = {"line": f"the account's {window} limit refused the request", "reset": reset}
+        elif kind == "system" and event.get("subtype") == "api_retry":
+            if event.get("error_status") == 429 or "rate_limit" in str(event.get("error") or ""):
+                held = held or {"line": "the service answered 429 (rate limit) and the CLI was retrying", "reset": reset}
+        elif event.get("error") or kind in ("error", "turn.failed"):
+            held = usage_limit(json.dumps(event)) or held
+        elif kind in ("assistant", "user", "item.completed"):
+            held = None
+    return held
+
+
+def claude_read(stdout: str, stderr: str, last: Path) -> Outcome:
+    try:
+        whole = json.loads(stdout)
+    except ValueError:
+        whole = None
+    events = [whole] if isinstance(whole, dict) else events_of(stdout)
+    data = next((e for e in reversed(events) if e.get("type") == "result"), None)
+    if data is None:
+        return Outcome(error="Claude Code ended before it gave an answer." if events else
+                       "Claude Code did not return JSON: " + stdout.strip()[:300])
     result = str(data.get("result") or "")
     out = Outcome(models=list(data.get("modelUsage") or {}), session=str(data.get("session_id") or ""),
                   usage={k: data[k] for k in ("total_cost_usd", "num_turns", "duration_ms") if k in data})
@@ -638,6 +697,23 @@ def stop(process: subprocess.Popen) -> None:
             continue
 
 
+def fresh_copy(workspace: Path, copy: Path) -> None:
+    """The seat's copy of its workspace, without an earlier session's record or partial files, and writable: a file
+    the run has registered is read-only, and a worksheet must be filled."""
+    shutil.copytree(workspace, copy, ignore=shutil.ignore_patterns("seat-run.*", PARTIAL))
+    for path in (copy, *copy.rglob("*")):
+        path.chmod(path.stat().st_mode | stat.S_IWUSR)
+
+
+def keep_partial(workspace: Path, copy: Path, given: dict[str, str]) -> None:
+    """Keep what a stalled session had written, in the workspace's PARTIAL folder, before its copy goes."""
+    for name, sha in snapshot(copy).items():
+        if given.get(name) != sha:
+            target = workspace / PARTIAL / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(copy / name, target)
+
+
 def activity(paths: list[Path], copy: Path) -> tuple[int, float]:
     """What a running seat has done so far: the bytes its streams hold, and the newest change to a file of its copy."""
     size = sum(p.stat().st_size for p in paths if p.is_file())
@@ -710,9 +786,17 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
     if state is not None and (note := return_sign_in(state_dir)):
         record["codex_state"]["note"] = note
     tail = error_tail(stderr_text)
-    if stalled:
+    held = (held_by_limit(stdout_text) or usage_limit(stderr_text)) if stalled or timed_out else None
+    if held:
+        status, error = "limited", (f"{limit_advice(held)} The session was waiting on it when it was stopped: "
+                                    f"{held['line']}")
+        record["limit"] = held
+    elif stalled:
         status, error = "stalled", (f"No output and no file written for {idle:g} seconds; the session was stopped as "
                                     "hung.")
+        if key == "claude" and not any(e.get("type") == "assistant" for e in events_of(stdout_text)):
+            error += (" The model had not answered once, so a usage limit or an outage is as likely as a hang: check "
+                      "the account's limits before running it again.")
     elif timed_out:
         status, error = "timeout", f"No answer within {timeout:g} seconds; the session was stopped."
     elif outcome.answer and process.returncode == 0:
@@ -725,7 +809,7 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
             error = f"{cause} ({error})"
         if tail and not (outcome.error and outcome.error in stderr_text):
             error += " Its error output ended: " + " | ".join(tail[-3:])
-        if limit := usage_limit(outcome.error, stderr_text, stdout_text):
+        if limit := usage_limit(outcome.error, stderr_text, service_lines(stdout_text) if key == "claude" else stdout_text):
             status, error = "limited", f"{limit_advice(limit)} The CLI said: {limit['line']}"
             record["limit"] = limit
     if status != "answered" and tail:
@@ -917,8 +1001,10 @@ def run(cli: str,
                 "SEAT`, or the command that built this one) and run there.")
         raise typer.BadParameter(
             f"A seat already ran in {workspace} ({RECORD}, status {earlier or 'unknown'}); prepare a fresh workspace "
-            "for each seat, model and attempt (the command that built this one names the next free folder, e.g. "
-            "skeptic.2), and run there. "
+            "for each seat, model and attempt ("
+            + (f"`{command}`" if (command := again_command(workspace)) else
+               "the command that built this one names the next free folder, e.g. skeptic.2")
+            + "), and run there. "
             + ("Its record says it wrote every file it had to: use them as they are." if earlier == "answered" else
                "Files it returned stay here for reading; the new attempt starts from the fresh workspace only."))
     if not brief.is_file() or not brief.read_text(encoding="utf-8").strip():
@@ -927,7 +1013,7 @@ def run(cli: str,
     parent = Path(tempfile.mkdtemp(prefix="manuscript-seat-"))
     copy = parent / "workspace"
     try:
-        shutil.copytree(workspace, copy)
+        fresh_copy(workspace, copy)
         text = brief.read_text(encoding="utf-8")
         named = {str(workspace): str(copy), workspace.as_posix(): copy.as_posix()}  # the same on POSIX
         prompt = text
@@ -945,8 +1031,9 @@ def run(cli: str,
                          workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt",
                          None if shared_state else parent / "codex-home", idle)
         if result["status"] == "stalled":  # a hung session (a host's stall): one fresh start in a fresh copy
+            keep_partial(workspace, copy, given)
             shutil.rmtree(copy, ignore_errors=True)
-            shutil.copytree(workspace, copy, ignore=shutil.ignore_patterns("seat-run.*"))
+            fresh_copy(workspace, copy)
             first = {k: result[k] for k in ("started_at", "seconds", "error")}
             result = session(cli, copy, prompt, model, effort, timeout,
                              workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt",
@@ -966,6 +1053,7 @@ def run(cli: str,
                     changed.append(name)
                     continue
                 target.parent.mkdir(parents=True, exist_ok=True)
+                target.unlink(missing_ok=True)  # a filled worksheet takes the empty one's place, read-only or not
                 shutil.copy2(copy / name, target)
                 returned.append(name)
             elif sha != given[name]:  # kept apart, so the seat's version is never lost with the copy
@@ -1010,7 +1098,7 @@ def run(cli: str,
                    "error": (f"The session answered but wrote none of what it must ({', '.join(missing)})."
                              + (f" {cause}" if cause else "")
                              + (" Its error output ended: " + " | ".join(tail[-3:]) if tail and not cause else ""))}
-        if limit := usage_limit(answer, stderr_text, stdout_text):
+        if limit := usage_limit(answer, stderr_text, service_lines(stdout_text) if cli == "claude" else stdout_text):
             result |= {"status": "limited", "limit": limit,
                        "error": f"{limit_advice(limit)} The CLI said: {limit['line']}"}
         if tail:
@@ -1076,6 +1164,10 @@ def run(cli: str,
                         "prints." if command else
                         ", then build a fresh workspace (the command that built this one names the next free "
                         "folder, e.g. skeptic.2) and run the seat there."))
+    elif record["status"] != "answered" and (command := again_command(workspace)):
+        lines.append(f"To run it again, build a fresh workspace with `{command}` and run the seat there with the brief "
+                     "it prints" + (" (add --keep-answers to go on from the concerns it answered)."
+                                    if workspace.name.startswith("defender") else "."))
     lines.append(f"Seat finished: {record['status']} ({workspace.name})")
     emit(record, as_json, lines)
     raise typer.Exit(EXIT_CODES.get(record["status"], 1))

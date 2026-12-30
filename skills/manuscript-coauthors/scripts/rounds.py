@@ -708,7 +708,9 @@ def refresh_cards(project: Project) -> list[str]:
 @app.command()
 def record(name: str, doc: Annotated[list[str] | None, typer.Option("--doc", help="NAME=LINK of a Doc of this round; repeat")] = None,
            base: Annotated[str | None, typer.Option(help="The commit the round opened from (for a round opened by hand)")] = None,
-           released: Annotated[str | None, typer.Option(help="The day the round went to Drive, YYYY-MM-DD")] = None,
+           released: Annotated[str | None, typer.Option(help="The day the round went to Drive, YYYY-MM-DD (default with "
+                                                             "--doc: today, when none is recorded)")] = None,
+           drive_folder: Annotated[str | None, typer.Option("--folder", help="The link of the round's Drive folder")] = None,
            project_dir: ProjectOption = None) -> None:
     """Record the round's Doc links (given, or read from its Drive folder with rclone), and for a round released
     before these settings existed, its base commit and release day."""
@@ -720,7 +722,7 @@ def record(name: str, doc: Annotated[list[str] | None, typer.Option("--doc", hel
         if not title.strip() or not link.strip():
             raise Refused(f"--doc takes NAME=LINK, not {item!r}.")
         found[title.strip()] = link.strip()
-    if not doc and not base and not released:
+    if not doc and not base and not released and not drive_folder:
         if project.block["drive"] != "rclone":
             raise Refused("Give the links with --doc NAME=LINK; only rclone can read them from Drive.")
         found = gdocs(listing(project, name))
@@ -728,6 +730,10 @@ def record(name: str, doc: Annotated[list[str] | None, typer.Option("--doc", hel
         entry["base"] = base
     if released:
         entry["released"] = a_day(released)
+    elif doc:  # a Doc that has a link is on Drive
+        entry.setdefault("released", a_day(None))
+    if drive_folder:
+        entry["folder"] = drive_folder.strip()
     if found:
         entry["docs"] = entry.get("docs", {}) | found
     project.save()

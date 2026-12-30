@@ -2705,7 +2705,8 @@ def compare(before_text: str, after_text: str, threshold: float = 0.5, *, revisi
             report["relocated_in"] = {"passages": len(relocated_in)}
     if authorised is not None:  # likewise only with the requests
         report["authorisations"] = {"entries": len(authorised), "unused": [
-            {"findings": e["findings"], "passage": e["shown"]} for e in unused],
+            {"findings": e["findings"], "passage": e["shown"]} | ({"reviewed": e["reviewed"]} if e.get("reviewed") else {})
+            for e in unused],
             "reviewed": sum(1 for c in changes if c.get("reviewed") and not c.get("authorised_by"))}
         report["summary"]["unrequested"] = len(unrequested(report))  # type: ignore[index]
     return report
@@ -3163,6 +3164,9 @@ def to_markdown(report: dict[str, object]) -> str:
                       f"{'It is' if n == 1 else 'They are'} still listed above so that the authors see "
                       f"{'it' if n == 1 else 'each one'} in place."]
     for e in (requests or {}).get("unused", []):  # type: ignore[union-attr]
+        if e.get("reviewed"):
+            lines += ["", f"An entry reviewed as no claim change matches no changed sentence here: {excerpt(e['passage'])}."]
+            continue
         lines += ["", f"A requested change from {_listed([str(x) for x in e['findings']])} matches no changed "
                       f"sentence; check that its edit landed: {excerpt(e['passage'])}."]
     lines += ["", "## Counts over the whole text", ""]

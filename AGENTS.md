@@ -737,6 +737,19 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   `guard.py --summary` sets cited background apart (`background`); `retro.py` has `seat_failed`. eLife has its referee
   questions and the MDAR items. The evidence seat asks about groupings the paper's own mechanism crosses and hits in the
   direction not followed. Tests: `tests/test_rm20.py`.
+- **A 25-hour improve run's defects (0.104.0, RM21).** From just-dna-lite/writer's retrospective of a run on a shared
+  login node with ten hours of usage-limit waits. `models.py`: a Claude seat runs with `--output-format stream-json
+  --verbose`, since the plain JSON form prints nothing until the end and a session waiting on the limit looked hung;
+  `held_by_limit` reads a refused `rate_limit_event` or a 429 retry with no answer after it, so such a seat ends
+  `limited` and is not started twice; `service_lines` keeps the paper's own words out of that reading; a stalled
+  session's files are kept in `seat-partial/`, and every seat that did not answer is told its `workspaces.py again`
+  command. `workspaces.py again WORK defender --keep-answers` keeps each complete answer of a stopped defence (a cut-off
+  file too, `complete_answers`) in `defence-kept.N.json`, gives the new attempt the concerns still open, and
+  `adjudicate` reads both. `runs.py` makes a registered file read-only (not on Windows), so an agent given up on cannot
+  write over it hours later; manuscript-improve says to stop such an agent before starting a fresh one. `runs.py brief`
+  refuses a manuscript with revision marks that has no clean copy, naming the command. `guard.py` reports a `reviewed`
+  entry that matches nothing (it crashed). A round takes `folder` (`rounds.py record --folder`), and `--doc` sets the
+  release day; the Journals tab also reads letters in `letters/`. Tests: `tests/test_rm21.py`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

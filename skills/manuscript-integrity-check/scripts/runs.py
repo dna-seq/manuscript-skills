@@ -494,6 +494,8 @@ def artifact(run: Path, data: dict[str, Any], name: str, source: Path, role: str
             entry['issues'].append({'kind': 'not_independent', 'recorded_at': now(), 'message':
                 f"{seat or role}: read by one agent in turn, not independent; its agreement with other seats is not corroboration."})
     entry['artifacts'].append(item)
+    if os.name != 'nt':  # an agent given up on can wake hours later and write over it; on Windows this would stop a delete
+        target.chmod(target.stat().st_mode & ~0o222)
     return item
 
 
@@ -993,7 +995,8 @@ def warn_changed(run: Path, data: dict, skill: str) -> None:
         stem, dot, ext = Path(path).name.rpartition('.')
         typer.echo(f"Warning: {path} changed after it was registered, and the run records the earlier text. Put the "
                    f"registered text back (git, or the copy you wrote from) and save what was added as the next "
-                   f"attempt ({stem}.2{dot}{ext}), registered with runs.py add.", err=True)
+                   f"attempt ({stem}.2{dot}{ext}), registered with runs.py add. When another agent of this run is still "
+                   "alive, stop it: it may be what wrote here.", err=True)
 
 
 def missing_script(argv: list[str], working: Path) -> str | None:
@@ -1722,6 +1725,14 @@ def brief_fields(run: Path, data: dict[str, Any], skill: str, stage_name: str, a
     clean = sorted(p.resolve().as_posix() for p in clean_dir.glob('*') if p.is_file()) if clean_dir.is_dir() else []
     code = [projects.local_path(root, c).as_posix() if not projects.is_remote(c) else c
             for c in (ctx.get('project', {}).get('code_roots') or [])]
+    if not clean:
+        marked = [i['snapshot'] for i in data.get('inputs', []) if Path(i['snapshot']).suffix.lower() in ('.md', '.tex', '.qmd')
+                  and (run / i['snapshot']).is_file()
+                  and re.search(r'@rev\s+[A-Z]', (run / i['snapshot']).read_text(encoding='utf-8', errors='replace'))]
+        if marked:
+            raise ValueError(f"{', '.join(marked)} keeps revision marks and the run has no clean copy for the stages to "
+                             "read. Write one for each first: uv run --script ../manuscript-revision-marks/scripts/"
+                             f"rev_marks.py strip {run / marked[0]} --out {clean_dir / 'original.md'}")
     effective = ctx.get('effective', {})
     settings_lines = [f"- `{key}`: {value}" for key, value in effective.items()]
     if models := ctx.get('project', {}).get('other_models'):
@@ -1776,7 +1787,10 @@ def brief(run: Path, skill: Annotated[str, typer.Option('--skill')],
     name = stage_name or skill.removeprefix('manuscript-')
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
         raise typer.BadParameter("--stage-name is a few letters and hyphens, such as prose-edit.")
-    fields = brief_fields(run, data, skill, name, agent)
+    try:
+        fields = brief_fields(run, data, skill, name, agent)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     quiet = skill in ('manuscript-dashboard', 'manuscript-visualize')  # an improve stage that writes no findings
     if not fields['PREFIX'] and not quiet:
         raise typer.BadParameter(f"{skill} has no finding prefix in stage_check.py: it is no stage of a run.")
