@@ -44,3 +44,29 @@ The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each mar
   paper states it as a limitation.
 
 The ETA is an estimate, to be moved when the first of the new runs gives a rate.
+
+## RM21 — the defects of a 25-hour improve run on 0.103.0
+
+**State:** unattended
+**Owner:** lead
+
+From just-dna-lite/writer's retrospective of 2026-12-29 (message 656502388). Each becomes a failing test, then a general fix
+(D9), in this order; release 0.104.0 when the first group is in.
+
+Stops and lost work:
+1. `models.py run` reads a usage-limit hold as a hung seat (`stalled`), and then refuses the workspace: tell the two apart by
+   the CLI's own message, and give a command that makes the next attempt's folder and brief.
+2. An abandoned stage agent woke later and wrote over registered files: say to stop it before a fresh one starts, and guard
+   registered files against a second writer.
+3. The defender's one output file could not be continued after 196 of 344 answers: a defence that resumes.
+4. `guard.py` crashes on a supplement when the requested-claims file holds a `reviewed` entry.
+
+Smaller:
+5. `coauthors.rounds.<round>` has no field for the round's Drive folder link, and `rounds.py record` sets no `released` day.
+6. `runs.py brief` says the manuscript keeps no revision marks unless clean copies exist; nothing says to strip them first.
+7. No stated place for the letters of several target journals; the Journals tab does not find `letters/<venue>/`.
+8. `rounds.py open` does not cover a project that moves its files with `git mv` (`--restore-previous COMMIT`).
+9. With a panel per journal, the per-journal verdict comes first in the stage report; seats' names take a journal plainly.
+10. The coordinator's own text lacks the warning on `uv run --script` with a path that names no file.
+11. Antigravity's `agy` is not among the runner's CLIs (headless mode denies shell commands).
+12. Offer a report-only story stage before a large cut, when the journal stage finds the paper far over the limit.
