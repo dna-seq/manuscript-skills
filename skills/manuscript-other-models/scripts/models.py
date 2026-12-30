@@ -497,23 +497,26 @@ def agy_argv(model: str | None, effort: str | None, last: Path) -> list[str]:
 
 def beside(copy: Path) -> list[Path]:
     """Every folder and file that is not on the way to COPY, each named as high up as can be: together all of the disk
-    outside it, as it stands now."""
+    outside it, as it stands now. A folder above it that cannot be listed adds nothing: `agy_settings` denies the
+    home folder and the project by name."""
     way = {copy, *copy.parents, copy.resolve(), *copy.resolve().parents}
     out = []
     for folder in way - {copy, copy.resolve()}:
         try:
             out += [entry for entry in folder.iterdir() if entry not in way]
-        except OSError:  # not readable by the user, so not by the seat either
+        except OSError:
             continue
     return sorted(out)
 
 
-def agy_settings(copy: Path) -> dict[str, Any]:
+def agy_settings(copy: Path, *also: Path) -> dict[str, Any]:
     """One session's deny rules: agy reads and writes anywhere otherwise. A denied folder covers what is under it, and a
     denial wins over an allowance. A command refused by a rule lets the session go on; one refused because nobody can
     approve it ends the session without an answer."""
+    named = {form for path in (Path.home(), *also) for form in (path, path.resolve())
+             if not any(c.is_relative_to(form) for c in (copy, copy.resolve()))}
     return {"permissions": {"deny": ["command(*)", "mcp(*)", "read_url(*)",
-                                     *(f"{tool}({path})" for path in beside(copy) for tool in ("read_file", "write_file"))]}}
+                                     *(f"{tool}({path})" for path in sorted({*beside(copy), *named}) for tool in ("read_file", "write_file"))]}}
 
 
 def agy_read(stdout: str, stderr: str, last: Path) -> Outcome:
@@ -845,7 +848,7 @@ def session(key: str, copy: Path, prompt: str, model: str | None, effort: str | 
     argv = build(model or configured, effort, last)
     argv[0] = shutil.which(argv[0]) or argv[0]
     if key == "agy":
-        (last.parent / "settings.json").write_text(json.dumps(agy_settings(copy)), encoding="utf-8")
+        (last.parent / "settings.json").write_text(json.dumps(agy_settings(copy, stdout_path.parent, Path.cwd())), encoding="utf-8")
     state = private_codex_home(state_dir) if key == "codex" and state_dir is not None else None
     started = time.monotonic()
     record: dict[str, Any] = {"command": argv, "started_at": now()}
@@ -1096,6 +1099,7 @@ def run(cli: str,
     if not brief.is_file() or not brief.read_text(encoding="utf-8").strip():
         raise typer.BadParameter(f"{brief} is not a non-empty brief.")
     given = snapshot(workspace)
+    searched = 0  # an Antigravity seat's web searches, a stalled first session's included
     parent = Path(tempfile.mkdtemp(prefix="manuscript-seat-"))
     copy = parent / "workspace"
     try:
@@ -1119,6 +1123,7 @@ def run(cli: str,
                          workspace / "seat-run.stdout.txt", workspace / "seat-run.stderr.txt",
                          None if shared_state else parent / "codex-home", idle)
         if result["status"] == "stalled":  # a hung session (a host's stall): one fresh start in a fresh copy
+            searched = web_searches((workspace / "seat-run.stdout.txt").read_text(encoding="utf-8", errors="replace"))
             keep_partial(workspace, copy, given)
             shutil.rmtree(copy, ignore_errors=True)
             fresh_copy(workspace, copy)
@@ -1195,8 +1200,9 @@ def run(cli: str,
                               if (workspace / "seat-run.stdout.txt").is_file() else "")
     if commands is not None:
         result["commands"] = commands
-    searched = web_searches((workspace / "seat-run.stdout.txt").read_text(encoding="utf-8", errors="replace")) \
-        if cli == "agy" and (workspace / "seat-run.stdout.txt").is_file() else 0
+    for stream in (workspace / "seat-run.stdout.txt", workspace / "seat-run.fix.stdout.txt"):
+        if stream.is_file():
+            searched += web_searches(stream.read_text(encoding="utf-8", errors="replace"))
     if searched:
         result["web_searches"] = searched
     # An empty stream leaves no file: runs.py add registers no empty evidence, and the record says the stream was empty.
@@ -1206,7 +1212,7 @@ def run(cli: str,
         if stream.is_file() and stream.stat().st_size == 0:
             stream.unlink()
         streams[key] = stream.name if stream.is_file() else None
-    record = {"cli": cli, "name": info.name, "family": family_of(cli, model), "version": version(cli), "host": host()} | result | {
+    record = {"cli": cli, "name": info.name, "family": family_of(cli, result["model"].partition("/")[2]), "version": version(cli), "host": host()} | result | {
         "read_isolation": info.read_isolation, "write_isolation": ("by the host's Codex sandbox (the seat runs inside it, without a sandbox of its own)"
                             if cli == "codex" and inside_codex() else
                             "by deny rules over every folder that stood beside the copy at the start" if cli == "agy" else "enforced"),

@@ -330,7 +330,8 @@ coordinator instead of reading the paper. These rules hold in every skill that r
    and the brief, naming the workspace by its absolute path, tells the seat to open nothing else: no other
    file of the project or the run, no git history, no search for other reviews of this work. A subagent
    starts in the session's folder, so "this directory" would be the whole project. For seats on Codex and
-   Gemini that instruction is the only read boundary (they limit writes, not reads); Claude Code enforces it.
+   Gemini that instruction is the only read boundary (they limit writes, not reads); Claude Code enforces it, and
+   Antigravity's seat is given deny rules for every folder beside its copy.
 5. **Record how each seat ran.** Register its output with `--isolation fresh-agent`, or `--isolation
    one-agent` under the fallback below, and with `--model` (`codex/gpt-6.1-sol`) when the run uses more
    than one model. `runs.py validate` refuses a completed story or peer-review stage

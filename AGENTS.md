@@ -752,7 +752,8 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
   release day; the Journals tab also reads letters in `letters/`. Tests: `tests/test_rm21.py`.
 - **Rounds moved with git mv, a seat per journal, Antigravity (0.105.0, RM21).** `rounds.py open NAME --restore-previous
   COMMIT` takes a round whose files went on with `git mv` as the new one and puts the old folder back as COMMIT has it
-  (`files_in`, `restore`, through git; a run output edited since is kept), which becomes the base. A seat may name its
+  (`take_out` into a temporary folder through an index of its own, then `restore`, which writes only a missing file or
+  a plain one the new round took; everything else is kept and listed), which becomes the base. A seat may name its
   journal, `skeptic:nar` (`base_seat`): its own remit, prefix and default additions; `merge` reads which seat a folder is
   from `builds.json`; the dashboard says "Skeptic for Nucleic Acids Research". `models.py` runs Antigravity's `agy`:
   it reads and writes anywhere by itself, so `agy_settings` denies the shell and every folder beside the copy (`beside`;

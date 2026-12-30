@@ -57,6 +57,7 @@ from __future__ import annotations
 import fnmatch
 import importlib.util
 import json
+import os
 import re
 import shlex
 import shutil
@@ -128,11 +129,12 @@ class Project:
     def rounds(self) -> dict[str, dict[str, Any]]:
         return self.block.setdefault("rounds", {})
 
-    def previous(self, name: str) -> str | None:
-        """The round before *name*: the latest round folder on disk that sorts before it."""
+    def previous(self, name: str, folders: list[str] | None = None) -> str | None:
+        """The round before *name*: the latest round folder on disk (or of FOLDERS, a commit's) that sorts before it."""
         def key(r: str) -> list[int | str]:
             return [int(x) if x.isdigit() else x for x in re.split(r"[.-]", r)]
-        known = {r for d in self.root.iterdir() if d.is_dir() and (r := self.round_of(d.name))} | set(self.rounds())
+        known = ({r for f in folders if (r := self.round_of(f))} if folders is not None else
+                 {r for d in self.root.iterdir() if d.is_dir() and (r := self.round_of(d.name))} | set(self.rounds()))
         earlier = sorted((r for r in known if key(r) < key(name)), key=key)
         return earlier[-1] if earlier else None
 
@@ -457,41 +459,74 @@ def show(project_dir: ProjectOption = None) -> None:
     say({"project_file": project.path.as_posix(), "rounds_folder": project.root.as_posix(), **project.block})
 
 
-def files_in(folder: Path, commit: str) -> list[str]:
-    """The files COMMIT holds in FOLDER (which may be gone from the disk), relative to the folder above it."""
-    above = folder.parent
-    if git(above, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}") is None:
-        raise Refused(f"--restore-previous {commit} names no commit of the repository that holds {above}.")
-    listed = git(above, "ls-tree", "-r", "-z", "--name-only", commit, "--", folder.name) or ""
-    names = [n for n in listed.split("\0") if n]
-    if not names:
-        raise Refused(f"The commit {commit} holds no {folder.name}/ in {above}.")
-    return names
+def git_bytes(folder: Path, *args: str, stdin: bytes = b"", **env: str) -> bytes:
+    """Git's output as bytes: a file name need not be UTF-8."""
+    done = subprocess.run(["git", *args], cwd=folder, input=stdin, capture_output=True, check=False,
+                          env={**os.environ, **env})
+    if done.returncode:
+        raise Refused(f"git {args[0]} failed: {done.stderr.decode('utf-8', 'replace').strip()}")
+    return done.stdout
 
 
-def restore(folder: Path, commit: str, names: list[str], left: list[str]) -> dict[str, Any]:
-    """Put NAMES of FOLDER back as COMMIT has them, through git so that modes and line ends are its own. A file edited
-    since that the new round did not take (one of LEFT, a run's output) is kept: its edit is nowhere else."""
+def shown(name: str) -> str:
+    """A file name as it can be printed."""
+    return os.fsencode(name).decode("utf-8", "replace")
+
+
+def is_output(name: str) -> bool:
+    """Whether a path inside a round is one of its run outputs or its co-authors' comments, or lies in one."""
+    return any(fnmatch.fnmatch(part, pattern) for part in Path(name).parts for pattern in LEFT_BEHIND)
+
+
+def names_in(root: Path, commit: str, folder: str = "") -> list[str]:
+    """What COMMIT holds at ROOT: every file under FOLDER, or, without one, the names at the top."""
+    listed = git_bytes(root, "ls-tree", *(["-r"] if folder else []), "-z", "--name-only", commit,
+                       *(["--", folder] if folder else []))
+    return [os.fsdecode(n) for n in listed.split(b"\0") if n]
+
+
+def take_out(folder: Path, commit: str, names: list[str], stage: Path) -> Path:
+    """Write NAMES as COMMIT has them under STAGE, through an index of its own, so that nothing of the repository is
+    touched or waited for; returns the staged folder."""
+    index = {"GIT_INDEX_FILE": str(stage / "index")}
     above = folder.parent
-    outputs = [f"{folder.name}/{name}" for name in left]
-    kept, back = [], []
+    prefix = os.fsdecode(git_bytes(above, "rev-parse", "--show-prefix").rstrip(b"\n"))
+    top = Path(os.fsdecode(git_bytes(above, "rev-parse", "--show-toplevel").rstrip(b"\n")))
+    git_bytes(top, "read-tree", commit, **index)
+    git_bytes(top, "checkout-index", f"--prefix={(stage / 'tree').as_posix()}/", "-z", "--stdin",
+              stdin=b"\0".join(os.fsencode(prefix + n) for n in names), **index)
+    return stage / "tree" / prefix / folder.name
+
+
+def restore(folder: Path, names: list[str], staged: Path) -> dict[str, Any]:
+    """Put NAMES of FOLDER back from STAGED. Only a missing file, or a plain one whose text the new round took, is
+    written: a run output or project file edited since, and a folder or link where the commit has something else, are
+    kept, since what they hold is nowhere else."""
+    back, kept = [], []
+    config = projects().CONFIG
     for name in names:
-        path = above / name
-        if path.is_file():
-            now_, then = git(above, "hash-object", "--", name), git(above, "rev-parse", f"{commit}:./{name}")
-            if now_ and then and now_.strip() == then.strip():
-                continue
-            if any(name == o or name.startswith(o + "/") for o in outputs):
+        inside = Path(*Path(name).parts[1:])
+        path, source = folder / inside, staged / inside
+        above = [folder / p for p in list(inside.parents)[:-1]]
+        blocked = any(a.is_symlink() or a.exists() and not a.is_dir() for a in (folder, *above))
+        if not blocked and not os.path.lexists(path):
+            pass
+        elif blocked or path.is_symlink() or source.is_symlink() or not path.is_file():
+            if not (path.is_symlink() and source.is_symlink() and os.readlink(path) == os.readlink(source)):
                 kept.append(name)
-                continue
+            continue
+        elif path.read_bytes() == source.read_bytes():
+            continue
+        elif is_output(inside.as_posix()) or inside.name == config:
+            kept.append(name)
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, path, follow_symlinks=False)
         back.append(name)
-    if back:
-        done = subprocess.run(["git", "restore", f"--source={commit}", "--worktree", "--pathspec-from-file=-",
-                               "--pathspec-file-nul"], cwd=above, input="\0".join(f":(literal){n}" for n in back),
-                              capture_output=True, text=True, encoding="utf-8", check=False)
-        if done.returncode:
-            raise Refused(f"git could not restore {folder.name}/ from {commit}: {done.stderr.strip()}")
-    return {"restored": back, "kept_as_it_is": kept}
+    here = {p.relative_to(folder.parent).as_posix() for p in folder.rglob("*") if p.is_file() or p.is_symlink()}
+    extra = [n for n in sorted(here - set(names)) if not is_output(Path(*Path(n).parts[1:]).as_posix())]
+    return {"restored": [shown(n) for n in back], "kept_as_it_is": [shown(n) for n in kept],
+            "not_in_the_commit": [shown(n) for n in extra]}
 
 
 @app.command("open")
@@ -504,12 +539,23 @@ def open_round(name: str, source: Annotated[str | None, typer.Option("--from", h
     --restore-previous, for a project that moves its files on (git mv v0.6 v0.7), the moved folder is taken as it is
     and the old one is put back from the commit."""
     project = Project(project_dir)
+    sent: list[str] = []
+    if restore_previous:
+        if git(project.root, "rev-parse", "--verify", "--quiet", f"{restore_previous}^{{commit}}") is None:
+            raise Refused(f"--restore-previous {restore_previous} names no commit of the repository that holds {project.root}.")
+        # the moved folder is on the disk no more: the commit knows it
+        source = source or project.previous(name, [n for n in names_in(project.root, restore_previous)])
     source = source or project.previous(name)
     if source is None:
         raise Refused(f"No round before {name} to copy; give --from.")
     old, new = project.folder(source), project.folder(name)
-    sent = files_in(old, restore_previous) if restore_previous else []
-    moved = bool(restore_previous) and new.is_dir() and not old.exists()  # its files went on with git mv
+    if restore_previous:
+        sent = names_in(project.root, restore_previous, old.name)
+        if not sent:
+            raise Refused(f"The commit {restore_previous} holds no {old.name}/ in {project.root}.")
+    # Its files went on with git mv: none of the paper's own is left there (its ignored run outputs may be).
+    moved = bool(restore_previous) and new.is_dir() and not any(
+        os.path.lexists(project.root / n) for n in sent if not is_output(Path(*Path(n).parts[1:]).as_posix()))
     if not moved and not old.is_dir():
         raise Refused(f"{old} does not exist." + ("" if restore_previous else
                       " Were its files moved to the new round (git mv)? Then name the commit that holds them: "
@@ -523,15 +569,19 @@ def open_round(name: str, source: Annotated[str | None, typer.Option("--from", h
         left.extend(Path(folder, n).relative_to(old).as_posix() for n in skip)
         return skip
 
-    if not moved:
-        shutil.copytree(old, new, ignore=ignore)
     p = projects()
     restored: dict[str, Any] = {}
+    with tempfile.TemporaryDirectory(prefix="manuscript-round-") as stage:
+        # Out of git before anything is written, so that a failure there leaves the project as it was.
+        staged = take_out(old, restore_previous, sent, Path(stage)) if restore_previous else None
+        if not moved:
+            shutil.copytree(old, new, ignore=ignore)
+        if staged:
+            restored = restore(old, sent, staged)
     if restore_previous:
-        restored = restore(old, restore_previous, sent, left)
         if moved:  # the old round's run outputs came along: said, never deleted
-            restored["moved_along"] = sorted(n.name for n in new.iterdir()
-                                             if any(fnmatch.fnmatch(n.name, pattern) for pattern in LEFT_BEHIND))
+            came = [n.relative_to(new) for n in sorted(new.rglob("*")) if is_output(n.relative_to(new).as_posix())]
+            restored["moved_along"] = [shown(n.as_posix()) for n in came if not is_output(n.parent.as_posix())]
         base = git(project.root, "rev-parse", "--short", f"{restore_previous}^{{commit}}")
     else:
         base = git(old, "rev-parse", "--short", "HEAD")

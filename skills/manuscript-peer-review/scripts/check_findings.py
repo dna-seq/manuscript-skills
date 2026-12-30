@@ -591,7 +591,7 @@ def _norm_location(text: str) -> str:
 
 def _known_seat(seat: str) -> bool:
     match = SEAT_NAME.fullmatch(seat)
-    return bool(match) and (match["seat"] in SEATS or match["seat"].startswith("custom:") and not match["journal"])
+    return bool(match) and (match["seat"] in SEATS or match["seat"].startswith("custom:"))
 
 
 def _nonempty_str(value: Any) -> bool:

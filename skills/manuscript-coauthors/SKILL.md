@@ -408,8 +408,10 @@ uv run --script scripts/rounds.py circulated 0.7           # the round went to t
 - `open --restore-previous COMMIT` is for a project that moves its files on with `git mv v0.6 v0.7`: it takes the moved
   folder as the new round and puts the old one back as COMMIT has it (the commit the co-authors got), which becomes the
   new round's base. The old round's run outputs that came along are listed (`moved_along`), never deleted. Before the
-  move it works as well: the copy is made first, then the old folder is put back, except a run output edited since
-  (`kept_as_it_is`).
+  move it works as well: the copy is made first, then the old folder is put back. What it holds nowhere else is kept
+  (`kept_as_it_is`: a run output or the project file edited since, a folder or link where the commit has a file), and a
+  file the commit lacks stays and is listed (`not_in_the_commit`). `--from` names the round when it is not the latest
+  one of COMMIT before the new one.
 - Where the project uploads by rclone and this host has no rclone or no such remote, `push` says so
   (`route_problem`) and `--go` refuses; `--via connector` builds the release and lists each file with the title to
   upload it as through the Drive connector, and the `record --doc TITLE=LINK` line for the links it gets back.

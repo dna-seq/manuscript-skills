@@ -165,7 +165,7 @@ a seat can change, not always what it can read:
 - **Writes** stay in the copy for Claude Code, Codex and Gemini, and only new files come back.
 - **Antigravity** by itself reads and writes anywhere, so `run` gives its session deny rules: the shell, and every
   folder that stood beside the copy when the session started, your project and home folder among them
-  (`read_isolation: deny-rules`). A folder made later, such as another seat's copy, is not covered. Its web search
+  (`read_isolation: deny-rules`). What is made later beside or above the copy, such as another seat's copy, is not covered. Its web search
   cannot be switched off: the prompt forbids it, and any search is counted in `seat-run.json` (`web_searches`) and
   said in the output. Read such a seat's findings as resting on more than the files, and in a blind review run the seat again.
   Antigravity also serves Anthropic's models (`--model claude-...`): such a seat is no other family for Claude Code.

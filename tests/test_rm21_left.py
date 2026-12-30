@@ -285,3 +285,129 @@ def test_a_session_inside_antigravity_is_the_host(monkeypatch) -> None:
     monkeypatch.setenv("CLAUDECODE", "1")
     monkeypatch.setenv("ANTIGRAVITY_CONVERSATION_ID", "c")
     assert models.host() == "agy"
+
+
+# ------------------------------------------------------------------------------------- what the audit of the above found
+
+def restored(root: Path, *args: str) -> dict:
+    result = open_round(root, *args)
+    assert result.exit_code == 0, result.output + str(result.exception)
+    return json.loads(result.output)
+
+
+@pytest.mark.skipif(os.name == "nt", reason="needs symlinks")
+def test_a_folder_or_link_where_the_commit_has_a_file_is_never_removed(tree, tmp_path: Path) -> None:
+    root, _ = tree
+    (root / "v0.5" / "build").symlink_to("elsewhere")
+    (root / "v0.5" / "reviews" / "b.md").write_text("b\n", encoding="utf-8")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "a linked build")
+    (root / "v0.5" / "build").unlink()
+    (root / "v0.5" / "build").mkdir()
+    (root / "v0.5" / "build" / "out.docx").write_text("built", encoding="utf-8")
+    storage = tmp_path / "storage"
+    (root / "v0.5" / "reviews").rename(storage)
+    (storage / "b.md").unlink()
+    (root / "v0.5" / "reviews").symlink_to(storage)
+    said = restored(root, "0.6", "--restore-previous", "HEAD")
+    assert (root / "v0.5" / "build" / "out.docx").read_text(encoding="utf-8") == "built"
+    assert (root / "v0.5" / "reviews").is_symlink() and not (storage / "b.md").exists()
+    assert said["restored"] == []
+    assert set(said["kept_as_it_is"]) >= {"v0.5/build", "v0.5/reviews/b.md"}
+
+
+def test_a_project_file_edited_in_the_old_round_is_kept(tree) -> None:
+    root, _ = tree
+    text = (root / ".manuscript-skills.yaml").read_text(encoding="utf-8").replace("v0.5/paper.md", "paper.md")
+    git(root, "mv", ".manuscript-skills.yaml", "v0.5/.manuscript-skills.yaml")
+    (root / "v0.5" / ".manuscript-skills.yaml").write_text(text, encoding="utf-8")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "project file inside the round")
+    (root / "v0.5" / ".manuscript-skills.yaml").write_text(text + "# ask Dana first\n", encoding="utf-8")
+    said = restored(root / "v0.5", "0.6", "--restore-previous", "HEAD")
+    assert "ask Dana first" in (root / "v0.5" / ".manuscript-skills.yaml").read_text(encoding="utf-8")
+    assert said["kept_as_it_is"] == ["v0.5/.manuscript-skills.yaml"]
+
+
+def test_a_locked_repository_does_not_stop_it_half_way(tree) -> None:
+    root, _ = tree
+    (root / "v0.5" / "paper.md").write_text("edited\n", encoding="utf-8")
+    (root / ".git" / "index.lock").write_text("", encoding="utf-8")
+    assert restored(root, "0.6", "--restore-previous", "HEAD")["restored"] == ["v0.5/paper.md"]
+
+
+def test_the_moved_round_is_found_without_from_also_when_its_outputs_stayed(tree) -> None:
+    root, _ = tree
+    (root / "v0.4").mkdir()
+    (root / "v0.4" / "paper.md").write_text("older\n", encoding="utf-8")
+    (root / "v0.6").mkdir()
+    git(root, "mv", "v0.5/paper.md", "v0.6/paper.md")  # reviews/ stays where it is
+    said = restored(root, "0.6", "--restore-previous", "HEAD")
+    assert said["restored"] == ["v0.5/paper.md"] and Path(said["from"]).name == "v0.5"
+    assert (root / "v0.4" / "paper.md").read_text(encoding="utf-8") == "older\n"
+
+
+def test_what_the_commit_lacks_and_outputs_in_subfolders_are_said(tree) -> None:
+    root, _ = tree
+    (root / "v0.5" / "added.md").write_text("new\n", encoding="utf-8")
+    assert restored(root, "0.6", "--restore-previous", "HEAD")["not_in_the_commit"] == ["v0.5/added.md"]
+    (root / "v0.6" / "sup" / "build").mkdir(parents=True)
+    (root / "v0.6" / "sup" / "build" / "x.docx").write_text("x", encoding="utf-8")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "0.6")
+    git(root, "mv", "v0.6", "v0.7")
+    assert restored(root, "0.7", "--restore-previous", "HEAD")["moved_along"] == ["sup/build"]
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="needs a file system that takes any bytes")
+def test_a_file_name_that_is_not_utf8_is_restored(tree) -> None:
+    root, _ = tree
+    odd = os.fsencode(root / "v0.5") + b"/\xe9.md"
+    with open(odd, "wb") as out:
+        out.write(b"odd\n")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "odd")
+    os.remove(odd)
+    assert len(restored(root, "0.6", "--restore-previous", "HEAD")["restored"]) == 1
+    assert os.path.exists(odd)
+
+
+@pytest.mark.parametrize("wrote", ["skeptic", "skeptic-elife", "skeptic:nar"])
+def test_a_merged_seat_keeps_its_journal_whatever_it_called_itself(paper: Path, wrote: str) -> None:
+    assert build(paper, "skeptic:elife").exit_code == 0
+    (paper / "work/seats/skeptic-elife/findings.json").write_text(json.dumps(
+        {"findings": [{"id": "SK-1", "seat": wrote}], "report": {"seat": wrote}}), encoding="utf-8")
+    assert runner.invoke(workspaces.app, ["merge", str(paper / "work"), "skeptic-elife"]).exit_code == 0
+    merged = json.loads((paper / "work/findings.merged.json").read_text(encoding="utf-8"))
+    assert merged["findings"][0]["seat"] == merged["reports"][0]["seat"] == "skeptic:elife"
+
+
+def test_a_custom_seat_may_have_its_journal_and_a_journals_seat_tells_whose_finding_it_is() -> None:
+    assert check_findings._known_seat("custom:clinician:nar@codex")
+    for seat in ("skeptic:nar", "practitioner:nar", "skeptic@codex"):
+        assert workspaces.WHOSE.search(f"As {seat} says, the sample is small."), seat
+
+
+@posix
+def test_searches_while_fixing_files_are_counted_and_the_family_is_the_reported_models(agy, monkeypatch) -> None:
+    run, tmp_path = agy
+    fake = tmp_path / "bin" / "agy"
+    fake.write_text(fake.read_text().replace('if mode == "searched":', 'if mode == "fix" and "fail a check" in prompt:')
+                    .replace("gemini-4-carbon-low", "claude-opus-5-5-high"), encoding="utf-8")
+    monkeypatch.setenv("FAKE_MODE", "fix")
+    _, record = run("--check", f"{sys.executable} -c 'raise SystemExit(1)'")
+    assert record["web_searches"] == 1 and record["family"] == "Anthropic"
+
+
+def test_the_home_folder_and_the_project_are_denied_even_where_a_folder_above_cannot_be_listed(tmp_path, monkeypatch) -> None:
+    home, project = tmp_path / "home", tmp_path / "project"
+    copy = tmp_path / "t" / "copy"
+    for folder in (home, project, copy):
+        folder.mkdir(parents=True)
+    monkeypatch.setattr(Path, "home", lambda: home)
+    listed = Path.iterdir
+    monkeypatch.setattr(Path, "iterdir", lambda self: listed(self) if self != tmp_path else (_ for _ in ()).throw(PermissionError()))
+    deny = models.agy_settings(copy, project)["permissions"]["deny"]
+    assert {f"read_file({home})", f"write_file({project})"} <= set(deny)
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)  # the copy lies inside it: denying it would deny the copy
+    assert f"read_file({tmp_path})" not in models.agy_settings(copy, project)["permissions"]["deny"]

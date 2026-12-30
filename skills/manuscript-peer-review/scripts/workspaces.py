@@ -133,7 +133,7 @@ ORIGINAL_ID = re.compile(r"\b[A-Z]{2}[A-Z]?-\d+\b")
 # "reviewer 2". A seat whose name is an ordinary noun, used as one ("a practitioner would ask", "practitioners",
 # "a champion of the method"), is not named by it.
 WHOSE = re.compile(r"\b(?:the\s+(?:skeptic|champion|practitioner)\b(?!s)|(?:skeptic|champion|practitioner)"
-                   r"(?:\s+(?:referee|seat|reviewer)\b|@\w+)|reviewer 2\b|"
+                   r"(?:\s+(?:referee|seat|reviewer)\b|:[\w-]+|@\w+)|reviewer 2\b|"
                    r"[a-z]+-(?:novelty|statistics|methods|editor|clinical|systems)\b)", re.I)
 
 
@@ -1115,7 +1115,10 @@ def merge(
         moved = {old: renamed.get(new, new) for old, new in moved.items()} | {
             old: new for old, new in renamed.items() if old not in moved.values()}
         renumbered += [{"workspace": name, "from": old, "to": new} for old, new in moved.items()]
-        named = (lambda given: f"{seat_of(given)}@{model}") if model else seat_of
+        if ":" in seat:  # the seat of one journal's panel, or a custom one: the build knows it, whatever it called itself
+            named = lambda given, own=seat: f"{own}@{model}" if model else own
+        else:
+            named = (lambda given: f"{seat_of(given)}@{model}") if model else seat_of
         for f in data.get("findings") or []:
             f["seat"] = named(str(f.get("seat") or seat))
             if not re.match(r"[A-Z]{2}[A-Z]?-\d+$", str(f.get("id") or "")):
