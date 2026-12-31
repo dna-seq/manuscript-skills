@@ -1,0 +1,163 @@
+{
+ "A1": {
+  "client": "claude",
+  "agents": 1,
+  "input_tokens": 10699791,
+  "cached_input_tokens": 10456174,
+  "output_tokens": 47750
+ },
+ "A1-fable": {
+  "client": "claude",
+  "agents": 1,
+  "input_tokens": 20660655,
+  "cached_input_tokens": 20231137,
+  "output_tokens": 135405
+ },
+ "A3": {
+  "client": "claude",
+  "agents": 2,
+  "input_tokens": 25466623,
+  "cached_input_tokens": 25064512,
+  "output_tokens": 95825
+ },
+ "A3-086": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 10370142,
+  "cached_input_tokens": 10218624,
+  "output_tokens": 26474
+ },
+ "A3-088": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 23050481,
+  "cached_input_tokens": 22714368,
+  "output_tokens": 57584
+ },
+ "A3-codex": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 10709960,
+  "cached_input_tokens": 10486144,
+  "output_tokens": 41075
+ },
+ "A3-codex-2": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 12594672,
+  "cached_input_tokens": 12377216,
+  "output_tokens": 39071
+ },
+ "A3-codex-3": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 9143966,
+  "cached_input_tokens": 8959616,
+  "output_tokens": 37916
+ },
+ "A3-codex-4": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 11398781,
+  "cached_input_tokens": 11208064,
+  "output_tokens": 36161
+ },
+ "A4": {
+  "client": "claude",
+  "agents": 1,
+  "input_tokens": 46534881,
+  "cached_input_tokens": 46079878,
+  "output_tokens": 140480
+ },
+ "A4-086": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 11427274,
+  "cached_input_tokens": 11267328,
+  "output_tokens": 23687
+ },
+ "A4-088": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 24599673,
+  "cached_input_tokens": 24274048,
+  "output_tokens": 62681
+ },
+ "A5": {
+  "client": "claude",
+  "agents": 1,
+  "input_tokens": 39146248,
+  "cached_input_tokens": 38410199,
+  "output_tokens": 123084
+ },
+ "A7": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 26753092,
+  "cached_input_tokens": 26371851,
+  "output_tokens": 62714
+ },
+ "A8": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 31119735,
+  "cached_input_tokens": 30710814,
+  "output_tokens": 64514
+ },
+ "B1": {
+  "client": "claude",
+  "agents": 2,
+  "input_tokens": 27344863,
+  "cached_input_tokens": 26954297,
+  "output_tokens": 88684
+ },
+ "B21-codex": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 11024268,
+  "cached_input_tokens": 10848512,
+  "output_tokens": 32267
+ },
+ "B22-086": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 8262034,
+  "cached_input_tokens": 8127232,
+  "output_tokens": 19277
+ },
+ "B22-088": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 18453633,
+  "cached_input_tokens": 18140800,
+  "output_tokens": 50877
+ },
+ "B22-codex": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 15335725,
+  "cached_input_tokens": 15130496,
+  "output_tokens": 39305
+ },
+ "B22-fable": {
+  "client": "claude",
+  "agents": 1,
+  "input_tokens": 13512844,
+  "cached_input_tokens": 13153661,
+  "output_tokens": 76895
+ },
+ "B23-codex": {
+  "client": "codex",
+  "agents": 1,
+  "input_tokens": 12880363,
+  "cached_input_tokens": 12694144,
+  "output_tokens": 38617
+ },
+ "plugin paper, whole improve run": {
+  "client": "claude",
+  "agents": 18,
+  "input_tokens": 173039006,
+  "cached_input_tokens": 168165754,
+  "output_tokens": 710835
+ }
+}

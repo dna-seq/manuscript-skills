@@ -22,8 +22,8 @@ notice in PMC. B22 was stopped by the Opus safeguard and ran in Codex and on Fab
 
 The draft is written (`docs/paper/draft.md`, round 0.2 on Drive). Left, each marked `[Analysis needed: ...]` there:
 - Cost: the time of a whole run and of the benchmark reviews, and what their sessions cost, are measured
-  (`docs/paper/benchmark/cost.md`). Left: the leading agent's own tokens, each skill alone on one fixed paper, and a
-  second round against the first.
+  (`docs/paper/benchmark/cost.md`), the leading agent's own tokens included (2026-12-31, from the clients' logs). Left:
+  each skill alone on one fixed paper, and a second round against the first.
 - A person, blind to the runs, on the same referee points. Two blind judges of different model families are done, Claude
   and Codex (2026-12-27): both stricter than the first, and they agree with each other on 172 of 206 points
   (`docs/paper/benchmark/second-judge.md`, `second-judge-codex.md`).

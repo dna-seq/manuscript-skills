@@ -6,7 +6,11 @@
 Time: each stage's start to finish in run.json, and the run's span from its first stage's start to its last stage's
 finish; stages overlap, so their times do not add up to the span. Sessions: the referees, critics and readers that
 models.py started (seat-run.json), failed ones included. Codex records their tokens, Claude their price in US dollars
-at the API's rates. The coordinating agent's own tokens and price are in no record, so each total is a lower bound.
+at the API's rates.
+
+Leading agent: the tokens of the agent that led the run, with the helper agents it started, from its client's own log
+(exact counts in lead-usage.json, written by lead_usage.py). They are apart from the sessions' tokens. Nearly all of the input is the
+same context read again from the cache at each step. No log gives a price for them.
 
 `--also NAME=RUN` adds a run kept elsewhere, such as an improve run whose folder is not committed.
 """
@@ -44,6 +48,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--also", action="append", default=[], metavar="NAME=RUN")
     also = parser.parse_args().also
+    leads = json.loads((HERE / "lead-usage.json").read_text(encoding="utf-8"))
     rows, by_stage = [], {}
     for name, stages, seats in runs(also):
         span = None
@@ -66,6 +71,14 @@ def main():
                    + " | ".join(f"{n:,}" if n else "" for n in r[5:8]) + f" | {r[8]:.2f} |" if r[8] else
                    f"| {r[0]} | {r[1]} | {'' if r[2] is None else round(r[2])} | {r[3]} | {r[4]} | "
                    + " | ".join(f"{n:,}" if n else "" for n in r[5:8]) + " | |")
+    out += ["", "| Run | Leading agent's client | Agents | Input tokens, million | of them cached, % | Output tokens, thousand |",
+            "|---|---|---|---|---|---|"]
+    for name, *_ in rows:
+        lead = leads.get(name)
+        out.append(f"| {name} | {lead['client']} | {lead['agents']} | {lead['input_tokens'] / 1e6:.1f} | "
+                   f"{100 * lead['cached_input_tokens'] / lead['input_tokens']:.0f} | "
+                   f"{lead['output_tokens'] / 1e3:.0f} |" if lead else
+                   f"| {name} | not recorded | | | | |")
     out += ["", "| Stage | Runs | Median, min | Range, min |", "|---|---|---|---|"]
     for stage, took in sorted(by_stage.items()):
         out.append(f"| {stage} | {len(took)} | {statistics.median(took):.1f} | {min(took):.1f} to {max(took):.1f} |")
