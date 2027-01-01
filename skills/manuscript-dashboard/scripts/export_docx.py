@@ -481,9 +481,9 @@ def build(data: viz.Inventory, base: Path, revision: dict | None, problems: bool
                 anchor = [heading]
             if anchor is None:
                 continue
-            options = decision.get("options") or next((f.options for f in covered if f.options), [])
+            options, option_texts = viz.options_of(decision, covered)
             builder.comment(anchor, f"A decision only you can make: {decision['summary'].rstrip('.')}. "
-                            + (f"{viz.options_text(options)} " if options else "")
+                            + (f"{viz.options_text(options, option_texts)} " if options else "")
                             + f"({', '.join(dict.fromkeys([decision['id'], *decision['finding_ids']]))})", "Decisions for the authors")
             counts["decisions"] += 1
 

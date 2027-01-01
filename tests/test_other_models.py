@@ -259,7 +259,7 @@ def test_a_used_workspace_and_bad_arguments_are_refused_before_anything_runs(fak
     workspace, brief = seat(tmp_path)
     assert runner.invoke(models.app, ["run", "claude", "--workspace", str(workspace), "--brief", str(brief)]).exit_code == 0
     again = runner.invoke(models.app, ["run", "codex", "--workspace", str(workspace), "--brief", str(brief)])
-    assert again.exit_code == 2 and "fresh workspace" in again.output
+    assert again.exit_code == 2 and "fresh workspace" in " ".join(again.output.replace("│", " ").split())  # a long path wraps it
     other, brief2 = seat(tmp_path, "other")
     for args in (["run", "cursor"], ["run", "gemini", "--effort", "high"], ["run", "codex", "--model", "gpt y; rm"]):
         assert runner.invoke(models.app, [*args, "--workspace", str(other), "--brief", str(brief2)]).exit_code == 2, args

@@ -319,7 +319,8 @@ desktop app; in a terminal, where no session can be started, Claude asks you in 
 Each option the decision names has a button of its own, its number, beside the option's whole words ("1  Keep
 the paragraph with the bridge", "2  Cut it to one sentence ...", from the decision's `options` or read from "Choose:
 a, b, or c", "Either a, or b" or "a; or, narrower, b"), and a lone suggestion has one **Do this** button beside
-it; under **Or:** come **Leave the text as it is**, and **Write my own answer**, which puts the decision in the prompt box for your own words. An answered decision's summary is struck through, and so are the options not taken.
+it. Under each option stand the text as it is now and the text as it would read, both whole, or the passage the option
+leaves, or what a figure or a move would replace; under **Or:** come **Leave the text as it is**, and **Write my own answer**, which puts the decision in the prompt box for your own words. An answered decision's summary is struck through, and so are the options not taken.
 **Send answers to
 Claude** sends the chosen options and leaves in one message, as yours, naming each option word for word, to the
 session the pane is in. Once the run has made its dashboard, the pane and the dashboard's To-do tab list the
@@ -727,8 +728,8 @@ button, on the right of the repository page, gives the reference in APA and BibT
 @software{kulaga_manuscript_skills,
   author  = {Kulaga, Anton and {DNA Seq}},
   title   = {Manuscript Skills},
-  year    = {2026},
-  version = {0.105.0},
+  year    = {2027},
+  version = {0.106.0},
   url     = {https://github.com/dna-seq/manuscript-skills},
   license = {MIT}
 }

@@ -129,7 +129,10 @@ def _items(quote: str) -> dict:
     return {"findings": [
         {"id": "PR-1", "summary": "The split is described two ways.", "detail": "Results and Methods disagree.",
          "action": "Say which folds.", "quote": quote, "severity": "major", "stage": "now", "merges": ["SK-1", "EV-6"],
-         "decision": True, "options": ["Fix the text.", "Rerun on a disjoint split."], "category": "Methods and reproducibility"},
+         "decision": True, "options": ["Fix the text.", "Rerun on a disjoint split."],
+         "option_texts": [{"option": 1, "section": "Methods", "before": quote, "after": "We use separate folds."},
+                          {"option": 2, "section": "Results", "now": "one shared split", "instead": "a disjoint split"}],
+         "category": "Methods and reproducibility"},
         {"id": "PR-2", "summary": "The code has no archive.", "detail": "No release.", "action": "Tag it.",
          "quote": None, "looked_in": ["Code availability"], "severity": "info", "stage": "final"},
         {"id": "PR-3", "summary": "The dataset count disagrees.", "detail": "Six or seven.", "action": "Give one count.",
@@ -157,6 +160,8 @@ def test_r7_r13_the_report_and_the_records_come_from_one_list(tmp_path: Path):
                         "### Also found, belongs to other checks", "### Before submission, once the code is final",
                         "### Looked at and set aside", "### Not checked"]
     assert "(SK-1, EV-6)" in report and "   2. Rerun on a disjoint split." in report
+    assert f"      - Methods, now: “{quote}”; it would read: “We use separate folds.”" in report
+    assert "      - Results, shown now: one shared split; instead: a disjoint split" in report
     doc = json.loads((folder / "findings.json").read_text(encoding="utf-8"))
     for record in doc["findings"]:
         assert record["evidence"][0]["quote"] in report

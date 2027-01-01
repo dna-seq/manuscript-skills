@@ -445,7 +445,7 @@ def test_mark_refuses_what_it_cannot_place_and_never_writes_over_a_file_it_canno
     before = marks_file.read_bytes()
     refused = runner.invoke(todo.app, ["mark", str(run), "D1", "--mark", "approved"])
     assert refused.exit_code != 0 and marks_file.read_bytes() == before
-    # Before the dashboard stage there are no decision IDs to mark.
+    # Before the dashboard stage there is no D1: the decisions are the stages' own, under their IDs.
     (run / "manuscript-dashboard/findings.json").unlink()
     early = runner.invoke(todo.app, ["mark", str(run), "D1", "--mark", "approved"])
     assert early.exit_code != 0 and "dashboard" in early.output
@@ -455,3 +455,45 @@ def test_a_figures_limit_without_a_count_reads_as_no_limit() -> None:
     """A venue that states no display-item limit was once written as a limit with a null count; it reads as none."""
     assert viz.Figures.model_validate({"limit": {"count": None, "counts": "figures"}}).limit is None
     assert viz.Figures.model_validate({"limit": {"count": 7}}).limit.count == 7
+
+
+def test_an_answer_marked_before_the_dashboard_stage_is_the_adjudicated_decision_s(tmp_path: Path) -> None:
+    """dna-seq/manuscript-skills#9: a story decision answered before the dashboard stage could not be recorded."""
+    run, marks_file = answered_run(tmp_path)
+    board = run / "manuscript-dashboard/findings.json"
+    adjudicated = json.loads(board.read_text(encoding="utf-8"))
+    board.unlink()
+    story = run / "manuscript-story"
+    story.mkdir()
+    (story / "findings.json").write_text(json.dumps({"findings": [
+        {"id": "ST-7", "summary": "Which theme leads", "section": "Abstract", "quote": "It is local.", "decision": True},
+        {"id": "ST-8", "summary": "A long sentence", "decision": False}]}), encoding="utf-8")
+    done = runner.invoke(todo.app, ["mark", str(run), "ST-7", "--mark", "approved", "--reason", "Chose: privacy leads"])
+    assert done.exit_code == 0, done.output
+    saved = viz.MarksFile.model_validate_json(marks_file.read_text(encoding="utf-8")).marks
+    assert [(m.run_id, m.kind, m.id, m.quote, m.finding_ids) for m in saved] == [(RUN, "decision", "ST-7", "It is local.", ["ST-7"])]
+    no_decision = runner.invoke(todo.app, ["mark", str(run), "ST-8", "--mark", "approved"])
+    assert no_decision.exit_code != 0 and "ST-7" in no_decision.output
+    # two stages that share an ID cannot be told apart before the dashboard names them
+    other = run / "manuscript-figures"
+    other.mkdir()
+    (other / "findings.json").write_text((story / "findings.json").read_text(encoding="utf-8"), encoding="utf-8")
+    assert runner.invoke(todo.app, ["mark", str(run), "ST-7", "--mark", "redundant"]).exit_code != 0
+
+    # The dashboard stage merges ST-7 into F1, which D1 links: D1 is answered, under its own ID.
+    def view(marks: list[dict]) -> dict:
+        raw = json.loads(json.dumps(adjudicated))
+        linked = next(d for d in raw["decisions"] if d["id"] == "D1")["finding_ids"][0]
+        finding = next(f for f in raw["findings"] if f["id"] == linked)
+        finding["sources"] = [{"skill": "manuscript-story", "id": i} for i in ("ST-7", "ST-9")]
+        raw["todo"] = {"schema_version": 1, "manuscript": "paper.md", "file": "paper.todo.json", "marks": marks}
+        items = viz.todo_view(viz.Inventory.model_validate(raw))["items"]
+        return {i["id"]: i["mark"] for i in items}
+
+    given = saved[0].model_dump()
+    shown = view([given])
+    assert shown["D1"]["id"] == "D1" and shown["D1"]["reason"] == "Chose: privacy leads"
+    assert all(m is None for i, m in shown.items() if i != "D1")
+    # the decision's own mark wins, and two stage marks that disagree leave it open
+    assert view([given, {**given, "id": "D1", "mark": "redundant"}])["D1"]["mark"] == "redundant"
+    assert view([given, {**given, "id": "ST-9", "mark": "redundant"}])["D1"] is None

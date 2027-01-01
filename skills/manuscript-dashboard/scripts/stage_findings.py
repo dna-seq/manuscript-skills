@@ -99,7 +99,7 @@ STAGES = {"now": "Fix now: the science and the evidence", "writing": "Then the w
 SEVERITY = {"blocker": "Blocker", "major": "Major", "minor": "Minor", "info": "Optional", "unknown": "Could not be checked"}
 STAGE_OBJECTS = ("story", "figures", "coauthors", "argument_map")  # read by the dashboard beside the findings
 RECORD_FIELDS = ("id", "category", "section", "quote", "quoted_in", "looked_in", "summary", "detail", "action",
-                 "severity", "stage", "confidence", "decision", "options", "owner")
+                 "severity", "stage", "confidence", "decision", "options", "option_texts", "owner")
 
 
 def stage_check() -> Any:
@@ -234,6 +234,23 @@ def _where(f: dict[str, Any]) -> str:
     return f"Looked for in: {'; '.join(looked)}. " if looked else ""
 
 
+def _passage(one: dict[str, Any]) -> str:
+    """One passage an option changes, as the report shows it: where, its text now and as it would read."""
+    def said(key: str) -> str:
+        return " ".join(str(one.get(key) or "").split())
+    where = said("section")
+    if one.get("unchanged"):
+        return f"{where}, no text changes: “{said('before')}”"
+    parts = [f"shown now: {said('now')}; instead: {said('instead')}"] if said("now") else []
+    if said("before"):
+        parts.append(f"now: “{said('before')}”")
+    if said("after"):
+        parts.append((f"added after “{said('anchor')}”" if not said("before") else "it would read") + f": “{said('after')}”")
+    elif said("before") and not said("now"):
+        parts.append("this text would go")
+    return f"{where}, {'; '.join(parts)}"
+
+
 def _line(f: dict[str, Any], bullet: str) -> list[str]:
     text = (f"{bullet} **{f['summary'].strip()}** ({SEVERITY[f['severity']]}{'; your choice' if f.get('decision') else ''}) {_where(f)}{_detail(f)} "
             f"{str(f.get('action') or '').strip()}")  # a missing action is refused with the rest, never a crash
@@ -242,6 +259,7 @@ def _line(f: dict[str, Any], bullet: str) -> list[str]:
     lines = [text]
     for k, option in enumerate(f.get("options") or [], 1):
         lines.append(f"   {k}. {option}")
+        lines += [f"      - {_passage(t)}" for t in f.get("option_texts") or [] if isinstance(t, dict) and t.get("option") == k]
     return lines
 
 
@@ -367,6 +385,8 @@ def add(argv: list[str]) -> int:
     ap.add_argument("--confidence")
     ap.add_argument("--decision", action="store_true")
     ap.add_argument("--option", action="append", dest="options", help="An alternative of a decision (repeatable)")
+    ap.add_argument("--option-texts", type=Path, dest="option_texts", help="A YAML or JSON list with each option's "
+                    "passage as it stands and as it would read ({option: 1, section, before, after}; stage-findings.md)")
     ap.add_argument("--merge", action="append", dest="merges", help="A referee concern it joins (repeatable)")
     ap.add_argument("--owner", help="The stage it is handed to")
     args = ap.parse_args(argv)
@@ -377,6 +397,7 @@ def add(argv: list[str]) -> int:
         inputs = run_inputs(args.run, args.paper, raw) if args.run else paper_inputs(args.paper, raw)
         inputs += [i for path in args.supplement for i in paper_inputs(path, path.read_text(encoding="utf-8"))]
         texts = quotable(args.paper, raw, [], inputs)
+        option_texts = yaml.safe_load(args.option_texts.read_text(encoding="utf-8")) if args.option_texts else None
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
         print(exc, file=sys.stderr)
         return 2
@@ -390,6 +411,8 @@ def add(argv: list[str]) -> int:
             finding[key] = getattr(args, key)
     if args.decision:
         finding["decision"] = True
+    if option_texts is not None:
+        finding["option_texts"] = option_texts
     problems: list[str] = []
     prefixes = sorted(set(check.PREFIX.values()))
     prefix = args.id.split("-", 1)[0]
@@ -409,7 +432,7 @@ def add(argv: list[str]) -> int:
         doc = {"findings": [{k: v for k, v in finding.items() if v is not None}]}  # its evidence is written later
         earlier = list(problems)
         problems += [line for line in check.placement(doc, skill, args.items.parent, inputs)
-                     + check.comprehension_problems(doc) + check.option_problems(doc)
+                     + check.comprehension_problems(doc) + check.option_problems(doc, inputs)
                      if not (line.startswith(f"finding {args.id}: its quote is not word for word")
                              and any("quote" in e for e in earlier))]
         if args.owner and (args.owner not in check.PREFIX or args.owner == skill):

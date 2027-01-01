@@ -991,4 +991,4 @@ def test_a_file_a_stage_writes_outside_the_run_is_recorded_with_its_digest(manus
     inside.write_text('x', encoding='utf-8')
     refused = runner.invoke(runs.app, ['wrote', str(run), '--skill', 'manuscript-journal-select', '--file',
                                        str(inside), '--why', 'w'])
-    assert refused.exit_code != 0 and 'inside the run folder' in ' '.join(refused.output.split())
+    assert refused.exit_code != 0 and 'inside the run folder' in ' '.join(refused.output.replace('│', ' ').split())

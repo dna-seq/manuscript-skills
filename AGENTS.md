@@ -764,6 +764,19 @@ shared machinery lives, and the conventions every change keeps. The user-facing 
 - **An estimate outside its own interval (0.105.0).** `number_check.py`'s `interval` check lists "OR 1.20 (95% CI 0.78 to
   0.88)" in a sentence, one table cell or two neighbouring columns, allowing for rounding, a percentage beside a ratio
   and a sign the words carry. Tests: `tests/test_interval.py`.
+- **Every version of a passage, whole, beside the option that gives it (0.106.0).** From dna-seq/manuscript-skills#9:
+  a story decision offered "Restore privacy as the lead" and quoted one line, so the author chose blind. `options` on a
+  finding, an adjudicated decision or a story direction now come with `option_texts` (`option`, `section`, and `before`
+  and `after`, `before` with `unchanged`, or `now` and `instead` for a figure, a move or new work).
+  `stage_check.option_text_problems` refuses an option without one, a `before` or `anchor` the run's inputs lack, a cut
+  or stand-in `after`, and an `action` that offers alternatives with no `options`; collect's `merge_problems` asks the
+  same of options the adjudication words; finished stages of older runs still collect. Shown under each option in the
+  To-do tab, the problem's detail, the Story tab, the Word review, the workbook, the Google Doc comments
+  (`options_text`) and the Decisions pane (`optionTextParts`), whose drafts carry them too. `todo.py mark` takes the
+  stages' own decisions before the dashboard stage (`stage_decisions`); `dashboard.own_mark` and the pane's
+  `earlierMark` give that mark to the adjudicated decision that links or merged the finding, unless two disagree, and
+  the pane reads the marks file from the start. Tests: `tests/test_decision_options.py`,
+  `tests/test_dashboard_todo.py`, `hooks/progress/run.test.tsx`.
 - **The paper about the plugin, and its benchmark.** `docs/paper/`: manuscript-write's first real case (inventory,
   63 traced findings, stories S1 to S4), and `docs/paper/benchmark/`: candidate papers with public reviews or
   retractions after the model's cutoff (`candidates.yaml`), `epp_to_md.py` (an eLife reviewed preprint's text from

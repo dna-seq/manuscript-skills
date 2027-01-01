@@ -790,7 +790,7 @@ test('the Decisions pane shares the authors\' marks with the dashboard\'s To-do 
   await pane.unmount()
 })
 
-test('before the dashboard lists the decisions, the pane neither reads nor writes the marks file', async ($, on) => {
+test('before the dashboard lists the decisions, the pane writes no marks file', async ($, on) => {
   const TODO = `${PROJECT}/paper1-just-dna-lite.todo.json`
   const files = new Map<string, string>([
     [`${RUN}/run.json`, JSON.stringify(runJson('completed', 'completed'))],
@@ -1021,4 +1021,87 @@ test('a pane is titled with the manuscript, and a run with no project folder giv
   expect(view(data).folder).toBe(PROJECT)
   expect(view({ ...data, context: { ...data.context, project_root: undefined } }).folder).toBe(PROJECT)
   expect(view({ ...data, context: { ...data.context, project_root: undefined }, inputs: [{ original: 'paper.md', snapshot: 'inputs/01-paper.md' }] }).folder).toBeNull()
+})
+
+test('each option shows its text now and as it would read, in the pane and in the prompts', async ($, on) => {
+  const RUN_ID = '20261027T125139Z-488af17b'
+  const TODO = `${PROJECT}/paper1-just-dna-lite.todo.json`
+  const direction = {
+    id: 'ST-7',
+    summary: 'Which theme leads',
+    section: 'Abstract',
+    decision: true,
+    options: ['Record the direction as the text has it', 'Restore privacy as the lead', 'Show the report page'],
+    option_texts: [
+      { option: 1, section: 'Abstract', before: 'Genomes are cheap.', unchanged: true },
+      { option: 2, section: 'Abstract', before: 'Genomes are cheap.', after: 'Your genome never leaves your computer.' },
+      { option: 3, section: 'Figure 4', now: 'a bar chart of run times', instead: 'a screenshot of the report page' },
+    ],
+  }
+  const data = runJson('completed', 'completed')
+  const version = { n: 1 }
+  const files = new Map<string, string>([
+    [`${RUN}/run.json`, JSON.stringify(data)],
+    [`${RUN}/manuscript-story/findings.json`, JSON.stringify({ findings: [direction] })],
+  ])
+  data.skills['manuscript-story'] = { ...empty, status: 'completed' }
+  files.set(`${RUN}/run.json`, JSON.stringify(data))
+  const filled: string[] = []
+  const submitted: string[] = []
+  folder(on, files, version)
+  mock.clock(on, { now: Date.parse(at(59)) })
+  mock.store(on)
+  mock.env(on, { HOME: '/home/user' })
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('ui.status', () => ({ value: undefined }))
+  on('ui.toast', () => ({ value: undefined }))
+  on('ui.notify', () => ({ value: { isSent: false, reason: 'no-surface' } }))
+  on('prompt.submit', (_, e) => (submitted.push(e.text), { text: e.text }))
+  on('prompt.read', () => ({ value: { text: '', cursor: 0 } }))
+  on('prompt.fill', (_, e) => (filled.push(e.text), { isFilled: true }))
+  await $.command.run({ ...TYPED, args: RUN })
+
+  const key = (id: string) => `${RUN_ID}:decision:${id}`
+  for (const surface of ['terminal', 'desktop'] as const) {
+    const pane = await $.ui.mount({ ...DECISIONS, surface })
+    if (surface === 'terminal') await pane.press({ key: `decision-${key('ST-7')}` })
+    const shown = async (n: number) => (await pane.find({ type: 'Box', key: `option-row-${n}-${key('ST-7')}` }))?.text
+    expect(await shown(1)).toContain('No text changes; the passage stays: Genomes are cheap.')
+    expect(await shown(2)).toContain('The text now: Genomes are cheap.')
+    expect(await shown(2)).toContain('It would read: Your genome never leaves your computer.')
+    expect(await shown(3)).toContain('Shown now: a bar chart of run times')
+    expect(await shown(3)).toContain('Instead: a screenshot of the report page')
+    await pane.unmount()
+  }
+  const pane = await $.ui.mount({ ...DECISIONS, surface: 'desktop' })
+  await pane.press({ key: `session-${key('ST-7')}` })
+  for (let n = 0; n < 50 && submitted.length === 0; n += 1) await Promise.resolve()
+  await pane.press({ key: `undo-${key('ST-7')}` })
+  await pane.press({ key: `write-${key('ST-7')}` })
+  for (const text of [submitted[0], filled[0]]) {
+    expect(text).toContain('2. Restore privacy as the lead\n   Abstract\n   The text now: Genomes are cheap.\n   It would read: Your genome never leaves your computer.')
+  }
+  expect(submitted[0]).toContain('whole and word for word')
+  await pane.press({ key: `undo-${key('ST-7')}` })
+
+  // `todo.py mark` recorded the answer under the stage's id before the dashboard stage: the pane shows it at once, and
+  // the adjudicated decision keeps it, here through a finding that merged the stage's
+  const mark = { run_id: RUN_ID, kind: 'decision', id: 'ST-7', mark: 'approved', reason: 'Chose: Restore privacy as the lead', marked_at: '2026-10-27T13:40:00.000Z' }
+  files.set(TODO, JSON.stringify({ schema_version: 1, manuscript: 'paper1-just-dna-lite.md', marks: [mark] }))
+  version.n = 2
+  await $.command.run({ ...TYPED, args: RUN })
+  expect((await pane.find({ type: 'Button', key: `decision-${key('ST-7')}` }))?.text).toContain('marked approved')
+  data.skills['manuscript-dashboard'] = { ...empty, status: 'completed' }
+  files.set(`${RUN}/run.json`, JSON.stringify(data))
+  files.set(
+    `${RUN}/manuscript-dashboard/findings.json`,
+    JSON.stringify({
+      findings: [{ ...direction, id: 'PR-3', sources: [{ skill: 'manuscript-peer-review', id: 'PR-3' }, { skill: 'manuscript-story', id: 'ST-7' }] }],
+      decisions: [{ id: 'D3', summary: 'The lead theme', finding_ids: ['PR-3'] }],
+    }),
+  )
+  version.n = 3
+  await $.command.run({ ...TYPED, args: RUN })
+  expect((await pane.find({ type: 'Button', key: `decision-${key('D3')}` }))?.text).toContain('marked approved')
+  await pane.unmount()
 })

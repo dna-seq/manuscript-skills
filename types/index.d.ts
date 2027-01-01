@@ -52,6 +52,19 @@ export type ManuscriptSetting = {
 
 export type ManuscriptOutput = { key: string; label: string; path: string }
 
+// One passage an option changes: `before` as it stands and `after` as it would read; `before` alone goes, `after` alone
+// is added after `anchor`, `unchanged` stays; `now` and `instead` name a figure, a move or new work.
+export type ManuscriptOptionText = {
+  option: number
+  section: string
+  before?: string | null
+  after?: string | null
+  anchor?: string | null
+  unchanged?: boolean
+  now?: string
+  instead?: string
+}
+
 export type ManuscriptDecision = {
   id: string
   // as the dashboard's To-do tab lists it: a decision only the authors can make, or a question the corrected
@@ -67,9 +80,15 @@ export type ManuscriptDecision = {
   // else the alternatives its action (or else its summary) lists ("Choose: a, b, or c", "Either a, or b", "a; or,
   // narrower, b"), else the action alone; empty when nothing is suggested. The pane gives each its own button.
   options: string[]
+  // for each option, the passages it changes as they stand and as they would read (`option_texts`, from 0.106.0);
+  // empty in an older run
+  optionTexts: ManuscriptOptionText[]
   // the passage it is about and the findings behind it, which a mark copies
   quote: string | null
   findingIds: string[]
+  // the stages' own ids of those findings, the merged ones included: an answer marked before the dashboard stage
+  // stands under one of them
+  stageIds: string[]
   // the authors' mark on it for this run in STEM.todo.json, made in the dashboard's To-do tab or in the pane
   mark: { mark: 'approved' | 'redundant'; reason: string; markedAt: string } | null
 }

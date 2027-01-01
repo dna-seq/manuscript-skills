@@ -202,6 +202,7 @@ def stage_records(run: Path, out_dir: Path, snapshot: Path) -> dict[str, list]:
                 "quote": record.get("quote"), "detail": record.get("detail", "") + web, "action": record.get("action", ""),
                 "decision": bool(record.get("decision")),
                 "options": [str(o) for o in record["options"]] if isinstance(record.get("options"), list) else [],
+                "option_texts": record["option_texts"] if isinstance(record.get("option_texts"), list) else [],
                 "sources": [{"skill": skill, "id": record["id"]}]})
         for record in doc.get("dismissed", []):
             found["dismissed"].append({"skill": skill, "summary": record["summary"], "why": record.get("why") or "No reason recorded.",
@@ -1070,7 +1071,7 @@ def merge_unknown_keys(merges: object) -> list[str]:
     return [k for k in merges if k not in MERGE_KEYS] if isinstance(merges, dict) else []
 
 
-def merge_problems(merges: object, finding_ids: set[str], change_ids: set[str]) -> list[str]:
+def merge_problems(merges: object, finding_ids: set[str], change_ids: set[str], inputs: list[dict] | None = None) -> list[str]:
     """Every problem of a merge file at once, before anything is applied: a long adjudication was refused one fault
     at a time (a missing field, an id merged twice, an update of a record merged away), and agents wrote builders to
     check it first."""
@@ -1082,6 +1083,10 @@ def merge_problems(merges: object, finding_ids: set[str], change_ids: set[str]) 
             out.append(f"keep_apart {n}: needs `ids` and `why`")
         else:
             out += [f"keep_apart {n}: {fid} is no finding of this run" for fid in k["ids"] if fid not in finding_ids]
+    for key in ("merge", "update", "decisions"):  # options the adjudication words itself show their texts too
+        for n, record in enumerate(merges.get(key) or [], 1):
+            if isinstance(record, dict) and isinstance(record.get("options"), list) and record["options"]:
+                out += stage_check.option_text_problems(record.get("option_texts"), f"{key} {n}", len(record["options"]), inputs)
     gone: dict[str, str] = {}  # an id merged away or dismissed: what became of it
     seen: dict[str, int] = {}
     for n, m in enumerate(merges.get("merge") or [], 1):
@@ -1166,15 +1171,19 @@ def apply_merges(inventory: dict, merges: dict, out_dir: Path, base: Path) -> No
                 keep["stage"] = other["stage"]
             keep["decision"] = keep["decision"] or other["decision"]
             if not keep.get("options") and other.get("options"):
-                keep["options"] = other["options"]
+                keep["options"], keep["option_texts"] = other["options"], other.get("option_texts") or []
         for key in ("summary", "category", "section", "severity", "stage", "detail", "action", "assessment", "quote",
                     "options"):
             if key in merge:
                 keep[key] = merge[key]
+        if "options" in merge or "option_texts" in merge:  # new options never keep the old ones' texts
+            keep["option_texts"] = merge.get("option_texts") or []
         # A passage the kept record no longer quotes still finds its duplicates (the argument map's, the next merges').
         keep["absorbed_quotes"] = [q for q in dict.fromkeys(held) if q != keep.get("quote")]
     for update in merges.get("update", []):
         record = findings[update["id"]]
+        if "options" in update:
+            record["option_texts"] = []
         for key, value in update.items():
             if key == "evidence":
                 record["evidence"] += rebase(value)
@@ -1379,7 +1388,7 @@ def main(run: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
                           f"{', '.join(MERGE_KEYS)}).")
             typer.echo(f"Warning: {merge_note}", err=True)
         if problems := merge_problems(given, {f["id"] for f in inventory["findings"]},
-                                      {c["id"] for c in inventory["changes"]}):
+                                      {c["id"] for c in inventory["changes"]}, stage_check.input_texts(run, data)):
             typer.echo(f"The merge file could not be applied; nothing was written. Its {len(problems)} problem(s):\n"
                        + "\n".join(f"- {p}" for p in problems), err=True)
             raise typer.Exit(1)

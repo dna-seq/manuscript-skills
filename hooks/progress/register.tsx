@@ -27,8 +27,10 @@ import {
   manuscriptTitle,
   paneTitle,
   marksFile,
+  marksPath,
   runPathCandidates,
   optionReason,
+  optionTextParts,
   ownReason,
   parseMarks,
   refereeGrid,
@@ -412,7 +414,8 @@ async function refresh($: $, isForced = false): Promise<void> {
       await readTitle($, run, json)
     }
     await readFiles($, run)
-    await readMarks($, marksFile(data, findings))
+    // read before the dashboard too, where `todo.py mark` may have recorded an answer; the pane writes only after it
+    await readMarks($, marksPath(data))
     const next = buildView({ runPath: run, data, findings, files, referees, title, marks, now: await $.clock.now() })
     const before = await read($, view)
     await update($, answers, all => carryAnswers(next, all) ?? all)
@@ -1044,9 +1047,9 @@ export const register: Register = on => {
                   → {one.action}
                 </Text>
               )}
-              {one.mark && v.todo && (
+              {one.mark && (
                 <Text dimColor wrap="wrap">
-                  {`Marked ${one.mark.mark}${one.mark.markedAt ? ` on ${day(one.mark.markedAt)}` : ''} in ${fileName(v.todo.path)}${reason}`}
+                  {`Marked ${one.mark.mark}${one.mark.markedAt ? ` on ${day(one.mark.markedAt)}` : ''} in ${v.todo ? fileName(v.todo.path) : 'the to-do marks file'}${reason}`}
                 </Text>
               )}
               {one.options.length > 0 && (
@@ -1062,7 +1065,7 @@ export const register: Register = on => {
                         label={one.options.length > 1 ? `${i + 1}` : 'Do this'}
                         onPress={answer(key, one, 'option', i + 1)}
                       />
-                      <Box flexShrink={1} flexGrow={1}>
+                      <Box flexDirection="column" flexShrink={1} flexGrow={1}>
                         <Text
                           wrap="wrap"
                           color={chosen(i + 1) ? 'success' : undefined}
@@ -1072,6 +1075,22 @@ export const register: Register = on => {
                         >
                           {`${chosen(i + 1) ? '✓ ' : ''}${text}`}
                         </Text>
+                        {/* the passage as it stands and as it would read, whole, so the choice is made from the texts */}
+                        {one.optionTexts
+                          .filter(t => t.option === i + 1)
+                          .map((t, k) => (
+                            <Box key={`option-text-${i + 1}-${k}-${key}`} flexDirection="column" marginTop={1}>
+                              <Text dimColor wrap="wrap">
+                                {t.section}
+                              </Text>
+                              {optionTextParts(t).map(([label, said], part) => (
+                                <Text key={`part-${part}`} wrap="wrap" dimColor={isPassed(i + 1)}>
+                                  <Text weight="semibold">{`${label}: `}</Text>
+                                  {said}
+                                </Text>
+                              ))}
+                            </Box>
+                          ))}
                       </Box>
                     </Box>
                   ))}

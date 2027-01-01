@@ -17,13 +17,17 @@ import stage_check  # noqa: E402  (beside collect, on the path test_dashboard_to
 OPTIONS = ["Keep the paragraph with the bridge (ST-C1)",
            "Cut it to one sentence beside the downloads, the rest to the supplement",
            "Leave the MCP server out until it has users"]
+TEXTS = [{"option": 1, "section": "Results", "before": "It is the fastest annotator.", "unchanged": True},
+         {"option": 2, "section": "Results", "before": "It is the fastest annotator.", "after": "It was the faster of two."},
+         {"option": 3, "section": "Figure 4", "now": "a bar chart", "instead": "a screenshot"}]
+INPUTS = [{"name": "p.md", "marked": ["Text. It is the\nfastest annotator. More."], "clean": []}]
 
 
 def test_collect_carries_a_stage_s_options_into_the_inventory_and_the_to_do_items(tmp_path: Path) -> None:
     run = synthetic_run(tmp_path)
     stage = run / "manuscript-integrity-check/findings.json"
     doc = json.loads(stage.read_text(encoding="utf-8"))
-    doc["findings"][0] |= {"decision": True, "options": OPTIONS, "action": "Choose one; the first keeps the link."}
+    doc["findings"][0] |= {"decision": True, "options": OPTIONS, "option_texts": TEXTS, "action": "Choose one; the first keeps the link."}
     stage.write_text(json.dumps(doc), encoding="utf-8")
     out = run / "manuscript-dashboard/findings.json"
     result = runner.invoke(collect.app, [str(run), "--output", str(out)])
@@ -32,6 +36,8 @@ def test_collect_carries_a_stage_s_options_into_the_inventory_and_the_to_do_item
     assert data.findings[0].options == OPTIONS
     item = next(i for i in viz.todo_items(data) if i["kind"] == "decision")
     assert (item["id"], item["options"]) == ("IC-1", OPTIONS)
+    assert [(t["option"], t["before"], t["after"]) for t in item["option_texts"]] == [
+        (1, "It is the fastest annotator.", None), (2, "It is the fastest annotator.", "It was the faster of two."), (3, None, None)]
     # every other item has none
     assert all(i["options"] == [] for i in viz.todo_items(data) if i["kind"] != "decision")
 
@@ -72,7 +78,7 @@ def test_stage_check_names_each_finding_whose_options_are_no_choice() -> None:
     def record(fid: str, **more) -> dict:
         return {"id": fid, "summary": "s", "decision": True, **more}
 
-    doc = {"findings": [record("ST-1", options=OPTIONS),  # fine
+    doc = {"findings": [record("ST-1", options=OPTIONS, option_texts=TEXTS),  # fine
                         record("ST-2"),  # no options: fine, the action is its way forward
                         record("ST-3", options=["Only one"]),
                         record("ST-4", options="Keep it, or cut it"),
@@ -91,7 +97,7 @@ def test_the_reviews_name_each_option_in_one_sentence() -> None:
 
 def test_the_page_lists_a_decision_s_options_numbered() -> None:
     page = (Path(__file__).resolve().parents[1] / "skills/manuscript-dashboard/assets/dashboard.html").read_text(encoding="utf-8")
-    assert "function optionList(options)" in page
+    assert "function optionList(options, texts)" in page and page.count("passageText") == 3
     # in the To-do tab, the problem's detail and its comment beside the passage
     assert page.count("optionList(") == 4
 
@@ -109,3 +115,52 @@ def test_the_google_doc_comment_on_a_decision_names_its_options(tmp_path: Path) 
            "the rest to the supplement; (3) Leave the MCP server out until it has users." in said and said.endswith("(F5)")
     # a decision without options says none
     assert "Options:" not in gdoc.comment_text(items["D1"], data)
+
+
+@pytest.mark.parametrize("change, said", [
+    (lambda t: t.pop(2), "option 3 has no option_texts record"),
+    (lambda t: t[1].update(before="Words the paper never says."), "its before is not word for word"),
+    (lambda t: t[1].update(after="It is the fastest annotator."), "the same text"),
+    (lambda t: t[1].update(after="It was the faster ..."), "cut short"),
+    (lambda t: t[1].update(after="[AUTHORS: the count]"), "stand-in"),
+    (lambda t: t[1].update(before=None), "names its anchor"),
+    (lambda t: t[0].update(after="Other words."), "changes no text"),
+    (lambda t: t[2].pop("instead"), "go together"),
+    (lambda t: t[2].update(option=4), "the option's number, 1 to 3"),
+    (lambda t: t[2].pop("section"), "no section"),
+    (lambda t: t[2].update(wording="x"), "unknown field wording"),
+])
+def test_stage_check_refuses_an_option_whose_text_the_authors_cannot_read(change, said: str) -> None:
+    finding = {"id": "ST-1", "summary": "s", "decision": True, "options": OPTIONS, "option_texts": json.loads(json.dumps(TEXTS))}
+    assert stage_check.option_problems({"findings": [finding]}, INPUTS) == []
+    change(finding["option_texts"])
+    found = stage_check.option_problems({"findings": [finding]}, INPUTS)
+    assert any(said in line for line in found), found
+
+
+def test_options_without_texts_or_hidden_in_the_action_are_refused() -> None:
+    def said(**fields) -> list[str]:
+        return stage_check.option_problems({"findings": [{"id": "ST-1", "decision": True, **fields}]}, INPUTS)
+
+    assert "option_texts lists" in said(options=OPTIONS)[0]
+    assert "offers alternatives" in said(action="Choose: keep it, or cut it.")[0]
+    assert "offers alternatives" in said(action="The lead moved. Either restore it, or record the new one.")[0]
+    assert said(action="Choose a licence for the code.") == [] == said(action="Confirm either way with her.")
+    story = {"findings": [], "story": {"options": [{"title": "Privacy leads"}]}}
+    assert "story option 1" in stage_check.option_problems(story, INPUTS)[0]
+    story["story"]["options"][0]["option_texts"] = [{k: v for k, v in TEXTS[1].items() if k != "option"}]
+    assert stage_check.option_problems(story, INPUTS) == []
+
+
+def test_options_the_adjudication_words_need_their_texts_and_replace_the_old_ones() -> None:
+    merges = {"decisions": [{"id": "D1", "summary": "s", "finding_ids": [], "options": OPTIONS}]}
+    assert "decisions 1" in collect.merge_problems(merges, set(), set(), INPUTS)[0]
+    merges["decisions"][0]["option_texts"] = TEXTS
+    assert collect.merge_problems(merges, set(), set(), INPUTS) == []
+
+
+def test_the_reviews_show_each_option_s_text_now_and_as_it_would_read() -> None:
+    said = viz.options_text(["Keep it.", "Cut it.", "Show the page."], TEXTS)
+    assert said == ("Options: (1) Keep it. [Results, no text changes: “It is the fastest annotator.”] (2) Cut it. [Results, "
+                    "now: “It is the fastest annotator.” It would read: “It was the faster of two.”] (3) Show the page. "
+                    "[Figure 4, shown now: a bar chart; instead: a screenshot.]")

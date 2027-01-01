@@ -3,6 +3,7 @@
 import type {
   ManuscriptAnswer,
   ManuscriptDecision,
+  ManuscriptOptionText,
   ManuscriptOutput,
   ManuscriptPhase,
   ManuscriptPhaseId,
@@ -67,7 +68,10 @@ export type FindingsSummary = {
     quote?: string
     // the alternatives the decision or a finding behind it lists (`options` in findings.json), when it lists them
     options?: string[]
+    optionTexts?: ManuscriptOptionText[]
     findingIds: string[]
+    // the stages' own ids of the findings behind it
+    stageIds?: string[]
   }[]
 }
 
@@ -93,7 +97,7 @@ export type Gathered = {
   referees: ManuscriptReferees | null
   // the manuscript's title, read from the run's snapshot
   title?: string | null
-  // the marks in STEM.todo.json, read once the dashboard's inventory exists
+  // the marks in STEM.todo.json
   marks?: ManuscriptTodoMark[]
   now: number
 }
@@ -645,6 +649,12 @@ function decisions(g: Gathered, stages: ManuscriptStage[]): ManuscriptDecision[]
     const found = kinds.map(kind => own.get(markKey({ run_id: g.data.run_id, kind, id }))).find(Boolean)
     return found ? { mark: found.mark, reason: found.reason ?? '', markedAt: found.marked_at ?? '' } : null
   }
+  // an answer recorded before the dashboard stage stands under the stage's id (ST-7), which the adjudicated decision
+  // (D3) links: it is the decision's, unless two such marks disagree (dashboard.py `own_mark`)
+  const earlierMark = (ids: string[]): ManuscriptDecision['mark'] => {
+    const given = [...new Set(ids)].map(id => markOf(['decision'], id)).filter(one => one !== null)
+    return given.length && given.every(one => one.mark === given[0]!.mark && one.reason === given[0]!.reason) ? given[0]! : null
+  }
   const list: ManuscriptDecision[] = []
   // once the dashboard has adjudicated the stages' findings, its inventory is the one list without repeats
   const inventory = g.findings[DASHBOARD]
@@ -660,9 +670,11 @@ function decisions(g: Gathered, stages: ManuscriptStage[]): ManuscriptDecision[]
         detail: one.detail || null,
         action: one.action || null,
         options: one.options ?? decisionOptions(one.action, one.summary),
+        optionTexts: one.options ? (one.optionTexts ?? []) : [],
         quote: one.quote || null,
         findingIds: one.findingIds,
-        mark: markOf(['decision'], one.id),
+        stageIds: one.stageIds ?? [],
+        mark: markOf(['decision'], one.id) ?? earlierMark([...one.findingIds, ...(one.stageIds ?? [])]),
       })
     }
   }
@@ -677,8 +689,10 @@ function decisions(g: Gathered, stages: ManuscriptStage[]): ManuscriptDecision[]
       detail: null,
       action: null,
       options: [],
+      optionTexts: [],
       quote: null,
       findingIds: [],
+      stageIds: [],
       mark: markOf(['question', 'proposal'], one.id),
     })
   }
@@ -773,6 +787,32 @@ export function answersMessage(view: ManuscriptRunView, answers: Record<string, 
   return lines.join('\n')
 }
 
+// What one passage of an option says, in labelled parts: the pane draws them, a prompt writes them as lines.
+export function optionTextParts(one: ManuscriptOptionText): [string, string][] {
+  const parts: [string, string][] = []
+  if (one.now) parts.push(['Shown now', one.now], ['Instead', one.instead ?? ''])
+  if (one.unchanged) parts.push(['No text changes; the passage stays', one.before ?? ''])
+  else if (one.before && one.after) parts.push(['The text now', one.before], ['It would read', one.after])
+  else if (one.before) parts.push([one.now ? 'The text it concerns' : 'This text would go', one.before])
+  else if (one.after) parts.push(['Added after', one.anchor ?? ''], ['The new text', one.after])
+
+  return parts
+}
+
+// The options as a prompt gives them: each numbered, with the texts it changes whole.
+function optionLines(one: ManuscriptDecision): string[] {
+  if (one.options.length < 2) return []
+  return [
+    'The options:',
+    ...one.options.flatMap((text, i) => [
+      `${i + 1}. ${text}`,
+      ...one.optionTexts
+        .filter(t => t.option === i + 1)
+        .flatMap(t => [`   ${t.section}`, ...optionTextParts(t).map(([label, said]) => `   ${label}: ${said}`)]),
+    ]),
+  ]
+}
+
 // How Claude records an answer the person gave in conversation: the Decisions pane and the To-do tab read only the
 // marks file, so a decision answered in a chat stays open everywhere until it is marked there.
 export function markInstruction(view: ManuscriptRunView, one: Pick<ManuscriptDecision, 'id' | 'kind'>): string {
@@ -788,7 +828,8 @@ export function markInstruction(view: ManuscriptRunView, one: Pick<ManuscriptDec
 // What "Write answer" puts in the prompt box: the decision, named, for the person to finish in their own words, after
 // the line that has Claude mark it answered.
 export function answerDraft(view: ManuscriptRunView, one: ManuscriptDecision): string {
-  return `${markInstruction(view, one)}\nOn decision ${where(one)} of the ${view.label} manuscript run (${view.runPath}), "${one.summary}": `
+  const options = optionLines(one)
+  return `${markInstruction(view, one)}\n${options.length ? `${options.join('\n')}\n` : ''}On decision ${where(one)} of the ${view.label} manuscript run (${view.runPath}), "${one.summary}": `
 }
 
 // What "Ask me in a new session" sends Claude, in the person's words: start a session of its own for this one
@@ -804,9 +845,12 @@ export function sessionRequest(view: ManuscriptRunView, one: ManuscriptDecision)
     `Decision ${one.id}, from ${one.stage}${one.section ? `, section ${one.section}` : ''}: ${one.summary}`,
     ...(one.detail ? [`Why: ${one.detail}`] : []),
     ...(one.action ? [`Suggested: ${one.action}`] : []),
+    ...optionLines(one),
     '',
     'Read that section of the manuscript first. Then ask me the decision as one question, with the options and the ' +
-      'one you recommend, each in a sentence that quotes the text it would change. Make the change I choose in the ' +
+      'one you recommend. Under each option show me, whole and word for word, the section, the text as it stands now ' +
+      'and the text as it would read; where an option changes no text, say so and quote the passage it leaves; for a ' +
+      'figure or a move, name what is shown now and what would replace it. Make the change I choose in the ' +
       'manuscript file and tell me what changed. Call the paper by its name, never by what kind of paper it is.',
     markInstruction(view, one),
   ]
@@ -972,8 +1016,10 @@ export function summarizeFindings(parsed: unknown): FindingsSummary | null {
     decision?: boolean
     assessment?: string
     options?: unknown
+    option_texts?: unknown
+    sources?: unknown
   }
-  type Decision = { id?: string; summary?: string; finding_ids?: unknown; options?: unknown }
+  type Decision = { id?: string; summary?: string; finding_ids?: unknown; options?: unknown; option_texts?: unknown }
   const findings = body.findings as Finding[]
   const adjudicated = Array.isArray(body.decisions) ? (body.decisions as Decision[]) : []
   const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value : undefined)
@@ -983,6 +1029,13 @@ export function summarizeFindings(parsed: unknown): FindingsSummary | null {
     Array.isArray(value) && value.length >= 2 && value.length <= 6 && value.every(o => typeof o === 'string' && o.trim())
       ? (value as string[]).map(o => o.trim())
       : undefined
+  const textsOf = (value: unknown) =>
+    (Array.isArray(value) ? value : []).filter(
+      (t): t is ManuscriptOptionText =>
+        typeof t === 'object' && t !== null && typeof t.option === 'number' && typeof t.section === 'string',
+    )
+  const sourcesOf = (one: Finding) =>
+    (Array.isArray(one.sources) ? one.sources : []).map(s => String((s as { id?: unknown } | null)?.id ?? '')).filter(Boolean)
   const linked = new Set(adjudicated.flatMap(idsOf))
   const byId = new Map(findings.map(one => [String(one.id ?? ''), one]))
   const listed = [
@@ -991,22 +1044,29 @@ export function summarizeFindings(parsed: unknown): FindingsSummary | null {
       summary: String(one.summary ?? ''),
       findingIds: idsOf(one),
       own: listOf(one.options),
+      ownTexts: textsOf(one.option_texts),
     })),
     ...findings
       .filter(one => one.decision === true && one.assessment !== 'dismissed' && !linked.has(String(one.id ?? '')))
-      .map(one => ({ id: String(one.id ?? ''), summary: String(one.summary ?? ''), findingIds: [String(one.id ?? '')], own: undefined })),
+      .map(one => ({ id: String(one.id ?? ''), summary: String(one.summary ?? ''), findingIds: [String(one.id ?? '')], own: undefined, ownTexts: [] })),
   ]
 
   return {
     findings: findings.length,
     proposals: Array.isArray(body.changes) ? body.changes.length : 0,
-    decisions: listed.map(({ own, ...one }) => {
+    decisions: listed.map(({ own, ownTexts, ...one }) => {
       const behind = one.findingIds.map(id => byId.get(id)).filter((f): f is Finding => f !== undefined)
       const first = (field: 'quote' | 'detail' | 'action') => behind.map(f => text(f[field])).find(Boolean)
-      const options = own ?? behind.map(f => listOf(f.options)).find(Boolean)
+      // the texts of the same record the options come from
+      const source = own ? undefined : behind.find(f => listOf(f.options))
+      const options = own ?? listOf(source?.options)
+      const optionTexts = own ? ownTexts : textsOf(source?.option_texts)
+      const stageIds = [...new Set(behind.flatMap(sourcesOf))].filter(id => !one.findingIds.includes(id))
       return {
         ...one,
         ...(options ? { options } : {}),
+        ...(optionTexts.length ? { optionTexts } : {}),
+        ...(stageIds.length ? { stageIds } : {}),
         section: text([...new Set(behind.map(f => text(f.section)).filter(Boolean))].join(', ')),
         detail: first('detail'),
         action: first('action'),

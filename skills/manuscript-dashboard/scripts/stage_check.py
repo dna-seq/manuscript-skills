@@ -29,6 +29,8 @@ What is checked:
 - comprehension: a finding of category "Comprehension" (a term used before it is defined, a sentence a reader
   could not parse, two sentences with no link) is at least minor and needs no decision of the authors, and five
   or more in one section make one of them, or a finding on the whole section, major;
+- options: a decision that offers a choice lists it in `options`, and `option_texts` gives for each option the
+  passage as it stands, verbatim, and as it would read (or that it stays, or what is shown now and instead);
 - hand-offs: a finding left for another stage names it in `owner`; the owner's findings.json answers it in
   `answers` (done, proposed or declined, with why for declined), and a stage that finishes while a finding is
   handed to it in a findings.json already written, with no answer, is refused. `--handoffs` lists every unanswered one in the run,
@@ -363,12 +365,79 @@ def handoff_problems(doc: Any, skill: str, folder: Path) -> list[str]:
     return out
 
 
-def option_problems(doc: Any) -> list[str]:
-    """A decision's `options`: two to six different alternatives, each a sentence that stands alone, on a decision only;
-    the Decisions pane and the To-do tab show each as its own choice."""
+# "Choose: a, or b", "Either a, or b": an action that holds the alternatives `options` should list
+OFFERS = re.compile(r"(?:^|[.!?]\s+)(?:(?:choose|pick|decide)(?:\s+(?:between|among)\b|\s*:)|either\b[^.]*\bor\b)", re.I)
+STAND_IN = re.compile(r"\[(?:AUTHORS|TODO|TO FILL|TBD)\b|\[\s*(?:\.\.\.|…)\s*\]", re.I)
+TEXT_FIELDS = ("option", "section", "before", "after", "anchor", "unchanged", "now", "instead")
+
+
+def option_text_problems(texts: Any, where: str, count: int | None, inputs: list[dict] | None = None) -> list[str]:
+    """What the authors must see beside each option: the passage as it stands and as it would read, in full. COUNT is
+    the number of options each of which needs at least one record; None for texts that belong to one option (a story
+    direction's). INPUTS, as input_texts gives them, hold the passages quoted as they stand."""
+    if not isinstance(texts, list) or not texts or not all(isinstance(t, dict) for t in texts):
+        return [f"{where}: option_texts lists, for each option, the passage it changes: {{option: 1, section, before, "
+                f"after}} with both texts in full ({{before, unchanged: true}} where it stays; {{now, instead}} for a "
+                f"figure, a move or new work)"]
+    out, covered = [], set()
+    sources = [t for item in inputs or [] for key in ("marked", "clean") for t in item.get(key) or []]
+    for n, one in enumerate(texts, 1):
+        at = f"{where}: option_texts {n}"
+        if unknown := [k for k in one if k not in TEXT_FIELDS]:
+            out.append(f"{at}: unknown field {', '.join(unknown)}; it takes {', '.join(TEXT_FIELDS)}")
+        if count is not None:
+            number = one.get("option")
+            if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= count:
+                out.append(f"{at}: option is the option's number, 1 to {count}")
+            else:
+                covered.add(number)
+        if not text(one.get("section")):
+            out.append(f"{at}: no section, so the authors cannot tell where the passage stands")
+        before, after = text(one.get("before")), text(one.get("after"))
+        shown = text(one.get("now")) and text(one.get("instead"))
+        if (text(one.get("now")) or text(one.get("instead"))) and not shown:
+            out.append(f"{at}: now and instead go together: what is shown now, and what would replace it")
+        if one.get("unchanged") is True:
+            if not before or after or shown:
+                out.append(f"{at}: an option that changes no text quotes the passage it leaves in before, and has no after")
+        elif not (before or after or shown):
+            out.append(f"{at}: give before and after (after alone with an anchor for an addition, before alone for a "
+                       f"deletion), before with unchanged: true, or now and instead")
+        if before and after and " ".join(one["before"].split()) == " ".join(one["after"].split()):
+            out.append(f"{at}: before and after are the same text; say unchanged: true and leave after out")
+        if after and not before and not text(one.get("anchor")):
+            out.append(f"{at}: an addition names its anchor, the verbatim passage it goes after")
+        if before and text(one.get("anchor")):
+            out.append(f"{at}: an anchor belongs only to an addition (no before)")
+        if after and (STAND_IN.search(one["after"]) or (one["after"].rstrip().endswith(("...", "…"))
+                                                        and not str(one.get("before") or "").rstrip().endswith(("...", "…")))):
+            out.append(f"{at}: after is cut short or holds a stand-in; write the whole passage as it would read, or, "
+                       f"where the text waits on new work, name it with now and instead")
+        for field in ("before", "anchor"):
+            if inputs and text(one.get(field)) and not any(holds(t, one[field]) for t in sources):
+                out.append(f"{at}: its {field} is not word for word in the manuscript or another input of the run: "
+                           f"{one[field][:80]!r}")
+    if count is not None and (missing := [str(n) for n in range(1, count + 1) if n not in covered]):
+        out.append(f"{where}: option {', '.join(missing)} {'has' if len(missing) == 1 else 'have'} no option_texts record; "
+                   f"the authors choose from the texts, so give each option its own")
+    return out
+
+
+def option_problems(doc: Any, inputs: list[dict] | None = None) -> list[str]:
+    """A decision's `options`: two to six different alternatives, each a sentence that stands alone, on a decision only,
+    each with its `option_texts`; the Decisions pane and the To-do tab show each as its own choice."""
     out = []
+    story = doc.get("story")
+    for n, option in enumerate((story.get("options") if isinstance(story, dict) else None) or [], 1):
+        if isinstance(option, dict):  # a direction the story stage offers is a choice between texts too
+            out += option_text_problems(option.get("option_texts"), f"story option {n}", None, inputs)
     for record in doc.get("findings") or []:
         if "options" not in record:
+            if "option_texts" in record:
+                out.append(f"finding {record.get('id')}: option_texts belong to options; list the options too")
+            elif record.get("decision") is True and OFFERS.search(str(record.get("action") or "")):
+                out.append(f"finding {record.get('id')}: its action offers alternatives; list them in options, each "
+                           f"with its option_texts, so the authors see the text each one gives")
             continue
         options, where = record["options"], f"finding {record.get('id')}"
         if not isinstance(options, list) or not all(text(o) for o in options):
@@ -379,12 +448,14 @@ def option_problems(doc: Any) -> list[str]:
             out.append(f"{where}: options lists {len(options)}; give 2 to 6 alternatives, or put a single change in action")
         elif len({" ".join(o.split()).casefold() for o in options}) < len(options):
             out.append(f"{where}: options lists the same alternative twice")
+        else:
+            out += option_text_problems(record.get("option_texts"), where, len(options), inputs)
     return out
 
 
 def problems(doc: Any, skill: str, folder: Path, inputs: list[dict]) -> list[str]:
     """Every problem in one stage's findings.json; the shape first, since nothing else can be read without it."""
-    return fatal(doc) or (placement(doc, skill, folder, inputs) + comprehension_problems(doc) + option_problems(doc)
+    return fatal(doc) or (placement(doc, skill, folder, inputs) + comprehension_problems(doc) + option_problems(doc, inputs)
                           + handoff_problems(doc, skill, folder))
 
 

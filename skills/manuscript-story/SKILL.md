@@ -237,15 +237,19 @@ its own with `--object story=FILE`.
   "tests": [{"test": "The stake", "result": "fails", "note": "The Introduction opens on sequencing costs: \"...\"; the reader's problem comes third.",
              "finding_ids": ["ST-2"], "change_ids": ["ST-C1"]}],
   "options": [{"title": "Option A: keep local-first and open", "summary": "Title unchanged; the Abstract opens: \"...\"",
-               "readers": "researchers who would run or extend it", "cost": "Little: all five themes stay."}]
+               "readers": "researchers who would run or extend it", "cost": "Little: all five themes stay.",
+               "option_texts": [{"section": "Abstract", "before": "its first two sentences as they stand", "after": "the two as they would read"}]}]
 }
 ```
 
 `result` is `holds`, `partly`, `fails` or `not-run` (with the reason in `note`); the note quotes the passage,
 as the report does. A story edit that keeps the direction is a proposal or an applied edit with its `why`; a
 direction change ([story-contract.md](references/story-contract.md#direction-changes)) is an option or a finding
-with `decision: true`, never an edit, and a question about a proposal is its `comment`, never a placeholder in the
-text.
+with `decision: true`, never an edit. Each option, here and on a decision, carries its `option_texts`: the title, the
+Abstract's sentences or the passage as it stands and as it would read, both whole, or the passage it leaves
+(`unchanged: true`) ([stage findings](../manuscript-dashboard/references/stage-findings.md#rules)). Authors cannot
+choose from "Restore privacy as the lead" without the text it makes. A question about a proposal is its `comment`,
+never a placeholder in the text.
 
 ## Boundaries
 

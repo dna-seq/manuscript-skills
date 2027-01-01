@@ -99,7 +99,10 @@ since the merge file it was given (`merge_candidates.new`); extend the adjudicat
   "update": [{"id": "RP-4", "assessment": "confirmed", "evidence": [{"path": "../manuscript-integrity-check/stage-report.md", "quote": "..."}]}],
   "dismiss": [{"id": "DS-7", "why": "A module name, not hype."}],
   "decisions": [{"id": "D1", "summary": "Narrow the speed claim or rerun the benchmark", "finding_ids": ["IC-3"],
-                 "options": ["Narrow the speed claim to the tested machine", "Rerun the benchmark on the three machines"]}],
+                 "options": ["Narrow the speed claim to the tested machine", "Rerun the benchmark on the three machines"],
+                 "option_texts": [
+                   {"option": 1, "section": "Abstract", "before": "It is the fastest annotator.", "after": "It was the fastest of three annotators on one laptop."},
+                   {"option": 2, "section": "Results", "now": "run times on one laptop", "instead": "run times on three machines, from a new run"}]}],
   "change_links": [{"change": "prose-edit.C1", "finding_ids": ["IC-2"]}],
   "addressed": ["IC-2"],
   "keep_apart": [{"ids": ["IC-1", "FG-1"], "why": "Two problems that share a sentence."}]
@@ -137,6 +140,8 @@ pass, never with a builder of your own.
   links, so writing one decision never hides the others. A decision that offers a choice lists it in `options`,
   two to six alternatives each saying the whole change ([stage findings](references/stage-findings.md#rules));
   give the decision its own when it joins findings whose options differ, since the authors answer by naming one.
+  Options you write here carry their `option_texts` too, the passage as it stands and as it would read for each;
+  collect refuses them without.
 - **What the authors marked redundant stays dismissed.** For each mark collect lists in `todo.restated`, and each
   problem or decision you recognise in `todo.marks` reworded, dismiss this run's record when the mark is
   `redundant`, with their reason as the why ("Marked redundant by the authors in run R1: the code changed."), and
@@ -398,7 +403,10 @@ words, or any decision of the run they settle while talking), record it once the
 --mark approved --reason "Chose: <the option, or their words>"`, or `--mark redundant` when they leave the text as it
 is. It finds the item by the ID the pane and the tab show (D1, JA-8) in the run's adjudicated inventory, writes the
 mark beside the manuscript with what the item said, keeps every other mark, and refuses an ID the run does not list
-or a marks file that does not read. A decision recorded only in the project's own notes still shows as waiting.
+or a marks file that does not read. Before the dashboard stage it takes the decisions of the stages' own
+`findings.json` by their stages' IDs (ST-7); the adjudicated decision that links or merges that finding then counts as
+answered. When you put a decision to the authors in a chat, show under each option the section, the text as it stands
+and the text as it would read, whole (its `option_texts`), or the passage it leaves. A decision recorded only in the project's own notes still shows as waiting.
 
 The Decisions pane in Claude Code answers the same decisions while a session watches the run, under the same IDs,
 and sends the answers to Claude as a message. It shares the marks file: an option chosen there (one button per
